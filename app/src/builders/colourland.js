@@ -39,7 +39,7 @@
  * written in the lesson.
  */
 
-import { dice, paint, picture, rounded, sheet, solid } from './drawn.js';
+import { dice, paint, picture, rounded, sheet, skyDome, skyStickers, solid } from './drawn.js';
 import { easelPlan } from './easel-plan.js';
 
 /** The eight colours taught, in rainbow order, then pink and brown. Deep, for lit things. */
@@ -73,9 +73,9 @@ function listed(text) {
  * The sky: pale blue overhead, almost white at the edge, with balloons and
  * clouds hung in it as flat stickers that face the middle.
  *
- * Stickers, for the reason number land's digits are: a picture stretched
- * round a whole sky has to be enormous to stay sharp, and sixty flat squares
- * sharing one small sheet are sharp for nothing.
+ * Stickers, for the reason number land's digits are (see `skyStickers` in
+ * drawn.js): a picture stretched round a whole sky has to be enormous to stay
+ * sharp, and sixty flat squares sharing one small sheet are sharp for nothing.
  */
 AFRAME.registerComponent('paintsky', {
   schema: {
@@ -88,26 +88,8 @@ AFRAME.registerComponent('paintsky', {
 
   init() {
     const { top, low, radius } = this.data;
-
-    const dome = new THREE.SphereGeometry(radius, 32, 20);
-    const position = dome.getAttribute('position');
-    const colours = [];
-    const a = new THREE.Color(low);
-    const b = new THREE.Color(top);
-    for (let i = 0; i < position.count; i += 1) {
-      const up = Math.max(0, position.getY(i) / radius);
-      tint.copy(a).lerp(b, Math.min(1, up * 1.5));
-      colours.push(tint.r, tint.g, tint.b);
-    }
-    dome.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3));
-    const sky = new THREE.Mesh(dome, new THREE.MeshBasicMaterial({
-      vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false,
-    }));
-    sky.renderOrder = -10;
-    sky.frustumCulled = false;
-
     this.group = new THREE.Group();
-    this.group.add(sky, this.stickers());
+    this.group.add(skyDome({ top, low, radius }), this.stickers());
     this.el.setObject3D('paintsky', this.group);
   },
 
@@ -158,44 +140,20 @@ AFRAME.registerComponent('paintsky', {
       ctx.fill();
     }
 
-    const random = dice(this.data.seed);
-    const far = this.data.radius * 0.72;
-    const corners = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]];
-    const position = [];
-    const uv = [];
-    const centre = new THREE.Vector3();
-    const right = new THREE.Vector3();
-    const up = new THREE.Vector3();
-    const point = new THREE.Vector3();
-
-    for (let i = 0; i < this.data.count; i += 1) {
-      const cloud = i % 3 === 0;
-      const round = ((i + random() * 0.7) / this.data.count) * Math.PI * 2;
-      // Clouds low and wide, balloons anywhere above them.
-      const high = THREE.MathUtils.degToRad(cloud ? 9 + random() * 16 : 14 + random() * 44);
-      const size = far * (cloud ? 0.2 + random() * 0.12 : 0.075 + random() * 0.05);
-      const which = cloud ? 8 + Math.floor(random() * 4) : Math.floor(random() * 8);
-
-      centre.set(Math.sin(round) * Math.cos(high), Math.sin(high), -Math.cos(round) * Math.cos(high)).multiplyScalar(far);
-      right.set(Math.cos(round), 0, Math.sin(round));
-      up.crossVectors(right, centre).normalize();
-
-      for (const [x, y] of corners) {
-        point.copy(centre).addScaledVector(right, (x * size) / 2).addScaledVector(up, (y * size) / 2);
-        position.push(point.x, point.y, point.z);
-        uv.push(((which % 4) + (x + 1) / 2) / 4, 1 - (Math.floor(which / 4) + (1 - y) / 2) / 4);
-      }
-    }
-
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
-    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
-      map: picture(canvas), transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide,
-    }));
-    mesh.renderOrder = -9;
-    mesh.frustumCulled = false;
-    return mesh;
+    return skyStickers({
+      canvas,
+      far: this.data.radius * 0.72,
+      count: this.data.count,
+      seed: this.data.seed,
+      each: (i, random) => {
+        const cloud = i % 3 === 0;
+        // Clouds low and wide, balloons anywhere above them.
+        const high = THREE.MathUtils.degToRad(cloud ? 9 + random() * 16 : 14 + random() * 44);
+        const size = cloud ? 0.2 + random() * 0.12 : 0.075 + random() * 0.05;
+        const which = cloud ? 8 + Math.floor(random() * 4) : Math.floor(random() * 8);
+        return { which, high, size };
+      },
+    });
   },
 
   /** "Eyes on me" blacks the sky out; this sky has to go dark with it. */

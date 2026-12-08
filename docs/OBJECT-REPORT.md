@@ -6,14 +6,14 @@ _Generated 2026-12-08 by `npm run content:objects` from `app/lessons/`, `app/sta
 
 |  | Count |
 |---|---|
-| Models that lessons show | **199** |
-| — realistic | **199** |
+| Models that lessons show | **223** |
+| — realistic | **223** |
 | — still drawn | **0** |
 | Scenery models in the lands | 55 |
 | — realistic | 24 |
 | — still drawn, in lands that may be changed | 27 |
 | Things built by code that stand in for a real thing | 8 |
-| Things built by code that are meant to be simple | 38 |
+| Things built by code that are meant to be simple | 39 |
 
 ## 1. Still to do
 
@@ -68,7 +68,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 
 ## 2. Realistic models that lessons show
 
-199 models, all from Sketchfab, all CC-BY or CC0. Credits are in `docs/CREDITS.md`.
+223 models, all from Sketchfab, all CC-BY or CC0. Credits are in `docs/CREDITS.md`.
 
 | Shown as | Model | Made by | Faces | Lessons |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Auto | `realauto` | bhagathartworks | 8,128 | 1 |
 | Racket | `realbadminton` | timmy | 7,121 | 1 |
 | Balloon | `realballoon` | Jeffrey | 9,982 | 1 |
-| Banana | `realbanana` | Meerschaum Digital | 384 | 9 |
+| Banana | `realbanana` | Meerschaum Digital | 384 | 10 |
 | Flute | `realbansuri` | VR Bro | 4,731 | 1 |
 | Shed | `realbarn` | patrakeevasveta | 464 | 1 |
 | — | `realbasket` | Incg5764 | 9,456 | 2 |
@@ -94,10 +94,10 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | — | `realblackcat` | Kinga Kroliczek | 12,844 | 1 |
 | Boat | `realboat` | TooManyDemons | 5,484 | 3 |
 | Bone | `realbone` | Siesta | 732 | 1 |
-| Book | `realbook` | Habib Siddick | 260 | 1 |
+| Book | `realbook` | Habib Siddick | 260 | 2 |
 | Bottle | `realbottle` | Liam.Bailey | 5,374 | 1 |
 | — | `realboulder` | Aparicio Silva 3D | 4,526 | 1 |
-| Empty | `realbowl` | mornaista | 4,864 | 1 |
+| Bowl, Empty | `realbowl` | mornaista | 4,864 | 2 |
 | Bridge | `realbridge` | NoodlePoodle | 5,498 | 1 |
 | Brinjal | `realbrinjal` | Meerschaum Digital | 2,432 | 5 |
 | — | `realbucket` | Ben Boyle | 952 | 1 |
@@ -112,15 +112,20 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Candy | `realcandybar` | Blender3D | 1,304 | 1 |
 | — | `realcapsicum` | Lassi Kaukonen | 14,570 | 1 |
 | Car | `realcar` | Daniel Zhabotinsky | 9,009 | 3 |
+| Red diamond | `realcarddiamond` | AnshiNoWara | 316 | 1 |
+| Carrom board | `realcarrom` | Cybertron B-127 | 60 | 2 |
 | Carrot | `realcarrot` | Meerschaum Digital | 1,920 | 8 |
+| Cashew nut | `realcashew` | adityajaiswal9968 | 1,024 | 1 |
 | Cat, Kitten | `realcat` | Evil_Katz | 4,053 | 6 |
 | Cauliflower | `realcauliflower` | RG36c | 6,040 | 1 |
 | Chick | `realchick` | FourthGreen | 1,778 | 1 |
+| Clock | `realclock` | FelipeMSX | 798 | 1 |
 | Fish | `realclownfish` | kenchoo | 1,605 | 3 |
 | Cobra | `realcobra` | Yanez Designs | 5,740 | 1 |
 | Floats, Kerala, Whole | `realcoconut` | viettextures | 1,680 | 5 |
 | Half | `realcoconuthalf` | aniljaco | 7,531 | 1 |
 | Comb | `realcomb` | plaggy | 1,308 | 1 |
+| Biscuit | `realcookie` | Ole Gunnar Isager | 280 | 1 |
 | Corn, Grain | `realcorn` | EdgarEncinas2022 | 13,778 | 5 |
 | Crab | `realcrab` | Bohdan Lvov | 3,082 | 2 |
 | Ball | `realcricketball` | TakeRefuge3D | 1,136 | 1 |
@@ -130,15 +135,18 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Deer | `realdeer` | WildMesh 3D | 5,216 | 2 |
 | Den | `realden` | meumh | 9,914 | 1 |
 | Drum | `realdhol` | Dangor maina | 9,041 | 1 |
+| Kite | `realdiamondkite` | PHAC | 4,120 | 1 |
+| Dice | `realdice` | dez_z | 108 | 1 |
 | Doctor, Nurse | `realdoctor` | bachelorgkv | 10,637 | 3 |
 | Dog | `realdog` | kenchoo | 6,326 | 8 |
 | Dolphin | `realdolphin` | Allie2k | 1,416 | 3 |
 | Donkey | `realdonkey` | WildMesh 3D | 6,954 | 1 |
 | Donut | `realdonut` | JoelHdez | 20,348 | 1 |
+| Door | `realdoor` | HASSAN | 3,728 | 1 |
 | Dragonfly | `realdragonfly` | 7SkyArtist | 7,911 | 1 |
 | Duck | `realduck` | Nyilonelycompany | 4,165 | 4 |
 | Eagle | `realeagle` | Asim3d | 3,858 | 2 |
-| Egg, Sinks | `realegg` | Bandit | 2,000 | 5 |
+| Egg, Sinks | `realegg` | Bandit | 2,000 | 7 |
 | — | `realeggplant` | negar | 7,193 | 1 |
 | Appu, Elephant, Trunk | `realelephant` |  | 4,806 | 7 |
 | Letter | `realenvelope` | DrewA | 60 | 1 |
@@ -157,7 +165,11 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | — | `realgreenapple` | fatihcanahisha | 2,592 | 2 |
 | Snake | `realgreensnake` | noahthepidge | 10,000 | 1 |
 | Guitar | `realguitar` | piscopancer | 6,268 | 1 |
+| Hand fan | `realhandfan` | Alex Sanches | 4,048 | 1 |
 | Harmonium | `realharmonium` | anandmohan662 | 19,303 | 1 |
+| Balloon | `realheartballoon` | meowdiy | 410 | 1 |
+| Chocolate box | `realheartbox` | ByapY | 9,296 | 1 |
+| Lollipops | `realheartcandy` | Nayuy 3D | 4,216 | 1 |
 | Helicopter | `realhelicopter` | irs1182 | 9,613 | 3 |
 | Hen | `realhen` | gettan | 4,016 | 13 |
 | Hibiscus | `realhibiscus` | _j.did | 10,776 | 1 |
@@ -176,7 +188,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Kennel | `realkennel` | donnichols | 1,346 | 1 |
 | Kite | `realkite` | Micheus | 11,780 | 2 |
 | Ladybird | `realladybug` | plaggy | 2,146 | 1 |
-| Lemon | `reallemon` | Meerschaum Digital | 896 | 2 |
+| Lemon | `reallemon` | Meerschaum Digital | 896 | 3 |
 | Gujarat, Lion, Mane | `reallion` | Tarun.Teja | 5,784 | 6 |
 | Lizard | `reallizard` | Froggreen | 6,786 | 1 |
 | Lollipop | `reallollipop` | AT design studio | 6,886 | 1 |
@@ -184,10 +196,13 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Father | `realman` | Nodeaxis Interactive | 10,007 | 1 |
 | Maharashtra, Mango | `realmango` | Meerschaum Digital | 1,856 | 5 |
 | — | `realmangotree` | ASMA3D | 4,287 | 2 |
+| Watermelon slice | `realmelonslice` | sv1nks | 10,394 | 1 |
 | Milk | `realmilkbottle` | iKamik | 2,996 | 3 |
 | Milk | `realmilkbowl` | mornaista | 1,246 | 1 |
 | Milk | `realmilkcarton` | Chris | 278 | 1 |
+| Mirror | `realmirror` | marcomiceli29 | 714 | 1 |
 | Monkey | `realmonkey` | iRahulRajput | 3,416 | 4 |
+| Moon | `realmoon` | Atraxium | 1,060 | 1 |
 | — | `realmug` | yazz88 | 2,528 | 1 |
 | Nest | `realnest` | ToxaGrom | 5,266 | 2 |
 | — | `realoak` | massive-graphisme | 3,371 | 1 |
@@ -200,13 +215,18 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Parasaurolophus | `realparasaur` | kenchoo | 8,504 | 1 |
 | Parrot | `realparrot` | kenchoo | 2,162 | 3 |
 | — | `realpartyballoon` | wildheart107 | 6,656 | 1 |
+| Party hat | `realpartyhat` | ayumi ikeda | 400 | 1 |
+| Purple kite | `realpatang` | PHAC | 4,120 | 1 |
 | Pear | `realpear` | Meerschaum Digital | 992 | 1 |
 | Half | `realpearhalf` | Akiko_NAKAMURA | 7,500 | 1 |
 | Whole | `realpearwhole` | koyama | 5,846 | 1 |
+| Phone | `realphone` | kimmy.k | 1,868 | 1 |
 | Pigeon | `realpigeon` | AnimalMesh 3D | 3,452 | 2 |
 | — | `realpiggybank` | noitamina_ | 10,988 | 1 |
 | Pineapple | `realpineapple` | JFN | 6,212 | 1 |
 | — | `realpinkdonut` | 3Deez | 4,720 | 1 |
+| Pizza slice | `realpizzaslice` | Aaron XR Dev | 818 | 2 |
+| Plate | `realplate` | EmilSan08 | 4,416 | 1 |
 | Police | `realpolice` | Polymount | 11,109 | 1 |
 | Police car | `realpolicecar` | Daniel Zhabotinsky | 9,725 | 2 |
 | Cold | `realpopsicle` | sv1nks | 6,302 | 2 |
@@ -221,10 +241,12 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Racket | `realracket` | Yanez Designs | 9,627 | 1 |
 | Radish | `realradish` | KOREA HERITAGE SERVICE [KHS] | 680 | 1 |
 | Velociraptor | `realraptor` | Ferocious Industries | 6,788 | 1 |
+| Red star | `realredstar` | AyoubBani | 260 | 1 |
 | Assam, Horn, Rhino | `realrhino` | LasquetiSpice | 6,482 | 3 |
 | Rocket | `realrocket` | farooq.smurf | 11,280 | 2 |
 | Rose | `realrose` | Julialovehearts | 9,879 | 1 |
 | Sailboat | `realsailboat` | Sergei | 2,532 | 1 |
+| Samosa | `realsamosa` | ScanWOW.com - Free 3D Scans | 374 | 1 |
 | School bus | `realschoolbus` | Macaroni | 16,149 | 1 |
 | Seahorse | `realseahorse` | Jimmy Gunawan | 4,508 | 1 |
 | Lamb, Sheep | `realsheep` | kenchoo | 2,290 | 5 |
@@ -237,7 +259,8 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Full | `realsoup` | mornaista | 4,894 | 1 |
 | Sparrow | `realsparrow` | AnimalMesh 3D | 2,145 | 3 |
 | Sinks | `realspoon` | Fridge | 1,056 | 1 |
-| Starfish | `realstarfish` | Rigsters | 6,039 | 2 |
+| Golden star | `realstar` | QuantumBerry | 5,456 | 2 |
+| Starfish | `realstarfish` | Rigsters | 6,039 | 3 |
 | Stegosaurus | `realstegosaurus` | Ferocious Industries | 9,919 | 1 |
 | Stethoscope | `realstethoscope` | Vera4Art | 7,736 | 1 |
 | Strawberry | `realstrawberry` | Nik | 4,510 | 2 |
@@ -264,6 +287,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Violin | `realviolin` | RafalTlalka | 14,614 | 2 |
 | Watermelon | `realwatermelon` | Meerschaum Digital | 768 | 3 |
 | Whale | `realwhale` | pepetrincado | 9,280 | 3 |
+| Window | `realwindow` | GameAssetsFin | 522 | 1 |
 | Mother, Saree | `realwoman` | dk8026854 | 11,742 | 2 |
 | Christmas tree | `realxmastree` | Julia Lemke | 14,658 | 1 |
 | Xylophone | `realxylophone` | Brian Trepanier | 15,382 | 1 |
@@ -303,7 +327,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 
 ## 4. Built by code, and meant to be simple
 
-`balance`, `bar`, `bodypart`, `building`, `cloth`, `cloud`, `counter`, `countlit`, `crescent`, `diya`, `easelshelf`, `flagpole`, `footprints`, `glyph`, `goal`, `gulal`, `hoop`, `housepart`, `letter3d`, `mat`, `orrery`, `paintpot`, `paintsplash`, `paper`, `path`, `planet`, `plantpart`, `rainbow`, `rangoli`, `shape`, `sprout`, `stroke`, `sun`, `sundisc`, `tank`, `tub`, `waterbody`, `worship`.
+`balance`, `bar`, `bodypart`, `building`, `cloth`, `cloud`, `counter`, `countlit`, `crescent`, `diya`, `easelshelf`, `flagpole`, `footprints`, `glyph`, `goal`, `gulal`, `hoop`, `housepart`, `letter3d`, `mat`, `orrery`, `paintpot`, `paintsplash`, `paper`, `path`, `planet`, `plantpart`, `rainbow`, `rangoli`, `shape`, `shapepiece`, `sprout`, `stroke`, `sun`, `sundisc`, `tank`, `tub`, `waterbody`, `worship`.
 
 ## 5. Model files nothing shows
 

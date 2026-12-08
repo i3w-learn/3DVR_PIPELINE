@@ -1,132 +1,1014 @@
 {
   "id": "eng-nur-shapes",
   "template": "identify",
-  "stage": "tabletop",
+  "stage": "shapeland",
+  "notes": "Ten shapes on the board in shape land, one thing at a time, the way a teacher holds up picture cards. \"Hello kids!\" first. Then for each shape: the shape as a big solid piece with a bead running round its edge (\"This is a circle.\"), and after it three real things of that shape, one after another, each alone on the shelf with its name over it (\"This is a clock. The clock is a circle.\"). The shape's name stays up on the left in solid letters and in Hindi all the while. Every shape keeps one colour all through. Words and layout both come from `npm run content:shapes` (tools/build/shapes.js): change them there.",
+  "budget": {
+    "triangles": 350000,
+    "drawCalls": 140,
+    "why": "All thirty real things for the ten shapes are placed, but a step shows one of them; the checker counts them all at once, and twice over because the land has sun shadows."
+  },
   "objects": [
     {
-      "id": "circle",
-      "build": "shape",
+      "id": "shelf",
+      "build": "easelshelf",
+      "contact": false,
+      "params": {
+        "width": 2.9
+      },
+      "position": "1.62 1.42 -6"
+    },
+    {
+      "id": "helloWord",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHAPES",
+        "height": 0.72,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.35 -5.8"
+    },
+    {
+      "id": "helloHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आकार",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.78 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "bigCircle",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "circle",
-        "size": 0.28,
-        "color": "#d9362b"
+        "size": 1.7,
+        "color": "#d42a20",
+        "trace": true
       },
-      "position": "-0.600 0.520 -0.800",
-      "name": {
-        "en": "Circle",
-        "hi": "गोला"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
     },
     {
-      "id": "square",
-      "build": "shape",
+      "id": "wordCircle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CIRCLE",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.42 -5.8"
+    },
+    {
+      "id": "hindiCircle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गोला",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.98 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "circle_clock",
+      "model": "realclock",
+      "position": "1.62 1.42 -5.57",
+      "scale": "4.3 4.3 4.3",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Clock",
+        "hi": "घड़ी"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "circle_plate",
+      "model": "realplate",
+      "position": "1.62 1.42 -5.57",
+      "scale": "4.8 4.8 4.8",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Plate",
+        "hi": "थाली"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "circle_biscuit",
+      "model": "realcookie",
+      "position": "1.62 1.42 -5.57",
+      "scale": "16.25 16.25 16.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Biscuit",
+        "hi": "बिस्कुट"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "bigSquare",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "square",
-        "size": 0.28,
-        "color": "#2f6fb8"
+        "size": 1.7,
+        "color": "#1557d6",
+        "trace": true
       },
-      "position": "-0.200 0.520 -0.800",
-      "name": {
-        "en": "Square",
-        "hi": "वर्ग"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
     },
     {
-      "id": "triangle",
-      "build": "shape",
+      "id": "wordSquare",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SQUARE",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.42 -5.8"
+    },
+    {
+      "id": "hindiSquare",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "वर्ग",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.98 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "square_carrom",
+      "model": "realcarrom",
+      "position": "1.62 1.42 -5.57",
+      "scale": "1.75 1.75 1.75",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Carrom board",
+        "hi": "कैरम बोर्ड"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "square_window",
+      "model": "realwindow",
+      "position": "1.62 1.42 -5.57",
+      "scale": "1.3 1.3 1.3",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Window",
+        "hi": "खिड़की"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "square_dice",
+      "model": "realdice",
+      "position": "1.62 1.42 -5.57",
+      "scale": "22 22 22",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Dice",
+        "hi": "पासा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "bigTriangle",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "triangle",
-        "size": 0.28,
-        "color": "#f0c52e"
+        "size": 1.7,
+        "color": "#0f8a32",
+        "trace": true
       },
-      "position": "0.200 0.520 -0.800",
-      "name": {
-        "en": "Triangle",
-        "hi": "त्रिभुज"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
     },
     {
-      "id": "rectangle",
-      "build": "shape",
+      "id": "wordTriangle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TRIANGLE",
+        "height": 0.43,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.42 -5.8"
+    },
+    {
+      "id": "hindiTriangle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "त्रिभुज",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.98 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "triangle_pizza",
+      "model": "realpizzaslice",
+      "position": "1.62 1.42 -5.57",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Pizza slice",
+        "hi": "पिज़्ज़ा का टुकड़ा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "triangle_samosa",
+      "model": "realsamosa",
+      "position": "1.62 1.42 -5.57",
+      "scale": "13 13 13",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Samosa",
+        "hi": "समोसा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "triangle_hat",
+      "model": "realpartyhat",
+      "position": "1.62 1.42 -5.57",
+      "scale": "5.2 5.2 5.2",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Party hat",
+        "hi": "पार्टी की टोपी"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "bigRectangle",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "rectangle",
-        "size": 0.28,
-        "color": "#3f9a4a"
+        "size": 1.7,
+        "color": "#e25a00",
+        "trace": true
       },
-      "position": "0.600 0.520 -0.800",
-      "name": {
-        "en": "Rectangle",
-        "hi": "आयत"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
     },
     {
-      "id": "oval",
-      "build": "shape",
+      "id": "wordRectangle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RECTANGLE",
+        "height": 0.36,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.42 -5.8"
+    },
+    {
+      "id": "hindiRectangle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आयत",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.98 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "rectangle_door",
+      "model": "realdoor",
+      "position": "1.62 1.42 -5.57",
+      "scale": "0.65 0.65 0.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Door",
+        "hi": "दरवाज़ा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "rectangle_book",
+      "model": "realbook",
+      "position": "1.62 2.045 -5.57",
+      "scale": "4.75 4.75 4.75",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "rotation": "70 0 0",
+      "contact": false,
+      "name": {
+        "en": "Book",
+        "hi": "किताब"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "rectangle_phone",
+      "model": "realphone",
+      "position": "1.62 1.42 -5.57",
+      "scale": "8.1 8.1 8.1",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Phone",
+        "hi": "फ़ोन"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "bigOval",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "oval",
-        "size": 0.28,
-        "color": "#ef7d1a"
+        "size": 1.7,
+        "color": "#7b2fbe",
+        "trace": true
       },
-      "position": "-0.400 0.520 -0.800",
-      "name": {
-        "en": "Oval",
-        "hi": "अंडाकार"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
     },
     {
-      "id": "star",
-      "build": "shape",
+      "id": "wordOval",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OVAL",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.42 -5.8"
+    },
+    {
+      "id": "hindiOval",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंडाकार",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.98 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "oval_egg",
+      "model": "realegg",
+      "position": "1.62 1.42 -5.57",
+      "scale": "21.65 21.65 21.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Egg",
+        "hi": "अंडा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "oval_mirror",
+      "model": "realmirror",
+      "position": "1.62 1.42 -5.57",
+      "scale": "3.25 3.25 3.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Mirror",
+        "hi": "आईना"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "oval_lemon",
+      "model": "reallemon",
+      "position": "1.62 1.42 -5.57",
+      "scale": "13.55 13.55 13.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Lemon",
+        "hi": "नींबू"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "bigStar",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "star",
-        "size": 0.28,
-        "color": "#7a3fa0"
+        "size": 1.7,
+        "color": "#e0a800",
+        "trace": true
       },
-      "position": "0.000 0.520 -0.800",
-      "name": {
-        "en": "Star",
-        "hi": "तारा"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
     },
     {
-      "id": "diamond",
-      "build": "shape",
+      "id": "wordStar",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STAR",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#e0a800",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.42 -5.8"
+    },
+    {
+      "id": "hindiStar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तारा",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.98 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "star_starfish",
+      "model": "realstarfish",
+      "position": "1.62 1.42 -5.57",
+      "scale": "26 26 26",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Starfish",
+        "hi": "तारामछली"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "star_gold",
+      "model": "realstar",
+      "position": "1.62 1.42 -5.57",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Golden star",
+        "hi": "सुनहरा तारा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "star_red",
+      "model": "realredstar",
+      "position": "1.62 1.42 -5.57",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Red star",
+        "hi": "लाल तारा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "bigDiamond",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "diamond",
-        "size": 0.28,
-        "color": "#ee7fa6"
+        "size": 1.7,
+        "color": "#00838a",
+        "trace": true
       },
-      "position": "0.400 0.520 -0.800",
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDiamond",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DIAMOND",
+        "height": 0.42,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#00838a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.42 -5.8"
+    },
+    {
+      "id": "hindiDiamond",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हीरा",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.98 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "diamond_kite",
+      "model": "realdiamondkite",
+      "position": "1.62 1.42 -5.57",
+      "scale": "1.6 1.6 1.6",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
       "name": {
-        "en": "Diamond",
-        "hi": "हीरा"
-      }
+        "en": "Kite",
+        "hi": "पतंग"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "diamond_card",
+      "model": "realcarddiamond",
+      "position": "1.62 1.42 -5.57",
+      "scale": "13 13 13",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Red diamond",
+        "hi": "लाल हीरा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "diamond_patang",
+      "model": "realpatang",
+      "position": "1.62 1.42 -5.57",
+      "scale": "1.6 1.6 1.6",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Purple kite",
+        "hi": "बैंगनी पतंग"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "bigHeart",
+      "build": "shapepiece",
+      "contact": false,
+      "params": {
+        "kind": "heart",
+        "size": 1.7,
+        "color": "#d6156f",
+        "trace": true
+      },
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHeart",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HEART",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#d6156f",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.42 -5.8"
+    },
+    {
+      "id": "hindiHeart",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दिल",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.98 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "heart_balloon",
+      "model": "realheartballoon",
+      "position": "1.62 1.42 -5.57",
+      "scale": "3.25 3.25 3.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Balloon",
+        "hi": "गुब्बारा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "heart_chocolates",
+      "model": "realheartbox",
+      "position": "1.62 1.42 -5.57",
+      "scale": "6.05 6.05 6.05",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Chocolate box",
+        "hi": "चॉकलेट का डिब्बा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "heart_lollipops",
+      "model": "realheartcandy",
+      "position": "1.62 1.42 -5.57",
+      "scale": "8.65 8.65 8.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Lollipops",
+        "hi": "लॉलीपॉप"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "bigCrescent",
+      "build": "shapepiece",
+      "contact": false,
+      "params": {
+        "kind": "crescent",
+        "size": 1.7,
+        "color": "#4a3fc7",
+        "trace": true
+      },
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCrescent",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CRESCENT",
+        "height": 0.42,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#4a3fc7",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.42 -5.8"
+    },
+    {
+      "id": "hindiCrescent",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अर्धचंद्र",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.98 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "crescent_moon",
+      "model": "realmoon",
+      "position": "1.62 1.42 -5.57",
+      "scale": "4.3 4.3 4.3",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Moon",
+        "hi": "चाँद"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "crescent_banana",
+      "model": "realbanana",
+      "position": "1.62 1.984 -5.57",
+      "scale": "9.15 9.15 9.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "rotation": "65 0 0",
+      "contact": false,
+      "name": {
+        "en": "Banana",
+        "hi": "केला"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "crescent_cashew",
+      "model": "realcashew",
+      "position": "1.62 1.42 -5.57",
+      "scale": "29.7 29.7 29.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Cashew nut",
+        "hi": "काजू"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "bigSemicircle",
+      "build": "shapepiece",
+      "contact": false,
+      "params": {
+        "kind": "semicircle",
+        "size": 1.7,
+        "color": "#8f5a1e",
+        "trace": true
+      },
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSemicircle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SEMICIRCLE",
+        "height": 0.35,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#8f5a1e",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.42 -5.8"
+    },
+    {
+      "id": "hindiSemicircle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आधा गोला",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.98 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "semicircle_slice",
+      "model": "realmelonslice",
+      "position": "1.62 1.42 -5.57",
+      "scale": "7.65 7.65 7.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Watermelon slice",
+        "hi": "तरबूज़ का टुकड़ा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "semicircle_fan",
+      "model": "realhandfan",
+      "position": "1.62 1.42 -5.57",
+      "scale": "5.7 5.7 5.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Hand fan",
+        "hi": "हाथ का पंखा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
+    },
+    {
+      "id": "semicircle_bowl",
+      "model": "realbowl",
+      "position": "1.62 1.42 -5.57",
+      "scale": "7.3 7.3 7.3",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.01,
+      "name": {
+        "en": "Bowl",
+        "hi": "कटोरा"
+      },
+      "labelAt": "1.62 2.72 -5.57"
     }
   ],
   "steps": [
     {
-      "show": [
-        "circle",
-        "square",
-        "triangle",
-        "rectangle"
-      ],
-      "duration": 5000,
+      "duration": 6500,
       "script": {
-        "hi": "ये आकार देखो।",
-        "en": "Look at these shapes.",
-        "mr": "हे आकार बघा.",
-        "or": "ଏହି ଆକୃତିଗୁଡ଼ିକ ଦେଖ।"
+        "hi": "नमस्ते बच्चो! आज हम आकार सीखेंगे।",
+        "en": "Hello kids! Today we will learn shapes.",
+        "mr": "नमस्ते मुलांनो! आज आपण आकार शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଆକୃତି ଶିଖିବା।"
       },
-      "audio": "eng-nur-shapes-s01.mp3"
+      "audio": "eng-nur-shapes-s01.mp3",
+      "show": [
+        "helloWord",
+        "helloHindi"
+      ]
     },
     {
-      "highlight": "circle",
-      "show": [
-        "circle",
-        "square",
-        "triangle",
-        "rectangle"
-      ],
       "duration": 5500,
       "script": {
         "hi": "यह गोला है।",
@@ -134,16 +1016,65 @@
         "mr": "हे वर्तुळ आहे.",
         "or": "ଏହା ଏକ ବୃତ୍ତ।"
       },
-      "audio": "eng-nur-shapes-s02.mp3"
+      "audio": "eng-nur-shapes-s02.mp3",
+      "show": [
+        "wordCircle",
+        "hindiCircle",
+        "bigCircle"
+      ]
     },
     {
-      "highlight": "square",
+      "duration": 7500,
+      "script": {
+        "hi": "यह घड़ी है। इसका आकार गोला है।",
+        "en": "This is a clock. The clock is a circle.",
+        "mr": "हे घड्याळ आहे. याचा आकार वर्तुळ आहे.",
+        "or": "ଏହା ଏକ ଘଣ୍ଟା। ଏହାର ଆକୃତି ବୃତ୍ତ।"
+      },
+      "audio": "eng-nur-shapes-s03.mp3",
+      "highlight": "circle_clock",
       "show": [
-        "circle",
-        "square",
-        "triangle",
-        "rectangle"
-      ],
+        "wordCircle",
+        "hindiCircle",
+        "shelf",
+        "circle_clock"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह थाली है। इसका आकार गोला है।",
+        "en": "This is a plate. The plate is a circle.",
+        "mr": "हे ताट आहे. याचा आकार वर्तुळ आहे.",
+        "or": "ଏହା ଏକ ଥାଳି। ଏହାର ଆକୃତି ବୃତ୍ତ।"
+      },
+      "audio": "eng-nur-shapes-s04.mp3",
+      "highlight": "circle_plate",
+      "show": [
+        "wordCircle",
+        "hindiCircle",
+        "shelf",
+        "circle_plate"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह बिस्कुट है। इसका आकार गोला है।",
+        "en": "This is a biscuit. The biscuit is a circle.",
+        "mr": "हे बिस्कीट आहे. याचा आकार वर्तुळ आहे.",
+        "or": "ଏହା ଏକ ବିସ୍କୁଟ। ଏହାର ଆକୃତି ବୃତ୍ତ।"
+      },
+      "audio": "eng-nur-shapes-s05.mp3",
+      "highlight": "circle_biscuit",
+      "show": [
+        "wordCircle",
+        "hindiCircle",
+        "shelf",
+        "circle_biscuit"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह वर्ग है।",
@@ -151,16 +1082,65 @@
         "mr": "हा चौरस आहे.",
         "or": "ଏହା ଏକ ବର୍ଗ।"
       },
-      "audio": "eng-nur-shapes-s03.mp3"
+      "audio": "eng-nur-shapes-s06.mp3",
+      "show": [
+        "wordSquare",
+        "hindiSquare",
+        "bigSquare"
+      ]
     },
     {
-      "highlight": "triangle",
+      "duration": 7500,
+      "script": {
+        "hi": "यह कैरम बोर्ड है। इसका आकार वर्ग है।",
+        "en": "This is a carrom board. The carrom board is a square.",
+        "mr": "हा कॅरम बोर्ड आहे. याचा आकार चौरस आहे.",
+        "or": "ଏହା ଏକ କ୍ୟାରମ୍ ବୋର୍ଡ। ଏହାର ଆକୃତି ବର୍ଗ।"
+      },
+      "audio": "eng-nur-shapes-s07.mp3",
+      "highlight": "square_carrom",
       "show": [
-        "circle",
-        "square",
-        "triangle",
-        "rectangle"
-      ],
+        "wordSquare",
+        "hindiSquare",
+        "shelf",
+        "square_carrom"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह खिड़की है। इसका आकार वर्ग है।",
+        "en": "This is a window. The window is a square.",
+        "mr": "ही खिडकी आहे. हिचा आकार चौरस आहे.",
+        "or": "ଏହା ଏକ ଝରକା। ଏହାର ଆକୃତି ବର୍ଗ।"
+      },
+      "audio": "eng-nur-shapes-s08.mp3",
+      "highlight": "square_window",
+      "show": [
+        "wordSquare",
+        "hindiSquare",
+        "shelf",
+        "square_window"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह पासा है। इसका आकार वर्ग है।",
+        "en": "This is a dice. The dice is a square.",
+        "mr": "हा फासा आहे. याचा आकार चौरस आहे.",
+        "or": "ଏହା ଏକ ପଶା। ଏହାର ଆକୃତି ବର୍ଗ।"
+      },
+      "audio": "eng-nur-shapes-s09.mp3",
+      "highlight": "square_dice",
+      "show": [
+        "wordSquare",
+        "hindiSquare",
+        "shelf",
+        "square_dice"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह त्रिभुज है।",
@@ -168,16 +1148,65 @@
         "mr": "हा त्रिकोण आहे.",
         "or": "ଏହା ଏକ ତ୍ରିଭୁଜ।"
       },
-      "audio": "eng-nur-shapes-s04.mp3"
+      "audio": "eng-nur-shapes-s10.mp3",
+      "show": [
+        "wordTriangle",
+        "hindiTriangle",
+        "bigTriangle"
+      ]
     },
     {
-      "highlight": "rectangle",
+      "duration": 7500,
+      "script": {
+        "hi": "यह पिज़्ज़ा का टुकड़ा है। इसका आकार त्रिभुज है।",
+        "en": "This is a slice of pizza. The slice is a triangle.",
+        "mr": "हा पिझ्झाचा तुकडा आहे. याचा आकार त्रिकोण आहे.",
+        "or": "ଏହା ପିଜାର ଏକ ଖଣ୍ଡ। ଏହାର ଆକୃତି ତ୍ରିଭୁଜ।"
+      },
+      "audio": "eng-nur-shapes-s11.mp3",
+      "highlight": "triangle_pizza",
       "show": [
-        "circle",
-        "square",
-        "triangle",
-        "rectangle"
-      ],
+        "wordTriangle",
+        "hindiTriangle",
+        "shelf",
+        "triangle_pizza"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह समोसा है। इसका आकार त्रिभुज है।",
+        "en": "This is a samosa. The samosa is a triangle.",
+        "mr": "हा समोसा आहे. याचा आकार त्रिकोण आहे.",
+        "or": "ଏହା ଏକ ସମୋସା। ଏହାର ଆକୃତି ତ୍ରିଭୁଜ।"
+      },
+      "audio": "eng-nur-shapes-s12.mp3",
+      "highlight": "triangle_samosa",
+      "show": [
+        "wordTriangle",
+        "hindiTriangle",
+        "shelf",
+        "triangle_samosa"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह पार्टी की टोपी है। इसका आकार त्रिभुज है।",
+        "en": "This is a party hat. The party hat is a triangle.",
+        "mr": "ही पार्टीची टोपी आहे. हिचा आकार त्रिकोण आहे.",
+        "or": "ଏହା ଏକ ପାର୍ଟି ଟୋପି। ଏହାର ଆକୃତି ତ୍ରିଭୁଜ।"
+      },
+      "audio": "eng-nur-shapes-s13.mp3",
+      "highlight": "triangle_hat",
+      "show": [
+        "wordTriangle",
+        "hindiTriangle",
+        "shelf",
+        "triangle_hat"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह आयत है।",
@@ -185,46 +1214,131 @@
         "mr": "हा आयत आहे.",
         "or": "ଏହା ଏକ ଆୟତ।"
       },
-      "audio": "eng-nur-shapes-s05.mp3"
+      "audio": "eng-nur-shapes-s14.mp3",
+      "show": [
+        "wordRectangle",
+        "hindiRectangle",
+        "bigRectangle"
+      ]
     },
     {
-      "show": [
-        "oval",
-        "star",
-        "diamond"
-      ],
-      "duration": 5000,
+      "duration": 7500,
       "script": {
-        "hi": "ये आकार देखो।",
-        "en": "Look at these shapes.",
-        "mr": "हे आकार बघा.",
-        "or": "ଏହି ଆକୃତିଗୁଡ଼ିକ ଦେଖ।"
+        "hi": "यह दरवाज़ा है। इसका आकार आयत है।",
+        "en": "This is a door. The door is a rectangle.",
+        "mr": "हा दरवाजा आहे. याचा आकार आयत आहे.",
+        "or": "ଏହା ଏକ କବାଟ। ଏହାର ଆକୃତି ଆୟତ।"
       },
-      "audio": "eng-nur-shapes-s06.mp3"
+      "audio": "eng-nur-shapes-s15.mp3",
+      "highlight": "rectangle_door",
+      "show": [
+        "wordRectangle",
+        "hindiRectangle",
+        "shelf",
+        "rectangle_door"
+      ]
     },
     {
-      "highlight": "oval",
+      "duration": 7500,
+      "script": {
+        "hi": "यह किताब है। इसका आकार आयत है।",
+        "en": "This is a book. The book is a rectangle.",
+        "mr": "हे पुस्तक आहे. याचा आकार आयत आहे.",
+        "or": "ଏହା ଏକ ବହି। ଏହାର ଆକୃତି ଆୟତ।"
+      },
+      "audio": "eng-nur-shapes-s16.mp3",
+      "highlight": "rectangle_book",
       "show": [
-        "oval",
-        "star",
-        "diamond"
-      ],
+        "wordRectangle",
+        "hindiRectangle",
+        "shelf",
+        "rectangle_book"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह फ़ोन है। इसका आकार आयत है।",
+        "en": "This is a phone. The phone is a rectangle.",
+        "mr": "हा फोन आहे. याचा आकार आयत आहे.",
+        "or": "ଏହା ଏକ ଫୋନ୍। ଏହାର ଆକୃତି ଆୟତ।"
+      },
+      "audio": "eng-nur-shapes-s17.mp3",
+      "highlight": "rectangle_phone",
+      "show": [
+        "wordRectangle",
+        "hindiRectangle",
+        "shelf",
+        "rectangle_phone"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह अंडाकार है।",
-        "en": "This is a oval.",
+        "en": "This is an oval.",
         "mr": "हा लंबगोल आहे.",
         "or": "ଏହା ଏକ ଅଣ୍ଡାକାର।"
       },
-      "audio": "eng-nur-shapes-s07.mp3"
+      "audio": "eng-nur-shapes-s18.mp3",
+      "show": [
+        "wordOval",
+        "hindiOval",
+        "bigOval"
+      ]
     },
     {
-      "highlight": "star",
+      "duration": 7500,
+      "script": {
+        "hi": "यह अंडा है। इसका आकार अंडाकार है।",
+        "en": "This is an egg. The egg is an oval.",
+        "mr": "हे अंडे आहे. याचा आकार लंबगोल आहे.",
+        "or": "ଏହା ଏକ ଅଣ୍ଡା। ଏହାର ଆକୃତି ଅଣ୍ଡାକାର।"
+      },
+      "audio": "eng-nur-shapes-s19.mp3",
+      "highlight": "oval_egg",
       "show": [
-        "oval",
-        "star",
-        "diamond"
-      ],
+        "wordOval",
+        "hindiOval",
+        "shelf",
+        "oval_egg"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह आईना है। इसका आकार अंडाकार है।",
+        "en": "This is a mirror. The mirror is an oval.",
+        "mr": "हा आरसा आहे. याचा आकार लंबगोल आहे.",
+        "or": "ଏହା ଏକ ଦର୍ପଣ। ଏହାର ଆକୃତି ଅଣ୍ଡାକାର।"
+      },
+      "audio": "eng-nur-shapes-s20.mp3",
+      "highlight": "oval_mirror",
+      "show": [
+        "wordOval",
+        "hindiOval",
+        "shelf",
+        "oval_mirror"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह नींबू है। इसका आकार अंडाकार है।",
+        "en": "This is a lemon. The lemon is an oval.",
+        "mr": "हे लिंबू आहे. याचा आकार लंबगोल आहे.",
+        "or": "ଏହା ଏକ ଲେମ୍ବୁ। ଏହାର ଆକୃତି ଅଣ୍ଡାକାର।"
+      },
+      "audio": "eng-nur-shapes-s21.mp3",
+      "highlight": "oval_lemon",
+      "show": [
+        "wordOval",
+        "hindiOval",
+        "shelf",
+        "oval_lemon"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह तारा है।",
@@ -232,15 +1346,65 @@
         "mr": "हा तारा आहे.",
         "or": "ଏହା ଏକ ତାରା।"
       },
-      "audio": "eng-nur-shapes-s08.mp3"
+      "audio": "eng-nur-shapes-s22.mp3",
+      "show": [
+        "wordStar",
+        "hindiStar",
+        "bigStar"
+      ]
     },
     {
-      "highlight": "diamond",
+      "duration": 7500,
+      "script": {
+        "hi": "यह तारामछली है। इसका आकार तारा है।",
+        "en": "This is a starfish. The starfish is a star.",
+        "mr": "हा तारामासा आहे. याचा आकार तारा आहे.",
+        "or": "ଏହା ଏକ ତାରାମାଛ। ଏହାର ଆକୃତି ତାରା।"
+      },
+      "audio": "eng-nur-shapes-s23.mp3",
+      "highlight": "star_starfish",
       "show": [
-        "oval",
-        "star",
-        "diamond"
-      ],
+        "wordStar",
+        "hindiStar",
+        "shelf",
+        "star_starfish"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह सुनहरा तारा है।",
+        "en": "This is a golden star.",
+        "mr": "हा सोनेरी तारा आहे.",
+        "or": "ଏହା ଏକ ସୁନେଲି ତାରା।"
+      },
+      "audio": "eng-nur-shapes-s24.mp3",
+      "highlight": "star_gold",
+      "show": [
+        "wordStar",
+        "hindiStar",
+        "shelf",
+        "star_gold"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह लाल तारा है।",
+        "en": "This is a red star.",
+        "mr": "हा लाल तारा आहे.",
+        "or": "ଏହା ଏକ ଲାଲ ତାରା।"
+      },
+      "audio": "eng-nur-shapes-s25.mp3",
+      "highlight": "star_red",
+      "show": [
+        "wordStar",
+        "hindiStar",
+        "shelf",
+        "star_red"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह हीरा है।",
@@ -248,7 +1412,261 @@
         "mr": "हा डायमंड आकार आहे.",
         "or": "ଏହା ଏକ ହୀରା ଆକୃତି।"
       },
-      "audio": "eng-nur-shapes-s09.mp3"
+      "audio": "eng-nur-shapes-s26.mp3",
+      "show": [
+        "wordDiamond",
+        "hindiDiamond",
+        "bigDiamond"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह पतंग है। इसका आकार हीरा है।",
+        "en": "This is a kite. The kite is a diamond.",
+        "mr": "हा पतंग आहे. याचा आकार डायमंड आहे.",
+        "or": "ଏହା ଏକ ଗୁଡ଼ି। ଏହାର ଆକୃତି ହୀରା।"
+      },
+      "audio": "eng-nur-shapes-s27.mp3",
+      "highlight": "diamond_kite",
+      "show": [
+        "wordDiamond",
+        "hindiDiamond",
+        "shelf",
+        "diamond_kite"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह लाल हीरा है।",
+        "en": "This is a red diamond.",
+        "mr": "हा लाल डायमंड आहे.",
+        "or": "ଏହା ଏକ ଲାଲ ହୀରା।"
+      },
+      "audio": "eng-nur-shapes-s28.mp3",
+      "highlight": "diamond_card",
+      "show": [
+        "wordDiamond",
+        "hindiDiamond",
+        "shelf",
+        "diamond_card"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह बैंगनी पतंग है। इसका आकार भी हीरा है।",
+        "en": "This is a purple kite. It is a diamond too.",
+        "mr": "हा जांभळा पतंग आहे. याचा आकारही डायमंड आहे.",
+        "or": "ଏହା ଏକ ବାଇଗଣୀ ଗୁଡ଼ି। ଏହାର ଆକୃତି ମଧ୍ୟ ହୀରା।"
+      },
+      "audio": "eng-nur-shapes-s29.mp3",
+      "highlight": "diamond_patang",
+      "show": [
+        "wordDiamond",
+        "hindiDiamond",
+        "shelf",
+        "diamond_patang"
+      ]
+    },
+    {
+      "duration": 5500,
+      "script": {
+        "hi": "यह दिल है।",
+        "en": "This is a heart.",
+        "mr": "हे हृदय आहे.",
+        "or": "ଏହା ଏକ ହୃଦୟ।"
+      },
+      "audio": "eng-nur-shapes-s30.mp3",
+      "show": [
+        "wordHeart",
+        "hindiHeart",
+        "bigHeart"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह गुब्बारा है। इसका आकार दिल है।",
+        "en": "This is a balloon. The balloon is a heart.",
+        "mr": "हा फुगा आहे. याचा आकार हृदय आहे.",
+        "or": "ଏହା ଏକ ବେଲୁନ୍। ଏହାର ଆକୃତି ହୃଦୟ।"
+      },
+      "audio": "eng-nur-shapes-s31.mp3",
+      "highlight": "heart_balloon",
+      "show": [
+        "wordHeart",
+        "hindiHeart",
+        "shelf",
+        "heart_balloon"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह चॉकलेट का डिब्बा है। इसका आकार दिल है।",
+        "en": "This is a box of chocolates. The box is a heart.",
+        "mr": "हा चॉकलेटचा डबा आहे. याचा आकार हृदय आहे.",
+        "or": "ଏହା ଏକ ଚକୋଲେଟ୍ ଡବା। ଏହାର ଆକୃତି ହୃଦୟ।"
+      },
+      "audio": "eng-nur-shapes-s32.mp3",
+      "highlight": "heart_chocolates",
+      "show": [
+        "wordHeart",
+        "hindiHeart",
+        "shelf",
+        "heart_chocolates"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "ये लॉलीपॉप हैं। इनका आकार दिल है।",
+        "en": "These are lollipops. The lollipops are hearts.",
+        "mr": "हे लॉलीपॉप आहेत. यांचा आकार हृदय आहे.",
+        "or": "ଏଗୁଡ଼ିକ ଲଲିପପ୍। ଏଗୁଡ଼ିକର ଆକୃତି ହୃଦୟ।"
+      },
+      "audio": "eng-nur-shapes-s33.mp3",
+      "highlight": "heart_lollipops",
+      "show": [
+        "wordHeart",
+        "hindiHeart",
+        "shelf",
+        "heart_lollipops"
+      ]
+    },
+    {
+      "duration": 5500,
+      "script": {
+        "hi": "यह अर्धचंद्र है।",
+        "en": "This is a crescent.",
+        "mr": "ही चंद्रकोर आहे.",
+        "or": "ଏହା ଏକ ଅର୍ଦ୍ଧଚନ୍ଦ୍ର।"
+      },
+      "audio": "eng-nur-shapes-s34.mp3",
+      "show": [
+        "wordCrescent",
+        "hindiCrescent",
+        "bigCrescent"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह चाँद है। इसका आकार अर्धचंद्र है।",
+        "en": "This is the moon. The moon is a crescent.",
+        "mr": "हा चंद्र आहे. याचा आकार चंद्रकोर आहे.",
+        "or": "ଏହା ଜହ୍ନ। ଏହାର ଆକୃତି ଅର୍ଦ୍ଧଚନ୍ଦ୍ର।"
+      },
+      "audio": "eng-nur-shapes-s35.mp3",
+      "highlight": "crescent_moon",
+      "show": [
+        "wordCrescent",
+        "hindiCrescent",
+        "shelf",
+        "crescent_moon"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह केला है। इसका आकार अर्धचंद्र है।",
+        "en": "This is a banana. The banana is a crescent.",
+        "mr": "हे केळे आहे. याचा आकार चंद्रकोर आहे.",
+        "or": "ଏହା ଏକ କଦଳୀ। ଏହାର ଆକୃତି ଅର୍ଦ୍ଧଚନ୍ଦ୍ର।"
+      },
+      "audio": "eng-nur-shapes-s36.mp3",
+      "highlight": "crescent_banana",
+      "show": [
+        "wordCrescent",
+        "hindiCrescent",
+        "shelf",
+        "crescent_banana"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह काजू है। इसका आकार अर्धचंद्र है।",
+        "en": "This is a cashew nut. The cashew is a crescent.",
+        "mr": "हा काजू आहे. याचा आकार चंद्रकोर आहे.",
+        "or": "ଏହା ଏକ କାଜୁ। ଏହାର ଆକୃତି ଅର୍ଦ୍ଧଚନ୍ଦ୍ର।"
+      },
+      "audio": "eng-nur-shapes-s37.mp3",
+      "highlight": "crescent_cashew",
+      "show": [
+        "wordCrescent",
+        "hindiCrescent",
+        "shelf",
+        "crescent_cashew"
+      ]
+    },
+    {
+      "duration": 5500,
+      "script": {
+        "hi": "यह आधा गोला है।",
+        "en": "This is a semicircle.",
+        "mr": "हे अर्धवर्तुळ आहे.",
+        "or": "ଏହା ଏକ ଅର୍ଦ୍ଧବୃତ୍ତ।"
+      },
+      "audio": "eng-nur-shapes-s38.mp3",
+      "show": [
+        "wordSemicircle",
+        "hindiSemicircle",
+        "bigSemicircle"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह तरबूज़ का टुकड़ा है। इसका आकार आधा गोला है।",
+        "en": "This is a slice of watermelon. The slice is a semicircle.",
+        "mr": "ही कलिंगडाची फोड आहे. हिचा आकार अर्धवर्तुळ आहे.",
+        "or": "ଏହା ତରଭୁଜର ଏକ ଖଣ୍ଡ। ଏହାର ଆକୃତି ଅର୍ଦ୍ଧବୃତ୍ତ।"
+      },
+      "audio": "eng-nur-shapes-s39.mp3",
+      "highlight": "semicircle_slice",
+      "show": [
+        "wordSemicircle",
+        "hindiSemicircle",
+        "shelf",
+        "semicircle_slice"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह पंखा है। इसका आकार आधा गोला है।",
+        "en": "This is a fan. The fan is a semicircle.",
+        "mr": "हा पंखा आहे. याचा आकार अर्धवर्तुळ आहे.",
+        "or": "ଏହା ଏକ ବିଞ୍ଚଣା। ଏହାର ଆକୃତି ଅର୍ଦ୍ଧବୃତ୍ତ।"
+      },
+      "audio": "eng-nur-shapes-s40.mp3",
+      "highlight": "semicircle_fan",
+      "show": [
+        "wordSemicircle",
+        "hindiSemicircle",
+        "shelf",
+        "semicircle_fan"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह कटोरा है। इसका आकार आधा गोला है।",
+        "en": "This is a bowl. The bowl is a semicircle.",
+        "mr": "ही वाटी आहे. हिचा आकार अर्धवर्तुळ आहे.",
+        "or": "ଏହା ଏକ ଗିନା। ଏହାର ଆକୃତି ଅର୍ଦ୍ଧବୃତ୍ତ।"
+      },
+      "audio": "eng-nur-shapes-s41.mp3",
+      "highlight": "semicircle_bowl",
+      "show": [
+        "wordSemicircle",
+        "hindiSemicircle",
+        "shelf",
+        "semicircle_bowl"
+      ]
     }
   ]
 }

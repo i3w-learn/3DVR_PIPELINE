@@ -22,6 +22,7 @@ import path from 'node:path';
 
 import { easelPlan } from '../../app/src/builders/easel-plan.js';
 import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
+import { at, cap, shelfThing } from '../lib/shelf.js';
 
 /** Where the land stands the easel: the face of its canvas, as z. Must match app/stages/colourland.json. */
 const EASEL_Z = -6;
@@ -83,54 +84,11 @@ const TEACH_BUDGET = {
   why: 'All thirty real things for the ten colours are placed, but a step shows one colour and its three things; the checker counts them all at once, and twice over because the land has sun shadows. Measured in the browser at the heaviest steps: 57 draw calls and 63,000 triangles at most.',
 };
 
-/** A number as the lesson files write one: three places at most, no trailing zeros. */
-const n3 = (v) => String(Number(v.toFixed(3)));
-const at = (x, y, z) => `${n3(x)} ${n3(y)} ${n3(z)}`;
-const cap = (text) => text[0].toUpperCase() + text.slice(1);
-
 const plan = easelPlan();
 const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 
-/**
- * A model stood at `x y` on a ledge, grown or shrunk to fit `fit`.
- *
- * Everything ends up much the same size: a strawberry as big as a bucket is
- * wrong for a shop and right for a page that says "these are red".
- */
-function thing(id, { model, tilt, yaw }, x, y, z, fit) {
-  const size = library[model];
-  if (!size) throw new Error(`${model} is not in the library`);
-
-  // A tipped thing is as tall as its depth stood up, and has to be lifted by
-  // the part of it the tip swings below where it stood.
-  let { width, height, depth } = size;
-  if (yaw) [width, depth] = [depth, width];   // only quarter turns are asked for
-  let lift = 0;
-  if (tilt) {
-    const a = (Math.abs(tilt) * Math.PI) / 180;
-    [height, depth, lift] = [
-      size.depth * Math.sin(a) + size.height * Math.cos(a),
-      size.depth * Math.cos(a) + size.height * Math.sin(a),
-      (size.depth / 2) * Math.sin(a),
-    ];
-  }
-  const scale = Math.floor(Math.min(fit.width / width, fit.height / height, fit.depth / depth) * 20) / 20;
-
-  const object = {
-    id, model,
-    position: at(x, y + lift * scale, z),
-    scale: at(scale, scale, scale),
-    arrive: { how: 'fall', from: 0.6, duration: 0.7 },
-    ring: Math.round(Math.min(0.55, (width * scale) / 2 + 0.04) * 100) / 100,
-  };
-  if (yaw) object.rotation = `0 ${yaw} 0`;
-  if (tilt) {
-    object.rotation = `${tilt} 0 0`;
-    // The dark patch under a thing tips up with it, and stands behind it like a grey plate.
-    object.contact = false;
-  }
-  return object;
-}
+/** A model stood on a ledge, fitted to `fit`: see tools/lib/shelf.js. */
+const thing = (...where) => shelfThing(library, ...where);
 
 const pot = (id, colour, i) => ({
   id, build: 'paintpot', contact: false,

@@ -106,17 +106,22 @@ Their authors must be credited wherever this application is distributed.
 - **realcandybar** — Sketchfab — "Simple Chocolate Bar" by Blender3D
 - **realcapsicum** — Sketchfab — "Green bell pepper" by Lassi Kaukonen
 - **realcar** — Sketchfab — "Milano '95 - Low poly model" by Daniel Zhabotinsky
+- **realcarddiamond** — Sketchfab — "Playing-Cards Symbols" by AnshiNoWara
+- **realcarrom** — Sketchfab — "Carrom board" by Cybertron B-127
 - **realcarrot** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
+- **realcashew** — Sketchfab — "Cashew" by adityajaiswal9968
 - **realcat** — Sketchfab — "An Animated Cat" by Evil_Katz
 - **realcattail** — Sketchfab — "Cattails" by AlkaliDragon
 - **realcauliflower** — Sketchfab — "Cauliflower" by RG36c
 - **realchick** — Sketchfab — "Animated Chick" by FourthGreen
 - **realcliff** — Sketchfab — "Cliff" by DJMaesen
+- **realclock** — Sketchfab — "Wall Clock" by FelipeMSX
 - **realclownfish** — Sketchfab — "Clownfish" by kenchoo
 - **realcobra** — Sketchfab — "King Cobra" by Yanez Designs
 - **realcoconut** — Sketchfab — "coconut" by viettextures
 - **realcoconuthalf** — Sketchfab — "coconut Half _ANIL" by aniljaco
 - **realcomb** — Sketchfab — "CC0 - Hair Comb 6" by plaggy
+- **realcookie** — Sketchfab — "Cookie (School Project)" by Ole Gunnar Isager
 - **realcorn** — Sketchfab — "Real Corn On The Cob" by EdgarEncinas2022
 - **realcrab** — Sketchfab — "Dancing Crab - Uca Mjoebergi" by Bohdan Lvov
 - **realcricketball** — Sketchfab — "Cricket Ball 3D Photoscan (Low Poly)" by TakeRefuge3D
@@ -126,11 +131,14 @@ Their authors must be credited wherever this application is distributed.
 - **realdeer** — Sketchfab — "Realistic Animated Doe 3D Model" by WildMesh 3D
 - **realden** — Sketchfab — "Cave entrance" by meumh
 - **realdhol** — Sketchfab — "Bihu Dhol" by Dangor maina
+- **realdiamondkite** — Sketchfab — "Kite" by PHAC
+- **realdice** — Sketchfab — "Dice" by dez_z
 - **realdoctor** — Sketchfab — "Nurse Surgical Rigged" by bachelorgkv
 - **realdog** — Sketchfab — "Labrador Dog" by kenchoo
 - **realdolphin** — Sketchfab — "Game-Ready dolphin (Swimming)" by Allie2k
 - **realdonkey** — Sketchfab — "Realistic Animated Donkey 3D Model" by WildMesh 3D
 - **realdonut** — Sketchfab — "Glazed donut_simple model" by JoelHdez
+- **realdoor** — Sketchfab — "Wooden door" by HASSAN
 - **realdragonfly** — Sketchfab — "Dragonfly" by 7SkyArtist
 - **realduck** — Sketchfab — "Duck_Walk (Free)" by Nyilonelycompany
 - **realeagle** — Sketchfab — "animated EAGLE" by Asim3d
@@ -157,7 +165,11 @@ Their authors must be credited wherever this application is distributed.
 - **realgreenapple** — Sketchfab — "Green Apple (Low Poly)" by fatihcanahisha
 - **realgreensnake** — Sketchfab — "Green tree python" by noahthepidge
 - **realguitar** — Sketchfab — "DD Acoustic Guitar" by piscopancer
+- **realhandfan** — Sketchfab — "Chinese Hand Fan" by Alex Sanches
 - **realharmonium** — Sketchfab — "INDIAN HARMONIUM" by anandmohan662
+- **realheartballoon** — Sketchfab — "red heart balloon" by meowdiy
+- **realheartbox** — Sketchfab — "Chocolate Heart - Valentine´s Day" by ByapY
+- **realheartcandy** — Sketchfab — "heart shaped candy" by Nayuy 3D
 - **realhelicopter** — Sketchfab — "Helicopter" by irs1182
 - **realhen** — Sketchfab — "ANIMAL & FOOD | Chicken Model (CS2)" by gettan
 - **realhibiscus** — Sketchfab — "Hibiscous Flower" by _j.did
@@ -187,11 +199,14 @@ Their authors must be credited wherever this application is distributed.
 - **realmango** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
 - **realmangotree** — Sketchfab — "Mang Tree-01" by ASMA3D
 - **realmangotreefar** — Sketchfab — "Mang Tree-01" by ASMA3D
+- **realmelonslice** — Sketchfab — "slice of watermelon" by sv1nks
 - **realmesa** — Sketchfab — "Table Mountain" by re-lar
 - **realmilkbottle** — Sketchfab — "Milk Container - Low Poly" by iKamik
 - **realmilkbowl** — Sketchfab — "Bowl with Soup" by mornaista
 - **realmilkcarton** — Sketchfab — "Milk Carton" by Chris
+- **realmirror** — Sketchfab — "Mirror Mariana Home 340042 French Oval" by marcomiceli29
 - **realmonkey** — Sketchfab — "Low poly monkey animal 3d model free" by iRahulRajput
+- **realmoon** — Sketchfab — "Crescent Moon (Flat back)" by Atraxium
 - **realmug** — Sketchfab — "Modern Ceramic Coffee Mug - Cobalt Blue" by yazz88
 - **realnest** — Sketchfab — "Bird's Nest" by ToxaGrom
 - **realoak** — Sketchfab — "Oak tree" by massive-graphisme
@@ -209,14 +224,19 @@ Their authors must be credited wherever this application is distributed.
 - **realparasaur** — Sketchfab — "Parasaurolophus" by kenchoo
 - **realparrot** — Sketchfab — "parrot rebuilt" by kenchoo
 - **realpartyballoon** — Sketchfab — "Balloon" by wildheart107
+- **realpartyhat** — Sketchfab — "party cone💮📷" by ayumi ikeda
+- **realpatang** — Sketchfab — "Kite" by PHAC
 - **realpeak** — Sketchfab — "Snow Mountain" by hkp941111
 - **realpear** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
 - **realpearhalf** — Sketchfab — "Japanese Pear Hosui（豊水）half 2" by Akiko_NAKAMURA
 - **realpearwhole** — Sketchfab — "pear" by koyama
+- **realphone** — Sketchfab — "Low Poly Mobile Phone" by kimmy.k
 - **realpigeon** — Sketchfab — "Animated Pigeon – 3D Animal Model" by AnimalMesh 3D
 - **realpiggybank** — Sketchfab — "Piggy bank" by noitamina_
 - **realpineapple** — Sketchfab — "Organic Pineapple (MD2 Variant)" by JFN
 - **realpinkdonut** — Sketchfab — "Frosted pink donut" by 3Deez
+- **realpizzaslice** — Sketchfab — "A slice of pizza" by Aaron XR Dev
+- **realplate** — Sketchfab — "Decorated Dinner Plate" by EmilSan08
 - **realpolice** — Sketchfab — "Indian police" by Polymount
 - **realpolicecar** — Sketchfab — "Fairheaven LT '80 Cop Cruiser - Low poly model" by Daniel Zhabotinsky
 - **realpopsicle** — Sketchfab — "fruit ice" by sv1nks
@@ -233,12 +253,14 @@ Their authors must be credited wherever this application is distributed.
 - **realradish** — Sketchfab — "Radish" by KOREA HERITAGE SERVICE [KHS]
 - **realrange** — Sketchfab — "Snow Mountain Pack 01" by perryfactor6177258
 - **realraptor** — Sketchfab — "PBR Velociraptor (Animated)" by Ferocious Industries
+- **realredstar** — Sketchfab — "Christmas star" by AyoubBani
 - **realreeds** — Sketchfab — "Reed Plants Pack" by Nicholas-3D
 - **realrhino** — Sketchfab — "Animated Rhinoceros Walking Animal Loop" by LasquetiSpice
 - **realrocket** — Sketchfab — "Rocket" by farooq.smurf
 - **realrocks** — Sketchfab — "Lowpoly Rocks - Free Download" by Loïc Norgeot
 - **realrose** — Sketchfab — "Rose 3D" by Julialovehearts
 - **realsailboat** — Sketchfab — "Sailboat" by Sergei
+- **realsamosa** — Sketchfab — "Samosa 02 — Photogrammetry 3D Scan" by ScanWOW.com - Free 3D Scans
 - **realschoolbus** — Sketchfab — "School Bus" by Macaroni
 - **realseahorse** — Sketchfab — "Smoothie 3D + Blender Seahorse" by Jimmy Gunawan
 - **realsheep** — Sketchfab — "Sheep" by kenchoo
@@ -252,6 +274,7 @@ Their authors must be credited wherever this application is distributed.
 - **realsoup** — Sketchfab — "Bowl with Soup" by mornaista
 - **realsparrow** — Sketchfab — "Animated Sparrow – 3D Animal Model" by AnimalMesh 3D
 - **realspoon** — Sketchfab — "Silverware (Spoon, Fork, Knife)" by Fridge
+- **realstar** — Sketchfab — "Christmas Star" by QuantumBerry
 - **realstarfish** — Sketchfab — "Starfish" by Rigsters
 - **realstegosaurus** — Sketchfab — "PBR Stegasaurus (Animated)" by Ferocious Industries
 - **realstethoscope** — Sketchfab — "Doctor's stethoscope" by Vera4Art
@@ -281,6 +304,7 @@ Their authors must be credited wherever this application is distributed.
 - **realvolcano** — Sketchfab — "Vulcão em erupção - Erupting volcano" by Walter Araujo
 - **realwatermelon** — Sketchfab — "Game Ready Fruit Asset Pack" by Meerschaum Digital
 - **realwhale** — Sketchfab — "Ballena" by pepetrincado
+- **realwindow** — Sketchfab — "Free Dirty Low Poly Window" by GameAssetsFin
 - **realwoman** — Sketchfab — "Sareewoman" by dk8026854
 - **realxmastree** — Sketchfab — "Christmas Tree" by Julia Lemke
 - **realxylophone** — Sketchfab — "Toy Xylophone" by Brian Trepanier

@@ -37,7 +37,7 @@
  */
 
 import { boardPlan } from './board-plan.js';
-import { dice, paint, picture, rounded, sheet, solid, write } from './drawn.js';
+import { dice, paint, picture, rounded, sheet, skyDome, skyStickers, solid, write } from './drawn.js';
 import { loadOutlines } from './letter3d.js';
 
 const tint = new THREE.Color();
@@ -99,22 +99,7 @@ AFRAME.registerComponent('numbersky', {
     const { top, low, radius } = this.data;
 
     // The dome: colour by height, in the vertices, so it costs no picture.
-    const dome = new THREE.SphereGeometry(radius, 32, 20);
-    const position = dome.getAttribute('position');
-    const colours = [];
-    const a = new THREE.Color(low);
-    const b = new THREE.Color(top);
-    for (let i = 0; i < position.count; i += 1) {
-      const up = Math.max(0, position.getY(i) / radius);
-      tint.copy(a).lerp(b, Math.min(1, up * 1.6));
-      colours.push(tint.r, tint.g, tint.b);
-    }
-    dome.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3));
-    this.dome = new THREE.Mesh(dome, new THREE.MeshBasicMaterial({
-      vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false,
-    }));
-    this.dome.renderOrder = -10;
-    this.dome.frustumCulled = false;
+    this.dome = skyDome({ top, low, radius, reach: 1.6 });
 
     this.group = new THREE.Group();
     this.group.add(this.dome);
@@ -142,51 +127,23 @@ AFRAME.registerComponent('numbersky', {
       } else sign(ctx, what, cx, cy, cell * 0.62);
     });
 
-    const random = dice(this.data.seed);
-    const far = this.data.radius * 0.72;
-    const corners = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]];
-    const position = [];
-    const uv = [];
-    const centre = new THREE.Vector3();
-    const right = new THREE.Vector3();
-    const up = new THREE.Vector3();
-    const point = new THREE.Vector3();
-
-    for (let i = 0; i < this.data.count; i += 1) {
-      // Spread evenly round, a little off each time, in three loose rings
-      // from just over the horizon to well up.
-      const round = ((i + random() * 0.7) / this.data.count) * Math.PI * 2;
-      const high = THREE.MathUtils.degToRad(5 + (i % 3) * 13 + random() * 9);
-      const size = far * (0.07 + random() * 0.06);
-      const roll = (random() - 0.5) * 0.7;
-      const which = Math.floor(random() * DOODLES.length);
-
-      centre.set(Math.sin(round) * Math.cos(high), Math.sin(high), -Math.cos(round) * Math.cos(high)).multiplyScalar(far);
-      // Square to whoever stands in the middle, then tipped a little.
-      right.set(Math.cos(round), 0, Math.sin(round));
-      up.crossVectors(right, centre).normalize();
-      const c = Math.cos(roll);
-      const s = Math.sin(roll);
-
-      for (const [x, y] of corners) {
-        point.copy(centre)
-          .addScaledVector(right, (x * c - y * s) * size / 2)
-          .addScaledVector(up, (x * s + y * c) * size / 2);
-        position.push(point.x, point.y, point.z);
-        uv.push(((which % 4) + (x + 1) / 2) / 4, 1 - (Math.floor(which / 4) + (1 - y) / 2) / 4);
-      }
-    }
-
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
-    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
-      map: picture(canvas), color: this.data.ink, transparent: true, opacity: 0.3,
-      depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide,
-    }));
-    mesh.renderOrder = -9;
-    mesh.frustumCulled = false;
-    return mesh;
+    return skyStickers({
+      canvas,
+      far: this.data.radius * 0.72,
+      count: this.data.count,
+      seed: this.data.seed,
+      material: { color: this.data.ink, opacity: 0.3 },
+      // Spread evenly round, a little off each time, in three loose rings from
+      // just over the horizon to well up; square to whoever stands in the
+      // middle, then tipped a little.
+      each: (i, random) => {
+        const high = THREE.MathUtils.degToRad(5 + (i % 3) * 13 + random() * 9);
+        const size = 0.07 + random() * 0.06;
+        const roll = (random() - 0.5) * 0.7;
+        const which = Math.floor(random() * DOODLES.length);
+        return { which, high, size, roll };
+      },
+    });
   },
 
   /** "Eyes on me" blacks the sky out; this sky has to go dark with it. */
