@@ -18,10 +18,26 @@ import { posedBounds } from './posed-bounds.js';
 /** Cached so N objects share one texture rather than generating N of them. */
 let sharedTexture = null;
 
+const spot = new THREE.Vector3();
+const turn = new THREE.Quaternion();
+const FLAT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
+
 AFRAME.registerComponent('contact-shadow', {
   schema: {
     radius: { type: 'number', default: 0.6 },
     opacity: { type: 'number', default: 0.32 },
+    /**
+     * Metres above the ground (y = 0) the patch is kept at, for a land whose
+     * ground is flat. 0 = the old way: 1 cm over the object's own origin.
+     *
+     * Two things wanted this. On the beach the wet sand by the sea lies 3.5 cm
+     * over the dry sand, and a patch at 1 cm was under it: nothing that stood
+     * near the water had a patch at all. And a patch on the object's origin
+     * goes where the object goes — a dark disc in the air under a butterfly,
+     * tipped over with it — when what a thing in the air has is a shadow on
+     * the ground below.
+     */
+    lift: { type: 'number', default: 0 },
   },
 
   init() {
@@ -108,6 +124,22 @@ AFRAME.registerComponent('contact-shadow', {
       // disc eight metres across with nothing standing on it.
       this.patch.visible = !downloaded || Boolean(mesh);
     });
+  },
+
+  /** Keep the patch on the ground under the thing (only where a land gives `lift`). */
+  tick() {
+    if (!(this.data.lift > 0)) return;
+    const thing = this.el.object3D;
+    if (thing.scale.x < 1e-4) return; // popping in from nothing: no place to work out yet
+    thing.getWorldPosition(spot);
+    const height = Math.max(0, spot.y);
+    spot.y = this.data.lift;
+    thing.worldToLocal(spot);
+    this.patch.position.copy(spot);
+    thing.getWorldQuaternion(turn).invert();
+    this.patch.quaternion.copy(turn).multiply(FLAT);
+    // Paler the higher the thing is, as a real shadow is.
+    this.patch.material.opacity = this.data.opacity * (height < 0.3 ? 1 : Math.max(0.3, 1 - (height - 0.3) / 5));
   },
 
   remove() {

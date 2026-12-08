@@ -29,11 +29,13 @@
  * is told to draw nothing.
  *
  * Params:
- *   char    the letter (must be in the JSON; the checker looks, VAL_L16)
+ *   char    the letter, or a number of several digits such as "10" (every
+ *           character must be in the JSON; the checker looks, VAL_L16)
  *   height  cap height in metres (default 1.2)
  *   depth   thickness in metres (default 0.22)
  *   color   face colour (default a school-yellow)
- *   side    colour of the extruded sides (default a darker yellow)
+ *   side    colour of the extruded sides (default: the face colour, darkened)
+ *   shadow  a soft shadow on the ground under the letter (default true)
  *   float   bob and sway once settled (default true)
  *   drop    metres it falls in from (default 6; 0 = just appear)
  */
@@ -59,15 +61,16 @@ async function loadOutlines() {
  * side walls. A "B" flipped is still a B, which is how that got past a first
  * look. So y is negated here.
  */
-function shapesFor(glyph, unitsPerEm) {
+function shapesFor(glyph, unitsPerEm, shift = 0) {
   const path = new THREE.ShapePath();
   const s = 1 / unitsPerEm;
+  const x = (v) => (v + shift) * s; // `shift`: how far along the row this character stands, in font units
   for (const c of glyph.commands) {
     switch (c[0]) {
-      case 'M': path.moveTo(c[1] * s, -c[2] * s); break;
-      case 'L': path.lineTo(c[1] * s, -c[2] * s); break;
-      case 'Q': path.quadraticCurveTo(c[1] * s, -c[2] * s, c[3] * s, -c[4] * s); break;
-      case 'C': path.bezierCurveTo(c[1] * s, -c[2] * s, c[3] * s, -c[4] * s, c[5] * s, -c[6] * s); break;
+      case 'M': path.moveTo(x(c[1]), -c[2] * s); break;
+      case 'L': path.lineTo(x(c[1]), -c[2] * s); break;
+      case 'Q': path.quadraticCurveTo(x(c[1]), -c[2] * s, x(c[3]), -c[4] * s); break;
+      case 'C': path.bezierCurveTo(x(c[1]), -c[2] * s, x(c[3]), -c[4] * s, x(c[5]), -c[6] * s); break;
       case 'Z': path.currentPath?.closePath(); break;
       default: break;
     }
@@ -77,7 +80,37 @@ function shapesFor(glyph, unitsPerEm) {
   return path.toShapes(false);
 }
 
-/** A soft round glow, drawn once and shared: white in the middle, nothing at the edge. */
+/**
+ * A soft dark patch, drawn once and shared: the letter's shadow on the ground.
+ *
+ * The sun's own shadow of a letter is no use. The letter hangs three metres
+ * up and the beach sun is low, so that shadow lands ten metres away in the
+ * waves, where nobody connects it with the letter; what the child saw was a
+ * thing in the air with nothing under it. This is the shadow a thing has at
+ * noon, straight underneath, and it is what says how high the letter is.
+ */
+let shadeTexture = null;
+function shade() {
+  if (shadeTexture) return shadeTexture;
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  g.addColorStop(0, 'rgba(40, 30, 20, 1)');
+  g.addColorStop(0.55, 'rgba(40, 30, 20, 0.72)');
+  g.addColorStop(0.85, 'rgba(40, 30, 20, 0.2)');
+  g.addColorStop(1, 'rgba(40, 30, 20, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  shadeTexture = new THREE.CanvasTexture(canvas);
+  return shadeTexture;
+}
+
+/**
+ * A soft round glow, drawn once and shared: white in the middle, nothing at
+ * the edge. White, so the letter can tint it with its own colour.
+ */
 let haloTexture = null;
 function halo() {
   if (haloTexture) return haloTexture;
@@ -86,10 +119,10 @@ function halo() {
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext('2d');
   const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  g.addColorStop(0, 'rgba(255, 244, 200, 1)');
-  g.addColorStop(0.35, 'rgba(255, 236, 160, 0.55)');
-  g.addColorStop(0.7, 'rgba(255, 225, 120, 0.14)');
-  g.addColorStop(1, 'rgba(255, 220, 100, 0)');
+  g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  g.addColorStop(0.35, 'rgba(255, 255, 255, 0.55)');
+  g.addColorStop(0.7, 'rgba(255, 255, 255, 0.14)');
+  g.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);
   haloTexture = new THREE.CanvasTexture(canvas);
@@ -103,7 +136,8 @@ AFRAME.registerComponent('letter3d', {
     height: { type: 'number', default: 1.2 },
     depth: { type: 'number', default: 0.22 },
     color: { type: 'color', default: '#ffd23f' },
-    side: { type: 'color', default: '#d9a800' },
+    side: { type: 'color', default: '' },
+    shadow: { type: 'boolean', default: true },
     float: { type: 'boolean', default: true },
     drop: { type: 'number', default: 6 },
   },
@@ -133,13 +167,21 @@ AFRAME.registerComponent('letter3d', {
     this.el.addEventListener('componentremoved', this.onComponent);
 
     const { unitsPerEm, glyphs } = await loadOutlines();
-    const glyph = glyphs[this.data.char];
-    if (!glyph) {
-      console.warn(`[letter3d] no outline for "${this.data.char}"`);
-      return;
+    // One character is a letter; more than one is a number such as "10". The
+    // digits stand side by side, each moved along by the width the font gives
+    // the one before it, and are extruded together as one solid thing.
+    const shapes = [];
+    let pen = 0;
+    for (const char of [...this.data.char]) {
+      const glyph = glyphs[char];
+      if (!glyph) {
+        console.warn(`[letter3d] no outline for "${char}"`);
+        return;
+      }
+      for (const shape of shapesFor(glyph, unitsPerEm, pen)) shapes.push(shape);
+      pen += glyph.advance;
     }
-
-    const shapes = shapesFor(glyph, unitsPerEm);
+    if (!shapes.length) return;
     const em = this.data.height / 0.714; // Noto's cap height, in em
     const geometry = new THREE.ExtrudeGeometry(shapes, {
       depth: this.data.depth / em,
@@ -164,10 +206,15 @@ AFRAME.registerComponent('letter3d', {
       clearcoat: 0.7, clearcoatRoughness: 0.25,
       emissive: new THREE.Color(this.data.color), emissiveIntensity: 0,
     });
+    // The sides are the face colour in shade, unless the lesson names one: a
+    // letter of any colour then has sides that belong to it.
+    const sideColor = this.data.side
+      ? new THREE.Color(this.data.side)
+      : new THREE.Color(this.data.color).multiplyScalar(0.62);
     const side = new THREE.MeshPhysicalMaterial({
-      color: this.data.side, roughness: 0.4, metalness: 0,
+      color: sideColor, roughness: 0.4, metalness: 0,
       clearcoat: 0.5, clearcoatRoughness: 0.3,
-      emissive: new THREE.Color(this.data.side), emissiveIntensity: 0,
+      emissive: sideColor.clone(), emissiveIntensity: 0,
     });
     const mesh = new THREE.Mesh(geometry, [face, side]);
     mesh.scale.setScalar(em);
@@ -179,7 +226,9 @@ AFRAME.registerComponent('letter3d', {
     // the one being pointed at.
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({
       map: halo(), transparent: true, depthWrite: false, opacity: 0.16,
-      blending: THREE.AdditiveBlending, color: '#ffd76a',
+      // The letter's own colour, lifted halfway to white: a red letter glows
+      // rose, a blue one sky. One yellow glow behind every colour was mud.
+      blending: THREE.AdditiveBlending, color: new THREE.Color(this.data.color).lerp(new THREE.Color('#ffffff'), 0.35),
     }));
     const width = (box.max.x - box.min.x) * em;
     this.glowBase = { x: Math.max(width, this.data.height) * 1.55, y: this.data.height * 1.55 };
@@ -192,6 +241,25 @@ AFRAME.registerComponent('letter3d', {
     this.sideMat = side;
     this.glow = glow;
     this.group.add(glow, mesh);
+
+    // The shadow lies on the ground, so it is hung beside the letter (on the
+    // stage), not on it: the letter's own position is three metres up, and
+    // whatever walks the letter's meshes to switch sun shadows on would
+    // otherwise make this flat patch cast one too.
+    if (this.data.shadow && this.el.object3D.parent) {
+      const under = new THREE.Mesh(
+        new THREE.PlaneGeometry(1, 1),
+        new THREE.MeshBasicMaterial({ map: shade(), transparent: true, opacity: 0, depthWrite: false, toneMapped: false }),
+      );
+      under.rotation.x = -Math.PI / 2;
+      under.renderOrder = 1; // after the ground, or the ground paints over it
+      under.visible = false;
+      // As wide as the letter, and a good deal deeper than it is thick: a
+      // shadow exactly the letter's footprint is a dark line seen from the side.
+      this.underSize = { x: width * 1.1, z: Math.max(this.data.depth * 3.2, width * 0.42) };
+      this.under = under;
+      this.el.object3D.parent.add(under);
+    }
     this.el.emit('model-loaded', { format: 'built', model: this.group }, false);
 
     if (this.el.getAttribute('visible') !== false && !this.settled) this.begin();
@@ -237,6 +305,34 @@ AFRAME.registerComponent('letter3d', {
     this.glow.scale.set(this.glowBase.x * swell, this.glowBase.y * swell, 1);
     this.face.emissiveIntensity = this.lit * (0.18 + breath * 0.12);
     this.sideMat.emissiveIntensity = this.lit * 0.08;
+
+    this.layShadow(lift);
+  },
+
+  /**
+   * Keep the shadow under the letter. It is not there while the letter is
+   * still up in the sky; it gathers as the letter comes down, and then
+   * breathes a little with the bob — smaller and darker as the letter dips,
+   * wider and paler as it rises, which is how the eye judges height.
+   */
+  layShadow(lift) {
+    const under = this.under;
+    if (!under) return;
+    const el = this.el.object3D;
+    const begun = this.settled || this.falling;
+    under.visible = el.visible && begun;
+    if (!under.visible) return;
+
+    // 1 when the letter is at its resting height, 0 from the top of its fall.
+    const near = this.data.drop > 0 ? Math.max(0, Math.min(1, 1 - lift / this.data.drop)) : 1;
+    const bob = this.settled ? lift : 0; // ±0.06 m
+    const spread = (1.7 - 0.7 * near) * (1 + bob * 1.2);
+    under.material.opacity = 0.42 * near * near * (1 - bob * 1.5);
+    under.scale.set(this.underSize.x * el.scale.x * spread, this.underSize.z * el.scale.z * spread, 1);
+    // On the ground (taken as y = 0, as every land's is), and clear of the
+    // sheets a land lays on it: the beach's wet sand is 3.5 cm up.
+    under.position.set(el.position.x, 0.05 - (el.parent?.position.y ?? 0), el.position.z);
+    under.rotation.z = el.rotation.y + this.group.rotation.y; // turn with the sway
   },
 
   /** The ring draws nothing here; the halo is the mark. */
@@ -252,5 +348,10 @@ AFRAME.registerComponent('letter3d', {
     this.el.removeEventListener('componentinitialized', this.onComponent);
     this.el.removeEventListener('componentremoved', this.onComponent);
     this.el.removeObject3D('mesh');
+    if (this.under) {
+      this.under.removeFromParent();
+      this.under.geometry.dispose();
+      this.under.material.dispose();
+    }
   },
 });
