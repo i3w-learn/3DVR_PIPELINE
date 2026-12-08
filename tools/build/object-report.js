@@ -34,6 +34,9 @@ const SIMPLE_ON_PURPOSE = new Set([
   'sundisc', 'sun', 'planet', 'orrery', 'cloud', 'rainbow', 'waterbody', 'footprints', 'bodypart',
   'housepart', 'plantpart', 'sprout', 'building', 'flagpole', 'worship', 'rangoli', 'diya', 'gulal',
   'crescent', 'tank', 'goal', 'hoop',
+  // The counting board's lit box, and the painter's things in colour land:
+  // drawn so that their colour is exactly the colour named.
+  'countlit', 'paintpot', 'paintsplash', 'paper', 'easelshelf',
 ]);
 
 /** Why each stand-in is still a stand-in. One line, in plain words. */
