@@ -27,14 +27,15 @@ import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
 const EASEL_Z = -6;
 
 /**
- * The eight colours, in the order the lesson says them.
+ * The ten colours, in the order the lesson says them.
  *
  * `paint` is the colour itself, for the splash, which is drawn exactly as
  * written. `solid` is the same colour for things the sun falls on (the pot,
  * the letters): deeper, because the renderer washes a lit colour out.
  *
  * `things` are three real things a child knows in that colour, clearest
- * first. `tilt` tips a flat thing up to face the child.
+ * first. `tilt` tips a flat thing up to face the child; `yaw` turns a long
+ * thing side on.
  */
 const COLOURS = [
   { id: 'red',    word: 'RED',    hindi: 'लाल',    paint: '#e3201b', solid: '#cf1414', things: [{ id: 'apple', model: 'realapplewhole' }, { id: 'strawberry', model: 'realstrawberry' }, { id: 'tomato', model: 'realtomato' }] },
@@ -45,11 +46,17 @@ const COLOURS = [
   { id: 'purple', word: 'PURPLE', hindi: 'बैंगनी', paint: '#8a35d0', solid: '#7b2fbe', things: [{ id: 'grapes', model: 'realpurplegrapes' }, { id: 'brinjal', model: 'realeggplant' }, { id: 'flower', model: 'realpurpleflower' }] },
   { id: 'pink',   word: 'PINK',   hindi: 'गुलाबी', paint: '#ff5fa8', solid: '#e0367f', things: [{ id: 'piggybank', model: 'realpiggybank' }, { id: 'donut', model: 'realpinkdonut', tilt: 70 }, { id: 'icelolly', model: 'realpopsicle' }] },
   { id: 'brown',  word: 'BROWN',  hindi: 'भूरा',   paint: '#8b5a2b', solid: '#6e3f1a', things: [{ id: 'teddy', model: 'realteddy' }, { id: 'coconut', model: 'realcoconut' }, { id: 'basket', model: 'realbasket' }] },
+  { id: 'black',  word: 'BLACK',  hindi: 'काला',   paint: '#141414', solid: '#1b1b1f', things: [{ id: 'tyre', model: 'realtyre' }, { id: 'cat', model: 'realblackcat' }, { id: 'car', model: 'realcar', yaw: 90 }] },
+  // White is shown on dark paper (`paper`): on the white canvas it would be nothing.
+  { id: 'white',  word: 'WHITE',  hindi: 'सफ़ेद',  paint: '#ffffff', solid: '#f6f6f6', side: '#a9b3c4', paper: '#2b2e36', things: [{ id: 'milk', model: 'realmilkbottle' }, { id: 'shuttlecock', model: 'realshuttle' }, { id: 'snowman', model: 'realsnowman' }] },
 ];
 const byId = Object.fromEntries(COLOURS.map((c) => [c.id, c]));
 
-/** The lesson teaches four colours, then four more. */
-const SETS = [['red', 'blue', 'yellow', 'green'], ['orange', 'purple', 'pink', 'brown']];
+/** The lesson teaches four colours, then four more, then black and white. */
+const SETS = [['red', 'blue', 'yellow', 'green'], ['orange', 'purple', 'pink', 'brown'], ['black', 'white']];
+
+/** Which of the tray's four places a set stands its pots in: two pots take the middle two. */
+const places = (set) => (set.length === 2 ? [1, 2] : set.map((_, i) => i));
 
 /**
  * The check: which colours each round offers, and the one it asks for.
@@ -68,12 +75,12 @@ const ROUNDS = [
 
 /**
  * The checker adds up every model the lesson places, and twice over because
- * the land has sun shadows. This lesson places twenty-four and shows three.
+ * the land has sun shadows. This lesson places thirty and shows three.
  */
 const TEACH_BUDGET = {
-  triangles: 260000,
+  triangles: 350000,
   drawCalls: 140,
-  why: 'All twenty-four real things for the eight colours are placed, but a step shows one colour and its three things; the checker counts them all at once, and twice over because the land has sun shadows. Measured in the browser at the heaviest steps: 52 draw calls and 61,000 triangles at most.',
+  why: 'All thirty real things for the ten colours are placed, but a step shows one colour and its three things; the checker counts them all at once, and twice over because the land has sun shadows. Measured in the browser at the heaviest steps: 57 draw calls and 63,000 triangles at most.',
 };
 
 /** A number as the lesson files write one: three places at most, no trailing zeros. */
@@ -90,13 +97,14 @@ const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
  * Everything ends up much the same size: a strawberry as big as a bucket is
  * wrong for a shop and right for a page that says "these are red".
  */
-function thing(id, { model, tilt }, x, y, z, fit) {
+function thing(id, { model, tilt, yaw }, x, y, z, fit) {
   const size = library[model];
   if (!size) throw new Error(`${model} is not in the library`);
 
   // A tipped thing is as tall as its depth stood up, and has to be lifted by
   // the part of it the tip swings below where it stood.
   let { width, height, depth } = size;
+  if (yaw) [width, depth] = [depth, width];   // only quarter turns are asked for
   let lift = 0;
   if (tilt) {
     const a = (Math.abs(tilt) * Math.PI) / 180;
@@ -113,8 +121,9 @@ function thing(id, { model, tilt }, x, y, z, fit) {
     position: at(x, y + lift * scale, z),
     scale: at(scale, scale, scale),
     arrive: { how: 'fall', from: 0.6, duration: 0.7 },
-    ring: Math.round(Math.min(0.55, (size.width * scale) / 2 + 0.04) * 100) / 100,
+    ring: Math.round(Math.min(0.55, (width * scale) / 2 + 0.04) * 100) / 100,
   };
+  if (yaw) object.rotation = `0 ${yaw} 0`;
   if (tilt) {
     object.rotation = `${tilt} 0 0`;
     // The dark patch under a thing tips up with it, and stands behind it like a grey plate.
@@ -150,12 +159,28 @@ async function teach() {
 
   for (const set of SETS) {
     const pots = set.map((id) => `pot${cap(id)}`);
-    const dabs = set.map((id) => `dab${cap(id)}`);
+    // A colour shown on dark paper brings its paper with it, wherever it is splashed.
+    const dabs = set.flatMap((id) => (byId[id].paper ? [`card${cap(id)}`, `dab${cap(id)}`] : [`dab${cap(id)}`]));
+    const place = places(set);
 
-    set.forEach((id, i) => {
+    set.forEach((id, n) => {
       const colour = byId[id];
       const name = cap(id);
+      const i = place[n];
       objects.push(pot(`pot${name}`, colour, i), dab(`dab${name}`, colour, i));
+      if (colour.paper) {
+        objects.push({
+          id: `card${name}`, build: 'paper', contact: false, castShadow: false,
+          params: { color: colour.paper, width: plan.dab.width + 0.12, height: plan.dab.height + 0.12 },
+          position: at(plan.potX[i], plan.dab.y, EASEL_Z + 0.008),
+          arrive: 'pop',
+        });
+        objects.push({
+          id: `paper${name}`, build: 'paper', contact: false, castShadow: false,
+          params: { color: colour.paper, width: plan.width - 0.16, height: plan.height - 0.16 },
+          position: at(0, plan.bottom + plan.height / 2, EASEL_Z + 0.008),
+        });
+      }
 
       objects.push({
         id: `splash${name}`, build: 'paintsplash', contact: false, castShadow: false,
@@ -166,7 +191,7 @@ async function teach() {
       // Six letters have to fit where three do: the long words are set a little smaller.
       objects.push({
         id: `word${name}`, build: 'letter3d', contact: false, castShadow: false,
-        params: { char: colour.word, height: colour.word.length > 5 ? 0.39 : 0.46, depth: 0.12, drop: 3, color: colour.solid, float: false, shadow: false, spacing: 0.07 },
+        params: { char: colour.word, height: colour.word.length > 5 ? 0.39 : 0.46, depth: 0.12, drop: 3, color: colour.solid, ...(colour.side ? { side: colour.side } : {}), float: false, shadow: false, spacing: 0.07 },
         position: at(plan.word.x, plan.word.y, EASEL_Z + 0.2),
       });
       objects.push({
@@ -192,7 +217,7 @@ async function teach() {
       steps.push({
         ...old.steps[k],
         highlight: `pot${name}`,
-        show: ['shelf', ...pots, `splash${name}`, `word${name}`, `hindi${name}`, ...colour.things.map((t) => `${id}_${t.id}`)],
+        show: ['shelf', ...pots, ...(colour.paper ? [`paper${name}`] : []), `splash${name}`, `word${name}`, `hindi${name}`, ...colour.things.map((t) => `${id}_${t.id}`)],
       });
       k += 1;
     }
@@ -204,10 +229,11 @@ async function teach() {
     template: 'identify',
     stage: 'colourland',
     notes:
-      'Eight colours on the easel in colour land, four and then four more. Each set opens with its four paint pots ' +
+      'Ten colours on the easel in colour land: four, four more, then black and white. Each set opens with its paint pots ' +
       'and a splash of each on the canvas. Then one colour at a time: the canvas is given over to it — a big splash ' +
       'of exactly that colour, its name in solid letters and in Hindi under it, and three real things of that colour ' +
-      'dropping onto the shelf (red: an apple, a strawberry, a tomato). The pot of that colour is ringed. ' +
+      'dropping onto the shelf (red: an apple, a strawberry, a tomato). The pot of that colour hops. ' +
+      'White is shown on a sheet of dark paper, because on the white canvas it would not show at all. ' +
       'Laid out by `npm run content:colours` (tools/build/colours.js), not by hand: change a sentence here, change the layout there.',
     budget: TEACH_BUDGET,
     objects,

@@ -2,11 +2,11 @@
   "id": "eng-nur-colors",
   "template": "identify",
   "stage": "colourland",
-  "notes": "Eight colours on the easel in colour land, four and then four more. Each set opens with its four paint pots and a splash of each on the canvas. Then one colour at a time: the canvas is given over to it — a big splash of exactly that colour, its name in solid letters and in Hindi under it, and three real things of that colour dropping onto the shelf (red: an apple, a strawberry, a tomato). The pot of that colour is ringed. Laid out by `npm run content:colours` (tools/build/colours.js), not by hand: change a sentence here, change the layout there.",
+  "notes": "Ten colours on the easel in colour land: four, four more, then black and white. Each set opens with its paint pots and a splash of each on the canvas. Then one colour at a time: the canvas is given over to it — a big splash of exactly that colour, its name in solid letters and in Hindi under it, and three real things of that colour dropping onto the shelf (red: an apple, a strawberry, a tomato). The pot of that colour hops. White is shown on a sheet of dark paper, because on the white canvas it would not show at all. Laid out by `npm run content:colours` (tools/build/colours.js), not by hand: change a sentence here, change the layout there.",
   "budget": {
-    "triangles": 260000,
+    "triangles": 350000,
     "drawCalls": 140,
-    "why": "All twenty-four real things for the eight colours are placed, but a step shows one colour and its three things; the checker counts them all at once, and twice over because the land has sun shadows. Measured in the browser at the heaviest steps: 52 draw calls and 61,000 triangles at most."
+    "why": "All thirty real things for the ten colours are placed, but a step shows one colour and its three things; the checker counts them all at once, and twice over because the land has sun shadows. Measured in the browser at the heaviest steps: 57 draw calls and 63,000 triangles at most."
   },
   "objects": [
     {
@@ -861,6 +861,243 @@
         "duration": 0.7
       },
       "ring": 0.41
+    },
+    {
+      "id": "potBlack",
+      "build": "paintpot",
+      "contact": false,
+      "params": {
+        "color": "#1b1b1f",
+        "size": 0.58
+      },
+      "position": "-0.95 0.42 -5.54",
+      "arrive": "pop"
+    },
+    {
+      "id": "dabBlack",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#141414",
+        "width": 1.84,
+        "height": 1.22,
+        "shape": 1
+      },
+      "position": "-0.95 2.45 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "splashBlack",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#141414",
+        "width": 2.4,
+        "height": 1.5,
+        "shape": 8
+      },
+      "position": "-1.95 3 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBlack",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BLACK",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#1b1b1f",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 1.76 -5.8"
+    },
+    {
+      "id": "hindiBlack",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "काला",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.36 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "black_tyre",
+      "model": "realtyre",
+      "position": "0.34 1.42 -5.57",
+      "scale": "1.75 1.75 1.75",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.55
+    },
+    {
+      "id": "black_cat",
+      "model": "realblackcat",
+      "position": "1.62 1.42 -5.57",
+      "scale": "2.5 2.5 2.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.42
+    },
+    {
+      "id": "black_car",
+      "model": "realcar",
+      "position": "2.9 1.42 -5.57",
+      "scale": "0.25 0.25 0.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.53,
+      "rotation": "0 90 0"
+    },
+    {
+      "id": "potWhite",
+      "build": "paintpot",
+      "contact": false,
+      "params": {
+        "color": "#f6f6f6",
+        "size": 0.58
+      },
+      "position": "0.95 0.42 -5.54",
+      "arrive": "pop"
+    },
+    {
+      "id": "dabWhite",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffffff",
+        "width": 1.84,
+        "height": 1.22,
+        "shape": 2
+      },
+      "position": "0.95 2.45 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardWhite",
+      "build": "paper",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#2b2e36",
+        "width": 1.96,
+        "height": 1.3399999999999999
+      },
+      "position": "0.95 2.45 -5.992",
+      "arrive": "pop"
+    },
+    {
+      "id": "paperWhite",
+      "build": "paper",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#2b2e36",
+        "width": 7.4399999999999995,
+        "height": 2.6399999999999997
+      },
+      "position": "0 2.4 -5.992"
+    },
+    {
+      "id": "splashWhite",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffffff",
+        "width": 2.4,
+        "height": 1.5,
+        "shape": 9
+      },
+      "position": "-1.95 3 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWhite",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WHITE",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#f6f6f6",
+        "side": "#a9b3c4",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 1.76 -5.8"
+    },
+    {
+      "id": "hindiWhite",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सफ़ेद",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.36 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "white_milk",
+      "model": "realmilkbottle",
+      "position": "0.34 1.42 -5.57",
+      "scale": "4.3 4.3 4.3",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.37
+    },
+    {
+      "id": "white_shuttlecock",
+      "model": "realshuttle",
+      "position": "1.62 1.42 -5.57",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.41
+    },
+    {
+      "id": "white_snowman",
+      "model": "realsnowman",
+      "position": "2.9 1.42 -5.57",
+      "scale": "0.65 0.65 0.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.53
     }
   ],
   "steps": [
@@ -1097,6 +1334,69 @@
         "or": "ଏହା ବାଦାମୀ।"
       },
       "audio": "eng-nur-colors-s10.mp3"
+    },
+    {
+      "show": [
+        "shelf",
+        "potBlack",
+        "potWhite",
+        "dabBlack",
+        "cardWhite",
+        "dabWhite"
+      ],
+      "duration": 5000,
+      "script": {
+        "hi": "ये रंग देखो।",
+        "en": "Look at these colours.",
+        "mr": "हे रंग बघा.",
+        "or": "ଏହି ରଙ୍ଗଗୁଡ଼ିକ ଦେଖ।"
+      },
+      "audio": "eng-nur-colors-s11.mp3"
+    },
+    {
+      "show": [
+        "shelf",
+        "potBlack",
+        "potWhite",
+        "splashBlack",
+        "wordBlack",
+        "hindiBlack",
+        "black_tyre",
+        "black_cat",
+        "black_car"
+      ],
+      "duration": 5500,
+      "script": {
+        "hi": "यह काला है।",
+        "en": "This is black.",
+        "mr": "हा काळा आहे.",
+        "or": "ଏହା କଳା।"
+      },
+      "audio": "eng-nur-colors-s12.mp3",
+      "highlight": "potBlack"
+    },
+    {
+      "show": [
+        "shelf",
+        "potBlack",
+        "potWhite",
+        "paperWhite",
+        "splashWhite",
+        "wordWhite",
+        "hindiWhite",
+        "white_milk",
+        "white_shuttlecock",
+        "white_snowman"
+      ],
+      "duration": 5500,
+      "script": {
+        "hi": "यह सफ़ेद है।",
+        "en": "This is white.",
+        "mr": "हा पांढरा आहे.",
+        "or": "ଏହା ଧଳା।"
+      },
+      "audio": "eng-nur-colors-s13.mp3",
+      "highlight": "potWhite"
     }
   ]
 }

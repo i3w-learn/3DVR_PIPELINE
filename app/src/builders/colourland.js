@@ -17,6 +17,7 @@
  *   easel         the canvas on its stand, and the tray for the pots
  *   easelshelf    the shelf the things of one colour stand on
  *   paintsplash   a splash of one colour on the canvas
+ *   paper         a sheet of dark paper on the canvas, for white to show on
  *   paintpot      a pot of one colour, with its brush
  *   crayons       a row of giant crayons, or pencils
  *   balloons      a bunch of balloons on strings, swaying
@@ -432,6 +433,43 @@ AFRAME.registerComponent('easelshelf', {
 
   remove() {
     this.el.getObject3D('mesh')?.geometry.dispose();
+    this.el.removeObject3D('mesh');
+  },
+});
+
+/**
+ * A sheet of dark paper pinned on the canvas.
+ *
+ * White paint on a white canvas is nothing at all, and a white snowman in
+ * front of it is not much more. So white is shown the way a child paints it:
+ * on dark paper.
+ */
+AFRAME.registerComponent('paper', {
+  schema: {
+    color: { type: 'color', default: '#2b2e36' },
+    width: { type: 'number', default: 2 },
+    height: { type: 'number', default: 1.4 },
+  },
+
+  init() {
+    const { color, width, height } = this.data;
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(width, height),
+      new THREE.MeshStandardMaterial({ color, roughness: 1, metalness: 0 }),
+    );
+    mesh.receiveShadow = true;
+    this.el.setObject3D('mesh', mesh);
+  },
+
+  /** Not something to point at. */
+  highlightAnchor() {
+    return { object3D: this.el.object3D, radius: 0.001, thickness: 0.01, opacity: 0 };
+  },
+
+  remove() {
+    const mesh = this.el.getObject3D('mesh');
+    mesh?.geometry.dispose();
+    mesh?.material.dispose();
     this.el.removeObject3D('mesh');
   },
 });

@@ -84,6 +84,7 @@ Their authors must be credited wherever this application is distributed.
 - **realbee** — Sketchfab — "Bee" by 7SkyArtist
 - **realbeetroot** — Sketchfab — "Red Beetroot" by Bsmercantile5
 - **realbicycle** — Sketchfab — "Classic Bicycle | LowPoly | Game ready" by by__Rx
+- **realblackcat** — Sketchfab — "Black Cat" by Kinga Kroliczek
 - **realboat** — Sketchfab — "Old Rowboat" by TooManyDemons
 - **realbone** — Sketchfab — "Femur" by Siesta
 - **realbonfire** — Sketchfab — "Bonfire" by ToxaGrom
@@ -273,6 +274,7 @@ Their authors must be credited wherever this application is distributed.
 - **realtriceratops** — Sketchfab — "Triceratop" by kenchoo
 - **realtrumpet** — Sketchfab — "Trumpet" by Charlie Tinley
 - **realturtle** — Sketchfab — "Sea Turtle" by Eloi
+- **realtyre** — Sketchfab — "Used tire / tyre" by SusanKing
 - **realumbrella** — Sketchfab — "Beach Umbrella" by stealth86
 - **realvan** — Sketchfab — "French delivery van - Low poly model" by Daniel Zhabotinsky
 - **realviolin** — Sketchfab — "Violin" by RafalTlalka

@@ -6,14 +6,14 @@ _Generated 2026-12-08 by `npm run content:objects` from `app/lessons/`, `app/sta
 
 |  | Count |
 |---|---|
-| Models that lessons show | **197** |
-| — realistic | **197** |
+| Models that lessons show | **199** |
+| — realistic | **199** |
 | — still drawn | **0** |
 | Scenery models in the lands | 55 |
 | — realistic | 24 |
 | — still drawn, in lands that may be changed | 27 |
-| Things built by code that stand in for a real thing | 12 |
-| Things built by code that are meant to be simple | 33 |
+| Things built by code that stand in for a real thing | 8 |
+| Things built by code that are meant to be simple | 38 |
 
 ## 1. Still to do
 
@@ -54,14 +54,10 @@ _Generated 2026-12-08 by `npm run content:objects` from `app/lessons/`, `app/sta
 | What | Kinds | Lessons | Why it is still built by code |
 |---|---|---|---|
 | `campfire` |  | evs-ukg-seasons, evs-ukg-snow-camp | Already a realistic fire: the builder places the `realbonfire` model and adds the flame. |
-| `countlit` |  | math-nur-numbers-1-10 | _no reason recorded — add one to `tools/build/object-report.js`_ |
 | `dholak` |  | hin-nur-vadya-yantra | The only free model is a plain brown barrel, no better than the drawn one. |
 | `door` |  | math-lkg-open-close | It opens and shuts in the lesson, which the code does. A downloaded door would not move. |
-| `easelshelf` |  | eng-nur-colors, eng-nur-colors-check | _no reason recorded — add one to `tools/build/object-report.js`_ |
 | `flower` | marigold | evs-ukg-flowers | Marigold only: no free realistic marigold under 100,000 faces. |
 | `gate` |  | math-lkg-open-close | It opens and shuts in the lesson, which the code does. A downloaded gate would not move. |
-| `paintpot` |  | eng-nur-colors, eng-nur-colors-check | _no reason recorded — add one to `tools/build/object-report.js`_ |
-| `paintsplash` |  | eng-nur-colors, eng-nur-colors-check | _no reason recorded — add one to `tools/build/object-report.js`_ |
 | `peacock` |  | eng-nur-birds, evs-ukg-national-symbols | Three candidates (Sketchfab, Tripo, Meshy) stand in the demo; waiting for Manas to pick one. |
 | `person` | child, farmer, girl, man, postman, teacher, villager, woman | eng-lkg-myself, evs-lkg-community-helpers, evs-lkg-professions, evs-ukg-india-culture, evs-ukg-river-crossing, evs-ukg-safe-touch | No free, realistic, Indian figure with a skeleton exists for these roles. Needs AI-made or paid models — a decision for Manas. |
 | `stall` |  | evs-lkg-market | The fruit and vegetables stand on its counter; a different stall would leave them in mid-air. |
@@ -72,7 +68,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 
 ## 2. Realistic models that lessons show
 
-197 models, all from Sketchfab, all CC-BY or CC0. Credits are in `docs/CREDITS.md`.
+199 models, all from Sketchfab, all CC-BY or CC0. Credits are in `docs/CREDITS.md`.
 
 | Shown as | Model | Made by | Faces | Lessons |
 |---|---|---|---|---|
@@ -95,6 +91,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Bee, Insect | `realbee` | 7SkyArtist | 5,726 | 4 |
 | Beetroot | `realbeetroot` | Bsmercantile5 | 9,994 | 1 |
 | Bicycle | `realbicycle` | by__Rx | 13,769 | 1 |
+| — | `realblackcat` | Kinga Kroliczek | 12,844 | 1 |
 | Boat | `realboat` | TooManyDemons | 5,484 | 3 |
 | Bone | `realbone` | Siesta | 732 | 1 |
 | Book | `realbook` | Habib Siddick | 260 | 1 |
@@ -114,7 +111,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Rajasthan | `realcamel` | eb78 | 25,914 | 1 |
 | Candy | `realcandybar` | Blender3D | 1,304 | 1 |
 | — | `realcapsicum` | Lassi Kaukonen | 14,570 | 1 |
-| Car | `realcar` | Daniel Zhabotinsky | 9,009 | 2 |
+| Car | `realcar` | Daniel Zhabotinsky | 9,009 | 3 |
 | Carrot | `realcarrot` | Meerschaum Digital | 1,920 | 8 |
 | Cat, Kitten | `realcat` | Evil_Katz | 4,053 | 6 |
 | Cauliflower | `realcauliflower` | RG36c | 6,040 | 1 |
@@ -187,7 +184,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Father | `realman` | Nodeaxis Interactive | 10,007 | 1 |
 | Maharashtra, Mango | `realmango` | Meerschaum Digital | 1,856 | 5 |
 | — | `realmangotree` | ASMA3D | 4,287 | 2 |
-| Milk | `realmilkbottle` | iKamik | 2,996 | 2 |
+| Milk | `realmilkbottle` | iKamik | 2,996 | 3 |
 | Milk | `realmilkbowl` | mornaista | 1,246 | 1 |
 | Milk | `realmilkcarton` | Chris | 278 | 1 |
 | Monkey | `realmonkey` | iRahulRajput | 3,416 | 4 |
@@ -232,8 +229,8 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Seahorse | `realseahorse` | Jimmy Gunawan | 4,508 | 1 |
 | Lamb, Sheep | `realsheep` | kenchoo | 2,290 | 5 |
 | Ship | `realship` | akbunnyz | 7,378 | 3 |
-| Shuttlecock | `realshuttle` | Alex Petuhov | 7,094 | 1 |
-| Snowman | `realsnowman` | alixor22 | 8,892 | 1 |
+| Shuttlecock | `realshuttle` | Alex Petuhov | 7,094 | 2 |
+| Snowman | `realsnowman` | alixor22 | 8,892 | 2 |
 | Soap | `realsoap` | kai9987kai | 5,370 | 1 |
 | Football | `realsoccerball` | typhomnt | 7,044 | 2 |
 | Soda | `realsodacan` | Blender3D | 5,158 | 1 |
@@ -261,6 +258,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Triceratops | `realtriceratops` | kenchoo | 8,477 | 1 |
 | Trumpet | `realtrumpet` | Charlie Tinley | 7,636 | 1 |
 | Odisha, Turtle | `realturtle` | Eloi | 6,876 | 5 |
+| — | `realtyre` | SusanKing | 9,516 | 1 |
 | Umbrella | `realumbrella` | stealth86 | 3,832 | 2 |
 | Van | `realvan` | Daniel Zhabotinsky | 6,963 | 1 |
 | Violin | `realviolin` | RafalTlalka | 14,614 | 2 |
@@ -305,7 +303,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 
 ## 4. Built by code, and meant to be simple
 
-`balance`, `bar`, `bodypart`, `building`, `cloth`, `cloud`, `counter`, `crescent`, `diya`, `flagpole`, `footprints`, `glyph`, `goal`, `gulal`, `hoop`, `housepart`, `letter3d`, `mat`, `orrery`, `path`, `planet`, `plantpart`, `rainbow`, `rangoli`, `shape`, `sprout`, `stroke`, `sun`, `sundisc`, `tank`, `tub`, `waterbody`, `worship`.
+`balance`, `bar`, `bodypart`, `building`, `cloth`, `cloud`, `counter`, `countlit`, `crescent`, `diya`, `easelshelf`, `flagpole`, `footprints`, `glyph`, `goal`, `gulal`, `hoop`, `housepart`, `letter3d`, `mat`, `orrery`, `paintpot`, `paintsplash`, `paper`, `path`, `planet`, `plantpart`, `rainbow`, `rangoli`, `shape`, `sprout`, `stroke`, `sun`, `sundisc`, `tank`, `tub`, `waterbody`, `worship`.
 
 ## 5. Model files nothing shows
 
