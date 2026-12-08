@@ -382,13 +382,24 @@ export const RULES = [
       const solid = lesson.objects
         .filter((o) => o.build === 'letter3d')
         .map((o) => [String(o.params?.char ?? ''), `object "${o.id}"`])
-        .flatMap(([text, where]) => (letters?.has(text) ? [] : [
+        // A number such as "10" is extruded digit by digit, so each
+        // character is looked up on its own.
+        .flatMap(([text, where]) => (text && [...text].every((c) => letters?.has(c)) ? [] : [
           `${where} extrudes "${text}", which is not in lib/fonts/letters-3d.json — ` +
           'add it to tools/build/letters.js and rerun `npm run content:letters`',
         ]));
 
+      // A Hindi word with a matra in it is not drawn from the atlas at all:
+      // `glyph` hands it to the browser, which shapes it with the whole
+      // Devanagari face (see `needsShaping` there). So its letters need not
+      // be in the atlas — "पाँच" is drawn right, chandrabindu and all, and
+      // was being refused for a sheet it never touches.
+      const shaped = (text) => [...text].length > 1 && /[\u093a-\u094f\u0955-\u0957\u0962\u0963\u093c]/.test(text);
+
       return solid.concat(drawn.flatMap(([text, where]) => {
-        const missing = [...new Set([...text])].filter((c) => c !== ' ' && !glyphs.has(c));
+        const missing = [...new Set([...text])]
+          .filter((c) => c !== ' ' && !glyphs.has(c))
+          .filter((c) => !(shaped(text) && /[\u0900-\u097f]/.test(c)));
 
         return missing.map((c) => {
           const code = c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
