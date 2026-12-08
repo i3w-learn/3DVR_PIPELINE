@@ -22,6 +22,13 @@ AFRAME.registerComponent('contact-shadow', {
   schema: {
     radius: { type: 'number', default: 0.6 },
     opacity: { type: 'number', default: 0.32 },
+    /**
+     * Metres above the ground, for a land whose ground is more than one
+     * sheet. On the beach the wet sand by the sea lies 3.5 cm over the dry
+     * sand, and a patch at the usual 1 cm was under it: nothing that stood
+     * near the water had a patch at all. 0 = the usual 1 cm.
+     */
+    lift: { type: 'number', default: 0 },
   },
 
   init() {
@@ -101,6 +108,10 @@ AFRAME.registerComponent('contact-shadow', {
       const downloaded = this.el.hasAttribute('gltf-model');
       const across = footprint > 0 && (downloaded || footprint < guess) ? footprint : guess;
       this.patch.scale.set(across, across, 1);
+      // The patch is scaled with its object, so a height in metres is divided
+      // back out — or under an apple drawn seven times life size it would
+      // float seven times too high.
+      if (this.data.lift > 0) this.patch.position.y = this.data.lift / (this.el.object3D.scale.y || 1);
 
       // No model yet, no shadow. On a slow connection a model can be half a
       // minute behind its step, and until it came the guess stood in for it —

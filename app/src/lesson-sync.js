@@ -365,7 +365,13 @@ export class LessonSync {
 
     // Lighter when the sun is also casting, or the two darkenings stack into a
     // hole under every animal.
-    el.setAttribute('contact-shadow', { opacity: castShadows ? 0.22 : 0.32 });
+    // A land may say how dark its patches are and how high they lie (see
+    // `shadow` in the stage kit): pale sand in full sun needs more than
+    // grass does before the eye sees anything under an apple.
+    el.setAttribute('contact-shadow', {
+      opacity: stage.shadow?.contact ?? (castShadows ? 0.22 : 0.32),
+      lift: stage.shadow?.contactLift ?? 0,
+    });
   }
 
   /**
