@@ -93,6 +93,7 @@ Their authors must be credited wherever this application is distributed.
 - **realbowl** — Sketchfab — "Bowl with Soup" by mornaista
 - **realbridge** — Sketchfab — "Old bridge" by NoodlePoodle
 - **realbrinjal** — Sketchfab — "Eggplant (Game Ready / 2K PBR)" by Meerschaum Digital
+- **realbucket** — Sketchfab — "Simple bucket rig" by Ben Boyle
 - **realbuffalo** — Sketchfab — "Water Buffalo" by kenchoo
 - **realbulldozer** — Sketchfab — "Bulldozer Photogrammetry" by bertanbaday
 - **realburger** — Sketchfab — "Burger Realistic (Free)" by darklord3d
@@ -102,6 +103,7 @@ Their authors must be credited wherever this application is distributed.
 - **realcalf** — Sketchfab — "calf(fbx)" by shikimika
 - **realcamel** — Sketchfab — "Camel" by eb78
 - **realcandybar** — Sketchfab — "Simple Chocolate Bar" by Blender3D
+- **realcapsicum** — Sketchfab — "Green bell pepper" by Lassi Kaukonen
 - **realcar** — Sketchfab — "Milano '95 - Low poly model" by Daniel Zhabotinsky
 - **realcarrot** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
 - **realcat** — Sketchfab — "An Animated Cat" by Evil_Katz
@@ -132,6 +134,7 @@ Their authors must be credited wherever this application is distributed.
 - **realduck** — Sketchfab — "Duck_Walk (Free)" by Nyilonelycompany
 - **realeagle** — Sketchfab — "animated EAGLE" by Asim3d
 - **realegg** — Sketchfab — "Egg" by Bandit
+- **realeggplant** — Sketchfab — "Eggplant" by negar
 - **realelephant** — Sketchfab — "African Elephant"
 - **realenvelope** — Sketchfab — "Envelope" by DrewA
 - **realfence** — Sketchfab — "Fence (Wood)" by trentspi
@@ -150,6 +153,7 @@ Their authors must be credited wherever this application is distributed.
 - **realgrapes** — Sketchfab — "Grapes bowl" by alban
 - **realgrass** — Sketchfab — "Realistics grass 06" by POLYSCAN
 - **realgrasshopper** — Sketchfab — "Low Poly Grasshopper ( Animated 3D Asset )" by Pascal Chaumette
+- **realgreenapple** — Sketchfab — "Green Apple (Low Poly)" by fatihcanahisha
 - **realgreensnake** — Sketchfab — "Green tree python" by noahthepidge
 - **realguitar** — Sketchfab — "DD Acoustic Guitar" by piscopancer
 - **realharmonium** — Sketchfab — "INDIAN HARMONIUM" by anandmohan662
@@ -187,6 +191,7 @@ Their authors must be credited wherever this application is distributed.
 - **realmilkbowl** — Sketchfab — "Bowl with Soup" by mornaista
 - **realmilkcarton** — Sketchfab — "Milk Carton" by Chris
 - **realmonkey** — Sketchfab — "Low poly monkey animal 3d model free" by iRahulRajput
+- **realmug** — Sketchfab — "Modern Ceramic Coffee Mug - Cobalt Blue" by yazz88
 - **realnest** — Sketchfab — "Bird's Nest" by ToxaGrom
 - **realoak** — Sketchfab — "Oak tree" by massive-graphisme
 - **realoakfar** — Sketchfab — "Oak tree" by massive-graphisme
@@ -202,12 +207,15 @@ Their authors must be credited wherever this application is distributed.
 - **realpalmtree** — Sketchfab — "Realistic Palm Tree Free" by Next Spring
 - **realparasaur** — Sketchfab — "Parasaurolophus" by kenchoo
 - **realparrot** — Sketchfab — "parrot rebuilt" by kenchoo
+- **realpartyballoon** — Sketchfab — "Balloon" by wildheart107
 - **realpeak** — Sketchfab — "Snow Mountain" by hkp941111
 - **realpear** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
 - **realpearhalf** — Sketchfab — "Japanese Pear Hosui（豊水）half 2" by Akiko_NAKAMURA
 - **realpearwhole** — Sketchfab — "pear" by koyama
 - **realpigeon** — Sketchfab — "Animated Pigeon – 3D Animal Model" by AnimalMesh 3D
+- **realpiggybank** — Sketchfab — "Piggy bank" by noitamina_
 - **realpineapple** — Sketchfab — "Organic Pineapple (MD2 Variant)" by JFN
+- **realpinkdonut** — Sketchfab — "Frosted pink donut" by 3Deez
 - **realpolice** — Sketchfab — "Indian police" by Polymount
 - **realpolicecar** — Sketchfab — "Fairheaven LT '80 Cop Cruiser - Low poly model" by Daniel Zhabotinsky
 - **realpopsicle** — Sketchfab — "fruit ice" by sv1nks
@@ -216,6 +224,8 @@ Their authors must be credited wherever this application is distributed.
 - **realpteranodon** — Sketchfab — "Pteranodon (Animated)" by Chistodrako._.
 - **realpumpkin** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
 - **realpuppy** — Sketchfab — "Dog Puppy" by kenchoo
+- **realpurpleflower** — Sketchfab — "Low poly glowing flower" by anyaachan
+- **realpurplegrapes** — Sketchfab — "Purple Grapes" by rentless
 - **realqueen** — Sketchfab — "Chess Piece Queen" by Amine Hosseini
 - **realrabbit** — Sketchfab — "Animated Rabbit – 3D Animal Model" by AnimalMesh 3D
 - **realracket** — Sketchfab — "Tennis Racket" by Yanez Designs
@@ -250,6 +260,7 @@ Their authors must be credited wherever this application is distributed.
 - **realtabla** — Sketchfab — "Tabla (Bayan)" by 868nabeel
 - **realteacher** — Sketchfab — "Indian Office Woman" by Nodeaxis Interactive
 - **realteacup** — Sketchfab — "Low Poly Tea Set" by Plankius
+- **realteddy** — Sketchfab — "teddy bear" by andree
 - **realtennisball** — Sketchfab — "Tennis Ball" by Tentrox
 - **realtent** — Sketchfab — "Tent" by Tactical_Beard
 - **realtiger** — Sketchfab — "Tiger" by Blender Artist

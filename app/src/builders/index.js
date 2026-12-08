@@ -32,6 +32,7 @@ import './letter3d.js';
 import './measure.js';
 import './music.js';
 import './numberland.js';
+import './colourland.js';
 import './path.js';
 import './peacock.js';
 import './people.js';

@@ -1,128 +1,880 @@
 {
   "id": "eng-nur-colors",
   "template": "identify",
-  "stage": "tabletop",
+  "stage": "colourland",
+  "notes": "Eight colours on the easel in colour land, four and then four more. Each set opens with its four paint pots and a splash of each on the canvas. Then one colour at a time: the canvas is given over to it — a big splash of exactly that colour, its name in solid letters and in Hindi under it, and three real things of that colour dropping onto the shelf (red: an apple, a strawberry, a tomato). The pot of that colour is ringed. Laid out by `npm run content:colours` (tools/build/colours.js), not by hand: change a sentence here, change the layout there.",
+  "budget": {
+    "triangles": 260000,
+    "drawCalls": 140,
+    "why": "All twenty-four real things for the eight colours are placed, but a step shows one colour and its three things; the checker counts them all at once, and twice over because the land has sun shadows. Measured in the browser at the heaviest steps: 52 draw calls and 61,000 triangles at most."
+  },
   "objects": [
     {
-      "id": "red",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#d9362b",
-        "size": 0.24
-      },
-      "position": "-0.570 0.520 -0.800",
-      "name": {
-        "en": "Red",
-        "hi": "लाल"
-      }
+      "id": "shelf",
+      "build": "easelshelf",
+      "contact": false,
+      "params": {},
+      "position": "1.62 1.42 -6"
     },
     {
-      "id": "blue",
-      "build": "counter",
+      "id": "potRed",
+      "build": "paintpot",
+      "contact": false,
       "params": {
-        "shape": "block",
-        "color": "#2f6fb8",
-        "size": 0.24
+        "color": "#cf1414",
+        "size": 0.58
       },
-      "position": "-0.190 0.520 -0.800",
-      "name": {
-        "en": "Blue",
-        "hi": "नीला"
-      }
+      "position": "-2.85 0.42 -5.54",
+      "arrive": "pop"
     },
     {
-      "id": "yellow",
-      "build": "counter",
+      "id": "dabRed",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#f0c52e",
-        "size": 0.24
+        "color": "#e3201b",
+        "width": 1.84,
+        "height": 1.22,
+        "shape": 0
       },
-      "position": "0.190 0.520 -0.800",
-      "name": {
-        "en": "Yellow",
-        "hi": "पीला"
-      }
+      "position": "-2.85 2.45 -5.98",
+      "arrive": "pop"
     },
     {
-      "id": "green",
-      "build": "counter",
+      "id": "splashRed",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#3f9a4a",
-        "size": 0.24
+        "color": "#e3201b",
+        "width": 2.4,
+        "height": 1.5,
+        "shape": 0
       },
-      "position": "0.570 0.520 -0.800",
-      "name": {
-        "en": "Green",
-        "hi": "हरा"
-      }
+      "position": "-1.95 3 -5.98",
+      "arrive": "pop"
     },
     {
-      "id": "orange",
-      "build": "counter",
+      "id": "wordRed",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#ef7d1a",
-        "size": 0.24
+        "char": "RED",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.570 0.520 -0.800",
-      "name": {
-        "en": "Orange",
-        "hi": "नारंगी"
-      }
+      "position": "-1.95 1.76 -5.8"
     },
     {
-      "id": "purple",
-      "build": "counter",
+      "id": "hindiRed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#7a3fa0",
-        "size": 0.24
+        "char": "लाल",
+        "height": 0.4,
+        "card": "#fff3b0"
       },
-      "position": "-0.190 0.520 -0.800",
-      "name": {
-        "en": "Purple",
-        "hi": "बैंगनी"
-      }
+      "position": "-1.95 1.36 -5.9",
+      "arrive": "pop"
     },
     {
-      "id": "pink",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#ee7fa6",
-        "size": 0.24
+      "id": "red_apple",
+      "model": "realapplewhole",
+      "position": "0.34 1.42 -5.57",
+      "scale": "10.7 10.7 10.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
       },
-      "position": "0.190 0.520 -0.800",
-      "name": {
-        "en": "Pink",
-        "hi": "गुलाबी"
-      }
+      "ring": 0.41
     },
     {
-      "id": "brown",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#7a4f2c",
-        "size": 0.24
+      "id": "red_strawberry",
+      "model": "realstrawberry",
+      "position": "1.62 1.42 -5.57",
+      "scale": "32.15 32.15 32.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
       },
-      "position": "0.570 0.520 -0.800",
-      "name": {
-        "en": "Brown",
-        "hi": "भूरा"
-      }
+      "ring": 0.38
+    },
+    {
+      "id": "red_tomato",
+      "model": "realtomato",
+      "position": "2.9 1.42 -5.57",
+      "scale": "9.25 9.25 9.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.41
+    },
+    {
+      "id": "potBlue",
+      "build": "paintpot",
+      "contact": false,
+      "params": {
+        "color": "#1557d6",
+        "size": 0.58
+      },
+      "position": "-0.95 0.42 -5.54",
+      "arrive": "pop"
+    },
+    {
+      "id": "dabBlue",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#1a5ce6",
+        "width": 1.84,
+        "height": 1.22,
+        "shape": 1
+      },
+      "position": "-0.95 2.45 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "splashBlue",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#1a5ce6",
+        "width": 2.4,
+        "height": 1.5,
+        "shape": 1
+      },
+      "position": "-1.95 3 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBlue",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BLUE",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 1.76 -5.8"
+    },
+    {
+      "id": "hindiBlue",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीला",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.36 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "blue_bucket",
+      "model": "realbucket",
+      "position": "0.34 1.42 -5.57",
+      "scale": "4 4 4",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.45
+    },
+    {
+      "id": "blue_balloon",
+      "model": "realpartyballoon",
+      "position": "1.62 1.42 -5.57",
+      "scale": "2.9 2.9 2.9",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.41
+    },
+    {
+      "id": "blue_mug",
+      "model": "realmug",
+      "position": "2.9 1.42 -5.57",
+      "scale": "7.55 7.55 7.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.55
+    },
+    {
+      "id": "potYellow",
+      "build": "paintpot",
+      "contact": false,
+      "params": {
+        "color": "#e0a800",
+        "size": 0.58
+      },
+      "position": "0.95 0.42 -5.54",
+      "arrive": "pop"
+    },
+    {
+      "id": "dabYellow",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffd21a",
+        "width": 1.84,
+        "height": 1.22,
+        "shape": 2
+      },
+      "position": "0.95 2.45 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "splashYellow",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffd21a",
+        "width": 2.4,
+        "height": 1.5,
+        "shape": 2
+      },
+      "position": "-1.95 3 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordYellow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YELLOW",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#e0a800",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 1.76 -5.8"
+    },
+    {
+      "id": "hindiYellow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पीला",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.36 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "yellow_banana",
+      "model": "realbanana",
+      "position": "0.34 1.759 -5.57",
+      "scale": "5.5 5.5 5.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.55,
+      "rotation": "65 0 0",
+      "contact": false
+    },
+    {
+      "id": "yellow_lemon",
+      "model": "reallemon",
+      "position": "1.62 1.42 -5.57",
+      "scale": "8.65 8.65 8.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.55
+    },
+    {
+      "id": "yellow_mango",
+      "model": "realmango",
+      "position": "2.9 1.42 -5.57",
+      "scale": "8.2 8.2 8.2",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.53
+    },
+    {
+      "id": "potGreen",
+      "build": "paintpot",
+      "contact": false,
+      "params": {
+        "color": "#0f8a32",
+        "size": 0.58
+      },
+      "position": "2.85 0.42 -5.54",
+      "arrive": "pop"
+    },
+    {
+      "id": "dabGreen",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#17a23c",
+        "width": 1.84,
+        "height": 1.22,
+        "shape": 3
+      },
+      "position": "2.85 2.45 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "splashGreen",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#17a23c",
+        "width": 2.4,
+        "height": 1.5,
+        "shape": 3
+      },
+      "position": "-1.95 3 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGreen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GREEN",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 1.76 -5.8"
+    },
+    {
+      "id": "hindiGreen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हरा",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.36 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "green_greenapple",
+      "model": "realgreenapple",
+      "position": "0.34 1.42 -5.57",
+      "scale": "10.1 10.1 10.1",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.41
+    },
+    {
+      "id": "green_capsicum",
+      "model": "realcapsicum",
+      "position": "1.62 1.42 -5.57",
+      "scale": "7.1 7.1 7.1",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.37
+    },
+    {
+      "id": "green_cabbage",
+      "model": "realcabbage",
+      "position": "2.9 1.42 -5.57",
+      "scale": "3.2 3.2 3.2",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.39
+    },
+    {
+      "id": "potOrange",
+      "build": "paintpot",
+      "contact": false,
+      "params": {
+        "color": "#e25a00",
+        "size": 0.58
+      },
+      "position": "-2.85 0.42 -5.54",
+      "arrive": "pop"
+    },
+    {
+      "id": "dabOrange",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ff7a00",
+        "width": 1.84,
+        "height": 1.22,
+        "shape": 0
+      },
+      "position": "-2.85 2.45 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "splashOrange",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ff7a00",
+        "width": 2.4,
+        "height": 1.5,
+        "shape": 4
+      },
+      "position": "-1.95 3 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordOrange",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ORANGE",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 1.76 -5.8"
+    },
+    {
+      "id": "hindiOrange",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नारंगी",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.36 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange_orangefruit",
+      "model": "realorange",
+      "position": "0.34 1.42 -5.57",
+      "scale": "8 8 8",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.39
+    },
+    {
+      "id": "orange_carrot",
+      "model": "realcarrot",
+      "position": "1.62 1.937 -5.57",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.41,
+      "rotation": "62 0 0",
+      "contact": false
+    },
+    {
+      "id": "orange_pumpkin",
+      "model": "realpumpkin",
+      "position": "2.9 1.42 -5.57",
+      "scale": "3.5 3.5 3.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.41
+    },
+    {
+      "id": "potPurple",
+      "build": "paintpot",
+      "contact": false,
+      "params": {
+        "color": "#7b2fbe",
+        "size": 0.58
+      },
+      "position": "-0.95 0.42 -5.54",
+      "arrive": "pop"
+    },
+    {
+      "id": "dabPurple",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#8a35d0",
+        "width": 1.84,
+        "height": 1.22,
+        "shape": 1
+      },
+      "position": "-0.95 2.45 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "splashPurple",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#8a35d0",
+        "width": 2.4,
+        "height": 1.5,
+        "shape": 5
+      },
+      "position": "-1.95 3 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPurple",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PURPLE",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 1.76 -5.8"
+    },
+    {
+      "id": "hindiPurple",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगनी",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.36 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "purple_grapes",
+      "model": "realpurplegrapes",
+      "position": "0.34 1.42 -5.57",
+      "scale": "2.65 2.65 2.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.55
+    },
+    {
+      "id": "purple_brinjal",
+      "model": "realeggplant",
+      "position": "1.62 1.42 -5.57",
+      "scale": "4.1 4.1 4.1",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.24
+    },
+    {
+      "id": "purple_flower",
+      "model": "realpurpleflower",
+      "position": "2.9 1.42 -5.57",
+      "scale": "4.3 4.3 4.3",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.43
+    },
+    {
+      "id": "potPink",
+      "build": "paintpot",
+      "contact": false,
+      "params": {
+        "color": "#e0367f",
+        "size": 0.58
+      },
+      "position": "0.95 0.42 -5.54",
+      "arrive": "pop"
+    },
+    {
+      "id": "dabPink",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ff5fa8",
+        "width": 1.84,
+        "height": 1.22,
+        "shape": 2
+      },
+      "position": "0.95 2.45 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "splashPink",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ff5fa8",
+        "width": 2.4,
+        "height": 1.5,
+        "shape": 6
+      },
+      "position": "-1.95 3 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPink",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PINK",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#e0367f",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 1.76 -5.8"
+    },
+    {
+      "id": "hindiPink",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुलाबी",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.36 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "pink_piggybank",
+      "model": "realpiggybank",
+      "position": "0.34 1.42 -5.57",
+      "scale": "5.7 5.7 5.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.54
+    },
+    {
+      "id": "pink_donut",
+      "model": "realpinkdonut",
+      "position": "1.62 1.892 -5.57",
+      "scale": "9.3 9.3 9.3",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.55,
+      "rotation": "70 0 0",
+      "contact": false
+    },
+    {
+      "id": "pink_icelolly",
+      "model": "realpopsicle",
+      "position": "2.9 1.42 -5.57",
+      "scale": "9.25 9.25 9.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.17
+    },
+    {
+      "id": "potBrown",
+      "build": "paintpot",
+      "contact": false,
+      "params": {
+        "color": "#6e3f1a",
+        "size": 0.58
+      },
+      "position": "2.85 0.42 -5.54",
+      "arrive": "pop"
+    },
+    {
+      "id": "dabBrown",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#8b5a2b",
+        "width": 1.84,
+        "height": 1.22,
+        "shape": 3
+      },
+      "position": "2.85 2.45 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "splashBrown",
+      "build": "paintsplash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#8b5a2b",
+        "width": 2.4,
+        "height": 1.5,
+        "shape": 7
+      },
+      "position": "-1.95 3 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBrown",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BROWN",
+        "height": 0.46,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#6e3f1a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 1.76 -5.8"
+    },
+    {
+      "id": "hindiBrown",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भूरा",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.36 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "brown_teddy",
+      "model": "realteddy",
+      "position": "0.34 1.42 -5.57",
+      "scale": "3.85 3.85 3.85",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.51
+    },
+    {
+      "id": "brown_coconut",
+      "model": "realcoconut",
+      "position": "1.62 1.42 -5.57",
+      "scale": "6.95 6.95 6.95",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.42
+    },
+    {
+      "id": "brown_basket",
+      "model": "realbasket",
+      "position": "2.9 1.42 -5.57",
+      "scale": "2.45 2.45 2.45",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.41
     }
   ],
   "steps": [
     {
       "show": [
-        "red",
-        "blue",
-        "yellow",
-        "green"
+        "shelf",
+        "potRed",
+        "potBlue",
+        "potYellow",
+        "potGreen",
+        "dabRed",
+        "dabBlue",
+        "dabYellow",
+        "dabGreen"
       ],
       "duration": 5000,
       "script": {
@@ -134,12 +886,19 @@
       "audio": "eng-nur-colors-s01.mp3"
     },
     {
-      "highlight": "red",
+      "highlight": "potRed",
       "show": [
-        "red",
-        "blue",
-        "yellow",
-        "green"
+        "shelf",
+        "potRed",
+        "potBlue",
+        "potYellow",
+        "potGreen",
+        "splashRed",
+        "wordRed",
+        "hindiRed",
+        "red_apple",
+        "red_strawberry",
+        "red_tomato"
       ],
       "duration": 5500,
       "script": {
@@ -151,12 +910,19 @@
       "audio": "eng-nur-colors-s02.mp3"
     },
     {
-      "highlight": "blue",
+      "highlight": "potBlue",
       "show": [
-        "red",
-        "blue",
-        "yellow",
-        "green"
+        "shelf",
+        "potRed",
+        "potBlue",
+        "potYellow",
+        "potGreen",
+        "splashBlue",
+        "wordBlue",
+        "hindiBlue",
+        "blue_bucket",
+        "blue_balloon",
+        "blue_mug"
       ],
       "duration": 5500,
       "script": {
@@ -168,12 +934,19 @@
       "audio": "eng-nur-colors-s03.mp3"
     },
     {
-      "highlight": "yellow",
+      "highlight": "potYellow",
       "show": [
-        "red",
-        "blue",
-        "yellow",
-        "green"
+        "shelf",
+        "potRed",
+        "potBlue",
+        "potYellow",
+        "potGreen",
+        "splashYellow",
+        "wordYellow",
+        "hindiYellow",
+        "yellow_banana",
+        "yellow_lemon",
+        "yellow_mango"
       ],
       "duration": 5500,
       "script": {
@@ -185,12 +958,19 @@
       "audio": "eng-nur-colors-s04.mp3"
     },
     {
-      "highlight": "green",
+      "highlight": "potGreen",
       "show": [
-        "red",
-        "blue",
-        "yellow",
-        "green"
+        "shelf",
+        "potRed",
+        "potBlue",
+        "potYellow",
+        "potGreen",
+        "splashGreen",
+        "wordGreen",
+        "hindiGreen",
+        "green_greenapple",
+        "green_capsicum",
+        "green_cabbage"
       ],
       "duration": 5500,
       "script": {
@@ -203,10 +983,15 @@
     },
     {
       "show": [
-        "orange",
-        "purple",
-        "pink",
-        "brown"
+        "shelf",
+        "potOrange",
+        "potPurple",
+        "potPink",
+        "potBrown",
+        "dabOrange",
+        "dabPurple",
+        "dabPink",
+        "dabBrown"
       ],
       "duration": 5000,
       "script": {
@@ -218,12 +1003,19 @@
       "audio": "eng-nur-colors-s06.mp3"
     },
     {
-      "highlight": "orange",
+      "highlight": "potOrange",
       "show": [
-        "orange",
-        "purple",
-        "pink",
-        "brown"
+        "shelf",
+        "potOrange",
+        "potPurple",
+        "potPink",
+        "potBrown",
+        "splashOrange",
+        "wordOrange",
+        "hindiOrange",
+        "orange_orangefruit",
+        "orange_carrot",
+        "orange_pumpkin"
       ],
       "duration": 5500,
       "script": {
@@ -235,12 +1027,19 @@
       "audio": "eng-nur-colors-s07.mp3"
     },
     {
-      "highlight": "purple",
+      "highlight": "potPurple",
       "show": [
-        "orange",
-        "purple",
-        "pink",
-        "brown"
+        "shelf",
+        "potOrange",
+        "potPurple",
+        "potPink",
+        "potBrown",
+        "splashPurple",
+        "wordPurple",
+        "hindiPurple",
+        "purple_grapes",
+        "purple_brinjal",
+        "purple_flower"
       ],
       "duration": 5500,
       "script": {
@@ -252,12 +1051,19 @@
       "audio": "eng-nur-colors-s08.mp3"
     },
     {
-      "highlight": "pink",
+      "highlight": "potPink",
       "show": [
-        "orange",
-        "purple",
-        "pink",
-        "brown"
+        "shelf",
+        "potOrange",
+        "potPurple",
+        "potPink",
+        "potBrown",
+        "splashPink",
+        "wordPink",
+        "hindiPink",
+        "pink_piggybank",
+        "pink_donut",
+        "pink_icelolly"
       ],
       "duration": 5500,
       "script": {
@@ -269,12 +1075,19 @@
       "audio": "eng-nur-colors-s09.mp3"
     },
     {
-      "highlight": "brown",
+      "highlight": "potBrown",
       "show": [
-        "orange",
-        "purple",
-        "pink",
-        "brown"
+        "shelf",
+        "potOrange",
+        "potPurple",
+        "potPink",
+        "potBrown",
+        "splashBrown",
+        "wordBrown",
+        "hindiBrown",
+        "brown_teddy",
+        "brown_coconut",
+        "brown_basket"
       ],
       "duration": 5500,
       "script": {

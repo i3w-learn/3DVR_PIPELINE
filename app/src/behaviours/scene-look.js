@@ -143,8 +143,13 @@ AFRAME.registerComponent('shadowed', {
   apply() {
     this.el.object3D.traverse((object) => {
       if (!object.isMesh) return;
-      object.castShadow = this.data.cast;
-      object.receiveShadow = this.data.receive;
+      // Something wholly see-through throws no shadow. The box a child taps
+      // (`tap-target`) is one: it is there to be hit, not seen, and with the
+      // sun on it every tappable thing stood in front of a wall drew a grey
+      // slab up the wall beside itself.
+      const unseen = [].concat(object.material).every((m) => m && m.transparent && m.opacity === 0);
+      object.castShadow = this.data.cast && !unseen;
+      object.receiveShadow = this.data.receive && !unseen;
       // A cut-out leaf has a hard, stair-stepped edge at its alpha cutoff.
       // With multisampling on, alpha-to-coverage lets the edge dissolve
       // across the samples instead, and a canopy stops looking like paper.
