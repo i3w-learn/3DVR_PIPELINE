@@ -54,7 +54,12 @@ export default {
     ring(stage, step.highlight, RING.subject);
     ring(stage, step.partner, RING.against);
 
-    drawLink(stage, step.highlight, step.partner);
+    // A lesson may say it wants no line (`"link": false`). Under the letters
+    // on the beach the pair is already plain — the letter is the biggest thing
+    // in the sky and lights up when its thing is named — and a hair-thin line
+    // from the foot of the letter down across the sand read as a crack in the
+    // picture, not as a link.
+    drawLink(stage, step.highlight, lesson.link === false ? null : step.partner);
   },
 
   teardown,

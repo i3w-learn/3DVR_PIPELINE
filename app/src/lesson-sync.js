@@ -273,6 +273,15 @@ export class LessonSync {
     // stretched over a box; a land whose things all sit close in can ask for
     // a tighter box and a bigger map, and its shadow edges stop looking like
     // steps — which in a headset they did.
+    // How big the land wants its name cards (see `showName`): 1 if it does
+    // not say. Kept on the stage element, where the templates can read it.
+    stageEl.dataset.nameSize = stage.names?.size ?? 1;
+    // Parts of the view a name must stay out of — on the beach, the palms.
+    stageEl.dataset.nameKeepOut = JSON.stringify(stage.names?.keepOut ?? []);
+    // How high over flat ground the ring and the dark patch lie; 0 if the
+    // land does not say, and they then hang on the thing as they always did.
+    stageEl.dataset.markHeight = stage.shadow?.contactLift ?? 0;
+
     scene.setAttribute('scene-look', {
       shadowExtent: stage.shadow?.extent ?? 28,
       shadowMapSize: stage.shadow?.mapSize ?? 2048,
