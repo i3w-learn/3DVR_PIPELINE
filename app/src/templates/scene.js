@@ -53,7 +53,7 @@ export function createObject(object, { tappable = false } = {}) {
     id, model, build, params,
     position, rotation, scale,
     clip, clipSpeed, wander, orbit, legwalk, blink, visible, arrive,
-    audio, script, ring: ringRadius, name, labelAt,
+    audio, script, ring: ringRadius, name, labelAt, contact,
   } = object;
 
   const el = document.createElement('a-entity');
@@ -137,8 +137,10 @@ export function createObject(object, { tappable = false } = {}) {
   }
 
   // What makes a thing look like it is standing on the grass rather than
-  // hovering over it. Sized from its own footprint once it loads.
-  el.setAttribute('contact-shadow', '');
+  // hovering over it. Sized from its own footprint once it loads. A thing that
+  // stands on nothing — a number hung on a board, a box that lights up — says
+  // `contact: false`, as a stage prop does, or it gets a dark disc in mid-air.
+  if (contact !== false) el.setAttribute('contact-shadow', '');
 
   return el;
 }

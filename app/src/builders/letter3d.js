@@ -36,6 +36,9 @@
  *   color   face colour (default a school-yellow)
  *   side    colour of the extruded sides (default: the face colour, darkened)
  *   shadow  a soft shadow on the ground under the letter (default true)
+ *   spacing extra room between characters, as a share of the font size
+ *           (default 0). A word of solid letters needs some: set as type is,
+ *           their rounded edges touch and "THREE" reads as one lump.
  *   float   bob and sway once settled (default true)
  *   drop    metres it falls in from (default 6; 0 = just appear)
  */
@@ -43,7 +46,8 @@
 const FILE = 'lib/fonts/letters-3d.json';
 let outlines = null;
 
-async function loadOutlines() {
+/** The outlines, fetched once. Also what `numberland` writes its flat digits with. */
+export async function loadOutlines() {
   outlines ??= fetch(FILE).then((r) => {
     if (!r.ok) throw new Error(`${FILE}: ${r.status}`);
     return r.json();
@@ -138,6 +142,8 @@ AFRAME.registerComponent('letter3d', {
     color: { type: 'color', default: '#ffd23f' },
     side: { type: 'color', default: '' },
     shadow: { type: 'boolean', default: true },
+    /** Extra room between characters, as a share of the font size: for a word. */
+    spacing: { type: 'number', default: 0 },
     float: { type: 'boolean', default: true },
     drop: { type: 'number', default: 6 },
   },
@@ -179,7 +185,7 @@ AFRAME.registerComponent('letter3d', {
         return;
       }
       for (const shape of shapesFor(glyph, unitsPerEm, pen)) shapes.push(shape);
-      pen += glyph.advance;
+      pen += glyph.advance + this.data.spacing * unitsPerEm;
     }
     if (!shapes.length) return;
     const em = this.data.height / 0.714; // Noto's cap height, in em

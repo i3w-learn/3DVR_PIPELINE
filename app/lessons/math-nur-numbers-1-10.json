@@ -1,0 +1,3539 @@
+{
+  "id": "math-nur-numbers-1-10",
+  "template": "count",
+  "stage": "numberland",
+  "notes": "Numbers 1 to 10 on the counting board in number land, made the way a counting book is. The big number drops in on the left of the board with its word under it; on the right are ten boxes, two rows of five. That many real things drop into the boxes one at a time, each box lights up with its own number as its thing is counted aloud, and the full row of five makes six to ten read as five and some more. Laid out by `npm run content:numbers` (tools/build/numbers.js), not by hand: change a sentence here, change the layout there.",
+  "budget": {
+    "triangles": 200000,
+    "drawCalls": 140,
+    "why": "Every thing for all ten numbers is placed (55 things), but a step shows one number and at most its ten things; the checker counts them all at once, and twice over because the land has sun shadows. Measured in the browser at the heaviest step (ten coconuts): 62 draw calls, 52,000 triangles."
+  },
+  "objects": [
+    {
+      "id": "num1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 1.1,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.4 1.92 -5.68"
+    },
+    {
+      "id": "word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ONE",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.3 -5.75"
+    },
+    {
+      "id": "hindi1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "एक",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "gift",
+      "model": "realgift",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "2 2 2",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "box1_1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "num2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "2",
+        "height": 1.1,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.4 1.92 -5.68"
+    },
+    {
+      "id": "word2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TWO",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.3 -5.75"
+    },
+    {
+      "id": "hindi2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दो",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "football1",
+      "model": "realsoccerball",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box2_1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "football2",
+      "model": "realsoccerball",
+      "position": "0.41 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box2_2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "num3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 1.1,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f8a32",
+        "shadow": false
+      },
+      "position": "-2.4 1.92 -5.68"
+    },
+    {
+      "id": "word3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THREE",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.3 -5.75"
+    },
+    {
+      "id": "hindi3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तीन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "apple1",
+      "model": "realapple",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "box3_1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#0f8a32"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "apple2",
+      "model": "realapple",
+      "position": "0.41 1.95 -5.67",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "box3_2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#0f8a32"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "apple3",
+      "model": "realapple",
+      "position": "1.36 1.95 -5.67",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "box3_3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "num4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 1.1,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d6156f",
+        "shadow": false
+      },
+      "position": "-2.4 1.92 -5.68"
+    },
+    {
+      "id": "word4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FOUR",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#d6156f",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.3 -5.75"
+    },
+    {
+      "id": "hindi4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चार",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "banana1",
+      "model": "realbanana",
+      "position": "-0.54 2.15 -5.67",
+      "scale": "3.25 3.25 3.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31,
+      "rotation": "65 0 0"
+    },
+    {
+      "id": "box4_1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#d6156f"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "banana2",
+      "model": "realbanana",
+      "position": "0.41 2.15 -5.67",
+      "scale": "3.25 3.25 3.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31,
+      "rotation": "65 0 0"
+    },
+    {
+      "id": "box4_2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#d6156f"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "banana3",
+      "model": "realbanana",
+      "position": "1.36 2.15 -5.67",
+      "scale": "3.25 3.25 3.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31,
+      "rotation": "65 0 0"
+    },
+    {
+      "id": "box4_3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#d6156f"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "banana4",
+      "model": "realbanana",
+      "position": "2.31 2.15 -5.67",
+      "scale": "3.25 3.25 3.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31,
+      "rotation": "65 0 0"
+    },
+    {
+      "id": "box4_4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#d6156f"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "num5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 1.1,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e25a00",
+        "shadow": false
+      },
+      "position": "-2.4 1.92 -5.68"
+    },
+    {
+      "id": "word5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIVE",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.3 -5.75"
+    },
+    {
+      "id": "hindi5",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पाँच",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "cup1",
+      "model": "realcup",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "4.7 4.7 4.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box5_1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#e25a00"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "cup2",
+      "model": "realcup",
+      "position": "0.41 1.95 -5.67",
+      "scale": "4.7 4.7 4.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box5_2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#e25a00"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "cup3",
+      "model": "realcup",
+      "position": "1.36 1.95 -5.67",
+      "scale": "4.7 4.7 4.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box5_3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#e25a00"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "cup4",
+      "model": "realcup",
+      "position": "2.31 1.95 -5.67",
+      "scale": "4.7 4.7 4.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box5_4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#e25a00"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "cup5",
+      "model": "realcup",
+      "position": "3.26 1.95 -5.67",
+      "scale": "4.7 4.7 4.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box5_5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#e25a00"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "num6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 1.1,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#00838a",
+        "shadow": false
+      },
+      "position": "-2.4 1.92 -5.68"
+    },
+    {
+      "id": "word6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SIX",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#00838a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.3 -5.75"
+    },
+    {
+      "id": "hindi6",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छह",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "mango1",
+      "model": "realmango",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box6_1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#00838a"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "mango2",
+      "model": "realmango",
+      "position": "0.41 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box6_2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#00838a"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "mango3",
+      "model": "realmango",
+      "position": "1.36 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box6_3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#00838a"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "mango4",
+      "model": "realmango",
+      "position": "2.31 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box6_4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#00838a"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "mango5",
+      "model": "realmango",
+      "position": "3.26 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box6_5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#00838a"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "mango6",
+      "model": "realmango",
+      "position": "-0.54 0.65 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box6_6",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 6,
+        "color": "#00838a"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "num7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "7",
+        "height": 1.1,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.4 1.92 -5.68"
+    },
+    {
+      "id": "word7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SEVEN",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.3 -5.75"
+    },
+    {
+      "id": "hindi7",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सात",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange1",
+      "model": "realorange",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box7_1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange2",
+      "model": "realorange",
+      "position": "0.41 1.95 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box7_2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange3",
+      "model": "realorange",
+      "position": "1.36 1.95 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box7_3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#1557d6"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange4",
+      "model": "realorange",
+      "position": "2.31 1.95 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box7_4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#1557d6"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange5",
+      "model": "realorange",
+      "position": "3.26 1.95 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box7_5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#1557d6"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange6",
+      "model": "realorange",
+      "position": "-0.54 0.65 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box7_6",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 6,
+        "color": "#1557d6"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange7",
+      "model": "realorange",
+      "position": "0.41 0.65 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box7_7",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 7,
+        "color": "#1557d6"
+      },
+      "position": "0.41 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "num8",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "8",
+        "height": 1.1,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.4 1.92 -5.68"
+    },
+    {
+      "id": "word8",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EIGHT",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.3 -5.75"
+    },
+    {
+      "id": "hindi8",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball1",
+      "model": "realtennisball",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box8_1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball2",
+      "model": "realtennisball",
+      "position": "0.41 1.95 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box8_2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#7b2fbe"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball3",
+      "model": "realtennisball",
+      "position": "1.36 1.95 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box8_3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball4",
+      "model": "realtennisball",
+      "position": "2.31 1.95 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box8_4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#7b2fbe"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball5",
+      "model": "realtennisball",
+      "position": "3.26 1.95 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box8_5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#7b2fbe"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball6",
+      "model": "realtennisball",
+      "position": "-0.54 0.65 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box8_6",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 6,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball7",
+      "model": "realtennisball",
+      "position": "0.41 0.65 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box8_7",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 7,
+        "color": "#7b2fbe"
+      },
+      "position": "0.41 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball8",
+      "model": "realtennisball",
+      "position": "1.36 0.65 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.31
+    },
+    {
+      "id": "box8_8",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 8,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "num9",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "9",
+        "height": 1.1,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-2.4 1.92 -5.68"
+    },
+    {
+      "id": "word9",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NINE",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.3 -5.75"
+    },
+    {
+      "id": "hindi9",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नौ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "egg1",
+      "model": "realegg",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "box9_1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#cf1414"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "egg2",
+      "model": "realegg",
+      "position": "0.41 1.95 -5.67",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "box9_2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#cf1414"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "egg3",
+      "model": "realegg",
+      "position": "1.36 1.95 -5.67",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "box9_3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#cf1414"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "egg4",
+      "model": "realegg",
+      "position": "2.31 1.95 -5.67",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "box9_4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#cf1414"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "egg5",
+      "model": "realegg",
+      "position": "3.26 1.95 -5.67",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "box9_5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#cf1414"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "egg6",
+      "model": "realegg",
+      "position": "-0.54 0.65 -5.67",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "box9_6",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 6,
+        "color": "#cf1414"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "egg7",
+      "model": "realegg",
+      "position": "0.41 0.65 -5.67",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "box9_7",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 7,
+        "color": "#cf1414"
+      },
+      "position": "0.41 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "egg8",
+      "model": "realegg",
+      "position": "1.36 0.65 -5.67",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "box9_8",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 8,
+        "color": "#cf1414"
+      },
+      "position": "1.36 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "egg9",
+      "model": "realegg",
+      "position": "2.31 0.65 -5.67",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "box9_9",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 9,
+        "color": "#cf1414"
+      },
+      "position": "2.31 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "num10",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "10",
+        "height": 1.1,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f8a32",
+        "shadow": false
+      },
+      "position": "-2.4 1.92 -5.68"
+    },
+    {
+      "id": "word10",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TEN",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.3 -5.75"
+    },
+    {
+      "id": "hindi10",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "coconut1",
+      "model": "realcoconut",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.25
+    },
+    {
+      "id": "box10_1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#0f8a32"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "coconut2",
+      "model": "realcoconut",
+      "position": "0.41 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.25
+    },
+    {
+      "id": "box10_2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#0f8a32"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "coconut3",
+      "model": "realcoconut",
+      "position": "1.36 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.25
+    },
+    {
+      "id": "box10_3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "coconut4",
+      "model": "realcoconut",
+      "position": "2.31 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.25
+    },
+    {
+      "id": "box10_4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#0f8a32"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "coconut5",
+      "model": "realcoconut",
+      "position": "3.26 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.25
+    },
+    {
+      "id": "box10_5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#0f8a32"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "coconut6",
+      "model": "realcoconut",
+      "position": "-0.54 0.65 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.25
+    },
+    {
+      "id": "box10_6",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 6,
+        "color": "#0f8a32"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "coconut7",
+      "model": "realcoconut",
+      "position": "0.41 0.65 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.25
+    },
+    {
+      "id": "box10_7",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 7,
+        "color": "#0f8a32"
+      },
+      "position": "0.41 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "coconut8",
+      "model": "realcoconut",
+      "position": "1.36 0.65 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.25
+    },
+    {
+      "id": "box10_8",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 8,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "coconut9",
+      "model": "realcoconut",
+      "position": "2.31 0.65 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.25
+    },
+    {
+      "id": "box10_9",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 9,
+        "color": "#0f8a32"
+      },
+      "position": "2.31 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "coconut10",
+      "model": "realcoconut",
+      "position": "3.26 0.65 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.25
+    },
+    {
+      "id": "box10_10",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 10,
+        "color": "#0f8a32"
+      },
+      "position": "3.26 1.25 -5.988",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "show": [
+        "num1",
+        "word1",
+        "hindi1"
+      ],
+      "highlight": "num1",
+      "duration": 4500,
+      "script": {
+        "en": "This is the number 1.",
+        "hi": "यह अंक 1 है।",
+        "mr": "हा अंक 1 आहे.",
+        "or": "ଏହା ସଂଖ୍ୟା 1।"
+      },
+      "audio": "math-nur-numbers-1-10-s01.mp3"
+    },
+    {
+      "show": [
+        "num1",
+        "word1",
+        "hindi1",
+        "gift",
+        "box1_1"
+      ],
+      "highlight": "gift",
+      "duration": 3500,
+      "script": {
+        "hi": "1।",
+        "en": "1.",
+        "mr": "1.",
+        "or": "1।"
+      },
+      "audio": "math-nur-count-1-20-s01.mp3"
+    },
+    {
+      "show": [
+        "num1",
+        "word1",
+        "hindi1",
+        "gift",
+        "box1_1"
+      ],
+      "highlight": "num1",
+      "duration": 5500,
+      "script": {
+        "en": "1 gift.",
+        "hi": "1 उपहार।",
+        "mr": "1 भेट.",
+        "or": "1 ଉପହାର।"
+      },
+      "audio": "math-nur-numbers-1-10-s03.mp3"
+    },
+    {
+      "show": [
+        "num2",
+        "word2",
+        "hindi2"
+      ],
+      "highlight": "num2",
+      "duration": 4500,
+      "script": {
+        "en": "This is the number 2.",
+        "hi": "यह अंक 2 है।",
+        "mr": "हा अंक 2 आहे.",
+        "or": "ଏହା ସଂଖ୍ୟା 2।"
+      },
+      "audio": "math-nur-numbers-1-10-s04.mp3"
+    },
+    {
+      "show": [
+        "num2",
+        "word2",
+        "hindi2",
+        "football1",
+        "box2_1"
+      ],
+      "highlight": "football1",
+      "duration": 3500,
+      "script": {
+        "hi": "1।",
+        "en": "1.",
+        "mr": "1.",
+        "or": "1।"
+      },
+      "audio": "math-nur-count-1-20-s01.mp3"
+    },
+    {
+      "show": [
+        "num2",
+        "word2",
+        "hindi2",
+        "football1",
+        "box2_1",
+        "football2",
+        "box2_2"
+      ],
+      "highlight": "football2",
+      "duration": 3500,
+      "script": {
+        "hi": "2।",
+        "en": "2.",
+        "mr": "2.",
+        "or": "2।"
+      },
+      "audio": "math-nur-count-1-20-s02.mp3"
+    },
+    {
+      "show": [
+        "num2",
+        "word2",
+        "hindi2",
+        "football1",
+        "box2_1",
+        "football2",
+        "box2_2"
+      ],
+      "highlight": "num2",
+      "duration": 5500,
+      "script": {
+        "en": "2 footballs.",
+        "hi": "2 फ़ुटबॉल।",
+        "mr": "2 फुटबॉल.",
+        "or": "2 ଫୁଟବଲ।"
+      },
+      "audio": "math-nur-numbers-1-10-s07.mp3"
+    },
+    {
+      "show": [
+        "num3",
+        "word3",
+        "hindi3"
+      ],
+      "highlight": "num3",
+      "duration": 4500,
+      "script": {
+        "en": "This is the number 3.",
+        "hi": "यह अंक 3 है।",
+        "mr": "हा अंक 3 आहे.",
+        "or": "ଏହା ସଂଖ୍ୟା 3।"
+      },
+      "audio": "math-nur-numbers-1-10-s08.mp3"
+    },
+    {
+      "show": [
+        "num3",
+        "word3",
+        "hindi3",
+        "apple1",
+        "box3_1"
+      ],
+      "highlight": "apple1",
+      "duration": 3500,
+      "script": {
+        "hi": "1।",
+        "en": "1.",
+        "mr": "1.",
+        "or": "1।"
+      },
+      "audio": "math-nur-count-1-20-s01.mp3"
+    },
+    {
+      "show": [
+        "num3",
+        "word3",
+        "hindi3",
+        "apple1",
+        "box3_1",
+        "apple2",
+        "box3_2"
+      ],
+      "highlight": "apple2",
+      "duration": 3500,
+      "script": {
+        "hi": "2।",
+        "en": "2.",
+        "mr": "2.",
+        "or": "2।"
+      },
+      "audio": "math-nur-count-1-20-s02.mp3"
+    },
+    {
+      "show": [
+        "num3",
+        "word3",
+        "hindi3",
+        "apple1",
+        "box3_1",
+        "apple2",
+        "box3_2",
+        "apple3",
+        "box3_3"
+      ],
+      "highlight": "apple3",
+      "duration": 3500,
+      "script": {
+        "hi": "3।",
+        "en": "3.",
+        "mr": "3.",
+        "or": "3।"
+      },
+      "audio": "math-nur-count-1-20-s03.mp3"
+    },
+    {
+      "show": [
+        "num3",
+        "word3",
+        "hindi3",
+        "apple1",
+        "box3_1",
+        "apple2",
+        "box3_2",
+        "apple3",
+        "box3_3"
+      ],
+      "highlight": "num3",
+      "duration": 5500,
+      "script": {
+        "en": "3 apples.",
+        "hi": "3 सेब।",
+        "mr": "3 सफरचंदं.",
+        "or": "3 ସେଓ।"
+      },
+      "audio": "math-nur-numbers-1-10-s12.mp3"
+    },
+    {
+      "show": [
+        "num4",
+        "word4",
+        "hindi4"
+      ],
+      "highlight": "num4",
+      "duration": 4500,
+      "script": {
+        "en": "This is the number 4.",
+        "hi": "यह अंक 4 है।",
+        "mr": "हा अंक 4 आहे.",
+        "or": "ଏହା ସଂଖ୍ୟା 4।"
+      },
+      "audio": "math-nur-numbers-1-10-s13.mp3"
+    },
+    {
+      "show": [
+        "num4",
+        "word4",
+        "hindi4",
+        "banana1",
+        "box4_1"
+      ],
+      "highlight": "banana1",
+      "duration": 3500,
+      "script": {
+        "hi": "1।",
+        "en": "1.",
+        "mr": "1.",
+        "or": "1।"
+      },
+      "audio": "math-nur-count-1-20-s01.mp3"
+    },
+    {
+      "show": [
+        "num4",
+        "word4",
+        "hindi4",
+        "banana1",
+        "box4_1",
+        "banana2",
+        "box4_2"
+      ],
+      "highlight": "banana2",
+      "duration": 3500,
+      "script": {
+        "hi": "2।",
+        "en": "2.",
+        "mr": "2.",
+        "or": "2।"
+      },
+      "audio": "math-nur-count-1-20-s02.mp3"
+    },
+    {
+      "show": [
+        "num4",
+        "word4",
+        "hindi4",
+        "banana1",
+        "box4_1",
+        "banana2",
+        "box4_2",
+        "banana3",
+        "box4_3"
+      ],
+      "highlight": "banana3",
+      "duration": 3500,
+      "script": {
+        "hi": "3।",
+        "en": "3.",
+        "mr": "3.",
+        "or": "3।"
+      },
+      "audio": "math-nur-count-1-20-s03.mp3"
+    },
+    {
+      "show": [
+        "num4",
+        "word4",
+        "hindi4",
+        "banana1",
+        "box4_1",
+        "banana2",
+        "box4_2",
+        "banana3",
+        "box4_3",
+        "banana4",
+        "box4_4"
+      ],
+      "highlight": "banana4",
+      "duration": 3500,
+      "script": {
+        "hi": "4।",
+        "en": "4.",
+        "mr": "4.",
+        "or": "4।"
+      },
+      "audio": "math-nur-count-1-20-s04.mp3"
+    },
+    {
+      "show": [
+        "num4",
+        "word4",
+        "hindi4",
+        "banana1",
+        "box4_1",
+        "banana2",
+        "box4_2",
+        "banana3",
+        "box4_3",
+        "banana4",
+        "box4_4"
+      ],
+      "highlight": "num4",
+      "duration": 5500,
+      "script": {
+        "en": "4 bananas.",
+        "hi": "4 केले।",
+        "mr": "4 केळी.",
+        "or": "4 କଦଳୀ।"
+      },
+      "audio": "math-nur-numbers-1-10-s18.mp3"
+    },
+    {
+      "show": [
+        "num5",
+        "word5",
+        "hindi5"
+      ],
+      "highlight": "num5",
+      "duration": 4500,
+      "script": {
+        "en": "This is the number 5.",
+        "hi": "यह अंक 5 है।",
+        "mr": "हा अंक 5 आहे.",
+        "or": "ଏହା ସଂଖ୍ୟା 5।"
+      },
+      "audio": "math-nur-numbers-1-10-s19.mp3"
+    },
+    {
+      "show": [
+        "num5",
+        "word5",
+        "hindi5",
+        "cup1",
+        "box5_1"
+      ],
+      "highlight": "cup1",
+      "duration": 3500,
+      "script": {
+        "hi": "1।",
+        "en": "1.",
+        "mr": "1.",
+        "or": "1।"
+      },
+      "audio": "math-nur-count-1-20-s01.mp3"
+    },
+    {
+      "show": [
+        "num5",
+        "word5",
+        "hindi5",
+        "cup1",
+        "box5_1",
+        "cup2",
+        "box5_2"
+      ],
+      "highlight": "cup2",
+      "duration": 3500,
+      "script": {
+        "hi": "2।",
+        "en": "2.",
+        "mr": "2.",
+        "or": "2।"
+      },
+      "audio": "math-nur-count-1-20-s02.mp3"
+    },
+    {
+      "show": [
+        "num5",
+        "word5",
+        "hindi5",
+        "cup1",
+        "box5_1",
+        "cup2",
+        "box5_2",
+        "cup3",
+        "box5_3"
+      ],
+      "highlight": "cup3",
+      "duration": 3500,
+      "script": {
+        "hi": "3।",
+        "en": "3.",
+        "mr": "3.",
+        "or": "3।"
+      },
+      "audio": "math-nur-count-1-20-s03.mp3"
+    },
+    {
+      "show": [
+        "num5",
+        "word5",
+        "hindi5",
+        "cup1",
+        "box5_1",
+        "cup2",
+        "box5_2",
+        "cup3",
+        "box5_3",
+        "cup4",
+        "box5_4"
+      ],
+      "highlight": "cup4",
+      "duration": 3500,
+      "script": {
+        "hi": "4।",
+        "en": "4.",
+        "mr": "4.",
+        "or": "4।"
+      },
+      "audio": "math-nur-count-1-20-s04.mp3"
+    },
+    {
+      "show": [
+        "num5",
+        "word5",
+        "hindi5",
+        "cup1",
+        "box5_1",
+        "cup2",
+        "box5_2",
+        "cup3",
+        "box5_3",
+        "cup4",
+        "box5_4",
+        "cup5",
+        "box5_5"
+      ],
+      "highlight": "cup5",
+      "duration": 3500,
+      "script": {
+        "hi": "5।",
+        "en": "5.",
+        "mr": "5.",
+        "or": "5।"
+      },
+      "audio": "math-nur-count-1-20-s05.mp3"
+    },
+    {
+      "show": [
+        "num5",
+        "word5",
+        "hindi5",
+        "cup1",
+        "box5_1",
+        "cup2",
+        "box5_2",
+        "cup3",
+        "box5_3",
+        "cup4",
+        "box5_4",
+        "cup5",
+        "box5_5"
+      ],
+      "highlight": "num5",
+      "duration": 5500,
+      "script": {
+        "en": "5 cups.",
+        "hi": "5 प्याले।",
+        "mr": "5 कप.",
+        "or": "5 କପ।"
+      },
+      "audio": "math-nur-numbers-1-10-s25.mp3"
+    },
+    {
+      "show": [
+        "num6",
+        "word6",
+        "hindi6"
+      ],
+      "highlight": "num6",
+      "duration": 4500,
+      "script": {
+        "en": "This is the number 6.",
+        "hi": "यह अंक 6 है।",
+        "mr": "हा अंक 6 आहे.",
+        "or": "ଏହା ସଂଖ୍ୟା 6।"
+      },
+      "audio": "math-nur-numbers-1-10-s26.mp3"
+    },
+    {
+      "show": [
+        "num6",
+        "word6",
+        "hindi6",
+        "mango1",
+        "box6_1"
+      ],
+      "highlight": "mango1",
+      "duration": 3500,
+      "script": {
+        "hi": "1।",
+        "en": "1.",
+        "mr": "1.",
+        "or": "1।"
+      },
+      "audio": "math-nur-count-1-20-s01.mp3"
+    },
+    {
+      "show": [
+        "num6",
+        "word6",
+        "hindi6",
+        "mango1",
+        "box6_1",
+        "mango2",
+        "box6_2"
+      ],
+      "highlight": "mango2",
+      "duration": 3500,
+      "script": {
+        "hi": "2।",
+        "en": "2.",
+        "mr": "2.",
+        "or": "2।"
+      },
+      "audio": "math-nur-count-1-20-s02.mp3"
+    },
+    {
+      "show": [
+        "num6",
+        "word6",
+        "hindi6",
+        "mango1",
+        "box6_1",
+        "mango2",
+        "box6_2",
+        "mango3",
+        "box6_3"
+      ],
+      "highlight": "mango3",
+      "duration": 3500,
+      "script": {
+        "hi": "3।",
+        "en": "3.",
+        "mr": "3.",
+        "or": "3।"
+      },
+      "audio": "math-nur-count-1-20-s03.mp3"
+    },
+    {
+      "show": [
+        "num6",
+        "word6",
+        "hindi6",
+        "mango1",
+        "box6_1",
+        "mango2",
+        "box6_2",
+        "mango3",
+        "box6_3",
+        "mango4",
+        "box6_4"
+      ],
+      "highlight": "mango4",
+      "duration": 3500,
+      "script": {
+        "hi": "4।",
+        "en": "4.",
+        "mr": "4.",
+        "or": "4।"
+      },
+      "audio": "math-nur-count-1-20-s04.mp3"
+    },
+    {
+      "show": [
+        "num6",
+        "word6",
+        "hindi6",
+        "mango1",
+        "box6_1",
+        "mango2",
+        "box6_2",
+        "mango3",
+        "box6_3",
+        "mango4",
+        "box6_4",
+        "mango5",
+        "box6_5"
+      ],
+      "highlight": "mango5",
+      "duration": 3500,
+      "script": {
+        "hi": "5।",
+        "en": "5.",
+        "mr": "5.",
+        "or": "5।"
+      },
+      "audio": "math-nur-count-1-20-s05.mp3"
+    },
+    {
+      "show": [
+        "num6",
+        "word6",
+        "hindi6",
+        "mango1",
+        "box6_1",
+        "mango2",
+        "box6_2",
+        "mango3",
+        "box6_3",
+        "mango4",
+        "box6_4",
+        "mango5",
+        "box6_5",
+        "mango6",
+        "box6_6"
+      ],
+      "highlight": "mango6",
+      "duration": 4000,
+      "script": {
+        "hi": "6।",
+        "en": "6.",
+        "mr": "6.",
+        "or": "6।"
+      },
+      "audio": "math-nur-count-1-20-s06.mp3"
+    },
+    {
+      "show": [
+        "num6",
+        "word6",
+        "hindi6",
+        "mango1",
+        "box6_1",
+        "mango2",
+        "box6_2",
+        "mango3",
+        "box6_3",
+        "mango4",
+        "box6_4",
+        "mango5",
+        "box6_5",
+        "mango6",
+        "box6_6"
+      ],
+      "highlight": "num6",
+      "duration": 5500,
+      "script": {
+        "en": "6 mangoes.",
+        "hi": "6 आम।",
+        "mr": "6 आंबे.",
+        "or": "6 ଆମ୍ବ।"
+      },
+      "audio": "math-nur-numbers-1-10-s33.mp3"
+    },
+    {
+      "show": [
+        "num7",
+        "word7",
+        "hindi7"
+      ],
+      "highlight": "num7",
+      "duration": 4500,
+      "script": {
+        "en": "This is the number 7.",
+        "hi": "यह अंक 7 है।",
+        "mr": "हा अंक 7 आहे.",
+        "or": "ଏହା ସଂଖ୍ୟା 7।"
+      },
+      "audio": "math-nur-numbers-1-10-s34.mp3"
+    },
+    {
+      "show": [
+        "num7",
+        "word7",
+        "hindi7",
+        "orange1",
+        "box7_1"
+      ],
+      "highlight": "orange1",
+      "duration": 3500,
+      "script": {
+        "hi": "1।",
+        "en": "1.",
+        "mr": "1.",
+        "or": "1।"
+      },
+      "audio": "math-nur-count-1-20-s01.mp3"
+    },
+    {
+      "show": [
+        "num7",
+        "word7",
+        "hindi7",
+        "orange1",
+        "box7_1",
+        "orange2",
+        "box7_2"
+      ],
+      "highlight": "orange2",
+      "duration": 3500,
+      "script": {
+        "hi": "2।",
+        "en": "2.",
+        "mr": "2.",
+        "or": "2।"
+      },
+      "audio": "math-nur-count-1-20-s02.mp3"
+    },
+    {
+      "show": [
+        "num7",
+        "word7",
+        "hindi7",
+        "orange1",
+        "box7_1",
+        "orange2",
+        "box7_2",
+        "orange3",
+        "box7_3"
+      ],
+      "highlight": "orange3",
+      "duration": 3500,
+      "script": {
+        "hi": "3।",
+        "en": "3.",
+        "mr": "3.",
+        "or": "3।"
+      },
+      "audio": "math-nur-count-1-20-s03.mp3"
+    },
+    {
+      "show": [
+        "num7",
+        "word7",
+        "hindi7",
+        "orange1",
+        "box7_1",
+        "orange2",
+        "box7_2",
+        "orange3",
+        "box7_3",
+        "orange4",
+        "box7_4"
+      ],
+      "highlight": "orange4",
+      "duration": 3500,
+      "script": {
+        "hi": "4।",
+        "en": "4.",
+        "mr": "4.",
+        "or": "4।"
+      },
+      "audio": "math-nur-count-1-20-s04.mp3"
+    },
+    {
+      "show": [
+        "num7",
+        "word7",
+        "hindi7",
+        "orange1",
+        "box7_1",
+        "orange2",
+        "box7_2",
+        "orange3",
+        "box7_3",
+        "orange4",
+        "box7_4",
+        "orange5",
+        "box7_5"
+      ],
+      "highlight": "orange5",
+      "duration": 3500,
+      "script": {
+        "hi": "5।",
+        "en": "5.",
+        "mr": "5.",
+        "or": "5।"
+      },
+      "audio": "math-nur-count-1-20-s05.mp3"
+    },
+    {
+      "show": [
+        "num7",
+        "word7",
+        "hindi7",
+        "orange1",
+        "box7_1",
+        "orange2",
+        "box7_2",
+        "orange3",
+        "box7_3",
+        "orange4",
+        "box7_4",
+        "orange5",
+        "box7_5",
+        "orange6",
+        "box7_6"
+      ],
+      "highlight": "orange6",
+      "duration": 4000,
+      "script": {
+        "hi": "6।",
+        "en": "6.",
+        "mr": "6.",
+        "or": "6।"
+      },
+      "audio": "math-nur-count-1-20-s06.mp3"
+    },
+    {
+      "show": [
+        "num7",
+        "word7",
+        "hindi7",
+        "orange1",
+        "box7_1",
+        "orange2",
+        "box7_2",
+        "orange3",
+        "box7_3",
+        "orange4",
+        "box7_4",
+        "orange5",
+        "box7_5",
+        "orange6",
+        "box7_6",
+        "orange7",
+        "box7_7"
+      ],
+      "highlight": "orange7",
+      "duration": 3500,
+      "script": {
+        "hi": "7।",
+        "en": "7.",
+        "mr": "7.",
+        "or": "7।"
+      },
+      "audio": "math-nur-count-1-20-s07.mp3"
+    },
+    {
+      "show": [
+        "num7",
+        "word7",
+        "hindi7",
+        "orange1",
+        "box7_1",
+        "orange2",
+        "box7_2",
+        "orange3",
+        "box7_3",
+        "orange4",
+        "box7_4",
+        "orange5",
+        "box7_5",
+        "orange6",
+        "box7_6",
+        "orange7",
+        "box7_7"
+      ],
+      "highlight": "num7",
+      "duration": 5500,
+      "script": {
+        "en": "7 oranges.",
+        "hi": "7 संतरे।",
+        "mr": "7 संत्री.",
+        "or": "7 କମଳା।"
+      },
+      "audio": "math-nur-numbers-1-10-s42.mp3"
+    },
+    {
+      "show": [
+        "num8",
+        "word8",
+        "hindi8"
+      ],
+      "highlight": "num8",
+      "duration": 4500,
+      "script": {
+        "en": "This is the number 8.",
+        "hi": "यह अंक 8 है।",
+        "mr": "हा अंक 8 आहे.",
+        "or": "ଏହା ସଂଖ୍ୟା 8।"
+      },
+      "audio": "math-nur-numbers-1-10-s43.mp3"
+    },
+    {
+      "show": [
+        "num8",
+        "word8",
+        "hindi8",
+        "ball1",
+        "box8_1"
+      ],
+      "highlight": "ball1",
+      "duration": 3500,
+      "script": {
+        "hi": "1।",
+        "en": "1.",
+        "mr": "1.",
+        "or": "1।"
+      },
+      "audio": "math-nur-count-1-20-s01.mp3"
+    },
+    {
+      "show": [
+        "num8",
+        "word8",
+        "hindi8",
+        "ball1",
+        "box8_1",
+        "ball2",
+        "box8_2"
+      ],
+      "highlight": "ball2",
+      "duration": 3500,
+      "script": {
+        "hi": "2।",
+        "en": "2.",
+        "mr": "2.",
+        "or": "2।"
+      },
+      "audio": "math-nur-count-1-20-s02.mp3"
+    },
+    {
+      "show": [
+        "num8",
+        "word8",
+        "hindi8",
+        "ball1",
+        "box8_1",
+        "ball2",
+        "box8_2",
+        "ball3",
+        "box8_3"
+      ],
+      "highlight": "ball3",
+      "duration": 3500,
+      "script": {
+        "hi": "3।",
+        "en": "3.",
+        "mr": "3.",
+        "or": "3।"
+      },
+      "audio": "math-nur-count-1-20-s03.mp3"
+    },
+    {
+      "show": [
+        "num8",
+        "word8",
+        "hindi8",
+        "ball1",
+        "box8_1",
+        "ball2",
+        "box8_2",
+        "ball3",
+        "box8_3",
+        "ball4",
+        "box8_4"
+      ],
+      "highlight": "ball4",
+      "duration": 3500,
+      "script": {
+        "hi": "4।",
+        "en": "4.",
+        "mr": "4.",
+        "or": "4।"
+      },
+      "audio": "math-nur-count-1-20-s04.mp3"
+    },
+    {
+      "show": [
+        "num8",
+        "word8",
+        "hindi8",
+        "ball1",
+        "box8_1",
+        "ball2",
+        "box8_2",
+        "ball3",
+        "box8_3",
+        "ball4",
+        "box8_4",
+        "ball5",
+        "box8_5"
+      ],
+      "highlight": "ball5",
+      "duration": 3500,
+      "script": {
+        "hi": "5।",
+        "en": "5.",
+        "mr": "5.",
+        "or": "5।"
+      },
+      "audio": "math-nur-count-1-20-s05.mp3"
+    },
+    {
+      "show": [
+        "num8",
+        "word8",
+        "hindi8",
+        "ball1",
+        "box8_1",
+        "ball2",
+        "box8_2",
+        "ball3",
+        "box8_3",
+        "ball4",
+        "box8_4",
+        "ball5",
+        "box8_5",
+        "ball6",
+        "box8_6"
+      ],
+      "highlight": "ball6",
+      "duration": 4000,
+      "script": {
+        "hi": "6।",
+        "en": "6.",
+        "mr": "6.",
+        "or": "6।"
+      },
+      "audio": "math-nur-count-1-20-s06.mp3"
+    },
+    {
+      "show": [
+        "num8",
+        "word8",
+        "hindi8",
+        "ball1",
+        "box8_1",
+        "ball2",
+        "box8_2",
+        "ball3",
+        "box8_3",
+        "ball4",
+        "box8_4",
+        "ball5",
+        "box8_5",
+        "ball6",
+        "box8_6",
+        "ball7",
+        "box8_7"
+      ],
+      "highlight": "ball7",
+      "duration": 3500,
+      "script": {
+        "hi": "7।",
+        "en": "7.",
+        "mr": "7.",
+        "or": "7।"
+      },
+      "audio": "math-nur-count-1-20-s07.mp3"
+    },
+    {
+      "show": [
+        "num8",
+        "word8",
+        "hindi8",
+        "ball1",
+        "box8_1",
+        "ball2",
+        "box8_2",
+        "ball3",
+        "box8_3",
+        "ball4",
+        "box8_4",
+        "ball5",
+        "box8_5",
+        "ball6",
+        "box8_6",
+        "ball7",
+        "box8_7",
+        "ball8",
+        "box8_8"
+      ],
+      "highlight": "ball8",
+      "duration": 4000,
+      "script": {
+        "hi": "8।",
+        "en": "8.",
+        "mr": "8.",
+        "or": "8।"
+      },
+      "audio": "math-nur-count-1-20-s08.mp3"
+    },
+    {
+      "show": [
+        "num8",
+        "word8",
+        "hindi8",
+        "ball1",
+        "box8_1",
+        "ball2",
+        "box8_2",
+        "ball3",
+        "box8_3",
+        "ball4",
+        "box8_4",
+        "ball5",
+        "box8_5",
+        "ball6",
+        "box8_6",
+        "ball7",
+        "box8_7",
+        "ball8",
+        "box8_8"
+      ],
+      "highlight": "num8",
+      "duration": 5500,
+      "script": {
+        "en": "8 balls.",
+        "hi": "8 गेंदें।",
+        "mr": "8 चेंडू.",
+        "or": "8 ବଲ।"
+      },
+      "audio": "math-nur-numbers-1-10-s52.mp3"
+    },
+    {
+      "show": [
+        "num9",
+        "word9",
+        "hindi9"
+      ],
+      "highlight": "num9",
+      "duration": 4500,
+      "script": {
+        "en": "This is the number 9.",
+        "hi": "यह अंक 9 है।",
+        "mr": "हा अंक 9 आहे.",
+        "or": "ଏହା ସଂଖ୍ୟା 9।"
+      },
+      "audio": "math-nur-numbers-1-10-s53.mp3"
+    },
+    {
+      "show": [
+        "num9",
+        "word9",
+        "hindi9",
+        "egg1",
+        "box9_1"
+      ],
+      "highlight": "egg1",
+      "duration": 3500,
+      "script": {
+        "hi": "1।",
+        "en": "1.",
+        "mr": "1.",
+        "or": "1।"
+      },
+      "audio": "math-nur-count-1-20-s01.mp3"
+    },
+    {
+      "show": [
+        "num9",
+        "word9",
+        "hindi9",
+        "egg1",
+        "box9_1",
+        "egg2",
+        "box9_2"
+      ],
+      "highlight": "egg2",
+      "duration": 3500,
+      "script": {
+        "hi": "2।",
+        "en": "2.",
+        "mr": "2.",
+        "or": "2।"
+      },
+      "audio": "math-nur-count-1-20-s02.mp3"
+    },
+    {
+      "show": [
+        "num9",
+        "word9",
+        "hindi9",
+        "egg1",
+        "box9_1",
+        "egg2",
+        "box9_2",
+        "egg3",
+        "box9_3"
+      ],
+      "highlight": "egg3",
+      "duration": 3500,
+      "script": {
+        "hi": "3।",
+        "en": "3.",
+        "mr": "3.",
+        "or": "3।"
+      },
+      "audio": "math-nur-count-1-20-s03.mp3"
+    },
+    {
+      "show": [
+        "num9",
+        "word9",
+        "hindi9",
+        "egg1",
+        "box9_1",
+        "egg2",
+        "box9_2",
+        "egg3",
+        "box9_3",
+        "egg4",
+        "box9_4"
+      ],
+      "highlight": "egg4",
+      "duration": 3500,
+      "script": {
+        "hi": "4।",
+        "en": "4.",
+        "mr": "4.",
+        "or": "4।"
+      },
+      "audio": "math-nur-count-1-20-s04.mp3"
+    },
+    {
+      "show": [
+        "num9",
+        "word9",
+        "hindi9",
+        "egg1",
+        "box9_1",
+        "egg2",
+        "box9_2",
+        "egg3",
+        "box9_3",
+        "egg4",
+        "box9_4",
+        "egg5",
+        "box9_5"
+      ],
+      "highlight": "egg5",
+      "duration": 3500,
+      "script": {
+        "hi": "5।",
+        "en": "5.",
+        "mr": "5.",
+        "or": "5।"
+      },
+      "audio": "math-nur-count-1-20-s05.mp3"
+    },
+    {
+      "show": [
+        "num9",
+        "word9",
+        "hindi9",
+        "egg1",
+        "box9_1",
+        "egg2",
+        "box9_2",
+        "egg3",
+        "box9_3",
+        "egg4",
+        "box9_4",
+        "egg5",
+        "box9_5",
+        "egg6",
+        "box9_6"
+      ],
+      "highlight": "egg6",
+      "duration": 4000,
+      "script": {
+        "hi": "6।",
+        "en": "6.",
+        "mr": "6.",
+        "or": "6।"
+      },
+      "audio": "math-nur-count-1-20-s06.mp3"
+    },
+    {
+      "show": [
+        "num9",
+        "word9",
+        "hindi9",
+        "egg1",
+        "box9_1",
+        "egg2",
+        "box9_2",
+        "egg3",
+        "box9_3",
+        "egg4",
+        "box9_4",
+        "egg5",
+        "box9_5",
+        "egg6",
+        "box9_6",
+        "egg7",
+        "box9_7"
+      ],
+      "highlight": "egg7",
+      "duration": 3500,
+      "script": {
+        "hi": "7।",
+        "en": "7.",
+        "mr": "7.",
+        "or": "7।"
+      },
+      "audio": "math-nur-count-1-20-s07.mp3"
+    },
+    {
+      "show": [
+        "num9",
+        "word9",
+        "hindi9",
+        "egg1",
+        "box9_1",
+        "egg2",
+        "box9_2",
+        "egg3",
+        "box9_3",
+        "egg4",
+        "box9_4",
+        "egg5",
+        "box9_5",
+        "egg6",
+        "box9_6",
+        "egg7",
+        "box9_7",
+        "egg8",
+        "box9_8"
+      ],
+      "highlight": "egg8",
+      "duration": 4000,
+      "script": {
+        "hi": "8।",
+        "en": "8.",
+        "mr": "8.",
+        "or": "8।"
+      },
+      "audio": "math-nur-count-1-20-s08.mp3"
+    },
+    {
+      "show": [
+        "num9",
+        "word9",
+        "hindi9",
+        "egg1",
+        "box9_1",
+        "egg2",
+        "box9_2",
+        "egg3",
+        "box9_3",
+        "egg4",
+        "box9_4",
+        "egg5",
+        "box9_5",
+        "egg6",
+        "box9_6",
+        "egg7",
+        "box9_7",
+        "egg8",
+        "box9_8",
+        "egg9",
+        "box9_9"
+      ],
+      "highlight": "egg9",
+      "duration": 4000,
+      "script": {
+        "hi": "9।",
+        "en": "9.",
+        "mr": "9.",
+        "or": "9।"
+      },
+      "audio": "math-nur-count-1-20-s09.mp3"
+    },
+    {
+      "show": [
+        "num9",
+        "word9",
+        "hindi9",
+        "egg1",
+        "box9_1",
+        "egg2",
+        "box9_2",
+        "egg3",
+        "box9_3",
+        "egg4",
+        "box9_4",
+        "egg5",
+        "box9_5",
+        "egg6",
+        "box9_6",
+        "egg7",
+        "box9_7",
+        "egg8",
+        "box9_8",
+        "egg9",
+        "box9_9"
+      ],
+      "highlight": "num9",
+      "duration": 5500,
+      "script": {
+        "en": "9 eggs.",
+        "hi": "9 अंडे।",
+        "mr": "9 अंडी.",
+        "or": "9 ଅଣ୍ଡା।"
+      },
+      "audio": "math-nur-numbers-1-10-s63.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10"
+      ],
+      "highlight": "num10",
+      "duration": 4500,
+      "script": {
+        "en": "This is the number 10.",
+        "hi": "यह अंक 10 है।",
+        "mr": "हा अंक 10 आहे.",
+        "or": "ଏହା ସଂଖ୍ୟା 10।"
+      },
+      "audio": "math-nur-numbers-1-10-s64.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10",
+        "coconut1",
+        "box10_1"
+      ],
+      "highlight": "coconut1",
+      "duration": 3500,
+      "script": {
+        "hi": "1।",
+        "en": "1.",
+        "mr": "1.",
+        "or": "1।"
+      },
+      "audio": "math-nur-count-1-20-s01.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10",
+        "coconut1",
+        "box10_1",
+        "coconut2",
+        "box10_2"
+      ],
+      "highlight": "coconut2",
+      "duration": 3500,
+      "script": {
+        "hi": "2।",
+        "en": "2.",
+        "mr": "2.",
+        "or": "2।"
+      },
+      "audio": "math-nur-count-1-20-s02.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10",
+        "coconut1",
+        "box10_1",
+        "coconut2",
+        "box10_2",
+        "coconut3",
+        "box10_3"
+      ],
+      "highlight": "coconut3",
+      "duration": 3500,
+      "script": {
+        "hi": "3।",
+        "en": "3.",
+        "mr": "3.",
+        "or": "3।"
+      },
+      "audio": "math-nur-count-1-20-s03.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10",
+        "coconut1",
+        "box10_1",
+        "coconut2",
+        "box10_2",
+        "coconut3",
+        "box10_3",
+        "coconut4",
+        "box10_4"
+      ],
+      "highlight": "coconut4",
+      "duration": 3500,
+      "script": {
+        "hi": "4।",
+        "en": "4.",
+        "mr": "4.",
+        "or": "4।"
+      },
+      "audio": "math-nur-count-1-20-s04.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10",
+        "coconut1",
+        "box10_1",
+        "coconut2",
+        "box10_2",
+        "coconut3",
+        "box10_3",
+        "coconut4",
+        "box10_4",
+        "coconut5",
+        "box10_5"
+      ],
+      "highlight": "coconut5",
+      "duration": 3500,
+      "script": {
+        "hi": "5।",
+        "en": "5.",
+        "mr": "5.",
+        "or": "5।"
+      },
+      "audio": "math-nur-count-1-20-s05.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10",
+        "coconut1",
+        "box10_1",
+        "coconut2",
+        "box10_2",
+        "coconut3",
+        "box10_3",
+        "coconut4",
+        "box10_4",
+        "coconut5",
+        "box10_5",
+        "coconut6",
+        "box10_6"
+      ],
+      "highlight": "coconut6",
+      "duration": 4000,
+      "script": {
+        "hi": "6।",
+        "en": "6.",
+        "mr": "6.",
+        "or": "6।"
+      },
+      "audio": "math-nur-count-1-20-s06.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10",
+        "coconut1",
+        "box10_1",
+        "coconut2",
+        "box10_2",
+        "coconut3",
+        "box10_3",
+        "coconut4",
+        "box10_4",
+        "coconut5",
+        "box10_5",
+        "coconut6",
+        "box10_6",
+        "coconut7",
+        "box10_7"
+      ],
+      "highlight": "coconut7",
+      "duration": 3500,
+      "script": {
+        "hi": "7।",
+        "en": "7.",
+        "mr": "7.",
+        "or": "7।"
+      },
+      "audio": "math-nur-count-1-20-s07.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10",
+        "coconut1",
+        "box10_1",
+        "coconut2",
+        "box10_2",
+        "coconut3",
+        "box10_3",
+        "coconut4",
+        "box10_4",
+        "coconut5",
+        "box10_5",
+        "coconut6",
+        "box10_6",
+        "coconut7",
+        "box10_7",
+        "coconut8",
+        "box10_8"
+      ],
+      "highlight": "coconut8",
+      "duration": 4000,
+      "script": {
+        "hi": "8।",
+        "en": "8.",
+        "mr": "8.",
+        "or": "8।"
+      },
+      "audio": "math-nur-count-1-20-s08.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10",
+        "coconut1",
+        "box10_1",
+        "coconut2",
+        "box10_2",
+        "coconut3",
+        "box10_3",
+        "coconut4",
+        "box10_4",
+        "coconut5",
+        "box10_5",
+        "coconut6",
+        "box10_6",
+        "coconut7",
+        "box10_7",
+        "coconut8",
+        "box10_8",
+        "coconut9",
+        "box10_9"
+      ],
+      "highlight": "coconut9",
+      "duration": 4000,
+      "script": {
+        "hi": "9।",
+        "en": "9.",
+        "mr": "9.",
+        "or": "9।"
+      },
+      "audio": "math-nur-count-1-20-s09.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10",
+        "coconut1",
+        "box10_1",
+        "coconut2",
+        "box10_2",
+        "coconut3",
+        "box10_3",
+        "coconut4",
+        "box10_4",
+        "coconut5",
+        "box10_5",
+        "coconut6",
+        "box10_6",
+        "coconut7",
+        "box10_7",
+        "coconut8",
+        "box10_8",
+        "coconut9",
+        "box10_9",
+        "coconut10",
+        "box10_10"
+      ],
+      "highlight": "coconut10",
+      "duration": 4000,
+      "script": {
+        "hi": "10।",
+        "en": "10.",
+        "mr": "10.",
+        "or": "10।"
+      },
+      "audio": "math-nur-count-1-20-s10.mp3"
+    },
+    {
+      "show": [
+        "num10",
+        "word10",
+        "hindi10",
+        "coconut1",
+        "box10_1",
+        "coconut2",
+        "box10_2",
+        "coconut3",
+        "box10_3",
+        "coconut4",
+        "box10_4",
+        "coconut5",
+        "box10_5",
+        "coconut6",
+        "box10_6",
+        "coconut7",
+        "box10_7",
+        "coconut8",
+        "box10_8",
+        "coconut9",
+        "box10_9",
+        "coconut10",
+        "box10_10"
+      ],
+      "highlight": "num10",
+      "duration": 5500,
+      "script": {
+        "en": "10 coconuts.",
+        "hi": "10 नारियल।",
+        "mr": "10 नारळ.",
+        "or": "10 ନଡ଼ିଆ।"
+      },
+      "audio": "math-nur-numbers-1-10-s75.mp3"
+    }
+  ]
+}
