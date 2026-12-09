@@ -37,6 +37,8 @@ const SIMPLE_ON_PURPOSE = new Set([
   // The counting board's lit box, and the painter's things in colour land:
   // drawn so that their colour is exactly the colour named.
   'countlit', 'paintpot', 'paintsplash', 'paper', 'easelshelf',
+  // The solid shape pieces in shape land: a circle is a circle, there is nothing to download.
+  'shapepiece',
 ]);
 
 /** Why each stand-in is still a stand-in. One line, in plain words. */
