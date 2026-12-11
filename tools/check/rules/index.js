@@ -210,7 +210,25 @@ export const RULES = [
         .filter((prop) => prop.build === 'grassfield')
         .reduce((sum, prop) => sum + 12 * (prop.params?.count ?? 300), 0) / 2;
 
-      const geometry = placed + forest + grass;
+      // A crop field is drawn plants on a sheet of ridged soil: per plant, crossed
+      // cards (12 triangles), a dark patch under it (14) and, for a cabbage, a
+      // head (80); then the soil, eight triangles a metre of ridge, and the
+      // grass along the edge of the bed. Batched like the grass, and the fields
+      // of a farm lie on different sides of the child, so counted at half too.
+      const crops = (resolvedStage.props ?? [])
+        .filter((prop) => prop.build === 'croprows')
+        .reduce((sum, prop) => {
+          const { rows = 6, plants = 14, length = 14, gap = 1.3, crop = 'cabbage' } = prop.params ?? {};
+          const perPlant = 12 + 14 + (crop === 'cabbage' ? 80 : 0);
+          const soil = 2 + rows * Math.max(2, Math.round(length)) * 8;
+          const edge = 12 * Math.round((2 * (rows * gap + length)) / 0.42);
+          // The plants of a field that throws shadows (`castShadow` not false)
+          // are drawn a second time for the shadow map; soil and edge are not.
+          const shade = prop.castShadow === false || resolvedStage.shadows === false ? 0 : rows * plants * (perPlant - 14);
+          return sum + rows * plants * perPlant + soil + edge + shade;
+        }, 0) / 2;
+
+      const geometry = placed + forest + grass + crops;
 
       // Only shadow casters are drawn twice. A prop with `castShadow: false`
       // is submitted once, which is the whole point of turning it off.

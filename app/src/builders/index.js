@@ -50,6 +50,7 @@ import './sky.js';
 import './snow.js';
 import './volcano.js';
 import './grassfield.js';
+import './croprows.js';
 import './space.js';
 import './sports.js';
 import './street.js';

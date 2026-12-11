@@ -80,6 +80,7 @@ Their authors must be credited wherever this application is distributed.
 - **realbarn** — Sketchfab — "Barn" by patrakeevasveta
 - **realbasket** — Sketchfab — "Wicker basket" by Incg5764
 - **realbasketball** — Sketchfab — "Basketball Classic Standard Ball" by HQ3DMOD
+- **realbasketlight** — Sketchfab — "Wicker basket" by Incg5764
 - **realbear** — Sketchfab — "Realistic Animated Bear 3D Model" by WildMesh 3D
 - **realbee** — Sketchfab — "Bee" by 7SkyArtist
 - **realbeetroot** — Sketchfab — "Red Beetroot" by Bsmercantile5
@@ -94,6 +95,7 @@ Their authors must be credited wherever this application is distributed.
 - **realbowl** — Sketchfab — "Bowl with Soup" by mornaista
 - **realbridge** — Sketchfab — "Old bridge" by NoodlePoodle
 - **realbrinjal** — Sketchfab — "Eggplant (Game Ready / 2K PBR)" by Meerschaum Digital
+- **realbrinjal2** — Sketchfab — "Eggplant - Material Study" by buttr_toes
 - **realbucket** — Sketchfab — "Simple bucket rig" by Ben Boyle
 - **realbuffalo** — Sketchfab — "Water Buffalo" by kenchoo
 - **realbulldozer** — Sketchfab — "Bulldozer Photogrammetry" by bertanbaday
@@ -105,10 +107,12 @@ Their authors must be credited wherever this application is distributed.
 - **realcamel** — Sketchfab — "Camel" by eb78
 - **realcandybar** — Sketchfab — "Simple Chocolate Bar" by Blender3D
 - **realcapsicum** — Sketchfab — "Green bell pepper" by Lassi Kaukonen
+- **realcapsicumlight** — Sketchfab — "Green bell pepper" by Lassi Kaukonen
 - **realcar** — Sketchfab — "Milano '95 - Low poly model" by Daniel Zhabotinsky
 - **realcarddiamond** — Sketchfab — "Playing-Cards Symbols" by AnshiNoWara
 - **realcarrom** — Sketchfab — "Carrom board" by Cybertron B-127
 - **realcarrot** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
+- **realcarrot2** — Sketchfab — "Carrot" by SuperMopsek
 - **realcashew** — Sketchfab — "Cashew" by adityajaiswal9968
 - **realcat** — Sketchfab — "An Animated Cat" by Evil_Katz
 - **realcattail** — Sketchfab — "Cattails" by AlkaliDragon
@@ -123,6 +127,7 @@ Their authors must be credited wherever this application is distributed.
 - **realcomb** — Sketchfab — "CC0 - Hair Comb 6" by plaggy
 - **realcookie** — Sketchfab — "Cookie (School Project)" by Ole Gunnar Isager
 - **realcorn** — Sketchfab — "Real Corn On The Cob" by EdgarEncinas2022
+- **realcorncob** — Sketchfab — "Choclo" by JhonnMere
 - **realcrab** — Sketchfab — "Dancing Crab - Uca Mjoebergi" by Bohdan Lvov
 - **realcricketball** — Sketchfab — "Cricket Ball 3D Photoscan (Low Poly)" by TakeRefuge3D
 - **realcricketbat** — Sketchfab — "Cricket Bat(Sports)" by Rohit Pawar
@@ -169,6 +174,7 @@ Their authors must be credited wherever this application is distributed.
 - **realguitar** — Sketchfab — "DD Acoustic Guitar" by piscopancer
 - **realhandfan** — Sketchfab — "Chinese Hand Fan" by Alex Sanches
 - **realharmonium** — Sketchfab — "INDIAN HARMONIUM" by anandmohan662
+- **realhaybale** — Sketchfab — "Hay bale" by NoodlePoodle
 - **realheartballoon** — Sketchfab — "red heart balloon" by meowdiy
 - **realheartbox** — Sketchfab — "Chocolate Heart - Valentine´s Day" by ByapY
 - **realheartcandy** — Sketchfab — "heart shaped candy" by Nayuy 3D
@@ -258,6 +264,7 @@ Their authors must be credited wherever this application is distributed.
 - **realradish** — Sketchfab — "Radish" by KOREA HERITAGE SERVICE [KHS]
 - **realrange** — Sketchfab — "Snow Mountain Pack 01" by perryfactor6177258
 - **realraptor** — Sketchfab — "PBR Velociraptor (Animated)" by Ferocious Industries
+- **realredonion** — Sketchfab — "Red Onion (Game Ready / 2K PBR)" by Meerschaum Digital
 - **realredstar** — Sketchfab — "Christmas star" by AyoubBani
 - **realreeds** — Sketchfab — "Reed Plants Pack" by Nicholas-3D
 - **realrhino** — Sketchfab — "Animated Rhinoceros Walking Animal Loop" by LasquetiSpice
@@ -266,6 +273,7 @@ Their authors must be credited wherever this application is distributed.
 - **realrose** — Sketchfab — "Rose 3D" by Julialovehearts
 - **realsailboat** — Sketchfab — "Sailboat" by Sergei
 - **realsamosa** — Sketchfab — "Samosa 02 — Photogrammetry 3D Scan" by ScanWOW.com - Free 3D Scans
+- **realscarecrow** — Sketchfab — "Scarecrow" by Glowbox 3D
 - **realschoolbus** — Sketchfab — "School Bus" by Macaroni
 - **realseahorse** — Sketchfab — "Smoothie 3D + Blender Seahorse" by Jimmy Gunawan
 - **realsheep** — Sketchfab — "Sheep" by kenchoo
@@ -294,6 +302,7 @@ Their authors must be credited wherever this application is distributed.
 - **realtent** — Sketchfab — "Tent" by Tactical_Beard
 - **realtiger** — Sketchfab — "Tiger" by Blender Artist
 - **realtomato** — Sketchfab — "Day#19: Tomato" by JuanG3D
+- **realtomato2** — Sketchfab — "Tomato (game ready asset)" by Aparicio Silva 3D
 - **realtoothbrush** — Sketchfab — "Toothbrush.5" by Chizheo
 - **realtowel** — Sketchfab — "Toalla Doblada 2 (Materiales Editables)" by Formando Arquitectura
 - **realtractor** — Sketchfab — "Tractor" by le0tard
@@ -305,10 +314,12 @@ Their authors must be credited wherever this application is distributed.
 - **realtyre** — Sketchfab — "Used tire / tyre" by SusanKing
 - **realumbrella** — Sketchfab — "Beach Umbrella" by stealth86
 - **realvan** — Sketchfab — "French delivery van - Low poly model" by Daniel Zhabotinsky
+- **realvegrack** — Sketchfab — "Rustic Vegetable Display Rack 3D Model" by qanitaarif0207
 - **realviolin** — Sketchfab — "Violin" by RafalTlalka
 - **realvolcano** — Sketchfab — "Vulcão em erupção - Erupting volcano" by Walter Araujo
 - **realwatermelon** — Sketchfab — "Game Ready Fruit Asset Pack" by Meerschaum Digital
 - **realwhale** — Sketchfab — "Ballena" by pepetrincado
+- **realwheelbarrow** — Sketchfab — "Wooden Wheelbarrow" by Peter Nox
 - **realwindow** — Sketchfab — "Free Dirty Low Poly Window" by GameAssetsFin
 - **realwoman** — Sketchfab — "Sareewoman" by dk8026854
 - **realwoodtable** — Sketchfab — "Old Wooden Table" by MaX3Dd
@@ -362,6 +373,7 @@ No attribution is required for these. They are listed for the record.
 
 - Kenney — Food Kit 2.0
 - Kenney — Nature Kit 2.1
+- Made for this project — tools/build/cauliflower.py
 - Made here — one flat colour, the grass green of the Kenney Nature Kit palette
 - Openverse — "Alien Raptor Screeching" by Scpsea
 - Openverse — "Bee Buzzing" by JonCon_Library

@@ -15,20 +15,40 @@
  * Schema:
  *   period     seconds for one full turn (default 14)
  *   clockwise  seen from above (default false)
+ *   swing      degrees each way; 0 (the default) for full turns
+ *
+ * Some things have a face and a back that says nothing. A cauliflower is a
+ * white head on one side and a wall of leaves on the other; carried right
+ * round, for half of every turn the child is looking at leaves. With `swing`
+ * it rocks from side to side instead: still plainly a solid thing, and the
+ * side that names it never leaves the child.
  */
 AFRAME.registerComponent('turn', {
   schema: {
     period: { type: 'number', default: 14 },
     clockwise: { type: 'boolean', default: false },
+    swing: { type: 'number', default: 0 },
   },
 
   tick(_, dt) {
     const o = this.el.object3D;
-    if (!o.visible || this.data.period <= 0) return;
-    // The arrival owns the thing until it has landed.
-    if (this.el.components.arrive?.arriving()) return;
+    // The arrival owns the thing until it has landed, and a thing that is
+    // hidden and shown again starts its rocking again from facing the child.
+    if (!o.visible || this.data.period <= 0 || this.el.components.arrive?.arriving()) {
+      this.rocked = null;
+      return;
+    }
     // A long frame (a tab that was asleep) must not spin it half way round.
     const seconds = Math.min(dt, 100) / 1000;
-    o.rotation.y += ((Math.PI * 2) / this.data.period) * seconds * (this.data.clockwise ? -1 : 1);
+    const step = ((Math.PI * 2) / this.data.period) * seconds;
+    const way = this.data.clockwise ? -1 : 1;
+
+    if (this.data.swing > 0) {
+      this.rocked ??= { from: o.rotation.y, phase: 0 };
+      this.rocked.phase += step;
+      o.rotation.y = this.rocked.from + Math.sin(this.rocked.phase) * THREE.MathUtils.degToRad(this.data.swing) * way;
+      return;
+    }
+    o.rotation.y += step * way;
   },
 });

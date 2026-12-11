@@ -27,6 +27,15 @@ AFRAME.registerComponent('sky-environment', {
     src: { type: 'string' },
     /** Lighting strength, separate from how bright the backdrop looks. */
     intensity: { type: 'number', default: 1 },
+    /**
+     * Turn the sky about the upright, in degrees.
+     *
+     * The picture has its sun somewhere, and the land's sun light throws its
+     * shadows from wherever the kit puts it. If the two disagree a child who
+     * looks round sees the sun on one side and shadows falling towards it.
+     * A land that moves its sun turns the sky by the same angle.
+     */
+    turn: { type: 'number', default: 0 },
     /** Turn the sky to solid black without discarding it — the teacher's "eyes on me". */
     blackout: { type: 'boolean', default: false },
 
@@ -60,6 +69,12 @@ AFRAME.registerComponent('sky-environment', {
     if (!this.ready) return;
 
     const scene = this.el.object3D;
+
+    // The backdrop and the light it gives turn together, or the bright side of
+    // every object stops agreeing with the bright side of the sky.
+    const turn = THREE.MathUtils.degToRad(this.data.turn);
+    scene.backgroundRotation.set(0, turn, 0);
+    scene.environmentRotation.set(0, turn, 0);
 
     if (this.data.space) {
       this.dispose();
