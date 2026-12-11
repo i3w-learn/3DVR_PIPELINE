@@ -155,6 +155,8 @@ Their authors must be credited wherever this application is distributed.
 - **realfodder** — Sketchfab — "Hay bale" by NoodlePoodle
 - **realfox** — Sketchfab — "Animated Fox 3D Model" by AnimalMesh 3D
 - **realfries** — Sketchfab — "French fries tray" by Emm
+- **realfruitbowl** — Sketchfab — "Fruit Bowl" by Meerschaum Digital
+- **realfruitcart** — Sketchfab — "Low Poly African Market Cart–Fruit Vendor Stall" by KidBi-Gaming
 - **realgift** — Sketchfab — "Gift Box" by MaX3Dd
 - **realgiraffe** — Sketchfab — "Giraffe" by BlueMesh
 - **realglass** — Sketchfab — "Tall Drinking Glass" by AleixoAlonso
@@ -199,6 +201,7 @@ Their authors must be credited wherever this application is distributed.
 - **realmango** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
 - **realmangotree** — Sketchfab — "Mang Tree-01" by ASMA3D
 - **realmangotreefar** — Sketchfab — "Mang Tree-01" by ASMA3D
+- **realmarketstall** — Sketchfab — "Medieval Market Stall" by AspectStudios
 - **realmelonslice** — Sketchfab — "slice of watermelon" by sv1nks
 - **realmesa** — Sketchfab — "Table Mountain" by re-lar
 - **realmilkbottle** — Sketchfab — "Milk Container - Low Poly" by iKamik
@@ -221,6 +224,7 @@ Their authors must be credited wherever this application is distributed.
 - **realpalmfar** — Sketchfab — "Realistic Palm Tree 4 Free" by Next Spring
 - **realpalms** — Sketchfab — "Coconut Palm" by evolveduk
 - **realpalmtree** — Sketchfab — "Realistic Palm Tree Free" by Next Spring
+- **realpapaya** — Sketchfab — "Papaya 01 — Photogrammetry 3D Scan" by ScanWOW.com - Free 3D Scans
 - **realparasaur** — Sketchfab — "Parasaurolophus" by kenchoo
 - **realparrot** — Sketchfab — "parrot rebuilt" by kenchoo
 - **realpartyballoon** — Sketchfab — "Balloon" by wildheart107
@@ -239,6 +243,7 @@ Their authors must be credited wherever this application is distributed.
 - **realplate** — Sketchfab — "Decorated Dinner Plate" by EmilSan08
 - **realpolice** — Sketchfab — "Indian police" by Polymount
 - **realpolicecar** — Sketchfab — "Fairheaven LT '80 Cop Cruiser - Low poly model" by Daniel Zhabotinsky
+- **realpomegranate** — Sketchfab — "Pomegranate Fruit" by YuriyF
 - **realpopsicle** — Sketchfab — "fruit ice" by sv1nks
 - **realpot** — Sketchfab — "CC0 - Pan 3" by plaggy
 - **realpotato** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
@@ -306,6 +311,7 @@ Their authors must be credited wherever this application is distributed.
 - **realwhale** — Sketchfab — "Ballena" by pepetrincado
 - **realwindow** — Sketchfab — "Free Dirty Low Poly Window" by GameAssetsFin
 - **realwoman** — Sketchfab — "Sareewoman" by dk8026854
+- **realwoodtable** — Sketchfab — "Old Wooden Table" by MaX3Dd
 - **realxmastree** — Sketchfab — "Christmas Tree" by Julia Lemke
 - **realxylophone** — Sketchfab — "Toy Xylophone" by Brian Trepanier
 - **realyak** — Sketchfab — "yak" by toro ardido modelos 3d
