@@ -31,6 +31,12 @@ AFRAME.registerComponent('scene-look', {
     shadowMapSize: { type: 'number', default: 2048 },
     /** Half-width of the shadow camera's box, in metres. */
     shadowExtent: { type: 'number', default: 28 },
+    /**
+     * The middle of the shadow box. The child sits at 0 0 0 and looks along -z,
+     * so in a land that is all in front of them half of a box centred on the
+     * child lies behind their back, shading nothing they will look at first.
+     */
+    shadowCentre: { type: 'vec3', default: { x: 0, y: 0, z: 0 } },
   },
 
   init() {
@@ -42,7 +48,8 @@ AFRAME.registerComponent('scene-look', {
   /** A land can ask for a different shadow box; re-aim when it does. */
   update(old) {
     if (old.shadowExtent === undefined) return; // first call: init applies
-    if (old.shadowExtent === this.data.shadowExtent && old.shadowMapSize === this.data.shadowMapSize) return;
+    const moved = ['x', 'y', 'z'].some((axis) => old.shadowCentre?.[axis] !== this.data.shadowCentre[axis]);
+    if (old.shadowExtent === this.data.shadowExtent && old.shadowMapSize === this.data.shadowMapSize && !moved) return;
     const light = document.querySelector('#sun')?.getObject3D('light');
     if (light?.shadow.map) { light.shadow.map.dispose(); light.shadow.map = null; }
     this.apply();
@@ -84,6 +91,14 @@ AFRAME.registerComponent('scene-look', {
 
     light.castShadow = true;
     light.shadow.mapSize.setScalar(this.data.shadowMapSize);
+
+    // The sun shines from where its entity stands towards the middle of the
+    // box. Move the light and the point it aims at by the same step and the
+    // light still comes from the same side; only the box has moved.
+    const { x, y, z } = this.data.shadowCentre;
+    light.position.set(x, y, z);
+    light.target.position.set(x, y, z);
+    light.target.updateMatrixWorld();
 
     // A shadow camera is an orthographic box, and every metre of it spends
     // texels. Too tight and the main subject falls outside it and casts
@@ -148,8 +163,12 @@ AFRAME.registerComponent('shadowed', {
       // sun on it every tappable thing stood in front of a wall drew a grey
       // slab up the wall beside itself.
       const unseen = [].concat(object.material).every((m) => m && m.transparent && m.opacity === 0);
-      object.castShadow = this.data.cast && !unseen;
-      object.receiveShadow = this.data.receive && !unseen;
+      // A builder knows things about its own parts that a walk cannot see: a
+      // dark patch painted under a plant is already a shadow and must not
+      // throw another; a leaf on a flat card would shade itself in stripes.
+      // It says so on the mesh (`userData.castShadow` / `receiveShadow`: false).
+      object.castShadow = this.data.cast && !unseen && object.userData.castShadow !== false;
+      object.receiveShadow = this.data.receive && !unseen && object.userData.receiveShadow !== false;
       // A cut-out leaf has a hard, stair-stepped edge at its alpha cutoff.
       // With multisampling on, alpha-to-coverage lets the edge dissolve
       // across the samples instead, and a canopy stops looking like paper.

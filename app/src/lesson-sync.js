@@ -285,6 +285,7 @@ export class LessonSync {
     scene.setAttribute('scene-look', {
       shadowExtent: stage.shadow?.extent ?? 28,
       shadowMapSize: stage.shadow?.mapSize ?? 2048,
+      shadowCentre: stage.shadow?.centre ?? '0 0 0',
     });
 
     if (stage.fog) {
@@ -543,6 +544,7 @@ export class LessonSync {
     this.#elements.scene.setAttribute('sky-environment', {
       src: `assets/hdri/${sky.hdri}`,
       intensity: sky.intensity ?? 1,
+      turn: sky.turn ?? 0,
       space: false,
       blackout: false,
     });

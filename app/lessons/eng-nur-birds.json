@@ -1,235 +1,681 @@
 {
   "id": "eng-nur-birds",
   "template": "identify",
-  "stage": "outdoor",
+  "stage": "birdgarden",
+  "notes": "Ten birds in the bird garden, one at a time. \"Hello kids!\" first, over a few birds together. Then each bird alone on a tree stump, with its name in the air over it in solid letters and in Hindi, while the voice names it and says one thing about it (\"This is a crow. The crow is black.\"). All ten are far bigger than life so they can be seen from a bench, but the sparrow is still the smallest. No bird spins: each rocks a little from side to side on the stump, and moves as its model lets it. There is no peacock: the library has no realistic one. Words and layout both come from `node tools/build/birds.js`: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 10,
+    "why": "All ten birds and the flock of five are placed, but a step shows one of them; the checker counts them all at once, and twice over because the garden has sun shadows. Ten models stand in the garden where a place is allowed four: a garden is the things in it, and a lawn with nothing on it is a field."
+  },
   "objects": [
     {
-      "id": "crow",
-      "model": "realcrow",
-      "position": "-3.015 0.000 -1.342",
-      "rotation": "0 96 0",
-      "ring": 0.65,
-      "scale": "1.600 1.600 1.600",
-      "name": {
-        "en": "Crow",
-        "hi": "कौआ"
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BIRDS",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d9480f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "clip": "root|TakeOff",
-      "clipSpeed": 0.6
+      "position": "0 3.62 -4.7"
     },
     {
-      "id": "sparrow",
-      "model": "realsparrow",
-      "position": "-3.152 0.000 -2.925",
-      "rotation": "0 77 0",
-      "ring": 0.289,
-      "scale": "1.600 1.600 1.600",
-      "name": {
-        "en": "Sparrow",
-        "hi": "गौरैया"
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पक्षी",
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "clip": "SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Look",
-      "clipSpeed": 0.8
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
-      "id": "pigeon",
-      "model": "realpigeon",
-      "position": "-1.564 0.000 -2.906",
-      "rotation": "0 58 0",
-      "ring": 0.456,
-      "scale": "1.600 1.600 1.600",
-      "name": {
-        "en": "Pigeon",
-        "hi": "कबूतर"
-      },
-      "clip": "SKM_Pigeon|SKM_Pigeon|Pigeon_Look",
-      "clipSpeed": 0.8,
-      "wander": {
-        "walk": "SKM_Pigeon|SKM_Pigeon|Pigeon_Walk",
-        "idle": "SKM_Pigeon|SKM_Pigeon|Pigeon_Look",
-        "radius": 1.2,
-        "speed": 0.2,
-        "pause": 4000,
-        "stopDistance": 1.2,
-        "stayFor": 12000
-      }
-    },
-    {
-      "id": "parrot",
+      "id": "flockParrot",
       "model": "realparrot",
-      "position": "-0.704 0.000 -4.242",
-      "rotation": "0 39 0",
-      "ring": 0.61,
-      "scale": "1.600 1.600 1.600",
-      "name": {
-        "en": "Parrot",
-        "hi": "तोता"
-      },
+      "position": "0 0.88 -4.3",
+      "scale": "2.4 2.4 2.4",
+      "arrive": "pop",
       "clip": "Land",
       "clipSpeed": 0.6
     },
     {
-      "id": "peacock",
-      "build": "peacock",
+      "id": "flockHen",
+      "model": "realhen",
+      "position": "-2.05 0 -3.95",
+      "scale": "2.2 2.2 2.2",
+      "arrive": "pop",
+      "rotation": "0 35 0",
+      "clip": "peck_idle2"
+    },
+    {
+      "id": "flockDuck",
+      "model": "realduck",
+      "position": "2 0 -3.9",
+      "scale": "2.4 2.4 2.4",
+      "arrive": "pop",
+      "rotation": "0 -30 0",
+      "clip": "walk",
+      "clipSpeed": 0.6
+    },
+    {
+      "id": "flockPigeon",
+      "model": "realpigeon2",
+      "position": "-1 0 -3",
+      "scale": "3 3 3",
+      "arrive": "pop",
+      "rotation": "0 25 0",
+      "clip": "Animation"
+    },
+    {
+      "id": "flockSparrow",
+      "model": "realsparrow2",
+      "position": "0.95 0 -2.95",
+      "scale": "3.2 3.2 3.2",
+      "arrive": "pop",
+      "rotation": "0 -15 0"
+    },
+    {
+      "id": "wordCrow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "height": 1.25
+        "char": "CROW",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#2b2b2b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.541 0.000 -3.255",
-      "rotation": "0 -9 0",
-      "name": {
-        "en": "Peacock",
-        "hi": "मोर"
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiCrow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कौआ",
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "ring": 0.55
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow",
+      "model": "realcrow",
+      "position": "0 0.88 -4.3",
+      "scale": "5 5 5",
+      "arrive": "pop",
+      "clip": "root|TakeOff",
+      "clipSpeed": 0.6,
+      "turn": {
+        "period": 10,
+        "swing": 30
+      }
+    },
+    {
+      "id": "wordSparrow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SPARROW",
+        "height": 0.71,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#9c6426",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiSparrow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गौरैया",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "sparrow",
+      "model": "realsparrow2",
+      "position": "0 0.88 -4.3",
+      "scale": "5 5 5",
+      "arrive": "pop",
+      "turn": {
+        "period": 10,
+        "swing": 30
+      }
+    },
+    {
+      "id": "wordPigeon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PIGEON",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#7b3fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiPigeon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कबूतर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "pigeon",
+      "model": "realpigeon2",
+      "position": "0 0.88 -4.3",
+      "scale": "4.5 4.5 4.5",
+      "arrive": "pop",
+      "clip": "Animation",
+      "turn": {
+        "period": 10,
+        "swing": 30
+      }
+    },
+    {
+      "id": "wordParrot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PARROT",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1456b8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiParrot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तोता",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "parrot",
+      "model": "realparrot",
+      "position": "0 0.93 -4.3",
+      "scale": "2.5 2.5 2.5",
+      "arrive": "pop",
+      "clip": "Land",
+      "clipSpeed": 0.6,
+      "turn": {
+        "period": 10,
+        "swing": 30
+      }
+    },
+    {
+      "id": "wordHen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HEN",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#b3261e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiHen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुर्गी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hen",
+      "model": "realhen",
+      "position": "0 0.88 -4.3",
+      "scale": "3.3 3.3 3.3",
+      "arrive": "pop",
+      "clip": "peck_idle2",
+      "turn": {
+        "period": 10,
+        "swing": 30
+      }
+    },
+    {
+      "id": "wordOwl",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OWL",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#8a5a1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiOwl",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उल्लू",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "owl",
       "model": "realowl",
-      "position": "2.038 0.000 -3.787",
-      "rotation": "0 -58 0",
-      "ring": 0.251,
-      "scale": "1.600 1.600 1.600",
-      "name": {
-        "en": "Owl",
-        "hi": "उल्लू"
+      "position": "0 0.88 -4.3",
+      "scale": "3.5 3.5 3.5",
+      "arrive": "pop",
+      "turn": {
+        "period": 10,
+        "swing": 30
       }
+    },
+    {
+      "id": "wordDuck",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DUCK",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#0f7a4a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiDuck",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बत्तख",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "duck",
       "model": "realduck",
-      "position": "2.419 0.000 -2.245",
-      "rotation": "0 -77 0",
-      "ring": 0.514,
-      "scale": "1.600 1.600 1.600",
-      "name": {
-        "en": "Duck",
-        "hi": "बत्तख"
-      },
+      "position": "0 0.88 -4.3",
+      "scale": "3.7 3.7 3.7",
+      "arrive": "pop",
       "clip": "walk",
       "clipSpeed": 0.8,
-      "wander": {
-        "walk": "walk",
-        "idle": "walk",
-        "radius": 1.5,
-        "speed": 0.22,
-        "pause": 900,
-        "stopDistance": 1.4,
-        "stayFor": 12000
+      "turn": {
+        "period": 10,
+        "swing": 30
       }
+    },
+    {
+      "id": "wordEagle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EAGLE",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#5b3a1e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiEagle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चील",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "eagle",
       "model": "realeagle",
-      "position": "4.600 2.400 -4.800",
-      "rotation": "0 -40 0",
-      "ring": 1.03,
-      "scale": "1.309 1.309 1.309",
-      "name": {
-        "en": "Eagle",
-        "hi": "चील"
+      "position": "0 1.18 -4.3",
+      "scale": "1.8 1.8 1.8",
+      "arrive": "pop",
+      "rotation": "0 180 0",
+      "turn": {
+        "period": 10,
+        "swing": 30
+      }
+    },
+    {
+      "id": "wordFlamingo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLAMINGO",
+        "height": 0.65,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e0457b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "clip": "motion4",
-      "clipSpeed": 0.7
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiFlamingo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "राजहंस",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "flamingo",
+      "model": "realflamingo",
+      "position": "0 0.88 -4.3",
+      "scale": "1.45 1.45 1.45",
+      "arrive": "pop",
+      "clip": "Animation",
+      "turn": {
+        "period": 10,
+        "swing": 30
+      }
+    },
+    {
+      "id": "wordPenguin",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PENGUIN",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1f2f55",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiPenguin",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पेंगुइन",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "penguin",
+      "model": "realpenguin",
+      "position": "0 0.96 -4.3",
+      "scale": "2.6 2.6 2.6",
+      "arrive": "pop",
+      "clip": "Idle",
+      "turn": {
+        "period": 10,
+        "swing": 30
+      }
     }
   ],
   "steps": [
     {
-      "duration": 8000,
+      "duration": 6500,
       "script": {
-        "hi": "ये पक्षी हैं। पक्षियों के पंख होते हैं, और वे उड़ते हैं।",
-        "en": "These are birds. Birds have wings, and they fly.",
-        "mr": "हे पक्षी आहेत. पक्ष्यांना पंख असतात, आणि ते उडतात.",
-        "or": "ଏମାନେ ପକ୍ଷୀ। ପକ୍ଷୀମାନଙ୍କର ଡେଣା ଥାଏ, ଆଉ ସେମାନେ ଉଡ଼ନ୍ତି।"
+        "hi": "नमस्ते बच्चो! आज हम पक्षियों के नाम सीखेंगे।",
+        "en": "Hello kids! Today we will learn the names of birds.",
+        "mr": "नमस्ते मुलांनो! आज आपण पक्ष्यांची नावं शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ପକ୍ଷୀମାନଙ୍କର ନାମ ଶିଖିବା।"
       },
-      "audio": "eng-nur-birds-s01.mp3"
+      "audio": "eng-nur-birds-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello",
+        "flockParrot",
+        "flockHen",
+        "flockDuck",
+        "flockPigeon",
+        "flockSparrow"
+      ]
     },
     {
-      "highlight": "crow",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "यह कौआ है। कौआ काला होता है।",
         "en": "This is a crow. The crow is black.",
         "mr": "हा कावळा आहे. कावळा काळा असतो.",
         "or": "ଏହା ଏକ କୁଆ। କୁଆ କଳା।"
       },
-      "audio": "eng-nur-birds-s02.mp3"
+      "audio": "eng-nur-birds-s02.mp3",
+      "show": [
+        "wordCrow",
+        "hindiCrow",
+        "crow"
+      ]
     },
     {
-      "highlight": "sparrow",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "यह गौरैया है। यह छोटी चिड़िया है।",
         "en": "This is a sparrow. It is a little bird.",
         "mr": "ही चिमणी आहे. हा छोटासा पक्षी आहे.",
         "or": "ଏହା ଏକ ଘରଚଟିଆ। ଏହା ଗୋଟିଏ ଛୋଟ ପକ୍ଷୀ।"
       },
-      "audio": "eng-nur-birds-s03.mp3"
+      "audio": "eng-nur-birds-s03.mp3",
+      "show": [
+        "wordSparrow",
+        "hindiSparrow",
+        "sparrow"
+      ]
     },
     {
-      "highlight": "pigeon",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
-        "hi": "यह कबूतर है।",
-        "en": "This is a pigeon.",
-        "mr": "हे कबूतर आहे.",
-        "or": "ଏହା ଏକ ପାରା।"
+        "hi": "यह कबूतर है। कबूतर सलेटी रंग का होता है।",
+        "en": "This is a pigeon. The pigeon is grey.",
+        "mr": "हे कबूतर आहे. कबूतर करड्या रंगाचं असतं.",
+        "or": "ଏହା ଏକ ପାରା। ପାରା ଧୂସର ରଙ୍ଗର।"
       },
-      "audio": "eng-nur-birds-s04.mp3"
+      "audio": "eng-nur-birds-s04.mp3",
+      "show": [
+        "wordPigeon",
+        "hindiPigeon",
+        "pigeon"
+      ]
     },
     {
-      "highlight": "parrot",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "यह तोता है। तोते के पंख रंग-बिरंगे हैं।",
         "en": "This is a parrot. The parrot has bright feathers.",
         "mr": "हा पोपट आहे. पोपटाची पिसं रंगीबेरंगी असतात.",
         "or": "ଏହା ଏକ ଶୁଆ। ଶୁଆର ପର ରଙ୍ଗବେରଙ୍ଗ।"
       },
-      "audio": "eng-nur-birds-s05.mp3"
+      "audio": "eng-nur-birds-s05.mp3",
+      "show": [
+        "wordParrot",
+        "hindiParrot",
+        "parrot"
+      ]
     },
     {
-      "highlight": "peacock",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
-        "hi": "यह मोर है। मोर हमारा राष्ट्रीय पक्षी है।",
-        "en": "This is a peacock. The peacock is our national bird.",
-        "mr": "हा मोर आहे. मोर आपला राष्ट्रीय पक्षी आहे.",
-        "or": "ଏହା ଏକ ମୟୂର। ମୟୂର ଆମର ଜାତୀୟ ପକ୍ଷୀ।"
+        "hi": "यह मुर्गी है। मुर्गी अंडे देती है।",
+        "en": "This is a hen. The hen lays eggs.",
+        "mr": "ही कोंबडी आहे. कोंबडी अंडी देते.",
+        "or": "ଏହା ଏକ କୁକୁଡ଼ା। କୁକୁଡ଼ା ଅଣ୍ଡା ଦିଏ।"
       },
-      "audio": "eng-nur-birds-s06.mp3"
+      "audio": "eng-nur-birds-s06.mp3",
+      "show": [
+        "wordHen",
+        "hindiHen",
+        "hen"
+      ]
     },
     {
-      "highlight": "owl",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "यह उल्लू है। उल्लू रात को जागता है।",
         "en": "This is an owl. The owl is awake at night.",
         "mr": "हे घुबड आहे. घुबड रात्री जागं असतं.",
         "or": "ଏହା ଏକ ପେଚା। ପେଚା ରାତିରେ ଜାଗି ରହେ।"
       },
-      "audio": "eng-nur-birds-s07.mp3"
+      "audio": "eng-nur-birds-s07.mp3",
+      "show": [
+        "wordOwl",
+        "hindiOwl",
+        "owl"
+      ]
     },
     {
-      "highlight": "duck",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "यह बत्तख है। बत्तख पानी में तैरती है।",
         "en": "This is a duck. The duck swims in water.",
         "mr": "हे बदक आहे. बदक पाण्यात पोहतं.",
         "or": "ଏହା ଏକ ବତକ। ବତକ ପାଣିରେ ପହଁରେ।"
       },
-      "audio": "eng-nur-birds-s08.mp3"
+      "audio": "eng-nur-birds-s08.mp3",
+      "show": [
+        "wordDuck",
+        "hindiDuck",
+        "duck"
+      ]
     },
     {
-      "highlight": "eagle",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "यह चील है। चील बहुत ऊँचा उड़ती है।",
         "en": "This is an eagle. The eagle flies very high.",
         "mr": "हा गरुड आहे. गरुड खूप उंच उडतो.",
         "or": "ଏହା ଏକ ଚିଲ। ଚିଲ ବହୁତ ଉଚ୍ଚରେ ଉଡ଼େ।"
       },
-      "audio": "eng-nur-birds-s09.mp3"
+      "audio": "eng-nur-birds-s09.mp3",
+      "show": [
+        "wordEagle",
+        "hindiEagle",
+        "eagle"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह राजहंस है। राजहंस गुलाबी होता है।",
+        "en": "This is a flamingo. The flamingo is pink.",
+        "mr": "हा रोहित पक्षी आहे. रोहित पक्षी गुलाबी असतो.",
+        "or": "ଏହା ଏକ ଫ୍ଲେମିଙ୍ଗୋ। ଫ୍ଲେମିଙ୍ଗୋ ଗୋଲାପୀ।"
+      },
+      "audio": "eng-nur-birds-s10.mp3",
+      "show": [
+        "wordFlamingo",
+        "hindiFlamingo",
+        "flamingo"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह पेंगुइन है। पेंगुइन उड़ नहीं सकता।",
+        "en": "This is a penguin. The penguin cannot fly.",
+        "mr": "हा पेंग्विन आहे. पेंग्विन उडू शकत नाही.",
+        "or": "ଏହା ଏକ ପେଙ୍ଗୁଇନ। ପେଙ୍ଗୁଇନ ଉଡ଼ିପାରେ ନାହିଁ।"
+      },
+      "audio": "eng-nur-birds-s11.mp3",
+      "show": [
+        "wordPenguin",
+        "hindiPenguin",
+        "penguin"
+      ]
     }
   ]
 }

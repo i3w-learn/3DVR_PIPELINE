@@ -42,10 +42,18 @@ AFRAME.registerComponent('dunes', {
     arc: { type: 'number', default: 360 },
     facing: { type: 'number', default: 180 },
     seed: { type: 'number', default: 3 },
+    /**
+     * No shine at all. Sand glints towards a low sun and should; grass does
+     * not, and with the sun low and to one side a meadow wearing the grass
+     * roughness map showed a pale wet-looking streak all the way to the hills.
+     */
+    matte: { type: 'boolean', default: false },
+    /** A colour the texture is dyed with (multiplied): the same mossy earth is a dry plain left alone and a jungle floor dyed green. */
+    tint: { type: 'color', default: '#ffffff' },
   },
 
   init() {
-    const { radius, inner, height, texture, repeat, arc, facing, seed } = this.data;
+    const { radius, inner, height, texture, repeat, arc, facing, seed, matte, tint } = this.data;
     const random = seeded(seed);
 
     // A handful of broad sine waves at odd angles. Summed, they make mounds
@@ -104,7 +112,8 @@ AFRAME.registerComponent('dunes', {
       map: map('color', true),
       normalMap: map('normal'),
       normalScale: new THREE.Vector2(0.9, 0.9),
-      roughnessMap: map('rough'),
+      color: new THREE.Color(tint),
+      roughnessMap: matte ? null : map('rough'),
       aoMap: map('ao'),
       roughness: 1,
       metalness: 0,

@@ -21,6 +21,8 @@
  *                                   record again every clip another voice made;
  *                                   can be stopped and run again, and carries on
  *   node tools/build-narration.js or --provider gemini
+ *   node tools/build/narration.js hi --provider parler --only eng-nur-birds
+ *                                   only the clips of the lessons whose name starts so
  *
  * See docs/CONTENT-CREATION-PIPELINE.md §3 Station 5.
  */
@@ -41,6 +43,7 @@ async function main() {
   const force = flags.includes('--force');
   const change = flags.includes('--switch');
   const providerName = flagValue(flags, '--provider') ?? 'system';
+  const only = flagValue(flags, '--only');
 
   if (!lang) {
     console.error(
@@ -80,6 +83,7 @@ async function main() {
   const unsayable = [];
 
   for (const [file, { text, where }] of lines) {
+    if (only && !file.startsWith(only)) continue;
     const target = path.join(outDir, file);
     const say = spoken(text, lang);
 
