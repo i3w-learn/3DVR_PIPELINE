@@ -1,0 +1,214 @@
+{
+  "id": "rainmeadow",
+  "_comment": "The place of the rainbow lesson: a meadow among green hills, just after rain. The child stands in the grass with a wide open sky ahead, which is where the rainbow comes; puddles lie in the grass, a pond is ahead and to the right, a fence with sheep behind it runs down the left, and there is a barn to the right and a bench behind. Nothing tall stands in the middle of the view: the near trees are well out to the sides, and the far trees ahead are small and low on the hills, so the whole of the bow is seen.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from."
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: the trees, the fence, the sheep and the flowers all throw clear shadows to the right, across the grass the child is looking at. (A rainbow is seen with the sun behind you; so is this one.) The lesson turns this light down while it rains: see `overcast` in app/src/builders/rainbow.js."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#6b6a48",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 32,
+    "far": 112
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 22,
+    "mapSize": 3072,
+    "centre": "0 0 -7",
+    "_comment": "The box is centred seven metres in front of the child: the meadow is in front of them, and the far end of the fence should throw its shadow too."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Green hills all round.",
+      "params": { "texture": "grass", "radius": 115, "inner": 30, "height": 7.5, "repeat": 38, "arc": 360, "facing": 0, "seed": 23, "matte": true }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Far trees on the hills to the sides and behind: everywhere but the part of the sky the rainbow stands in.",
+      "params": { "model": "realmangotreefar", "count": 16, "inner": 42, "outer": 74, "arc": 236, "facing": 180, "height": 10, "seed": 17 }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Ahead, the trees stand beyond the rainbow and only their tops show over the hills: they are under the bow and behind it, never across it.",
+      "params": { "model": "realmangotreefar", "count": 12, "inner": 61, "outer": 84, "arc": 124, "facing": 0, "height": 9.5, "seed": 29 }
+    },
+
+    { "model": "realmangotree", "position": "-12 0 -5.5", "rotation": "0 40 0", "scale": "1.25 1.25 1.25", "contact": false, "_comment": "The big tree on the left: its shadow lies across the meadow." },
+    { "model": "realmangotree", "position": "-20 0 -14.5", "rotation": "0 130 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realmangotree", "position": "13 0 -6", "rotation": "0 250 0", "scale": "1.2 1.2 1.2", "contact": false },
+    { "model": "realmangotree", "position": "-15.5 0 7", "rotation": "0 200 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realmangotree", "position": "-5.5 0 13", "rotation": "0 300 0", "scale": "1.2 1.2 1.2", "contact": false, "castShadow": false },
+    { "model": "realmangotree", "position": "10 0 12", "rotation": "0 80 0", "scale": "1.15 1.15 1.15", "contact": false, "castShadow": false },
+
+    {
+      "build": "waterbody",
+      "position": "5.6 0 -12.5",
+      "rotation": "0 12 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The pond, full after the rain.",
+      "params": { "shape": "pond", "radius": 3.1, "stretch": 1.5 }
+    },
+    { "model": "reallotus", "position": "4.2 0.08 -11.8", "rotation": "0 68 0", "scale": "1.7 1.7 1.7", "contact": false, "castShadow": false },
+    {
+      "build": "treeline",
+      "position": "5.6 0 -12.5",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Bulrushes along the far bank.",
+      "params": { "model": "realcattail", "count": 5, "inner": 3.6, "outer": 4.9, "arc": 150, "facing": 30, "height": 1.6, "seed": 2 }
+    },
+    { "model": "realboulder", "position": "1.4 0 -10.6", "rotation": "0 30 0", "scale": "1.5 1.5 1.5" },
+
+    {
+      "build": "waterbody",
+      "position": "-2.7 0 -5.6",
+      "rotation": "0 25 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Puddles in the grass: it has just rained.",
+      "params": { "shape": "pond", "radius": 0.62, "stretch": 1.55, "mud": "#5a5236" }
+    },
+    {
+      "build": "waterbody",
+      "position": "2.3 0 -7.2",
+      "rotation": "0 -30 0",
+      "contact": false,
+      "castShadow": false,
+      "params": { "shape": "pond", "radius": 0.5, "stretch": 1.7, "mud": "#5a5236" }
+    },
+    {
+      "build": "waterbody",
+      "position": "-0.6 0 -9.4",
+      "rotation": "0 70 0",
+      "contact": false,
+      "castShadow": false,
+      "params": { "shape": "pond", "radius": 0.72, "stretch": 1.4, "mud": "#5a5236" }
+    },
+    {
+      "build": "waterbody",
+      "position": "3.4 0 3.6",
+      "rotation": "0 10 0",
+      "contact": false,
+      "castShadow": false,
+      "params": { "shape": "pond", "radius": 0.6, "stretch": 1.6, "mud": "#5a5236" }
+    },
+
+    { "model": "realfence", "position": "-7.6 0 0.67", "rotation": "0 90 0", "scale": "1.15 1.15 1.15", "contact": false, "_comment": "The fence down the left of the meadow, and across its far end." },
+    { "model": "realfence", "position": "-7.6 0 -2.67", "rotation": "0 90 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realfence", "position": "-7.6 0 -6", "rotation": "0 90 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realfence", "position": "-7.6 0 -9.34", "rotation": "0 90 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realfence", "position": "-7.6 0 -12.67", "rotation": "0 90 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realfence", "position": "-7.6 0 -16", "rotation": "0 90 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realfence", "position": "-5.93 0 -17.67", "rotation": "0 0 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realfence", "position": "-2.6 0 -17.67", "rotation": "0 0 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realfence", "position": "0.74 0 -17.67", "rotation": "0 0 0", "scale": "1.15 1.15 1.15", "contact": false },
+
+    { "model": "realsheep", "clip": "Animation", "position": "-4.6 0 -8.2", "rotation": "0 75 0", "scale": "1.2 1.2 1.2", "_comment": "Two sheep in the meadow." },
+    { "model": "realsheep", "clip": "Animation", "position": "-5.4 0 -12.4", "rotation": "0 130 0", "scale": "1.1 1.1 1.1" },
+
+    { "model": "realsunflower", "position": "-6.9 0 -3.6", "rotation": "0 60 0", "scale": "1.2 1.2 1.2", "contact": false, "_comment": "Sunflowers along the fence." },
+    { "model": "realsunflower", "position": "-6.9 0 -14.2", "rotation": "0 70 0", "scale": "1.25 1.25 1.25", "contact": false },
+
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Wild flowers in the grass: daisies, marigolds and purple flowers, ahead and to both sides.",
+      "params": { "model": "realdaisies", "count": 14, "inner": 3.6, "outer": 11, "arc": 80, "facing": -32, "height": 0.5, "seed": 7 }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "params": { "model": "realdaisies", "count": 10, "inner": 3.6, "outer": 9, "arc": 70, "facing": 62, "height": 0.5, "seed": 12 }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "params": { "model": "realmarigold", "count": 5, "inner": 4.2, "outer": 8, "arc": 50, "facing": 26, "height": 0.65, "seed": 4 }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "params": { "model": "realmarigold", "count": 4, "inner": 4.4, "outer": 7.4, "arc": 40, "facing": -58, "height": 0.65, "seed": 8 }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "params": { "model": "realpurpleflower", "count": 10, "inner": 3.4, "outer": 9, "arc": 64, "facing": 0, "height": 0.45, "seed": 5 }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": { "model": "realdaisies", "count": 10, "inner": 3.4, "outer": 9, "arc": 150, "facing": 180, "height": 0.5, "seed": 15 }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": { "model": "realmarigold", "count": 4, "inner": 4.4, "outer": 8, "arc": 120, "facing": 180, "height": 0.65, "seed": 10 }
+    },
+
+    { "model": "realbarn", "position": "19 0 -12.5", "rotation": "0 -56 0", "scale": "1.3 1.3 1.3", "contact": false, "_comment": "A barn away to the right, with hay by its door." },
+    { "model": "realhaybale", "position": "14.6 0 -10.4", "rotation": "0 30 0", "scale": "2 2 2" },
+
+    { "model": "realwoodbench", "position": "1.6 0 6.2", "rotation": "0 172 0", "scale": "1.1 1.1 1.1", "_comment": "Behind the child: a bench under the trees." },
+    { "model": "realboulder", "position": "-3.6 0 5.4", "rotation": "0 250 0", "scale": "1.6 1.6 1.6" },
+    { "model": "realfern", "position": "-5.4 0 6.4", "rotation": "0 300 0", "scale": "0.7 0.7 0.7", "castShadow": false },
+    { "model": "realfern", "position": "8.4 0 2.6", "rotation": "0 120 0", "scale": "0.7 0.7 0.7", "castShadow": false },
+    { "model": "realwheelbarrow", "position": "-10.2 0 1.6", "rotation": "0 35 0", "scale": "1.1 1.1 1.1", "_comment": "To the left, beyond the fence: a wheelbarrow and hay under the big tree." },
+    { "model": "realhaybale", "position": "-10.6 0 -1.4", "rotation": "0 70 0", "scale": "2 2 2" },
+
+    {
+      "build": "grassfield",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "count": 70, "inner": 3, "outer": 13, "height": 0.28, "seed": 9,
+        "avoid": ["5.6 -12.5 5.6", "-2.7 -5.6 1.4", "2.3 -7.2 1.3", "-0.6 -9.4 1.4", "3.4 3.6 1.4", "19 -12.5 5.5", "1.6 6.2 1.6", "-4.6 -8.2 1", "-5.4 -12.4 1"]
+      }
+    }
+  ]
+}

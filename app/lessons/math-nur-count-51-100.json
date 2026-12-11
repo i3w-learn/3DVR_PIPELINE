@@ -1,462 +1,2532 @@
 {
   "id": "math-nur-count-51-100",
   "template": "identify",
-  "stage": "tabletop",
+  "notes": "Counting from 51 to 100 on the counting board in number land, as tens and ones. Fifty-one is five trays and one ball; a hundred is ten trays, the rack full, and no ball. Each ten is a tray of ten balls in its own place on a rack over the board, with the count so far written on it (10, 20, 30 …); the ones are tennis balls in the board's boxes, each box lit with its number. The number on the left is two digits in two colours, blue for the tens and red for the ones, and its name is written the same way (the tens word in blue over the ones word in red), with its Hindi name on a card under it. A step that names five numbers (\"21 to 25.\") stands them in the boxes as number tiles, each in the box of its ones. Laid out by tools/build/counting.js, which keeps every step's words, clip and length: change the layout there.",
+  "stage": "numberland",
   "objects": [
     {
-      "id": "n1",
-      "build": "glyph",
+      "id": "rack",
+      "build": "tensrack",
+      "contact": false,
+      "params": {},
+      "position": "0 0 -6"
+    },
+    {
+      "id": "ten1",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "-3.559 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "ten2",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "-2.768 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "ten3",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "-1.978 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "ten4",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "-1.187 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "ten5",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "-0.395 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "tensDigit5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.85 1.92 -5.68"
+    },
+    {
+      "id": "onesDigit1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-1.95 1.92 -5.68"
+    },
+    {
+      "id": "wordTens5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIFTY",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.48 -5.75"
+    },
+    {
+      "id": "wordOnes1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ONE",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.08 -5.75"
+    },
+    {
+      "id": "hindi51",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इक्यावन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "one1",
+      "model": "realtennisball",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "6.55 6.55 6.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "lit1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#cf1414"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "onesDigit2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "2",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-1.95 1.92 -5.68"
+    },
+    {
+      "id": "wordOnes2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TWO",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.08 -5.75"
+    },
+    {
+      "id": "hindi52",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बावन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "one2",
+      "model": "realtennisball",
+      "position": "0.41 1.95 -5.67",
+      "scale": "6.55 6.55 6.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "lit2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#cf1414"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "onesDigit3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-1.95 1.92 -5.68"
+    },
+    {
+      "id": "wordOnes3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THREE",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.08 -5.75"
+    },
+    {
+      "id": "hindi53",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तिरपन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "one3",
+      "model": "realtennisball",
+      "position": "1.36 1.95 -5.67",
+      "scale": "6.55 6.55 6.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "lit3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#cf1414"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "onesDigit4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-1.95 1.92 -5.68"
+    },
+    {
+      "id": "wordOnes4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FOUR",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.08 -5.75"
+    },
+    {
+      "id": "hindi54",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चौवन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "one4",
+      "model": "realtennisball",
+      "position": "2.31 1.95 -5.67",
+      "scale": "6.55 6.55 6.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "lit4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#cf1414"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "onesDigit5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-1.95 1.92 -5.68"
+    },
+    {
+      "id": "wordOnes5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIVE",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.08 -5.75"
+    },
+    {
+      "id": "hindi55",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पचपन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "one5",
+      "model": "realtennisball",
+      "position": "3.26 1.95 -5.67",
+      "scale": "6.55 6.55 6.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "lit5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#cf1414"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "onesDigit6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-1.95 1.92 -5.68"
+    },
+    {
+      "id": "wordOnes6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SIX",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.08 -5.75"
+    },
+    {
+      "id": "hindi56",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छप्पन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "one6",
+      "model": "realtennisball",
+      "position": "-0.54 0.65 -5.67",
+      "scale": "6.55 6.55 6.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "lit6",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 6,
+        "color": "#cf1414"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "onesDigit7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "7",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-1.95 1.92 -5.68"
+    },
+    {
+      "id": "wordOnes7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SEVEN",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.08 -5.75"
+    },
+    {
+      "id": "hindi57",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सत्तावन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "one7",
+      "model": "realtennisball",
+      "position": "0.41 0.65 -5.67",
+      "scale": "6.55 6.55 6.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "lit7",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 7,
+        "color": "#cf1414"
+      },
+      "position": "0.41 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "onesDigit8",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "8",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-1.95 1.92 -5.68"
+    },
+    {
+      "id": "wordOnes8",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EIGHT",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.08 -5.75"
+    },
+    {
+      "id": "hindi58",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अट्ठावन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "one8",
+      "model": "realtennisball",
+      "position": "1.36 0.65 -5.67",
+      "scale": "6.55 6.55 6.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "lit8",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 8,
+        "color": "#cf1414"
+      },
+      "position": "1.36 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "onesDigit9",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "9",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-1.95 1.92 -5.68"
+    },
+    {
+      "id": "wordOnes9",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NINE",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.08 -5.75"
+    },
+    {
+      "id": "hindi59",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उनसठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "one9",
+      "model": "realtennisball",
+      "position": "2.31 0.65 -5.67",
+      "scale": "6.55 6.55 6.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.26
+    },
+    {
+      "id": "lit9",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 9,
+        "color": "#cf1414"
+      },
+      "position": "2.31 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "ten6",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 6,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "0.396 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "tensDigit6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.85 1.92 -5.68"
+    },
+    {
+      "id": "onesDigit0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "0",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-1.95 1.92 -5.68"
+    },
+    {
+      "id": "wordTens6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SIXTY",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.48 -5.75"
+    },
+    {
+      "id": "hindi60",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "साठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi61",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इकसठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi62",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बासठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi63",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तिरसठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi64",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चौंसठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi65",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पैंसठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi66",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छियासठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi67",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सड़सठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi68",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अड़सठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi69",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उनहत्तर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "ten7",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 7,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "1.187 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "tensDigit7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "7",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.85 1.92 -5.68"
+    },
+    {
+      "id": "wordTens7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SEVENTY",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.48 -5.75"
+    },
+    {
+      "id": "hindi70",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सत्तर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi71",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इकहत्तर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi72",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बहत्तर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi73",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तिहत्तर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi74",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चौहत्तर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi75",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पचहत्तर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi76",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छिहत्तर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi77",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सतहत्तर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi78",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अठहत्तर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi79",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उन्यासी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "ten8",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 8,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "1.978 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "tensDigit8",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "8",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.85 1.92 -5.68"
+    },
+    {
+      "id": "wordTens8",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EIGHTY",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.48 -5.75"
+    },
+    {
+      "id": "hindi80",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अस्सी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi81",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इक्यासी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi82",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बयासी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi83",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तिरासी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi84",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चौरासी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi85",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पचासी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi86",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छियासी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi87",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सत्तासी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi88",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अट्ठासी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi89",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नवासी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "ten9",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 9,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "2.769 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "tensDigit9",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "9",
+        "height": 1,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.85 1.92 -5.68"
+    },
+    {
+      "id": "wordTens9",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NINETY",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.48 -5.75"
+    },
+    {
+      "id": "hindi90",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नब्बे",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi91",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इक्यानवे",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi92",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बानवे",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi93",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तिरानवे",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi94",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चौरानवे",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi95",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पंचानवे",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi96",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छियानवे",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi97",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सत्तानवे",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi98",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अट्ठानवे",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindi99",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "निन्यानवे",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "ten10",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 10,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "3.559 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "hundred1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 0.8,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-3.118 2.02 -5.68"
+    },
+    {
+      "id": "hundred2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "0",
+        "height": 0.8,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.4 2.02 -5.68"
+    },
+    {
+      "id": "hundred3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "0",
+        "height": 0.8,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-1.682 2.02 -5.68"
+    },
+    {
+      "id": "wordHundred1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ONE",
+        "height": 0.3,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.48 -5.75"
+    },
+    {
+      "id": "wordHundred2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HUNDRED",
+        "height": 0.29,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.08 -5.75"
+    },
+    {
+      "id": "hindi100",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सौ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.62 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "from51",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "51",
-        "height": 0.16
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
       },
-      "position": "-0.575 0.520 -0.850"
+      "position": "-2.425 2.24 -5.7"
     },
     {
-      "id": "n2",
-      "build": "glyph",
+      "id": "to",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "52",
-        "height": 0.16
+        "char": "TO",
+        "height": 0.26,
+        "depth": 0.08,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.287 0.520 -0.850"
+      "position": "-2.425 1.82 -5.7"
     },
     {
-      "id": "n3",
-      "build": "glyph",
-      "params": {
-        "char": "53",
-        "height": 0.16
-      },
-      "position": "0.000 0.520 -0.850"
-    },
-    {
-      "id": "n4",
-      "build": "glyph",
-      "params": {
-        "char": "54",
-        "height": 0.16
-      },
-      "position": "0.287 0.520 -0.850"
-    },
-    {
-      "id": "n5",
-      "build": "glyph",
-      "params": {
-        "char": "55",
-        "height": 0.16
-      },
-      "position": "0.575 0.520 -0.850"
-    },
-    {
-      "id": "n6",
-      "build": "glyph",
-      "params": {
-        "char": "56",
-        "height": 0.16
-      },
-      "position": "-0.575 0.520 -0.850"
-    },
-    {
-      "id": "n7",
-      "build": "glyph",
-      "params": {
-        "char": "57",
-        "height": 0.16
-      },
-      "position": "-0.287 0.520 -0.850"
-    },
-    {
-      "id": "n8",
-      "build": "glyph",
-      "params": {
-        "char": "58",
-        "height": 0.16
-      },
-      "position": "0.000 0.520 -0.850"
-    },
-    {
-      "id": "n9",
-      "build": "glyph",
-      "params": {
-        "char": "59",
-        "height": 0.16
-      },
-      "position": "0.287 0.520 -0.850"
-    },
-    {
-      "id": "n10",
-      "build": "glyph",
-      "params": {
-        "char": "60",
-        "height": 0.16
-      },
-      "position": "0.575 0.520 -0.850"
-    },
-    {
-      "id": "n11",
-      "build": "glyph",
-      "params": {
-        "char": "61",
-        "height": 0.16
-      },
-      "position": "-0.575 0.520 -0.850"
-    },
-    {
-      "id": "n12",
-      "build": "glyph",
-      "params": {
-        "char": "62",
-        "height": 0.16
-      },
-      "position": "-0.287 0.520 -0.850"
-    },
-    {
-      "id": "n13",
-      "build": "glyph",
-      "params": {
-        "char": "63",
-        "height": 0.16
-      },
-      "position": "0.000 0.520 -0.850"
-    },
-    {
-      "id": "n14",
-      "build": "glyph",
-      "params": {
-        "char": "64",
-        "height": 0.16
-      },
-      "position": "0.287 0.520 -0.850"
-    },
-    {
-      "id": "n15",
-      "build": "glyph",
-      "params": {
-        "char": "65",
-        "height": 0.16
-      },
-      "position": "0.575 0.520 -0.850"
-    },
-    {
-      "id": "n16",
-      "build": "glyph",
-      "params": {
-        "char": "66",
-        "height": 0.16
-      },
-      "position": "-0.575 0.520 -0.850"
-    },
-    {
-      "id": "n17",
-      "build": "glyph",
-      "params": {
-        "char": "67",
-        "height": 0.16
-      },
-      "position": "-0.287 0.520 -0.850"
-    },
-    {
-      "id": "n18",
-      "build": "glyph",
-      "params": {
-        "char": "68",
-        "height": 0.16
-      },
-      "position": "0.000 0.520 -0.850"
-    },
-    {
-      "id": "n19",
-      "build": "glyph",
-      "params": {
-        "char": "69",
-        "height": 0.16
-      },
-      "position": "0.287 0.520 -0.850"
-    },
-    {
-      "id": "n20",
-      "build": "glyph",
-      "params": {
-        "char": "70",
-        "height": 0.16
-      },
-      "position": "0.575 0.520 -0.850"
-    },
-    {
-      "id": "n21",
-      "build": "glyph",
-      "params": {
-        "char": "71",
-        "height": 0.16
-      },
-      "position": "-0.575 0.520 -0.850"
-    },
-    {
-      "id": "n22",
-      "build": "glyph",
-      "params": {
-        "char": "72",
-        "height": 0.16
-      },
-      "position": "-0.287 0.520 -0.850"
-    },
-    {
-      "id": "n23",
-      "build": "glyph",
-      "params": {
-        "char": "73",
-        "height": 0.16
-      },
-      "position": "0.000 0.520 -0.850"
-    },
-    {
-      "id": "n24",
-      "build": "glyph",
-      "params": {
-        "char": "74",
-        "height": 0.16
-      },
-      "position": "0.287 0.520 -0.850"
-    },
-    {
-      "id": "n25",
-      "build": "glyph",
-      "params": {
-        "char": "75",
-        "height": 0.16
-      },
-      "position": "0.575 0.520 -0.850"
-    },
-    {
-      "id": "n26",
-      "build": "glyph",
-      "params": {
-        "char": "76",
-        "height": 0.16
-      },
-      "position": "-0.575 0.520 -0.850"
-    },
-    {
-      "id": "n27",
-      "build": "glyph",
-      "params": {
-        "char": "77",
-        "height": 0.16
-      },
-      "position": "-0.287 0.520 -0.850"
-    },
-    {
-      "id": "n28",
-      "build": "glyph",
-      "params": {
-        "char": "78",
-        "height": 0.16
-      },
-      "position": "0.000 0.520 -0.850"
-    },
-    {
-      "id": "n29",
-      "build": "glyph",
-      "params": {
-        "char": "79",
-        "height": 0.16
-      },
-      "position": "0.287 0.520 -0.850"
-    },
-    {
-      "id": "n30",
-      "build": "glyph",
-      "params": {
-        "char": "80",
-        "height": 0.16
-      },
-      "position": "0.575 0.520 -0.850"
-    },
-    {
-      "id": "n31",
-      "build": "glyph",
-      "params": {
-        "char": "81",
-        "height": 0.16
-      },
-      "position": "-0.575 0.520 -0.850"
-    },
-    {
-      "id": "n32",
-      "build": "glyph",
-      "params": {
-        "char": "82",
-        "height": 0.16
-      },
-      "position": "-0.287 0.520 -0.850"
-    },
-    {
-      "id": "n33",
-      "build": "glyph",
-      "params": {
-        "char": "83",
-        "height": 0.16
-      },
-      "position": "0.000 0.520 -0.850"
-    },
-    {
-      "id": "n34",
-      "build": "glyph",
-      "params": {
-        "char": "84",
-        "height": 0.16
-      },
-      "position": "0.287 0.520 -0.850"
-    },
-    {
-      "id": "n35",
-      "build": "glyph",
-      "params": {
-        "char": "85",
-        "height": 0.16
-      },
-      "position": "0.575 0.520 -0.850"
-    },
-    {
-      "id": "n36",
-      "build": "glyph",
-      "params": {
-        "char": "86",
-        "height": 0.16
-      },
-      "position": "-0.575 0.520 -0.850"
-    },
-    {
-      "id": "n37",
-      "build": "glyph",
-      "params": {
-        "char": "87",
-        "height": 0.16
-      },
-      "position": "-0.287 0.520 -0.850"
-    },
-    {
-      "id": "n38",
-      "build": "glyph",
-      "params": {
-        "char": "88",
-        "height": 0.16
-      },
-      "position": "0.000 0.520 -0.850"
-    },
-    {
-      "id": "n39",
-      "build": "glyph",
-      "params": {
-        "char": "89",
-        "height": 0.16
-      },
-      "position": "0.287 0.520 -0.850"
-    },
-    {
-      "id": "n40",
-      "build": "glyph",
-      "params": {
-        "char": "90",
-        "height": 0.16
-      },
-      "position": "0.575 0.520 -0.850"
-    },
-    {
-      "id": "n41",
-      "build": "glyph",
-      "params": {
-        "char": "91",
-        "height": 0.16
-      },
-      "position": "-0.575 0.520 -0.850"
-    },
-    {
-      "id": "n42",
-      "build": "glyph",
-      "params": {
-        "char": "92",
-        "height": 0.16
-      },
-      "position": "-0.287 0.520 -0.850"
-    },
-    {
-      "id": "n43",
-      "build": "glyph",
-      "params": {
-        "char": "93",
-        "height": 0.16
-      },
-      "position": "0.000 0.520 -0.850"
-    },
-    {
-      "id": "n44",
-      "build": "glyph",
-      "params": {
-        "char": "94",
-        "height": 0.16
-      },
-      "position": "0.287 0.520 -0.850"
-    },
-    {
-      "id": "n45",
-      "build": "glyph",
-      "params": {
-        "char": "95",
-        "height": 0.16
-      },
-      "position": "0.575 0.520 -0.850"
-    },
-    {
-      "id": "n46",
-      "build": "glyph",
-      "params": {
-        "char": "96",
-        "height": 0.16
-      },
-      "position": "-0.575 0.520 -0.850"
-    },
-    {
-      "id": "n47",
-      "build": "glyph",
-      "params": {
-        "char": "97",
-        "height": 0.16
-      },
-      "position": "-0.287 0.520 -0.850"
-    },
-    {
-      "id": "n48",
-      "build": "glyph",
-      "params": {
-        "char": "98",
-        "height": 0.16
-      },
-      "position": "0.000 0.520 -0.850"
-    },
-    {
-      "id": "n49",
-      "build": "glyph",
-      "params": {
-        "char": "99",
-        "height": 0.16
-      },
-      "position": "0.287 0.520 -0.850"
-    },
-    {
-      "id": "n50",
-      "build": "glyph",
+      "id": "upto100",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "100",
-        "height": 0.16
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
       },
-      "position": "0.575 0.520 -0.850"
+      "position": "-2.425 0.9 -5.7"
+    },
+    {
+      "id": "tile51",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "51",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.54 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile100",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "100",
+        "width": 0.84,
+        "height": 0.72,
+        "color": "#0f8a32"
+      },
+      "position": "3.26 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile52",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "52",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "0.41 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile53",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "53",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile54",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "54",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#d6156f"
+      },
+      "position": "2.31 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile55",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "55",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#e25a00"
+      },
+      "position": "3.26 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "upto55",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "55",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 0.9 -5.7"
+    },
+    {
+      "id": "tile56",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "56",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#00838a"
+      },
+      "position": "-0.54 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile57",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "57",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "0.41 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile58",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "58",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile59",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "59",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#cf1414"
+      },
+      "position": "2.31 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile60",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "60",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#0f8a32"
+      },
+      "position": "3.26 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "from56",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "56",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 2.24 -5.7"
+    },
+    {
+      "id": "upto60",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "60",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 0.9 -5.7"
+    },
+    {
+      "id": "tile61",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "61",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.54 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile62",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "62",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "0.41 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile63",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "63",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile64",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "64",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#d6156f"
+      },
+      "position": "2.31 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile65",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "65",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#e25a00"
+      },
+      "position": "3.26 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "from61",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "61",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 2.24 -5.7"
+    },
+    {
+      "id": "upto65",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "65",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 0.9 -5.7"
+    },
+    {
+      "id": "tile66",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "66",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#00838a"
+      },
+      "position": "-0.54 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile67",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "67",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "0.41 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile68",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "68",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile69",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "69",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#cf1414"
+      },
+      "position": "2.31 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile70",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "70",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#0f8a32"
+      },
+      "position": "3.26 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "from66",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "66",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 2.24 -5.7"
+    },
+    {
+      "id": "upto70",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "70",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 0.9 -5.7"
+    },
+    {
+      "id": "tile71",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "71",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.54 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile72",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "72",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "0.41 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile73",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "73",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile74",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "74",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#d6156f"
+      },
+      "position": "2.31 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile75",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "75",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#e25a00"
+      },
+      "position": "3.26 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "from71",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "71",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 2.24 -5.7"
+    },
+    {
+      "id": "upto75",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "75",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 0.9 -5.7"
+    },
+    {
+      "id": "tile76",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "76",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#00838a"
+      },
+      "position": "-0.54 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile77",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "77",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "0.41 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile78",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "78",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile79",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "79",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#cf1414"
+      },
+      "position": "2.31 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile80",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "80",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#0f8a32"
+      },
+      "position": "3.26 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "from76",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "76",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 2.24 -5.7"
+    },
+    {
+      "id": "upto80",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "80",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 0.9 -5.7"
+    },
+    {
+      "id": "tile81",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "81",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.54 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile82",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "82",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "0.41 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile83",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "83",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile84",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "84",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#d6156f"
+      },
+      "position": "2.31 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile85",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "85",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#e25a00"
+      },
+      "position": "3.26 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "from81",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "81",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 2.24 -5.7"
+    },
+    {
+      "id": "upto85",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "85",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 0.9 -5.7"
+    },
+    {
+      "id": "tile86",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "86",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#00838a"
+      },
+      "position": "-0.54 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile87",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "87",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "0.41 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile88",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "88",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile89",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "89",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#cf1414"
+      },
+      "position": "2.31 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile90",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "90",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#0f8a32"
+      },
+      "position": "3.26 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "from86",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "86",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 2.24 -5.7"
+    },
+    {
+      "id": "upto90",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "90",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 0.9 -5.7"
+    },
+    {
+      "id": "tile91",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "91",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.54 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile92",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "92",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "0.41 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile93",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "93",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile94",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "94",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#d6156f"
+      },
+      "position": "2.31 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile95",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "95",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#e25a00"
+      },
+      "position": "3.26 1.95 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "from91",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "91",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 2.24 -5.7"
+    },
+    {
+      "id": "upto95",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "95",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 0.9 -5.7"
+    },
+    {
+      "id": "tile96",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "96",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#00838a"
+      },
+      "position": "-0.54 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile97",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "97",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "0.41 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile98",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "98",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile99",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "99",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#cf1414"
+      },
+      "position": "2.31 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "from96",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "96",
+        "height": 0.78,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "shadow": false
+      },
+      "position": "-2.425 2.24 -5.7"
     }
   ],
   "steps": [
     {
-      "show": [],
+      "show": [
+        "rack",
+        "from51",
+        "to",
+        "upto100",
+        "tile51",
+        "tile100"
+      ],
       "duration": 6000,
       "script": {
         "hi": "अब इक्यावन से सौ तक गिनें।",
@@ -468,11 +2538,20 @@
     },
     {
       "show": [
-        "n1",
-        "n2",
-        "n3",
-        "n4",
-        "n5"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "from51",
+        "to",
+        "upto55",
+        "tile51",
+        "tile52",
+        "tile53",
+        "tile54",
+        "tile55"
       ],
       "duration": 5000,
       "script": {
@@ -484,13 +2563,20 @@
       "audio": "math-nur-count-51-100-s02.mp3"
     },
     {
-      "highlight": "n1",
       "show": [
-        "n1",
-        "n2",
-        "n3",
-        "n4",
-        "n5"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "tensDigit5",
+        "onesDigit1",
+        "wordTens5",
+        "wordOnes1",
+        "hindi51",
+        "one1",
+        "lit1"
       ],
       "duration": 5000,
       "script": {
@@ -499,16 +2585,26 @@
         "mr": "51.",
         "or": "51।"
       },
-      "audio": "math-nur-count-51-100-s03.mp3"
+      "audio": "math-nur-count-51-100-s03.mp3",
+      "highlight": "one1"
     },
     {
-      "highlight": "n2",
       "show": [
-        "n1",
-        "n2",
-        "n3",
-        "n4",
-        "n5"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "tensDigit5",
+        "onesDigit2",
+        "wordTens5",
+        "wordOnes2",
+        "hindi52",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2"
       ],
       "duration": 4500,
       "script": {
@@ -517,16 +2613,28 @@
         "mr": "52.",
         "or": "52।"
       },
-      "audio": "math-nur-count-51-100-s04.mp3"
+      "audio": "math-nur-count-51-100-s04.mp3",
+      "highlight": "one2"
     },
     {
-      "highlight": "n3",
       "show": [
-        "n1",
-        "n2",
-        "n3",
-        "n4",
-        "n5"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "tensDigit5",
+        "onesDigit3",
+        "wordTens5",
+        "wordOnes3",
+        "hindi53",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3"
       ],
       "duration": 4500,
       "script": {
@@ -535,16 +2643,30 @@
         "mr": "53.",
         "or": "53।"
       },
-      "audio": "math-nur-count-51-100-s05.mp3"
+      "audio": "math-nur-count-51-100-s05.mp3",
+      "highlight": "one3"
     },
     {
-      "highlight": "n4",
       "show": [
-        "n1",
-        "n2",
-        "n3",
-        "n4",
-        "n5"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "tensDigit5",
+        "onesDigit4",
+        "wordTens5",
+        "wordOnes4",
+        "hindi54",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4"
       ],
       "duration": 4500,
       "script": {
@@ -553,16 +2675,32 @@
         "mr": "54.",
         "or": "54।"
       },
-      "audio": "math-nur-count-51-100-s06.mp3"
+      "audio": "math-nur-count-51-100-s06.mp3",
+      "highlight": "one4"
     },
     {
-      "highlight": "n5",
       "show": [
-        "n1",
-        "n2",
-        "n3",
-        "n4",
-        "n5"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "tensDigit5",
+        "onesDigit5",
+        "wordTens5",
+        "wordOnes5",
+        "hindi55",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5"
       ],
       "duration": 5000,
       "script": {
@@ -571,15 +2709,25 @@
         "mr": "55.",
         "or": "55।"
       },
-      "audio": "math-nur-count-51-100-s07.mp3"
+      "audio": "math-nur-count-51-100-s07.mp3",
+      "highlight": "one5"
     },
     {
       "show": [
-        "n6",
-        "n7",
-        "n8",
-        "n9",
-        "n10"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "from56",
+        "to",
+        "upto60",
+        "tile56",
+        "tile57",
+        "tile58",
+        "tile59",
+        "tile60"
       ],
       "duration": 4500,
       "script": {
@@ -591,13 +2739,30 @@
       "audio": "math-nur-count-51-100-s08.mp3"
     },
     {
-      "highlight": "n6",
       "show": [
-        "n6",
-        "n7",
-        "n8",
-        "n9",
-        "n10"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "tensDigit5",
+        "onesDigit6",
+        "wordTens5",
+        "wordOnes6",
+        "hindi56",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6"
       ],
       "duration": 5000,
       "script": {
@@ -606,16 +2771,36 @@
         "mr": "56.",
         "or": "56।"
       },
-      "audio": "math-nur-count-51-100-s09.mp3"
+      "audio": "math-nur-count-51-100-s09.mp3",
+      "highlight": "one6"
     },
     {
-      "highlight": "n7",
       "show": [
-        "n6",
-        "n7",
-        "n8",
-        "n9",
-        "n10"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "tensDigit5",
+        "onesDigit7",
+        "wordTens5",
+        "wordOnes7",
+        "hindi57",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7"
       ],
       "duration": 5000,
       "script": {
@@ -624,16 +2809,38 @@
         "mr": "57.",
         "or": "57।"
       },
-      "audio": "math-nur-count-51-100-s10.mp3"
+      "audio": "math-nur-count-51-100-s10.mp3",
+      "highlight": "one7"
     },
     {
-      "highlight": "n8",
       "show": [
-        "n6",
-        "n7",
-        "n8",
-        "n9",
-        "n10"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "tensDigit5",
+        "onesDigit8",
+        "wordTens5",
+        "wordOnes8",
+        "hindi58",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7",
+        "one8",
+        "lit8"
       ],
       "duration": 5000,
       "script": {
@@ -642,16 +2849,40 @@
         "mr": "58.",
         "or": "58।"
       },
-      "audio": "math-nur-count-51-100-s11.mp3"
+      "audio": "math-nur-count-51-100-s11.mp3",
+      "highlight": "one8"
     },
     {
-      "highlight": "n9",
       "show": [
-        "n6",
-        "n7",
-        "n8",
-        "n9",
-        "n10"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "tensDigit5",
+        "onesDigit9",
+        "wordTens5",
+        "wordOnes9",
+        "hindi59",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7",
+        "one8",
+        "lit8",
+        "one9",
+        "lit9"
       ],
       "duration": 4500,
       "script": {
@@ -660,16 +2891,22 @@
         "mr": "59.",
         "or": "59।"
       },
-      "audio": "math-nur-count-51-100-s12.mp3"
+      "audio": "math-nur-count-51-100-s12.mp3",
+      "highlight": "one9"
     },
     {
-      "highlight": "n10",
       "show": [
-        "n6",
-        "n7",
-        "n8",
-        "n9",
-        "n10"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "tensDigit6",
+        "onesDigit0",
+        "wordTens6",
+        "hindi60"
       ],
       "duration": 4000,
       "script": {
@@ -678,15 +2915,26 @@
         "mr": "60.",
         "or": "60।"
       },
-      "audio": "math-nur-count-51-100-s13.mp3"
+      "audio": "math-nur-count-51-100-s13.mp3",
+      "highlight": "ten6"
     },
     {
       "show": [
-        "n11",
-        "n12",
-        "n13",
-        "n14",
-        "n15"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "from61",
+        "to",
+        "upto65",
+        "tile61",
+        "tile62",
+        "tile63",
+        "tile64",
+        "tile65"
       ],
       "duration": 4500,
       "script": {
@@ -698,13 +2946,21 @@
       "audio": "math-nur-count-51-100-s14.mp3"
     },
     {
-      "highlight": "n11",
       "show": [
-        "n11",
-        "n12",
-        "n13",
-        "n14",
-        "n15"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "tensDigit6",
+        "onesDigit1",
+        "wordTens6",
+        "wordOnes1",
+        "hindi61",
+        "one1",
+        "lit1"
       ],
       "duration": 4500,
       "script": {
@@ -713,16 +2969,27 @@
         "mr": "61.",
         "or": "61।"
       },
-      "audio": "math-nur-count-51-100-s15.mp3"
+      "audio": "math-nur-count-51-100-s15.mp3",
+      "highlight": "one1"
     },
     {
-      "highlight": "n12",
       "show": [
-        "n11",
-        "n12",
-        "n13",
-        "n14",
-        "n15"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "tensDigit6",
+        "onesDigit2",
+        "wordTens6",
+        "wordOnes2",
+        "hindi62",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2"
       ],
       "duration": 4500,
       "script": {
@@ -731,16 +2998,29 @@
         "mr": "62.",
         "or": "62।"
       },
-      "audio": "math-nur-count-51-100-s16.mp3"
+      "audio": "math-nur-count-51-100-s16.mp3",
+      "highlight": "one2"
     },
     {
-      "highlight": "n13",
       "show": [
-        "n11",
-        "n12",
-        "n13",
-        "n14",
-        "n15"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "tensDigit6",
+        "onesDigit3",
+        "wordTens6",
+        "wordOnes3",
+        "hindi63",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3"
       ],
       "duration": 4500,
       "script": {
@@ -749,16 +3029,31 @@
         "mr": "63.",
         "or": "63।"
       },
-      "audio": "math-nur-count-51-100-s17.mp3"
+      "audio": "math-nur-count-51-100-s17.mp3",
+      "highlight": "one3"
     },
     {
-      "highlight": "n14",
       "show": [
-        "n11",
-        "n12",
-        "n13",
-        "n14",
-        "n15"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "tensDigit6",
+        "onesDigit4",
+        "wordTens6",
+        "wordOnes4",
+        "hindi64",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4"
       ],
       "duration": 4500,
       "script": {
@@ -767,16 +3062,33 @@
         "mr": "64.",
         "or": "64।"
       },
-      "audio": "math-nur-count-51-100-s18.mp3"
+      "audio": "math-nur-count-51-100-s18.mp3",
+      "highlight": "one4"
     },
     {
-      "highlight": "n15",
       "show": [
-        "n11",
-        "n12",
-        "n13",
-        "n14",
-        "n15"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "tensDigit6",
+        "onesDigit5",
+        "wordTens6",
+        "wordOnes5",
+        "hindi65",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5"
       ],
       "duration": 4500,
       "script": {
@@ -785,15 +3097,26 @@
         "mr": "65.",
         "or": "65।"
       },
-      "audio": "math-nur-count-51-100-s19.mp3"
+      "audio": "math-nur-count-51-100-s19.mp3",
+      "highlight": "one5"
     },
     {
       "show": [
-        "n16",
-        "n17",
-        "n18",
-        "n19",
-        "n20"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "from66",
+        "to",
+        "upto70",
+        "tile66",
+        "tile67",
+        "tile68",
+        "tile69",
+        "tile70"
       ],
       "duration": 4500,
       "script": {
@@ -805,13 +3128,31 @@
       "audio": "math-nur-count-51-100-s20.mp3"
     },
     {
-      "highlight": "n16",
       "show": [
-        "n16",
-        "n17",
-        "n18",
-        "n19",
-        "n20"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "tensDigit6",
+        "onesDigit6",
+        "wordTens6",
+        "wordOnes6",
+        "hindi66",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6"
       ],
       "duration": 4500,
       "script": {
@@ -820,16 +3161,37 @@
         "mr": "66.",
         "or": "66।"
       },
-      "audio": "math-nur-count-51-100-s21.mp3"
+      "audio": "math-nur-count-51-100-s21.mp3",
+      "highlight": "one6"
     },
     {
-      "highlight": "n17",
       "show": [
-        "n16",
-        "n17",
-        "n18",
-        "n19",
-        "n20"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "tensDigit6",
+        "onesDigit7",
+        "wordTens6",
+        "wordOnes7",
+        "hindi67",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7"
       ],
       "duration": 4500,
       "script": {
@@ -838,16 +3200,39 @@
         "mr": "67.",
         "or": "67।"
       },
-      "audio": "math-nur-count-51-100-s22.mp3"
+      "audio": "math-nur-count-51-100-s22.mp3",
+      "highlight": "one7"
     },
     {
-      "highlight": "n18",
       "show": [
-        "n16",
-        "n17",
-        "n18",
-        "n19",
-        "n20"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "tensDigit6",
+        "onesDigit8",
+        "wordTens6",
+        "wordOnes8",
+        "hindi68",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7",
+        "one8",
+        "lit8"
       ],
       "duration": 4500,
       "script": {
@@ -856,16 +3241,41 @@
         "mr": "68.",
         "or": "68।"
       },
-      "audio": "math-nur-count-51-100-s23.mp3"
+      "audio": "math-nur-count-51-100-s23.mp3",
+      "highlight": "one8"
     },
     {
-      "highlight": "n19",
       "show": [
-        "n16",
-        "n17",
-        "n18",
-        "n19",
-        "n20"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "tensDigit6",
+        "onesDigit9",
+        "wordTens6",
+        "wordOnes9",
+        "hindi69",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7",
+        "one8",
+        "lit8",
+        "one9",
+        "lit9"
       ],
       "duration": 5000,
       "script": {
@@ -874,16 +3284,23 @@
         "mr": "69.",
         "or": "69।"
       },
-      "audio": "math-nur-count-51-100-s24.mp3"
+      "audio": "math-nur-count-51-100-s24.mp3",
+      "highlight": "one9"
     },
     {
-      "highlight": "n20",
       "show": [
-        "n16",
-        "n17",
-        "n18",
-        "n19",
-        "n20"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "tensDigit7",
+        "onesDigit0",
+        "wordTens7",
+        "hindi70"
       ],
       "duration": 4500,
       "script": {
@@ -892,15 +3309,27 @@
         "mr": "70.",
         "or": "70।"
       },
-      "audio": "math-nur-count-51-100-s25.mp3"
+      "audio": "math-nur-count-51-100-s25.mp3",
+      "highlight": "ten7"
     },
     {
       "show": [
-        "n21",
-        "n22",
-        "n23",
-        "n24",
-        "n25"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "from71",
+        "to",
+        "upto75",
+        "tile71",
+        "tile72",
+        "tile73",
+        "tile74",
+        "tile75"
       ],
       "duration": 5000,
       "script": {
@@ -912,13 +3341,22 @@
       "audio": "math-nur-count-51-100-s26.mp3"
     },
     {
-      "highlight": "n21",
       "show": [
-        "n21",
-        "n22",
-        "n23",
-        "n24",
-        "n25"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "tensDigit7",
+        "onesDigit1",
+        "wordTens7",
+        "wordOnes1",
+        "hindi71",
+        "one1",
+        "lit1"
       ],
       "duration": 4500,
       "script": {
@@ -927,16 +3365,28 @@
         "mr": "71.",
         "or": "71।"
       },
-      "audio": "math-nur-count-51-100-s27.mp3"
+      "audio": "math-nur-count-51-100-s27.mp3",
+      "highlight": "one1"
     },
     {
-      "highlight": "n22",
       "show": [
-        "n21",
-        "n22",
-        "n23",
-        "n24",
-        "n25"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "tensDigit7",
+        "onesDigit2",
+        "wordTens7",
+        "wordOnes2",
+        "hindi72",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2"
       ],
       "duration": 4500,
       "script": {
@@ -945,16 +3395,30 @@
         "mr": "72.",
         "or": "72।"
       },
-      "audio": "math-nur-count-51-100-s28.mp3"
+      "audio": "math-nur-count-51-100-s28.mp3",
+      "highlight": "one2"
     },
     {
-      "highlight": "n23",
       "show": [
-        "n21",
-        "n22",
-        "n23",
-        "n24",
-        "n25"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "tensDigit7",
+        "onesDigit3",
+        "wordTens7",
+        "wordOnes3",
+        "hindi73",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3"
       ],
       "duration": 5000,
       "script": {
@@ -963,16 +3427,32 @@
         "mr": "73.",
         "or": "73।"
       },
-      "audio": "math-nur-count-51-100-s29.mp3"
+      "audio": "math-nur-count-51-100-s29.mp3",
+      "highlight": "one3"
     },
     {
-      "highlight": "n24",
       "show": [
-        "n21",
-        "n22",
-        "n23",
-        "n24",
-        "n25"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "tensDigit7",
+        "onesDigit4",
+        "wordTens7",
+        "wordOnes4",
+        "hindi74",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4"
       ],
       "duration": 5000,
       "script": {
@@ -981,16 +3461,34 @@
         "mr": "74.",
         "or": "74।"
       },
-      "audio": "math-nur-count-51-100-s30.mp3"
+      "audio": "math-nur-count-51-100-s30.mp3",
+      "highlight": "one4"
     },
     {
-      "highlight": "n25",
       "show": [
-        "n21",
-        "n22",
-        "n23",
-        "n24",
-        "n25"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "tensDigit7",
+        "onesDigit5",
+        "wordTens7",
+        "wordOnes5",
+        "hindi75",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5"
       ],
       "duration": 5000,
       "script": {
@@ -999,15 +3497,27 @@
         "mr": "75.",
         "or": "75।"
       },
-      "audio": "math-nur-count-51-100-s31.mp3"
+      "audio": "math-nur-count-51-100-s31.mp3",
+      "highlight": "one5"
     },
     {
       "show": [
-        "n26",
-        "n27",
-        "n28",
-        "n29",
-        "n30"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "from76",
+        "to",
+        "upto80",
+        "tile76",
+        "tile77",
+        "tile78",
+        "tile79",
+        "tile80"
       ],
       "duration": 4500,
       "script": {
@@ -1019,13 +3529,32 @@
       "audio": "math-nur-count-51-100-s32.mp3"
     },
     {
-      "highlight": "n26",
       "show": [
-        "n26",
-        "n27",
-        "n28",
-        "n29",
-        "n30"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "tensDigit7",
+        "onesDigit6",
+        "wordTens7",
+        "wordOnes6",
+        "hindi76",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6"
       ],
       "duration": 4500,
       "script": {
@@ -1034,16 +3563,38 @@
         "mr": "76.",
         "or": "76।"
       },
-      "audio": "math-nur-count-51-100-s33.mp3"
+      "audio": "math-nur-count-51-100-s33.mp3",
+      "highlight": "one6"
     },
     {
-      "highlight": "n27",
       "show": [
-        "n26",
-        "n27",
-        "n28",
-        "n29",
-        "n30"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "tensDigit7",
+        "onesDigit7",
+        "wordTens7",
+        "wordOnes7",
+        "hindi77",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7"
       ],
       "duration": 5000,
       "script": {
@@ -1052,16 +3603,40 @@
         "mr": "77.",
         "or": "77।"
       },
-      "audio": "math-nur-count-51-100-s34.mp3"
+      "audio": "math-nur-count-51-100-s34.mp3",
+      "highlight": "one7"
     },
     {
-      "highlight": "n28",
       "show": [
-        "n26",
-        "n27",
-        "n28",
-        "n29",
-        "n30"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "tensDigit7",
+        "onesDigit8",
+        "wordTens7",
+        "wordOnes8",
+        "hindi78",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7",
+        "one8",
+        "lit8"
       ],
       "duration": 5000,
       "script": {
@@ -1070,16 +3645,42 @@
         "mr": "78.",
         "or": "78।"
       },
-      "audio": "math-nur-count-51-100-s35.mp3"
+      "audio": "math-nur-count-51-100-s35.mp3",
+      "highlight": "one8"
     },
     {
-      "highlight": "n29",
       "show": [
-        "n26",
-        "n27",
-        "n28",
-        "n29",
-        "n30"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "tensDigit7",
+        "onesDigit9",
+        "wordTens7",
+        "wordOnes9",
+        "hindi79",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7",
+        "one8",
+        "lit8",
+        "one9",
+        "lit9"
       ],
       "duration": 4500,
       "script": {
@@ -1088,16 +3689,24 @@
         "mr": "79.",
         "or": "79।"
       },
-      "audio": "math-nur-count-51-100-s36.mp3"
+      "audio": "math-nur-count-51-100-s36.mp3",
+      "highlight": "one9"
     },
     {
-      "highlight": "n30",
       "show": [
-        "n26",
-        "n27",
-        "n28",
-        "n29",
-        "n30"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "tensDigit8",
+        "onesDigit0",
+        "wordTens8",
+        "hindi80"
       ],
       "duration": 4000,
       "script": {
@@ -1106,15 +3715,28 @@
         "mr": "80.",
         "or": "80।"
       },
-      "audio": "math-nur-count-51-100-s37.mp3"
+      "audio": "math-nur-count-51-100-s37.mp3",
+      "highlight": "ten8"
     },
     {
       "show": [
-        "n31",
-        "n32",
-        "n33",
-        "n34",
-        "n35"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "from81",
+        "to",
+        "upto85",
+        "tile81",
+        "tile82",
+        "tile83",
+        "tile84",
+        "tile85"
       ],
       "duration": 5000,
       "script": {
@@ -1126,13 +3748,23 @@
       "audio": "math-nur-count-51-100-s38.mp3"
     },
     {
-      "highlight": "n31",
       "show": [
-        "n31",
-        "n32",
-        "n33",
-        "n34",
-        "n35"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "tensDigit8",
+        "onesDigit1",
+        "wordTens8",
+        "wordOnes1",
+        "hindi81",
+        "one1",
+        "lit1"
       ],
       "duration": 4500,
       "script": {
@@ -1141,16 +3773,29 @@
         "mr": "81.",
         "or": "81।"
       },
-      "audio": "math-nur-count-51-100-s39.mp3"
+      "audio": "math-nur-count-51-100-s39.mp3",
+      "highlight": "one1"
     },
     {
-      "highlight": "n32",
       "show": [
-        "n31",
-        "n32",
-        "n33",
-        "n34",
-        "n35"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "tensDigit8",
+        "onesDigit2",
+        "wordTens8",
+        "wordOnes2",
+        "hindi82",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2"
       ],
       "duration": 4500,
       "script": {
@@ -1159,16 +3804,31 @@
         "mr": "82.",
         "or": "82।"
       },
-      "audio": "math-nur-count-51-100-s40.mp3"
+      "audio": "math-nur-count-51-100-s40.mp3",
+      "highlight": "one2"
     },
     {
-      "highlight": "n33",
       "show": [
-        "n31",
-        "n32",
-        "n33",
-        "n34",
-        "n35"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "tensDigit8",
+        "onesDigit3",
+        "wordTens8",
+        "wordOnes3",
+        "hindi83",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3"
       ],
       "duration": 4500,
       "script": {
@@ -1177,16 +3837,33 @@
         "mr": "83.",
         "or": "83।"
       },
-      "audio": "math-nur-count-51-100-s41.mp3"
+      "audio": "math-nur-count-51-100-s41.mp3",
+      "highlight": "one3"
     },
     {
-      "highlight": "n34",
       "show": [
-        "n31",
-        "n32",
-        "n33",
-        "n34",
-        "n35"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "tensDigit8",
+        "onesDigit4",
+        "wordTens8",
+        "wordOnes4",
+        "hindi84",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4"
       ],
       "duration": 4500,
       "script": {
@@ -1195,16 +3872,35 @@
         "mr": "84.",
         "or": "84।"
       },
-      "audio": "math-nur-count-51-100-s42.mp3"
+      "audio": "math-nur-count-51-100-s42.mp3",
+      "highlight": "one4"
     },
     {
-      "highlight": "n35",
       "show": [
-        "n31",
-        "n32",
-        "n33",
-        "n34",
-        "n35"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "tensDigit8",
+        "onesDigit5",
+        "wordTens8",
+        "wordOnes5",
+        "hindi85",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5"
       ],
       "duration": 4500,
       "script": {
@@ -1213,15 +3909,28 @@
         "mr": "85.",
         "or": "85।"
       },
-      "audio": "math-nur-count-51-100-s43.mp3"
+      "audio": "math-nur-count-51-100-s43.mp3",
+      "highlight": "one5"
     },
     {
       "show": [
-        "n36",
-        "n37",
-        "n38",
-        "n39",
-        "n40"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "from86",
+        "to",
+        "upto90",
+        "tile86",
+        "tile87",
+        "tile88",
+        "tile89",
+        "tile90"
       ],
       "duration": 4500,
       "script": {
@@ -1233,13 +3942,33 @@
       "audio": "math-nur-count-51-100-s44.mp3"
     },
     {
-      "highlight": "n36",
       "show": [
-        "n36",
-        "n37",
-        "n38",
-        "n39",
-        "n40"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "tensDigit8",
+        "onesDigit6",
+        "wordTens8",
+        "wordOnes6",
+        "hindi86",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6"
       ],
       "duration": 4500,
       "script": {
@@ -1248,16 +3977,39 @@
         "mr": "86.",
         "or": "86।"
       },
-      "audio": "math-nur-count-51-100-s45.mp3"
+      "audio": "math-nur-count-51-100-s45.mp3",
+      "highlight": "one6"
     },
     {
-      "highlight": "n37",
       "show": [
-        "n36",
-        "n37",
-        "n38",
-        "n39",
-        "n40"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "tensDigit8",
+        "onesDigit7",
+        "wordTens8",
+        "wordOnes7",
+        "hindi87",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7"
       ],
       "duration": 4500,
       "script": {
@@ -1266,16 +4018,41 @@
         "mr": "87.",
         "or": "87।"
       },
-      "audio": "math-nur-count-51-100-s46.mp3"
+      "audio": "math-nur-count-51-100-s46.mp3",
+      "highlight": "one7"
     },
     {
-      "highlight": "n38",
       "show": [
-        "n36",
-        "n37",
-        "n38",
-        "n39",
-        "n40"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "tensDigit8",
+        "onesDigit8",
+        "wordTens8",
+        "wordOnes8",
+        "hindi88",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7",
+        "one8",
+        "lit8"
       ],
       "duration": 5000,
       "script": {
@@ -1284,16 +4061,43 @@
         "mr": "88.",
         "or": "88।"
       },
-      "audio": "math-nur-count-51-100-s47.mp3"
+      "audio": "math-nur-count-51-100-s47.mp3",
+      "highlight": "one8"
     },
     {
-      "highlight": "n39",
       "show": [
-        "n36",
-        "n37",
-        "n38",
-        "n39",
-        "n40"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "tensDigit8",
+        "onesDigit9",
+        "wordTens8",
+        "wordOnes9",
+        "hindi89",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7",
+        "one8",
+        "lit8",
+        "one9",
+        "lit9"
       ],
       "duration": 5000,
       "script": {
@@ -1302,16 +4106,25 @@
         "mr": "89.",
         "or": "89।"
       },
-      "audio": "math-nur-count-51-100-s48.mp3"
+      "audio": "math-nur-count-51-100-s48.mp3",
+      "highlight": "one9"
     },
     {
-      "highlight": "n40",
       "show": [
-        "n36",
-        "n37",
-        "n38",
-        "n39",
-        "n40"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "tensDigit9",
+        "onesDigit0",
+        "wordTens9",
+        "hindi90"
       ],
       "duration": 4500,
       "script": {
@@ -1320,15 +4133,29 @@
         "mr": "90.",
         "or": "90।"
       },
-      "audio": "math-nur-count-51-100-s49.mp3"
+      "audio": "math-nur-count-51-100-s49.mp3",
+      "highlight": "ten9"
     },
     {
       "show": [
-        "n41",
-        "n42",
-        "n43",
-        "n44",
-        "n45"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "from91",
+        "to",
+        "upto95",
+        "tile91",
+        "tile92",
+        "tile93",
+        "tile94",
+        "tile95"
       ],
       "duration": 5000,
       "script": {
@@ -1340,13 +4167,24 @@
       "audio": "math-nur-count-51-100-s50.mp3"
     },
     {
-      "highlight": "n41",
       "show": [
-        "n41",
-        "n42",
-        "n43",
-        "n44",
-        "n45"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "tensDigit9",
+        "onesDigit1",
+        "wordTens9",
+        "wordOnes1",
+        "hindi91",
+        "one1",
+        "lit1"
       ],
       "duration": 4500,
       "script": {
@@ -1355,16 +4193,30 @@
         "mr": "91.",
         "or": "91।"
       },
-      "audio": "math-nur-count-51-100-s51.mp3"
+      "audio": "math-nur-count-51-100-s51.mp3",
+      "highlight": "one1"
     },
     {
-      "highlight": "n42",
       "show": [
-        "n41",
-        "n42",
-        "n43",
-        "n44",
-        "n45"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "tensDigit9",
+        "onesDigit2",
+        "wordTens9",
+        "wordOnes2",
+        "hindi92",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2"
       ],
       "duration": 4500,
       "script": {
@@ -1373,16 +4225,32 @@
         "mr": "92.",
         "or": "92।"
       },
-      "audio": "math-nur-count-51-100-s52.mp3"
+      "audio": "math-nur-count-51-100-s52.mp3",
+      "highlight": "one2"
     },
     {
-      "highlight": "n43",
       "show": [
-        "n41",
-        "n42",
-        "n43",
-        "n44",
-        "n45"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "tensDigit9",
+        "onesDigit3",
+        "wordTens9",
+        "wordOnes3",
+        "hindi93",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3"
       ],
       "duration": 4500,
       "script": {
@@ -1391,16 +4259,34 @@
         "mr": "93.",
         "or": "93।"
       },
-      "audio": "math-nur-count-51-100-s53.mp3"
+      "audio": "math-nur-count-51-100-s53.mp3",
+      "highlight": "one3"
     },
     {
-      "highlight": "n44",
       "show": [
-        "n41",
-        "n42",
-        "n43",
-        "n44",
-        "n45"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "tensDigit9",
+        "onesDigit4",
+        "wordTens9",
+        "wordOnes4",
+        "hindi94",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4"
       ],
       "duration": 4500,
       "script": {
@@ -1409,16 +4295,36 @@
         "mr": "94.",
         "or": "94।"
       },
-      "audio": "math-nur-count-51-100-s54.mp3"
+      "audio": "math-nur-count-51-100-s54.mp3",
+      "highlight": "one4"
     },
     {
-      "highlight": "n45",
       "show": [
-        "n41",
-        "n42",
-        "n43",
-        "n44",
-        "n45"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "tensDigit9",
+        "onesDigit5",
+        "wordTens9",
+        "wordOnes5",
+        "hindi95",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5"
       ],
       "duration": 5000,
       "script": {
@@ -1427,15 +4333,29 @@
         "mr": "95.",
         "or": "95।"
       },
-      "audio": "math-nur-count-51-100-s55.mp3"
+      "audio": "math-nur-count-51-100-s55.mp3",
+      "highlight": "one5"
     },
     {
       "show": [
-        "n46",
-        "n47",
-        "n48",
-        "n49",
-        "n50"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "from96",
+        "to",
+        "upto100",
+        "tile96",
+        "tile97",
+        "tile98",
+        "tile99",
+        "tile100"
       ],
       "duration": 4500,
       "script": {
@@ -1447,13 +4367,34 @@
       "audio": "math-nur-count-51-100-s56.mp3"
     },
     {
-      "highlight": "n46",
       "show": [
-        "n46",
-        "n47",
-        "n48",
-        "n49",
-        "n50"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "tensDigit9",
+        "onesDigit6",
+        "wordTens9",
+        "wordOnes6",
+        "hindi96",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6"
       ],
       "duration": 4500,
       "script": {
@@ -1462,16 +4403,40 @@
         "mr": "96.",
         "or": "96।"
       },
-      "audio": "math-nur-count-51-100-s57.mp3"
+      "audio": "math-nur-count-51-100-s57.mp3",
+      "highlight": "one6"
     },
     {
-      "highlight": "n47",
       "show": [
-        "n46",
-        "n47",
-        "n48",
-        "n49",
-        "n50"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "tensDigit9",
+        "onesDigit7",
+        "wordTens9",
+        "wordOnes7",
+        "hindi97",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7"
       ],
       "duration": 4500,
       "script": {
@@ -1480,16 +4445,42 @@
         "mr": "97.",
         "or": "97।"
       },
-      "audio": "math-nur-count-51-100-s58.mp3"
+      "audio": "math-nur-count-51-100-s58.mp3",
+      "highlight": "one7"
     },
     {
-      "highlight": "n48",
       "show": [
-        "n46",
-        "n47",
-        "n48",
-        "n49",
-        "n50"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "tensDigit9",
+        "onesDigit8",
+        "wordTens9",
+        "wordOnes8",
+        "hindi98",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7",
+        "one8",
+        "lit8"
       ],
       "duration": 4500,
       "script": {
@@ -1498,16 +4489,44 @@
         "mr": "98.",
         "or": "98।"
       },
-      "audio": "math-nur-count-51-100-s59.mp3"
+      "audio": "math-nur-count-51-100-s59.mp3",
+      "highlight": "one8"
     },
     {
-      "highlight": "n49",
       "show": [
-        "n46",
-        "n47",
-        "n48",
-        "n49",
-        "n50"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "tensDigit9",
+        "onesDigit9",
+        "wordTens9",
+        "wordOnes9",
+        "hindi99",
+        "one1",
+        "lit1",
+        "one2",
+        "lit2",
+        "one3",
+        "lit3",
+        "one4",
+        "lit4",
+        "one5",
+        "lit5",
+        "one6",
+        "lit6",
+        "one7",
+        "lit7",
+        "one8",
+        "lit8",
+        "one9",
+        "lit9"
       ],
       "duration": 4500,
       "script": {
@@ -1516,16 +4535,28 @@
         "mr": "99.",
         "or": "99।"
       },
-      "audio": "math-nur-count-51-100-s60.mp3"
+      "audio": "math-nur-count-51-100-s60.mp3",
+      "highlight": "one9"
     },
     {
-      "highlight": "n50",
       "show": [
-        "n46",
-        "n47",
-        "n48",
-        "n49",
-        "n50"
+        "rack",
+        "ten1",
+        "ten2",
+        "ten3",
+        "ten4",
+        "ten5",
+        "ten6",
+        "ten7",
+        "ten8",
+        "ten9",
+        "ten10",
+        "hundred1",
+        "hundred2",
+        "hundred3",
+        "wordHundred1",
+        "wordHundred2",
+        "hindi100"
       ],
       "duration": 4500,
       "script": {
@@ -1534,7 +4565,9 @@
         "mr": "100.",
         "or": "100।"
       },
-      "audio": "math-nur-count-51-100-s61.mp3"
+      "audio": "math-nur-count-51-100-s61.mp3",
+      "highlight": "ten10"
     }
-  ]
+  ],
+  "next": "math-nur-count-check"
 }

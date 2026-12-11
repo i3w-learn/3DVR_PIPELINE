@@ -1,0 +1,624 @@
+{
+  "id": "sizepark",
+  "_comment": "A park lawn: the place the 'opposites' lessons are taught in (big and small first: tools/build/bigsmall.js). A wide mown lawn lies in front of the child with nothing on it, so two things can stand on it side by side and be compared; a footpath runs across its far side with benches, flower beds and a fence, another down the left; a park shelter stands to the right, trees stand well to the sides and behind, and hills of trees lie beyond. The sun is low to the left, so every thing on the lawn throws a clear shadow across the grass: a long one for a big thing, a little one for a small thing. Where things stand is in app/src/builders/size-plan.js.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from."
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: every thing on the lawn throws a clear dark shadow to the right and away, across the grass the child is looking at, and the side of the thing the child sees is lit."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#6b6a48",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 34,
+    "far": 115
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 24,
+    "mapSize": 3072,
+    "centre": "0 0 -6",
+    "_comment": "The box is centred six metres in front of the child and reaches the trees on both sides, so they throw their shadows across the lawn too."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 31,
+        "height": 5,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 27,
+        "matte": true
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Far trees on the hills all round, low enough on the horizon that the words in the air stand against clear sky.",
+      "params": {
+        "model": "realmangotreefar",
+        "count": 26,
+        "inner": 42,
+        "outer": 76,
+        "arc": 360,
+        "height": 9,
+        "seed": 31
+      }
+    },
+    {
+      "build": "grassfield",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Tufts round the edges only: the middle of the lawn is mown flat, so a rabbit on it is seen whole and every shadow lies clean on the grass.",
+      "params": {
+        "count": 90,
+        "inner": 7.5,
+        "outer": 12,
+        "height": 0.3,
+        "seed": 12,
+        "avoid": [
+          "-1 -6.4 4.8",
+          "-9 -7.5 1.6",
+          "-9 -5 1.6",
+          "-9 -2.5 1.6",
+          "-9 0 1.6",
+          "-9 2.5 1.6",
+          "-9 5 1.6",
+          "-9 7.5 1.6",
+          "-10.6 -6.2 1.7",
+          "7.4 -5.6 1.7",
+          "-3.2 6.6 1.7"
+        ]
+      }
+    },
+    {
+      "build": "grassfield",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "And rougher grass beyond the far path and out to the hills. None on the sun side (the left): a tuft seen against the sun is a black dot.",
+      "params": {
+        "count": 110,
+        "inner": 19,
+        "outer": 31,
+        "height": 0.34,
+        "seed": 44,
+        "avoid": [
+          "-19.5 -13.6 1.7",
+          "-17 -13.6 1.7",
+          "-14.5 -13.6 1.7",
+          "14.5 -13.6 1.7",
+          "17 -13.6 1.7",
+          "19.5 -13.6 1.7",
+          "-9 -12 1.6",
+          "-9 -10 1.6",
+          "13.2 -1.6 4.6",
+          "-26 0 14"
+        ]
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0 -13.6",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The footpath across the far side of the lawn.",
+      "params": {
+        "length": 42,
+        "width": 2.4,
+        "kerb": 0.08,
+        "surface": "paving",
+        "repeat": 15
+      }
+    },
+    {
+      "build": "path",
+      "position": "-9 0 -1.5",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The footpath down the left side, from behind the child to the far path.",
+      "params": {
+        "length": 24.2,
+        "width": 2.2,
+        "kerb": 0.08,
+        "surface": "paving",
+        "repeat": 9
+      }
+    },
+    {
+      "model": "realmangotree",
+      "position": "-15.2 0 -5.4",
+      "rotation": "0 40 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false,
+      "_comment": "Left of the lawn. The sun is behind it, so its shadow lies across the grass towards the middle, and stops short of where the things stand."
+    },
+    {
+      "model": "realbigjungletree",
+      "position": "-19 0 -18",
+      "rotation": "0 110 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false,
+      "_comment": "A big old tree hung with creepers, far left behind the fence: its long shadow falls across the far lawn."
+    },
+    {
+      "model": "realmangotree",
+      "position": "17 0 -9.8",
+      "rotation": "0 200 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "21.5 0 -19",
+      "rotation": "0 20 0",
+      "scale": "1.35 1.35 1.35",
+      "contact": false
+    },
+    {
+      "model": "realbigjungletree",
+      "position": "16 0 7",
+      "rotation": "0 250 0",
+      "scale": "0.85 0.85 0.85",
+      "contact": false,
+      "_comment": "Right and behind."
+    },
+    {
+      "model": "realmangotree",
+      "position": "-11.5 0 9.5",
+      "rotation": "0 300 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "_comment": "Behind, to the left."
+    },
+    {
+      "model": "realmangotree",
+      "position": "6.5 0 13.5",
+      "rotation": "0 160 0",
+      "scale": "1.05 1.05 1.05",
+      "contact": false,
+      "_comment": "Behind, to the right."
+    },
+    {
+      "model": "realbandstand",
+      "position": "13.2 0 -1.6",
+      "rotation": "0 30 0",
+      "scale": "1.05 1.05 1.05",
+      "contact": false,
+      "_comment": "A park shelter on the child's right."
+    },
+    {
+      "model": "realparkbench",
+      "position": "-5.4 0 -15.4",
+      "rotation": "0 0 0",
+      "scale": "1.15 1.15 1.15",
+      "_comment": "Benches behind the far path, facing the lawn."
+    },
+    {
+      "model": "realparkbench",
+      "position": "5.8 0 -15.4",
+      "rotation": "0 0 0",
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "model": "realparkbench",
+      "position": "-10.6 0 -6.2",
+      "rotation": "0 90 0",
+      "scale": "1.15 1.15 1.15",
+      "_comment": "By the left path, facing the lawn."
+    },
+    {
+      "model": "realparkbench",
+      "position": "7.4 0 -5.6",
+      "rotation": "0 -72 0",
+      "scale": "1.15 1.15 1.15",
+      "_comment": "On the right, turned towards the middle of the lawn."
+    },
+    {
+      "model": "realparkbench",
+      "position": "-3.2 0 6.6",
+      "rotation": "0 180 0",
+      "scale": "1.15 1.15 1.15",
+      "_comment": "Behind the child."
+    },
+    {
+      "model": "realfence",
+      "position": "-20.3 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-17.4 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-14.5 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-11.6 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.7 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-5.8 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-2.9 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "0.0 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "2.9 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "5.8 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.7 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "11.6 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "14.5 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "17.4 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "20.3 0 -17.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-11.6 0 9.4",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.7 0 9.4",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-5.8 0 9.4",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-2.9 0 9.4",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "0.0 0 9.4",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "2.9 0 9.4",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "5.8 0 9.4",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.7 0 9.4",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "11.6 0 9.4",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realsunflower",
+      "position": "-11.4 0 -17.0",
+      "rotation": "0 61 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realsunflower",
+      "position": "-10.2 0 -17.0",
+      "rotation": "0 17 0",
+      "scale": "1.0 1.0 1.0"
+    },
+    {
+      "model": "realsunflower",
+      "position": "-9.1 0 -17.0",
+      "rotation": "0 336 0",
+      "scale": "1.25 1.25 1.25"
+    },
+    {
+      "model": "realsunflower",
+      "position": "9.2 0 -17.0",
+      "rotation": "0 340 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realsunflower",
+      "position": "10.4 0 -17.0",
+      "rotation": "0 24 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "model": "realsunflower",
+      "position": "11.5 0 -17.0",
+      "rotation": "0 65 0",
+      "scale": "1.0 1.0 1.0"
+    },
+    {
+      "model": "realsunflower",
+      "position": "-1.2 0 -17.0",
+      "rotation": "0 44 0",
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "model": "realsunflower",
+      "position": "0.1 0 -17.0",
+      "rotation": "0 3 0",
+      "scale": "1.0 1.0 1.0"
+    },
+    {
+      "model": "realsunflower",
+      "position": "1.3 0 -17.0",
+      "rotation": "0 48 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realsunflower",
+      "position": "-7.6 0 8.8",
+      "rotation": "0 42 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realsunflower",
+      "position": "-6.4 0 8.8",
+      "rotation": "0 339 0",
+      "scale": "1.0 1.0 1.0"
+    },
+    {
+      "model": "realsunflower",
+      "position": "3.4 0 8.8",
+      "rotation": "0 180 0",
+      "scale": "1.25 1.25 1.25"
+    },
+    {
+      "model": "realsunflower",
+      "position": "4.6 0 8.8",
+      "rotation": "0 243 0",
+      "scale": "1.05 1.05 1.05"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-7.3 0 -12.0",
+      "rotation": "0 0 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realdaisies",
+      "position": "-6.4 0 -12.15",
+      "rotation": "0 67 0",
+      "scale": "2.0 2.0 2.0"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-5.5 0 -11.95",
+      "rotation": "0 134 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realdaisies",
+      "position": "-4.6 0 -12.1",
+      "rotation": "0 201 0",
+      "scale": "2.0 2.0 2.0"
+    },
+    {
+      "model": "realmarigold",
+      "position": "4.4 0 -12.05",
+      "rotation": "0 268 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realdaisies",
+      "position": "5.3 0 -12.2",
+      "rotation": "0 335 0",
+      "scale": "2.0 2.0 2.0"
+    },
+    {
+      "model": "realmarigold",
+      "position": "6.2 0 -11.95",
+      "rotation": "0 42 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realdaisies",
+      "position": "7.1 0 -12.1",
+      "rotation": "0 109 0",
+      "scale": "2.0 2.0 2.0"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-7.5 0 -2.2",
+      "rotation": "0 176 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realdaisies",
+      "position": "-7.4 0 -3.3",
+      "rotation": "0 243 0",
+      "scale": "2.0 2.0 2.0"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-7.55 0 -4.4",
+      "rotation": "0 310 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realdaisies",
+      "position": "-7.45 0 -8.4",
+      "rotation": "0 17 0",
+      "scale": "2.0 2.0 2.0"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-7.5 0 -9.5",
+      "rotation": "0 84 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realdaisies",
+      "position": "6.3 0 -2.6",
+      "rotation": "0 151 0",
+      "scale": "2.0 2.0 2.0"
+    },
+    {
+      "model": "realmarigold",
+      "position": "5.7 0 -8.2",
+      "rotation": "0 218 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realdaisies",
+      "position": "6.5 0 -8.9",
+      "rotation": "0 285 0",
+      "scale": "2.0 2.0 2.0"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-1.6 0 5.2",
+      "rotation": "0 352 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realdaisies",
+      "position": "-0.6 0 5.35",
+      "rotation": "0 59 0",
+      "scale": "2.0 2.0 2.0"
+    },
+    {
+      "model": "realmarigold",
+      "position": "0.4 0 5.2",
+      "rotation": "0 126 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realdaisies",
+      "position": "1.4 0 5.3",
+      "rotation": "0 193 0",
+      "scale": "2.0 2.0 2.0"
+    }
+  ]
+}

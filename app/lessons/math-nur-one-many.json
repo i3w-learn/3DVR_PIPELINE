@@ -1,145 +1,640 @@
 {
   "id": "math-nur-one-many",
-  "template": "compare",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "sizepark",
+  "next": "math-nur-light-heavy",
+  "notes": "One and many on the park lawn. \"Hello kids!\" first, under the two words. Then one sunflower alone (ONE), a bed of nine sunflowers (MANY), and the one beside the many; then one ball, and nine balls beside it; then the title again and a question that sends the child looking round the park. ONE is always orange and MANY always purple. Nothing is counted: many is a crowd the child would not try to count. Each flower and each ball throws its own shadow, so the many throw many. Words and layout both come from tools/build/onemany.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 8,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows at most ten sunflowers or ten balls, each about a thousand triangles. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field. The eight together are under 6 MB, and this one park serves all the opposites lessons."
+  },
   "objects": [
     {
-      "id": "one",
-      "build": "counter",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.09
+        "char": "ONE",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.450 0.520 -0.850"
+      "position": "-1.71 4.05 -6.6"
     },
     {
-      "id": "m1",
-      "build": "counter",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+        "char": "MANY",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.180 0.520 -0.790"
+      "position": "1.34 4.05 -6.6"
     },
     {
-      "id": "m2",
-      "build": "counter",
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+        "char": "एक और बहुत",
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0.295 0.520 -0.790"
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "m3",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
-      },
-      "position": "0.410 0.520 -0.790"
+      "id": "flower",
+      "model": "realsunflower",
+      "position": "0 0 -4.3",
+      "rotation": "0 0 0",
+      "scale": "1.8 1.8 1.8",
+      "arrive": "pop"
     },
     {
-      "id": "m4",
-      "build": "counter",
+      "id": "wordFlower",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+        "char": "ONE",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.525 0.520 -0.790"
+      "position": "0 3.62 -4.6"
     },
     {
-      "id": "m5",
-      "build": "counter",
+      "id": "hindiFlower",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+        "char": "एक",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "position": "0.180 0.520 -0.940"
+      "position": "0 2.98 -4.6",
+      "arrive": "pop"
     },
     {
-      "id": "m6",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
-      },
-      "position": "0.295 0.520 -0.940"
+      "id": "flowers1",
+      "model": "realsunflower",
+      "position": "-1.3 0 -5.9",
+      "rotation": "0 12 0",
+      "scale": "1.944 1.944 1.944",
+      "arrive": "pop"
     },
     {
-      "id": "m7",
-      "build": "counter",
+      "id": "flowers2",
+      "model": "realsunflower",
+      "position": "-0.1 0 -6",
+      "rotation": "0 -8 0",
+      "scale": "2.016 2.016 2.016",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowers3",
+      "model": "realsunflower",
+      "position": "1.2 0 -5.85",
+      "rotation": "0 20 0",
+      "scale": "1.89 1.89 1.89",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowers4",
+      "model": "realsunflower",
+      "position": "-0.7 0 -5.05",
+      "rotation": "0 -15 0",
+      "scale": "1.764 1.764 1.764",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowers5",
+      "model": "realsunflower",
+      "position": "0.55 0 -5",
+      "rotation": "0 6 0",
+      "scale": "1.836 1.836 1.836",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowers6",
+      "model": "realsunflower",
+      "position": "1.75 0 -4.9",
+      "rotation": "0 -22 0",
+      "scale": "1.692 1.692 1.692",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowers7",
+      "model": "realsunflower",
+      "position": "-1.5 0 -4.15",
+      "rotation": "0 18 0",
+      "scale": "1.548 1.548 1.548",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowers8",
+      "model": "realsunflower",
+      "position": "-0.25 0 -4.05",
+      "rotation": "0 -10 0",
+      "scale": "1.62 1.62 1.62",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowers9",
+      "model": "realsunflower",
+      "position": "1.05 0 -4.1",
+      "rotation": "0 14 0",
+      "scale": "1.512 1.512 1.512",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFlowers",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+        "char": "MANY",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.410 0.520 -0.940"
+      "position": "0 3.944 -5.3"
+    },
+    {
+      "id": "hindiFlowers",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बहुत",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.304 -5.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowerToo",
+      "model": "realsunflower",
+      "position": "-2.5 0 -4.6",
+      "rotation": "0 0 0",
+      "scale": "1.8 1.8 1.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFlowerToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ONE",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.5 3.62 -4.9"
+    },
+    {
+      "id": "hindiFlowerToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "एक",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-2.5 2.98 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowersToo1",
+      "model": "realsunflower",
+      "position": "0.1 0 -6.1",
+      "rotation": "0 12 0",
+      "scale": "1.944 1.944 1.944",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowersToo2",
+      "model": "realsunflower",
+      "position": "1.3 0 -6.2",
+      "rotation": "0 -8 0",
+      "scale": "2.016 2.016 2.016",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowersToo3",
+      "model": "realsunflower",
+      "position": "2.6 0 -6.05",
+      "rotation": "0 20 0",
+      "scale": "1.89 1.89 1.89",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowersToo4",
+      "model": "realsunflower",
+      "position": "0.7 0 -5.25",
+      "rotation": "0 -15 0",
+      "scale": "1.764 1.764 1.764",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowersToo5",
+      "model": "realsunflower",
+      "position": "1.95 0 -5.2",
+      "rotation": "0 6 0",
+      "scale": "1.836 1.836 1.836",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowersToo6",
+      "model": "realsunflower",
+      "position": "3.15 0 -5.1",
+      "rotation": "0 -22 0",
+      "scale": "1.692 1.692 1.692",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowersToo7",
+      "model": "realsunflower",
+      "position": "-0.1 0 -4.35",
+      "rotation": "0 18 0",
+      "scale": "1.548 1.548 1.548",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowersToo8",
+      "model": "realsunflower",
+      "position": "1.15 0 -4.25",
+      "rotation": "0 -10 0",
+      "scale": "1.62 1.62 1.62",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowersToo9",
+      "model": "realsunflower",
+      "position": "2.45 0 -4.3",
+      "rotation": "0 14 0",
+      "scale": "1.512 1.512 1.512",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFlowersToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MANY",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.4 3.944 -5.5"
+    },
+    {
+      "id": "hindiFlowersToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बहुत",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "1.4 3.304 -5.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball",
+      "model": "realcricketball",
+      "position": "-2 0 -3.9",
+      "rotation": "0 20 0",
+      "scale": "7.78 7.78 7.78",
+      "arrive": "pop",
+      "turn": 14
+    },
+    {
+      "id": "wordBall",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ONE",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2 1.48 -4.2"
+    },
+    {
+      "id": "hindiBall",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "एक",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-2 0.84 -4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "balls1",
+      "model": "realcricketball",
+      "position": "0.75 0 -4.7",
+      "rotation": "0 0 0",
+      "scale": "7.78 7.78 7.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "balls2",
+      "model": "realcricketball",
+      "position": "1.55 0 -4.8",
+      "rotation": "0 70 0",
+      "scale": "7.78 7.78 7.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "balls3",
+      "model": "realcricketball",
+      "position": "2.3 0 -4.6",
+      "rotation": "0 140 0",
+      "scale": "7.78 7.78 7.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "balls4",
+      "model": "realcricketball",
+      "position": "0.45 0 -4.05",
+      "rotation": "0 210 0",
+      "scale": "7.78 7.78 7.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "balls5",
+      "model": "realcricketball",
+      "position": "1.2 0 -4.1",
+      "rotation": "0 280 0",
+      "scale": "7.78 7.78 7.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "balls6",
+      "model": "realcricketball",
+      "position": "1.95 0 -4",
+      "rotation": "0 30 0",
+      "scale": "7.78 7.78 7.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "balls7",
+      "model": "realcricketball",
+      "position": "2.65 0 -3.95",
+      "rotation": "0 100 0",
+      "scale": "7.78 7.78 7.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "balls8",
+      "model": "realcricketball",
+      "position": "0.9 0 -3.45",
+      "rotation": "0 170 0",
+      "scale": "7.78 7.78 7.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "balls9",
+      "model": "realcricketball",
+      "position": "1.75 0 -3.4",
+      "rotation": "0 240 0",
+      "scale": "7.78 7.78 7.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBalls",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MANY",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.5 1.48 -4.4"
+    },
+    {
+      "id": "hindiBalls",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बहुत",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "1.5 0.84 -4.4",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "show": [
-        "one"
-      ],
-      "highlight": "one",
-      "duration": 6000,
+      "duration": 6500,
       "script": {
-        "hi": "यहाँ एक है।",
-        "en": "Here there is one.",
-        "mr": "इथे एक आहे.",
-        "or": "ଏଠି ଗୋଟିଏ ଅଛି।"
+        "hi": "नमस्ते बच्चो! आज हम एक और बहुत सीखेंगे।",
+        "en": "Hello kids! Today we will learn one and many.",
+        "mr": "नमस्ते मुलांनो! आज आपण एक आणि अनेक शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଗୋଟିଏ ଓ ଅନେକ ଶିଖିବା।"
       },
-      "audio": "math-nur-one-many-s01.mp3"
+      "audio": "math-nur-one-many-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "flowerToo",
+        "flowersToo1",
+        "flowersToo2",
+        "flowersToo3",
+        "flowersToo4",
+        "flowersToo5",
+        "flowersToo6",
+        "flowersToo7",
+        "flowersToo8",
+        "flowersToo9"
+      ]
     },
     {
-      "show": [
-        "one",
-        "m1",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m6",
-        "m7"
-      ],
-      "highlight": "m1",
-      "against": "one",
       "duration": 6000,
       "script": {
-        "hi": "और यहाँ बहुत सारे हैं।",
-        "en": "And here there are many.",
-        "mr": "आणि इथे खूप आहेत.",
-        "or": "ଆଉ ଏଠି ବହୁତ ଅଛି।"
+        "hi": "यह एक फूल है।",
+        "en": "Here is one flower.",
+        "mr": "हे एक फूल आहे.",
+        "or": "ଏହା ଗୋଟିଏ ଫୁଲ।"
       },
-      "audio": "math-nur-one-many-s02.mp3"
+      "audio": "math-nur-one-many-s02.mp3",
+      "show": [
+        "flower",
+        "wordFlower",
+        "hindiFlower"
+      ]
     },
     {
+      "duration": 6000,
+      "script": {
+        "hi": "ये बहुत सारे फूल हैं।",
+        "en": "Here are many flowers.",
+        "mr": "ही खूप फुलं आहेत.",
+        "or": "ଏଗୁଡ଼ିକ ବହୁତ ଫୁଲ।"
+      },
+      "audio": "math-nur-one-many-s03.mp3",
       "show": [
-        "one",
-        "m1",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m6",
-        "m7"
-      ],
+        "flowers1",
+        "flowers2",
+        "flowers3",
+        "flowers4",
+        "flowers5",
+        "flowers6",
+        "flowers7",
+        "flowers8",
+        "flowers9",
+        "wordFlowers",
+        "hindiFlowers"
+      ]
+    },
+    {
       "duration": 7000,
       "script": {
-        "hi": "एक, और बहुत सारे।",
-        "en": "One — and many.",
-        "mr": "एक — आणि अनेक.",
-        "or": "ଗୋଟିଏ — ଆଉ ଅନେକ।"
+        "hi": "एक फूल। बहुत सारे फूल।",
+        "en": "One flower. Many flowers.",
+        "mr": "एक फूल. खूप फुलं.",
+        "or": "ଗୋଟିଏ ଫୁଲ। ବହୁତ ଫୁଲ।"
       },
-      "audio": "math-nur-one-many-s03.mp3"
+      "audio": "math-nur-one-many-s04.mp3",
+      "show": [
+        "flowerToo",
+        "wordFlowerToo",
+        "hindiFlowerToo",
+        "flowersToo1",
+        "flowersToo2",
+        "flowersToo3",
+        "flowersToo4",
+        "flowersToo5",
+        "flowersToo6",
+        "flowersToo7",
+        "flowersToo8",
+        "flowersToo9",
+        "wordFlowersToo",
+        "hindiFlowersToo"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह एक गेंद है।",
+        "en": "Here is one ball.",
+        "mr": "हा एक चेंडू आहे.",
+        "or": "ଏହା ଗୋଟିଏ ବଲ।"
+      },
+      "audio": "math-nur-one-many-s05.mp3",
+      "show": [
+        "ball",
+        "wordBall",
+        "hindiBall"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "और ये बहुत सारी गेंदें हैं।",
+        "en": "And here are many balls.",
+        "mr": "आणि हे खूप चेंडू आहेत.",
+        "or": "ଆଉ ଏଗୁଡ଼ିକ ବହୁତ ବଲ।"
+      },
+      "audio": "math-nur-one-many-s06.mp3",
+      "show": [
+        "ball",
+        "wordBall",
+        "hindiBall",
+        "balls1",
+        "balls2",
+        "balls3",
+        "balls4",
+        "balls5",
+        "balls6",
+        "balls7",
+        "balls8",
+        "balls9",
+        "wordBalls",
+        "hindiBalls"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "एक, और बहुत। अब अपने आस-पास देखो। क्या एक है? क्या बहुत हैं?",
+        "en": "One, and many. Now look around you. What is one? What are many?",
+        "mr": "एक, आणि अनेक. आता आजूबाजूला बघा. काय एक आहे? काय खूप आहेत?",
+        "or": "ଗୋଟିଏ, ଆଉ ଅନେକ। ଏବେ ଚାରିପାଖକୁ ଦେଖ। କ'ଣ ଗୋଟିଏ? କ'ଣ ବହୁତ?"
+      },
+      "audio": "math-nur-one-many-s07.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "flowerToo",
+        "flowersToo1",
+        "flowersToo2",
+        "flowersToo3",
+        "flowersToo4",
+        "flowersToo5",
+        "flowersToo6",
+        "flowersToo7",
+        "flowersToo8",
+        "flowersToo9"
+      ]
     }
   ]
 }

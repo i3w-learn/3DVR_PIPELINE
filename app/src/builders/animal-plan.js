@@ -1,6 +1,7 @@
 /**
  * Where things stand in the jungle clearing (app/stages/jungle.json), for the
- * wild animals lesson (tools/build/wildanimals.js).
+ * wild animals lesson (tools/build/wildanimals.js) and the lesson on what is
+ * special about each of them (tools/build/animaltraits.js).
  *
  * The clearing has no board and no table: the animal being named stands on
  * the open ground in the middle, in the sun, and its name hangs in the air

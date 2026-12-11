@@ -1,92 +1,484 @@
 {
   "id": "evs-nur-good-habits",
   "template": "identify",
-  "stage": "tabletop",
+  "stage": "washroom",
+  "notes": "Good habits in the wash yard of a home, one at a time, the way a morning goes. \"Hello kids!\" first, over four of the things together. Then each thing alone on the platform, with its name in the air over it in solid letters and in Hindi, while the voice says the habit: toothbrush and paste, soap, towel, comb, a bowl of fruit, a glass of milk. The last habit is words: NAMASTE in the air, and PLEASE and THANK YOU in solid letters on the platform. All the things are many times bigger than life so they can be seen from a bench. Steps 2 to 8 say what they always said, so their clips still fit. Words and layout both come from tools/build/goodhabits.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 15,
+    "why": "All six things and the four of the greeting are placed, but a step shows one of them; the checker counts them all at once, and twice over because the yard has sun shadows. Fifteen models stand in the yard (platform, house, washbasin, hand pump, bucket, mug, washing line, two potted plants, bench, fence, sunflower, banana plant, mango tree and its far-off twin) where a place is allowed four: a wash place is known by its things, and a yard with a platform alone is an empty yard. Most are small; the fifteen together are about 4.8 MB."
+  },
   "objects": [
     {
-      "id": "toothbrush",
-      "model": "realtoothbrush",
-      "position": "-0.550 0.520 -0.780",
-      "scale": "1.579 1.579 1.579",
-      "ring": 0.174,
-      "rotation": "0 60 0",
-      "name": {
-        "en": "Toothbrush",
-        "hi": "टूथब्रश"
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GOOD",
+        "height": 0.63,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.907 3.25 -4.7"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HABITS",
+        "height": 0.63,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.589 3.25 -4.7"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अच्छी आदतें",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.45 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "helloTowel",
+      "model": "realtowel",
+      "position": "-0.8 0.41 -4.3",
+      "scale": "1.9 1.9 1.9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "rotation": "24 0 0",
+      "contact": false
+    },
+    {
+      "id": "helloBrush",
+      "model": "realbrushpaste",
+      "position": "-0.22 0.733 -4.35",
+      "scale": "4.75 4.75 4.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "rotation": "62 0 0",
+      "contact": false
+    },
+    {
+      "id": "helloMilk",
+      "model": "realmilkglass",
+      "position": "0.27 0.255 -4.35",
+      "scale": "5.55 5.55 5.55",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
       }
+    },
+    {
+      "id": "helloSoap",
+      "model": "realsoap",
+      "position": "0.84 0.452 -4.25",
+      "rotation": "0 90 60",
+      "scale": "6.6 6.6 6.6",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "contact": false
+    },
+    {
+      "id": "wordToothbrush",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOOTHBRUSH",
+        "height": 0.46,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.25 -4.7"
+    },
+    {
+      "id": "hindiToothbrush",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टूथब्रश",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.45 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "toothbrush",
+      "model": "realbrushpaste",
+      "position": "0 0.909 -4.3",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "rotation": "62 0 0",
+      "contact": false,
+      "turn": {
+        "period": 9,
+        "swing": 30
+      }
+    },
+    {
+      "id": "wordSoap",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SOAP",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.25 -4.7"
+    },
+    {
+      "id": "hindiSoap",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "साबुन",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.45 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "soap",
       "model": "realsoap",
-      "position": "-0.270 0.520 -0.780",
-      "scale": "2.200 2.200 2.200",
-      "ring": 0.128,
-      "rotation": "0 20 0",
-      "name": {
-        "en": "Soap",
-        "hi": "साबुन"
+      "position": "0 0.687 -4.3",
+      "rotation": "0 90 60",
+      "scale": "14.45 14.45 14.45",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "contact": false,
+      "turn": {
+        "period": 9,
+        "swing": 26
       }
+    },
+    {
+      "id": "wordTowel",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOWEL",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.25 -4.7"
+    },
+    {
+      "id": "hindiTowel",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तौलिया",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.45 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "towel",
       "model": "realtowel",
-      "position": "0.020 0.520 -0.780",
-      "scale": "0.675 0.675 0.675",
-      "ring": 0.157,
-      "rotation": "0 20 0",
-      "name": {
-        "en": "Towel",
-        "hi": "तौलिया"
+      "position": "0 0.552 -4.3",
+      "scale": "3.65 3.65 3.65",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "rotation": "24 0 0",
+      "contact": false,
+      "turn": {
+        "period": 9,
+        "swing": 30
       }
+    },
+    {
+      "id": "wordComb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COMB",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#9c6426",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.25 -4.7"
+    },
+    {
+      "id": "hindiComb",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कंघी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.45 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "comb",
       "model": "realcomb",
-      "position": "0.300 0.520 -0.780",
-      "scale": "1.875 1.875 1.875",
-      "ring": 0.174,
-      "rotation": "0 60 0",
-      "name": {
-        "en": "Comb",
-        "hi": "कंघी"
+      "position": "0 0.544 -4.3",
+      "rotation": "0 90 62",
+      "scale": "9.35 9.35 9.35",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "contact": false,
+      "turn": {
+        "period": 9,
+        "swing": 26
       }
     },
     {
-      "id": "apple",
-      "model": "realapple",
-      "position": "0.520 0.520 -0.660",
-      "scale": "2.501 2.501 2.501",
-      "ring": 0.105,
-      "name": {
-        "en": "Fruit",
-        "hi": "फल"
-      }
+      "id": "wordFruits",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FRUITS",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.25 -4.7"
+    },
+    {
+      "id": "hindiFruits",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फल",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.45 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "fruits",
+      "model": "realfruitbowl",
+      "position": "0 0.255 -4.3",
+      "scale": "2.9 2.9 2.9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordMilk",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MILK",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1f8a70",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.25 -4.7"
+    },
+    {
+      "id": "hindiMilk",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दूध",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.45 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "milk",
-      "model": "realmilkbottle",
-      "position": "0.620 0.520 -0.920",
-      "scale": "1.071 1.071 1.071",
-      "ring": 0.063,
-      "name": {
-        "en": "Milk",
-        "hi": "दूध"
-      }
+      "model": "realmilkglass",
+      "position": "0 0.255 -4.3",
+      "scale": "9.25 9.25 9.25",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordNamaste",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NAMASTE",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.25 -4.7"
+    },
+    {
+      "id": "hindiNamaste",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नमस्ते",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.45 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPlease",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "PLEASE",
+        "height": 0.28,
+        "depth": 0.3,
+        "drop": 2,
+        "color": "#d6336c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 0.615 -4.15"
+    },
+    {
+      "id": "wordThank",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "THANK",
+        "height": 0.28,
+        "depth": 0.3,
+        "drop": 2,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.508 0.255 -4.15"
+    },
+    {
+      "id": "wordYou",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "YOU",
+        "height": 0.28,
+        "depth": 0.3,
+        "drop": 2,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.807 0.255 -4.15"
     }
   ],
   "steps": [
     {
-      "duration": 8000,
+      "duration": 6500,
       "script": {
-        "hi": "अच्छी आदतें हमें स्वस्थ और ख़ुश रखती हैं।",
-        "en": "Good habits keep us healthy and happy.",
-        "mr": "चांगल्या सवयी आपल्याला निरोगी आणि आनंदी ठेवतात.",
-        "or": "ଭଲ ଅଭ୍ୟାସ ଆମକୁ ସୁସ୍ଥ ଓ ଖୁସି ରଖେ।"
+        "hi": "नमस्ते बच्चो! आज हम अच्छी आदतें सीखेंगे।",
+        "en": "Hello kids! Today we will learn good habits.",
+        "mr": "नमस्ते मुलांनो! आज आपण चांगल्या सवयी शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଭଲ ଅଭ୍ୟାସ ଶିଖିବା।"
       },
-      "audio": "evs-nur-good-habits-s01.mp3"
+      "audio": "evs-nur-good-habits-s01.mp3",
+      "show": [
+        "wordHelloPart1",
+        "wordHello",
+        "hindiHello",
+        "helloTowel",
+        "helloBrush",
+        "helloMilk",
+        "helloSoap"
+      ]
     },
     {
-      "highlight": "toothbrush",
       "duration": 8000,
       "script": {
         "hi": "हम रोज़ सुबह और रात को दाँत साफ़ करते हैं।",
@@ -94,10 +486,14 @@
         "mr": "आपण रोज सकाळी आणि रात्री दात घासतो.",
         "or": "ଆମେ ପ୍ରତିଦିନ ସକାଳେ ଓ ରାତିରେ ଦାନ୍ତ ଘଷୁ।"
       },
-      "audio": "evs-nur-good-habits-s02.mp3"
+      "audio": "evs-nur-good-habits-s02.mp3",
+      "show": [
+        "wordToothbrush",
+        "hindiToothbrush",
+        "toothbrush"
+      ]
     },
     {
-      "highlight": "soap",
       "duration": 8000,
       "script": {
         "hi": "खाने से पहले और शौच के बाद हम साबुन से हाथ धोते हैं।",
@@ -105,10 +501,14 @@
         "mr": "जेवणाआधी आणि शौचानंतर आपण साबणाने हात धुतो.",
         "or": "ଖାଇବା ଆଗରୁ ଓ ଶୌଚ ପରେ ଆମେ ସାବୁନରେ ହାତ ଧୋଉ।"
       },
-      "audio": "evs-nur-good-habits-s03.mp3"
+      "audio": "evs-nur-good-habits-s03.mp3",
+      "show": [
+        "wordSoap",
+        "hindiSoap",
+        "soap"
+      ]
     },
     {
-      "highlight": "towel",
       "duration": 8000,
       "script": {
         "hi": "हम रोज़ नहाते हैं और तौलिये से बदन पोंछते हैं।",
@@ -116,10 +516,14 @@
         "mr": "आपण रोज आंघोळ करतो आणि टॉवेलने अंग पुसतो.",
         "or": "ଆମେ ପ୍ରତିଦିନ ଗାଧୋଉ ଆଉ ତଉଲିଆରେ ଦେହ ପୋଛୁ।"
       },
-      "audio": "evs-nur-good-habits-s04.mp3"
+      "audio": "evs-nur-good-habits-s04.mp3",
+      "show": [
+        "wordTowel",
+        "hindiTowel",
+        "towel"
+      ]
     },
     {
-      "highlight": "comb",
       "duration": 8000,
       "script": {
         "hi": "हम अपने बालों में कंघी करते हैं।",
@@ -127,10 +531,14 @@
         "mr": "आपण केस विंचरतो.",
         "or": "ଆମେ କେଶ କୁଣ୍ଡାଉ।"
       },
-      "audio": "evs-nur-good-habits-s05.mp3"
+      "audio": "evs-nur-good-habits-s05.mp3",
+      "show": [
+        "wordComb",
+        "hindiComb",
+        "comb"
+      ]
     },
     {
-      "highlight": "apple",
       "duration": 8000,
       "script": {
         "hi": "हम फल और सब्ज़ियाँ खाते हैं…",
@@ -138,10 +546,14 @@
         "mr": "आपण फळं आणि भाज्या खातो…",
         "or": "ଆମେ ଫଳ ଓ ପନିପରିବା ଖାଉ…"
       },
-      "audio": "evs-nur-good-habits-s06.mp3"
+      "audio": "evs-nur-good-habits-s06.mp3",
+      "show": [
+        "wordFruits",
+        "hindiFruits",
+        "fruits"
+      ]
     },
     {
-      "highlight": "milk",
       "duration": 8000,
       "script": {
         "hi": "…और दूध पीते हैं।",
@@ -149,7 +561,12 @@
         "mr": "…आणि दूध पितो.",
         "or": "…ଆଉ କ୍ଷୀର ପିଉ।"
       },
-      "audio": "evs-nur-good-habits-s07.mp3"
+      "audio": "evs-nur-good-habits-s07.mp3",
+      "show": [
+        "wordMilk",
+        "hindiMilk",
+        "milk"
+      ]
     },
     {
       "duration": 9000,
@@ -159,7 +576,14 @@
         "mr": "आपण मोठ्यांना नमस्कार करतो, आणि म्हणतो — कृपया, आणि धन्यवाद.",
         "or": "ଆମେ ବଡ଼ମାନଙ୍କୁ ନମସ୍କାର କରୁ, ଆଉ କହୁ — ଦୟାକରି, ଆଉ ଧନ୍ୟବାଦ।"
       },
-      "audio": "evs-nur-good-habits-s08.mp3"
+      "audio": "evs-nur-good-habits-s08.mp3",
+      "show": [
+        "wordNamaste",
+        "hindiNamaste",
+        "wordPlease",
+        "wordThank",
+        "wordYou"
+      ]
     }
   ]
 }

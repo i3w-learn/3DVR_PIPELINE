@@ -27,6 +27,9 @@ AFRAME.registerComponent('path', {
 
     kerbColor: { type: 'color', default: '#d8d2c6' },
 
+    /** A colour the surface is dyed with (multiplied): white plaster dyed a warm brown is the mud-plastered floor of a village courtyard. */
+    tint: { type: 'color', default: '#ffffff' },
+
     /** A broken white line down the middle — a road for vehicles, not a footpath. */
     lane: { type: 'boolean', default: false },
   },
@@ -42,7 +45,7 @@ AFRAME.registerComponent('path', {
   build() {
     this.el.innerHTML = '';
 
-    const { length, width, kerb, surface, repeat, kerbColor, lane } = this.data;
+    const { length, width, kerb, surface, repeat, kerbColor, lane, tint } = this.data;
 
     const strip = document.createElement('a-plane');
     strip.setAttribute('width', width);
@@ -52,6 +55,7 @@ AFRAME.registerComponent('path', {
     strip.setAttribute('position', '0 0.015 0');
     strip.setAttribute('material', {
       src: `assets/textures/${surface}_color.jpg`,
+      color: tint,
       normalMap: `assets/textures/${surface}_normal.jpg`,
       roughnessMap: `assets/textures/${surface}_rough.jpg`,
       repeat: `${Math.max(1, Math.round(repeat * (width / length)))} ${repeat}`,

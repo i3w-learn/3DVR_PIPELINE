@@ -1,62 +1,410 @@
 {
   "id": "math-nur-in-out",
-  "template": "compare",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "sizepark",
+  "next": "math-nur-up-down",
+  "notes": "In and out on the park lawn. \"Hello kids!\" first, under the two words. Then an apple in a basket (IN), the apple out of the basket on the grass (OUT), and one apple in and one out; then a ball in a bucket, and the ball out of it; then the title again and a question that sends the child looking round. IN is always orange and OUT always purple. The basket and the bucket are tipped a little towards the child so that what is in them can be seen from a bench. Everything is far bigger than life (the apple six times), or it could not be seen. Words and layout both come from tools/build/inout.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 8,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows at most a basket and two apples, or a bucket and a ball. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field. The eight together are under 6 MB, and this one park serves all the opposites lessons."
+  },
   "objects": [
     {
-      "id": "pot",
-      "model": "realbasket",
-      "position": "-0.280 0.520 -0.780",
-      "ring": 0.268,
-      "scale": "1.440 1.440 1.440"
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IN",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.4 4.05 -6.6"
     },
     {
-      "id": "inside",
-      "model": "realapple",
-      "position": "-0.280 0.570 -0.780",
-      "ring": 0.088,
-      "scale": "2.092 2.092 2.092",
-      "name": {
-        "en": "In",
-        "hi": "अंदर"
-      }
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OUT",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.865 4.05 -6.6"
     },
     {
-      "id": "outside",
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंदर और बाहर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "basketAlone",
+      "model": "realbasketlight",
+      "position": "0 0.194 -3.8",
+      "rotation": "24 0 0",
+      "scale": "5.29 5.29 5.29",
+      "arrive": "pop"
+    },
+    {
+      "id": "appleAlone",
       "model": "realapple",
-      "position": "0.300 0.520 -0.780",
-      "ring": 0.088,
-      "scale": "2.092 2.092 2.092",
-      "name": {
-        "en": "Out",
-        "hi": "बाहर"
-      }
+      "position": "0 0.326 -3.741",
+      "rotation": "0 0 0",
+      "scale": "10 10 10",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "wordInAlone",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IN",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.246 -4.041"
+    },
+    {
+      "id": "hindiInAlone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंदर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.606 -4.041",
+      "arrive": "pop"
+    },
+    {
+      "id": "basket",
+      "model": "realbasketlight",
+      "position": "-1.4 0.194 -4.1",
+      "rotation": "24 0 0",
+      "scale": "5.29 5.29 5.29",
+      "arrive": "pop"
+    },
+    {
+      "id": "appleIn",
+      "model": "realapple",
+      "position": "-1.4 0.326 -4.041",
+      "rotation": "0 0 0",
+      "scale": "10 10 10",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "appleOut",
+      "model": "realapple",
+      "position": "1.35 0 -3.6",
+      "rotation": "0 0 0",
+      "scale": "10 10 10",
+      "arrive": "pop",
+      "turn": 14
+    },
+    {
+      "id": "wordIn",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IN",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.4 2.246 -4.341"
+    },
+    {
+      "id": "hindiIn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंदर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-1.4 1.606 -4.341",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordOut",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OUT",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.35 1.72 -3.9"
+    },
+    {
+      "id": "hindiOut",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाहर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "1.35 1.08 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "bucketAlone",
+      "model": "realbucket",
+      "position": "0 0.077 -3.8",
+      "rotation": "18 0 0",
+      "scale": "4.5 4.5 4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "ballAlone",
+      "model": "realsoccerball",
+      "position": "0 0.616 -3.625",
+      "rotation": "0 0 0",
+      "scale": "3.27 3.27 3.27",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "wordBallIn",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IN",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.456 -3.925"
+    },
+    {
+      "id": "hindiBallIn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंदर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.816 -3.925",
+      "arrive": "pop"
+    },
+    {
+      "id": "bucket",
+      "model": "realbucket",
+      "position": "-1.4 0.077 -4.1",
+      "rotation": "18 0 0",
+      "scale": "4.5 4.5 4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "ballOut",
+      "model": "realsoccerball",
+      "position": "1.35 0 -3.6",
+      "rotation": "0 0 0",
+      "scale": "3.27 3.27 3.27",
+      "arrive": "pop",
+      "turn": 14
+    },
+    {
+      "id": "wordBallOut",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OUT",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.35 1.639 -3.9"
+    },
+    {
+      "id": "hindiBallOut",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाहर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "1.35 0.999 -3.9",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "highlight": "inside",
-      "against": "pot",
-      "duration": 7000,
+      "duration": 6500,
       "script": {
-        "hi": "यह सेब बर्तन के अंदर है।",
-        "en": "This apple is IN the pot.",
-        "mr": "हे सफरचंद भांड्याच्या आत आहे.",
-        "or": "ଏହି ସେଓ ହାଣ୍ଡି ଭିତରେ ଅଛି।"
+        "hi": "नमस्ते बच्चो! आज हम अंदर और बाहर सीखेंगे।",
+        "en": "Hello kids! Today we will learn in and out.",
+        "mr": "नमस्ते मुलांनो! आज आपण आत आणि बाहेर शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଭିତର ଓ ବାହାର ଶିଖିବା।"
       },
-      "audio": "math-nur-in-out-s01.mp3"
+      "audio": "math-nur-in-out-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "basket",
+        "appleIn",
+        "appleOut"
+      ]
     },
     {
-      "highlight": "outside",
-      "against": "inside",
+      "duration": 6000,
+      "script": {
+        "hi": "यह सेब टोकरी के अंदर है।",
+        "en": "This apple is in the basket.",
+        "mr": "हे सफरचंद टोपलीच्या आत आहे.",
+        "or": "ଏହି ସେଓ ଟୋକେଇ ଭିତରେ ଅଛି।"
+      },
+      "audio": "math-nur-in-out-s02.mp3",
+      "show": [
+        "basketAlone",
+        "appleAlone",
+        "wordInAlone",
+        "hindiInAlone"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह सेब टोकरी के बाहर है।",
+        "en": "This apple is out of the basket.",
+        "mr": "हे सफरचंद टोपलीच्या बाहेर आहे.",
+        "or": "ଏହି ସେଓ ଟୋକେଇ ବାହାରେ ଅଛି।"
+      },
+      "audio": "math-nur-in-out-s03.mp3",
+      "show": [
+        "basket",
+        "appleOut",
+        "wordOut",
+        "hindiOut"
+      ]
+    },
+    {
       "duration": 7000,
       "script": {
-        "hi": "यह सेब बाहर है।",
-        "en": "This apple is OUT.",
-        "mr": "हे सफरचंद बाहेर आहे.",
-        "or": "ଏହି ସେଓ ବାହାରେ ଅଛି।"
+        "hi": "यह सेब अंदर है। यह सेब बाहर है।",
+        "en": "This apple is in. This apple is out.",
+        "mr": "हे सफरचंद आत आहे. हे सफरचंद बाहेर आहे.",
+        "or": "ଏହି ସେଓ ଭିତରେ ଅଛି। ଏହି ସେଓ ବାହାରେ ଅଛି।"
       },
-      "audio": "math-nur-in-out-s02.mp3"
+      "audio": "math-nur-in-out-s04.mp3",
+      "show": [
+        "basket",
+        "appleIn",
+        "wordIn",
+        "hindiIn",
+        "appleOut",
+        "wordOut",
+        "hindiOut"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "गेंद बाल्टी के अंदर है।",
+        "en": "The ball is in the bucket.",
+        "mr": "चेंडू बादलीच्या आत आहे.",
+        "or": "ବଲ ବାଲ୍ଟି ଭିତରେ ଅଛି।"
+      },
+      "audio": "math-nur-in-out-s05.mp3",
+      "show": [
+        "bucketAlone",
+        "ballAlone",
+        "wordBallIn",
+        "hindiBallIn"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "अब गेंद बाल्टी के बाहर है।",
+        "en": "Now the ball is out of the bucket.",
+        "mr": "आता चेंडू बादलीच्या बाहेर आहे.",
+        "or": "ଏବେ ବଲ ବାଲ୍ଟି ବାହାରେ ଅଛି।"
+      },
+      "audio": "math-nur-in-out-s06.mp3",
+      "show": [
+        "bucket",
+        "ballOut",
+        "wordBallOut",
+        "hindiBallOut"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "अंदर, और बाहर। अब अपने आस-पास देखो। क्या अंदर है? क्या बाहर है?",
+        "en": "In, and out. Now look around you. What is in? What is out?",
+        "mr": "आत, आणि बाहेर. आता आजूबाजूला बघा. काय आत आहे? काय बाहेर आहे?",
+        "or": "ଭିତର, ଆଉ ବାହାର। ଏବେ ଚାରିପାଖକୁ ଦେଖ। କ'ଣ ଭିତରେ ଅଛି? କ'ଣ ବାହାରେ ଅଛି?"
+      },
+      "audio": "math-nur-in-out-s07.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "basket",
+        "appleIn",
+        "appleOut"
+      ]
     }
   ]
 }

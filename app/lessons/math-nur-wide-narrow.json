@@ -1,56 +1,483 @@
 {
   "id": "math-nur-wide-narrow",
-  "template": "compare",
-  "stage": "outdoor",
+  "template": "identify",
+  "stage": "sizepark",
+  "next": "math-nur-taller-shorter",
+  "notes": "Wide and narrow on the park lawn. \"Hello kids!\" first, under the two words. Then a wide road alone with a bus on it (WIDE), a narrow footpath alone with a cycle on it (NARROW), and the two side by side; then a wide door, and a narrow door beside it; then the title again and a question that sends the child looking round the park for wide things and narrow things. WIDE is always orange and NARROW always purple. The road and the path are laid on the lawn for the lesson and run straight away from the child to the park's own footpath; the bus and the cycle are there to measure them by. The doors are one door pulled out and pushed in. Words and layout both come from tools/build/widenarrow.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 8,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows at most a road, a path, a bus and a cycle. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field. The eight together are under 6 MB, and this one park serves all of the opposites lessons."
+  },
   "objects": [
     {
-      "id": "wide",
-      "build": "path",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 26,
-        "width": 4.2,
-        "kerb": 0.1,
-        "surface": "paving",
-        "repeat": 8
+        "char": "WIDE",
+        "height": 0.56,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-3.400 0.000 -15.000"
+      "position": "-2.142 4.05 -6.6"
     },
     {
-      "id": "narrow",
-      "build": "path",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 26,
-        "width": 0.9,
+        "char": "NARROW",
+        "height": 0.56,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.395 4.05 -6.6"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चौड़ा और सँकरा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "road",
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 11.200000000000001,
+        "width": 4.6,
+        "kerb": 0.1,
+        "surface": "asphalt",
+        "repeat": 5,
+        "lane": true
+      },
+      "position": "0 0.012 -6.8"
+    },
+    {
+      "id": "bus",
+      "model": "realbus",
+      "position": "0 0 -8.4",
+      "rotation": "0 0 0",
+      "scale": "0.82 0.82 0.82",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRoad",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WIDE",
+        "height": 0.58,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.19 -7.1"
+    },
+    {
+      "id": "hindiRoad",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चौड़ी",
+        "height": 0.62,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.43 -7.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "path",
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 11.200000000000001,
+        "width": 1,
         "kerb": 0.08,
         "surface": "paving",
-        "repeat": 8
+        "repeat": 9,
+        "lane": false
       },
-      "position": "3.200 0.000 -15.000"
+      "position": "0 0.012 -6.8"
+    },
+    {
+      "id": "cycle",
+      "model": "realbicycle",
+      "position": "0 0 -5.4",
+      "rotation": "0 28 0",
+      "scale": "1.28 1.28 1.28",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPath",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NARROW",
+        "height": 0.58,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.19 -7.1"
+    },
+    {
+      "id": "hindiPath",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सँकरा",
+        "height": 0.62,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.43 -7.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "roadToo",
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 11.200000000000001,
+        "width": 4.6,
+        "kerb": 0.1,
+        "surface": "asphalt",
+        "repeat": 5,
+        "lane": true
+      },
+      "position": "-1.5 0.012 -6.8"
+    },
+    {
+      "id": "busToo",
+      "model": "realbus",
+      "position": "-1.5 0 -8.4",
+      "rotation": "0 0 0",
+      "scale": "0.82 0.82 0.82",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRoadToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WIDE",
+        "height": 0.58,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.5 3.19 -7.1"
+    },
+    {
+      "id": "hindiRoadToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चौड़ी",
+        "height": 0.62,
+        "card": "#fff3b0"
+      },
+      "position": "-1.5 2.43 -7.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "pathToo",
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 11.200000000000001,
+        "width": 1,
+        "kerb": 0.08,
+        "surface": "paving",
+        "repeat": 9,
+        "lane": false
+      },
+      "position": "2.7 0.012 -6.8"
+    },
+    {
+      "id": "cycleToo",
+      "model": "realbicycle",
+      "position": "2.7 0 -5.4",
+      "rotation": "0 28 0",
+      "scale": "1.28 1.28 1.28",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPathToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NARROW",
+        "height": 0.58,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.7 3.19 -7.1"
+    },
+    {
+      "id": "hindiPathToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सँकरा",
+        "height": 0.62,
+        "card": "#fff3b0"
+      },
+      "position": "2.7 2.43 -7.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wideDoor",
+      "model": "realdoor",
+      "position": "-2 0 -5.2",
+      "rotation": "0 0 0",
+      "scale": "2.31 1.1 1.1",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 16
+      }
+    },
+    {
+      "id": "wordWideDoor",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WIDE",
+        "height": 0.58,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2 3.34 -5.5"
+    },
+    {
+      "id": "hindiWideDoor",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चौड़ा",
+        "height": 0.62,
+        "card": "#fff3b0"
+      },
+      "position": "-2 2.58 -5.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "narrowDoor",
+      "model": "realdoor",
+      "position": "2.3 0 -5.2",
+      "rotation": "0 0 0",
+      "scale": "0.605 1.1 1.1",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 16
+      }
+    },
+    {
+      "id": "wordNarrowDoor",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NARROW",
+        "height": 0.58,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.3 3.34 -5.5"
+    },
+    {
+      "id": "hindiNarrowDoor",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सँकरा",
+        "height": 0.62,
+        "card": "#fff3b0"
+      },
+      "position": "2.3 2.58 -5.5",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "highlight": "wide",
       "duration": 7000,
       "script": {
-        "hi": "यह रास्ता चौड़ा है। बस भी निकल जाए।",
-        "en": "This road is wide. A bus could drive along it.",
+        "hi": "नमस्ते बच्चो! आज हम चौड़ा और सँकरा सीखेंगे।",
+        "en": "Hello kids! Today we will learn wide and narrow.",
+        "mr": "नमस्ते मुलांनो! आज आपण रुंद आणि अरुंद शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଓସାରିଆ ଓ ସରୁ ଶିଖିବା।"
+      },
+      "audio": "math-nur-wide-narrow-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "roadToo",
+        "busToo",
+        "pathToo",
+        "cycleToo"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह सड़क चौड़ी है। इस पर बस चल सकती है।",
+        "en": "This road is wide. A bus can go along it.",
         "mr": "हा रस्ता रुंद आहे. यावरून बस जाऊ शकते.",
         "or": "ଏହି ରାସ୍ତା ଓସାରିଆ। ଏଥିରେ ବସ ଯାଇପାରିବ।"
       },
-      "audio": "math-nur-wide-narrow-s01.mp3"
+      "audio": "math-nur-wide-narrow-s02.mp3",
+      "show": [
+        "road",
+        "bus",
+        "wordRoad",
+        "hindiRoad"
+      ]
     },
     {
-      "highlight": "narrow",
-      "against": "wide",
-      "duration": 8000,
+      "duration": 7500,
       "script": {
-        "hi": "यह रास्ता पतला है। बस एक आदमी चल सकता है।",
-        "en": "This path is narrow. Only one person can walk along it.",
-        "mr": "ही पायवाट अरुंद आहे. यावरून एकच माणूस चालू शकतो.",
-        "or": "ଏହି ବାଟ ସରୁ। ଏଥିରେ କେବଳ ଜଣେ ଲୋକ ଚାଲିପାରିବ।"
+        "hi": "यह रास्ता सँकरा है। इस पर सिर्फ़ साइकिल चल सकती है।",
+        "en": "This path is narrow. Only a cycle can go along it.",
+        "mr": "ही पायवाट अरुंद आहे. यावरून फक्त सायकल जाऊ शकते.",
+        "or": "ଏହି ବାଟ ସରୁ। ଏଥିରେ କେବଳ ସାଇକେଲ ଯାଇପାରିବ।"
       },
-      "audio": "math-nur-wide-narrow-s02.mp3"
+      "audio": "math-nur-wide-narrow-s03.mp3",
+      "show": [
+        "path",
+        "cycle",
+        "wordPath",
+        "hindiPath"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "सड़क चौड़ी है। रास्ता सँकरा है।",
+        "en": "The road is wide. The path is narrow.",
+        "mr": "रस्ता रुंद आहे. पायवाट अरुंद आहे.",
+        "or": "ରାସ୍ତା ଓସାରିଆ। ବାଟ ସରୁ।"
+      },
+      "audio": "math-nur-wide-narrow-s04.mp3",
+      "show": [
+        "roadToo",
+        "busToo",
+        "wordRoadToo",
+        "hindiRoadToo",
+        "pathToo",
+        "cycleToo",
+        "wordPathToo",
+        "hindiPathToo"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह दरवाज़ा चौड़ा है।",
+        "en": "This door is wide.",
+        "mr": "हा दरवाजा रुंद आहे.",
+        "or": "ଏହି କବାଟ ଓସାରିଆ।"
+      },
+      "audio": "math-nur-wide-narrow-s05.mp3",
+      "show": [
+        "wideDoor",
+        "wordWideDoor",
+        "hindiWideDoor"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "और यह दरवाज़ा सँकरा है।",
+        "en": "And this door is narrow.",
+        "mr": "आणि हा दरवाजा अरुंद आहे.",
+        "or": "ଆଉ ଏହି କବାଟ ସରୁ।"
+      },
+      "audio": "math-nur-wide-narrow-s06.mp3",
+      "show": [
+        "wideDoor",
+        "wordWideDoor",
+        "hindiWideDoor",
+        "narrowDoor",
+        "wordNarrowDoor",
+        "hindiNarrowDoor"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "चौड़ा, और सँकरा। अब अपने आस-पास देखो। क्या चौड़ा है? क्या सँकरा है?",
+        "en": "Wide, and narrow. Now look around you. What is wide? What is narrow?",
+        "mr": "रुंद, आणि अरुंद. आता आजूबाजूला बघा. काय रुंद आहे? काय अरुंद आहे?",
+        "or": "ଓସାରିଆ, ଆଉ ସରୁ। ଏବେ ଚାରିପାଖକୁ ଦେଖ। କ'ଣ ଓସାରିଆ? କ'ଣ ସରୁ?"
+      },
+      "audio": "math-nur-wide-narrow-s07.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "roadToo",
+        "busToo",
+        "pathToo",
+        "cycleToo"
+      ]
     }
   ]
 }

@@ -1,110 +1,275 @@
 {
   "id": "math-nur-long-round",
   "template": "sort",
-  "stage": "tabletop",
+  "stage": "fruitmarket",
+  "notes": "A touch-the-answer game on the fruit seller's table. \"Hello kids!\" first, over an orange (round) and a banana (long). Then three things in a row and \"Which thing is round? Touch it.\", then three more and \"Which thing is long? Touch it.\"; two of each three are right. The word being asked about hangs over the table in solid letters and in Hindi. Words and layout both come from `npm run content:longround` (tools/build/longround.js): change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "why": "Seven fruits and vegetables are placed, but a step shows three of them at most; the checker counts them all at once, and twice over because the market has sun shadows."
+  },
   "objects": [
     {
-      "id": "r1o1",
-      "model": "realcarrot",
-      "position": "-0.600 0.520 -0.780",
-      "ring": 0.211,
-      "scale": "1.956 1.956 1.956",
-      "name": {
-        "en": "Carrot",
-        "hi": "गाजर"
-      }
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROUND",
+        "height": 0.64,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.551 3.62 -4.7"
     },
     {
-      "id": "r1o2",
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LONG",
+        "height": 0.64,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.938 3.62 -4.7"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गोल और लंबा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hello1",
       "model": "realorange",
-      "position": "-0.200 0.520 -0.780",
-      "ring": 0.162,
-      "scale": "2.928 2.928 2.928",
+      "position": "-1.07 0.88 -4.3",
+      "scale": "9.05 9.05 9.05",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.44,
       "name": {
         "en": "Orange",
         "hi": "संतरा"
       }
     },
     {
-      "id": "r1o3",
+      "id": "hello3",
       "model": "realbanana",
-      "position": "0.200 0.520 -0.780",
-      "ring": 0.211,
-      "rotation": "0 0 0",
-      "scale": "1.850 1.850 1.850",
+      "position": "1.07 1.204 -4.3",
+      "scale": "5.25 5.25 5.25",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.54,
+      "rotation": "65 0 0",
+      "contact": false,
       "name": {
         "en": "Banana",
         "hi": "केला"
       }
     },
     {
-      "id": "r1o4",
+      "id": "wordRound",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROUND",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiRound",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गोल",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "r1o1",
+      "model": "realorange",
+      "position": "-1.07 0.88 -4.3",
+      "scale": "9.05 9.05 9.05",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.44,
+      "name": {
+        "en": "Orange",
+        "hi": "संतरा"
+      }
+    },
+    {
+      "id": "r1o2",
+      "model": "realcarrot",
+      "position": "0 1.152 -4.3",
+      "scale": "5.55 5.55 5.55",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.54,
+      "rotation": "0 90 60",
+      "contact": false,
+      "name": {
+        "en": "Carrot",
+        "hi": "गाजर"
+      }
+    },
+    {
+      "id": "r1o3",
       "model": "realtomato",
-      "position": "0.600 0.520 -0.780",
-      "ring": 0.162,
-      "scale": "3.800 3.800 3.800",
+      "position": "1.07 0.88 -4.3",
+      "scale": "9.85 9.85 9.85",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.44,
       "name": {
         "en": "Tomato",
         "hi": "टमाटर"
       }
     },
     {
+      "id": "wordLong",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LONG",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiLong",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लंबा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
       "id": "r2o1",
-      "model": "realapple",
-      "position": "-0.600 0.520 -0.780",
-      "ring": 0.143,
-      "scale": "3.394 3.394 3.394",
+      "model": "realbanana",
+      "position": "-1.07 1.204 -4.3",
+      "scale": "5.25 5.25 5.25",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.54,
+      "rotation": "65 0 0",
+      "contact": false,
       "name": {
-        "en": "Apple",
-        "hi": "सेब"
+        "en": "Banana",
+        "hi": "केला"
       }
     },
     {
       "id": "r2o2",
-      "model": "realcorn",
-      "position": "-0.200 0.520 -0.780",
-      "ring": 0.162,
-      "scale": "1.350 1.350 1.350",
-      "name": {
-        "en": "Corn",
-        "hi": "भुट्टा"
-      }
-    },
-    {
-      "id": "r2o3",
       "model": "realwatermelon",
-      "position": "0.200 0.520 -0.780",
-      "ring": 0.161,
-      "scale": "0.896 0.896 0.896",
+      "position": "0 0.88 -4.3",
+      "scale": "3.15 3.15 3.15",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.51,
       "name": {
         "en": "Watermelon",
         "hi": "तरबूज़"
       }
     },
     {
-      "id": "r2o4",
-      "model": "realbrinjal",
-      "position": "0.600 0.520 -0.780",
-      "ring": 0.162,
-      "scale": "1.080 1.080 1.080",
+      "id": "r2o3",
+      "model": "realcorn",
+      "position": "1.07 0.88 -4.3",
+      "scale": "5 5 5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.54,
       "name": {
-        "en": "Brinjal",
-        "hi": "बैंगन"
+        "en": "Corn",
+        "hi": "भुट्टा"
       }
     }
   ],
   "steps": [
     {
+      "duration": 9000,
+      "script": {
+        "hi": "नमस्ते बच्चो! कुछ चीज़ें गोल होती हैं, और कुछ लंबी। चलो इन्हें ढूँढें।",
+        "en": "Hello kids! Some things are round, and some things are long. Let us find them.",
+        "mr": "नमस्ते मुलांनो! काही वस्तू गोल असतात, आणि काही लांब. चला, त्या शोधूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! କିଛି ଜିନିଷ ଗୋଲ, ଆଉ କିଛି ଲମ୍ବା। ଆସ, ସେଗୁଡ଼ିକୁ ଖୋଜିବା।"
+      },
+      "audio": "math-nur-long-round-s01.mp3",
       "show": [
-        "r1o1",
-        "r1o2",
-        "r1o3",
-        "r1o4"
-      ],
-      "answer": [
-        "r1o2",
-        "r1o4"
-      ],
+        "wordHelloPart1",
+        "wordHello",
+        "hindiHello",
+        "hello1",
+        "hello3"
+      ]
+    },
+    {
       "duration": 12000,
       "script": {
         "hi": "गोल चीज़ कौन सी है? उसे छुओ।",
@@ -112,19 +277,20 @@
         "mr": "कोणती वस्तू गोल आहे? तिला स्पर्श करा.",
         "or": "କେଉଁ ଜିନିଷ ଗୋଲ? ତାକୁ ଛୁଅଁ।"
       },
-      "audio": "math-nur-long-round-s01.mp3"
-    },
-    {
+      "audio": "math-nur-long-round-s02.mp3",
       "show": [
-        "r2o1",
-        "r2o2",
-        "r2o3",
-        "r2o4"
+        "wordRound",
+        "hindiRound",
+        "r1o1",
+        "r1o2",
+        "r1o3"
       ],
       "answer": [
-        "r2o2",
-        "r2o4"
-      ],
+        "r1o1",
+        "r1o3"
+      ]
+    },
+    {
       "duration": 12000,
       "script": {
         "hi": "लंबी चीज़ कौन सी है? उसे छुओ।",
@@ -132,7 +298,18 @@
         "mr": "कोणती वस्तू लांब आहे? तिला स्पर्श करा.",
         "or": "କେଉଁ ଜିନିଷ ଲମ୍ବା? ତାକୁ ଛୁଅଁ।"
       },
-      "audio": "math-nur-long-round-s02.mp3"
+      "audio": "math-nur-long-round-s03.mp3",
+      "show": [
+        "wordLong",
+        "hindiLong",
+        "r2o1",
+        "r2o2",
+        "r2o3"
+      ],
+      "answer": [
+        "r2o1",
+        "r2o3"
+      ]
     }
   ]
 }

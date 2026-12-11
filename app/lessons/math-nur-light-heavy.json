@@ -1,142 +1,488 @@
 {
   "id": "math-nur-light-heavy",
-  "template": "compare",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "sizepark",
+  "next": "math-nur-weight-check",
+  "notes": "Light and heavy on the park lawn. \"Hello kids!\" first, under the two words, with a see-saw: a rock on its low end and a feather on its high end. Then a feather alone (LIGHT), a rock alone (HEAVY), and the two on the see-saw, the heavy end down; then a balloon alone, and the balloon and a watermelon on the see-saw turned round, so the heavy end is the other end; then the title again and a question. LIGHT is always orange and HEAVY always purple. All four things are far bigger than life so they can be seen from a bench. The see-saw is a downloaded one with its plank tipped by tools/build/seesaw.js. Words and layout both come from tools/build/lightheavy.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 8,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows at most three of the eleven things. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field. The eight together are under 6 MB, and this one park serves all of the opposites lessons."
+  },
   "objects": [
     {
-      "id": "scaleA",
-      "build": "balance",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "tilt": 15
+        "char": "LIGHT",
+        "height": 0.69,
+        "depth": 0.21,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.000 0.520 -0.850",
-      "scale": "1.7 1.7 1.7"
+      "position": "-1.918 4.05 -6.6"
     },
     {
-      "id": "block",
-      "build": "counter",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#7d7468",
-        "size": 0.18
+        "char": "HEAVY",
+        "height": 0.69,
+        "depth": 0.21,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.460 0.818 -0.850",
-      "name": {
-        "en": "Heavy",
-        "hi": "भारी"
-      }
+      "position": "1.843 4.05 -6.6"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हल्का और भारी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "feather",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#f2e9c9",
-        "size": 0.1
-      },
-      "position": "0.460 1.065 -0.850",
-      "name": {
-        "en": "Light",
-        "hi": "हल्का"
+      "model": "realfeather",
+      "position": "0 0 -3.3",
+      "rotation": "0 0 0",
+      "scale": "4.16 2.6 2.6",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 24
       }
     },
     {
-      "id": "scaleB",
-      "build": "balance",
+      "id": "wordFeather",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "tilt": 0
+        "char": "LIGHT",
+        "height": 0.65,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.000 0.520 -0.850",
-      "scale": "1.7 1.7 1.7"
+      "position": "0 2.22 -3.6"
     },
     {
-      "id": "same1",
-      "build": "counter",
+      "id": "hindiFeather",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.13
+        "char": "हल्का",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "position": "-0.476 0.942 -0.850"
+      "position": "0 1.58 -3.6",
+      "arrive": "pop"
     },
     {
-      "id": "same2",
-      "build": "counter",
+      "id": "rock",
+      "model": "realboulder",
+      "position": "0 0 -3.3",
+      "rotation": "0 20 0",
+      "scale": "1.67 1.67 1.67",
+      "arrive": "pop",
+      "turn": 16
+    },
+    {
+      "id": "wordRock",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.13
+        "char": "HEAVY",
+        "height": 0.63,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.476 0.942 -0.850"
+      "position": "0 1.922 -3.6"
+    },
+    {
+      "id": "hindiRock",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भारी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.282 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "seesawA",
+      "model": "realseesawtipped",
+      "position": "0 0 -4.6",
+      "rotation": "0 0 0",
+      "scale": "1.63 1.63 1.63",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "rockOnA",
+      "model": "realboulder",
+      "position": "1.958 0.101 -4.6",
+      "rotation": "0 20 0",
+      "scale": "1.67 1.67 1.67",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "featherOnA",
+      "model": "realfeather",
+      "position": "-1.958 1.444 -4.6",
+      "rotation": "0 0 0",
+      "scale": "4.16 2.6 2.6",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 24
+      },
+      "contact": false
+    },
+    {
+      "id": "wordFeatherOn",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LIGHT",
+        "height": 0.52,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.958 3.604 -4.9"
+    },
+    {
+      "id": "hindiFeatherOn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हल्का",
+        "height": 0.44,
+        "card": "#fff3b0"
+      },
+      "position": "-1.958 3.024 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRockOn",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HEAVY",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.958 1.963 -4.9"
+    },
+    {
+      "id": "hindiRockOn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भारी",
+        "height": 0.44,
+        "card": "#fff3b0"
+      },
+      "position": "1.958 1.383 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloon",
+      "model": "realredballoon",
+      "position": "0 0 -3.3",
+      "rotation": "0 0 0",
+      "scale": "3.29 3.29 3.29",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 24
+      }
+    },
+    {
+      "id": "wordBalloon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LIGHT",
+        "height": 0.65,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.071 -3.6"
+    },
+    {
+      "id": "hindiBalloon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हल्का",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.431 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "seesawB",
+      "model": "realseesawtipped",
+      "position": "0 0 -4.6",
+      "rotation": "0 180 0",
+      "scale": "1.63 1.63 1.63",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "watermelonOnB",
+      "model": "realwatermelon",
+      "position": "-1.958 0.101 -4.6",
+      "rotation": "0 70 0",
+      "scale": "3.8 3.8 3.8",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "balloonOnB",
+      "model": "realredballoon",
+      "position": "1.958 1.444 -4.6",
+      "rotation": "0 0 0",
+      "scale": "3.29 3.29 3.29",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 24
+      },
+      "contact": false
+    },
+    {
+      "id": "wordBalloonOn",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LIGHT",
+        "height": 0.52,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.958 3.455 -4.9"
+    },
+    {
+      "id": "hindiBalloonOn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हल्का",
+        "height": 0.44,
+        "card": "#fff3b0"
+      },
+      "position": "1.958 2.875 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWatermelonOn",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HEAVY",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.958 1.862 -4.9"
+    },
+    {
+      "id": "hindiWatermelonOn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भारी",
+        "height": 0.44,
+        "card": "#fff3b0"
+      },
+      "position": "-1.958 1.282 -4.9",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "show": [
-        "scaleA",
-        "block",
-        "feather"
-      ],
-      "highlight": "scaleA",
-      "duration": 8000,
-      "script": {
-        "hi": "यह तराज़ू है। इससे पता चलता है क्या भारी है।",
-        "en": "This is a balance. It tells us which thing is heavier.",
-        "mr": "हा तराजू आहे. कोणती वस्तू जड आहे ते हा सांगतो.",
-        "or": "ଏହା ତରାଜୁ। କେଉଁ ଜିନିଷ ଓଜନିଆ ତାହା ଏହା କହେ।"
-      },
-      "audio": "math-nur-light-heavy-s01.mp3"
-    },
-    {
-      "show": [
-        "scaleA",
-        "block",
-        "feather"
-      ],
-      "highlight": "block",
-      "against": "feather",
       "duration": 7500,
       "script": {
-        "hi": "पत्थर भारी है — उसकी तरफ़ नीचे चली गई।",
-        "en": "The stone is heavy — its side has gone down.",
-        "mr": "दगड जड आहे — त्याची बाजू खाली गेली.",
-        "or": "ପଥର ଓଜନିଆ — ତାର ପଟ ତଳକୁ ଗଲା।"
+        "hi": "नमस्ते बच्चो! आज हम हल्का और भारी सीखेंगे।",
+        "en": "Hello kids! Today we will learn light and heavy.",
+        "mr": "नमस्ते मुलांनो! आज आपण हलकं आणि जड शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ହାଲୁକା ଓ ଓଜନିଆ ଶିଖିବା।"
       },
-      "audio": "math-nur-light-heavy-s02.mp3"
+      "audio": "math-nur-light-heavy-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "seesawA",
+        "rockOnA",
+        "featherOnA"
+      ]
     },
     {
+      "duration": 6000,
+      "script": {
+        "hi": "यह पंख है। पंख हल्का है।",
+        "en": "This is a feather. The feather is light.",
+        "mr": "हे पीस आहे. पीस हलकं आहे.",
+        "or": "ଏହା ଏକ ପର। ପର ହାଲୁକା।"
+      },
+      "audio": "math-nur-light-heavy-s02.mp3",
       "show": [
-        "scaleA",
-        "block",
-        "feather"
-      ],
-      "highlight": "feather",
-      "against": "block",
+        "feather",
+        "wordFeather",
+        "hindiFeather"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह पत्थर है। पत्थर भारी है।",
+        "en": "This is a rock. The rock is heavy.",
+        "mr": "हा दगड आहे. दगड जड आहे.",
+        "or": "ଏହା ଏକ ପଥର। ପଥର ଓଜନିଆ।"
+      },
+      "audio": "math-nur-light-heavy-s03.mp3",
+      "show": [
+        "rock",
+        "wordRock",
+        "hindiRock"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "पत्थर भारी है, इसलिए नीचे जाता है। पंख हल्का है, इसलिए ऊपर जाता है।",
+        "en": "The rock is heavy, so it goes down. The feather is light, so it goes up.",
+        "mr": "दगड जड आहे, म्हणून तो खाली जातो. पीस हलकं आहे, म्हणून ते वर जातं.",
+        "or": "ପଥର ଓଜନିଆ, ତେଣୁ ଏହା ତଳକୁ ଯାଏ। ପର ହାଲୁକା, ତେଣୁ ଏହା ଉପରକୁ ଯାଏ।"
+      },
+      "audio": "math-nur-light-heavy-s04.mp3",
+      "show": [
+        "seesawA",
+        "rockOnA",
+        "featherOnA",
+        "wordFeatherOn",
+        "hindiFeatherOn",
+        "wordRockOn",
+        "hindiRockOn"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह गुब्बारा हल्का है।",
+        "en": "This balloon is light.",
+        "mr": "हा फुगा हलका आहे.",
+        "or": "ଏହି ବେଲୁନ ହାଲୁକା।"
+      },
+      "audio": "math-nur-light-heavy-s05.mp3",
+      "show": [
+        "balloon",
+        "wordBalloon",
+        "hindiBalloon"
+      ]
+    },
+    {
       "duration": 7000,
       "script": {
-        "hi": "रुई हल्की है — उसकी तरफ़ ऊपर है।",
-        "en": "The cotton is light — its side has gone up.",
-        "mr": "कापूस हलका आहे — त्याची बाजू वर गेली.",
-        "or": "ତୁଳା ହାଲୁକା — ତାର ପଟ ଉପରକୁ ଗଲା।"
+        "hi": "और यह तरबूज़ भारी है।",
+        "en": "And this watermelon is heavy.",
+        "mr": "आणि हे कलिंगड जड आहे.",
+        "or": "ଆଉ ଏହି ତରଭୁଜ ଓଜନିଆ।"
       },
-      "audio": "math-nur-light-heavy-s03.mp3"
+      "audio": "math-nur-light-heavy-s06.mp3",
+      "show": [
+        "seesawB",
+        "watermelonOnB",
+        "balloonOnB",
+        "wordBalloonOn",
+        "hindiBalloonOn",
+        "wordWatermelonOn",
+        "hindiWatermelonOn"
+      ]
     },
     {
-      "show": [
-        "scaleB",
-        "same1",
-        "same2"
-      ],
-      "highlight": "same1",
-      "against": "same2",
-      "duration": 8500,
+      "duration": 9500,
       "script": {
-        "hi": "दोनों गेंदें बराबर हैं — तराज़ू सीधी है।",
-        "en": "These two balls weigh the same — so the balance stays level.",
-        "mr": "या दोन्ही चेंडूंचं वजन सारखं आहे — म्हणून तराजू सरळ राहतो.",
-        "or": "ଏହି ଦୁଇଟି ବଲର ଓଜନ ସମାନ — ତେଣୁ ତରାଜୁ ସମାନ ରହେ।"
+        "hi": "हल्का, और भारी। अब अपने आस-पास देखो। क्या हल्का है? क्या भारी है?",
+        "en": "Light, and heavy. Now look around you. What is light? What is heavy?",
+        "mr": "हलकं, आणि जड. आता आजूबाजूला बघा. काय हलकं आहे? काय जड आहे?",
+        "or": "ହାଲୁକା, ଆଉ ଓଜନିଆ। ଏବେ ଚାରିପାଖକୁ ଦେଖ। କ'ଣ ହାଲୁକା? କ'ଣ ଓଜନିଆ?"
       },
-      "audio": "math-nur-light-heavy-s04.mp3"
+      "audio": "math-nur-light-heavy-s07.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "seesawA",
+        "rockOnA",
+        "featherOnA"
+      ]
     }
   ]
 }
