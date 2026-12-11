@@ -1,41 +1,615 @@
 {
   "id": "evs-nur-rainbow",
-  "template": "sequence",
-  "stage": "outdoor",
+  "template": "identify",
+  "stage": "rainmeadow",
+  "notes": "A rainbow over a meadow after rain, and its seven colours one at a time. \"Hello kids!\" first, over the meadow in the sun. Then rain from a grey cloud (the light goes dull and the shadows go), then the sun comes out (the shadows come back), then the rainbow paints itself across the sky. Then each colour from the top, red to violet: that band bright, the rest of the bow faint, and its name under the arch in solid letters of that colour and in Hindi, while the voice says \"This is red.\" Last, the whole rainbow again. The rain, the cloud, the sun and the bow are drawn (app/src/builders/rainbow.js). Words and layout both come from tools/build/rainbow.js: change them there.",
+  "budget": {
+    "distinctProps": 12,
+    "why": "Twelve models stand in the meadow (mango tree, fence, sheep, sunflower, lotus, boulder, fern, barn, hay bale, bench, wheelbarrow, and the far tree of the tree line) where a place is allowed four: a meadow after rain is made of many small things, and one tree with a fence is a lawn. All are light; the heaviest is the mango tree at 4,300 triangles. Nothing the lesson itself shows is a model: the rain, the cloud, the sun and the rainbow are drawn."
+  },
   "objects": [
     {
-      "id": "rain",
-      "build": "cloud",
+      "id": "wordRainbow1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 14,
-        "puffs": 8,
-        "rain": true,
-        "seed": 3
+        "char": "R",
+        "height": 0.58,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e3241b",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-10.000 13.000 -24.000"
+      "position": "-1.836 2.15 -5.1"
     },
     {
-      "id": "sun",
-      "build": "sundisc",
+      "id": "wordRainbow2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "radius": 2.4
+        "char": "A",
+        "height": 0.58,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#f07a0c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "16.000 15.000 -30.000"
+      "position": "-1.301 2.15 -5.1"
+    },
+    {
+      "id": "wordRainbow3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "I",
+        "height": 0.58,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#f5c400",
+        "side": "#7a5200",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.847 2.15 -5.1"
+    },
+    {
+      "id": "wordRainbow4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "N",
+        "height": 0.58,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1f9a3a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.343 2.15 -5.1"
+    },
+    {
+      "id": "wordRainbow5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "B",
+        "height": 0.58,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1479e0",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.304 2.15 -5.1"
+    },
+    {
+      "id": "wordRainbow6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "O",
+        "height": 0.58,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#3730b8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.924 2.15 -5.1"
+    },
+    {
+      "id": "wordRainbow7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "W",
+        "height": 0.58,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#8e2fc8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.676 2.15 -5.1"
+    },
+    {
+      "id": "hindiRainbow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इंद्रधनुष",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.45 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RAIN",
+        "height": 0.64,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1c6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.15 -5.1"
+    },
+    {
+      "id": "hindiRain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बारिश",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.45 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSun",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SUN",
+        "height": 0.64,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#f5a300",
+        "side": "#8a4b00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.15 -5.1"
+    },
+    {
+      "id": "hindiSun",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूरज",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.45 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "greySky",
+      "build": "overcast",
+      "contact": false,
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 0"
+    },
+    {
+      "id": "rainCloud",
+      "build": "stormcloud",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 100,
+        "depth": 16,
+        "height": 8,
+        "puffs": 140,
+        "size": 13,
+        "drift": 1.5,
+        "seed": 4
+      },
+      "position": "0 16 -30"
+    },
+    {
+      "id": "rainFall",
+      "build": "rainfall",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 34,
+        "depth": 30,
+        "height": 13,
+        "drops": 900,
+        "seed": 3
+      },
+      "position": "0 0 -6"
+    },
+    {
+      "id": "sunDisc",
+      "build": "sunglow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 3.3
+      },
+      "position": "-43.1 32.5 -51.4"
     },
     {
       "id": "bow",
-      "build": "rainbow",
+      "build": "rainbowband",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "radius": 30,
-        "band": 1.5,
-        "opacity": 0.6
+        "band": -1,
+        "radius": 44,
+        "width": 1.7,
+        "opacity": 0.92,
+        "sweep": 2.4
       },
-      "position": "0.000 0.000 -46.000"
+      "position": "0 0 -58"
+    },
+    {
+      "id": "bowFaint",
+      "build": "rainbowband",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "band": -1,
+        "radius": 44,
+        "width": 1.7,
+        "opacity": 0.2,
+        "sweep": 0
+      },
+      "position": "0 0 -58"
+    },
+    {
+      "id": "bandRed",
+      "build": "rainbowband",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "band": 0,
+        "radius": 44,
+        "width": 1.7,
+        "opacity": 1,
+        "sweep": 1.5
+      },
+      "position": "0 0 -58"
+    },
+    {
+      "id": "bandOrange",
+      "build": "rainbowband",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "band": 1,
+        "radius": 44,
+        "width": 1.7,
+        "opacity": 1,
+        "sweep": 1.5
+      },
+      "position": "0 0 -58"
+    },
+    {
+      "id": "bandYellow",
+      "build": "rainbowband",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "band": 2,
+        "radius": 44,
+        "width": 1.7,
+        "opacity": 1,
+        "sweep": 1.5
+      },
+      "position": "0 0 -58"
+    },
+    {
+      "id": "bandGreen",
+      "build": "rainbowband",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "band": 3,
+        "radius": 44,
+        "width": 1.7,
+        "opacity": 1,
+        "sweep": 1.5
+      },
+      "position": "0 0 -58"
+    },
+    {
+      "id": "bandBlue",
+      "build": "rainbowband",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "band": 4,
+        "radius": 44,
+        "width": 1.7,
+        "opacity": 1,
+        "sweep": 1.5
+      },
+      "position": "0 0 -58"
+    },
+    {
+      "id": "bandIndigo",
+      "build": "rainbowband",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "band": 5,
+        "radius": 44,
+        "width": 1.7,
+        "opacity": 1,
+        "sweep": 1.5
+      },
+      "position": "0 0 -58"
+    },
+    {
+      "id": "bandViolet",
+      "build": "rainbowband",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "band": 6,
+        "radius": 44,
+        "width": 1.7,
+        "opacity": 1,
+        "sweep": 1.5
+      },
+      "position": "0 0 -58"
+    },
+    {
+      "id": "wordRed",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RED",
+        "height": 0.64,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e3241b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.15 -5.1"
+    },
+    {
+      "id": "hindiRed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लाल",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.45 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordOrange",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ORANGE",
+        "height": 0.64,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#f07a0c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.15 -5.1"
+    },
+    {
+      "id": "hindiOrange",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नारंगी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.45 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordYellow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YELLOW",
+        "height": 0.64,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#f5c400",
+        "side": "#7a5200",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.15 -5.1"
+    },
+    {
+      "id": "hindiYellow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पीला",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.45 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGreen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GREEN",
+        "height": 0.64,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1f9a3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.15 -5.1"
+    },
+    {
+      "id": "hindiGreen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हरा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.45 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBlue",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BLUE",
+        "height": 0.64,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1479e0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.15 -5.1"
+    },
+    {
+      "id": "hindiBlue",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीला",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.45 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordIndigo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "INDIGO",
+        "height": 0.64,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#3730b8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.15 -5.1"
+    },
+    {
+      "id": "hindiIndigo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जामुनी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.45 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordViolet",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "VIOLET",
+        "height": 0.64,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#8e2fc8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.15 -5.1"
+    },
+    {
+      "id": "hindiViolet",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगनी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.45 -5.1",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "at": "rain",
+      "duration": 6500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम इंद्रधनुष देखेंगे।",
+        "en": "Hello kids! Today we will see a rainbow.",
+        "mr": "नमस्ते मुलांनो! आज आपण इंद्रधनुष्य बघूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଇନ୍ଦ୍ରଧନୁ ଦେଖିବା।"
+      },
+      "audio": "evs-nur-rainbow-s01.mp3",
+      "show": [
+        "wordRainbow1",
+        "wordRainbow2",
+        "wordRainbow3",
+        "wordRainbow4",
+        "wordRainbow5",
+        "wordRainbow6",
+        "wordRainbow7",
+        "hindiRainbow"
+      ]
+    },
+    {
       "duration": 7000,
       "script": {
         "hi": "पहले बारिश हुई।",
@@ -43,10 +617,16 @@
         "mr": "आधी पाऊस पडला.",
         "or": "ପ୍ରଥମେ ବର୍ଷା ହେଲା।"
       },
-      "audio": "evs-nur-rainbow-s01.mp3"
+      "audio": "evs-nur-rainbow-s02.mp3",
+      "show": [
+        "wordRain",
+        "hindiRain",
+        "greySky",
+        "rainCloud",
+        "rainFall"
+      ]
     },
     {
-      "at": "sun",
       "duration": 7000,
       "script": {
         "hi": "फिर सूरज निकला।",
@@ -54,10 +634,14 @@
         "mr": "मग ऊन पडलं.",
         "or": "ତାପରେ ଖରା ପଡ଼ିଲା।"
       },
-      "audio": "evs-nur-rainbow-s02.mp3"
+      "audio": "evs-nur-rainbow-s03.mp3",
+      "show": [
+        "wordSun",
+        "hindiSun",
+        "sunDisc"
+      ]
     },
     {
-      "at": "bow",
       "duration": 8000,
       "script": {
         "hi": "और देखो — इंद्रधनुष!",
@@ -65,29 +649,160 @@
         "mr": "आणि बघा — इंद्रधनुष्य!",
         "or": "ଆଉ ଦେଖ — ଇନ୍ଦ୍ରଧନୁ!"
       },
-      "audio": "evs-nur-rainbow-s03.mp3"
+      "audio": "evs-nur-rainbow-s04.mp3",
+      "show": [
+        "wordRainbow1",
+        "wordRainbow2",
+        "wordRainbow3",
+        "wordRainbow4",
+        "wordRainbow5",
+        "wordRainbow6",
+        "wordRainbow7",
+        "hindiRainbow",
+        "sunDisc",
+        "bow"
+      ]
     },
     {
-      "at": "bow",
-      "duration": 9500,
+      "duration": 6000,
       "script": {
-        "hi": "इसमें सात रंग हैं — लाल, नारंगी, पीला, हरा…",
-        "en": "It has seven colours. From the top: red, orange, yellow, green…",
-        "mr": "त्यात सात रंग असतात. वरून — तांबडा, नारिंगी, पिवळा, हिरवा…",
-        "or": "ଏଥିରେ ସାତଟି ରଙ୍ଗ ଥାଏ। ଉପରୁ — ନାଲି, କମଳା, ହଳଦିଆ, ସବୁଜ…"
+        "hi": "यह लाल है।",
+        "en": "This is red.",
+        "mr": "हा लाल आहे.",
+        "or": "ଏହା ନାଲି।"
       },
-      "audio": "evs-nur-rainbow-s04.mp3"
+      "audio": "evs-nur-rainbow-s05.mp3",
+      "show": [
+        "wordRed",
+        "hindiRed",
+        "sunDisc",
+        "bowFaint",
+        "bandRed"
+      ]
     },
     {
-      "at": "bow",
-      "duration": 8000,
+      "duration": 6000,
       "script": {
-        "hi": "…नीला, जामुनी और बैंगनी।",
-        "en": "…blue, indigo and violet.",
-        "mr": "…निळा, पारवा आणि जांभळा.",
-        "or": "…ନୀଳ, ଘନ ନୀଳ ଆଉ ବାଇଗଣୀ।"
+        "hi": "यह नारंगी है।",
+        "en": "This is orange.",
+        "mr": "हा केशरी आहे.",
+        "or": "ଏହା କମଳା।"
       },
-      "audio": "evs-nur-rainbow-s05.mp3"
+      "audio": "evs-nur-rainbow-s06.mp3",
+      "show": [
+        "wordOrange",
+        "hindiOrange",
+        "sunDisc",
+        "bowFaint",
+        "bandOrange"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह पीला है।",
+        "en": "This is yellow.",
+        "mr": "हा पिवळा आहे.",
+        "or": "ଏହା ହଳଦିଆ।"
+      },
+      "audio": "evs-nur-rainbow-s07.mp3",
+      "show": [
+        "wordYellow",
+        "hindiYellow",
+        "sunDisc",
+        "bowFaint",
+        "bandYellow"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह हरा है।",
+        "en": "This is green.",
+        "mr": "हा हिरवा आहे.",
+        "or": "ଏହା ସବୁଜ।"
+      },
+      "audio": "evs-nur-rainbow-s08.mp3",
+      "show": [
+        "wordGreen",
+        "hindiGreen",
+        "sunDisc",
+        "bowFaint",
+        "bandGreen"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह नीला है।",
+        "en": "This is blue.",
+        "mr": "हा निळा आहे.",
+        "or": "ଏହା ନୀଳ।"
+      },
+      "audio": "evs-nur-rainbow-s09.mp3",
+      "show": [
+        "wordBlue",
+        "hindiBlue",
+        "sunDisc",
+        "bowFaint",
+        "bandBlue"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह जामुनी है।",
+        "en": "This is indigo.",
+        "mr": "हा पारवा आहे.",
+        "or": "ଏହା ଘନ ନୀଳ।"
+      },
+      "audio": "evs-nur-rainbow-s10.mp3",
+      "show": [
+        "wordIndigo",
+        "hindiIndigo",
+        "sunDisc",
+        "bowFaint",
+        "bandIndigo"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह बैंगनी है।",
+        "en": "This is violet.",
+        "mr": "हा जांभळा आहे.",
+        "or": "ଏହା ବାଇଗଣୀ।"
+      },
+      "audio": "evs-nur-rainbow-s11.mp3",
+      "show": [
+        "wordViolet",
+        "hindiViolet",
+        "sunDisc",
+        "bowFaint",
+        "bandViolet"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "इंद्रधनुष में सात रंग होते हैं।",
+        "en": "A rainbow has seven colours.",
+        "mr": "इंद्रधनुष्यात सात रंग असतात.",
+        "or": "ଇନ୍ଦ୍ରଧନୁରେ ସାତଟି ରଙ୍ଗ ଥାଏ।"
+      },
+      "audio": "evs-nur-rainbow-s12.mp3",
+      "show": [
+        "wordRainbow1",
+        "wordRainbow2",
+        "wordRainbow3",
+        "wordRainbow4",
+        "wordRainbow5",
+        "wordRainbow6",
+        "wordRainbow7",
+        "hindiRainbow",
+        "sunDisc",
+        "bow"
+      ]
     }
   ]
 }

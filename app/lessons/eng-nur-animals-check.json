@@ -1,222 +1,441 @@
 {
   "id": "eng-nur-animals-check",
   "template": "sort",
-  "stage": "tabletop",
+  "stage": "sizepark",
+  "notes": "A touch-the-answer game on the park lawn. \"Hello kids!\" first; then five questions, each with three animals in a row and the word it asks about in the air over them (WATER, WILD, DOMESTIC, SEA, FOREST). All the animals are much the same size, as toys in a row are; one that swims hangs in the air over the grass, swimming. Words and layout both come from `npm run content:animalscheck` (tools/build/animalscheck.js): change them there.",
+  "budget": {
+    "triangles": 420000,
+    "drawCalls": 170,
+    "distinctProps": 8,
+    "why": "Fifteen animals are placed, but a step shows three of them; the checker counts all fifteen at once, and twice over because the park has sun shadows. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field."
+  },
   "objects": [
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ANIMALS",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.05 -6.6"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जानवर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWater",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.05 -6.6"
+    },
+    {
+      "id": "hindiWater",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पानी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
+    },
     {
       "id": "r1cow",
       "model": "zebu",
-      "position": "-0.420 0.520 -0.800",
-      "scale": "0.131 0.131 0.131",
-      "ring": 0.179,
+      "position": "-3 0 -5",
       "rotation": "0 55 0",
+      "scale": "1.1 1.1 1.1",
+      "arrive": "pop",
       "name": {
         "en": "Cow",
         "hi": "गाय"
       },
-      "clip": "Armature|CombinedAnim|Base Layer.001",
-      "clipSpeed": 0.8
+      "ring": 1.25,
+      "clipSpeed": 0.8,
+      "clip": "Armature|CombinedAnim|Base Layer.001"
     },
     {
-      "id": "r1clownfish",
+      "id": "r1fish",
       "model": "realclownfish",
-      "position": "0.000 0.520 -0.800",
-      "ring": 0.18,
+      "position": "0 0.75 -5",
       "rotation": "0 55 0",
+      "scale": "8.34 8.34 8.34",
+      "arrive": "pop",
       "name": {
         "en": "Fish",
         "hi": "मछली"
       },
-      "clip": "swim cycle",
-      "clipSpeed": 0.8
+      "ring": 1.25,
+      "clipSpeed": 0.8,
+      "contact": false,
+      "clip": "swim cycle"
     },
     {
       "id": "r1lion",
       "model": "reallion",
-      "position": "0.420 0.520 -0.800",
-      "scale": "0.121 0.121 0.121",
-      "ring": 0.181,
+      "position": "3 0 -5",
       "rotation": "0 55 0",
+      "scale": "1.01 1.01 1.01",
+      "arrive": "pop",
       "name": {
         "en": "Lion",
         "hi": "शेर"
       },
-      "clip": "Unreal Take",
-      "clipSpeed": 0.8
+      "ring": 1.25,
+      "clipSpeed": 0.8,
+      "clip": "Unreal Take"
+    },
+    {
+      "id": "wordWild",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WILD",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c9820a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.05 -6.6"
+    },
+    {
+      "id": "hindiWild",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जंगली",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "r2tiger",
       "model": "realtiger",
-      "position": "-0.420 0.520 -0.800",
-      "scale": "0.105 0.105 0.105",
-      "ring": 0.18,
+      "position": "-3 0 -5",
       "rotation": "0 55 0",
+      "scale": "0.87 0.87 0.87",
+      "arrive": "pop",
       "name": {
         "en": "Tiger",
         "hi": "बाघ"
       },
-      "clip": "Idle_Lie Prone",
-      "clipSpeed": 0.8
+      "ring": 1.25,
+      "clipSpeed": 0.8,
+      "clip": "Idle_Lie Prone"
     },
     {
       "id": "r2dog",
       "model": "realdog",
-      "position": "0.000 0.520 -0.800",
-      "scale": "0.246 0.246 0.246",
-      "ring": 0.18,
+      "position": "0 0 -5",
       "rotation": "0 55 0",
+      "scale": "2.05 2.05 2.05",
+      "arrive": "pop",
       "name": {
         "en": "Dog",
         "hi": "कुत्ता"
       },
-      "clip": "Animation",
-      "clipSpeed": 0.8
+      "ring": 1.25,
+      "clipSpeed": 0.8,
+      "clip": "Animation"
     },
     {
       "id": "r2dolphin",
       "model": "realdolphin",
-      "position": "0.420 0.520 -0.800",
-      "scale": "0.139 0.139 0.139",
-      "ring": 0.18,
+      "position": "3 0.75 -5",
       "rotation": "0 55 0",
+      "scale": "1.16 1.16 1.16",
+      "arrive": "pop",
       "name": {
         "en": "Dolphin",
         "hi": "डॉल्फ़िन"
       },
-      "clip": "Take 001",
-      "clipSpeed": 0.7
+      "ring": 1.25,
+      "clipSpeed": 0.7,
+      "contact": false,
+      "clip": "Take 001"
+    },
+    {
+      "id": "wordDomestic",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOMESTIC",
+        "height": 0.62,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.05 -6.6"
+    },
+    {
+      "id": "hindiDomestic",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पालतू",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "r3turtle",
       "model": "realturtle",
-      "position": "-0.420 0.520 -0.800",
-      "scale": "0.333 0.333 0.333",
-      "ring": 0.18,
+      "position": "-3 0.75 -5",
       "rotation": "0 55 0",
+      "scale": "2.77 2.77 2.77",
+      "arrive": "pop",
       "name": {
         "en": "Turtle",
         "hi": "कछुआ"
       },
-      "clip": "Armature|Tortue Anim",
-      "clipSpeed": 0.7
+      "ring": 1.25,
+      "clipSpeed": 0.7,
+      "contact": false,
+      "clip": "Armature|Tortue Anim"
     },
     {
       "id": "r3elephant",
       "model": "realelephant",
-      "position": "0.000 0.520 -0.800",
-      "scale": "0.069 0.069 0.069",
-      "ring": 0.18,
+      "position": "0 0 -5",
       "rotation": "0 55 0",
+      "scale": "0.57 0.57 0.57",
+      "arrive": "pop",
       "name": {
         "en": "Elephant",
         "hi": "हाथी"
       },
-      "clip": "Stand_01",
-      "clipSpeed": 0.75
+      "ring": 1.25,
+      "clipSpeed": 0.75,
+      "clip": "Stand_01"
     },
     {
       "id": "r3goat",
       "model": "realgoat",
-      "position": "0.420 0.520 -0.800",
-      "scale": "0.302 0.302 0.302",
-      "ring": 0.18,
+      "position": "3 0 -5",
       "rotation": "0 55 0",
+      "scale": "2.51 2.51 2.51",
+      "arrive": "pop",
       "name": {
         "en": "Goat",
         "hi": "बकरी"
       },
-      "clip": "Armature|idle",
-      "clipSpeed": 0.8
+      "ring": 1.25,
+      "clipSpeed": 0.8,
+      "clip": "Armature|idle"
+    },
+    {
+      "id": "wordSea",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SEA",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#00838f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.05 -6.6"
+    },
+    {
+      "id": "hindiSea",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "समुद्र",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "r4hen",
       "model": "realhen",
-      "position": "-0.420 0.520 -0.800",
-      "scale": "0.662 0.662 0.662",
-      "ring": 0.177,
-      "rotation": "0 35 0",
+      "position": "-3 0 -5",
+      "rotation": "0 55 0",
+      "scale": "4.42 4.42 4.42",
+      "arrive": "pop",
       "name": {
         "en": "Hen",
         "hi": "मुर्गी"
       },
-      "clip": "peck_idle2",
-      "clipSpeed": 0.45
+      "ring": 1.25,
+      "clipSpeed": 0.45,
+      "clip": "peck_idle2"
     },
     {
       "id": "r4whale",
       "model": "realwhale",
-      "position": "0.000 0.520 -0.800",
-      "scale": "0.050 0.050 0.050",
-      "ring": 0.18,
+      "position": "0 0.75 -5",
       "rotation": "0 55 0",
+      "scale": "0.42 0.42 0.42",
+      "arrive": "pop",
       "name": {
         "en": "Whale",
         "hi": "व्हेल"
       },
-      "clip": "Take 001",
-      "clipSpeed": 0.6
+      "ring": 1.25,
+      "clipSpeed": 0.6,
+      "contact": false,
+      "clip": "Take 001"
     },
     {
       "id": "r4monkey",
       "model": "realmonkey",
-      "position": "0.420 0.520 -0.800",
-      "scale": "0.500 0.500 0.500",
-      "ring": 0.126,
+      "position": "3 0 -5",
       "rotation": "0 55 0",
+      "scale": "3.33 3.33 3.33",
+      "arrive": "pop",
       "name": {
         "en": "Monkey",
         "hi": "बंदर"
-      }
+      },
+      "ring": 1.25
+    },
+    {
+      "id": "wordForest",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FOREST",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1f7a2e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.05 -6.6"
+    },
+    {
+      "id": "hindiForest",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जंगल",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "r5octopus",
       "model": "realoctopus",
-      "position": "-0.420 0.520 -0.800",
-      "scale": "0.430 0.430 0.430",
-      "ring": 0.174,
-      "rotation": "0 35 0",
+      "position": "-3 0.75 -5",
+      "rotation": "0 55 0",
+      "scale": "3.56 3.56 3.56",
+      "arrive": "pop",
       "name": {
         "en": "Octopus",
         "hi": "ऑक्टोपस"
-      }
+      },
+      "ring": 1.25,
+      "contact": false
     },
     {
       "id": "r5cat",
       "model": "realcat",
-      "position": "0.000 0.520 -0.800",
-      "scale": "0.682 0.682 0.682",
-      "ring": 0.18,
-      "rotation": "0 35 0",
+      "position": "0 0 -5",
+      "rotation": "0 55 0",
+      "scale": "5.67 5.67 5.67",
+      "arrive": "pop",
       "name": {
         "en": "Cat",
         "hi": "बिल्ली"
       },
-      "clip": "Take 001",
-      "clipSpeed": 0.8
+      "ring": 1.25,
+      "clipSpeed": 0.8,
+      "clip": "Take 001"
     },
     {
       "id": "r5giraffe",
       "model": "realgiraffe",
-      "position": "0.420 0.520 -0.800",
-      "scale": "0.067 0.067 0.067",
-      "ring": 0.164,
-      "rotation": "0 35 0",
+      "position": "3 0 -5",
+      "rotation": "0 55 0",
+      "scale": "0.44 0.44 0.44",
+      "arrive": "pop",
       "name": {
         "en": "Giraffe",
         "hi": "जिराफ़"
       },
-      "clip": "Take 01",
-      "clipSpeed": 0.7
+      "ring": 1.25,
+      "clipSpeed": 0.7,
+      "clip": "Take 01"
     }
   ],
   "steps": [
     {
+      "duration": 8500,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो एक खेल खेलें। सही जानवर को छुओ।",
+        "en": "Hello kids! Let us play a game. Touch the right animal.",
+        "mr": "नमस्ते मुलांनो! चला एक खेळ खेळूया. योग्य प्राण्याला स्पर्श करा.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ ଗୋଟିଏ ଖେଳ ଖେଳିବା। ଠିକ୍ ପଶୁକୁ ଛୁଅଁ।"
+      },
+      "audio": "eng-nur-animals-check-s01.mp3",
       "show": [
+        "wordHello",
+        "hindiHello",
         "r1cow",
-        "r1clownfish",
+        "r1fish",
         "r1lion"
-      ],
-      "answer": "r1clownfish",
+      ]
+    },
+    {
       "duration": 12000,
       "script": {
         "hi": "इनमें से कौन पानी में रहता है? उसे छुओ।",
@@ -224,15 +443,17 @@
         "mr": "यांपैकी कोण पाण्यात राहतं? त्याला स्पर्श करा.",
         "or": "ଏମାନଙ୍କ ଭିତରୁ କିଏ ପାଣିରେ ରହେ? ତାକୁ ଛୁଅଁ।"
       },
-      "audio": "eng-nur-animals-check-s01.mp3"
+      "audio": "eng-nur-animals-check-s02.mp3",
+      "show": [
+        "wordWater",
+        "hindiWater",
+        "r1cow",
+        "r1fish",
+        "r1lion"
+      ],
+      "answer": "r1fish"
     },
     {
-      "show": [
-        "r2tiger",
-        "r2dog",
-        "r2dolphin"
-      ],
-      "answer": "r2tiger",
       "duration": 12000,
       "script": {
         "hi": "इनमें से जंगली जानवर कौन सा है?",
@@ -240,15 +461,17 @@
         "mr": "यांपैकी जंगली प्राणी कोणता?",
         "or": "ଏମାନଙ୍କ ଭିତରୁ କେଉଁଟି ବଣୁଆ ପଶୁ?"
       },
-      "audio": "eng-nur-animals-check-s02.mp3"
+      "audio": "eng-nur-animals-check-s03.mp3",
+      "show": [
+        "wordWild",
+        "hindiWild",
+        "r2tiger",
+        "r2dog",
+        "r2dolphin"
+      ],
+      "answer": "r2tiger"
     },
     {
-      "show": [
-        "r3turtle",
-        "r3elephant",
-        "r3goat"
-      ],
-      "answer": "r3goat",
       "duration": 12000,
       "script": {
         "hi": "इनमें से पालतू जानवर कौन सा है? वह हमारे साथ रहता है।",
@@ -256,15 +479,17 @@
         "mr": "यांपैकी पाळीव प्राणी कोणता? तो आपल्यासोबत राहतो.",
         "or": "ଏମାନଙ୍କ ଭିତରୁ କେଉଁଟି ଗୃହପାଳିତ ପଶୁ? ସେ ଆମ ସହ ରହେ।"
       },
-      "audio": "eng-nur-animals-check-s03.mp3"
+      "audio": "eng-nur-animals-check-s04.mp3",
+      "show": [
+        "wordDomestic",
+        "hindiDomestic",
+        "r3turtle",
+        "r3elephant",
+        "r3goat"
+      ],
+      "answer": "r3goat"
     },
     {
-      "show": [
-        "r4hen",
-        "r4whale",
-        "r4monkey"
-      ],
-      "answer": "r4whale",
       "duration": 12000,
       "script": {
         "hi": "इनमें से कौन समुद्र में रहता है?",
@@ -272,15 +497,17 @@
         "mr": "यांपैकी कोण समुद्रात राहतं?",
         "or": "ଏମାନଙ୍କ ଭିତରୁ କିଏ ସମୁଦ୍ରରେ ରହେ?"
       },
-      "audio": "eng-nur-animals-check-s04.mp3"
+      "audio": "eng-nur-animals-check-s05.mp3",
+      "show": [
+        "wordSea",
+        "hindiSea",
+        "r4hen",
+        "r4whale",
+        "r4monkey"
+      ],
+      "answer": "r4whale"
     },
     {
-      "show": [
-        "r5octopus",
-        "r5cat",
-        "r5giraffe"
-      ],
-      "answer": "r5giraffe",
       "duration": 12000,
       "script": {
         "hi": "इनमें से कौन जंगल में रहता है?",
@@ -288,7 +515,15 @@
         "mr": "यांपैकी कोण जंगलात राहतं?",
         "or": "ଏମାନଙ୍କ ଭିତରୁ କିଏ ଜଙ୍ଗଲରେ ରହେ?"
       },
-      "audio": "eng-nur-animals-check-s05.mp3"
+      "audio": "eng-nur-animals-check-s06.mp3",
+      "show": [
+        "wordForest",
+        "hindiForest",
+        "r5octopus",
+        "r5cat",
+        "r5giraffe"
+      ],
+      "answer": "r5giraffe"
     }
   ]
 }

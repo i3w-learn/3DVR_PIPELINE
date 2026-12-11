@@ -38,3 +38,34 @@ export function boardPlan({ cols = 5, rows = 2, cell = 0.95, rise = 1.3, left = 
     },
   };
 }
+
+/**
+ * Where the tens go: a rack standing on top of the counting board, one place
+ * for each ten up to a hundred.
+ *
+ * The board's ten boxes are the ones. A number above ten is so many tens and
+ * so many ones, and a ten is not counted thing by thing: it comes as a tray
+ * of ten, in its own place on the rack, with the count so far written on it
+ * (10, 20, 30 …). `tensrack` and `tenstray` (app/src/builders/tens.js) draw
+ * from this, and the tool that lays out the counting lessons
+ * (tools/build/counting.js) places from it.
+ *
+ * In the board's own space, as boardPlan() is: x across, y up from the floor.
+ */
+export function rackPlan(board = boardPlan(), { places = 10, height = 0.8 } = {}) {
+  const border = 0.18;                                 // the board's own frame, which the rack stands on
+  const bottom = board.sill + board.height + border;   // the top of that frame
+  const pitch = board.width / places;
+
+  return {
+    places, pitch, border, bottom, height,
+    width: board.width,
+    top: bottom + height,
+    /** How big a tray is: a little smaller than its place, so the rack shows round it. */
+    tray: { width: pitch - 0.09, height: height - 0.1 },
+    /** Place `n` (1 is on the left, as a line is read): the middle of it. */
+    place(n) {
+      return { x: -board.width / 2 + pitch * (n - 0.5), y: bottom + height / 2 };
+    },
+  };
+}

@@ -39,6 +39,10 @@ const SIMPLE_ON_PURPOSE = new Set([
   'countlit', 'paintpot', 'paintsplash', 'paper', 'easelshelf',
   // The solid shape pieces in shape land: a circle is a circle, there is nothing to download.
   'shapepiece',
+  // The weather of the rainbow lesson: a bow of light, a cloud bank, falling rain and the sun's glow are light and water, not things to download.
+  'rainbowband', 'stormcloud', 'rainfall', 'sunglow', 'overcast',
+  // The tens of the counting lessons: a rack over the counting board, a tray of ten, a number tile and a word card are a counting book's own drawings.
+  'tensrack', 'tenstray', 'numbertile', 'wordcard',
 ]);
 
 /** Why each stand-in is still a stand-in. One line, in plain words. */

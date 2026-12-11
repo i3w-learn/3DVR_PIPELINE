@@ -1,48 +1,450 @@
 {
   "id": "math-nur-taller-shorter",
-  "template": "compare",
-  "stage": "outdoor",
+  "template": "identify",
+  "stage": "sizepark",
+  "next": "math-nur-near-far",
+  "notes": "Tall and short on the park lawn. \"Hello kids!\" first, under the two words. Then a giraffe alone (TALL), a deer alone (SHORT), and the two side by side; then a tall palm tree, and a short young mango tree beside it; then the giraffe by the palm and the question \"which one is taller?\", and the answer over each (TALLER, SHORTER). TALL is always orange and SHORT always purple. Two things that are compared stand the same way off, so that the only difference is their height; each stands on the grass in the sun and throws a shadow as long as it is tall. The giraffe is a young one (3.8 m); a grown giraffe would have its head out of sight. Words and layout both come from tools/build/tallshort.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 8,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows at most two of the seven things. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field. The eight together are under 6 MB, and this one park serves all of the opposites lessons."
+  },
   "objects": [
     {
-      "id": "tall1",
-      "position": "-3.200 0.000 -11.000",
-      "model": "realoak",
-      "scale": "0.818 0.818 0.818",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
       "castShadow": false,
-      "ring": 2.2
+      "params": {
+        "char": "TALL",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.925 4.85 -6.6"
     },
     {
-      "id": "short1",
-      "position": "2.600 0.000 -11.000",
-      "model": "realoak",
-      "scale": "0.309 0.309 0.309",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
       "castShadow": false,
-      "ring": 0.842
+      "params": {
+        "char": "SHORT",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.413 4.85 -6.6"
     },
     {
-      "id": "tall2",
-      "position": "-3.000 0.000 -12.000",
-      "model": "realpalm",
-      "scale": "1.188 1.188 1.188",
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
       "castShadow": false,
-      "ring": 1.075
+      "params": {
+        "char": "लंबा और छोटा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.08 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "short2",
-      "position": "2.800 0.000 -12.000",
-      "model": "realpalm",
-      "scale": "0.450 0.450 0.450",
+      "id": "giraffe",
+      "model": "realgiraffe",
+      "position": "0 0 -7",
+      "rotation": "0 68 0",
+      "scale": "0.84 0.84 0.84",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 20
+      },
+      "clip": "Take 01"
+    },
+    {
+      "id": "wordGiraffe",
+      "build": "letter3d",
+      "contact": false,
       "castShadow": false,
-      "ring": 0.407
+      "params": {
+        "char": "TALL",
+        "height": 0.9,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.79 -7.3"
+    },
+    {
+      "id": "hindiGiraffe",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लंबा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.08 -7.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "deer",
+      "model": "realdeer",
+      "position": "0 0 -4.3",
+      "rotation": "0 -60 0",
+      "scale": "1.17 1.17 1.17",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 20
+      }
+    },
+    {
+      "id": "wordDeer",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHORT",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.265 -4.6"
+    },
+    {
+      "id": "hindiDeer",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोटा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.625 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "giraffeToo",
+      "model": "realgiraffe",
+      "position": "-1.6 0 -6.2",
+      "rotation": "0 68 0",
+      "scale": "0.84 0.84 0.84",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 20
+      },
+      "clip": "Take 01"
+    },
+    {
+      "id": "wordGiraffeToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TALL",
+        "height": 0.9,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.6 4.79 -6.5"
+    },
+    {
+      "id": "hindiGiraffeToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लंबा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "-1.6 4.08 -6.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "deerToo",
+      "model": "realdeer",
+      "position": "2.1 0 -6.2",
+      "rotation": "0 -60 0",
+      "scale": "1.17 1.17 1.17",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 20
+      }
+    },
+    {
+      "id": "wordDeerToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHORT",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.1 2.356 -6.5"
+    },
+    {
+      "id": "hindiDeerToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोटा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "2.1 1.645 -6.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "palm",
+      "model": "realpalmfar",
+      "position": "-2.6 0 -10",
+      "rotation": "0 0 0",
+      "scale": "0.75 0.75 0.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPalm",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TALL",
+        "height": 1,
+        "depth": 0.3,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.6 7.35 -10.3"
+    },
+    {
+      "id": "hindiPalm",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लंबा",
+        "height": 0.7,
+        "card": "#fff3b0"
+      },
+      "position": "-2.6 6.5 -10.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "sapling",
+      "model": "realmangotree",
+      "position": "2.5 0 -10",
+      "rotation": "0 30 0",
+      "scale": "0.39 0.39 0.39",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSapling",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHORT",
+        "height": 0.88,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.5 4.08 -10.3"
+    },
+    {
+      "id": "hindiSapling",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोटा",
+        "height": 0.7,
+        "card": "#fff3b0"
+      },
+      "position": "2.5 3.23 -10.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "giraffeByTree",
+      "model": "realgiraffe",
+      "position": "2.5 0 -10",
+      "rotation": "0 68 0",
+      "scale": "0.84 0.84 0.84",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 20
+      },
+      "clip": "Take 01"
+    },
+    {
+      "id": "wordPalmTaller",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TALLER",
+        "height": 0.79,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.6 7.35 -10.3"
+    },
+    {
+      "id": "hindiPalmTaller",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ज़्यादा लंबा",
+        "height": 0.7,
+        "card": "#fff3b0"
+      },
+      "position": "-2.6 6.5 -10.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGiraffeShorter",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHORTER",
+        "height": 0.61,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.5 5.13 -10.3"
+    },
+    {
+      "id": "hindiGiraffeShorter",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ज़्यादा छोटा",
+        "height": 0.7,
+        "card": "#fff3b0"
+      },
+      "position": "2.5 4.28 -10.3",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम लंबा और छोटा सीखेंगे।",
+        "en": "Hello kids! Today we will learn tall and short.",
+        "mr": "नमस्ते मुलांनो! आज आपण उंच आणि ठेंगणं शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଡେଙ୍ଗା ଓ ଗେଡ଼ା ଶିଖିବା।"
+      },
+      "audio": "math-nur-taller-shorter-s01.mp3",
       "show": [
-        "tall1",
-        "short1"
-      ],
-      "highlight": "tall1",
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "giraffeToo",
+        "deerToo"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह जिराफ़ है। जिराफ़ लंबा है।",
+        "en": "This is a giraffe. The giraffe is tall.",
+        "mr": "हा जिराफ आहे. जिराफ उंच आहे.",
+        "or": "ଏହା ଏକ ଜିରାଫ। ଜିରାଫ ଡେଙ୍ଗା।"
+      },
+      "audio": "math-nur-taller-shorter-s02.mp3",
+      "show": [
+        "giraffe",
+        "wordGiraffe",
+        "hindiGiraffe"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह हिरण है। हिरण छोटा है।",
+        "en": "This is a deer. The deer is short.",
+        "mr": "हे हरीण आहे. हरीण ठेंगणं आहे.",
+        "or": "ଏହା ଏକ ହରିଣ। ହରିଣ ଗେଡ଼ା।"
+      },
+      "audio": "math-nur-taller-shorter-s03.mp3",
+      "show": [
+        "deer",
+        "wordDeer",
+        "hindiDeer"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "जिराफ़ लंबा है। हिरण छोटा है।",
+        "en": "The giraffe is tall. The deer is short.",
+        "mr": "जिराफ उंच आहे. हरीण ठेंगणं आहे.",
+        "or": "ଜିରାଫ ଡେଙ୍ଗା। ହରିଣ ଗେଡ଼ା।"
+      },
+      "audio": "math-nur-taller-shorter-s04.mp3",
+      "show": [
+        "giraffeToo",
+        "wordGiraffeToo",
+        "hindiGiraffeToo",
+        "deerToo",
+        "wordDeerToo",
+        "hindiDeerToo"
+      ]
+    },
+    {
       "duration": 6500,
       "script": {
         "hi": "यह पेड़ लंबा है।",
@@ -50,15 +452,14 @@
         "mr": "हे झाड उंच आहे.",
         "or": "ଏହି ଗଛ ଡେଙ୍ଗା।"
       },
-      "audio": "math-nur-taller-shorter-s01.mp3"
+      "audio": "math-nur-taller-shorter-s05.mp3",
+      "show": [
+        "palm",
+        "wordPalm",
+        "hindiPalm"
+      ]
     },
     {
-      "show": [
-        "tall1",
-        "short1"
-      ],
-      "highlight": "short1",
-      "against": "tall1",
       "duration": 7000,
       "script": {
         "hi": "और यह पेड़ छोटा है।",
@@ -66,37 +467,47 @@
         "mr": "आणि हे झाड ठेंगणं आहे.",
         "or": "ଆଉ ଏହି ଗଛ ଗେଡ଼ା।"
       },
-      "audio": "math-nur-taller-shorter-s02.mp3"
+      "audio": "math-nur-taller-shorter-s06.mp3",
+      "show": [
+        "palm",
+        "wordPalm",
+        "hindiPalm",
+        "sapling",
+        "wordSapling",
+        "hindiSapling"
+      ]
     },
     {
-      "show": [
-        "tall2",
-        "short2"
-      ],
-      "duration": 6500,
+      "duration": 7000,
       "script": {
         "hi": "अब ये देखो। कौन सा लंबा है?",
         "en": "Now look at these. Which one is taller?",
         "mr": "आता हे बघा. यांपैकी जास्त उंच कोणतं?",
         "or": "ଏବେ ଏଗୁଡ଼ିକୁ ଦେଖ। କେଉଁଟି ଅଧିକ ଡେଙ୍ଗା?"
       },
-      "audio": "math-nur-taller-shorter-s03.mp3"
+      "audio": "math-nur-taller-shorter-s07.mp3",
+      "show": [
+        "palm",
+        "giraffeByTree"
+      ]
     },
     {
-      "show": [
-        "tall2",
-        "short2"
-      ],
-      "highlight": "tall2",
-      "against": "short2",
       "duration": 7000,
       "script": {
-        "hi": "यह वाला लंबा है, यह छोटा।",
-        "en": "This one is taller. This one is shorter.",
-        "mr": "हे जास्त उंच आहे. हे जास्त ठेंगणं आहे.",
-        "or": "ଏହା ଅଧିକ ଡେଙ୍ଗା। ଏହା ଅଧିକ ଗେଡ଼ା।"
+        "hi": "पेड़ ज़्यादा लंबा है। जिराफ़ छोटा है।",
+        "en": "The tree is taller. The giraffe is shorter.",
+        "mr": "झाड जास्त उंच आहे. जिराफ जास्त ठेंगणा आहे.",
+        "or": "ଗଛ ଅଧିକ ଡେଙ୍ଗା। ଜିରାଫ ଅଧିକ ଗେଡ଼ା।"
       },
-      "audio": "math-nur-taller-shorter-s04.mp3"
+      "audio": "math-nur-taller-shorter-s08.mp3",
+      "show": [
+        "palm",
+        "wordPalmTaller",
+        "hindiPalmTaller",
+        "giraffeByTree",
+        "wordGiraffeShorter",
+        "hindiGiraffeShorter"
+      ]
     }
   ]
 }

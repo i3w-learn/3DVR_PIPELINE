@@ -1,109 +1,539 @@
 {
   "id": "evs-nur-festivals",
   "template": "identify",
-  "stage": "home",
-  "notes": "The curriculum lists Diwali, Sankranti, Holi and Christmas. Eid is added for balance; remove the `crescent` object and its step if the programme wants only the four.",
+  "stage": "festivalyard",
+  "notes": "Seven festival things in the courtyard of a house, one at a time. \"Hello kids!\" first, over a chowki with several of them together. Then each alone, the real thing, with its name in the air over it in solid letters and in Hindi, while the voice says which festival it belongs to: lit diyas (Diwali), a rangoli on the floor, a kite in the air (Makar Sankranti), bowls of gulal (Holi), a decorated tree and wrapped gifts (Christmas), the new moon and a lantern (Eid). The last step asks which festivals the child keeps at home, over all of them together again. Everything is far bigger than life so that it can be seen from a bench. Steps 2 to 9 say what the lesson has always said, so their clips are the old ones; only the greeting is new. Words and layout both come from tools/build/festivals.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 9,
+    "why": "All seven festival things and the group that says hello are placed, but a step shows one of them; the checker counts them all at once, and twice over because the courtyard has sun shadows. Nine models stand in the courtyard (house, wall, marigold garland, mango tree, banana plant, potted plant, marigold, door, bench) where a place is allowed four: a courtyard is its walls and what grows and stands in it, and with four it is an empty floor. The wall and the garland are made for this lesson and are 26 KB together; all nine are under 3.2 MB."
+  },
   "objects": [
     {
-      "id": "rangoli",
-      "build": "rangoli",
+      "id": "chowki",
+      "model": "realchowki",
+      "position": "0 0 -4.3",
+      "scale": "2.128 1.111 2.484"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "size": 1
+        "char": "FESTIVALS",
+        "height": 0.68,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-1.150 0.035 -2.000",
-      "name": {
-        "en": "Rangoli",
-        "hi": "रंगोली"
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "त्योहार",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "helloGift",
+      "model": "realgift",
+      "position": "-0.45 0.5 -4.35",
+      "scale": "2.6 2.6 2.6",
+      "rotation": "0 18 0",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
       }
     },
     {
-      "id": "diya",
-      "build": "diya",
+      "id": "helloGulal",
+      "model": "realgulal",
+      "position": "0.38 0.5 -4.18",
+      "scale": "1.134 1.134 1.134",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      }
+    },
+    {
+      "id": "helloTree",
+      "model": "realxmastree",
+      "position": "-2.1 0 -4.7",
+      "scale": "1.056 1.056 1.056",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      }
+    },
+    {
+      "id": "helloKite",
+      "model": "realkite",
+      "position": "2 1.55 -5.4",
+      "scale": "0.744 0.744 0.744",
+      "rotation": "70 0 0",
+      "contact": false,
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "helloRangoli",
+      "model": "realrangoli",
+      "position": "1.75 0.03 -3.55",
+      "scale": "1.7 1.7 1.7",
+      "arrive": "pop",
+      "castShadow": false
+    },
+    {
+      "id": "helloRangoliDiya1",
+      "model": "realdiyaone",
+      "position": "1.053 0.03 -2.853",
+      "scale": "1.417 1.417 1.417",
+      "arrive": "pop"
+    },
+    {
+      "id": "helloRangoliDiya2",
+      "model": "realdiyaone",
+      "position": "2.447 0.03 -4.247",
+      "scale": "1.417 1.417 1.417",
+      "rotation": "0 90 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDiya",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "size": 0.34
+        "char": "DIYA",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-1.150 0.060 -2.000",
-      "name": {
-        "en": "Diya",
-        "hi": "दीया"
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiDiya",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दीया",
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "ring": 0.3
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "diya",
+      "model": "realdiya",
+      "position": "0 0.5 -4.3",
+      "scale": "3.2 3.2 3.2",
+      "rotation": "0 90 0",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": {
+        "period": 9,
+        "swing": 18
+      }
+    },
+    {
+      "id": "wordRangoli",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RANGOLI",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiRangoli",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रंगोली",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "rangoli",
+      "model": "realrangoli",
+      "position": "0 0.03 -4",
+      "scale": "3 3 3",
+      "arrive": "pop",
+      "castShadow": false
+    },
+    {
+      "id": "rangoliDiya1",
+      "model": "realdiyaone",
+      "position": "-1.23 0.03 -5.23",
+      "scale": "2.5 2.5 2.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "rangoliDiya2",
+      "model": "realdiyaone",
+      "position": "1.23 0.03 -5.23",
+      "scale": "2.5 2.5 2.5",
+      "rotation": "0 90 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "rangoliDiya3",
+      "model": "realdiyaone",
+      "position": "-1.23 0.03 -2.77",
+      "scale": "2.5 2.5 2.5",
+      "rotation": "0 180 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "rangoliDiya4",
+      "model": "realdiyaone",
+      "position": "1.23 0.03 -2.77",
+      "scale": "2.5 2.5 2.5",
+      "rotation": "0 270 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordKite",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "KITE",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiKite",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पतंग",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "kite",
       "model": "realkite",
-      "position": "1.450 1.750 -4.300",
-      "scale": "0.600 0.600 0.600",
-      "ring": 0.551,
-      "rotation": "0 -65 0",
-      "name": {
-        "en": "Kite",
-        "hi": "पतंग"
+      "position": "0 1 -4.3",
+      "scale": "1.116 1.116 1.116",
+      "rotation": "70 0 0",
+      "contact": false,
+      "arrive": {
+        "how": "fall",
+        "from": 2.4,
+        "duration": 1.1
       },
-      "contact": false
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "wordColours",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COLOURS",
+        "height": 0.73,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#ff3d9a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiColours",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रंग",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "gulal",
-      "build": "gulal",
-      "params": {
-        "size": 0.7
+      "model": "realgulal",
+      "position": "0 0.5 -4.2",
+      "scale": "2.124 2.124 2.124",
+      "rotation": "18 0 0",
+      "contact": false,
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
       },
-      "position": "0.350 0.035 -2.000",
-      "name": {
-        "en": "Colours",
-        "hi": "गुलाल"
+      "turn": {
+        "period": 9,
+        "swing": 18
       }
+    },
+    {
+      "id": "wordTreeA",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CHRISTMAS",
+        "height": 0.48,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#12a03c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.985 3.62 -4.7"
+    },
+    {
+      "id": "wordTreeB",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TREE",
+        "height": 0.48,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#12a03c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.194 3.62 -4.7"
+    },
+    {
+      "id": "hindiTree",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "क्रिसमस ट्री",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "xmastree",
       "model": "realxmastree",
-      "position": "-0.350 0.000 -3.900",
-      "rotation": "0 5 0",
-      "ring": 0.43,
-      "scale": "0.850 0.850 0.850",
-      "name": {
-        "en": "Christmas tree",
-        "hi": "क्रिसमस ट्री"
+      "position": "0 0 -4.3",
+      "scale": "1.417 1.417 1.417",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": {
+        "period": 11,
+        "swing": 26
       }
     },
     {
-      "id": "gift",
+      "id": "wordGifts",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GIFTS",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#00857a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiGifts",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उपहार",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "giftRed",
       "model": "realgift",
-      "position": "0.300 0.000 -3.500",
-      "scale": "1.333 1.333 1.333",
-      "ring": 0.172,
-      "name": {
-        "en": "Gift",
-        "hi": "उपहार"
+      "position": "-0.5 0.5 -4.3",
+      "scale": "3.267 3.267 3.267",
+      "rotation": "0 20 0",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": {
+        "period": 9,
+        "swing": 18
       }
+    },
+    {
+      "id": "giftPair",
+      "model": "realgiftpair",
+      "position": "0.36 0.5 -4.25",
+      "scale": "2.033 2.033 2.033",
+      "rotation": "0 -8 0",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": {
+        "period": 9,
+        "swing": 18
+      }
+    },
+    {
+      "id": "wordMoon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOON",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#c98200",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiMoon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चाँद",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "crescent",
-      "build": "crescent",
-      "params": {
-        "size": 0.8
+      "model": "realcrescent",
+      "position": "-0.32 0.5 -4.3",
+      "scale": "2.8 2.8 2.8",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
       },
-      "position": "-1.500 0.000 -3.700",
-      "rotation": "0 20 0",
-      "name": {
-        "en": "Moon and star",
-        "hi": "चाँद-तारा"
+      "turn": {
+        "period": 9,
+        "swing": 22
+      }
+    },
+    {
+      "id": "lantern",
+      "model": "reallantern",
+      "position": "0.62 0.5 -4.25",
+      "scale": "1.9 1.9 1.9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
       }
     }
   ],
   "steps": [
     {
-      "duration": 9000,
+      "duration": 6500,
       "script": {
-        "hi": "त्योहार ख़ुशी के दिन होते हैं। हम सब मिलकर त्योहार मनाते हैं।",
-        "en": "Festivals are happy days. We all celebrate them together.",
-        "mr": "सण म्हणजे आनंदाचे दिवस. आपण सगळे मिळून सण साजरे करतो.",
-        "or": "ପର୍ବ ହେଉଛି ଖୁସିର ଦିନ। ଆମେ ସମସ୍ତେ ମିଶି ପର୍ବ ପାଳୁ।"
+        "hi": "नमस्ते बच्चो! आज हम त्योहारों के बारे में सीखेंगे।",
+        "en": "Hello kids! Today we will learn about festivals.",
+        "mr": "नमस्ते मुलांनो! आज आपण सणांबद्दल शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ପର୍ବ ବିଷୟରେ ଶିଖିବା।"
       },
-      "audio": "evs-nur-festivals-s01.mp3"
+      "audio": "evs-nur-festivals-s01.mp3",
+      "show": [
+        "chowki",
+        "wordHello",
+        "hindiHello",
+        "helloGift",
+        "helloGulal",
+        "helloTree",
+        "helloKite",
+        "helloRangoli",
+        "helloRangoliDiya1",
+        "helloRangoliDiya2"
+      ]
     },
     {
-      "highlight": "diya",
       "duration": 8000,
       "script": {
         "hi": "दिवाली रोशनी का त्योहार है। हम दीये जलाते हैं।",
@@ -111,10 +541,15 @@
         "mr": "दिवाळी हा दिव्यांचा सण आहे. आपण पणत्या लावतो.",
         "or": "ଦୀପାବଳି ଆଲୁଅର ପର୍ବ। ଆମେ ଦୀପ ଜାଳୁ।"
       },
-      "audio": "evs-nur-festivals-s02.mp3"
+      "audio": "evs-nur-festivals-s02.mp3",
+      "show": [
+        "chowki",
+        "wordDiya",
+        "hindiDiya",
+        "diya"
+      ]
     },
     {
-      "highlight": "rangoli",
       "duration": 8000,
       "script": {
         "hi": "और आँगन में रंगोली बनाते हैं।",
@@ -122,10 +557,18 @@
         "mr": "आणि अंगणात रांगोळी काढतो.",
         "or": "ଆଉ ଅଗଣାରେ ଝୋଟି ଚିତା ପକାଉ।"
       },
-      "audio": "evs-nur-festivals-s03.mp3"
+      "audio": "evs-nur-festivals-s03.mp3",
+      "show": [
+        "wordRangoli",
+        "hindiRangoli",
+        "rangoli",
+        "rangoliDiya1",
+        "rangoliDiya2",
+        "rangoliDiya3",
+        "rangoliDiya4"
+      ]
     },
     {
-      "highlight": "kite",
       "duration": 8000,
       "script": {
         "hi": "मकर संक्रांति पर हम पतंग उड़ाते हैं।",
@@ -133,10 +576,14 @@
         "mr": "मकर संक्रांतीला आपण पतंग उडवतो.",
         "or": "ମକର ସଂକ୍ରାନ୍ତିରେ ଆମେ ଗୁଡ଼ି ଉଡ଼ାଉ।"
       },
-      "audio": "evs-nur-festivals-s04.mp3"
+      "audio": "evs-nur-festivals-s04.mp3",
+      "show": [
+        "wordKite",
+        "hindiKite",
+        "kite"
+      ]
     },
     {
-      "highlight": "gulal",
       "duration": 8500,
       "script": {
         "hi": "होली रंगों का त्योहार है। हम एक-दूसरे को गुलाल लगाते हैं।",
@@ -144,10 +591,15 @@
         "mr": "होळी हा रंगांचा सण आहे. आपण एकमेकांना गुलाल लावतो.",
         "or": "ହୋଲି ରଙ୍ଗର ପର୍ବ। ଆମେ ପରସ୍ପରକୁ ଅବିର ଲଗାଉ।"
       },
-      "audio": "evs-nur-festivals-s05.mp3"
+      "audio": "evs-nur-festivals-s05.mp3",
+      "show": [
+        "chowki",
+        "wordColours",
+        "hindiColours",
+        "gulal"
+      ]
     },
     {
-      "highlight": "xmastree",
       "duration": 8000,
       "script": {
         "hi": "क्रिसमस पर हम क्रिसमस ट्री सजाते हैं…",
@@ -155,21 +607,32 @@
         "mr": "नाताळला आपण ख्रिसमस ट्री सजवतो…",
         "or": "ବଡ଼ଦିନରେ ଆମେ କ୍ରିସମାସ ଗଛ ସଜାଉ…"
       },
-      "audio": "evs-nur-festivals-s06.mp3"
+      "audio": "evs-nur-festivals-s06.mp3",
+      "show": [
+        "wordTreeA",
+        "wordTreeB",
+        "hindiTree",
+        "xmastree"
+      ]
     },
     {
-      "highlight": "gift",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "…और एक-दूसरे को उपहार देते हैं।",
         "en": "…and we give each other gifts.",
         "mr": "…आणि एकमेकांना भेटवस्तू देतो.",
         "or": "…ଆଉ ପରସ୍ପରକୁ ଉପହାର ଦେଉ।"
       },
-      "audio": "evs-nur-festivals-s07.mp3"
+      "audio": "evs-nur-festivals-s07.mp3",
+      "show": [
+        "chowki",
+        "wordGifts",
+        "hindiGifts",
+        "giftRed",
+        "giftPair"
+      ]
     },
     {
-      "highlight": "crescent",
       "duration": 8000,
       "script": {
         "hi": "ईद पर हम चाँद देखते हैं, और सबको गले लगाकर ईद मुबारक कहते हैं।",
@@ -177,7 +640,14 @@
         "mr": "ईदला आपण चंद्र बघतो, आणि सगळ्यांना ईद मुबारक म्हणतो.",
         "or": "ଇଦରେ ଆମେ ଜହ୍ନ ଦେଖୁ, ଆଉ ସମସ୍ତଙ୍କୁ ଇଦ ମୁବାରକ କହୁ।"
       },
-      "audio": "evs-nur-festivals-s08.mp3"
+      "audio": "evs-nur-festivals-s08.mp3",
+      "show": [
+        "chowki",
+        "wordMoon",
+        "hindiMoon",
+        "crescent",
+        "lantern"
+      ]
     },
     {
       "duration": 8000,
@@ -187,7 +657,19 @@
         "mr": "तुमच्या घरी कोणते सण साजरे करतात?",
         "or": "ତୁମ ଘରେ କେଉଁ ପର୍ବ ପାଳନ୍ତି?"
       },
-      "audio": "evs-nur-festivals-s09.mp3"
+      "audio": "evs-nur-festivals-s09.mp3",
+      "show": [
+        "chowki",
+        "wordHello",
+        "hindiHello",
+        "helloGift",
+        "helloGulal",
+        "helloTree",
+        "helloKite",
+        "helloRangoli",
+        "helloRangoliDiya1",
+        "helloRangoliDiya2"
+      ]
     }
   ]
 }

@@ -1,54 +1,413 @@
 {
   "id": "math-nur-thick-thin",
-  "template": "compare",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "sizepark",
+  "next": "math-nur-wide-narrow",
+  "notes": "Thick and thin on the park lawn. \"Hello kids!\" first, under the two words. Then a thick log alone (THICK), a thin log alone (THIN), and the two together, as tall as each other; then a thick carrot, and a thin carrot beside it; then the title again and a question that sends the child looking round the park for thick things and thin things. THICK is always orange and THIN always purple. The two of a pair are one model, made wider and narrower and left as tall, so the only difference between them is how thick they are. Words and layout both come from tools/build/thickthin.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 8,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows at most two of the things. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field. The eight together are under 6 MB, and this one park serves all of the opposites lessons."
+  },
   "objects": [
     {
-      "id": "thick",
-      "build": "bar",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 0.6,
-        "thickness": 0.13,
-        "round": true,
-        "color": "#e4572e"
+        "char": "THICK",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.000 0.520 -0.980"
+      "position": "-1.608 4.05 -6.6"
     },
     {
-      "id": "thin",
-      "build": "bar",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 0.6,
-        "thickness": 0.028,
-        "round": true,
-        "color": "#3d7ea6"
+        "char": "THIN",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.000 0.520 -0.720"
+      "position": "1.911 4.05 -6.6"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मोटा और पतला",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "thickLog",
+      "model": "realtrunklog",
+      "position": "0 0 -5",
+      "rotation": "0 0 0",
+      "scale": "2.1 1.5 2.1",
+      "arrive": "pop",
+      "turn": 16
+    },
+    {
+      "id": "wordThickLog",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THICK",
+        "height": 0.65,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.77 -5.3"
+    },
+    {
+      "id": "hindiThickLog",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मोटी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.13 -5.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "thinLog",
+      "model": "realtrunklog",
+      "position": "0 0 -5",
+      "rotation": "0 0 0",
+      "scale": "0.51 1.5 0.51",
+      "arrive": "pop",
+      "turn": 16
+    },
+    {
+      "id": "wordThinLog",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THIN",
+        "height": 0.65,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.77 -5.3"
+    },
+    {
+      "id": "hindiThinLog",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पतली",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.13 -5.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "thickLogToo",
+      "model": "realtrunklog",
+      "position": "-1.8 0 -5.4",
+      "rotation": "0 0 0",
+      "scale": "2.1 1.5 2.1",
+      "arrive": "pop",
+      "turn": 16
+    },
+    {
+      "id": "wordThickLogToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THICK",
+        "height": 0.65,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.8 2.77 -5.7"
+    },
+    {
+      "id": "hindiThickLogToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मोटी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-1.8 2.13 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "thinLogToo",
+      "model": "realtrunklog",
+      "position": "2 0 -5.4",
+      "rotation": "0 0 0",
+      "scale": "0.51 1.5 0.51",
+      "arrive": "pop",
+      "turn": 16
+    },
+    {
+      "id": "wordThinLogToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THIN",
+        "height": 0.65,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2 2.77 -5.7"
+    },
+    {
+      "id": "hindiThinLogToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पतली",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "2 2.13 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "thickCarrot",
+      "model": "realcarrot2",
+      "position": "-1.7 0 -4.8",
+      "rotation": "0 0 0",
+      "scale": "18 9 18",
+      "arrive": "pop",
+      "turn": 16
+    },
+    {
+      "id": "wordThickCarrot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THICK",
+        "height": 0.65,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.7 2.87 -5.1"
+    },
+    {
+      "id": "hindiThickCarrot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मोटी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-1.7 2.23 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "thinCarrot",
+      "model": "realcarrot2",
+      "position": "1.9 0 -4.8",
+      "rotation": "0 0 0",
+      "scale": "4.5 9 4.5",
+      "arrive": "pop",
+      "turn": 16
+    },
+    {
+      "id": "wordThinCarrot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THIN",
+        "height": 0.65,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.9 2.87 -5.1"
+    },
+    {
+      "id": "hindiThinCarrot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पतली",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "1.9 2.23 -5.1",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "highlight": "thick",
       "duration": 6500,
       "script": {
-        "hi": "यह मोटी है।",
-        "en": "This one is thick.",
-        "mr": "हा जाड आहे.",
-        "or": "ଏହା ମୋଟା।"
+        "hi": "नमस्ते बच्चो! आज हम मोटा और पतला सीखेंगे।",
+        "en": "Hello kids! Today we will learn thick and thin.",
+        "mr": "नमस्ते मुलांनो! आज आपण जाड आणि बारीक शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ମୋଟା ଓ ସରୁ ଶିଖିବା।"
       },
-      "audio": "math-nur-thick-thin-s01.mp3"
+      "audio": "math-nur-thick-thin-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "thickLogToo",
+        "thinLogToo"
+      ]
     },
     {
-      "highlight": "thin",
-      "against": "thick",
-      "duration": 7500,
+      "duration": 6000,
       "script": {
-        "hi": "और यह पतली है। दोनों की लंबाई बराबर है।",
-        "en": "And this one is thin. They are just as long as each other.",
-        "mr": "आणि हा बारीक आहे. दोन्ही सारखेच लांब आहेत.",
-        "or": "ଆଉ ଏହା ସରୁ। ଦୁଇଟି ସମାନ ଲମ୍ବା।"
+        "hi": "यह लकड़ी मोटी है।",
+        "en": "This log is thick.",
+        "mr": "हे लाकूड जाड आहे.",
+        "or": "ଏହି କାଠ ମୋଟା।"
       },
-      "audio": "math-nur-thick-thin-s02.mp3"
+      "audio": "math-nur-thick-thin-s02.mp3",
+      "show": [
+        "thickLog",
+        "wordThickLog",
+        "hindiThickLog"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह लकड़ी पतली है।",
+        "en": "This log is thin.",
+        "mr": "हे लाकूड बारीक आहे.",
+        "or": "ଏହି କାଠ ସରୁ।"
+      },
+      "audio": "math-nur-thick-thin-s03.mp3",
+      "show": [
+        "thinLog",
+        "wordThinLog",
+        "hindiThinLog"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "दोनों लकड़ियाँ बराबर ऊँची हैं। एक मोटी है, और एक पतली।",
+        "en": "Both logs are just as tall. One is thick, and one is thin.",
+        "mr": "दोन्ही लाकडं सारखीच उंच आहेत. एक जाड आहे, आणि एक बारीक.",
+        "or": "ଦୁଇଟି କାଠ ସମାନ ଉଚ୍ଚ। ଗୋଟିଏ ମୋଟା, ଆଉ ଗୋଟିଏ ସରୁ।"
+      },
+      "audio": "math-nur-thick-thin-s04.mp3",
+      "show": [
+        "thickLogToo",
+        "wordThickLogToo",
+        "hindiThickLogToo",
+        "thinLogToo",
+        "wordThinLogToo",
+        "hindiThinLogToo"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह गाजर मोटी है।",
+        "en": "This carrot is thick.",
+        "mr": "हे गाजर जाड आहे.",
+        "or": "ଏହି ଗାଜର ମୋଟା।"
+      },
+      "audio": "math-nur-thick-thin-s05.mp3",
+      "show": [
+        "thickCarrot",
+        "wordThickCarrot",
+        "hindiThickCarrot"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "और यह गाजर पतली है।",
+        "en": "And this carrot is thin.",
+        "mr": "आणि हे गाजर बारीक आहे.",
+        "or": "ଆଉ ଏହି ଗାଜର ସରୁ।"
+      },
+      "audio": "math-nur-thick-thin-s06.mp3",
+      "show": [
+        "thickCarrot",
+        "wordThickCarrot",
+        "hindiThickCarrot",
+        "thinCarrot",
+        "wordThinCarrot",
+        "hindiThinCarrot"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "मोटा, और पतला। अब अपने आस-पास देखो। क्या मोटा है? क्या पतला है?",
+        "en": "Thick, and thin. Now look around you. What is thick? What is thin?",
+        "mr": "जाड, आणि बारीक. आता आजूबाजूला बघा. काय जाड आहे? काय बारीक आहे?",
+        "or": "ମୋଟା, ଆଉ ସରୁ। ଏବେ ଚାରିପାଖକୁ ଦେଖ। କ'ଣ ମୋଟା? କ'ଣ ସରୁ?"
+      },
+      "audio": "math-nur-thick-thin-s07.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "thickLogToo",
+        "thinLogToo"
+      ]
     }
   ]
 }

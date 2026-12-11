@@ -1,0 +1,406 @@
+{
+  "id": "festivalyard",
+  "_comment": "The place of the festivals lesson: the courtyard (आँगन) of a village house, made ready for a festival. The child stands on the swept earth floor in the middle. In front is a low wooden chowki (the lesson brings it out when it has something to put on it); behind that the far wall, and trees and sky over it, so the thing on the chowki has nothing busy behind it. The house with its tiled roof is in the far right corner. A yellow wall with a red foot runs all round, a marigold garland hung in every bay; a mango tree and two banana plants grow inside it, there are potted plants and marigolds at the foot of the walls, and behind the child is the door to the lane with a bench beside it. Mango trees and green hills show over the wall on every side. The chowki's place and size are yardPlan() in app/src/builders/festival-plan.js, which is what tools/build/festivals.js stands things by.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: every thing in the courtyard throws a clear dark shadow to the right and away, across the floor the child is looking at, and the side of the thing the child sees is the lit side. The sky picture is turned (sky.turn) so its sun stands where this light is."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#8a8172",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 32,
+    "far": 112
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 15,
+    "mapSize": 3072,
+    "centre": "0 0 -3.5",
+    "contactLift": 0.02,
+    "_comment": "The courtyard is eighteen metres by twenty-four, so a box of fifteen metres each way round a point a little in front of the child holds all of it: the walls, the house, the trees and the door behind all throw shadows, and a small box keeps their edges sharp. The dark patch under a thing is lifted two centimetres, on to the earth floor, which is a sheet just above the ground."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 30,
+        "height": 6,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 8,
+        "matte": true
+      }
+    },
+    {
+      "build": "path",
+      "position": "0.2 0 -3",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The courtyard floor: mud plaster from wall to wall, as a village courtyard is kept (white plaster dyed a warm brown; sand was tried first, and its ripples made the yard a beach). The grass of the hills is under it and outside the walls.",
+      "params": {
+        "length": 24.6,
+        "width": 19,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#d9b48c",
+        "repeat": 22
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Mango trees beyond the wall, all round. None is nearer than nineteen metres or taller than eight and a half, so their tops stay under the name in the air.",
+      "params": {
+        "model": "realmangotreefar",
+        "count": 40,
+        "inner": 19,
+        "outer": 36,
+        "arc": 360,
+        "facing": 0,
+        "height": 6.5,
+        "seed": 5
+      }
+    },
+    {
+      "model": "realmudhouse",
+      "position": "5.9 0 -12.5",
+      "rotation": "0 0 0",
+      "scale": "0.9 0.9 0.9",
+      "_comment": "The house the courtyard belongs to: mud walls and a tiled roof, in the far right corner. It stands to one side so that what is behind the chowki is plain wall, trees and sky."
+    },
+    {
+      "model": "realyardwall",
+      "position": "-9 0 6.13",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "The wall on the child's left: four lengths of six metres, a pillar at each join."
+    },
+    {
+      "model": "realyardwall",
+      "position": "-9 0 0.13",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realyardwall",
+      "position": "-9 0 -5.87",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realyardwall",
+      "position": "-9 0 -11.87",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realyardwall",
+      "position": "9 0 -6.13",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "The wall on the right, as far as the house."
+    },
+    {
+      "model": "realyardwall",
+      "position": "9 0 -0.13",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realyardwall",
+      "position": "9 0 5.87",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realyardwall",
+      "position": "9.5 0 -12.13",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "One more length beside the house: the veranda is open at that end, and without it the eye goes through to the fields."
+    },
+    {
+      "model": "realyardwall",
+      "position": "6.13 0 9",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "The wall behind the child, with the door to the lane in it."
+    },
+    {
+      "model": "realyardwall",
+      "position": "0.13 0 9",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realyardwall",
+      "position": "-5.87 0 9",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realyardwall",
+      "position": "-6.13 0 -15",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "The wall at the far end, from the corner to the house."
+    },
+    {
+      "model": "realyardwall",
+      "position": "-0.13 0 -15",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realgarland",
+      "position": "-8.82 1.02 6",
+      "rotation": "0 90 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Marigold garlands along the walls, one to each bay, hung just under the coping. The ones on the left wall and the wall behind are on the side the sun does not reach, so they throw no shadow and are not asked to."
+    },
+    {
+      "model": "realgarland",
+      "position": "-8.82 1.02 0",
+      "rotation": "0 90 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realgarland",
+      "position": "-8.82 1.02 -6",
+      "rotation": "0 90 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realgarland",
+      "position": "-8.82 1.02 -12",
+      "rotation": "0 90 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realgarland",
+      "position": "8.82 1.02 6",
+      "rotation": "0 -90 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false
+    },
+    {
+      "model": "realgarland",
+      "position": "8.82 1.02 0",
+      "rotation": "0 -90 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false
+    },
+    {
+      "model": "realgarland",
+      "position": "8.82 1.02 -6",
+      "rotation": "0 -90 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false
+    },
+    {
+      "model": "realgarland",
+      "position": "-6 1.02 -14.82",
+      "rotation": "0 0 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false
+    },
+    {
+      "model": "realgarland",
+      "position": "0 1.02 -14.82",
+      "rotation": "0 0 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false
+    },
+    {
+      "model": "realgarland",
+      "position": "-6 1.02 8.82",
+      "rotation": "0 180 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realgarland",
+      "position": "6 1.02 8.82",
+      "rotation": "0 180 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realgarland",
+      "position": "0 1.62 8.7",
+      "rotation": "0 180 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "A short garland over the door."
+    },
+    {
+      "model": "realmangotree",
+      "position": "-7.4 0 -11",
+      "rotation": "0 40 0",
+      "scale": "0.85 0.85 0.85",
+      "_comment": "The mango tree in the corner of the courtyard. Its shadow lies right across the floor at the far end."
+    },
+    {
+      "model": "realbananaplant",
+      "position": "-5.6 0 -3.4",
+      "rotation": "0 20 0",
+      "scale": "1 1 1",
+      "_comment": "A banana plant on the left: its leaves throw their shadow on the floor beside the chowki."
+    },
+    {
+      "model": "realbananaplant",
+      "position": "7 0 -1.2",
+      "rotation": "0 200 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "realsnakeplant",
+      "position": "4.7 0 -8.7",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.25 1.25",
+      "_comment": "Potted plants: by the house door, by the door to the lane, and one against the right wall."
+    },
+    {
+      "model": "realsnakeplant",
+      "position": "7.1 0 -8.7",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.25 1.25"
+    },
+    {
+      "model": "realsnakeplant",
+      "position": "-1.45 0 8.35",
+      "rotation": "0 0 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realsnakeplant",
+      "position": "1.45 0 8.35",
+      "rotation": "0 0 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realsnakeplant",
+      "position": "8.2 0 3.2",
+      "rotation": "0 0 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-8.3 0 -1.5",
+      "rotation": "0 10 0",
+      "scale": "1.7 1.7 1.7",
+      "_comment": "Marigolds growing at the foot of the walls."
+    },
+    {
+      "model": "realmarigold",
+      "position": "-8.3 0 -3",
+      "rotation": "0 130 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-8.3 0 -4.5",
+      "rotation": "0 250 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmarigold",
+      "position": "8.3 0 -3.4",
+      "rotation": "0 60 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmarigold",
+      "position": "8.3 0 -5",
+      "rotation": "0 200 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-2.2 0 -14.3",
+      "rotation": "0 320 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-3.8 0 -14.3",
+      "rotation": "0 80 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmarigold",
+      "position": "1.6 0 -14.3",
+      "rotation": "0 170 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realdoor",
+      "position": "0 0 8.84",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "The door to the lane, in the wall behind the child."
+    },
+    {
+      "model": "realwoodbench",
+      "position": "4.6 0 8.2",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "_comment": "A bench against the wall behind the child."
+    }
+  ]
+}

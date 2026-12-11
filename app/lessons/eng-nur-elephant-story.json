@@ -1,109 +1,295 @@
 {
   "id": "eng-nur-elephant-story",
   "template": "identify",
-  "stage": "forest",
+  "stage": "jungle",
+  "notes": "The story of Appu the elephant, told as a picture book in the jungle clearing: each step is a page with one word over it. \"Hello kids!\" and Appu; Appu hot and thirsty; Appu and the monkey; then the page turns to a pond with reeds and lotus: Appu at the water, the deer drinking beside him, and the three friends together. Words and layout both come from `npm run content:appu` (tools/build/elephantstory.js): change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 6,
+    "why": "Two elephants, two monkeys, a deer and the pond are placed, but a page shows at most three animals; the checker counts them all at once, and twice over because the clearing has sun shadows. Six models stand in the clearing (jungle tree, banana plant, bamboo, fern, boulder, flat rocks) where a place is allowed four: a jungle that is one kind of tree on bare ground is a park."
+  },
   "objects": [
     {
       "id": "appu",
       "model": "realelephant",
-      "position": "-3.200 0.000 -8.200",
-      "rotation": "0 96 0",
-      "ring": 2.353,
-      "name": {
-        "en": "Appu",
-        "hi": "अप्पू"
-      },
-      "scale": "0.899 0.899 0.899",
-      "clip": "Stand_01",
-      "clipSpeed": 0.75,
-      "wander": {
-        "walk": "Loco_WalkSlow",
-        "idle": "Stand_01",
-        "radius": 2.2,
-        "speed": 0.32,
-        "pause": 9000,
-        "turnSpeed": 40,
-        "stopDistance": 4.5,
-        "stayFor": 12000
-      }
-    },
-    {
-      "id": "sun",
-      "build": "sundisc",
-      "params": {
-        "radius": 3.2
-      },
-      "position": "-22.000 30.000 -60.000",
-      "name": {
-        "en": "Sun",
-        "hi": "सूरज"
-      }
+      "position": "-0.9 0 -5",
+      "rotation": "0 50 0",
+      "scale": "0.75 0.75 0.75",
+      "arrive": "pop",
+      "clip": "Stand_01"
     },
     {
       "id": "monkey",
       "model": "realmonkey",
-      "position": "0.400 0.000 -4.400",
-      "rotation": "0 -55 0",
-      "ring": 0.328,
-      "scale": "1.300 1.300 1.300",
-      "name": {
-        "en": "Monkey",
-        "hi": "बंदर"
-      }
+      "position": "2.1 0 -3.9",
+      "rotation": "0 -40 0",
+      "scale": "1.71 1.71 1.71",
+      "arrive": "pop"
+    },
+    {
+      "id": "appuAtPond",
+      "model": "realelephant",
+      "position": "-2.6 0 -5.7",
+      "rotation": "0 75 0",
+      "scale": "0.75 0.75 0.75",
+      "arrive": "pop",
+      "clip": "Stand_01"
+    },
+    {
+      "id": "deerAtPond",
+      "model": "realdeer",
+      "position": "3.9 0 -4.9",
+      "rotation": "0 -100 0",
+      "scale": "1.23 1.23 1.23",
+      "arrive": "pop",
+      "clip": "Stand_Eating_01"
+    },
+    {
+      "id": "monkeyAtPond",
+      "model": "realmonkey",
+      "position": "-0.5 0 -3.1",
+      "rotation": "0 10 0",
+      "scale": "1.71 1.71 1.71",
+      "arrive": "pop"
     },
     {
       "id": "pond",
       "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "shape": "pond",
-        "radius": 2.3,
-        "stretch": 1.3
+        "radius": 1.4,
+        "stretch": 1.6
       },
-      "position": "5.200 0.000 -8.600",
-      "name": {
-        "en": "Pond",
-        "hi": "तालाब"
-      },
-      "ring": 3
+      "position": "1 0 -5.5",
+      "rotation": "0 8 0"
     },
     {
-      "id": "deer",
-      "model": "realdeer",
-      "position": "7.400 0.000 -5.200",
-      "rotation": "0 -135 0",
-      "ring": 1.102,
-      "name": {
-        "en": "Deer",
-        "hi": "हिरण"
+      "id": "pondReeds",
+      "model": "realreeds",
+      "contact": false,
+      "position": "1.2 0 -7.35",
+      "rotation": "0 6 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "id": "pondLotus1",
+      "model": "reallotus",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.3 0.06 -5.9",
+      "rotation": "0 30 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "id": "pondLotus2",
+      "model": "reallotus",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.9 0.06 -5.1",
+      "rotation": "0 140 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "id": "wordAppu",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "APPU",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "clip": "Stand_Eating_01",
-      "scale": "1.134 1.134 1.134",
-      "clipSpeed": 0.8,
-      "wander": {
-        "walk": "WalkSlow",
-        "idle": "Stand_Eating_01",
-        "radius": 2.4,
-        "speed": 0.35,
-        "pause": 7000,
-        "stopDistance": 2.6,
-        "stayFor": 12000
-      }
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiAppu",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अप्पू",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordThirsty",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THIRSTY",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d9480f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiThirsty",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "प्यासा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordMonkey",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MONKEY",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8a5a2b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiMonkey",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बंदर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPond",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POND",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#00838f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiPond",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तालाब",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDeer",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DEER",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#a35a1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiDeer",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हिरण",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFriends",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FRIENDS",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1f7a2e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiFriends",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दोस्त",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "highlight": "appu",
-      "duration": 9000,
+      "duration": 11000,
       "script": {
-        "hi": "यह अप्पू है। अप्पू एक हाथी है। वह जंगल में रहता है।",
-        "en": "This is Appu. Appu is an elephant. He lives in the forest.",
-        "mr": "हा अप्पू आहे. अप्पू एक हत्ती आहे. तो जंगलात राहतो.",
-        "or": "ଏ ହେଉଛି ଅପ୍ପୁ। ଅପ୍ପୁ ଗୋଟିଏ ହାତୀ। ସେ ଜଙ୍ଗଲରେ ରହେ।"
+        "hi": "नमस्ते बच्चो! यह अप्पू है। अप्पू एक हाथी है। वह जंगल में रहता है।",
+        "en": "Hello kids! This is Appu. Appu is an elephant. He lives in the forest.",
+        "mr": "नमस्ते मुलांनो! हा अप्पू आहे. अप्पू एक हत्ती आहे. तो जंगलात राहतो.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଏ ହେଉଛି ଅପ୍ପୁ। ଅପ୍ପୁ ଗୋଟିଏ ହାତୀ। ସେ ଜଙ୍ଗଲରେ ରହେ।"
       },
-      "audio": "eng-nur-elephant-story-s01.mp3"
+      "audio": "eng-nur-elephant-story-s01.mp3",
+      "show": [
+        "wordAppu",
+        "hindiAppu",
+        "appu"
+      ]
     },
     {
-      "highlight": "sun",
       "duration": 11000,
       "script": {
         "hi": "एक दिन बहुत गर्मी थी। सूरज तेज़ चमक रहा था। अप्पू को बहुत प्यास लगी।",
@@ -111,10 +297,14 @@
         "mr": "एके दिवशी खूप गरम होत होतं. सूर्य प्रखर तळपत होता. अप्पूला खूप तहान लागली.",
         "or": "ଦିନେ ବହୁତ ଗରମ ହେଉଥିଲା। ସୂର୍ଯ୍ୟ ଖୁବ ଜୋରରେ ଚମକୁଥିଲା। ଅପ୍ପୁକୁ ବହୁତ ଶୋଷ ଲାଗିଲା।"
       },
-      "audio": "eng-nur-elephant-story-s02.mp3"
+      "audio": "eng-nur-elephant-story-s02.mp3",
+      "show": [
+        "wordThirsty",
+        "hindiThirsty",
+        "appu"
+      ]
     },
     {
-      "highlight": "monkey",
       "duration": 12500,
       "script": {
         "hi": "अप्पू ने अपने दोस्त बंदर से पूछा — पानी कहाँ है? बंदर बोला — उस तरफ़ तालाब है!",
@@ -122,10 +312,15 @@
         "mr": "अप्पूने आपल्या मित्राला, माकडाला विचारलं — पाणी कुठे आहे? माकड म्हणालं — तळं त्या बाजूला आहे!",
         "or": "ଅପ୍ପୁ ତା ସାଙ୍ଗ ମାଙ୍କଡ଼କୁ ପଚାରିଲା — ପାଣି କେଉଁଠି ଅଛି? ମାଙ୍କଡ଼ କହିଲା — ପୋଖରୀ ସେପଟେ ଅଛି!"
       },
-      "audio": "eng-nur-elephant-story-s03.mp3"
+      "audio": "eng-nur-elephant-story-s03.mp3",
+      "show": [
+        "wordMonkey",
+        "hindiMonkey",
+        "appu",
+        "monkey"
+      ]
     },
     {
-      "highlight": "pond",
       "duration": 9000,
       "script": {
         "hi": "अप्पू तालाब पर गया। उसने अपनी लंबी सूँड़ से ख़ूब पानी पिया।",
@@ -133,10 +328,18 @@
         "mr": "अप्पू तळ्यावर गेला. त्याने आपल्या लांब सोंडेने भरपूर पाणी प्यायलं.",
         "or": "ଅପ୍ପୁ ପୋଖରୀକୁ ଗଲା। ସେ ନିଜର ଲମ୍ବା ଶୁଣ୍ଢରେ ବହୁତ ପାଣି ପିଇଲା।"
       },
-      "audio": "eng-nur-elephant-story-s04.mp3"
+      "audio": "eng-nur-elephant-story-s04.mp3",
+      "show": [
+        "wordPond",
+        "hindiPond",
+        "appuAtPond",
+        "pond",
+        "pondReeds",
+        "pondLotus1",
+        "pondLotus2"
+      ]
     },
     {
-      "highlight": "deer",
       "duration": 10000,
       "script": {
         "hi": "हिरण भी प्यासा था। अप्पू ने सूँड़ में पानी भरकर उसे भी पिलाया।",
@@ -144,10 +347,19 @@
         "mr": "हरणालाही तहान लागली होती. अप्पूने सोंडेत पाणी भरून त्यालाही पाजलं.",
         "or": "ହରିଣକୁ ମଧ୍ୟ ଶୋଷ ଲାଗିଥିଲା। ଅପ୍ପୁ ଶୁଣ୍ଢରେ ପାଣି ଭରି ତାକୁ ମଧ୍ୟ ପିଆଇଲା।"
       },
-      "audio": "eng-nur-elephant-story-s05.mp3"
+      "audio": "eng-nur-elephant-story-s05.mp3",
+      "show": [
+        "wordDeer",
+        "hindiDeer",
+        "appuAtPond",
+        "deerAtPond",
+        "pond",
+        "pondReeds",
+        "pondLotus1",
+        "pondLotus2"
+      ]
     },
     {
-      "highlight": "appu",
       "duration": 9000,
       "script": {
         "hi": "अप्पू ख़ुश था। दोस्तों की मदद करना अच्छी बात है।",
@@ -155,7 +367,18 @@
         "mr": "अप्पू खूश झाला. मित्रांना मदत करणं ही चांगली गोष्ट आहे.",
         "or": "ଅପ୍ପୁ ଖୁସି ହେଲା। ସାଙ୍ଗମାନଙ୍କୁ ସାହାଯ୍ୟ କରିବା ଭଲ କଥା।"
       },
-      "audio": "eng-nur-elephant-story-s06.mp3"
+      "audio": "eng-nur-elephant-story-s06.mp3",
+      "show": [
+        "wordFriends",
+        "hindiFriends",
+        "appuAtPond",
+        "deerAtPond",
+        "monkeyAtPond",
+        "pond",
+        "pondReeds",
+        "pondLotus1",
+        "pondLotus2"
+      ]
     }
   ]
 }

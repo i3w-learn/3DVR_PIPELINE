@@ -194,6 +194,8 @@ async function teach() {
       'White is shown on a sheet of dark paper, because on the white canvas it would not show at all. ' +
       'Laid out by `npm run content:colours` (tools/build/colours.js), not by hand: change a sentence here, change the layout there.',
     budget: TEACH_BUDGET,
+    // The lesson runs on into its game: touch the colour that is asked for.
+    next: 'eng-nur-colors-check',
     objects,
     steps,
   };

@@ -261,6 +261,8 @@ async function teach() {
       'left in solid letters and in Hindi all the while. Every shape keeps one colour all through. ' +
       'Words and layout both come from `npm run content:shapes` (tools/build/shapes.js): change them there.',
     budget: TEACH_BUDGET,
+    // The lesson runs on into its two games: touch the shape on the board, then find the shapes in the classroom.
+    next: 'eng-nur-shapes-check',
     objects,
     steps,
   };
@@ -308,6 +310,7 @@ async function check() {
       'colour it had in the lesson. Round three offers real things instead, so the shape has to be found in a thing ' +
       'and no colour gives it away. Laid out by `npm run content:shapes` (tools/build/shapes.js).',
     ...(old.budget ? { budget: old.budget } : {}),
+    next: 'eng-nur-find-shapes',
     objects,
     steps,
   };
