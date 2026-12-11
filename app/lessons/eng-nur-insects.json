@@ -1,126 +1,565 @@
 {
   "id": "eng-nur-insects",
   "template": "identify",
-  "stage": "tabletop",
+  "stage": "flowergarden",
+  "notes": "10 insects in a flower garden, one at a time. \"Hello kids!\" first, over a few insects together on a tree stump. Then each insect alone on the stump, with its name in the air over it in solid letters and in Hindi, while the voice names it and says one thing about it (\"This is a bee. The bee makes honey.\"). Every insect is hundreds of times bigger than life so it can be seen from a bench. Words and layout both come from `node tools/build/insects.js`: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 7,
+    "why": "All the insects and the hello group are placed, but a step shows one of them; the checker counts them all at once, and twice over because the garden has sun shadows. Seven models stand in the garden (tree stump, park bench, mango tree, big stone, fern, lotus, fence) where a place is allowed four: a garden is many small things, and its flowers, bulrushes and far trees are five more light models drawn many times over by a builder. All twelve together are about 4.2 MB."
+  },
   "objects": [
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "INSECTS",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#2f8f1f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कीड़े",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "groupLadybird",
+      "model": "realladybug",
+      "position": "-0.72 0.88 -4.25",
+      "scale": "11.25 11.25 11.25",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
+      "rotation": "0 30 0"
+    },
+    {
+      "id": "groupGrasshopper",
+      "model": "realgrasshopper",
+      "position": "0.75 0.88 -4.5",
+      "scale": "14.1 14.1 14.1",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
+      "rotation": "0 110 0"
+    },
+    {
+      "id": "groupAnt",
+      "model": "realant",
+      "position": "0.05 0.88 -3.7",
+      "scale": "8 8 8",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
+      "rotation": "0 -30 0"
+    },
+    {
+      "id": "groupButterfly",
+      "model": "realbutterfly2",
+      "position": "1.05 2.23 -4.4",
+      "scale": "6.5 6.5 6.5",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
+      "rotation": "35 20 0",
+      "contact": false,
+      "clip": "metarig|2",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "groupBee",
+      "model": "realhoneybee",
+      "position": "-1.1 1.78 -4.3",
+      "scale": "15.7 15.7 15.7",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
+      "rotation": "0 20 0",
+      "contact": false
+    },
+    {
+      "id": "wordAnt",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ANT",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#4a2f1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiAnt",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चींटी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
     {
       "id": "ant",
       "model": "realant",
-      "position": "-0.540 0.520 -0.750",
-      "scale": "2.700 2.700 2.700",
-      "ring": 0.162,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Ant",
-        "hi": "चींटी"
+      "position": "0 0.88 -4.3",
+      "scale": "23.95 23.95 23.95",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
+      "rotation": "0 40 0",
       "clip": "CINEMA_4D_Main",
       "clipSpeed": 0.7
     },
     {
-      "id": "bee",
-      "model": "realbee",
-      "position": "-0.180 0.520 -0.750",
-      "scale": "3.750 3.750 3.750",
-      "ring": 0.162,
-      "rotation": "0 40 0",
-      "name": {
-        "en": "Bee",
-        "hi": "मधुमक्खी"
+      "id": "wordBee",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BEE",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "clip": "Fly",
-      "clipSpeed": 1.0
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiBee",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मधुमक्खी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "bee",
+      "model": "realhoneybee",
+      "position": "0 1.18 -4.3",
+      "scale": "29.6 29.6 29.6",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
+      "rotation": "0 25 0",
+      "contact": false
+    },
+    {
+      "id": "wordButterfly",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BUTTERFLY",
+        "height": 0.63,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiButterfly",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तितली",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "butterfly",
-      "model": "realbutterfly",
-      "position": "0.180 0.520 -0.750",
-      "scale": "0.294 0.294 0.294",
-      "ring": 0.162,
-      "rotation": "0 40 0",
-      "name": {
-        "en": "Butterfly",
-        "hi": "तितली"
+      "model": "realbutterfly2",
+      "position": "0 1.807 -4.3",
+      "scale": "11.4 11.4 11.4",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "clip": "Butterfly (Rigged)Action",
+      "rotation": "38 30 0",
+      "contact": false,
+      "clip": "metarig|2",
       "clipSpeed": 0.8
     },
     {
-      "id": "ladybug",
+      "id": "wordLadybird",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LADYBIRD",
+        "height": 0.7,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiLadybird",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लेडीबग",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "ladybird",
       "model": "realladybug",
-      "position": "0.540 0.520 -0.750",
-      "scale": "3.375 3.375 3.375",
-      "ring": 0.157,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Ladybird",
-        "hi": "लेडीबग"
-      }
+      "position": "0 0.88 -4.3",
+      "scale": "22.5 22.5 22.5",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
+      "rotation": "0 35 0"
+    },
+    {
+      "id": "wordDragonfly",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DRAGONFLY",
+        "height": 0.57,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1b6fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiDragonfly",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "व्याध पतंगा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "dragonfly",
       "model": "realdragonfly",
-      "position": "-0.360 0.520 -0.750",
-      "scale": "2.250 2.250 2.250",
-      "ring": 0.157,
-      "rotation": "0 40 0",
-      "name": {
-        "en": "Dragonfly",
-        "hi": "व्याध पतंगा"
-      }
+      "position": "0 1.23 -4.3",
+      "scale": "24.15 24.15 24.15",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
+      "rotation": "0 85 0",
+      "contact": false
+    },
+    {
+      "id": "wordGrasshopper",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GRASSHOPPER",
+        "height": 0.48,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#4c9a1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiGrasshopper",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टिड्डा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "grasshopper",
       "model": "realgrasshopper",
-      "position": "0.000 0.520 -0.750",
-      "scale": "3.462 3.462 3.462",
-      "ring": 0.162,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Grasshopper",
-        "hi": "टिड्डा"
+      "position": "0 0.88 -4.3",
+      "scale": "26.9 26.9 26.9",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
+      "rotation": "0 70 0",
       "clip": "Take 001",
       "clipSpeed": 0.6
     },
     {
+      "id": "wordHousefly",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOUSEFLY",
+        "height": 0.68,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#2c5f7c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiHousefly",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मक्खी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
       "id": "housefly",
-      "model": "realhousefly",
-      "position": "0.360 0.520 -0.750",
-      "scale": "3.375 3.375 3.375",
-      "ring": 0.157,
+      "model": "realhouseflylight",
+      "position": "0 0.88 -4.3",
+      "scale": "25 25 25",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
+      "rotation": "0 40 0"
+    },
+    {
+      "id": "wordMosquito",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOSQUITO",
+        "height": 0.62,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#5b4a8a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiMosquito",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मच्छर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "mosquito",
+      "model": "realmosquito2",
+      "position": "0 1.13 -4.3",
+      "scale": "35 35 35",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
       "rotation": "0 50 0",
-      "name": {
-        "en": "Housefly",
-        "hi": "मक्खी"
-      }
+      "contact": false
+    },
+    {
+      "id": "wordCockroach",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COCKROACH",
+        "height": 0.55,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#9c4a1a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiCockroach",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तिलचट्टा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "cockroach",
+      "model": "realcockroach2",
+      "position": "0 0.88 -4.3",
+      "scale": "29.65 29.65 29.65",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
+      "rotation": "0 50 0",
+      "clip": "giant_cockroach_armature|idle",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "wordBeetle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BEETLE",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#a12a2a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiBeetle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भृंग",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "beetle",
+      "model": "realrhinobeetle",
+      "position": "0 0.88 -4.3",
+      "scale": "17.65 17.65 17.65",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      },
+      "rotation": "0 60 0",
+      "clip": "Beetle|idle",
+      "clipSpeed": 0.8
     }
   ],
   "steps": [
     {
-      "show": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug"
-      ],
-      "duration": 14500,
+      "duration": 7000,
       "script": {
-        "hi": "ये कीड़े हैं। कीड़े बहुत छोटे होते हैं — यहाँ हमने इन्हें बड़ा करके दिखाया है। गिनो, हर कीड़े के छह पैर हैं।",
-        "en": "These are insects. Insects are very small — here we have made them big so you can see. Count: every insect has six legs.",
-        "mr": "हे कीटक आहेत. कीटक खूप लहान असतात — इथे आम्ही ते मोठे करून दाखवले आहेत. मोजा — प्रत्येक कीटकाला सहा पाय असतात.",
-        "or": "ଏମାନେ କୀଟପତଙ୍ଗ। କୀଟପତଙ୍ଗ ବହୁତ ଛୋଟ — ଏଠି ଆମେ ସେମାନଙ୍କୁ ବଡ଼ କରି ଦେଖାଇଛୁ। ଗଣ — ପ୍ରତ୍ୟେକ କୀଟର ଛଅଟି ଗୋଡ଼ ଥାଏ।"
+        "hi": "नमस्ते बच्चो! आज हम कीड़ों के नाम सीखेंगे।",
+        "en": "Hello kids! Today we will learn the names of insects.",
+        "mr": "नमस्ते मुलांनो! आज आपण कीटकांची नावं शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ କୀଟପତଙ୍ଗର ନାମ ଶିଖିବା।"
       },
-      "audio": "eng-nur-insects-s01.mp3"
+      "audio": "eng-nur-insects-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello",
+        "groupLadybird",
+        "groupGrasshopper",
+        "groupAnt",
+        "groupButterfly",
+        "groupBee"
+      ]
     },
     {
-      "highlight": "ant",
-      "show": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug"
-      ],
       "duration": 7500,
       "script": {
         "hi": "यह चींटी है। चींटी बहुत मेहनती होती है।",
@@ -128,16 +567,14 @@
         "mr": "ही मुंगी आहे. मुंगी खूप मेहनती असते.",
         "or": "ଏହା ଏକ ପିମ୍ପୁଡ଼ି। ପିମ୍ପୁଡ଼ି ବହୁତ ପରିଶ୍ରମ କରେ।"
       },
-      "audio": "eng-nur-insects-s02.mp3"
+      "audio": "eng-nur-insects-s02.mp3",
+      "show": [
+        "wordAnt",
+        "hindiAnt",
+        "ant"
+      ]
     },
     {
-      "highlight": "bee",
-      "show": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug"
-      ],
       "duration": 7500,
       "script": {
         "hi": "यह मधुमक्खी है। मधुमक्खी शहद बनाती है।",
@@ -145,16 +582,14 @@
         "mr": "ही मधमाशी आहे. मधमाशी मध बनवते.",
         "or": "ଏହା ଏକ ମହୁମାଛି। ମହୁମାଛି ମହୁ ତିଆରି କରେ।"
       },
-      "audio": "eng-nur-insects-s03.mp3"
+      "audio": "eng-nur-insects-s03.mp3",
+      "show": [
+        "wordBee",
+        "hindiBee",
+        "bee"
+      ]
     },
     {
-      "highlight": "butterfly",
-      "show": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug"
-      ],
       "duration": 7500,
       "script": {
         "hi": "यह तितली है। तितली के पंख रंग-बिरंगे हैं।",
@@ -162,16 +597,14 @@
         "mr": "हे फुलपाखरू आहे. फुलपाखराचे पंख रंगीबेरंगी असतात.",
         "or": "ଏହା ଏକ ପ୍ରଜାପତି। ପ୍ରଜାପତିର ଡେଣା ରଙ୍ଗବେରଙ୍ଗ।"
       },
-      "audio": "eng-nur-insects-s04.mp3"
+      "audio": "eng-nur-insects-s04.mp3",
+      "show": [
+        "wordButterfly",
+        "hindiButterfly",
+        "butterfly"
+      ]
     },
     {
-      "highlight": "ladybug",
-      "show": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug"
-      ],
       "duration": 8000,
       "script": {
         "hi": "यह लेडीबग है। इसकी लाल पीठ पर काले धब्बे हैं।",
@@ -179,15 +612,14 @@
         "mr": "हा लेडीबग आहे. याच्या लाल पाठीवर काळे ठिपके असतात.",
         "or": "ଏହା ଏକ ଲେଡିବଗ। ଏହାର ନାଲି ପିଠିରେ କଳା ଦାଗ ଥାଏ।"
       },
-      "audio": "eng-nur-insects-s05.mp3"
+      "audio": "eng-nur-insects-s05.mp3",
+      "show": [
+        "wordLadybird",
+        "hindiLadybird",
+        "ladybird"
+      ]
     },
     {
-      "highlight": "dragonfly",
-      "show": [
-        "dragonfly",
-        "grasshopper",
-        "housefly"
-      ],
       "duration": 7500,
       "script": {
         "hi": "यह व्याध पतंगा है। यह पानी के पास उड़ता है।",
@@ -195,15 +627,14 @@
         "mr": "हा चतुर आहे. तो पाण्याजवळ उडतो.",
         "or": "ଏହା ଏକ କଙ୍କି। ଏହା ପାଣି ପାଖରେ ଉଡ଼େ।"
       },
-      "audio": "eng-nur-insects-s06.mp3"
+      "audio": "eng-nur-insects-s06.mp3",
+      "show": [
+        "wordDragonfly",
+        "hindiDragonfly",
+        "dragonfly"
+      ]
     },
     {
-      "highlight": "grasshopper",
-      "show": [
-        "dragonfly",
-        "grasshopper",
-        "housefly"
-      ],
       "duration": 7500,
       "script": {
         "hi": "यह टिड्डा है। टिड्डा ऊँचा कूदता है।",
@@ -211,15 +642,14 @@
         "mr": "हा नाकतोडा आहे. नाकतोडा उंच उडी मारतो.",
         "or": "ଏହା ଏକ ଝିଣ୍ଟିକା। ଝିଣ୍ଟିକା ଉଚ୍ଚକୁ ଡିଏଁ।"
       },
-      "audio": "eng-nur-insects-s07.mp3"
+      "audio": "eng-nur-insects-s07.mp3",
+      "show": [
+        "wordGrasshopper",
+        "hindiGrasshopper",
+        "grasshopper"
+      ]
     },
     {
-      "highlight": "housefly",
-      "show": [
-        "dragonfly",
-        "grasshopper",
-        "housefly"
-      ],
       "duration": 8500,
       "script": {
         "hi": "यह मक्खी है। मक्खी गंदगी पर बैठती है, इसलिए खाना ढककर रखो।",
@@ -227,7 +657,57 @@
         "mr": "ही माशी आहे. ती घाणीवर बसते, म्हणून आपलं अन्न झाकून ठेवा.",
         "or": "ଏହା ଏକ ମାଛି। ଏହା ମଇଳା ଉପରେ ବସେ, ତେଣୁ ଖାଦ୍ୟକୁ ଘୋଡ଼ାଇ ରଖ।"
       },
-      "audio": "eng-nur-insects-s08.mp3"
+      "audio": "eng-nur-insects-s08.mp3",
+      "show": [
+        "wordHousefly",
+        "hindiHousefly",
+        "housefly"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह मच्छर है। मच्छर हमें काटता है।",
+        "en": "This is a mosquito. The mosquito bites us.",
+        "mr": "हा डास आहे. डास आपल्याला चावतो.",
+        "or": "ଏହା ଏକ ମଶା। ମଶା ଆମକୁ କାମୁଡ଼େ।"
+      },
+      "audio": "eng-nur-insects-s09.mp3",
+      "show": [
+        "wordMosquito",
+        "hindiMosquito",
+        "mosquito"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह तिलचट्टा है। तिलचट्टा बहुत तेज़ भागता है।",
+        "en": "This is a cockroach. The cockroach runs very fast.",
+        "mr": "हे झुरळ आहे. झुरळ खूप वेगाने पळतं.",
+        "or": "ଏହା ଏକ ଅସରପା। ଅସରପା ବହୁତ ଜୋରରେ ଦୌଡ଼େ।"
+      },
+      "audio": "eng-nur-insects-s10.mp3",
+      "show": [
+        "wordCockroach",
+        "hindiCockroach",
+        "cockroach"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह भृंग है। इसके सिर पर सींग है।",
+        "en": "This is a beetle. It has a horn on its head.",
+        "mr": "हा भुंगेरा आहे. त्याच्या डोक्यावर शिंग आहे.",
+        "or": "ଏହା ଏକ ଭୃଙ୍ଗ ପୋକ। ଏହାର ମୁଣ୍ଡରେ ଶିଙ୍ଗ ଅଛି।"
+      },
+      "audio": "eng-nur-insects-s11.mp3",
+      "show": [
+        "wordBeetle",
+        "hindiBeetle",
+        "beetle"
+      ]
     }
   ]
 }
