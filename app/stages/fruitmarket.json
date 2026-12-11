@@ -1,0 +1,132 @@
+{
+  "id": "fruitmarket",
+  "_comment": "The place of the fruit lesson: a fruit seller's corner of a village market. Real things only: photographed grass and sky, a real fruit cart and a real market stall in front and again to either side, palms, and a real wooden table in the middle that the fruit being named stands on. The ground is flat for twenty metres and then rolls up into low green hills (the beach's dunes, in grass), so there is no flat edge of the world, and clumps of grass stand in it. The table's place and size must match marketPlan() in app/src/builders/fruit-plan.js, which is what tools/build/fruits.js stands the fruit by. Four models and no more (table, stall, cart, palm), which is the checker's limit for a place: every extra model is another download for a school's slow line.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 1.15
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "7 13 9",
+    "color": "#fff6ea",
+    "intensity": 1.3,
+    "_comment": "In front of the table and to the child's right, so the side of the fruit the child sees is the lit side."
+  },
+  "light": {
+    "sky": "#dbe6ee",
+    "ground": "#63704a",
+    "intensity": 0.4
+  },
+  "fog": {
+    "color": "#d3dde4",
+    "near": 28,
+    "far": 105
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 18,
+    "mapSize": 3072
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "texture": "grass",
+        "radius": 110,
+        "inner": 20,
+        "height": 5,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 8
+      }
+    },
+    {
+      "build": "grassfield",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "count": 240,
+        "inner": 4,
+        "outer": 30,
+        "height": 0.34,
+        "seed": 9,
+        "avoid": [
+          "0 -4.3 3.2",
+          "-5.3 -8.4 4.2",
+          "5.1 -7.8 3.6",
+          "-8.6 -1.6 3.4",
+          "8.8 -1.2 3.6"
+        ]
+      }
+    },
+    {
+      "model": "realwoodtable",
+      "position": "0 0 -4.3",
+      "rotation": "0 0 0",
+      "scale": "1.8 1.1 1.5"
+    },
+    {
+      "model": "realmarketstall",
+      "position": "-5.3 0 -8.4",
+      "rotation": "0 -68 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "model": "realfruitcart",
+      "position": "5.1 0 -7.8",
+      "rotation": "0 -62 0",
+      "scale": "1.25 1.25 1.25"
+    },
+    {
+      "model": "realfruitcart",
+      "position": "-8.6 0 -1.6",
+      "rotation": "0 28 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realmarketstall",
+      "position": "8.8 0 -1.2",
+      "rotation": "0 -160 0",
+      "scale": "1.25 1.25 1.25"
+    },
+    {
+      "model": "realpalmtree",
+      "position": "-9.2 0 -9.6",
+      "rotation": "0 40 0",
+      "scale": "0.95 0.95 0.95"
+    },
+    {
+      "model": "realpalmtree",
+      "position": "9.0 0 -9.4",
+      "rotation": "0 200 0",
+      "scale": "1.0 1.0 1.0"
+    },
+    {
+      "model": "realpalmtree",
+      "position": "-4.8 0 9.5",
+      "rotation": "0 250 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "realpalmtree",
+      "position": "6.2 0 10.5",
+      "rotation": "0 10 0",
+      "scale": "0.95 0.95 0.95"
+    }
+  ]
+}

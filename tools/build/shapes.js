@@ -26,7 +26,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { SHAPE_COLOURS, shapePlan } from '../../app/src/builders/shape-plan.js';
-import { FONTS_DIR, LIBRARY_FILE, RAW_DIR, ROOT, lessonFile } from '../lib/paths.js';
+import { ONE as BOARD, heading as nameOnBoard, loadFont, loadTables, stepsFor, title } from '../lib/board.js';
+import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
 import { at, cap, shelfThing } from '../lib/shelf.js';
 
 /** Where the land stands the board: the face of its panel, as z. Must match app/stages/shapeland.json. */
@@ -169,15 +170,12 @@ const ROUNDS = [
 const PIECE = { big: 1.7, asked: 1.2 };
 
 /**
- * The lesson's board: the shape's name on the left, at the height of the
- * board's middle, and the one thing being shown on the right with the board
- * to itself. A thing stands on a short shelf; the solid piece hangs.
+ * The lesson's board (tools/lib/board.js): the shape's name on the left, and
+ * the one thing being shown on the right with the board to itself. A thing
+ * stands on a short shelf; the solid piece hangs.
  */
 const ONE = {
-  word: { x: -1.95, y: 2.42 },
-  hindi: { x: -1.95, y: 1.98 },
-  x: 1.62,
-  shelf: 2.9,
+  ...BOARD,
   // Deeper than the shelf: a round thing (an egg, a bowl) may hang over its front edge a little, and be seen.
   fit: { width: 2.3, height: 1.3, depth: 1.1 },
   /** The foot of a thing's name cards: over the tallest thing, with room under the board's top edge for both. */
@@ -196,30 +194,11 @@ const TEACH_BUDGET = {
 
 const plan = shapePlan();
 const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
-const font = JSON.parse(await fs.readFile(path.join(FONTS_DIR, 'letters-3d.json'), 'utf8'));
-const tables = {
-  mr: JSON.parse(await fs.readFile(path.join(RAW_DIR, 'translations', 'mr.json'), 'utf8')),
-  or: JSON.parse(await fs.readFile(path.join(RAW_DIR, 'translations', 'or.json'), 'utf8')),
-};
+const font = await loadFont();
+const tables = await loadTables();
 
 /** A model stood on a ledge, fitted to `fit`: see tools/lib/shelf.js. */
 const thing = (...where) => shelfThing(library, ...where);
-
-/** Room between the letters of a name, as a share of the font size. */
-const SPACING = 0.07;
-/** How wide a name may be: from just inside the board's left edge to the thing on the right. */
-const NAME_WIDTH = 3.15;
-/** Noto's cap height, in em: what `letter3d` sizes its letters by. */
-const CAP_HEIGHT = 0.714;
-
-/**
- * How tall a name's letters are: as tall as a short word's, or as tall as
- * will let a long one ("RECTANGLE") fit the space beside the shelf.
- */
-function letterHeight(word) {
-  const em = [...word].reduce((sum, c) => sum + font.glyphs[c].advance / font.unitsPerEm, 0) + SPACING * (word.length - 1);
-  return Math.min(0.46, Math.floor(((NAME_WIDTH * CAP_HEIGHT) / em) * 100) / 100);
-}
 
 /** One shape as a solid piece, hung on the board. */
 const piece = (id, shape, size, x, y, z, more = {}) => ({
@@ -231,46 +210,15 @@ const piece = (id, shape, size, x, y, z, more = {}) => ({
 
 /* ------------------------------------------------------------ the lesson -- */
 
-/** A line in all four languages: English and Hindi from here, the others from the translation tables. */
-function line(say) {
-  const script = { hi: say.hi, en: say.en };
-  for (const lang of ['mr', 'or']) {
-    if (!tables[lang][say.en]) throw new Error(`raw/translations/${lang}.json has no line for "${say.en}"`);
-    script[lang] = tables[lang][say.en];
-  }
-  return script;
-}
-
 async function teach() {
   const file = lessonFile('eng-nur-shapes');
   const old = JSON.parse(await fs.readFile(file, 'utf8'));
-  // A step that `content:timing` lengthened to fit its clip keeps that length.
-  const timed = new Map(old.steps.map((step) => [step.script.en, step.duration]));
-
   const mid = plan.bottom + plan.height / 2;
   const objects = [
     { id: 'shelf', build: 'easelshelf', contact: false, params: { width: ONE.shelf }, position: at(ONE.x, plan.shelf.y, BOARD_Z) },
-    {
-      id: 'helloWord', build: 'letter3d', contact: false, castShadow: false,
-      params: { char: HELLO.word, height: 0.72, depth: 0.16, drop: 3, color: SHAPE_COLOURS.square, float: false, shadow: false, spacing: SPACING },
-      position: at(0, mid - 0.05, BOARD_Z + 0.2),
-    },
-    {
-      id: 'helloHindi', build: 'glyph', contact: false, castShadow: false,
-      params: { char: HELLO.hindi, height: 0.5, card: '#fff3b0' },
-      position: at(0, mid - 0.62, BOARD_Z + 0.1),
-      arrive: 'pop',
-    },
+    ...title(HELLO.word, HELLO.hindi, SHAPE_COLOURS.square, mid, BOARD_Z),
   ];
-  const steps = [];
-  const step = (say, length, more) => {
-    steps.push({
-      duration: Math.max(length, timed.get(say.en) ?? 0),
-      script: line(say),
-      audio: `eng-nur-shapes-s${String(steps.length + 1).padStart(2, '0')}.mp3`,
-      ...more,
-    });
-  };
+  const { steps, add: step } = stepsFor('eng-nur-shapes', tables, old);
 
   // "Hello kids!": the board says what today is about, and nothing else is on it.
   step(HELLO.say, LENGTH.hello, { show: ['helloWord', 'helloHindi'] });
@@ -281,17 +229,7 @@ async function teach() {
     const heading = [`word${name}`, `hindi${name}`];
 
     objects.push(piece(`big${name}`, shape, PIECE.big, ONE.x, mid, BOARD_Z, { trace: true }));
-    objects.push({
-      id: `word${name}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char: shape.word, height: letterHeight(shape.word), depth: 0.12, drop: 3, color: SHAPE_COLOURS[id], float: false, shadow: false, spacing: SPACING },
-      position: at(ONE.word.x, ONE.word.y, BOARD_Z + 0.2),
-    });
-    objects.push({
-      id: `hindi${name}`, build: 'glyph', contact: false, castShadow: false,
-      params: { char: shape.hindi, height: 0.4, card: '#fff3b0' },
-      position: at(ONE.hindi.x, ONE.hindi.y, BOARD_Z + 0.1),
-      arrive: 'pop',
-    });
+    objects.push(...nameOnBoard(font, name, shape.word, shape.hindi, SHAPE_COLOURS[id], BOARD_Z));
 
     // "This is a circle": the shape itself, and its name.
     step(shape.say, LENGTH.shape, { show: [...heading, `big${name}`] });

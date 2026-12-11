@@ -1,266 +1,644 @@
 {
   "id": "eng-nur-fruits",
   "template": "identify",
-  "stage": "tabletop",
+  "stage": "fruitmarket",
+  "notes": "Ten fruits in the fruit market, one at a time, the way a fruit seller holds one up. \"Hello kids!\" first, over a bowl of mixed fruit. Then each fruit alone on the seller's table, with its name in the air over it in solid letters and in Hindi, while the voice names it and says one thing a child can see in it (\"This is an apple. The apple is red.\"). All ten are far bigger than life so they can be seen from a bench, but the watermelon is still the biggest and the strawberry the smallest. Words and layout both come from `npm run content:fruits` (tools/build/fruits.js): change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "why": "All ten fruits and the bowl are placed, but a step shows one of them; the checker counts them all at once, and twice over because the market has sun shadows."
+  },
   "objects": [
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FRUITS",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फल",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "bowl",
+      "model": "realfruitbowl",
+      "position": "0 0.88 -4.3",
+      "scale": "2.9 2.9 2.9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordApple",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "APPLE",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiApple",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सेब",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
     {
       "id": "apple",
       "model": "realapple",
-      "position": "-0.600 0.520 -0.780",
-      "ring": 0.143,
-      "scale": "3.394 3.394 3.394",
-      "name": {
-        "en": "Apple",
-        "hi": "सेब"
-      }
+      "position": "0 0.88 -4.3",
+      "scale": "13.75 13.75 13.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordBanana",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BANANA",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiBanana",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "केला",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "banana",
       "model": "realbanana",
-      "position": "-0.200 0.520 -0.780",
-      "ring": 0.211,
-      "rotation": "0 0 0",
-      "scale": "1.850 1.850 1.850",
-      "name": {
-        "en": "Banana",
-        "hi": "केला"
-      }
+      "position": "0 1.428 -4.3",
+      "scale": "8.9 8.9 8.9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "rotation": "65 0 0",
+      "contact": false,
+      "turn": 12
+    },
+    {
+      "id": "wordMango",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MANGO",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e07b00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiMango",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आम",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "mango",
+      "model": "realmango",
+      "position": "0 0.88 -4.3",
+      "scale": "10.8 10.8 10.8",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordOrange",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ORANGE",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiOrange",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "संतरा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "orange",
       "model": "realorange",
-      "position": "0.200 0.520 -0.780",
-      "ring": 0.162,
-      "scale": "2.928 2.928 2.928",
-      "name": {
-        "en": "Orange",
-        "hi": "संतरा"
-      }
+      "position": "0 0.88 -4.3",
+      "scale": "11.35 11.35 11.35",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordGrapes",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GRAPES",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiGrapes",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंगूर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "grapes",
-      "model": "realgrapes",
-      "position": "0.600 0.520 -0.780",
-      "ring": 0.11,
-      "scale": "1.500 1.500 1.500",
-      "name": {
-        "en": "Grapes",
-        "hi": "अंगूर"
-      }
+      "model": "realpurplegrapes",
+      "position": "0 0.88 -4.3",
+      "scale": "4.1 4.1 4.1",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
-      "id": "pear",
-      "model": "realpear",
-      "position": "-0.600 0.520 -0.780",
-      "ring": 0.091,
-      "scale": "2.695 2.695 2.695",
-      "name": {
-        "en": "Pear",
-        "hi": "नाशपाती"
-      }
+      "id": "wordWatermelon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATERMELON",
+        "height": 0.49,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
     },
     {
-      "id": "pineapple",
-      "model": "realpineapple",
-      "position": "-0.200 0.520 -0.780",
-      "ring": 0.111,
-      "scale": "0.896 0.896 0.896",
-      "name": {
-        "en": "Pineapple",
-        "hi": "अनानास"
-      }
-    },
-    {
-      "id": "strawberry",
-      "model": "realstrawberry",
-      "position": "0.200 0.520 -0.780",
-      "ring": 0.093,
-      "scale": "6.750 6.750 6.750",
-      "name": {
-        "en": "Strawberry",
-        "hi": "स्ट्रॉबेरी"
-      }
+      "id": "hindiWatermelon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तरबूज़",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "watermelon",
       "model": "realwatermelon",
-      "position": "0.600 0.520 -0.780",
-      "ring": 0.161,
-      "scale": "0.896 0.896 0.896",
-      "name": {
-        "en": "Watermelon",
-        "hi": "तरबूज़"
-      }
+      "position": "0 0.88 -4.3",
+      "scale": "5.45 5.45 5.45",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordPineapple",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PINEAPPLE",
+        "height": 0.64,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#a8761a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiPineapple",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अनानास",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "pineapple",
+      "model": "realpineapple",
+      "position": "0 0.88 -4.3",
+      "scale": "6.15 6.15 6.15",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordPapaya",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PAPAYA",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d9682b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiPapaya",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पपीता",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "papaya",
+      "model": "realpapaya",
+      "position": "0 0.88 -4.3",
+      "scale": "4.15 4.15 4.15",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordPomegranate",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POMEGRANATE",
+        "height": 0.46,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#b5173f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiPomegranate",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अनार",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "pomegranate",
+      "model": "realpomegranate",
+      "position": "0 0.88 -4.3",
+      "scale": "11.65 11.65 11.65",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordStrawberry",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STRAWBERRY",
+        "height": 0.53,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d6156f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiStrawberry",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्ट्रॉबेरी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "strawberry",
+      "model": "realstrawberry",
+      "position": "0 0.88 -4.3",
+      "scale": "22.5 22.5 22.5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     }
   ],
   "steps": [
     {
+      "duration": 6500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम फलों के नाम सीखेंगे।",
+        "en": "Hello kids! Today we will learn the names of fruits.",
+        "mr": "नमस्ते मुलांनो! आज आपण फळांची नावं शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଫଳର ନାମ ଶିଖିବା।"
+      },
+      "audio": "eng-nur-fruits-s01.mp3",
       "show": [
-        "apple",
-        "banana",
-        "orange",
+        "wordHello",
+        "hindiHello",
+        "bowl"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह सेब है। सेब लाल होता है।",
+        "en": "This is an apple. The apple is red.",
+        "mr": "हे सफरचंद आहे. सफरचंद लाल असतं.",
+        "or": "ଏହା ଏକ ସେଓ। ସେଓ ନାଲି।"
+      },
+      "audio": "eng-nur-fruits-s02.mp3",
+      "show": [
+        "wordApple",
+        "hindiApple",
+        "apple"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह केला है। केला पीला होता है।",
+        "en": "This is a banana. The banana is yellow.",
+        "mr": "हे केळं आहे. केळं पिवळं असतं.",
+        "or": "ଏହା ଏକ କଦଳୀ। କଦଳୀ ହଳଦିଆ।"
+      },
+      "audio": "eng-nur-fruits-s03.mp3",
+      "show": [
+        "wordBanana",
+        "hindiBanana",
+        "banana"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह आम है। आम फलों का राजा है।",
+        "en": "This is a mango. The mango is the king of fruits.",
+        "mr": "हा आंबा आहे. आंबा फळांचा राजा आहे.",
+        "or": "ଏହା ଏକ ଆମ୍ବ। ଆମ୍ବ ଫଳର ରାଜା।"
+      },
+      "audio": "eng-nur-fruits-s04.mp3",
+      "show": [
+        "wordMango",
+        "hindiMango",
+        "mango"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह संतरा है। संतरा गोल होता है।",
+        "en": "This is an orange. The orange is round.",
+        "mr": "हे संत्रं आहे. संत्रं गोल असतं.",
+        "or": "ଏହା ଏକ କମଳା। କମଳା ଗୋଲ।"
+      },
+      "audio": "eng-nur-fruits-s05.mp3",
+      "show": [
+        "wordOrange",
+        "hindiOrange",
+        "orange"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "ये अंगूर हैं। अंगूर बैंगनी होते हैं।",
+        "en": "These are grapes. The grapes are purple.",
+        "mr": "ही द्राक्षं आहेत. द्राक्षं जांभळी असतात.",
+        "or": "ଏଗୁଡ଼ିକ ଅଙ୍ଗୁର। ଅଙ୍ଗୁର ବାଇଗଣୀ।"
+      },
+      "audio": "eng-nur-fruits-s06.mp3",
+      "show": [
+        "wordGrapes",
+        "hindiGrapes",
         "grapes"
-      ],
-      "duration": 5000,
-      "script": {
-        "hi": "ये फल देखो।",
-        "en": "Look at these fruits.",
-        "mr": "ही फळं बघा.",
-        "or": "ଏହି ଫଳଗୁଡ଼ିକ ଦେଖ।"
-      },
-      "audio": "eng-nur-fruits-s01.mp3"
+      ]
     },
     {
-      "highlight": "apple",
-      "show": [
-        "apple",
-        "banana",
-        "orange",
-        "grapes"
-      ],
-      "duration": 6000,
+      "duration": 7500,
       "script": {
-        "hi": "यह सेब है।",
-        "en": "This is an apple.",
-        "mr": "हे सफरचंद आहे.",
-        "or": "ଏହା ଏକ ସେଓ।"
+        "hi": "यह तरबूज़ है। तरबूज़ बड़ा और हरा होता है।",
+        "en": "This is a watermelon. The watermelon is big and green.",
+        "mr": "हे कलिंगड आहे. कलिंगड मोठं आणि हिरवं असतं.",
+        "or": "ଏହା ଏକ ତରଭୁଜ। ତରଭୁଜ ବଡ଼ ଓ ସବୁଜ।"
       },
-      "audio": "eng-nur-fruits-s02.mp3"
-    },
-    {
-      "highlight": "banana",
+      "audio": "eng-nur-fruits-s07.mp3",
       "show": [
-        "apple",
-        "banana",
-        "orange",
-        "grapes"
-      ],
-      "duration": 6000,
-      "script": {
-        "hi": "यह केला है।",
-        "en": "This is a banana.",
-        "mr": "हे केळं आहे.",
-        "or": "ଏହା ଏକ କଦଳୀ।"
-      },
-      "audio": "eng-nur-fruits-s03.mp3"
-    },
-    {
-      "highlight": "orange",
-      "show": [
-        "apple",
-        "banana",
-        "orange",
-        "grapes"
-      ],
-      "duration": 6000,
-      "script": {
-        "hi": "यह संतरा है।",
-        "en": "This is an orange.",
-        "mr": "हे संत्रं आहे.",
-        "or": "ଏହା ଏକ କମଳା।"
-      },
-      "audio": "eng-nur-fruits-s04.mp3"
-    },
-    {
-      "highlight": "grapes",
-      "show": [
-        "apple",
-        "banana",
-        "orange",
-        "grapes"
-      ],
-      "duration": 6000,
-      "script": {
-        "hi": "यह अंगूर है।",
-        "en": "This is a bunch of grapes.",
-        "mr": "हा द्राक्षांचा घड आहे.",
-        "or": "ଏହା ଏକ ଅଙ୍ଗୁର ପେନ୍ଥା।"
-      },
-      "audio": "eng-nur-fruits-s05.mp3"
-    },
-    {
-      "show": [
-        "pear",
-        "pineapple",
-        "strawberry",
+        "wordWatermelon",
+        "hindiWatermelon",
         "watermelon"
-      ],
-      "duration": 5000,
-      "script": {
-        "hi": "ये फल देखो।",
-        "en": "Look at these fruits.",
-        "mr": "ही फळं बघा.",
-        "or": "ଏହି ଫଳଗୁଡ଼ିକ ଦେଖ।"
-      },
-      "audio": "eng-nur-fruits-s06.mp3"
+      ]
     },
     {
-      "highlight": "pear",
-      "show": [
-        "pear",
-        "pineapple",
-        "strawberry",
-        "watermelon"
-      ],
-      "duration": 6000,
+      "duration": 7500,
       "script": {
-        "hi": "यह नाशपाती है।",
-        "en": "This is a pear.",
-        "mr": "हे नासपती आहे.",
-        "or": "ଏହା ଏକ ନାସପାତି।"
+        "hi": "यह अनानास है। अनानास के सिर पर ताज होता है।",
+        "en": "This is a pineapple. The pineapple has a crown.",
+        "mr": "हे अननस आहे. अननसाच्या डोक्यावर मुकुट असतो.",
+        "or": "ଏହା ଏକ ସପୁରୀ। ସପୁରୀ ମୁଣ୍ଡରେ ମୁକୁଟ ଥାଏ।"
       },
-      "audio": "eng-nur-fruits-s07.mp3"
+      "audio": "eng-nur-fruits-s08.mp3",
+      "show": [
+        "wordPineapple",
+        "hindiPineapple",
+        "pineapple"
+      ]
     },
     {
-      "highlight": "pineapple",
-      "show": [
-        "pear",
-        "pineapple",
-        "strawberry",
-        "watermelon"
-      ],
-      "duration": 6000,
+      "duration": 7500,
       "script": {
-        "hi": "यह अनानास है।",
-        "en": "This is a pineapple.",
-        "mr": "हे अननस आहे.",
-        "or": "ଏହା ଏକ ସପୁରୀ।"
+        "hi": "यह पपीता है। पपीता पीला होता है।",
+        "en": "This is a papaya. The papaya is yellow.",
+        "mr": "ही पपई आहे. पपई पिवळी असते.",
+        "or": "ଏହା ଏକ ଅମୃତଭଣ୍ଡା। ଅମୃତଭଣ୍ଡା ହଳଦିଆ।"
       },
-      "audio": "eng-nur-fruits-s08.mp3"
+      "audio": "eng-nur-fruits-s09.mp3",
+      "show": [
+        "wordPapaya",
+        "hindiPapaya",
+        "papaya"
+      ]
     },
     {
-      "highlight": "strawberry",
-      "show": [
-        "pear",
-        "pineapple",
-        "strawberry",
-        "watermelon"
-      ],
-      "duration": 6000,
+      "duration": 7500,
       "script": {
-        "hi": "यह स्ट्रॉबेरी है।",
-        "en": "This is a strawberry.",
-        "mr": "ही स्ट्रॉबेरी आहे.",
-        "or": "ଏହା ଏକ ଷ୍ଟ୍ରବେରୀ।"
+        "hi": "यह अनार है। अनार लाल होता है।",
+        "en": "This is a pomegranate. The pomegranate is red.",
+        "mr": "हे डाळिंब आहे. डाळिंब लाल असतं.",
+        "or": "ଏହା ଏକ ଡାଳିମ୍ବ। ଡାଳିମ୍ବ ନାଲି।"
       },
-      "audio": "eng-nur-fruits-s09.mp3"
+      "audio": "eng-nur-fruits-s10.mp3",
+      "show": [
+        "wordPomegranate",
+        "hindiPomegranate",
+        "pomegranate"
+      ]
     },
     {
-      "highlight": "watermelon",
-      "show": [
-        "pear",
-        "pineapple",
-        "strawberry",
-        "watermelon"
-      ],
-      "duration": 6000,
+      "duration": 7500,
       "script": {
-        "hi": "यह तरबूज़ है।",
-        "en": "This is a watermelon.",
-        "mr": "हे कलिंगड आहे.",
-        "or": "ଏହା ଏକ ତରଭୁଜ।"
+        "hi": "यह स्ट्रॉबेरी है। स्ट्रॉबेरी छोटी और लाल होती है।",
+        "en": "This is a strawberry. The strawberry is small and red.",
+        "mr": "ही स्ट्रॉबेरी आहे. स्ट्रॉबेरी छोटी आणि लाल असते.",
+        "or": "ଏହା ଏକ ଷ୍ଟ୍ରବେରୀ। ଷ୍ଟ୍ରବେରୀ ଛୋଟ ଓ ନାଲି।"
       },
-      "audio": "eng-nur-fruits-s10.mp3"
+      "audio": "eng-nur-fruits-s11.mp3",
+      "show": [
+        "wordStrawberry",
+        "hindiStrawberry",
+        "strawberry"
+      ]
     }
   ]
 }

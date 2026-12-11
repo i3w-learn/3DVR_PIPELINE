@@ -52,7 +52,7 @@ export function createObject(object, { tappable = false } = {}) {
   const {
     id, model, build, params,
     position, rotation, scale,
-    clip, clipSpeed, wander, orbit, legwalk, blink, visible, arrive,
+    clip, clipSpeed, wander, orbit, legwalk, blink, visible, arrive, turn,
     audio, script, ring: ringRadius, name, labelAt, contact,
   } = object;
 
@@ -106,6 +106,10 @@ export function createObject(object, { tappable = false } = {}) {
   // How it comes in when a step first shows it: walks up, flies in, falls,
   // leaps out of the water. A word is enough for the default of that move.
   if (arrive) el.setAttribute('arrive', typeof arrive === 'string' ? { how: arrive } : arrive);
+
+  // A thing shown on its own, turning slowly so all of it is seen. A number is
+  // the seconds one turn takes.
+  if (turn) el.setAttribute('turn', typeof turn === 'number' ? { period: turn } : turn);
 
   if (visible === false) el.setAttribute('visible', 'false');
 
