@@ -1,14 +1,84 @@
 {
   "id": "evs-lkg-healthy-food",
   "template": "sort",
-  "stage": "tabletop",
+  "stage": "fruitmarket",
+  "notes": "A touch-the-answer game on the fruit seller's table. \"Hello kids!\" first, over a bowl of fruit. Then three things to eat in a row and \"Which of these is healthy food? Touch it.\", three times; two of each three are healthy (apple, carrot, banana, milk, tomato, egg) and one is not (burger, donut, lollipop). The words HEALTHY FOOD hang over the table in solid letters and in Hindi all the while. Words and layout both come from tools/build/healthyfood.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "why": "Nine things to eat and a bowl of fruit are placed, but a step shows three of them at most; the checker counts them all at once, and twice over because the market has sun shadows."
+  },
   "objects": [
+    {
+      "id": "wordHealthyPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HEALTHY",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.406 3.62 -4.7"
+    },
+    {
+      "id": "wordHealthy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FOOD",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.078 3.62 -4.7"
+    },
+    {
+      "id": "hindiHealthy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सेहतमंद खाना",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "bowl",
+      "model": "realfruitbowl",
+      "position": "0 0.88 -4.3",
+      "scale": "2.9 2.9 2.9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.55
+    },
     {
       "id": "r1o1",
       "model": "realapple",
-      "position": "-0.600 0.520 -0.780",
-      "ring": 0.143,
-      "scale": "3.394 3.394 3.394",
+      "position": "-1.07 0.88 -4.3",
+      "scale": "10.6 10.6 10.6",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.41,
       "name": {
         "en": "Apple",
         "hi": "सेब"
@@ -17,9 +87,14 @@
     {
       "id": "r1o2",
       "model": "realburger",
-      "position": "-0.200 0.520 -0.780",
-      "ring": 0.167,
-      "scale": "1.94 1.94 1.94",
+      "position": "0 0.88 -4.3",
+      "scale": "7.25 7.25 7.25",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.54,
       "name": {
         "en": "Burger",
         "hi": "बर्गर"
@@ -27,44 +102,49 @@
     },
     {
       "id": "r1o3",
-      "model": "realcarrot",
-      "position": "0.200 0.520 -0.780",
-      "ring": 0.211,
-      "scale": "1.956 1.956 1.956",
+      "model": "realcarrot2",
+      "position": "1.07 0.88 -4.3",
+      "scale": "6.25 6.25 6.25",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.19,
       "name": {
         "en": "Carrot",
         "hi": "गाजर"
       }
     },
     {
-      "id": "r1o4",
-      "model": "realdonut",
-      "position": "0.600 0.520 -0.780",
-      "ring": 0.218,
-      "scale": "3.51 3.51 3.51",
-      "name": {
-        "en": "Donut",
-        "hi": "डोनट"
-      }
-    },
-    {
       "id": "r2o1",
-      "model": "realfries",
-      "position": "-0.600 0.520 -0.780",
-      "ring": 0.145,
-      "scale": "2.70 2.70 2.70",
+      "model": "realmilkglass",
+      "position": "-1.07 0.88 -4.3",
+      "scale": "7.1 7.1 7.1",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.42,
       "name": {
-        "en": "Fries",
-        "hi": "फ्राइज़"
+        "en": "Milk",
+        "hi": "दूध"
       }
     },
     {
       "id": "r2o2",
       "model": "realbanana",
-      "position": "-0.200 0.520 -0.780",
-      "ring": 0.211,
-      "rotation": "0 0 0",
-      "scale": "1.850 1.850 1.850",
+      "position": "0 1.204 -4.3",
+      "scale": "5.25 5.25 5.25",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.54,
+      "rotation": "65 0 0",
+      "contact": false,
       "name": {
         "en": "Banana",
         "hi": "केला"
@@ -72,83 +152,111 @@
     },
     {
       "id": "r2o3",
-      "model": "realsodacan",
-      "position": "0.200 0.520 -0.780",
-      "ring": 0.107,
-      "scale": "2.25 2.25 2.25",
+      "model": "realpinkdonut",
+      "position": "1.07 1.314 -4.3",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.51,
+      "rotation": "70 0 0",
+      "contact": false,
       "name": {
-        "en": "Soda",
-        "hi": "सोडा"
-      }
-    },
-    {
-      "id": "r2o4",
-      "model": "realmilkcarton",
-      "position": "0.600 0.520 -0.780",
-      "ring": 0.085,
-      "scale": "1.76 1.76 1.76",
-      "name": {
-        "en": "Milk",
-        "hi": "दूध"
+        "en": "Donut",
+        "hi": "डोनट"
       }
     },
     {
       "id": "r3o1",
-      "model": "realtomato",
-      "position": "-0.600 0.520 -0.780",
-      "ring": 0.162,
-      "scale": "3.800 3.800 3.800",
+      "model": "reallollipop",
+      "position": "-1.07 0.88 -4.3",
+      "scale": "9 9 9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.3,
+      "name": {
+        "en": "Lollipop",
+        "hi": "लॉलीपॉप"
+      }
+    },
+    {
+      "id": "r3o2",
+      "model": "realtomato2",
+      "position": "0 0.88 -4.3",
+      "scale": "6.9 6.9 6.9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.49,
       "name": {
         "en": "Tomato",
         "hi": "टमाटर"
       }
     },
     {
-      "id": "r3o2",
-      "model": "realcandybar",
-      "position": "-0.200 0.520 -0.780",
-      "ring": 0.218,
-      "scale": "2.51 2.51 2.51",
-      "name": {
-        "en": "Candy",
-        "hi": "टॉफ़ी"
-      }
-    },
-    {
       "id": "r3o3",
       "model": "realegg",
-      "position": "0.200 0.520 -0.780",
-      "ring": 0.127,
-      "scale": "4.500 4.500 4.500",
+      "position": "1.07 0.88 -4.3",
+      "scale": "13.3 13.3 13.3",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.35,
       "name": {
         "en": "Egg",
         "hi": "अंडा"
-      }
-    },
-    {
-      "id": "r3o4",
-      "model": "reallollipop",
-      "position": "0.600 0.520 -0.780",
-      "ring": 0.108,
-      "scale": "2.34 2.34 2.34",
-      "name": {
-        "en": "Lollipop",
-        "hi": "लॉलीपॉप"
       }
     }
   ],
   "steps": [
     {
+      "duration": 10500,
+      "script": {
+        "hi": "नमस्ते बच्चो! सेहतमंद खाना हमें ताक़तवर बनाता है। चलो, सेहतमंद खाना ढूँढ़ें।",
+        "en": "Hello kids! Healthy food makes us strong. Let us find the healthy food.",
+        "mr": "नमस्ते मुलांनो! पौष्टिक अन्न आपल्याला बलवान बनवतं. चला, पौष्टिक अन्न शोधूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ସ୍ୱାସ୍ଥ୍ୟକର ଖାଦ୍ୟ ଆମକୁ ବଳବାନ କରେ। ଆସ, ସ୍ୱାସ୍ଥ୍ୟକର ଖାଦ୍ୟ ଖୋଜିବା।"
+      },
+      "audio": "evs-lkg-healthy-food-s01.mp3",
       "show": [
+        "wordHealthyPart1",
+        "wordHealthy",
+        "hindiHealthy",
+        "bowl"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "इनमें से सेहतमंद खाना कौन सा है? उसे छुओ।",
+        "en": "Which of these is healthy food? Touch it.",
+        "mr": "यांपैकी पौष्टिक अन्न कोणतं? त्याला स्पर्श करा.",
+        "or": "ଏମାନଙ୍କ ଭିତରୁ କେଉଁଟି ସ୍ୱାସ୍ଥ୍ୟକର ଖାଦ୍ୟ? ତାକୁ ଛୁଅଁ।"
+      },
+      "audio": "evs-lkg-healthy-food-s02.mp3",
+      "show": [
+        "wordHealthyPart1",
+        "wordHealthy",
+        "hindiHealthy",
         "r1o1",
         "r1o2",
-        "r1o3",
-        "r1o4"
+        "r1o3"
       ],
       "answer": [
         "r1o1",
         "r1o3"
-      ],
+      ]
+    },
+    {
       "duration": 12000,
       "script": {
         "hi": "इनमें से सेहतमंद खाना कौन सा है? उसे छुओ।",
@@ -156,39 +264,21 @@
         "mr": "यांपैकी पौष्टिक अन्न कोणतं? त्याला स्पर्श करा.",
         "or": "ଏମାନଙ୍କ ଭିତରୁ କେଉଁଟି ସ୍ୱାସ୍ଥ୍ୟକର ଖାଦ୍ୟ? ତାକୁ ଛୁଅଁ।"
       },
-      "audio": "evs-lkg-healthy-food-s01.mp3"
-    },
-    {
+      "audio": "evs-lkg-healthy-food-s03.mp3",
       "show": [
+        "wordHealthyPart1",
+        "wordHealthy",
+        "hindiHealthy",
         "r2o1",
         "r2o2",
-        "r2o3",
-        "r2o4"
+        "r2o3"
       ],
       "answer": [
-        "r2o2",
-        "r2o4"
-      ],
-      "duration": 12000,
-      "script": {
-        "hi": "इनमें से सेहतमंद खाना कौन सा है? उसे छुओ।",
-        "en": "Which of these is healthy food? Touch it.",
-        "mr": "यांपैकी पौष्टिक अन्न कोणतं? त्याला स्पर्श करा.",
-        "or": "ଏମାନଙ୍କ ଭିତରୁ କେଉଁଟି ସ୍ୱାସ୍ଥ୍ୟକର ଖାଦ୍ୟ? ତାକୁ ଛୁଅଁ।"
-      },
-      "audio": "evs-lkg-healthy-food-s02.mp3"
+        "r2o1",
+        "r2o2"
+      ]
     },
     {
-      "show": [
-        "r3o1",
-        "r3o2",
-        "r3o3",
-        "r3o4"
-      ],
-      "answer": [
-        "r3o1",
-        "r3o3"
-      ],
       "duration": 12000,
       "script": {
         "hi": "इनमें से सेहतमंद खाना कौन सा है? उसे छुओ।",
@@ -196,7 +286,19 @@
         "mr": "यांपैकी पौष्टिक अन्न कोणतं? त्याला स्पर्श करा.",
         "or": "ଏମାନଙ୍କ ଭିତରୁ କେଉଁଟି ସ୍ୱାସ୍ଥ୍ୟକର ଖାଦ୍ୟ? ତାକୁ ଛୁଅଁ।"
       },
-      "audio": "evs-lkg-healthy-food-s03.mp3"
+      "audio": "evs-lkg-healthy-food-s04.mp3",
+      "show": [
+        "wordHealthyPart1",
+        "wordHealthy",
+        "hindiHealthy",
+        "r3o1",
+        "r3o2",
+        "r3o3"
+      ],
+      "answer": [
+        "r3o2",
+        "r3o3"
+      ]
     }
   ]
 }

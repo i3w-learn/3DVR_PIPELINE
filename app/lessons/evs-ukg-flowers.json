@@ -1,97 +1,652 @@
 {
   "id": "evs-ukg-flowers",
   "template": "identify",
-  "stage": "tabletop",
+  "stage": "gardenstand",
+  "notes": "Flowers, in the flower garden, on a low platform of pale wood. \"Hello kids!\" first, over all six flowers in a row. Then ONE flower at a time, alone on the platform: a rose, a sunflower, a marigold, a lotus, a hibiscus and jasmine, each growing in a clay pot, far bigger than life, with its name over it in solid letters and in Hindi. The lotus floats in a wide clay bowl of water (\"The lotus grows in water\"). The last step is the row again: \"Flowers look best on the plant.\" Every flower is a real model; the marigold (realgenda) is built by tools/build/marigold.py and takes the place of a drawn stand-in. Steps 2 to 8 keep the old sentences word for word; step 1 is the old first line with \"Hello kids!\" before it. Words and layout both come from tools/build/flowers.js: change them there.",
+  "budget": {
+    "triangles": 450000,
+    "drawCalls": 190,
+    "distinctProps": 9,
+    "why": "Each of the six flowers is placed twice, once alone on the platform and once in the row of the first and last steps, with its pot; a step shows one flower or the row, never both, so what is drawn at one time is about half of what is placed. The checker counts everything placed at once, and twice over because the garden has sun shadows, and a flower is many petals (the jasmine alone is 24,000 triangles). Nine models stand in the garden (wooden platform, sunflowers, daisies, yellow flowers, park bench, mango tree, far mango tree, boulder, fern, lotus, bulrush, fence) where a place is allowed four: it is the garden of the insects lesson with a low platform in place of the stump, and a garden with four things in it is a lawn."
+  },
   "objects": [
+    {
+      "id": "rowRosePot",
+      "model": "realgamla",
+      "position": "-1.2 0.24 -3.3",
+      "scale": "1.364 1.364 1.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowRoseSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.176,
+        "seed": 10
+      },
+      "position": "-1.2 0.588 -3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowRose",
+      "model": "realrose",
+      "contact": false,
+      "position": "-1.2 0.595 -3.3",
+      "scale": "2.112 2.112 2.112",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowSunflowerPot",
+      "model": "realgamla",
+      "position": "-0.6 0.24 -3.3",
+      "scale": "1.364 1.364 1.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowSunflowerSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.176,
+        "seed": 15
+      },
+      "position": "-0.6 0.588 -3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowSunflower",
+      "model": "realsunflower",
+      "contact": false,
+      "position": "-0.6 0.595 -3.3",
+      "scale": "0.713 0.713 0.713",
+      "arrive": "pop",
+      "rotation": "0 180 0"
+    },
+    {
+      "id": "rowMarigoldPot",
+      "model": "realgamla",
+      "position": "0 0.24 -3.3",
+      "scale": "1.364 1.364 1.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowMarigoldSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.176,
+        "seed": 14
+      },
+      "position": "0 0.588 -3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowMarigold",
+      "model": "realgenda",
+      "contact": false,
+      "position": "0 0.595 -3.3",
+      "scale": "2.053 2.053 2.053",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowHibiscusPot",
+      "model": "realgamla",
+      "position": "0.6 0.24 -3.3",
+      "scale": "1.364 1.364 1.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowHibiscusSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.176,
+        "seed": 14
+      },
+      "position": "0.6 0.588 -3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowHibiscus",
+      "model": "realhibiscus",
+      "contact": false,
+      "position": "0.6 0.595 -3.3",
+      "scale": "3.3 3.3 3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowJasminePot",
+      "model": "realgamla",
+      "position": "1.2 0.24 -3.3",
+      "scale": "1.364 1.364 1.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowJasmineSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.176,
+        "seed": 13
+      },
+      "position": "1.2 0.588 -3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowJasmine",
+      "model": "realjasmine",
+      "contact": false,
+      "position": "1.2 0.595 -3.3",
+      "scale": "3.094 3.094 3.094",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowLotusBowl",
+      "model": "realclaybowl",
+      "position": "0 0.24 -2.64",
+      "scale": "1.853 1.116 1.853",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowLotusWater",
+      "build": "watertop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.414,
+        "color": "#3f8fb5",
+        "opacity": 0.92
+      },
+      "position": "0 0.432 -2.64",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowLotus",
+      "model": "reallotus",
+      "contact": false,
+      "position": "0 0.425 -2.64",
+      "scale": "1.127 1.127 1.127",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLOWERS",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.3 -4.9"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फूल",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRose",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROSE",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d81f26",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.3 -4.9"
+    },
+    {
+      "id": "hindiRose",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुलाब",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "rosePot",
+      "model": "realgamla",
+      "position": "0 0.24 -2.9",
+      "scale": "2.067 2.067 2.067",
+      "arrive": "pop"
+    },
+    {
+      "id": "roseSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.267,
+        "seed": 7
+      },
+      "position": "0 0.768 -2.9",
+      "arrive": "pop"
+    },
     {
       "id": "rose",
       "model": "realrose",
-      "position": "-0.420 0.520 -0.780",
-      "scale": "0.680 0.680 0.680",
-      "ring": 0.053,
-      "name": {
-        "en": "Rose",
-        "hi": "गुलाब"
-      }
+      "contact": false,
+      "position": "0 0.778 -2.9",
+      "scale": "3.2 3.2 3.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSunflower",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SUNFLOWER",
+        "height": 0.46,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8a400",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.3 -4.9"
+    },
+    {
+      "id": "hindiSunflower",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूरजमुखी",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "sunflowerPot",
+      "model": "realgamla",
+      "position": "0 0.24 -2.9",
+      "scale": "2.067 2.067 2.067",
+      "arrive": "pop"
+    },
+    {
+      "id": "sunflowerSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.267,
+        "seed": 12
+      },
+      "position": "0 0.768 -2.9",
+      "arrive": "pop"
     },
     {
       "id": "sunflower",
       "model": "realsunflower",
-      "position": "0.000 0.520 -0.780",
-      "scale": "0.267 0.267 0.267",
-      "ring": 0.146,
-      "name": {
-        "en": "Sunflower",
-        "hi": "सूरजमुखी"
-      }
+      "contact": false,
+      "position": "0 0.778 -2.9",
+      "scale": "1.08 1.08 1.08",
+      "arrive": "pop",
+      "rotation": "0 180 0"
+    },
+    {
+      "id": "wordMarigold",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MARIGOLD",
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#f57c00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.3 -4.9"
+    },
+    {
+      "id": "hindiMarigold",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गेंदा",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "marigoldPot",
+      "model": "realgamla",
+      "position": "0 0.24 -2.9",
+      "scale": "2.067 2.067 2.067",
+      "arrive": "pop"
+    },
+    {
+      "id": "marigoldSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.267,
+        "seed": 11
+      },
+      "position": "0 0.768 -2.9",
+      "arrive": "pop"
     },
     {
       "id": "marigold",
-      "build": "flower",
+      "model": "realgenda",
+      "contact": false,
+      "position": "0 0.778 -2.9",
+      "scale": "3.111 3.111 3.111",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordLotus",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "marigold",
-        "height": 0.32
+        "char": "LOTUS",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e0559a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.420 0.520 -0.780",
-      "name": {
-        "en": "Marigold",
-        "hi": "गेंदा"
-      }
+      "position": "0 4.3 -4.9"
+    },
+    {
+      "id": "hindiLotus",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कमल",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lotusBowl",
+      "model": "realclaybowl",
+      "position": "0 0.24 -2.9",
+      "scale": "2.988 1.8 2.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "lotusWater",
+      "build": "watertop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.667,
+        "color": "#3f8fb5",
+        "opacity": 0.92
+      },
+      "position": "0 0.55 -2.9",
+      "arrive": "pop"
     },
     {
       "id": "lotus",
       "model": "reallotus",
-      "scale": "0.600 0.600 0.600",
-      "position": "-0.420 0.520 -0.780",
-      "name": {
-        "en": "Lotus",
-        "hi": "कमल"
-      }
+      "contact": false,
+      "position": "0 0.538 -2.9",
+      "scale": "1.818 1.818 1.818",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHibiscus",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HIBISCUS",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#b71c1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.3 -4.9"
+    },
+    {
+      "id": "hindiHibiscus",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुड़हल",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hibiscusPot",
+      "model": "realgamla",
+      "position": "0 0.24 -2.9",
+      "scale": "2.067 2.067 2.067",
+      "arrive": "pop"
+    },
+    {
+      "id": "hibiscusSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.267,
+        "seed": 11
+      },
+      "position": "0 0.768 -2.9",
+      "arrive": "pop"
     },
     {
       "id": "hibiscus",
       "model": "realhibiscus",
-      "scale": "1.000 1.000 1.000",
-      "position": "0.000 0.520 -0.780",
-      "name": {
-        "en": "Hibiscus",
-        "hi": "गुड़हल"
-      }
+      "contact": false,
+      "position": "0 0.778 -2.9",
+      "scale": "5 5 5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordJasmine",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "JASMINE",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.3 -4.9"
+    },
+    {
+      "id": "hindiJasmine",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चमेली",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "jasminePot",
+      "model": "realgamla",
+      "position": "0 0.24 -2.9",
+      "scale": "2.067 2.067 2.067",
+      "arrive": "pop"
+    },
+    {
+      "id": "jasmineSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.267,
+        "seed": 10
+      },
+      "position": "0 0.768 -2.9",
+      "arrive": "pop"
     },
     {
       "id": "jasmine",
       "model": "realjasmine",
-      "scale": "1.000 1.000 1.000",
-      "position": "0.420 0.520 -0.780",
-      "name": {
-        "en": "Jasmine",
-        "hi": "चमेली"
-      }
+      "contact": false,
+      "position": "0 0.778 -2.9",
+      "scale": "4.688 4.688 4.688",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordLastPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ON",
+        "height": 0.54,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.327 4.3 -4.9"
+    },
+    {
+      "id": "wordLastPart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THE",
+        "height": 0.54,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.672 4.3 -4.9"
+    },
+    {
+      "id": "wordLast",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLANT",
+        "height": 0.54,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.655 4.3 -4.9"
+    },
+    {
+      "id": "hindiLast",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पौधे पर",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "show": [
-        "rose",
-        "sunflower",
-        "marigold"
-      ],
-      "duration": 11000,
+      "duration": 10000,
       "script": {
-        "hi": "फूल पौधों पर खिलते हैं। हर फूल का अपना रंग और अपनी ख़ुशबू होती है।",
-        "en": "Flowers bloom on plants. Every flower has its own colour and its own smell.",
-        "mr": "फुलं झाडांवर उमलतात. प्रत्येक फुलाचा स्वतःचा रंग आणि स्वतःचा सुगंध असतो.",
-        "or": "ଫୁଲ ଗଛରେ ଫୁଟେ। ପ୍ରତ୍ୟେକ ଫୁଲର ନିଜର ରଙ୍ଗ ଆଉ ନିଜର ବାସନା ଥାଏ।"
+        "hi": "नमस्ते बच्चो! फूल पौधों पर खिलते हैं। हर फूल का अपना रंग और अपनी ख़ुशबू होती है।",
+        "en": "Hello kids! Flowers bloom on plants. Every flower has its own colour and its own smell.",
+        "mr": "नमस्ते मुलांनो! फुलं झाडांवर उमलतात. प्रत्येक फुलाचा स्वतःचा रंग आणि स्वतःचा सुगंध असतो.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଫୁଲ ଗଛରେ ଫୁଟେ। ପ୍ରତ୍ୟେକ ଫୁଲର ନିଜର ରଙ୍ଗ ଆଉ ନିଜର ବାସନା ଥାଏ।"
       },
-      "audio": "evs-ukg-flowers-s01.mp3"
+      "audio": "evs-ukg-flowers-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello",
+        "rowRosePot",
+        "rowRoseSoil",
+        "rowRose",
+        "rowSunflowerPot",
+        "rowSunflowerSoil",
+        "rowSunflower",
+        "rowMarigoldPot",
+        "rowMarigoldSoil",
+        "rowMarigold",
+        "rowHibiscusPot",
+        "rowHibiscusSoil",
+        "rowHibiscus",
+        "rowJasminePot",
+        "rowJasmineSoil",
+        "rowJasmine",
+        "rowLotusBowl",
+        "rowLotusWater",
+        "rowLotus"
+      ]
     },
     {
-      "highlight": "rose",
-      "show": [
-        "rose",
-        "sunflower",
-        "marigold"
-      ],
       "duration": 9000,
       "script": {
         "hi": "यह गुलाब है। गुलाब में काँटे होते हैं। इसकी ख़ुशबू बहुत अच्छी है।",
@@ -99,15 +654,16 @@
         "mr": "हा गुलाब आहे. गुलाबाला काटे असतात. त्याचा सुगंध खूप छान असतो.",
         "or": "ଏହା ଏକ ଗୋଲାପ। ଗୋଲାପରେ କଣ୍ଟା ଥାଏ। ଏହାର ବାସନା ବହୁତ ଭଲ।"
       },
-      "audio": "evs-ukg-flowers-s02.mp3"
+      "audio": "evs-ukg-flowers-s02.mp3",
+      "show": [
+        "wordRose",
+        "hindiRose",
+        "rosePot",
+        "roseSoil",
+        "rose"
+      ]
     },
     {
-      "highlight": "sunflower",
-      "show": [
-        "rose",
-        "sunflower",
-        "marigold"
-      ],
       "duration": 8500,
       "script": {
         "hi": "यह सूरजमुखी है। यह सूरज की तरफ़ मुँह करता है।",
@@ -115,15 +671,16 @@
         "mr": "हे सूर्यफूल आहे. ते सूर्याकडे तोंड करतं.",
         "or": "ଏହା ଏକ ସୂର୍ଯ୍ୟମୁଖୀ। ଏହା ସୂର୍ଯ୍ୟ ଆଡ଼କୁ ମୁହଁ କରେ।"
       },
-      "audio": "evs-ukg-flowers-s03.mp3"
+      "audio": "evs-ukg-flowers-s03.mp3",
+      "show": [
+        "wordSunflower",
+        "hindiSunflower",
+        "sunflowerPot",
+        "sunflowerSoil",
+        "sunflower"
+      ]
     },
     {
-      "highlight": "marigold",
-      "show": [
-        "rose",
-        "sunflower",
-        "marigold"
-      ],
       "duration": 8500,
       "script": {
         "hi": "यह गेंदा है। गेंदे की माला बनती है।",
@@ -131,31 +688,33 @@
         "mr": "हा झेंडू आहे. झेंडूच्या फुलांचे हार बनवतात.",
         "or": "ଏହା ଏକ ଗେଣ୍ଡୁ ଫୁଲ। ଗେଣ୍ଡୁ ଫୁଲରେ ମାଳ ଗୁନ୍ଥାଯାଏ।"
       },
-      "audio": "evs-ukg-flowers-s04.mp3"
+      "audio": "evs-ukg-flowers-s04.mp3",
+      "show": [
+        "wordMarigold",
+        "hindiMarigold",
+        "marigoldPot",
+        "marigoldSoil",
+        "marigold"
+      ]
     },
     {
-      "highlight": "lotus",
-      "show": [
-        "lotus",
-        "hibiscus",
-        "jasmine"
-      ],
-      "duration": 9500,
+      "duration": 10000,
       "script": {
         "hi": "यह कमल है। कमल पानी में खिलता है। यह हमारा राष्ट्रीय फूल है।",
         "en": "This is a lotus. The lotus grows in water. It is our national flower.",
         "mr": "हे कमळ आहे. कमळ पाण्यात उमलतं. ते आपलं राष्ट्रीय फूल आहे.",
         "or": "ଏହା ଏକ ପଦ୍ମ। ପଦ୍ମ ପାଣିରେ ଫୁଟେ। ଏହା ଆମର ଜାତୀୟ ଫୁଲ।"
       },
-      "audio": "evs-ukg-flowers-s05.mp3"
+      "audio": "evs-ukg-flowers-s05.mp3",
+      "show": [
+        "wordLotus",
+        "hindiLotus",
+        "lotusBowl",
+        "lotusWater",
+        "lotus"
+      ]
     },
     {
-      "highlight": "hibiscus",
-      "show": [
-        "lotus",
-        "hibiscus",
-        "jasmine"
-      ],
       "duration": 8500,
       "script": {
         "hi": "यह गुड़हल है। इसका रंग गहरा लाल है।",
@@ -163,38 +722,65 @@
         "mr": "हे जास्वंद आहे. त्याचा रंग गडद लाल असतो.",
         "or": "ଏହା ଏକ ମନ୍ଦାର ଫୁଲ। ଏହାର ରଙ୍ଗ ଗାଢ଼ ନାଲି।"
       },
-      "audio": "evs-ukg-flowers-s06.mp3"
+      "audio": "evs-ukg-flowers-s06.mp3",
+      "show": [
+        "wordHibiscus",
+        "hindiHibiscus",
+        "hibiscusPot",
+        "hibiscusSoil",
+        "hibiscus"
+      ]
     },
     {
-      "highlight": "jasmine",
-      "show": [
-        "lotus",
-        "hibiscus",
-        "jasmine"
-      ],
-      "duration": 8500,
+      "duration": 9000,
       "script": {
         "hi": "यह चमेली है। ये छोटे सफ़ेद फूल बहुत महकते हैं।",
         "en": "This is jasmine. These little white flowers smell very sweet.",
         "mr": "ही जाई आहे. ही छोटी पांढरी फुलं खूप सुगंधी असतात.",
         "or": "ଏହା ମଲ୍ଲୀ ଫୁଲ। ଏହି ଛୋଟ ଧଳା ଫୁଲଗୁଡ଼ିକ ବହୁତ ମହକେ।"
       },
-      "audio": "evs-ukg-flowers-s07.mp3"
+      "audio": "evs-ukg-flowers-s07.mp3",
+      "show": [
+        "wordJasmine",
+        "hindiJasmine",
+        "jasminePot",
+        "jasmineSoil",
+        "jasmine"
+      ]
     },
     {
-      "show": [
-        "lotus",
-        "hibiscus",
-        "jasmine"
-      ],
-      "duration": 8000,
+      "duration": 9000,
       "script": {
         "hi": "फूल पौधे पर ही सुंदर लगते हैं। हम उन्हें बेवजह नहीं तोड़ते।",
         "en": "Flowers look best on the plant. We do not pluck them for no reason.",
         "mr": "फुलं झाडावरच सुंदर दिसतात. आपण ती उगाच तोडत नाही.",
         "or": "ଫୁଲ ଗଛରେ ହିଁ ସୁନ୍ଦର ଦିଶେ। ଆମେ ବିନା କାରଣରେ ଫୁଲ ତୋଳୁ ନାହିଁ।"
       },
-      "audio": "evs-ukg-flowers-s08.mp3"
+      "audio": "evs-ukg-flowers-s08.mp3",
+      "show": [
+        "wordLastPart1",
+        "wordLastPart2",
+        "wordLast",
+        "hindiLast",
+        "rowRosePot",
+        "rowRoseSoil",
+        "rowRose",
+        "rowSunflowerPot",
+        "rowSunflowerSoil",
+        "rowSunflower",
+        "rowMarigoldPot",
+        "rowMarigoldSoil",
+        "rowMarigold",
+        "rowHibiscusPot",
+        "rowHibiscusSoil",
+        "rowHibiscus",
+        "rowJasminePot",
+        "rowJasmineSoil",
+        "rowJasmine",
+        "rowLotusBowl",
+        "rowLotusWater",
+        "rowLotus"
+      ]
     }
   ]
 }

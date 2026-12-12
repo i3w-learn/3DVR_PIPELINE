@@ -1,103 +1,357 @@
 {
   "id": "evs-lkg-house-parts",
   "template": "identify",
-  "stage": "outdoor",
+  "stage": "homeyard",
+  "notes": "The parts of a house, taught on a real house: the child sits in its yard. \"Hello kids! This is a house…\" first, under HOUSE. Then one part at a time: red arrows and rings point at the walls, the roof, the door, the two windows and the step up to the porch, and the part's name hangs in the air over the roof in solid letters and in Hindi. The house is part of the place (app/stages/homeyard.json); the lesson itself places only the names and the pointers. The pointers on the front of the house hang a metre and a half in front of it, in the line from the child's seat, so that the posts of the porch are never in front of them. Steps 2 to 6 say what the lesson has always said, so their clips are the old ones; step 1 is the old line with \"Hello kids!\". Words and layout both come from tools/build/houseparts.js: change them there.",
+  "budget": {
+    "distinctProps": 10,
+    "why": "Ten models stand in the yard (the house, a neighbour's house, fence, mango tree, far mango tree, banana plant, hand pump, bucket, washing line, potted plant, marigold) where a place is allowed four: a yard is its house, its fence and what stands and grows in it, and with four it is a house on an empty floor. All of them together are under 3.8 MB."
+  },
   "objects": [
     {
-      "id": "walls",
-      "build": "housepart",
+      "id": "wordHouse",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "walls",
-        "width": 5.4,
-        "height": 2.8,
-        "depth": 4,
-        "color": "#f0e2c4"
+        "char": "HOUSE",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.000 0.000 -11.000",
-      "name": {
-        "en": "Wall",
-        "hi": "दीवार"
-      }
+      "position": "0.8 4.28 -5"
     },
     {
-      "id": "roof",
-      "build": "housepart",
+      "id": "hindiHouse",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "roof",
-        "width": 6.2,
-        "height": 1.7,
-        "depth": 4.8,
-        "color": "#b5483a",
-        "trim": "#8e3a2e"
+        "char": "घर",
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0.000 2.800 -11.000",
-      "name": {
-        "en": "Roof",
-        "hi": "छत"
-      }
+      "position": "0.8 3.55 -5",
+      "arrive": "pop"
     },
     {
-      "id": "door",
-      "build": "housepart",
+      "id": "wordWalls",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "door",
-        "width": 1,
-        "height": 2,
-        "color": "#7a4a2b",
-        "trim": "#4a2c18"
+        "char": "WALLS",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-1.100 0.000 -8.960",
-      "name": {
-        "en": "Door",
-        "hi": "दरवाज़ा"
-      }
+      "position": "0.8 4.28 -5"
     },
     {
-      "id": "window",
-      "build": "housepart",
+      "id": "hindiWalls",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "window",
-        "width": 1.2,
-        "height": 1,
-        "color": "#9cc4dc",
-        "trim": "#4a2c18"
+        "char": "दीवारें",
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "1.300 1.500 -8.960",
-      "name": {
-        "en": "Window",
-        "hi": "खिड़की"
-      }
+      "position": "0.8 3.55 -5",
+      "arrive": "pop"
     },
     {
-      "id": "steps",
-      "build": "housepart",
+      "id": "wallsArrowFront",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "steps",
-        "width": 1.5,
-        "height": 0.34,
-        "depth": 0.9,
-        "color": "#b9b2a2"
+        "length": 1.306,
+        "from": 180,
+        "color": "#e8200c"
       },
-      "position": "-1.100 0.000 -8.500",
-      "name": {
-        "en": "Steps",
-        "hi": "सीढ़ी"
-      }
+      "position": "-1.332 1.262 -5.545",
+      "arrive": "pop"
+    },
+    {
+      "id": "wallsArrowSide",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 1.521,
+        "from": 0,
+        "color": "#e8200c"
+      },
+      "position": "3.567 1.264 -6.128",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRoof",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROOF",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#9c4a12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.8 4.28 -5"
+    },
+    {
+      "id": "hindiRoof",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छत",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0.8 3.55 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "roofArrow",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 2.021,
+        "from": 30,
+        "color": "#e8200c"
+      },
+      "position": "2.039 3.232 -5.077",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDoor",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOOR",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.8 4.28 -5"
+    },
+    {
+      "id": "hindiDoor",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दरवाज़ा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0.8 3.55 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "doorRing",
+      "build": "partring",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "wide": 1.339,
+        "tall": 1.631,
+        "thick": 0.05,
+        "color": "#e8200c"
+      },
+      "position": "0.551 1.353 -4.733",
+      "arrive": "pop"
+    },
+    {
+      "id": "doorArrow",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 1.014,
+        "from": 215,
+        "color": "#e8200c"
+      },
+      "position": "-0.022 0.932 -4.97",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWindow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WINDOW",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.8 4.28 -5"
+    },
+    {
+      "id": "hindiWindow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खिड़की",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0.8 3.55 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "windowRingLeft",
+      "build": "partring",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "wide": 0.989,
+        "tall": 0.817,
+        "thick": 0.05,
+        "color": "#e8200c"
+      },
+      "position": "-0.767 1.7 -5.297",
+      "arrive": "pop"
+    },
+    {
+      "id": "windowRingRight",
+      "build": "partring",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "wide": 0.958,
+        "tall": 0.792,
+        "thick": 0.05,
+        "color": "#e8200c"
+      },
+      "position": "1.793 1.686 -4.31",
+      "arrive": "pop"
+    },
+    {
+      "id": "windowArrowLeft",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.773,
+        "from": 270,
+        "color": "#e8200c"
+      },
+      "position": "-0.766 1.253 -5.292",
+      "arrive": "pop"
+    },
+    {
+      "id": "windowArrowRight",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.749,
+        "from": 270,
+        "color": "#e8200c"
+      },
+      "position": "1.79 1.253 -4.304",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSteps",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STEPS",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#00857a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.8 4.28 -5"
+    },
+    {
+      "id": "hindiSteps",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सीढ़ियाँ",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0.8 3.55 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "stepsRing",
+      "build": "partring",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "wide": 1.787,
+        "tall": 0.437,
+        "thick": 0.05,
+        "color": "#e8200c"
+      },
+      "position": "0.147 0.32 -4.058",
+      "arrive": "pop"
+    },
+    {
+      "id": "stepsArrow",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 1.201,
+        "from": 160,
+        "color": "#e8200c"
+      },
+      "position": "-0.736 0.373 -4.377",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
       "duration": 8000,
       "script": {
-        "hi": "यह एक घर है। घर के कई हिस्से होते हैं।",
-        "en": "This is a house. A house has many parts.",
-        "mr": "हे घर आहे. घराचे खूप भाग असतात.",
-        "or": "ଏହା ଏକ ଘର। ଘରର ଅନେକ ଅଂଶ ଥାଏ।"
+        "hi": "नमस्ते बच्चो! यह एक घर है। घर के कई हिस्से होते हैं।",
+        "en": "Hello kids! This is a house. A house has many parts.",
+        "mr": "नमस्ते मुलांनो! हे घर आहे. घराचे खूप भाग असतात.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଏହା ଏକ ଘର। ଘରର ଅନେକ ଅଂଶ ଥାଏ।"
       },
-      "audio": "evs-lkg-house-parts-s01.mp3"
+      "audio": "evs-lkg-house-parts-s01.mp3",
+      "show": [
+        "wordHouse",
+        "hindiHouse"
+      ]
     },
     {
-      "highlight": "walls",
       "duration": 7000,
       "script": {
         "hi": "ये दीवारें हैं। ये घर को खड़ा रखती हैं।",
@@ -105,10 +359,15 @@
         "mr": "या भिंती आहेत. त्या घराला आधार देतात.",
         "or": "ଏଗୁଡ଼ିକ କାନ୍ଥ। ସେଗୁଡ଼ିକ ଘରକୁ ଧରି ରଖେ।"
       },
-      "audio": "evs-lkg-house-parts-s02.mp3"
+      "audio": "evs-lkg-house-parts-s02.mp3",
+      "show": [
+        "wordWalls",
+        "hindiWalls",
+        "wallsArrowFront",
+        "wallsArrowSide"
+      ]
     },
     {
-      "highlight": "roof",
       "duration": 7000,
       "script": {
         "hi": "यह छत है। यह हमें धूप और बारिश से बचाती है।",
@@ -116,10 +375,14 @@
         "mr": "हे छप्पर आहे. ते ऊन आणि पावसापासून वाचवतं.",
         "or": "ଏହା ଛାତ। ଏହା ଖରା ଓ ବର୍ଷାରୁ ରକ୍ଷା କରେ।"
       },
-      "audio": "evs-lkg-house-parts-s03.mp3"
+      "audio": "evs-lkg-house-parts-s03.mp3",
+      "show": [
+        "wordRoof",
+        "hindiRoof",
+        "roofArrow"
+      ]
     },
     {
-      "highlight": "door",
       "duration": 7000,
       "script": {
         "hi": "यह दरवाज़ा है। हम इससे अंदर जाते हैं।",
@@ -127,10 +390,15 @@
         "mr": "हा दरवाजा आहे. यातून आपण आत जातो.",
         "or": "ଏହା କବାଟ। ଏହା ଦେଇ ଆମେ ଭିତରକୁ ଯାଉ।"
       },
-      "audio": "evs-lkg-house-parts-s04.mp3"
+      "audio": "evs-lkg-house-parts-s04.mp3",
+      "show": [
+        "wordDoor",
+        "hindiDoor",
+        "doorRing",
+        "doorArrow"
+      ]
     },
     {
-      "highlight": "window",
       "duration": 7500,
       "script": {
         "hi": "यह खिड़की है। इससे हवा और रोशनी आती है।",
@@ -138,10 +406,17 @@
         "mr": "ही खिडकी आहे. यातून हवा आणि उजेड आत येतो.",
         "or": "ଏହା ଝରକା। ଏହା ଦେଇ ପବନ ଓ ଆଲୁଅ ଭିତରକୁ ଆସେ।"
       },
-      "audio": "evs-lkg-house-parts-s05.mp3"
+      "audio": "evs-lkg-house-parts-s05.mp3",
+      "show": [
+        "wordWindow",
+        "hindiWindow",
+        "windowRingLeft",
+        "windowRingRight",
+        "windowArrowLeft",
+        "windowArrowRight"
+      ]
     },
     {
-      "highlight": "steps",
       "duration": 7000,
       "script": {
         "hi": "और ये सीढ़ियाँ हैं।",
@@ -149,7 +424,13 @@
         "mr": "आणि या पायऱ्या आहेत.",
         "or": "ଆଉ ଏଗୁଡ଼ିକ ପାହାଚ।"
       },
-      "audio": "evs-lkg-house-parts-s06.mp3"
+      "audio": "evs-lkg-house-parts-s06.mp3",
+      "show": [
+        "wordSteps",
+        "hindiSteps",
+        "stepsRing",
+        "stepsArrow"
+      ]
     }
   ]
 }

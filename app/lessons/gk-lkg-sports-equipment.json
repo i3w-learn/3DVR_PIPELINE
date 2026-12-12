@@ -1,170 +1,613 @@
 {
   "id": "gk-lkg-sports-equipment",
-  "template": "match",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "sportsground",
+  "notes": "The things six games are played with, on a playing ground with a pitch of pale earth down the middle. \"Hello kids!\" first, with a bat, two balls and a racket on the pitch. Then for each game one thing alone with its name over it in solid letters and in Hindi, and after it the things of the game together under the name of the game (BAT and CRICKET, RACKET and BADMINTON, HOCKEY STICK and HOCKEY, RACKET and TENNIS); football and basketball name the GOAL and the HOOP, which stand on the ground for them. Everything is far larger than life and stood on end, to be seen. Words and layout both come from tools/build/sports.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 170,
+    "distinctProps": 6,
+    "why": "The checker counts everything the lesson places at once, and twice over because the ground has sun shadows; a step shows two or three of the things. The bats, balls and rackets are scans of real ones, 6,000 to 9,000 triangles each. Six models stand round the ground (mango tree, big old tree, fence, bench, pavilion and the far trees) where a place is allowed four: a playing ground with nothing round it is a field."
+  },
   "objects": [
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SPORTS",
+        "height": 0.9,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.7 -6.4"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खेल",
+        "height": 0.6,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.9 -6.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "helloBat",
+      "model": "realcricketbat",
+      "position": "-1.55 0 -4.3",
+      "rotation": "0 0 0",
+      "scale": "2.11 2.11 2.11",
+      "arrive": "pop"
+    },
+    {
+      "id": "helloFootball",
+      "model": "realsoccerball",
+      "position": "-0.5 0 -3.7",
+      "rotation": "0 0 0",
+      "scale": "4.32 4.32 4.32",
+      "arrive": "pop"
+    },
+    {
+      "id": "helloBasketball",
+      "model": "realbasketball",
+      "position": "0.55 0 -3.7",
+      "rotation": "0 0 0",
+      "scale": "3.96 3.96 3.96",
+      "arrive": "pop"
+    },
+    {
+      "id": "helloRacket",
+      "model": "realracket",
+      "position": "1.55 0.949 -4.3",
+      "rotation": "-90 0 0",
+      "scale": "2.75 2.75 2.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBat",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BAT",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.73 -3.6"
+    },
+    {
+      "id": "hindiBat",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बल्ला",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.14 -3.6",
+      "arrive": "pop"
+    },
     {
       "id": "bat",
       "model": "realcricketbat",
-      "position": "-0.220 0.520 -0.780",
-      "scale": "0.467 0.467 0.467",
-      "ring": 0.039,
-      "name": {
-        "en": "Bat",
-        "hi": "बल्ला"
+      "position": "0 0 -3.3",
+      "rotation": "0 0 0",
+      "scale": "2.11 2.11 2.11",
+      "arrive": "pop",
+      "turn": {
+        "period": 10,
+        "swing": 32
       }
     },
     {
-      "id": "cricketball",
+      "id": "wordCricket",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CRICKET",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.525 2.73 -3.6"
+    },
+    {
+      "id": "hindiCricket",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "क्रिकेट",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0.525 2.14 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "cricketBall",
       "model": "realcricketball",
-      "position": "0.240 0.520 -0.740",
-      "scale": "1.250 1.250 1.250",
-      "name": {
-        "en": "Ball",
-        "hi": "गेंद"
+      "position": "1.05 0 -3",
+      "rotation": "0 0 0",
+      "scale": "6.94 6.94 6.94",
+      "arrive": "pop",
+      "turn": {
+        "period": 16
       }
+    },
+    {
+      "id": "wicket",
+      "model": "realwicket",
+      "position": "-0.75 0 -5.2",
+      "rotation": "0 0 0",
+      "scale": "1.93 1.93 1.93",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFootball",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FOOTBALL",
+        "height": 0.54,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#0d47a1",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.33 -3.6"
+    },
+    {
+      "id": "hindiFootball",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फ़ुटबॉल",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.74 -3.6",
+      "arrive": "pop"
     },
     {
       "id": "football",
       "model": "realsoccerball",
-      "position": "-0.240 0.520 -0.700",
-      "scale": "0.909 0.909 0.909",
-      "ring": 0.115,
-      "name": {
-        "en": "Football",
-        "hi": "फ़ुटबॉल"
+      "position": "0 0 -3.3",
+      "rotation": "0 0 0",
+      "scale": "4.32 4.32 4.32",
+      "arrive": "pop",
+      "turn": {
+        "period": 16
       }
     },
     {
-      "id": "goal",
-      "build": "goal",
+      "id": "wordGoal",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 0.4
+        "char": "GOAL",
+        "height": 0.9,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#0d47a1",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.220 0.520 -0.860",
-      "rotation": "0 -25 0",
-      "name": {
-        "en": "Goal",
-        "hi": "गोल"
-      }
+      "position": "0 3.68 -6.9"
+    },
+    {
+      "id": "hindiGoal",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गोल",
+        "height": 0.64,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.88 -6.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "goal",
+      "model": "realgoalpost",
+      "position": "0 0 -6.6",
+      "rotation": "0 90 0",
+      "scale": "1.18 1.18 1.18",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRacket",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RACKET",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.73 -3.6"
+    },
+    {
+      "id": "hindiRacket",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रैकेट",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.14 -3.6",
+      "arrive": "pop"
     },
     {
       "id": "racket",
       "model": "realbadminton",
-      "position": "-0.240 0.520 -0.780",
-      "scale": "0.657 0.657 0.657",
-      "ring": 0.255,
-      "rotation": "0 65 0",
-      "name": {
-        "en": "Racket",
-        "hi": "रैकेट"
+      "position": "0 0.951 -3.3",
+      "rotation": "-90 0 0",
+      "scale": "2.84 2.84 2.84",
+      "arrive": "pop",
+      "turn": {
+        "period": 10,
+        "swing": 32
       }
+    },
+    {
+      "id": "wordBadminton",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BADMINTON",
+        "height": 0.42,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.525 2.73 -3.6"
+    },
+    {
+      "id": "hindiBadminton",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैडमिंटन",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0.525 2.14 -3.6",
+      "arrive": "pop"
     },
     {
       "id": "shuttle",
       "model": "realshuttle",
-      "position": "0.240 0.520 -0.760",
-      "scale": "2.200 2.200 2.200",
-      "name": {
-        "en": "Shuttlecock",
-        "hi": "शटलकॉक"
+      "position": "1.05 0 -3",
+      "rotation": "0 0 0",
+      "scale": "7.22 7.22 7.22",
+      "arrive": "pop",
+      "turn": {
+        "period": 16
       }
+    },
+    {
+      "id": "wordStick1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOCKEY",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#00838f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.912 2.73 -3.6"
+    },
+    {
+      "id": "wordStick2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STICK",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#00838f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.273 2.73 -3.6"
+    },
+    {
+      "id": "hindiStick",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हॉकी स्टिक",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.14 -3.6",
+      "arrive": "pop"
     },
     {
       "id": "stick",
       "model": "realhockeystick",
-      "position": "-0.220 0.520 -0.780",
-      "scale": "0.484 0.484 0.484",
-      "ring": 0.267,
-      "rotation": "0 90 0",
-      "name": {
-        "en": "Hockey stick",
-        "hi": "हॉकी स्टिक"
+      "position": "0 0.95 -3.3",
+      "rotation": "-90 0 0",
+      "scale": "2 2 2",
+      "arrive": "pop",
+      "turn": {
+        "period": 10,
+        "swing": 32
       }
     },
     {
-      "id": "hockeyball",
-      "build": "counter",
+      "id": "wordHockey",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#f4f4f0",
-        "size": 0.08
+        "char": "HOCKEY",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#00838f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.240 0.520 -0.740",
-      "name": {
-        "en": "Ball",
-        "hi": "गेंद"
+      "position": "0.525 2.73 -3.6"
+    },
+    {
+      "id": "hindiHockey",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हॉकी",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0.525 2.14 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hockeyBall",
+      "model": "realhockeyball",
+      "position": "1.05 0 -3",
+      "rotation": "0 0 0",
+      "scale": "6.94 6.94 6.94",
+      "arrive": "pop",
+      "turn": {
+        "period": 16
       }
+    },
+    {
+      "id": "wordBasketball",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BASKETBALL",
+        "height": 0.42,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#e2600d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.33 -3.6"
+    },
+    {
+      "id": "hindiBasketball",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बास्केटबॉल",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.74 -3.6",
+      "arrive": "pop"
     },
     {
       "id": "basketball",
       "model": "realbasketball",
-      "position": "-0.240 0.520 -0.700",
-      "scale": "0.823 0.823 0.823",
-      "ring": 0.116,
-      "name": {
-        "en": "Basketball",
-        "hi": "बास्केटबॉल"
+      "position": "0 0 -3.3",
+      "rotation": "0 0 0",
+      "scale": "3.96 3.96 3.96",
+      "arrive": "pop",
+      "turn": {
+        "period": 16
       }
+    },
+    {
+      "id": "wordHoop",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOOP",
+        "height": 0.9,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#e2600d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.95 4.08 -5.9"
+    },
+    {
+      "id": "hindiHoop",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बास्केट",
+        "height": 0.64,
+        "card": "#fff3b0"
+      },
+      "position": "0.95 3.28 -5.9",
+      "arrive": "pop"
     },
     {
       "id": "hoop",
-      "build": "hoop",
+      "model": "realhoopstand",
+      "position": "0.95 0 -5.6",
+      "rotation": "0 0 0",
+      "scale": "0.91 0.91 0.91",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTennisRacket",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "height": 0.5
+        "char": "RACKET",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#ad1457",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.220 0.520 -0.900",
-      "rotation": "0 -25 0",
-      "name": {
-        "en": "Hoop",
-        "hi": "बास्केट"
-      }
+      "position": "0 2.73 -3.6"
     },
     {
-      "id": "tennisracket",
+      "id": "hindiTennisRacket",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रैकेट",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.14 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "tennisRacket",
       "model": "realracket",
-      "position": "-0.240 0.520 -0.780",
-      "scale": "0.638 0.638 0.638",
-      "ring": 0.255,
-      "rotation": "0 65 0",
-      "name": {
-        "en": "Racket",
-        "hi": "रैकेट"
+      "position": "0 0.949 -3.3",
+      "rotation": "-90 0 0",
+      "scale": "2.75 2.75 2.75",
+      "arrive": "pop",
+      "turn": {
+        "period": 10,
+        "swing": 32
       }
     },
     {
-      "id": "tennisball",
+      "id": "wordTennis",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TENNIS",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#ad1457",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.525 2.73 -3.6"
+    },
+    {
+      "id": "hindiTennis",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टेनिस",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0.525 2.14 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "tennisBall",
       "model": "realtennisball",
-      "position": "0.240 0.520 -0.740",
-      "scale": "1.429 1.429 1.429",
-      "ring": 0.058,
-      "name": {
-        "en": "Tennis ball",
-        "hi": "टेनिस गेंद"
+      "position": "1.05 0 -3",
+      "rotation": "0 0 0",
+      "scale": "7.14 7.14 7.14",
+      "arrive": "pop",
+      "turn": {
+        "period": 16
       }
     }
   ],
   "steps": [
     {
-      "show": [
-        "bat",
-        "cricketball"
-      ],
-      "duration": 9500,
+      "duration": 11000,
       "script": {
-        "hi": "खेलना सेहत के लिए अच्छा है। हर खेल का अपना सामान होता है।",
-        "en": "Playing games keeps us fit. Every game has its own equipment.",
-        "mr": "खेळल्याने आपण तंदुरुस्त राहतो. प्रत्येक खेळाचं स्वतःचं साहित्य असतं.",
-        "or": "ଖେଳିଲେ ଆମେ ସୁସ୍ଥ ରହୁ। ପ୍ରତ୍ୟେକ ଖେଳର ନିଜର ସରଞ୍ଜାମ ଥାଏ।"
+        "hi": "नमस्ते बच्चो! खेलना सेहत के लिए अच्छा है। हर खेल का अपना सामान होता है।",
+        "en": "Hello kids! Playing games keeps us fit. Every game has its own equipment.",
+        "mr": "नमस्ते मुलांनो! खेळल्याने आपण तंदुरुस्त राहतो. प्रत्येक खेळाचं स्वतःचं साहित्य असतं.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଖେଳିଲେ ଆମେ ସୁସ୍ଥ ରହୁ। ପ୍ରତ୍ୟେକ ଖେଳର ନିଜର ସରଞ୍ଜାମ ଥାଏ।"
       },
-      "audio": "gk-lkg-sports-equipment-s01.mp3"
+      "audio": "gk-lkg-sports-equipment-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "hindiTitle",
+        "helloBat",
+        "helloFootball",
+        "helloBasketball",
+        "helloRacket"
+      ]
     },
     {
-      "show": [
-        "bat",
-        "cricketball"
-      ],
-      "highlight": "bat",
       "duration": 6000,
       "script": {
         "hi": "यह बल्ला है।",
@@ -172,15 +615,14 @@
         "mr": "ही बॅट आहे.",
         "or": "ଏହା ଏକ ବ୍ୟାଟ।"
       },
-      "audio": "gk-lkg-sports-equipment-s02.mp3"
+      "audio": "gk-lkg-sports-equipment-s02.mp3",
+      "show": [
+        "wordBat",
+        "hindiBat",
+        "bat"
+      ]
     },
     {
-      "show": [
-        "bat",
-        "cricketball"
-      ],
-      "highlight": "cricketball",
-      "partner": "bat",
       "duration": 8500,
       "script": {
         "hi": "क्रिकेट बल्ले और गेंद से खेलते हैं।",
@@ -188,14 +630,16 @@
         "mr": "क्रिकेट बॅट आणि चेंडूने खेळतात.",
         "or": "କ୍ରିକେଟ ବ୍ୟାଟ ଆଉ ବଲରେ ଖେଳାଯାଏ।"
       },
-      "audio": "gk-lkg-sports-equipment-s03.mp3"
+      "audio": "gk-lkg-sports-equipment-s03.mp3",
+      "show": [
+        "wordCricket",
+        "hindiCricket",
+        "bat",
+        "cricketBall",
+        "wicket"
+      ]
     },
     {
-      "show": [
-        "football",
-        "goal"
-      ],
-      "highlight": "football",
       "duration": 6000,
       "script": {
         "hi": "यह फ़ुटबॉल है।",
@@ -203,15 +647,14 @@
         "mr": "हा फुटबॉल आहे.",
         "or": "ଏହା ଏକ ଫୁଟବଲ।"
       },
-      "audio": "gk-lkg-sports-equipment-s04.mp3"
+      "audio": "gk-lkg-sports-equipment-s04.mp3",
+      "show": [
+        "wordFootball",
+        "hindiFootball",
+        "football"
+      ]
     },
     {
-      "show": [
-        "football",
-        "goal"
-      ],
-      "highlight": "goal",
-      "partner": "football",
       "duration": 8500,
       "script": {
         "hi": "फ़ुटबॉल को पैर से मारकर गोल में डालते हैं।",
@@ -219,14 +662,15 @@
         "mr": "फुटबॉलमध्ये चेंडूला पायाने मारून गोलमध्ये टाकतात.",
         "or": "ଫୁଟବଲରେ ବଲକୁ ଗୋଡ଼ରେ ମାରି ଗୋଲ ଭିତରକୁ ପଠାଯାଏ।"
       },
-      "audio": "gk-lkg-sports-equipment-s05.mp3"
+      "audio": "gk-lkg-sports-equipment-s05.mp3",
+      "show": [
+        "wordGoal",
+        "hindiGoal",
+        "goal",
+        "football"
+      ]
     },
     {
-      "show": [
-        "racket",
-        "shuttle"
-      ],
-      "highlight": "racket",
       "duration": 6000,
       "script": {
         "hi": "यह रैकेट है।",
@@ -234,15 +678,14 @@
         "mr": "ही रॅकेट आहे.",
         "or": "ଏହା ଏକ ର୍ୟାକେଟ।"
       },
-      "audio": "gk-lkg-sports-equipment-s06.mp3"
+      "audio": "gk-lkg-sports-equipment-s06.mp3",
+      "show": [
+        "wordRacket",
+        "hindiRacket",
+        "racket"
+      ]
     },
     {
-      "show": [
-        "racket",
-        "shuttle"
-      ],
-      "highlight": "shuttle",
-      "partner": "racket",
       "duration": 8500,
       "script": {
         "hi": "बैडमिंटन रैकेट और शटलकॉक से खेलते हैं।",
@@ -250,14 +693,15 @@
         "mr": "बॅडमिंटन रॅकेट आणि शटलकॉकने खेळतात.",
         "or": "ବ୍ୟାଡମିଣ୍ଟନ ର୍ୟାକେଟ ଆଉ ଶଟଲକକରେ ଖେଳାଯାଏ।"
       },
-      "audio": "gk-lkg-sports-equipment-s07.mp3"
+      "audio": "gk-lkg-sports-equipment-s07.mp3",
+      "show": [
+        "wordBadminton",
+        "hindiBadminton",
+        "racket",
+        "shuttle"
+      ]
     },
     {
-      "show": [
-        "stick",
-        "hockeyball"
-      ],
-      "highlight": "stick",
       "duration": 6000,
       "script": {
         "hi": "यह हॉकी स्टिक है।",
@@ -265,15 +709,15 @@
         "mr": "ही हॉकी स्टिक आहे.",
         "or": "ଏହା ଏକ ହକି ଷ୍ଟିକ।"
       },
-      "audio": "gk-lkg-sports-equipment-s08.mp3"
+      "audio": "gk-lkg-sports-equipment-s08.mp3",
+      "show": [
+        "wordStick1",
+        "wordStick2",
+        "hindiStick",
+        "stick"
+      ]
     },
     {
-      "show": [
-        "stick",
-        "hockeyball"
-      ],
-      "highlight": "hockeyball",
-      "partner": "stick",
       "duration": 9000,
       "script": {
         "hi": "हॉकी स्टिक और गेंद से खेलते हैं। हॉकी हमारा राष्ट्रीय खेल है।",
@@ -281,14 +725,15 @@
         "mr": "हॉकी स्टिक आणि चेंडूने खेळतात. हॉकी हा आपला राष्ट्रीय खेळ आहे.",
         "or": "ହକି ଷ୍ଟିକ ଆଉ ବଲରେ ଖେଳାଯାଏ। ହକି ଆମର ଜାତୀୟ ଖେଳ।"
       },
-      "audio": "gk-lkg-sports-equipment-s09.mp3"
+      "audio": "gk-lkg-sports-equipment-s09.mp3",
+      "show": [
+        "wordHockey",
+        "hindiHockey",
+        "stick",
+        "hockeyBall"
+      ]
     },
     {
-      "show": [
-        "basketball",
-        "hoop"
-      ],
-      "highlight": "basketball",
       "duration": 6000,
       "script": {
         "hi": "यह बास्केटबॉल है।",
@@ -296,15 +741,14 @@
         "mr": "हा बास्केटबॉल आहे.",
         "or": "ଏହା ଏକ ବାସ୍କେଟବଲ।"
       },
-      "audio": "gk-lkg-sports-equipment-s10.mp3"
+      "audio": "gk-lkg-sports-equipment-s10.mp3",
+      "show": [
+        "wordBasketball",
+        "hindiBasketball",
+        "basketball"
+      ]
     },
     {
-      "show": [
-        "basketball",
-        "hoop"
-      ],
-      "highlight": "hoop",
-      "partner": "basketball",
       "duration": 8500,
       "script": {
         "hi": "बास्केटबॉल को ऊपर बास्केट में डालते हैं।",
@@ -312,14 +756,15 @@
         "mr": "बास्केटबॉलमध्ये चेंडू वर बास्केटमध्ये टाकतात.",
         "or": "ବାସ୍କେଟବଲରେ ବଲକୁ ଉପରେ ଥିବା ବାସ୍କେଟରେ ପକାଯାଏ।"
       },
-      "audio": "gk-lkg-sports-equipment-s11.mp3"
+      "audio": "gk-lkg-sports-equipment-s11.mp3",
+      "show": [
+        "wordHoop",
+        "hindiHoop",
+        "hoop",
+        "basketball"
+      ]
     },
     {
-      "show": [
-        "tennisracket",
-        "tennisball"
-      ],
-      "highlight": "tennisracket",
       "duration": 6000,
       "script": {
         "hi": "यह रैकेट है।",
@@ -327,15 +772,14 @@
         "mr": "ही रॅकेट आहे.",
         "or": "ଏହା ଏକ ର୍ୟାକେଟ।"
       },
-      "audio": "gk-lkg-sports-equipment-s12.mp3"
+      "audio": "gk-lkg-sports-equipment-s12.mp3",
+      "show": [
+        "wordTennisRacket",
+        "hindiTennisRacket",
+        "tennisRacket"
+      ]
     },
     {
-      "show": [
-        "tennisracket",
-        "tennisball"
-      ],
-      "highlight": "tennisball",
-      "partner": "tennisracket",
       "duration": 8500,
       "script": {
         "hi": "टेनिस रैकेट और गेंद से खेलते हैं।",
@@ -343,7 +787,13 @@
         "mr": "टेनिस रॅकेट आणि चेंडूने खेळतात.",
         "or": "ଟେନିସ ର୍ୟାକେଟ ଆଉ ବଲରେ ଖେଳାଯାଏ।"
       },
-      "audio": "gk-lkg-sports-equipment-s13.mp3"
+      "audio": "gk-lkg-sports-equipment-s13.mp3",
+      "show": [
+        "wordTennis",
+        "hindiTennis",
+        "tennisRacket",
+        "tennisBall"
+      ]
     }
   ]
 }

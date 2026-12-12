@@ -1,14 +1,127 @@
 {
   "id": "math-lkg-same-different",
   "template": "sort",
-  "stage": "tabletop",
+  "stage": "sizepark",
+  "notes": "A touch-the-answer game on the park lawn. \"Hello kids!\" first, over two apples and a banana. Then four things in a row, each on a chowki of its own, three the same and one different, and \"Touch the different one.\": a banana among apples, a tomato among carrots, a bottle among cups. The word DIFFERENT hangs over the lawn in solid letters and in Hindi. The four stand well apart, and the thing to be found stands a little nearer the child than the row, so that a touch on it always counts and a touch on a wrong thing never does (the tool says why, and checks it). Words and layout both come from tools/build/samedifferent.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 15,
+    "why": "Twelve things and four chowkis are placed, but a step shows four things; the checker counts them all at once, and twice over because the park has sun shadows. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four, as for every opposites lesson; the six kinds of thing (apple, banana, carrot, tomato, cup, bottle) and the chowki are all small."
+  },
   "objects": [
+    {
+      "id": "chowki1",
+      "model": "realchowki",
+      "position": "-2.25 0 -4.3",
+      "scale": "1.359 0.711 2.632"
+    },
+    {
+      "id": "chowki2",
+      "model": "realchowki",
+      "position": "-0.75 0 -4.3",
+      "scale": "1.359 0.711 2.632"
+    },
+    {
+      "id": "chowki3",
+      "model": "realchowki",
+      "position": "0.75 0 -4.3",
+      "scale": "1.359 0.711 2.632"
+    },
+    {
+      "id": "chowki4",
+      "model": "realchowki",
+      "position": "2.25 0 -4.3",
+      "scale": "1.359 0.711 2.632"
+    },
+    {
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAME",
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.429 4.05 -6.6"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DIFFERENT",
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.283 4.05 -6.6"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "एक जैसा और अलग",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDifferent",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DIFFERENT",
+        "height": 0.67,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.05 -6.6"
+    },
+    {
+      "id": "hindiDifferent",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अलग",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
+    },
     {
       "id": "r1o1",
       "model": "realapple",
-      "position": "-0.600 0.520 -0.780",
-      "ring": 0.143,
-      "scale": "3.394 3.394 3.394",
+      "position": "-2.25 0.32 -4.45",
+      "scale": "9 9 9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.36,
       "name": {
         "en": "Apple",
         "hi": "सेब"
@@ -17,9 +130,14 @@
     {
       "id": "r1o2",
       "model": "realapple",
-      "position": "-0.200 0.520 -0.780",
-      "ring": 0.143,
-      "scale": "3.394 3.394 3.394",
+      "position": "-0.75 0.32 -4.45",
+      "scale": "9 9 9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.36,
       "name": {
         "en": "Apple",
         "hi": "सेब"
@@ -28,21 +146,32 @@
     {
       "id": "r1o3",
       "model": "realbanana",
-      "position": "0.200 0.520 -0.780",
-      "ring": 0.211,
-      "rotation": "0 0 0",
-      "scale": "1.850 1.850 1.850",
+      "position": "0.75 0.64 -3.9",
+      "scale": "5.2 5.2 5.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.53,
       "name": {
         "en": "Banana",
         "hi": "केला"
-      }
+      },
+      "rotation": "65 0 0",
+      "contact": false
     },
     {
       "id": "r1o4",
       "model": "realapple",
-      "position": "0.600 0.520 -0.780",
-      "ring": 0.143,
-      "scale": "3.394 3.394 3.394",
+      "position": "2.25 0.32 -4.45",
+      "scale": "9 9 9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.36,
       "name": {
         "en": "Apple",
         "hi": "सेब"
@@ -51,9 +180,14 @@
     {
       "id": "r2o1",
       "model": "realtomato",
-      "position": "-0.600 0.520 -0.780",
-      "ring": 0.162,
-      "scale": "3.800 3.800 3.800",
+      "position": "-2.25 0.32 -3.9",
+      "scale": "9 9 9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.4,
       "name": {
         "en": "Tomato",
         "hi": "टमाटर"
@@ -62,75 +196,116 @@
     {
       "id": "r2o2",
       "model": "realcarrot",
-      "position": "-0.200 0.520 -0.780",
-      "ring": 0.211,
-      "scale": "1.956 1.956 1.956",
+      "position": "-0.75 0.842 -4.45",
+      "scale": "6 6 6",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.38,
       "name": {
         "en": "Carrot",
         "hi": "गाजर"
-      }
+      },
+      "rotation": "75 0 0",
+      "contact": false
     },
     {
       "id": "r2o3",
       "model": "realcarrot",
-      "position": "0.200 0.520 -0.780",
-      "ring": 0.211,
-      "scale": "1.956 1.956 1.956",
+      "position": "0.75 0.842 -4.45",
+      "scale": "6 6 6",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.38,
       "name": {
         "en": "Carrot",
         "hi": "गाजर"
-      }
+      },
+      "rotation": "75 0 0",
+      "contact": false
     },
     {
       "id": "r2o4",
       "model": "realcarrot",
-      "position": "0.600 0.520 -0.780",
-      "ring": 0.211,
-      "scale": "1.956 1.956 1.956",
+      "position": "2.25 0.842 -4.45",
+      "scale": "6 6 6",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.38,
       "name": {
         "en": "Carrot",
         "hi": "गाजर"
-      }
+      },
+      "rotation": "75 0 0",
+      "contact": false
     },
     {
       "id": "r3o1",
       "model": "realcup",
-      "position": "-0.600 0.520 -0.780",
-      "ring": 0.167,
-      "scale": "2.05 2.05 2.05",
+      "position": "-2.25 0.32 -4.45",
+      "scale": "6.2 6.2 6.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.45,
       "name": {
         "en": "Cup",
-        "hi": "प्याला"
+        "hi": "कप"
       }
     },
     {
       "id": "r3o2",
       "model": "realcup",
-      "position": "-0.200 0.520 -0.780",
-      "ring": 0.167,
-      "scale": "2.05 2.05 2.05",
+      "position": "-0.75 0.32 -4.45",
+      "scale": "6.2 6.2 6.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.45,
       "name": {
         "en": "Cup",
-        "hi": "प्याला"
+        "hi": "कप"
       }
     },
     {
       "id": "r3o3",
       "model": "realcup",
-      "position": "0.200 0.520 -0.780",
-      "ring": 0.167,
-      "scale": "2.05 2.05 2.05",
+      "position": "0.75 0.32 -4.45",
+      "scale": "6.2 6.2 6.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.45,
       "name": {
         "en": "Cup",
-        "hi": "प्याला"
+        "hi": "कप"
       }
     },
     {
       "id": "r3o4",
       "model": "realbottle",
-      "position": "0.600 0.520 -0.780",
-      "ring": 0.049,
-      "scale": "1.46 1.46 1.46",
+      "position": "2.25 0.32 -3.9",
+      "scale": "5 5 5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      },
+      "ring": 0.32,
       "name": {
         "en": "Bottle",
         "hi": "बोतल"
@@ -139,15 +314,51 @@
   ],
   "steps": [
     {
+      "duration": 8500,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो एक खेल खेलें। जो अलग है, उसे ढूँढ़ो।",
+        "en": "Hello kids! Let us play a game. Find the one that is different.",
+        "mr": "नमस्ते मुलांनो! चला एक खेळ खेळूया. जे वेगळं आहे, ते शोधा.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ ଗୋଟିଏ ଖେଳ ଖେଳିବା। ଯେଉଁଟି ଅଲଗା, ତାକୁ ଖୋଜ।"
+      },
+      "audio": "math-lkg-same-different-s01.mp3",
       "show": [
+        "chowki1",
+        "chowki2",
+        "chowki3",
+        "chowki4",
+        "wordHelloPart1",
+        "wordHello",
+        "hindiHello",
+        "r1o1",
+        "r1o2",
+        "r1o3"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "तीन एक जैसे हैं, एक अलग है। अलग वाले को छुओ।",
+        "en": "Three are the same. One is different. Touch the different one.",
+        "mr": "तीन सारखे आहेत. एक वेगळा आहे. वेगळ्याला स्पर्श करा.",
+        "or": "ତିନୋଟି ସମାନ। ଗୋଟିଏ ଅଲଗା। ଅଲଗାଟିକୁ ଛୁଅଁ।"
+      },
+      "audio": "math-lkg-same-different-s02.mp3",
+      "show": [
+        "chowki1",
+        "chowki2",
+        "chowki3",
+        "chowki4",
+        "wordDifferent",
+        "hindiDifferent",
         "r1o1",
         "r1o2",
         "r1o3",
         "r1o4"
       ],
-      "answer": [
-        "r1o3"
-      ],
+      "answer": "r1o3"
+    },
+    {
       "duration": 12000,
       "script": {
         "hi": "तीन एक जैसे हैं, एक अलग है। अलग वाले को छुओ।",
@@ -155,18 +366,22 @@
         "mr": "तीन सारखे आहेत. एक वेगळा आहे. वेगळ्याला स्पर्श करा.",
         "or": "ତିନୋଟି ସମାନ। ଗୋଟିଏ ଅଲଗା। ଅଲଗାଟିକୁ ଛୁଅଁ।"
       },
-      "audio": "math-lkg-same-different-s01.mp3"
-    },
-    {
+      "audio": "math-lkg-same-different-s03.mp3",
       "show": [
+        "chowki1",
+        "chowki2",
+        "chowki3",
+        "chowki4",
+        "wordDifferent",
+        "hindiDifferent",
         "r2o1",
         "r2o2",
         "r2o3",
         "r2o4"
       ],
-      "answer": [
-        "r2o1"
-      ],
+      "answer": "r2o1"
+    },
+    {
       "duration": 12000,
       "script": {
         "hi": "तीन एक जैसे हैं, एक अलग है। अलग वाले को छुओ।",
@@ -174,26 +389,20 @@
         "mr": "तीन सारखे आहेत. एक वेगळा आहे. वेगळ्याला स्पर्श करा.",
         "or": "ତିନୋଟି ସମାନ। ଗୋଟିଏ ଅଲଗା। ଅଲଗାଟିକୁ ଛୁଅଁ।"
       },
-      "audio": "math-lkg-same-different-s02.mp3"
-    },
-    {
+      "audio": "math-lkg-same-different-s04.mp3",
       "show": [
+        "chowki1",
+        "chowki2",
+        "chowki3",
+        "chowki4",
+        "wordDifferent",
+        "hindiDifferent",
         "r3o1",
         "r3o2",
         "r3o3",
         "r3o4"
       ],
-      "answer": [
-        "r3o4"
-      ],
-      "duration": 12000,
-      "script": {
-        "hi": "तीन एक जैसे हैं, एक अलग है। अलग वाले को छुओ।",
-        "en": "Three are the same. One is different. Touch the different one.",
-        "mr": "तीन सारखे आहेत. एक वेगळा आहे. वेगळ्याला स्पर्श करा.",
-        "or": "ତିନୋଟି ସମାନ। ଗୋଟିଏ ଅଲଗା। ଅଲଗାଟିକୁ ଛୁଅଁ।"
-      },
-      "audio": "math-lkg-same-different-s03.mp3"
+      "answer": "r3o4"
     }
   ]
 }

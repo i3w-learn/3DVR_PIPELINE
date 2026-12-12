@@ -1,104 +1,325 @@
 {
   "id": "evs-ukg-seasons",
   "template": "identify",
-  "stage": "outdoor",
+  "stage": "seasonmeadow",
+  "notes": "The three seasons, as one meadow seen in three weathers. \"Hello kids!\" first, then the three named over the meadow in the sun. SUMMER: the sun, strong, and dark shadows. MONSOON: the sky goes grey, the shadows go, a cloud and rain. UMBRELLA: still raining, a child under an umbrella and puddles on the lawn. WINTER: the grey sky, mist along the hills, and a fire. Last, the three named again in the sun. Each has its name in solid letters and in Hindi. One grey sky (`greySky`) serves the monsoon and the winter: do not give each its own, or the sun stays dim afterwards. The sun, cloud, rain and mist are drawn (app/src/builders/rainbow.js). Words and layout both come from tools/build/seasons.js: change them there.",
+  "budget": {
+    "distinctProps": 9,
+    "why": "Nine models stand in the meadow (mango tree, the far tree of the tree line, thatched hut, hay bale, banana plant, fence, sheep, daisies, marigolds) where a place is allowed four: the same meadow is seen in three weathers, and it has to be a place one would know again. All are light; the heaviest is the mango tree at 4,300 triangles. The lesson adds two: the umbrella and the child under it (18,400 triangles, the one heavy thing, shown in one step). The sun, the cloud, the rain and the mist are drawn."
+  },
   "objects": [
     {
-      "id": "sun",
-      "build": "sundisc",
-      "params": {
-        "radius": 3.2
-      },
-      "position": "9.000 13.000 -30.000",
-      "name": {
-        "en": "Summer",
-        "hi": "गर्मी"
-      }
-    },
-    {
-      "id": "leafy",
-      "position": "-4.000 0.000 -9.000",
-      "model": "realmangotree",
-      "scale": "0.857 0.857 0.857",
+      "id": "wordSeasons",
+      "build": "letter3d",
+      "contact": false,
       "castShadow": false,
-      "ring": 1.299
+      "params": {
+        "char": "SEASONS",
+        "height": 0.54,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.4"
     },
     {
-      "id": "rain1",
-      "build": "cloud",
+      "id": "hindiSeasons",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 14,
-        "puffs": 8,
-        "rain": true,
-        "seed": 31
+        "char": "मौसम",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "position": "-4.000 9.000 -16.000",
-      "name": {
-        "en": "Monsoon",
-        "hi": "बरसात"
-      },
-      "ring": 6
+      "position": "0 1.75 -6.4",
+      "arrive": "pop"
     },
     {
-      "id": "rain2",
-      "build": "cloud",
+      "id": "wordSummer",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 12,
-        "puffs": 7,
-        "rain": true,
-        "seed": 32
+        "char": "SUMMER",
+        "height": 0.58,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#f5a300",
+        "side": "#8a4b00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "7.000 10.000 -20.000"
+      "position": "0 2.45 -6.4"
     },
     {
-      "id": "puddle",
-      "build": "waterbody",
+      "id": "hindiSummer",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "pond",
-        "radius": 1.3,
-        "stretch": 1.4
+        "char": "गर्मी",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "position": "-1.800 0.000 -5.500"
+      "position": "0 1.75 -6.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordMonsoon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MONSOON",
+        "height": 0.46,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.4"
+    },
+    {
+      "id": "hindiMonsoon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बरसात",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.75 -6.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordUmbrella",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UMBRELLA",
+        "height": 0.46,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.4"
+    },
+    {
+      "id": "hindiUmbrella",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छाता",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.75 -6.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWinter",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WINTER",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#3f6fb3",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.4"
+    },
+    {
+      "id": "hindiWinter",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सर्दी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.75 -6.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "sunDisc",
+      "build": "sunglow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 4.6
+      },
+      "position": "-43.1 32.5 -51.4"
+    },
+    {
+      "id": "greySky",
+      "build": "overcast",
+      "contact": false,
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 0"
+    },
+    {
+      "id": "rainCloud",
+      "build": "stormcloud",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 100,
+        "depth": 16,
+        "height": 8,
+        "puffs": 140,
+        "size": 13,
+        "drift": 1.5,
+        "seed": 4
+      },
+      "position": "0 16 -30"
+    },
+    {
+      "id": "rainFall",
+      "build": "rainfall",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 34,
+        "depth": 30,
+        "height": 13,
+        "drops": 900,
+        "seed": 3
+      },
+      "position": "0 0 -6"
+    },
+    {
+      "id": "winterMist",
+      "build": "stormcloud",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 120,
+        "depth": 12,
+        "height": 5,
+        "puffs": 90,
+        "size": 11,
+        "top": "#f3f6f8",
+        "base": "#e3e8ec",
+        "opacity": 0.85,
+        "drift": 1.2,
+        "gather": 2,
+        "seed": 9
+      },
+      "position": "0 3.2 -27"
     },
     {
       "id": "umbrella",
       "model": "realumbrella",
-      "position": "1.800 0.000 -4.200",
-      "scale": "0.800 0.800 0.800",
-      "name": {
-        "en": "Umbrella",
-        "hi": "छाता"
+      "position": "-1.8 0 -4.3",
+      "rotation": "0 20 0",
+      "scale": "1.053 1.053 1.053",
+      "arrive": "pop"
+    },
+    {
+      "id": "umbrellaChild",
+      "model": "realkid",
+      "position": "-1.42 0 -4.1",
+      "rotation": "0 12 0",
+      "scale": "1 1 1",
+      "arrive": "pop"
+    },
+    {
+      "id": "puddle1",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.8,
+        "stretch": 1.5,
+        "mud": "#5a5236"
+      },
+      "position": "0.4 0 -7.6",
+      "rotation": "0 25 0",
+      "arrive": {
+        "how": "pop",
+        "duration": 2.4
       }
     },
     {
-      "id": "bonfire",
-      "build": "campfire",
+      "id": "puddle2",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "radius": 0.6
+        "shape": "pond",
+        "radius": 0.6,
+        "stretch": 1.5,
+        "mud": "#5a5236"
       },
-      "position": "0.000 0.000 -4.200",
-      "name": {
-        "en": "Winter",
-        "hi": "सर्दी"
-      },
-      "ring": 1
+      "position": "-3.9 0 -7.4",
+      "rotation": "0 -30 0",
+      "arrive": {
+        "how": "pop",
+        "duration": 2.4
+      }
     },
     {
-      "id": "fog",
-      "build": "cloud",
+      "id": "puddle3",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 18,
-        "puffs": 9,
-        "color": "#c9d2d9",
-        "shade": "#b3bec7",
-        "seed": 41
+        "shape": "pond",
+        "radius": 0.68,
+        "stretch": 1.5,
+        "mud": "#5a5236"
       },
-      "position": "-3.000 12.000 -24.000"
+      "position": "3.6 0 -8.6",
+      "rotation": "0 70 0",
+      "arrive": {
+        "how": "pop",
+        "duration": 2.4
+      }
+    },
+    {
+      "id": "fire",
+      "build": "campfire",
+      "contact": false,
+      "params": {
+        "radius": 0.75
+      },
+      "position": "1.9 0 -4.4"
     }
   ],
   "steps": [
     {
-      "show": [],
+      "duration": 6500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम मौसमों के बारे में सीखेंगे।",
+        "en": "Hello kids! Today we will learn about the seasons.",
+        "mr": "नमस्ते मुलांनो! आज आपण ऋतूंबद्दल शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଋତୁ ବିଷୟରେ ଶିଖିବା।"
+      },
+      "audio": "evs-ukg-seasons-s01.mp3",
+      "show": []
+    },
+    {
       "duration": 8500,
       "script": {
         "hi": "साल में तीन मौसम आते हैं — गर्मी, बरसात और सर्दी।",
@@ -106,63 +327,67 @@
         "mr": "दरवर्षी तीन ऋतू येतात — उन्हाळा, पावसाळा आणि हिवाळा.",
         "or": "ପ୍ରତିବର୍ଷ ତିନୋଟି ଋତୁ ଆସେ — ଖରାଦିନ, ବର୍ଷାଦିନ ଆଉ ଶୀତଦିନ।"
       },
-      "audio": "evs-ukg-seasons-s01.mp3"
+      "audio": "evs-ukg-seasons-s02.mp3",
+      "show": [
+        "wordSeasons",
+        "hindiSeasons"
+      ]
     },
     {
-      "show": [
-        "sun",
-        "leafy"
-      ],
-      "highlight": "sun",
-      "duration": 8000,
+      "duration": 8500,
       "script": {
         "hi": "गर्मी में सूरज तेज़ चमकता है। बहुत गरमी लगती है।",
         "en": "In summer the sun shines strongly, and it is very hot.",
         "mr": "उन्हाळ्यात सूर्य प्रखर तळपतो, आणि खूप गरम होतं.",
         "or": "ଖରାଦିନେ ସୂର୍ଯ୍ୟ ଜୋରରେ ଚମକେ, ଆଉ ବହୁତ ଗରମ ହୁଏ।"
       },
-      "audio": "evs-ukg-seasons-s02.mp3"
+      "audio": "evs-ukg-seasons-s03.mp3",
+      "show": [
+        "wordSummer",
+        "hindiSummer",
+        "sunDisc"
+      ]
     },
     {
-      "show": [
-        "rain1",
-        "rain2",
-        "puddle",
-        "umbrella"
-      ],
-      "highlight": "rain1",
-      "duration": 8000,
+      "duration": 8500,
       "script": {
         "hi": "बरसात में बादल आते हैं और बारिश होती है।",
         "en": "In the monsoon the clouds come, and it rains.",
         "mr": "पावसाळ्यात ढग येतात, आणि पाऊस पडतो.",
         "or": "ବର୍ଷାଦିନେ ମେଘ ଆସେ, ଆଉ ବର୍ଷା ହୁଏ।"
       },
-      "audio": "evs-ukg-seasons-s03.mp3"
+      "audio": "evs-ukg-seasons-s04.mp3",
+      "show": [
+        "wordMonsoon",
+        "hindiMonsoon",
+        "greySky",
+        "rainCloud",
+        "rainFall"
+      ]
     },
     {
-      "show": [
-        "rain1",
-        "rain2",
-        "puddle",
-        "umbrella"
-      ],
-      "highlight": "umbrella",
-      "duration": 8000,
+      "duration": 8500,
       "script": {
         "hi": "बारिश में हम छाता लेते हैं। ज़मीन पर पानी भर जाता है।",
         "en": "In the rain we carry an umbrella. Puddles fill up on the ground.",
         "mr": "पावसात आपण छत्री घेतो. जमिनीवर डबकी साचतात.",
         "or": "ବର୍ଷାରେ ଆମେ ଛତା ଧରୁ। ଭୂଇଁରେ ପାଣି ଜମିଯାଏ।"
       },
-      "audio": "evs-ukg-seasons-s04.mp3"
+      "audio": "evs-ukg-seasons-s05.mp3",
+      "show": [
+        "wordUmbrella",
+        "hindiUmbrella",
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "umbrella",
+        "umbrellaChild",
+        "puddle1",
+        "puddle2",
+        "puddle3"
+      ]
     },
     {
-      "show": [
-        "bonfire",
-        "fog"
-      ],
-      "highlight": "bonfire",
       "duration": 10000,
       "script": {
         "hi": "सर्दी में ठंड लगती है। कोहरा छाता है, और हम आग तापते हैं।",
@@ -170,7 +395,29 @@
         "mr": "हिवाळ्यात थंडी असते. आकाश करडं असतं, आणि आपण शेकोटीजवळ शेकतो.",
         "or": "ଶୀତଦିନେ ଥଣ୍ଡା ଲାଗେ। ଆକାଶ ଧୂସର ଦିଶେ, ଆଉ ଆମେ ନିଆଁ ପାଖରେ ସେକି ହେଉ।"
       },
-      "audio": "evs-ukg-seasons-s05.mp3"
+      "audio": "evs-ukg-seasons-s06.mp3",
+      "show": [
+        "wordWinter",
+        "hindiWinter",
+        "greySky",
+        "winterMist",
+        "fire"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "गर्मी, बरसात और सर्दी। हर साल तीन मौसम।",
+        "en": "Summer, monsoon and winter. Three seasons, every year.",
+        "mr": "उन्हाळा, पावसाळा आणि हिवाळा. दरवर्षी तीन ऋतू.",
+        "or": "ଖରାଦିନ, ବର୍ଷାଦିନ ଆଉ ଶୀତଦିନ। ପ୍ରତିବର୍ଷ ତିନୋଟି ଋତୁ।"
+      },
+      "audio": "evs-ukg-seasons-s07.mp3",
+      "show": [
+        "wordSeasons",
+        "hindiSeasons",
+        "sunDisc"
+      ]
     }
   ]
 }

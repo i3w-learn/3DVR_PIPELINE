@@ -1,99 +1,378 @@
 {
   "id": "math-lkg-wet-dry",
-  "template": "compare",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "washroom",
+  "next": "math-lkg-open-close",
+  "notes": "Wet and dry in the wash yard of a village home, on its low wooden platform. \"Hello kids!\" first, under the two words, with a tub of water and an empty tub. Then the washing on the line wet (WET: drops fall from it into a puddle) and the same washing dry (DRY); a tub with water in it and the same tub without, each tipped towards the child so the inside is seen; then the yard under a grey sky in the rain, and the yard with the sun out. The water is what makes wet something a child can see. WET is always blue and DRY always orange. The sentences that name the things are the old ones, word for word. Words and layout both come from tools/build/wetdry.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 16,
+    "why": "The checker counts everything the lesson places at once, and twice over because the yard has sun shadows; a step shows one washing line or two tubs. Fifteen models stand in the yard (platform, house, washbasin, hand pump, bucket, mug, washing line, two potted plants, bench, fence, sunflower, banana plant, mango tree and its far-off twin) where a place is allowed four, as for good habits, and the tub is the sixteenth. The rain and the cloud are drawn in code and add no download."
+  },
   "objects": [
     {
-      "id": "wetcloth",
-      "build": "cloth",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 0.3,
-        "wet": true
+        "char": "WET",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1976d2",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.300 0.520 -0.800",
-      "name": {
-        "en": "Wet",
-        "hi": "गीला"
-      }
+      "position": "-1.221 3.55 -5.4"
     },
     {
-      "id": "drycloth",
-      "build": "cloth",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 0.3,
-        "wet": false
+        "char": "DRY",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.300 0.520 -0.800",
-      "name": {
-        "en": "Dry",
-        "hi": "सूखा"
-      }
+      "position": "1.281 3.55 -5.4"
     },
     {
-      "id": "wettub",
-      "build": "tub",
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "radius": 0.17,
-        "height": 0.14
+        "char": "गीला और सूखा",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "position": "-0.300 0.520 -0.800",
-      "name": {
-        "en": "Wet",
-        "hi": "गीला"
-      }
+      "position": "0 2.82 -5.4",
+      "arrive": "pop"
     },
     {
-      "id": "drytub",
-      "build": "tub",
-      "params": {
-        "radius": 0.17,
-        "height": 0.14,
-        "opacity": 0,
-        "water": "#4a6f88"
-      },
-      "position": "0.300 0.520 -0.800",
-      "name": {
-        "en": "Dry",
-        "hi": "सूखा"
-      }
+      "id": "wetLine",
+      "model": "realwashline",
+      "position": "0 0 -4.3",
+      "rotation": "0 90 0",
+      "scale": "1.31 1.31 1.31",
+      "arrive": "pop"
     },
     {
-      "id": "rain",
-      "build": "cloud",
+      "id": "wetLineDrips1",
+      "build": "drips",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 0.42,
-        "puffs": 5,
-        "rain": true,
+        "width": 0.643,
+        "drop": 1.546,
+        "drops": 5,
+        "size": 0.085,
+        "puddle": 1.143,
+        "wet": "#3f84b8",
+        "seed": 2
+      },
+      "position": "0.733 1.801 -4.3"
+    },
+    {
+      "id": "wetLineDrips2",
+      "build": "drips",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.386,
+        "drop": 1.697,
+        "drops": 5,
+        "size": 0.085,
+        "puddle": 0.886,
+        "wet": "#3f84b8",
+        "seed": 3
+      },
+      "position": "-0.129 1.952 -4.3"
+    },
+    {
+      "id": "wetLineDrips3",
+      "build": "drips",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.547,
+        "drop": 1.285,
+        "drops": 5,
+        "size": 0.085,
+        "puddle": 1.047,
+        "wet": "#3f84b8",
         "seed": 4
       },
-      "position": "-0.300 0.820 -0.800",
-      "name": {
-        "en": "Wet",
-        "hi": "गीला"
-      },
-      "ring": 0.2
+      "position": "-0.932 1.54 -4.3"
     },
     {
-      "id": "sun",
-      "build": "sundisc",
+      "id": "wordWetLine",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "radius": 0.1
+        "char": "WET",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1976d2",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.300 0.820 -0.800",
-      "name": {
-        "en": "Dry",
-        "hi": "सूखा"
+      "position": "0 3.651 -4.45"
+    },
+    {
+      "id": "hindiWetLine",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गीला",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "ring": 0.2
+      "position": "0 3.011 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "dryLine",
+      "model": "realwashline",
+      "position": "0 0 -4.3",
+      "rotation": "0 90 0",
+      "scale": "1.31 1.31 1.31",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDryLine",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DRY",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.651 -4.45"
+    },
+    {
+      "id": "hindiDryLine",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूखा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.011 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "wetTub",
+      "model": "realwashtub",
+      "position": "0 0.447 -4.15",
+      "rotation": "26 0 0",
+      "scale": "2.82 2.82 2.82",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "wetTubWater",
+      "build": "watertop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.628,
+        "color": "#8fd6ff",
+        "opacity": 0.95
+      },
+      "position": "0 0.859 -3.949",
+      "rotation": "26 0 0"
+    },
+    {
+      "id": "wordWetTub",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WET",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1976d2",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.095 -4.3"
+    },
+    {
+      "id": "hindiWetTub",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गीला",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.455 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "dryTub",
+      "model": "realwashtub",
+      "position": "0 0.447 -4.15",
+      "rotation": "26 0 0",
+      "scale": "2.82 2.82 2.82",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "wordDryTub",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DRY",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.095 -4.3"
+    },
+    {
+      "id": "hindiDryTub",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूखा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.455 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "wetTubToo",
+      "model": "realwashtub",
+      "position": "-0.68 0.397 -4.15",
+      "rotation": "26 0 0",
+      "scale": "2.09 2.09 2.09",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "wetTubTooWater",
+      "build": "watertop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.466,
+        "color": "#8fd6ff",
+        "opacity": 0.95
+      },
+      "position": "-0.68 0.703 -4.001",
+      "rotation": "26 0 0"
+    },
+    {
+      "id": "dryTubToo",
+      "model": "realwashtub",
+      "position": "0.68 0.397 -4.15",
+      "rotation": "26 0 0",
+      "scale": "2.09 2.09 2.09",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "greySky",
+      "build": "overcast",
+      "contact": false,
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 0"
+    },
+    {
+      "id": "rainCloud",
+      "build": "stormcloud",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 100,
+        "depth": 16,
+        "height": 8,
+        "puffs": 140,
+        "size": 13,
+        "drift": 1.5,
+        "seed": 4
+      },
+      "position": "0 17 -30"
+    },
+    {
+      "id": "rainFall",
+      "build": "rainfall",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 34,
+        "depth": 30,
+        "height": 13,
+        "drops": 900,
+        "seed": 3
+      },
+      "position": "0 0 -6"
+    },
+    {
+      "id": "sunDisc",
+      "build": "sunglow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 3.3
+      },
+      "position": "-30 30 -52"
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम गीला और सूखा सीखेंगे।",
+        "en": "Hello kids! Today we will learn wet and dry.",
+        "mr": "नमस्ते मुलांनो! आज आपण ओलं आणि कोरडं शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଓଦା ଓ ଶୁଖିଲା ଶିଖିବା।"
+      },
+      "audio": "math-lkg-wet-dry-s01.mp3",
       "show": [
-        "wetcloth",
-        "drycloth"
-      ],
-      "highlight": "wetcloth",
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "wetTubToo",
+        "wetTubTooWater",
+        "dryTubToo"
+      ]
+    },
+    {
       "duration": 9500,
       "script": {
         "hi": "यह कपड़ा अभी धुला है। इससे पानी टपक रहा है। यह गीला है।",
@@ -101,85 +380,116 @@
         "mr": "हे कापड नुकतंच धुतलं आहे. त्यातून पाणी टपकत आहे. ते ओलं आहे.",
         "or": "ଏହି ଲୁଗା ଏବେ ଧୁଆ ହୋଇଛି। ଏଥିରୁ ପାଣି ଟୋପା ଟୋପା ପଡ଼ୁଛି। ଏହା ଓଦା।"
       },
-      "audio": "math-lkg-wet-dry-s01.mp3"
+      "audio": "math-lkg-wet-dry-s02.mp3",
+      "show": [
+        "wetLine",
+        "wetLineDrips1",
+        "wetLineDrips2",
+        "wetLineDrips3",
+        "wordWetLine",
+        "hindiWetLine"
+      ]
     },
     {
-      "show": [
-        "wetcloth",
-        "drycloth"
-      ],
-      "highlight": "drycloth",
-      "against": "wetcloth",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "यह कपड़ा धूप में सूख गया। यह सूखा है।",
         "en": "This cloth has dried in the sun. It is dry.",
         "mr": "हे कापड उन्हात वाळलं. ते कोरडं आहे.",
         "or": "ଏହି ଲୁଗା ଖରାରେ ଶୁଖିଗଲା। ଏହା ଶୁଖିଲା।"
       },
-      "audio": "math-lkg-wet-dry-s02.mp3"
+      "audio": "math-lkg-wet-dry-s03.mp3",
+      "show": [
+        "dryLine",
+        "wordDryLine",
+        "hindiDryLine"
+      ]
     },
     {
-      "show": [
-        "wettub",
-        "drytub"
-      ],
-      "highlight": "wettub",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "इस टब में पानी है। यह अंदर से गीला है।",
         "en": "This tub has water in it. It is wet inside.",
         "mr": "या टबात पाणी आहे. तो आतून ओला आहे.",
         "or": "ଏହି ଟବରେ ପାଣି ଅଛି। ଏହା ଭିତରୁ ଓଦା।"
       },
-      "audio": "math-lkg-wet-dry-s03.mp3"
+      "audio": "math-lkg-wet-dry-s04.mp3",
+      "show": [
+        "wetTub",
+        "wetTubWater",
+        "wordWetTub",
+        "hindiWetTub"
+      ]
     },
     {
-      "show": [
-        "wettub",
-        "drytub"
-      ],
-      "highlight": "drytub",
-      "against": "wettub",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "इस टब में पानी नहीं है। यह सूखा है।",
         "en": "This tub has no water. It is dry.",
         "mr": "या टबात पाणी नाही. तो कोरडा आहे.",
         "or": "ଏହି ଟବରେ ପାଣି ନାହିଁ। ଏହା ଶୁଖିଲା।"
       },
-      "audio": "math-lkg-wet-dry-s04.mp3"
+      "audio": "math-lkg-wet-dry-s05.mp3",
+      "show": [
+        "dryTub",
+        "wordDryTub",
+        "hindiDryTub"
+      ]
     },
     {
-      "show": [
-        "rain",
-        "sun"
-      ],
-      "highlight": "rain",
-      "duration": 7000,
+      "duration": 9000,
       "script": {
         "hi": "बारिश हो रही है। बारिश में सब कुछ गीला हो जाता है।",
         "en": "It is raining. In the rain, everything gets wet.",
         "mr": "पाऊस पडतो आहे. पावसात सगळं ओलं होतं.",
         "or": "ବର୍ଷା ହେଉଛି। ବର୍ଷାରେ ସବୁ କିଛି ଓଦା ହୋଇଯାଏ।"
       },
-      "audio": "math-lkg-wet-dry-s05.mp3"
+      "audio": "math-lkg-wet-dry-s06.mp3",
+      "show": [
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "wetLine",
+        "wetLineDrips1",
+        "wetLineDrips2",
+        "wetLineDrips3",
+        "wordWetLine",
+        "hindiWetLine"
+      ]
     },
     {
-      "show": [
-        "rain",
-        "sun"
-      ],
-      "highlight": "sun",
-      "against": "rain",
-      "duration": 7000,
+      "duration": 9000,
       "script": {
         "hi": "धूप निकली है। धूप में चीज़ें सूख जाती हैं।",
         "en": "The sun is out. In the sun, things dry.",
         "mr": "ऊन पडलं आहे. उन्हात वस्तू वाळतात.",
         "or": "ଖରା ପଡ଼ିଛି। ଖରାରେ ଜିନିଷ ଶୁଖିଯାଏ।"
       },
-      "audio": "math-lkg-wet-dry-s06.mp3"
+      "audio": "math-lkg-wet-dry-s07.mp3",
+      "show": [
+        "sunDisc",
+        "dryLine",
+        "wordDryLine",
+        "hindiDryLine"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "गीला, और सूखा। अब अपने आस-पास देखो। क्या गीला है? क्या सूखा है?",
+        "en": "Wet, and dry. Now look around you. What is wet? What is dry?",
+        "mr": "ओलं, आणि कोरडं. आता आजूबाजूला बघा. काय ओलं आहे? काय कोरडं आहे?",
+        "or": "ଓଦା, ଆଉ ଶୁଖିଲା। ଏବେ ଚାରିପାଖକୁ ଦେଖ। କ'ଣ ଓଦା? କ'ଣ ଶୁଖିଲା?"
+      },
+      "audio": "math-lkg-wet-dry-s08.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "wetTubToo",
+        "wetTubTooWater",
+        "dryTubToo"
+      ]
     }
   ]
 }

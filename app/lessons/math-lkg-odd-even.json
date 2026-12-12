@@ -1,144 +1,692 @@
 {
   "id": "math-lkg-odd-even",
   "template": "count",
-  "stage": "tabletop",
+  "stage": "numberland",
+  "notes": "Odd and even on the counting board in number land. \"Hello kids!\" first, with one to ten on tiles in the boxes, the odd numbers red and the even ones blue. Then one to ten, a number a step: the big number on the left with ODD or EVEN under it, and that many footballs in the boxes, put in two by two down the columns. A full column is a pair and is lit blue as one thing; when the number is odd the last football is alone at the top of a column, its box lit red, and it is the one ringed. A plain cover lies over the board's own box numbers, which run along the rows. Words and layout both come from tools/build/oddeven.js: change them there.",
   "objects": [
     {
-      "id": "p1",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#6a9955",
-        "size": 0.07
-      },
-      "position": "-0.450 0.520 -0.780"
+      "id": "cover",
+      "build": "boxcover",
+      "contact": false,
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 -6"
     },
     {
-      "id": "p2",
-      "build": "counter",
+      "id": "titleOdd",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#b4451f",
-        "size": 0.07
+        "char": "ODD",
+        "height": 0.56,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.450 0.520 -0.940"
+      "position": "-2.44 2.26 -5.75"
     },
     {
-      "id": "p3",
-      "build": "counter",
+      "id": "titleEven",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#6a9955",
-        "size": 0.07
+        "char": "EVEN",
+        "height": 0.56,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.260 0.520 -0.780"
+      "position": "-2.44 1.5 -5.75"
     },
     {
-      "id": "p4",
-      "build": "counter",
+      "id": "titleHindi",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#b4451f",
-        "size": 0.07
+        "char": "विषम और सम",
+        "height": 0.36,
+        "card": "#fff3b0"
       },
-      "position": "-0.260 0.520 -0.940"
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
     },
     {
-      "id": "p5",
-      "build": "counter",
+      "id": "tile1",
+      "build": "numbertile",
+      "contact": false,
       "params": {
-        "shape": "bead",
-        "color": "#6a9955",
-        "size": 0.07
+        "char": "1",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#cf1414"
       },
-      "position": "-0.070 0.520 -0.780"
+      "position": "-0.54 1.95 -5.7",
+      "arrive": "pop"
     },
     {
-      "id": "p6",
-      "build": "counter",
+      "id": "tile2",
+      "build": "numbertile",
+      "contact": false,
       "params": {
-        "shape": "bead",
-        "color": "#b4451f",
-        "size": 0.07
+        "char": "2",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
       },
-      "position": "-0.070 0.520 -0.940"
+      "position": "0.41 1.95 -5.7",
+      "arrive": "pop"
     },
     {
-      "id": "p7",
-      "build": "counter",
+      "id": "tile3",
+      "build": "numbertile",
+      "contact": false,
       "params": {
-        "shape": "bead",
-        "color": "#6a9955",
-        "size": 0.07
+        "char": "3",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#cf1414"
       },
-      "position": "0.120 0.520 -0.780"
+      "position": "1.36 1.95 -5.7",
+      "arrive": "pop"
     },
     {
-      "id": "p8",
-      "build": "counter",
+      "id": "tile4",
+      "build": "numbertile",
+      "contact": false,
       "params": {
-        "shape": "bead",
-        "color": "#b4451f",
-        "size": 0.07
+        "char": "4",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
       },
-      "position": "0.120 0.520 -0.940"
+      "position": "2.31 1.95 -5.7",
+      "arrive": "pop"
     },
     {
-      "id": "p9",
-      "build": "counter",
+      "id": "tile5",
+      "build": "numbertile",
+      "contact": false,
       "params": {
-        "shape": "bead",
-        "color": "#6a9955",
-        "size": 0.07
+        "char": "5",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#cf1414"
       },
-      "position": "0.310 0.520 -0.780"
+      "position": "3.26 1.95 -5.7",
+      "arrive": "pop"
     },
     {
-      "id": "p10",
-      "build": "counter",
+      "id": "tile6",
+      "build": "numbertile",
+      "contact": false,
       "params": {
-        "shape": "bead",
-        "color": "#b4451f",
-        "size": 0.07
+        "char": "6",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
       },
-      "position": "0.310 0.520 -0.940"
+      "position": "-0.54 0.65 -5.7",
+      "arrive": "pop"
     },
     {
-      "id": "tally",
-      "build": "glyph",
+      "id": "tile7",
+      "build": "numbertile",
+      "contact": false,
       "params": {
-        "char": "0",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "7",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#cf1414"
       },
-      "position": "0.000 0.520 -1.160"
+      "position": "0.41 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile8",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "8",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "1.36 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile9",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "9",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#cf1414"
+      },
+      "position": "2.31 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tile10",
+      "build": "numbertile",
+      "contact": false,
+      "params": {
+        "char": "10",
+        "width": 0.8,
+        "height": 0.72,
+        "color": "#1557d6"
+      },
+      "position": "3.26 0.65 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordOdd",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ODD",
+        "height": 0.46,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.26 -5.75"
+    },
+    {
+      "id": "hindiOdd",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "विषम",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordEven",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EVEN",
+        "height": 0.46,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.44 1.26 -5.75"
+    },
+    {
+      "id": "hindiEven",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सम",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-2.465 0.74 -5.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball1",
+      "model": "realsoccerball",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "ball2",
+      "model": "realsoccerball",
+      "position": "-0.54 0.65 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "ball3",
+      "model": "realsoccerball",
+      "position": "0.41 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "ball4",
+      "model": "realsoccerball",
+      "position": "0.41 0.65 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "ball5",
+      "model": "realsoccerball",
+      "position": "1.36 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "ball6",
+      "model": "realsoccerball",
+      "position": "1.36 0.65 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "ball7",
+      "model": "realsoccerball",
+      "position": "2.31 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "ball8",
+      "model": "realsoccerball",
+      "position": "2.31 0.65 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "ball9",
+      "model": "realsoccerball",
+      "position": "3.26 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "ball10",
+      "model": "realsoccerball",
+      "position": "3.26 0.65 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "pair1",
+      "build": "pairlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "top": 1,
+        "color": "#1557d6"
+      },
+      "position": "-0.54 1.9 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "left1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#cf1414"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "pair2",
+      "build": "pairlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "top": 3,
+        "color": "#1557d6"
+      },
+      "position": "0.41 1.9 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "left2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#cf1414"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "pair3",
+      "build": "pairlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "top": 5,
+        "color": "#1557d6"
+      },
+      "position": "1.36 1.9 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "left3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#cf1414"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "pair4",
+      "build": "pairlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "top": 7,
+        "color": "#1557d6"
+      },
+      "position": "2.31 1.9 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "left4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 7,
+        "color": "#cf1414"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "pair5",
+      "build": "pairlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "top": 9,
+        "color": "#1557d6"
+      },
+      "position": "3.26 1.9 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "left5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 9,
+        "color": "#cf1414"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "num1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 1.05,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-2.4 2 -5.68"
+    },
+    {
+      "id": "num2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "2",
+        "height": 1.05,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.4 2 -5.68"
+    },
+    {
+      "id": "num3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 1.05,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-2.4 2 -5.68"
+    },
+    {
+      "id": "num4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 1.05,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.4 2 -5.68"
+    },
+    {
+      "id": "num5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 1.05,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-2.4 2 -5.68"
+    },
+    {
+      "id": "num6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 1.05,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.4 2 -5.68"
+    },
+    {
+      "id": "num7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "7",
+        "height": 1.05,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-2.4 2 -5.68"
+    },
+    {
+      "id": "num8",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "8",
+        "height": 1.05,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.4 2 -5.68"
+    },
+    {
+      "id": "num9",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "9",
+        "height": 1.05,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#cf1414",
+        "shadow": false
+      },
+      "position": "-2.4 2 -5.68"
+    },
+    {
+      "id": "num10",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "10",
+        "height": 1.05,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1557d6",
+        "shadow": false
+      },
+      "position": "-2.4 2 -5.68"
     }
   ],
   "steps": [
     {
+      "duration": 8500,
+      "script": {
+        "hi": "नमस्ते बच्चो! कुछ संख्याएँ विषम होती हैं, और कुछ सम। चलो देखें।",
+        "en": "Hello kids! Some numbers are odd, and some are even. Let us see.",
+        "mr": "नमस्ते मुलांनो! काही संख्या विषम असतात, आणि काही सम. चला बघूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! କିଛି ସଂଖ୍ୟା ଅଯୁଗ୍ମ, ଆଉ କିଛି ଯୁଗ୍ମ। ଆସ ଦେଖିବା।"
+      },
+      "audio": "math-lkg-odd-even-s01.mp3",
       "show": [
-        "p1",
-        "tally"
-      ],
-      "tally": 1,
-      "highlight": "p1",
-      "duration": 5000,
+        "cover",
+        "titleOdd",
+        "titleEven",
+        "titleHindi",
+        "tile1",
+        "tile2",
+        "tile3",
+        "tile4",
+        "tile5",
+        "tile6",
+        "tile7",
+        "tile8",
+        "tile9",
+        "tile10"
+      ]
+    },
+    {
+      "duration": 5500,
       "script": {
         "hi": "1 — विषम।",
         "en": "1 — odd, one is left over.",
         "mr": "1 — विषम, एक उरतो.",
         "or": "1 — ଅଯୁଗ୍ମ, ଗୋଟିଏ ବଳିଯାଏ।"
       },
-      "audio": "math-lkg-odd-even-s01.mp3"
+      "audio": "math-lkg-odd-even-s02.mp3",
+      "show": [
+        "cover",
+        "num1",
+        "wordOdd",
+        "hindiOdd",
+        "ball1",
+        "left1"
+      ],
+      "highlight": "ball1"
     },
     {
-      "show": [
-        "p1",
-        "p2",
-        "tally"
-      ],
-      "tally": 2,
-      "highlight": "p2",
       "duration": 6000,
       "script": {
         "hi": "2 — सम।",
@@ -146,36 +694,40 @@
         "mr": "2 — सम, प्रत्येकाला जोडी आहे.",
         "or": "2 — ଯୁଗ୍ମ, ସମସ୍ତଙ୍କର ଯୋଡ଼ି ଅଛି।"
       },
-      "audio": "math-lkg-odd-even-s02.mp3"
+      "audio": "math-lkg-odd-even-s03.mp3",
+      "show": [
+        "cover",
+        "num2",
+        "wordEven",
+        "hindiEven",
+        "ball1",
+        "ball2",
+        "pair1"
+      ]
     },
     {
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "tally"
-      ],
-      "tally": 3,
-      "highlight": "p3",
-      "duration": 5000,
+      "duration": 5500,
       "script": {
         "hi": "3 — विषम।",
         "en": "3 — odd, one is left over.",
         "mr": "3 — विषम, एक उरतो.",
         "or": "3 — ଅଯୁଗ୍ମ, ଗୋଟିଏ ବଳିଯାଏ।"
       },
-      "audio": "math-lkg-odd-even-s03.mp3"
+      "audio": "math-lkg-odd-even-s04.mp3",
+      "show": [
+        "cover",
+        "num3",
+        "wordOdd",
+        "hindiOdd",
+        "ball1",
+        "ball2",
+        "ball3",
+        "pair1",
+        "left2"
+      ],
+      "highlight": "ball3"
     },
     {
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "tally"
-      ],
-      "tally": 4,
-      "highlight": "p4",
       "duration": 6000,
       "script": {
         "hi": "4 — सम।",
@@ -183,19 +735,21 @@
         "mr": "4 — सम, प्रत्येकाला जोडी आहे.",
         "or": "4 — ଯୁଗ୍ମ, ସମସ୍ତଙ୍କର ଯୋଡ଼ି ଅଛି।"
       },
-      "audio": "math-lkg-odd-even-s04.mp3"
+      "audio": "math-lkg-odd-even-s05.mp3",
+      "show": [
+        "cover",
+        "num4",
+        "wordEven",
+        "hindiEven",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "pair1",
+        "pair2"
+      ]
     },
     {
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "tally"
-      ],
-      "tally": 5,
-      "highlight": "p5",
       "duration": 5500,
       "script": {
         "hi": "5 — विषम।",
@@ -203,20 +757,24 @@
         "mr": "5 — विषम, एक उरतो.",
         "or": "5 — ଅଯୁଗ୍ମ, ଗୋଟିଏ ବଳିଯାଏ।"
       },
-      "audio": "math-lkg-odd-even-s05.mp3"
+      "audio": "math-lkg-odd-even-s06.mp3",
+      "show": [
+        "cover",
+        "num5",
+        "wordOdd",
+        "hindiOdd",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "pair1",
+        "pair2",
+        "left3"
+      ],
+      "highlight": "ball5"
     },
     {
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6",
-        "tally"
-      ],
-      "tally": 6,
-      "highlight": "p6",
       "duration": 6000,
       "script": {
         "hi": "6 — सम।",
@@ -224,68 +782,80 @@
         "mr": "6 — सम, प्रत्येकाला जोडी आहे.",
         "or": "6 — ଯୁଗ୍ମ, ସମସ୍ତଙ୍କର ଯୋଡ଼ି ଅଛି।"
       },
-      "audio": "math-lkg-odd-even-s06.mp3"
+      "audio": "math-lkg-odd-even-s07.mp3",
+      "show": [
+        "cover",
+        "num6",
+        "wordEven",
+        "hindiEven",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "ball6",
+        "pair1",
+        "pair2",
+        "pair3"
+      ]
     },
     {
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6",
-        "p7",
-        "tally"
-      ],
-      "tally": 7,
-      "highlight": "p7",
-      "duration": 5000,
+      "duration": 5500,
       "script": {
         "hi": "7 — विषम।",
         "en": "7 — odd, one is left over.",
         "mr": "7 — विषम, एक उरतो.",
         "or": "7 — ଅଯୁଗ୍ମ, ଗୋଟିଏ ବଳିଯାଏ।"
       },
-      "audio": "math-lkg-odd-even-s07.mp3"
+      "audio": "math-lkg-odd-even-s08.mp3",
+      "show": [
+        "cover",
+        "num7",
+        "wordOdd",
+        "hindiOdd",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "ball6",
+        "ball7",
+        "pair1",
+        "pair2",
+        "pair3",
+        "left4"
+      ],
+      "highlight": "ball7"
     },
     {
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6",
-        "p7",
-        "p8",
-        "tally"
-      ],
-      "tally": 8,
-      "highlight": "p8",
-      "duration": 5500,
+      "duration": 6000,
       "script": {
         "hi": "8 — सम।",
         "en": "8 — even, every one has a pair.",
         "mr": "8 — सम, प्रत्येकाला जोडी आहे.",
         "or": "8 — ଯୁଗ୍ମ, ସମସ୍ତଙ୍କର ଯୋଡ଼ି ଅଛି।"
       },
-      "audio": "math-lkg-odd-even-s08.mp3"
+      "audio": "math-lkg-odd-even-s09.mp3",
+      "show": [
+        "cover",
+        "num8",
+        "wordEven",
+        "hindiEven",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "ball6",
+        "ball7",
+        "ball8",
+        "pair1",
+        "pair2",
+        "pair3",
+        "pair4"
+      ]
     },
     {
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6",
-        "p7",
-        "p8",
-        "p9",
-        "tally"
-      ],
-      "tally": 9,
-      "highlight": "p9",
       "duration": 5500,
       "script": {
         "hi": "9 — विषम।",
@@ -293,32 +863,59 @@
         "mr": "9 — विषम, एक उरतो.",
         "or": "9 — ଅଯୁଗ୍ମ, ଗୋଟିଏ ବଳିଯାଏ।"
       },
-      "audio": "math-lkg-odd-even-s09.mp3"
+      "audio": "math-lkg-odd-even-s10.mp3",
+      "show": [
+        "cover",
+        "num9",
+        "wordOdd",
+        "hindiOdd",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "ball6",
+        "ball7",
+        "ball8",
+        "ball9",
+        "pair1",
+        "pair2",
+        "pair3",
+        "pair4",
+        "left5"
+      ],
+      "highlight": "ball9"
     },
     {
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6",
-        "p7",
-        "p8",
-        "p9",
-        "p10",
-        "tally"
-      ],
-      "tally": 10,
-      "highlight": "p10",
-      "duration": 5500,
+      "duration": 6000,
       "script": {
         "hi": "10 — सम।",
         "en": "10 — even, every one has a pair.",
         "mr": "10 — सम, प्रत्येकाला जोडी आहे.",
         "or": "10 — ଯୁଗ୍ମ, ସମସ୍ତଙ୍କର ଯୋଡ଼ି ଅଛି।"
       },
-      "audio": "math-lkg-odd-even-s10.mp3"
+      "audio": "math-lkg-odd-even-s11.mp3",
+      "show": [
+        "cover",
+        "num10",
+        "wordEven",
+        "hindiEven",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "ball6",
+        "ball7",
+        "ball8",
+        "ball9",
+        "ball10",
+        "pair1",
+        "pair2",
+        "pair3",
+        "pair4",
+        "pair5"
+      ]
     }
   ]
 }

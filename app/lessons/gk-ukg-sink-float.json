@@ -1,69 +1,366 @@
 {
   "id": "gk-ukg-sink-float",
-  "template": "compare",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "pondside",
+  "notes": "Sink and float, with a clear tub of water on a low wooden stand by a pond. \"Hello kids!\" first, then \"This is a tub of water\". Then four real things are dropped in ONE at a time: the apple bobs back up and floats, the egg goes slowly to the bottom, the coconut floats, the spoon sinks; over the tub hangs FLOATS or SINKS in solid letters and in Hindi. Last, all four go in together and each finds its place: apple and coconut on top (left), egg and spoon on the bottom (right). The tub is drawn and clear so the child sees into the water from the side (glasstub and ripple, app/src/builders/tubwater.js); the falling is arrive: float / sink (app/src/behaviours/arrive.js). The things are real models made about five times their real size. Words and layout both come from tools/build/sinkfloat.js: change them there.",
+  "budget": {
+    "distinctProps": 10,
+    "why": "Ten models stand round the pond (mango tree, the far tree of the tree line, lotus, bulrush, boulder, rocks, duck, thatched hut, banana plant, daisies) where a place is allowed four: a pond with one tree beside it is a puddle in a lawn. All are light; the heaviest is the boulder at 4,500 triangles. The lesson adds five small ones: the wooden stand, and the apple, egg, coconut and spoon that go into the tub."
+  },
   "objects": [
     {
+      "id": "stand",
+      "model": "realwoodplatform",
+      "position": "0 0 -3.4",
+      "rotation": "0 0 0",
+      "scale": "0.8 0.8 0.8"
+    },
+    {
       "id": "tub",
-      "build": "tub",
+      "build": "glasstub",
+      "contact": false,
       "params": {
-        "radius": 0.46,
-        "height": 0.24,
-        "opacity": 0.4
+        "radius": 1,
+        "height": 0.95,
+        "level": 0.8
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "0 0.24 -3.4"
+    },
+    {
+      "id": "wordTub",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TUB",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -4.8"
+    },
+    {
+      "id": "hindiTub",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टब",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFloats",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLOATS",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -4.8"
+    },
+    {
+      "id": "hindiFloats",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तैरता है",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSinks",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SINKS",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -4.8"
+    },
+    {
+      "id": "hindiSinks",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डूबता है",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFloatsLast",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLOATS",
+        "height": 0.39,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.4 2.55 -4.8"
+    },
+    {
+      "id": "hindiFloatsLast",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तैरता है",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-1.4 1.85 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSinksLast",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SINKS",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.4 2.55 -4.8"
+    },
+    {
+      "id": "hindiSinksLast",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डूबता है",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "1.4 1.85 -4.8",
+      "arrive": "pop"
     },
     {
       "id": "apple",
       "model": "realapple",
-      "position": "0.000 0.631 -0.850",
-      "ring": 0.098,
-      "scale": "2.325 2.325 2.325",
-      "name": {
-        "en": "Floats",
-        "hi": "तैरता है"
+      "position": "0 0.748 -3.4",
+      "rotation": "0 20 0",
+      "scale": "5.25 5.25 5.25",
+      "contact": false,
+      "arrive": {
+        "how": "float",
+        "from": 1.702,
+        "depth": 0.16
       }
+    },
+    {
+      "id": "appleRings",
+      "build": "ripple",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.9,
+        "wait": 0.6,
+        "rest": 0.3
+      },
+      "position": "0 1.006 -3.4"
     },
     {
       "id": "egg",
       "model": "realegg",
-      "position": "0.000 0.550 -0.850",
-      "ring": 0.056,
-      "scale": "2.000 2.000 2.000",
-      "name": {
-        "en": "Sinks",
-        "hi": "डूबता है"
+      "position": "0.16 0.4 -3.4",
+      "rotation": "0 0 90",
+      "scale": "5.333 5.333 5.333",
+      "contact": false,
+      "arrive": {
+        "how": "sink",
+        "from": 1.45,
+        "depth": 0.5996666666666667
       }
+    },
+    {
+      "id": "eggRings",
+      "build": "ripple",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.9,
+        "wait": 0.6,
+        "rest": 0.05
+      },
+      "position": "0 1.006 -3.4"
     },
     {
       "id": "coconut",
       "model": "realcoconut",
-      "position": "0.000 0.595 -0.850",
-      "ring": 0.121,
-      "scale": "1.857 1.857 1.857",
-      "name": {
-        "en": "Floats",
-        "hi": "तैरता है"
+      "position": "0 0.714 -3.4",
+      "rotation": "0 20 0",
+      "scale": "3.714 3.714 3.714",
+      "contact": false,
+      "arrive": {
+        "how": "float",
+        "from": 1.736,
+        "depth": 0.16
       }
+    },
+    {
+      "id": "coconutRings",
+      "build": "ripple",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.9,
+        "wait": 0.6,
+        "rest": 0.3
+      },
+      "position": "0 1.006 -3.4"
     },
     {
       "id": "spoon",
       "model": "realspoon",
-      "position": "0.000 0.550 -0.850",
-      "ring": 0.198,
-      "scale": "2.00 2.00 2.00",
-      "name": {
-        "en": "Sinks",
-        "hi": "डूबता है"
+      "position": "0 0.325 -3.4",
+      "rotation": "32 0 0",
+      "scale": "5 5 5",
+      "contact": false,
+      "arrive": {
+        "how": "sink",
+        "from": 1.45,
+        "depth": 0.675
       }
+    },
+    {
+      "id": "spoonRings",
+      "build": "ripple",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.9,
+        "wait": 0.6,
+        "rest": 0.05
+      },
+      "position": "0 1.006 -3.4"
+    },
+    {
+      "id": "appleLast",
+      "model": "realapple",
+      "position": "-0.6 0.748 -3.4",
+      "rotation": "0 20 0",
+      "scale": "5.25 5.25 5.25",
+      "contact": false,
+      "arrive": {
+        "how": "float",
+        "from": 1.702,
+        "depth": 0.16
+      },
+      "castShadow": false
+    },
+    {
+      "id": "eggLast",
+      "model": "realegg",
+      "position": "0.04 0.4 -3.1",
+      "rotation": "0 0 90",
+      "scale": "5.333 5.333 5.333",
+      "contact": false,
+      "arrive": {
+        "how": "sink",
+        "from": 1.45,
+        "depth": 0.5996666666666667
+      },
+      "castShadow": false
+    },
+    {
+      "id": "coconutLast",
+      "model": "realcoconut",
+      "position": "-0.1 0.714 -3.4",
+      "rotation": "0 20 0",
+      "scale": "3.714 3.714 3.714",
+      "contact": false,
+      "arrive": {
+        "how": "float",
+        "from": 1.736,
+        "depth": 0.16
+      },
+      "castShadow": false
+    },
+    {
+      "id": "spoonLast",
+      "model": "realspoon",
+      "position": "0.42 0.325 -3.5",
+      "rotation": "32 0 0",
+      "scale": "5 5 5",
+      "contact": false,
+      "arrive": {
+        "how": "sink",
+        "from": 1.45,
+        "depth": 0.675
+      },
+      "castShadow": false
+    },
+    {
+      "id": "lastRings",
+      "build": "ripple",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.9,
+        "wait": 0.6,
+        "rest": 0.3
+      },
+      "position": "0 1.006 -3.4"
     }
   ],
   "steps": [
     {
+      "duration": 6500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम पानी से खेलेंगे।",
+        "en": "Hello kids! Today we will play with water.",
+        "mr": "नमस्ते मुलांनो! आज आपण पाण्याशी खेळूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ପାଣି ସହ ଖେଳିବା।"
+      },
+      "audio": "gk-ukg-sink-float-s01.mp3",
       "show": [
+        "stand",
         "tub"
-      ],
-      "highlight": "tub",
+      ]
+    },
+    {
       "duration": 8500,
       "script": {
         "hi": "यह पानी का टब है। देखें क्या तैरता है, क्या डूबता है।",
@@ -71,67 +368,108 @@
         "mr": "हा पाण्याचा टब आहे. बघूया काय तरंगतं आणि काय बुडतं.",
         "or": "ଏହା ଏକ ପାଣି ଟବ। ଆସ ଦେଖିବା କଣ ଭାସେ ଆଉ କଣ ବୁଡ଼େ।"
       },
-      "audio": "gk-ukg-sink-float-s01.mp3"
+      "audio": "gk-ukg-sink-float-s02.mp3",
+      "show": [
+        "stand",
+        "tub",
+        "wordTub",
+        "hindiTub"
+      ]
     },
     {
-      "show": [
-        "tub",
-        "apple"
-      ],
-      "highlight": "apple",
-      "duration": 7500,
+      "duration": 8000,
       "script": {
         "hi": "सेब तैरता है — पानी के ऊपर रहता है।",
         "en": "The apple floats — it stays on top of the water.",
         "mr": "सफरचंद तरंगतं — ते पाण्यावर राहतं.",
         "or": "ସେଓ ଭାସେ — ଏହା ପାଣି ଉପରେ ରହେ।"
       },
-      "audio": "gk-ukg-sink-float-s02.mp3"
+      "audio": "gk-ukg-sink-float-s03.mp3",
+      "show": [
+        "stand",
+        "tub",
+        "wordFloats",
+        "hindiFloats",
+        "apple",
+        "appleRings"
+      ]
     },
     {
-      "show": [
-        "tub",
-        "egg"
-      ],
-      "highlight": "egg",
-      "duration": 7500,
+      "duration": 8000,
       "script": {
         "hi": "अंडा डूब जाता है — नीचे बैठ जाता है।",
         "en": "The egg sinks — it goes to the bottom.",
         "mr": "अंडं बुडतं — ते तळाशी जातं.",
         "or": "ଅଣ୍ଡା ବୁଡ଼େ — ଏହା ତଳକୁ ଚାଲିଯାଏ।"
       },
-      "audio": "gk-ukg-sink-float-s03.mp3"
+      "audio": "gk-ukg-sink-float-s04.mp3",
+      "show": [
+        "stand",
+        "tub",
+        "wordSinks",
+        "hindiSinks",
+        "egg",
+        "eggRings"
+      ]
     },
     {
-      "show": [
-        "tub",
-        "coconut"
-      ],
-      "highlight": "coconut",
-      "duration": 7500,
+      "duration": 8000,
       "script": {
         "hi": "नारियल तैरता है — पानी के ऊपर रहता है।",
         "en": "The coconut floats — it stays on top of the water.",
         "mr": "नारळ तरंगतो — तो पाण्यावर राहतो.",
         "or": "ନଡ଼ିଆ ଭାସେ — ଏହା ପାଣି ଉପରେ ରହେ।"
       },
-      "audio": "gk-ukg-sink-float-s04.mp3"
+      "audio": "gk-ukg-sink-float-s05.mp3",
+      "show": [
+        "stand",
+        "tub",
+        "wordFloats",
+        "hindiFloats",
+        "coconut",
+        "coconutRings"
+      ]
     },
     {
-      "show": [
-        "tub",
-        "spoon"
-      ],
-      "highlight": "spoon",
-      "duration": 7500,
+      "duration": 8000,
       "script": {
         "hi": "चम्मच डूब जाता है — नीचे बैठ जाता है।",
         "en": "The spoon sinks — it goes to the bottom.",
         "mr": "चमचा बुडतो — तो तळाशी जातो.",
         "or": "ଚାମଚ ବୁଡ଼େ — ଏହା ତଳକୁ ଚାଲିଯାଏ।"
       },
-      "audio": "gk-ukg-sink-float-s05.mp3"
+      "audio": "gk-ukg-sink-float-s06.mp3",
+      "show": [
+        "stand",
+        "tub",
+        "wordSinks",
+        "hindiSinks",
+        "spoon",
+        "spoonRings"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "सेब और नारियल तैरते हैं। अंडा और चम्मच डूब जाते हैं।",
+        "en": "The apple and the coconut float. The egg and the spoon sink.",
+        "mr": "सफरचंद आणि नारळ तरंगतात. अंडं आणि चमचा बुडतात.",
+        "or": "ସେଓ ଆଉ ନଡ଼ିଆ ଭାସେ। ଅଣ୍ଡା ଆଉ ଚାମଚ ବୁଡ଼େ।"
+      },
+      "audio": "gk-ukg-sink-float-s07.mp3",
+      "show": [
+        "stand",
+        "tub",
+        "wordFloatsLast",
+        "hindiFloatsLast",
+        "wordSinksLast",
+        "hindiSinksLast",
+        "appleLast",
+        "eggLast",
+        "coconutLast",
+        "spoonLast",
+        "lastRings"
+      ]
     }
   ]
 }

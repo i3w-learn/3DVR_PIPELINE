@@ -1,77 +1,620 @@
 {
   "id": "evs-ukg-germination",
-  "template": "sequence",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "gardenbed",
+  "next": "evs-ukg-flowers",
+  "notes": "How a seed grows into a plant, in the flower garden. A low grass bank is cut open towards the child, so they see the earth inside it; the top edge of the cut is the ground line. \"Hello kids!\" first, with a seed lying on the grass. Then ONE seed in ONE place in the earth, and step by step it grows: the seed, then a root coming out of it and going down, then a shoot climbing and breaking the ground bent over in a hook, then two leaves open on it (a seedling), then a plant with its roots spread in the earth under it. Each stage has its name over it and a red arrow at what is new. The last step sets all five side by side along the bank, seed to plant, under GERMINATION. The seed, the seedling and the plant are real models, far bigger than life so that a seed can be seen; the root and the pale stalk under the ground are drawn (app/src/builders/sprouting.js). It was a `sequence` lesson with five drawn blocks of soil in a row on a table; it is `identify` now because each stage is several things shown together. The six old sentences are kept word for word. Words and layout both come from tools/build/germination.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 190,
+    "distinctProps": 9,
+    "why": "One seed is placed at each of its five stages and then all five again side by side for the last step, but a step shows one stage (the last shows five); the checker counts them all at once, and twice over because the garden has sun shadows. Nine models stand in the garden (sunflowers, daisies, yellow flowers, park bench, mango tree, far mango tree, boulder, fern, lotus, bulrush, fence) where a place is allowed four: it is the garden of the insects lesson with the bank of earth in place of the stump, and a garden with four things in it is a lawn. The bank, the roots and the stalks are drawn by builders and download nothing."
+  },
   "objects": [
     {
-      "id": "seed",
-      "build": "sprout",
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "stage": 1,
-        "size": 0.2
+        "char": "SEED",
+        "height": 0.49,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.540 0.520 -0.800",
-      "name": {
-        "en": "Seed",
-        "hi": "बीज"
-      }
+      "position": "-1.902 4.16 -4.4"
     },
     {
-      "id": "root",
-      "build": "sprout",
+      "id": "wordHelloPart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "stage": 2,
-        "size": 0.2
+        "char": "TO",
+        "height": 0.49,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.270 0.520 -0.800",
-      "name": {
-        "en": "Root",
-        "hi": "जड़"
-      }
+      "position": "-0.259 4.16 -4.4"
     },
     {
-      "id": "shoot",
-      "build": "sprout",
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "stage": 3,
-        "size": 0.2
+        "char": "PLANT",
+        "height": 0.49,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.000 0.520 -0.800",
-      "name": {
-        "en": "Shoot",
-        "hi": "अंकुर"
-      }
+      "position": "1.642 4.16 -4.4"
     },
     {
-      "id": "seedling",
-      "build": "sprout",
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "stage": 4,
-        "size": 0.2
+        "char": "बीज से पौधा",
+        "height": 0.45,
+        "card": "#fff3b0"
       },
-      "position": "0.270 0.520 -0.800",
-      "name": {
-        "en": "Seedling",
-        "hi": "नन्हा पौधा"
-      }
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
     },
     {
-      "id": "plant",
-      "build": "sprout",
+      "id": "helloSeed",
+      "model": "realbeanseed",
+      "position": "0 1.1 -3.55",
+      "rotation": "0 0 -18",
+      "scale": "31.5 31.5 31.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSeed",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "stage": 5,
-        "size": 0.2
+        "char": "SEED",
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8a4a12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.540 0.520 -0.800",
-      "name": {
-        "en": "Plant",
-        "hi": "पौधा"
-      }
+      "position": "0 4.16 -4.4"
+    },
+    {
+      "id": "hindiSeed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बीज",
+        "height": 0.45,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "seedSeed",
+      "model": "realbeanseed",
+      "contact": false,
+      "position": "0 0.575 -3.14",
+      "rotation": "0 0 -18",
+      "scale": "21 21 21",
+      "arrive": "pop"
+    },
+    {
+      "id": "seedArrow",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.5,
+        "from": 0,
+        "color": "#e8200c"
+      },
+      "position": "0.3 0.68 -3.08",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRoot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROOT",
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.16 -4.4"
+    },
+    {
+      "id": "hindiRoot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जड़",
+        "height": 0.45,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "rootSeed",
+      "model": "realbeanseed",
+      "contact": false,
+      "position": "0 0.562 -3.14",
+      "rotation": "0 0 -18",
+      "scale": "23.52 23.52 23.52",
+      "arrive": "pop"
+    },
+    {
+      "id": "rootRoot",
+      "build": "rootgrow",
+      "contact": false,
+      "params": {
+        "deep": 0.42,
+        "thick": 0.06,
+        "color": "#f3ead2",
+        "seed": 4
+      },
+      "position": "0 0.609 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "rootArrow",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.5,
+        "from": 0,
+        "color": "#e8200c"
+      },
+      "position": "0.1 0.34 -3.08",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordShoot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHOOT",
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.16 -4.4"
+    },
+    {
+      "id": "hindiShoot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंकुर",
+        "height": 0.45,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "shootSeed",
+      "model": "realbeanseed",
+      "contact": false,
+      "position": "0 0.562 -3.14",
+      "rotation": "0 0 -18",
+      "scale": "23.52 23.52 23.52",
+      "arrive": "pop"
+    },
+    {
+      "id": "shootRoot",
+      "build": "rootgrow",
+      "contact": false,
+      "params": {
+        "deep": 0.5,
+        "thick": 0.065,
+        "spread": 0.26,
+        "side": 2,
+        "color": "#f3ead2",
+        "seed": 4
+      },
+      "position": "0 0.609 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "shootStalk",
+      "build": "shootgrow",
+      "contact": false,
+      "params": {
+        "tall": 0.649,
+        "thick": 0.06,
+        "taper": 0.8,
+        "hook": true,
+        "color": "#efe8c6",
+        "top": "#a8cc63"
+      },
+      "position": "0.02 0.731 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "shootArrow",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.5,
+        "from": 0,
+        "color": "#e8200c"
+      },
+      "position": "0.24 1.32 -3.08",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSeedling",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SEEDLING",
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.16 -4.4"
+    },
+    {
+      "id": "hindiSeedling",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नन्हा पौधा",
+        "height": 0.45,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "seedlingSeed",
+      "model": "realbeanseed",
+      "contact": false,
+      "position": "0 0.57 -3.14",
+      "rotation": "0 0 -18",
+      "scale": "22.05 22.05 22.05",
+      "arrive": "pop"
+    },
+    {
+      "id": "seedlingRoot",
+      "build": "rootgrow",
+      "contact": false,
+      "params": {
+        "deep": 0.62,
+        "thick": 0.07,
+        "spread": 0.42,
+        "side": 4,
+        "color": "#f3ead2",
+        "seed": 4
+      },
+      "position": "0 0.614 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "seedlingStalk",
+      "build": "shootgrow",
+      "contact": false,
+      "params": {
+        "tall": 0.394,
+        "thick": 0.055,
+        "taper": 0.55,
+        "hook": false,
+        "color": "#efe8c6",
+        "top": "#a8cc63"
+      },
+      "position": "0.02 0.726 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "seedlingGrown",
+      "model": "realsprout",
+      "contact": false,
+      "position": "0.02 1.095 -3.25",
+      "scale": "7.083 7.083 7.083",
+      "arrive": "pop"
+    },
+    {
+      "id": "seedlingArrow",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.5,
+        "from": 0,
+        "color": "#e8200c"
+      },
+      "position": "0.44 1.87 -3.08",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPlant",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLANT",
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.16 -4.4"
+    },
+    {
+      "id": "hindiPlant",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पौधा",
+        "height": 0.45,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "plantRoot",
+      "build": "rootgrow",
+      "contact": false,
+      "params": {
+        "deep": 0.9,
+        "thick": 0.1,
+        "spread": 0.95,
+        "side": 8,
+        "color": "#f3ead2",
+        "seed": 3
+      },
+      "position": "0 1.09 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "plantGrown",
+      "model": "realyoungplant",
+      "contact": false,
+      "position": "0 1.095 -3.25",
+      "scale": "4.571 4.571 4.571",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordAll",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GERMINATION",
+        "height": 0.39,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.16 -4.4"
+    },
+    {
+      "id": "hindiAll",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंकुरण",
+        "height": 0.45,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "all1Seed",
+      "model": "realbeanseed",
+      "contact": false,
+      "position": "-1.85 0.575 -3.14",
+      "rotation": "0 0 -18",
+      "scale": "21 21 21",
+      "arrive": "pop"
+    },
+    {
+      "id": "all2Seed",
+      "model": "realbeanseed",
+      "contact": false,
+      "position": "-1.22 0.562 -3.14",
+      "rotation": "0 0 -18",
+      "scale": "23.52 23.52 23.52",
+      "arrive": "pop"
+    },
+    {
+      "id": "all2Root",
+      "build": "rootgrow",
+      "contact": false,
+      "params": {
+        "deep": 0.42,
+        "thick": 0.06,
+        "color": "#f3ead2",
+        "seed": 16
+      },
+      "position": "-1.22 0.609 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "all3Seed",
+      "model": "realbeanseed",
+      "contact": false,
+      "position": "-0.58 0.562 -3.14",
+      "rotation": "0 0 -18",
+      "scale": "23.52 23.52 23.52",
+      "arrive": "pop"
+    },
+    {
+      "id": "all3Root",
+      "build": "rootgrow",
+      "contact": false,
+      "params": {
+        "deep": 0.5,
+        "thick": 0.065,
+        "spread": 0.26,
+        "side": 2,
+        "color": "#f3ead2",
+        "seed": 10
+      },
+      "position": "-0.58 0.609 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "all3Stalk",
+      "build": "shootgrow",
+      "contact": false,
+      "params": {
+        "tall": 0.649,
+        "thick": 0.06,
+        "taper": 0.8,
+        "hook": true,
+        "color": "#efe8c6",
+        "top": "#a8cc63"
+      },
+      "position": "-0.56 0.731 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "all4Seed",
+      "model": "realbeanseed",
+      "contact": false,
+      "position": "0.14 0.57 -3.14",
+      "rotation": "0 0 -18",
+      "scale": "22.05 22.05 22.05",
+      "arrive": "pop"
+    },
+    {
+      "id": "all4Root",
+      "build": "rootgrow",
+      "contact": false,
+      "params": {
+        "deep": 0.62,
+        "thick": 0.07,
+        "spread": 0.42,
+        "side": 4,
+        "color": "#f3ead2",
+        "seed": 5
+      },
+      "position": "0.14 0.614 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "all4Stalk",
+      "build": "shootgrow",
+      "contact": false,
+      "params": {
+        "tall": 0.394,
+        "thick": 0.055,
+        "taper": 0.55,
+        "hook": false,
+        "color": "#efe8c6",
+        "top": "#a8cc63"
+      },
+      "position": "0.16 0.726 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "all4Grown",
+      "model": "realsprout",
+      "contact": false,
+      "position": "0.16 1.095 -3.25",
+      "scale": "7.083 7.083 7.083",
+      "arrive": "pop"
+    },
+    {
+      "id": "all5Root",
+      "build": "rootgrow",
+      "contact": false,
+      "params": {
+        "deep": 0.594,
+        "thick": 0.066,
+        "spread": 0.627,
+        "side": 8,
+        "color": "#f3ead2",
+        "seed": 17
+      },
+      "position": "1.36 1.09 -3.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "all5Grown",
+      "model": "realyoungplant",
+      "contact": false,
+      "position": "1.36 1.095 -3.25",
+      "scale": "3.017 3.017 3.017",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "at": "seed",
+      "duration": 8000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो देखें, बीज से पौधा कैसे बनता है।",
+        "en": "Hello kids! Let us see how a seed grows into a plant.",
+        "mr": "नमस्ते मुलांनो! चला बघूया, बीपासून रोप कसं तयार होतं.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ ଦେଖିବା, ମଞ୍ଜିରୁ ଗଛ କିପରି ହୁଏ।"
+      },
+      "audio": "evs-ukg-germination-s01.mp3",
+      "show": [
+        "wordHelloPart1",
+        "wordHelloPart2",
+        "wordHello",
+        "hindiHello",
+        "helloSeed"
+      ]
+    },
+    {
       "duration": 9000,
       "script": {
         "hi": "यह बीज है। हम इसे मिट्टी में बोते हैं और पानी देते हैं।",
@@ -79,10 +622,15 @@
         "mr": "हे बी आहे. आपण ते मातीत पेरतो आणि पाणी घालतो.",
         "or": "ଏହା ଏକ ମଞ୍ଜି। ଆମେ ଏହାକୁ ମାଟିରେ ବୁଣୁ ଆଉ ପାଣି ଦେଉ।"
       },
-      "audio": "evs-ukg-germination-s01.mp3"
+      "audio": "evs-ukg-germination-s02.mp3",
+      "show": [
+        "wordSeed",
+        "hindiSeed",
+        "seedSeed",
+        "seedArrow"
+      ]
     },
     {
-      "at": "root",
       "duration": 9500,
       "script": {
         "hi": "बीज पानी पीकर फूलता है। उसमें से एक छोटी जड़ नीचे की ओर निकलती है।",
@@ -90,10 +638,16 @@
         "mr": "बी पाणी पिऊन फुगतं. त्यातून एक छोटंसं मूळ बाहेर येतं आणि खाली वाढतं.",
         "or": "ମଞ୍ଜି ପାଣି ପିଇ ଫୁଲିଯାଏ। ସେଥିରୁ ଗୋଟିଏ ଛୋଟ ଚେର ବାହାରି ତଳକୁ ବଢ଼େ।"
       },
-      "audio": "evs-ukg-germination-s02.mp3"
+      "audio": "evs-ukg-germination-s03.mp3",
+      "show": [
+        "wordRoot",
+        "hindiRoot",
+        "rootSeed",
+        "rootRoot",
+        "rootArrow"
+      ]
     },
     {
-      "at": "shoot",
       "duration": 9000,
       "script": {
         "hi": "अब एक अंकुर ऊपर की ओर बढ़ता है और मिट्टी से बाहर झाँकता है।",
@@ -101,10 +655,17 @@
         "mr": "आता एक अंकुर वरच्या दिशेने वाढतो आणि मातीतून बाहेर डोकावतो.",
         "or": "ଏବେ ଗୋଟିଏ ଗଜା ଉପରକୁ ବଢ଼େ ଆଉ ମାଟିରୁ ମୁହଁ କାଢ଼େ।"
       },
-      "audio": "evs-ukg-germination-s03.mp3"
+      "audio": "evs-ukg-germination-s04.mp3",
+      "show": [
+        "wordShoot",
+        "hindiShoot",
+        "shootSeed",
+        "shootRoot",
+        "shootStalk",
+        "shootArrow"
+      ]
     },
     {
-      "at": "seedling",
       "duration": 9000,
       "script": {
         "hi": "अंकुर में दो नन्ही पत्तियाँ खुलती हैं। यह नन्हा पौधा है।",
@@ -112,10 +673,18 @@
         "mr": "अंकुरावर दोन छोटी पानं उघडतात. हे रोपटं आहे.",
         "or": "ଗଜାରେ ଦୁଇଟି ଛୋଟ ପତ୍ର ଖୋଲେ। ଏହା ଏକ ଚାରା।"
       },
-      "audio": "evs-ukg-germination-s04.mp3"
+      "audio": "evs-ukg-germination-s05.mp3",
+      "show": [
+        "wordSeedling",
+        "hindiSeedling",
+        "seedlingSeed",
+        "seedlingRoot",
+        "seedlingStalk",
+        "seedlingGrown",
+        "seedlingArrow"
+      ]
     },
     {
-      "at": "plant",
       "duration": 9000,
       "script": {
         "hi": "धूप और पानी पाकर यह बड़ा पौधा बन जाता है।",
@@ -123,11 +692,15 @@
         "mr": "ऊन आणि पाणी मिळालं की ते मोठं झाड बनतं.",
         "or": "ଖରା ଆଉ ପାଣି ପାଇଲେ ଏହା ବଡ଼ ଗଛ ହୋଇଯାଏ।"
       },
-      "audio": "evs-ukg-germination-s05.mp3"
+      "audio": "evs-ukg-germination-s06.mp3",
+      "show": [
+        "wordPlant",
+        "hindiPlant",
+        "plantRoot",
+        "plantGrown"
+      ]
     },
     {
-      "at": "plant",
-      "whole": true,
       "duration": 9500,
       "script": {
         "hi": "बीज से पौधा बनने को अंकुरण कहते हैं। तुम भी एक बीज बोकर देखो!",
@@ -135,7 +708,23 @@
         "mr": "बीपासून रोप बनण्याला अंकुरण म्हणतात. तुम्हीसुद्धा एक बी पेरून बघा!",
         "or": "ମଞ୍ଜିରୁ ଗଛ ହେବାକୁ ଅଙ୍କୁରୋଦ୍ଗମ କୁହାଯାଏ। ତୁମେ ମଧ୍ୟ ଗୋଟିଏ ମଞ୍ଜି ବୁଣି ଦେଖ!"
       },
-      "audio": "evs-ukg-germination-s06.mp3"
+      "audio": "evs-ukg-germination-s07.mp3",
+      "show": [
+        "wordAll",
+        "hindiAll",
+        "all1Seed",
+        "all2Seed",
+        "all2Root",
+        "all3Seed",
+        "all3Root",
+        "all3Stalk",
+        "all4Seed",
+        "all4Root",
+        "all4Stalk",
+        "all4Grown",
+        "all5Root",
+        "all5Grown"
+      ]
     }
   ]
 }

@@ -1,157 +1,541 @@
 {
   "id": "evs-lkg-animal-habitats",
-  "template": "match",
-  "stage": "outdoor",
+  "template": "identify",
+  "stage": "villageedge",
+  "notes": "Who lives where, in a yard at the edge of a village: the village on the left, the jungle at the far end. \"Hello kids!\" first, with a dog and a cow in the yard. Then each animal alone in the middle with its name over it in solid letters and in Hindi, and after it the same animal at its home with the home's name over that (SPARROW and NEST, DOG and KENNEL, BEE and HIVE, LION and DEN, COW and SHED). The sparrow and the bee are many times life size, to be seen. Words and layout both come from tools/build/animalhomes.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 190,
+    "distinctProps": 12,
+    "why": "The checker counts everything the lesson places at once, and twice over because the yard has sun shadows; a step shows an animal and its home and no more. Twelve models stand in the yard (fence, thatched house, mud house, mango tree, jungle tree, bamboo, banana plant, fern, boulder, rocks, hay bale, wheelbarrow) where a place is allowed four: the edge of a village is a village on one side and a jungle on the other, and one kind of tree on bare ground is neither."
+  },
   "objects": [
     {
-      "id": "sparrow",
-      "model": "realsparrow",
-      "position": "-4.300 0.000 -4.200",
-      "rotation": "0 86 0",
-      "ring": 0.289,
-      "scale": "1.600 1.600 1.600",
-      "name": {
-        "en": "Sparrow",
-        "hi": "गौरैया"
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ANIMAL",
+        "height": 0.51,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "clip": "SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Look",
-      "clipSpeed": 0.8
+      "position": "-1.667 3.95 -6.4"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOMES",
+        "height": 0.51,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.75 3.95 -6.4"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जानवरों के घर",
+        "height": 0.6,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.15 -6.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "helloDog",
+      "model": "realdog",
+      "position": "-1.7 0 -3.9",
+      "rotation": "0 45 0",
+      "scale": "1.85 1.85 1.85",
+      "arrive": "pop",
+      "clip": "Animation"
+    },
+    {
+      "id": "helloCow",
+      "model": "zebu",
+      "position": "1.7 0 -5.6",
+      "rotation": "0 -55 0",
+      "scale": "1.13 1.13 1.13",
+      "arrive": "pop",
+      "clip": "Armature|CombinedAnim|Base Layer.001"
+    },
+    {
+      "id": "wordSparrow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SPARROW",
+        "height": 0.57,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#9c5a1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.2 -4.2"
+    },
+    {
+      "id": "hindiSparrow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गौरैया",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.56 -4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "sparrow",
+      "model": "realsparrow2",
+      "position": "0 0.5 -3.9",
+      "rotation": "0 20 0",
+      "scale": "5 5 5",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 22
+      },
+      "contact": false
+    },
+    {
+      "id": "stump",
+      "model": "realstump2",
+      "position": "0 0 -3.9",
+      "rotation": "0 0 0",
+      "scale": "0.69 0.69 0.69"
+    },
+    {
+      "id": "wordNest",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NEST",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#9c5a1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.101 -4.2"
+    },
+    {
+      "id": "hindiNest",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घोंसला",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.461 -4.2",
+      "arrive": "pop"
     },
     {
       "id": "nest",
       "model": "realnest",
-      "position": "-3.100 0.000 -3.300",
-      "scale": "1.865 1.865 1.865",
-      "ring": 0.464,
-      "name": {
-        "en": "Nest",
-        "hi": "घोंसला"
-      }
+      "position": "0 0.46 -3.9",
+      "rotation": "0 0 0",
+      "scale": "3.13 3.13 3.13",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "sparrowHome",
+      "model": "realsparrow2",
+      "position": "0.05 0.7 -3.95",
+      "rotation": "0 25 0",
+      "scale": "3.13 3.13 3.13",
+      "arrive": "pop",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "wordDog",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOG",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#c9820a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.152 -4.1"
+    },
+    {
+      "id": "hindiDog",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कुत्ता",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.512 -4.1",
+      "arrive": "pop"
     },
     {
       "id": "dog",
       "model": "realdog",
-      "position": "-2.200 0.000 -5.600",
-      "rotation": "0 61 0",
-      "ring": 0.71,
-      "name": {
-        "en": "Dog",
-        "hi": "कुत्ता"
+      "position": "0 0 -3.8",
+      "rotation": "0 -45 0",
+      "scale": "2.02 2.02 2.02",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 22
       },
-      "clip": "Animation",
-      "clipSpeed": 0.8
+      "clip": "Animation"
+    },
+    {
+      "id": "wordKennel",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "KENNEL",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#c9820a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.75 2.9 -5.6"
+    },
+    {
+      "id": "hindiKennel",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कुत्ताघर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-1.75 2.26 -5.6",
+      "arrive": "pop"
     },
     {
       "id": "kennel",
       "model": "realkennel",
-      "scale": "1.150 1.150 1.150",
-      "position": "-1.000 0.000 -6.400",
-      "rotation": "0 12 0",
-      "name": {
-        "en": "Kennel",
-        "hi": "कुत्ताघर"
+      "position": "-1.75 0 -5.3",
+      "rotation": "0 24 0",
+      "scale": "2 2 2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBee",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BEE",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#d98a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 1
+      "position": "0.2 2.45 -3.6"
+    },
+    {
+      "id": "hindiBee",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मधुमक्खी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.81 -3.6",
+      "arrive": "pop"
     },
     {
       "id": "bee",
-      "model": "realbee",
-      "position": "0.900 1.250 -3.600",
-      "rotation": "0 -54 0",
-      "ring": 0.069,
-      "scale": "1.600 1.600 1.600",
-      "name": {
-        "en": "Bee",
-        "hi": "मधुमक्खी"
+      "model": "realhoneybee",
+      "position": "0.2 0.75 -3.3",
+      "rotation": "0 -30 0",
+      "scale": "16 16 16",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 22
       },
-      "clip": "Fly",
-      "clipSpeed": 1.0
+      "contact": false
+    },
+    {
+      "id": "wordHive",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HIVE",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#d98a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.5 2.64 -4.6"
+    },
+    {
+      "id": "hindiHive",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छत्ता",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-1.5 2 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hiveStump",
+      "model": "realstump2",
+      "position": "-1.5 0 -4.3",
+      "rotation": "0 0 0",
+      "scale": "0.69 0.69 0.69",
+      "arrive": "pop"
     },
     {
       "id": "hive",
       "model": "realhive",
-      "scale": "1.000 1.000 1.000",
-      "position": "1.700 0.000 -4.400",
-      "name": {
-        "en": "Hive",
-        "hi": "छत्ता"
+      "position": "-1.5 0.44 -4.3",
+      "rotation": "0 0 0",
+      "scale": "1.3 1.3 1.3",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "beeToo",
+      "model": "realhoneybee",
+      "position": "-2.45 1.45 -3.9",
+      "rotation": "0 70 0",
+      "scale": "12 12 12",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "wordLion",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LION",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#d9541a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 0.6
+      "position": "0.3 2.494 -4.8"
+    },
+    {
+      "id": "hindiLion",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शेर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.3 1.854 -4.8",
+      "arrive": "pop"
     },
     {
       "id": "lion",
       "model": "reallion",
-      "position": "4.400 0.000 -7.400",
-      "rotation": "0 -76 0",
-      "ring": 1.284,
-      "name": {
-        "en": "Lion",
-        "hi": "शेर"
+      "position": "0.3 0 -4.5",
+      "rotation": "0 -50 0",
+      "scale": "1.25 1.25 1.25",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 22
       },
-      "scale": "0.861 0.861 0.861",
-      "clip": "Unreal Take",
-      "clipSpeed": 0.8
+      "clip": "Unreal Take"
+    },
+    {
+      "id": "wordDen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DEN",
+        "height": 1,
+        "depth": 0.3,
+        "drop": 3,
+        "color": "#d9541a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.5 4.282 -7.7"
+    },
+    {
+      "id": "hindiDen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "माँद",
+        "height": 0.7,
+        "card": "#fff3b0"
+      },
+      "position": "-2.5 3.402 -7.7",
+      "arrive": "pop"
     },
     {
       "id": "den",
       "model": "realden",
-      "scale": "1.270 1.270 1.270",
-      "position": "6.600 0.000 -10.200",
-      "rotation": "0 -30 0",
-      "name": {
-        "en": "Den",
-        "hi": "माँद"
+      "position": "-2.5 0 -7.4",
+      "rotation": "0 14 0",
+      "scale": "1.41 1.41 1.41",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COW",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 2.4
+      "position": "0.5 2.497 -5.1"
+    },
+    {
+      "id": "hindiCow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गाय",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.5 1.857 -5.1",
+      "arrive": "pop"
     },
     {
       "id": "cow",
       "model": "zebu",
-      "position": "-5.600 0.000 -9.400",
-      "rotation": "0 81 0",
-      "ring": 1.38,
-      "name": {
-        "en": "Cow",
-        "hi": "गाय"
+      "position": "0.5 0 -4.8",
+      "rotation": "0 -58 0",
+      "scale": "1.13 1.13 1.13",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 22
       },
-      "clip": "Armature|CombinedAnim|Base Layer.001",
-      "clipSpeed": 0.8,
-      "wander": {
-        "walk": "Armature|CombinedAnim|Base Layer.003",
-        "idle": "Armature|CombinedAnim|Base Layer.001",
-        "radius": 2.0,
-        "speed": 0.35,
-        "pause": 7000,
-        "stopDistance": 2.4,
-        "stayFor": 12000
-      }
+      "clip": "Armature|CombinedAnim|Base Layer.001"
+    },
+    {
+      "id": "wordShed",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHED",
+        "height": 1,
+        "depth": 0.3,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-3.2 4.476 -9.9"
+    },
+    {
+      "id": "hindiShed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गौशाला",
+        "height": 0.7,
+        "card": "#fff3b0"
+      },
+      "position": "-3.2 3.596 -9.9",
+      "arrive": "pop"
     },
     {
       "id": "shed",
       "model": "realbarn",
-      "position": "-7.500 0.000 -14.500",
-      "rotation": "0 27 0",
-      "ring": 3.4,
-      "scale": "1.300 1.300 1.300",
-      "name": {
-        "en": "Shed",
-        "hi": "गौशाला"
-      }
+      "position": "-3.2 0 -9.6",
+      "rotation": "0 16 0",
+      "scale": "1.03 1.03 1.03",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "duration": 10000,
+      "duration": 11500,
       "script": {
-        "hi": "हम घर में रहते हैं। जानवरों के भी घर होते हैं। देखो, कौन कहाँ रहता है।",
-        "en": "We live in a house. Animals have homes too. Let us see who lives where.",
-        "mr": "आपण घरात राहतो. प्राण्यांचीसुद्धा घरं असतात. बघूया, कोण कुठे राहतं.",
-        "or": "ଆମେ ଘରେ ରହୁ। ପଶୁମାନଙ୍କର ମଧ୍ୟ ଘର ଥାଏ। ଆସ ଦେଖିବା, କିଏ କେଉଁଠି ରହେ।"
+        "hi": "नमस्ते बच्चो! हम घर में रहते हैं। जानवरों के भी घर होते हैं। देखो, कौन कहाँ रहता है।",
+        "en": "Hello kids! We live in a house. Animals have homes too. Let us see who lives where.",
+        "mr": "नमस्ते मुलांनो! आपण घरात राहतो. प्राण्यांचीसुद्धा घरं असतात. बघूया, कोण कुठे राहतं.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆମେ ଘରେ ରହୁ। ପଶୁମାନଙ୍କର ମଧ୍ୟ ଘର ଥାଏ। ଆସ ଦେଖିବା, କିଏ କେଉଁଠି ରହେ।"
       },
-      "audio": "evs-lkg-animal-habitats-s01.mp3"
+      "audio": "evs-lkg-animal-habitats-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "helloDog",
+        "helloCow"
+      ]
     },
     {
-      "highlight": "sparrow",
       "duration": 6000,
       "script": {
         "hi": "यह गौरैया है।",
@@ -159,11 +543,15 @@
         "mr": "ही चिमणी आहे.",
         "or": "ଏହା ଏକ ଘରଚଟିଆ।"
       },
-      "audio": "evs-lkg-animal-habitats-s02.mp3"
+      "audio": "evs-lkg-animal-habitats-s02.mp3",
+      "show": [
+        "wordSparrow",
+        "hindiSparrow",
+        "sparrow",
+        "stump"
+      ]
     },
     {
-      "highlight": "nest",
-      "partner": "sparrow",
       "duration": 8000,
       "script": {
         "hi": "गौरैया घोंसले में रहती है।",
@@ -171,10 +559,16 @@
         "mr": "चिमणी घरट्यात राहते.",
         "or": "ଘରଚଟିଆ ବସାରେ ରହେ।"
       },
-      "audio": "evs-lkg-animal-habitats-s03.mp3"
+      "audio": "evs-lkg-animal-habitats-s03.mp3",
+      "show": [
+        "wordNest",
+        "hindiNest",
+        "stump",
+        "nest",
+        "sparrowHome"
+      ]
     },
     {
-      "highlight": "dog",
       "duration": 6000,
       "script": {
         "hi": "यह कुत्ता है।",
@@ -182,11 +576,14 @@
         "mr": "हा कुत्रा आहे.",
         "or": "ଏହା ଏକ କୁକୁର।"
       },
-      "audio": "evs-lkg-animal-habitats-s04.mp3"
+      "audio": "evs-lkg-animal-habitats-s04.mp3",
+      "show": [
+        "wordDog",
+        "hindiDog",
+        "dog"
+      ]
     },
     {
-      "highlight": "kennel",
-      "partner": "dog",
       "duration": 8000,
       "script": {
         "hi": "कुत्ता कुत्ताघर में रहता है।",
@@ -194,10 +591,15 @@
         "mr": "कुत्रा त्याच्या घरात — केनेलमध्ये राहतो.",
         "or": "କୁକୁର ତାର କୁକୁର ଘରେ ରହେ।"
       },
-      "audio": "evs-lkg-animal-habitats-s05.mp3"
+      "audio": "evs-lkg-animal-habitats-s05.mp3",
+      "show": [
+        "wordKennel",
+        "hindiKennel",
+        "kennel",
+        "dog"
+      ]
     },
     {
-      "highlight": "bee",
       "duration": 6000,
       "script": {
         "hi": "यह मधुमक्खी है।",
@@ -205,11 +607,14 @@
         "mr": "ही मधमाशी आहे.",
         "or": "ଏହା ଏକ ମହୁମାଛି।"
       },
-      "audio": "evs-lkg-animal-habitats-s06.mp3"
+      "audio": "evs-lkg-animal-habitats-s06.mp3",
+      "show": [
+        "wordBee",
+        "hindiBee",
+        "bee"
+      ]
     },
     {
-      "highlight": "hive",
-      "partner": "bee",
       "duration": 8000,
       "script": {
         "hi": "मधुमक्खी छत्ते में रहती है।",
@@ -217,10 +622,17 @@
         "mr": "मधमाशी पोळ्यात राहते.",
         "or": "ମହୁମାଛି ମହୁଫେଣାରେ ରହେ।"
       },
-      "audio": "evs-lkg-animal-habitats-s07.mp3"
+      "audio": "evs-lkg-animal-habitats-s07.mp3",
+      "show": [
+        "wordHive",
+        "hindiHive",
+        "hiveStump",
+        "hive",
+        "bee",
+        "beeToo"
+      ]
     },
     {
-      "highlight": "lion",
       "duration": 6000,
       "script": {
         "hi": "यह शेर है।",
@@ -228,11 +640,14 @@
         "mr": "हा सिंह आहे.",
         "or": "ଏହା ଏକ ସିଂହ।"
       },
-      "audio": "evs-lkg-animal-habitats-s08.mp3"
+      "audio": "evs-lkg-animal-habitats-s08.mp3",
+      "show": [
+        "wordLion",
+        "hindiLion",
+        "lion"
+      ]
     },
     {
-      "highlight": "den",
-      "partner": "lion",
       "duration": 8000,
       "script": {
         "hi": "शेर माँद में रहता है।",
@@ -240,10 +655,15 @@
         "mr": "सिंह गुहेत राहतो.",
         "or": "ସିଂହ ଗୁମ୍ଫାରେ ରହେ।"
       },
-      "audio": "evs-lkg-animal-habitats-s09.mp3"
+      "audio": "evs-lkg-animal-habitats-s09.mp3",
+      "show": [
+        "wordDen",
+        "hindiDen",
+        "den",
+        "lion"
+      ]
     },
     {
-      "highlight": "cow",
       "duration": 6000,
       "script": {
         "hi": "यह गाय है।",
@@ -251,11 +671,14 @@
         "mr": "ही गाय आहे.",
         "or": "ଏହା ଏକ ଗାଈ।"
       },
-      "audio": "evs-lkg-animal-habitats-s10.mp3"
+      "audio": "evs-lkg-animal-habitats-s10.mp3",
+      "show": [
+        "wordCow",
+        "hindiCow",
+        "cow"
+      ]
     },
     {
-      "highlight": "shed",
-      "partner": "cow",
       "duration": 8000,
       "script": {
         "hi": "गाय गौशाला में रहती है।",
@@ -263,7 +686,13 @@
         "mr": "गाय गोठ्यात राहते.",
         "or": "ଗାଈ ଗୁହାଳରେ ରହେ।"
       },
-      "audio": "evs-lkg-animal-habitats-s11.mp3"
+      "audio": "evs-lkg-animal-habitats-s11.mp3",
+      "show": [
+        "wordShed",
+        "hindiShed",
+        "shed",
+        "cow"
+      ]
     }
   ]
 }

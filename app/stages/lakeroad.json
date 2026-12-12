@@ -1,0 +1,134 @@
+{
+  "id": "lakeroad",
+  "_comment": "The lake road: the place the transport lessons are taught in (tools/build/transport.js, transportsort.js, specialvehicles.js). The child stands on the pavement of a road that runs along a lake. In front of them, in this order: the road, a railway line, the lake, and the open sky over it; so a car stands on the road, a train on the rails, a boat on the water and an aeroplane in the sky, each where it really goes. Nothing tall stands between the child and the lake: the kerbs and the railway bed are a hand high, because the child's eyes are only 1.25 m up and anything higher hides the water. Street lights, a bus shelter and a bench are on the pavement; houses and mango trees are behind; a jetty runs into the lake on the left and a lighthouse stands on a rock on the right; green hills close the far shore. The sun is low to the left, so everything on the road throws a clear shadow across it. Where things stand is in tools/lib/lakeroad.js.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from."
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: a bus on the road throws a long dark shadow to the right and away, across the road the child is looking at, and the side of the bus the child sees is lit."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#6b6a48",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 38,
+    "far": 125
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 24,
+    "mapSize": 3072,
+    "centre": "0 0 -3",
+    "_comment": "The box is centred three metres in front of the child: it takes in the houses and trees behind them, the pavement, the road and the railway, and the street lights on both sides."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Green hills all round, starting beyond the far shore of the lake.",
+      "params": { "texture": "grass", "radius": 125, "inner": 60, "height": 11, "repeat": 40, "arc": 360, "facing": 0, "seed": 41, "matte": true }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Far trees on the hills all round.",
+      "params": { "model": "realmangotreefar", "count": 34, "inner": 66, "outer": 92, "arc": 360, "height": 10, "seed": 17 }
+    },
+    {
+      "build": "waterbody",
+      "position": "0 0 -39.4",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The lake: its near shore is just beyond the railway, its far shore at the foot of the hills, and it runs out of sight to both sides.",
+      "params": { "shape": "pond", "radius": 27, "stretch": 2.5, "color": "#2b6477", "flow": 0.06 }
+    },
+    {
+      "build": "path",
+      "position": "0 0 -0.21",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The pavement the child stands on.",
+      "params": { "length": 130, "width": 3.62, "kerb": 0, "surface": "paving", "repeat": 46 }
+    },
+    {
+      "build": "path",
+      "position": "0 0 -5.2",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The road: two lanes of pale cement concrete with a broken white line, running left and right in front of the child. Pale, so the shadow of a car lies dark on it.",
+      "params": { "length": 130, "width": 6, "kerb": 0.12, "surface": "plaster", "tint": "#96948e", "repeat": 40, "kerbColor": "#c9c4b8", "lane": true }
+    },
+    {
+      "build": "railway",
+      "position": "0 0 -10",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The railway line, between the road and the lake.",
+      "params": { "length": 130 }
+    },
+
+    { "model": "realroadlight", "position": "-8.5 0 -1.55", "rotation": "0 90 0", "scale": "1 1 1", "contact": false, "_comment": "Street lights on the pavement's edge, their arms over the road. The two near ones throw their shadows across the road." },
+    { "model": "realroadlight", "position": "9.5 0 -1.55", "rotation": "0 90 0", "scale": "1 1 1", "contact": false },
+    { "model": "realroadlight", "position": "-27 0 -1.55", "rotation": "0 90 0", "scale": "1 1 1", "contact": false, "castShadow": false },
+    { "model": "realroadlight", "position": "28 0 -1.55", "rotation": "0 90 0", "scale": "1 1 1", "contact": false, "castShadow": false },
+
+    { "model": "realbusshelter", "position": "10.4 0 0.75", "rotation": "0 180 0", "scale": "1 1 1", "contact": false, "_comment": "A bus shelter on the pavement to the child's right." },
+    { "model": "realparkbench", "position": "-5.2 0 0.9", "rotation": "0 180 0", "scale": "1.1 1.1 1.1", "_comment": "A bench on the pavement to the left, facing the lake." },
+
+    { "model": "realjetty", "position": "-17.5 0 -16.4", "rotation": "0 0 0", "scale": "1.25 1.25 1.25", "contact": false, "castShadow": false, "_comment": "A wooden jetty running out into the lake, on the left." },
+    { "model": "realcliff", "position": "34 -0.6 -37", "rotation": "0 40 0", "scale": "1.5 1.5 1.5", "contact": false, "castShadow": false, "_comment": "A rock in the lake on the right, and the lighthouse on it." },
+    { "model": "reallighthouse", "position": "34 3.2 -37", "rotation": "0 0 0", "scale": "0.8 0.8 0.8", "contact": false, "castShadow": false },
+
+    { "model": "realpalm", "position": "-22.5 0 -12.6", "rotation": "0 30 0", "scale": "1 1 1", "contact": false, "castShadow": false, "_comment": "Palms on the shore, well out to the sides." },
+    { "model": "realpalm", "position": "-26 0 -13.4", "rotation": "0 140 0", "scale": "0.85 0.85 0.85", "contact": false, "castShadow": false },
+    { "model": "realpalm", "position": "21.5 0 -12.8", "rotation": "0 250 0", "scale": "1.05 1.05 1.05", "contact": false, "castShadow": false },
+    { "model": "realpalm", "position": "25.5 0 -13.2", "rotation": "0 80 0", "scale": "0.9 0.9 0.9", "contact": false, "castShadow": false },
+    { "model": "realrocks", "position": "-12 0 -12.1", "rotation": "0 20 0", "scale": "1.6 1.6 1.6", "contact": false, "castShadow": false, "_comment": "Flat stones at the water's edge." },
+    { "model": "realrocks", "position": "14.5 0 -12.2", "rotation": "0 200 0", "scale": "1.9 1.9 1.9", "contact": false, "castShadow": false },
+    { "model": "realrocks", "position": "-20 0 -12.3", "rotation": "0 110 0", "scale": "2.2 2.2 2.2", "contact": false, "castShadow": false },
+
+    { "model": "realmangotree", "position": "-13.5 0 5.6", "rotation": "0 40 0", "scale": "1.25 1.25 1.25", "contact": false, "_comment": "Behind the child: mango trees, two houses and a wall, so there is a village to look at when they turn round." },
+    { "model": "realmangotree", "position": "15.5 0 6.4", "rotation": "0 200 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realmangotree", "position": "1.5 0 16", "rotation": "0 120 0", "scale": "1.4 1.4 1.4", "contact": false },
+    { "model": "realmangotree", "position": "-30 0 9", "rotation": "0 300 0", "scale": "1.3 1.3 1.3", "contact": false, "castShadow": false },
+    { "model": "realmangotree", "position": "31 0 10", "rotation": "0 60 0", "scale": "1.2 1.2 1.2", "contact": false, "castShadow": false },
+    { "model": "realmudhouse", "position": "-6.5 0 11.5", "rotation": "0 165 0", "scale": "1 1 1", "contact": false },
+    { "model": "realthatchhouse", "position": "8.5 0 11", "rotation": "0 200 0", "scale": "1.1 1.1 1.1", "contact": false },
+
+    {
+      "build": "grassfield",
+      "position": "0 0 9",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Tufts in the grass behind the pavement only: nothing grows on the road.",
+      "params": { "count": 70, "inner": 0.5, "outer": 7, "height": 0.3, "seed": 14, "avoid": ["-6.5 2.5 4.5", "8.5 2 3.6"] }
+    }
+  ]
+}

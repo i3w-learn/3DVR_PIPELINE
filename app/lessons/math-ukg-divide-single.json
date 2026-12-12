@@ -1,151 +1,900 @@
 {
   "id": "math-ukg-divide-single",
   "template": "count",
-  "stage": "tabletop",
+  "stage": "numberopen",
+  "next": "math-ukg-compare-numbers",
+  "notes": "Dividing as sharing into equal rows, on a counting board of three rows of six in number land (the land with its own five-over-five board taken out; the lesson brings this one). \"Hello kids!\" first, with the divide sign and its name on the left. Then two sums of three steps each. \"Here are 6.\" stands six oranges along the top row, each in its own lit box counted 1 to 6, with a solid 6 on the left. \"Share them into 2 equal groups.\" deals the same six out again, three in the top row and three in the row under it; each row is lit as one thing in a colour of its own and counted from one, and the sum on the left grows to \"6 ÷ 2\". \"6 ÷ 2 is 3.\" brings \"= 3\" in under the sum. Then twelve, two rows of six, shared into three rows of four: \"12 ÷ 3 = 4\". The old lesson said the sharing line once for each group; here all the groups are seen at once, so it is said once. Words and layout both come from tools/build/divide.js: change them there.",
   "objects": [
     {
-      "id": "g11",
-      "build": "counter",
+      "id": "board",
+      "build": "countboard",
+      "contact": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
+        "cols": 6,
+        "rows": 3,
+        "cell": 0.72,
+        "rise": 0.96,
+        "left": 2.93,
+        "mark": "#fffbea"
       },
-      "position": "-0.340 0.520 -0.700"
+      "position": "0 0 -6"
     },
     {
-      "id": "g12",
-      "build": "counter",
+      "id": "titleSign",
+      "build": "gridsign",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
+        "sign": "divide",
+        "size": 0.95,
+        "depth": 0.29,
+        "color": "#cf1414"
       },
-      "position": "-0.235 0.520 -0.700"
+      "position": "-2.203 2.925 -5.68",
+      "arrive": "pop"
     },
     {
-      "id": "g13",
-      "build": "counter",
+      "id": "titleWord",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
+        "char": "DIVIDE",
+        "height": 0.48,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.130 0.520 -0.700"
+      "position": "-2.218 1.645 -5.75"
     },
     {
-      "id": "g14",
-      "build": "counter",
+      "id": "titleHindi",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
+        "char": "भाग",
+        "height": 0.46,
+        "card": "#fff3b0"
       },
-      "position": "-0.025 0.520 -0.700"
+      "position": "-2.245 0.945 -5.88",
+      "arrive": "pop"
     },
     {
-      "id": "g21",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+      "id": "orange11",
+      "model": "realorange",
+      "position": "-0.225 2.57 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.340 0.520 -0.845"
+      "ring": 0.28
     },
     {
-      "id": "g22",
-      "build": "counter",
+      "id": "aCount1",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "1",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0"
       },
-      "position": "-0.235 0.520 -0.845"
+      "position": "-0.225 3 -5.988",
+      "arrive": "pop"
     },
     {
-      "id": "g23",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+      "id": "orange12",
+      "model": "realorange",
+      "position": "0.495 2.57 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.130 0.520 -0.845"
+      "ring": 0.28
     },
     {
-      "id": "g24",
-      "build": "counter",
+      "id": "aCount2",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "2",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.007"
       },
-      "position": "-0.025 0.520 -0.845"
+      "position": "0.495 3 -5.988",
+      "arrive": "pop"
     },
     {
-      "id": "g31",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#6a9955",
-        "size": 0.075
+      "id": "orange13",
+      "model": "realorange",
+      "position": "1.215 2.57 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.340 0.520 -0.990"
+      "ring": 0.28
     },
     {
-      "id": "g32",
-      "build": "counter",
+      "id": "aCount3",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#6a9955",
-        "size": 0.075
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "3",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.042"
       },
-      "position": "-0.235 0.520 -0.990"
+      "position": "1.215 3 -5.988",
+      "arrive": "pop"
     },
     {
-      "id": "g33",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#6a9955",
-        "size": 0.075
+      "id": "orange14",
+      "model": "realorange",
+      "position": "1.935 2.57 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.130 0.520 -0.990"
+      "ring": 0.28
     },
     {
-      "id": "g34",
-      "build": "counter",
+      "id": "aCount4",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#6a9955",
-        "size": 0.075
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "4",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.078"
       },
-      "position": "-0.025 0.520 -0.990"
+      "position": "1.935 3 -5.988",
+      "arrive": "pop"
     },
     {
-      "id": "tally",
-      "build": "glyph",
-      "params": {
-        "char": "0",
-        "height": 0.2,
-        "card": "#fdf0d5"
+      "id": "orange15",
+      "model": "realorange",
+      "position": "2.655 2.57 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "0.400 0.520 -0.850"
+      "ring": 0.28
+    },
+    {
+      "id": "aCount5",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "5",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.113"
+      },
+      "position": "2.655 3 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange16",
+      "model": "realorange",
+      "position": "3.375 2.57 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "aCount6",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "6",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.149"
+      },
+      "position": "3.375 3 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "aAll1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 0.7,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.88 2.225 -5.68"
+    },
+    {
+      "id": "aGroup1",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 3,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "1 2 3",
+        "badge": "small",
+        "color": "#0f8a32",
+        "nudge": "0 0.007 0.042"
+      },
+      "position": "0.495 3 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange21",
+      "model": "realorange",
+      "position": "-0.225 1.61 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "orange22",
+      "model": "realorange",
+      "position": "0.495 1.61 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "orange23",
+      "model": "realorange",
+      "position": "1.215 1.61 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "aGroup2",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 3,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "1 2 3",
+        "badge": "small",
+        "color": "#1557d6",
+        "nudge": "0 0.007 0.042"
+      },
+      "position": "0.495 2.04 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "aAll,aDivide,aGroups1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 0.7,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.88 2.225 -5.68"
+    },
+    {
+      "id": "aAll,aDivide,aGroups2",
+      "build": "gridsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "divide",
+        "size": 0.434,
+        "depth": 0.13,
+        "color": "#22303c"
+      },
+      "position": "-2.203 2.575 -5.68",
+      "arrive": "pop"
+    },
+    {
+      "id": "aAll,aDivide,aGroups3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "2",
+        "height": 0.7,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-1.527 2.225 -5.68"
+    },
+    {
+      "id": "aEquals,aAnswer1",
+      "build": "gridsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "equals",
+        "size": 0.42,
+        "depth": 0.13,
+        "color": "#22303c"
+      },
+      "position": "-2.578 1.515 -5.68",
+      "arrive": "pop"
+    },
+    {
+      "id": "aEquals,aAnswer2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 0.7,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-1.908 1.165 -5.68"
+    },
+    {
+      "id": "bCount1",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "1",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0"
+      },
+      "position": "-0.225 3 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "bCount2",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "2",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.007"
+      },
+      "position": "0.495 3 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "bCount3",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "3",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.042"
+      },
+      "position": "1.215 3 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "bCount4",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "4",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.078"
+      },
+      "position": "1.935 3 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "bCount5",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "5",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.113"
+      },
+      "position": "2.655 3 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "bCount6",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "6",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.149"
+      },
+      "position": "3.375 3 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "bCount7",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "7",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0"
+      },
+      "position": "-0.225 2.04 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "bCount8",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "8",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.007"
+      },
+      "position": "0.495 2.04 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "bCount9",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "9",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.042"
+      },
+      "position": "1.215 2.04 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange24",
+      "model": "realorange",
+      "position": "1.935 1.61 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "bCount10",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "10",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.078"
+      },
+      "position": "1.935 2.04 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange25",
+      "model": "realorange",
+      "position": "2.655 1.61 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "bCount11",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "11",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.113"
+      },
+      "position": "2.655 2.04 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange26",
+      "model": "realorange",
+      "position": "3.375 1.61 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "bCount12",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 1,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "12",
+        "badge": "small",
+        "color": "#7b2fbe",
+        "nudge": "0.149"
+      },
+      "position": "3.375 2.04 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "bAll1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "12",
+        "height": 0.7,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.88 2.225 -5.68"
+    },
+    {
+      "id": "bGroup1",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 4,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "1 2 3 4",
+        "badge": "small",
+        "color": "#0f8a32",
+        "nudge": "0 0.007 0.042 0.078"
+      },
+      "position": "0.855 3 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "bGroup2",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 4,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "1 2 3 4",
+        "badge": "small",
+        "color": "#1557d6",
+        "nudge": "0 0.007 0.042 0.078"
+      },
+      "position": "0.855 2.04 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange31",
+      "model": "realorange",
+      "position": "-0.225 0.65 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "orange32",
+      "model": "realorange",
+      "position": "0.495 0.65 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "orange33",
+      "model": "realorange",
+      "position": "1.215 0.65 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "orange34",
+      "model": "realorange",
+      "position": "1.935 0.65 -5.7",
+      "scale": "5.65 5.65 5.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.28
+    },
+    {
+      "id": "bGroup3",
+      "build": "gridlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "cols": 4,
+        "rows": 1,
+        "cell": 0.72,
+        "rise": 0.96,
+        "shelf": 0.1,
+        "numbers": "1 2 3 4",
+        "badge": "small",
+        "color": "#c2185b",
+        "nudge": "0 0.007 0.042 0.078"
+      },
+      "position": "0.855 1.08 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "bAll,bDivide,bGroups1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "12",
+        "height": 0.7,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.88 2.225 -5.68"
+    },
+    {
+      "id": "bAll,bDivide,bGroups2",
+      "build": "gridsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "divide",
+        "size": 0.434,
+        "depth": 0.13,
+        "color": "#22303c"
+      },
+      "position": "-1.931 2.575 -5.68",
+      "arrive": "pop"
+    },
+    {
+      "id": "bAll,bDivide,bGroups3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 0.7,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-1.255 2.225 -5.68"
+    },
+    {
+      "id": "bEquals,bAnswer1",
+      "build": "gridsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "equals",
+        "size": 0.42,
+        "depth": 0.13,
+        "color": "#22303c"
+      },
+      "position": "-2.578 1.515 -5.68",
+      "arrive": "pop"
+    },
+    {
+      "id": "bEquals,bAnswer2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.7,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-1.908 1.165 -5.68"
     }
   ],
   "steps": [
     {
+      "duration": 8000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो भाग करना सीखें।",
+        "en": "Hello kids! Let us learn to divide.",
+        "mr": "नमस्ते मुलांनो! चला भागाकार शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ ହରଣ ଶିଖିବା।"
+      },
+      "audio": "math-ukg-divide-single-s01.mp3",
       "show": [
-        "g11",
-        "g12",
-        "g13",
-        "g21",
-        "g22",
-        "g23",
-        "tally"
-      ],
-      "tally": 6,
+        "board",
+        "titleSign",
+        "titleWord",
+        "titleHindi"
+      ]
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यहाँ 6 हैं।",
@@ -153,61 +902,49 @@
         "mr": "इथे 6 आहेत.",
         "or": "ଏଠି 6ଟି ଅଛି।"
       },
-      "audio": "math-ukg-divide-single-s01.mp3"
+      "audio": "math-ukg-divide-single-s02.mp3",
+      "show": [
+        "board",
+        "orange11",
+        "aCount1",
+        "orange12",
+        "aCount2",
+        "orange13",
+        "aCount3",
+        "orange14",
+        "aCount4",
+        "orange15",
+        "aCount5",
+        "orange16",
+        "aCount6",
+        "aAll1"
+      ]
     },
     {
-      "show": [
-        "g11",
-        "g12",
-        "g13",
-        "g21",
-        "g22",
-        "g23",
-        "tally"
-      ],
-      "tally": 3,
-      "highlight": "g11",
-      "duration": 6000,
+      "duration": 7000,
       "script": {
         "hi": "2 बराबर हिस्सों में बाँटो।",
         "en": "Share them into 2 equal groups.",
         "mr": "यांचे 2 समान गट करा.",
         "or": "ଏଗୁଡ଼ିକୁ 2ଟି ସମାନ ଭାଗରେ ବାଣ୍ଟ।"
       },
-      "audio": "math-ukg-divide-single-s02.mp3"
+      "audio": "math-ukg-divide-single-s03.mp3",
+      "show": [
+        "board",
+        "orange11",
+        "orange12",
+        "orange13",
+        "aGroup1",
+        "orange21",
+        "orange22",
+        "orange23",
+        "aGroup2",
+        "aAll,aDivide,aGroups1",
+        "aAll,aDivide,aGroups2",
+        "aAll,aDivide,aGroups3"
+      ]
     },
     {
-      "show": [
-        "g11",
-        "g12",
-        "g13",
-        "g21",
-        "g22",
-        "g23",
-        "tally"
-      ],
-      "tally": 3,
-      "highlight": "g21",
-      "duration": 6000,
-      "script": {
-        "hi": "2 बराबर हिस्सों में बाँटो।",
-        "en": "Share them into 2 equal groups.",
-        "mr": "यांचे 2 समान गट करा.",
-        "or": "ଏଗୁଡ଼ିକୁ 2ଟି ସମାନ ଭାଗରେ ବାଣ୍ଟ।"
-      },
-      "audio": "math-ukg-divide-single-s03.mp3"
-    },
-    {
-      "show": [
-        "g11",
-        "g12",
-        "g13",
-        "g21",
-        "g22",
-        "g23",
-        "tally"
-      ],
-      "tally": 3,
       "duration": 7000,
       "script": {
         "hi": "6 ÷ 2 = 3।",
@@ -215,25 +952,25 @@
         "mr": "6 ÷ 2 म्हणजे 3.",
         "or": "6 ÷ 2 ହେଲା 3।"
       },
-      "audio": "math-ukg-divide-single-s04.mp3"
+      "audio": "math-ukg-divide-single-s04.mp3",
+      "show": [
+        "board",
+        "orange11",
+        "orange12",
+        "orange13",
+        "aGroup1",
+        "orange21",
+        "orange22",
+        "orange23",
+        "aGroup2",
+        "aAll,aDivide,aGroups1",
+        "aAll,aDivide,aGroups2",
+        "aAll,aDivide,aGroups3",
+        "aEquals,aAnswer1",
+        "aEquals,aAnswer2"
+      ]
     },
     {
-      "show": [
-        "g11",
-        "g12",
-        "g13",
-        "g14",
-        "g21",
-        "g22",
-        "g23",
-        "g24",
-        "g31",
-        "g32",
-        "g33",
-        "g34",
-        "tally"
-      ],
-      "tally": 12,
       "duration": 6000,
       "script": {
         "hi": "यहाँ 12 हैं।",
@@ -241,106 +978,68 @@
         "mr": "इथे 12 आहेत.",
         "or": "ଏଠି 12ଟି ଅଛି।"
       },
-      "audio": "math-ukg-divide-single-s05.mp3"
+      "audio": "math-ukg-divide-single-s05.mp3",
+      "show": [
+        "board",
+        "orange11",
+        "bCount1",
+        "orange12",
+        "bCount2",
+        "orange13",
+        "bCount3",
+        "orange14",
+        "bCount4",
+        "orange15",
+        "bCount5",
+        "orange16",
+        "bCount6",
+        "orange21",
+        "bCount7",
+        "orange22",
+        "bCount8",
+        "orange23",
+        "bCount9",
+        "orange24",
+        "bCount10",
+        "orange25",
+        "bCount11",
+        "orange26",
+        "bCount12",
+        "bAll1"
+      ]
     },
     {
-      "show": [
-        "g11",
-        "g12",
-        "g13",
-        "g14",
-        "g21",
-        "g22",
-        "g23",
-        "g24",
-        "g31",
-        "g32",
-        "g33",
-        "g34",
-        "tally"
-      ],
-      "tally": 4,
-      "highlight": "g11",
-      "duration": 6000,
+      "duration": 7000,
       "script": {
         "hi": "3 बराबर हिस्सों में बाँटो।",
         "en": "Share them into 3 equal groups.",
         "mr": "यांचे 3 समान गट करा.",
         "or": "ଏଗୁଡ଼ିକୁ 3ଟି ସମାନ ଭାଗରେ ବାଣ୍ଟ।"
       },
-      "audio": "math-ukg-divide-single-s06.mp3"
+      "audio": "math-ukg-divide-single-s06.mp3",
+      "show": [
+        "board",
+        "orange11",
+        "orange12",
+        "orange13",
+        "orange14",
+        "bGroup1",
+        "orange21",
+        "orange22",
+        "orange23",
+        "orange24",
+        "bGroup2",
+        "orange31",
+        "orange32",
+        "orange33",
+        "orange34",
+        "bGroup3",
+        "bAll,bDivide,bGroups1",
+        "bAll,bDivide,bGroups2",
+        "bAll,bDivide,bGroups3"
+      ]
     },
     {
-      "show": [
-        "g11",
-        "g12",
-        "g13",
-        "g14",
-        "g21",
-        "g22",
-        "g23",
-        "g24",
-        "g31",
-        "g32",
-        "g33",
-        "g34",
-        "tally"
-      ],
-      "tally": 4,
-      "highlight": "g21",
-      "duration": 6000,
-      "script": {
-        "hi": "3 बराबर हिस्सों में बाँटो।",
-        "en": "Share them into 3 equal groups.",
-        "mr": "यांचे 3 समान गट करा.",
-        "or": "ଏଗୁଡ଼ିକୁ 3ଟି ସମାନ ଭାଗରେ ବାଣ୍ଟ।"
-      },
-      "audio": "math-ukg-divide-single-s07.mp3"
-    },
-    {
-      "show": [
-        "g11",
-        "g12",
-        "g13",
-        "g14",
-        "g21",
-        "g22",
-        "g23",
-        "g24",
-        "g31",
-        "g32",
-        "g33",
-        "g34",
-        "tally"
-      ],
-      "tally": 4,
-      "highlight": "g31",
-      "duration": 6000,
-      "script": {
-        "hi": "3 बराबर हिस्सों में बाँटो।",
-        "en": "Share them into 3 equal groups.",
-        "mr": "यांचे 3 समान गट करा.",
-        "or": "ଏଗୁଡ଼ିକୁ 3ଟି ସମାନ ଭାଗରେ ବାଣ୍ଟ।"
-      },
-      "audio": "math-ukg-divide-single-s08.mp3"
-    },
-    {
-      "show": [
-        "g11",
-        "g12",
-        "g13",
-        "g14",
-        "g21",
-        "g22",
-        "g23",
-        "g24",
-        "g31",
-        "g32",
-        "g33",
-        "g34",
-        "tally"
-      ],
-      "tally": 4,
       "duration": 7000,
       "script": {
         "hi": "12 ÷ 3 = 4।",
@@ -348,7 +1047,30 @@
         "mr": "12 ÷ 3 म्हणजे 4.",
         "or": "12 ÷ 3 ହେଲା 4।"
       },
-      "audio": "math-ukg-divide-single-s09.mp3"
+      "audio": "math-ukg-divide-single-s07.mp3",
+      "show": [
+        "board",
+        "orange11",
+        "orange12",
+        "orange13",
+        "orange14",
+        "bGroup1",
+        "orange21",
+        "orange22",
+        "orange23",
+        "orange24",
+        "bGroup2",
+        "orange31",
+        "orange32",
+        "orange33",
+        "orange34",
+        "bGroup3",
+        "bAll,bDivide,bGroups1",
+        "bAll,bDivide,bGroups2",
+        "bAll,bDivide,bGroups3",
+        "bEquals,bAnswer1",
+        "bEquals,bAnswer2"
+      ]
     }
   ]
 }

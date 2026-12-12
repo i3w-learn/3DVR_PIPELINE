@@ -1,0 +1,342 @@
+{
+  "id": "chaupal",
+  "_comment": "The chaupal: the open place in the middle of a village where people meet. A floor of swept earth, a mud house with a tiled roof and a thatched house at the far corners, so the middle is open to the sky behind whoever stands there, a hand pump with clay pots beside it, a wooden bench, a mango tree for shade, banana plants by the houses, and grass and trees beyond. The people of the culture lesson stand on the earth in front of the child, one at a time, at their real height, in the sun (tools/build/culture.js, app/src/builders/india-plan.js). There is no temple, mosque, church or gurdwara here and no sign of any one faith: the place belongs to everybody.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from."
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: a person on the earth throws a clear dark shadow to the right and away."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#8a7a62",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 34,
+    "far": 115
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 22,
+    "mapSize": 3072,
+    "centre": "0 0 -6",
+    "contactLift": 0.02,
+    "_comment": "The box is centred six metres in front of the child and holds the houses' fronts, the pump, the bench and the tree. The dark patch under a thing is lifted two centimetres, on to the earth floor, which is a sheet just above the grass."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 32,
+        "height": 5.5,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 31,
+        "matte": true
+      }
+    },
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 -5.5",
+      "_comment": "The floor: mud plaster, swept, as the middle of a village is kept (white plaster dyed a warm brown).",
+      "params": {
+        "length": 27,
+        "width": 24,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#d2a878",
+        "repeat": 24
+      }
+    },
+    {
+      "build": "treeline",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "model": "realmangotreefar",
+        "count": 32,
+        "inner": 36,
+        "outer": 72,
+        "arc": 360,
+        "facing": 0,
+        "height": 9.5,
+        "seed": 5
+      }
+    },
+    {
+      "build": "grassfield",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "count": 150,
+        "inner": 17.5,
+        "outer": 32,
+        "height": 0.34,
+        "seed": 14
+      }
+    },
+    {
+      "model": "realmudhouse",
+      "position": "-11.4 0 -14.6",
+      "rotation": "0 30 0",
+      "scale": "0.95 0.95 0.95",
+      "_comment": "A mud house with a tiled roof, at the far left."
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "11.6 0 -14",
+      "rotation": "0 -34 0",
+      "scale": "1 1 1",
+      "_comment": "A thatched house, at the far right."
+    },
+    {
+      "model": "realverandahouse",
+      "position": "19 0 -24",
+      "rotation": "0 -48 0",
+      "scale": "1 1 1",
+      "castShadow": false,
+      "_comment": "One more house further off, beyond the thatched one."
+    },
+    {
+      "model": "realmangotree",
+      "position": "-9.6 0 -5.2",
+      "rotation": "0 70 0",
+      "scale": "1.25 1.25 1.25",
+      "_comment": "The tree the village sits under. It stands to the left, and its shadow falls across the floor behind the people, not on them."
+    },
+    {
+      "model": "realmangotree",
+      "position": "13.5 0 -6",
+      "rotation": "0 200 0",
+      "scale": "1.15 1.15 1.15",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-14 0 -21",
+      "rotation": "0 310 0",
+      "scale": "1.3 1.3 1.3",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "12.5 0 -24",
+      "rotation": "0 130 0",
+      "scale": "1.3 1.3 1.3",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-10 0 10.5",
+      "rotation": "0 20 0",
+      "scale": "1.1 1.1 1.1",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "10.5 0 11.5",
+      "rotation": "0 250 0",
+      "scale": "1.1 1.1 1.1",
+      "castShadow": false
+    },
+    {
+      "model": "realhandpump",
+      "position": "7 0 -8.6",
+      "rotation": "0 -40 0",
+      "scale": "1.1 1.1 1.1",
+      "_comment": "The village pump, with pots waiting beside it."
+    },
+    {
+      "model": "realclaypot",
+      "position": "6.1 0 -8",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.25 1.25"
+    },
+    {
+      "model": "realclaypot",
+      "position": "7.9 0 -7.9",
+      "rotation": "0 120 0",
+      "scale": "1.05 1.05 1.05"
+    },
+    {
+      "model": "realclaypot",
+      "position": "7.6 0 -9.4",
+      "rotation": "0 240 0",
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "model": "realwoodbench",
+      "position": "-6.8 0 -8.6",
+      "rotation": "0 55 0",
+      "scale": "1 1 1",
+      "_comment": "A bench under the tree."
+    },
+    {
+      "model": "realbananaplant",
+      "position": "-6.4 0 -12.2",
+      "rotation": "0 20 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realbananaplant",
+      "position": "-12.6 0 -10.2",
+      "rotation": "0 160 0",
+      "scale": "0.95 0.95 0.95",
+      "castShadow": false
+    },
+    {
+      "model": "realbananaplant",
+      "position": "7.2 0 -12",
+      "rotation": "0 200 0",
+      "scale": "0.95 0.95 0.95"
+    },
+    {
+      "model": "realbananaplant",
+      "position": "12.6 0 -11",
+      "rotation": "0 80 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.7 0 -19.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-5.8 0 -19.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-2.9 0 -19.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "0.0 0 -19.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "2.9 0 -19.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "5.8 0 -19.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.7 0 -19.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-11.6 0 8.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.7 0 8.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-5.8 0 8.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-2.9 0 8.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "0.0 0 8.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "2.9 0 8.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "5.8 0 8.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.7 0 8.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "11.6 0 8.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    }
+  ]
+}

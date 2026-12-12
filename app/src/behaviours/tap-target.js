@@ -13,8 +13,10 @@
  * accurate as this needs to be — a three-year-old aiming at a cow is aiming at
  * a cow-sized region, not at its left ear.
  *
- * The box is transparent rather than `visible: false`, because three.js skips
- * invisible objects when raycasting — which would put us back where we started.
+ * The box is transparent rather than `visible: false`, because A-Frame's
+ * cursor passes over a box that is itself switched off — which would put us
+ * back where we started. A box whose THING is hidden is another matter: it
+ * must not be hit, and `seenOnly` below sees to that.
  */
 
 import { posedBounds } from '../scene/posed-bounds.js';
@@ -25,10 +27,28 @@ const PADDING = 1.15;
 /** How many frames to wait for a built object's primitives to appear. */
 const BUILD_ATTEMPTS = 12;
 
+/**
+ * The least a box may measure along any side, in metres of the land: a card
+ * has no depth at all, and a box with none cannot be hit.
+ */
+const SMALLEST = 0.2;
+
+/** Is this thing on show, with everything it hangs from? */
+const shown = (object) => {
+  for (let at = object; at; at = at.parent) if (!at.visible) return false;
+  return true;
+};
+
 AFRAME.registerComponent('tap-target', {
   init() {
     this.build = this.build.bind(this);
     this.el.addEventListener('model-loaded', this.build);
+    // A thing that arrives by falling or sliding into its place says when it
+    // has got there. Measured before that, the box is left hanging where the
+    // thing was on its way in: a word a child was asked to touch had its box
+    // two metres over it, and looking at the word did nothing.
+    this.again = () => this.build();
+    this.el.addEventListener('settled', this.again);
     this.build();
   },
 
@@ -50,7 +70,14 @@ AFRAME.registerComponent('tap-target', {
 
       this.box ??= this.makeBox();
 
-      const size = [0, 1, 2].map((i) => Math.max(bounds.max[i] - bounds.min[i], 0.2) * PADDING);
+      // The box is measured in the thing's own scale, so the least size is
+      // divided by how much the thing has been grown: a life-size apple shown
+      // nine times as big was getting a box nearly two metres deep, which
+      // took the touches meant for the thing beside it. A thing shown smaller
+      // than life keeps the old least size.
+      const grown = this.el.object3D.getWorldScale(new THREE.Vector3());
+      const least = (i) => SMALLEST / Math.max(1, Math.abs(grown.getComponent(i)));
+      const size = [0, 1, 2].map((i) => Math.max(bounds.max[i] - bounds.min[i], least(i)) * PADDING);
       this.box.setAttribute('width', size[0]);
       this.box.setAttribute('height', size[1]);
       this.box.setAttribute('depth', size[2]);
@@ -96,6 +123,22 @@ AFRAME.registerComponent('tap-target', {
       this.el.emit('click', null, false);
     });
 
+    // A thing that is hidden cannot be touched. three.js tests a box whether
+    // or not the thing it hangs from is on show, so the box of a thing waiting
+    // for a later step took the touch meant for the thing in front of the
+    // child: in a touch game a wrong answer rang on something unseen.
+    const seenOnly = () => {
+      const mesh = box.getObject3D('mesh');
+      if (!mesh || mesh.userData.seenOnly) return;
+      const raycast = mesh.raycast;
+      mesh.raycast = (raycaster, hits) => {
+        if (shown(mesh)) raycast.call(mesh, raycaster, hits);
+      };
+      mesh.userData.seenOnly = true;
+    };
+    box.addEventListener('object3dset', seenOnly);
+    box.addEventListener('loaded', seenOnly);
+
     this.el.appendChild(box);
     return box;
   },
@@ -103,6 +146,7 @@ AFRAME.registerComponent('tap-target', {
   remove() {
     cancelAnimationFrame(this.pending);
     this.el.removeEventListener('model-loaded', this.build);
+    this.el.removeEventListener('settled', this.again);
     // A lesson is torn down by emptying the stage, so by the time this runs
     // the box may already be off the tree; removing it again throws.
     if (this.box?.parentNode) this.box.remove();

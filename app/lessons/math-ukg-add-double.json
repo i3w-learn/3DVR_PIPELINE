@@ -1,165 +1,764 @@
 {
   "id": "math-ukg-add-double",
   "template": "count",
-  "stage": "tabletop",
+  "stage": "numberland",
+  "next": "math-ukg-sub-double",
+  "notes": "Adding numbers above ten, on the counting board in number land. \"Hello kids!\" first, with ADD, a plus sign and the Hindi word on the left. Then three sums of two steps each (10 + 5, 12 + 6, 20 + 15). A number is tens and ones, as in the counting lessons: a ten is a tray of ten balls on the rack over the board, a one is a tennis ball in a box. \"12 + 6. Have a think.\" shows both numbers as things, the first in blue (a blue tray, two boxes lit blue) and the second after it in purple (six boxes lit purple, counted from one), and writes \"12\" and \"+ 6\" on the left, tens under tens and ones under ones. The answer is not there yet: this is the thinking time. \"12 plus 6 is 18.\" turns all of it green and counts straight through (the tray says 10, the boxes one to eight), draws the line under the sum and writes \"= 18\" in green. None of the sums carries. It follows taking away (math-ukg-sub-single) and runs on into taking away from bigger numbers (math-ukg-sub-double). Words and layout both come from tools/build/adddouble.js and tools/lib/sums.js: change them there.",
   "objects": [
     {
-      "id": "a1",
-      "build": "glyph",
-      "params": {
-        "char": "10",
-        "height": 0.2
-      },
-      "position": "-0.520 0.520 -0.850"
+      "id": "cover",
+      "build": "boxcover",
+      "contact": false,
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 -6"
     },
     {
-      "id": "op1",
-      "build": "glyph",
-      "params": {
-        "char": "+",
-        "height": 0.22,
-        "bare": true,
-        "ink": "#b4451f"
-      },
-      "position": "-0.260 0.520 -0.850"
+      "id": "rack",
+      "build": "tensrack",
+      "contact": false,
+      "params": {},
+      "position": "0 0 -6"
     },
     {
-      "id": "b1",
-      "build": "glyph",
+      "id": "title1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "5",
-        "height": 0.2
+        "char": "ADD",
+        "height": 0.6,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "-2.44 2.5 -5.75"
     },
     {
-      "id": "eq1",
-      "build": "glyph",
+      "id": "titleSign",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "=",
-        "height": 0.22,
-        "bare": true,
-        "ink": "#b4451f"
+        "sign": "plus",
+        "size": 0.62,
+        "color": "#7b2fbe",
+        "depth": 0.16
       },
-      "position": "0.240 0.520 -0.850"
+      "position": "-2.44 1.6 -5.7",
+      "arrive": "pop"
     },
     {
-      "id": "a2",
-      "build": "glyph",
+      "id": "titleHindi",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "12",
-        "height": 0.2
+        "char": "जोड़",
+        "height": 0.36,
+        "card": "#fff3b0"
       },
-      "position": "-0.520 0.520 -0.850"
+      "position": "-2.465 0.66 -5.88",
+      "arrive": "pop"
     },
     {
-      "id": "op2",
-      "build": "glyph",
-      "params": {
-        "char": "+",
-        "height": 0.22,
-        "bare": true,
-        "ink": "#b4451f"
+      "id": "ball1",
+      "model": "realtennisball",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.260 0.520 -0.850"
+      "ring": 0.34
     },
     {
-      "id": "b2",
-      "build": "glyph",
-      "params": {
-        "char": "6",
-        "height": 0.2
+      "id": "ball2",
+      "model": "realtennisball",
+      "position": "0.41 1.95 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "0.000 0.520 -0.850"
+      "ring": 0.34
     },
     {
-      "id": "eq2",
-      "build": "glyph",
-      "params": {
-        "char": "=",
-        "height": 0.22,
-        "bare": true,
-        "ink": "#b4451f"
+      "id": "ball3",
+      "model": "realtennisball",
+      "position": "1.36 1.95 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "0.240 0.520 -0.850"
+      "ring": 0.34
     },
     {
-      "id": "a3",
-      "build": "glyph",
-      "params": {
-        "char": "20",
-        "height": 0.2
+      "id": "ball4",
+      "model": "realtennisball",
+      "position": "2.31 1.95 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.520 0.520 -0.850"
+      "ring": 0.34
     },
     {
-      "id": "op3",
-      "build": "glyph",
-      "params": {
-        "char": "+",
-        "height": 0.22,
-        "bare": true,
-        "ink": "#b4451f"
+      "id": "ball5",
+      "model": "realtennisball",
+      "position": "3.26 1.95 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.260 0.520 -0.850"
+      "ring": 0.34
     },
     {
-      "id": "b3",
-      "build": "glyph",
+      "id": "line1Tens1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "15",
-        "height": 0.2
+        "char": "1",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "-2.357 2.56 -5.7"
     },
     {
-      "id": "eq3",
-      "build": "glyph",
-      "params": {
-        "char": "=",
-        "height": 0.22,
-        "bare": true,
-        "ink": "#b4451f"
-      },
-      "position": "0.240 0.520 -0.850"
-    },
-    {
-      "id": "tally",
-      "build": "glyph",
+      "id": "line1Ones0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "0",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
       },
-      "position": "0.470 0.520 -0.850"
+      "position": "-1.765 2.56 -5.7"
+    },
+    {
+      "id": "line2plus",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "plus",
+        "size": 0.36,
+        "color": "#7b2fbe",
+        "depth": 0.1
+      },
+      "position": "-3.085 2.03 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "line2Ones5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-1.765 1.7 -5.7"
+    },
+    {
+      "id": "trayFirst1n1",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "-3.559 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond1n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond2n2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#7b2fbe"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond3n3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond4n4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#7b2fbe"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond5n5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#7b2fbe"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "rule",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "line",
+        "size": 2.05,
+        "weight": 0.03,
+        "color": "#3a3f55",
+        "depth": 0.06
+      },
+      "position": "-2.405 1.53 -5.76",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3equals",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "equals",
+        "size": 0.36,
+        "color": "#0f8a32",
+        "depth": 0.1
+      },
+      "position": "-3.085 1.03 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3Tens1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.357 0.7 -5.7"
+    },
+    {
+      "id": "line3Ones5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-1.765 0.7 -5.7"
+    },
+    {
+      "id": "trayAnswer1n1",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#0f8a32",
+        "ball": "#bfd400"
+      },
+      "position": "-3.559 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer1n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#0f8a32"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer2n2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#0f8a32"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer3n3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer4n4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#0f8a32"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer5n5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#0f8a32"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball6",
+      "model": "realtennisball",
+      "position": "-0.54 0.65 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.34
+    },
+    {
+      "id": "ball7",
+      "model": "realtennisball",
+      "position": "0.41 0.65 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.34
+    },
+    {
+      "id": "ball8",
+      "model": "realtennisball",
+      "position": "1.36 0.65 -5.67",
+      "scale": "8.55 8.55 8.55",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.34
+    },
+    {
+      "id": "line1Ones2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "2",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-1.765 2.56 -5.7"
+    },
+    {
+      "id": "line2Ones6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-1.765 1.7 -5.7"
+    },
+    {
+      "id": "litFirst1n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litFirst2n2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond3n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond4n2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#7b2fbe"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond5n3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#7b2fbe"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond6n4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond7n5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#7b2fbe"
+      },
+      "position": "0.41 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond8n6",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 6,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3Ones8",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "8",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-1.765 0.7 -5.7"
+    },
+    {
+      "id": "litAnswer6n6",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 6,
+        "color": "#0f8a32"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer7n7",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 7,
+        "color": "#0f8a32"
+      },
+      "position": "0.41 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer8n8",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 8,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "line1Tens2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "2",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.357 2.56 -5.7"
+    },
+    {
+      "id": "line2Tens1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.357 1.7 -5.7"
+    },
+    {
+      "id": "trayFirst2n2",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6",
+        "ball": "#bfd400"
+      },
+      "position": "-2.768 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "traySecond3n1",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe",
+        "ball": "#bfd400"
+      },
+      "position": "-1.978 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3Tens3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.357 0.7 -5.7"
+    },
+    {
+      "id": "trayAnswer2n2",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#0f8a32",
+        "ball": "#bfd400"
+      },
+      "position": "-2.768 4.03 -5.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "trayAnswer3n3",
+      "build": "tenstray",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#0f8a32",
+        "ball": "#bfd400"
+      },
+      "position": "-1.978 4.03 -5.98",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो, बड़ी संख्याएँ जोड़ें।",
+        "en": "Hello kids! Let us add bigger numbers.",
+        "mr": "नमस्ते मुलांनो! चला, मोठ्या संख्यांची बेरीज करूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ବଡ଼ ସଂଖ୍ୟା ମିଶାଇବା।"
+      },
+      "audio": "math-ukg-add-double-s01.mp3",
       "show": [
-        "a1",
-        "op1",
-        "b1"
-      ],
-      "duration": 6000,
+        "cover",
+        "rack",
+        "title1",
+        "titleSign",
+        "titleHindi"
+      ]
+    },
+    {
+      "duration": 7000,
       "script": {
         "hi": "10 + 5। सोचो।",
         "en": "10 + 5. Have a think.",
         "mr": "10 + 5. विचार करा.",
         "or": "10 + 5। ଭାବ।"
       },
-      "audio": "math-ukg-add-double-s01.mp3"
+      "audio": "math-ukg-add-double-s02.mp3",
+      "show": [
+        "cover",
+        "rack",
+        "line1Tens1",
+        "line1Ones0",
+        "line2plus",
+        "line2Ones5",
+        "trayFirst1n1",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "litSecond1n1",
+        "litSecond2n2",
+        "litSecond3n3",
+        "litSecond4n4",
+        "litSecond5n5"
+      ],
+      "highlight": "trayFirst1n1"
     },
     {
-      "show": [
-        "a1",
-        "op1",
-        "b1",
-        "eq1",
-        "tally"
-      ],
-      "tally": 15,
-      "highlight": "a1",
       "duration": 7000,
       "script": {
         "hi": "10 और 5 — 15।",
@@ -167,33 +766,68 @@
         "mr": "10 अधिक 5 म्हणजे 15.",
         "or": "10 ଯୁକ୍ତ 5 ହେଲା 15।"
       },
-      "audio": "math-ukg-add-double-s02.mp3"
+      "audio": "math-ukg-add-double-s03.mp3",
+      "show": [
+        "cover",
+        "rack",
+        "line1Tens1",
+        "line1Ones0",
+        "line2plus",
+        "line2Ones5",
+        "rule",
+        "line3equals",
+        "line3Tens1",
+        "line3Ones5",
+        "trayAnswer1n1",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "litAnswer1n1",
+        "litAnswer2n2",
+        "litAnswer3n3",
+        "litAnswer4n4",
+        "litAnswer5n5"
+      ]
     },
     {
-      "show": [
-        "a2",
-        "op2",
-        "b2"
-      ],
-      "duration": 6000,
+      "duration": 7000,
       "script": {
         "hi": "12 + 6। सोचो।",
         "en": "12 + 6. Have a think.",
         "mr": "12 + 6. विचार करा.",
         "or": "12 + 6। ଭାବ।"
       },
-      "audio": "math-ukg-add-double-s03.mp3"
+      "audio": "math-ukg-add-double-s04.mp3",
+      "show": [
+        "cover",
+        "rack",
+        "line1Tens1",
+        "line1Ones2",
+        "line2plus",
+        "line2Ones6",
+        "trayFirst1n1",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "ball6",
+        "ball7",
+        "ball8",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litSecond3n1",
+        "litSecond4n2",
+        "litSecond5n3",
+        "litSecond6n4",
+        "litSecond7n5",
+        "litSecond8n6"
+      ],
+      "highlight": "trayFirst1n1"
     },
     {
-      "show": [
-        "a2",
-        "op2",
-        "b2",
-        "eq2",
-        "tally"
-      ],
-      "tally": 18,
-      "highlight": "a2",
       "duration": 7000,
       "script": {
         "hi": "12 और 6 — 18।",
@@ -201,33 +835,70 @@
         "mr": "12 अधिक 6 म्हणजे 18.",
         "or": "12 ଯୁକ୍ତ 6 ହେଲା 18।"
       },
-      "audio": "math-ukg-add-double-s04.mp3"
+      "audio": "math-ukg-add-double-s05.mp3",
+      "show": [
+        "cover",
+        "rack",
+        "line1Tens1",
+        "line1Ones2",
+        "line2plus",
+        "line2Ones6",
+        "rule",
+        "line3equals",
+        "line3Tens1",
+        "line3Ones8",
+        "trayAnswer1n1",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "ball6",
+        "ball7",
+        "ball8",
+        "litAnswer1n1",
+        "litAnswer2n2",
+        "litAnswer3n3",
+        "litAnswer4n4",
+        "litAnswer5n5",
+        "litAnswer6n6",
+        "litAnswer7n7",
+        "litAnswer8n8"
+      ]
     },
     {
-      "show": [
-        "a3",
-        "op3",
-        "b3"
-      ],
-      "duration": 6000,
+      "duration": 7000,
       "script": {
         "hi": "20 + 15। सोचो।",
         "en": "20 + 15. Have a think.",
         "mr": "20 + 15. विचार करा.",
         "or": "20 + 15। ଭାବ।"
       },
-      "audio": "math-ukg-add-double-s05.mp3"
+      "audio": "math-ukg-add-double-s06.mp3",
+      "show": [
+        "cover",
+        "rack",
+        "line1Tens2",
+        "line1Ones0",
+        "line2plus",
+        "line2Tens1",
+        "line2Ones5",
+        "trayFirst1n1",
+        "trayFirst2n2",
+        "traySecond3n1",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "litSecond1n1",
+        "litSecond2n2",
+        "litSecond3n3",
+        "litSecond4n4",
+        "litSecond5n5"
+      ]
     },
     {
-      "show": [
-        "a3",
-        "op3",
-        "b3",
-        "eq3",
-        "tally"
-      ],
-      "tally": 35,
-      "highlight": "a3",
       "duration": 7000,
       "script": {
         "hi": "20 और 15 — 35।",
@@ -235,7 +906,33 @@
         "mr": "20 अधिक 15 म्हणजे 35.",
         "or": "20 ଯୁକ୍ତ 15 ହେଲା 35।"
       },
-      "audio": "math-ukg-add-double-s06.mp3"
+      "audio": "math-ukg-add-double-s07.mp3",
+      "show": [
+        "cover",
+        "rack",
+        "line1Tens2",
+        "line1Ones0",
+        "line2plus",
+        "line2Tens1",
+        "line2Ones5",
+        "rule",
+        "line3equals",
+        "line3Tens3",
+        "line3Ones5",
+        "trayAnswer1n1",
+        "trayAnswer2n2",
+        "trayAnswer3n3",
+        "ball1",
+        "ball2",
+        "ball3",
+        "ball4",
+        "ball5",
+        "litAnswer1n1",
+        "litAnswer2n2",
+        "litAnswer3n3",
+        "litAnswer4n4",
+        "litAnswer5n5"
+      ]
     }
   ]
 }

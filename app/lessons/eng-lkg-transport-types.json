@@ -1,250 +1,606 @@
 {
   "id": "eng-lkg-transport-types",
   "template": "identify",
-  "stage": "tabletop",
+  "stage": "lakeroad",
+  "next": "eng-lkg-transport-sort",
+  "notes": "The kinds of transport, on a road beside a lake. \"Hello kids!\" first, with the three places named where they are: ROAD on the road, WATER on the lake, SKY in the sky. Then each place in turn, and after it one thing at a time, alone, in the place it really goes: car, bus, bicycle and auto on the road and the train on the railway beside it; boat, ship and sailboat on the lake; aeroplane, helicopter and rocket in the sky. Each drives, sails or flies in, and its name is in the air with it in solid letters and in Hindi. It runs on into the touch game (eng-lkg-transport-sort). Laid out by tools/build/transport.js with tools/lib/lakeroad.js: change words and places there.",
+  "budget": {
+    "triangles": 290000,
+    "drawCalls": 130,
+    "distinctProps": 11,
+    "why": "The checker counts everything the lesson places at once, and the things on the road twice over for their sun shadows; a step shows one thing, or at most two. Eleven models stand in the place (street light, bus shelter, bench, jetty, cliff, lighthouse, palm, rocks, mango tree and two houses) where a place is allowed four: a road with nothing beside it is a strip of grey on a field, and the one place serves all three transport lessons. The eleven together are under 5 MB."
+  },
   "objects": [
     {
-      "id": "smallroad",
-      "build": "mat",
+      "id": "placeRoad",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": true,
       "params": {
-        "kind": "road",
-        "width": 0.43,
-        "depth": 0.62
+        "char": "ROAD",
+        "height": 0.9,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#37474f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.460 0.520 -0.820",
-      "name": {
-        "en": "Road",
-        "hi": "सड़क"
-      }
+      "position": "-4.6 0.02 -5.2"
     },
     {
-      "id": "smallwater",
-      "build": "mat",
+      "id": "placeHindiRoad",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "water",
-        "width": 0.43,
-        "depth": 0.62
+        "char": "सड़क",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "position": "0.000 0.520 -0.820",
-      "name": {
-        "en": "Water",
-        "hi": "पानी"
-      }
+      "position": "-4.6 1.172 -5.2",
+      "arrive": "pop"
     },
     {
-      "id": "smallsky",
-      "build": "mat",
+      "id": "placeWater",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "sky",
-        "width": 0.43,
-        "depth": 0.62
+        "char": "WATER",
+        "height": 1.9,
+        "depth": 0.57,
+        "drop": 3,
+        "color": "#0d5c8c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.460 0.520 -0.820",
-      "name": {
-        "en": "Sky",
-        "hi": "आसमान"
-      }
+      "position": "5.2 0.5 -17"
     },
     {
-      "id": "road",
-      "build": "mat",
+      "id": "placeHindiWater",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "road",
-        "width": 1.5,
-        "depth": 0.5
+        "char": "पानी",
+        "height": 1.2,
+        "card": "#fff3b0"
       },
-      "position": "0.000 0.520 -0.740",
-      "name": {
-        "en": "Road",
-        "hi": "सड़क"
-      }
+      "position": "5.2 2.932 -17",
+      "arrive": "pop"
     },
     {
-      "id": "water",
-      "build": "mat",
+      "id": "placeSky",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "water",
-        "width": 1.5,
-        "depth": 0.5
+        "char": "SKY",
+        "height": 2.6,
+        "depth": 0.78,
+        "drop": 3,
+        "color": "#1976d2",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.000 0.520 -0.740",
-      "name": {
-        "en": "Water",
-        "hi": "पानी"
-      }
+      "position": "0 9.2 -25"
     },
     {
-      "id": "sky",
-      "build": "mat",
+      "id": "placeHindiSky",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "sky",
-        "width": 1.5,
-        "depth": 0.5
+        "char": "आसमान",
+        "height": 1.7,
+        "card": "#fff3b0"
       },
-      "position": "0.000 0.520 -0.740",
-      "name": {
-        "en": "Sky",
-        "hi": "आसमान"
-      }
-    },
-    {
-      "id": "auto",
-      "position": "0.600 0.520 -0.740",
-      "rotation": "0 40 0",
-      "name": {
-        "en": "Auto",
-        "hi": "ऑटो"
-      },
-      "model": "realauto",
-      "scale": "0.096 0.096 0.096",
-      "ring": 0.156
+      "position": "0 6.72 -25",
+      "arrive": "pop"
     },
     {
       "id": "car",
       "model": "realcar",
-      "position": "-0.600 0.534 -0.740",
-      "scale": "0.069 0.069 0.069",
-      "ring": 0.157,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Car",
-        "hi": "कार"
+      "position": "0 0 -3.9",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": 1,
+        "duration": 3.4
       }
+    },
+    {
+      "id": "wordCar",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CAR",
+        "height": 0.472077577337666,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.163 -3.9"
+    },
+    {
+      "id": "hindiCar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कार",
+        "height": 0.37,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.651 -3.9",
+      "arrive": "pop"
     },
     {
       "id": "bus",
       "model": "realbus",
-      "position": "-0.300 0.534 -0.740",
-      "scale": "0.030 0.030 0.030",
-      "ring": 0.157,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Bus",
-        "hi": "बस"
+      "position": "0 0 -6.6",
+      "rotation": "0 90 0",
+      "scale": "0.889 0.889 0.889",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": -1,
+        "duration": 3.4
       }
+    },
+    {
+      "id": "wordBus",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BUS",
+        "height": 0.7890706326539616,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1b7a3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.355 -6.6"
+    },
+    {
+      "id": "hindiBus",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बस",
+        "height": 0.62,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.498 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "bicycle",
       "model": "realbicycle",
-      "position": "0.000 0.534 -0.740",
-      "scale": "0.159 0.159 0.159",
-      "ring": 0.157,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Bicycle",
-        "hi": "साइकिल"
-      }
+      "position": "0 0 -3.3",
+      "rotation": "0 -90 0",
+      "scale": "1.242 1.242 1.242",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBicycle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BICYCLE",
+        "height": 0.40250399701221967,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.865 -3.3"
+    },
+    {
+      "id": "hindiBicycle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "साइकिल",
+        "height": 0.31,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.435 -3.3",
+      "arrive": "pop"
     },
     {
       "id": "train",
       "model": "realtrain",
-      "position": "0.300 0.534 -0.740",
-      "scale": "0.030 0.030 0.030",
-      "ring": 0.163,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Train",
-        "hi": "रेलगाड़ी"
+      "position": "0 0 -10",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "arrive": {
+        "how": "walk",
+        "from": 30,
+        "side": -1,
+        "duration": 3.4
       }
+    },
+    {
+      "id": "wordTrain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TRAIN",
+        "height": 1.1911046986831175,
+        "depth": 0.36,
+        "drop": 3,
+        "color": "#b3261e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.837 -10"
+    },
+    {
+      "id": "hindiTrain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रेलगाड़ी",
+        "height": 0.93,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.549 -10",
+      "arrive": "pop"
+    },
+    {
+      "id": "auto",
+      "model": "realauto",
+      "position": "0 0 -3.9",
+      "rotation": "0 -90 0",
+      "scale": "1.074 1.074 1.074",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": 1,
+        "duration": 3.4
+      }
+    },
+    {
+      "id": "wordAuto",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AUTO",
+        "height": 0.47770021449191585,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1f7a2e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.631 -3.9"
+    },
+    {
+      "id": "hindiAuto",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऑटो",
+        "height": 0.37,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.118 -3.9",
+      "arrive": "pop"
     },
     {
       "id": "boat",
       "model": "realboat",
-      "position": "-0.360 0.534 -0.740",
-      "scale": "0.065 0.065 0.065",
-      "ring": 0.163,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Boat",
-        "hi": "नाव"
-      }
+      "position": "0 -0.333 -14.8",
+      "rotation": "0 90 0",
+      "scale": "2.262 2.262 2.262",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": -1,
+        "duration": 3.4
+      },
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "id": "wordBoat",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BOAT",
+        "height": 1.3542446731287159,
+        "depth": 0.41,
+        "drop": 3,
+        "color": "#6b3f1d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.475 -14.8"
+    },
+    {
+      "id": "hindiBoat",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नाव",
+        "height": 1.06,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.009 -14.8",
+      "arrive": "pop"
     },
     {
       "id": "ship",
       "model": "realship",
-      "position": "0.000 0.534 -0.740",
-      "scale": "0.014 0.014 0.014",
-      "ring": 0.168,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Ship",
-        "hi": "जहाज़"
-      }
+      "position": "0 -0.95 -30",
+      "rotation": "0 90 0",
+      "scale": "1.7 1.7 1.7",
+      "arrive": {
+        "how": "walk",
+        "from": 44,
+        "side": -1,
+        "duration": 3.4
+      },
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "id": "wordShip",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHIP",
+        "height": 2.796335523689709,
+        "depth": 0.84,
+        "drop": 3,
+        "color": "#b3261e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 12.746 -30"
+    },
+    {
+      "id": "hindiShip",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जहाज़",
+        "height": 2.18,
+        "card": "#fff3b0"
+      },
+      "position": "0 9.727 -30",
+      "arrive": "pop"
     },
     {
       "id": "sailboat",
       "model": "realsailboat",
-      "position": "0.360 0.534 -0.740",
-      "scale": "0.045 0.045 0.045",
-      "ring": 0.112,
-      "rotation": "0 40 0",
-      "name": {
-        "en": "Sailboat",
-        "hi": "पाल वाली नाव"
-      }
+      "position": "0 -1.032 -16.5",
+      "rotation": "0 90 0",
+      "scale": "1.433 1.433 1.433",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": -1,
+        "duration": 3.4
+      },
+      "castShadow": false,
+      "contact": false
     },
     {
-      "id": "airplane",
+      "id": "wordSailboat",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAILBOAT",
+        "height": 1.6069093287035703,
+        "depth": 0.48,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 9.973 -16.5"
+    },
+    {
+      "id": "hindiSailboat",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पाल वाली नाव",
+        "height": 1.25,
+        "card": "#fff3b0"
+      },
+      "position": "0 8.241 -16.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "aeroplane",
       "model": "realairplane",
-      "position": "-0.360 0.720 -0.740",
-      "scale": "0.019 0.019 0.019",
-      "ring": 0.157,
-      "rotation": "0 40 0",
-      "name": {
-        "en": "Aeroplane",
-        "hi": "हवाई जहाज़"
-      }
+      "position": "0 10.8 -27",
+      "rotation": "0 90 0",
+      "scale": "1.429 1.429 1.429",
+      "arrive": {
+        "how": "fly",
+        "from": 36,
+        "side": -1,
+        "duration": 4.5
+      },
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "id": "wordAeroplane",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AEROPLANE",
+        "height": 2.594502698013629,
+        "depth": 0.78,
+        "drop": 3,
+        "color": "#1b7a3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 6.026 -27"
+    },
+    {
+      "id": "hindiAeroplane",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हवाई जहाज़",
+        "height": 2.02,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.228 -27",
+      "arrive": "pop"
     },
     {
       "id": "helicopter",
       "model": "realhelicopter",
-      "position": "0.000 0.720 -0.740",
-      "scale": "0.034 0.034 0.034",
-      "ring": 0.157,
-      "rotation": "0 40 0",
-      "name": {
-        "en": "Helicopter",
-        "hi": "हेलीकॉप्टर"
-      }
+      "position": "0 8.4 -19",
+      "rotation": "0 180 0",
+      "scale": "1.378 1.378 1.378",
+      "arrive": {
+        "how": "fly",
+        "from": 22,
+        "side": -1,
+        "duration": 4.5
+      },
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "id": "wordHelicopter",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HELICOPTER",
+        "height": 1.8439295675269163,
+        "depth": 0.55,
+        "drop": 3,
+        "color": "#2e6b2e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 5.007 -19"
+    },
+    {
+      "id": "hindiHelicopter",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हेलीकॉप्टर",
+        "height": 1.44,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.014 -19",
+      "arrive": "pop"
     },
     {
       "id": "rocket",
       "model": "realrocket",
-      "position": "0.360 0.720 -0.740",
-      "scale": "0.227 0.227 0.227",
-      "ring": 0.068,
-      "rotation": "0 40 0",
-      "name": {
-        "en": "Rocket",
-        "hi": "रॉकेट"
-      }
+      "position": "0 6.4 -23",
+      "rotation": "0 0 0",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "launch",
+        "from": 1.4000000000000004,
+        "duration": 3.2
+      },
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "id": "wordRocket",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROCKET",
+        "height": 2.138825904556049,
+        "depth": 0.64,
+        "drop": 3,
+        "color": "#d32f2f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.465 -25"
+    },
+    {
+      "id": "hindiRocket",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रॉकेट",
+        "height": 1.67,
+        "card": "#fff3b0"
+      },
+      "position": "0 0.153 -25",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "show": [
-        "smallroad",
-        "smallwater",
-        "smallsky"
-      ],
-      "duration": 14000,
+      "duration": 15500,
       "script": {
-        "hi": "हम एक जगह से दूसरी जगह कैसे जाते हैं? गाड़ियों से! कुछ सड़क पर चलती हैं, कुछ पानी पर, और कुछ आसमान में।",
-        "en": "How do we go from one place to another? By transport! Some go on the road, some on water, and some in the sky.",
-        "mr": "आपण एका ठिकाणाहून दुसऱ्या ठिकाणी कसे जातो? वाहनांनी! काही रस्त्यावर चालतात, काही पाण्यावर, आणि काही आकाशात.",
-        "or": "ଆମେ ଗୋଟିଏ ଜାଗାରୁ ଆଉ ଗୋଟିଏ ଜାଗାକୁ କେମିତି ଯାଉ? ଯାନବାହାନରେ! କିଛି ରାସ୍ତାରେ ଚାଲେ, କିଛି ପାଣିରେ, ଆଉ କିଛି ଆକାଶରେ।"
+        "hi": "नमस्ते बच्चो! हम एक जगह से दूसरी जगह कैसे जाते हैं? गाड़ियों से! कुछ सड़क पर चलती हैं, कुछ पानी पर, और कुछ आसमान में।",
+        "en": "Hello kids! How do we go from one place to another? By transport! Some go on the road, some on water, and some in the sky.",
+        "mr": "नमस्ते मुलांनो! आपण एका ठिकाणाहून दुसऱ्या ठिकाणी कसे जातो? वाहनांनी! काही रस्त्यावर चालतात, काही पाण्यावर, आणि काही आकाशात.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆମେ ଗୋଟିଏ ଜାଗାରୁ ଆଉ ଗୋଟିଏ ଜାଗାକୁ କେମିତି ଯାଉ? ଯାନବାହାନରେ! କିଛି ରାସ୍ତାରେ ଚାଲେ, କିଛି ପାଣିରେ, ଆଉ କିଛି ଆକାଶରେ।"
       },
-      "audio": "eng-lkg-transport-types-s01.mp3"
+      "audio": "eng-lkg-transport-types-s01.mp3",
+      "show": [
+        "placeRoad",
+        "placeHindiRoad",
+        "placeWater",
+        "placeHindiWater",
+        "placeSky",
+        "placeHindiSky"
+      ]
     },
     {
-      "show": [
-        "road",
-        "car",
-        "bus",
-        "bicycle",
-        "train",
-        "auto"
-      ],
       "duration": 7000,
       "script": {
         "hi": "ये सड़क पर चलती हैं।",
@@ -252,110 +608,88 @@
         "mr": "ही रस्त्यावर चालतात.",
         "or": "ଏଗୁଡ଼ିକ ରାସ୍ତାରେ ଚାଲେ।"
       },
-      "audio": "eng-lkg-transport-types-s02.mp3"
+      "audio": "eng-lkg-transport-types-s02.mp3",
+      "show": [
+        "placeRoad",
+        "placeHindiRoad"
+      ]
     },
     {
-      "show": [
-        "road",
-        "car",
-        "bus",
-        "bicycle",
-        "train",
-        "auto"
-      ],
-      "highlight": "car",
-      "duration": 6000,
+      "duration": 7500,
       "script": {
         "hi": "यह कार है।",
         "en": "This is a car.",
         "mr": "ही कार आहे.",
         "or": "ଏହା ଏକ କାର।"
       },
-      "audio": "eng-lkg-transport-types-s03.mp3"
+      "audio": "eng-lkg-transport-types-s03.mp3",
+      "show": [
+        "car",
+        "wordCar",
+        "hindiCar"
+      ]
     },
     {
-      "show": [
-        "road",
-        "car",
-        "bus",
-        "bicycle",
-        "train",
-        "auto"
-      ],
-      "highlight": "bus",
-      "duration": 6000,
+      "duration": 7500,
       "script": {
         "hi": "यह बस है।",
         "en": "This is a bus.",
         "mr": "ही बस आहे.",
         "or": "ଏହା ଏକ ବସ।"
       },
-      "audio": "eng-lkg-transport-types-s04.mp3"
+      "audio": "eng-lkg-transport-types-s04.mp3",
+      "show": [
+        "bus",
+        "wordBus",
+        "hindiBus"
+      ]
     },
     {
-      "show": [
-        "road",
-        "car",
-        "bus",
-        "bicycle",
-        "train",
-        "auto"
-      ],
-      "highlight": "bicycle",
-      "duration": 6000,
+      "duration": 7500,
       "script": {
         "hi": "यह साइकिल है।",
         "en": "This is a bicycle.",
         "mr": "ही सायकल आहे.",
         "or": "ଏହା ଏକ ସାଇକେଲ।"
       },
-      "audio": "eng-lkg-transport-types-s05.mp3"
+      "audio": "eng-lkg-transport-types-s05.mp3",
+      "show": [
+        "bicycle",
+        "wordBicycle",
+        "hindiBicycle"
+      ]
     },
     {
-      "show": [
-        "road",
-        "car",
-        "bus",
-        "bicycle",
-        "train",
-        "auto"
-      ],
-      "highlight": "train",
-      "duration": 6000,
+      "duration": 7500,
       "script": {
         "hi": "यह रेलगाड़ी है।",
         "en": "This is a train.",
         "mr": "ही रेल्वेगाडी आहे.",
         "or": "ଏହା ଏକ ରେଳଗାଡ଼ି।"
       },
-      "audio": "eng-lkg-transport-types-s06.mp3"
+      "audio": "eng-lkg-transport-types-s06.mp3",
+      "show": [
+        "train",
+        "wordTrain",
+        "hindiTrain"
+      ]
     },
     {
-      "show": [
-        "road",
-        "car",
-        "bus",
-        "bicycle",
-        "train",
-        "auto"
-      ],
-      "highlight": "auto",
-      "duration": 6000,
+      "duration": 7500,
       "script": {
         "hi": "यह ऑटो है।",
         "en": "This is an auto.",
         "mr": "ही रिक्षा आहे.",
         "or": "ଏହା ଏକ ଅଟୋ।"
       },
-      "audio": "eng-lkg-transport-types-s07.mp3"
+      "audio": "eng-lkg-transport-types-s07.mp3",
+      "show": [
+        "auto",
+        "wordAuto",
+        "hindiAuto"
+      ]
     },
     {
-      "show": [
-        "water",
-        "boat",
-        "ship",
-        "sailboat"
-      ],
       "duration": 7000,
       "script": {
         "hi": "ये पानी पर चलती हैं।",
@@ -363,66 +697,58 @@
         "mr": "ही पाण्यावर चालतात.",
         "or": "ଏଗୁଡ଼ିକ ପାଣିରେ ଚାଲେ।"
       },
-      "audio": "eng-lkg-transport-types-s08.mp3"
+      "audio": "eng-lkg-transport-types-s08.mp3",
+      "show": [
+        "placeWater",
+        "placeHindiWater"
+      ]
     },
     {
-      "show": [
-        "water",
-        "boat",
-        "ship",
-        "sailboat"
-      ],
-      "highlight": "boat",
-      "duration": 6000,
+      "duration": 7500,
       "script": {
         "hi": "यह नाव है।",
         "en": "This is a boat.",
         "mr": "ही होडी आहे.",
         "or": "ଏହା ଏକ ଡଙ୍ଗା।"
       },
-      "audio": "eng-lkg-transport-types-s09.mp3"
+      "audio": "eng-lkg-transport-types-s09.mp3",
+      "show": [
+        "boat",
+        "wordBoat",
+        "hindiBoat"
+      ]
     },
     {
-      "show": [
-        "water",
-        "boat",
-        "ship",
-        "sailboat"
-      ],
-      "highlight": "ship",
-      "duration": 6000,
+      "duration": 7500,
       "script": {
         "hi": "यह जहाज़ है।",
         "en": "This is a ship.",
         "mr": "हे जहाज आहे.",
         "or": "ଏହା ଏକ ଜାହାଜ।"
       },
-      "audio": "eng-lkg-transport-types-s10.mp3"
+      "audio": "eng-lkg-transport-types-s10.mp3",
+      "show": [
+        "ship",
+        "wordShip",
+        "hindiShip"
+      ]
     },
     {
-      "show": [
-        "water",
-        "boat",
-        "ship",
-        "sailboat"
-      ],
-      "highlight": "sailboat",
-      "duration": 6000,
+      "duration": 7500,
       "script": {
         "hi": "यह पाल वाली नाव है।",
         "en": "This is a sailboat.",
         "mr": "ही शिडाची होडी आहे.",
         "or": "ଏହା ଏକ ପାଲ ଡଙ୍ଗା।"
       },
-      "audio": "eng-lkg-transport-types-s11.mp3"
+      "audio": "eng-lkg-transport-types-s11.mp3",
+      "show": [
+        "sailboat",
+        "wordSailboat",
+        "hindiSailboat"
+      ]
     },
     {
-      "show": [
-        "sky",
-        "airplane",
-        "helicopter",
-        "rocket"
-      ],
       "duration": 7000,
       "script": {
         "hi": "ये आसमान में उड़ते हैं।",
@@ -430,58 +756,56 @@
         "mr": "ही आकाशात उडतात.",
         "or": "ଏଗୁଡ଼ିକ ଆକାଶରେ ଉଡ଼େ।"
       },
-      "audio": "eng-lkg-transport-types-s12.mp3"
+      "audio": "eng-lkg-transport-types-s12.mp3",
+      "show": [
+        "placeSky",
+        "placeHindiSky"
+      ]
     },
     {
-      "show": [
-        "sky",
-        "airplane",
-        "helicopter",
-        "rocket"
-      ],
-      "highlight": "airplane",
-      "duration": 6000,
+      "duration": 7500,
       "script": {
         "hi": "यह हवाई जहाज़ है।",
         "en": "This is an aeroplane.",
         "mr": "हे विमान आहे.",
         "or": "ଏହା ଏକ ଉଡ଼ାଜାହାଜ।"
       },
-      "audio": "eng-lkg-transport-types-s13.mp3"
+      "audio": "eng-lkg-transport-types-s13.mp3",
+      "show": [
+        "aeroplane",
+        "wordAeroplane",
+        "hindiAeroplane"
+      ]
     },
     {
-      "show": [
-        "sky",
-        "airplane",
-        "helicopter",
-        "rocket"
-      ],
-      "highlight": "helicopter",
-      "duration": 6000,
+      "duration": 7500,
       "script": {
         "hi": "यह हेलीकॉप्टर है।",
         "en": "This is a helicopter.",
         "mr": "हे हेलिकॉप्टर आहे.",
         "or": "ଏହା ଏକ ହେଲିକପ୍ଟର।"
       },
-      "audio": "eng-lkg-transport-types-s14.mp3"
+      "audio": "eng-lkg-transport-types-s14.mp3",
+      "show": [
+        "helicopter",
+        "wordHelicopter",
+        "hindiHelicopter"
+      ]
     },
     {
-      "show": [
-        "sky",
-        "airplane",
-        "helicopter",
-        "rocket"
-      ],
-      "highlight": "rocket",
-      "duration": 6000,
+      "duration": 7500,
       "script": {
         "hi": "यह रॉकेट है।",
         "en": "This is a rocket.",
         "mr": "हे रॉकेट आहे.",
         "or": "ଏହା ଏକ ରକେଟ।"
       },
-      "audio": "eng-lkg-transport-types-s15.mp3"
+      "audio": "eng-lkg-transport-types-s15.mp3",
+      "show": [
+        "rocket",
+        "wordRocket",
+        "hindiRocket"
+      ]
     }
   ]
 }

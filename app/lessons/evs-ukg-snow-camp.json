@@ -1,106 +1,405 @@
 {
   "id": "evs-ukg-snow-camp",
   "template": "identify",
-  "stage": "snow",
+  "stage": "snowcamp",
+  "notes": "A camp in the snow, on the snow field under the mountains. \"Hello kids! We are in the snowy mountains…\" first, over the empty snow. Then one thing at a time stands alone on the snow in front of the child, with its name over it in solid letters and in Hindi, while the voice says what it is: the tent, the fire, the pine tree, the snowman, the igloo. The last step is the whole camp together, each thing in its own place. The sun is low and to the side, so everything throws a clear dark shadow across the snow. Steps 2 to 6 say what the lesson has always said, so their clips are the old ones; step 1 is the old first line with \"Hello kids!\", and step 7 is new. Laid out by tools/build/snowcamp.js on app/stages/snowcamp.json (a copy of the snow field, which the snow demo also uses and so is left alone): change words and places there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 190,
+    "distinctProps": 4,
+    "why": "Each of the five things is placed twice: once alone in the middle for its own step, and once in its place in the camp for the last step; no step shows both, but the checker counts both, and twice over because the snow field has sun shadows. The field itself is seven snow mountains, eight firs near enough to throw a shadow and forty far ones: a camp in the mountains is a camp among firs under peaks, and none of them can be left out without it becoming a white floor."
+  },
   "objects": [
     {
-      "id": "tent",
-      "position": "-2.600 0.000 -5.200",
-      "rotation": "0 302 0",
-      "name": {
-        "en": "Tent",
-        "hi": "तंबू"
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SNOWY",
+        "height": 0.47,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 1.9,
+      "position": "-2.468 3.34 -7"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOUNTAINS",
+        "height": 0.47,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.423 3.34 -7"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बर्फ़ीले पहाड़",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.7 -7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tent",
+      "position": "0 0 -5.2",
+      "arrive": "pop",
       "model": "realtent",
-      "scale": "1.3 1.3 1.3"
+      "scale": "1.3 1.3 1.3",
+      "rotation": "0 302 0"
+    },
+    {
+      "id": "wordTent",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TENT",
+        "height": 0.66,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.91 -5.2"
+    },
+    {
+      "id": "hindiTent",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तंबू",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.27 -5.2",
+      "arrive": "pop"
     },
     {
       "id": "fire",
+      "position": "0 0 -3.5",
+      "arrive": "pop",
       "build": "campfire",
       "params": {
         "radius": 0.58
-      },
-      "position": "0.500 0.000 -3.600",
-      "name": {
-        "en": "Fire",
-        "hi": "आग"
-      },
-      "ring": 0.95
+      }
     },
     {
-      "id": "snowman",
-      "position": "2.700 0.000 -4.600",
-      "rotation": "0 -24 0",
-      "name": {
-        "en": "Snowman",
-        "hi": "स्नोमैन"
+      "id": "wordFire",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIRE",
+        "height": 0.66,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 0.9,
-      "model": "realsnowman"
+      "position": "0 2.16 -3.5"
+    },
+    {
+      "id": "hindiFire",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आग",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.52 -3.5",
+      "arrive": "pop"
     },
     {
       "id": "pinetree",
-      "position": "-0.400 0.000 -8.500",
-      "name": {
-        "en": "Pine tree",
-        "hi": "देवदार"
-      },
-      "ring": 1.2,
+      "position": "0 0 -6.4",
+      "arrive": "pop",
       "model": "realfir",
-      "scale": "0.756 0.756 0.756",
-      "castShadow": false
+      "scale": "0.52 0.52 0.52"
+    },
+    {
+      "id": "wordPinetreePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PINE",
+        "height": 0.6,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.221 4.6 -6.4"
+    },
+    {
+      "id": "wordPinetree",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TREE",
+        "height": 0.6,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.221 4.6 -6.4"
+    },
+    {
+      "id": "hindiPinetree",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "देवदार",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.96 -6.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "snowman",
+      "position": "0 0 -3.5",
+      "arrive": "pop",
+      "model": "realsnowman",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "wordSnowman",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SNOWMAN",
+        "height": 0.55,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.41 -3.5"
+    },
+    {
+      "id": "hindiSnowman",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्नोमैन",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.77 -3.5",
+      "arrive": "pop"
     },
     {
       "id": "igloo",
+      "position": "0 -0.15 -5.9",
+      "arrive": "pop",
+      "contact": false,
       "model": "realigloo",
-      "position": "5.600 0.000 -6.400",
-      "rotation": "0 -30 0",
       "scale": "0.62 0.8 0.62",
-      "name": {
-        "en": "Igloo",
-        "hi": "इग्लू",
-        "mr": "इग्लू",
-        "or": "ଇଗ୍ଲୁ"
+      "rotation": "0 25 0"
+    },
+    {
+      "id": "wordIgloo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IGLOO",
+        "height": 0.66,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#00695c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 2.4
+      "position": "0 2.41 -5.9"
+    },
+    {
+      "id": "hindiIgloo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इग्लू",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.77 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "tentCamp",
+      "position": "-3.1 0 -5.7",
+      "arrive": "pop",
+      "model": "realtent",
+      "scale": "1.3 1.3 1.3",
+      "rotation": "0 302 0"
+    },
+    {
+      "id": "fireCamp",
+      "position": "0.2 0 -3.9",
+      "arrive": "pop",
+      "build": "campfire",
+      "params": {
+        "radius": 0.58
+      }
+    },
+    {
+      "id": "pinetreeCamp",
+      "position": "1.3 0 -9.6",
+      "arrive": "pop",
+      "model": "realfir",
+      "scale": "0.52 0.52 0.52"
+    },
+    {
+      "id": "snowmanCamp",
+      "position": "2.7 0 -4.7",
+      "arrive": "pop",
+      "model": "realsnowman",
+      "scale": "1 1 1",
+      "rotation": "0 -24 0"
+    },
+    {
+      "id": "iglooCamp",
+      "position": "5.6 -0.15 -7.2",
+      "arrive": "pop",
+      "contact": false,
+      "model": "realigloo",
+      "scale": "0.62 0.8 0.62",
+      "rotation": "0 -30 0"
+    },
+    {
+      "id": "wordCampPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SNOW",
+        "height": 0.59,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.43 4.39 -7"
+    },
+    {
+      "id": "wordCamp",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CAMP",
+        "height": 0.59,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.488 4.39 -7"
+    },
+    {
+      "id": "hindiCamp",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बर्फ़ में कैंप",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.75 -7",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "duration": 8000,
+      "duration": 9500,
       "script": {
-        "hi": "हम बर्फ़ीले पहाड़ों में हैं। चारों तरफ़ बर्फ़ है।",
-        "en": "We are in the snowy mountains. There is snow all around us.",
-        "mr": "आपण बर्फाळ डोंगरांमध्ये आहोत. सगळीकडे बर्फ आहे.",
-        "or": "ଆମେ ବରଫ ପାହାଡ଼ରେ ଅଛୁ। ଚାରିଆଡ଼େ ବରଫ।"
+        "hi": "नमस्ते बच्चो! हम बर्फ़ीले पहाड़ों में हैं। चारों तरफ़ बर्फ़ है।",
+        "en": "Hello kids! We are in the snowy mountains. There is snow all around us.",
+        "mr": "नमस्ते मुलांनो! आपण बर्फाळ डोंगरांमध्ये आहोत. सगळीकडे बर्फ आहे.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆମେ ବରଫ ପାହାଡ଼ରେ ଅଛୁ। ଚାରିଆଡ଼େ ବରଫ।"
       },
-      "audio": "evs-ukg-snow-camp-s01.mp3"
+      "audio": "evs-ukg-snow-camp-s01.mp3",
+      "show": [
+        "wordHelloPart1",
+        "wordHello",
+        "hindiHello"
+      ]
     },
     {
-      "highlight": "tent",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "यह हमारा तंबू है। हम इसमें सोते हैं।",
         "en": "This is our tent. We sleep inside it.",
         "mr": "हा आपला तंबू आहे. आपण यात झोपतो.",
         "or": "ଏହା ଆମ ତମ୍ବୁ। ଆମେ ଏଥିରେ ଶୋଉ।"
       },
-      "audio": "evs-ukg-snow-camp-s02.mp3"
+      "audio": "evs-ukg-snow-camp-s02.mp3",
+      "show": [
+        "tent",
+        "wordTent",
+        "hindiTent"
+      ]
     },
     {
-      "highlight": "fire",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "यह आग है। यह हमें गरम रखती है।",
         "en": "This is the fire. It keeps us warm.",
         "mr": "ही शेकोटी आहे. ती आपल्याला उबदार ठेवते.",
         "or": "ଏହା ନିଆଁ। ଏହା ଆମକୁ ଉଷୁମ ରଖେ।"
       },
-      "audio": "evs-ukg-snow-camp-s03.mp3"
+      "audio": "evs-ukg-snow-camp-s03.mp3",
+      "show": [
+        "fire",
+        "wordFire",
+        "hindiFire"
+      ]
     },
     {
-      "highlight": "pinetree",
       "duration": 8500,
       "script": {
         "hi": "यह देवदार का पेड़ है। इस पर बर्फ़ जमी है।",
@@ -108,21 +407,30 @@
         "mr": "हे देवदाराचं झाड आहे. त्याच्या फांद्यांवर बर्फ साचला आहे.",
         "or": "ଏହା ଏକ ଦେବଦାରୁ ଗଛ। ଏହାର ଡାଳରେ ବରଫ ଜମିଛି।"
       },
-      "audio": "evs-ukg-snow-camp-s04.mp3"
+      "audio": "evs-ukg-snow-camp-s04.mp3",
+      "show": [
+        "pinetree",
+        "wordPinetreePart1",
+        "wordPinetree",
+        "hindiPinetree"
+      ]
     },
     {
-      "highlight": "snowman",
-      "duration": 7000,
+      "duration": 7500,
       "script": {
         "hi": "और यह हमने बनाया — स्नोमैन!",
         "en": "And look what we made — a snowman!",
         "mr": "आणि बघा आपण काय बनवलं — स्नोमॅन!",
         "or": "ଆଉ ଦେଖ ଆମେ କଣ ତିଆରି କଲୁ — ସ୍ନୋମ୍ୟାନ!"
       },
-      "audio": "evs-ukg-snow-camp-s05.mp3"
+      "audio": "evs-ukg-snow-camp-s05.mp3",
+      "show": [
+        "snowman",
+        "wordSnowman",
+        "hindiSnowman"
+      ]
     },
     {
-      "highlight": "igloo",
       "duration": 12000,
       "script": {
         "hi": "यह इग्लू है। यह बर्फ़ के टुकड़ों से बना घर है। बहुत ठंडी जगहों में लोग इसके अंदर गरम रहते हैं।",
@@ -130,7 +438,32 @@
         "mr": "हे इग्लू आहे. बर्फाच्या ठोकळ्यांनी बनवलेलं घर. खूप थंड ठिकाणी लोक याच्या आत उबदार राहतात.",
         "or": "ଏହା ଇଗ୍ଲୁ। ଏହା ବରଫ ଖଣ୍ଡରେ ତିଆରି ଘର। ବହୁତ ଥଣ୍ଡା ଜାଗାରେ ଲୋକେ ଏହା ଭିତରେ ଉଷୁମ ରହନ୍ତି।"
       },
-      "audio": "evs-ukg-snow-camp-s06.mp3"
+      "audio": "evs-ukg-snow-camp-s06.mp3",
+      "show": [
+        "igloo",
+        "wordIgloo",
+        "hindiIgloo"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "तंबू, आग, देवदार का पेड़, स्नोमैन और इग्लू। यह है बर्फ़ में हमारा कैंप!",
+        "en": "A tent, a fire, a pine tree, a snowman and an igloo. This is our camp in the snow!",
+        "mr": "तंबू, शेकोटी, देवदाराचे झाड, स्नोमॅन आणि इग्लू. हा आहे बर्फातला आपला तळ!",
+        "or": "ତମ୍ବୁ, ନିଆଁ, ଦେବଦାରୁ ଗଛ, ସ୍ନୋମ୍ୟାନ ଓ ଇଗ୍ଲୁ। ଏହା ବରଫରେ ଆମର ଶିବିର!"
+      },
+      "audio": "evs-ukg-snow-camp-s07.mp3",
+      "show": [
+        "tentCamp",
+        "fireCamp",
+        "pinetreeCamp",
+        "snowmanCamp",
+        "iglooCamp",
+        "wordCampPart1",
+        "wordCamp",
+        "hindiCamp"
+      ]
     }
   ]
 }

@@ -1,99 +1,407 @@
 {
   "id": "math-lkg-half-whole",
-  "template": "compare",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "fruitmarket",
+  "next": "eng-lkg-hot-cold",
+  "notes": "Whole and half on the fruit seller's table. \"Hello kids!\" first, under the two words, with a whole apple and a half. Then a whole apple alone (WHOLE) and half an apple alone (HALF), its cut face to the child; then a pear and a coconut the same way. At the end one whole apple lies beside two halves: cut a whole in two and you get two halves. WHOLE is always orange and HALF always purple. Everything is about ten times life size, as every fruit in the market is. The sentences that name the things are the old ones, word for word. Words and layout both come from tools/build/halfwhole.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "why": "Six fruits and their halves are placed, but a step shows three of them at most; the checker counts them all at once, and twice over because the market has sun shadows."
+  },
   "objects": [
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WHOLE",
+        "height": 0.43,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.046 3.75 -4.9"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HALF",
+        "height": 0.43,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.444 3.75 -4.9"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पूरा और आधा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.02 -4.9",
+      "arrive": "pop"
+    },
     {
       "id": "apple",
       "model": "realapplewhole",
-      "position": "-0.300 0.520 -0.780",
-      "ring": 0.168,
-      "scale": "3.285 3.285 3.285",
-      "name": {
-        "en": "Whole",
-        "hi": "पूरा"
-      }
+      "position": "0 0.88 -4.15",
+      "rotation": "0 0 0",
+      "scale": "10.75 10.75 10.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1,
+        "duration": 0.7
+      },
+      "turn": 16
     },
     {
-      "id": "applehalf",
+      "id": "wordWholeapple",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WHOLE",
+        "height": 0.54,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.62 -4.35"
+    },
+    {
+      "id": "hindiWholeapple",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पूरा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -4.35",
+      "arrive": "pop"
+    },
+    {
+      "id": "appleHalf",
       "model": "realapplehalf",
-      "position": "0.300 0.520 -0.780",
-      "ring": 0.168,
-      "scale": "3.285 3.285 3.285",
-      "name": {
-        "en": "Half",
-        "hi": "आधा"
-      }
+      "position": "0 0.88 -4.15",
+      "rotation": "0 0 0",
+      "scale": "10.7 10.7 10.7",
+      "arrive": {
+        "how": "fall",
+        "from": 1,
+        "duration": 0.7
+      },
+      "contact": true
+    },
+    {
+      "id": "wordHalfapple",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HALF",
+        "height": 0.54,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.52 -4.35"
+    },
+    {
+      "id": "hindiHalfapple",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आधा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.88 -4.35",
+      "arrive": "pop"
     },
     {
       "id": "pear",
       "model": "realpearwhole",
-      "position": "-0.300 0.520 -0.780",
-      "ring": 0.121,
-      "scale": "2.700 2.700 2.700",
-      "name": {
-        "en": "Whole",
-        "hi": "पूरा"
-      }
+      "position": "0 0.88 -4.15",
+      "rotation": "0 0 0",
+      "scale": "9.35 9.35 9.35",
+      "arrive": {
+        "how": "fall",
+        "from": 1,
+        "duration": 0.7
+      },
+      "turn": 16
     },
     {
-      "id": "pearhalf",
+      "id": "wordWholepear",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WHOLE",
+        "height": 0.54,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.62 -4.35"
+    },
+    {
+      "id": "hindiWholepear",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पूरा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -4.35",
+      "arrive": "pop"
+    },
+    {
+      "id": "pearHalf",
       "model": "realpearhalf",
-      "position": "0.300 0.520 -0.780",
-      "ring": 0.121,
-      "scale": "2.700 2.700 2.700",
-      "name": {
-        "en": "Half",
-        "hi": "आधा"
-      }
+      "position": "0 0.88 -4.15",
+      "rotation": "0 0 0",
+      "scale": "9.23 9.23 9.23",
+      "arrive": {
+        "how": "fall",
+        "from": 1,
+        "duration": 0.7
+      },
+      "contact": true
+    },
+    {
+      "id": "wordHalfpear",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HALF",
+        "height": 0.54,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.35"
+    },
+    {
+      "id": "hindiHalfpear",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आधा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.96 -4.35",
+      "arrive": "pop"
     },
     {
       "id": "coconut",
       "model": "realcoconut",
-      "position": "-0.300 0.520 -0.780",
-      "ring": 0.168,
-      "scale": "1.930 1.930 1.930",
-      "name": {
-        "en": "Whole",
-        "hi": "पूरा"
-      }
+      "position": "0 0.88 -4.15",
+      "rotation": "0 0 0",
+      "scale": "7.14 7.14 7.14",
+      "arrive": {
+        "how": "fall",
+        "from": 1,
+        "duration": 0.7
+      },
+      "turn": 16
     },
     {
-      "id": "coconuthalf",
+      "id": "wordWholecoconut",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WHOLE",
+        "height": 0.54,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.76 -4.35"
+    },
+    {
+      "id": "hindiWholecoconut",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पूरा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.12 -4.35",
+      "arrive": "pop"
+    },
+    {
+      "id": "coconutHalf",
       "model": "realcoconuthalf",
-      "position": "0.300 0.520 -0.780",
-      "rotation": "35 0 0",
-      "ring": 0.168,
-      "scale": "2.080 2.080 2.080",
-      "name": {
-        "en": "Half",
-        "hi": "आधा"
-      }
+      "position": "0 1.065 -4.15",
+      "rotation": "50 0 0",
+      "scale": "7.17 7.17 7.17",
+      "arrive": {
+        "how": "fall",
+        "from": 1,
+        "duration": 0.7
+      },
+      "contact": false
+    },
+    {
+      "id": "wordHalfcoconut",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HALF",
+        "height": 0.54,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.604 -4.35"
+    },
+    {
+      "id": "hindiHalfcoconut",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आधा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.964 -4.35",
+      "arrive": "pop"
+    },
+    {
+      "id": "appleToo",
+      "model": "realapplewhole",
+      "position": "-0.95 0.88 -4.15",
+      "rotation": "0 0 0",
+      "scale": "10.75 10.75 10.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1,
+        "duration": 0.7
+      },
+      "turn": 16
+    },
+    {
+      "id": "appleHalfToo",
+      "model": "realapplehalf",
+      "position": "0.95 0.88 -4.15",
+      "rotation": "0 0 0",
+      "scale": "10.7 10.7 10.7",
+      "arrive": {
+        "how": "fall",
+        "from": 1,
+        "duration": 0.7
+      },
+      "contact": true
+    },
+    {
+      "id": "appleHalf1",
+      "model": "realapplehalf",
+      "position": "0.55 0.88 -4.15",
+      "rotation": "0 0 0",
+      "scale": "10.7 10.7 10.7",
+      "arrive": {
+        "how": "fall",
+        "from": 1,
+        "duration": 0.7
+      },
+      "contact": true
+    },
+    {
+      "id": "appleHalf2",
+      "model": "realapplehalf",
+      "position": "1.3 0.88 -4.15",
+      "rotation": "0 0 0",
+      "scale": "10.7 10.7 10.7",
+      "arrive": {
+        "how": "fall",
+        "from": 1,
+        "duration": 0.7
+      },
+      "contact": true
     }
   ],
   "steps": [
     {
+      "duration": 6500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम पूरा और आधा सीखेंगे।",
+        "en": "Hello kids! Today we will learn whole and half.",
+        "mr": "नमस्ते मुलांनो! आज आपण पूर्ण आणि अर्धं शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ପୂରା ଓ ଅଧା ଶିଖିବା।"
+      },
+      "audio": "math-lkg-half-whole-s01.mp3",
       "show": [
-        "apple",
-        "applehalf"
-      ],
-      "highlight": "apple",
-      "duration": 6000,
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "appleToo",
+        "appleHalfToo"
+      ]
+    },
+    {
+      "duration": 6500,
       "script": {
         "hi": "यह पूरा सेब है।",
         "en": "This is a whole apple.",
         "mr": "हे पूर्ण सफरचंद आहे.",
         "or": "ଏହା ଗୋଟିଏ ପୂରା ସେଓ।"
       },
-      "audio": "math-lkg-half-whole-s01.mp3"
-    },
-    {
+      "audio": "math-lkg-half-whole-s02.mp3",
       "show": [
         "apple",
-        "applehalf"
-      ],
-      "highlight": "applehalf",
-      "against": "apple",
+        "wordWholeapple",
+        "hindiWholeapple"
+      ]
+    },
+    {
       "duration": 7000,
       "script": {
         "hi": "और यह आधा सेब है।",
@@ -101,30 +409,29 @@
         "mr": "आणि हे त्याचं अर्धं आहे.",
         "or": "ଆଉ ଏହା ତାର ଅଧା।"
       },
-      "audio": "math-lkg-half-whole-s02.mp3"
+      "audio": "math-lkg-half-whole-s03.mp3",
+      "show": [
+        "appleHalf",
+        "wordHalfapple",
+        "hindiHalfapple"
+      ]
     },
     {
-      "show": [
-        "pear",
-        "pearhalf"
-      ],
-      "highlight": "pear",
-      "duration": 6000,
+      "duration": 6500,
       "script": {
         "hi": "यह पूरा नाशपाती है।",
         "en": "This is a whole pear.",
         "mr": "हे पूर्ण नासपती आहे.",
         "or": "ଏହା ଗୋଟିଏ ପୂରା ନାସପାତି।"
       },
-      "audio": "math-lkg-half-whole-s03.mp3"
-    },
-    {
+      "audio": "math-lkg-half-whole-s04.mp3",
       "show": [
         "pear",
-        "pearhalf"
-      ],
-      "highlight": "pearhalf",
-      "against": "pear",
+        "wordWholepear",
+        "hindiWholepear"
+      ]
+    },
+    {
       "duration": 7000,
       "script": {
         "hi": "और यह आधा नाशपाती है।",
@@ -132,30 +439,29 @@
         "mr": "आणि हे त्याचं अर्धं आहे.",
         "or": "ଆଉ ଏହା ତାର ଅଧା।"
       },
-      "audio": "math-lkg-half-whole-s04.mp3"
+      "audio": "math-lkg-half-whole-s05.mp3",
+      "show": [
+        "pearHalf",
+        "wordHalfpear",
+        "hindiHalfpear"
+      ]
     },
     {
-      "show": [
-        "coconut",
-        "coconuthalf"
-      ],
-      "highlight": "coconut",
-      "duration": 6000,
+      "duration": 6500,
       "script": {
         "hi": "यह पूरा नारियल है।",
         "en": "This is a whole coconut.",
         "mr": "हा पूर्ण नारळ आहे.",
         "or": "ଏହା ଗୋଟିଏ ପୂରା ନଡ଼ିଆ।"
       },
-      "audio": "math-lkg-half-whole-s05.mp3"
-    },
-    {
+      "audio": "math-lkg-half-whole-s06.mp3",
       "show": [
         "coconut",
-        "coconuthalf"
-      ],
-      "highlight": "coconuthalf",
-      "against": "coconut",
+        "wordWholecoconut",
+        "hindiWholecoconut"
+      ]
+    },
+    {
       "duration": 7000,
       "script": {
         "hi": "और यह आधा नारियल है।",
@@ -163,7 +469,30 @@
         "mr": "आणि हे त्याचं अर्धं आहे.",
         "or": "ଆଉ ଏହା ତାର ଅଧା।"
       },
-      "audio": "math-lkg-half-whole-s06.mp3"
+      "audio": "math-lkg-half-whole-s07.mp3",
+      "show": [
+        "coconutHalf",
+        "wordHalfcoconut",
+        "hindiHalfcoconut"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "पूरा, और आधा। जब हम एक पूरे सेब को बीच से काटते हैं, तो दो आधे मिलते हैं।",
+        "en": "Whole, and half. When we cut a whole apple in two, we get two halves.",
+        "mr": "पूर्ण, आणि अर्धं. एक पूर्ण सफरचंद मधोमध कापलं की दोन अर्धे भाग मिळतात.",
+        "or": "ପୂରା, ଆଉ ଅଧା। ଗୋଟିଏ ପୂରା ସେଓକୁ ମଝିରୁ କାଟିଲେ ଦୁଇଟି ଅଧା ମିଳେ।"
+      },
+      "audio": "math-lkg-half-whole-s08.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "appleToo",
+        "appleHalf1",
+        "appleHalf2"
+      ]
     }
   ]
 }

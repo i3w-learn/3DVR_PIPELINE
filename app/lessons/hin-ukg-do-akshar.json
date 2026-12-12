@@ -1,183 +1,482 @@
 {
   "id": "hin-ukg-do-akshar",
   "template": "match",
-  "stage": "tabletop",
+  "stage": "beach",
+  "link": false,
+  "next": "hin-ukg-teen-akshar",
+  "notes": "Hindi words of two letters, with no matra, on the letter beach. \"Hello kids!\" first, under a big 2. Then each word in two steps: its two letters drop out of the sky one after the other and stand apart (\"Look: न, ल.\"), then the same two slide together until their top lines join into the word, and the real thing arrives on the sand under it (\"Together they make नल — tap\"): a tap, a bowl of fruit, a house, a tub of water, a glass of juice, a bus. फल and रस stand where कल (yesterday) and मन (the mind) used to: a child cannot be shown yesterday. Runs on into the words of three letters. Words and layout both come from tools/build/akshar.js: change them there.",
+  "budget": {
+    "triangles": 285000,
+    "drawCalls": 150,
+    "why": "Every letter of every word is placed twice over (standing apart, and joined in the word), but a step shows the letters of one word and one thing; the checker counts them all at once. The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset."
+  },
   "objects": [
     {
-      "id": "w1l1",
+      "id": "titleNumber",
+      "build": "letter3d",
+      "params": {
+        "char": "2",
+        "height": 2.3,
+        "depth": 0.32,
+        "color": "#1557d6"
+      },
+      "position": "0 3.5 -6.8"
+    },
+    {
+      "id": "titleHindi",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दो अक्षर के शब्द",
+        "height": 1.2,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "w1l1",
+      "build": "letter3d",
       "params": {
         "char": "न",
-        "height": 0.16
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#cf1414",
+        "wait": 0
       },
-      "position": "-0.380 0.520 -0.850"
+      "position": "-1.865 3 -6.8"
     },
     {
       "id": "w1l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "ल",
-        "height": 0.16
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#1557d6",
+        "wait": 0.9
       },
-      "position": "-0.180 0.520 -0.850"
+      "position": "1.666 3 -6.8"
     },
     {
-      "id": "w1",
-      "build": "glyph",
+      "id": "w1j1",
+      "build": "letter3d",
       "params": {
-        "char": "नल",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "न",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-1.092 3 -6.8"
+    },
+    {
+      "id": "w1j2",
+      "build": "letter3d",
+      "params": {
+        "char": "ल",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "0.894 3 -6.812"
+    },
+    {
+      "id": "tap",
+      "model": "realtap",
+      "position": "0.1 0 -3.2",
+      "scale": "4.6 4.6 4.6",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.85,
+      "name": {
+        "en": "Tap",
+        "hi": "नल",
+        "mr": "नळ",
+        "or": "ପାଣି କଳ"
+      }
     },
     {
       "id": "w2l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
-        "char": "क",
-        "height": 0.16
+        "char": "फ",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#0f8a32",
+        "wait": 0
       },
-      "position": "-0.380 0.520 -0.850"
+      "position": "-1.865 3 -6.8"
     },
     {
       "id": "w2l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "ल",
-        "height": 0.16
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#e25a00",
+        "wait": 0.9
       },
-      "position": "-0.180 0.520 -0.850"
+      "position": "2.016 3 -6.8"
     },
     {
-      "id": "w2",
-      "build": "glyph",
+      "id": "w2j1",
+      "build": "letter3d",
       "params": {
-        "char": "कल",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "फ",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#0f8a32",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-1.09 3 -6.8"
+    },
+    {
+      "id": "w2j2",
+      "build": "letter3d",
+      "params": {
+        "char": "ल",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#e25a00",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "1.242 3 -6.812"
+    },
+    {
+      "id": "fruit",
+      "model": "realfruitbowl",
+      "position": "0.1 0 -3.3",
+      "scale": "2.6 2.6 2.6",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.8,
+      "name": {
+        "en": "Fruit",
+        "hi": "फल",
+        "mr": "फळ",
+        "or": "ଫଳ"
+      }
     },
     {
       "id": "w3l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "घ",
-        "height": 0.16
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#7b2fbe",
+        "wait": 0
       },
-      "position": "-0.380 0.520 -0.850"
+      "position": "-1.433 3 -6.8"
     },
     {
       "id": "w3l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "र",
-        "height": 0.16
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#d6156f",
+        "wait": 0.9
       },
-      "position": "-0.180 0.520 -0.850"
+      "position": "1.724 3 -6.8"
     },
     {
-      "id": "w3",
-      "build": "glyph",
+      "id": "w3j1",
+      "build": "letter3d",
       "params": {
-        "char": "घर",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "घ",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#7b2fbe",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-0.66 3 -6.8"
+    },
+    {
+      "id": "w3j2",
+      "build": "letter3d",
+      "params": {
+        "char": "र",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#d6156f",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "0.952 3 -6.812"
+    },
+    {
+      "id": "house",
+      "model": "realthatchhouse",
+      "position": "0.3 0 -8.6",
+      "rotation": "0 -20 0",
+      "scale": "0.66 0.66 0.66",
+      "arrive": "pop",
+      "ring": 2.6,
+      "name": {
+        "en": "House",
+        "hi": "घर",
+        "mr": "घर",
+        "or": "ଘର"
+      }
     },
     {
       "id": "w4l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "ज",
-        "height": 0.16
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#00838a",
+        "wait": 0
       },
-      "position": "-0.380 0.520 -0.850"
+      "position": "-1.865 3 -6.8"
     },
     {
       "id": "w4l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "ल",
-        "height": 0.16
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#cf1414",
+        "wait": 0.9
       },
-      "position": "-0.180 0.520 -0.850"
+      "position": "1.968 3 -6.8"
     },
     {
-      "id": "w4",
-      "build": "glyph",
+      "id": "w4j1",
+      "build": "letter3d",
       "params": {
-        "char": "जल",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "ज",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-1.092 3 -6.8"
+    },
+    {
+      "id": "w4j2",
+      "build": "letter3d",
+      "params": {
+        "char": "ल",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "1.195 3 -6.812"
+    },
+    {
+      "id": "water",
+      "model": "realwashtub",
+      "position": "0.1 0 -3.3",
+      "scale": "3 3 3",
+      "arrive": "pop",
+      "ring": 0.95,
+      "name": {
+        "en": "Water",
+        "hi": "जल",
+        "mr": "पाणी",
+        "or": "ପାଣି"
+      }
+    },
+    {
+      "id": "waterTop",
+      "build": "watertop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.66,
+        "color": "#3f9fe0",
+        "opacity": 0.95
+      },
+      "position": "0.1 0.6 -3.3",
+      "arrive": "pop"
     },
     {
       "id": "w5l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
-        "char": "म",
-        "height": 0.16
+        "char": "र",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#1557d6",
+        "wait": 0
       },
-      "position": "-0.380 0.520 -0.850"
+      "position": "-1.861 3 -6.8"
     },
     {
       "id": "w5l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
-        "char": "न",
-        "height": 0.16
+        "char": "स",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#0f8a32",
+        "wait": 0.9
       },
-      "position": "-0.180 0.520 -0.850"
+      "position": "1.433 3 -6.8"
     },
     {
-      "id": "w5",
-      "build": "glyph",
+      "id": "w5j1",
+      "build": "letter3d",
       "params": {
-        "char": "मन",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "र",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-1.087 3 -6.8"
+    },
+    {
+      "id": "w5j2",
+      "build": "letter3d",
+      "params": {
+        "char": "स",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#0f8a32",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "0.659 3 -6.812"
+    },
+    {
+      "id": "juice",
+      "model": "realjuicefull",
+      "position": "0.1 0 -3.2",
+      "scale": "7 7 7",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.45,
+      "name": {
+        "en": "Juice",
+        "hi": "रस",
+        "mr": "रस",
+        "or": "ରସ"
+      }
     },
     {
       "id": "w6l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "ब",
-        "height": 0.16
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#e25a00",
+        "wait": 0
       },
-      "position": "-0.380 0.520 -0.850"
+      "position": "-1.861 3 -6.8"
     },
     {
       "id": "w6l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "स",
-        "height": 0.16
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#7b2fbe",
+        "wait": 0.9
       },
-      "position": "-0.180 0.520 -0.850"
+      "position": "1.692 3 -6.8"
     },
     {
-      "id": "w6",
-      "build": "glyph",
+      "id": "w6j1",
+      "build": "letter3d",
       "params": {
-        "char": "बस",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "ब",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#e25a00",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-1.089 3 -6.8"
+    },
+    {
+      "id": "w6j2",
+      "build": "letter3d",
+      "params": {
+        "char": "स",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#7b2fbe",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "0.92 3 -6.812"
+    },
+    {
+      "id": "bus",
+      "model": "realbus",
+      "position": "0.4 0 -8.2",
+      "rotation": "0 62 0",
+      "scale": "0.75 0.75 0.75",
+      "arrive": {
+        "how": "walk",
+        "side": 1,
+        "from": 12,
+        "duration": 4.5
+      },
+      "ring": 2.7,
+      "name": {
+        "en": "Bus",
+        "hi": "बस",
+        "mr": "बस",
+        "or": "ବସ"
+      }
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो, दो अक्षरों से छोटे शब्द बनाएँ।",
+        "en": "Hello kids! Let us make small words with two letters.",
+        "mr": "नमस्ते मुलांनो! चला, दोन अक्षरांपासून छोटे शब्द बनवूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଦୁଇଟି ଅକ୍ଷରରୁ ଛୋଟ ଶବ୍ଦ ତିଆରି କରିବା।"
+      },
+      "audio": "hin-ukg-do-akshar-s01.mp3",
       "show": [
-        "w1l1",
-        "w1l2"
-      ],
+        "titleNumber",
+        "titleHindi"
+      ]
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "देखो — न और ल।",
@@ -185,61 +484,59 @@
         "mr": "बघा — न, ल.",
         "or": "ଦେଖ — न, ल।"
       },
-      "audio": "hin-ukg-do-akshar-s01.mp3"
-    },
-    {
-      "highlight": "w1",
-      "partner": "w1l1",
+      "audio": "hin-ukg-do-akshar-s02.mp3",
       "show": [
         "w1l1",
-        "w1l2",
-        "w1"
-      ],
-      "duration": 7000,
+        "w1l2"
+      ]
+    },
+    {
+      "duration": 8000,
       "script": {
         "hi": "मिलकर बनता है — नल। नल का मतलब tap।",
         "en": "Together they make नल — tap.",
         "mr": "मिळून बनतो नल — म्हणजे नळ.",
         "or": "ମିଶି ହେଲା नल — ମାନେ ପାଣି କଳ।"
       },
-      "audio": "hin-ukg-do-akshar-s02.mp3"
+      "audio": "hin-ukg-do-akshar-s03.mp3",
+      "show": [
+        "w1j1",
+        "w1j2",
+        "tap"
+      ],
+      "highlight": "tap"
     },
     {
+      "duration": 6000,
+      "script": {
+        "hi": "देखो — फ और ल।",
+        "en": "Look: फ, ल.",
+        "mr": "बघा — फ, ल.",
+        "or": "ଦେଖ — फ, ल।"
+      },
+      "audio": "hin-ukg-do-akshar-s04.mp3",
       "show": [
         "w2l1",
         "w2l2"
-      ],
-      "duration": 6000,
-      "script": {
-        "hi": "देखो — क और ल।",
-        "en": "Look: क, ल.",
-        "mr": "बघा — क, ल.",
-        "or": "ଦେଖ — क, ल।"
-      },
-      "audio": "hin-ukg-do-akshar-s03.mp3"
+      ]
     },
     {
-      "highlight": "w2",
-      "partner": "w2l1",
-      "show": [
-        "w2l1",
-        "w2l2",
-        "w2"
-      ],
-      "duration": 7000,
+      "duration": 8000,
       "script": {
-        "hi": "मिलकर बनता है — कल। कल का मतलब yesterday।",
-        "en": "Together they make कल — yesterday.",
-        "mr": "मिळून बनतो कल — म्हणजे काल.",
-        "or": "ମିଶି ହେଲା कल — ମାନେ ଗତକାଲି।"
+        "hi": "मिलकर बनता है — फल। फल का मतलब fruit।",
+        "en": "Together they make फल — fruit.",
+        "mr": "मिळून बनतो फल — म्हणजे फळ.",
+        "or": "ମିଶି ହେଲା फल — ମାନେ ଫଳ।"
       },
-      "audio": "hin-ukg-do-akshar-s04.mp3"
+      "audio": "hin-ukg-do-akshar-s05.mp3",
+      "show": [
+        "w2j1",
+        "w2j2",
+        "fruit"
+      ],
+      "highlight": "fruit"
     },
     {
-      "show": [
-        "w3l1",
-        "w3l2"
-      ],
       "duration": 6000,
       "script": {
         "hi": "देखो — घ और र।",
@@ -247,30 +544,29 @@
         "mr": "बघा — घ, र.",
         "or": "ଦେଖ — घ, र।"
       },
-      "audio": "hin-ukg-do-akshar-s05.mp3"
-    },
-    {
-      "highlight": "w3",
-      "partner": "w3l1",
+      "audio": "hin-ukg-do-akshar-s06.mp3",
       "show": [
         "w3l1",
-        "w3l2",
-        "w3"
-      ],
-      "duration": 7000,
+        "w3l2"
+      ]
+    },
+    {
+      "duration": 8000,
       "script": {
         "hi": "मिलकर बनता है — घर। घर का मतलब house।",
         "en": "Together they make घर — house.",
         "mr": "मिळून बनतो घर — म्हणजे घर.",
         "or": "ମିଶି ହେଲା घर — ମାନେ ଘର।"
       },
-      "audio": "hin-ukg-do-akshar-s06.mp3"
+      "audio": "hin-ukg-do-akshar-s07.mp3",
+      "show": [
+        "w3j1",
+        "w3j2",
+        "house"
+      ],
+      "highlight": "house"
     },
     {
-      "show": [
-        "w4l1",
-        "w4l2"
-      ],
       "duration": 6000,
       "script": {
         "hi": "देखो — ज और ल।",
@@ -278,61 +574,60 @@
         "mr": "बघा — ज, ल.",
         "or": "ଦେଖ — ज, ल।"
       },
-      "audio": "hin-ukg-do-akshar-s07.mp3"
-    },
-    {
-      "highlight": "w4",
-      "partner": "w4l1",
+      "audio": "hin-ukg-do-akshar-s08.mp3",
       "show": [
         "w4l1",
-        "w4l2",
-        "w4"
-      ],
-      "duration": 7000,
+        "w4l2"
+      ]
+    },
+    {
+      "duration": 8000,
       "script": {
         "hi": "मिलकर बनता है — जल। जल का मतलब water।",
         "en": "Together they make जल — water.",
         "mr": "मिळून बनतो जल — म्हणजे पाणी.",
         "or": "ମିଶି ହେଲା जल — ମାନେ ପାଣି।"
       },
-      "audio": "hin-ukg-do-akshar-s08.mp3"
+      "audio": "hin-ukg-do-akshar-s09.mp3",
+      "show": [
+        "w4j1",
+        "w4j2",
+        "water",
+        "waterTop"
+      ],
+      "highlight": "water"
     },
     {
+      "duration": 6000,
+      "script": {
+        "hi": "देखो — र और स।",
+        "en": "Look: र, स.",
+        "mr": "बघा — र, स.",
+        "or": "ଦେଖ — र, स।"
+      },
+      "audio": "hin-ukg-do-akshar-s10.mp3",
       "show": [
         "w5l1",
         "w5l2"
-      ],
-      "duration": 6000,
-      "script": {
-        "hi": "देखो — म और न।",
-        "en": "Look: म, न.",
-        "mr": "बघा — म, न.",
-        "or": "ଦେଖ — म, न।"
-      },
-      "audio": "hin-ukg-do-akshar-s09.mp3"
+      ]
     },
     {
-      "highlight": "w5",
-      "partner": "w5l1",
-      "show": [
-        "w5l1",
-        "w5l2",
-        "w5"
-      ],
-      "duration": 7000,
+      "duration": 8000,
       "script": {
-        "hi": "मिलकर बनता है — मन। मन का मतलब the mind।",
-        "en": "Together they make मन — the mind.",
-        "mr": "मिळून बनतो मन — म्हणजे मन.",
-        "or": "ମିଶି ହେଲା मन — ମାନେ ମନ।"
+        "hi": "मिलकर बनता है — रस। रस का मतलब juice।",
+        "en": "Together they make रस — juice.",
+        "mr": "मिळून बनतो रस — म्हणजे रस.",
+        "or": "ମିଶି ହେଲା रस — ମାନେ ରସ।"
       },
-      "audio": "hin-ukg-do-akshar-s10.mp3"
+      "audio": "hin-ukg-do-akshar-s11.mp3",
+      "show": [
+        "w5j1",
+        "w5j2",
+        "juice"
+      ],
+      "highlight": "juice"
     },
     {
-      "show": [
-        "w6l1",
-        "w6l2"
-      ],
       "duration": 6000,
       "script": {
         "hi": "देखो — ब और स।",
@@ -340,24 +635,27 @@
         "mr": "बघा — ब, स.",
         "or": "ଦେଖ — ब, स।"
       },
-      "audio": "hin-ukg-do-akshar-s11.mp3"
-    },
-    {
-      "highlight": "w6",
-      "partner": "w6l1",
+      "audio": "hin-ukg-do-akshar-s12.mp3",
       "show": [
         "w6l1",
-        "w6l2",
-        "w6"
-      ],
-      "duration": 7000,
+        "w6l2"
+      ]
+    },
+    {
+      "duration": 8000,
       "script": {
         "hi": "मिलकर बनता है — बस। बस का मतलब a bus।",
         "en": "Together they make बस — a bus.",
         "mr": "मिळून बनतो बस — म्हणजे बस.",
         "or": "ମିଶି ହେଲା बस — ମାନେ ବସ।"
       },
-      "audio": "hin-ukg-do-akshar-s12.mp3"
+      "audio": "hin-ukg-do-akshar-s13.mp3",
+      "show": [
+        "w6j1",
+        "w6j2",
+        "bus"
+      ],
+      "highlight": "bus"
     }
   ]
 }

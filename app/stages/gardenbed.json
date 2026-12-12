@@ -1,0 +1,438 @@
+{
+  "id": "gardenbed",
+  "_comment": "The place of the two lessons about how a plant grows (evs-ukg-germination, evs-ukg-plant-parts): the flower garden of the insects lesson (flowergarden.json) again, the same sunflowers, daisies, pond, benches and trees under the same sky and sun, but with no tree stump. In its place stands a low grass bank cut open on the side that faces the child (the `soilcut` builder of the vegetable farm's bank), so they look at the earth inside it. The top edge of the cut is the ground line: a seed is set into the cut below that line and what grows from it stands on the grass above, and a whole plant stands with its roots in the earth and its stem in the air. It is a file of its own because the insects lesson needs the stump, and the flowers that grew where the bank now is have been moved out to either side of it. Numbers that the tools share are in tools/lib/garden.js.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and three times as strong as the sky's own light: every thing in the garden then throws a clear shadow to the right, across the grass the child is looking at, and the side of the insect the child sees is still the lit side. The sky picture is turned (sky.turn) so its sun stands where this light is."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#6b6a48",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 32,
+    "far": 112
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 20,
+    "mapSize": 3072,
+    "centre": "0 0 -4.5",
+    "_comment": "The box is centred on the bank: the plant on it, the sunflowers behind it and the things to either side are what the child looks at, and they should all throw shadows."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 30,
+        "height": 6,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 9,
+        "matte": true
+      }
+    },
+    {
+      "build": "soilcut",
+      "position": "0 0 -3.2",
+      "contact": false,
+      "_comment": "The bank of earth, cut open towards the child. The middle of the cut stands here; the ground line is a metre and a tenth up, just under a seated child's eye, so the cut is a wall of earth in front of them and the plant on it stands against the sky. (No sunflowers stand behind it, as they do behind the stump of the insects lesson: a seedling against a row of sunflowers is lost.)",
+      "params": {
+        "wide": 4.4,
+        "high": 1.1,
+        "deep": 1.5,
+        "slope": 1,
+        "seed": 8
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Daisies in the grass, to the left.",
+      "params": {
+        "model": "realdaisies",
+        "count": 16,
+        "inner": 3.4,
+        "outer": 11,
+        "arc": 80,
+        "facing": -88,
+        "height": 0.55,
+        "seed": 7
+      },
+      "castShadow": false
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Daisies in the grass, to the right.",
+      "params": {
+        "model": "realdaisies",
+        "count": 16,
+        "inner": 3.4,
+        "outer": 11,
+        "arc": 80,
+        "facing": 88,
+        "height": 0.55,
+        "seed": 12
+      },
+      "castShadow": false
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Daisies behind the child.",
+      "params": {
+        "model": "realdaisies",
+        "count": 10,
+        "inner": 3.2,
+        "outer": 7.4,
+        "arc": 70,
+        "facing": 180,
+        "height": 0.55,
+        "seed": 15
+      },
+      "castShadow": false
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Yellow flowers, front left.",
+      "params": {
+        "model": "realmarigold",
+        "count": 8,
+        "inner": 6.9,
+        "outer": 9.5,
+        "arc": 30,
+        "facing": -50,
+        "height": 0.7,
+        "seed": 4
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Yellow flowers, front right.",
+      "params": {
+        "model": "realmarigold",
+        "count": 7,
+        "inner": 6.9,
+        "outer": 9,
+        "arc": 30,
+        "facing": 48,
+        "height": 0.7,
+        "seed": 8
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Yellow flowers behind the child, along the fence.",
+      "params": {
+        "model": "realmarigold",
+        "count": 6,
+        "inner": 4.5,
+        "outer": 7,
+        "arc": 90,
+        "facing": 180,
+        "height": 0.7,
+        "seed": 10
+      },
+      "castShadow": false
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Sunflowers behind the child, along the fence.",
+      "params": {
+        "model": "realsunflower",
+        "count": 10,
+        "inner": 8.6,
+        "outer": 10.2,
+        "arc": 96,
+        "facing": 180,
+        "height": 1.9,
+        "seed": 6
+      },
+      "castShadow": false
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Sunflowers to the child's right.",
+      "params": {
+        "model": "realsunflower",
+        "count": 6,
+        "inner": 6.2,
+        "outer": 9.2,
+        "arc": 38,
+        "facing": 96,
+        "height": 1.9,
+        "seed": 21
+      },
+      "castShadow": false
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Yellow flowers to the child's right.",
+      "params": {
+        "model": "realmarigold",
+        "count": 6,
+        "inner": 4.6,
+        "outer": 7.6,
+        "arc": 46,
+        "facing": 104,
+        "height": 0.7,
+        "seed": 22
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Sunflowers to the child's left.",
+      "params": {
+        "model": "realsunflower",
+        "count": 6,
+        "inner": 6.4,
+        "outer": 9.4,
+        "arc": 36,
+        "facing": -98,
+        "height": 1.9,
+        "seed": 23
+      },
+      "castShadow": false
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Yellow flowers to the child's left.",
+      "params": {
+        "model": "realmarigold",
+        "count": 5,
+        "inner": 4.6,
+        "outer": 7.4,
+        "arc": 40,
+        "facing": -104,
+        "height": 0.7,
+        "seed": 24
+      }
+    },
+    {
+      "model": "realparkbench",
+      "position": "-5.6 0 -3.9",
+      "rotation": "0 62 0",
+      "scale": "1.15 1.15 1.15",
+      "_comment": "A bench to the left, turned towards the stump."
+    },
+    {
+      "model": "realparkbench",
+      "position": "3.2 0 6.4",
+      "rotation": "0 200 0",
+      "scale": "1.15 1.15 1.15",
+      "_comment": "A bench behind the child, by the fence."
+    },
+    {
+      "model": "realmangotree",
+      "position": "-11.5 0 -11.5",
+      "rotation": "0 40 0",
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "model": "realmangotree",
+      "position": "-13 0 2.5",
+      "rotation": "0 170 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "model": "realmangotree",
+      "position": "13.5 0 -15",
+      "rotation": "0 250 0",
+      "scale": "1.25 1.25 1.25",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-6.5 0 12.5",
+      "rotation": "0 100 0",
+      "scale": "1.2 1.2 1.2",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "13 0 4.5",
+      "rotation": "0 300 0",
+      "scale": "1.2 1.2 1.2",
+      "_comment": "A mango tree to the child's right."
+    },
+    {
+      "model": "realboulder",
+      "position": "5.2 0 -3.6",
+      "rotation": "0 30 0",
+      "scale": "1.9 1.9 1.9",
+      "_comment": "A big stone to the right."
+    },
+    {
+      "model": "realboulder",
+      "position": "-4.6 0 5.2",
+      "rotation": "0 250 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realfern",
+      "position": "-5.6 0 4.6",
+      "rotation": "0 300 0",
+      "scale": "0.6 0.6 0.6",
+      "castShadow": false
+    },
+    {
+      "build": "waterbody",
+      "position": "9 0 -9.5",
+      "rotation": "0 25 0",
+      "contact": false,
+      "_comment": "A small pond, front right: dragonflies fly near water.",
+      "params": {
+        "shape": "pond",
+        "radius": 2.5,
+        "stretch": 1.5
+      }
+    },
+    {
+      "model": "reallotus",
+      "position": "8.4 0.06 -9",
+      "rotation": "0 0 0",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "treeline",
+      "position": "9 0 -9.5",
+      "contact": false,
+      "_comment": "Bulrushes round the far side of the pond.",
+      "params": {
+        "model": "realcattail",
+        "count": 5,
+        "inner": 3.3,
+        "outer": 4.3,
+        "arc": 170,
+        "facing": 20,
+        "height": 1.7,
+        "seed": 2
+      },
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-7.2 0 8.4",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.1 1.25",
+      "contact": false,
+      "_comment": "The garden fence, behind the child."
+    },
+    {
+      "model": "realfence",
+      "position": "-3.6 0 8.4",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.1 1.25",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "0 0 8.4",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.1 1.25",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "3.6 0 8.4",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.1 1.25",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "7.2 0 8.4",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.1 1.25",
+      "contact": false
+    },
+    {
+      "build": "grassfield",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Tall grass in clumps, kept off the bank, the benches, the stones and the pond.",
+      "params": {
+        "count": 190,
+        "inner": 3,
+        "outer": 30,
+        "height": 0.4,
+        "seed": 6,
+        "avoid": [
+          "0 -4.45 3.7",
+          "-5.6 -3.9 1.8",
+          "3.2 6.4 1.8",
+          "5.6 -3.2 2.2",
+          "-4.6 5.2 1.5",
+          "9 -9.5 4.6",
+          "13 4.5 1.6"
+        ]
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Trees on the hills, all the way round.",
+      "params": {
+        "model": "realmangotreefar",
+        "count": 20,
+        "inner": 44,
+        "outer": 76,
+        "arc": 360,
+        "facing": 0,
+        "height": 10,
+        "seed": 13
+      }
+    }
+  ]
+}

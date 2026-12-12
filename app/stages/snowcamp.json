@@ -1,0 +1,198 @@
+{
+  "id": "snowcamp",
+  "_comment": "The place of the snow camp lesson (evs-ukg-snow-camp): the snow field of app/stages/snow.json, which the snow demo also uses and so is not changed, laid out afresh for a lesson that shows ONE thing at a time. The same mountains, far firs, drifts and falling snow. Three things are different. The middle of the field, in front of the child, is clear flat snow, with the firs standing well to either side, so that a tent or a snowman stands there alone and its shadow lies whole on the snow. The sun is low and to the side, and far stronger than the sky, so that the shadow is dark. And the snow underfoot is a white floor of its own (`snowfloor`), because the paving picture the demo uses is grey-brown stone under this light. Where a thing stands is worked out by tools/build/snowcamp.js.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "As in the fruit market: turned so the bright spot in the photographed sky is where the sun light comes from, and dimmed so the sun, not the sky, lights the snow: that is what makes a shadow dark."
+  },
+  "sun": {
+    "position": "11.8 9.5 7",
+    "color": "#fff4e2",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's right, a little behind them: a thing on the snow throws a clear blue shadow to the left and away, across the snow the child is looking at."
+  },
+  "light": {
+    "sky": "#e9f1fb",
+    "ground": "#c9d6e6",
+    "intensity": 0.15
+  },
+  "shadows": true,
+  "fog": {
+    "color": "#e6eef4",
+    "near": 14,
+    "far": 170
+  },
+  "shadow": {
+    "extent": 22,
+    "mapSize": 3072,
+    "centre": "0 0 -6",
+    "_comment": "The box is centred six metres in front of the child: the camp is in front of them."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "snowfloor",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#c3cfde",
+        "sky": 0.25
+      }
+    },
+    {
+      "model": "realrange",
+      "position": "0.0 -0.3 -88.0",
+      "rotation": "0 90 0",
+      "scale": "0.3 1 0.3",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realrange",
+      "position": "89.9 -0.3 3.1",
+      "rotation": "0 182 0",
+      "scale": "0.3 1 0.3",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realrange",
+      "position": "3.0 -0.3 85.9",
+      "rotation": "0 268 0",
+      "scale": "0.3 1 0.3",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realrange",
+      "position": "-91.9 -0.3 3.2",
+      "rotation": "0 358 0",
+      "scale": "0.3 1 0.3",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realpeak",
+      "position": "69.1 -0.3 -66.7",
+      "rotation": "0 138 0",
+      "scale": "0.35 1.15 0.35",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realpeak",
+      "position": "33.5 -0.3 92.1",
+      "rotation": "0 120 0",
+      "scale": "0.35 1 0.35",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realpeak",
+      "position": "-82.3 -0.3 -47.5",
+      "rotation": "0 180 0",
+      "scale": "0.35 1.1 0.35",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "params": {
+        "model": "realfirfar",
+        "count": 40,
+        "inner": 17,
+        "outer": 62,
+        "arc": 300,
+        "facing": 0,
+        "height": 8,
+        "seed": 8
+      },
+      "castShadow": false
+    },
+    {
+      "build": "drifts",
+      "position": "0 0 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "params": {
+        "count": 30,
+        "inner": 9.5,
+        "outer": 38
+      }
+    },
+    {
+      "build": "snowfall",
+      "position": "0 0 -2",
+      "rotation": "0 0 0",
+      "contact": false,
+      "params": {}
+    },
+    {
+      "model": "realfir",
+      "position": "-9.4 0 -7.4",
+      "rotation": "0 189 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "model": "realfir",
+      "position": "-12.8 0 -3.2",
+      "rotation": "0 64 0",
+      "scale": "0.95 0.95 0.95",
+      "contact": false
+    },
+    {
+      "model": "realfir",
+      "position": "-8.8 0 -13.6",
+      "rotation": "0 22 0",
+      "scale": "1.25 1.25 1.25",
+      "contact": false
+    },
+    {
+      "model": "realfir",
+      "position": "9.6 0 -8.4",
+      "rotation": "0 116 0",
+      "scale": "1.0 1.0 1.0",
+      "contact": false
+    },
+    {
+      "model": "realfir",
+      "position": "13.0 0 -4.0",
+      "rotation": "0 192 0",
+      "scale": "0.85 0.85 0.85",
+      "contact": false
+    },
+    {
+      "model": "realfir",
+      "position": "9.4 0 -14.6",
+      "rotation": "0 98 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false
+    },
+    {
+      "model": "realfir",
+      "position": "-15.0 0 -10.5",
+      "rotation": "0 150 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realfir",
+      "position": "15.2 0 -11.8",
+      "rotation": "0 40 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "castShadow": false
+    }
+  ]
+}

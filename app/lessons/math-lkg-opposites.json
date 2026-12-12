@@ -1,132 +1,468 @@
 {
   "id": "math-lkg-opposites",
-  "template": "compare",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "sizepark",
+  "next": "math-lkg-same-different",
+  "notes": "Four pairs of opposites on the park lawn. \"Hello kids!\" first, under the word OPPOSITES, with an elephant and a rabbit. Then one thing alone under its word, and its opposite alone under its word: an elephant (BIG) and a rabbit (SMALL), a train (LONG) and an auto (SHORT), a glass of juice (FULL) and the same glass empty (EMPTY), a cup of tea with steam rising from it (HOT) and an ice cream with cold mist rolling off it (COLD). The first word of every pair is orange and its opposite purple. The glass, the cup and the ice cream stand on a chowki, far bigger than life. The sentences that name the things are the old ones, word for word. Words and layout both come from tools/build/opposites.js: change them there.",
+  "budget": {
+    "triangles": 520000,
+    "drawCalls": 190,
+    "distinctProps": 17,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows one thing, and the greeting two. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four, as for every opposites lesson. This lesson gathers four pairs up, so it brings eight things and a chowki where each pair's own lesson brings four: the elephant, the rabbit, the train and the auto are the ones the nursery lessons already use, and the other five are small."
+  },
   "objects": [
     {
-      "id": "big",
-      "build": "counter",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.3
+        "char": "OPPOSITES",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.300 0.520 -0.800",
-      "name": {
-        "en": "Big",
-        "hi": "बड़ा"
-      }
+      "position": "0 4.05 -6.6"
     },
     {
-      "id": "small",
-      "build": "counter",
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.1
+        "char": "उल्टा",
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0.300 0.520 -0.800",
-      "name": {
-        "en": "Small",
-        "hi": "छोटा"
-      }
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "long",
-      "build": "bar",
+      "id": "elephant",
+      "model": "realelephant",
+      "position": "0 0 -6.2",
+      "rotation": "0 50 0",
+      "scale": "0.96 0.96 0.96",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 22
+      },
+      "clip": "Stand_01"
+    },
+    {
+      "id": "wordBig",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 0.55,
-        "thickness": 0.07,
-        "color": "#3d7ea6"
+        "char": "BIG",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.300 0.520 -0.800",
-      "name": {
-        "en": "Long",
-        "hi": "लंबा"
-      }
+      "position": "0 3.908 -6.5"
     },
     {
-      "id": "short",
-      "build": "bar",
+      "id": "hindiBig",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 0.2,
-        "thickness": 0.07,
-        "color": "#3d7ea6"
+        "char": "बड़ा",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "position": "0.300 0.520 -0.800",
-      "name": {
-        "en": "Short",
-        "hi": "छोटा"
+      "position": "0 3.268 -6.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "rabbit",
+      "model": "realrabbit",
+      "position": "0 0 -3.3",
+      "rotation": "0 55 0",
+      "scale": "3.69 3.69 3.69",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 22
+      },
+      "clip": "Rabbit|jackrabbit_idle_03"
+    },
+    {
+      "id": "wordSmall",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SMALL",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.526 -3.6"
+    },
+    {
+      "id": "hindiSmall",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोटा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 0.886 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "train",
+      "model": "realmetrotrain",
+      "position": "0 0 -6.6",
+      "rotation": "0 90 0",
+      "scale": "0.38 0.38 0.38",
+      "arrive": "pop",
+      "turn": {
+        "period": 14,
+        "swing": 4
       }
     },
     {
-      "id": "full",
-      "model": "realjuice",
-      "position": "-0.300 0.520 -0.800",
-      "scale": "1.930 1.930 1.930",
-      "ring": 0.12,
-      "name": {
-        "en": "Full",
-        "hi": "भरा"
+      "id": "wordLong",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LONG",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.92 -6.9"
+    },
+    {
+      "id": "hindiLong",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लंबी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.28 -6.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "auto",
+      "model": "realauto",
+      "position": "0 0 -5.2",
+      "rotation": "0 90 0",
+      "scale": "0.76 0.76 0.76",
+      "arrive": "pop",
+      "turn": {
+        "period": 12,
+        "swing": 9
       }
     },
     {
-      "id": "empty",
-      "model": "realglass",
-      "position": "0.300 0.520 -0.800",
-      "scale": "1.930 1.930 1.930",
-      "ring": 0.093,
-      "name": {
-        "en": "Empty",
-        "hi": "ख़ाली"
-      }
+      "id": "wordShort",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHORT",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.92 -5.5"
     },
     {
-      "id": "hot",
+      "id": "hindiShort",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोटा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.28 -5.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "chowki",
+      "model": "realchowki",
+      "position": "0 0 -4",
+      "scale": "2.364 1 2.421"
+    },
+    {
+      "id": "glassFull",
+      "model": "realjuicefull",
+      "position": "0 0.45 -3.95",
+      "rotation": "0 0 0",
+      "scale": "8.57 8.57 8.57",
+      "arrive": "pop",
+      "turn": 16
+    },
+    {
+      "id": "wordFull",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FULL",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.57 -4.25"
+    },
+    {
+      "id": "hindiFull",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भरा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.93 -4.25",
+      "arrive": "pop"
+    },
+    {
+      "id": "glassEmpty",
+      "model": "realjuiceempty",
+      "position": "0 0.45 -3.95",
+      "rotation": "0 0 0",
+      "scale": "8.57 8.57 8.57",
+      "arrive": "pop",
+      "turn": 16
+    },
+    {
+      "id": "wordEmpty",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EMPTY",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.57 -4.25"
+    },
+    {
+      "id": "hindiEmpty",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ख़ाली",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.93 -4.25",
+      "arrive": "pop"
+    },
+    {
+      "id": "tea",
       "model": "realteacup",
-      "position": "-0.300 0.520 -0.800",
-      "scale": "2.31 2.31 2.31",
-      "ring": 0.167,
-      "name": {
-        "en": "Hot",
-        "hi": "गरम"
-      }
+      "position": "0 0.45 -3.95",
+      "rotation": "0 0 0",
+      "scale": "12 12 12",
+      "arrive": "pop"
     },
     {
-      "id": "cold",
+      "id": "teaSteam",
+      "build": "steam",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.66,
+        "height": 0.9,
+        "size": 0.34,
+        "puffs": 12,
+        "life": 3.4,
+        "opacity": 0.85
+      },
+      "position": "0 1.11 -3.95"
+    },
+    {
+      "id": "wordHot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOT",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.795 -4.25"
+    },
+    {
+      "id": "hindiHot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गरम",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.155 -4.25",
+      "arrive": "pop"
+    },
+    {
+      "id": "icecream",
       "model": "realicecream",
-      "position": "0.300 0.520 -0.800",
-      "scale": "1.229 1.229 1.229",
-      "ring": 0.098,
-      "name": {
-        "en": "Cold",
-        "hi": "ठंडा"
-      }
+      "position": "0 0.45 -3.95",
+      "rotation": "0 0 0",
+      "scale": "6.36 6.36 6.36",
+      "arrive": "pop"
+    },
+    {
+      "id": "icecreamMist",
+      "build": "steam",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.44,
+        "sink": true,
+        "color": "#9fd6ff",
+        "height": 1,
+        "size": 0.48,
+        "puffs": 18,
+        "life": 4.6,
+        "opacity": 1
+      },
+      "position": "0 1.639 -4.11"
+    },
+    {
+      "id": "wordCold",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COLD",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.769 -4.25"
+    },
+    {
+      "id": "hindiCold",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ठंडी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.129 -4.25",
+      "arrive": "pop"
+    },
+    {
+      "id": "elephantToo",
+      "model": "realelephant",
+      "position": "-2.5 0 -6.4",
+      "rotation": "0 50 0",
+      "scale": "0.96 0.96 0.96",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 22
+      },
+      "clip": "Stand_01"
+    },
+    {
+      "id": "rabbitToo",
+      "model": "realrabbit",
+      "position": "1.75 0 -3.4",
+      "rotation": "0 55 0",
+      "scale": "3.69 3.69 3.69",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 22
+      },
+      "clip": "Rabbit|jackrabbit_idle_03"
     }
   ],
   "steps": [
     {
+      "duration": 6500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम उल्टे शब्द सीखेंगे।",
+        "en": "Hello kids! Today we will learn opposites.",
+        "mr": "नमस्ते मुलांनो! आज आपण विरुद्ध शब्द शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ବିପରୀତ ଶବ୍ଦ ଶିଖିବା।"
+      },
+      "audio": "math-lkg-opposites-s01.mp3",
       "show": [
-        "big",
-        "small"
-      ],
-      "highlight": "big",
-      "duration": 6000,
+        "wordTitle1",
+        "hindiTitle",
+        "elephantToo",
+        "rabbitToo"
+      ]
+    },
+    {
+      "duration": 6500,
       "script": {
         "hi": "यह बड़ा है।",
         "en": "This is big.",
         "mr": "हे मोठं आहे.",
         "or": "ଏହା ବଡ଼।"
       },
-      "audio": "math-lkg-opposites-s01.mp3"
+      "audio": "math-lkg-opposites-s02.mp3",
+      "show": [
+        "elephant",
+        "wordBig",
+        "hindiBig"
+      ]
     },
     {
-      "show": [
-        "big",
-        "small"
-      ],
-      "highlight": "small",
-      "against": "big",
       "duration": 7000,
       "script": {
         "hi": "और यह छोटा — बड़े का उल्टा।",
@@ -134,30 +470,29 @@
         "mr": "आणि हे छोटं — मोठ्याच्या उलट.",
         "or": "ଆଉ ଏହା ଛୋଟ — ବଡ଼ର ଓଲଟା।"
       },
-      "audio": "math-lkg-opposites-s02.mp3"
+      "audio": "math-lkg-opposites-s03.mp3",
+      "show": [
+        "rabbit",
+        "wordSmall",
+        "hindiSmall"
+      ]
     },
     {
-      "show": [
-        "long",
-        "short"
-      ],
-      "highlight": "long",
-      "duration": 6000,
+      "duration": 6500,
       "script": {
         "hi": "यह लंबा है।",
         "en": "This is long.",
         "mr": "हे लांब आहे.",
         "or": "ଏହା ଲମ୍ବା।"
       },
-      "audio": "math-lkg-opposites-s03.mp3"
+      "audio": "math-lkg-opposites-s04.mp3",
+      "show": [
+        "train",
+        "wordLong",
+        "hindiLong"
+      ]
     },
     {
-      "show": [
-        "long",
-        "short"
-      ],
-      "highlight": "short",
-      "against": "long",
       "duration": 7000,
       "script": {
         "hi": "और यह छोटा — लंबे का उल्टा।",
@@ -165,30 +500,30 @@
         "mr": "आणि हे आखूड — लांबच्या उलट.",
         "or": "ଆଉ ଏହା ଛୋଟ — ଲମ୍ବାର ଓଲଟା।"
       },
-      "audio": "math-lkg-opposites-s04.mp3"
+      "audio": "math-lkg-opposites-s05.mp3",
+      "show": [
+        "auto",
+        "wordShort",
+        "hindiShort"
+      ]
     },
     {
-      "show": [
-        "full",
-        "empty"
-      ],
-      "highlight": "full",
-      "duration": 6000,
+      "duration": 6500,
       "script": {
         "hi": "यह भरा है।",
         "en": "This is full.",
         "mr": "हे भरलेलं आहे.",
         "or": "ଏହା ଭର୍ତ୍ତି।"
       },
-      "audio": "math-lkg-opposites-s05.mp3"
+      "audio": "math-lkg-opposites-s06.mp3",
+      "show": [
+        "chowki",
+        "glassFull",
+        "wordFull",
+        "hindiFull"
+      ]
     },
     {
-      "show": [
-        "full",
-        "empty"
-      ],
-      "highlight": "empty",
-      "against": "full",
       "duration": 7000,
       "script": {
         "hi": "और यह ख़ाली — भरे का उल्टा।",
@@ -196,30 +531,32 @@
         "mr": "आणि हे रिकामं — भरलेल्याच्या उलट.",
         "or": "ଆଉ ଏହା ଖାଲି — ଭର୍ତ୍ତିର ଓଲଟା।"
       },
-      "audio": "math-lkg-opposites-s06.mp3"
+      "audio": "math-lkg-opposites-s07.mp3",
+      "show": [
+        "chowki",
+        "glassEmpty",
+        "wordEmpty",
+        "hindiEmpty"
+      ]
     },
     {
-      "show": [
-        "hot",
-        "cold"
-      ],
-      "highlight": "hot",
-      "duration": 6000,
+      "duration": 6500,
       "script": {
         "hi": "यह गरम है।",
         "en": "This is hot.",
         "mr": "हे गरम आहे.",
         "or": "ଏହା ଗରମ।"
       },
-      "audio": "math-lkg-opposites-s07.mp3"
+      "audio": "math-lkg-opposites-s08.mp3",
+      "show": [
+        "chowki",
+        "tea",
+        "teaSteam",
+        "wordHot",
+        "hindiHot"
+      ]
     },
     {
-      "show": [
-        "hot",
-        "cold"
-      ],
-      "highlight": "cold",
-      "against": "hot",
       "duration": 7000,
       "script": {
         "hi": "और यह ठंडा — गरम का उल्टा।",
@@ -227,7 +564,30 @@
         "mr": "आणि हे थंड — गरमच्या उलट.",
         "or": "ଆଉ ଏହା ଥଣ୍ଡା — ଗରମର ଓଲଟା।"
       },
-      "audio": "math-lkg-opposites-s08.mp3"
+      "audio": "math-lkg-opposites-s09.mp3",
+      "show": [
+        "chowki",
+        "icecream",
+        "icecreamMist",
+        "wordCold",
+        "hindiCold"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "बड़ा और छोटा। लंबा और छोटा। भरा और ख़ाली। गरम और ठंडा। ये सब उल्टे शब्द हैं।",
+        "en": "Big and small. Long and short. Full and empty. Hot and cold. These are opposites.",
+        "mr": "मोठं आणि छोटं. लांब आणि आखूड. भरलेलं आणि रिकामं. गरम आणि थंड. हे सगळे विरुद्ध शब्द आहेत.",
+        "or": "ବଡ଼ ଓ ଛୋଟ। ଲମ୍ବା ଓ ଛୋଟ। ଭର୍ତ୍ତି ଓ ଖାଲି। ଗରମ ଓ ଥଣ୍ଡା। ଏସବୁ ବିପରୀତ ଶବ୍ଦ।"
+      },
+      "audio": "math-lkg-opposites-s10.mp3",
+      "show": [
+        "wordTitle1",
+        "hindiTitle",
+        "elephantToo",
+        "rabbitToo"
+      ]
     }
   ]
 }

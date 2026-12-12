@@ -1,94 +1,388 @@
 {
   "id": "evs-ukg-national-symbols",
   "template": "identify",
-  "stage": "india",
+  "stage": "paradeground",
+  "notes": "The national symbols, on the ground of a school on the morning of Republic Day. The national flag flies from a tall mast in the middle of the ground the whole lesson: it is the place's own (app/stages/paradeground.json). \"Hello kids!\" first, under the flag; then the flag is named (FLAG, तिरंगा); then one symbol at a time stands on the earth in front of the child with its name over it in solid letters and in Hindi: the tiger (lying down, calm), the peacock, the lotus (floating in a wooden bowl of water), the mango (on a low stool, much larger than life) and the banyan (a great tree to the left); and at the end JAI HIND under the flag. The peacock is the drawn one, as before: the three made peacocks in the library are a trial Manas has not yet chosen from. Every sentence after the greeting is the old one. Words and layout both come from tools/build/symbols.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 170,
+    "distinctProps": 9,
+    "why": "The checker counts everything the lesson places at once, and twice over because the ground has sun shadows; a step shows one thing and its name. Nine models stand round the ground (mango trees and the far trees, fence, the pots at the foot of the mast, the dais, its microphone and loudspeakers, the chairs) where a place is allowed four: a school ground on Republic Day is its mast, its dais and its chairs, and with four it is an empty field. All are small: the heaviest is a pot plant."
+  },
   "objects": [
     {
-      "id": "flag",
-      "build": "flagpole",
-      "params": {},
-      "position": "-6.200 0.320 -9.500",
-      "name": {
-        "en": "Our flag",
-        "hi": "हमारा झंडा"
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NATIONAL",
+        "height": 0.76,
+        "depth": 0.23,
+        "drop": 3,
+        "color": "#1a3a9c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 1
+      "position": "0 3.12 -6.6"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SYMBOLS",
+        "height": 0.76,
+        "depth": 0.23,
+        "drop": 3,
+        "color": "#1a3a9c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2 -6.6"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "राष्ट्रीय प्रतीक",
+        "height": 0.58,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.3 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFlag",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLAG",
+        "height": 0.95,
+        "depth": 0.29,
+        "drop": 3,
+        "color": "#1a3a9c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.36 -9.2"
+    },
+    {
+      "id": "hindiFlag",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तिरंगा",
+        "height": 0.68,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.5 -9.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTiger",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TIGER",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.55 -4"
+    },
+    {
+      "id": "hindiTiger",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाघ",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 0.96 -4",
+      "arrive": "pop"
     },
     {
       "id": "tiger",
       "model": "realtiger",
-      "position": "-4.600 1.170 -3.600",
-      "scale": "0.477 0.477 0.477",
-      "ring": 0.819,
-      "rotation": "0 60 0",
-      "name": {
-        "en": "Tiger",
-        "hi": "बाघ"
+      "position": "0 0 -3.7",
+      "rotation": "0 62 0",
+      "scale": "0.99 0.99 0.99",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 22
       },
-      "clip": "Idle_Lie Prone",
-      "clipSpeed": 0.8
+      "clip": "Idle_Lie Prone"
+    },
+    {
+      "id": "wordPeacock",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PEACOCK",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#0b6fb8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.18 -4"
+    },
+    {
+      "id": "hindiPeacock",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मोर",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.59 -4",
+      "arrive": "pop"
     },
     {
       "id": "peacock",
       "build": "peacock",
       "params": {
-        "height": 0.95
+        "height": 1.35
       },
-      "position": "-2.300 1.170 -2.600",
-      "name": {
-        "en": "Peacock",
-        "hi": "मोर"
+      "position": "0 0 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordLotus",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LOTUS",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 0.5
+      "position": "0 1.778 -4"
+    },
+    {
+      "id": "hindiLotus",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कमल",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.188 -4",
+      "arrive": "pop"
+    },
+    {
+      "id": "lotusBowl",
+      "model": "realbowl",
+      "position": "0 0 -3.7",
+      "rotation": "0 0 0",
+      "scale": "10 10 10",
+      "arrive": "pop"
+    },
+    {
+      "id": "lotusWater",
+      "build": "watertop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.65,
+        "color": "#2f7fb8",
+        "opacity": 0.92
+      },
+      "position": "0 0.56 -3.7",
+      "arrive": "pop"
     },
     {
       "id": "lotus",
       "model": "reallotus",
-      "scale": "1.200 1.200 1.200",
-      "position": "2.300 1.170 -2.600",
-      "name": {
-        "en": "Lotus",
-        "hi": "कमल"
+      "position": "0 0.588 -3.7",
+      "rotation": "0 0 0",
+      "scale": "2.34 2.34 2.34",
+      "arrive": "pop",
+      "turn": {
+        "period": 16
+      }
+    },
+    {
+      "id": "wordMango",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MANGO",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#b8860b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 0.5
+      "position": "0 1.9 -4"
+    },
+    {
+      "id": "hindiMango",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आम",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.31 -4",
+      "arrive": "pop"
+    },
+    {
+      "id": "mangoStool",
+      "model": "realchowki",
+      "position": "0 0 -3.7",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "arrive": "pop"
     },
     {
       "id": "mango",
       "model": "realmango",
-      "position": "4.600 1.170 -3.600",
-      "scale": "4.000 4.000 4.000",
-      "name": {
-        "en": "Mango",
-        "hi": "आम"
+      "position": "0 0.45 -3.7",
+      "rotation": "0 0 0",
+      "scale": "8.73 8.73 8.73",
+      "arrive": "pop",
+      "turn": {
+        "period": 16
+      }
+    },
+    {
+      "id": "wordBanyan",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BANYAN",
+        "height": 0.95,
+        "depth": 0.29,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 0.5
+      "position": "-3.6 2.86 -7.4"
+    },
+    {
+      "id": "hindiBanyan",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बरगद",
+        "height": 0.68,
+        "card": "#fff3b0"
+      },
+      "position": "-3.6 2 -7.4",
+      "arrive": "pop"
     },
     {
       "id": "banyan",
-      "position": "7.500 0.320 -9.000",
-      "name": {
-        "en": "Banyan tree",
-        "hi": "बरगद"
+      "model": "realbigjungletree",
+      "position": "-7.2 0 -14.5",
+      "rotation": "0 40 0",
+      "scale": "0.88 0.88 0.88",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordJaiHind1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "JAI",
+        "height": 0.8,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1a3a9c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 2.067,
-      "model": "realjungletree",
-      "scale": "0.769 0.769 0.769",
-      "castShadow": false
+      "position": "-1.81 2.75 -6.6"
+    },
+    {
+      "id": "wordJaiHind2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HIND",
+        "height": 0.8,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1a3a9c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.994 2.75 -6.6"
+    },
+    {
+      "id": "hindiJaiHind",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जय हिंद",
+        "height": 0.6,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.95 -6.6",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "duration": 9500,
+      "duration": 12000,
       "script": {
-        "hi": "हमारे देश का नाम भारत है। हर देश के अपने राष्ट्रीय प्रतीक होते हैं।",
-        "en": "Our country is India. Every country has its own national symbols.",
-        "mr": "आपल्या देशाचं नाव भारत आहे. प्रत्येक देशाची स्वतःची राष्ट्रीय प्रतीकं असतात.",
-        "or": "ଆମ ଦେଶର ନାଁ ଭାରତ। ପ୍ରତ୍ୟେକ ଦେଶର ନିଜର ଜାତୀୟ ପ୍ରତୀକ ଥାଏ।"
+        "hi": "नमस्ते बच्चो! हमारे देश का नाम भारत है। हर देश के अपने राष्ट्रीय प्रतीक होते हैं।",
+        "en": "Hello kids! Our country is India. Every country has its own national symbols.",
+        "mr": "नमस्ते मुलांनो! आपल्या देशाचं नाव भारत आहे. प्रत्येक देशाची स्वतःची राष्ट्रीय प्रतीकं असतात.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆମ ଦେଶର ନାଁ ଭାରତ। ପ୍ରତ୍ୟେକ ଦେଶର ନିଜର ଜାତୀୟ ପ୍ରତୀକ ଥାଏ।"
       },
-      "audio": "evs-ukg-national-symbols-s01.mp3"
+      "audio": "evs-ukg-national-symbols-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle"
+      ]
     },
     {
-      "highlight": "flag",
       "duration": 13500,
       "script": {
         "hi": "यह हमारा राष्ट्रीय ध्वज है — तिरंगा। इसमें केसरिया, सफ़ेद और हरा रंग है, और बीच में अशोक चक्र।",
@@ -96,10 +390,13 @@
         "mr": "हा आपला राष्ट्रध्वज आहे — तिरंगा. यात केशरी, पांढरा आणि हिरवा रंग आहे, आणि मध्यभागी अशोक चक्र.",
         "or": "ଏହା ଆମର ଜାତୀୟ ପତାକା — ତ୍ରିରଙ୍ଗା। ଏଥିରେ ଗେରୁଆ, ଧଳା ଆଉ ସବୁଜ ରଙ୍ଗ ଅଛି, ଆଉ ମଝିରେ ଅଶୋକ ଚକ୍ର।"
       },
-      "audio": "evs-ukg-national-symbols-s02.mp3"
+      "audio": "evs-ukg-national-symbols-s02.mp3",
+      "show": [
+        "wordFlag",
+        "hindiFlag"
+      ]
     },
     {
-      "highlight": "tiger",
       "duration": 8000,
       "script": {
         "hi": "बाघ हमारा राष्ट्रीय पशु है।",
@@ -107,10 +404,14 @@
         "mr": "वाघ हा आपला राष्ट्रीय प्राणी आहे.",
         "or": "ବାଘ ଆମର ଜାତୀୟ ପଶୁ।"
       },
-      "audio": "evs-ukg-national-symbols-s03.mp3"
+      "audio": "evs-ukg-national-symbols-s03.mp3",
+      "show": [
+        "wordTiger",
+        "hindiTiger",
+        "tiger"
+      ]
     },
     {
-      "highlight": "peacock",
       "duration": 8000,
       "script": {
         "hi": "मोर हमारा राष्ट्रीय पक्षी है।",
@@ -118,10 +419,14 @@
         "mr": "मोर हा आपला राष्ट्रीय पक्षी आहे.",
         "or": "ମୟୂର ଆମର ଜାତୀୟ ପକ୍ଷୀ।"
       },
-      "audio": "evs-ukg-national-symbols-s04.mp3"
+      "audio": "evs-ukg-national-symbols-s04.mp3",
+      "show": [
+        "wordPeacock",
+        "hindiPeacock",
+        "peacock"
+      ]
     },
     {
-      "highlight": "lotus",
       "duration": 8000,
       "script": {
         "hi": "कमल हमारा राष्ट्रीय फूल है।",
@@ -129,10 +434,16 @@
         "mr": "कमळ हे आपलं राष्ट्रीय फूल आहे.",
         "or": "ପଦ୍ମ ଆମର ଜାତୀୟ ଫୁଲ।"
       },
-      "audio": "evs-ukg-national-symbols-s05.mp3"
+      "audio": "evs-ukg-national-symbols-s05.mp3",
+      "show": [
+        "wordLotus",
+        "hindiLotus",
+        "lotusBowl",
+        "lotusWater",
+        "lotus"
+      ]
     },
     {
-      "highlight": "mango",
       "duration": 8000,
       "script": {
         "hi": "आम हमारा राष्ट्रीय फल है।",
@@ -140,10 +451,15 @@
         "mr": "आंबा हे आपलं राष्ट्रीय फळ आहे.",
         "or": "ଆମ୍ବ ଆମର ଜାତୀୟ ଫଳ।"
       },
-      "audio": "evs-ukg-national-symbols-s06.mp3"
+      "audio": "evs-ukg-national-symbols-s06.mp3",
+      "show": [
+        "wordMango",
+        "hindiMango",
+        "mangoStool",
+        "mango"
+      ]
     },
     {
-      "highlight": "banyan",
       "duration": 8000,
       "script": {
         "hi": "और बरगद हमारा राष्ट्रीय पेड़ है।",
@@ -151,18 +467,27 @@
         "mr": "आणि वड हा आपला राष्ट्रीय वृक्ष आहे.",
         "or": "ଆଉ ବର ଗଛ ଆମର ଜାତୀୟ ବୃକ୍ଷ।"
       },
-      "audio": "evs-ukg-national-symbols-s07.mp3"
+      "audio": "evs-ukg-national-symbols-s07.mp3",
+      "show": [
+        "wordBanyan",
+        "hindiBanyan",
+        "banyan"
+      ]
     },
     {
-      "highlight": "flag",
-      "duration": 9000,
+      "duration": 9500,
       "script": {
         "hi": "जब राष्ट्रगान बजता है, हम सीधे खड़े होते हैं। जय हिंद!",
         "en": "When the national anthem plays, we stand up straight. Jai Hind!",
         "mr": "राष्ट्रगीत वाजतं, तेव्हा आपण सरळ उभे राहतो. जय हिंद!",
         "or": "ଜାତୀୟ ସଙ୍ଗୀତ ବାଜିଲେ ଆମେ ସିଧା ଠିଆ ହେଉ। ଜୟ ହିନ୍ଦ!"
       },
-      "audio": "evs-ukg-national-symbols-s08.mp3"
+      "audio": "evs-ukg-national-symbols-s08.mp3",
+      "show": [
+        "wordJaiHind1",
+        "wordJaiHind2",
+        "hindiJaiHind"
+      ]
     }
   ]
 }
