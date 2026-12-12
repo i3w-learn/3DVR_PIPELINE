@@ -1,125 +1,551 @@
 {
   "id": "evs-ukg-village-city",
-  "template": "compare",
-  "stage": "outdoor",
+  "template": "identify",
+  "stage": "villagecity",
+  "notes": "A village and then a city, built on the same plain. \"Hello kids!\" first, over the village. VILLAGE: an earth lane, low houses far apart, a hand pump, hay, hens and a goat; then an arrow on the nearest house: ONE FLOOR, with a veranda in front. CITY: the village goes and a paved street stands there with a bus, a car and an auto, street lights and tall buildings close together; then an arrow on the block of flats: FIVE FLOORS. Last, the low house and the tall block side by side, each under its name. Names are in solid letters with Hindi on a card. The steps switch two whole sets (`village`, `city`) with `show`. Words and layout both come from tools/build/villagecity.js: change them there.",
+  "budget": {
+    "distinctProps": 3,
+    "triangles": 236000,
+    "why": "The plain has three models (mango tree, the far tree of the tree line, daisies). The lesson brings the rest, and shows only ONE of its two sets at a time: a village (three kinds of low house, mango tree, hand pump, hay bale, hen, goat, banana plant, fence) and a city (five buildings, street light, bus, car, auto). The checker adds the two sets together, which is 235,000 triangles with the shadow pass, so the cap is raised to that. What is ever on screen is one set: 130,000 with the village up and 149,000 with the city, both under the usual 150,000. Four of the five buildings are under 4,000 triangles; the brick block of flats is 20,700 because its windows and balconies are modelled (it will not thin further), and it stands nearest. A village of one house, or a city of one building, would teach the opposite of the lesson: \"far apart\" and \"close together\" need several."
+  },
   "objects": [
     {
-      "id": "v1",
-      "build": "building",
+      "id": "wordVillage",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "floors": 1,
-        "width": 9,
-        "depth": 6,
-        "floorHeight": 2.9,
-        "windows": 3,
-        "veranda": true,
-        "sign": "",
-        "wall": "#efe0c4",
-        "trim": "#8a5a34",
-        "roof": "#cfc7b4"
+        "char": "VILLAGE",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-8.000 0.000 -22.000",
-      "rotation": "0 18 0"
+      "position": "0 2.6 -6.6"
     },
     {
-      "id": "v2",
-      "build": "building",
+      "id": "hindiVillage",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "floors": 1,
-        "width": 8,
-        "depth": 6,
-        "floorHeight": 2.9,
-        "windows": 2,
-        "veranda": true,
-        "sign": "",
-        "wall": "#e8dcc6",
-        "trim": "#7a6a45",
-        "roof": "#cfc7b4"
+        "char": "गाँव",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "position": "4.500 0.000 -26.000",
-      "rotation": "0 -12 0"
+      "position": "0 1.9 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "v3",
-      "build": "building",
+      "id": "wordOne1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "floors": 1,
-        "width": 10,
-        "depth": 6,
-        "floorHeight": 2.9,
-        "windows": 3,
-        "veranda": true,
-        "sign": "",
-        "wall": "#f0e6d2",
-        "trim": "#8c6a3f",
-        "roof": "#cfc7b4"
+        "char": "ONE",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-1.500 0.000 -34.000",
-      "rotation": "0 0 0"
+      "position": "-1.199 2.6 -6.6"
     },
     {
-      "id": "c1",
-      "build": "building",
+      "id": "wordOne2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "floors": 4,
-        "width": 12,
-        "depth": 8,
-        "floorHeight": 3.1,
-        "windows": 6,
-        "veranda": false,
-        "sign": "",
-        "wall": "#e6e8ea",
-        "trim": "#4a5b66",
-        "roof": "#cfc7b4"
+        "char": "FLOOR",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-9.000 0.000 -24.000",
-      "rotation": "0 10 0"
+      "position": "0.809 2.6 -6.6"
     },
     {
-      "id": "c2",
-      "build": "building",
+      "id": "hindiOne",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "floors": 5,
-        "width": 11,
-        "depth": 8,
-        "floorHeight": 3.1,
-        "windows": 5,
-        "veranda": false,
-        "sign": "",
-        "wall": "#dfe4e8",
-        "trim": "#3f5460",
-        "roof": "#cfc7b4"
+        "char": "एक मंज़िल",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "position": "5.000 0.000 -28.000",
-      "rotation": "0 -8 0"
+      "position": "0 1.9 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "c3",
-      "build": "building",
+      "id": "wordCity",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "floors": 4,
-        "width": 14,
-        "depth": 8,
-        "floorHeight": 3.1,
-        "windows": 7,
-        "veranda": false,
-        "sign": "CITY HOSPITAL",
-        "wall": "#e9eaec",
-        "trim": "#54626c",
-        "roof": "#cfc7b4"
+        "char": "CITY",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7a3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-1.000 0.000 -36.000",
-      "rotation": "0 0 0"
+      "position": "0 2.6 -6.6"
+    },
+    {
+      "id": "hindiCity",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शहर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFive1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIVE",
+        "height": 0.41,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.298 2.6 -6.6"
+    },
+    {
+      "id": "wordFive2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLOORS",
+        "height": 0.41,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.733 2.6 -6.6"
+    },
+    {
+      "id": "hindiFive",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पाँच मंज़िल",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordVillageLast",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "VILLAGE",
+        "height": 1.04,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-8.6 5.85 -13.5"
+    },
+    {
+      "id": "hindiVillageLast",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गाँव",
+        "height": 0.85,
+        "card": "#fff3b0"
+      },
+      "position": "-8.6 4.7 -13.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCityLast",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CITY",
+        "height": 1.15,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7a3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "19.5 17.251 -23.5"
+    },
+    {
+      "id": "hindiCityLast",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शहर",
+        "height": 1,
+        "card": "#fff3b0"
+      },
+      "position": "19.5 15.901 -23.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "lane",
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 44,
+        "width": 2.8,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#c9a274",
+        "repeat": 30
+      },
+      "position": "0 0 -24"
+    },
+    {
+      "id": "houseVeranda",
+      "model": "realmudhouse",
+      "position": "-8.6 0 -13.5",
+      "rotation": "0 14 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "houseThatch",
+      "model": "realthatchhouse",
+      "position": "9.8 0 -15.5",
+      "rotation": "0 -16 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "houseFar",
+      "model": "realverandahouse",
+      "position": "-7.5 0 -38",
+      "rotation": "0 20 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "id": "houseThatchFar",
+      "model": "realthatchhouse",
+      "position": "8.5 0 -44",
+      "rotation": "0 -20 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "id": "mango1",
+      "model": "realmangotree",
+      "position": "-20.5 0 -19",
+      "rotation": "0 40 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false
+    },
+    {
+      "id": "mango2",
+      "model": "realmangotree",
+      "position": "19 0 -21",
+      "rotation": "0 250 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false
+    },
+    {
+      "id": "pump",
+      "model": "realhandpump",
+      "position": "3.6 0 -8.6",
+      "rotation": "0 -30 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "hay1",
+      "model": "realhaybale",
+      "position": "6.4 0 -11.2",
+      "rotation": "0 30 0",
+      "scale": "2 2 2"
+    },
+    {
+      "id": "hay2",
+      "model": "realhaybale",
+      "position": "7.6 0 -12.3",
+      "rotation": "0 80 0",
+      "scale": "2 2 2"
+    },
+    {
+      "id": "banana1",
+      "model": "realbananaplant",
+      "position": "-13.6 0 -9.6",
+      "rotation": "0 200 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "id": "banana2",
+      "model": "realbananaplant",
+      "position": "14.8 0 -17.5",
+      "rotation": "0 70 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "id": "fence1",
+      "model": "realfence",
+      "position": "-4.2 0 -8.4",
+      "rotation": "0 90 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false
+    },
+    {
+      "id": "fence2",
+      "model": "realfence",
+      "position": "-4.2 0 -11.74",
+      "rotation": "0 90 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false
+    },
+    {
+      "id": "hen1",
+      "model": "realhen",
+      "position": "-2.4 0 -6.6",
+      "rotation": "0 60 0",
+      "scale": "1.2 1.2 1.2",
+      "clip": "peck_idle2"
+    },
+    {
+      "id": "hen2",
+      "model": "realhen",
+      "position": "-3.3 0 -7.7",
+      "rotation": "0 200 0",
+      "scale": "1.1 1.1 1.1",
+      "clip": "peck_idle2"
+    },
+    {
+      "id": "goat",
+      "model": "realgoat",
+      "position": "4.8 0 -9.8",
+      "rotation": "0 -60 0",
+      "scale": "1.1 1.1 1.1",
+      "clip": "Armature|idle"
+    },
+    {
+      "id": "arrowLow",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 2.4,
+        "from": 90,
+        "color": "#2f8f3a"
+      },
+      "position": "-8.6 4.55 -13.5"
+    },
+    {
+      "id": "cityGround",
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 66,
+        "width": 96,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#b4b1aa",
+        "repeat": 40
+      },
+      "position": "0 0 -36"
+    },
+    {
+      "id": "street",
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 64,
+        "width": 7,
+        "kerb": 0.12,
+        "surface": "asphalt",
+        "repeat": 22,
+        "kerbColor": "#c9c4b8",
+        "lane": true
+      },
+      "position": "0 0.012 -35"
+    },
+    {
+      "id": "flatsFour",
+      "model": "realflatsfour",
+      "position": "-13.6 0 -26",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "id": "flatsFive",
+      "model": "realflatsfive",
+      "position": "19.5 0 -30",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "id": "flatsNine",
+      "model": "realflatsnine",
+      "position": "-40 0 -43",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "flatsNineFar",
+      "model": "realflatsnine",
+      "position": "37 0 -52",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "office",
+      "model": "realofficeblock",
+      "position": "-10 0 -58",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "tower",
+      "model": "realhighrise",
+      "position": "12 0 -64",
+      "rotation": "0 0 0",
+      "scale": "0.48 0.48 0.48",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "light1",
+      "model": "realroadlight",
+      "position": "-4.6 0 -9",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "id": "light2",
+      "model": "realroadlight",
+      "position": "4.6 0 -15",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "id": "light3",
+      "model": "realroadlight",
+      "position": "-4.6 0 -23",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "bus",
+      "model": "realbus",
+      "position": "1.75 0 -19",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "car",
+      "model": "realcar",
+      "position": "-1.8 0 -11",
+      "rotation": "0 180 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "auto",
+      "model": "realauto",
+      "position": "-1.75 0 -24",
+      "rotation": "0 180 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "arrowTall",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 3.2,
+        "from": 90,
+        "color": "#d6332b"
+      },
+      "position": "19.5 15.901 -23.6"
     }
   ],
   "steps": [
     {
+      "duration": 6500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम गाँव और शहर देखेंगे।",
+        "en": "Hello kids! Today we will see a village and a city.",
+        "mr": "नमस्ते मुलांनो! आज आपण गाव आणि शहर पाहूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଗାଁ ଆଉ ସହର ଦେଖିବା।"
+      },
+      "audio": "evs-ukg-village-city-s01.mp3",
       "show": [
-        "v1",
-        "v2",
-        "v3"
-      ],
-      "highlight": "v1",
+        "lane",
+        "houseVeranda",
+        "houseThatch",
+        "houseFar",
+        "houseThatchFar",
+        "mango1",
+        "mango2",
+        "pump",
+        "hay1",
+        "hay2",
+        "banana1",
+        "banana2",
+        "fence1",
+        "fence2",
+        "hen1",
+        "hen2",
+        "goat"
+      ]
+    },
+    {
       "duration": 8500,
       "script": {
         "hi": "यह गाँव है। घर छोटे हैं और दूर-दूर हैं।",
@@ -127,73 +553,137 @@
         "mr": "हे गाव आहे. घरं बैठी आहेत, आणि एकमेकांपासून दूर आहेत.",
         "or": "ଏହା ଏକ ଗାଁ। ଘରଗୁଡ଼ିକ ନିଚା, ଆଉ ପରସ୍ପରଠାରୁ ଦୂରରେ।"
       },
-      "audio": "evs-ukg-village-city-s01.mp3"
+      "audio": "evs-ukg-village-city-s02.mp3",
+      "show": [
+        "wordVillage",
+        "hindiVillage",
+        "lane",
+        "houseVeranda",
+        "houseThatch",
+        "houseFar",
+        "houseThatchFar",
+        "mango1",
+        "mango2",
+        "pump",
+        "hay1",
+        "hay2",
+        "banana1",
+        "banana2",
+        "fence1",
+        "fence2",
+        "hen1",
+        "hen2",
+        "goat"
+      ]
     },
     {
-      "show": [
-        "v1",
-        "v2",
-        "v3"
-      ],
-      "highlight": "v3",
-      "against": "v1",
-      "duration": 6500,
+      "duration": 8000,
       "script": {
         "hi": "छत पर एक ही मंज़िल।",
         "en": "Just one floor, with a veranda in front.",
         "mr": "फक्त एक मजला, आणि समोर ओसरी.",
         "or": "କେବଳ ଗୋଟିଏ ମହଲା, ଆଉ ଆଗରେ ବାରଣ୍ଡା।"
       },
-      "audio": "evs-ukg-village-city-s02.mp3"
+      "audio": "evs-ukg-village-city-s03.mp3",
+      "show": [
+        "wordOne1",
+        "wordOne2",
+        "hindiOne",
+        "lane",
+        "houseVeranda",
+        "houseThatch",
+        "houseFar",
+        "houseThatchFar",
+        "mango1",
+        "mango2",
+        "pump",
+        "hay1",
+        "hay2",
+        "banana1",
+        "banana2",
+        "fence1",
+        "fence2",
+        "hen1",
+        "hen2",
+        "goat",
+        "arrowLow"
+      ]
     },
     {
-      "show": [
-        "c1",
-        "c2",
-        "c3"
-      ],
-      "highlight": "c1",
-      "duration": 7000,
+      "duration": 8500,
       "script": {
         "hi": "अब यह शहर है। इमारतें ऊँची हैं।",
         "en": "Now this is a city. The buildings are tall.",
         "mr": "आता हे शहर आहे. इमारती उंच आहेत.",
         "or": "ଏବେ ଏହା ଏକ ସହର। କୋଠାଗୁଡ଼ିକ ଉଚ୍ଚ।"
       },
-      "audio": "evs-ukg-village-city-s03.mp3"
+      "audio": "evs-ukg-village-city-s04.mp3",
+      "show": [
+        "wordCity",
+        "hindiCity",
+        "cityGround",
+        "street",
+        "flatsFour",
+        "flatsFive",
+        "flatsNine",
+        "flatsNineFar",
+        "office",
+        "tower",
+        "light1",
+        "light2",
+        "light3",
+        "bus",
+        "car",
+        "auto"
+      ]
     },
     {
-      "show": [
-        "c1",
-        "c2",
-        "c3"
-      ],
-      "highlight": "c2",
-      "against": "c1",
-      "duration": 6500,
+      "duration": 8000,
       "script": {
         "hi": "चार, पाँच मंज़िल — एक के ऊपर एक।",
         "en": "Four floors, five floors — one on top of another.",
         "mr": "चार मजले, पाच मजले — एकावर एक.",
         "or": "ଚାରି ମହଲା, ପାଞ୍ଚ ମହଲା — ଗୋଟିଏ ଉପରେ ଆଉ ଗୋଟିଏ।"
       },
-      "audio": "evs-ukg-village-city-s04.mp3"
+      "audio": "evs-ukg-village-city-s05.mp3",
+      "show": [
+        "wordFive1",
+        "wordFive2",
+        "hindiFive",
+        "cityGround",
+        "street",
+        "flatsFour",
+        "flatsFive",
+        "flatsNine",
+        "flatsNineFar",
+        "office",
+        "tower",
+        "light1",
+        "light2",
+        "light3",
+        "bus",
+        "car",
+        "auto",
+        "arrowTall"
+      ]
     },
     {
-      "show": [
-        "v1",
-        "c2"
-      ],
-      "highlight": "v1",
-      "against": "c2",
-      "duration": 8000,
+      "duration": 9500,
       "script": {
         "hi": "गाँव में घर नीचे, शहर में ऊपर। दोनों में लोग रहते हैं।",
         "en": "Low in the village, tall in the city — and people live in both.",
         "mr": "गावात बैठी, शहरात उंच — आणि दोन्हीकडे माणसं राहतात.",
         "or": "ଗାଁରେ ନିଚା, ସହରରେ ଉଚ୍ଚ — ଆଉ ଦୁଇ ଜାଗାରେ ଲୋକ ରହନ୍ତି।"
       },
-      "audio": "evs-ukg-village-city-s05.mp3"
+      "audio": "evs-ukg-village-city-s06.mp3",
+      "show": [
+        "wordVillageLast",
+        "hindiVillageLast",
+        "wordCityLast",
+        "hindiCityLast",
+        "houseVeranda",
+        "flatsFive"
+      ]
     }
   ]
 }

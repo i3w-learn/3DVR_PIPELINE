@@ -1,0 +1,303 @@
+{
+  "id": "countryside",
+  "_comment": "Open country, for the states of India: a wide floor of pale earth with green hills all round, a pond with bulrushes on the right, a farmhouse and hay bales far off on the left, mango trees and a fence. One thing from one state stands on the earth in front of the child at a time, with the state's name over it (tools/build/states.js, app/src/builders/india-plan.js). There is no map: an outline of India drawn by hand would be wrong somewhere, and its borders are not a thing to approximate.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from."
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: a camel on the earth throws a clear dark shadow to the right and away."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#86806a",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 36,
+    "far": 120
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 22,
+    "mapSize": 3072,
+    "centre": "0 0 -6",
+    "contactLift": 0.04,
+    "_comment": "The dark patch under a thing is lifted four centimetres: on to the earth floor, which is a sheet just above the grass, and on to the sand the lesson lays over that floor for the desert and the beach."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "texture": "grass",
+        "radius": 120,
+        "inner": 36,
+        "height": 9,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 47,
+        "matte": true
+      }
+    },
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 -6",
+      "_comment": "The floor: bare pale earth, wide enough that a field of wheat fits on it.",
+      "params": {
+        "length": 30,
+        "width": 30,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#cbb48a",
+        "repeat": 26
+      }
+    },
+    {
+      "build": "treeline",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "model": "realmangotreefar",
+        "count": 26,
+        "inner": 44,
+        "outer": 78,
+        "arc": 360,
+        "facing": 0,
+        "height": 9.5,
+        "seed": 21
+      }
+    },
+    {
+      "build": "grassfield",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "count": 170,
+        "inner": 21.5,
+        "outer": 36,
+        "height": 0.38,
+        "seed": 6
+      }
+    },
+    {
+      "build": "watertop",
+      "contact": false,
+      "castShadow": false,
+      "position": "12.2 0.03 -9.2",
+      "_comment": "A pond, with bulrushes round it.",
+      "params": {
+        "radius": 3.1,
+        "color": "#3d7f9e",
+        "opacity": 0.95
+      }
+    },
+    {
+      "model": "realcattail",
+      "position": "9.3 0 -7.6",
+      "rotation": "0 0 0",
+      "scale": "1.0 1.0 1.0"
+    },
+    {
+      "model": "realcattail",
+      "position": "9.1 0 -10.4",
+      "rotation": "0 70 0",
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "model": "realcattail",
+      "position": "10.6 0 -12.3",
+      "rotation": "0 140 0",
+      "scale": "1.05 1.05 1.05"
+    },
+    {
+      "model": "realcattail",
+      "position": "13.4 0 -12.6",
+      "rotation": "0 210 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realcattail",
+      "position": "15.3 0 -10.6",
+      "rotation": "0 280 0",
+      "scale": "1.0 1.0 1.0"
+    },
+    {
+      "model": "realcattail",
+      "position": "11.2 0 -6.2",
+      "rotation": "0 330 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "-17.5 0 -20.5",
+      "rotation": "0 38 0",
+      "scale": "1 1 1",
+      "castShadow": false,
+      "_comment": "A farmhouse, far off on the left, with its hay."
+    },
+    {
+      "model": "realhaybale",
+      "position": "-12.2 0 -17.6",
+      "rotation": "0 20 0",
+      "scale": "1.9 1.9 1.9",
+      "castShadow": false
+    },
+    {
+      "model": "realhaybale",
+      "position": "-11.2 0 -18.4",
+      "rotation": "0 75 0",
+      "scale": "1.9 1.9 1.9",
+      "castShadow": false
+    },
+    {
+      "model": "realhaybale",
+      "position": "-11.7 0.85 -18",
+      "rotation": "0 130 0",
+      "scale": "1.9 1.9 1.9",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-13.4 0 -7.4",
+      "rotation": "0 60 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realmangotree",
+      "position": "-21 0 -13",
+      "rotation": "0 300 0",
+      "scale": "1.3 1.3 1.3",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "17.5 0 -18",
+      "rotation": "0 150 0",
+      "scale": "1.3 1.3 1.3",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "19 0 -3.5",
+      "rotation": "0 220 0",
+      "scale": "1.15 1.15 1.15",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-11.5 0 11.5",
+      "rotation": "0 20 0",
+      "scale": "1.1 1.1 1.1",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "12 0 12.5",
+      "rotation": "0 250 0",
+      "scale": "1.1 1.1 1.1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-14.5 0 -21.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-11.6 0 -21.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.7 0 -21.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-5.8 0 -21.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-2.9 0 -21.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "0.0 0 -21.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "2.9 0 -21.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "5.8 0 -21.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.7 0 -21.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "11.6 0 -21.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "14.5 0 -21.2",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    }
+  ]
+}

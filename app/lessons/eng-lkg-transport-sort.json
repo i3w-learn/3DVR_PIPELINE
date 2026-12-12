@@ -1,132 +1,212 @@
 {
   "id": "eng-lkg-transport-sort",
   "template": "sort",
-  "stage": "tabletop",
+  "stage": "lakeroad",
+  "notes": "The touch game for the kinds of transport, on the same road beside the lake. \"Hello kids!\" first. Then six rounds: a toy car, boat, aeroplane, bus, helicopter or ship turns on a low table in front of the child, the voice asks where it goes, and the child touches the place: the word ROAD standing on the road, WATER on the lake, or SKY in the sky (the word or its Hindi card). The thing is shown as a toy and not in its place, because in its place it would be its own answer. Laid out by tools/build/transportsort.js with tools/lib/lakeroad.js.",
+  "budget": {
+    "triangles": 230000,
+    "drawCalls": 120,
+    "distinctProps": 11,
+    "why": "The checker counts everything the lesson places at once, and the things on the road twice over for their sun shadows; a step shows one thing, or at most two. Eleven models stand in the place (street light, bus shelter, bench, jetty, cliff, lighthouse, palm, rocks, mango tree and two houses) where a place is allowed four: a road with nothing beside it is a strip of grey on a field, and the one place serves all three transport lessons. The eleven together are under 5 MB."
+  },
   "objects": [
     {
-      "id": "road",
-      "build": "mat",
+      "id": "placeRoad",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": true,
       "params": {
-        "kind": "road",
-        "width": 0.4,
-        "depth": 0.4
+        "char": "ROAD",
+        "height": 0.9,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#37474f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.460 0.520 -1.000",
-      "name": {
-        "en": "Road",
-        "hi": "सड़क"
-      }
+      "position": "-4.6 0.02 -5.2"
     },
     {
-      "id": "water",
-      "build": "mat",
+      "id": "placeHindiRoad",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "water",
-        "width": 0.4,
-        "depth": 0.4
+        "char": "सड़क",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "position": "0.000 0.520 -1.000",
-      "name": {
-        "en": "Water",
-        "hi": "पानी"
-      }
+      "position": "-4.6 1.172 -5.2",
+      "arrive": "pop"
     },
     {
-      "id": "sky",
-      "build": "mat",
+      "id": "placeWater",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "kind": "sky",
-        "width": 0.4,
-        "depth": 0.4
+        "char": "WATER",
+        "height": 1.9,
+        "depth": 0.57,
+        "drop": 3,
+        "color": "#0d5c8c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.460 0.520 -1.000",
-      "name": {
-        "en": "Sky",
-        "hi": "आसमान"
-      }
+      "position": "5.2 0.5 -17"
+    },
+    {
+      "id": "placeHindiWater",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पानी",
+        "height": 1.2,
+        "card": "#fff3b0"
+      },
+      "position": "5.2 2.932 -17",
+      "arrive": "pop"
+    },
+    {
+      "id": "placeSky",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SKY",
+        "height": 2.6,
+        "depth": 0.78,
+        "drop": 3,
+        "color": "#1976d2",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 9.2 -25"
+    },
+    {
+      "id": "placeHindiSky",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आसमान",
+        "height": 1.7,
+        "card": "#fff3b0"
+      },
+      "position": "0 6.72 -25",
+      "arrive": "pop"
+    },
+    {
+      "id": "table",
+      "model": "realwoodtable",
+      "position": "0.35 0 -1.66",
+      "rotation": "0 0 0",
+      "scale": "0.902 0.875 0.672"
     },
     {
       "id": "car",
       "model": "realcar",
-      "position": "0.000 0.520 -0.560",
-      "scale": "0.076 0.076 0.076",
-      "ring": 0.179,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Car",
-        "hi": "कार"
-      }
+      "position": "0.35 0.7 -1.66",
+      "rotation": "0 78 0",
+      "scale": "0.244 0.244 0.244",
+      "arrive": "pop",
+      "turn": {
+        "period": 12,
+        "swing": 30
+      },
+      "ring": 0.7
     },
     {
       "id": "boat",
       "model": "realboat",
-      "position": "0.000 0.520 -0.560",
-      "scale": "0.071 0.071 0.071",
-      "ring": 0.18,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Boat",
-        "hi": "नाव"
-      }
+      "position": "0.35 0.7 -1.66",
+      "rotation": "0 78 0",
+      "scale": "0.238 0.238 0.238",
+      "arrive": "pop",
+      "turn": {
+        "period": 12,
+        "swing": 30
+      },
+      "ring": 0.7
     },
     {
-      "id": "airplane",
+      "id": "aeroplane",
       "model": "realairplane",
-      "position": "0.000 0.520 -0.560",
-      "scale": "0.021 0.021 0.021",
-      "ring": 0.174,
-      "rotation": "0 40 0",
-      "name": {
-        "en": "Aeroplane",
-        "hi": "हवाई जहाज़"
-      }
+      "position": "0.35 0.7 -1.66",
+      "rotation": "0 78 0",
+      "scale": "0.079 0.079 0.079",
+      "arrive": "pop",
+      "turn": {
+        "period": 12,
+        "swing": 30
+      },
+      "ring": 0.7
     },
     {
       "id": "bus",
       "model": "realbus",
-      "position": "0.000 0.520 -0.560",
-      "scale": "0.033 0.033 0.033",
-      "ring": 0.178,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Bus",
-        "hi": "बस"
-      }
+      "position": "0.35 0.7 -1.66",
+      "rotation": "0 78 0",
+      "scale": "0.128 0.128 0.128",
+      "arrive": "pop",
+      "turn": {
+        "period": 12,
+        "swing": 30
+      },
+      "ring": 0.7
     },
     {
       "id": "helicopter",
       "model": "realhelicopter",
-      "position": "0.000 0.520 -0.560",
-      "scale": "0.037 0.037 0.037",
-      "ring": 0.174,
-      "rotation": "0 40 0",
-      "name": {
-        "en": "Helicopter",
-        "hi": "हेलीकॉप्टर"
-      }
+      "position": "0.35 0.7 -1.66",
+      "rotation": "0 168 0",
+      "scale": "0.125 0.125 0.125",
+      "arrive": "pop",
+      "turn": {
+        "period": 12,
+        "swing": 30
+      },
+      "ring": 0.7
     },
     {
       "id": "ship",
       "model": "realship",
-      "position": "0.000 0.520 -0.560",
-      "scale": "0.015 0.015 0.015",
-      "ring": 0.18,
-      "rotation": "0 50 0",
-      "name": {
-        "en": "Ship",
-        "hi": "जहाज़"
-      }
+      "position": "0.35 0.7 -1.66",
+      "rotation": "0 78 0",
+      "scale": "0.065 0.065 0.065",
+      "arrive": "pop",
+      "turn": {
+        "period": 12,
+        "swing": 30
+      },
+      "ring": 0.7
     }
   ],
   "steps": [
     {
+      "duration": 8500,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो एक खेल खेलें। कौन सी गाड़ी कहाँ चलती है?",
+        "en": "Hello kids! Let us play a game. Where does each one go?",
+        "mr": "नमस्ते मुलांनो! चला एक खेळ खेळूया. कोणते वाहन कुठे चालते?",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ ଗୋଟିଏ ଖେଳ ଖେଳିବା। କେଉଁ ଗାଡ଼ି କେଉଁଠି ଚାଲେ?"
+      },
+      "audio": "eng-lkg-transport-sort-s01.mp3",
       "show": [
-        "road",
-        "water",
-        "sky",
-        "car"
-      ],
-      "answer": "road",
+        "placeRoad",
+        "placeHindiRoad",
+        "placeWater",
+        "placeHindiWater",
+        "placeSky",
+        "placeHindiSky",
+        "table"
+      ]
+    },
+    {
       "duration": 12000,
       "script": {
         "hi": "यह कार है। यह कहाँ चलती है — सड़क पर, पानी पर, या आसमान में? सही जगह को छुओ।",
@@ -134,16 +214,23 @@
         "mr": "ही कार आहे. ही कुठे चालते — रस्त्यावर, पाण्यावर, की आकाशात? योग्य जागेला स्पर्श करा.",
         "or": "ଏହା ଏକ କାର। ଏହା କେଉଁଠି ଚାଲେ — ରାସ୍ତାରେ, ପାଣିରେ, ନା ଆକାଶରେ? ଠିକ ଜାଗାକୁ ଛୁଅଁ।"
       },
-      "audio": "eng-lkg-transport-sort-s01.mp3"
+      "audio": "eng-lkg-transport-sort-s02.mp3",
+      "show": [
+        "placeRoad",
+        "placeHindiRoad",
+        "placeWater",
+        "placeHindiWater",
+        "placeSky",
+        "placeHindiSky",
+        "table",
+        "car"
+      ],
+      "answer": [
+        "placeRoad",
+        "placeHindiRoad"
+      ]
     },
     {
-      "show": [
-        "road",
-        "water",
-        "sky",
-        "boat"
-      ],
-      "answer": "water",
       "duration": 12000,
       "script": {
         "hi": "यह नाव है। यह कहाँ चलती है — सड़क पर, पानी पर, या आसमान में? सही जगह को छुओ।",
@@ -151,16 +238,23 @@
         "mr": "ही होडी आहे. ही कुठे चालते — रस्त्यावर, पाण्यावर, की आकाशात? योग्य जागेला स्पर्श करा.",
         "or": "ଏହା ଏକ ଡଙ୍ଗା। ଏହା କେଉଁଠି ଚାଲେ — ରାସ୍ତାରେ, ପାଣିରେ, ନା ଆକାଶରେ? ଠିକ ଜାଗାକୁ ଛୁଅଁ।"
       },
-      "audio": "eng-lkg-transport-sort-s02.mp3"
+      "audio": "eng-lkg-transport-sort-s03.mp3",
+      "show": [
+        "placeRoad",
+        "placeHindiRoad",
+        "placeWater",
+        "placeHindiWater",
+        "placeSky",
+        "placeHindiSky",
+        "table",
+        "boat"
+      ],
+      "answer": [
+        "placeWater",
+        "placeHindiWater"
+      ]
     },
     {
-      "show": [
-        "road",
-        "water",
-        "sky",
-        "airplane"
-      ],
-      "answer": "sky",
       "duration": 12000,
       "script": {
         "hi": "यह हवाई जहाज़ है। यह कहाँ चलती है — सड़क पर, पानी पर, या आसमान में? सही जगह को छुओ।",
@@ -168,16 +262,23 @@
         "mr": "हे विमान आहे. हे कुठे चालतं — रस्त्यावर, पाण्यावर, की आकाशात? योग्य जागेला स्पर्श करा.",
         "or": "ଏହା ଏକ ଉଡ଼ାଜାହାଜ। ଏହା କେଉଁଠି ଚାଲେ — ରାସ୍ତାରେ, ପାଣିରେ, ନା ଆକାଶରେ? ଠିକ ଜାଗାକୁ ଛୁଅଁ।"
       },
-      "audio": "eng-lkg-transport-sort-s03.mp3"
+      "audio": "eng-lkg-transport-sort-s04.mp3",
+      "show": [
+        "placeRoad",
+        "placeHindiRoad",
+        "placeWater",
+        "placeHindiWater",
+        "placeSky",
+        "placeHindiSky",
+        "table",
+        "aeroplane"
+      ],
+      "answer": [
+        "placeSky",
+        "placeHindiSky"
+      ]
     },
     {
-      "show": [
-        "road",
-        "water",
-        "sky",
-        "bus"
-      ],
-      "answer": "road",
       "duration": 12000,
       "script": {
         "hi": "यह बस है। यह कहाँ चलती है — सड़क पर, पानी पर, या आसमान में? सही जगह को छुओ।",
@@ -185,16 +286,23 @@
         "mr": "ही बस आहे. ही कुठे चालते — रस्त्यावर, पाण्यावर, की आकाशात? योग्य जागेला स्पर्श करा.",
         "or": "ଏହା ଏକ ବସ। ଏହା କେଉଁଠି ଚାଲେ — ରାସ୍ତାରେ, ପାଣିରେ, ନା ଆକାଶରେ? ଠିକ ଜାଗାକୁ ଛୁଅଁ।"
       },
-      "audio": "eng-lkg-transport-sort-s04.mp3"
+      "audio": "eng-lkg-transport-sort-s05.mp3",
+      "show": [
+        "placeRoad",
+        "placeHindiRoad",
+        "placeWater",
+        "placeHindiWater",
+        "placeSky",
+        "placeHindiSky",
+        "table",
+        "bus"
+      ],
+      "answer": [
+        "placeRoad",
+        "placeHindiRoad"
+      ]
     },
     {
-      "show": [
-        "road",
-        "water",
-        "sky",
-        "helicopter"
-      ],
-      "answer": "sky",
       "duration": 12500,
       "script": {
         "hi": "यह हेलीकॉप्टर है। यह कहाँ चलती है — सड़क पर, पानी पर, या आसमान में? सही जगह को छुओ।",
@@ -202,16 +310,23 @@
         "mr": "हे हेलिकॉप्टर आहे. हे कुठे चालतं — रस्त्यावर, पाण्यावर, की आकाशात? योग्य जागेला स्पर्श करा.",
         "or": "ଏହା ଏକ ହେଲିକପ୍ଟର। ଏହା କେଉଁଠି ଚାଲେ — ରାସ୍ତାରେ, ପାଣିରେ, ନା ଆକାଶରେ? ଠିକ ଜାଗାକୁ ଛୁଅଁ।"
       },
-      "audio": "eng-lkg-transport-sort-s05.mp3"
+      "audio": "eng-lkg-transport-sort-s06.mp3",
+      "show": [
+        "placeRoad",
+        "placeHindiRoad",
+        "placeWater",
+        "placeHindiWater",
+        "placeSky",
+        "placeHindiSky",
+        "table",
+        "helicopter"
+      ],
+      "answer": [
+        "placeSky",
+        "placeHindiSky"
+      ]
     },
     {
-      "show": [
-        "road",
-        "water",
-        "sky",
-        "ship"
-      ],
-      "answer": "water",
       "duration": 12500,
       "script": {
         "hi": "यह जहाज़ है। यह कहाँ चलती है — सड़क पर, पानी पर, या आसमान में? सही जगह को छुओ।",
@@ -219,7 +334,21 @@
         "mr": "हे जहाज आहे. हे कुठे चालतं — रस्त्यावर, पाण्यावर, की आकाशात? योग्य जागेला स्पर्श करा.",
         "or": "ଏହା ଏକ ଜାହାଜ। ଏହା କେଉଁଠି ଚାଲେ — ରାସ୍ତାରେ, ପାଣିରେ, ନା ଆକାଶରେ? ଠିକ ଜାଗାକୁ ଛୁଅଁ।"
       },
-      "audio": "eng-lkg-transport-sort-s06.mp3"
+      "audio": "eng-lkg-transport-sort-s07.mp3",
+      "show": [
+        "placeRoad",
+        "placeHindiRoad",
+        "placeWater",
+        "placeHindiWater",
+        "placeSky",
+        "placeHindiSky",
+        "table",
+        "ship"
+      ],
+      "answer": [
+        "placeWater",
+        "placeHindiWater"
+      ]
     }
   ]
 }

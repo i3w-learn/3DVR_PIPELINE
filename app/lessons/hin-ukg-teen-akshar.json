@@ -1,429 +1,820 @@
 {
   "id": "hin-ukg-teen-akshar",
   "template": "match",
-  "stage": "tabletop",
+  "stage": "beach",
+  "link": false,
+  "next": "hin-ukg-char-akshar",
+  "notes": "Hindi words of three letters, with no matra, on the letter beach. \"Hello kids!\" first, under a big 3. Then each word in two steps: its three letters drop out of the sky one after another and stand apart (\"Look: क, म, ल.\"), then the same three slide together until their top lines join into the word, and the real thing arrives on the sand under it: a lotus, a salt pot, a duck, a crocodile, a pot of honey, a building. बतख and शहद stand where सरल (easy) and चमक (a shine) used to, which cannot be shown; and मगर, the everyday word for a crocodile, where मकर was. Runs on into the words of four letters. Words and layout both come from tools/build/akshar.js: change them there.",
+  "budget": {
+    "triangles": 285000,
+    "drawCalls": 150,
+    "why": "Every letter of every word is placed twice over (standing apart, and joined in the word), but a step shows the letters of one word and one thing; the checker counts them all at once. The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset."
+  },
   "objects": [
     {
-      "id": "w1l1",
+      "id": "titleNumber",
+      "build": "letter3d",
+      "params": {
+        "char": "3",
+        "height": 2.3,
+        "depth": 0.32,
+        "color": "#1557d6"
+      },
+      "position": "0 3.5 -6.8"
+    },
+    {
+      "id": "titleHindi",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तीन अक्षर के शब्द",
+        "height": 1.2,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "w1l1",
+      "build": "letter3d",
       "params": {
         "char": "क",
-        "height": 0.16
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "wait": 0
       },
-      "position": "-0.480 0.520 -0.850"
+      "position": "-2.625 3 -6.8"
     },
     {
       "id": "w1l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "म",
-        "height": 0.16
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "wait": 0.9
       },
-      "position": "-0.280 0.520 -0.850"
+      "position": "0.113 3 -6.8"
     },
     {
       "id": "w1l3",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "ल",
-        "height": 0.16
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#0f8a32",
+        "wait": 1.8
       },
-      "position": "-0.080 0.520 -0.850"
+      "position": "2.739 3 -6.8"
     },
     {
-      "id": "w1",
-      "build": "glyph",
+      "id": "w1j1",
+      "build": "letter3d",
       "params": {
-        "char": "कमल",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "क",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": -1.04,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-1.589 3 -6.8"
+    },
+    {
+      "id": "w1j2",
+      "build": "letter3d",
+      "params": {
+        "char": "म",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": 0,
+        "float": false
+      },
+      "position": "0.112 3 -6.812"
+    },
+    {
+      "id": "w1j3",
+      "build": "letter3d",
+      "params": {
+        "char": "ल",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#0f8a32",
+        "drop": 0,
+        "slide": 1.04,
+        "float": false
+      },
+      "position": "1.703 3 -6.824"
+    },
+    {
+      "id": "lotus",
+      "model": "reallotus",
+      "position": "0.1 0 -3.3",
+      "scale": "2.7 2.7 2.7",
+      "arrive": "pop",
+      "ring": 0.85,
+      "name": {
+        "en": "Lotus",
+        "hi": "कमल",
+        "mr": "कमळ",
+        "or": "ପଦ୍ମ"
+      }
     },
     {
       "id": "w2l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "न",
-        "height": 0.16
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#e25a00",
+        "wait": 0
       },
-      "position": "-0.480 0.520 -0.850"
+      "position": "-2.739 3 -6.8"
     },
     {
       "id": "w2l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "म",
-        "height": 0.16
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#7b2fbe",
+        "wait": 0.9
       },
-      "position": "-0.280 0.520 -0.850"
+      "position": "-0.267 3 -6.8"
     },
     {
       "id": "w2l3",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "क",
-        "height": 0.16
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#d6156f",
+        "wait": 1.8
       },
-      "position": "-0.080 0.520 -0.850"
+      "position": "2.472 3 -6.8"
     },
     {
-      "id": "w2",
-      "build": "glyph",
+      "id": "w2j1",
+      "build": "letter3d",
       "params": {
-        "char": "नमक",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "न",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#e25a00",
+        "drop": 0,
+        "slide": -1.03,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-1.704 3 -6.8"
+    },
+    {
+      "id": "w2j2",
+      "build": "letter3d",
+      "params": {
+        "char": "म",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#7b2fbe",
+        "drop": 0,
+        "slide": 0,
+        "float": false
+      },
+      "position": "-0.267 3 -6.812"
+    },
+    {
+      "id": "w2j3",
+      "build": "letter3d",
+      "params": {
+        "char": "क",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#d6156f",
+        "drop": 0,
+        "slide": 1.03,
+        "float": false
+      },
+      "position": "1.437 3 -6.824"
+    },
+    {
+      "id": "salt",
+      "model": "realsaltshaker",
+      "position": "0.1 0 -3.2",
+      "scale": "8 8 8",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.45,
+      "name": {
+        "en": "Salt",
+        "hi": "नमक",
+        "mr": "मीठ",
+        "or": "ଲୁଣ"
+      }
     },
     {
       "id": "w3l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
-        "char": "स",
-        "height": 0.16
+        "char": "ब",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#00838a",
+        "wait": 0
       },
-      "position": "-0.480 0.520 -0.850"
+      "position": "-2.765 3 -6.8"
     },
     {
       "id": "w3l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
-        "char": "र",
-        "height": 0.16
+        "char": "त",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "wait": 0.9
       },
-      "position": "-0.280 0.520 -0.850"
+      "position": "-0.308 3 -6.8"
     },
     {
       "id": "w3l3",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
-        "char": "ल",
-        "height": 0.16
+        "char": "ख",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "wait": 1.8
       },
-      "position": "-0.080 0.520 -0.850"
+      "position": "2.457 3 -6.8"
     },
     {
-      "id": "w3",
-      "build": "glyph",
+      "id": "w3j1",
+      "build": "letter3d",
       "params": {
-        "char": "सरल",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "ब",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": -1.03,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-1.73 3 -6.8"
+    },
+    {
+      "id": "w3j2",
+      "build": "letter3d",
+      "params": {
+        "char": "त",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": 0,
+        "float": false
+      },
+      "position": "-0.308 3 -6.812"
+    },
+    {
+      "id": "w3j3",
+      "build": "letter3d",
+      "params": {
+        "char": "ख",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": 1.03,
+        "float": false
+      },
+      "position": "1.422 3 -6.824"
+    },
+    {
+      "id": "duck",
+      "model": "realduck",
+      "position": "0.1 0 -3.2",
+      "rotation": "0 55 0",
+      "scale": "2.3 2.3 2.3",
+      "clip": "walk",
+      "sound": "duck.mp3",
+      "arrive": {
+        "how": "walk",
+        "side": -1,
+        "from": 6,
+        "duration": 4.5
+      },
+      "ring": 0.6,
+      "name": {
+        "en": "Duck",
+        "hi": "बतख",
+        "mr": "बदक",
+        "or": "ବତକ"
+      }
     },
     {
       "id": "w4l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "म",
-        "height": 0.16
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#0f8a32",
+        "wait": 0
       },
-      "position": "-0.480 0.520 -0.850"
+      "position": "-2.248 3 -6.8"
     },
     {
       "id": "w4l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
-        "char": "क",
-        "height": 0.16
+        "char": "ग",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#e25a00",
+        "wait": 0.9
       },
-      "position": "-0.280 0.520 -0.850"
+      "position": "0.234 3 -6.8"
     },
     {
       "id": "w4l3",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "र",
-        "height": 0.16
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#7b2fbe",
+        "wait": 1.8
       },
-      "position": "-0.080 0.520 -0.850"
+      "position": "2.482 3 -6.8"
     },
     {
-      "id": "w4",
-      "build": "glyph",
+      "id": "w4j1",
+      "build": "letter3d",
       "params": {
-        "char": "मकर",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "म",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#0f8a32",
+        "drop": 0,
+        "slide": -1.03,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-1.213 3 -6.8"
+    },
+    {
+      "id": "w4j2",
+      "build": "letter3d",
+      "params": {
+        "char": "ग",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#e25a00",
+        "drop": 0,
+        "slide": 0,
+        "float": false
+      },
+      "position": "0.234 3 -6.812"
+    },
+    {
+      "id": "w4j3",
+      "build": "letter3d",
+      "params": {
+        "char": "र",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#7b2fbe",
+        "drop": 0,
+        "slide": 1.03,
+        "float": false
+      },
+      "position": "1.447 3 -6.824"
+    },
+    {
+      "id": "crocodile",
+      "model": "realalligator",
+      "position": "0.2 0 -4.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "arrive": {
+        "how": "walk",
+        "side": -1,
+        "from": 8,
+        "duration": 5
+      },
+      "ring": 1.6,
+      "name": {
+        "en": "Crocodile",
+        "hi": "मगर",
+        "mr": "मगर",
+        "or": "କୁମ୍ଭୀର"
+      }
     },
     {
       "id": "w5l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
-        "char": "च",
-        "height": 0.16
+        "char": "श",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#d6156f",
+        "wait": 0
       },
-      "position": "-0.480 0.520 -0.850"
+      "position": "-2.354 3 -6.8"
     },
     {
       "id": "w5l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
-        "char": "म",
-        "height": 0.16
+        "char": "ह",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#00838a",
+        "wait": 0.9
       },
-      "position": "-0.280 0.520 -0.850"
+      "position": "0.156 3 -6.8"
     },
     {
       "id": "w5l3",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
-        "char": "क",
-        "height": 0.16
+        "char": "द",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "wait": 1.8
       },
-      "position": "-0.080 0.520 -0.850"
+      "position": "2.51 3 -6.8"
     },
     {
-      "id": "w5",
-      "build": "glyph",
+      "id": "w5j1",
+      "build": "letter3d",
       "params": {
-        "char": "चमक",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "श",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#d6156f",
+        "drop": 0,
+        "slide": -1.03,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-1.319 3 -6.8"
+    },
+    {
+      "id": "w5j2",
+      "build": "letter3d",
+      "params": {
+        "char": "ह",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": 0,
+        "float": false
+      },
+      "position": "0.156 3 -6.812"
+    },
+    {
+      "id": "w5j3",
+      "build": "letter3d",
+      "params": {
+        "char": "द",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": 1.03,
+        "float": false
+      },
+      "position": "1.475 3 -6.824"
+    },
+    {
+      "id": "honey",
+      "model": "realhoney",
+      "position": "0.1 0 -3.2",
+      "scale": "6 6 6",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.6,
+      "name": {
+        "en": "Honey",
+        "hi": "शहद",
+        "mr": "मध",
+        "or": "ମହୁ"
+      }
     },
     {
       "id": "w6l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "भ",
-        "height": 0.16
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "wait": 0
       },
-      "position": "-0.480 0.520 -0.850"
+      "position": "-2.42 3 -6.8"
     },
     {
       "id": "w6l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "व",
-        "height": 0.16
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#0f8a32",
+        "wait": 0.9
       },
-      "position": "-0.280 0.520 -0.850"
+      "position": "0.127 3 -6.8"
     },
     {
       "id": "w6l3",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "न",
-        "height": 0.16
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#e25a00",
+        "wait": 1.8
       },
-      "position": "-0.080 0.520 -0.850"
+      "position": "2.547 3 -6.8"
     },
     {
-      "id": "w6",
-      "build": "glyph",
+      "id": "w6j1",
+      "build": "letter3d",
       "params": {
-        "char": "भवन",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "char": "भ",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": -1.03,
+        "float": false
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "-1.385 3 -6.8"
+    },
+    {
+      "id": "w6j2",
+      "build": "letter3d",
+      "params": {
+        "char": "व",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#0f8a32",
+        "drop": 0,
+        "slide": 0,
+        "float": false
+      },
+      "position": "0.127 3 -6.812"
+    },
+    {
+      "id": "w6j3",
+      "build": "letter3d",
+      "params": {
+        "char": "न",
+        "height": 1.78,
+        "depth": 0.24,
+        "color": "#e25a00",
+        "drop": 0,
+        "slide": 1.03,
+        "float": false
+      },
+      "position": "1.512 3 -6.824"
+    },
+    {
+      "id": "building",
+      "model": "realbrickshop",
+      "position": "0.3 0 -8.8",
+      "rotation": "0 -20 0",
+      "scale": "0.4 0.4 0.4",
+      "arrive": "pop",
+      "ring": 2.4,
+      "name": {
+        "en": "Building",
+        "hi": "भवन",
+        "mr": "इमारत",
+        "or": "କୋଠା"
+      }
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो, तीन अक्षरों से शब्द बनाएँ।",
+        "en": "Hello kids! Let us make words with three letters.",
+        "mr": "नमस्ते मुलांनो! चला, तीन अक्षरांपासून शब्द बनवूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ତିନୋଟି ଅକ୍ଷରରୁ ଶବ୍ଦ ତିଆରି କରିବା।"
+      },
+      "audio": "hin-ukg-teen-akshar-s01.mp3",
       "show": [
-        "w1l1",
-        "w1l2",
-        "w1l3"
-      ],
-      "duration": 6000,
+        "titleNumber",
+        "titleHindi"
+      ]
+    },
+    {
+      "duration": 6500,
       "script": {
         "hi": "देखो — क और म और ल।",
         "en": "Look: क, म, ल.",
         "mr": "बघा — क, म, ल.",
         "or": "ଦେଖ — क, म, ल।"
       },
-      "audio": "hin-ukg-teen-akshar-s01.mp3"
-    },
-    {
-      "highlight": "w1",
-      "partner": "w1l1",
+      "audio": "hin-ukg-teen-akshar-s02.mp3",
       "show": [
         "w1l1",
         "w1l2",
-        "w1l3",
-        "w1"
-      ],
-      "duration": 7000,
+        "w1l3"
+      ]
+    },
+    {
+      "duration": 8000,
       "script": {
         "hi": "मिलकर बनता है — कमल। कमल का मतलब a lotus।",
         "en": "Together they make कमल — a lotus.",
         "mr": "मिळून बनतो कमल — म्हणजे कमळ.",
         "or": "ମିଶି ହେଲା कमल — ମାନେ ପଦ୍ମ।"
       },
-      "audio": "hin-ukg-teen-akshar-s02.mp3"
+      "audio": "hin-ukg-teen-akshar-s03.mp3",
+      "show": [
+        "w1j1",
+        "w1j2",
+        "w1j3",
+        "lotus"
+      ],
+      "highlight": "lotus"
     },
     {
-      "show": [
-        "w2l1",
-        "w2l2",
-        "w2l3"
-      ],
-      "duration": 6000,
+      "duration": 6500,
       "script": {
         "hi": "देखो — न और म और क।",
         "en": "Look: न, म, क.",
         "mr": "बघा — न, म, क.",
         "or": "ଦେଖ — न, म, क।"
       },
-      "audio": "hin-ukg-teen-akshar-s03.mp3"
-    },
-    {
-      "highlight": "w2",
-      "partner": "w2l1",
+      "audio": "hin-ukg-teen-akshar-s04.mp3",
       "show": [
         "w2l1",
         "w2l2",
-        "w2l3",
-        "w2"
-      ],
-      "duration": 7000,
+        "w2l3"
+      ]
+    },
+    {
+      "duration": 8000,
       "script": {
         "hi": "मिलकर बनता है — नमक। नमक का मतलब salt।",
         "en": "Together they make नमक — salt.",
         "mr": "मिळून बनतो नमक — म्हणजे मीठ.",
         "or": "ମିଶି ହେଲା नमक — ମାନେ ଲୁଣ।"
       },
-      "audio": "hin-ukg-teen-akshar-s04.mp3"
+      "audio": "hin-ukg-teen-akshar-s05.mp3",
+      "show": [
+        "w2j1",
+        "w2j2",
+        "w2j3",
+        "salt"
+      ],
+      "highlight": "salt"
     },
     {
+      "duration": 6500,
+      "script": {
+        "hi": "देखो — ब और त और ख।",
+        "en": "Look: ब, त, ख.",
+        "mr": "बघा — ब, त, ख.",
+        "or": "ଦେଖ — ब, त, ख।"
+      },
+      "audio": "hin-ukg-teen-akshar-s06.mp3",
       "show": [
         "w3l1",
         "w3l2",
         "w3l3"
-      ],
-      "duration": 6000,
-      "script": {
-        "hi": "देखो — स और र और ल।",
-        "en": "Look: स, र, ल.",
-        "mr": "बघा — स, र, ल.",
-        "or": "ଦେଖ — स, र, ल।"
-      },
-      "audio": "hin-ukg-teen-akshar-s05.mp3"
+      ]
     },
     {
-      "highlight": "w3",
-      "partner": "w3l1",
+      "duration": 8000,
+      "script": {
+        "hi": "मिलकर बनता है — बतख। बतख का मतलब a duck।",
+        "en": "Together they make बतख — a duck.",
+        "mr": "मिळून बनतो बतख — म्हणजे बदक.",
+        "or": "ମିଶି ହେଲା बतख — ମାନେ ବତକ।"
+      },
+      "audio": "hin-ukg-teen-akshar-s07.mp3",
       "show": [
-        "w3l1",
-        "w3l2",
-        "w3l3",
-        "w3"
+        "w3j1",
+        "w3j2",
+        "w3j3",
+        "duck"
       ],
-      "duration": 7000,
-      "script": {
-        "hi": "मिलकर बनता है — सरल। सरल का मतलब easy।",
-        "en": "Together they make सरल — easy.",
-        "mr": "मिळून बनतो सरल — म्हणजे सोपं.",
-        "or": "ମିଶି ହେଲା सरल — ମାନେ ସହଜ।"
-      },
-      "audio": "hin-ukg-teen-akshar-s06.mp3"
+      "highlight": "duck"
     },
     {
+      "duration": 6500,
+      "script": {
+        "hi": "देखो — म और ग और र।",
+        "en": "Look: म, ग, र.",
+        "mr": "बघा — म, ग, र.",
+        "or": "ଦେଖ — म, ग, र।"
+      },
+      "audio": "hin-ukg-teen-akshar-s08.mp3",
       "show": [
         "w4l1",
         "w4l2",
         "w4l3"
-      ],
-      "duration": 6000,
-      "script": {
-        "hi": "देखो — म और क और र।",
-        "en": "Look: म, क, र.",
-        "mr": "बघा — म, क, र.",
-        "or": "ଦେଖ — म, क, र।"
-      },
-      "audio": "hin-ukg-teen-akshar-s07.mp3"
+      ]
     },
     {
-      "highlight": "w4",
-      "partner": "w4l1",
+      "duration": 8000,
+      "script": {
+        "hi": "मिलकर बनता है — मगर। मगर का मतलब a crocodile।",
+        "en": "Together they make मगर — a crocodile.",
+        "mr": "मिळून बनतो मगर — म्हणजे मगर.",
+        "or": "ମିଶି ହେଲା मगर — ମାନେ କୁମ୍ଭୀର।"
+      },
+      "audio": "hin-ukg-teen-akshar-s09.mp3",
       "show": [
-        "w4l1",
-        "w4l2",
-        "w4l3",
-        "w4"
+        "w4j1",
+        "w4j2",
+        "w4j3",
+        "crocodile"
       ],
-      "duration": 7000,
-      "script": {
-        "hi": "मिलकर बनता है — मकर। मकर का मतलब a crocodile।",
-        "en": "Together they make मकर — a crocodile.",
-        "mr": "मिळून बनतो मकर — म्हणजे मगर.",
-        "or": "ମିଶି ହେଲା मकर — ମାନେ କୁମ୍ଭୀର।"
-      },
-      "audio": "hin-ukg-teen-akshar-s08.mp3"
+      "highlight": "crocodile"
     },
     {
+      "duration": 6500,
+      "script": {
+        "hi": "देखो — श और ह और द।",
+        "en": "Look: श, ह, द.",
+        "mr": "बघा — श, ह, द.",
+        "or": "ଦେଖ — श, ह, द।"
+      },
+      "audio": "hin-ukg-teen-akshar-s10.mp3",
       "show": [
         "w5l1",
         "w5l2",
         "w5l3"
-      ],
-      "duration": 6000,
-      "script": {
-        "hi": "देखो — च और म और क।",
-        "en": "Look: च, म, क.",
-        "mr": "बघा — च, म, क.",
-        "or": "ଦେଖ — च, म, क।"
-      },
-      "audio": "hin-ukg-teen-akshar-s09.mp3"
+      ]
     },
     {
-      "highlight": "w5",
-      "partner": "w5l1",
-      "show": [
-        "w5l1",
-        "w5l2",
-        "w5l3",
-        "w5"
-      ],
-      "duration": 7000,
+      "duration": 8000,
       "script": {
-        "hi": "मिलकर बनता है — चमक। चमक का मतलब a shine।",
-        "en": "Together they make चमक — a shine.",
-        "mr": "मिळून बनतो चमक — म्हणजे चकाकी.",
-        "or": "ମିଶି ହେଲା चमक — ମାନେ ଚମକ।"
+        "hi": "मिलकर बनता है — शहद। शहद का मतलब honey।",
+        "en": "Together they make शहद — honey.",
+        "mr": "मिळून बनतो शहद — म्हणजे मध.",
+        "or": "ମିଶି ହେଲା शहद — ମାନେ ମହୁ।"
       },
-      "audio": "hin-ukg-teen-akshar-s10.mp3"
+      "audio": "hin-ukg-teen-akshar-s11.mp3",
+      "show": [
+        "w5j1",
+        "w5j2",
+        "w5j3",
+        "honey"
+      ],
+      "highlight": "honey"
     },
     {
-      "show": [
-        "w6l1",
-        "w6l2",
-        "w6l3"
-      ],
-      "duration": 6000,
+      "duration": 6500,
       "script": {
         "hi": "देखो — भ और व और न।",
         "en": "Look: भ, व, न.",
         "mr": "बघा — भ, व, न.",
         "or": "ଦେଖ — भ, व, न।"
       },
-      "audio": "hin-ukg-teen-akshar-s11.mp3"
-    },
-    {
-      "highlight": "w6",
-      "partner": "w6l1",
+      "audio": "hin-ukg-teen-akshar-s12.mp3",
       "show": [
         "w6l1",
         "w6l2",
-        "w6l3",
-        "w6"
-      ],
-      "duration": 7000,
+        "w6l3"
+      ]
+    },
+    {
+      "duration": 8000,
       "script": {
         "hi": "मिलकर बनता है — भवन। भवन का मतलब a building।",
         "en": "Together they make भवन — a building.",
         "mr": "मिळून बनतो भवन — म्हणजे इमारत.",
         "or": "ମିଶି ହେଲା भवन — ମାନେ କୋଠା।"
       },
-      "audio": "hin-ukg-teen-akshar-s12.mp3"
+      "audio": "hin-ukg-teen-akshar-s13.mp3",
+      "show": [
+        "w6j1",
+        "w6j2",
+        "w6j3",
+        "building"
+      ],
+      "highlight": "building"
     }
   ]
 }

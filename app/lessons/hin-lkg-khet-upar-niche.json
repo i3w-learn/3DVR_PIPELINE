@@ -1,256 +1,626 @@
 {
   "id": "hin-lkg-khet-upar-niche",
-  "template": "compare",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "cosyfarm",
+  "notes": "Under the ground and above it, as a WALK through the cosy farm (Manas asked for the walk and the picture-book farm on 12 December 2026). The whole farm is there from the start: a path from the gate to a red barn, seven beds beside it, fields, a well, trees. \"Hello kids!\" at the gate. Then each step walks the child to the next bed (`stand`, and `via` to go round the corner of the bed they are leaving) and the voice speaks when they arrive: the bare earth and the ground line; a carrot, a radish and a beetroot, each a real root set into the cut earth below the line with its leaves above; and a tomato, a cob of corn and a brinjal, each hung on its plant above the line. Only the names come and go: each bed's name over it, and UNDER or ABOVE beside its vegetable. The eight sentences are the old ones, word for word. The farm (app/stages/cosyfarm.json) and this lesson are both written by tools/build/khet.js: change them there.",
+  "budget": {
+    "triangles": 420000,
+    "drawCalls": 170,
+    "distinctProps": 18,
+    "why": "The whole farm stands at once, because the lesson is a walk through it: seven beds with the six vegetables on them, the barn, the well, the cart, hay, barrels and crates. The checker counts every model placed, twice over because the farm has sun shadows, and allows a place four kinds of model where a farm needs a dozen. The fields, the trees and the fences are each ONE model drawn in many places with one instruction (the `planted` builder), and the sky, the ground, the beds and the plants are drawn by builders and download nothing. Every model on the farm is a simple picture-book one (a tree is about 200 triangles, a corn plant 240). NOT YET MEASURED ON A HEADSET: if the walk is not smooth there, thin the fences first (they are a third of the count)."
+  },
   "objects": [
     {
-      "id": "soil",
-      "build": "bar",
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 1.5,
-        "thickness": 0.34,
-        "color": "#7a5230"
+        "char": "UNDER",
+        "height": 0.39,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8a4a12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.000 0.520 -1.000",
-      "name": {
-        "en": "Soil",
-        "hi": "मिट्टी"
-      }
+      "position": "-1.799 3.05 -5.6"
     },
     {
-      "id": "grass",
-      "build": "bar",
+      "id": "wordHelloPart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 1.5,
-        "thickness": 0.05,
-        "color": "#5d9a48"
+        "char": "AND",
+        "height": 0.39,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8a4a12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.000 0.860 -1.000",
-      "name": {
-        "en": "Ground",
-        "hi": "ज़मीन"
-      }
+      "position": "0.051 3.05 -5.6"
     },
     {
-      "id": "carrot",
-      "model": "realcarrot",
-      "position": "-0.500 0.520 -0.720",
-      "scale": "1.667 1.667 1.667",
-      "ring": 0.18,
-      "name": {
-        "en": "Carrot",
-        "hi": "गाजर"
-      }
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ABOVE",
+        "height": 0.39,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8a4a12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.85 3.05 -5.6"
     },
     {
-      "id": "radish",
-      "model": "realradish",
-      "position": "0.000 0.520 -0.720",
-      "scale": "2.17 2.17 2.17",
-      "ring": 0.096,
-      "name": {
-        "en": "Radish",
-        "hi": "मूली"
-      }
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीचे और ऊपर",
+        "height": 0.44,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.42 -5.6",
+      "arrive": "pop"
     },
     {
-      "id": "beetroot",
-      "model": "realbeetroot",
-      "position": "0.500 0.520 -0.720",
-      "scale": "2.000 2.000 2.000",
-      "ring": 0.055,
-      "name": {
-        "en": "Beetroot",
-        "hi": "चुकंदर"
-      }
+      "id": "wordSoil",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SOIL",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8a4a12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.3 3 -6.8"
     },
     {
-      "id": "tomato",
-      "model": "realtomato",
-      "position": "-0.500 0.910 -1.000",
-      "scale": "2.810 2.810 2.810",
-      "ring": 0.12,
-      "name": {
-        "en": "Tomato",
-        "hi": "टमाटर"
-      }
+      "id": "hindiSoil",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मिट्टी",
+        "height": 0.43,
+        "card": "#fff3b0"
+      },
+      "position": "-2.3 2.38 -6.8",
+      "arrive": "pop"
     },
     {
-      "id": "corn",
-      "model": "realcorn",
-      "position": "0.000 0.910 -1.000",
-      "scale": "1.200 1.200 1.200",
-      "ring": 0.144,
-      "name": {
-        "en": "Corn",
-        "hi": "भुट्टा"
-      }
+      "id": "groundEnglish",
+      "build": "glyph",
+      "contact": false,
+      "params": {
+        "char": "GROUND",
+        "height": 0.28,
+        "card": "#fff3b0",
+        "post": 0.24
+      },
+      "position": "-3.25 0.98 -6.125",
+      "arrive": "pop"
     },
     {
-      "id": "brinjal",
-      "model": "realbrinjal",
-      "position": "0.500 0.910 -1.000",
-      "scale": "1.040 1.040 1.040",
-      "ring": 0.156,
-      "name": {
-        "en": "Brinjal",
-        "hi": "बैंगन"
-      }
+      "id": "groundHindi",
+      "build": "glyph",
+      "contact": false,
+      "params": {
+        "char": "ज़मीन",
+        "height": 0.28,
+        "card": "#fff3b0",
+        "post": 0.24
+      },
+      "position": "-1.35 0.98 -6.125",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCarrot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CARROT",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.3 3 -12.4"
+    },
+    {
+      "id": "hindiCarrot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गाजर",
+        "height": 0.43,
+        "card": "#fff3b0"
+      },
+      "position": "2.3 2.38 -12.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "carrotHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीचे",
+        "height": 0.31,
+        "card": "#fff3b0"
+      },
+      "position": "3.3 0.5 -11.58",
+      "arrive": "pop"
+    },
+    {
+      "id": "carrotEnglish",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UNDER",
+        "height": 0.235,
+        "card": "#fff3b0"
+      },
+      "position": "3.3 0.225 -11.58",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRadish",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RADISH",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#2f8f1f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.3 3 -18"
+    },
+    {
+      "id": "hindiRadish",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मूली",
+        "height": 0.43,
+        "card": "#fff3b0"
+      },
+      "position": "-2.3 2.38 -18",
+      "arrive": "pop"
+    },
+    {
+      "id": "radishHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीचे",
+        "height": 0.31,
+        "card": "#fff3b0"
+      },
+      "position": "-1.3 0.5 -17.18",
+      "arrive": "pop"
+    },
+    {
+      "id": "radishEnglish",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UNDER",
+        "height": 0.235,
+        "card": "#fff3b0"
+      },
+      "position": "-1.3 0.225 -17.18",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBeetroot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BEETROOT",
+        "height": 0.48,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#a3154f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.3 3 -23.6"
+    },
+    {
+      "id": "hindiBeetroot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चुकंदर",
+        "height": 0.43,
+        "card": "#fff3b0"
+      },
+      "position": "2.3 2.38 -23.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "beetrootHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीचे",
+        "height": 0.31,
+        "card": "#fff3b0"
+      },
+      "position": "3.3 0.5 -22.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "beetrootEnglish",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UNDER",
+        "height": 0.235,
+        "card": "#fff3b0"
+      },
+      "position": "3.3 0.225 -22.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTomato",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOMATO",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.3 3 -29.2"
+    },
+    {
+      "id": "hindiTomato",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टमाटर",
+        "height": 0.43,
+        "card": "#fff3b0"
+      },
+      "position": "-2.3 2.38 -29.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "tomatoHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.31,
+        "card": "#fff3b0"
+      },
+      "position": "-1.08 1.62 -28.38",
+      "arrive": "pop"
+    },
+    {
+      "id": "tomatoEnglish",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ABOVE",
+        "height": 0.235,
+        "card": "#fff3b0"
+      },
+      "position": "-1.08 1.345 -28.38",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCorn",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CORN",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.3 3 -34.8"
+    },
+    {
+      "id": "hindiCorn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भुट्टा",
+        "height": 0.43,
+        "card": "#fff3b0"
+      },
+      "position": "2.3 2.38 -34.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "cornHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.31,
+        "card": "#fff3b0"
+      },
+      "position": "3.52 1.62 -33.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "cornEnglish",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ABOVE",
+        "height": 0.235,
+        "card": "#fff3b0"
+      },
+      "position": "3.52 1.345 -33.98",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBrinjal",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BRINJAL",
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.3 3 -40.4"
+    },
+    {
+      "id": "hindiBrinjal",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगन",
+        "height": 0.43,
+        "card": "#fff3b0"
+      },
+      "position": "-2.3 2.38 -40.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "brinjalHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.31,
+        "card": "#fff3b0"
+      },
+      "position": "-1.08 1.62 -39.58",
+      "arrive": "pop"
+    },
+    {
+      "id": "brinjalEnglish",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ABOVE",
+        "height": 0.235,
+        "card": "#fff3b0"
+      },
+      "position": "-1.08 1.345 -39.58",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
+      "duration": 9000,
+      "script": {
+        "hi": "नमस्ते बच्चो! कुछ सब्ज़ियाँ ज़मीन के नीचे उगती हैं, और कुछ ज़मीन के ऊपर।",
+        "en": "Hello kids! Some vegetables grow under the ground, and some grow above it.",
+        "mr": "नमस्ते मुलांनो! काही भाज्या जमिनीखाली उगवतात, आणि काही जमिनीच्या वर.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! କିଛି ପନିପରିବା ମାଟି ତଳେ ବଢ଼େ, ଆଉ କିଛି ମାଟି ଉପରେ।"
+      },
+      "audio": "hin-lkg-khet-upar-niche-s01.mp3",
       "show": [
-        "soil",
-        "grass",
-        "carrot",
-        "radish",
-        "beetroot",
-        "tomato",
-        "corn",
-        "brinjal"
+        "wordHelloPart1",
+        "wordHelloPart2",
+        "wordHello",
+        "hindiHello"
       ],
-      "highlight": "soil",
-      "duration": 8000,
+      "stand": "0 0 0"
+    },
+    {
+      "duration": 11500,
       "script": {
         "hi": "यह खेत की मिट्टी है, और ऊपर ज़मीन।",
         "en": "This is the soil of a field, and on top of it, the ground.",
         "mr": "ही शेताची माती आहे, आणि तिच्या वर जमीन.",
         "or": "ଏହା କ୍ଷେତର ମାଟି, ଆଉ ତା ଉପରେ ଭୂଇଁ।"
       },
-      "audio": "hin-lkg-khet-upar-niche-s01.mp3"
+      "audio": "hin-lkg-khet-upar-niche-s02.mp3",
+      "show": [
+        "wordSoil",
+        "hindiSoil",
+        "groundEnglish",
+        "groundHindi"
+      ],
+      "stand": "-2.3 0 -3.2"
     },
     {
-      "show": [
-        "soil",
-        "grass",
-        "carrot",
-        "radish",
-        "beetroot",
-        "tomato",
-        "corn",
-        "brinjal"
-      ],
-      "highlight": "carrot",
-      "against": "grass",
-      "duration": 7000,
+      "duration": 12500,
       "script": {
         "hi": "गाजर ज़मीन के नीचे उगती है।",
         "en": "A carrot grows under the ground.",
         "mr": "गाजर जमिनीखाली उगवतं.",
         "or": "ଗାଜର ମାଟି ତଳେ ବଢ଼େ।"
       },
-      "audio": "hin-lkg-khet-upar-niche-s02.mp3"
+      "audio": "hin-lkg-khet-upar-niche-s03.mp3",
+      "show": [
+        "wordCarrot",
+        "hindiCarrot",
+        "carrotHindi",
+        "carrotEnglish"
+      ],
+      "stand": "2.3 0 -8.8",
+      "via": [
+        "0.9 0 -5"
+      ]
     },
     {
-      "show": [
-        "soil",
-        "grass",
-        "carrot",
-        "radish",
-        "beetroot",
-        "tomato",
-        "corn",
-        "brinjal"
-      ],
-      "highlight": "radish",
-      "against": "grass",
-      "duration": 6500,
+      "duration": 12500,
       "script": {
         "hi": "मूली भी नीचे उगती है।",
         "en": "A radish grows underneath too.",
         "mr": "मुळासुद्धा खालीच उगवतो.",
         "or": "ମୂଳା ମଧ୍ୟ ତଳେ ବଢ଼େ।"
       },
-      "audio": "hin-lkg-khet-upar-niche-s03.mp3"
+      "audio": "hin-lkg-khet-upar-niche-s04.mp3",
+      "show": [
+        "wordRadish",
+        "hindiRadish",
+        "radishHindi",
+        "radishEnglish"
+      ],
+      "stand": "-2.3 0 -14.4",
+      "via": [
+        "-0.9 0 -10.6"
+      ]
     },
     {
-      "show": [
-        "soil",
-        "grass",
-        "carrot",
-        "radish",
-        "beetroot",
-        "tomato",
-        "corn",
-        "brinjal"
-      ],
-      "highlight": "beetroot",
-      "against": "grass",
-      "duration": 6500,
+      "duration": 12500,
       "script": {
         "hi": "और चुकंदर भी।",
         "en": "And so does a beetroot.",
         "mr": "आणि बीटसुद्धा.",
         "or": "ଆଉ ବିଟ ମଧ୍ୟ।"
       },
-      "audio": "hin-lkg-khet-upar-niche-s04.mp3"
+      "audio": "hin-lkg-khet-upar-niche-s05.mp3",
+      "show": [
+        "wordBeetroot",
+        "hindiBeetroot",
+        "beetrootHindi",
+        "beetrootEnglish"
+      ],
+      "stand": "2.3 0 -20",
+      "via": [
+        "0.9 0 -16.2"
+      ]
     },
     {
-      "show": [
-        "soil",
-        "grass",
-        "carrot",
-        "radish",
-        "beetroot",
-        "tomato",
-        "corn",
-        "brinjal"
-      ],
-      "highlight": "tomato",
-      "against": "grass",
-      "duration": 7000,
+      "duration": 12500,
       "script": {
         "hi": "टमाटर ज़मीन के ऊपर उगता है।",
         "en": "A tomato grows above the ground.",
         "mr": "टोमॅटो जमिनीच्या वर उगवतो.",
         "or": "ଟମାଟୋ ମାଟି ଉପରେ ଫଳେ।"
       },
-      "audio": "hin-lkg-khet-upar-niche-s05.mp3"
+      "audio": "hin-lkg-khet-upar-niche-s06.mp3",
+      "show": [
+        "wordTomato",
+        "hindiTomato",
+        "tomatoHindi",
+        "tomatoEnglish"
+      ],
+      "stand": "-2.3 0 -25.6",
+      "via": [
+        "-0.9 0 -21.8"
+      ]
     },
     {
-      "show": [
-        "soil",
-        "grass",
-        "carrot",
-        "radish",
-        "beetroot",
-        "tomato",
-        "corn",
-        "brinjal"
-      ],
-      "highlight": "corn",
-      "against": "grass",
-      "duration": 6500,
+      "duration": 12500,
       "script": {
         "hi": "भुट्टा भी ऊपर उगता है।",
         "en": "Corn grows above it too.",
         "mr": "मकासुद्धा वरच उगवतो.",
         "or": "ମକା ମଧ୍ୟ ଉପରେ ଫଳେ।"
       },
-      "audio": "hin-lkg-khet-upar-niche-s06.mp3"
+      "audio": "hin-lkg-khet-upar-niche-s07.mp3",
+      "show": [
+        "wordCorn",
+        "hindiCorn",
+        "cornHindi",
+        "cornEnglish"
+      ],
+      "stand": "2.3 0 -31.2",
+      "via": [
+        "0.9 0 -27.4"
+      ]
     },
     {
-      "show": [
-        "soil",
-        "grass",
-        "carrot",
-        "radish",
-        "beetroot",
-        "tomato",
-        "corn",
-        "brinjal"
-      ],
-      "highlight": "brinjal",
-      "against": "grass",
-      "duration": 6500,
+      "duration": 12500,
       "script": {
         "hi": "और बैंगन भी।",
         "en": "And so does a brinjal.",
         "mr": "आणि वांगंसुद्धा.",
         "or": "ଆଉ ବାଇଗଣ ମଧ୍ୟ।"
       },
-      "audio": "hin-lkg-khet-upar-niche-s07.mp3"
+      "audio": "hin-lkg-khet-upar-niche-s08.mp3",
+      "show": [
+        "wordBrinjal",
+        "hindiBrinjal",
+        "brinjalHindi",
+        "brinjalEnglish"
+      ],
+      "stand": "-2.3 0 -36.8",
+      "via": [
+        "-0.9 0 -33"
+      ]
     }
   ]
 }

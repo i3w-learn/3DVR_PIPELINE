@@ -1,91 +1,465 @@
 {
   "id": "evs-lkg-special-vehicles",
   "template": "identify",
-  "stage": "road",
+  "stage": "lakeroad",
+  "notes": "Vehicles that do a special job, on the road beside the lake the kinds of transport are taught on. \"Hello kids!\" first, under the title. Then one vehicle at a time drives up along the road and stops in front of the child, alone, with its name over it in solid letters and in Hindi, while the voice says its job: police car, ambulance, fire engine, school bus, bulldozer. Last, the ambulance and the fire engine come along together: when they sound a siren, everybody makes way. Laid out by tools/build/specialvehicles.js with tools/lib/lakeroad.js: change words and places there.",
+  "budget": {
+    "triangles": 275000,
+    "drawCalls": 105,
+    "distinctProps": 11,
+    "why": "The checker counts everything the lesson places at once, and the things on the road twice over for their sun shadows; a step shows one thing, or at most two. Eleven models stand in the place (street light, bus shelter, bench, jetty, cliff, lighthouse, palm, rocks, mango tree and two houses) where a place is allowed four: a road with nothing beside it is a strip of grey on a field, and the one place serves all three transport lessons. The eleven together are under 5 MB."
+  },
   "objects": [
+    {
+      "id": "wordTitlePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SPECIAL",
+        "height": 0.54,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.064 3.05 -6.6"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "VEHICLES",
+        "height": 0.54,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.823 3.05 -6.6"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ख़ास गाड़ियाँ",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.1 -6.6",
+      "arrive": "pop"
+    },
     {
       "id": "policecar",
       "model": "realpolicecar",
-      "position": "-2.300 0.000 -3.000",
-      "rotation": "0 77 0",
-      "ring": 2.64,
-      "name": {
-        "en": "Police car",
-        "hi": "पुलिस की गाड़ी"
+      "position": "0 0 -3.9",
+      "rotation": "0 -90 0",
+      "scale": "0.958 0.958 0.958",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": 1,
+        "duration": 3.4
+      }
+    },
+    {
+      "id": "wordPolicecarPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POLICE",
+        "height": 0.42,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#1a3f8f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "scale": "0.917 0.917 0.917"
+      "position": "-0.705 2.133 -3.9"
+    },
+    {
+      "id": "wordPolicecar",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CAR",
+        "height": 0.42,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#1a3f8f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.272 2.133 -3.9"
+    },
+    {
+      "id": "hindiPolicecar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पुलिस की गाड़ी",
+        "height": 0.37,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.622 -3.9",
+      "arrive": "pop"
     },
     {
       "id": "ambulance",
       "model": "realambulance",
-      "position": "2.400 0.000 -6.500",
-      "rotation": "0 -71 0",
-      "ring": 3.3,
-      "name": {
-        "en": "Ambulance",
-        "hi": "एम्बुलेंस"
+      "position": "0 0 -6.6",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": -1,
+        "duration": 3.4
       }
+    },
+    {
+      "id": "wordAmbulance",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AMBULANCE",
+        "height": 0.63,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.673 -6.6"
+    },
+    {
+      "id": "hindiAmbulance",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "एम्बुलेंस",
+        "height": 0.62,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.815 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "fireengine",
       "model": "realfiretruck",
-      "position": "-2.200 0.000 -12.500",
-      "rotation": "0 70 0",
-      "ring": 4.8,
-      "name": {
-        "en": "Fire engine",
-        "hi": "दमकल"
+      "position": "0 0 -6.6",
+      "rotation": "0 90 0",
+      "scale": "0.933 0.933 0.933",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": -1,
+        "duration": 3.4
+      }
+    },
+    {
+      "id": "wordFireenginePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIRE",
+        "height": 0.67,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "scale": "1.067 1.067 1.067"
+      "position": "-2.138 4.111 -6.6"
+    },
+    {
+      "id": "wordFireengine",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ENGINE",
+        "height": 0.67,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.248 4.111 -6.6"
+    },
+    {
+      "id": "hindiFireengine",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दमकल",
+        "height": 0.63,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.24 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "schoolbus",
       "model": "realschoolbus",
-      "position": "2.200 0.000 -19.000",
-      "rotation": "0 -70 0",
-      "ring": 4.8,
-      "name": {
-        "en": "School bus",
-        "hi": "स्कूल बस"
+      "position": "0 0 -6.6",
+      "rotation": "0 90 0",
+      "scale": "0.889 0.889 0.889",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": -1,
+        "duration": 3.4
+      }
+    },
+    {
+      "id": "wordSchoolbusPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SCHOOL",
+        "height": 0.65,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#b8860b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "scale": "0.889 0.889 0.889"
+      "position": "-1.118 3.441 -6.6"
+    },
+    {
+      "id": "wordSchoolbus",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BUS",
+        "height": 0.65,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#b8860b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.194 3.441 -6.6"
+    },
+    {
+      "id": "hindiSchoolbus",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्कूल बस",
+        "height": 0.62,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.584 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "bulldozer",
       "model": "realbulldozer",
-      "position": "-2.000 0.000 -25.500",
-      "rotation": "0 70 0",
-      "ring": 3,
-      "name": {
-        "en": "Bulldozer",
-        "hi": "बुलडोज़र"
+      "position": "0 0 -6.6",
+      "rotation": "0 90 0",
+      "scale": "0.92 0.92 0.92",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": -1,
+        "duration": 3.4
       }
+    },
+    {
+      "id": "wordBulldozer",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BULLDOZER",
+        "height": 0.71,
+        "depth": 0.21,
+        "drop": 3,
+        "color": "#a86a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.381 -6.6"
+    },
+    {
+      "id": "hindiBulldozer",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बुलडोज़र",
+        "height": 0.63,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.507 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "ambulanceToo",
+      "model": "realambulance",
+      "position": "3.9 0 -6.6",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": -1,
+        "duration": 3.4
+      }
+    },
+    {
+      "id": "wordAmbulanceToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AMBULANCE",
+        "height": 0.63,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3.9 3.673 -6.6"
+    },
+    {
+      "id": "hindiAmbulanceToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "एम्बुलेंस",
+        "height": 0.62,
+        "card": "#fff3b0"
+      },
+      "position": "3.9 2.815 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "fireengineToo",
+      "model": "realfiretruck",
+      "position": "-3.3 0 -6.6",
+      "rotation": "0 90 0",
+      "scale": "0.933 0.933 0.933",
+      "arrive": {
+        "how": "walk",
+        "from": 16,
+        "side": -1,
+        "duration": 3.4
+      }
+    },
+    {
+      "id": "wordFireengineTooPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIRE",
+        "height": 0.67,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-5.438 4.111 -6.6"
+    },
+    {
+      "id": "wordFireengineToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ENGINE",
+        "height": 0.67,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.052 4.111 -6.6"
+    },
+    {
+      "id": "hindiFireengineToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दमकल",
+        "height": 0.63,
+        "card": "#fff3b0"
+      },
+      "position": "-3.3 3.24 -6.6",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "duration": 8000,
+      "duration": 9500,
       "script": {
-        "hi": "कुछ गाड़ियाँ ख़ास काम करती हैं। चलो उन्हें देखें।",
-        "en": "Some vehicles do a special job. Let us look at them.",
-        "mr": "काही गाड्या खास काम करतात. चला त्या बघूया.",
-        "or": "କିଛି ଗାଡ଼ି ଖାସ କାମ କରେ। ଆସ ସେଗୁଡ଼ିକୁ ଦେଖିବା।"
+        "hi": "नमस्ते बच्चो! कुछ गाड़ियाँ ख़ास काम करती हैं। चलो उन्हें देखें।",
+        "en": "Hello kids! Some vehicles do a special job. Let us look at them.",
+        "mr": "नमस्ते मुलांनो! काही गाड्या खास काम करतात. चला त्या बघूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! କିଛି ଗାଡ଼ି ଖାସ କାମ କରେ। ଆସ ସେଗୁଡ଼ିକୁ ଦେଖିବା।"
       },
-      "audio": "evs-lkg-special-vehicles-s01.mp3"
+      "audio": "evs-lkg-special-vehicles-s01.mp3",
+      "show": [
+        "wordTitlePart1",
+        "wordTitle",
+        "hindiTitle"
+      ]
     },
     {
-      "highlight": "policecar",
-      "duration": 8000,
+      "duration": 8500,
       "script": {
         "hi": "यह पुलिस की गाड़ी है। पुलिस इसमें हमारी मदद के लिए आती है।",
         "en": "This is a police car. The police come in it to help us.",
         "mr": "ही पोलिसांची गाडी आहे. पोलीस यातून आपल्या मदतीला येतात.",
         "or": "ଏହା ପୋଲିସ ଗାଡ଼ି। ପୋଲିସ ଏଥିରେ ଆମକୁ ସାହାଯ୍ୟ କରିବାକୁ ଆସନ୍ତି।"
       },
-      "audio": "evs-lkg-special-vehicles-s02.mp3"
+      "audio": "evs-lkg-special-vehicles-s02.mp3",
+      "show": [
+        "policecar",
+        "wordPolicecarPart1",
+        "wordPolicecar",
+        "hindiPolicecar"
+      ]
     },
     {
-      "highlight": "ambulance",
       "duration": 9000,
       "script": {
         "hi": "यह एम्बुलेंस है। यह बीमार लोगों को जल्दी अस्पताल ले जाती है।",
@@ -93,32 +467,46 @@
         "mr": "ही रुग्णवाहिका आहे. ती आजारी माणसांना लवकर दवाखान्यात नेते.",
         "or": "ଏହା ଆମ୍ବୁଲାନ୍ସ। ଏହା ଅସୁସ୍ଥ ଲୋକଙ୍କୁ ଶୀଘ୍ର ଡାକ୍ତରଖାନା ନିଏ।"
       },
-      "audio": "evs-lkg-special-vehicles-s03.mp3"
+      "audio": "evs-lkg-special-vehicles-s03.mp3",
+      "show": [
+        "ambulance",
+        "wordAmbulance",
+        "hindiAmbulance"
+      ]
     },
     {
-      "highlight": "fireengine",
-      "duration": 8000,
+      "duration": 8500,
       "script": {
         "hi": "यह दमकल है। यह आग बुझाने जाती है।",
         "en": "This is a fire engine. It goes to put out fires.",
         "mr": "हा आगीचा बंब आहे. तो आग विझवायला जातो.",
         "or": "ଏହା ଦମକଳ ଗାଡ଼ି। ଏହା ନିଆଁ ଲିଭାଇବାକୁ ଯାଏ।"
       },
-      "audio": "evs-lkg-special-vehicles-s04.mp3"
+      "audio": "evs-lkg-special-vehicles-s04.mp3",
+      "show": [
+        "fireengine",
+        "wordFireenginePart1",
+        "wordFireengine",
+        "hindiFireengine"
+      ]
     },
     {
-      "highlight": "schoolbus",
-      "duration": 8000,
+      "duration": 8500,
       "script": {
         "hi": "यह स्कूल बस है। यह बच्चों को स्कूल ले जाती है।",
         "en": "This is a school bus. It takes children to school.",
         "mr": "ही शाळेची बस आहे. ती मुलांना शाळेत नेते.",
         "or": "ଏହା ସ୍କୁଲ ବସ। ଏହା ପିଲାମାନଙ୍କୁ ସ୍କୁଲ ନିଏ।"
       },
-      "audio": "evs-lkg-special-vehicles-s05.mp3"
+      "audio": "evs-lkg-special-vehicles-s05.mp3",
+      "show": [
+        "schoolbus",
+        "wordSchoolbusPart1",
+        "wordSchoolbus",
+        "hindiSchoolbus"
+      ]
     },
     {
-      "highlight": "bulldozer",
       "duration": 9500,
       "script": {
         "hi": "और यह बुलडोज़र है। यह मिट्टी हटाता है और सड़क बनाने में मदद करता है।",
@@ -126,7 +514,12 @@
         "mr": "आणि हा बुलडोझर आहे. तो माती ढकलतो आणि रस्ते बनवायला मदत करतो.",
         "or": "ଆଉ ଏହା ବୁଲଡୋଜର। ଏହା ମାଟି ଠେଲେ ଓ ରାସ୍ତା ତିଆରିରେ ସାହାଯ୍ୟ କରେ।"
       },
-      "audio": "evs-lkg-special-vehicles-s06.mp3"
+      "audio": "evs-lkg-special-vehicles-s06.mp3",
+      "show": [
+        "bulldozer",
+        "wordBulldozer",
+        "hindiBulldozer"
+      ]
     },
     {
       "duration": 10000,
@@ -136,7 +529,16 @@
         "mr": "रुग्णवाहिकेचा किंवा आगीच्या बंबाचा सायरन वाजला, की सगळे तिला वाट देतात.",
         "or": "ଆମ୍ବୁଲାନ୍ସ କିମ୍ବା ଦମକଳର ସାଇରନ ବାଜିଲେ, ସମସ୍ତେ ତାକୁ ବାଟ ଛାଡ଼ନ୍ତି।"
       },
-      "audio": "evs-lkg-special-vehicles-s07.mp3"
+      "audio": "evs-lkg-special-vehicles-s07.mp3",
+      "show": [
+        "ambulanceToo",
+        "wordAmbulanceToo",
+        "hindiAmbulanceToo",
+        "fireengineToo",
+        "wordFireengineTooPart1",
+        "wordFireengineToo",
+        "hindiFireengineToo"
+      ]
     }
   ]
 }

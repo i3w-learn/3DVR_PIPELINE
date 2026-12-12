@@ -1,0 +1,467 @@
+{
+  "id": "homeyard",
+  "_comment": "The place of the lessons about me, my family and my house: the front yard of a village house. The child stands on the swept earth floor in the middle of the yard and looks at the house: white walls, a thatched roof, a door, two windows and a step. A mango tree stands to the left of the house and banana plants to the right; there is a hand pump with its bucket on the left, washing on a line on the right, marigolds along the fence, and a gateway behind the child with a potted plant on each side. A low wooden fence runs all round, and over it are the fields, mango trees, green hills and the neighbours' houses, so there is something to see whichever way the child turns. Where a person stands and where a name hangs are homePlan() in app/src/builders/home-plan.js, which is what tools/build/myself.js, bodyparts.js and houseparts.js stand things by.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: a person in the yard throws a clear dark shadow to the right and away, across the floor the child is looking at, and the front of the house is in the light. The sky picture is turned (sky.turn) so its sun stands where this light is."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#8a8172",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 32,
+    "far": 112
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 19,
+    "mapSize": 3072,
+    "centre": "0 0 -5.5",
+    "contactLift": 0.02,
+    "_comment": "The yard is nineteen metres by twenty-five, and what matters in it lies between the child and the back of the house: a box of nineteen metres each way round a point a little in front of the child holds the people, the house, the tree, the pump and the washing. The dark patch under a thing is lifted two centimetres, on to the earth floor, which is a sheet just above the ground."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 30,
+        "height": 6,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 14,
+        "matte": true
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0 -4.4",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The yard floor: swept earth plastered with mud, from fence to fence (white plaster dyed a warm brown). The grass of the fields is under it and outside the fence.",
+      "params": {
+        "length": 25.2,
+        "width": 19,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#d9b48c",
+        "repeat": 22
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Mango trees in the fields beyond the fence, all round. None is nearer than twenty-two metres or taller than eight and a half, so their tops stay under a name in the air.",
+      "params": {
+        "model": "realmangotreefar",
+        "count": 40,
+        "inner": 22,
+        "outer": 38,
+        "arc": 360,
+        "facing": 0,
+        "height": 6.5,
+        "seed": 9
+      }
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "1 0 -7",
+      "rotation": "0 -18 0",
+      "scale": "1.1 1.1 1.1",
+      "_comment": "The house the yard belongs to, and the thing the house lesson is about: white mud walls, a thatched roof, a door, two windows and a step up to its plinth. It faces the child and is turned a little to the left, towards the sun, so its front is in the light and its right-hand end wall, which the child also sees, is in shade. It stands a little to the right so that a person standing in the middle of the yard has plain white wall behind them, between the left window and the door."
+    },
+    {
+      "model": "realfence",
+      "position": "-8.14 0 -17",
+      "rotation": "0 0 0",
+      "scale": "0.94 1 1",
+      "contact": false,
+      "_comment": "The fence at the far end, behind the house."
+    },
+    {
+      "model": "realfence",
+      "position": "-8.14 0 8.2",
+      "rotation": "0 180 0",
+      "scale": "0.94 1 1",
+      "contact": false,
+      "_comment": "The fence behind the child. The middle length is left out: that is the gateway to the lane, with a potted plant on each side."
+    },
+    {
+      "model": "realfence",
+      "position": "-5.43 0 -17",
+      "rotation": "0 0 0",
+      "scale": "0.94 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-5.43 0 8.2",
+      "rotation": "0 180 0",
+      "scale": "0.94 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-2.71 0 -17",
+      "rotation": "0 0 0",
+      "scale": "0.94 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-2.71 0 8.2",
+      "rotation": "0 180 0",
+      "scale": "0.94 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "0 0 -17",
+      "rotation": "0 0 0",
+      "scale": "0.94 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "2.71 0 -17",
+      "rotation": "0 0 0",
+      "scale": "0.94 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "2.71 0 8.2",
+      "rotation": "0 180 0",
+      "scale": "0.94 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "5.43 0 -17",
+      "rotation": "0 0 0",
+      "scale": "0.94 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "5.43 0 8.2",
+      "rotation": "0 180 0",
+      "scale": "0.94 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.14 0 -17",
+      "rotation": "0 0 0",
+      "scale": "0.94 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.14 0 8.2",
+      "rotation": "0 180 0",
+      "scale": "0.94 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-9.5 0 6.8",
+      "rotation": "0 90 0",
+      "scale": "0.97 1 1",
+      "contact": false,
+      "_comment": "The fence on the child's left."
+    },
+    {
+      "model": "realfence",
+      "position": "9.5 0 6.8",
+      "rotation": "0 -90 0",
+      "scale": "0.97 1 1",
+      "contact": false,
+      "_comment": "The fence on the right."
+    },
+    {
+      "model": "realfence",
+      "position": "-9.5 0 4",
+      "rotation": "0 90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "9.5 0 4",
+      "rotation": "0 -90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-9.5 0 1.2",
+      "rotation": "0 90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "9.5 0 1.2",
+      "rotation": "0 -90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-9.5 0 -1.6",
+      "rotation": "0 90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "9.5 0 -1.6",
+      "rotation": "0 -90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-9.5 0 -4.4",
+      "rotation": "0 90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "9.5 0 -4.4",
+      "rotation": "0 -90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-9.5 0 -7.2",
+      "rotation": "0 90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "9.5 0 -7.2",
+      "rotation": "0 -90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-9.5 0 -10",
+      "rotation": "0 90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "9.5 0 -10",
+      "rotation": "0 -90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-9.5 0 -12.8",
+      "rotation": "0 90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "9.5 0 -12.8",
+      "rotation": "0 -90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-9.5 0 -15.6",
+      "rotation": "0 90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "9.5 0 -15.6",
+      "rotation": "0 -90 0",
+      "scale": "0.97 1 1",
+      "contact": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-6.6 0 -10.2",
+      "rotation": "0 40 0",
+      "scale": "0.85 0.85 0.85",
+      "_comment": "The mango tree in the yard, to the left of the house. Its shadow lies across the floor and up the house wall."
+    },
+    {
+      "model": "realbananaplant",
+      "position": "7.6 0 -11.2",
+      "rotation": "0 200 0",
+      "scale": "0.9 0.9 0.9",
+      "_comment": "Banana plants at the right-hand end of the house."
+    },
+    {
+      "model": "realbananaplant",
+      "position": "8.2 0 -6.6",
+      "rotation": "0 20 0",
+      "scale": "0.75 0.75 0.75"
+    },
+    {
+      "model": "realhandpump",
+      "position": "-5.6 0 -4.4",
+      "rotation": "0 35 0",
+      "scale": "1.1 1.1 1.1",
+      "_comment": "The hand pump, on the left, with the bucket under its spout."
+    },
+    {
+      "model": "realbucket",
+      "position": "-5.12 0 -4.02",
+      "rotation": "0 0 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "model": "realwashline",
+      "position": "6.3 0 -4.4",
+      "rotation": "0 75 0",
+      "scale": "1.05 1.05 1.05",
+      "_comment": "The washing, drying on its line on the right."
+    },
+    {
+      "model": "realmangotree",
+      "position": "-7.2 0 3.4",
+      "rotation": "0 200 0",
+      "scale": "0.7 0.7 0.7",
+      "_comment": "A second, smaller mango tree in the near left corner, with a potted plant under it: shade to sit in."
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-7.6 0 0.9",
+      "rotation": "0 60 0",
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "model": "realbananaplant",
+      "position": "7.6 0 5.6",
+      "rotation": "0 110 0",
+      "scale": "0.8 0.8 0.8",
+      "_comment": "A banana plant in the near right corner."
+    },
+    {
+      "model": "realpottedplant",
+      "position": "8.4 0 -2.4",
+      "rotation": "0 200 0",
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-2.1 0 7.6",
+      "rotation": "0 0 0",
+      "scale": "0.9 0.9 0.9",
+      "_comment": "A potted plant on each side of the gateway."
+    },
+    {
+      "model": "realpottedplant",
+      "position": "2.1 0 7.6",
+      "rotation": "0 120 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-8.9 0 1.8",
+      "rotation": "0 10 0",
+      "scale": "1.7 1.7 1.7",
+      "_comment": "Marigolds growing at the foot of the fence."
+    },
+    {
+      "model": "realmarigold",
+      "position": "-8.9 0 -1",
+      "rotation": "0 130 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-8.9 0 -2.4",
+      "rotation": "0 250 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmarigold",
+      "position": "-8.9 0 -3.8",
+      "rotation": "0 60 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmarigold",
+      "position": "8.9 0 1",
+      "rotation": "0 200 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmarigold",
+      "position": "8.9 0 -0.6",
+      "rotation": "0 320 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmarigold",
+      "position": "8.9 0 3.2",
+      "rotation": "0 80 0",
+      "scale": "1.7 1.7 1.7"
+    },
+    {
+      "model": "realmudhouse",
+      "position": "-18 0 -3",
+      "rotation": "0 90 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false,
+      "_comment": "The neighbours' houses, out in the fields: one on the left, one behind the child across the lane, one on the right."
+    },
+    {
+      "model": "realmudhouse",
+      "position": "5 0 18.5",
+      "rotation": "0 180 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "18.5 0 -8",
+      "rotation": "0 -90 0",
+      "scale": "0.85 0.85 0.85",
+      "contact": false
+    }
+  ]
+}

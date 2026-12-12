@@ -23,6 +23,8 @@
  *   node tools/build-narration.js or --provider gemini
  *   node tools/build/narration.js hi --provider parler --only eng-nur-birds
  *                                   only the clips of the lessons whose name starts so
+ *   node tools/build/narration.js hi --provider parler --only eng-lkg-,math-lkg-
+ *                                   several starts, with commas between
  *
  * See docs/CONTENT-CREATION-PIPELINE.md §3 Station 5.
  */
@@ -83,7 +85,7 @@ async function main() {
   const unsayable = [];
 
   for (const [file, { text, where }] of lines) {
-    if (only && !file.startsWith(only)) continue;
+    if (only && !only.split(',').some((start) => file.startsWith(start))) continue;
     const target = path.join(outDir, file);
     const say = spoken(text, lang);
 

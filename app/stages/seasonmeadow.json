@@ -1,0 +1,51 @@
+{
+  "id": "seasonmeadow",
+  "_comment": "A village meadow that is seen in three weathers: a wide open lawn with wild flowers in it, mango trees either side, a thatched hut and its hay beyond on the right, a fence and two sheep on the left, and green hills all round. Made for the seasons (tools/build/seasons.js): the land itself is a bright summer morning, and the lesson brings the monsoon (a grey sky, a cloud, rain, an umbrella, puddles) and the winter (a grey sky, mist on the hills, a fire) over the same meadow, so the child sees one place change. The child sits at 0 0 0 and looks along -z; the middle of the lawn ahead of them is left empty for what each season brings.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from, and dimmed so the sun, not the sky, lights the meadow: that is what makes a shadow dark. The lesson's grey sky dims the sun and veils this one while it is up."
+  },
+  "ground": { "color": "grass_color.jpg", "normal": "grass_normal.jpg", "rough": "grass_rough.jpg", "ao": "grass_ao.jpg", "repeat": 38 },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them: every tree, post and bale throws a long dark shadow to the right. That is the summer; the shadows go when the grey sky comes."
+  },
+  "light": { "sky": "#dde7ee", "ground": "#6b6a48", "intensity": 0.15 },
+  "fog": { "color": "#d6dfe4", "near": 32, "far": 112 },
+  "shadows": true,
+  "shadow": { "extent": 22, "mapSize": 3072, "centre": "0 0 -7" },
+  "start": { "position": "0 1.25 0.2", "facing": 0 },
+  "props": [
+    { "build": "dunes", "position": "0 0 0", "contact": false, "castShadow": false, "_comment": "Green hills all round.", "params": { "texture": "grass", "radius": 115, "inner": 30, "height": 7.5, "repeat": 38, "arc": 360, "facing": 0, "seed": 57, "matte": true } },
+    { "build": "treeline", "position": "0 0 0", "contact": false, "castShadow": false, "_comment": "Far trees on the hills to the sides and behind.", "params": { "model": "realmangotreefar", "count": 16, "inner": 42, "outer": 74, "arc": 236, "facing": 180, "height": 10, "seed": 13 } },
+    { "build": "treeline", "position": "0 0 0", "contact": false, "castShadow": false, "_comment": "Ahead the trees stand far back and low, so the sky is open: that is where the sun, the cloud and the rain are.", "params": { "model": "realmangotreefar", "count": 12, "inner": 60, "outer": 84, "arc": 124, "facing": 0, "height": 9.5, "seed": 37 } },
+
+    { "model": "realmangotree", "position": "-12.5 0 -7", "rotation": "0 40 0", "scale": "1.25 1.25 1.25", "contact": false },
+    { "model": "realmangotree", "position": "-21 0 -17", "rotation": "0 130 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realmangotree", "position": "13.5 0 -6.5", "rotation": "0 250 0", "scale": "1.2 1.2 1.2", "contact": false },
+    { "model": "realmangotree", "position": "-15.5 0 7", "rotation": "0 200 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realmangotree", "position": "10 0 12", "rotation": "0 80 0", "scale": "1.15 1.15 1.15", "contact": false, "castShadow": false },
+
+    { "model": "realthatchhouse", "position": "17 0 -17", "rotation": "0 -32 0", "scale": "1.05 1.05 1.05", "contact": false, "_comment": "A hut on the right: somebody lives here all the year round." },
+    { "model": "realhaybale", "position": "11.6 0 -13.2", "rotation": "0 30 0", "scale": "2 2 2" },
+    { "model": "realhaybale", "position": "12.9 0 -14.6", "rotation": "0 80 0", "scale": "2 2 2" },
+    { "model": "realbananaplant", "position": "22.5 0 -13.5", "rotation": "0 70 0", "scale": "1 1 1", "contact": false },
+
+    { "model": "realfence", "position": "-8 0 -4.67", "rotation": "0 90 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realfence", "position": "-8 0 -8", "rotation": "0 90 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realfence", "position": "-8 0 -11.34", "rotation": "0 90 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realfence", "position": "-8 0 -14.67", "rotation": "0 90 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realsheep", "clip": "Animation", "position": "-10.6 0 -9.4", "rotation": "0 75 0", "scale": "1.2 1.2 1.2" },
+    { "model": "realsheep", "clip": "Animation", "position": "-11.8 0 -13", "rotation": "0 130 0", "scale": "1.1 1.1 1.1" },
+
+    { "build": "treeline", "position": "0 0 0", "contact": false, "_comment": "Wild flowers in the grass, to both sides of the middle of the lawn.", "params": { "model": "realdaisies", "count": 12, "inner": 5, "outer": 12, "arc": 50, "facing": -42, "height": 0.5, "seed": 7 } },
+    { "build": "treeline", "position": "0 0 0", "contact": false, "params": { "model": "realdaisies", "count": 10, "inner": 5, "outer": 11, "arc": 44, "facing": 46, "height": 0.5, "seed": 12 } },
+    { "build": "treeline", "position": "0 0 0", "contact": false, "params": { "model": "realmarigold", "count": 6, "inner": 9, "outer": 14, "arc": 40, "facing": 0, "height": 0.65, "seed": 4 } },
+    { "build": "treeline", "position": "0 0 0", "contact": false, "castShadow": false, "params": { "model": "realdaisies", "count": 10, "inner": 3.4, "outer": 9, "arc": 150, "facing": 180, "height": 0.5, "seed": 15 } },
+    { "build": "grassfield", "position": "0 0 0", "contact": false, "castShadow": false, "params": { "count": 70, "inner": 3, "outer": 13, "height": 0.28, "seed": 9, "avoid": ["-1.7 -4.2 1.5", "1.9 -4.4 1.5", "0.4 -7.6 1.6", "-3.9 -7.4 1.4", "3.6 -8.6 1.4"] } }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "id": "townsquare",
+  "_comment": "The square (चौक) of a small Indian town: the place the lessons on the people who help us are taught in (tools/build/helpers.js). The child stands on the paved square. The person being named stands in the open middle, in the sun. Round the square are an old stone house and a brick shop at the far end with the road out of town between them, a blue shop and a tiled house on the left, an old plastered house on the right, and a yard wall behind. A snack cart and an auto stand at the edges, mango trees and palms grow in the corners, and green hills with mango trees show over the roofs. Where a person stands and how high the name hangs are squarePlan() in app/src/builders/square-plan.js.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.25,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: every person in the square throws a clear dark shadow to the right and away, across the pale paving the child is looking at, and the side of the person the child sees is the lit side. The sky picture is turned (sky.turn) so its sun stands where this light is."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#8a8172",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 34,
+    "far": 115
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 22,
+    "mapSize": 3072,
+    "centre": "0 0 -5",
+    "contactLift": 0.02,
+    "_comment": "A box of twenty-two metres each way round a point in front of the child holds the whole square, so the houses, the trees and the carts all throw their shadows on the paving. The dark patch under a thing is lifted two centimetres, on to the paving, which is a sheet just above the ground."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 34,
+        "height": 6,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 21,
+        "matte": true
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0 -4.5",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The paving of the square: plain pale cement from house to house (white plaster with a little warm grey in it). A plain pale floor is what shows a shadow best.",
+      "params": {
+        "length": 31,
+        "width": 31,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#d9d2c4",
+        "repeat": 26
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0.012 -28",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The road out of town, between the stone house and the brick shop, running off towards the hills.",
+      "params": {
+        "length": 17,
+        "width": 4.4,
+        "kerb": 0.1,
+        "surface": "asphalt",
+        "repeat": 5,
+        "kerbColor": "#b9b4a8"
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Mango trees beyond the houses, all round. None is nearer than twenty-six metres, so their tops stay under the name in the air.",
+      "params": {
+        "model": "realmangotreefar",
+        "count": 30,
+        "inner": 26,
+        "outer": 40,
+        "arc": 360,
+        "facing": 0,
+        "height": 6.5,
+        "seed": 9
+      }
+    },
+    {
+      "model": "realoldhouse",
+      "position": "-8.3 0 -19.5",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "At the far end, left of the road: an old two-storey house of stone and lime."
+    },
+    {
+      "model": "realbrickshop",
+      "position": "7.2 0 -19.6",
+      "rotation": "0 0 0",
+      "scale": "0.95 0.95 0.95",
+      "contact": false,
+      "_comment": "At the far end, right of the road: a brick shop with big windows."
+    },
+    {
+      "model": "realshophouse",
+      "position": "-15 0 -8.6",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "On the left: a blue shop."
+    },
+    {
+      "model": "realmudhouse",
+      "position": "-15.2 0 1.8",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "On the left, nearer the child: a house with a tiled roof and a veranda."
+    },
+    {
+      "model": "realverandahouse",
+      "position": "15 0 -8",
+      "rotation": "0 90 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "_comment": "On the right: an old plastered house with a veranda."
+    },
+    {
+      "model": "realyardwall",
+      "position": "13.2 0 4.9",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "On the right, nearer the child, and behind them: the wall of a yard, with mango trees over it."
+    },
+    {
+      "model": "realyardwall",
+      "position": "9.87 0 11",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realyardwall",
+      "position": "3.87 0 11",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realyardwall",
+      "position": "-2.13 0 11",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realyardwall",
+      "position": "-8.13 0 11",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "10.6 0 5.2",
+      "rotation": "0 40 0",
+      "scale": "1 1 1",
+      "_comment": "A mango tree at the edge of the square on the right, with a bench in its shade."
+    },
+    {
+      "model": "realmangotree",
+      "position": "-10.2 0 -14.6",
+      "rotation": "0 150 0",
+      "scale": "0.9 0.9 0.9",
+      "_comment": "A mango tree in the far left corner, between the blue shop and the stone house."
+    },
+    {
+      "model": "realmangotree",
+      "position": "13.5 0 -15.2",
+      "rotation": "0 260 0",
+      "scale": "0.85 0.85 0.85"
+    },
+    {
+      "model": "realmangotree",
+      "position": "-7 0 13.6",
+      "rotation": "0 80 0",
+      "scale": "1 1 1",
+      "_comment": "Mango trees in the yard behind the wall."
+    },
+    {
+      "model": "realmangotree",
+      "position": "6.5 0 14",
+      "rotation": "0 200 0",
+      "scale": "0.95 0.95 0.95"
+    },
+    {
+      "model": "realpalm",
+      "position": "-16.5 0 -15.5",
+      "rotation": "0 23 0",
+      "scale": "1 1 1",
+      "castShadow": false,
+      "_comment": "Palms behind the houses."
+    },
+    {
+      "model": "realpalm",
+      "position": "17.5 0 -1.5",
+      "rotation": "0 140 0",
+      "scale": "0.9 0.9 0.9",
+      "castShadow": false
+    },
+    {
+      "model": "realpalm",
+      "position": "-17 0 8",
+      "rotation": "0 300 0",
+      "scale": "0.95 0.95 0.95",
+      "castShadow": false
+    },
+    {
+      "model": "realchaatcart",
+      "position": "-7.2 0 -10.6",
+      "rotation": "0 38 0",
+      "scale": "1 1 1",
+      "_comment": "A snack seller's cart in front of the blue shop."
+    },
+    {
+      "model": "realauto",
+      "position": "9.3 0 -13.2",
+      "rotation": "0 -62 0",
+      "scale": "1 1 1",
+      "_comment": "An auto waiting in front of the brick shop."
+    },
+    {
+      "model": "realparkbench",
+      "position": "9.3 0 3.4",
+      "rotation": "0 -70 0",
+      "scale": "1 1 1",
+      "_comment": "A bench under the mango tree."
+    },
+    {
+      "model": "realhandpump",
+      "position": "-9.6 0 -1.6",
+      "rotation": "0 70 0",
+      "scale": "1 1 1",
+      "_comment": "The hand pump, in front of the tiled house."
+    },
+    {
+      "model": "realsnakeplant",
+      "position": "-11.3 0 4.4",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.25 1.25",
+      "_comment": "Potted plants by the doors of the tiled house and the old house, and against the yard wall."
+    },
+    {
+      "model": "realsnakeplant",
+      "position": "10.9 0 -4.6",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.25 1.25"
+    },
+    {
+      "model": "realsnakeplant",
+      "position": "-3.5 0 10.3",
+      "rotation": "0 0 0",
+      "scale": "1.2 1.2 1.2"
+    }
+  ]
+}

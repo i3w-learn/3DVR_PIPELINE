@@ -43,6 +43,30 @@ const SIMPLE_ON_PURPOSE = new Set([
   'rainbowband', 'stormcloud', 'rainfall', 'sunglow', 'overcast',
   // The tens of the counting lessons: a rack over the counting board, a tray of ten, a number tile and a word card are a counting book's own drawings.
   'tensrack', 'tenstray', 'numbertile', 'wordcard',
+  // Odd-and-even and more-or-less on the counting board: the boxes with no numbers in them and a column lit as a pair are the board's own drawings.
+  'boxcover', 'pairlit',
+  // A line (standing, sleeping, wavy …) hung on the board in shape land: a line is a line, there is nothing to download.
+  'boldline',
+  // Flags on a string for the months, and the arrow and ring that point at a part of a body or a house: signs, not things.
+  'pennant', 'partarrow', 'partring',
+  // The cut-open bank of the vegetable bed and the plants growing in it: the lesson is the inside of the soil, which no downloaded model shows.
+  'soilcut', 'cropplant',
+  // Steam over a hot cup, drips off wet washing and the water in a tub: water and air, not things to download.
+  'steam', 'drips', 'watertop',
+  // The cosy farm: its drawn sky and ground, and one model stood in many places (a field of corn is one corn plant, many times).
+  'cosysky', 'cosyground', 'planted',
+  // The one-colour page the body lesson stands on: a wall and a floor of plain yellow, nothing to download.
+  'studio',
+  // Sums on the counting board: the board itself as a lesson's own object, a block of boxes lit as a group, and the sum written beside them.
+  'countboard', 'gridlit', 'gridsign', 'sumsign',
+  // The clear tub of the sink-and-float lesson and the ring a thing makes on its water: glass and water, not things to download.
+  'glasstub', 'ripple',
+  // The land under the hot-air balloon: fields, a river and a road seen from high up are flat patches and ribbons of colour.
+  'fieldsbelow', 'ribbonbelow',
+  // A seed's root and shoot GROWING, and the soil in a flower pot: growth is movement, which no downloaded model shows.
+  'rootgrow', 'shootgrow', 'soiltop',
+  // A field of wheat behind the tractor in the states lesson: thousands of stalks, drawn as the crop rows of the farm are.
+  'wheatfield',
 ]);
 
 /** Why each stand-in is still a stand-in. One line, in plain words. */

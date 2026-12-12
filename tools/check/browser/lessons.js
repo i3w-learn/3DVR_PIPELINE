@@ -145,7 +145,8 @@ async function audit(context, id) {
         const sound = document.querySelector('#voice')?.components?.sound;
         const player = sound?.pool?.children?.[0];
         return !!(sound && (sound.data.src || '').endsWith(`/${clip}`) && player?.source);
-      }, clip, { timeout: 4000 }).then(() => true, () => false);
+      // A step that walks the child to another part of the land (`stand`) speaks when they arrive, not when it begins.
+      }, clip, { timeout: lesson.steps[step]?.stand ? 16000 : 4000 }).then(() => true, () => false);
       if (!started) result.problems.push(`step ${step + 1}: the narrator never started ${clip}`);
     };
     await spoke(0);

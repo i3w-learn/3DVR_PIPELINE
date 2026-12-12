@@ -1,156 +1,728 @@
 {
   "id": "eng-lkg-months-year",
-  "template": "sequence",
-  "stage": "outdoor",
+  "template": "identify",
+  "stage": "sizepark",
+  "notes": "The months of the year on the park lawn. \"Hello kids!\" first, under the title. Then one month a step: a flag on a pole goes up in its place in a row across the lawn, with a small name board on its pole (Jan, Feb …), and the month's whole name hangs in the sky over the row in solid letters the colour of its flag, with the Hindi on a card under it. A month that has been said keeps its flag, so the row grows from left to right; at the end all twelve stand under the title. The sentences are the old lesson's, word for word. Words and layout both come from tools/build/calendar.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 210,
+    "distinctProps": 8,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows the row so far and one name in the sky. Every day or month has a small name board and its own big name with a Hindi card, and each of those is a draw call or two: that is what takes the count past the park's usual 150. They are words on cards, a few triangles each. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field."
+  },
   "objects": [
     {
-      "id": "jan",
+      "id": "title1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THE",
+        "height": 0.95,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.059 4.9 -9.3"
+    },
+    {
+      "id": "title2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YEAR",
+        "height": 0.95,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.657 4.9 -9.3"
+    },
+    {
+      "id": "titleHindi",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "साल के बारह महीने",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "jan",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#cf1414"
+      },
+      "position": "-5.775 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "janBoard",
+      "build": "glyph",
+      "contact": false,
       "params": {
         "char": "Jan",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "-4.432 0.000 -0.781",
-      "rotation": "0 80.0 0"
+      "position": "-5.775 0.98 -5.93",
+      "arrive": "pop"
     },
     {
       "id": "feb",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#e25a00"
+      },
+      "position": "-4.725 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "febBoard",
       "build": "glyph",
+      "contact": false,
       "params": {
         "char": "Feb",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "-4.093 0.000 -1.869",
-      "rotation": "0 65.5 0"
+      "position": "-4.725 0.98 -5.93",
+      "arrive": "pop"
     },
     {
       "id": "mar",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#c08400"
+      },
+      "position": "-3.675 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "marBoard",
       "build": "glyph",
+      "contact": false,
       "params": {
         "char": "Mar",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "-3.493 0.000 -2.837",
-      "rotation": "0 50.9 0"
+      "position": "-3.675 0.98 -5.93",
+      "arrive": "pop"
     },
     {
       "id": "apr",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#5a9e10"
+      },
+      "position": "-2.625 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "aprBoard",
       "build": "glyph",
+      "contact": false,
       "params": {
         "char": "Apr",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "-2.668 0.000 -3.624",
-      "rotation": "0 36.4 0"
+      "position": "-2.625 0.98 -5.93",
+      "arrive": "pop"
     },
     {
       "id": "may",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#0f8a32"
+      },
+      "position": "-1.575 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "mayBoard",
       "build": "glyph",
+      "contact": false,
       "params": {
         "char": "May",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "-1.672 0.000 -4.178",
-      "rotation": "0 21.8 0"
+      "position": "-1.575 0.98 -5.93",
+      "arrive": "pop"
     },
     {
       "id": "jun",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#00838a"
+      },
+      "position": "-0.525 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "junBoard",
       "build": "glyph",
+      "contact": false,
       "params": {
         "char": "Jun",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "-0.570 0.000 -4.464",
-      "rotation": "0 7.3 0"
+      "position": "-0.525 0.98 -5.93",
+      "arrive": "pop"
     },
     {
       "id": "jul",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#0e7fc0"
+      },
+      "position": "0.525 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "julBoard",
       "build": "glyph",
+      "contact": false,
       "params": {
         "char": "Jul",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "0.570 0.000 -4.464",
-      "rotation": "0 -7.3 0"
+      "position": "0.525 0.98 -5.93",
+      "arrive": "pop"
     },
     {
       "id": "aug",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#1557d6"
+      },
+      "position": "1.575 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "augBoard",
       "build": "glyph",
+      "contact": false,
       "params": {
         "char": "Aug",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "1.672 0.000 -4.178",
-      "rotation": "0 -21.8 0"
+      "position": "1.575 0.98 -5.93",
+      "arrive": "pop"
     },
     {
       "id": "sep",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#4338ca"
+      },
+      "position": "2.625 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "sepBoard",
       "build": "glyph",
+      "contact": false,
       "params": {
         "char": "Sep",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "2.668 0.000 -3.624",
-      "rotation": "0 -36.4 0"
+      "position": "2.625 0.98 -5.93",
+      "arrive": "pop"
     },
     {
       "id": "oct",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#7b2fbe"
+      },
+      "position": "3.675 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "octBoard",
       "build": "glyph",
+      "contact": false,
       "params": {
         "char": "Oct",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "3.493 0.000 -2.837",
-      "rotation": "0 -50.9 0"
+      "position": "3.675 0.98 -5.93",
+      "arrive": "pop"
     },
     {
       "id": "nov",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#b0179b"
+      },
+      "position": "4.725 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "novBoard",
       "build": "glyph",
+      "contact": false,
       "params": {
         "char": "Nov",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "4.093 0.000 -1.869",
-      "rotation": "0 -65.5 0"
+      "position": "4.725 0.98 -5.93",
+      "arrive": "pop"
     },
     {
       "id": "dec",
+      "build": "pennant",
+      "params": {
+        "height": 2.8,
+        "width": 0.92,
+        "drop": 0.7,
+        "color": "#d6156f"
+      },
+      "position": "5.775 0 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "decBoard",
       "build": "glyph",
+      "contact": false,
       "params": {
         "char": "Dec",
-        "height": 0.4,
-        "card": "#fdf6e6",
-        "post": 0.75
+        "height": 0.45,
+        "card": "#fdf6e6"
       },
-      "position": "4.432 0.000 -0.781",
-      "rotation": "0 -80.0 0"
+      "position": "5.775 0.98 -5.93",
+      "arrive": "pop"
+    },
+    {
+      "id": "janName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "JANUARY",
+        "height": 0.95,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "janHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जनवरी",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "febName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FEBRUARY",
+        "height": 0.89,
+        "depth": 0.25,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "febHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फ़रवरी",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "marName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MARCH",
+        "height": 0.95,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#c08400",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "marHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मार्च",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "aprName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "APRIL",
+        "height": 0.95,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#5a9e10",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "aprHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अप्रैल",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "mayName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MAY",
+        "height": 0.95,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "mayHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मई",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "junName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "JUNE",
+        "height": 0.95,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#00838a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "junHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जून",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "julName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "JULY",
+        "height": 0.95,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#0e7fc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "julHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जुलाई",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "augName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AUGUST",
+        "height": 0.95,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "augHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अगस्त",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "sepName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SEPTEMBER",
+        "height": 0.79,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#4338ca",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "sepHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सितंबर",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "octName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OCTOBER",
+        "height": 0.95,
+        "depth": 0.27,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "octHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अक्टूबर",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "novName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NOVEMBER",
+        "height": 0.81,
+        "depth": 0.23,
+        "drop": 3,
+        "color": "#b0179b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "novHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नवंबर",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "decName",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DECEMBER",
+        "height": 0.85,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d6156f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.9 -9.3"
+    },
+    {
+      "id": "decHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दिसंबर",
+        "height": 0.66,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.06 -9.15",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "at": "jan",
+      "duration": 8000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम साल के महीनों के नाम सीखेंगे।",
+        "en": "Hello kids! Today we will learn the months of the year.",
+        "mr": "नमस्ते मुलांनो! आज आपण वर्षाच्या महिन्यांची नावं शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ବର୍ଷର ମାସଗୁଡ଼ିକର ନାମ ଶିଖିବା।"
+      },
+      "audio": "eng-lkg-months-year-s01.mp3",
+      "show": [
+        "title1",
+        "title2",
+        "titleHindi"
+      ]
+    },
+    {
       "duration": 7000,
       "script": {
         "hi": "साल में बारह महीने होते हैं। पहला महीना जनवरी।",
@@ -158,10 +730,16 @@
         "mr": "वर्षात बारा महिने असतात. पहिला जानेवारी.",
         "or": "ବର୍ଷରେ ବାର ମାସ ଥାଏ। ପ୍ରଥମ ମାସ ଜାନୁଆରୀ।"
       },
-      "audio": "eng-lkg-months-year-s01.mp3"
+      "audio": "eng-lkg-months-year-s02.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "janName",
+        "janHindi"
+      ],
+      "highlight": "jan"
     },
     {
-      "at": "feb",
       "duration": 4500,
       "script": {
         "hi": "फ़रवरी।",
@@ -169,10 +747,18 @@
         "mr": "मग फेब्रुवारी.",
         "or": "ତାପରେ ଫେବୃଆରୀ।"
       },
-      "audio": "eng-lkg-months-year-s02.mp3"
+      "audio": "eng-lkg-months-year-s03.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "febName",
+        "febHindi"
+      ],
+      "highlight": "feb"
     },
     {
-      "at": "mar",
       "duration": 4500,
       "script": {
         "hi": "मार्च।",
@@ -180,10 +766,20 @@
         "mr": "मग मार्च.",
         "or": "ତାପରେ ମାର୍ଚ୍ଚ।"
       },
-      "audio": "eng-lkg-months-year-s03.mp3"
+      "audio": "eng-lkg-months-year-s04.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "mar",
+        "marBoard",
+        "marName",
+        "marHindi"
+      ],
+      "highlight": "mar"
     },
     {
-      "at": "apr",
       "duration": 4500,
       "script": {
         "hi": "अप्रैल।",
@@ -191,10 +787,22 @@
         "mr": "मग एप्रिल.",
         "or": "ତାପରେ ଅପ୍ରେଲ।"
       },
-      "audio": "eng-lkg-months-year-s04.mp3"
+      "audio": "eng-lkg-months-year-s05.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "mar",
+        "marBoard",
+        "apr",
+        "aprBoard",
+        "aprName",
+        "aprHindi"
+      ],
+      "highlight": "apr"
     },
     {
-      "at": "may",
       "duration": 4500,
       "script": {
         "hi": "मई।",
@@ -202,10 +810,24 @@
         "mr": "मग मे.",
         "or": "ତାପରେ ମଇ।"
       },
-      "audio": "eng-lkg-months-year-s05.mp3"
+      "audio": "eng-lkg-months-year-s06.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "mar",
+        "marBoard",
+        "apr",
+        "aprBoard",
+        "may",
+        "mayBoard",
+        "mayName",
+        "mayHindi"
+      ],
+      "highlight": "may"
     },
     {
-      "at": "jun",
       "duration": 4500,
       "script": {
         "hi": "जून।",
@@ -213,10 +835,26 @@
         "mr": "मग जून.",
         "or": "ତାପରେ ଜୁନ।"
       },
-      "audio": "eng-lkg-months-year-s06.mp3"
+      "audio": "eng-lkg-months-year-s07.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "mar",
+        "marBoard",
+        "apr",
+        "aprBoard",
+        "may",
+        "mayBoard",
+        "jun",
+        "junBoard",
+        "junName",
+        "junHindi"
+      ],
+      "highlight": "jun"
     },
     {
-      "at": "jul",
       "duration": 4500,
       "script": {
         "hi": "जुलाई।",
@@ -224,10 +862,28 @@
         "mr": "मग जुलै.",
         "or": "ତାପରେ ଜୁଲାଇ।"
       },
-      "audio": "eng-lkg-months-year-s07.mp3"
+      "audio": "eng-lkg-months-year-s08.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "mar",
+        "marBoard",
+        "apr",
+        "aprBoard",
+        "may",
+        "mayBoard",
+        "jun",
+        "junBoard",
+        "jul",
+        "julBoard",
+        "julName",
+        "julHindi"
+      ],
+      "highlight": "jul"
     },
     {
-      "at": "aug",
       "duration": 4500,
       "script": {
         "hi": "अगस्त।",
@@ -235,10 +891,30 @@
         "mr": "मग ऑगस्ट.",
         "or": "ତାପରେ ଅଗଷ୍ଟ।"
       },
-      "audio": "eng-lkg-months-year-s08.mp3"
+      "audio": "eng-lkg-months-year-s09.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "mar",
+        "marBoard",
+        "apr",
+        "aprBoard",
+        "may",
+        "mayBoard",
+        "jun",
+        "junBoard",
+        "jul",
+        "julBoard",
+        "aug",
+        "augBoard",
+        "augName",
+        "augHindi"
+      ],
+      "highlight": "aug"
     },
     {
-      "at": "sep",
       "duration": 4500,
       "script": {
         "hi": "सितंबर।",
@@ -246,10 +922,32 @@
         "mr": "मग सप्टेंबर.",
         "or": "ତାପରେ ସେପ୍ଟେମ୍ବର।"
       },
-      "audio": "eng-lkg-months-year-s09.mp3"
+      "audio": "eng-lkg-months-year-s10.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "mar",
+        "marBoard",
+        "apr",
+        "aprBoard",
+        "may",
+        "mayBoard",
+        "jun",
+        "junBoard",
+        "jul",
+        "julBoard",
+        "aug",
+        "augBoard",
+        "sep",
+        "sepBoard",
+        "sepName",
+        "sepHindi"
+      ],
+      "highlight": "sep"
     },
     {
-      "at": "oct",
       "duration": 4500,
       "script": {
         "hi": "अक्टूबर।",
@@ -257,10 +955,34 @@
         "mr": "मग ऑक्टोबर.",
         "or": "ତାପରେ ଅକ୍ଟୋବର।"
       },
-      "audio": "eng-lkg-months-year-s10.mp3"
+      "audio": "eng-lkg-months-year-s11.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "mar",
+        "marBoard",
+        "apr",
+        "aprBoard",
+        "may",
+        "mayBoard",
+        "jun",
+        "junBoard",
+        "jul",
+        "julBoard",
+        "aug",
+        "augBoard",
+        "sep",
+        "sepBoard",
+        "oct",
+        "octBoard",
+        "octName",
+        "octHindi"
+      ],
+      "highlight": "oct"
     },
     {
-      "at": "nov",
       "duration": 4500,
       "script": {
         "hi": "नवंबर।",
@@ -268,10 +990,36 @@
         "mr": "मग नोव्हेंबर.",
         "or": "ତାପରେ ନଭେମ୍ବର।"
       },
-      "audio": "eng-lkg-months-year-s11.mp3"
+      "audio": "eng-lkg-months-year-s12.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "mar",
+        "marBoard",
+        "apr",
+        "aprBoard",
+        "may",
+        "mayBoard",
+        "jun",
+        "junBoard",
+        "jul",
+        "julBoard",
+        "aug",
+        "augBoard",
+        "sep",
+        "sepBoard",
+        "oct",
+        "octBoard",
+        "nov",
+        "novBoard",
+        "novName",
+        "novHindi"
+      ],
+      "highlight": "nov"
     },
     {
-      "at": "dec",
       "duration": 4500,
       "script": {
         "hi": "दिसंबर।",
@@ -279,11 +1027,38 @@
         "mr": "मग डिसेंबर.",
         "or": "ତାପରେ ଡିସେମ୍ବର।"
       },
-      "audio": "eng-lkg-months-year-s12.mp3"
+      "audio": "eng-lkg-months-year-s13.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "mar",
+        "marBoard",
+        "apr",
+        "aprBoard",
+        "may",
+        "mayBoard",
+        "jun",
+        "junBoard",
+        "jul",
+        "julBoard",
+        "aug",
+        "augBoard",
+        "sep",
+        "sepBoard",
+        "oct",
+        "octBoard",
+        "nov",
+        "novBoard",
+        "dec",
+        "decBoard",
+        "decName",
+        "decHindi"
+      ],
+      "highlight": "dec"
     },
     {
-      "at": "dec",
-      "whole": true,
       "duration": 7000,
       "script": {
         "hi": "जनवरी से दिसंबर — पूरा साल।",
@@ -291,7 +1066,36 @@
         "mr": "जानेवारी ते डिसेंबर — हे झालं पूर्ण वर्ष.",
         "or": "ଜାନୁଆରୀରୁ ଡିସେମ୍ବର — ଏହା ହେଲା ପୂରା ବର୍ଷ।"
       },
-      "audio": "eng-lkg-months-year-s13.mp3"
+      "audio": "eng-lkg-months-year-s14.mp3",
+      "show": [
+        "jan",
+        "janBoard",
+        "feb",
+        "febBoard",
+        "mar",
+        "marBoard",
+        "apr",
+        "aprBoard",
+        "may",
+        "mayBoard",
+        "jun",
+        "junBoard",
+        "jul",
+        "julBoard",
+        "aug",
+        "augBoard",
+        "sep",
+        "sepBoard",
+        "oct",
+        "octBoard",
+        "nov",
+        "novBoard",
+        "dec",
+        "decBoard",
+        "title1",
+        "title2",
+        "titleHindi"
+      ]
     }
   ]
 }

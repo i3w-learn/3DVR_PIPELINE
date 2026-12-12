@@ -1,57 +1,646 @@
 {
   "id": "evs-ukg-balloon-ride",
   "template": "identify",
-  "stage": "sky",
+  "stage": "balloonsky",
+  "notes": "A ride in a hot air balloon. The child sits in the basket and is never moved; the lesson is what they see over its edge. \"Hello kids! We are in a hot air balloon…\" first, over open grass. Then one thing at a time is laid on the land thirty metres below, with an arrow over it and its name over the arrow in solid letters and in Hindi, while the voice says what it is: the river, the fields, the village, the road with a bus on it. Then all four together, and then the three things up in the sky with the child, one at a time: another balloon, a cloud, the sun. The sun is low and to the side, so a house throws a long dark shadow across the grass. Steps 6 to 9 say what the lesson has always said, so their clips are the old ones (under new numbers); step 1 is the old first line with \"Hello kids!\", and steps 2 to 5 are new. Laid out by tools/build/balloonride.js on app/stages/balloonsky.json (the basket of the sky demo over a real land; the demo's own place is left alone): change words and places there.",
+  "budget": {
+    "triangles": 120000,
+    "drawCalls": 60,
+    "distinctProps": 4,
+    "why": "Under the standard caps, and written down because the checker does not see all of it. What it sees is about 52,000 triangles: seven houses of five kinds, five trees, the bus and the other balloon, with everything that throws a shadow counted twice. What it does not see is the land: 61 far trees drawn as one batch (742 triangles each, 45,000 in all, none drawn for shadows) and about 10,000 for the grass, hills, river, fields and road. Together about 107,000. A village is houses, and one house alone is not a village; each is a model of its own so that each throws its own shadow."
+  },
   "objects": [
+    {
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOT",
+        "height": 2.62,
+        "depth": 1.12,
+        "drop": 3.93,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-13.862 8.04 -40",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "wordHelloPart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AIR",
+        "height": 2.62,
+        "depth": 1.12,
+        "drop": 3.93,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-5.263 8.04 -40",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BALLOON",
+        "height": 2.62,
+        "depth": 1.12,
+        "drop": 3.93,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "8.599 8.04 -40",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गरम हवा का गुब्बारा",
+        "height": 2.8,
+        "card": "#fff3b0"
+      },
+      "position": "0 4.6 -40",
+      "rotation": "0 0 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "river",
+      "build": "ribbonbelow",
+      "params": {
+        "kind": "river",
+        "points": [
+          "-96 20",
+          "-70 -45",
+          "-50 -95",
+          "-62 -150",
+          "-36 -215",
+          "-58 -300",
+          "-20 -420",
+          "-60 -600",
+          "-30 -900"
+        ],
+        "width": 15
+      },
+      "position": "0 -30 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "arrowRiver",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 9.846,
+        "from": 90
+      },
+      "position": "-51 -28.5 -104"
+    },
+    {
+      "id": "wordRiver",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RIVER",
+        "height": 8.687,
+        "depth": 3.243,
+        "drop": 13.031,
+        "color": "#0d3c8c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-51 -3.643 -104",
+      "rotation": "0 26.123 0"
+    },
+    {
+      "id": "hindiRiver",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नदी",
+        "height": 8.108,
+        "card": "#fff3b0"
+      },
+      "position": "-51 -13.604 -104",
+      "rotation": "0 26.123 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "fields",
+      "build": "fieldsbelow",
+      "params": {
+        "width": 60,
+        "depth": 38,
+        "cols": 4,
+        "rows": 3,
+        "row": 0.9,
+        "seed": 7
+      },
+      "position": "2 -30 -92",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "arrowFields",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 7.992,
+        "from": 90
+      },
+      "position": "2 -28.5 -94"
+    },
+    {
+      "id": "wordFields",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIELDS",
+        "height": 7.052,
+        "depth": 2.633,
+        "drop": 10.577,
+        "color": "#1b5e20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2 -8.323 -94",
+      "rotation": "0 -1.219 0"
+    },
+    {
+      "id": "hindiFields",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खेत",
+        "height": 6.581,
+        "card": "#fff3b0"
+      },
+      "position": "2 -16.409 -94",
+      "rotation": "0 -1.219 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "house1",
+      "model": "realverandahouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "-12 -30 -122",
+      "rotation": "0 20 0",
+      "contact": false
+    },
+    {
+      "id": "house2",
+      "model": "realthatchhouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "10 -30 -119",
+      "rotation": "0 -30 0",
+      "contact": false
+    },
+    {
+      "id": "house3",
+      "model": "realoldhouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "27 -30 -134",
+      "rotation": "0 12 0",
+      "contact": false
+    },
+    {
+      "id": "house4",
+      "model": "realmudhouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "-20 -30 -143",
+      "rotation": "0 70 0",
+      "contact": false
+    },
+    {
+      "id": "house5",
+      "model": "realbrickshop",
+      "scale": "1.9 1.9 1.9",
+      "position": "3 -30 -147",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "id": "house6",
+      "model": "realthatchhouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "26 -30 -156",
+      "rotation": "0 140 0",
+      "contact": false
+    },
+    {
+      "id": "house7",
+      "model": "realmudhouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "-34 -30 -128",
+      "rotation": "0 -15 0",
+      "contact": false
+    },
+    {
+      "id": "villageTree1",
+      "model": "realmangotreefar",
+      "scale": "1.714 1.714 1.714",
+      "position": "3 -30 -134",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "id": "villageTree2",
+      "model": "realmangotreefar",
+      "scale": "1.571 1.571 1.571",
+      "position": "42 -30 -120",
+      "rotation": "0 77 0",
+      "contact": false
+    },
+    {
+      "id": "villageTree3",
+      "model": "realmangotreefar",
+      "scale": "1.714 1.714 1.714",
+      "position": "-6 -30 -163",
+      "rotation": "0 154 0",
+      "contact": false
+    },
+    {
+      "id": "villageTree4",
+      "model": "realmangotreefar",
+      "scale": "1.429 1.429 1.429",
+      "position": "44 -30 -148",
+      "rotation": "0 231 0",
+      "contact": false
+    },
+    {
+      "id": "villageTree5",
+      "model": "realmangotreefar",
+      "scale": "1.571 1.571 1.571",
+      "position": "-38 -30 -112",
+      "rotation": "0 308 0",
+      "contact": false
+    },
+    {
+      "id": "arrowVillage",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 11.393,
+        "from": 90
+      },
+      "position": "3 -15 -134"
+    },
+    {
+      "id": "wordVillage",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "VILLAGE",
+        "height": 10.053,
+        "depth": 3.753,
+        "drop": 15.079,
+        "color": "#ad1457",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3 13.764 -134",
+      "rotation": "0 -1.283 0"
+    },
+    {
+      "id": "hindiVillage",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गाँव",
+        "height": 9.382,
+        "card": "#fff3b0"
+      },
+      "position": "3 2.237 -134",
+      "rotation": "0 -1.283 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "road",
+      "build": "ribbonbelow",
+      "params": {
+        "kind": "road",
+        "points": [
+          "80 30",
+          "64 -40",
+          "53 -78",
+          "52 -124",
+          "60 -170",
+          "36 -240",
+          "52 -340",
+          "20 -480",
+          "50 -650",
+          "20 -900"
+        ],
+        "width": 9
+      },
+      "position": "0 -30 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "bus",
+      "model": "realbus",
+      "scale": "1.5 1.5 1.5",
+      "position": "54.6 -30 -101",
+      "rotation": "0 1 0",
+      "contact": false
+    },
+    {
+      "id": "arrowRoad",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 9.759,
+        "from": 90
+      },
+      "position": "54.6 -24.6 -101"
+    },
+    {
+      "id": "wordRoad",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROAD",
+        "height": 8.611,
+        "depth": 3.215,
+        "drop": 12.917,
+        "color": "#d84315",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "54.6 0.039 -101",
+      "rotation": "0 -28.395 0"
+    },
+    {
+      "id": "hindiRoad",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सड़क",
+        "height": 8.037,
+        "card": "#fff3b0"
+      },
+      "position": "54.6 -9.835 -101",
+      "rotation": "0 -28.395 0",
+      "arrive": "pop"
+    },
     {
       "id": "other",
       "model": "realballoon",
-      "scale": "1.200 1.200 1.200",
-      "position": "-17.000 -6.000 -30.000",
-      "name": {
-        "en": "Balloon",
-        "hi": "गुब्बारा"
+      "scale": "1.2 1.2 1.2",
+      "position": "-13 -6 -32",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "wordOther",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BALLOON",
+        "height": 2.41,
+        "depth": 0.967,
+        "drop": 3.615,
+        "color": "#6a1b9a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 5
+      "position": "-13 10.27 -32",
+      "rotation": "0 22.109 0"
+    },
+    {
+      "id": "hindiOther",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुब्बारा",
+        "height": 2.418,
+        "card": "#fff3b0"
+      },
+      "position": "-13 7.3 -32",
+      "rotation": "0 22.109 0",
+      "arrive": "pop"
     },
     {
       "id": "nearcloud",
-      "build": "cloud",
+      "build": "stormcloud",
       "params": {
-        "width": 9,
-        "puffs": 7,
-        "seed": 14
+        "width": 14,
+        "depth": 6,
+        "height": 4,
+        "puffs": 60,
+        "size": 5.5,
+        "top": "#ffffff",
+        "base": "#dfe6ee",
+        "opacity": 0.97,
+        "drift": 0.5,
+        "gather": 1.2,
+        "seed": 6
       },
-      "position": "13.000 1.500 -22.000",
-      "name": {
-        "en": "Cloud",
-        "hi": "बादल"
+      "position": "10 2.4 -22",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "wordNearcloud",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOUD",
+        "height": 1.812,
+        "depth": 0.677,
+        "drop": 2.719,
+        "color": "#00695c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "ring": 5
+      "position": "10 11.478 -22",
+      "rotation": "0 -24.444 0"
+    },
+    {
+      "id": "hindiNearcloud",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बादल",
+        "height": 1.692,
+        "card": "#fff3b0"
+      },
+      "position": "10 9.4 -22",
+      "rotation": "0 -24.444 0",
+      "arrive": "pop"
     },
     {
       "id": "sun",
-      "build": "sundisc",
+      "build": "sunglow",
       "params": {
-        "radius": 5
+        "radius": 9
       },
-      "position": "48.000 38.000 -90.000",
-      "name": {
-        "en": "Sun",
-        "hi": "सूरज"
-      }
+      "position": "134.8 132.7 -233.5",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "wordSun",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SUN",
+        "height": 3.585,
+        "depth": 1.338,
+        "drop": 5.378,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "16.4 19.911 -44.9",
+      "rotation": "0 -20.065 0"
+    },
+    {
+      "id": "hindiSun",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूरज",
+        "height": 3.346,
+        "card": "#fff3b0"
+      },
+      "position": "16.4 15.8 -44.9",
+      "rotation": "0 -20.065 0",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "duration": 9000,
+      "duration": 10000,
       "script": {
-        "hi": "हम गरम हवा के गुब्बारे में हैं। टोकरी के किनारे से नीचे देखो।",
-        "en": "We are in a hot air balloon. Look down over the edge of the basket.",
-        "mr": "आपण गरम हवेच्या फुग्यात आहोत. टोपलीच्या कडेवरून खाली बघा.",
-        "or": "ଆମେ ଗରମ ପବନ ବେଲୁନରେ ଅଛୁ। ଟୋକେଇର ଧାରରୁ ତଳକୁ ଦେଖ।"
+        "hi": "नमस्ते बच्चो! हम गरम हवा के गुब्बारे में हैं। टोकरी के किनारे से नीचे देखो।",
+        "en": "Hello kids! We are in a hot air balloon. Look down over the edge of the basket.",
+        "mr": "नमस्ते मुलांनो! आपण गरम हवेच्या फुग्यात आहोत. टोपलीच्या कडेवरून खाली बघा.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆମେ ଗରମ ପବନ ବେଲୁନରେ ଅଛୁ। ଟୋକେଇର ଧାରରୁ ତଳକୁ ଦେଖ।"
       },
-      "audio": "evs-ukg-balloon-ride-s01.mp3"
+      "audio": "evs-ukg-balloon-ride-s01.mp3",
+      "show": [
+        "wordHelloPart1",
+        "wordHelloPart2",
+        "wordHello",
+        "hindiHello"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह नदी है। इसका पानी बहता रहता है।",
+        "en": "This is a river. Its water flows on and on.",
+        "mr": "ही नदी आहे. तिचं पाणी वाहत राहतं.",
+        "or": "ଏହା ନଦୀ। ଏହାର ପାଣି ବହି ଚାଲିଥାଏ।"
+      },
+      "audio": "evs-ukg-balloon-ride-s02.mp3",
+      "show": [
+        "river",
+        "arrowRiver",
+        "wordRiver",
+        "hindiRiver"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "ये खेत हैं। किसान यहाँ हमारे लिए अनाज उगाते हैं।",
+        "en": "These are fields. Farmers grow our food here.",
+        "mr": "ही शेतं आहेत. शेतकरी इथे आपलं धान्य पिकवतात.",
+        "or": "ଏଗୁଡ଼ିକ କ୍ଷେତ। ଚାଷୀମାନେ ଏଠାରେ ଆମ ପାଇଁ ଶସ୍ୟ ଚାଷ କରନ୍ତି।"
+      },
+      "audio": "evs-ukg-balloon-ride-s03.mp3",
+      "show": [
+        "fields",
+        "arrowFields",
+        "wordFields",
+        "hindiFields"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह गाँव है। इन घरों में लोग रहते हैं।",
+        "en": "This is a village. People live in these houses.",
+        "mr": "हे गाव आहे. या घरांमध्ये लोक राहतात.",
+        "or": "ଏହା ଗାଁ। ଏହି ଘରଗୁଡ଼ିକରେ ଲୋକମାନେ ରହନ୍ତି।"
+      },
+      "audio": "evs-ukg-balloon-ride-s04.mp3",
+      "show": [
+        "house1",
+        "house2",
+        "house3",
+        "house4",
+        "house5",
+        "house6",
+        "house7",
+        "villageTree1",
+        "villageTree2",
+        "villageTree3",
+        "villageTree4",
+        "villageTree5",
+        "arrowVillage",
+        "wordVillage",
+        "hindiVillage"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह सड़क है। इस पर एक बस जा रही है।",
+        "en": "This is a road. A bus is going along it.",
+        "mr": "हा रस्ता आहे. त्यावरून एक बस जात आहे.",
+        "or": "ଏହା ରାସ୍ତା। ଏହା ଉପରେ ଗୋଟିଏ ବସ୍ ଯାଉଛି।"
+      },
+      "audio": "evs-ukg-balloon-ride-s05.mp3",
+      "show": [
+        "road",
+        "bus",
+        "arrowRoad",
+        "wordRoad",
+        "hindiRoad"
+      ]
     },
     {
       "duration": 9000,
@@ -61,10 +650,27 @@
         "mr": "खाली — नदी, शेतं आणि घरं. इथून ती किती छोटी दिसतात!",
         "or": "ତଳେ — ନଦୀ, କ୍ଷେତ ଆଉ ଘର। ଏଠାରୁ ସେଗୁଡ଼ିକ କେତେ ଛୋଟ ଦିଶୁଛି!"
       },
-      "audio": "evs-ukg-balloon-ride-s02.mp3"
+      "audio": "evs-ukg-balloon-ride-s06.mp3",
+      "show": [
+        "river",
+        "fields",
+        "house1",
+        "house2",
+        "house3",
+        "house4",
+        "house5",
+        "house6",
+        "house7",
+        "villageTree1",
+        "villageTree2",
+        "villageTree3",
+        "villageTree4",
+        "villageTree5",
+        "road",
+        "bus"
+      ]
     },
     {
-      "highlight": "other",
       "duration": 8000,
       "script": {
         "hi": "वह देखो, एक और गुब्बारा उड़ रहा है।",
@@ -72,10 +678,30 @@
         "mr": "बघा — तिकडे आणखी एक फुगा उडतो आहे.",
         "or": "ଦେଖ — ସେଠି ଆଉ ଗୋଟିଏ ବେଲୁନ ଉଡ଼ୁଛି।"
       },
-      "audio": "evs-ukg-balloon-ride-s03.mp3"
+      "audio": "evs-ukg-balloon-ride-s07.mp3",
+      "show": [
+        "river",
+        "fields",
+        "house1",
+        "house2",
+        "house3",
+        "house4",
+        "house5",
+        "house6",
+        "house7",
+        "villageTree1",
+        "villageTree2",
+        "villageTree3",
+        "villageTree4",
+        "villageTree5",
+        "road",
+        "bus",
+        "other",
+        "wordOther",
+        "hindiOther"
+      ]
     },
     {
-      "highlight": "nearcloud",
       "duration": 8000,
       "script": {
         "hi": "बादल हमारे बिल्कुल पास हैं।",
@@ -83,10 +709,30 @@
         "mr": "ढग अगदी आपल्या जवळ आहेत.",
         "or": "ମେଘ ଠିକ ଆମ ପାଖରେ ଅଛି।"
       },
-      "audio": "evs-ukg-balloon-ride-s04.mp3"
+      "audio": "evs-ukg-balloon-ride-s08.mp3",
+      "show": [
+        "river",
+        "fields",
+        "house1",
+        "house2",
+        "house3",
+        "house4",
+        "house5",
+        "house6",
+        "house7",
+        "villageTree1",
+        "villageTree2",
+        "villageTree3",
+        "villageTree4",
+        "villageTree5",
+        "road",
+        "bus",
+        "nearcloud",
+        "wordNearcloud",
+        "hindiNearcloud"
+      ]
     },
     {
-      "highlight": "sun",
       "duration": 8000,
       "script": {
         "hi": "और ऊपर सूरज चमक रहा है।",
@@ -94,7 +740,28 @@
         "mr": "आणि वर सूर्य चमकतो आहे.",
         "or": "ଆଉ ଉପରେ ସୂର୍ଯ୍ୟ ଚମକୁଛି।"
       },
-      "audio": "evs-ukg-balloon-ride-s05.mp3"
+      "audio": "evs-ukg-balloon-ride-s09.mp3",
+      "show": [
+        "river",
+        "fields",
+        "house1",
+        "house2",
+        "house3",
+        "house4",
+        "house5",
+        "house6",
+        "house7",
+        "villageTree1",
+        "villageTree2",
+        "villageTree3",
+        "villageTree4",
+        "villageTree5",
+        "road",
+        "bus",
+        "sun",
+        "wordSun",
+        "hindiSun"
+      ]
     }
   ]
 }

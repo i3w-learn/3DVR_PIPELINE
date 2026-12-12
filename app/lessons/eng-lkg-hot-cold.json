@@ -1,76 +1,439 @@
 {
   "id": "eng-lkg-hot-cold",
-  "template": "compare",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "festivalyard",
+  "next": "math-lkg-wet-dry",
+  "notes": "Hot and cold in the courtyard of a house, on a chowki. \"Hello kids!\" first, under the two words, with a cup of tea and an ice cream. Then tea alone (HOT, with steam rising from it) and an ice cream alone (COLD, with pale mist rolling down off it), and the two side by side; then a pot off the stove and an ice lolly the same way. The steam and the mist are what make hot and cold something a child can see. HOT is always red and COLD always blue. Everything is about ten times life size, or it could not be seen. The sentences that name the things are the old ones, word for word. Words and layout both come from tools/build/hotcold.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 12,
+    "why": "The checker counts everything the lesson places at once, and twice over because the courtyard has sun shadows; a step shows two things at most. The courtyard itself is seven models (wall, house, door, garland, two trees, a pot) where a place is allowed four, as it is for the festivals lesson, and the chowki, the cup, the ice cream, the pot and the lolly make twelve."
+  },
   "objects": [
+    {
+      "id": "chowki",
+      "model": "realchowki",
+      "position": "0 0 -4.3",
+      "scale": "2.955 1.111 2.484"
+    },
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOT",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.667 3.75 -5.2"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COLD",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1976d2",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.313 3.75 -5.2"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गरम और ठंडा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.02 -5.2",
+      "arrive": "pop"
+    },
     {
       "id": "tea",
       "model": "realteacup",
-      "position": "-0.300 0.520 -0.780",
-      "ring": 0.167,
-      "scale": "2.31 2.31 2.31",
-      "name": {
-        "en": "Hot",
-        "hi": "गरम"
-      }
+      "position": "0 0.5 -4.2",
+      "rotation": "0 0 0",
+      "scale": "12.73 12.73 12.73",
+      "arrive": "pop"
     },
     {
-      "id": "ice",
+      "id": "teaSteam",
+      "build": "steam",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.7,
+        "height": 0.95,
+        "size": 0.36,
+        "puffs": 12,
+        "life": 3.4,
+        "opacity": 0.85,
+        "seed": 3
+      },
+      "position": "0 1.2 -4.2"
+    },
+    {
+      "id": "wordTea",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOT",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.948 -4.4"
+    },
+    {
+      "id": "hindiTea",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गरम",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.308 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "icecream",
       "model": "realicecream",
-      "position": "0.300 0.520 -0.780",
-      "ring": 0.098,
-      "scale": "1.229 1.229 1.229",
-      "name": {
-        "en": "Cold",
-        "hi": "ठंडा"
-      }
+      "position": "0 0.5 -4.2",
+      "rotation": "0 0 0",
+      "scale": "6.82 6.82 6.82",
+      "arrive": "pop"
     },
     {
-      "id": "hotpot",
+      "id": "icecreamMist",
+      "build": "steam",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.46,
+        "sink": true,
+        "color": "#9fd6ff",
+        "height": 1.1,
+        "size": 0.5,
+        "puffs": 18,
+        "life": 4.6,
+        "opacity": 1,
+        "seed": 8
+      },
+      "position": "0 1.775 -4.36"
+    },
+    {
+      "id": "wordIcecream",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COLD",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1976d2",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.94 -4.4"
+    },
+    {
+      "id": "hindiIcecream",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ठंडी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.3 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "teaToo",
+      "model": "realteacup",
+      "position": "-0.78 0.5 -4.2",
+      "rotation": "0 0 0",
+      "scale": "9.45 9.45 9.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "teaTooSteam",
+      "build": "steam",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.52,
+        "height": 0.95,
+        "size": 0.36,
+        "puffs": 12,
+        "life": 3.4,
+        "opacity": 0.85,
+        "seed": 6
+      },
+      "position": "-0.78 1.02 -4.2"
+    },
+    {
+      "id": "wordTeaToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOT",
+        "height": 0.31,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.78 2.627 -4.4"
+    },
+    {
+      "id": "hindiTeaToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गरम",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.78 2.087 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "icecreamToo",
+      "model": "realicecream",
+      "position": "0.8 0.5 -4.2",
+      "rotation": "0 0 0",
+      "scale": "5.45 5.45 5.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "icecreamTooMist",
+      "build": "steam",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.38,
+        "sink": true,
+        "color": "#9fd6ff",
+        "height": 1.1,
+        "size": 0.5,
+        "puffs": 18,
+        "life": 4.6,
+        "opacity": 1,
+        "seed": 11
+      },
+      "position": "0.8 1.519 -4.36"
+    },
+    {
+      "id": "wordIcecreamToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COLD",
+        "height": 0.31,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#1976d2",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.8 2.627 -4.4"
+    },
+    {
+      "id": "hindiIcecreamToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ठंडी",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0.8 2.087 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "pot",
       "model": "realpot",
-      "position": "-0.300 0.520 -0.780",
-      "ring": 0.218,
-      "scale": "1.46 1.46 1.46",
-      "name": {
-        "en": "Hot",
-        "hi": "गरम"
-      }
+      "position": "0 0.5 -4.2",
+      "rotation": "0 0 0",
+      "scale": "7.16 7.16 7.16",
+      "arrive": "pop"
+    },
+    {
+      "id": "potSteam",
+      "build": "steam",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.8,
+        "height": 0.95,
+        "size": 0.36,
+        "puffs": 12,
+        "life": 3.4,
+        "opacity": 0.85,
+        "seed": 3
+      },
+      "position": "0 1.08 -4.2"
+    },
+    {
+      "id": "wordPot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOT",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.827 -4.4"
+    },
+    {
+      "id": "hindiPot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गरम",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.187 -4.4",
+      "arrive": "pop"
     },
     {
       "id": "lolly",
       "model": "realpopsicle",
-      "position": "0.300 0.520 -0.780",
-      "ring": 0.08,
-      "scale": "2.51 2.51 2.51",
-      "name": {
-        "en": "Cold",
-        "hi": "ठंडा"
-      }
+      "position": "0 0.5 -4.2",
+      "rotation": "0 0 0",
+      "scale": "10.71 10.71 10.71",
+      "arrive": "pop"
+    },
+    {
+      "id": "lollyMist",
+      "build": "steam",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.46,
+        "sink": true,
+        "color": "#9fd6ff",
+        "height": 1.1,
+        "size": 0.5,
+        "puffs": 18,
+        "life": 4.6,
+        "opacity": 1,
+        "seed": 5
+      },
+      "position": "0 1.774 -4.36"
+    },
+    {
+      "id": "wordLolly",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COLD",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#1976d2",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.939 -4.4"
+    },
+    {
+      "id": "hindiLolly",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ठंडी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.299 -4.4",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम गरम और ठंडा सीखेंगे।",
+        "en": "Hello kids! Today we will learn hot and cold.",
+        "mr": "नमस्ते मुलांनो! आज आपण गरम आणि थंड शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଗରମ ଓ ଥଣ୍ଡା ଶିଖିବା।"
+      },
+      "audio": "eng-lkg-hot-cold-s01.mp3",
       "show": [
-        "tea",
-        "ice"
-      ],
-      "highlight": "tea",
-      "duration": 6500,
+        "chowki",
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "teaToo",
+        "teaTooSteam",
+        "icecreamToo",
+        "icecreamTooMist"
+      ]
+    },
+    {
+      "duration": 7000,
       "script": {
         "hi": "चाय गरम है। ध्यान से!",
         "en": "Tea is hot. Careful!",
         "mr": "चहा गरम आहे. सांभाळून!",
         "or": "ଚା ଗରମ। ସାବଧାନ!"
       },
-      "audio": "eng-lkg-hot-cold-s01.mp3"
+      "audio": "eng-lkg-hot-cold-s02.mp3",
+      "show": [
+        "chowki",
+        "tea",
+        "teaSteam",
+        "wordTea",
+        "hindiTea"
+      ]
     },
     {
-      "show": [
-        "tea",
-        "ice"
-      ],
-      "highlight": "ice",
-      "against": "tea",
       "duration": 7000,
       "script": {
         "hi": "आइसक्रीम ठंडी है।",
@@ -78,30 +441,54 @@
         "mr": "आईस्क्रीम थंड आहे.",
         "or": "ଆଇସକ୍ରିମ ଥଣ୍ଡା।"
       },
-      "audio": "eng-lkg-hot-cold-s02.mp3"
+      "audio": "eng-lkg-hot-cold-s03.mp3",
+      "show": [
+        "chowki",
+        "icecream",
+        "icecreamMist",
+        "wordIcecream",
+        "hindiIcecream"
+      ]
     },
     {
+      "duration": 7500,
+      "script": {
+        "hi": "चाय गरम है। आइसक्रीम ठंडी है।",
+        "en": "The tea is hot. The ice cream is cold.",
+        "mr": "चहा गरम आहे. आईस्क्रीम थंड आहे.",
+        "or": "ଚା ଗରମ। ଆଇସକ୍ରିମ ଥଣ୍ଡା।"
+      },
+      "audio": "eng-lkg-hot-cold-s04.mp3",
       "show": [
-        "hotpot",
-        "lolly"
-      ],
-      "highlight": "hotpot",
-      "duration": 6500,
+        "chowki",
+        "teaToo",
+        "teaTooSteam",
+        "wordTeaToo",
+        "hindiTeaToo",
+        "icecreamToo",
+        "icecreamTooMist",
+        "wordIcecreamToo",
+        "hindiIcecreamToo"
+      ]
+    },
+    {
+      "duration": 7000,
       "script": {
         "hi": "चूल्हे से उतरा बर्तन गरम है।",
         "en": "A pot off the stove is hot.",
         "mr": "चुलीवरून उतरवलेलं भांडं गरम असतं.",
         "or": "ଚୁଲିରୁ ଓହ୍ଲାଇଥିବା ହାଣ୍ଡି ଗରମ।"
       },
-      "audio": "eng-lkg-hot-cold-s03.mp3"
+      "audio": "eng-lkg-hot-cold-s05.mp3",
+      "show": [
+        "chowki",
+        "pot",
+        "potSteam",
+        "wordPot",
+        "hindiPot"
+      ]
     },
     {
-      "show": [
-        "hotpot",
-        "lolly"
-      ],
-      "highlight": "lolly",
-      "against": "hotpot",
       "duration": 7000,
       "script": {
         "hi": "बर्फ़ की कुल्फ़ी ठंडी है।",
@@ -109,7 +496,34 @@
         "mr": "बर्फाचा गोळा थंड असतो.",
         "or": "ବରଫ କାଠି ଥଣ୍ଡା।"
       },
-      "audio": "eng-lkg-hot-cold-s04.mp3"
+      "audio": "eng-lkg-hot-cold-s06.mp3",
+      "show": [
+        "chowki",
+        "lolly",
+        "lollyMist",
+        "wordLolly",
+        "hindiLolly"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "गरम, और ठंडा। याद रखो, गरम चीज़ को कभी मत छुओ। बड़ों से कहो।",
+        "en": "Hot, and cold. Remember, never touch a hot thing. Ask a grown-up.",
+        "mr": "गरम, आणि थंड. लक्षात ठेवा, गरम वस्तूला कधीही हात लावू नका. मोठ्यांना सांगा.",
+        "or": "ଗରମ, ଆଉ ଥଣ୍ଡା। ମନେରଖ, ଗରମ ଜିନିଷକୁ କେବେ ଛୁଅଁ ନାହିଁ। ବଡ଼ମାନଙ୍କୁ କୁହ।"
+      },
+      "audio": "eng-lkg-hot-cold-s07.mp3",
+      "show": [
+        "chowki",
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "teaToo",
+        "teaTooSteam",
+        "icecreamToo",
+        "icecreamTooMist"
+      ]
     }
   ]
 }

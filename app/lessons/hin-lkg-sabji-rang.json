@@ -1,140 +1,567 @@
 {
   "id": "hin-lkg-sabji-rang",
-  "template": "match",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "vegfarm",
+  "notes": "The colours of five vegetables, on the vegetable farm. \"Hello kids!\" first, over five pots of paint in a row on the hay bale. Then each vegetable twice: alone on the bale with its name over it (\"This is a tomato.\"), and then with a pot of paint of its colour beside it and the colour's name over it, written in that colour (\"A tomato is red.\"). The ten sentences are the old ones, word for word. Words and layout both come from tools/build/sabjirang.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 6,
+    "why": "Five vegetables are placed, but a step shows one of them; the checker counts them all at once, and twice over because the farm has sun shadows. Six models stand on the farm (hay bale, barn, tractor, scarecrow, vegetable rack, wheelbarrow) where a place is allowed four: a farm that is only a field is an empty field, and the fields themselves are drawn by a builder and download nothing. The pots of paint are drawn too."
+  },
   "objects": [
     {
-      "id": "tomato",
-      "model": "realtomato",
-      "position": "-0.300 0.520 -0.780",
-      "ring": 0.162,
-      "scale": "3.800 3.800 3.800",
-      "name": {
-        "en": "Tomato",
-        "hi": "टमाटर"
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COLOURS",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सब्ज़ियों के रंग",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "helloRed",
+      "build": "paintpot",
+      "params": {
+        "color": "#cf1414",
+        "size": 0.5
+      },
+      "position": "-1 0.88 -4.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
       }
     },
     {
-      "id": "ctomato",
-      "build": "counter",
+      "id": "helloOrange",
+      "build": "paintpot",
       "params": {
-        "shape": "block",
-        "color": "#d9362b",
-        "size": 0.22
+        "color": "#e25a00",
+        "size": 0.5
       },
-      "position": "0.300 0.520 -0.780",
-      "name": {
-        "en": "Red",
-        "hi": "लाल"
+      "position": "-0.5 0.88 -4.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
       }
+    },
+    {
+      "id": "helloPurple",
+      "build": "paintpot",
+      "params": {
+        "color": "#7b2fbe",
+        "size": 0.5
+      },
+      "position": "0 0.88 -4.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "helloYellow",
+      "build": "paintpot",
+      "params": {
+        "color": "#e0a800",
+        "size": 0.5
+      },
+      "position": "0.5 0.88 -4.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "helloGreen",
+      "build": "paintpot",
+      "params": {
+        "color": "#0f8a32",
+        "size": 0.5
+      },
+      "position": "1 0.88 -4.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "wordTomato",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOMATO",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiTomato",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टमाटर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tomato",
+      "model": "realtomato2",
+      "position": "0 0.88 -4.3",
+      "scale": "8.45 8.45 8.45",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordRed",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RED",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiRed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लाल",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "potRed",
+      "build": "paintpot",
+      "params": {
+        "color": "#cf1414",
+        "size": 0.5
+      },
+      "position": "0.92 0.88 -4.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "wordCarrot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CARROT",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiCarrot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गाजर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "carrot",
-      "model": "realcarrot",
-      "position": "-0.300 0.520 -0.780",
-      "ring": 0.211,
-      "scale": "1.956 1.956 1.956",
-      "name": {
-        "en": "Carrot",
-        "hi": "गाजर"
+      "model": "realcarrot2",
+      "position": "0 0.88 -4.3",
+      "scale": "8.5 8.5 8.5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordOrange",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ORANGE",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiOrange",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नारंगी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "potOrange",
+      "build": "paintpot",
+      "params": {
+        "color": "#e25a00",
+        "size": 0.5
+      },
+      "position": "0.92 0.88 -4.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
       }
     },
     {
-      "id": "ccarrot",
-      "build": "counter",
+      "id": "wordBrinjal",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#ef7d1a",
-        "size": 0.22
+        "char": "BRINJAL",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.300 0.520 -0.780",
-      "name": {
-        "en": "Orange",
-        "hi": "नारंगी"
-      }
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiBrinjal",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगन",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "brinjal",
-      "model": "realbrinjal",
-      "position": "-0.300 0.520 -0.780",
-      "ring": 0.162,
-      "scale": "1.080 1.080 1.080",
-      "name": {
-        "en": "Brinjal",
-        "hi": "बैंगन"
+      "model": "realbrinjal2",
+      "position": "0 0.88 -4.3",
+      "scale": "8 8 8",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordPurple",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PURPLE",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiPurple",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगनी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "potPurple",
+      "build": "paintpot",
+      "params": {
+        "color": "#7b2fbe",
+        "size": 0.5
+      },
+      "position": "0.92 0.88 -4.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
       }
     },
     {
-      "id": "cbrinjal",
-      "build": "counter",
+      "id": "wordCorn",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#7a3fa0",
-        "size": 0.22
+        "char": "CORN",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.300 0.520 -0.780",
-      "name": {
-        "en": "Purple",
-        "hi": "बैंगनी"
-      }
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiCorn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भुट्टा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "corn",
-      "model": "realcorn",
-      "position": "-0.300 0.520 -0.780",
-      "ring": 0.162,
-      "scale": "1.350 1.350 1.350",
-      "name": {
-        "en": "Corn",
-        "hi": "भुट्टा"
+      "model": "realcorncob",
+      "position": "0 0.88 -4.3",
+      "scale": "7.7 7.7 7.7",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "wordYellow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YELLOW",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e0a800",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiYellow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पीला",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "potYellow",
+      "build": "paintpot",
+      "params": {
+        "color": "#e0a800",
+        "size": 0.5
+      },
+      "position": "0.92 0.88 -4.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
       }
     },
     {
-      "id": "ccorn",
-      "build": "counter",
+      "id": "wordCabbage",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#f0c52e",
-        "size": 0.22
+        "char": "CABBAGE",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#5a9a1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.300 0.520 -0.780",
-      "name": {
-        "en": "Yellow",
-        "hi": "पीला"
-      }
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiCabbage",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पत्तागोभी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
       "id": "cabbage",
       "model": "realcabbage",
-      "position": "-0.300 0.520 -0.780",
-      "ring": 0.162,
-      "scale": "1.178 1.178 1.178",
-      "name": {
-        "en": "Cabbage",
-        "hi": "पत्तागोभी"
-      }
+      "position": "0 0.88 -4.3",
+      "scale": "4.95 4.95 4.95",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
-      "id": "ccabbage",
-      "build": "counter",
+      "id": "wordGreen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#3f9a4a",
-        "size": 0.22
+        "char": "GREEN",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.300 0.520 -0.780",
-      "name": {
-        "en": "Green",
-        "hi": "हरा"
+      "position": "0 3.62 -4.7"
+    },
+    {
+      "id": "hindiGreen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हरा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "potGreen",
+      "build": "paintpot",
+      "params": {
+        "color": "#0f8a32",
+        "size": 0.5
+      },
+      "position": "0.92 0.88 -4.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.7
       }
     }
   ],
   "steps": [
     {
+      "duration": 9000,
+      "script": {
+        "hi": "नमस्ते बच्चो! हर सब्ज़ी का अपना रंग होता है। चलो देखें।",
+        "en": "Hello kids! Every vegetable has its own colour. Let us see.",
+        "mr": "नमस्ते मुलांनो! प्रत्येक भाजीचा स्वतःचा रंग असतो. चला, पाहूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ପ୍ରତ୍ୟେକ ପରିବାର ନିଜର ରଙ୍ଗ ଅଛି। ଆସ, ଦେଖିବା।"
+      },
+      "audio": "hin-lkg-sabji-rang-s01.mp3",
       "show": [
-        "tomato"
-      ],
-      "highlight": "tomato",
+        "wordHello",
+        "hindiHello",
+        "helloRed",
+        "helloOrange",
+        "helloPurple",
+        "helloYellow",
+        "helloGreen"
+      ]
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह टमाटर है।",
@@ -142,15 +569,14 @@
         "mr": "हा टोमॅटो आहे.",
         "or": "ଏହା ଏକ ଟମାଟୋ।"
       },
-      "audio": "hin-lkg-sabji-rang-s01.mp3"
+      "audio": "hin-lkg-sabji-rang-s02.mp3",
+      "show": [
+        "wordTomato",
+        "hindiTomato",
+        "tomato"
+      ]
     },
     {
-      "show": [
-        "tomato",
-        "ctomato"
-      ],
-      "highlight": "ctomato",
-      "partner": "tomato",
       "duration": 7000,
       "script": {
         "hi": "टमाटर का रंग लाल है।",
@@ -158,13 +584,15 @@
         "mr": "टोमॅटो लाल असतो.",
         "or": "ଟମାଟୋ ନାଲି।"
       },
-      "audio": "hin-lkg-sabji-rang-s02.mp3"
+      "audio": "hin-lkg-sabji-rang-s03.mp3",
+      "show": [
+        "wordRed",
+        "hindiRed",
+        "tomato",
+        "potRed"
+      ]
     },
     {
-      "show": [
-        "carrot"
-      ],
-      "highlight": "carrot",
       "duration": 6000,
       "script": {
         "hi": "यह गाजर है।",
@@ -172,15 +600,14 @@
         "mr": "हे गाजर आहे.",
         "or": "ଏହା ଏକ ଗାଜର।"
       },
-      "audio": "hin-lkg-sabji-rang-s03.mp3"
+      "audio": "hin-lkg-sabji-rang-s04.mp3",
+      "show": [
+        "wordCarrot",
+        "hindiCarrot",
+        "carrot"
+      ]
     },
     {
-      "show": [
-        "carrot",
-        "ccarrot"
-      ],
-      "highlight": "ccarrot",
-      "partner": "carrot",
       "duration": 7000,
       "script": {
         "hi": "गाजर का रंग नारंगी है।",
@@ -188,13 +615,15 @@
         "mr": "गाजर केशरी असतं.",
         "or": "ଗାଜର କମଳା ରଙ୍ଗର।"
       },
-      "audio": "hin-lkg-sabji-rang-s04.mp3"
+      "audio": "hin-lkg-sabji-rang-s05.mp3",
+      "show": [
+        "wordOrange",
+        "hindiOrange",
+        "carrot",
+        "potOrange"
+      ]
     },
     {
-      "show": [
-        "brinjal"
-      ],
-      "highlight": "brinjal",
       "duration": 6000,
       "script": {
         "hi": "यह बैंगन है।",
@@ -202,15 +631,14 @@
         "mr": "हे वांगं आहे.",
         "or": "ଏହା ଏକ ବାଇଗଣ।"
       },
-      "audio": "hin-lkg-sabji-rang-s05.mp3"
+      "audio": "hin-lkg-sabji-rang-s06.mp3",
+      "show": [
+        "wordBrinjal",
+        "hindiBrinjal",
+        "brinjal"
+      ]
     },
     {
-      "show": [
-        "brinjal",
-        "cbrinjal"
-      ],
-      "highlight": "cbrinjal",
-      "partner": "brinjal",
       "duration": 7000,
       "script": {
         "hi": "बैंगन का रंग बैंगनी है।",
@@ -218,13 +646,15 @@
         "mr": "वांगं जांभळं असतं.",
         "or": "ବାଇଗଣ ବାଇଗଣୀ ରଙ୍ଗର।"
       },
-      "audio": "hin-lkg-sabji-rang-s06.mp3"
+      "audio": "hin-lkg-sabji-rang-s07.mp3",
+      "show": [
+        "wordPurple",
+        "hindiPurple",
+        "brinjal",
+        "potPurple"
+      ]
     },
     {
-      "show": [
-        "corn"
-      ],
-      "highlight": "corn",
       "duration": 6000,
       "script": {
         "hi": "यह भुट्टा है।",
@@ -232,15 +662,14 @@
         "mr": "हे मक्याचं कणीस आहे.",
         "or": "ଏହା ମକା।"
       },
-      "audio": "hin-lkg-sabji-rang-s07.mp3"
+      "audio": "hin-lkg-sabji-rang-s08.mp3",
+      "show": [
+        "wordCorn",
+        "hindiCorn",
+        "corn"
+      ]
     },
     {
-      "show": [
-        "corn",
-        "ccorn"
-      ],
-      "highlight": "ccorn",
-      "partner": "corn",
       "duration": 7000,
       "script": {
         "hi": "भुट्टा का रंग पीला है।",
@@ -248,13 +677,15 @@
         "mr": "मका पिवळा असतो.",
         "or": "ମକା ହଳଦିଆ।"
       },
-      "audio": "hin-lkg-sabji-rang-s08.mp3"
+      "audio": "hin-lkg-sabji-rang-s09.mp3",
+      "show": [
+        "wordYellow",
+        "hindiYellow",
+        "corn",
+        "potYellow"
+      ]
     },
     {
-      "show": [
-        "cabbage"
-      ],
-      "highlight": "cabbage",
       "duration": 6000,
       "script": {
         "hi": "यह पत्तागोभी है।",
@@ -262,15 +693,14 @@
         "mr": "हा कोबी आहे.",
         "or": "ଏହା ଏକ ବନ୍ଧାକୋବି।"
       },
-      "audio": "hin-lkg-sabji-rang-s09.mp3"
+      "audio": "hin-lkg-sabji-rang-s10.mp3",
+      "show": [
+        "wordCabbage",
+        "hindiCabbage",
+        "cabbage"
+      ]
     },
     {
-      "show": [
-        "cabbage",
-        "ccabbage"
-      ],
-      "highlight": "ccabbage",
-      "partner": "cabbage",
       "duration": 7000,
       "script": {
         "hi": "पत्तागोभी का रंग हरा है।",
@@ -278,7 +708,13 @@
         "mr": "कोबी हिरवा असतो.",
         "or": "ବନ୍ଧାକୋବି ସବୁଜ।"
       },
-      "audio": "hin-lkg-sabji-rang-s10.mp3"
+      "audio": "hin-lkg-sabji-rang-s11.mp3",
+      "show": [
+        "wordGreen",
+        "hindiGreen",
+        "cabbage",
+        "potGreen"
+      ]
     }
   ]
 }

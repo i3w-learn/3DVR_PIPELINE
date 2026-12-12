@@ -1,150 +1,532 @@
 {
   "id": "evs-lkg-professions",
-  "template": "match",
-  "stage": "road",
+  "template": "identify",
+  "stage": "townsquare",
+  "notes": "Five jobs and the tool of each, in the square of a small town. \"Hello kids!\" first, with all five people standing in the square together. Then each person alone in the middle with their name in the air (DOCTOR, TEACHER, POSTMAN, FARMER, FIREFIGHTER), and then with their tool beside them and the name of the tool in the air (STETHOSCOPE, BOOK, LETTER, TRACTOR, FIRE ENGINE): a small tool much bigger than life, leaning on a low stand; the tractor and the fire engine on the paving behind. Words and layout both come from tools/build/jobs.js: change them there.",
+  "budget": {
+    "triangles": 420000,
+    "drawCalls": 200,
+    "distinctProps": 13,
+    "why": "Each of the five people is placed twice, alone in the middle and in the row of five, and all five tools are placed, but a step shows five people at most and usually one person and one tool; the checker counts everything at once, and twice over because the square has sun shadows. The firefighter is seventeen pieces and the tractor nine, which is most of what takes the count of pieces past the helpers lesson in the same square. Thirteen models stand round the square (five different houses, a yard wall, mango trees near and far, a palm, a snack cart, an auto, a hand pump and potted plants) where a place is allowed four: a town square whose houses are all one house is a film set, and the child can look all the way round. The houses are a few hundred to two thousand triangles each, and the thirteen together are under 6 MB."
+  },
   "objects": [
     {
-      "id": "doctor",
-      "position": "-2.700 0.000 -0.800",
-      "rotation": "0 32 0",
-      "name": {
-        "en": "Doctor",
-        "hi": "डॉक्टर"
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "JOBS",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1f7a2e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "काम",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowDoctor",
       "model": "realdoctor",
-      "scale": "0.947 0.947 0.947",
-      "ring": 0.5
+      "position": "-2.7 0 -4.477",
+      "rotation": "0 30 0",
+      "scale": "1.05 1.05 1.05",
+      "arrive": "pop"
     },
     {
-      "id": "stethoscope",
-      "model": "realstethoscope",
-      "position": "-2.200 0.000 0.600",
-      "scale": "1.600 1.600 1.600",
-      "ring": 0.464,
-      "rotation": "0 90 0",
-      "name": {
-        "en": "Stethoscope",
-        "hi": "स्टेथोस्कोप"
-      }
-    },
-    {
-      "id": "teacher",
-      "position": "-1.000 0.000 -1.300",
-      "rotation": "0 12 0",
-      "name": {
-        "en": "Teacher",
-        "hi": "शिक्षिका"
-      },
+      "id": "rowTeacher",
       "model": "realteacher",
-      "scale": "0.968 0.968 0.968",
-      "ring": 0.5,
+      "position": "-1.398 0 -5.016",
+      "rotation": "0 15 0",
+      "scale": "1.05 1.05 1.05",
+      "arrive": "pop",
       "clip": "mixamo.com",
       "clipSpeed": 0.8
     },
     {
-      "id": "book",
-      "model": "realbook",
-      "position": "-0.700 0.000 0.300",
-      "scale": "2.143 2.143 2.143",
-      "ring": 0.29,
-      "name": {
-        "en": "Book",
-        "hi": "किताब"
-      }
+      "id": "rowPostman",
+      "model": "realpostman",
+      "position": "0 0 -5.2",
+      "rotation": "0 0 0",
+      "scale": "1.05 1.05 1.05",
+      "arrive": "pop",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8
     },
     {
-      "id": "postman",
-      "build": "person",
-      "params": {
-        "height": 1.62,
-        "role": "postman",
-        "pose": "stand"
-      },
-      "position": "0.800 0.000 -1.100",
-      "rotation": "0 -10 0",
-      "name": {
-        "en": "Postman",
-        "hi": "डाकिया"
-      }
+      "id": "rowFarmer",
+      "model": "realfarmer",
+      "position": "1.398 0 -5.016",
+      "rotation": "0 -15 0",
+      "scale": "1.05 1.05 1.05",
+      "arrive": "pop"
     },
     {
-      "id": "letter",
-      "model": "realenvelope",
-      "position": "0.800 0.000 0.500",
-      "scale": "3.333 3.333 3.333",
-      "ring": 0.464,
-      "rotation": "0 90 0",
-      "name": {
-        "en": "Letter",
-        "hi": "चिट्ठी"
-      }
-    },
-    {
-      "id": "farmer",
-      "build": "person",
-      "params": {
-        "height": 1.62,
-        "role": "farmer",
-        "pose": "stand"
-      },
-      "position": "2.600 0.000 -2.100",
-      "rotation": "0 -25 0",
-      "name": {
-        "en": "Farmer",
-        "hi": "किसान"
-      }
-    },
-    {
-      "id": "tractor",
-      "model": "realtractor",
-      "position": "2.000 0.000 -7.000",
-      "rotation": "0 -66 0",
-      "ring": 2.16,
-      "name": {
-        "en": "Tractor",
-        "hi": "ट्रैक्टर"
-      }
-    },
-    {
-      "id": "firefighter",
-      "position": "-2.300 0.000 -5.500",
-      "rotation": "0 14 0",
-      "name": {
-        "en": "Firefighter",
-        "hi": "दमकलकर्मी"
-      },
+      "id": "rowFirefighter",
       "model": "realfirefighter",
-      "scale": "0.915 0.915 0.915",
-      "ring": 0.5,
+      "position": "2.7 0 -4.477",
+      "rotation": "0 -30 0",
+      "scale": "1.05 1.05 1.05",
+      "arrive": "pop",
       "clip": "Take 001",
       "clipSpeed": 0.8
     },
     {
+      "id": "stand",
+      "model": "realchowki",
+      "position": "1.1 0 -3",
+      "rotation": "0 -8 0",
+      "scale": "1.45 1.45 1.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDoctor",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOCTOR",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiDoctor",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डॉक्टर",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "doctor",
+      "model": "realdoctor",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "turn": {
+        "period": 13,
+        "swing": 16
+      }
+    },
+    {
+      "id": "wordStethoscope",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STETHOSCOPE",
+        "height": 0.35,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiStethoscope",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्टेथोस्कोप",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "stethoscope",
+      "model": "realstethoscope",
+      "position": "1.1 0.932 -2.98",
+      "rotation": "0 90 62",
+      "scale": "1.9 1.9 1.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTeacher",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TEACHER",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8e24aa",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiTeacher",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शिक्षिका",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "teacher",
+      "model": "realteacher",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "wordBook",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BOOK",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8e24aa",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiBook",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "किताब",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "book",
+      "model": "realbook",
+      "position": "1.1 0.995 -2.98",
+      "rotation": "72 0 0",
+      "scale": "2.57 2.57 2.57",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPostman",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POSTMAN",
+        "height": 0.5,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d9541a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiPostman",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डाकिया",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "postman",
+      "model": "realpostman",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "wordLetter",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LETTER",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d9541a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiLetter",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चिट्ठी",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "letter",
+      "model": "realenvelope",
+      "position": "1.1 0.901 -2.98",
+      "rotation": "66 0 0",
+      "scale": "3.75 3.75 3.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFarmer",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FARMER",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#2e7d32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiFarmer",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "किसान",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "farmer",
+      "model": "realfarmer",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "turn": {
+        "period": 13,
+        "swing": 16
+      }
+    },
+    {
+      "id": "wordTractor",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TRACTOR",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#2e7d32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiTractor",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ट्रैक्टर",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "tractor",
+      "model": "realtractor",
+      "position": "3.2 0 -6.3",
+      "rotation": "0 42 0",
+      "scale": "1 1 1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFirefighter",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIREFIGHTER",
+        "height": 0.39,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiFirefighter",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दमकलकर्मी",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "firefighter",
+      "model": "realfirefighter",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "clip": "Take 001",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "wordFireenginePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIRE",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.659 2.8 -3.55"
+    },
+    {
+      "id": "wordFireengine",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ENGINE",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.969 2.8 -3.55"
+    },
+    {
+      "id": "hindiFireengine",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दमकल",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
       "id": "fireengine",
       "model": "realfiretruck",
-      "position": "-0.900 0.000 -13.000",
-      "rotation": "0 63 0",
-      "ring": 4.8,
-      "name": {
-        "en": "Fire engine",
-        "hi": "दमकल"
-      },
-      "scale": "1.067 1.067 1.067"
+      "position": "4.3 0 -8.6",
+      "rotation": "0 60 0",
+      "scale": "0.85 0.85 0.85",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "duration": 9500,
+      "duration": 10500,
       "script": {
-        "hi": "हर कोई अपना काम करता है, और हर काम का अपना औज़ार होता है।",
-        "en": "Everybody has a job to do, and every job has its own tools.",
-        "mr": "प्रत्येकजण आपलं काम करतो, आणि प्रत्येक कामाचं स्वतःचं साधन असतं.",
-        "or": "ସମସ୍ତେ ନିଜ ନିଜ କାମ କରନ୍ତି, ଆଉ ପ୍ରତ୍ୟେକ କାମର ନିଜର ଉପକରଣ ଥାଏ।"
+        "hi": "नमस्ते बच्चो! हर कोई अपना काम करता है, और हर काम का अपना औज़ार होता है।",
+        "en": "Hello kids! Everybody has a job to do, and every job has its own tools.",
+        "mr": "नमस्ते मुलांनो! प्रत्येकजण आपलं काम करतो, आणि प्रत्येक कामाचं स्वतःचं साधन असतं.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ସମସ୍ତେ ନିଜ ନିଜ କାମ କରନ୍ତି, ଆଉ ପ୍ରତ୍ୟେକ କାମର ନିଜର ଉପକରଣ ଥାଏ।"
       },
-      "audio": "evs-lkg-professions-s01.mp3"
+      "audio": "evs-lkg-professions-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello",
+        "rowDoctor",
+        "rowTeacher",
+        "rowPostman",
+        "rowFarmer",
+        "rowFirefighter"
+      ]
     },
     {
-      "highlight": "doctor",
       "duration": 6000,
       "script": {
         "hi": "यह डॉक्टर हैं।",
@@ -152,11 +534,14 @@
         "mr": "हे डॉक्टर आहेत.",
         "or": "ଏ ଜଣେ ଡାକ୍ତର।"
       },
-      "audio": "evs-lkg-professions-s02.mp3"
+      "audio": "evs-lkg-professions-s02.mp3",
+      "show": [
+        "wordDoctor",
+        "hindiDoctor",
+        "doctor"
+      ]
     },
     {
-      "highlight": "stethoscope",
-      "partner": "doctor",
       "duration": 8000,
       "script": {
         "hi": "डॉक्टर स्टेथोस्कोप से हमारी धड़कन सुनते हैं।",
@@ -164,10 +549,16 @@
         "mr": "डॉक्टर स्टेथोस्कोपने आपल्या हृदयाचे ठोके ऐकतात.",
         "or": "ଡାକ୍ତର ଷ୍ଟେଥୋସ୍କୋପରେ ଆମ ହୃଦୟର ଧକଧକ ଶୁଣନ୍ତି।"
       },
-      "audio": "evs-lkg-professions-s03.mp3"
+      "audio": "evs-lkg-professions-s03.mp3",
+      "show": [
+        "wordStethoscope",
+        "hindiStethoscope",
+        "doctor",
+        "stand",
+        "stethoscope"
+      ]
     },
     {
-      "highlight": "teacher",
       "duration": 6000,
       "script": {
         "hi": "यह शिक्षिका हैं।",
@@ -175,11 +566,14 @@
         "mr": "या शिक्षिका आहेत.",
         "or": "ଏ ଜଣେ ଶିକ୍ଷୟିତ୍ରୀ।"
       },
-      "audio": "evs-lkg-professions-s04.mp3"
+      "audio": "evs-lkg-professions-s04.mp3",
+      "show": [
+        "wordTeacher",
+        "hindiTeacher",
+        "teacher"
+      ]
     },
     {
-      "highlight": "book",
-      "partner": "teacher",
       "duration": 8000,
       "script": {
         "hi": "शिक्षिका किताब से पढ़ाती हैं।",
@@ -187,10 +581,16 @@
         "mr": "शिक्षिका पुस्तकातून शिकवतात.",
         "or": "ଶିକ୍ଷୟିତ୍ରୀ ବହିରୁ ପଢ଼ାନ୍ତି।"
       },
-      "audio": "evs-lkg-professions-s05.mp3"
+      "audio": "evs-lkg-professions-s05.mp3",
+      "show": [
+        "wordBook",
+        "hindiBook",
+        "teacher",
+        "stand",
+        "book"
+      ]
     },
     {
-      "highlight": "postman",
       "duration": 6000,
       "script": {
         "hi": "यह डाकिया हैं।",
@@ -198,11 +598,14 @@
         "mr": "हे पोस्टमन आहेत.",
         "or": "ଏ ଜଣେ ଡାକବାଲା।"
       },
-      "audio": "evs-lkg-professions-s06.mp3"
+      "audio": "evs-lkg-professions-s06.mp3",
+      "show": [
+        "wordPostman",
+        "hindiPostman",
+        "postman"
+      ]
     },
     {
-      "highlight": "letter",
-      "partner": "postman",
       "duration": 8000,
       "script": {
         "hi": "डाकिया चिट्ठियाँ लाते हैं।",
@@ -210,10 +613,16 @@
         "mr": "पोस्टमन पत्रं आणतात.",
         "or": "ଡାକବାଲା ଚିଠି ଆଣନ୍ତି।"
       },
-      "audio": "evs-lkg-professions-s07.mp3"
+      "audio": "evs-lkg-professions-s07.mp3",
+      "show": [
+        "wordLetter",
+        "hindiLetter",
+        "postman",
+        "stand",
+        "letter"
+      ]
     },
     {
-      "highlight": "farmer",
       "duration": 6000,
       "script": {
         "hi": "यह किसान हैं।",
@@ -221,11 +630,14 @@
         "mr": "हे शेतकरी आहेत.",
         "or": "ଏ ଜଣେ ଚାଷୀ।"
       },
-      "audio": "evs-lkg-professions-s08.mp3"
+      "audio": "evs-lkg-professions-s08.mp3",
+      "show": [
+        "wordFarmer",
+        "hindiFarmer",
+        "farmer"
+      ]
     },
     {
-      "highlight": "tractor",
-      "partner": "farmer",
       "duration": 8000,
       "script": {
         "hi": "किसान ट्रैक्टर से खेत जोतते हैं।",
@@ -233,10 +645,15 @@
         "mr": "शेतकरी ट्रॅक्टरने शेत नांगरतात.",
         "or": "ଚାଷୀ ଟ୍ରାକ୍ଟରରେ ଜମି ହଳ କରନ୍ତି।"
       },
-      "audio": "evs-lkg-professions-s09.mp3"
+      "audio": "evs-lkg-professions-s09.mp3",
+      "show": [
+        "wordTractor",
+        "hindiTractor",
+        "farmer",
+        "tractor"
+      ]
     },
     {
-      "highlight": "firefighter",
       "duration": 6000,
       "script": {
         "hi": "यह दमकलकर्मी हैं।",
@@ -244,11 +661,14 @@
         "mr": "हे अग्निशमन दलाचे जवान आहेत.",
         "or": "ଏ ଜଣେ ଅଗ୍ନିଶମ କର୍ମଚାରୀ।"
       },
-      "audio": "evs-lkg-professions-s10.mp3"
+      "audio": "evs-lkg-professions-s10.mp3",
+      "show": [
+        "wordFirefighter",
+        "hindiFirefighter",
+        "firefighter"
+      ]
     },
     {
-      "highlight": "fireengine",
-      "partner": "firefighter",
       "duration": 8000,
       "script": {
         "hi": "दमकलकर्मी दमकल की गाड़ी से आग बुझाने जाते हैं।",
@@ -256,7 +676,14 @@
         "mr": "ते आगीचा बंब घेऊन आग विझवायला जातात.",
         "or": "ସେ ଦମକଳ ଗାଡ଼ିରେ ନିଆଁ ଲିଭାଇବାକୁ ଯାଆନ୍ତି।"
       },
-      "audio": "evs-lkg-professions-s11.mp3"
+      "audio": "evs-lkg-professions-s11.mp3",
+      "show": [
+        "wordFireenginePart1",
+        "wordFireengine",
+        "hindiFireengine",
+        "firefighter",
+        "fireengine"
+      ]
     }
   ]
 }

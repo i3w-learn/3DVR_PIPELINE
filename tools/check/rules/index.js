@@ -228,7 +228,20 @@ export const RULES = [
           return sum + rows * plants * perPlant + soil + edge + shade;
         }, 0) / 2;
 
-      const geometry = placed + forest + grass + crops;
+      // One model stood in many places (`planted`: a field of corn, a run of
+      // fence). Drawn with one instruction, but every one of them is on
+      // screen, and nothing here is sorted into wedges, so counted in full;
+      // and a second time for the shadow map unless told not to throw one.
+      const stood = (resolvedStage.props ?? [])
+        .filter((prop) => prop.build === 'planted')
+        .reduce((sum, prop) => {
+          const each = library.models[prop.params?.model]?.triangles ?? 0;
+          const many = String(prop.params?.spots ?? '').split(',').filter((spot) => spot.trim()).length;
+          const twice = prop.castShadow === false || resolvedStage.shadows === false ? 1 : 2;
+          return sum + each * many * twice;
+        }, 0);
+
+      const geometry = placed + forest + grass + crops + stood;
 
       // Only shadow casters are drawn twice. A prop with `castShadow: false`
       // is submitted once, which is the whole point of turning it off.

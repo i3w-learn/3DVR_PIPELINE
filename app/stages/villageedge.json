@@ -1,0 +1,473 @@
+{
+  "id": "villageedge",
+  "_comment": "The edge of a village: a yard of beaten earth with a wooden fence down both sides, a thatched house, hay and a mango tree on the child's left, and the jungle beginning at the far end and on the right (big trees, bamboo, rocks, ferns). The animals of two lessons stand in the middle of the yard: who lives where (tools/build/animalhomes.js) and whose footprints (tools/build/footprints.js). The earth is pale, so a shadow or a footprint on it is dark and clear. See app/src/builders/edge-plan.js.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from."
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: every animal in the yard throws a clear dark shadow to the right and away, across the earth the child is looking at, and the side of the animal the child sees is the lit side."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#8a8172",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 32,
+    "far": 112
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 22,
+    "mapSize": 3072,
+    "centre": "0 0 -7",
+    "contactLift": 0.02,
+    "_comment": "The box is centred seven metres in front of the child and reaches the fences and the mango tree. The dark patch under a thing is lifted two centimetres, on to the earth floor, which is a sheet just above the ground. The ferns, the rocks and whatever stands beyond the far end of the yard or behind the child throw no shadow of their own: nobody sees where it would fall, and a shadow caster is drawn twice."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 32,
+        "height": 6,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 19,
+        "matte": true
+      }
+    },
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 -6",
+      "params": {
+        "length": 30,
+        "width": 18,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#d2a97e",
+        "repeat": 26
+      }
+    },
+    {
+      "build": "treeline",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "model": "realmangotreefar",
+        "count": 30,
+        "inner": 36,
+        "outer": 72,
+        "arc": 360,
+        "facing": 0,
+        "height": 10,
+        "seed": 23
+      }
+    },
+    {
+      "build": "grassfield",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "count": 170,
+        "inner": 9.6,
+        "outer": 30,
+        "height": 0.34,
+        "seed": 37,
+        "avoid": [
+          "0 -4 8.8",
+          "0 -13 9.2",
+          "-5 -17.5 5",
+          "5 -17.5 5",
+          "-5.5 5 4.6",
+          "5.5 5 4.6",
+          "-15 -9 5",
+          "16 -14 5.5",
+          "0 18 5"
+        ]
+      }
+    },
+    {
+      "model": "realfence",
+      "position": "-9.05 0 7.55",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "9.05 0 7.55",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-9.05 0 4.65",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "9.05 0 4.65",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-9.05 0 1.75",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "9.05 0 1.75",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-9.05 0 -1.15",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "9.05 0 -1.15",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-9.05 0 -4.05",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "9.05 0 -4.05",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-9.05 0 -6.95",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "9.05 0 -6.95",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-9.05 0 -9.85",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "9.05 0 -9.85",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-9.05 0 -12.75",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "9.05 0 -12.75",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-9.05 0 -15.65",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "9.05 0 -15.65",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-9.05 0 -18.55",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "9.05 0 -18.55",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-7.25 0 9.05",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-4.35 0 9.05",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-1.45 0 9.05",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "1.45 0 9.05",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "4.35 0 9.05",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "7.25 0 9.05",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "-15.2 0 -9.5",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realmangotree",
+      "position": "-13.4 0 0.4",
+      "rotation": "0 40 0",
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "model": "realhaybale",
+      "position": "-7.7 0 -9.4",
+      "rotation": "0 20 0",
+      "scale": "1.9 1.9 1.9"
+    },
+    {
+      "model": "realhaybale",
+      "position": "-7.6 0 -10.6",
+      "rotation": "0 28 0",
+      "scale": "1.9 1.9 1.9"
+    },
+    {
+      "model": "realhaybale",
+      "position": "-7.65 0.85 -10.0",
+      "rotation": "0 100 0",
+      "scale": "1.9 1.9 1.9"
+    },
+    {
+      "model": "realwheelbarrow",
+      "position": "-6.9 0 -1.8",
+      "rotation": "0 130 0",
+      "scale": "0.9 0.9 0.9",
+      "castShadow": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "1.5 0 19.5",
+      "rotation": "0 180 0",
+      "scale": "0.9 0.9 0.9",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-9.5 0 14.5",
+      "rotation": "0 300 0",
+      "scale": "1.1 1.1 1.1",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "12.5 0 12",
+      "rotation": "0 160 0",
+      "scale": "1.05 1.05 1.05",
+      "castShadow": false
+    },
+    {
+      "model": "realbananaplant",
+      "position": "-10.6 0 -3.6",
+      "rotation": "0 20 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realbananaplant",
+      "position": "-10.9 0 -15.2",
+      "rotation": "0 200 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realbigjungletree",
+      "position": "17.5 0 -7.5",
+      "rotation": "0 250 0",
+      "scale": "0.95 0.95 0.95",
+      "castShadow": false
+    },
+    {
+      "model": "realbigjungletree",
+      "position": "-13 0 -27",
+      "rotation": "0 130 0",
+      "scale": "1.05 1.05 1.05",
+      "castShadow": false
+    },
+    {
+      "model": "realbigjungletree",
+      "position": "11.5 0 -28.5",
+      "rotation": "0 40 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realbamboo",
+      "position": "11.6 0 -15.5",
+      "rotation": "0 210 0",
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "model": "realbamboo",
+      "position": "-5.5 0 -23.5",
+      "rotation": "0 30 0",
+      "scale": "1.25 1.25 1.25",
+      "castShadow": false
+    },
+    {
+      "model": "realbamboo",
+      "position": "4.5 0 -24.5",
+      "rotation": "0 120 0",
+      "scale": "1.2 1.2 1.2",
+      "castShadow": false
+    },
+    {
+      "model": "realbananaplant",
+      "position": "11.4 0 0.6",
+      "rotation": "0 110 0",
+      "scale": "1.05 1.05 1.05"
+    },
+    {
+      "model": "realboulder",
+      "position": "7.4 0 -19.6",
+      "rotation": "0 60 0",
+      "scale": "2.4 2.4 2.4",
+      "castShadow": false
+    },
+    {
+      "model": "realboulder",
+      "position": "-7.2 0 -20.2",
+      "rotation": "0 190 0",
+      "scale": "1.9 1.9 1.9",
+      "castShadow": false
+    },
+    {
+      "model": "realrocks",
+      "position": "1.2 0 -21",
+      "rotation": "0 80 0",
+      "scale": "2.6 2.6 2.6",
+      "castShadow": false
+    },
+    {
+      "model": "realrocks",
+      "position": "7.6 0 -6.2",
+      "rotation": "0 10 0",
+      "scale": "1.8 1.8 1.8",
+      "castShadow": false
+    },
+    {
+      "model": "realfern",
+      "position": "-3.6 0 -20.8",
+      "rotation": "0 20 0",
+      "scale": "1.6 1.6 1.6",
+      "castShadow": false
+    },
+    {
+      "model": "realfern",
+      "position": "4.4 0 -20.6",
+      "rotation": "0 140 0",
+      "scale": "1.5 1.5 1.5",
+      "castShadow": false
+    },
+    {
+      "model": "realfern",
+      "position": "-0.9 0 -21.4",
+      "rotation": "0 250 0",
+      "scale": "1.4 1.4 1.4",
+      "castShadow": false
+    },
+    {
+      "model": "realfern",
+      "position": "8.1 0 -12.6",
+      "rotation": "0 300 0",
+      "scale": "1.3 1.3 1.3",
+      "castShadow": false
+    },
+    {
+      "model": "realbamboo",
+      "position": "12.4 0 -4.6",
+      "rotation": "0 70 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realboulder",
+      "position": "11 0 3.8",
+      "rotation": "0 120 0",
+      "scale": "1.6 1.6 1.6"
+    },
+    {
+      "model": "realfern",
+      "position": "10.2 0 -9.4",
+      "rotation": "0 40 0",
+      "scale": "1.4 1.4 1.4",
+      "castShadow": false
+    },
+    {
+      "model": "realfern",
+      "position": "10.4 0 -1.6",
+      "rotation": "0 200 0",
+      "scale": "1.3 1.3 1.3",
+      "castShadow": false
+    }
+  ]
+}

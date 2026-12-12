@@ -1,110 +1,500 @@
 {
   "id": "math-lkg-lines-curves",
   "template": "identify",
-  "stage": "tabletop",
+  "stage": "shapeland",
+  "notes": "Six lines on the board in shape land, one at a time, the way the shapes lesson shows a shape. \"Hello kids!\" first. Then each line alone, big and solid, with a bead running along it the way a pencil draws it, and its name on the left in solid letters (STANDING over LINE) with the Hindi on a card: standing, sleeping and slanting, then zigzag, curved and wavy. Every line keeps one colour. The last step hangs all six together, small (\"Look at these lines.\"). Words and layout both come from tools/build/lines.js: change them there.",
   "objects": [
     {
-      "id": "standing",
-      "build": "stroke",
+      "id": "helloWord",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LINES",
+        "height": 0.72,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.35 -5.8"
+    },
+    {
+      "id": "helloHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रेखाएँ",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.78 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordStanding",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STANDING",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.8 -5.8"
+    },
+    {
+      "id": "lineStanding",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LINE",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.2 -5.8"
+    },
+    {
+      "id": "hindiStanding",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खड़ी रेखा",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.62 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "bigStanding",
+      "build": "boldline",
+      "contact": false,
       "params": {
         "kind": "standing",
-        "size": 0.34
+        "size": 1.9,
+        "thick": 0.13,
+        "color": "#d42a20",
+        "trace": true
       },
-      "position": "-0.440 0.520 -0.800",
-      "name": {
-        "en": "Standing",
-        "hi": "खड़ी रेखा"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
     },
     {
-      "id": "sleeping",
-      "build": "stroke",
+      "id": "smallStanding",
+      "build": "boldline",
+      "contact": false,
+      "params": {
+        "kind": "standing",
+        "size": 1.1,
+        "thick": 0.13,
+        "color": "#d42a20"
+      },
+      "position": "-2.5 3.1 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSleeping",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SLEEPING",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.8 -5.8"
+    },
+    {
+      "id": "lineSleeping",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LINE",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.2 -5.8"
+    },
+    {
+      "id": "hindiSleeping",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लेटी रेखा",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.62 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "bigSleeping",
+      "build": "boldline",
+      "contact": false,
       "params": {
         "kind": "sleeping",
-        "size": 0.34
+        "size": 1.9,
+        "thick": 0.13,
+        "color": "#1557d6",
+        "trace": true
       },
-      "position": "0.000 0.520 -0.800",
-      "name": {
-        "en": "Sleeping",
-        "hi": "लेटी रेखा"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
     },
     {
-      "id": "slanting",
-      "build": "stroke",
+      "id": "smallSleeping",
+      "build": "boldline",
+      "contact": false,
+      "params": {
+        "kind": "sleeping",
+        "size": 1.1,
+        "thick": 0.13,
+        "color": "#1557d6"
+      },
+      "position": "0 3.1 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSlanting",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SLANTING",
+        "height": 0.42,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.8 -5.8"
+    },
+    {
+      "id": "lineSlanting",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LINE",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.2 -5.8"
+    },
+    {
+      "id": "hindiSlanting",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तिरछी रेखा",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.62 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "bigSlanting",
+      "build": "boldline",
+      "contact": false,
       "params": {
         "kind": "slanting",
-        "size": 0.34
+        "size": 1.9,
+        "thick": 0.13,
+        "color": "#0f8a32",
+        "trace": true
       },
-      "position": "0.440 0.520 -0.800",
-      "name": {
-        "en": "Slanting",
-        "hi": "तिरछी रेखा"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
     },
     {
-      "id": "zigzag",
-      "build": "stroke",
+      "id": "smallSlanting",
+      "build": "boldline",
+      "contact": false,
+      "params": {
+        "kind": "slanting",
+        "size": 1.1,
+        "thick": 0.13,
+        "color": "#0f8a32"
+      },
+      "position": "2.5 3.1 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordZigzag",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ZIGZAG",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.8 -5.8"
+    },
+    {
+      "id": "lineZigzag",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LINE",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.2 -5.8"
+    },
+    {
+      "id": "hindiZigzag",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टेढ़ी-मेढ़ी रेखा",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.62 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "bigZigzag",
+      "build": "boldline",
+      "contact": false,
       "params": {
         "kind": "zigzag",
-        "size": 0.34
+        "size": 1.9,
+        "thick": 0.13,
+        "color": "#e25a00",
+        "trace": true
       },
-      "position": "-0.440 0.520 -0.800",
-      "name": {
-        "en": "Zigzag",
-        "hi": "टेढ़ी-मेढ़ी रेखा"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
     },
     {
-      "id": "curve",
-      "build": "stroke",
+      "id": "smallZigzag",
+      "build": "boldline",
+      "contact": false,
+      "params": {
+        "kind": "zigzag",
+        "size": 1.1,
+        "thick": 0.13,
+        "color": "#e25a00"
+      },
+      "position": "-2.5 1.7 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCurve",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CURVED",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.8 -5.8"
+    },
+    {
+      "id": "lineCurve",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LINE",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.2 -5.8"
+    },
+    {
+      "id": "hindiCurve",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "वक्र रेखा",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.62 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "bigCurve",
+      "build": "boldline",
+      "contact": false,
       "params": {
         "kind": "curve",
-        "size": 0.34
+        "size": 1.9,
+        "thick": 0.13,
+        "color": "#7b2fbe",
+        "trace": true
       },
-      "position": "0.000 0.520 -0.800",
-      "name": {
-        "en": "Curved",
-        "hi": "वक्र रेखा"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
     },
     {
-      "id": "wavy",
-      "build": "stroke",
+      "id": "smallCurve",
+      "build": "boldline",
+      "contact": false,
+      "params": {
+        "kind": "curve",
+        "size": 1.1,
+        "thick": 0.13,
+        "color": "#7b2fbe"
+      },
+      "position": "0 1.7 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWavy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WAVY",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#00838a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.8 -5.8"
+    },
+    {
+      "id": "lineWavy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LINE",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#00838a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.95 2.2 -5.8"
+    },
+    {
+      "id": "hindiWavy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लहरदार रेखा",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.95 1.62 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "bigWavy",
+      "build": "boldline",
+      "contact": false,
       "params": {
         "kind": "wavy",
-        "size": 0.34
+        "size": 1.9,
+        "thick": 0.13,
+        "color": "#00838a",
+        "trace": true
       },
-      "position": "0.440 0.520 -0.800",
-      "name": {
-        "en": "Wavy",
-        "hi": "लहरदार रेखा"
-      }
+      "position": "1.62 2.4 -6",
+      "arrive": "pop"
+    },
+    {
+      "id": "smallWavy",
+      "build": "boldline",
+      "contact": false,
+      "params": {
+        "kind": "wavy",
+        "size": 1.1,
+        "thick": 0.13,
+        "color": "#00838a"
+      },
+      "position": "2.5 1.7 -6",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "show": [
-        "standing",
-        "sleeping",
-        "slanting"
-      ],
-      "duration": 5000,
+      "duration": 6500,
       "script": {
-        "hi": "ये रेखाएँ देखो।",
-        "en": "Look at these lines.",
-        "mr": "या रेषा बघा.",
-        "or": "ଏହି ରେଖାଗୁଡ଼ିକ ଦେଖ।"
+        "hi": "नमस्ते बच्चो! आज हम रेखाओं के बारे में सीखेंगे।",
+        "en": "Hello kids! Today we will learn about lines.",
+        "mr": "नमस्ते मुलांनो! आज आपण रेषांबद्दल शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ରେଖା ବିଷୟରେ ଶିଖିବା।"
       },
-      "audio": "math-lkg-lines-curves-s01.mp3"
+      "audio": "math-lkg-lines-curves-s01.mp3",
+      "show": [
+        "helloWord",
+        "helloHindi"
+      ]
     },
     {
-      "highlight": "standing",
-      "show": [
-        "standing",
-        "sleeping",
-        "slanting"
-      ],
       "duration": 6000,
       "script": {
         "hi": "यह खड़ी रेखा है।",
@@ -112,15 +502,16 @@
         "mr": "ही उभी रेषा आहे.",
         "or": "ଏହା ଠିଆ ରେଖା।"
       },
-      "audio": "math-lkg-lines-curves-s02.mp3"
+      "audio": "math-lkg-lines-curves-s02.mp3",
+      "highlight": "bigStanding",
+      "show": [
+        "wordStanding",
+        "lineStanding",
+        "hindiStanding",
+        "bigStanding"
+      ]
     },
     {
-      "highlight": "sleeping",
-      "show": [
-        "standing",
-        "sleeping",
-        "slanting"
-      ],
       "duration": 6000,
       "script": {
         "hi": "यह लेटी रेखा है।",
@@ -128,15 +519,16 @@
         "mr": "ही आडवी रेषा आहे.",
         "or": "ଏହା ଶୋଇଥିବା ରେଖା।"
       },
-      "audio": "math-lkg-lines-curves-s03.mp3"
+      "audio": "math-lkg-lines-curves-s03.mp3",
+      "highlight": "bigSleeping",
+      "show": [
+        "wordSleeping",
+        "lineSleeping",
+        "hindiSleeping",
+        "bigSleeping"
+      ]
     },
     {
-      "highlight": "slanting",
-      "show": [
-        "standing",
-        "sleeping",
-        "slanting"
-      ],
       "duration": 6000,
       "script": {
         "hi": "यह तिरछी रेखा है।",
@@ -144,30 +536,16 @@
         "mr": "ही तिरकी रेषा आहे.",
         "or": "ଏହା ତେରଛା ରେଖା।"
       },
-      "audio": "math-lkg-lines-curves-s04.mp3"
+      "audio": "math-lkg-lines-curves-s04.mp3",
+      "highlight": "bigSlanting",
+      "show": [
+        "wordSlanting",
+        "lineSlanting",
+        "hindiSlanting",
+        "bigSlanting"
+      ]
     },
     {
-      "show": [
-        "zigzag",
-        "curve",
-        "wavy"
-      ],
-      "duration": 5000,
-      "script": {
-        "hi": "ये रेखाएँ देखो।",
-        "en": "Look at these lines.",
-        "mr": "या रेषा बघा.",
-        "or": "ଏହି ରେଖାଗୁଡ଼ିକ ଦେଖ।"
-      },
-      "audio": "math-lkg-lines-curves-s05.mp3"
-    },
-    {
-      "highlight": "zigzag",
-      "show": [
-        "zigzag",
-        "curve",
-        "wavy"
-      ],
       "duration": 6000,
       "script": {
         "hi": "यह टेढ़ी-मेढ़ी रेखा है।",
@@ -175,15 +553,16 @@
         "mr": "ही नागमोडी — झिगझॅग रेषा आहे.",
         "or": "ଏହା ଅଙ୍କାବଙ୍କା ରେଖା।"
       },
-      "audio": "math-lkg-lines-curves-s06.mp3"
+      "audio": "math-lkg-lines-curves-s05.mp3",
+      "highlight": "bigZigzag",
+      "show": [
+        "wordZigzag",
+        "lineZigzag",
+        "hindiZigzag",
+        "bigZigzag"
+      ]
     },
     {
-      "highlight": "curve",
-      "show": [
-        "zigzag",
-        "curve",
-        "wavy"
-      ],
       "duration": 6000,
       "script": {
         "hi": "यह वक्र रेखा है।",
@@ -191,15 +570,16 @@
         "mr": "ही वक्र रेषा आहे.",
         "or": "ଏହା ବକ୍ର ରେଖା।"
       },
-      "audio": "math-lkg-lines-curves-s07.mp3"
+      "audio": "math-lkg-lines-curves-s06.mp3",
+      "highlight": "bigCurve",
+      "show": [
+        "wordCurve",
+        "lineCurve",
+        "hindiCurve",
+        "bigCurve"
+      ]
     },
     {
-      "highlight": "wavy",
-      "show": [
-        "zigzag",
-        "curve",
-        "wavy"
-      ],
       "duration": 6000,
       "script": {
         "hi": "यह लहरदार रेखा है।",
@@ -207,7 +587,32 @@
         "mr": "ही लहरी रेषा आहे.",
         "or": "ଏହା ଢେଉଆ ରେଖା।"
       },
-      "audio": "math-lkg-lines-curves-s08.mp3"
+      "audio": "math-lkg-lines-curves-s07.mp3",
+      "highlight": "bigWavy",
+      "show": [
+        "wordWavy",
+        "lineWavy",
+        "hindiWavy",
+        "bigWavy"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "ये रेखाएँ देखो।",
+        "en": "Look at these lines.",
+        "mr": "या रेषा बघा.",
+        "or": "ଏହି ରେଖାଗୁଡ଼ିକ ଦେଖ।"
+      },
+      "audio": "math-lkg-lines-curves-s08.mp3",
+      "show": [
+        "smallStanding",
+        "smallSleeping",
+        "smallSlanting",
+        "smallZigzag",
+        "smallCurve",
+        "smallWavy"
+      ]
     }
   ]
 }

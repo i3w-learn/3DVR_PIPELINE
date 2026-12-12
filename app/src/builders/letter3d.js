@@ -41,6 +41,12 @@
  *           their rounded edges touch and "THREE" reads as one lump.
  *   float   bob and sway once settled (default true)
  *   drop    metres it falls in from (default 6; 0 = just appear)
+ *   wait    seconds it stays unseen before it comes in (default 0): three
+ *           letters shown by one step then land one after another, as the
+ *           voice says them
+ *   slide   metres to the side it comes in from, in place of falling
+ *           (default 0; negative is the child's left): the letters of a word
+ *           slide together from where they stood apart
  */
 
 const FILE = 'lib/fonts/letters-3d.json';
@@ -146,14 +152,19 @@ AFRAME.registerComponent('letter3d', {
     spacing: { type: 'number', default: 0 },
     float: { type: 'boolean', default: true },
     drop: { type: 'number', default: 6 },
+    /** Seconds it stays unseen before it comes in. */
+    wait: { type: 'number', default: 0 },
+    /** Metres to the side it slides in from, in place of falling. */
+    slide: { type: 'number', default: 0 },
   },
 
   async init() {
     this.group = new THREE.Group();
     this.el.setObject3D('mesh', this.group);
     this.time = Math.random() * 10;
-    this.settled = this.data.drop <= 0;
+    this.settled = this.data.drop <= 0 && this.data.slide === 0;
     this.fall = 0;
+    this.waiting = 0;
     this.lit = 0;          // 0 = plain, 1 = highlighted; eased between
     this.wantLit = this.el.hasAttribute('highlight');
 
@@ -276,6 +287,8 @@ AFRAME.registerComponent('letter3d', {
     if (this.settled || this.falling) return;
     this.falling = true;
     this.fall = 0;
+    this.waiting = this.data.wait;
+    if (this.waiting > 0) this.group.visible = false;
   },
 
   tick(_, dt) {
@@ -283,7 +296,15 @@ AFRAME.registerComponent('letter3d', {
     const seconds = dt / 1000;
     this.time += seconds;
 
+    // Its turn has not come yet: unseen, and no shadow on the ground.
+    if (this.falling && this.waiting > 0) {
+      this.waiting -= seconds;
+      if (this.waiting > 0) { this.layShadow(this.data.drop, 0); return; }
+      this.group.visible = true;
+    }
+
     let lift = 0;
+    let shift = 0;
     if (this.falling) {
       this.fall = Math.min(1, this.fall + seconds / 1.4);
       // Ease out with a small overshoot, like a thing settling on a cushion of
@@ -292,7 +313,14 @@ AFRAME.registerComponent('letter3d', {
       const eased = 1 - Math.pow(1 - t, 3);
       const bounce = Math.sin(t * Math.PI) * 0.08;
       lift = this.data.drop * (1 - eased) - bounce;
-      if (t >= 1) { this.falling = false; this.settled = true; }
+      shift = this.data.slide * (1 - eased);
+      if (t >= 1) {
+        this.falling = false;
+        this.settled = true;
+        // Whatever measured the letter while it was still up in the sky (its
+        // touch box, for one) must measure it again now that it has landed.
+        this.el.emit('settled', null, false);
+      }
     }
 
     if (this.settled && this.data.float) {
@@ -301,6 +329,7 @@ AFRAME.registerComponent('letter3d', {
       this.group.rotation.z = Math.sin(this.time * 0.8 + 1) * 0.03;
     }
     this.group.position.y = lift;
+    this.group.position.x = shift;
 
     // Highlight eases in and out rather than snapping, and the halo breathes.
     const target = this.wantLit ? 1 : 0;
@@ -312,7 +341,7 @@ AFRAME.registerComponent('letter3d', {
     this.face.emissiveIntensity = this.lit * (0.18 + breath * 0.12);
     this.sideMat.emissiveIntensity = this.lit * 0.08;
 
-    this.layShadow(lift);
+    this.layShadow(lift, shift);
   },
 
   /**
@@ -321,11 +350,11 @@ AFRAME.registerComponent('letter3d', {
    * breathes a little with the bob — smaller and darker as the letter dips,
    * wider and paler as it rises, which is how the eye judges height.
    */
-  layShadow(lift) {
+  layShadow(lift, shift = 0) {
     const under = this.under;
     if (!under) return;
     const el = this.el.object3D;
-    const begun = this.settled || this.falling;
+    const begun = (this.settled || this.falling) && !(this.waiting > 0);
     under.visible = el.visible && begun;
     if (!under.visible) return;
 
@@ -337,7 +366,7 @@ AFRAME.registerComponent('letter3d', {
     under.scale.set(this.underSize.x * el.scale.x * spread, this.underSize.z * el.scale.z * spread, 1);
     // On the ground (taken as y = 0, as every land's is), and clear of the
     // sheets a land lays on it: the beach's wet sand is 3.5 cm up.
-    under.position.set(el.position.x, 0.05 - (el.parent?.position.y ?? 0), el.position.z);
+    under.position.set(el.position.x + shift, 0.05 - (el.parent?.position.y ?? 0), el.position.z);
     under.rotation.z = el.rotation.y + this.group.rotation.y; // turn with the sway
   },
 

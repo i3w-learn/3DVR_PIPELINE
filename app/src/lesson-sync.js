@@ -58,6 +58,12 @@ export class LessonSync {
   #template = null;
   #onChoice = null;
   #narrationTimer = null;
+
+  /** Holds a step's voice back until the child has walked to where the step is (see `#walkTo`). */
+  #voiceTimer = null;
+
+  /** The step the child was last stood at in this lesson, or null: the first place is arrived at, not walked to. */
+  #stoodAt = null;
   #awaiting = null;
   #loaded = null; // { lesson, stage } currently built
   #skyColour = null; // remembered so blackout can be undone
@@ -191,10 +197,16 @@ export class LessonSync {
   #clear() {
     const { stage, voice, sfx } = this.#elements;
     clearTimeout(this.#narrationTimer);
+    clearTimeout(this.#voiceTimer);
     for (const channel of [voice, sfx]) channel?.components?.sound?.stopSound();
     if (this.#template) this.#template.teardown(stage);
     this.#template = null;
     this.#loaded = null;
+    // A lesson that walked the child through its land leaves the land slid
+    // away from the middle. Put it back: what is shown next (the menu of
+    // lands, another lesson) is laid out round the middle.
+    stage?.components?.travel?.go('0 0 0', { atOnce: true });
+    this.#stoodAt = null;
   }
 
   /** The fade, if this build has one. Absent is not an error — just no fade. */
@@ -206,6 +218,7 @@ export class LessonSync {
     const { stage: stageEl } = this.#elements;
 
     if (this.#template) this.#template.teardown(stageEl);
+    this.#stoodAt = null;
 
     const loaded = await loadLesson(lessonId);
     this.#template = getTemplate(loaded.lesson.template);
@@ -503,12 +516,51 @@ export class LessonSync {
     this.#template.applyStep(stage, this.#loaded, stepIndex);
 
     const step = this.#loaded.lesson.steps[stepIndex];
+
+    // A step may be somewhere else in the land. The child is walked there
+    // first and told about it once they have arrived: a voice naming the
+    // carrots while the carrots are still twenty metres off teaches nothing.
+    const walk = this.#walkTo(stage, stepIndex);
+    clearTimeout(this.#voiceTimer);
+
     if (!step?.audio) return; // teacher is reading `script` aloud instead
 
     // Language is a folder, never part of the filename, and it comes from the
     // session rather than the lesson — which is why adding a language never
     // reopens a lesson file.
-    play(voice, `assets/audio/${this.#session.lang}/${step.audio}`);
+    const say = () => play(voice, `assets/audio/${this.#session.lang}/${step.audio}`);
+    if (walk > 0) this.#voiceTimer = setTimeout(say, walk);
+    else say();
+  }
+
+  /**
+   * Stand the child where this step is (`stand` in the step, in the land's
+   * own space), and say how long getting there takes, in milliseconds.
+   *
+   * A step that names no place is at the middle of the land, where every
+   * lesson has always been, so a lesson that never says `stand` never moves,
+   * and one that follows a farm walk starts from the middle again.
+   *
+   * The child WALKS only from one step to the next one, by the points that
+   * step names in `via`, and back from a step to the one before it by the
+   * same points the other way round. Any other move (three steps on, back to
+   * the start) is a skip: nobody laid a path for it, so the view goes dark
+   * and the child is there.
+   */
+  #walkTo(stage, stepIndex) {
+    if (!stage.hasAttribute('travel')) stage.setAttribute('travel', '');
+    const travel = stage.components?.travel;
+    if (!travel) return 0;
+
+    const { steps } = this.#loaded.lesson;
+    const step = steps[stepIndex];
+    const from = this.#stoodAt;
+    this.#stoodAt = stepIndex;
+
+    if (from === null) return travel.go(step?.stand, { atOnce: true });
+    if (stepIndex === from + 1) return travel.go(step?.stand, { via: step?.via ?? [] });
+    if (stepIndex === from - 1) return travel.go(step?.stand, { via: [...(steps[from]?.via ?? [])].reverse() });
+    return travel.go(step?.stand, { jump: true });
   }
 
   /** Transient actions that are not state, so they are never retained. */

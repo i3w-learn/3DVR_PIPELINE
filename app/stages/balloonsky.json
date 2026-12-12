@@ -1,0 +1,113 @@
+{
+  "id": "balloonsky",
+  "_comment": "The place of the balloon ride lesson (evs-ukg-balloon-ride): the basket of app/stages/sky.json, which the sky demo also uses and so is not changed, over a real land in place of the drawn one. The child sits in the same basket, at the same height off its floor, and is never moved. The land is thirty metres below (`landbelow`, at y = -30): photographed grass to the horizon, real trees with their shadows (`grovebelow`), a line of hazy hills far off (`ridgebelow`). It is bare on purpose: the river, the fields, the village and the road are the lesson's own things and arrive one at a time (tools/build/balloonride.js). The sun is low and to the side, and far stronger than the sky, so a house down there throws a long dark shadow across the grass.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.4,
+    "turn": 5,
+    "_comment": "As in the fruit market: turned so the bright spot in the photographed sky is where the sun light comes from, and dimmed so the sun, not the sky, lights the land: that is what makes a shadow dark."
+  },
+  "sun": {
+    "position": "31.8 25.6 18.9",
+    "color": "#fff1dc",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's right, a little behind them, as in the snow camp: the sides of things that face the child are in the sun, and their shadows lie to the left and away, on ground the child looks down on. Forty-five metres out, not the usual eighteen, because the shadow box below is wide and its depth is measured from here."
+  },
+  "light": {
+    "sky": "#e8f2f8",
+    "ground": "#9fb08a",
+    "intensity": 0.15
+  },
+  "shadows": true,
+  "fog": {
+    "color": "#cdd6e0",
+    "near": 230,
+    "far": 1150
+  },
+  "shadow": {
+    "extent": 56,
+    "mapSize": 3072,
+    "centre": "6 -30 -120",
+    "_comment": "The box is down on the land and out in front, round the village and the bus: that is where the things that throw shadows stand. Nothing in the basket is in it."
+  },
+  "start": {
+    "position": "0 1.2 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "balloon",
+      "position": "0 0 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 5.2,
+        "basket": 1.8,
+        "rim": 0.72
+      }
+    },
+    {
+      "build": "wickerlining",
+      "position": "0 0 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "basket": 1.8,
+        "rim": 0.72,
+        "_comment": "The same basket and rim as the balloon above: this is its walls and floor in woven cane."
+      }
+    },
+    {
+      "build": "landbelow",
+      "position": "0 -30 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 1500,
+        "tile": 11,
+        "sky": 0.8,
+        "seed": 4
+      }
+    },
+    {
+      "build": "ridgebelow",
+      "position": "0 -30 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 880,
+        "height": 110,
+        "color": "#56766c",
+        "foot": "#7c9670",
+        "seed": 5
+      }
+    },
+    {
+      "build": "grovebelow",
+      "position": "0 -30 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realmangotreefar",
+        "height": 10,
+        "shade": "-1.242 -0.737",
+        "seed": 3,
+        "patches": [
+          "-118 -120 30 55 11",
+          "-150 -270 55 60 12",
+          "2 -216 22 15 7",
+          "102 -150 28 48 10",
+          "125 -300 48 55 11",
+          "-2 -335 14 38 6",
+          "96 -52 18 22 4"
+        ],
+        "_comment": "Patches of trees, each \"x z rx rz count\", kept off the river (on the left), the road (on the right), the fields and the village (in the middle), which the lesson lays down."
+      }
+    }
+  ]
+}

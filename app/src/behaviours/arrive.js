@@ -26,8 +26,11 @@
  * end, and `showName` waits for it.
  *
  * Schema:
- *   how       walk | fly | leap | fall | launch | pop   (default pop)
- *   from      metres away it starts (walk, fly), or up (fall), or down (leap)
+ *   how       walk | fly | leap | fall | launch | float | sink | pop   (default pop)
+ *   from      metres away it starts (walk, fly), or up (fall), or down (leap);
+ *             for float and sink, metres over the water it is dropped from
+ *   depth     sink: metres of water over the place it comes to rest;
+ *             float: metres it goes under before it bobs back up
  *   side      -1 | 1: which side a walker or flyer comes in from (default 1, the child's right)
  *   duration  seconds the arrival takes
  *   again     seconds between repeats, for a leap that keeps leaping (0 = once)
@@ -40,6 +43,10 @@ const HOW = {
   fly:    { from: 12, duration: 3.5 },
   leap:   { from: 1.6, duration: 1.8, again: 5 },
   fall:   { from: 3.2, duration: 0.9 },
+  // Dropped into water (sink and float, gk-ukg-sink-float): it falls to the
+  // water, and then either bobs on the top or goes slowly to the bottom.
+  float:  { from: 1.6, duration: 3.0 },
+  sink:   { from: 1.6, duration: 4.4 },
   launch: { from: 0, duration: 2.6 },
 };
 
@@ -54,6 +61,7 @@ AFRAME.registerComponent('arrive', {
     duration: { type: 'number', default: NaN },
     again: { type: 'number', default: NaN },
     idle: { type: 'string', default: '' },
+    depth: { type: 'number', default: NaN },
   },
 
   init() {
@@ -149,6 +157,42 @@ AFRAME.registerComponent('arrive', {
         else { const u = (t - 0.7) / 0.3; y = Math.sin(u * Math.PI) * 0.12 * h; }
         o.position.set(home.x, home.y + y, home.z);
         o.rotation.y = this.homeYaw + t * 0.6;
+        break;
+      }
+      case 'float': {
+        // Dropped into water: it falls, goes a little way under, and bobs
+        // back up to lie on the top, which is where the lesson put it.
+        const h = this.from;
+        const dip = Number.isFinite(this.data.depth) ? this.data.depth : h * 0.12;
+        let y = 0;
+        let rock = 0;
+        if (t < 0.2) { const u = t / 0.2; y = h * (1 - u * u); }
+        else {
+          const s = (t - 0.2) / 0.8;
+          const dying = Math.exp(-3.5 * s);
+          y = -dip * dying * Math.sin(s * Math.PI * 5);
+          rock = dying * Math.sin(s * Math.PI * 4) * 0.14;
+        }
+        o.position.set(home.x, home.y + y, home.z);
+        o.rotation.set(this.homeTilt.x, this.homeYaw, this.homeTilt.z + rock);
+        break;
+      }
+      case 'sink': {
+        // Dropped into water: it falls to the top of the water, which is
+        // `depth` metres over where the lesson put it, and from there it goes
+        // down slowly, rocking a little, and comes to rest on the bottom.
+        const h = this.from;
+        const deep = Number.isFinite(this.data.depth) ? this.data.depth : 0.5;
+        let y = 0;
+        let sway = 0;
+        if (t < 0.14) { const u = t / 0.14; y = deep + h * (1 - u * u); }
+        else {
+          const s = (t - 0.14) / 0.86;
+          y = deep * Math.pow(1 - s, 1.5);
+          sway = Math.sin(s * Math.PI * 3) * (1 - s);
+        }
+        o.position.set(home.x + sway * deep * 0.06, home.y + y, home.z);
+        o.rotation.set(this.homeTilt.x, this.homeYaw, this.homeTilt.z + sway * 0.16);
         break;
       }
       case 'launch': {
