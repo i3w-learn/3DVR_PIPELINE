@@ -1,144 +1,456 @@
 {
   "id": "hin-ukg-matra",
   "template": "match",
-  "stage": "tabletop",
+  "stage": "beach",
+  "link": false,
+  "notes": "The Hindi matras on the letter beach, after the vowels and the consonants. \"Hello kids!\" first, under the title, then क alone (\"Keep it in mind.\"). Then each of six matras (ा ि ी ु े ो) in three steps: क in the sky with the matra beside it on a card (\"This is the aa matra.\"), the two joined on a third card (\"क with the aa matra makes का.\"), and the joined letter alone and big with one real thing whose name begins with it arriving on the sand (\"का for काजू\"): काजू, किताब, कीड़ा, कुत्ता, केला, कोट. क is a solid letter as on the rest of the beach; whatever carries a matra is a card drawn by the browser, because only the browser joins a matra to its consonant correctly. Words and layout both come from tools/build/matra.js: change them there.",
+  "budget": {
+    "triangles": 285000,
+    "drawCalls": 120,
+    "why": "Six matras, each with its card, the joined letter twice (beside क, and big on its own) and the thing that arrives for it, but a step shows three cards at most, or one card and one thing; the checker counts them all at once. The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset."
+  },
   "objects": [
     {
-      "id": "base",
+      "id": "title1",
+      "build": "letter3d",
+      "params": {
+        "char": "HINDI",
+        "height": 1.07,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "spacing": 0.07
+      },
+      "position": "0 4.519 -6.8"
+    },
+    {
+      "id": "title2",
+      "build": "letter3d",
+      "params": {
+        "char": "MATRAS",
+        "height": 1.07,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "spacing": 0.07
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "titleHindi",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हिंदी की मात्राएँ",
+        "height": 0.9,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.7 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "base",
+      "build": "letter3d",
       "params": {
         "char": "क",
-        "height": 0.2
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
       },
-      "position": "-0.420 0.520 -0.850"
+      "position": "0 3 -6.8"
     },
     {
-      "id": "m1",
-      "build": "glyph",
+      "id": "beside",
+      "build": "letter3d",
       "params": {
-        "char": "ा",
-        "height": 0.2,
-        "card": "#eaf4ea"
+        "char": "क",
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#cf1414"
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "-2.75 3.65 -6.8"
     },
     {
-      "id": "j1",
+      "id": "m1sign",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ा ",
+        "height": 2.4,
+        "ink": "#1557d6",
+        "card": "#fff3b0",
+        "width": 2.4
+      },
+      "position": "-0.15 3.1 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "m1joined",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "का",
-        "height": 0.22,
-        "card": "#fdf0d5"
+        "height": 2.4,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "2.65 3.1 -6.8",
+      "arrive": "pop"
     },
     {
-      "id": "m2",
+      "id": "m1alone",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "ि",
-        "height": 0.2,
-        "card": "#eaf4ea"
+        "char": "का",
+        "height": 3.3,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "0 2.9 -6.8",
+      "arrive": "pop"
     },
     {
-      "id": "j2",
+      "id": "m1thing",
+      "model": "realcashew",
+      "position": "0.1 0 -3",
+      "scale": "20 20 20",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Cashew",
+        "hi": "काजू",
+        "mr": "काजू",
+        "or": "କାଜୁ"
+      }
+    },
+    {
+      "id": "m2sign",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ि ",
+        "height": 2.4,
+        "ink": "#0f8a32",
+        "card": "#fff3b0",
+        "width": 2.4
+      },
+      "position": "-0.15 3.1 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "m2joined",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "कि",
-        "height": 0.22,
-        "card": "#fdf0d5"
+        "height": 2.4,
+        "ink": "#0f8a32",
+        "card": "#fff3b0"
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "2.65 3.1 -6.8",
+      "arrive": "pop"
     },
     {
-      "id": "m3",
+      "id": "m2alone",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "ी",
-        "height": 0.2,
-        "card": "#eaf4ea"
+        "char": "कि",
+        "height": 3.3,
+        "ink": "#0f8a32",
+        "card": "#fff3b0"
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "0 2.9 -6.8",
+      "arrive": "pop"
     },
     {
-      "id": "j3",
+      "id": "m2thing",
+      "model": "realbook",
+      "position": "0.1 0 -3",
+      "rotation": "70 0 0",
+      "scale": "3.4 3.4 3.4",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.45,
+      "name": {
+        "en": "Book",
+        "hi": "किताब",
+        "mr": "पुस्तक",
+        "or": "ବହି"
+      }
+    },
+    {
+      "id": "m3sign",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ी ",
+        "height": 2.4,
+        "ink": "#e25a00",
+        "card": "#fff3b0",
+        "width": 2.4
+      },
+      "position": "-0.15 3.1 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "m3joined",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "की",
-        "height": 0.22,
-        "card": "#fdf0d5"
+        "height": 2.4,
+        "ink": "#e25a00",
+        "card": "#fff3b0"
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "2.65 3.1 -6.8",
+      "arrive": "pop"
     },
     {
-      "id": "m4",
+      "id": "m3alone",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "ु",
-        "height": 0.2,
-        "card": "#eaf4ea"
+        "char": "की",
+        "height": 3.3,
+        "ink": "#e25a00",
+        "card": "#fff3b0"
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "0 2.9 -6.8",
+      "arrive": "pop"
     },
     {
-      "id": "j4",
+      "id": "m3thing",
+      "model": "realladybug",
+      "position": "0.1 0 -3",
+      "rotation": "0 30 0",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Insect",
+        "hi": "कीड़ा",
+        "mr": "किडा",
+        "or": "ପୋକ"
+      }
+    },
+    {
+      "id": "m4sign",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ु ",
+        "height": 2.4,
+        "ink": "#7b2fbe",
+        "card": "#fff3b0",
+        "width": 2.4
+      },
+      "position": "-0.15 3.1 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "m4joined",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "कु",
-        "height": 0.22,
-        "card": "#fdf0d5"
+        "height": 2.4,
+        "ink": "#7b2fbe",
+        "card": "#fff3b0"
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "2.65 3.1 -6.8",
+      "arrive": "pop"
     },
     {
-      "id": "m5",
+      "id": "m4alone",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "े",
-        "height": 0.2,
-        "card": "#eaf4ea"
+        "char": "कु",
+        "height": 3.3,
+        "ink": "#7b2fbe",
+        "card": "#fff3b0"
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "0 2.9 -6.8",
+      "arrive": "pop"
     },
     {
-      "id": "j5",
+      "id": "m4thing",
+      "model": "realdog",
+      "position": "0.1 0 -3.4",
+      "scale": "1.6 1.6 1.6",
+      "clip": "Animation",
+      "sound": "dog.mp3",
+      "arrive": {
+        "how": "walk",
+        "side": -1,
+        "from": 8,
+        "duration": 4
+      },
+      "ring": 0.85,
+      "name": {
+        "en": "Dog",
+        "hi": "कुत्ता",
+        "mr": "कुत्रा",
+        "or": "କୁକୁର"
+      }
+    },
+    {
+      "id": "m5sign",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " े ",
+        "height": 2.4,
+        "ink": "#d6156f",
+        "card": "#fff3b0",
+        "width": 2.4
+      },
+      "position": "-0.15 3.1 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "m5joined",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "के",
-        "height": 0.22,
-        "card": "#fdf0d5"
+        "height": 2.4,
+        "ink": "#d6156f",
+        "card": "#fff3b0"
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "2.65 3.1 -6.8",
+      "arrive": "pop"
     },
     {
-      "id": "m6",
+      "id": "m5alone",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "ो",
-        "height": 0.2,
-        "card": "#eaf4ea"
+        "char": "के",
+        "height": 3.3,
+        "ink": "#d6156f",
+        "card": "#fff3b0"
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "0 2.9 -6.8",
+      "arrive": "pop"
     },
     {
-      "id": "j6",
+      "id": "m5thing",
+      "model": "realbanana",
+      "position": "0.1 0 -3",
+      "scale": "6 6 6",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.5,
+      "name": {
+        "en": "Banana",
+        "hi": "केला",
+        "mr": "केळं",
+        "or": "କଦଳୀ"
+      }
+    },
+    {
+      "id": "m6sign",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ो ",
+        "height": 2.4,
+        "ink": "#00838a",
+        "card": "#fff3b0",
+        "width": 2.4
+      },
+      "position": "-0.15 3.1 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "m6joined",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "को",
-        "height": 0.22,
-        "card": "#fdf0d5"
+        "height": 2.4,
+        "ink": "#00838a",
+        "card": "#fff3b0"
       },
-      "position": "0.420 0.520 -0.850"
+      "position": "2.65 3.1 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "m6alone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "को",
+        "height": 3.3,
+        "ink": "#00838a",
+        "card": "#fff3b0"
+      },
+      "position": "0 2.9 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "m6thing",
+      "model": "realcoat",
+      "position": "0.1 0 -3.4",
+      "scale": "1.2 1.2 1.2",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.6,
+      "name": {
+        "en": "Coat",
+        "hi": "कोट",
+        "mr": "कोट",
+        "or": "କୋଟ"
+      }
     }
   ],
   "steps": [
     {
-      "highlight": "base",
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो, मात्राएँ सीखें।",
+        "en": "Hello kids! Let us learn the matras.",
+        "mr": "नमस्ते मुलांनो! चला, मात्रा शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ମାତ୍ରା ଶିଖିବା।"
+      },
+      "audio": "hin-ukg-matra-s01.mp3",
       "show": [
-        "base"
-      ],
+        "title1",
+        "title2",
+        "titleHindi"
+      ]
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह क है। इसे याद रखो।",
@@ -146,14 +458,13 @@
         "mr": "हे क आहे. हे लक्षात ठेवा.",
         "or": "ଏହା क। ଏହାକୁ ମନେ ରଖ।"
       },
-      "audio": "hin-ukg-matra-s01.mp3"
+      "audio": "hin-ukg-matra-s02.mp3",
+      "show": [
+        "base"
+      ],
+      "highlight": "base"
     },
     {
-      "highlight": "m1",
-      "show": [
-        "base",
-        "m1"
-      ],
       "duration": 6000,
       "script": {
         "hi": "यह ा मात्रा है।",
@@ -161,16 +472,13 @@
         "mr": "ही ा मात्रा आहे.",
         "or": "ଏହା ा ମାତ୍ରା।"
       },
-      "audio": "hin-ukg-matra-s02.mp3"
+      "audio": "hin-ukg-matra-s03.mp3",
+      "show": [
+        "beside",
+        "m1sign"
+      ]
     },
     {
-      "highlight": "j1",
-      "partner": "m1",
-      "show": [
-        "base",
-        "m1",
-        "j1"
-      ],
       "duration": 7000,
       "script": {
         "hi": "क में ा मात्रा लगी — का।",
@@ -178,14 +486,29 @@
         "mr": "क ला ा मात्रा लागली — का.",
         "or": "क ରେ ा ମାତ୍ରା ଲାଗିଲା — का।"
       },
-      "audio": "hin-ukg-matra-s03.mp3"
+      "audio": "hin-ukg-matra-s04.mp3",
+      "show": [
+        "beside",
+        "m1sign",
+        "m1joined"
+      ]
     },
     {
-      "highlight": "m2",
+      "duration": 5500,
+      "script": {
+        "hi": "का से काजू।",
+        "en": "का for काजू — a cashew.",
+        "mr": "का — काजू.",
+        "or": "का — काजू, ମାନେ କାଜୁ।"
+      },
+      "audio": "hin-ukg-matra-s05.mp3",
       "show": [
-        "base",
-        "m2"
+        "m1alone",
+        "m1thing"
       ],
+      "highlight": "m1thing"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह ि मात्रा है।",
@@ -193,16 +516,13 @@
         "mr": "ही ि मात्रा आहे.",
         "or": "ଏହା ि ମାତ୍ରା।"
       },
-      "audio": "hin-ukg-matra-s04.mp3"
+      "audio": "hin-ukg-matra-s06.mp3",
+      "show": [
+        "beside",
+        "m2sign"
+      ]
     },
     {
-      "highlight": "j2",
-      "partner": "m2",
-      "show": [
-        "base",
-        "m2",
-        "j2"
-      ],
       "duration": 7000,
       "script": {
         "hi": "क में ि मात्रा लगी — कि।",
@@ -210,14 +530,29 @@
         "mr": "क ला ि मात्रा लागली — कि.",
         "or": "क ରେ ि ମାତ୍ରା ଲାଗିଲା — कि।"
       },
-      "audio": "hin-ukg-matra-s05.mp3"
+      "audio": "hin-ukg-matra-s07.mp3",
+      "show": [
+        "beside",
+        "m2sign",
+        "m2joined"
+      ]
     },
     {
-      "highlight": "m3",
+      "duration": 5500,
+      "script": {
+        "hi": "कि से किताब।",
+        "en": "कि for किताब — a book.",
+        "mr": "कि — किताब, म्हणजे पुस्तक.",
+        "or": "कि — किताब, ମାନେ ବହି।"
+      },
+      "audio": "hin-ukg-matra-s08.mp3",
       "show": [
-        "base",
-        "m3"
+        "m2alone",
+        "m2thing"
       ],
+      "highlight": "m2thing"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह ी मात्रा है।",
@@ -225,16 +560,13 @@
         "mr": "ही ी मात्रा आहे.",
         "or": "ଏହା ी ମାତ୍ରା।"
       },
-      "audio": "hin-ukg-matra-s06.mp3"
+      "audio": "hin-ukg-matra-s09.mp3",
+      "show": [
+        "beside",
+        "m3sign"
+      ]
     },
     {
-      "highlight": "j3",
-      "partner": "m3",
-      "show": [
-        "base",
-        "m3",
-        "j3"
-      ],
       "duration": 7000,
       "script": {
         "hi": "क में ी मात्रा लगी — की।",
@@ -242,14 +574,29 @@
         "mr": "क ला ी मात्रा लागली — की.",
         "or": "क ରେ ी ମାତ୍ରା ଲାଗିଲା — की।"
       },
-      "audio": "hin-ukg-matra-s07.mp3"
+      "audio": "hin-ukg-matra-s10.mp3",
+      "show": [
+        "beside",
+        "m3sign",
+        "m3joined"
+      ]
     },
     {
-      "highlight": "m4",
+      "duration": 5500,
+      "script": {
+        "hi": "की से कीड़ा।",
+        "en": "की for कीड़ा — an insect.",
+        "mr": "की — कीड़ा, म्हणजे किडा.",
+        "or": "की — कीड़ा, ମାନେ ପୋକ।"
+      },
+      "audio": "hin-ukg-matra-s11.mp3",
       "show": [
-        "base",
-        "m4"
+        "m3alone",
+        "m3thing"
       ],
+      "highlight": "m3thing"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह ु मात्रा है।",
@@ -257,16 +604,13 @@
         "mr": "ही ु मात्रा आहे.",
         "or": "ଏହା ु ମାତ୍ରା।"
       },
-      "audio": "hin-ukg-matra-s08.mp3"
+      "audio": "hin-ukg-matra-s12.mp3",
+      "show": [
+        "beside",
+        "m4sign"
+      ]
     },
     {
-      "highlight": "j4",
-      "partner": "m4",
-      "show": [
-        "base",
-        "m4",
-        "j4"
-      ],
       "duration": 7000,
       "script": {
         "hi": "क में ु मात्रा लगी — कु।",
@@ -274,14 +618,29 @@
         "mr": "क ला ु मात्रा लागली — कु.",
         "or": "क ରେ ु ମାତ୍ରା ଲାଗିଲା — कु।"
       },
-      "audio": "hin-ukg-matra-s09.mp3"
+      "audio": "hin-ukg-matra-s13.mp3",
+      "show": [
+        "beside",
+        "m4sign",
+        "m4joined"
+      ]
     },
     {
-      "highlight": "m5",
+      "duration": 5500,
+      "script": {
+        "hi": "कु से कुत्ता।",
+        "en": "कु for कुत्ता — a dog.",
+        "mr": "कु — कुत्ता, म्हणजे कुत्रा.",
+        "or": "कु — कुत्ता, ମାନେ କୁକୁର।"
+      },
+      "audio": "hin-ukg-matra-s14.mp3",
       "show": [
-        "base",
-        "m5"
+        "m4alone",
+        "m4thing"
       ],
+      "highlight": "m4thing"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह े मात्रा है।",
@@ -289,16 +648,13 @@
         "mr": "ही े मात्रा आहे.",
         "or": "ଏହା े ମାତ୍ରା।"
       },
-      "audio": "hin-ukg-matra-s10.mp3"
+      "audio": "hin-ukg-matra-s15.mp3",
+      "show": [
+        "beside",
+        "m5sign"
+      ]
     },
     {
-      "highlight": "j5",
-      "partner": "m5",
-      "show": [
-        "base",
-        "m5",
-        "j5"
-      ],
       "duration": 7000,
       "script": {
         "hi": "क में े मात्रा लगी — के।",
@@ -306,14 +662,29 @@
         "mr": "क ला े मात्रा लागली — के.",
         "or": "क ରେ े ମାତ୍ରା ଲାଗିଲା — के।"
       },
-      "audio": "hin-ukg-matra-s11.mp3"
+      "audio": "hin-ukg-matra-s16.mp3",
+      "show": [
+        "beside",
+        "m5sign",
+        "m5joined"
+      ]
     },
     {
-      "highlight": "m6",
+      "duration": 5500,
+      "script": {
+        "hi": "के से केला।",
+        "en": "के for केला — a banana.",
+        "mr": "के — केला, म्हणजे केळं.",
+        "or": "के — केला, ମାନେ କଦଳୀ।"
+      },
+      "audio": "hin-ukg-matra-s17.mp3",
       "show": [
-        "base",
-        "m6"
+        "m5alone",
+        "m5thing"
       ],
+      "highlight": "m5thing"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह ो मात्रा है।",
@@ -321,16 +692,13 @@
         "mr": "ही ो मात्रा आहे.",
         "or": "ଏହା ो ମାତ୍ରା।"
       },
-      "audio": "hin-ukg-matra-s12.mp3"
+      "audio": "hin-ukg-matra-s18.mp3",
+      "show": [
+        "beside",
+        "m6sign"
+      ]
     },
     {
-      "highlight": "j6",
-      "partner": "m6",
-      "show": [
-        "base",
-        "m6",
-        "j6"
-      ],
       "duration": 7000,
       "script": {
         "hi": "क में ो मात्रा लगी — को।",
@@ -338,7 +706,27 @@
         "mr": "क ला ो मात्रा लागली — को.",
         "or": "क ରେ ो ମାତ୍ରା ଲାଗିଲା — को।"
       },
-      "audio": "hin-ukg-matra-s13.mp3"
+      "audio": "hin-ukg-matra-s19.mp3",
+      "show": [
+        "beside",
+        "m6sign",
+        "m6joined"
+      ]
+    },
+    {
+      "duration": 5500,
+      "script": {
+        "hi": "को से कोट।",
+        "en": "को for कोट — a coat.",
+        "mr": "को — कोट.",
+        "or": "को — कोट, ମାନେ କୋଟ।"
+      },
+      "audio": "hin-ukg-matra-s20.mp3",
+      "show": [
+        "m6alone",
+        "m6thing"
+      ],
+      "highlight": "m6thing"
     }
   ]
 }
