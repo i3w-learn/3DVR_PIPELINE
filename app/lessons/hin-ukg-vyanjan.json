@@ -1,333 +1,1431 @@
 {
   "id": "hin-ukg-vyanjan",
-  "template": "identify",
-  "stage": "tabletop",
+  "template": "match",
+  "stage": "beach",
+  "link": false,
+  "next": "hin-ukg-matra",
+  "notes": "The Hindi consonants on the letter beach, the way the English alphabet is taught there. \"Hello kids!\" first, under the title. Each of the seven groups opens with its letters falling into the sky together (\"Now look at the ka group.\"). Then each consonant in two steps: it drops out of the sky alone, as big as a door (\"This is क.\"), and one real thing whose name begins with it arrives on the sand under it (\"क for कमल\"): कमल, खरगोश, गमला, घर · चम्मच, छाता, जहाज़, झंडा · टमाटर, ठेला, डमरू, ढोल · तरबूज़, थाली, दरवाज़ा, धनुष, नारियल · पतंग, फल, बतख, भालू, मछली · याक, रेल, लट्टू, वन · शेर, षट्कोण, सेब, हाथी. ङ, ञ and ण have one step and no thing: no Hindi word begins with them. Runs on into the matras. Words and layout both come from tools/build/vyanjan.js: change them there.",
+  "budget": {
+    "triangles": 500000,
+    "drawCalls": 200,
+    "why": "Thirty-three consonants are each placed twice (small in the row of their group, and big on their own) with the thing that arrives for each, but a step shows one row or one consonant and at most one thing; the checker counts them all at once (about 475,000, most of it thirty things that are never on show together). The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset."
+  },
   "objects": [
     {
-      "id": "v1",
+      "id": "title1",
+      "build": "letter3d",
+      "params": {
+        "char": "HINDI",
+        "height": 0.61,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "spacing": 0.07
+      },
+      "position": "0 3.866 -6.8"
+    },
+    {
+      "id": "title2",
+      "build": "letter3d",
+      "params": {
+        "char": "CONSONANTS",
+        "height": 0.61,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "spacing": 0.07
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "titleHindi",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हिंदी के व्यंजन",
+        "height": 0.9,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.7 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "group1c1",
+      "build": "letter3d",
       "params": {
         "char": "क",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#cf1414"
       },
-      "position": "-0.460 0.520 -0.850"
+      "position": "-1.9 4.9 -6.8"
     },
     {
-      "id": "v2",
-      "build": "glyph",
+      "id": "group1c2",
+      "build": "letter3d",
       "params": {
         "char": "ख",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#1557d6",
+        "wait": 0.55
       },
-      "position": "-0.230 0.520 -0.850"
+      "position": "0.216 4.9 -6.8"
     },
     {
-      "id": "v3",
-      "build": "glyph",
+      "id": "group1c3",
+      "build": "letter3d",
       "params": {
         "char": "ग",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#0f8a32",
+        "wait": 1.1
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "2.116 4.9 -6.8"
     },
     {
-      "id": "v4",
-      "build": "glyph",
+      "id": "group1c4",
+      "build": "letter3d",
       "params": {
         "char": "घ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#e25a00",
+        "wait": 1.65
       },
-      "position": "0.230 0.520 -0.850"
+      "position": "-0.911 2.6 -6.8"
     },
     {
-      "id": "v5",
-      "build": "glyph",
+      "id": "group1c5",
+      "build": "letter3d",
       "params": {
         "char": "ङ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#7b2fbe",
+        "wait": 2.2
       },
-      "position": "0.460 0.520 -0.850"
+      "position": "0.846 2.6 -6.8"
     },
     {
-      "id": "v6",
-      "build": "glyph",
+      "id": "c1",
+      "build": "letter3d",
+      "params": {
+        "char": "क",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c1thing",
+      "model": "reallotus",
+      "position": "0.1 0 -3",
+      "scale": "2.4 2.4 2.4",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.7,
+      "name": {
+        "en": "Lotus",
+        "hi": "कमल",
+        "mr": "कमळ",
+        "or": "ପଦ୍ମ"
+      }
+    },
+    {
+      "id": "c2",
+      "build": "letter3d",
+      "params": {
+        "char": "ख",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c2thing",
+      "model": "realrabbit",
+      "position": "0.1 0 -3",
+      "scale": "2.4 2.4 2.4",
+      "clip": "Rabbit|jackrabbit_walk_fwd_01",
+      "arrive": {
+        "how": "walk",
+        "side": -1,
+        "from": 6,
+        "duration": 4,
+        "idle": "Rabbit|jackrabbit_idle_03"
+      },
+      "ring": 0.54,
+      "name": {
+        "en": "Rabbit",
+        "hi": "खरगोश",
+        "mr": "ससा",
+        "or": "ଠେକୁଆ"
+      }
+    },
+    {
+      "id": "c3",
+      "build": "letter3d",
+      "params": {
+        "char": "ग",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c3thing",
+      "model": "realpottedplant",
+      "position": "0.1 0 -3",
+      "scale": "1 1 1",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.5,
+      "name": {
+        "en": "Flowerpot",
+        "hi": "गमला",
+        "mr": "कुंडी",
+        "or": "ଫୁଲକୁଣ୍ଡ"
+      }
+    },
+    {
+      "id": "c4",
+      "build": "letter3d",
+      "params": {
+        "char": "घ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c4thing",
+      "model": "realthatchhouse",
+      "position": "0.2 0 -10.4",
+      "rotation": "0 -14 0",
+      "scale": "0.68 0.68 0.68",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 3,
+      "name": {
+        "en": "House",
+        "hi": "घर",
+        "mr": "घर",
+        "or": "ଘର"
+      }
+    },
+    {
+      "id": "c5",
+      "build": "letter3d",
+      "params": {
+        "char": "ङ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "group2c1",
+      "build": "letter3d",
       "params": {
         "char": "च",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#d6156f"
       },
-      "position": "-0.460 0.520 -0.850"
+      "position": "-1.965 4.9 -6.8"
     },
     {
-      "id": "v7",
-      "build": "glyph",
+      "id": "group2c2",
+      "build": "letter3d",
       "params": {
         "char": "छ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#00838a",
+        "wait": 0.55
       },
-      "position": "-0.230 0.520 -0.850"
+      "position": "-0.112 4.9 -6.8"
     },
     {
-      "id": "v8",
-      "build": "glyph",
+      "id": "group2c3",
+      "build": "letter3d",
       "params": {
         "char": "ज",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#cf1414",
+        "wait": 1.1
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "1.853 4.9 -6.8"
     },
     {
-      "id": "v9",
-      "build": "glyph",
+      "id": "group2c4",
+      "build": "letter3d",
       "params": {
         "char": "झ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#1557d6",
+        "wait": 1.65
       },
-      "position": "0.230 0.520 -0.850"
+      "position": "-1.004 2.6 -6.8"
     },
     {
-      "id": "v10",
-      "build": "glyph",
+      "id": "group2c5",
+      "build": "letter3d",
       "params": {
         "char": "ञ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#0f8a32",
+        "wait": 2.2
       },
-      "position": "0.460 0.520 -0.850"
+      "position": "1.019 2.6 -6.8"
     },
     {
-      "id": "v11",
-      "build": "glyph",
+      "id": "c6",
+      "build": "letter3d",
+      "params": {
+        "char": "च",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#d6156f"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c6thing",
+      "model": "realspoon",
+      "position": "0.1 0 -3",
+      "scale": "7 7 7",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.3,
+      "rotation": "0 90 90",
+      "name": {
+        "en": "Spoon",
+        "hi": "चम्मच",
+        "mr": "चमचा",
+        "or": "ଚାମଚ"
+      }
+    },
+    {
+      "id": "c7",
+      "build": "letter3d",
+      "params": {
+        "char": "छ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#00838a"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c7thing",
+      "model": "realumbrella",
+      "position": "0.1 0 -3.6",
+      "scale": "1 1 1",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.9,
+      "name": {
+        "en": "Umbrella",
+        "hi": "छाता",
+        "mr": "छत्री",
+        "or": "ଛତା"
+      }
+    },
+    {
+      "id": "c8",
+      "build": "letter3d",
+      "params": {
+        "char": "ज",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c8thing",
+      "model": "realship",
+      "position": "-3 0.05 -34",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "arrive": {
+        "how": "walk",
+        "side": -1,
+        "from": 30,
+        "duration": 9
+      },
+      "ring": 3.5,
+      "castShadow": false,
+      "name": {
+        "en": "Ship",
+        "hi": "जहाज़",
+        "mr": "जहाज",
+        "or": "ଜାହାଜ"
+      }
+    },
+    {
+      "id": "c9",
+      "build": "letter3d",
+      "params": {
+        "char": "झ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c9thing",
+      "build": "flagpole",
+      "params": {
+        "height": 3.4,
+        "flagWidth": 1.35
+      },
+      "position": "-3.7 0 -4.4",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.5,
+      "name": {
+        "en": "Flag",
+        "hi": "झंडा",
+        "mr": "झेंडा",
+        "or": "ପତାକା"
+      }
+    },
+    {
+      "id": "c10",
+      "build": "letter3d",
+      "params": {
+        "char": "ञ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "group3c1",
+      "build": "letter3d",
       "params": {
         "char": "ट",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#e25a00"
       },
-      "position": "-0.460 0.520 -0.850"
+      "position": "-1.632 4.9 -6.8"
     },
     {
-      "id": "v12",
-      "build": "glyph",
+      "id": "group3c2",
+      "build": "letter3d",
       "params": {
         "char": "ठ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#7b2fbe",
+        "wait": 0.55
       },
-      "position": "-0.230 0.520 -0.850"
+      "position": "-0.039 4.9 -6.8"
     },
     {
-      "id": "v13",
-      "build": "glyph",
+      "id": "group3c3",
+      "build": "letter3d",
       "params": {
         "char": "ड",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#d6156f",
+        "wait": 1.1
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "1.593 4.9 -6.8"
     },
     {
-      "id": "v14",
-      "build": "glyph",
+      "id": "group3c4",
+      "build": "letter3d",
       "params": {
         "char": "ढ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#00838a",
+        "wait": 1.65
       },
-      "position": "0.230 0.520 -0.850"
+      "position": "-0.984 2.6 -6.8"
     },
     {
-      "id": "v15",
-      "build": "glyph",
+      "id": "group3c5",
+      "build": "letter3d",
       "params": {
         "char": "ण",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#cf1414",
+        "wait": 2.2
       },
-      "position": "0.460 0.520 -0.850"
+      "position": "0.816 2.6 -6.8"
     },
     {
-      "id": "v16",
-      "build": "glyph",
+      "id": "c11",
+      "build": "letter3d",
+      "params": {
+        "char": "ट",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c11thing",
+      "model": "realtomato",
+      "position": "0.1 0 -3",
+      "scale": "6 6 6",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.35,
+      "name": {
+        "en": "Tomato",
+        "hi": "टमाटर",
+        "mr": "टोमॅटो",
+        "or": "ଟମାଟୋ"
+      }
+    },
+    {
+      "id": "c12",
+      "build": "letter3d",
+      "params": {
+        "char": "ठ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c12thing",
+      "model": "realfruitcart",
+      "position": "-0.3 0 -4.4",
+      "rotation": "0 20 0",
+      "scale": "0.7 0.7 0.7",
+      "arrive": {
+        "how": "walk",
+        "side": -1,
+        "from": 8,
+        "duration": 4.5
+      },
+      "ring": 1.2,
+      "labelAt": "1.9 1.25 -4.4",
+      "name": {
+        "en": "Cart",
+        "hi": "ठेला",
+        "mr": "हातगाडी",
+        "or": "ଠେଲାଗାଡ଼ି"
+      }
+    },
+    {
+      "id": "c13",
+      "build": "letter3d",
+      "params": {
+        "char": "ड",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#d6156f"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c13thing",
+      "model": "realdamru",
+      "position": "0.1 0 -3",
+      "scale": "4 4 4",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Small drum",
+        "hi": "डमरू",
+        "mr": "डमरू",
+        "or": "ଡମ୍ବରୁ"
+      }
+    },
+    {
+      "id": "c14",
+      "build": "letter3d",
+      "params": {
+        "char": "ढ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#00838a"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c14thing",
+      "model": "realdhol",
+      "position": "0.1 0 -3",
+      "scale": "3 3 3",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.5,
+      "rotation": "0 90 0",
+      "name": {
+        "en": "Drum",
+        "hi": "ढोल",
+        "mr": "ढोल",
+        "or": "ଢୋଲ"
+      }
+    },
+    {
+      "id": "c15",
+      "build": "letter3d",
+      "params": {
+        "char": "ण",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "group4c1",
+      "build": "letter3d",
       "params": {
         "char": "त",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#1557d6"
       },
-      "position": "-0.460 0.520 -0.850"
+      "position": "-1.613 4.9 -6.8"
     },
     {
-      "id": "v17",
-      "build": "glyph",
+      "id": "group4c2",
+      "build": "letter3d",
       "params": {
         "char": "थ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#0f8a32",
+        "wait": 0.55
       },
-      "position": "-0.230 0.520 -0.850"
+      "position": "0.045 4.9 -6.8"
     },
     {
-      "id": "v18",
-      "build": "glyph",
+      "id": "group4c3",
+      "build": "letter3d",
       "params": {
         "char": "द",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#e25a00",
+        "wait": 1.1
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "1.658 4.9 -6.8"
     },
     {
-      "id": "v19",
-      "build": "glyph",
+      "id": "group4c4",
+      "build": "letter3d",
       "params": {
         "char": "ध",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#7b2fbe",
+        "wait": 1.65
       },
-      "position": "0.230 0.520 -0.850"
+      "position": "-0.808 2.6 -6.8"
     },
     {
-      "id": "v20",
-      "build": "glyph",
+      "id": "group4c5",
+      "build": "letter3d",
       "params": {
         "char": "न",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#d6156f",
+        "wait": 2.2
       },
-      "position": "0.460 0.520 -0.850"
+      "position": "0.818 2.6 -6.8"
     },
     {
-      "id": "v21",
-      "build": "glyph",
+      "id": "c16",
+      "build": "letter3d",
+      "params": {
+        "char": "त",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c16thing",
+      "model": "realwatermelon",
+      "position": "0.1 0 -3",
+      "scale": "2.4 2.4 2.4",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Watermelon",
+        "hi": "तरबूज़",
+        "mr": "कलिंगड",
+        "or": "ତରଭୁଜ"
+      }
+    },
+    {
+      "id": "c17",
+      "build": "letter3d",
+      "params": {
+        "char": "थ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c17thing",
+      "model": "realplate",
+      "position": "0.1 0 -3",
+      "scale": "2.6 2.6 2.6",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Plate",
+        "hi": "थाली",
+        "mr": "ताट",
+        "or": "ଥାଳି"
+      }
+    },
+    {
+      "id": "c18",
+      "build": "letter3d",
+      "params": {
+        "char": "द",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c18thing",
+      "model": "realdoor",
+      "position": "-1.7 0 -4.2",
+      "rotation": "0 12 0",
+      "scale": "1 1 1",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.6,
+      "name": {
+        "en": "Door",
+        "hi": "दरवाज़ा",
+        "mr": "दार",
+        "or": "କବାଟ"
+      }
+    },
+    {
+      "id": "c19",
+      "build": "letter3d",
+      "params": {
+        "char": "ध",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c19thing",
+      "model": "realbow",
+      "position": "0.1 0 -3.2",
+      "scale": "1.25 1.25 1.25",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Bow",
+        "hi": "धनुष",
+        "mr": "धनुष्य",
+        "or": "ଧନୁ"
+      }
+    },
+    {
+      "id": "c20",
+      "build": "letter3d",
+      "params": {
+        "char": "न",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#d6156f"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c20thing",
+      "model": "realcoconut",
+      "position": "0.1 0 -3",
+      "scale": "4.6 4.6 4.6",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Coconut",
+        "hi": "नारियल",
+        "mr": "नारळ",
+        "or": "ନଡ଼ିଆ"
+      }
+    },
+    {
+      "id": "group5c1",
+      "build": "letter3d",
       "params": {
         "char": "प",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#00838a"
       },
-      "position": "-0.460 0.520 -0.850"
+      "position": "-1.86 4.9 -6.8"
     },
     {
-      "id": "v22",
-      "build": "glyph",
+      "id": "group5c2",
+      "build": "letter3d",
       "params": {
         "char": "फ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#cf1414",
+        "wait": 0.55
       },
-      "position": "-0.230 0.520 -0.850"
+      "position": "-0.002 4.9 -6.8"
     },
     {
-      "id": "v23",
-      "build": "glyph",
+      "id": "group5c3",
+      "build": "letter3d",
       "params": {
         "char": "ब",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#1557d6",
+        "wait": 1.1
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "1.858 4.9 -6.8"
     },
     {
-      "id": "v24",
-      "build": "glyph",
+      "id": "group5c4",
+      "build": "letter3d",
       "params": {
         "char": "भ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#0f8a32",
+        "wait": 1.65
       },
-      "position": "0.230 0.520 -0.850"
+      "position": "-0.853 2.6 -6.8"
     },
     {
-      "id": "v25",
-      "build": "glyph",
+      "id": "group5c5",
+      "build": "letter3d",
       "params": {
         "char": "म",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#e25a00",
+        "wait": 2.2
       },
-      "position": "0.460 0.520 -0.850"
+      "position": "0.915 2.6 -6.8"
     },
     {
-      "id": "v26",
-      "build": "glyph",
+      "id": "c21",
+      "build": "letter3d",
+      "params": {
+        "char": "प",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#00838a"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c21thing",
+      "model": "realkite",
+      "position": "4.1 3.2 -5.2",
+      "scale": "0.98 0.98 0.98",
+      "arrive": {
+        "how": "fly",
+        "side": 1,
+        "from": 12,
+        "duration": 4.5
+      },
+      "ring": 0.49,
+      "name": {
+        "en": "Kite",
+        "hi": "पतंग",
+        "mr": "पतंग",
+        "or": "ଗୁଡ଼ି"
+      }
+    },
+    {
+      "id": "c22",
+      "build": "letter3d",
+      "params": {
+        "char": "फ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c22thing",
+      "model": "realfruitbowl",
+      "position": "0.1 0 -3",
+      "scale": "2.9 2.9 2.9",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.5,
+      "name": {
+        "en": "Fruit",
+        "hi": "फल",
+        "mr": "फळ",
+        "or": "ଫଳ"
+      }
+    },
+    {
+      "id": "c23",
+      "build": "letter3d",
+      "params": {
+        "char": "ब",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c23thing",
+      "model": "realduck",
+      "position": "0.1 0 -3",
+      "scale": "1.5 1.5 1.5",
+      "clip": "walk",
+      "sound": "duck.mp3",
+      "arrive": {
+        "how": "walk",
+        "side": 1,
+        "from": 6,
+        "duration": 4.5
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Duck",
+        "hi": "बतख",
+        "mr": "बदक",
+        "or": "ବତକ"
+      }
+    },
+    {
+      "id": "c24",
+      "build": "letter3d",
+      "params": {
+        "char": "भ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c24thing",
+      "model": "realbear",
+      "position": "0.4 0 -5",
+      "scale": "1 1 1",
+      "clip": "Walk",
+      "arrive": {
+        "how": "walk",
+        "side": -1,
+        "from": 8,
+        "duration": 5,
+        "idle": "Stand_Idle_01"
+      },
+      "ring": 1,
+      "name": {
+        "en": "Bear",
+        "hi": "भालू",
+        "mr": "अस्वल",
+        "or": "ଭାଲୁ"
+      }
+    },
+    {
+      "id": "c25",
+      "build": "letter3d",
+      "params": {
+        "char": "म",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c25thing",
+      "model": "realclownfish",
+      "position": "0.4 -0.1 -15",
+      "rotation": "0 90 0",
+      "scale": "7.9 7.9 7.9",
+      "clip": "swim cycle",
+      "arrive": {
+        "how": "leap",
+        "from": 0.9,
+        "duration": 1.4,
+        "again": 3
+      },
+      "ring": 0.85,
+      "castShadow": false,
+      "name": {
+        "en": "Fish",
+        "hi": "मछली",
+        "mr": "मासा",
+        "or": "ମାଛ"
+      }
+    },
+    {
+      "id": "group6c1",
+      "build": "letter3d",
       "params": {
         "char": "य",
-        "height": 0.18
+        "height": 1.6,
+        "depth": 0.21,
+        "color": "#7b2fbe"
       },
-      "position": "-0.345 0.520 -0.850"
+      "position": "-2.519 3.5 -6.8"
     },
     {
-      "id": "v27",
-      "build": "glyph",
+      "id": "group6c2",
+      "build": "letter3d",
       "params": {
         "char": "र",
-        "height": 0.18
+        "height": 1.6,
+        "depth": 0.21,
+        "color": "#d6156f",
+        "wait": 0.55
       },
-      "position": "-0.115 0.520 -0.850"
+      "position": "-0.958 3.5 -6.8"
     },
     {
-      "id": "v28",
-      "build": "glyph",
+      "id": "group6c3",
+      "build": "letter3d",
       "params": {
         "char": "ल",
-        "height": 0.18
+        "height": 1.6,
+        "depth": 0.21,
+        "color": "#00838a",
+        "wait": 1.1
       },
-      "position": "0.115 0.520 -0.850"
+      "position": "0.712 3.5 -6.8"
     },
     {
-      "id": "v29",
-      "build": "glyph",
+      "id": "group6c4",
+      "build": "letter3d",
       "params": {
         "char": "व",
-        "height": 0.18
+        "height": 1.6,
+        "depth": 0.21,
+        "color": "#cf1414",
+        "wait": 1.65
       },
-      "position": "0.345 0.520 -0.850"
+      "position": "2.546 3.5 -6.8"
     },
     {
-      "id": "v30",
-      "build": "glyph",
+      "id": "c26",
+      "build": "letter3d",
+      "params": {
+        "char": "य",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c26thing",
+      "model": "realyak",
+      "position": "0.1 0 -5.2",
+      "rotation": "0 65 0",
+      "scale": "1 1 1",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 1.1,
+      "name": {
+        "en": "Yak",
+        "hi": "याक",
+        "mr": "याक",
+        "or": "ୟାକ"
+      }
+    },
+    {
+      "id": "c27",
+      "build": "letter3d",
+      "params": {
+        "char": "र",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#d6156f"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c27thing",
+      "model": "realtrain",
+      "position": "0 0 -10.4",
+      "rotation": "0 90 0",
+      "scale": "0.85 0.85 0.85",
+      "arrive": {
+        "how": "walk",
+        "side": -1,
+        "from": 30,
+        "duration": 4
+      },
+      "ring": 3,
+      "name": {
+        "en": "Train",
+        "hi": "रेल",
+        "mr": "रेल्वे",
+        "or": "ରେଳଗାଡ଼ି"
+      }
+    },
+    {
+      "id": "c28",
+      "build": "letter3d",
+      "params": {
+        "char": "ल",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#00838a"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c28thing",
+      "model": "realspinningtop",
+      "position": "0.1 0 -3",
+      "scale": "9 9 9",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.4,
+      "clip": "Spin animation",
+      "name": {
+        "en": "Spinning top",
+        "hi": "लट्टू",
+        "mr": "भोवरा",
+        "or": "ଲଟୁ"
+      }
+    },
+    {
+      "id": "c29",
+      "build": "letter3d",
+      "params": {
+        "char": "व",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c29thing",
+      "model": "realmangotree",
+      "position": "0.2 0 -10.8",
+      "rotation": "0 40 0",
+      "scale": "0.5 0.5 0.5",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 2.6,
+      "labelAt": "4.3 2.5 -9.6",
+      "name": {
+        "en": "Forest",
+        "hi": "वन",
+        "mr": "जंगल",
+        "or": "ଜଙ୍ଗଲ"
+      }
+    },
+    {
+      "id": "c29thing2",
+      "model": "realmangotree",
+      "position": "-2.4 0 -10.2",
+      "rotation": "0 160 0",
+      "scale": "0.46 0.46 0.46",
+      "arrive": {
+        "how": "pop"
+      }
+    },
+    {
+      "id": "c29thing3",
+      "model": "realmangotree",
+      "position": "2.7 0 -10.1",
+      "rotation": "0 250 0",
+      "scale": "0.47 0.47 0.47",
+      "arrive": {
+        "how": "pop"
+      }
+    },
+    {
+      "id": "c29thing4",
+      "model": "realmangotree",
+      "position": "-1.1 0 -9.1",
+      "rotation": "0 300 0",
+      "scale": "0.41 0.41 0.41",
+      "arrive": {
+        "how": "pop"
+      }
+    },
+    {
+      "id": "c29thing5",
+      "model": "realmangotree",
+      "position": "1.5 0 -9",
+      "rotation": "0 90 0",
+      "scale": "0.4 0.4 0.4",
+      "arrive": {
+        "how": "pop"
+      }
+    },
+    {
+      "id": "group7c1",
+      "build": "letter3d",
       "params": {
         "char": "श",
-        "height": 0.18
+        "height": 1.6,
+        "depth": 0.21,
+        "color": "#1557d6"
       },
-      "position": "-0.345 0.520 -0.850"
+      "position": "-2.677 3.5 -6.8"
     },
     {
-      "id": "v31",
-      "build": "glyph",
+      "id": "group7c2",
+      "build": "letter3d",
       "params": {
         "char": "ष",
-        "height": 0.18
+        "height": 1.6,
+        "depth": 0.21,
+        "color": "#0f8a32",
+        "wait": 0.55
       },
-      "position": "-0.115 0.520 -0.850"
+      "position": "-0.848 3.5 -6.8"
     },
     {
-      "id": "v32",
-      "build": "glyph",
+      "id": "group7c3",
+      "build": "letter3d",
       "params": {
         "char": "स",
-        "height": 0.18
+        "height": 1.6,
+        "depth": 0.21,
+        "color": "#e25a00",
+        "wait": 1.1
       },
-      "position": "0.115 0.520 -0.850"
+      "position": "1.009 3.5 -6.8"
     },
     {
-      "id": "v33",
-      "build": "glyph",
+      "id": "group7c4",
+      "build": "letter3d",
       "params": {
         "char": "ह",
-        "height": 0.18
+        "height": 1.6,
+        "depth": 0.21,
+        "color": "#7b2fbe",
+        "wait": 1.65
       },
-      "position": "0.345 0.520 -0.850"
+      "position": "2.813 3.5 -6.8"
+    },
+    {
+      "id": "c30",
+      "build": "letter3d",
+      "params": {
+        "char": "श",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c30thing",
+      "model": "reallion",
+      "position": "0.4 0 -5",
+      "scale": "1 1 1",
+      "clip": "Unreal Take",
+      "sound": "bigroar.mp3",
+      "arrive": {
+        "how": "walk",
+        "side": -1,
+        "from": 9,
+        "duration": 5
+      },
+      "ring": 1.1,
+      "name": {
+        "en": "Lion",
+        "hi": "शेर",
+        "mr": "सिंह",
+        "or": "ସିଂହ"
+      }
+    },
+    {
+      "id": "c31",
+      "build": "letter3d",
+      "params": {
+        "char": "ष",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c31thing",
+      "build": "shape",
+      "params": {
+        "kind": "hexagon",
+        "size": 1.1,
+        "color": "#1557d6"
+      },
+      "position": "0.1 0 -3",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.6,
+      "name": {
+        "en": "Hexagon",
+        "hi": "षट्कोण",
+        "mr": "षटकोन",
+        "or": "ଷଡ଼ଭୁଜ"
+      }
+    },
+    {
+      "id": "c32",
+      "build": "letter3d",
+      "params": {
+        "char": "स",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c32thing",
+      "model": "realapple",
+      "position": "0.1 0 -3",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Apple",
+        "hi": "सेब",
+        "mr": "सफरचंद",
+        "or": "ସେଓ"
+      }
+    },
+    {
+      "id": "c33",
+      "build": "letter3d",
+      "params": {
+        "char": "ह",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "c33thing",
+      "model": "realelephant",
+      "position": "-3.2 0 -9.5",
+      "scale": "1 1 1",
+      "clip": "Loco_WalkSlow",
+      "sound": "elephant.mp3",
+      "arrive": {
+        "how": "walk",
+        "side": -1,
+        "from": 10,
+        "duration": 6,
+        "idle": "Stand_01"
+      },
+      "ring": 2.2,
+      "name": {
+        "en": "Elephant",
+        "hi": "हाथी",
+        "mr": "हत्ती",
+        "or": "ହାତୀ"
+      }
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो, हिंदी के व्यंजन सीखें।",
+        "en": "Hello kids! Let us learn the Hindi consonants.",
+        "mr": "नमस्ते मुलांनो! चला, हिंदीची व्यंजनं शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ହିନ୍ଦୀ ବ୍ୟଞ୍ଜନ ଶିଖିବା।"
+      },
+      "audio": "hin-ukg-vyanjan-s01.mp3",
       "show": [
-        "v1",
-        "v2",
-        "v3",
-        "v4",
-        "v5"
-      ],
-      "duration": 5000,
+        "title1",
+        "title2",
+        "titleHindi"
+      ]
+    },
+    {
+      "duration": 6000,
       "script": {
         "hi": "अब क वर्ग देखो।",
         "en": "Now look at the ka group.",
         "mr": "आता क वर्ग बघा.",
         "or": "ଏବେ क ବର୍ଗ ଦେଖ।"
       },
-      "audio": "hin-ukg-vyanjan-s01.mp3"
+      "audio": "hin-ukg-vyanjan-s02.mp3",
+      "show": [
+        "group1c1",
+        "group1c2",
+        "group1c3",
+        "group1c4",
+        "group1c5"
+      ]
     },
     {
-      "highlight": "v1",
-      "show": [
-        "v1",
-        "v2",
-        "v3",
-        "v4",
-        "v5"
-      ],
       "duration": 5000,
       "script": {
         "hi": "यह क है।",
@@ -335,17 +1433,29 @@
         "mr": "हे क आहे.",
         "or": "ଏହା क।"
       },
-      "audio": "hin-ukg-vyanjan-s02.mp3"
+      "audio": "hin-ukg-vyanjan-s03.mp3",
+      "show": [
+        "c1"
+      ],
+      "highlight": "c1"
     },
     {
-      "highlight": "v2",
+      "duration": 5500,
+      "script": {
+        "hi": "क से कमल।",
+        "en": "क for कमल — a lotus.",
+        "mr": "क — कमल, म्हणजे कमळ.",
+        "or": "क — कमल, ମାନେ ପଦ୍ମ।"
+      },
+      "audio": "hin-ukg-vyanjan-s04.mp3",
       "show": [
-        "v1",
-        "v2",
-        "v3",
-        "v4",
-        "v5"
+        "c1",
+        "c1thing"
       ],
+      "highlight": "c1thing",
+      "partner": "c1"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ख है।",
@@ -353,17 +1463,29 @@
         "mr": "हे ख आहे.",
         "or": "ଏହା ख।"
       },
-      "audio": "hin-ukg-vyanjan-s03.mp3"
+      "audio": "hin-ukg-vyanjan-s05.mp3",
+      "show": [
+        "c2"
+      ],
+      "highlight": "c2"
     },
     {
-      "highlight": "v3",
+      "duration": 5500,
+      "script": {
+        "hi": "ख से खरगोश।",
+        "en": "ख for खरगोश — a rabbit.",
+        "mr": "ख — खरगोश, म्हणजे ससा.",
+        "or": "ख — खरगोश, ମାନେ ଠେକୁଆ।"
+      },
+      "audio": "hin-ukg-vyanjan-s06.mp3",
       "show": [
-        "v1",
-        "v2",
-        "v3",
-        "v4",
-        "v5"
+        "c2",
+        "c2thing"
       ],
+      "highlight": "c2thing",
+      "partner": "c2"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ग है।",
@@ -371,17 +1493,29 @@
         "mr": "हे ग आहे.",
         "or": "ଏହା ग।"
       },
-      "audio": "hin-ukg-vyanjan-s04.mp3"
+      "audio": "hin-ukg-vyanjan-s07.mp3",
+      "show": [
+        "c3"
+      ],
+      "highlight": "c3"
     },
     {
-      "highlight": "v4",
+      "duration": 5500,
+      "script": {
+        "hi": "ग से गमला।",
+        "en": "ग for गमला — a flowerpot.",
+        "mr": "ग — गमला, म्हणजे कुंडी.",
+        "or": "ग — गमला, ମାନେ ଫୁଲକୁଣ୍ଡ।"
+      },
+      "audio": "hin-ukg-vyanjan-s08.mp3",
       "show": [
-        "v1",
-        "v2",
-        "v3",
-        "v4",
-        "v5"
+        "c3",
+        "c3thing"
       ],
+      "highlight": "c3thing",
+      "partner": "c3"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह घ है।",
@@ -389,17 +1523,29 @@
         "mr": "हे घ आहे.",
         "or": "ଏହା घ।"
       },
-      "audio": "hin-ukg-vyanjan-s05.mp3"
+      "audio": "hin-ukg-vyanjan-s09.mp3",
+      "show": [
+        "c4"
+      ],
+      "highlight": "c4"
     },
     {
-      "highlight": "v5",
+      "duration": 5500,
+      "script": {
+        "hi": "घ से घर।",
+        "en": "घ for घर — a house.",
+        "mr": "घ — घर.",
+        "or": "घ — घर, ମାନେ ଘର।"
+      },
+      "audio": "hin-ukg-vyanjan-s10.mp3",
       "show": [
-        "v1",
-        "v2",
-        "v3",
-        "v4",
-        "v5"
+        "c4",
+        "c4thing"
       ],
+      "highlight": "c4thing",
+      "partner": "c4"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ङ है।",
@@ -407,34 +1553,30 @@
         "mr": "हे ङ आहे.",
         "or": "ଏହା ङ।"
       },
-      "audio": "hin-ukg-vyanjan-s06.mp3"
+      "audio": "hin-ukg-vyanjan-s11.mp3",
+      "show": [
+        "c5"
+      ],
+      "highlight": "c5"
     },
     {
-      "show": [
-        "v6",
-        "v7",
-        "v8",
-        "v9",
-        "v10"
-      ],
-      "duration": 5000,
+      "duration": 6000,
       "script": {
         "hi": "अब च वर्ग देखो।",
         "en": "Now look at the cha group.",
         "mr": "आता च वर्ग बघा.",
         "or": "ଏବେ च ବର୍ଗ ଦେଖ।"
       },
-      "audio": "hin-ukg-vyanjan-s07.mp3"
+      "audio": "hin-ukg-vyanjan-s12.mp3",
+      "show": [
+        "group2c1",
+        "group2c2",
+        "group2c3",
+        "group2c4",
+        "group2c5"
+      ]
     },
     {
-      "highlight": "v6",
-      "show": [
-        "v6",
-        "v7",
-        "v8",
-        "v9",
-        "v10"
-      ],
       "duration": 5000,
       "script": {
         "hi": "यह च है।",
@@ -442,17 +1584,29 @@
         "mr": "हे च आहे.",
         "or": "ଏହା च।"
       },
-      "audio": "hin-ukg-vyanjan-s08.mp3"
+      "audio": "hin-ukg-vyanjan-s13.mp3",
+      "show": [
+        "c6"
+      ],
+      "highlight": "c6"
     },
     {
-      "highlight": "v7",
+      "duration": 5500,
+      "script": {
+        "hi": "च से चम्मच।",
+        "en": "च for चम्मच — a spoon.",
+        "mr": "च — चम्मच, म्हणजे चमचा.",
+        "or": "च — चम्मच, ମାନେ ଚାମଚ।"
+      },
+      "audio": "hin-ukg-vyanjan-s14.mp3",
       "show": [
-        "v6",
-        "v7",
-        "v8",
-        "v9",
-        "v10"
+        "c6",
+        "c6thing"
       ],
+      "highlight": "c6thing",
+      "partner": "c6"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह छ है।",
@@ -460,17 +1614,29 @@
         "mr": "हे छ आहे.",
         "or": "ଏହା छ।"
       },
-      "audio": "hin-ukg-vyanjan-s09.mp3"
+      "audio": "hin-ukg-vyanjan-s15.mp3",
+      "show": [
+        "c7"
+      ],
+      "highlight": "c7"
     },
     {
-      "highlight": "v8",
+      "duration": 5500,
+      "script": {
+        "hi": "छ से छाता।",
+        "en": "छ for छाता — an umbrella.",
+        "mr": "छ — छाता, म्हणजे छत्री.",
+        "or": "छ — छाता, ମାନେ ଛତା।"
+      },
+      "audio": "hin-ukg-vyanjan-s16.mp3",
       "show": [
-        "v6",
-        "v7",
-        "v8",
-        "v9",
-        "v10"
+        "c7",
+        "c7thing"
       ],
+      "highlight": "c7thing",
+      "partner": "c7"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ज है।",
@@ -478,17 +1644,29 @@
         "mr": "हे ज आहे.",
         "or": "ଏହା ज।"
       },
-      "audio": "hin-ukg-vyanjan-s10.mp3"
+      "audio": "hin-ukg-vyanjan-s17.mp3",
+      "show": [
+        "c8"
+      ],
+      "highlight": "c8"
     },
     {
-      "highlight": "v9",
+      "duration": 5500,
+      "script": {
+        "hi": "ज से जहाज़।",
+        "en": "ज for जहाज़ — a ship.",
+        "mr": "ज — जहाज़, म्हणजे जहाज.",
+        "or": "ज — जहाज़, ମାନେ ଜାହାଜ।"
+      },
+      "audio": "hin-ukg-vyanjan-s18.mp3",
       "show": [
-        "v6",
-        "v7",
-        "v8",
-        "v9",
-        "v10"
+        "c8",
+        "c8thing"
       ],
+      "highlight": "c8thing",
+      "partner": "c8"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह झ है।",
@@ -496,17 +1674,29 @@
         "mr": "हे झ आहे.",
         "or": "ଏହା झ।"
       },
-      "audio": "hin-ukg-vyanjan-s11.mp3"
+      "audio": "hin-ukg-vyanjan-s19.mp3",
+      "show": [
+        "c9"
+      ],
+      "highlight": "c9"
     },
     {
-      "highlight": "v10",
+      "duration": 5500,
+      "script": {
+        "hi": "झ से झंडा।",
+        "en": "झ for झंडा — a flag.",
+        "mr": "झ — झंडा, म्हणजे झेंडा.",
+        "or": "झ — झंडा, ମାନେ ପତାକା।"
+      },
+      "audio": "hin-ukg-vyanjan-s20.mp3",
       "show": [
-        "v6",
-        "v7",
-        "v8",
-        "v9",
-        "v10"
+        "c9",
+        "c9thing"
       ],
+      "highlight": "c9thing",
+      "partner": "c9"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ञ है।",
@@ -514,34 +1704,30 @@
         "mr": "हे ञ आहे.",
         "or": "ଏହା ञ।"
       },
-      "audio": "hin-ukg-vyanjan-s12.mp3"
+      "audio": "hin-ukg-vyanjan-s21.mp3",
+      "show": [
+        "c10"
+      ],
+      "highlight": "c10"
     },
     {
-      "show": [
-        "v11",
-        "v12",
-        "v13",
-        "v14",
-        "v15"
-      ],
-      "duration": 5000,
+      "duration": 6000,
       "script": {
         "hi": "अब ट वर्ग देखो।",
         "en": "Now look at the ta group.",
         "mr": "आता ट वर्ग बघा.",
         "or": "ଏବେ ट ବର୍ଗ ଦେଖ।"
       },
-      "audio": "hin-ukg-vyanjan-s13.mp3"
+      "audio": "hin-ukg-vyanjan-s22.mp3",
+      "show": [
+        "group3c1",
+        "group3c2",
+        "group3c3",
+        "group3c4",
+        "group3c5"
+      ]
     },
     {
-      "highlight": "v11",
-      "show": [
-        "v11",
-        "v12",
-        "v13",
-        "v14",
-        "v15"
-      ],
       "duration": 5000,
       "script": {
         "hi": "यह ट है।",
@@ -549,17 +1735,29 @@
         "mr": "हे ट आहे.",
         "or": "ଏହା ट।"
       },
-      "audio": "hin-ukg-vyanjan-s14.mp3"
+      "audio": "hin-ukg-vyanjan-s23.mp3",
+      "show": [
+        "c11"
+      ],
+      "highlight": "c11"
     },
     {
-      "highlight": "v12",
+      "duration": 5500,
+      "script": {
+        "hi": "ट से टमाटर।",
+        "en": "ट for टमाटर — a tomato.",
+        "mr": "ट — टमाटर, म्हणजे टोमॅटो.",
+        "or": "ट — टमाटर, ମାନେ ଟମାଟୋ।"
+      },
+      "audio": "hin-ukg-vyanjan-s24.mp3",
       "show": [
-        "v11",
-        "v12",
-        "v13",
-        "v14",
-        "v15"
+        "c11",
+        "c11thing"
       ],
+      "highlight": "c11thing",
+      "partner": "c11"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ठ है।",
@@ -567,17 +1765,29 @@
         "mr": "हे ठ आहे.",
         "or": "ଏହା ठ।"
       },
-      "audio": "hin-ukg-vyanjan-s15.mp3"
+      "audio": "hin-ukg-vyanjan-s25.mp3",
+      "show": [
+        "c12"
+      ],
+      "highlight": "c12"
     },
     {
-      "highlight": "v13",
+      "duration": 5500,
+      "script": {
+        "hi": "ठ से ठेला।",
+        "en": "ठ for ठेला — a cart.",
+        "mr": "ठ — ठेला, म्हणजे हातगाडी.",
+        "or": "ठ — ठेला, ମାନେ ଠେଲାଗାଡ଼ି।"
+      },
+      "audio": "hin-ukg-vyanjan-s26.mp3",
       "show": [
-        "v11",
-        "v12",
-        "v13",
-        "v14",
-        "v15"
+        "c12",
+        "c12thing"
       ],
+      "highlight": "c12thing",
+      "partner": "c12"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ड है।",
@@ -585,17 +1795,29 @@
         "mr": "हे ड आहे.",
         "or": "ଏହା ड।"
       },
-      "audio": "hin-ukg-vyanjan-s16.mp3"
+      "audio": "hin-ukg-vyanjan-s27.mp3",
+      "show": [
+        "c13"
+      ],
+      "highlight": "c13"
     },
     {
-      "highlight": "v14",
+      "duration": 5500,
+      "script": {
+        "hi": "ड से डमरू।",
+        "en": "ड for डमरू — a small drum.",
+        "mr": "ड — डमरू.",
+        "or": "ड — डमरू, ମାନେ ଡମ୍ବରୁ।"
+      },
+      "audio": "hin-ukg-vyanjan-s28.mp3",
       "show": [
-        "v11",
-        "v12",
-        "v13",
-        "v14",
-        "v15"
+        "c13",
+        "c13thing"
       ],
+      "highlight": "c13thing",
+      "partner": "c13"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ढ है।",
@@ -603,17 +1825,29 @@
         "mr": "हे ढ आहे.",
         "or": "ଏହା ढ।"
       },
-      "audio": "hin-ukg-vyanjan-s17.mp3"
+      "audio": "hin-ukg-vyanjan-s29.mp3",
+      "show": [
+        "c14"
+      ],
+      "highlight": "c14"
     },
     {
-      "highlight": "v15",
+      "duration": 5500,
+      "script": {
+        "hi": "ढ से ढोल।",
+        "en": "ढ for ढोल — a drum.",
+        "mr": "ढ — ढोल.",
+        "or": "ढ — ढोल, ମାନେ ଢୋଲ।"
+      },
+      "audio": "hin-ukg-vyanjan-s30.mp3",
       "show": [
-        "v11",
-        "v12",
-        "v13",
-        "v14",
-        "v15"
+        "c14",
+        "c14thing"
       ],
+      "highlight": "c14thing",
+      "partner": "c14"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ण है।",
@@ -621,34 +1855,30 @@
         "mr": "हे ण आहे.",
         "or": "ଏହା ण।"
       },
-      "audio": "hin-ukg-vyanjan-s18.mp3"
+      "audio": "hin-ukg-vyanjan-s31.mp3",
+      "show": [
+        "c15"
+      ],
+      "highlight": "c15"
     },
     {
-      "show": [
-        "v16",
-        "v17",
-        "v18",
-        "v19",
-        "v20"
-      ],
-      "duration": 5000,
+      "duration": 6000,
       "script": {
         "hi": "अब त वर्ग देखो।",
         "en": "Now look at the tha group.",
         "mr": "आता त वर्ग बघा.",
         "or": "ଏବେ त ବର୍ଗ ଦେଖ।"
       },
-      "audio": "hin-ukg-vyanjan-s19.mp3"
+      "audio": "hin-ukg-vyanjan-s32.mp3",
+      "show": [
+        "group4c1",
+        "group4c2",
+        "group4c3",
+        "group4c4",
+        "group4c5"
+      ]
     },
     {
-      "highlight": "v16",
-      "show": [
-        "v16",
-        "v17",
-        "v18",
-        "v19",
-        "v20"
-      ],
       "duration": 5000,
       "script": {
         "hi": "यह त है।",
@@ -656,17 +1886,29 @@
         "mr": "हे त आहे.",
         "or": "ଏହା त।"
       },
-      "audio": "hin-ukg-vyanjan-s20.mp3"
+      "audio": "hin-ukg-vyanjan-s33.mp3",
+      "show": [
+        "c16"
+      ],
+      "highlight": "c16"
     },
     {
-      "highlight": "v17",
+      "duration": 5500,
+      "script": {
+        "hi": "त से तरबूज़।",
+        "en": "त for तरबूज़ — a watermelon.",
+        "mr": "त — तरबूज़, म्हणजे कलिंगड.",
+        "or": "त — तरबूज़, ମାନେ ତରଭୁଜ।"
+      },
+      "audio": "hin-ukg-vyanjan-s34.mp3",
       "show": [
-        "v16",
-        "v17",
-        "v18",
-        "v19",
-        "v20"
+        "c16",
+        "c16thing"
       ],
+      "highlight": "c16thing",
+      "partner": "c16"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह थ है।",
@@ -674,17 +1916,29 @@
         "mr": "हे थ आहे.",
         "or": "ଏହା थ।"
       },
-      "audio": "hin-ukg-vyanjan-s21.mp3"
+      "audio": "hin-ukg-vyanjan-s35.mp3",
+      "show": [
+        "c17"
+      ],
+      "highlight": "c17"
     },
     {
-      "highlight": "v18",
+      "duration": 5500,
+      "script": {
+        "hi": "थ से थाली।",
+        "en": "थ for थाली — a plate.",
+        "mr": "थ — थाली, म्हणजे ताट.",
+        "or": "थ — थाली, ମାନେ ଥାଳି।"
+      },
+      "audio": "hin-ukg-vyanjan-s36.mp3",
       "show": [
-        "v16",
-        "v17",
-        "v18",
-        "v19",
-        "v20"
+        "c17",
+        "c17thing"
       ],
+      "highlight": "c17thing",
+      "partner": "c17"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह द है।",
@@ -692,17 +1946,29 @@
         "mr": "हे द आहे.",
         "or": "ଏହା द।"
       },
-      "audio": "hin-ukg-vyanjan-s22.mp3"
+      "audio": "hin-ukg-vyanjan-s37.mp3",
+      "show": [
+        "c18"
+      ],
+      "highlight": "c18"
     },
     {
-      "highlight": "v19",
+      "duration": 5500,
+      "script": {
+        "hi": "द से दरवाज़ा।",
+        "en": "द for दरवाज़ा — a door.",
+        "mr": "द — दरवाज़ा, म्हणजे दार.",
+        "or": "द — दरवाज़ा, ମାନେ କବାଟ।"
+      },
+      "audio": "hin-ukg-vyanjan-s38.mp3",
       "show": [
-        "v16",
-        "v17",
-        "v18",
-        "v19",
-        "v20"
+        "c18",
+        "c18thing"
       ],
+      "highlight": "c18thing",
+      "partner": "c18"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ध है।",
@@ -710,17 +1976,29 @@
         "mr": "हे ध आहे.",
         "or": "ଏହା ध।"
       },
-      "audio": "hin-ukg-vyanjan-s23.mp3"
+      "audio": "hin-ukg-vyanjan-s39.mp3",
+      "show": [
+        "c19"
+      ],
+      "highlight": "c19"
     },
     {
-      "highlight": "v20",
+      "duration": 5500,
+      "script": {
+        "hi": "ध से धनुष।",
+        "en": "ध for धनुष — a bow.",
+        "mr": "ध — धनुष, म्हणजे धनुष्य.",
+        "or": "ध — धनुष, ମାନେ ଧନୁ।"
+      },
+      "audio": "hin-ukg-vyanjan-s40.mp3",
       "show": [
-        "v16",
-        "v17",
-        "v18",
-        "v19",
-        "v20"
+        "c19",
+        "c19thing"
       ],
+      "highlight": "c19thing",
+      "partner": "c19"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह न है।",
@@ -728,34 +2006,46 @@
         "mr": "हे न आहे.",
         "or": "ଏହା न।"
       },
-      "audio": "hin-ukg-vyanjan-s24.mp3"
+      "audio": "hin-ukg-vyanjan-s41.mp3",
+      "show": [
+        "c20"
+      ],
+      "highlight": "c20"
     },
     {
+      "duration": 5500,
+      "script": {
+        "hi": "न से नारियल।",
+        "en": "न for नारियल — a coconut.",
+        "mr": "न — नारियल, म्हणजे नारळ.",
+        "or": "न — नारियल, ମାନେ ନଡ଼ିଆ।"
+      },
+      "audio": "hin-ukg-vyanjan-s42.mp3",
       "show": [
-        "v21",
-        "v22",
-        "v23",
-        "v24",
-        "v25"
+        "c20",
+        "c20thing"
       ],
-      "duration": 5000,
+      "highlight": "c20thing",
+      "partner": "c20"
+    },
+    {
+      "duration": 6000,
       "script": {
         "hi": "अब प वर्ग देखो।",
         "en": "Now look at the pa group.",
         "mr": "आता प वर्ग बघा.",
         "or": "ଏବେ प ବର୍ଗ ଦେଖ।"
       },
-      "audio": "hin-ukg-vyanjan-s25.mp3"
+      "audio": "hin-ukg-vyanjan-s43.mp3",
+      "show": [
+        "group5c1",
+        "group5c2",
+        "group5c3",
+        "group5c4",
+        "group5c5"
+      ]
     },
     {
-      "highlight": "v21",
-      "show": [
-        "v21",
-        "v22",
-        "v23",
-        "v24",
-        "v25"
-      ],
       "duration": 5000,
       "script": {
         "hi": "यह प है।",
@@ -763,17 +2053,29 @@
         "mr": "हे प आहे.",
         "or": "ଏହା प।"
       },
-      "audio": "hin-ukg-vyanjan-s26.mp3"
+      "audio": "hin-ukg-vyanjan-s44.mp3",
+      "show": [
+        "c21"
+      ],
+      "highlight": "c21"
     },
     {
-      "highlight": "v22",
+      "duration": 5500,
+      "script": {
+        "hi": "प से पतंग।",
+        "en": "प for पतंग — a kite.",
+        "mr": "प — पतंग.",
+        "or": "प — पतंग, ମାନେ ଗୁଡ଼ି।"
+      },
+      "audio": "hin-ukg-vyanjan-s45.mp3",
       "show": [
-        "v21",
-        "v22",
-        "v23",
-        "v24",
-        "v25"
+        "c21",
+        "c21thing"
       ],
+      "highlight": "c21thing",
+      "partner": "c21"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह फ है।",
@@ -781,17 +2083,29 @@
         "mr": "हे फ आहे.",
         "or": "ଏହା फ।"
       },
-      "audio": "hin-ukg-vyanjan-s27.mp3"
+      "audio": "hin-ukg-vyanjan-s46.mp3",
+      "show": [
+        "c22"
+      ],
+      "highlight": "c22"
     },
     {
-      "highlight": "v23",
+      "duration": 5500,
+      "script": {
+        "hi": "फ से फल।",
+        "en": "फ for फल — fruit.",
+        "mr": "फ — फल, म्हणजे फळ.",
+        "or": "फ — फल, ମାନେ ଫଳ।"
+      },
+      "audio": "hin-ukg-vyanjan-s47.mp3",
       "show": [
-        "v21",
-        "v22",
-        "v23",
-        "v24",
-        "v25"
+        "c22",
+        "c22thing"
       ],
+      "highlight": "c22thing",
+      "partner": "c22"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ब है।",
@@ -799,17 +2113,29 @@
         "mr": "हे ब आहे.",
         "or": "ଏହା ब।"
       },
-      "audio": "hin-ukg-vyanjan-s28.mp3"
+      "audio": "hin-ukg-vyanjan-s48.mp3",
+      "show": [
+        "c23"
+      ],
+      "highlight": "c23"
     },
     {
-      "highlight": "v24",
+      "duration": 5500,
+      "script": {
+        "hi": "ब से बतख।",
+        "en": "ब for बतख — a duck.",
+        "mr": "ब — बतख, म्हणजे बदक.",
+        "or": "ब — बतख, ମାନେ ବତକ।"
+      },
+      "audio": "hin-ukg-vyanjan-s49.mp3",
       "show": [
-        "v21",
-        "v22",
-        "v23",
-        "v24",
-        "v25"
+        "c23",
+        "c23thing"
       ],
+      "highlight": "c23thing",
+      "partner": "c23"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह भ है।",
@@ -817,17 +2143,29 @@
         "mr": "हे भ आहे.",
         "or": "ଏହା भ।"
       },
-      "audio": "hin-ukg-vyanjan-s29.mp3"
+      "audio": "hin-ukg-vyanjan-s50.mp3",
+      "show": [
+        "c24"
+      ],
+      "highlight": "c24"
     },
     {
-      "highlight": "v25",
+      "duration": 5500,
+      "script": {
+        "hi": "भ से भालू।",
+        "en": "भ for भालू — a bear.",
+        "mr": "भ — भालू, म्हणजे अस्वल.",
+        "or": "भ — भालू, ମାନେ ଭାଲୁ।"
+      },
+      "audio": "hin-ukg-vyanjan-s51.mp3",
       "show": [
-        "v21",
-        "v22",
-        "v23",
-        "v24",
-        "v25"
+        "c24",
+        "c24thing"
       ],
+      "highlight": "c24thing",
+      "partner": "c24"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह म है।",
@@ -835,15 +2173,29 @@
         "mr": "हे म आहे.",
         "or": "ଏହା म।"
       },
-      "audio": "hin-ukg-vyanjan-s30.mp3"
+      "audio": "hin-ukg-vyanjan-s52.mp3",
+      "show": [
+        "c25"
+      ],
+      "highlight": "c25"
     },
     {
+      "duration": 5500,
+      "script": {
+        "hi": "म से मछली।",
+        "en": "म for मछली — a fish.",
+        "mr": "म — मछली, म्हणजे मासा.",
+        "or": "म — मछली, ମାନେ ମାଛ।"
+      },
+      "audio": "hin-ukg-vyanjan-s53.mp3",
       "show": [
-        "v26",
-        "v27",
-        "v28",
-        "v29"
+        "c25",
+        "c25thing"
       ],
+      "highlight": "c25thing",
+      "partner": "c25"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "अब य र ल व देखो।",
@@ -851,16 +2203,15 @@
         "mr": "आता य, र, ल, व बघा.",
         "or": "ଏବେ य, र, ल, व ଦେଖ।"
       },
-      "audio": "hin-ukg-vyanjan-s31.mp3"
+      "audio": "hin-ukg-vyanjan-s54.mp3",
+      "show": [
+        "group6c1",
+        "group6c2",
+        "group6c3",
+        "group6c4"
+      ]
     },
     {
-      "highlight": "v26",
-      "show": [
-        "v26",
-        "v27",
-        "v28",
-        "v29"
-      ],
       "duration": 5000,
       "script": {
         "hi": "यह य है।",
@@ -868,16 +2219,29 @@
         "mr": "हे य आहे.",
         "or": "ଏହା य।"
       },
-      "audio": "hin-ukg-vyanjan-s32.mp3"
+      "audio": "hin-ukg-vyanjan-s55.mp3",
+      "show": [
+        "c26"
+      ],
+      "highlight": "c26"
     },
     {
-      "highlight": "v27",
+      "duration": 5500,
+      "script": {
+        "hi": "य से याक।",
+        "en": "य for याक — a yak.",
+        "mr": "य — याक.",
+        "or": "य — याक, ମାନେ ୟାକ।"
+      },
+      "audio": "hin-ukg-vyanjan-s56.mp3",
       "show": [
-        "v26",
-        "v27",
-        "v28",
-        "v29"
+        "c26",
+        "c26thing"
       ],
+      "highlight": "c26thing",
+      "partner": "c26"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह र है।",
@@ -885,16 +2249,29 @@
         "mr": "हे र आहे.",
         "or": "ଏହା र।"
       },
-      "audio": "hin-ukg-vyanjan-s33.mp3"
+      "audio": "hin-ukg-vyanjan-s57.mp3",
+      "show": [
+        "c27"
+      ],
+      "highlight": "c27"
     },
     {
-      "highlight": "v28",
+      "duration": 5500,
+      "script": {
+        "hi": "र से रेल।",
+        "en": "र for रेल — a train.",
+        "mr": "र — रेल, म्हणजे रेल्वे.",
+        "or": "र — रेल, ମାନେ ରେଳଗାଡ଼ି।"
+      },
+      "audio": "hin-ukg-vyanjan-s58.mp3",
       "show": [
-        "v26",
-        "v27",
-        "v28",
-        "v29"
+        "c27",
+        "c27thing"
       ],
+      "highlight": "c27thing",
+      "partner": "c27"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ल है।",
@@ -902,16 +2279,29 @@
         "mr": "हे ल आहे.",
         "or": "ଏହା ल।"
       },
-      "audio": "hin-ukg-vyanjan-s34.mp3"
+      "audio": "hin-ukg-vyanjan-s59.mp3",
+      "show": [
+        "c28"
+      ],
+      "highlight": "c28"
     },
     {
-      "highlight": "v29",
+      "duration": 5500,
+      "script": {
+        "hi": "ल से लट्टू।",
+        "en": "ल for लट्टू — a spinning top.",
+        "mr": "ल — लट्टू, म्हणजे भोवरा.",
+        "or": "ल — लट्टू, ମାନେ ଲଟୁ।"
+      },
+      "audio": "hin-ukg-vyanjan-s60.mp3",
       "show": [
-        "v26",
-        "v27",
-        "v28",
-        "v29"
+        "c28",
+        "c28thing"
       ],
+      "highlight": "c28thing",
+      "partner": "c28"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह व है।",
@@ -919,15 +2309,33 @@
         "mr": "हे व आहे.",
         "or": "ଏହା व।"
       },
-      "audio": "hin-ukg-vyanjan-s35.mp3"
+      "audio": "hin-ukg-vyanjan-s61.mp3",
+      "show": [
+        "c29"
+      ],
+      "highlight": "c29"
     },
     {
+      "duration": 5500,
+      "script": {
+        "hi": "व से वन।",
+        "en": "व for वन — a forest.",
+        "mr": "व — वन, म्हणजे जंगल.",
+        "or": "व — वन, ମାନେ ଜଙ୍ଗଲ।"
+      },
+      "audio": "hin-ukg-vyanjan-s62.mp3",
       "show": [
-        "v30",
-        "v31",
-        "v32",
-        "v33"
+        "c29",
+        "c29thing",
+        "c29thing2",
+        "c29thing3",
+        "c29thing4",
+        "c29thing5"
       ],
+      "highlight": "c29thing",
+      "partner": "c29"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "अब श ष स ह देखो।",
@@ -935,16 +2343,15 @@
         "mr": "आता श, ष, स, ह बघा.",
         "or": "ଏବେ श, ष, स, ह ଦେଖ।"
       },
-      "audio": "hin-ukg-vyanjan-s36.mp3"
+      "audio": "hin-ukg-vyanjan-s63.mp3",
+      "show": [
+        "group7c1",
+        "group7c2",
+        "group7c3",
+        "group7c4"
+      ]
     },
     {
-      "highlight": "v30",
-      "show": [
-        "v30",
-        "v31",
-        "v32",
-        "v33"
-      ],
       "duration": 5000,
       "script": {
         "hi": "यह श है।",
@@ -952,16 +2359,29 @@
         "mr": "हे श आहे.",
         "or": "ଏହା श।"
       },
-      "audio": "hin-ukg-vyanjan-s37.mp3"
+      "audio": "hin-ukg-vyanjan-s64.mp3",
+      "show": [
+        "c30"
+      ],
+      "highlight": "c30"
     },
     {
-      "highlight": "v31",
+      "duration": 5500,
+      "script": {
+        "hi": "श से शेर।",
+        "en": "श for शेर — a lion.",
+        "mr": "श — शेर, म्हणजे सिंह.",
+        "or": "श — शेर, ମାନେ ସିଂହ।"
+      },
+      "audio": "hin-ukg-vyanjan-s65.mp3",
       "show": [
-        "v30",
-        "v31",
-        "v32",
-        "v33"
+        "c30",
+        "c30thing"
       ],
+      "highlight": "c30thing",
+      "partner": "c30"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ष है।",
@@ -969,16 +2389,29 @@
         "mr": "हे ष आहे.",
         "or": "ଏହା ष।"
       },
-      "audio": "hin-ukg-vyanjan-s38.mp3"
+      "audio": "hin-ukg-vyanjan-s66.mp3",
+      "show": [
+        "c31"
+      ],
+      "highlight": "c31"
     },
     {
-      "highlight": "v32",
+      "duration": 5500,
+      "script": {
+        "hi": "ष से षट्कोण।",
+        "en": "ष for षट्कोण — a hexagon.",
+        "mr": "ष — षट्कोण, म्हणजे षटकोन.",
+        "or": "ष — षट्कोण, ମାନେ ଷଡ଼ଭୁଜ।"
+      },
+      "audio": "hin-ukg-vyanjan-s67.mp3",
       "show": [
-        "v30",
-        "v31",
-        "v32",
-        "v33"
+        "c31",
+        "c31thing"
       ],
+      "highlight": "c31thing",
+      "partner": "c31"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह स है।",
@@ -986,16 +2419,29 @@
         "mr": "हे स आहे.",
         "or": "ଏହା स।"
       },
-      "audio": "hin-ukg-vyanjan-s39.mp3"
+      "audio": "hin-ukg-vyanjan-s68.mp3",
+      "show": [
+        "c32"
+      ],
+      "highlight": "c32"
     },
     {
-      "highlight": "v33",
+      "duration": 5500,
+      "script": {
+        "hi": "स से सेब।",
+        "en": "स for सेब — an apple.",
+        "mr": "स — सेब, म्हणजे सफरचंद.",
+        "or": "स — सेब, ମାନେ ସେଓ।"
+      },
+      "audio": "hin-ukg-vyanjan-s69.mp3",
       "show": [
-        "v30",
-        "v31",
-        "v32",
-        "v33"
+        "c32",
+        "c32thing"
       ],
+      "highlight": "c32thing",
+      "partner": "c32"
+    },
+    {
       "duration": 5000,
       "script": {
         "hi": "यह ह है।",
@@ -1003,7 +2449,27 @@
         "mr": "हे ह आहे.",
         "or": "ଏହା ह।"
       },
-      "audio": "hin-ukg-vyanjan-s40.mp3"
+      "audio": "hin-ukg-vyanjan-s70.mp3",
+      "show": [
+        "c33"
+      ],
+      "highlight": "c33"
+    },
+    {
+      "duration": 5500,
+      "script": {
+        "hi": "ह से हाथी।",
+        "en": "ह for हाथी — an elephant.",
+        "mr": "ह — हाथी, म्हणजे हत्ती.",
+        "or": "ह — हाथी, ମାନେ ହାତୀ।"
+      },
+      "audio": "hin-ukg-vyanjan-s71.mp3",
+      "show": [
+        "c33",
+        "c33thing"
+      ],
+      "highlight": "c33thing",
+      "partner": "c33"
     }
   ]
 }

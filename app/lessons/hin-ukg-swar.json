@@ -1,137 +1,534 @@
 {
   "id": "hin-ukg-swar",
-  "template": "identify",
-  "stage": "tabletop",
+  "template": "match",
+  "stage": "beach",
+  "link": false,
+  "next": "hin-ukg-vyanjan",
+  "notes": "The Hindi vowels on the letter beach, the way the English alphabet is taught there. \"Hello kids!\" first, under the title. \"Now look at these vowels.\" drops a set of them into the sky on two lines (अ–ऊ, then ऋ–औ). Then each vowel in two steps: it drops out of the sky alone, as big as a door (\"This is अ\"), and one real thing whose name begins with it arrives on the sand under it (\"अ for अनार\"): अनार, आम, इमली, ईख, उल्लू, ऊन, ऋषि, एक, ऐनक, ओखली, औरत. Runs on into the consonants. Words and layout both come from tools/build/swar.js: change them there.",
+  "budget": {
+    "triangles": 340000,
+    "drawCalls": 120,
+    "why": "Every vowel is placed twice (small in its row, and big on its own) with the thing that arrives for it, but a step shows one row or one vowel and at most one thing; the checker counts them all at once (about 327,000). The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset."
+  },
   "objects": [
     {
-      "id": "swar1",
+      "id": "title1",
+      "build": "letter3d",
+      "params": {
+        "char": "HINDI",
+        "height": 1.06,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "spacing": 0.07
+      },
+      "position": "0 4.505 -6.8"
+    },
+    {
+      "id": "title2",
+      "build": "letter3d",
+      "params": {
+        "char": "VOWELS",
+        "height": 1.06,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "spacing": 0.07
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "titleHindi",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हिंदी के स्वर",
+        "height": 0.9,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.7 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "set1v1",
+      "build": "letter3d",
       "params": {
         "char": "अ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#cf1414"
       },
-      "position": "-0.575 0.520 -0.850"
+      "position": "-2.009 4.9 -6.8"
     },
     {
-      "id": "swar2",
-      "build": "glyph",
+      "id": "set1v2",
+      "build": "letter3d",
       "params": {
         "char": "आ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#1557d6",
+        "wait": 0.55
       },
-      "position": "-0.345 0.520 -0.850"
+      "position": "0.257 4.9 -6.8"
     },
     {
-      "id": "swar3",
-      "build": "glyph",
+      "id": "set1v3",
+      "build": "letter3d",
       "params": {
         "char": "इ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#0f8a32",
+        "wait": 1.1
       },
-      "position": "-0.115 0.520 -0.850"
+      "position": "2.267 4.9 -6.8"
     },
     {
-      "id": "swar4",
-      "build": "glyph",
+      "id": "set1v4",
+      "build": "letter3d",
       "params": {
         "char": "ई",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#e25a00",
+        "wait": 1.65
       },
-      "position": "0.115 0.520 -0.850"
+      "position": "-1.852 2.6 -6.8"
     },
     {
-      "id": "swar5",
-      "build": "glyph",
+      "id": "set1v5",
+      "build": "letter3d",
       "params": {
         "char": "उ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#7b2fbe",
+        "wait": 2.2
       },
-      "position": "0.345 0.520 -0.850"
+      "position": "-0.31 2.6 -6.8"
     },
     {
-      "id": "swar6",
-      "build": "glyph",
+      "id": "set1v6",
+      "build": "letter3d",
       "params": {
         "char": "ऊ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#d6156f",
+        "wait": 2.75
       },
-      "position": "0.575 0.520 -0.850"
+      "position": "1.542 2.6 -6.8"
     },
     {
-      "id": "swar7",
-      "build": "glyph",
+      "id": "v1",
+      "build": "letter3d",
+      "params": {
+        "char": "अ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "v1thing",
+      "model": "realpomegranate",
+      "position": "0.1 0 -3",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Pomegranate",
+        "hi": "अनार",
+        "mr": "डाळिंब",
+        "or": "ଡାଳିମ୍ବ"
+      }
+    },
+    {
+      "id": "v2",
+      "build": "letter3d",
+      "params": {
+        "char": "आ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "v2thing",
+      "model": "realmango",
+      "position": "0.1 0 -3",
+      "scale": "6 6 6",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Mango",
+        "hi": "आम",
+        "mr": "आंबा",
+        "or": "ଆମ୍ବ"
+      }
+    },
+    {
+      "id": "v3",
+      "build": "letter3d",
+      "params": {
+        "char": "इ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "v3thing",
+      "model": "realimli",
+      "position": "0.1 0 -3",
+      "rotation": "68 0 0",
+      "scale": "4.4 4.4 4.4",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.45,
+      "name": {
+        "en": "Tamarind",
+        "hi": "इमली",
+        "mr": "चिंच",
+        "or": "ତେନ୍ତୁଳି"
+      }
+    },
+    {
+      "id": "v4",
+      "build": "letter3d",
+      "params": {
+        "char": "ई",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "v4thing",
+      "model": "realsugarcane",
+      "position": "-2.3 0 -3.6",
+      "scale": "2 1.1 2",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.5,
+      "name": {
+        "en": "Sugarcane",
+        "hi": "ईख",
+        "mr": "ऊस",
+        "or": "ଆଖୁ"
+      }
+    },
+    {
+      "id": "v5",
+      "build": "letter3d",
+      "params": {
+        "char": "उ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "v5thing",
+      "model": "realowl",
+      "position": "0.1 0 -3",
+      "scale": "1.8 1.8 1.8",
+      "sound": "owl.mp3",
+      "arrive": {
+        "how": "fly",
+        "side": 1,
+        "from": 9,
+        "duration": 3.5
+      },
+      "ring": 0.45,
+      "name": {
+        "en": "Owl",
+        "hi": "उल्लू",
+        "mr": "घुबड",
+        "or": "ପେଚା"
+      }
+    },
+    {
+      "id": "v6",
+      "build": "letter3d",
+      "params": {
+        "char": "ऊ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#d6156f"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "v6thing",
+      "model": "realyarn",
+      "position": "0.1 0 -3",
+      "scale": "4.6 4.6 4.6",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.4,
+      "name": {
+        "en": "Wool",
+        "hi": "ऊन",
+        "mr": "लोकर",
+        "or": "ଉଲ"
+      }
+    },
+    {
+      "id": "set2v1",
+      "build": "letter3d",
       "params": {
         "char": "ऋ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#00838a"
       },
-      "position": "-0.460 0.520 -0.850"
+      "position": "-1.613 4.9 -6.8"
     },
     {
-      "id": "swar8",
-      "build": "glyph",
+      "id": "set2v2",
+      "build": "letter3d",
       "params": {
         "char": "ए",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#cf1414",
+        "wait": 0.55
       },
-      "position": "-0.230 0.520 -0.850"
+      "position": "0.314 4.9 -6.8"
     },
     {
-      "id": "swar9",
-      "build": "glyph",
+      "id": "set2v3",
+      "build": "letter3d",
       "params": {
         "char": "ऐ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#1557d6",
+        "wait": 1.1
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "1.927 4.9 -6.8"
     },
     {
-      "id": "swar10",
-      "build": "glyph",
+      "id": "set2v4",
+      "build": "letter3d",
       "params": {
         "char": "ओ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#0f8a32",
+        "wait": 1.65
       },
-      "position": "0.230 0.520 -0.850"
+      "position": "-1.269 2.6 -6.8"
     },
     {
-      "id": "swar11",
-      "build": "glyph",
+      "id": "set2v5",
+      "build": "letter3d",
       "params": {
         "char": "औ",
-        "height": 0.18
+        "height": 1.5,
+        "depth": 0.2,
+        "color": "#e25a00",
+        "wait": 2.2
       },
-      "position": "0.460 0.520 -0.850"
+      "position": "1.269 2.6 -6.8"
+    },
+    {
+      "id": "v7",
+      "build": "letter3d",
+      "params": {
+        "char": "ऋ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#00838a"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "v7thing",
+      "model": "realrishi",
+      "position": "0.1 0 -3.6",
+      "scale": "1 1 1",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8,
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.6,
+      "name": {
+        "en": "Sage",
+        "hi": "ऋषि",
+        "mr": "ऋषी",
+        "or": "ଋଷି"
+      }
+    },
+    {
+      "id": "v8",
+      "build": "letter3d",
+      "params": {
+        "char": "ए",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "v8thing",
+      "build": "letter3d",
+      "params": {
+        "char": "1",
+        "height": 1.3,
+        "depth": 0.3,
+        "color": "#3d8bd9",
+        "side": "#2a66a8",
+        "float": false,
+        "drop": 3
+      },
+      "position": "0.1 0 -3.6",
+      "name": {
+        "en": "One",
+        "hi": "एक",
+        "mr": "एक",
+        "or": "ଏକ"
+      }
+    },
+    {
+      "id": "v9",
+      "build": "letter3d",
+      "params": {
+        "char": "ऐ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "v9thing",
+      "model": "realglasses",
+      "position": "0.1 0 -3",
+      "rotation": "0 -90 0",
+      "scale": "4.5 4.5 4.5",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.55,
+      "name": {
+        "en": "Glasses",
+        "hi": "ऐनक",
+        "mr": "चष्मा",
+        "or": "ଚଷମା"
+      }
+    },
+    {
+      "id": "v10",
+      "build": "letter3d",
+      "params": {
+        "char": "ओ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "v10thing",
+      "model": "realmortar",
+      "position": "0.1 0 -3",
+      "scale": "3.2 3.2 3.2",
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.45,
+      "name": {
+        "en": "Mortar",
+        "hi": "ओखली",
+        "mr": "उखळ",
+        "or": "ହେମଦସ୍ତା"
+      }
+    },
+    {
+      "id": "v11",
+      "build": "letter3d",
+      "params": {
+        "char": "औ",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00"
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "v11thing",
+      "model": "realwoman",
+      "position": "0.1 0 -3.6",
+      "scale": "1 1 1",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8,
+      "arrive": {
+        "how": "pop"
+      },
+      "ring": 0.5,
+      "name": {
+        "en": "Woman",
+        "hi": "औरत",
+        "mr": "बाई",
+        "or": "ମହିଳା"
+      }
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो, हिंदी के स्वर सीखें।",
+        "en": "Hello kids! Let us learn the Hindi vowels.",
+        "mr": "नमस्ते मुलांनो! चला, हिंदीचे स्वर शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ହିନ୍ଦୀ ସ୍ୱର ଶିଖିବା।"
+      },
+      "audio": "hin-ukg-swar-s01.mp3",
       "show": [
-        "swar1",
-        "swar2",
-        "swar3",
-        "swar4",
-        "swar5",
-        "swar6"
-      ],
-      "duration": 5500,
+        "title1",
+        "title2",
+        "titleHindi"
+      ]
+    },
+    {
+      "duration": 6000,
       "script": {
         "hi": "अब ये स्वर देखो।",
         "en": "Now look at these vowels.",
         "mr": "आता हे स्वर बघा.",
         "or": "ଏବେ ଏହି ସ୍ୱରବର୍ଣ୍ଣଗୁଡ଼ିକ ଦେଖ।"
       },
-      "audio": "hin-ukg-swar-s01.mp3"
+      "audio": "hin-ukg-swar-s02.mp3",
+      "show": [
+        "set1v1",
+        "set1v2",
+        "set1v3",
+        "set1v4",
+        "set1v5",
+        "set1v6"
+      ]
     },
     {
-      "highlight": "swar1",
-      "show": [
-        "swar1",
-        "swar2",
-        "swar3",
-        "swar4",
-        "swar5",
-        "swar6"
-      ],
       "duration": 6000,
       "script": {
         "hi": "यह अ है। बोलो — अ।",
@@ -139,18 +536,29 @@
         "mr": "हे अ आहे. म्हणा — अ.",
         "or": "ଏହା अ। କୁହ — अ।"
       },
-      "audio": "hin-ukg-swar-s02.mp3"
+      "audio": "hin-ukg-swar-s03.mp3",
+      "show": [
+        "v1"
+      ],
+      "highlight": "v1"
     },
     {
-      "highlight": "swar2",
+      "duration": 5500,
+      "script": {
+        "hi": "अ से अनार।",
+        "en": "अ for अनार — a pomegranate.",
+        "mr": "अ — अनार, म्हणजे डाळिंब.",
+        "or": "अ — अनार, ମାନେ ଡାଳିମ୍ବ।"
+      },
+      "audio": "hin-ukg-swar-s04.mp3",
       "show": [
-        "swar1",
-        "swar2",
-        "swar3",
-        "swar4",
-        "swar5",
-        "swar6"
+        "v1",
+        "v1thing"
       ],
+      "highlight": "v1thing",
+      "partner": "v1"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह आ है। बोलो — आ।",
@@ -158,18 +566,29 @@
         "mr": "हे आ आहे. म्हणा — आ.",
         "or": "ଏହା आ। କୁହ — आ।"
       },
-      "audio": "hin-ukg-swar-s03.mp3"
+      "audio": "hin-ukg-swar-s05.mp3",
+      "show": [
+        "v2"
+      ],
+      "highlight": "v2"
     },
     {
-      "highlight": "swar3",
+      "duration": 5500,
+      "script": {
+        "hi": "आ से आम।",
+        "en": "आ for आम — a mango.",
+        "mr": "आ — आम, म्हणजे आंबा.",
+        "or": "आ — आम, ମାନେ ଆମ୍ବ।"
+      },
+      "audio": "hin-ukg-swar-s06.mp3",
       "show": [
-        "swar1",
-        "swar2",
-        "swar3",
-        "swar4",
-        "swar5",
-        "swar6"
+        "v2",
+        "v2thing"
       ],
+      "highlight": "v2thing",
+      "partner": "v2"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह इ है। बोलो — इ।",
@@ -177,18 +596,29 @@
         "mr": "हे इ आहे. म्हणा — इ.",
         "or": "ଏହା इ। କୁହ — इ।"
       },
-      "audio": "hin-ukg-swar-s04.mp3"
+      "audio": "hin-ukg-swar-s07.mp3",
+      "show": [
+        "v3"
+      ],
+      "highlight": "v3"
     },
     {
-      "highlight": "swar4",
+      "duration": 5500,
+      "script": {
+        "hi": "इ से इमली।",
+        "en": "इ for इमली — tamarind.",
+        "mr": "इ — इमली, म्हणजे चिंच.",
+        "or": "इ — इमली, ମାନେ ତେନ୍ତୁଳି।"
+      },
+      "audio": "hin-ukg-swar-s08.mp3",
       "show": [
-        "swar1",
-        "swar2",
-        "swar3",
-        "swar4",
-        "swar5",
-        "swar6"
+        "v3",
+        "v3thing"
       ],
+      "highlight": "v3thing",
+      "partner": "v3"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह ई है। बोलो — ई।",
@@ -196,18 +626,29 @@
         "mr": "हे ई आहे. म्हणा — ई.",
         "or": "ଏହା ई। କୁହ — ई।"
       },
-      "audio": "hin-ukg-swar-s05.mp3"
+      "audio": "hin-ukg-swar-s09.mp3",
+      "show": [
+        "v4"
+      ],
+      "highlight": "v4"
     },
     {
-      "highlight": "swar5",
+      "duration": 5500,
+      "script": {
+        "hi": "ई से ईख।",
+        "en": "ई for ईख — sugarcane.",
+        "mr": "ई — ईख, म्हणजे ऊस.",
+        "or": "ई — ईख, ମାନେ ଆଖୁ।"
+      },
+      "audio": "hin-ukg-swar-s10.mp3",
       "show": [
-        "swar1",
-        "swar2",
-        "swar3",
-        "swar4",
-        "swar5",
-        "swar6"
+        "v4",
+        "v4thing"
       ],
+      "highlight": "v4thing",
+      "partner": "v4"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह उ है। बोलो — उ।",
@@ -215,18 +656,29 @@
         "mr": "हे उ आहे. म्हणा — उ.",
         "or": "ଏହା उ। କୁହ — उ।"
       },
-      "audio": "hin-ukg-swar-s06.mp3"
+      "audio": "hin-ukg-swar-s11.mp3",
+      "show": [
+        "v5"
+      ],
+      "highlight": "v5"
     },
     {
-      "highlight": "swar6",
+      "duration": 5500,
+      "script": {
+        "hi": "उ से उल्लू।",
+        "en": "उ for उल्लू — an owl.",
+        "mr": "उ — उल्लू, म्हणजे घुबड.",
+        "or": "उ — उल्लू, ମାନେ ପେଚା।"
+      },
+      "audio": "hin-ukg-swar-s12.mp3",
       "show": [
-        "swar1",
-        "swar2",
-        "swar3",
-        "swar4",
-        "swar5",
-        "swar6"
+        "v5",
+        "v5thing"
       ],
+      "highlight": "v5thing",
+      "partner": "v5"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह ऊ है। बोलो — ऊ।",
@@ -234,34 +686,46 @@
         "mr": "हे ऊ आहे. म्हणा — ऊ.",
         "or": "ଏହା ऊ। କୁହ — ऊ।"
       },
-      "audio": "hin-ukg-swar-s07.mp3"
+      "audio": "hin-ukg-swar-s13.mp3",
+      "show": [
+        "v6"
+      ],
+      "highlight": "v6"
     },
     {
-      "show": [
-        "swar7",
-        "swar8",
-        "swar9",
-        "swar10",
-        "swar11"
-      ],
       "duration": 5500,
+      "script": {
+        "hi": "ऊ से ऊन।",
+        "en": "ऊ for ऊन — wool.",
+        "mr": "ऊ — ऊन, म्हणजे लोकर.",
+        "or": "ऊ — ऊन, ମାନେ ଉଲ।"
+      },
+      "audio": "hin-ukg-swar-s14.mp3",
+      "show": [
+        "v6",
+        "v6thing"
+      ],
+      "highlight": "v6thing",
+      "partner": "v6"
+    },
+    {
+      "duration": 6000,
       "script": {
         "hi": "अब ये स्वर देखो।",
         "en": "Now look at these vowels.",
         "mr": "आता हे स्वर बघा.",
         "or": "ଏବେ ଏହି ସ୍ୱରବର୍ଣ୍ଣଗୁଡ଼ିକ ଦେଖ।"
       },
-      "audio": "hin-ukg-swar-s08.mp3"
+      "audio": "hin-ukg-swar-s15.mp3",
+      "show": [
+        "set2v1",
+        "set2v2",
+        "set2v3",
+        "set2v4",
+        "set2v5"
+      ]
     },
     {
-      "highlight": "swar7",
-      "show": [
-        "swar7",
-        "swar8",
-        "swar9",
-        "swar10",
-        "swar11"
-      ],
       "duration": 6000,
       "script": {
         "hi": "यह ऋ है। बोलो — ऋ।",
@@ -269,17 +733,29 @@
         "mr": "हे ऋ आहे. म्हणा — ऋ.",
         "or": "ଏହା ऋ। କୁହ — ऋ।"
       },
-      "audio": "hin-ukg-swar-s09.mp3"
+      "audio": "hin-ukg-swar-s16.mp3",
+      "show": [
+        "v7"
+      ],
+      "highlight": "v7"
     },
     {
-      "highlight": "swar8",
+      "duration": 5500,
+      "script": {
+        "hi": "ऋ से ऋषि।",
+        "en": "ऋ for ऋषि — a sage.",
+        "mr": "ऋ — ऋषि, म्हणजे ऋषी.",
+        "or": "ऋ — ऋषि, ମାନେ ଋଷି।"
+      },
+      "audio": "hin-ukg-swar-s17.mp3",
       "show": [
-        "swar7",
-        "swar8",
-        "swar9",
-        "swar10",
-        "swar11"
+        "v7",
+        "v7thing"
       ],
+      "highlight": "v7thing",
+      "partner": "v7"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह ए है। बोलो — ए।",
@@ -287,17 +763,29 @@
         "mr": "हे ए आहे. म्हणा — ए.",
         "or": "ଏହା ए। କୁହ — ए।"
       },
-      "audio": "hin-ukg-swar-s10.mp3"
+      "audio": "hin-ukg-swar-s18.mp3",
+      "show": [
+        "v8"
+      ],
+      "highlight": "v8"
     },
     {
-      "highlight": "swar9",
+      "duration": 5500,
+      "script": {
+        "hi": "ए से एक।",
+        "en": "ए for एक — one.",
+        "mr": "ए — एक.",
+        "or": "ए — एक, ମାନେ ଏକ।"
+      },
+      "audio": "hin-ukg-swar-s19.mp3",
       "show": [
-        "swar7",
-        "swar8",
-        "swar9",
-        "swar10",
-        "swar11"
+        "v8",
+        "v8thing"
       ],
+      "highlight": "v8thing",
+      "partner": "v8"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह ऐ है। बोलो — ऐ।",
@@ -305,17 +793,29 @@
         "mr": "हे ऐ आहे. म्हणा — ऐ.",
         "or": "ଏହା ऐ। କୁହ — ऐ।"
       },
-      "audio": "hin-ukg-swar-s11.mp3"
+      "audio": "hin-ukg-swar-s20.mp3",
+      "show": [
+        "v9"
+      ],
+      "highlight": "v9"
     },
     {
-      "highlight": "swar10",
+      "duration": 5500,
+      "script": {
+        "hi": "ऐ से ऐनक।",
+        "en": "ऐ for ऐनक — glasses.",
+        "mr": "ऐ — ऐनक, म्हणजे चष्मा.",
+        "or": "ऐ — ऐनक, ମାନେ ଚଷମା।"
+      },
+      "audio": "hin-ukg-swar-s21.mp3",
       "show": [
-        "swar7",
-        "swar8",
-        "swar9",
-        "swar10",
-        "swar11"
+        "v9",
+        "v9thing"
       ],
+      "highlight": "v9thing",
+      "partner": "v9"
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "यह ओ है। बोलो — ओ।",
@@ -323,17 +823,29 @@
         "mr": "हे ओ आहे. म्हणा — ओ.",
         "or": "ଏହା ओ। କୁହ — ओ।"
       },
-      "audio": "hin-ukg-swar-s12.mp3"
+      "audio": "hin-ukg-swar-s22.mp3",
+      "show": [
+        "v10"
+      ],
+      "highlight": "v10"
     },
     {
-      "highlight": "swar11",
+      "duration": 5500,
+      "script": {
+        "hi": "ओ से ओखली।",
+        "en": "ओ for ओखली — a mortar.",
+        "mr": "ओ — ओखली, म्हणजे उखळ.",
+        "or": "ओ — ओखली, ମାନେ ହେମଦସ୍ତା।"
+      },
+      "audio": "hin-ukg-swar-s23.mp3",
       "show": [
-        "swar7",
-        "swar8",
-        "swar9",
-        "swar10",
-        "swar11"
+        "v10",
+        "v10thing"
       ],
+      "highlight": "v10thing",
+      "partner": "v10"
+    },
+    {
       "duration": 6500,
       "script": {
         "hi": "यह औ है। बोलो — औ।",
@@ -341,7 +853,27 @@
         "mr": "हे औ आहे. म्हणा — औ.",
         "or": "ଏହା औ। କୁହ — औ।"
       },
-      "audio": "hin-ukg-swar-s13.mp3"
+      "audio": "hin-ukg-swar-s24.mp3",
+      "show": [
+        "v11"
+      ],
+      "highlight": "v11"
+    },
+    {
+      "duration": 5500,
+      "script": {
+        "hi": "औ से औरत।",
+        "en": "औ for औरत — a woman.",
+        "mr": "औ — औरत, म्हणजे बाई.",
+        "or": "औ — औरत, ମାନେ ମହିଳା।"
+      },
+      "audio": "hin-ukg-swar-s25.mp3",
+      "show": [
+        "v11",
+        "v11thing"
+      ],
+      "highlight": "v11thing",
+      "partner": "v11"
     }
   ]
 }
