@@ -143,8 +143,16 @@ export function headsetScreens(elements, transport, session) {
     const connected = !('connected' in transport) || transport.connected;
 
     if (lesson) {
-      if (connected) lostSince = 0;
-      else lostSince ||= now;
+      // Noted here too: a headset that joined mid-lesson would otherwise
+      // think it had only just connected when the lesson ends, and flash
+      // "Connecting…" before "Well done!".
+      if (connected) {
+        lostSince = 0;
+        connectedSince ||= now;
+      } else {
+        lostSince ||= now;
+        connectedSince = 0;
+      }
       if (lostSince && now - lostSince > LOST_AFTER_MS) return 'moment';
       if (now < welcomeUntil) return 'back';
       return 'playing';
