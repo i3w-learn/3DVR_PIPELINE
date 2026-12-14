@@ -62,6 +62,14 @@ export class LessonSync {
   /** Holds a step's voice back until the child has walked to where the step is (see `#walkTo`). */
   #voiceTimer = null;
 
+  /**
+   * The teacher has paused. Sound that was playing is held where it is, and
+   * a line due while paused (an animal arriving, a step's voice) waits, by
+   * channel, until she carries on: nothing is said that the class misses.
+   */
+  #paused = false;
+  #held = new Map(); // channel → clip still to play once unpaused
+
   /** The step the child was last stood at in this lesson, or null: the first place is arrived at, not walked to. */
   #stoodAt = null;
   #awaiting = null;
@@ -126,7 +134,7 @@ export class LessonSync {
     const sfx = this.#elements.sfx;
     if (!object?.sound || !sfx) return;
     sfx.components?.sound?.stopSound();
-    play(sfx, `assets/sfx/${object.sound}`);
+    this.#play(sfx, `assets/sfx/${object.sound}`);
   }
 
   /** Loud, not silent: a content error must reach the person who can fix it. */
@@ -198,6 +206,8 @@ export class LessonSync {
     const { stage, voice, sfx } = this.#elements;
     clearTimeout(this.#narrationTimer);
     clearTimeout(this.#voiceTimer);
+    this.#paused = false;
+    this.#held.clear();
     for (const channel of [voice, sfx]) channel?.components?.sound?.stopSound();
     if (this.#template) this.#template.teardown(stage);
     this.#template = null;
@@ -479,7 +489,7 @@ export class LessonSync {
 
     // The sound is the answer to being called — it plays straight away, while
     // the animal is still walking.
-    if (object.sound) play(sfx, `assets/sfx/${object.sound}`);
+    if (object.sound) this.#play(sfx, `assets/sfx/${object.sound}`);
 
     this.#awaiting = objectId;
 
@@ -504,7 +514,7 @@ export class LessonSync {
 
     const { voice } = this.#elements;
     console.log(`lesson ♪ narrating: ${objectId} (${this.#session.lang})`);
-    play(voice, `assets/audio/${this.#session.lang}/${object.audio}`);
+    this.#play(voice, `assets/audio/${this.#session.lang}/${object.audio}`);
   }
 
   #applyStep() {
@@ -528,7 +538,7 @@ export class LessonSync {
     // Language is a folder, never part of the filename, and it comes from the
     // session rather than the lesson — which is why adding a language never
     // reopens a lesson file.
-    const say = () => play(voice, `assets/audio/${this.#session.lang}/${step.audio}`);
+    const say = () => this.#play(voice, `assets/audio/${this.#session.lang}/${step.audio}`);
     if (walk > 0) this.#voiceTimer = setTimeout(say, walk);
     else say();
   }
@@ -563,6 +573,13 @@ export class LessonSync {
     return travel.go(step?.stand, { jump: true });
   }
 
+  /** `play`, unless the teacher has paused: then the clip waits for her. */
+  #play(channel, src) {
+    if (!this.#paused) return play(channel, src);
+    this.#held.set(channel, src);
+    if (channel) delete channel.dataset.heldMidway; // a newer clip replaces the paused one
+  }
+
   /** Transient actions that are not state, so they are never retained. */
   #onCommand({ cmd, level }) {
     const { scene, voice, sfx } = this.#elements;
@@ -573,6 +590,26 @@ export class LessonSync {
     if (cmd === 'blackout') scene.setAttribute('sky-environment', 'blackout', true);
     if (cmd === 'resume' && this.#skyColour) this.#paintSky(this.#skyColour);
     if (cmd === 'recentre') scene.emit('recentre');
+    if (cmd === 'pause' && !this.#paused) {
+      this.#paused = true;
+      for (const channel of [voice, sfx]) {
+        const sound = channel?.components?.sound;
+        if (sound?.isPlaying) {
+          sound.pauseSound();
+          channel.dataset.heldMidway = '';
+        }
+      }
+    }
+    if (cmd === 'unpause' && this.#paused) {
+      this.#paused = false;
+      for (const channel of [voice, sfx]) {
+        if (!channel) continue;
+        if (this.#held.has(channel)) play(channel, this.#held.get(channel));
+        else if ('heldMidway' in channel.dataset) channel.components?.sound?.playSound();
+        delete channel.dataset.heldMidway;
+      }
+      this.#held.clear();
+    }
     if (cmd === 'volume' && typeof level === 'number') {
       const volume = Math.max(0, Math.min(level, 1));
       for (const channel of [voice, sfx]) channel?.setAttribute('sound', 'volume', volume);

@@ -95,10 +95,10 @@ export const STRINGS = {
     backWaiting: 'All headsets are back on the waiting screen. Children can take them off.',
     restTime: 'Rest time',
     restHelp: 'Let the children blink, stretch and look at something far away.',
-    nextIn: 'Next lesson in {time}',
     nextLesson: 'Start next lesson',
     goHome: 'Go to home',
     skipRest: 'Skip rest',
+    dismiss: 'Close this message',
 
     guideTitle: 'Teacher guide',
     guideHint: 'The same as the printed card in your kit',
@@ -199,10 +199,10 @@ export const STRINGS = {
     backWaiting: 'सर्व हेडसेट पुन्हा प्रतीक्षा स्क्रीनवर आहेत. मुले ते काढू शकतात.',
     restTime: 'विश्रांतीची वेळ',
     restHelp: 'मुलांना डोळे मिचकावू द्या, अंग ताणू द्या आणि दूरचे काहीतरी पाहू द्या.',
-    nextIn: 'पुढचा धडा {time} मध्ये',
     nextLesson: 'पुढचा धडा सुरू करा',
     goHome: 'मुख्य पानावर जा',
     skipRest: 'विश्रांती वगळा',
+    dismiss: 'हा संदेश बंद करा',
 
     guideTitle: 'शिक्षक मार्गदर्शक',
     guideHint: 'तुमच्या किटमधील छापील कार्डासारखेच',
