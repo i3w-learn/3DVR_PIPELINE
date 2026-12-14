@@ -19,8 +19,12 @@ const HEARTBEAT_MS = 1000;
  * @param {string} [deps.id] the headset's number, from the app that opened
  *   this page (`?id=7`). The app keeps it, so clearing the browser's data
  *   does not rename the headset. Without one — on a laptop — see headsetId.
+ * @param {boolean} [deps.onHead] say the headset is on a head even though it
+ *   is not in VR (`&worn` in the address). Only for a headset page in a laptop
+ *   window, which can never go into VR and would otherwise always be shown to
+ *   the teacher as taken off.
  */
-export function startHeadset({ transport, session, elements, id = headsetId() }) {
+export function startHeadset({ transport, session, elements, id = headsetId(), onHead = false }) {
   const sync = new LessonSync({ transport, session, elements });
   sync.start();
 
@@ -71,7 +75,7 @@ export function startHeadset({ transport, session, elements, id = headsetId() })
         // `worn` is really "is this headset in VR" — a child who has taken it
         // off drops out of immersive mode, which is exactly what the teacher
         // needs to see on the status strip.
-        worn: elements.scene.is('vr-mode'),
+        worn: onHead || elements.scene.is('vr-mode'),
         battery,
         fps: fps.value,
       },

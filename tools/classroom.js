@@ -117,10 +117,10 @@ console.log(`
   VR Learning — a classroom on this laptop
 
   Teacher, on a phone on the same Wi-Fi (or here):
-    http://${host}:${LESSONS_PORT}/app/lands.html?classroom=${hub}
+    http://${host}:${LESSONS_PORT}/app/class.html?classroom=${hub}
 
   A headset, in a browser window here (flat view, same behaviour):
-    http://${host}:${LESSONS_PORT}/app/?role=headset&classroom=${hub}&id=1
+    http://${host}:${LESSONS_PORT}/app/?role=headset&classroom=${hub}&id=1&worn
 
   Open more headsets with other numbers: &id=2, &id=3 …
   Every message is logged below, and in each page's console as "classroom".
