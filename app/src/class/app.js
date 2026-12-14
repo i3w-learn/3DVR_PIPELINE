@@ -382,7 +382,7 @@ const SCREENS = {
       if (lost) {
         kind = 'error';
         html = `${icon('wifiOff')}<div><b>${t('lostTitle', { headset: headsetName(lost) })}</b><span>${t('lostHelp')}</span></div>`
-          + `<button type="button" class="dismiss" data-action="dismiss" data-loss="${lossOf(lost)}" aria-label="${t('dismiss')}">${icon('close')}</button>`;
+          + `<button type="button" class="dismiss" data-action="dismiss" data-loss="${esc(lossOf(lost))}" aria-label="${t('dismiss')}">${icon('close')}</button>`;
       } else if (removed) {
         kind = 'warn';
         html = `${icon('alert')}<div><b>${t('removedTitle', { headset: headsetName(removed) })}</b><span>${t('removedHelp')}</span></div>`;
