@@ -23,6 +23,12 @@
  * every second for as long as the page lives: a router that was switched off
  * and on, or a tablet that restarted, is a few seconds' gap and not a fault.
  *
+ * A headset's app keeps listening for the teacher's phone on the Wi-Fi, and
+ * answers `/classroom` with where it is now. Each time the socket is lost the
+ * page asks, and moves to the new address if the phone has one: a phone that
+ * was opened after the headset, restarted, or given a new address by the
+ * router. A server that has no `/classroom` (a laptop) is not asked again.
+ *
  * One frame per message: `{"topic": …, "payload": {…}, "retain": …}`.
  *
  * Everything that happens on the wire is written to the console with a
@@ -54,6 +60,9 @@ export class ClassroomTransport extends Transport {
    * hold no state at all, and a headset joining would wait forever.
    */
   #retained = new Map();
+
+  /** Where to ask for the teacher's current address; null once it is known there is nowhere. */
+  #ask = '/classroom';
 
   /** @param {string} url the meeting point, e.g. `ws://192.168.8.100:9001` */
   constructor(url) {
@@ -123,8 +132,28 @@ export class ClassroomTransport extends Transport {
       if (this.#socket !== socket) return;
       this.#socket = null;
       if (!this.#closed) log('○', `no connection to ${this.#url}, trying again every second`);
-      this.#retry = setTimeout(() => this.#open(), RETRY_MS);
+      this.#retry = setTimeout(async () => {
+        await this.#follow();
+        this.#open();
+      }, RETRY_MS);
     };
+  }
+
+  /** Moves to the teacher's new address, if the app that serves this page has heard one. */
+  async #follow() {
+    if (!this.#ask) return;
+    try {
+      const answer = await fetch(this.#ask, { cache: 'no-store', signal: AbortSignal.timeout(RETRY_MS) });
+      if (answer.status === 404) this.#ask = null;
+      if (!answer.ok) return;
+      const url = (await answer.text()).trim();
+      if (/^wss?:\/\//.test(url) && url !== this.#url) {
+        log('→', `the teacher is now at ${url}`);
+        this.#url = url;
+      }
+    } catch {
+      // The app did not answer in time: try the address we have.
+    }
   }
 }
 
