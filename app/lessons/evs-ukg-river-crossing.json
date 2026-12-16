@@ -6,42 +6,63 @@
     "signedOff": false,
     "needs": "water-safety wording checked by the programme team, and a comfort test on the headset (flowing water fills the view)"
   },
+  "notes": "The child sits in a boat and is taken across a wide, slow river to the steps of a village. Nothing moves in step 1; from step 2 the boat is poled across at half a metre a second and comes to rest at the far steps before the last step. The boatman stands in the bow of the child's own boat and poles it along, a stroke to every two and a bit metres, and stands still with his pole down when the boat does; the boat that is pointed at is tied up at the far steps; the bridge is to the left. Laid out by tools/build/river.js from app/src/builders/river-plan.js: change places there. The words, clips and lengths of the steps are not touched by the tool.",
+  "ride": {
+    "pace": 0.5,
+    "ease": 2.5,
+    "bob": 0.012,
+    "bobHz": 0.2
+  },
+  "budget": {
+    "distinctProps": 14,
+    "why": "A river bank is many kinds of thing, each used once or twice: huts, a banyan, palms, bananas, bamboo, a bridge, two boats, ducks and people. Most are light and far away; the count of triangles and of drawing instructions is inside the usual budget."
+  },
   "objects": [
     {
       "id": "bridge",
       "model": "realbridge",
-      "position": "-7.500 0.050 -9.000",
-      "rotation": "0 0 0",
-      "ring": 3.2,
+      "position": "-10.1 -1.19 -19.4",
+      "rotation": "0 -13.285 0",
+      "scale": "1.138 1.138 1.138",
+      "afloat": {
+        "ring": "-1.7 7.2",
+        "radius": 4.4
+      },
       "name": {
         "en": "Bridge",
         "hi": "पुल"
-      }
+      },
+      "castShadow": false,
+      "contact": false
     },
     {
       "id": "boat",
-      "model": "realboat",
-      "position": "4.800 -0.100 -7.300",
-      "rotation": "0 78 0",
-      "ring": 2.4,
+      "build": "riverboat",
+      "position": "5.1 -0.56 -23.95",
+      "rotation": "0 97 0",
+      "scale": "1.4 1.4 1.4",
+      "afloat": {
+        "radius": 3,
+        "rock": 1.3
+      },
       "name": {
         "en": "Boat",
         "hi": "नाव"
-      }
+      },
+      "castShadow": false,
+      "contact": false
     },
     {
       "id": "boatman",
-      "build": "person",
-      "params": {
-        "height": 1.6,
-        "role": "villager"
-      },
-      "position": "8.300 0.100 -3.600",
-      "rotation": "0 -40 0",
+      "build": "boatman",
+      "aboard": true,
+      "position": "0.22 0.585 -3.08",
+      "rotation": "0 85 0",
       "name": {
         "en": "Boatman",
         "hi": "नाविक"
-      }
+      },
+      "castShadow": false
     }
   ],
   "steps": [
@@ -63,7 +84,8 @@
         "mr": "नदी खोल असते आणि पाणी वेगाने वाहतं. आपण कधीही एकटे नदीत उतरत नाही.",
         "or": "ନଦୀ ଗଭୀର, ଆଉ ପାଣି ଜୋରରେ ବହେ। ଆମେ କେବେ ବି ଏକୁଟିଆ ନଦୀକୁ ଓହ୍ଲାଉ ନାହିଁ।"
       },
-      "audio": "evs-ukg-river-crossing-s02.mp3"
+      "audio": "evs-ukg-river-crossing-s02.mp3",
+      "stand": "0 0 -6.00"
     },
     {
       "highlight": "bridge",
@@ -74,7 +96,8 @@
         "mr": "हा पूल आहे. पुलावरून चालत नदी पार करणं सगळ्यात सुरक्षित आहे.",
         "or": "ଏହା ଏକ ପୋଲ। ପୋଲ ଉପରେ ଚାଲି ନଦୀ ପାର ହେବା ସବୁଠାରୁ ନିରାପଦ।"
       },
-      "audio": "evs-ukg-river-crossing-s03.mp3"
+      "audio": "evs-ukg-river-crossing-s03.mp3",
+      "stand": "0 0 -10.50"
     },
     {
       "highlight": "boat",
@@ -85,7 +108,8 @@
         "mr": "ही होडी आहे. होडीनेसुद्धा नदी पार करता येते…",
         "or": "ଏହା ଏକ ଡଙ୍ଗା। ଡଙ୍ଗାରେ ମଧ୍ୟ ନଦୀ ପାର ହୋଇହୁଏ…"
       },
-      "audio": "evs-ukg-river-crossing-s04.mp3"
+      "audio": "evs-ukg-river-crossing-s04.mp3",
+      "stand": "0 0 -15.00"
     },
     {
       "highlight": "boatman",
@@ -96,7 +120,8 @@
         "mr": "…पण नेहमी मोठ्या माणसासोबत, आणि नावाड्याचं ऐकून.",
         "or": "…କିନ୍ତୁ ସବୁବେଳେ ଜଣେ ବଡ଼ଙ୍କ ସହ, ଆଉ ନାଉରିଆଙ୍କ କଥା ମାନି।"
       },
-      "audio": "evs-ukg-river-crossing-s05.mp3"
+      "audio": "evs-ukg-river-crossing-s05.mp3",
+      "stand": "0 0 -18.20"
     },
     {
       "highlight": "boat",
@@ -107,7 +132,8 @@
         "mr": "होडीत आपण बसून राहतो, आणि हात पाण्यात घालत नाही.",
         "or": "ଡଙ୍ଗାରେ ଆମେ ବସି ରହୁ, ଆଉ ହାତ ପାଣିରେ ପୂରାଉ ନାହିଁ।"
       },
-      "audio": "evs-ukg-river-crossing-s06.mp3"
+      "audio": "evs-ukg-river-crossing-s06.mp3",
+      "stand": "0 0 -18.20"
     }
   ]
 }

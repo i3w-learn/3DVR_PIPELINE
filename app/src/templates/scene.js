@@ -53,7 +53,7 @@ export function createObject(object, { tappable = false } = {}) {
     id, model, build, params,
     position, rotation, scale,
     clip, clipSpeed, wander, orbit, legwalk, blink, visible, arrive, turn,
-    audio, script, ring: ringRadius, name, labelAt, contact,
+    audio, script, ring: ringRadius, name, labelAt, contact, aboard, afloat,
   } = object;
 
   const el = document.createElement('a-entity');
@@ -110,6 +110,14 @@ export function createObject(object, { tappable = false } = {}) {
   // A thing shown on its own, turning slowly so all of it is seen. A number is
   // the seconds one turn takes.
   if (turn) el.setAttribute('turn', typeof turn === 'number' ? { period: turn } : turn);
+
+  // In the boat with the child, and carried across the river with them: its
+  // place is then measured from the child's seat (see behaviours/aboard.js).
+  if (aboard) el.setAttribute('aboard', '');
+
+  // On the water: the ring that points at it lies on the river and not on
+  // the river's bed (see `afloat` in builders/riverland.js).
+  if (afloat) el.setAttribute('afloat', afloat);
 
   if (visible === false) el.setAttribute('visible', 'false');
 
@@ -475,7 +483,10 @@ function showName(el) {
   // three metres tall the name is the second thing to read, not the first,
   // and at full size "Fire engine" was wider than the fire engine.
   const size = Number(stage.dataset.nameSize) || 1;
-  const away = Math.hypot(at.x, at.z);
+  // From where the child IS, which is the middle of the land unless the
+  // lesson has walked or ferried them somewhere else in it (see travel.js).
+  const seat = stage.components?.travel?.here ?? { x: 0, z: 0 };
+  const away = Math.hypot(at.x - seat.x, at.z - seat.z);
   const grow = Math.max(1, away / 0.9) * size;
 
   const heights = lines.map((_, i) => (i === lines.length - 1 ? 0.085 : 0.075) * grow);
@@ -484,7 +495,9 @@ function showName(el) {
   // the way (see `clearOfLetters`). A lesson that says where (`labelAt`) is
   // taken at its word, and a card that follows a walking animal stays over it.
   let spot = { x: at.x, y: foot + 0.05 * grow, z: at.z };
-  const follows = !beside && el.hasAttribute('wander') && el.id;
+  // A walking animal takes its name with it, and so does the boatman who is
+  // being carried across the river in the child's boat.
+  const follows = !beside && (el.hasAttribute('wander') || el.hasAttribute('aboard')) && el.id;
   if (!beside && !follows && !waiting) {
     // The thing itself, not the ring and the dark patch hung on it: those are
     // wider than it is and would push the card off to one side of nothing.

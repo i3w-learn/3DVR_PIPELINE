@@ -164,7 +164,8 @@ const LENGTH = { hello: 6500, shape: 5500, thing: 7500 };
  */
 const ROUNDS = [
   { shapes: ['circle', 'square', 'triangle', 'star'], answer: 'triangle' },
-  { shapes: ['oval', 'rectangle', 'diamond', 'circle'], answer: 'circle' },
+  // The thin diamond stands between the two wide ones: side by side, the oval and the rectangle ran 5 cm into each other.
+  { shapes: ['oval', 'diamond', 'rectangle', 'circle'], answer: 'circle' },
   {
     shapes: ['star', 'square', 'oval', 'triangle'],
     answer: 'star',

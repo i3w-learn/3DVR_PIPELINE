@@ -13,6 +13,7 @@
  * They are the shared helpers the builders below import directly.
  */
 
+import './anganwadi.js';
 import './balloonland.js';
 import './balloonstring.js';
 import './flagline.js';
@@ -27,6 +28,7 @@ import './dunes.js';
 import './festival.js';
 import './flagpole.js';
 import './furniture.js';
+import './garden.js';
 import './gate.js';
 import './glyph.js';
 import './habitat.js';
@@ -35,6 +37,7 @@ import './india.js';
 import './lab.js';
 import './letter3d.js';
 import './measure.js';
+import './meteors.js';
 import './music.js';
 import './numberland.js';
 import './tens.js';
@@ -53,9 +56,14 @@ import './playground.js';
 import './portal.js';
 import './railway.js';
 import './realwater.js';
+import './pondlife.js';
 import './river.js';
+import './riverland.js';
+import './riverlife.js';
+import './riverman.js';
 import './room.js';
 import './rootbed.js';
+import './schoollife.js';
 import './sea.js';
 import './shore.js';
 import './shapes.js';

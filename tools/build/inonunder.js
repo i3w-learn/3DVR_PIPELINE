@@ -125,7 +125,9 @@ function inTub(key, spot) {
   const size = library[what.model];
   const grown = what.tall / size.height;
   const tip = radians(what.holds.tip);
-  const sink = (size.depth * grown * 0.3) * Math.sin(tip);
+  // The foot is four fifths as wide as the tub. Taken as three fifths, the
+  // near edge of the foot still stood 7 cm down in the cement.
+  const sink = (size.depth * grown * 0.4) * Math.sin(tip);
   const tub = thing(`tub${key}`, 'tub', { ...spot, y: sink }, { rotation: `${what.holds.tip} 0 0`, turn: undefined });
   const up = what.tall * what.holds.floor;
   const ball = thing(`yellow${key}`, 'yellow', { x: spot.x, y: sink + up * Math.cos(tip), z: spot.z + up * Math.sin(tip) }, { contact: false, turn: undefined });

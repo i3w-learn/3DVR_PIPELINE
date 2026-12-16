@@ -4,7 +4,7 @@
  *
  * Opens the teacher's app (class.html) and real headset pages in the laptop's
  * Chrome, all joined through a meeting point, and goes through a whole class
- * the way a teacher would: sign in, choose a lesson, pair, play, pause, jump,
+ * the way a teacher would: open it, choose a lesson, pair, play, pause, jump,
  * lose a headset, stop, rest, and do it again. Each line printed is one thing
  * that has to be true in a classroom.
  *
@@ -107,38 +107,15 @@ const info = () => app.evaluate(() => document.getElementById('lesson')?.content
 const lessonReady = () => app.waitForFunction(() => document.getElementById('lesson')?.contentWindow?.teacher, null, { timeout: 60000 });
 const rows = () => app.evaluate(() => [...document.querySelectorAll('#rows .row')].map((r) => `${r.querySelector('b').textContent}: ${r.dataset.state}`));
 
-/* ───────────────────────────── signing in ──────────────────────────────── */
+/* ───────────────────────────── opening ──────────────────────────────── */
 
-section('Signing in');
+section('Opening');
 await app.goto(`${BASE}class.html?classroom=${HUB}`, { waitUntil: 'load' });
-check(await onScreen('splash', 3000), 'the app opens on the splash screen');
-check(await onScreen('signin'), 'a tablet that has never signed in is asked to');
-
-await app.fill('input[name="id"]', centre.id);
-await app.fill('input[name="password"]', 'not the password');
-await tap('form button.primary');
-check(await app.locator('.banner[data-kind="error"]').isVisible(), 'wrong details: the screen says they do not match');
-check((await app.inputValue('input[name="id"]')) === centre.id, 'what the teacher typed is kept, so only the mistake is fixed');
-check((await screen()) === 'signin', 'and she is not let in');
-
-await app.fill('input[name="id"]', centre.id.toLowerCase());
-await app.fill('input[name="password"]', centre.password);
-await tap('form button.primary');
-check((await screen()) === 'signin', 'the centre ID in small letters is refused: capital letters matter');
-
-await app.fill('input[name="id"]', centre.id);
-await app.fill('input[name="password"]', centre.password);
-await tap('[data-action="peek"]');
-check((await app.getAttribute('input[name="password"]', 'type')) === 'text', 'the eye button shows the password');
-await app.press('input[name="password"]', 'Enter');
-check(await onScreen('confirm'), 'right details and Enter on the keyboard: "Logged in as Teacher"');
-check((await text('.where')).includes(centre.name) && (await text('.where')).includes(centre.village), `it names the centre: "${await text('.where')}"`);
-check((await app.getAttribute(`.lang button[data-lang="${centre.lang}"]`, 'aria-pressed')) === 'true', `the app switched to the centre's language (${centre.lang})`);
-await tap('[data-action="confirmed"]');
-check(await onScreen('home'), 'OK goes to the home screen');
-
+check(await onScreen('home'), 'the app opens straight on the home screen: no sign-in');
+check((await app.locator('input[name="password"]').count()) === 0, 'there is no password box anywhere');
+check((await app.getAttribute(`.lang button[data-lang="${centre.lang}"]`, 'aria-pressed')) === 'true', `it starts in the centre's language (${centre.lang})`);
 await app.reload({ waitUntil: 'load' });
-check(await onScreen('home'), 'opened again: straight to home, no second sign-in');
+check(await onScreen('home'), 'opened again: home again');
 
 /* ───────────────────────── home, guide and library ─────────────────────── */
 
@@ -166,6 +143,16 @@ const broken = await app.evaluate(async () => {
   return images.filter((i) => !i.naturalWidth).length;
 });
 check(broken === 0, 'every lesson has its picture');
+// The class tabs: one per class, each showing only its own lessons.
+const tabs = await app.evaluate(() => [...document.querySelectorAll('.grades button')].map((b) => b.dataset.grade));
+check(tabs.join(' ') === 'nur lkg ukg demo', `a tab for each class: ${tabs.join(', ')}`);
+await tap('[data-action="grade"][data-grade="lkg"]');
+const shown = await app.evaluate(() => [...document.querySelectorAll('.library .lesson:not([hidden])')].map((b) => b.dataset.lesson));
+check(shown.length > 0 && shown.every((id) => /^[a-z]+-lkg-/.test(id)), `LKG shows only LKG lessons (${shown.length})`);
+check((await app.getAttribute('[data-grade="lkg"][data-action="grade"]', 'aria-selected')) === 'true', 'and its tab is the one marked');
+/** Open the tab of a lesson's class, so its picture can be tapped. */
+const openTabOf = (id) => tap(`[data-action="grade"][data-grade="${id.match(/^[a-z]+-(nur|lkg|ukg)-/)?.[1] ?? 'demo'}"]`);
+await openTabOf(LESSON);
 check(/^\d+ min$/.test(await text(`[data-lesson="${LESSON}"] .caption span`)), `each says how long it runs: "${await text(`[data-lesson="${LESSON}"] .caption span`)}"`);
 await tap(`[data-lesson="${LESSON}"]`);
 check((await screen()) === 'home' && (await text('.ready-line')).startsWith('Ready to show'), `picking one comes back to home: "${await text('.ready-line')}"`);
@@ -273,7 +260,7 @@ check((await until(() => waiting(headsetA), 'waiting sign back', 5000)) === true
 const headsetD = await openHeadset(4);
 await sleep(2000);
 check((await waiting(headsetD)) && !(await built(headsetD)), 'a headset switched on now waits too: it is not handed the old lesson');
-check(await app.locator('#next').isDisabled(), `the next lesson is locked: "${await text('#next')}"`);
+check(await app.locator('#next').isEnabled(), `the rest clock is advice: the next lesson can start now: "${await text('#next')}"`);
 const left = await text('#left');
 await sleep(1500);
 check((await text('#left')) !== left, `the rest clock counts down: ${left} → ${await text('#left')}`);
@@ -329,6 +316,7 @@ const shortest = await app.evaluate(() => {
   cards.sort((a, b) => parseInt(a.querySelector('.caption span').textContent, 10) - parseInt(b.querySelector('.caption span').textContent, 10));
   return cards[0].dataset.lesson;
 });
+await openTabOf(shortest);
 await tap(`[data-lesson="${shortest}"]`);
 check(await onScreen('player'), `choosing "${shortest}" goes straight to the player`);
 await lessonReady();
@@ -358,11 +346,7 @@ section('Demo mode');
 const demo = await (await profile()).newPage();
 watch(demo, 'demo');
 await demo.goto(`${BASE}class.html?demo`, { waitUntil: 'load' });
-await demo.waitForSelector('#app[data-screen="signin"]', { timeout: 15000 });
-await demo.fill('input[name="id"]', centre.id);
-await demo.fill('input[name="password"]', centre.password);
-await demo.locator('form button.primary').click();
-await demo.locator('[data-action="confirmed"]').click();
+await demo.waitForSelector('#app[data-screen="home"]', { timeout: 15000 });
 await demo.locator('[data-action="pair"]').click();
 const all = await demo.waitForFunction((n) => document.querySelectorAll('.tile[data-state="ready"]').length === n, centre.headsets, { timeout: 15000 }).then(() => true, () => false);
 check(all, `?demo: ${centre.headsets} pretend headsets join by themselves`);

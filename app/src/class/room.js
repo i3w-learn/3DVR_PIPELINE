@@ -43,6 +43,9 @@ export function sendEveryoneToWaiting(classroom, lang) {
     // tablet's language before any lesson has been chosen.
     const payload = { seq: Date.now(), lesson: null, step: 0, lang };
     socket.send(JSON.stringify({ topic: TOPIC.state, payload, retain: true }));
+    // And nobody is being watched: a headset still asked to from before
+    // would keep sending where it looks, ten times a second.
+    socket.send(JSON.stringify({ topic: TOPIC.watch, payload: { id: null }, retain: true }));
     console.log('teacher ✓ app opened: every headset to its waiting screen');
     socket.close();
   };

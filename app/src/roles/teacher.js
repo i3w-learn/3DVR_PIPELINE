@@ -15,6 +15,7 @@ import { Session } from '../core/session.js';
 import { TOPIC } from '../core/transport.js';
 import { ControlBar } from '../ui/control-bar.js';
 import { StatusStrip } from '../ui/status-strip.js';
+import { lookHere } from '../core/look-here.js';
 
 /** The lesson that is the menu of lands. */
 const LOBBY = 'lobby';
@@ -136,6 +137,128 @@ export async function startTeacher({ transport, session, elements, controlsRoot,
   transport.subscribe(TOPIC.statusWildcard, (beat) => strip.beat(beat));
   transport.subscribe(TOPIC.willWildcard, ({ id }) => strip.gone(id));
 
+  // ── Seeing what a child sees ────────────────────────────────────────────
+  //
+  // The teacher picks a headset; it says which way its head is turned, ten
+  // times a second, and this page — already drawing the same lesson — turns
+  // its own camera the same way. What she sees is what the child sees,
+  // without a single picture crossing the Wi-Fi.
+  const THREE = window.AFRAME.THREE;
+  const eyes = elements.scene.querySelector('a-camera');
+  let watching = null;
+  let lastLook = 0;
+  let following = false;
+  const wanted = new THREE.Quaternion();
+  const local = new THREE.Quaternion();
+
+  // Nobody is watched when a lesson opens, whatever an earlier one left.
+  transport.publish(TOPIC.watch, { id: null }, { retain: true, qos: 1 });
+
+  transport.subscribe(TOPIC.lookWildcard, ({ q }, topic) => {
+    if (watching === null || topic !== TOPIC.look(watching)) return;
+    if (!Array.isArray(q) || q.length !== 4 || !q.every(Number.isFinite)) return;
+    wanted.set(q[0], q[1], q[2], q[3]).normalize();
+    lastLook = Date.now();
+    if (!following) {
+      following = true;
+      requestAnimationFrame(follow);
+    }
+  });
+
+  /** Once a frame: turn the camera a good part of the way to the child's view, so it glides. */
+  function follow() {
+    if (watching === null || !eyes) {
+      following = false;
+      return;
+    }
+    eyes.object3D.parent.getWorldQuaternion(local);
+    local.invert().multiply(wanted);
+    eyes.object3D.quaternion.slerp(local, 0.35);
+    requestAnimationFrame(follow);
+  }
+
+  /** Look through headset `id`, or, with null, through the teacher's own eyes again. */
+  function watch(id) {
+    const next = id === null || id === undefined || id === '' ? null : String(id);
+    if (next === watching) return;
+    // Nothing to see once the lesson is over; only "stop looking" is allowed.
+    if (over && next !== null) return;
+    watching = next;
+    lastLook = 0;
+    // Her own dragging would fight the child's head; it comes back after.
+    eyes?.setAttribute('look-controls', 'enabled', next === null);
+    transport.publish(TOPIC.watch, { id: next }, { retain: true, qos: 1 });
+    console.log(next === null ? 'teacher · back to her own view' : `teacher · looking through headset ${next}`);
+  }
+
+  /** Who she is looking through, and whether its view is arriving. */
+  function looking() {
+    return { id: watching, live: watching !== null && Date.now() - lastLook < 2000 };
+  }
+
+  // ── "Look here" ─────────────────────────────────────────────────────────
+  //
+  // She taps a spot on the lesson; every headset marks it (core/look-here.js),
+  // and so does this page, so she sees what she has shown.
+  const mark = lookHere(elements.scene);
+  transport.subscribe(TOPIC.command, ({ cmd, at }) => {
+    if (cmd === 'point') mark.show(at);
+    if (cmd === 'unpoint') mark.clear();
+  });
+  const raycaster = new THREE.Raycaster();
+  const down = new THREE.Vector3();
+  const DOWN = new THREE.Vector3(0, -1, 0);
+  const visible = (object) => {
+    for (let o = object; o; o = o.parent) if (o.visible === false) return false;
+    return true;
+  };
+  const within = (object, root) => {
+    for (let o = object; o; o = o.parent) if (o === root) return true;
+    return false;
+  };
+
+  /**
+   * Mark the spot at (x, y) on the lesson as drawn here, each from 0 to 1
+   * across and down. The first solid thing there is marked; with nothing
+   * there, or only the far sky, a point a little way off in that direction.
+   *
+   * @returns {number[] | null} where the mark went
+   */
+  function pointAt(x, y) {
+    const camera = elements.scene.camera;
+    // Only during a lesson: a mark sent after Stop would hang over the
+    // children's "well done" screen.
+    if (!started || over) return null;
+    if (!camera || !(x >= 0 && x <= 1 && y >= 0 && y <= 1)) return null;
+    raycaster.setFromCamera(new THREE.Vector2(x * 2 - 1, -(y * 2 - 1)), camera);
+    const old = document.getElementById('look-here')?.object3D;
+    const hit = raycaster
+      .intersectObject(elements.scene.object3D, true)
+      .find((h) => h.object.isMesh && h.distance <= 30 && visible(h.object)
+        && !within(h.object, eyes?.object3D) && !(old && within(h.object, old)));
+    const point = hit?.point ?? raycaster.ray.at(12, new THREE.Vector3());
+    // Something standing on the ground is marked at its feet: a ring at the
+    // height the finger landed would sit inside a peacock, unseen. Things up
+    // high (a treetop, the sky) are marked where they are.
+    if (point.y < 3) {
+      down.set(point.x, point.y + 0.05, point.z);
+      raycaster.set(down, DOWN);
+      const ground = elements.ground?.object3D;
+      const floor = ground && raycaster.intersectObject(ground, true)[0];
+      point.y = floor ? floor.point.y : 0;
+    }
+    const at = [point.x, point.y, point.z].map((n) => Math.round(n * 100) / 100);
+    // With the link down the mark would be lost, while the phone said "Shown".
+    if (transport.connected === false) return null;
+    transport.publish(TOPIC.command, { cmd: 'point', at });
+    console.log(`teacher · showing everyone ${at.join(', ')}`);
+    return at;
+  }
+
+  function unpoint() {
+    transport.publish(TOPIC.command, { cmd: 'unpoint' });
+  }
+
   /** Publish where the class now is, then start that step's countdown. */
   function go(stepIndex) {
     const clamped = Math.max(0, Math.min(stepIndex, lesson.steps.length - 1));
@@ -196,6 +319,8 @@ export async function startTeacher({ transport, session, elements, controlsRoot,
     if (over) return;
     over = true;
     clock.stop();
+    watch(null);
+    unpoint();
     session.lesson = null;
     transport.publish(TOPIC.state, session.advance(0), { retain: true, qos: 1 });
     console.log('teacher ✓ stopped for everyone');
@@ -311,6 +436,7 @@ export async function startTeacher({ transport, session, elements, controlsRoot,
 
     lesson = loaded.lesson;
     session.lesson = lesson.id;
+    mark.clear();
     console.log(`teacher ✓ entered: ${lesson.id}`);
 
     // The way home is not shown while you are home.
@@ -344,5 +470,5 @@ export async function startTeacher({ transport, session, elements, controlsRoot,
   session.lesson = lesson.id;
   if (!hold) go(0);
 
-  return { sync, next, go, togglePause, enter, play, pause, stop, seek, setVolume, info };
+  return { sync, next, go, togglePause, enter, play, pause, stop, seek, setVolume, info, watch, looking, pointAt, unpoint };
 }

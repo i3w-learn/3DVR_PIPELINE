@@ -42,7 +42,8 @@ const LESSON = 'evs-lkg-professions';
  *
  * A tool on the stand is `long` metres on its longest side and leans back
  * `lean` degrees from lying flat, so its face is towards the child; `across`
- * turns it first so that its long side runs from left to right. A tool on the
+ * turns it first so that its long side runs from left to right, and `settle`
+ * lowers one whose underside is not flat, by that many metres. A tool on the
  * ground stands `right` and `near` metres from the middle of the square,
  * turned `face` degrees, at `grown` times its real size.
  */
@@ -51,7 +52,8 @@ const JOBS = [
     who: 'doctor',
     say: { en: 'This is a doctor.', hi: 'यह डॉक्टर हैं।' },
     tool: {
-      id: 'stethoscope', model: 'realstethoscope', word: 'STETHOSCOPE', hindi: 'स्टेथोस्कोप', long: 0.95, lean: 62, across: true,
+      // `settle`: its tubes curl up off the flat the sum below takes it for, so it hung 3 cm over the stand.
+      id: 'stethoscope', model: 'realstethoscope', word: 'STETHOSCOPE', hindi: 'स्टेथोस्कोप', long: 0.95, lean: 62, across: true, settle: 0.03,
       say: { en: 'The doctor listens to our heartbeat with a stethoscope.', hi: 'डॉक्टर स्टेथोस्कोप से हमारी धड़कन सुनते हैं।' },
     },
   },
@@ -161,7 +163,7 @@ function tool(spec) {
   return {
     id: spec.id, model: spec.model,
     // Its near edge rests on the stand, a little in front of the stand's middle, and the rest leans back from there.
-    position: at(plan.stool.x, standTop + (lifted / 2) * Math.sin(lean), plan.stool.z + 0.02),
+    position: at(plan.stool.x, standTop + (lifted / 2) * Math.sin(lean) - (spec.settle ?? 0), plan.stool.z + 0.02),
     rotation: spec.across ? `0 90 ${spec.lean}` : `${spec.lean} 0 0`,
     scale: at(grown, grown, grown),
     arrive: 'pop',

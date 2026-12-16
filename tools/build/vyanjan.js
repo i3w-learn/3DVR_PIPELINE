@@ -102,7 +102,8 @@ const GROUPS = [
       {
         // A spoon lies flat, and flat on the sand it is a thin line: it is stood on end, its bowl to the child.
         char: 'च', word: 'चम्मच', english: 'a spoon',
-        thing: stands('realspoon', 7, 0.3, { rotation: '0 90 90' }),
+        // Stood on end it turns about its middle, so half of it went under the sand: lifted by that half.
+        thing: stands('realspoon', 7, 0.3, { rotation: '0 90 90', position: '0.1 0.572 -3', contact: false }),
         name: { en: 'Spoon', hi: 'चम्मच', mr: 'चमचा', or: 'ଚାମଚ' },
       },
       {

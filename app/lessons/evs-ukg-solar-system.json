@@ -7,11 +7,18 @@
     {
       "id": "orrery",
       "build": "orrery",
-      "position": "0 1.2 -20",
+      "position": "0 -2.7 -31.8",
       "rotation": "0 0 0",
       "params": {
-        "sun": 2.6,
-        "tilt": -7
+        "sun": 4.5,
+        "tilt": 22,
+        "turn": -35,
+        "inside": [
+          12
+        ],
+        "insidePosition": "0 -1.86 -31",
+        "insideTilt": 4,
+        "insideTurn": -47.9
       }
     },
     {
@@ -24,7 +31,8 @@
         "radius": 26,
         "distance": 0,
         "intensity": 0,
-        "spin": 120
+        "spin": 120,
+        "label": "sun"
       }
     },
     {
@@ -41,9 +49,10 @@
         "phase": 0,
         "tilt": 0,
         "spin": 26,
-        "key": "-0.62 0.34 0.22",
-        "keyIntensity": 2.6,
-        "sunSize": 3.4
+        "key": "-0.62 0.34 0.34",
+        "keyIntensity": 2.4,
+        "sunSize": 3.4,
+        "label": "mercury"
       }
     },
     {
@@ -60,10 +69,11 @@
         "phase": 0,
         "tilt": 177,
         "spin": 40,
-        "key": "-0.62 0.34 0.22",
-        "keyIntensity": 2.6,
+        "key": "-0.62 0.34 0.34",
+        "keyIntensity": 1.9,
         "sunSize": 1.9,
-        "atmosphere": "#f0d9a0"
+        "atmosphere": "#f0d9a0",
+        "label": "venus"
       }
     },
     {
@@ -80,11 +90,17 @@
         "phase": 0,
         "tilt": 23,
         "spin": 18,
-        "key": "-0.62 0.34 0.22",
-        "keyIntensity": 2.6,
+        "key": "-0.62 0.34 0.34",
+        "keyIntensity": 2.4,
         "moon": true,
         "sunSize": 1.3,
-        "atmosphere": "#5aa9ff"
+        "atmosphere": "#5aa9ff",
+        "label": "earth",
+        "moonPeriod": 125,
+        "moonStart": 3,
+        "clouds": "assets/planets/earth-clouds.webp",
+        "satellites": 3,
+        "station": true
       }
     },
     {
@@ -101,10 +117,11 @@
         "phase": 0,
         "tilt": 25,
         "spin": 19,
-        "key": "-0.62 0.34 0.22",
-        "keyIntensity": 2.6,
+        "key": "-0.62 0.34 0.34",
+        "keyIntensity": 2.1,
         "sunSize": 0.9,
-        "atmosphere": "#c98a6a"
+        "atmosphere": "#c98a6a",
+        "label": "mars"
       }
     },
     {
@@ -121,9 +138,10 @@
         "phase": 0,
         "tilt": 3,
         "spin": 12,
-        "key": "-0.62 0.34 0.22",
-        "keyIntensity": 2.6,
-        "sunSize": 0.4
+        "key": "-0.62 0.34 0.34",
+        "keyIntensity": 1.9,
+        "sunSize": 0.4,
+        "label": "jupiter"
       }
     },
     {
@@ -140,12 +158,14 @@
         "phase": 0,
         "tilt": 27,
         "spin": 13,
-        "key": "-0.62 0.34 0.22",
-        "keyIntensity": 2.6,
+        "key": "-0.62 0.34 0.34",
+        "keyIntensity": 1.7,
         "ring": true,
         "ringInner": 1.35,
         "ringOuter": 2.45,
-        "sunSize": 0.3
+        "sunSize": 0.3,
+        "label": "saturn",
+        "lean": 17
       }
     },
     {
@@ -162,10 +182,11 @@
         "phase": 0,
         "tilt": 98,
         "spin": 16,
-        "key": "-0.62 0.34 0.22",
-        "keyIntensity": 2.6,
+        "key": "-0.62 0.34 0.34",
+        "keyIntensity": 1.7,
         "sunSize": 0.2,
-        "atmosphere": "#a8e2e8"
+        "atmosphere": "#a8e2e8",
+        "label": "uranus"
       }
     },
     {
@@ -182,10 +203,11 @@
         "phase": 0,
         "tilt": 28,
         "spin": 16,
-        "key": "-0.62 0.34 0.22",
-        "keyIntensity": 2.6,
+        "key": "-0.62 0.34 0.34",
+        "keyIntensity": 2.1,
         "sunSize": 0.15,
-        "atmosphere": "#5c7fd8"
+        "atmosphere": "#5c7fd8",
+        "label": "neptune"
       }
     }
   ],
@@ -254,6 +276,18 @@
         "earth"
       ],
       "audio": "solar_system_s5.mp3"
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "en": "Look near the Earth. The Moon goes round it. Tiny machines called satellites go round it too.",
+        "hi": "पृथ्वी के पास देखो। चाँद उसके चारों ओर घूमता है। उपग्रह नाम की छोटी मशीनें भी उसके चक्कर लगाती हैं।",
+        "mr": "पृथ्वीजवळ बघा. चंद्र तिच्याभोवती फिरतो. उपग्रह नावाची छोटी यंत्रंही तिच्याभोवती फिरतात.",
+        "or": "ପୃଥିବୀ ପାଖରେ ଦେଖ। ଜହ୍ନ ତା ଚାରିପଟେ ବୁଲେ। ଉପଗ୍ରହ ନାମକ ଛୋଟ ଯନ୍ତ୍ର ମଧ୍ୟ ତା ଚାରିପଟେ ବୁଲନ୍ତି।"
+      },
+      "show": [
+        "earth"
+      ]
     },
     {
       "duration": 11000,

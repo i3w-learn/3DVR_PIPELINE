@@ -165,13 +165,8 @@ button { font: inherit; font-family: var(--display); color: inherit; cursor: poi
 
 .form { position: relative; padding: 6.5rem 3.4rem 2rem 2.6rem; display: flex; flex-direction: column; gap: 1.3rem; overflow: auto; }
 .form .lang { position: absolute; top: 1.6rem; right: 2rem; }
-.form label { display: flex; flex-direction: column; gap: 0.5rem; font-weight: 600; font-size: 1rem; }
 .form input:not([type="range"]) { width: 100%; min-height: 4.2rem; padding: 0 1.4rem; font: inherit; font-size: 1.25rem; color: inherit; background: var(--paper); border: 2px solid var(--line); border-radius: 1.1rem; outline: none; }
 .form input:focus { border-color: var(--navy); }
-.form input[data-wrong] { border-color: var(--coral); }
-.field { position: relative; display: block; }
-.peek { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); width: 3.2rem; height: 3.2rem; display: grid; place-items: center; background: none; border: 0; }
-.foot { display: flex; align-items: center; gap: 0.6rem; font-size: 1.05rem; }
 
 .form.rest { align-items: center; text-align: center; padding-top: 5.5rem; gap: 1rem; }
 .split .art h2 { font-size: 2.1rem; }
@@ -186,11 +181,7 @@ button { font: inherit; font-family: var(--display); color: inherit; cursor: poi
 .dim { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(21, 20, 60, 0.55); }
 .dim .lang { position: absolute; top: 1.6rem; right: 2rem; opacity: 0.8; }
 .dialog { width: min(40rem, 90vw); padding: 2.6rem 3rem 3rem; display: grid; justify-items: center; gap: 1.1rem; text-align: center; border: 0; box-shadow: 0 2rem 4rem rgba(21, 20, 60, 0.3); }
-.dialog .where { font-family: var(--display); font-weight: 600; font-size: 1.45rem; color: var(--navy-soft); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; margin-top: 0.6rem; }
-.house { position: relative; width: 9rem; height: 7.5rem; margin-bottom: 0.5rem; background: linear-gradient(#f9e2bd, #f9e2bd) bottom / 100% 62% no-repeat; border-radius: 0.6rem; }
-.house::before { content: ""; position: absolute; left: -0.9rem; right: -0.9rem; top: 0; height: 3.6rem; background: var(--navy); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.house i { position: absolute; left: 50%; bottom: 0; width: 2.4rem; height: 3.6rem; margin-left: -1.2rem; border-radius: 1.2rem 1.2rem 0 0; background: var(--navy); }
 .hourglass { width: 5rem; height: 6.5rem; border: 0.5rem solid var(--marigold); border-left-color: transparent; border-right-color: transparent; background: linear-gradient(to bottom right, transparent 49%, var(--line) 50%), linear-gradient(to bottom left, transparent 49%, var(--line) 50%); clip-path: polygon(0 0, 100% 0, 100% 8%, 58% 50%, 100% 92%, 100% 100%, 0 100%, 0 92%, 42% 50%, 0 8%); background: var(--marigold); }
 
 /* ── home ────────────────────────────────────────────────────────────────── */
@@ -224,6 +215,13 @@ main { flex: 1; min-height: 0; overflow: auto; padding: 1.7rem 2.7rem; }
 /* ── library ─────────────────────────────────────────────────────────────── */
 
 .library { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; align-content: start; }
+.library .lesson[hidden] { display: none; }
+/* The class tabs: a row across the top of the lesson pictures, kept in view while she scrolls. */
+.grades { grid-column: 1 / -1; position: sticky; top: 0; z-index: 2; display: flex; gap: 0.6rem; padding: 0.4rem; background: var(--paper); border: 2px solid var(--line); border-radius: 99rem; box-shadow: 0 0.4rem 1rem rgba(24, 24, 64, 0.06); }
+.grades button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.4rem; border: 0; border-radius: 99rem; background: none; color: var(--navy); font-size: 1.2rem; font-weight: 700; }
+.grades button small { min-width: 1.8rem; padding: 0.1rem 0.5rem; border-radius: 99rem; background: #e7e7f5; font-size: 0.85rem; font-weight: 600; }
+.grades button[aria-selected="true"] { background: var(--navy); color: #fff; }
+.grades button[aria-selected="true"] small { background: var(--amber); color: var(--navy); }
 
 /* ── pairing ─────────────────────────────────────────────────────────────── */
 
@@ -259,6 +257,24 @@ main { flex: 1; min-height: 0; overflow: auto; padding: 1.7rem 2.7rem; }
 .stage iframe, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .stage .label { position: absolute; top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.5rem 1.1rem; border-radius: 99rem; background: rgba(21, 20, 60, 0.82); color: #fff; font-weight: 600; font-size: 1rem; }
 .stage .label .icon { width: 1.1em; height: 1.1em; }
+
+/* Seeing through a child's headset, and showing where to look. */
+.stage .seeing { position: absolute; top: 1rem; left: 1rem; z-index: 3; display: inline-flex; align-items: center; gap: 0.6rem; max-width: calc(100% - 2rem); padding: 0.4rem 0.4rem 0.4rem 1rem; border: 0; border-radius: 99rem; background: var(--marigold); color: var(--navy); font: inherit; font-weight: 600; font-size: 0.95rem; }
+.stage .seeing span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.stage .seeing b { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.35rem 0.9rem; border-radius: 99rem; background: var(--navy); color: #fff; white-space: nowrap; }
+.stage .seeing .icon { width: 1.1em; height: 1.1em; }
+.stage .point { position: absolute; right: 1rem; bottom: 1rem; z-index: 3; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.6rem; padding: 0 1.3rem; border: 0; border-radius: 99rem; background: rgba(21, 20, 60, 0.82); color: #fff; font: inherit; font-weight: 600; font-size: 1.05rem; }
+.stage .point[aria-pressed="true"] { background: var(--marigold); color: var(--navy); }
+.stage .point[data-done] { background: var(--green); }
+.stage .point:disabled { display: none; }
+.stage .point .icon { width: 1.3em; height: 1.3em; }
+.stage .tap { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: center; padding-top: 1rem; border: 4px dashed var(--marigold); border-radius: inherit; background: rgba(21, 20, 60, 0.12); cursor: crosshair; }
+.stage .tap span { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.5rem 1.1rem; border-radius: 99rem; background: var(--marigold); color: var(--navy); font-weight: 700; font-size: 1.05rem; pointer-events: none; }
+.stage .tap .icon { width: 1.2em; height: 1.2em; }
+.row .see { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.6rem; margin-left: 0.4rem; padding: 0 0.9rem; border: 2px solid var(--line); border-radius: 99rem; background: var(--paper); color: inherit; font: inherit; font-weight: 600; font-size: 0.95rem; }
+.row .see[aria-pressed="true"] { background: var(--marigold); border-color: var(--marigold); }
+.row .see .icon { width: 1.1em; height: 1.1em; }
+.row[data-seeing] { background: rgba(232, 150, 28, 0.14); }
 
 .progress { position: relative; height: 0.6rem; margin: 0.5rem 0.2rem 0; border-radius: 99rem; background: var(--line); }
 .progress i { display: block; height: 100%; border-radius: 99rem; background: var(--amber); }
@@ -330,6 +346,9 @@ main { flex: 1; min-height: 0; overflow: auto; padding: 1.7rem 2.7rem; }
   .pill { border-radius: 1.2rem; text-align: left; }
 
   .library { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grades { gap: 0.2rem; padding: 0.3rem; }
+  .grades button { min-width: 0; gap: 0.3rem; padding: 0 0.3rem; min-height: 3rem; font-size: 1.05rem; }
+  .grades button small { min-width: 1.5rem; padding: 0.05rem 0.35rem; font-size: 0.75rem; }
   .lesson { padding: 0.7rem; }
   .lesson .caption { flex-direction: column; align-items: flex-start; gap: 0.2rem; padding-top: 0.7rem; }
   .lesson .caption b { font-size: 1.2rem; }

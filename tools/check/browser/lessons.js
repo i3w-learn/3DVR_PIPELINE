@@ -142,7 +142,11 @@ async function audit(context, id) {
       const clip = lesson.steps[step]?.audio;
       if (!clip) return;
       const started = await page.waitForFunction((clip) => {
-        const sound = document.querySelector('#voice')?.components?.sound;
+        const voice = document.querySelector('#voice');
+        // The clock is paused here, so the line waits for Resume: handed
+        // over and held counts, as it would on a headset.
+        if ((voice?.dataset.held || '').endsWith(`/${clip}`)) return true;
+        const sound = voice?.components?.sound;
         const player = sound?.pool?.children?.[0];
         return !!(sound && (sound.data.src || '').endsWith(`/${clip}`) && player?.source);
       // A step that walks the child to another part of the land (`stand`) speaks when they arrive, not when it begins.

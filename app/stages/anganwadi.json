@@ -1,0 +1,184 @@
+{
+  "id": "anganwadi",
+  "_comment": "A village anganwadi in the morning: a lane, a yard wall with a gate that opens, a paved way up the yard to a one-room school with a veranda, a flag, a mango tree, and a village beyond the wall. The school itself, the teacher and the blackboard are the lesson's own (they can be ringed and named); everybody else who is here, and the swing, the ball and the sparrows, are `schoollife` (app/src/builders/schoollife.js), laid out in app/src/builders/school-plan.js. Nothing on the way from the gate to the room is a portal: the child is carried up the yard and in at the door.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 1.15
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 44,
+    "stripes": 4
+  },
+  "sun": {
+    "position": "9 14 6",
+    "color": "#fff6ea",
+    "intensity": 1.15,
+    "_comment": "The same light as the `school` place this one grew out of: high, in front of the school and to the right, so it comes in at the door and the front window."
+  },
+  "light": {
+    "sky": "#dbe6ee",
+    "ground": "#63704a",
+    "intensity": 0.35
+  },
+  "fog": {
+    "color": "#d3dde4",
+    "near": 30,
+    "far": 115
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 17,
+    "mapSize": 2048,
+    "centre": "0 0 -5",
+    "_comment": "A small box, so the shadows of walking legs are sharp: it reaches the wall and the swing from the gate, and the whole room from the door."
+  },
+  "names": {
+    "size": 0.6,
+    "_comment": "Names smaller than usual: the blackboard's has to fit between the board and the ceiling."
+  },
+  "props": [
+    {
+      "build": "path",
+      "position": "0 0 -3.6",
+      "rotation": "0 0 0",
+      "castShadow": false,
+      "params": {
+        "length": 23,
+        "width": 3.0,
+        "kerb": 0.1,
+        "surface": "paving",
+        "repeat": 9
+      }
+    },
+    {
+      "build": "wall",
+      "position": "0 0 -4",
+      "rotation": "0 0 0",
+      "castShadow": true,
+      "params": {
+        "length": 27,
+        "height": 1.05,
+        "gate": 3.6,
+        "wall": "#ead9b0",
+        "trim": "#b9573f"
+      }
+    },
+    {
+      "build": "gate",
+      "position": "0 0 -4",
+      "rotation": "0 0 0",
+      "castShadow": true,
+      "params": {
+        "width": 3.6,
+        "height": 1.25,
+        "open": 92,
+        "bars": 7
+      }
+    },
+    {
+      "build": "wall",
+      "position": "-13.5 0 -16.5",
+      "rotation": "0 90 0",
+      "castShadow": false,
+      "params": {
+        "length": 25,
+        "height": 1.05,
+        "gate": 0,
+        "wall": "#ead9b0",
+        "trim": "#b9573f"
+      }
+    },
+    {
+      "build": "wall",
+      "position": "13.5 0 -16.5",
+      "rotation": "0 90 0",
+      "castShadow": false,
+      "params": {
+        "length": 25,
+        "height": 1.05,
+        "gate": 0,
+        "wall": "#ead9b0",
+        "trim": "#b9573f"
+      }
+    },
+    {
+      "build": "flagpole",
+      "position": "-5.6 0 -14.4",
+      "rotation": "0 0 0",
+      "castShadow": true,
+      "params": {
+        "height": 6,
+        "flagWidth": 1.5
+      }
+    },
+    {
+      "build": "schoollife",
+      "position": "0 0 0",
+      "rotation": "0 0 0",
+      "castShadow": true,
+      "contact": false,
+      "params": {
+        "sways": "mangotree"
+      }
+    },
+    {
+      "model": "realmangotree",
+      "position": "8.8 0 -13.6",
+      "rotation": "0 40 0",
+      "scale": "1 1 1",
+      "castShadow": true,
+      "_comment": "The yard's own tree, by the swing: its leaves move (schoollife), and the sparrows feed under it."
+    },
+    {
+      "model": "realmangotree",
+      "position": "-10.5 0 1.8",
+      "rotation": "0 200 0",
+      "scale": "1.2 1.2 1.2",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-7.5 0 -30",
+      "rotation": "0 120 0",
+      "scale": "1.35 1.35 1.35",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "-21 0 -9",
+      "rotation": "0 64 0",
+      "castShadow": false,
+      "contact": false,
+      "_comment": "The village, over the wall."
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "20 0 -4",
+      "rotation": "0 -70 0",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "build": "treeline",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "model": "realmangotreefar",
+        "count": 30,
+        "inner": 34,
+        "outer": 70,
+        "arc": 360,
+        "facing": 0,
+        "height": 9.5,
+        "seed": 11
+      }
+    }
+  ]
+}

@@ -21,6 +21,8 @@
  * stays put and the fly end travels, which is how cloth actually behaves.
  */
 
+import { lessonSeconds } from './lesson-seconds.js';
+
 AFRAME.registerComponent('flagpole', {
   schema: {
     height: { type: 'number', default: 7 },
@@ -109,8 +111,10 @@ AFRAME.registerComponent('flagpole', {
     };
   },
 
-  tick(time) {
-    if (this.uniforms) this.uniforms.uTime.value = (time / 1000) * this.data.speed;
+  tick() {
+    // The lesson's own seconds, so the flag holds still when the teacher
+    // pauses, with everything else in the land (see lesson-seconds.js).
+    if (this.uniforms) this.uniforms.uTime.value = lessonSeconds() * this.data.speed;
   },
 
   block(w, h, d, x, y, z, color) {

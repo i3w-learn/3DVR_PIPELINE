@@ -2,24 +2,20 @@
   "id": "water",
   "sky": {
     "hdri": "cloudy.jpg",
-    "intensity": 1.15
-  },
-  "ground": {
-    "color": "grass_color.jpg",
-    "normal": "grass_normal.jpg",
-    "rough": "grass_rough.jpg",
-    "ao": "grass_ao.jpg",
-    "repeat": 70
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "Dimmed so the sun, not the sky, lights the meadow: that is what makes a shadow dark."
   },
   "sun": {
-    "position": "9 12 5",
+    "position": "11.8 11.7 7",
     "color": "#fff3dd",
-    "intensity": 1.0
+    "intensity": 2.2,
+    "_comment": "Where the sky picture has its bright spot: behind the child and to the right, so shadows fall towards the pond."
   },
   "light": {
     "sky": "#dbe6ee",
     "ground": "#63704a",
-    "intensity": 0.4
+    "intensity": 0.15
   },
   "shadows": true,
   "fog": {
@@ -33,14 +29,33 @@
   },
   "props": [
     {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 34,
+        "height": 5,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 17,
+        "matte": true,
+        "segments": 104
+      },
+      "_comment": "The meadow: flat for 34 m round the child, so the pond lies level, then low hills."
+    },
+    {
       "build": "treeline",
       "position": "0 0 0",
       "rotation": "0 0 0",
       "contact": false,
       "params": {
         "model": "realmangotreefar",
-        "count": 45,
-        "inner": 30,
+        "count": 30,
+        "inner": 40,
         "outer": 95,
         "arc": 360,
         "height": 10,
@@ -56,8 +71,28 @@
       "params": {
         "shape": "pond",
         "radius": 7.5,
-        "stretch": 1.7
-      }
+        "stretch": 1.7,
+        "color": "#2c5a52",
+        "mud": "#494830",
+        "trees": 3.2
+      },
+      "_comment": "The pond: 25 m long and 15 across, its near shore 3.5 m in front of the child."
+    },
+    {
+      "build": "pondlife",
+      "position": "0 0 -11",
+      "rotation": "0 0 0",
+      "contact": false,
+      "params": {
+        "radius": 7.5,
+        "stretch": 1.7,
+        "reeds": 24,
+        "tufts": 80,
+        "pads": 28,
+        "flies": 3,
+        "seed": 5
+      },
+      "_comment": "Reeds, long grass, lily pads and dragonflies. Same place and size as the pond."
     },
     {
       "model": "realmangotree",
@@ -75,7 +110,8 @@
       "model": "realmangotree",
       "position": "-10.50 0 -22.00",
       "rotation": "0 238 0",
-      "scale": "1.00 1.00 1.00"
+      "scale": "1.00 1.00 1.00",
+      "castShadow": false
     },
     {
       "model": "realmangotree",
@@ -92,68 +128,72 @@
       "castShadow": false
     },
     {
-      "model": "realgrass",
-      "position": "-14.55 0 -9.69",
-      "rotation": "0 228 0",
-      "scale": "1.01 1.01 1.01",
+      "model": "realcattail",
+      "position": "-12.9 0 -9.6",
+      "rotation": "0 40 0",
+      "scale": "1 1 1",
       "contact": false,
       "castShadow": false
     },
     {
-      "model": "realgrass",
-      "position": "5.45 0 -19.15",
-      "rotation": "0 202 0",
-      "scale": "0.93 0.93 0.93",
+      "model": "realcattail",
+      "position": "-12.3 0 -13.0",
+      "rotation": "0 150 0",
+      "scale": "1.15 1.15 1.15",
       "contact": false,
       "castShadow": false
     },
     {
-      "model": "realgrass",
-      "position": "14.44 0 -12.91",
+      "model": "realcattail",
+      "position": "12.8 0 -10.2",
+      "rotation": "0 250 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realcattail",
+      "position": "12.1 0 -13.6",
       "rotation": "0 80 0",
-      "scale": "1.27 1.27 1.27",
+      "scale": "0.95 0.95 0.95",
       "contact": false,
       "castShadow": false
     },
     {
-      "model": "realgrass",
-      "position": "-10.87 0 -17.24",
-      "rotation": "0 18 0",
-      "scale": "0.94 0.94 0.94",
+      "model": "realcattail",
+      "position": "-5.6 0 -18.4",
+      "rotation": "0 20 0",
+      "scale": "1.2 1.2 1.2",
       "contact": false,
       "castShadow": false
     },
     {
-      "model": "realgrass",
-      "position": "5.10 0 -3.39",
-      "rotation": "0 237 0",
-      "scale": "0.92 0.92 0.92",
+      "model": "realcattail",
+      "position": "7.4 0 -17.9",
+      "rotation": "0 200 0",
+      "scale": "1.05 1.05 1.05",
       "contact": false,
       "castShadow": false
     },
     {
-      "model": "realgrass",
-      "position": "-6.77 0 -3.34",
-      "rotation": "0 119 0",
-      "scale": "1.02 1.02 1.02",
+      "build": "grassfield",
+      "position": "0 0 0",
       "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realgrass",
-      "position": "-9.20 0 -17.57",
-      "rotation": "0 234 0",
-      "scale": "1.30 1.30 1.30",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realgrass",
-      "position": "-8.04 0 -17.94",
-      "rotation": "0 42 0",
-      "scale": "1.23 1.23 1.23",
-      "contact": false,
-      "castShadow": false
+      "castShadow": false,
+      "params": {
+        "count": 210,
+        "inner": 3,
+        "outer": 32,
+        "height": 0.3,
+        "seed": 43,
+        "avoid": [
+          "-6.5 -11 8",
+          "0 -11 8",
+          "6.5 -11 8",
+          "0 0 2.2"
+        ]
+      },
+      "_comment": "Tufts in the meadow, none in the pond and none where the child sits."
     },
     {
       "model": "reallotus",
@@ -176,22 +216,6 @@
       "position": "-1.0 0.08 -14.2",
       "rotation": "0 51 0",
       "scale": "1.5 1.5 1.5",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "reallotus",
-      "position": "5.6 0.08 -8.6",
-      "rotation": "0 5 0",
-      "scale": "1.0 1.0 1.0",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "reallotus",
-      "position": "-6.8 0.08 -12.6",
-      "rotation": "0 30 0",
-      "scale": "1.2 1.2 1.2",
       "contact": false,
       "castShadow": false
     },
@@ -245,6 +269,29 @@
         "pause": 600,
         "clearance": 0.8
       }
+    },
+    {
+      "model": "frog",
+      "position": "2.3 0.05 -3.15",
+      "rotation": "0 205 0",
+      "scale": "3.2 3.2 3.2",
+      "castShadow": false,
+      "clip": "FrogArmature|Frog_Idle",
+      "_comment": "A frog on the near bank, looking at the water. Three times life size: a frog its true size is a speck from where the child sits."
     }
-  ]
+  ],
+  "_comment": "The pond: a village pond in a meadow, with reeds and long grass round it, lily pads and lotus on the still water by the bank, ducks, dragonflies and a frog. Low hills and far trees all round, so there is something at every distance. The water (`waterbody`) mirrors the sky; what grows at its edge (`pondlife`) is told the pond's own size and finds the shore itself.",
+  "shadow": {
+    "extent": 26,
+    "mapSize": 2048,
+    "centre": "0 0 -10",
+    "_comment": "The box takes in the whole pond and the near trees."
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 70
+  }
 }

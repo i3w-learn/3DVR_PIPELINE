@@ -72,9 +72,16 @@ AFRAME.registerComponent('shore', {
 
     // Wet sand: a band from the water line up the beach, fixed. Slightly
     // above the ground so it wins the depth test, below the water surface.
+    // It fades out up the beach and down into the sea. With square edges it
+    // was a pale rectangle lying on the sand, ruled straight across the view.
+    const strip = new THREE.PlaneGeometry(length, reach * 1.35, 1, 3);
+    const there = [0, 1, 0.9, 0];
+    const fade = [];
+    for (let i = 0; i < strip.attributes.position.count; i += 1) fade.push(1, 1, 1, there[Math.floor(i / 2)]);
+    strip.setAttribute('color', new THREE.Float32BufferAttribute(fade, 4));
     const band = new THREE.Mesh(
-      new THREE.PlaneGeometry(length, reach * 1.35),
-      new THREE.MeshStandardMaterial({ color: wet, roughness: 0.55, metalness: 0, transparent: true, opacity: 0.55, depthWrite: false })
+      strip,
+      new THREE.MeshStandardMaterial({ color: wet, vertexColors: true, roughness: 0.55, metalness: 0, transparent: true, opacity: 0.55, depthWrite: false })
     );
     band.rotation.x = -Math.PI / 2;
     band.position.set(0, 0.045, reach * 0.55);
@@ -94,7 +101,8 @@ AFRAME.registerComponent('shore', {
 
     group.add(band, this.foam);
     this.el.setObject3D('mesh', group);
-    this.t = Math.random() * this.data.period;
+    // Every headset's wave is at the same place in its run: no dice here.
+    this.t = 0;
   },
 
   tick(_, dt) {

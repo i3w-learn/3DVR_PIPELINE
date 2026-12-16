@@ -111,7 +111,7 @@ const FONTS = [
  * Copied here rather than by hand, because a hand copy is a step that works on
  * the machine that did it and nowhere else.
  */
-const SHIPPED_FACES = ['NotoSansDevanagari-Regular.ttf'];
+const SHIPPED_FACES = ['NotoSansDevanagari-Regular.ttf', 'NotoSansOriya-Regular.ttf'];
 
 /**
  * Atlas settings.
