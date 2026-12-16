@@ -10,7 +10,10 @@
  *              the sun gives it a shadow on the board
  *
  * `size` is the metres to the line's unit: every line fits in a square that
- * far across, and is centred on where it is put.
+ * far across, and is centred on where it is put. With `stand` it is not hung
+ * but stood: its lowest point is where it is put, like a wooden piece on a
+ * table (the playroom), so a sleeping line lies down and an arch stands on
+ * its two feet.
  *
  * With `trace`, a bead runs along it from the end a pencil starts at to the
  * end it stops at, over and over: a line is a thing that is drawn, and the
@@ -54,10 +57,11 @@ AFRAME.registerComponent('boldline', {
     /** How thick the line is, as a part of `size`. */
     thick: { type: 'number', default: 0.1 },
     trace: { type: 'boolean', default: false },
+    stand: { type: 'boolean', default: false },
   },
 
   init() {
-    const { kind, size, color, thick, trace: traced } = this.data;
+    const { kind, size, color, thick, trace: traced, stand } = this.data;
     const line = LINES[kind] ?? LINES.standing;
     const radius = (size * thick) / 2;
     const points = line.points.map(([x, y]) => new THREE.Vector3(x * size, y * size, 0));
@@ -92,7 +96,15 @@ AFRAME.registerComponent('boldline', {
     // A little flatter than round, like paint laid on thick, and its back on the panel.
     const flat = 0.7;
     geometry.scale(1, 1, flat);
-    geometry.translate(0, 0, radius * flat);
+    // Stood: its foot where it is put and its middle over that place. Hung: its back on the panel.
+    let lift = 0;
+    if (stand) {
+      geometry.computeBoundingBox();
+      lift = -geometry.boundingBox.min.y;
+      geometry.translate(0, lift, 0);
+    } else {
+      geometry.translate(0, 0, radius * flat);
+    }
     geometry.computeBoundingSphere();
 
     const mesh = new THREE.Mesh(geometry, paint());
@@ -104,9 +116,9 @@ AFRAME.registerComponent('boldline', {
 
     if (traced) {
       // Where the bead goes: along the front of the bar, at an even pace.
-      const front = radius * flat * 2 + 0.008 * size;
+      const front = radius * flat * (stand ? 1 : 2) + 0.008 * size;
       const path = curve ? curve.getSpacedPoints(240) : evenly(points, 240);
-      this.path = path.map((p) => new THREE.Vector3(p.x, p.y, front));
+      this.path = path.map((p) => new THREE.Vector3(p.x, p.y + lift, front));
       this.beads = [];
       const bead = new THREE.SphereGeometry(radius * 0.62, 16, 12);
       for (let i = 0; i < 7; i += 1) {

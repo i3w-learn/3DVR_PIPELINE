@@ -1,16 +1,23 @@
 #!/usr/bin/env node
 /**
- * Lay the shape lessons out on the board in shape land.
+ * Lay the shape lessons out in the playroom.
  *
  *   npm run content:shapes     rewrites app/lessons/eng-nur-shapes.json
  *                              and app/lessons/eng-nur-shapes-check.json
  *
- * The lesson is a teacher with a stack of picture cards: "Hello kids!", then
- * ONE thing on the board at a time, and the voice says what it is. For each
- * of the ten shapes that is four cards: the shape itself as a big solid piece
- * with a bead running round its edge, then three real things of that shape,
- * one after another, each with its name over it. The shape's name stays up on
- * the left the whole time, so "clock" and "circle" are on the board together.
+ * The lesson is a teacher in a room full of toys, putting ONE thing on the
+ * play table at a time, and the voice says what it is. "Hello kids!" first,
+ * with ten small wooden shapes dropping onto the table one after another.
+ * Then for each of the ten shapes, four things: the shape itself as a big
+ * solid piece stood on the table, with a bead running round its edge, and
+ * after it three real things of that shape, each dropping onto the table and
+ * then looking slowly from side to side, with its name on the carpet in
+ * front. The shape's name stays in the air over the table the whole time, so
+ * "clock" and "circle" are in front of the child together.
+ *
+ * Where the table, the words and the cards are is in
+ * app/src/builders/playroom-plan.js, which the tool that lays the room out
+ * (tools/build/playroom.js) reads too.
  *
  * The lesson's words are written HERE, in English and Hindi (`say`), because
  * the layout and the words are one decision now: a step exists for each thing
@@ -25,13 +32,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { SHAPE_COLOURS, shapePlan } from '../../app/src/builders/shape-plan.js';
-import { ONE as BOARD, heading as nameOnBoard, loadFont, loadTables, stepsFor, title } from '../lib/board.js';
+import { playroomPlan } from '../../app/src/builders/playroom-plan.js';
+import { SHAPE_COLOURS } from '../../app/src/builders/shape-plan.js';
+import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
 import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
 import { at, cap, shelfThing } from '../lib/shelf.js';
-
-/** Where the land stands the board: the face of its panel, as z. Must match app/stages/shapeland.json. */
-const BOARD_Z = -6;
 
 /**
  * The ten shapes, in the order the lesson says them. The colour of each is
@@ -43,7 +48,7 @@ const BOARD_Z = -6;
  *
  * `things` are three real things a child knows in that shape, clearest
  * first, and no thing twice in the lesson. `name` is the card over the thing;
- * `say` is the line the voice speaks while it is the one thing on the board.
+ * `say` is the line the voice speaks while it is the one thing on the table.
  * `tilt` tips a flat thing up to face the child; `yaw` turns a long thing
  * side on.
  */
@@ -141,9 +146,10 @@ const SHAPES = [
 ];
 const byId = Object.fromEntries(SHAPES.map((s) => [s.id, s]));
 
-/** The lesson's first words, with the land's name up on the board. */
+/** The lesson's first words, with its name in the air over the table, every letter in the colour of a shape. */
 const HELLO = {
   word: 'SHAPES', hindi: 'आकार',
+  letters: ['circle', 'square', 'triangle', 'rectangle', 'star', 'heart'],
   say: { en: 'Hello kids! Today we will learn shapes.', hi: 'नमस्ते बच्चो! आज हम आकार सीखेंगे।' },
 };
 
@@ -166,102 +172,171 @@ const ROUNDS = [
   },
 ];
 
-/** How big the pieces are: metres to the shape's unit (a circle is this far across). */
-const PIECE = { big: 1.7, asked: 1.2 };
+/** The card a name is written on: the cream of drawing paper. */
+const CARD = '#fff7df';
+
+/** A thing on the table does not spin: most of these are flat, and a plate seen edge on is a line. It looks slowly from side to side. */
+const LOOK = { period: 8, swing: 24 };
+/** And the solid piece a little less, so the bead on its edge is easy to follow. */
+const SWAY = { period: 9, swing: 14 };
 
 /**
- * The lesson's board (tools/lib/board.js): the shape's name on the left, and
- * the one thing being shown on the right with the board to itself. A thing
- * stands on a short shelf; the solid piece hangs.
+ * The playroom is many kinds of model, and says why once, for both lessons.
  */
-const ONE = {
-  ...BOARD,
-  // Deeper than the shelf: a round thing (an egg, a bowl) may hang over its front edge a little, and be seen.
-  fit: { width: 2.3, height: 1.3, depth: 1.1 },
-  /** The foot of a thing's name cards: over the tallest thing, with room under the board's top edge for both. */
-  nameY: 2.72,
+const ROOM = {
+  distinctProps: 40,
+  room: 'The playroom is about forty kinds of model because a room full of toys is many kinds of thing: the room, a carpet, a table, a shelf unit, and thirty-odd toys on the shelves and the floor. Each kind is fetched once; the shelf unit and every small toy on a shelf are drawn in all their places with one stroke a kind.',
 };
 
 /**
  * The checker adds up every model the lesson places, and twice over because
- * the land has sun shadows. This lesson places thirty and shows one.
+ * the room has sun shadows. This lesson places thirty and shows one.
  */
 const TEACH_BUDGET = {
-  triangles: 350000,
-  drawCalls: 140,
-  why: 'All thirty real things for the ten shapes are placed, but a step shows one of them; the checker counts them all at once, and twice over because the land has sun shadows.',
+  triangles: 620000,
+  drawCalls: 260,
+  distinctProps: ROOM.distinctProps,
+  why: 'All thirty real things for the ten shapes are placed, but a step shows one of them (the first step, ten small solid pieces); the checker counts them all at once, and twice over because the room has sun shadows. ' + ROOM.room,
+};
+const CHECK_BUDGET = {
+  triangles: 420000,
+  drawCalls: 200,
+  distinctProps: ROOM.distinctProps,
+  why: 'The eight pieces and four real things of the three rounds are all placed, but a round shows four of them; the checker counts them all at once, and twice over because the room has sun shadows. ' + ROOM.room,
 };
 
-const plan = shapePlan();
+const plan = playroomPlan();
 const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 const font = await loadFont();
 const tables = await loadTables();
 
-/** A model stood on a ledge, fitted to `fit`: see tools/lib/shelf.js. */
-const thing = (...where) => shelfThing(library, ...where);
+/** How wide `glyph` makes a card for these words (its own sum, app/src/builders/glyph.js). */
+function cardWidth(text, height) {
+  const glyphs = [...text].filter((c) => !/[ऺ-ॏॕ-ॗॢॣ़]/.test(c)).length || 1;
+  return glyphs === 1 ? height : height * (0.54 * glyphs + 0.4);
+}
 
-/** One shape as a solid piece, hung on the board. */
-const piece = (id, shape, size, x, y, z, more = {}) => ({
-  id, build: 'shapepiece', contact: false,
-  params: { kind: shape.id, size, color: SHAPE_COLOURS[shape.id], ...more },
+/** A word in solid letters in the air over the table: they drop in from under the ceiling and then bob a little. */
+const letters = (id, word, height, color, x, y, z, more = {}) => ({
+  id, build: 'letter3d', contact: false, castShadow: false,
+  params: { char: word, height, depth: 0.2, drop: 1.1, color, float: true, shadow: false, spacing: SPACING, ...more },
+  position: at(x, y, z),
+});
+
+/** A word on a card. */
+const card = (id, text, height, x, y, z) => ({
+  id, build: 'glyph', contact: false, castShadow: false,
+  params: { char: text, height, card: CARD },
   position: at(x, y, z),
   arrive: 'pop',
 });
+
+/** A shape's name over the table: the word in solid letters of the shape's colour, and its Hindi on a card under it. */
+function sign(shape) {
+  const name = cap(shape.id);
+  const height = letterHeight(font, shape.word, plan.word.most, plan.word.widest);
+  return [
+    letters(`word${name}`, shape.word, height, SHAPE_COLOURS[shape.id], plan.table.x, plan.word.y, plan.word.z),
+    card(`hindi${name}`, shape.hindi, plan.hindi.height, plan.table.x, plan.hindi.y, plan.hindi.z),
+  ];
+}
+
+/** The title: one letter to an object, so that each can have the colour of a shape. They land one after another. */
+function title() {
+  const height = letterHeight(font, HELLO.word, plan.word.most, plan.word.widest);
+  const em = height / 0.714;
+  const advance = (c) => (font.glyphs[c].advance / font.unitsPerEm) * em;
+  const chars = [...HELLO.word];
+  const total = chars.reduce((sum, c) => sum + advance(c), 0) + SPACING * em * (chars.length - 1);
+  let pen = -total / 2;
+  const objects = chars.map((c, i) => {
+    const x = pen + advance(c) / 2;
+    pen += advance(c) + SPACING * em;
+    return letters(`title${i + 1}`, c, height, SHAPE_COLOURS[HELLO.letters[i]], plan.table.x + x, plan.word.y, plan.word.z, { wait: i * 0.12 });
+  });
+  objects.push(card('helloHindi', HELLO.hindi, plan.hindi.height, plan.table.x, plan.hindi.y, plan.hindi.z));
+  return objects;
+}
+
+/** One shape as a solid piece, stood on the table. */
+const piece = (id, shape, size, x, z, more = {}) => ({
+  id, build: 'shapepiece', contact: false,
+  params: { kind: shape.id, size, color: SHAPE_COLOURS[shape.id], stand: true, ...more },
+  position: at(x, plan.table.top, z),
+  arrive: 'pop',
+});
+
+/** One thing stood on the table, grown or shrunk to the room the plan gives a thing. */
+function onTable(id, thing, x = plan.table.x, fit = plan.fit) {
+  const room = { ...fit, ...(thing.fit ?? {}) };
+  const { ring, ...stood } = shelfThing(library, id, thing, x, plan.table.top, plan.table.z, room);
+  return stood;
+}
+
+/** The name of the thing on the table, on the carpet in front of it: English over Hindi. */
+function label(id, name) {
+  const { y, z, height, gap } = plan.label;
+  return [
+    card(`${id}En`, name.en, height, plan.table.x, y + height + gap, z),
+    card(`${id}Hi`, name.hi, height, plan.table.x, y, z),
+  ];
+}
 
 /* ------------------------------------------------------------ the lesson -- */
 
 async function teach() {
   const file = lessonFile('eng-nur-shapes');
   const old = JSON.parse(await fs.readFile(file, 'utf8'));
-  const mid = plan.bottom + plan.height / 2;
-  const objects = [
-    { id: 'shelf', build: 'easelshelf', contact: false, params: { width: ONE.shelf }, position: at(ONE.x, plan.shelf.y, BOARD_Z) },
-    ...title(HELLO.word, HELLO.hindi, SHAPE_COLOURS.square, mid, BOARD_Z),
-  ];
+  const objects = [...title()];
   const { steps, add: step } = stepsFor('eng-nur-shapes', tables, old);
 
-  // "Hello kids!": the board says what today is about, and nothing else is on it.
-  step(HELLO.say, LENGTH.hello, { show: ['helloWord', 'helloHindi'] });
+  // "Hello kids!": the title in the air, and ten small solid shapes that drop onto the table one after another.
+  const { front, behind, apart, back } = plan.hello;
+  SHAPES.forEach((shape, i) => {
+    const row = Math.floor(i / 5);
+    objects.push({
+      ...piece(`hello${cap(shape.id)}`, shape, row ? behind : front, plan.table.x + ((i % 5) - 2) * apart, plan.table.z + 0.24 - row * back),
+      // Each from a little higher than the one before, so they land in turn, left to right, the front row and then the back.
+      arrive: { how: 'fall', from: 0.8 + i * 0.22, duration: 0.55 + i * 0.16 },
+    });
+  });
+  step(HELLO.say, LENGTH.hello, { show: objects.map((o) => o.id) });
 
   for (const shape of SHAPES) {
     const { id } = shape;
     const name = cap(id);
     const heading = [`word${name}`, `hindi${name}`];
+    objects.push(...sign(shape));
 
-    objects.push(piece(`big${name}`, shape, PIECE.big, ONE.x, mid, BOARD_Z, { trace: true }));
-    objects.push(...nameOnBoard(font, name, shape.word, shape.hindi, SHAPE_COLOURS[id], BOARD_Z));
-
-    // "This is a circle": the shape itself, and its name.
+    // "This is a circle": the shape itself, stood on the table with a bead running round its edge, and its name.
+    objects.push({ ...piece(`big${name}`, shape, plan.piece, plan.table.x, plan.table.z, { trace: true }), turn: SWAY });
     step(shape.say, LENGTH.shape, { show: [...heading, `big${name}`] });
 
     // "This is a clock. The clock is a circle.": one real thing, named, under the shape's name.
     for (const t of shape.things) {
       const thingId = `${id}_${t.id}`;
-      objects.push({
-        ...thing(thingId, t, ONE.x, plan.shelf.y, BOARD_Z + plan.thingZ, ONE.fit),
-        name: t.name,
-        // Over the thing, at one height for all thirty, so the eye learns where the name is.
-        labelAt: at(ONE.x, ONE.nameY, BOARD_Z + plan.thingZ),
-        // The ring is for picking one thing out of several. There is one.
-        ring: 0.01,
-      });
-      step(t.say, LENGTH.thing, { highlight: thingId, show: [...heading, 'shelf', thingId] });
+      // It drops onto the table from a little way up, and then looks slowly from side to side.
+      objects.push({ ...onTable(thingId, t), arrive: { how: 'fall', from: 1.1, duration: 0.8 }, turn: LOOK });
+      const cards = label(thingId, t.name);
+      objects.push(...cards);
+      step(t.say, LENGTH.thing, { show: [...heading, thingId, ...cards.map((c) => c.id)] });
     }
   }
 
   const lesson = {
     id: old.id,
     template: 'identify',
-    stage: 'shapeland',
+    stage: 'playroom',
     notes:
-      'Ten shapes on the board in shape land, one thing at a time, the way a teacher holds up picture cards. ' +
-      '"Hello kids!" first. Then for each shape: the shape as a big solid piece with a bead running round its edge ' +
-      '("This is a circle."), and after it three real things of that shape, one after another, each alone on the ' +
-      'shelf with its name over it ("This is a clock. The clock is a circle."). The shape\'s name stays up on the ' +
-      'left in solid letters and in Hindi all the while. Every shape keeps one colour all through. ' +
+      'Ten shapes in a playroom full of toys, one thing at a time. "Hello kids!" first, under the word SHAPES in the air ' +
+      'with every letter in the colour of a shape, while ten small solid shapes drop onto the play table one after another. Then for ' +
+      'each shape: the shape as a big solid piece stood on the table with a bead running round its edge ("This is a circle."), and ' +
+      'after it three real things of that shape, one after another, each dropping onto the table and looking from side to side, with ' +
+      'its name on the carpet in front ("This is a clock. The clock is a circle."). The shape\'s name stays in the air over the table in ' +
+      'solid letters and in Hindi all the while. Every shape keeps one colour all through. ' +
       'Words and layout both come from `npm run content:shapes` (tools/build/shapes.js): change them there.',
     budget: TEACH_BUDGET,
-    // The lesson runs on into its two games: touch the shape on the board, then find the shapes in the classroom.
+    // The lesson runs on into its two games: touch the shape on the table, then find the shapes in the classroom.
     next: 'eng-nur-shapes-check',
     objects,
     steps,
@@ -277,6 +352,10 @@ async function check() {
   const old = JSON.parse(await fs.readFile(file, 'utf8'));
   if (old.steps.length !== ROUNDS.length) throw new Error(`eng-nur-shapes-check has ${old.steps.length} steps; this lays out ${ROUNDS.length}`);
 
+  // Four places in a row along the table.
+  const { apart, piece: size, fit } = plan.row;
+  const across = (i) => plan.table.x + (i - 1.5) * apart;
+
   const objects = [];
   const steps = ROUNDS.map((round, r) => {
     const show = [];
@@ -284,19 +363,14 @@ async function check() {
 
     round.shapes.forEach((id, i) => {
       const object = round.things
-        // Real things, on a shelf right across the board.
-        ? thing(`r${r + 1}_${id}`, round.things[id], plan.potX[i], plan.wide.y, BOARD_Z + plan.thingZ, plan.wideFit)
-        // Pieces, hung in a row, each in the colour it had in the lesson.
-        : piece(`r${r + 1}${cap(id)}`, byId[id], PIECE.asked, plan.potX[i], plan.bottom + plan.height / 2, BOARD_Z);
+        // Real things, stood in a row along the table.
+        ? { ...onTable(`r${r + 1}_${id}`, round.things[id], across(i), fit), ring: 0.3 }
+        // Pieces, stood in a row, each in the colour it had in the lesson.
+        : piece(`r${r + 1}${cap(id)}`, byId[id], size, across(i), plan.table.z);
       objects.push(object);
       show.push(object.id);
       if (id === round.answer) answer = object.id;
     });
-
-    if (round.things) {
-      objects.push({ id: `r${r + 1}shelf`, build: 'easelshelf', contact: false, params: { width: plan.wide.width }, position: at(plan.wide.x, plan.wide.y, BOARD_Z) });
-      show.unshift(`r${r + 1}shelf`);
-    }
 
     return { ...old.steps[r], show, answer };
   });
@@ -304,12 +378,12 @@ async function check() {
   const lesson = {
     id: old.id,
     template: 'sort',
-    stage: 'shapeland',
+    stage: 'playroom',
     notes:
-      'The check for the shapes lesson, on the same board. Rounds one and two offer four solid pieces, each in the ' +
-      'colour it had in the lesson. Round three offers real things instead, so the shape has to be found in a thing ' +
-      'and no colour gives it away. Laid out by `npm run content:shapes` (tools/build/shapes.js).',
-    ...(old.budget ? { budget: old.budget } : {}),
+      'The touch game for the shapes lesson, at the play table in the same playroom. Rounds one and two stand four solid pieces ' +
+      'in a row on the table, each in the colour it had in the lesson. Round three stands real things there instead, so the shape ' +
+      'has to be found in a thing and no colour gives it away. Laid out by `npm run content:shapes` (tools/build/shapes.js).',
+    budget: CHECK_BUDGET,
     next: 'eng-nur-find-shapes',
     objects,
     steps,

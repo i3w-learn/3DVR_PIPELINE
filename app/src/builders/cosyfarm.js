@@ -287,7 +287,8 @@ function ribbon(curve, wide) {
  *
  *   planted   `model` is a model's id; `spots` is "x z size turn, x z size
  *             turn, …": where each stands, how much it is grown and how far
- *             it is turned, in degrees
+ *             it is turned, in degrees. A fifth number is how high off the
+ *             ground it stands, for a thing on a shelf ("x z size turn y")
  *
  * A farm is mostly the same few things over and over, and forty corn plants
  * placed one by one are forty downloads of the same picture and forty
@@ -328,9 +329,9 @@ AFRAME.registerComponent('planted', {
         // Where this piece sits inside the model.
         const within = new THREE.Matrix4().multiplyMatrices(undo, mesh.matrixWorld);
         const many = new THREE.InstancedMesh(mesh.geometry, mesh.material, spots.length);
-        spots.forEach(([x, z, size = 1, degrees = 0], i) => {
+        spots.forEach(([x, z, size = 1, degrees = 0, y = 0], i) => {
           turn.setFromAxisAngle(up, THREE.MathUtils.degToRad(degrees));
-          spotAt.compose(new THREE.Vector3(x, 0, z), turn, new THREE.Vector3(size, size, size));
+          spotAt.compose(new THREE.Vector3(x, y, z), turn, new THREE.Vector3(size, size, size));
           many.setMatrixAt(i, whole.multiplyMatrices(spotAt, within));
         });
         many.instanceMatrix.needsUpdate = true;

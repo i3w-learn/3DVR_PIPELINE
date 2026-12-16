@@ -21,6 +21,8 @@
  *   size    how wide a flag is; it hangs a quarter longer than that (default 0.36)
  *   sag     how far a cord dips in the middle, as a share of its length (default 0.07)
  *   pole    the bamboo
+ *   poles   false for strings hung indoors, from wall to wall: only the cords
+ *           and the flags are drawn, at `height` (default true)
  */
 
 import { direct, rod } from './terrain.js';
@@ -37,12 +39,13 @@ AFRAME.registerComponent('flagline', {
     size: { type: 'number', default: 0.36 },
     sag: { type: 'number', default: 0.07 },
     pole: { type: 'color', default: '#b9965a' },
+    poles: { type: 'boolean', default: true },
   },
 
   ...direct,
 
   parts() {
-    const { lines, height, colors, every, size, sag, pole } = this.data;
+    const { lines, height, colors, every, size, sag, pole, poles: standPoles } = this.data;
     const parts = [];
     const stood = new Set();
     let flag = 0;
@@ -56,7 +59,7 @@ AFRAME.registerComponent('flagline', {
       for (const [x, z] of poles) {
         // Two strings may share a pole: stand it once.
         const key = `${x} ${z}`;
-        if (stood.has(key)) continue;
+        if (!standPoles || stood.has(key)) continue;
         stood.add(key);
         parts.push(rod([x, 0, z], [x, height + 0.12, z], 0.045, pole, 6));
       }
