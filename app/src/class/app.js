@@ -47,6 +47,7 @@ const state = {
   afterPick: 'home',
   play: null, // { watched, last, warned, leaving }
   rest: null, // { until, lesson, minutes, headsets }
+  dismissed: new Set(), // lost-connection warnings the teacher has closed, as "id@seen"
   volume: SAFE_MAX,
 };
 
@@ -76,6 +77,8 @@ function clock(ms) {
 
 // A headset's number arrives over the Wi-Fi from whatever device sent it, so
 // it is never trusted as markup.
+/** One particular loss of one headset: the same headset lost again later is a new one. */
+const lossOf = (headset) => `${headset.id}@${headset.seen}`;
 const headsetName = (headset) => t('headset', { n: esc(String(headset.id).padStart(2, '0')) });
 const lessonName = (lesson) => lesson?.name[state.lang] ?? lesson?.name.en ?? '';
 
@@ -366,20 +369,33 @@ const SCREENS = {
         : paused ? `${icon('pause')}${t('posterPaused', { time: clock(at) })}`
         : `${icon('play')}${on === headsets.length ? t('posterPlaying') : t('posterPlayingSome', { n: on })}`;
 
-      // One banner at a time, the most urgent first.
-      const lost = headsets[kinds.indexOf('disconnected')];
+      // One banner at a time, the most urgent first. A lost headset the
+      // teacher has closed the warning for stays marked in its row, but no
+      // longer fills the screen; if it comes back and is lost again, she is
+      // told again (its `seen` has moved on, so it is a new loss).
+      const lost = headsets.find((h, i) => kinds[i] === 'disconnected' && !state.dismissed.has(lossOf(h)));
       const removed = headsets[kinds.indexOf('removed')];
       const banner = document.getElementById('play-banner');
       banner.hidden = !(lost || removed || paused);
+      let kind = '';
+      let html = '';
       if (lost) {
-        banner.dataset.kind = 'error';
-        banner.innerHTML = `${icon('wifiOff')}<div><b>${t('lostTitle', { headset: headsetName(lost) })}</b><span>${t('lostHelp')}</span></div>`;
+        kind = 'error';
+        html = `${icon('wifiOff')}<div><b>${t('lostTitle', { headset: headsetName(lost) })}</b><span>${t('lostHelp')}</span></div>`
+          + `<button type="button" class="dismiss" data-action="dismiss" data-loss="${esc(lossOf(lost))}" aria-label="${t('dismiss')}">${icon('close')}</button>`;
       } else if (removed) {
-        banner.dataset.kind = 'warn';
-        banner.innerHTML = `${icon('alert')}<div><b>${t('removedTitle', { headset: headsetName(removed) })}</b><span>${t('removedHelp')}</span></div>`;
+        kind = 'warn';
+        html = `${icon('alert')}<div><b>${t('removedTitle', { headset: headsetName(removed) })}</b><span>${t('removedHelp')}</span></div>`;
       } else if (paused) {
-        banner.dataset.kind = 'info';
-        banner.innerHTML = `${icon('info')}<div><b>${t('pausedTitle', { n: on, time: clock(at) })}</b><span>${t('pausedHelp')}</span></div>`;
+        kind = 'info';
+        html = `${icon('info')}<div><b>${t('pausedTitle', { n: on, time: clock(at) })}</b><span>${t('pausedHelp')}</span></div>`;
+      }
+      // Only when it changes: redrawing on every tick would swap the close
+      // button out from under the teacher's finger, and the tap would be lost.
+      if (banner.dataset.html !== html) {
+        banner.dataset.kind = kind;
+        banner.innerHTML = html;
+        banner.dataset.html = html;
       }
 
       const slider = document.getElementById('volume');
@@ -410,9 +426,9 @@ const SCREENS = {
       const left = Math.max(0, state.rest.until - Date.now());
       document.getElementById('left').textContent = clock(left);
       document.getElementById('ring').style.setProperty('--left', left / REST_MS);
-      const next = document.getElementById('next');
-      next.disabled = left > 0;
-      next.innerHTML = left > 0 ? `${icon('lock')}${t('nextIn', { time: clock(left) })}` : `${icon('chevron')}${t('nextLesson')}`;
+      // The clock is advice, not a lock: the teacher knows her class, and
+      // decides when the next lesson starts.
+      document.getElementById('next').innerHTML = `${icon('chevron')}${t('nextLesson')}`;
     },
   },
 
@@ -507,6 +523,9 @@ const ACTIONS = {
   close: () => show(state.back),
   home: () => show('home'),
   skip: () => show('home'),
+  dismiss({ loss }) {
+    state.dismissed.add(loss);
+  },
   pick({ lesson }) {
     state.picked = state.lessons.find((l) => l.lesson === lesson) ?? state.picked;
     remember('class.lesson', state.picked.lesson);

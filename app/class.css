@@ -125,6 +125,9 @@ button { font: inherit; font-family: var(--display); color: inherit; cursor: poi
 .banner[data-kind="error"] { background: var(--pink); border-color: #e98989; }
 .banner[data-kind="error"] > .icon { color: var(--coral); }
 #pair-banner[data-kind="info"] { border-color: transparent; }
+.banner .dismiss { margin-left: auto; flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.banner .dismiss .icon { width: 1.4rem; height: 1.4rem; }
+.banner .dismiss:active { background: rgba(0, 0, 0, 0.08); }
 
 .card { background: var(--paper); border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 1.4rem; }
 
@@ -345,6 +348,9 @@ main { flex: 1; min-height: 0; overflow: auto; padding: 1.7rem 2.7rem; }
   .watch { height: auto; }
   .room { max-height: none; }
   .stage { flex: none; aspect-ratio: 16 / 10; }
+  /* Under the buttons, not above the picture: a message appearing (paused,
+     a headset lost) must never move Pause/Resume out from under a finger. */
+  #play-banner { order: 1; }
   .controls { grid-template-columns: 1fr 2.2fr 1fr; gap: 0.6rem; }
   .controls .button { min-height: 4.6rem; font-size: 1.2rem; gap: 0.4rem; padding: 0 0.4rem; }
   .controls [data-action="seek"] { white-space: nowrap; }

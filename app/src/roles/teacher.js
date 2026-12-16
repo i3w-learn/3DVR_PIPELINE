@@ -255,6 +255,9 @@ export async function startTeacher({ transport, session, elements, controlsRoot,
     paused = !paused;
     if (paused) clock.pause();
     else clock.resume();
+    // The headsets hold their sound too, not just the teacher's clock:
+    // without this a paused class still heard the narrator finish.
+    transport.publish(TOPIC.command, { cmd: paused ? 'pause' : 'unpause' });
     bar.setPaused(paused);
   }
 
