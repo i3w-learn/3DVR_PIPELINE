@@ -1,0 +1,545 @@
+{
+  "id": "playroom",
+  "_comment": "The place of the shapes and lines lessons: a children's playroom. Blue walls with dark wooden posts, a red plank floor, three windows with green curtains on the left, a blackboard straight ahead with the door beside it. In the middle a red carpet and on it a low wooden play table, where each thing is put; its name hangs in the air over the table. All round: open shelves full of toys, a rocking horse that rocks, a toy train that goes round a castle of blocks, a toy chest and a big teddy bear, kites on the wall, strings of paper flags and balloons under the ceiling, and behind the child a piano and a small table with chairs. No grass and no sky. Laid out by `npm run content:playroom` (tools/build/playroom.js): change it there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "From the window side, the child's left, and a little behind them: the table, the rocking horse, the teddy bear and the thing on the table each throw a clear dark shadow to the right and away, and the side of each thing the child sees is lit."
+  },
+  "light": {
+    "sky": "#e6edf2",
+    "ground": "#c79a80",
+    "intensity": 0.26,
+    "_comment": "A little more of the soft light than the open places have: the window wall faces away from the sun, and a room's pale walls and wooden floor throw light back at it."
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 60,
+    "far": 200
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 9,
+    "mapSize": 3072,
+    "centre": "0.8 0 0",
+    "contactLift": 0.02,
+    "_comment": "The box is the room and no more: nine metres each way from its middle, so a shadow is drawn sharp."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "model": "realplayroom",
+      "position": "0.86 -0.05 0",
+      "rotation": "0 180 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The room: blue walls, dark wooden posts and rails, a red plank floor, three windows with green curtains on the child's left, the blackboard straight ahead and the door to its right. Turned so the windows are on the side the sun is, and moved so the blackboard is in front of the child. It throws no shadow of its own: the sun is let in as if the whole window wall were glass, so every toy has a clear shadow on the floor."
+    },
+    {
+      "model": "realrug",
+      "position": "0 0.032 -2.9",
+      "rotation": "0 90 0",
+      "scale": "1.9 1 1.9",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The red carpet in the middle of the room, under the play table."
+    },
+    {
+      "model": "realchowki",
+      "position": "0 0.02 -3",
+      "rotation": "0 0 0",
+      "scale": "3.428 1.1 2.4",
+      "_comment": "The play table: low, long and pale, where the one thing being named is put. Where it stands and how high its top is are in app/src/builders/playroom-plan.js."
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "params": {
+        "model": "realtoyshelf",
+        "spots": "-2.17 -5 1.2 0 0.02, 2.34 -5 1.2 0 0.02, 4.17 -0.75 1.2 -90 0.02, 4.17 0.4 1.2 -90 0.02, 4.17 1.55 1.2 -90 0.02, 0.75 5 1.2 180 0.02, -0.4 5 1.2 180 0.02"
+      },
+      "_comment": "Seven open wooden shelf units, one model drawn seven times: two beside the blackboard, three along the right wall, two on the wall behind."
+    },
+    {
+      "build": "livetoy",
+      "position": "-1.95 0.02 -3.75",
+      "rotation": "0 30 0",
+      "params": {
+        "model": "realrockinghorse",
+        "scale": 1.3,
+        "motion": "rock",
+        "axis": "z",
+        "amount": 7,
+        "period": 2.8
+      },
+      "_comment": "The rocking horse, to the left of the table. It rocks."
+    },
+    {
+      "build": "livetoy",
+      "position": "2.65 0.02 -3",
+      "rotation": "0 0 0",
+      "params": {
+        "model": "realtoytrain",
+        "scale": 1.7,
+        "motion": "ride",
+        "amount": 0.95,
+        "period": 20,
+        "nose": 90
+      },
+      "_comment": "The toy train, going round and round the castle of blocks at the child's right."
+    },
+    {
+      "model": "realblockcastle",
+      "position": "2.65 0.02 -3",
+      "rotation": "0 -20 0",
+      "scale": "1.5 1.5 1.5",
+      "_comment": "A castle of wooden blocks, on the floor at the right; the train goes round it."
+    },
+    {
+      "model": "realoldchest",
+      "position": "-2.2 0.02 -1.15",
+      "rotation": "0 90 0",
+      "scale": "1.05 1.05 1.05",
+      "_comment": "The toy chest under the windows."
+    },
+    {
+      "model": "realteddy",
+      "position": "-1.95 0.02 -2.25",
+      "rotation": "0 70 0",
+      "scale": "2.3 2.3 2.3",
+      "_comment": "The big teddy bear, sitting by the chest."
+    },
+    {
+      "model": "realbasketlight",
+      "position": "3.55 0.02 -4.05",
+      "rotation": "0 0 0",
+      "scale": "2.3 2.3 2.3",
+      "_comment": "A basket of balls by the door."
+    },
+    {
+      "model": "realdiamondkitelight",
+      "position": "4.36 2.25 -0.75",
+      "rotation": "0 -90 8",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "A paper kite pinned to the right wall, over the shelves."
+    },
+    {
+      "model": "realpurplekitelight",
+      "position": "4.36 2.3 0.4",
+      "rotation": "0 -90 -6",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "A paper kite pinned to the right wall, over the shelves."
+    },
+    {
+      "model": "realpatanglight",
+      "position": "4.36 2.25 1.55",
+      "rotation": "0 -90 5",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "A paper kite pinned to the right wall, over the shelves."
+    },
+    {
+      "build": "flagline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "poles": false,
+        "height": 3.16,
+        "size": 0.3,
+        "every": 0.42,
+        "sag": 0.045,
+        "lines": "-2.7 -4.9, 4.45 -0.2; -2.7 -0.2, 4.45 -4.9; -2.7 -0.2, 4.45 -0.2; -2.7 -0.2, 4.45 4.9; -2.7 4.9, 4.45 -0.2; -2.7 4.9, 4.45 4.9"
+      },
+      "_comment": "Strings of little paper flags from wall to wall under the ceiling, crossing over the middle of the room. High and nearly straight, so that from where the child sits none hangs in front of the words over the table."
+    },
+    {
+      "build": "livetoy",
+      "position": "-2.25 2.66 -4.35",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realredballoonlight",
+        "scale": 1.5,
+        "motion": "sway",
+        "amount": 5,
+        "period": 6,
+        "phase": 0
+      },
+      "_comment": "A balloon that has floated up under the ceiling. It sways."
+    },
+    {
+      "build": "livetoy",
+      "position": "-1.9 2.66 -4.6",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realyellowballoonlight",
+        "scale": 1.5,
+        "motion": "sway",
+        "amount": 5,
+        "period": 6.9,
+        "phase": 0.3
+      },
+      "_comment": "A balloon that has floated up under the ceiling. It sways."
+    },
+    {
+      "build": "livetoy",
+      "position": "-2.4 2.66 -3.95",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realblueballoonlight",
+        "scale": 1.5,
+        "motion": "sway",
+        "amount": 5,
+        "period": 7.8,
+        "phase": 0.6
+      },
+      "_comment": "A balloon that has floated up under the ceiling. It sways."
+    },
+    {
+      "build": "livetoy",
+      "position": "4 2.66 -3.2",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realgreenballoonlight",
+        "scale": 1.5,
+        "motion": "sway",
+        "amount": 5,
+        "period": 6.6,
+        "phase": 0.2
+      },
+      "_comment": "A balloon that has floated up under the ceiling. It sways."
+    },
+    {
+      "build": "livetoy",
+      "position": "4.15 2.66 -2.75",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realorangeballoonlight",
+        "scale": 1.5,
+        "motion": "sway",
+        "amount": 5,
+        "period": 8.1,
+        "phase": 0.7
+      },
+      "_comment": "A balloon that has floated up under the ceiling. It sways."
+    },
+    {
+      "build": "livetoy",
+      "position": "3.75 2.66 -2.85",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realpinkballoonlight",
+        "scale": 1.5,
+        "motion": "sway",
+        "amount": 5,
+        "period": 7.35,
+        "phase": 0.45
+      },
+      "_comment": "A balloon that has floated up under the ceiling. It sways."
+    },
+    {
+      "build": "livetoy",
+      "position": "-2.2 2.66 3.9",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realpurpleballoonlight",
+        "scale": 1.5,
+        "motion": "sway",
+        "amount": 5,
+        "period": 6.3,
+        "phase": 0.1
+      },
+      "_comment": "A balloon that has floated up under the ceiling. It sways."
+    },
+    {
+      "build": "livetoy",
+      "position": "3.6 2.66 3.6",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realyellowballoonlight",
+        "scale": 1.5,
+        "motion": "sway",
+        "amount": 5,
+        "period": 8.4,
+        "phase": 0.8
+      },
+      "_comment": "A balloon that has floated up under the ceiling. It sways."
+    },
+    {
+      "model": "realpiano",
+      "position": "-1.95 0.02 4.95",
+      "rotation": "0 180 0",
+      "castShadow": false,
+      "_comment": "The piano, on the wall behind."
+    },
+    {
+      "model": "realkidstable",
+      "position": "0.2 0.02 2.9",
+      "rotation": "0 20 0",
+      "scale": "1.35 1.35 1.35",
+      "castShadow": false,
+      "_comment": "A children's table and chairs, behind the child, on a carpet of its own."
+    },
+    {
+      "model": "realrug",
+      "position": "0.2 0.032 2.9",
+      "rotation": "0 0 0",
+      "scale": "1.5 1 1.3",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realteddylight",
+      "position": "-1.2 0.02 3.6",
+      "rotation": "0 200 0",
+      "scale": "1.8 1.8 1.8",
+      "castShadow": false
+    },
+    {
+      "model": "realgiftpair",
+      "position": "3 0.02 2.9",
+      "rotation": "0 215 0",
+      "scale": "1.4 1.4 1.4",
+      "castShadow": false
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realredball",
+        "spots": "-2.47 -5 1.318 0 1.65, 4.17 -0.45 1.318 -90 1.65, 3.42 -4.1 1 0 0.22"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realduckplush",
+        "spots": "-1.87 -5 0.967 0 1.65, 2.04 -5 0.967 0 0.09, 4.17 -1.05 0.967 -90 1.27, 4.17 0.7 0.967 -90 0.09, 4.17 1.25 0.967 -90 1.65, 1.05 5 0.967 180 0.48, -0.7 5 0.967 180 0.86"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realbulldozerlight",
+        "spots": "-2.17 -5 0.08 90 1.27, 4.17 0.4 0.08 0 0.86"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realgiftlight",
+        "spots": "-2.47 -5 0.967 0 0.86, 2.64 -5 0.967 0 0.09, 4.17 -1.05 0.967 -90 0.48, 4.17 0.1 0.967 -90 1.27, 4.17 1.55 1.133 -90 2.06, 4.17 1.25 0.967 -90 0.09, 0.75 5 1.133 180 2.06, 1.05 5 0.967 180 0.09, -0.1 5 0.967 180 0.48, -0.7 5 0.967 180 0.09, 0.2 2.9 0.8 25 0.668"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realtoyrobot",
+        "spots": "-1.87 -5 0.967 0 0.86, 4.17 -1.05 0.967 -90 1.65, 4.17 1.55 0.967 -90 0.48"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realwoodtrain",
+        "spots": "-2.17 -5 0.748 90 0.48, 4.17 -0.75 0.748 0 0.86, 0.75 5 0.748 270 0.86, -0.4 5 0.748 270 2.06"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realbasketballlight",
+        "spots": "-2.47 -5 1.208 0 0.09, 4.17 -0.45 1.208 -90 0.09, 4.17 1.25 1.208 -90 0.86, -0.1 5 1.208 180 1.65, -1.1 -4.5 1 0 0.02"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realpartyhat",
+        "spots": "-1.87 -5 1.16 0 0.09, 4.17 -0.45 1.16 -90 1.27, 4.17 0.1 1.16 -90 0.09, 4.17 1.85 1.16 -90 0.09, 1.05 5 1.16 180 1.65, 0.45 5 1.16 180 0.09, -0.7 5 1.16 180 0.48"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realsailboat",
+        "spots": "2.34 -5 0.087 90 2.06"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realteddylight",
+        "spots": "2.04 -5 0.967 0 1.65, 4.17 0.4 1.4 -90 2.06, 4.17 1.85 0.967 -90 0.86, 0.45 5 0.967 180 0.48, -0.7 5 0.967 180 1.65"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realblueball",
+        "spots": "2.64 -5 1.318 0 1.65, 3.7 -4 1 0 0.24"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realtoycar",
+        "spots": "2.34 -5 1.19 0 1.27, 4.17 -1.05 1.163 -90 0.09, 1.05 5 1.163 180 1.27, -0.4 5 1.19 180 1.27"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realrubberduck",
+        "spots": "2.04 -5 1.846 0 0.86, 4.17 0.7 1.846 -90 1.27, 4.17 0.1 1.846 -90 0.48, 0.45 5 1.846 180 1.27, -0.1 5 1.846 180 0.09"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realstackrings",
+        "spots": "2.64 -5 1.077 0 0.86, -1.55 -0.55 1.7 30 0.02"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realbuslight",
+        "spots": "2.34 -5 0.049 90 0.48, 4.17 1.55 0.049 0 1.27"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realrockinghorse",
+        "spots": "4.17 -0.75 0.441 0 2.06"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realdice",
+        "spots": "4.17 -0.45 4 -90 0.48, 4.17 1.85 4 -90 1.65, 0.45 5 4 180 1.65, -0.1 5 4 180 0.86"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realtrumpetlight",
+        "spots": "4.17 0.4 0.8 -90 1.65"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realyellowball",
+        "spots": "4.17 0.7 1.318 -90 0.48, 3.55 -3.88 1 0 0.36"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realtoybricks",
+        "spots": "1.7 -1.2 0.42 15 0.02"
+      }
+    },
+    {
+      "model": "realgiraffe",
+      "position": "-2.17 2.06 -5",
+      "rotation": "0 90 0",
+      "scale": "0.108 0.108 0.108",
+      "contact": false,
+      "castShadow": false
+    }
+  ]
+}
