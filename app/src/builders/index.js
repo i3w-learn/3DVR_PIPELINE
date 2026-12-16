@@ -14,6 +14,9 @@
  */
 
 import './balloonland.js';
+import './balloonstring.js';
+import './flagline.js';
+import './kanat.js';
 import './blackboard.js';
 import './building.js';
 import './cloth.js';

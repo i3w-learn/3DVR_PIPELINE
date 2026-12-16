@@ -1,0 +1,262 @@
+{
+  "id": "melaground",
+  "_comment": "The place of the colours lesson: a village fair (a mela) on a ground of packed earth, at the spot where the balloon seller stands. In the middle is his low wooden bench (a takht), which each coloured thing is put on; to the left his bicycle with a bunch of balloons tied to its carrier. Round about, in every direction, the fair: striped stalls and cloth-roofed stalls, a chaat cart, a giant wheel, a chair swing ride, two big striped tents, small red tents, strings of flags on bamboo poles down both sides of the lane, and the houses of the village beyond. There is no grass and there are no trees: the fair is all the colour there is. Straight ahead the lane is left open and nothing tall stands behind the bench, because the colour's name hangs in the air there in letters of that colour, white among them, and needs plain sky behind it. Where the bench stands and how high its top is are in app/src/builders/colour-plan.js, which tools/build/colours.js stands each thing by.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from, and dimmed so the sun, not the sky, lights the fair: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "sand_color.jpg",
+    "normal": "sand_normal.jpg",
+    "rough": "sand_rough.jpg",
+    "ao": "sand_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: the thing on the bench throws a clear dark shadow to the right along the pale wood, and the bench, the bicycle, the stalls, the poles and every flag throw theirs across the earth."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#8a7a62",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#ddd8cf",
+    "near": 34,
+    "far": 115
+  },
+  "shadows": true,
+  "shadow": {
+    "contactLift": 0.02,
+    "extent": 24,
+    "mapSize": 3072,
+    "centre": "0 0 -6",
+    "_comment": "The box is centred six metres in front of the child and reaches the stalls and the poles on both sides."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "path",
+      "position": "0 0 -12",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The fairground itself: earth trodden flat and hard by the crowd, fifty-six metres wide, and running on ahead and behind as the lane to the village. Plain and pale, so every shadow lies clean on it. There are no hills round this place: the cloth walls are what the child sees at the far side of the ground.",
+      "params": {
+        "length": 150,
+        "width": 56,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#c89f72",
+        "repeat": 134
+      }
+    },
+    {
+      "build": "kanat",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The cloth walls round the ground, striped, on bamboo poles: what closes the view on every side. There is a way in straight ahead and another behind the child, where the lane runs through.",
+      "params": {
+        "height": 2.8,
+        "runs": "-6.5 -31, -27.5 -31, -27.5 25, -4.5 25; 4.5 25, 27.5 25, 27.5 -31, 6.5 -31"
+      }
+    },
+    {
+      "model": "realchowki",
+      "position": "0 0 -4.3",
+      "rotation": "0 0 0",
+      "scale": "3.6 1.1 3",
+      "_comment": "The seller's bench: a low takht of pale wood, about 3 m long and 1.4 m deep, its top 0.495 m up (colourPlan in app/src/builders/colour-plan.js must agree). Low, so the child looks down on its top and sees the shadow of the thing that stands on it."
+    },
+    {
+      "model": "realbicyclelight",
+      "position": "-4.5 0 -5.9",
+      "rotation": "0 62 0",
+      "scale": "1.25 1.25 1.25",
+      "_comment": "The balloon seller's bicycle, left of his bench and side on to the child, with his bunch of balloons tied to the carrier over its back wheel."
+    },
+    {
+      "build": "balloonstrings",
+      "position": "-5.074 1 -6.205",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The strings of the bunch, from the carrier up to each balloon: the six `ends` are where the six balloons below float.",
+      "params": {
+        "ends": "-0.62 1 0.06, -0.05 1.22 -0.12, 0.52 0.98 0.1, -0.36 1.66 -0.04, 0.26 1.74 0.06, -0.04 2.24 0"
+      }
+    },
+    {
+      "model": "realredballoonlight",
+      "position": "-5.694 2 -6.145",
+      "rotation": "0 0 0",
+      "scale": "1.771 1.771 1.771",
+      "contact": false
+    },
+    {
+      "model": "realyellowballoonlight",
+      "position": "-5.124 2.22 -6.325",
+      "rotation": "0 67 0",
+      "scale": "1.771 1.771 1.771",
+      "contact": false
+    },
+    {
+      "model": "realblueballoonlight",
+      "position": "-4.554 1.98 -6.105",
+      "rotation": "0 134 0",
+      "scale": "1.771 1.771 1.771",
+      "contact": false
+    },
+    {
+      "model": "realgreenballoonlight",
+      "position": "-5.434 2.66 -6.245",
+      "rotation": "0 201 0",
+      "scale": "1.771 1.771 1.771",
+      "contact": false
+    },
+    {
+      "model": "realpinkballoonlight",
+      "position": "-4.814 2.74 -6.145",
+      "rotation": "0 268 0",
+      "scale": "1.771 1.771 1.771",
+      "contact": false
+    },
+    {
+      "model": "realorangeballoonlight",
+      "position": "-5.114 3.24 -6.205",
+      "rotation": "0 335 0",
+      "scale": "1.771 1.771 1.771",
+      "contact": false
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Stalls with striped awnings: four in the near ring of the fair, eight to twelve metres from the child and turned to face the middle, and five further out. One model, drawn in all its places with one stroke. None stands straight behind the bench.",
+      "params": {
+        "model": "realfairstall",
+        "spots": "-8.6 -9.6 1.15 42, 10.6 0.6 1.15 -88, -3.8 10.2 1.15 165, -7.4 -21 1.15 22, 10.2 -26 1.15 -20, -17 -4 1.15 84, 17.5 9.5 1.15 -118, 0.5 19 1.15 180, -20 14 1.15 120"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Stalls roofed with red checked cloth.",
+      "params": {
+        "model": "realclothstall",
+        "spots": "-9.8 -2.4 1.2 80, 9 6.6 1.2 -124, 3.6 10.6 1.2 190, 20 -14 1.2 -60"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Small red tents between them.",
+      "params": {
+        "model": "kittent",
+        "spots": "-11 5 1.15 112, 9 12 1.15 215, -13 -16 1.3 40, 21 -9.5 1.3 -65, -8.5 17.5 1.3 150, -18 -10.5 1.3 75, 16 14 1.3 -140"
+      }
+    },
+    {
+      "model": "realchaatcartlight",
+      "position": "9.4 0 -6.8",
+      "rotation": "0 -52 0",
+      "scale": "1.1 1.1 1.1",
+      "_comment": "A chaat cart on the right."
+    },
+    {
+      "model": "realgiantwheel",
+      "position": "-19 0 -23",
+      "rotation": "0 40 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false,
+      "_comment": "The giant wheel, ahead and to the left: far enough to the side that its top is not behind the word in the air."
+    },
+    {
+      "model": "realswingride",
+      "position": "15.5 0 -19.5",
+      "rotation": "0 0 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false,
+      "_comment": "The chair swing ride, ahead and to the right."
+    },
+    {
+      "model": "realfairtent",
+      "position": "19 0 1.5",
+      "rotation": "0 -90 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "_comment": "A big striped tent on the right."
+    },
+    {
+      "model": "realfairtent",
+      "position": "-18.5 0 6.5",
+      "rotation": "0 110 0",
+      "scale": "0.95 0.95 0.95",
+      "contact": false,
+      "_comment": "Another on the left, a little behind."
+    },
+    {
+      "model": "realfairtent",
+      "position": "13 0 19",
+      "rotation": "0 200 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "And a third behind the child."
+    },
+    {
+      "build": "flagline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Strings of flags on bamboo poles down both sides of the lane, across it behind the child, and out to the big tents. None crosses the lane ahead: a row of coloured flags behind the one balloon would be nine colours too many.",
+      "params": {
+        "height": 5,
+        "lines": "-7.6 3.2, -7.6 -4, -7.6 -11.2, -7.6 -18.4; 7.6 3.2, 7.6 -4, 7.6 -11.2, 7.6 -18.4; -7.6 3.2, 7.6 3.2; -7.6 3.2, -13.5 8.5; 7.6 3.2, 14 7.5"
+      }
+    },
+    {
+      "build": "pennant",
+      "position": "15.2 0 -2.6",
+      "contact": false,
+      "params": {
+        "height": 5.6,
+        "width": 1.5,
+        "drop": 0.95,
+        "color": "#f26a1b"
+      },
+      "_comment": "Tall flags by the big tents, lifting in the wind."
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The village beyond the cloth walls: mud houses, their roofs showing over the top of the cloth all the way round.",
+      "params": {
+        "model": "realmudhouse",
+        "spots": "0.5 -54 1 0, -11 -42 1 14, 27 -40 1 -38, -38 -22 1 60, -34 26 1 128, 40 -12 1 -90, -10 38 1 170, 24 36 1 205"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "And taller old houses among them.",
+      "params": {
+        "model": "realoldhouse",
+        "spots": "11 -47 1 -10, -41 2 1 90, 38 14 1 -110, 5 44 1 180"
+      }
+    }
+  ]
+}

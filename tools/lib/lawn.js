@@ -34,13 +34,39 @@ const CARD = '#fff3b0';
  * hangs just over it. `stretch` is `[wide, high, deep]`, for the lesson that
  * needs the same thing long and short, or thick and thin.
  */
+/**
+ * The air between the two words of one name ("IN FRONT"), for each metre the
+ * letters are tall. The solid letters have no space among them, so a name of
+ * two words is two sets of letters stood side by side.
+ */
+const WORD_GAP = 0.45;
+
+/** How wide a name is for each metre its letters are tall, whether it is one word or several. */
+export function wordWidth(font, text) {
+  const parts = text.split(' ');
+  return parts.reduce((sum, part) => sum + 1 / letterHeight(font, part, Infinity, 1), 0) + WORD_GAP * (parts.length - 1);
+}
+
 export function lawnKit({ library, font, plan, words, things }) {
   /** How wide a word is for each metre its letters are tall. */
-  const wide = (text) => 1 / letterHeight(font, text, Infinity, 1);
+  const wide = (text) => wordWidth(font, text);
 
-  const letters = (id, word, height, x, y, z) => ({
+  /** A name in solid letters, its middle at `x`: one set of letters for each of its words (the second is `<id>b`, and so on). */
+  const letters = (id, word, height, x, y, z) => {
+    const parts = word.word.split(' ');
+    if (parts.length === 1) return [solid(id, word.word, word.color, height, x, y, z)];
+    let left = x - (wide(word.word) * height) / 2;
+    return parts.map((part, i) => {
+      const across = wide(part) * height;
+      const middle = left + across / 2;
+      left += across + WORD_GAP * height;
+      return solid(i ? `${id}${String.fromCharCode(97 + i)}` : id, part, word.color, height, middle, y, z);
+    });
+  };
+
+  const solid = (id, char, color, height, x, y, z) => ({
     id, build: 'letter3d', contact: false, castShadow: false,
-    params: { char: word.word, height, depth: Math.round(height * 30) / 100, drop: 3, color: word.color, float: true, shadow: false, spacing: SPACING },
+    params: { char, height, depth: Math.round(height * 30) / 100, drop: 3, color, float: true, shadow: false, spacing: SPACING },
     position: at(x, y, z),
   });
 
@@ -85,7 +111,7 @@ export function lawnKit({ library, font, plan, words, things }) {
     const cardFoot = over.top + style.gap;
     const height = Math.min(style.letters, Math.floor((style.widest / wide(word.word)) * 100) / 100);
     return [
-      letters(`word${id}`, word, height, x, cardFoot + style.card + style.lift, z - style.back),
+      ...letters(`word${id}`, word, height, x, cardFoot + style.card + style.lift, z - style.back),
       {
         id: `hindi${id}`, build: 'glyph', contact: false, castShadow: false,
         params: { char: hindi ?? word.hindi, height: style.card, card: CARD },
@@ -106,7 +132,7 @@ export function lawnKit({ library, font, plan, words, things }) {
     const all = widths.reduce((sum, w) => sum + w, 0) + plan.title.gap * (shown.length - 1);
     if (all > plan.title.widest) throw new Error(`the title is ${all.toFixed(2)} m wide, and the plan allows ${plan.title.widest}`);
     let left = -all / 2;
-    const line = shown.map((word, i) => {
+    const line = shown.flatMap((word, i) => {
       const middle = left + widths[i] / 2;
       left += widths[i] + plan.title.gap;
       return letters(`word${id}${i + 1}`, word, heights[i], middle, plan.title.y, plan.title.z);

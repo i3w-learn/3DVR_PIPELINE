@@ -6,6 +6,13 @@ ochre along the foot and a red coping on top, as the wall round a village house 
     .tts/venv/bin/python tools/build/yardwall.py raw/realyardwall
     npm run content:std realyardwall
 
+    .tts/venv/bin/python tools/build/yardwall.py raw/realmudwall mud
+    npm run content:std realmudwall
+
+A second word after the folder picks the paint. With none it is the yellow lime wash of a
+town house; `mud` is the wall of a village yard: mud plaster, a dark band of geru (red
+earth) along the foot and on the coping, and a white line of lime between.
+
 The walls on Sketchfab are ruins, castle walls or brick garden walls from another country.
 The wall of an Indian courtyard is a plain painted thing, so it is made here, and what
 makes it read as real is in the paint: the wash is uneven, rain has run down it from under
@@ -22,6 +29,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 out = sys.argv[1]
+# The wash, the band along the foot (and the coping), and the brushed line between them.
+PAINT = {
+    'lime': ('#f3d27a', '#a8432a', '#f7efe0'),
+    'mud': ('#c69a68', '#7d4a2e', '#f1e4cb'),
+}[sys.argv[2] if len(sys.argv) > 2 else 'lime']
 os.makedirs(os.path.join(out, 'textures'), exist_ok=True)
 rng = np.random.default_rng(3)
 
@@ -42,7 +54,7 @@ rgb = lambda text: np.array([int(text[i:i + 2], 16) for i in (1, 3, 5)], dtype=n
 ys, xs = np.mgrid[0:H, 0:W]
 up = 1 - ys / FACE                                   # 0 at the wall's foot, 1 under the coping
 
-wash, ochre, line = rgb('#f3d27a'), rgb('#a8432a'), rgb('#f7efe0')
+wash, ochre, line = (rgb(text) for text in PAINT)
 foot_edge = FOOT / (HIGH - COPING) + (cloud(60, 2) - 0.5) * 0.012       # the brush line wanders a little
 colour = np.where((up < foot_edge)[..., None], ochre, wash)
 colour = np.where((np.abs(up - foot_edge - 0.012) < 0.008)[..., None], line, colour)
