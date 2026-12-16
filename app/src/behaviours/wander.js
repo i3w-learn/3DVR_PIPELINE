@@ -58,17 +58,60 @@ AFRAME.registerComponent('wander', {
     stopDistance: { type: 'number', default: 2.2 },
     /** How long it stays after arriving, before drifting back to its patch. */
     stayFor: { type: 'number', default: 12000 },
+    /**
+     * How far ahead of the model's own origin the animal stands, in metres at
+     * the model's own size.
+     *
+     * A model's origin is the middle of its length, and for most animals that
+     * is between the legs. A sauropod is mostly neck and tail: its middle is
+     * well behind its hind feet. Turned about that, the legs are swept
+     * sideways across the grass like the hand of a clock. This names the spot
+     * under its body instead — the point it turns on, the point that walks to
+     * where it is going, and the point `radius` and `stopDistance` are
+     * measured from.
+     */
+    pivot: { type: 'number', default: 0 },
+    /**
+     * How far it may turn to either side of the way the lesson faced it, in
+     * degrees. 0, the usual, lets it turn right round; a limit wants to be a
+     * little over 90.
+     *
+     * An animal that is mostly neck and tail sweeps both through everything
+     * near it when it turns right round. With a limit it paces instead: to
+     * and fro across the line it was placed on, `radius` to either side,
+     * turning through the front each time, so its tail stays behind that line
+     * and its head in front of it. Called forward, it steps back to the line
+     * afterwards without turning its back.
+     */
+    turnLimit: { type: 'number', default: 0 },
   },
 
   init() {
     // Remembered before rest() slows the mixer, so setOff() can restore it.
     this.walkScale = this.el.getAttribute('animation-mixer')?.timeScale ?? 1;
-    this.home = this.el.object3D.position.clone();
+    this.here = new THREE.Vector3();
+    this.home = this.standing(new THREE.Vector3());
+    // The way the lesson faced it: what `turnLimit` is measured from.
+    this.faces = this.el.object3D.rotation.y;
+    this.forward = new THREE.Vector3(0, 0, 1);
+    this.reverse = false; // walking backward to where it is going
+    this.underway = false; // has faced the way it is going, this trip
     this.target = new THREE.Vector3();
     this.step = new THREE.Vector3();
     this.called = false;
 
     this.rest(true);
+  },
+
+  /** Where the animal stands: its origin, or the spot `pivot` ahead of it. */
+  standing(out) {
+    const object = this.el.object3D;
+    const ahead = this.data.pivot * object.scale.z;
+    return out.set(
+      object.position.x + Math.sin(object.rotation.y) * ahead,
+      object.position.y,
+      object.position.z + Math.cos(object.rotation.y) * ahead
+    );
   },
 
   /**
@@ -88,13 +131,20 @@ AFRAME.registerComponent('wander', {
     this.called = true;
 
     // Stop short of the caller, on the line between us.
-    this.step.subVectors(this.el.object3D.position, point);
+    this.step.subVectors(this.standing(this.here), point);
     this.step.y = 0;
 
     if (this.step.length() < 0.01) return false;
 
     this.target.copy(point).addScaledVector(this.step.normalize(), this.data.stopDistance);
     this.target.y = this.home.y;
+
+    // An animal that may not turn that far does not come.
+    if (!this.findWay()) {
+      this.called = false;
+      this.rest();
+      return false;
+    }
 
     this.moving = true;
     this.playClip(this.data.walk);
@@ -133,15 +183,19 @@ AFRAME.registerComponent('wander', {
   },
 
   setOff() {
+    // One that paces a line and has been called off it goes back to it first.
+    const strayed = this.data.turnLimit ? this.backToLine() : false;
+
     // Try a handful of spots and take the first that is not somebody else's.
     // A sheep standing inside an elephant is the most obviously broken thing a
     // yard can show, and it is cheap to avoid at the moment of choosing.
     for (let attempt = 0; attempt < 8; attempt += 1) {
-      this.pickPoint();
+      if (!strayed) this.pickPoint();
 
       // Too short a trip is a twitch, not a walk.
-      if (this.target.distanceTo(this.el.object3D.position) < 0.4) continue;
+      if (this.target.distanceTo(this.standing(this.here)) < (this.data.turnLimit ? Math.min(2, this.data.radius) : 0.4)) continue;
       if (this.isCrowded(this.target)) continue;
+      if (!this.findWay()) continue;
 
       this.moving = true;
       if (this.data.walk) this.playClip(this.data.walk);
@@ -153,7 +207,59 @@ AFRAME.registerComponent('wander', {
     this.rest();
   },
 
+  /**
+   * How far in front of the line it paces the animal stands now, in metres:
+   * the line through its home, square to the way the lesson faced it.
+   */
+  strayed() {
+    this.standing(this.here);
+    return (this.here.x - this.home.x) * Math.sin(this.faces) + (this.here.z - this.home.z) * Math.cos(this.faces);
+  },
+
+  /** If it stands well off its line, aim straight back at it. Says whether it did. */
+  backToLine() {
+    const off = this.strayed();
+    if (Math.abs(off) < 0.75) return false;
+    this.target.set(this.here.x - Math.sin(this.faces) * off, this.home.y, this.here.z - Math.cos(this.faces) * off);
+    return true;
+  },
+
+  /**
+   * Can it get to the target without turning past its limit? Forward if it
+   * can. Backward if the target is more or less straight behind it: a few
+   * steps back are an animal making room, a long walk backward is a film
+   * run the wrong way.
+   */
+  findWay() {
+    this.reverse = false;
+    this.underway = false;
+    const limit = THREE.MathUtils.degToRad(this.data.turnLimit);
+    if (!limit) return true;
+
+    this.step.subVectors(this.target, this.standing(this.here));
+    const off = wrap(Math.atan2(this.step.x, this.step.z) - this.faces);
+    if (Math.abs(off) <= limit) return true;
+    this.reverse = Math.abs(wrap(off - Math.PI)) <= Math.min(limit, Math.PI / 4);
+    return this.reverse;
+  },
+
   pickPoint() {
+    if (this.data.turnLimit) {
+      // Somewhere along its line. It may have crept forward of the line in
+      // turning; the walk takes it back as far as the limit lets it angle.
+      const off = this.strayed();
+      const along = (Math.random() * 2 - 1) * this.data.radius;
+      const side = (this.here.x - this.home.x) * Math.cos(this.faces) - (this.here.z - this.home.z) * Math.sin(this.faces);
+      const slack = Math.tan(Math.max(0, THREE.MathUtils.degToRad(this.data.turnLimit) - Math.PI / 2)) * 0.9;
+      const keep = Math.sign(off) * Math.max(0, Math.abs(off) - Math.abs(along - side) * slack);
+      this.target.set(
+        this.home.x + Math.cos(this.faces) * along + Math.sin(this.faces) * keep,
+        this.home.y,
+        this.home.z - Math.sin(this.faces) * along + Math.cos(this.faces) * keep
+      );
+      return;
+    }
+
     const angle = Math.random() * Math.PI * 2;
     // sqrt keeps the points evenly spread over the circle rather than clustered
     // in the middle, which is what a plain random radius would do.
@@ -187,10 +293,13 @@ AFRAME.registerComponent('wander', {
     const object = this.el.object3D;
     const seconds = delta / 1000;
 
-    this.step.subVectors(this.target, object.position);
+    const here = this.standing(this.here);
+    this.step.subVectors(this.target, here);
     this.step.y = 0;
 
-    if (this.step.length() < 0.15 + this.currentSpeed() * 0.6) {
+    // Near enough; or, for one that cannot turn to correct a near miss, level with it.
+    const passed = this.underway && this.step.dot(this.forward) * (this.reverse ? -1 : 1) < 0;
+    if (passed || this.step.length() < 0.15 + this.currentSpeed() * 0.6) {
       // Announce the arrival before resting, so whatever was waiting on it —
       // the narration — can start exactly when the animal stops.
       if (this.called) this.el.emit('wander-arrived', { id: this.el.id }, true);
@@ -202,22 +311,47 @@ AFRAME.registerComponent('wander', {
     // same wrongness this fixes: the body goes where the feet point, so a
     // change of direction is a curve, not a pivot. It slows while the turn
     // is sharp, the way a heavy animal has to.
-    const heading = Math.atan2(this.step.x, this.step.z);
+    // Walking backward, it faces away from where it is going.
+    const heading = this.reverse ? wrap(Math.atan2(this.step.x, this.step.z) + Math.PI) : Math.atan2(this.step.x, this.step.z);
     const turn = ((this.data.turnSpeed * Math.PI) / 180) * seconds;
     // Wrapped, or a long-running scene accumulates hundreds of degrees and the
     // shortest-way-round maths starts fighting itself.
     const before = object.rotation.y;
-    object.rotation.y = wrap(approach(object.rotation.y, heading, turn));
+    let error;
+    if (this.data.turnLimit) {
+      // Not the short way round but the way that stays inside the limit:
+      // from facing left to facing right is through the front.
+      const limit = THREE.MathUtils.degToRad(this.data.turnLimit);
+      const from = wrap(object.rotation.y - this.faces);
+      const to = THREE.MathUtils.clamp(wrap(heading - this.faces), -limit, limit);
+      const now = from + THREE.MathUtils.clamp(to - from, -turn, turn);
+      object.rotation.y = wrap(this.faces + now);
 
-    // Face the way first. Within twenty degrees it walks at full pace;
-    // beyond sixty it stands and steps round, the way a heavy animal turns.
+      // It finishes the turn before it walks. Walking through the turn is a
+      // curve, and a curve carries it forward off its line a little more
+      // each time. How far off it is, is from the heading it can reach: at
+      // the limit it walks on, and stops when it is level with the target.
+      error = Math.abs(to - now);
+      this.aligned = THREE.MathUtils.clamp(1 - (error - 0.05) / 0.2, 0, 1);
+      if (error < 0.05) this.underway = true;
+    } else {
+      object.rotation.y = wrap(approach(object.rotation.y, heading, turn));
+
+      // Face the way first. Within twenty degrees it walks at full pace;
+      // beyond sixty it stands and steps round, the way a heavy animal turns.
+      error = Math.abs(wrap(heading - object.rotation.y));
+      this.aligned = THREE.MathUtils.clamp(1 - (error - 0.35) / 0.7, 0, 1);
+    }
     // The rate it turned at is kept for whoever paces the legs.
-    const error = Math.abs(wrap(heading - object.rotation.y));
-    this.aligned = THREE.MathUtils.clamp(1 - (error - 0.35) / 0.7, 0, 1);
     this.yawRate = seconds > 0 ? wrap(object.rotation.y - before) / seconds : 0;
-    this.forward ??= new THREE.Vector3();
     this.forward.set(Math.sin(object.rotation.y), 0, Math.cos(object.rotation.y));
-    object.position.addScaledVector(this.forward, this.currentSpeed() * this.aligned * seconds);
+    // The spot it stands on goes forward, and the origin goes back behind
+    // that spot on the new heading. So a turn is about the animal's feet,
+    // wherever in the model its origin happens to be.
+    here.addScaledVector(this.forward, this.currentSpeed() * this.aligned * seconds * (this.reverse ? -1 : 1));
+    const ahead = this.data.pivot * object.scale.z;
+    object.position.x = here.x - this.forward.x * ahead;
+    object.position.z = here.z - this.forward.z * ahead;
   },
 
   currentSpeed() {

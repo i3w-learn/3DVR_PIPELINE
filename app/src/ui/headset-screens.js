@@ -122,7 +122,46 @@ export function headsetScreens(elements, transport, session) {
     console.log('headset ✓ Connect pressed: looking for the classroom again');
     searchingSince = Date.now();
   });
-  rig.append(night, dim, holder);
+  // The card hangs on a turntable around the child, so it can always be
+  // swung round in front of them. A fixed spot left a child who put the
+  // headset on facing another way looking at an empty sky.
+  const turn = document.createElement('a-entity');
+  turn.append(holder);
+  rig.append(night, dim, turn);
+  const THREE = window.AFRAME.THREE;
+  const eye = new THREE.Vector3();
+  const ahead = new THREE.Vector3();
+
+  /** Which way the child is facing, as a turn about the rig, or null if looking straight up or down. */
+  function headYaw() {
+    const camera = scene.camera;
+    if (!camera) return null;
+    camera.getWorldPosition(eye);
+    camera.getWorldDirection(ahead);
+    ahead.add(eye);
+    rig.object3D.worldToLocal(eye);
+    rig.object3D.worldToLocal(ahead);
+    ahead.sub(eye);
+    if (Math.hypot(ahead.x, ahead.z) < 0.2) return null;
+    return Math.atan2(-ahead.x, -ahead.z);
+  }
+
+  /**
+   * Bring the card in front of the child: at once when a new screen
+   * appears, and with a gentle glide when they have turned well away from
+   * it (more than about 35 degrees), so it never chases small movements.
+   */
+  function faceChild(snap) {
+    const yaw = headYaw();
+    if (yaw === null) return;
+    const now = turn.object3D.rotation.y;
+    const diff = Math.atan2(Math.sin(yaw - now), Math.cos(yaw - now));
+    if (!snap && Math.abs(diff) < 0.6) return;
+    const to = `0 ${THREE.MathUtils.radToDeg(now + diff).toFixed(1)} 0`;
+    turn.removeAttribute('animation__face');
+    if (snap) turn.setAttribute('rotation', to);
+    else turn.setAttribute('animation__face', { property: 'rotation', to, dur: 700, easing: 'easeInOutQuad' });
+  }
 
   // Taking the headset off mid-lesson mutes it; putting it back on says
   // "welcome back" while the next step arrives. The child's only control.
@@ -182,8 +221,12 @@ export function headsetScreens(elements, transport, session) {
     night.object3D.position.y = -rig.object3D.position.y;
 
     const key = `${screen}/${lang}`;
-    if (key === shown) return;
+    if (key === shown) {
+      if (screen !== 'playing') faceChild(false);
+      return;
+    }
     shown = key;
+    if (screen !== 'playing') faceChild(true);
     console.log(`headset · screen: ${screen}`);
 
     const overLesson = screen === 'moment' || screen === 'back';

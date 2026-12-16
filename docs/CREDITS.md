@@ -144,6 +144,7 @@ Their authors must be credited wherever this application is distributed.
 - **realbow** — Sketchfab — "Fantasy Bow" by D.Sergeeva
 - **realbowl** — Sketchfab — "Bowl with Soup" by mornaista
 - **realboy** — Sketchfab — "An_indian_young_boy_w_1209155016_refine_fbx" by natasyaismail
+- **realboyfar** — Sketchfab — "An_indian_young_boy_w_1209155016_refine_fbx" by natasyaismail
 - **realbrickshop** — Sketchfab — "Brick Shop Building | Lowpoly" by Frid.blend
 - **realbridge** — Sketchfab — "Old bridge" by NoodlePoodle
 - **realbrinjal** — Sketchfab — "Eggplant (Game Ready / 2K PBR)" by Meerschaum Digital
@@ -213,6 +214,7 @@ Their authors must be credited wherever this application is distributed.
 - **realdiamondkite** — Sketchfab — "Kite" by PHAC
 - **realdiamondkitelight** — Sketchfab — "Kite" by PHAC
 - **realdice** — Sketchfab — "Dice" by dez_z
+- **realdidi** — Sketchfab — "Pull Plant" by natasyaismail
 - **realdiya** — Sketchfab — "Diya in Blender" by meenuchan
 - **realdiyaone** — Sketchfab — "Diya in Blender" by meenuchan
 - **realdoctor** — Sketchfab — "Nurse Surgical Rigged" by bachelorgkv
@@ -256,6 +258,7 @@ Their authors must be credited wherever this application is distributed.
 - **realgiftpair** — Sketchfab — "[LowPoly] Christmas Presents" by Hatty
 - **realgiraffe** — Sketchfab — "Giraffe" by BlueMesh
 - **realgirl** — Sketchfab — "young girl in traditional dress" by abckidstv
+- **realgirlfar** — Sketchfab — "young girl in traditional dress" by abckidstv
 - **realglass** — Sketchfab — "Tall Drinking Glass" by AleixoAlonso
 - **realglasses** — Sketchfab — "Glasses" by Rendy K
 - **realgoalpost** — Sketchfab — "porteria futbol soccer goal" by darineroar
@@ -428,7 +431,9 @@ Their authors must be credited wherever this application is distributed.
 - **realsamosa** — Sketchfab — "Samosa 02 — Photogrammetry 3D Scan" by ScanWOW.com - Free 3D Scans
 - **realsareewoman** — Sketchfab — "Woman" by dk8026854
 - **realscarecrow** — Sketchfab — "Scarecrow" by Glowbox 3D
+- **realschoolboy** — Sketchfab — "Capoeira" by natasyaismail
 - **realschoolbus** — Sketchfab — "School Bus" by Macaroni
+- **realschoolgirl** — Sketchfab — "Defeated" by natasyaismail
 - **realseaanchor** — Sketchfab — "anchor on the sea floor" by esdalex115
 - **realseahorse** — Sketchfab — "Smoothie 3D + Blender Seahorse" by Jimmy Gunawan
 - **realseaweed** — Sketchfab — "Sea Weed" by rkuhlf
@@ -550,6 +555,7 @@ Their authors must be credited wherever this application is distributed.
 - **wateringcan** — Poly Pizza — "Watering can" by Poly by Google
 - **yarn** — Poly Pizza — "Yarn Ball v2" by sirkitree
 - **zebu** — Sketchfab — "Zebu Bull" by Mily
+- **earth-clouds.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_earth_clouds.jpg
 - **earth.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_earth_daymap.jpg
 - **jupiter.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_jupiter.jpg
 - **mars.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_mars.jpg

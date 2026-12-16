@@ -123,7 +123,13 @@
       Zero, not 1.2. The height lives on the rig now — see viewer-rig for why
       leaving it here put the child's eyes at two and a half metres in VR.
     -->
-    <a-camera position="0 0 0" wasd-controls-enabled="false" look-controls view-fade>
+    <!--
+      near: the closest thing the eye draws, 5 cm (A-Frame's own is half a
+      centimetre). How finely far-off surfaces can be told apart in depth
+      depends on this number: at half a centimetre, a path lying 1.5 cm above
+      the grass flickered against it from 30 m on. At 5 cm it holds past 100 m.
+    -->
+    <a-camera position="0 0 0" near="0.05" wasd-controls-enabled="false" look-controls view-fade>
       <a-cursor fuse="true" fuse-timeout="800" raycaster="objects: .clickable"></a-cursor>
     </a-camera>
 

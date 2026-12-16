@@ -46,6 +46,9 @@ import { getTemplate } from './templates/index.js';
  */
 function play(channel, src) {
   if (!channel?.components?.sound) return;
+  // Every sound, in the log: how a check (and a person reading the log)
+  // knows the narration played, and in which language.
+  console.log(`lesson ♪ playing: ${src}`);
   channel.setAttribute('sound', 'src', src);
   channel.components.sound.playSound();
 }
@@ -207,6 +210,7 @@ export class LessonSync {
     clearTimeout(this.#narrationTimer);
     clearTimeout(this.#voiceTimer);
     this.#paused = false;
+    stage?.emit('lesson-pause', { paused: false }, false);
     this.#held.clear();
     for (const channel of [voice, sfx]) channel?.components?.sound?.stopSound();
     if (this.#template) this.#template.teardown(stage);
@@ -280,7 +284,13 @@ export class LessonSync {
     // A land may have no ground. Space is the case that forced this: there is
     // nothing to stand on out there, and a 140-metre grass plane under the
     // solar system is not a small mistake.
-    ground.setAttribute('visible', Boolean(stage.ground));
+    //
+    // And a land whose ground rises all round the child (`dunes`) has that
+    // rise lying over the whole of the flat plane, a centimetre above it. The
+    // plane is then never seen, and drawing it anyway shaded every pixel of
+    // ground twice and made the two sheets flicker against each other far off.
+    const covered = (stage.props ?? []).some((prop) => prop.build === 'dunes' && (prop.params?.radius ?? 110) >= 100);
+    ground.setAttribute('visible', Boolean(stage.ground) && !covered);
 
     if (stage.ground) {
       ground.setAttribute(
@@ -342,7 +352,12 @@ export class LessonSync {
       // which for anything rigged in Mixamo is a T-pose — arms straight out,
       // in the middle of a classroom. Naming the clip is how a stage file
       // says "and let it move".
-      if (prop.clip) el.setAttribute('animation-mixer', { clip: prop.clip, loop: 'repeat' });
+      if (prop.clip) el.setAttribute('animation-mixer', { clip: prop.clip, loop: 'repeat', timeScale: prop.clipSpeed ?? 1 });
+      // Some rigged figures stand above their own origin once their clip
+      // plays: placed at the floor's height, they hang in the air. `seat`
+      // asks for the figure to be measured as it is posed and put down on
+      // the height it was given (scene/seat-on-ground.js).
+      if (prop.clip && prop.seat) el.setAttribute('seat-on-ground', '');
 
       // A land can have life of its own — ducks on the pond, whatever the lesson
       // is about. A kit that names nothing here behaves exactly as before.
@@ -354,6 +369,12 @@ export class LessonSync {
       el.setAttribute('position', prop.position);
       el.setAttribute('rotation', prop.rotation ?? '0 0 0');
       el.setAttribute('scale', prop.scale ?? '1 1 1');
+      // The boat the child sits in: it stays with them while the land goes
+      // by, and its place is measured from their seat (behaviours/aboard.js).
+      if (prop.aboard) el.setAttribute('aboard', '');
+      // A prop the land's own life moves about (a duck, a child on the far
+      // bank) is given a name, so whatever moves it can find it.
+      if (prop.id) el.id = prop.id;
       el.classList.add('prop'); // never a highlight target
       this.#groundIt(el, stage, prop.castShadow, prop.contact);
       stageEl.appendChild(el);
@@ -527,6 +548,14 @@ export class LessonSync {
 
     const step = this.#loaded.lesson.steps[stepIndex];
 
+    // A land with a life of its own keeps time with the lesson: a fish that
+    // leaps four seconds into step 2 leaps then on every headset, because
+    // every headset is told the step at the same moment. `at` is how far into
+    // the lesson this step begins, in seconds, were every step to run its
+    // full time.
+    const at = this.#loaded.lesson.steps.slice(0, stepIndex).reduce((sum, s) => sum + (s.duration ?? 0), 0) / 1000;
+    stage.emit('lesson-step', { index: stepIndex, at }, false);
+
     // A step may be somewhere else in the land. The child is walked there
     // first and told about it once they have arrived: a voice naming the
     // carrots while the carrots are still twenty metres off teaches nothing.
@@ -567,9 +596,15 @@ export class LessonSync {
     const from = this.#stoodAt;
     this.#stoodAt = stepIndex;
 
+    // A lesson that says `ride` carries the child in a boat, not on foot:
+    // slower, far gentler, and without a stop between steps (see travel.js).
+    // A ride only goes forwards. Back a step is a jump, in the dark: being
+    // drawn backwards over water is the one move the ride must never make.
+    const ride = this.#loaded.lesson.ride ?? null;
+
     if (from === null) return travel.go(step?.stand, { atOnce: true });
-    if (stepIndex === from + 1) return travel.go(step?.stand, { via: step?.via ?? [] });
-    if (stepIndex === from - 1) return travel.go(step?.stand, { via: [...(steps[from]?.via ?? [])].reverse() });
+    if (stepIndex === from + 1) return travel.go(step?.stand, { via: step?.via ?? [], ride });
+    if (stepIndex === from - 1 && !ride) return travel.go(step?.stand, { via: [...(steps[from]?.via ?? [])].reverse() });
     return travel.go(step?.stand, { jump: true });
   }
 
@@ -577,7 +612,11 @@ export class LessonSync {
   #play(channel, src) {
     if (!this.#paused) return play(channel, src);
     this.#held.set(channel, src);
-    if (channel) delete channel.dataset.heldMidway; // a newer clip replaces the paused one
+    if (!channel) return;
+    delete channel.dataset.heldMidway; // a newer clip replaces the paused one
+    // Written on the element too, so a check (or a person in the inspector)
+    // can see the line is waiting for Resume, not lost.
+    channel.dataset.held = src;
   }
 
   /** Transient actions that are not state, so they are never retained. */
@@ -592,6 +631,8 @@ export class LessonSync {
     if (cmd === 'recentre') scene.emit('recentre');
     if (cmd === 'pause' && !this.#paused) {
       this.#paused = true;
+      // A land with a life of its own holds still too (see lesson-seconds.js).
+      this.#elements.stage?.emit('lesson-pause', { paused: true }, false);
       for (const channel of [voice, sfx]) {
         const sound = channel?.components?.sound;
         if (sound?.isPlaying) {
@@ -602,6 +643,7 @@ export class LessonSync {
     }
     if (cmd === 'unpause' && this.#paused) {
       this.#paused = false;
+      this.#elements.stage?.emit('lesson-pause', { paused: false }, false);
       for (const channel of [voice, sfx]) {
         if (!channel) continue;
         if (this.#held.has(channel)) play(channel, this.#held.get(channel));
@@ -609,6 +651,7 @@ export class LessonSync {
         delete channel.dataset.heldMidway;
       }
       this.#held.clear();
+      for (const channel of [voice, sfx]) if (channel) delete channel.dataset.held;
     }
     if (cmd === 'volume' && typeof level === 'number') {
       const volume = Math.max(0, Math.min(level, 1));

@@ -75,7 +75,8 @@ const MATRAS = [
   {
     // A book lies flat: tipped up to face the child.
     name: 'i', sign: 'ि', joined: 'कि', word: 'किताब', english: 'a book',
-    thing: { model: 'realbook', position: MIDDLE, rotation: '70 0 0', scale: '3.4 3.4 3.4', arrive: { how: 'fall', from: 4.2 }, ring: 0.45 },
+    // Tipped up to face the child, which swings its lower half under the sand: lifted by that much.
+    thing: { model: 'realbook', position: '0.1 0.458 -3', rotation: '70 0 0', scale: '3.4 3.4 3.4', arrive: { how: 'fall', from: 4.2 }, ring: 0.45, contact: false },
     label: { en: 'Book', hi: 'किताब', mr: 'पुस्तक', or: 'ବହି' },
   },
   {

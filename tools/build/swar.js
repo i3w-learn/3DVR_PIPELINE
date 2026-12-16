@@ -68,7 +68,8 @@ const VOWELS = [
   {
     // A bunch of tamarind pods, built by tools/build/imli.py (nobody has made a free one). Tipped up to face the child.
     char: 'इ', sound: 'i', word: 'इमली', english: 'tamarind',
-    thing: { model: 'realimli', position: MIDDLE, rotation: '68 0 0', scale: '4.4 4.4 4.4', arrive: { how: 'fall', from: 4.2 }, ring: 0.45 },
+    // Tipped up to face the child, which swings its lower half under the sand: lifted by that much.
+    thing: { model: 'realimli', position: '0.1 0.308 -3', rotation: '68 0 0', scale: '4.4 4.4 4.4', arrive: { how: 'fall', from: 4.2 }, ring: 0.45, contact: false },
     name: { en: 'Tamarind', hi: 'इमली', mr: 'चिंच', or: 'ତେନ୍ତୁଳି' },
   },
   {
@@ -95,7 +96,8 @@ const VOWELS = [
   {
     // The number one, solid and stood on the sand, the way the English alphabet stands its zero.
     char: 'ए', sound: 'e', word: 'एक', english: 'one',
-    thing: { build: 'letter3d', params: { char: '1', height: 1.3, depth: 0.3, color: '#3d8bd9', side: '#2a66a8', float: false, drop: 3 }, position: '0.1 0 -3.6' },
+    // Its name card stands beside it: at its foot the card lay across the digit itself.
+    thing: { build: 'letter3d', params: { char: '1', height: 1.3, depth: 0.3, color: '#3d8bd9', side: '#2a66a8', float: false, drop: 3 }, position: '0.1 0 -3.6', labelAt: '1.05 0.8 -3.6' },
     name: { en: 'One', hi: 'एक', mr: 'एक', or: 'ଏକ' },
   },
   {

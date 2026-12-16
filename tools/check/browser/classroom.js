@@ -135,11 +135,11 @@ await teacher.getByRole('button', { name: /lands/i }).click();
 const lobby = await waitFor(headsetB, (f) => f.topic === 'class/state' && f.payload.lesson === 'lobby', 'lobby on B');
 check(lobby.payload.step === 0, 'teacher tapped Lands: headsets moved to the lobby');
 await teacher.getByRole('button', { name: /pause/i }).click();
-check(await teacher.evaluate(() => /resume/i.test(document.querySelector('[data-action="pause"]').textContent)), 'teacher tapped Pause: the clock holds (no message needed; headsets stay where they are)');
+check(await teacher.evaluate(() => /resume/i.test(document.querySelector('[data-action="pause"]').textContent)), 'teacher tapped Pause: the clock holds');
 
 // 6. Blackout is a command, not state.
 await teacher.getByRole('button', { name: /blackout/i }).click();
-const cmd = await waitFor(headsetB, (f) => f.topic === 'class/command', 'blackout on B');
+const cmd = await waitFor(headsetB, (f) => f.topic === 'class/command' && f.payload.cmd === 'blackout', 'blackout on B');
 check(cmd.payload.cmd === 'blackout', 'teacher tapped Blackout: headsets got the command');
 await teacher.getByRole('button', { name: /lights on/i }).click();
 const lights = await waitFor(headsetB, (f) => f.topic === 'class/command' && f.payload.cmd === 'resume', 'resume on B');

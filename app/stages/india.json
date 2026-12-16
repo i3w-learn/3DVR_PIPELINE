@@ -2,7 +2,9 @@
   "id": "india",
   "sky": {
     "hdri": "field.jpg",
-    "intensity": 1.0
+    "intensity": 0.34,
+    "turn": 3,
+    "_comment": "The bright spot in this photographed sky is already to the child's right and behind them, where the sun light below comes from. Dimmed so the sun, not the sky, lights the land: that is what makes a shadow dark."
   },
   "ground": {
     "color": "grass_color.jpg",
@@ -13,20 +15,27 @@
     "stripes": 3
   },
   "sun": {
-    "position": "7 12 6",
-    "color": "#fff6ea",
-    "intensity": 1.15
+    "position": "11.8 11.7 7",
+    "color": "#fff1dc",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's right, a little behind them: the gate's front is lit, its arch is in shade, and every moulding on it throws a line of shadow. That is what makes stone read as stone."
   },
   "light": {
-    "sky": "#e6eef4",
-    "ground": "#bdb096",
-    "intensity": 0.42
+    "sky": "#dfe8f0",
+    "ground": "#b8a98c",
+    "intensity": 0.2
   },
-  "shadows": true,
   "fog": {
     "color": "#d6e2ea",
     "near": 45,
     "far": 150
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 17,
+    "mapSize": 2048,
+    "centre": "0 0 -7.5",
+    "_comment": "The box runs from the plinths at the child's feet to the back of the gate."
   },
   "start": {
     "position": "0 1.52 0.8",
@@ -40,7 +49,7 @@
       "contact": false,
       "params": {
         "model": "realoakfar",
-        "count": 35,
+        "count": 28,
         "inner": 34,
         "outer": 95,
         "arc": 360,
@@ -57,7 +66,7 @@
       "contact": false,
       "params": {
         "model": "realmangotreefar",
-        "count": 25,
+        "count": 20,
         "inner": 20,
         "outer": 52,
         "arc": 250,
@@ -69,15 +78,16 @@
     },
     {
       "build": "courtyard",
-      "position": "0 0 -5",
+      "position": "0 0 -7.5",
       "rotation": "0 0 0",
       "contact": false,
       "params": {
         "width": 19,
-        "depth": 15,
+        "depth": 20,
         "rise": 0.16,
         "steps": 2
-      }
+      },
+      "_comment": "Runs back under the gate: the gate stands on this floor, and a floor that stopped short of it left the back of the gate hanging in the air."
     },
     {
       "build": "gateway",
@@ -85,10 +95,11 @@
       "rotation": "0 0 0",
       "contact": false,
       "params": {
-        "width": 9,
-        "height": 8.5,
-        "depth": 2.2
-      }
+        "width": 7.6,
+        "height": 11.4,
+        "depth": 3.2
+      },
+      "_comment": "India Gate, at a quarter of its real size: half as tall again as it is wide, as the real one is. It stands on the courtyard floor, at the back."
     },
     {
       "build": "path",
@@ -104,51 +115,199 @@
       }
     },
     {
-      "build": "plinth",
+      "build": "lawns",
+      "position": "0 0.32 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "panels": [
+          "-7.2 -7.6 3.2 17.6",
+          "7.2 -7.6 3.2 17.6"
+        ]
+      },
+      "_comment": "A lawn down each side of the court, so the paved middle is an avenue to the gate and not an empty square. Each panel is \"x z width depth\"."
+    },
+    {
+      "build": "hedges",
+      "position": "0 0.32 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "params": {
+        "runs": [
+          "-8.45 1 -8.45 -16.2",
+          "8.45 1 8.45 -16.2"
+        ],
+        "height": 0.85,
+        "thick": 0.55
+      },
+      "_comment": "A clipped hedge along the outer edge of each lawn: it closes the court in, and the flowers are seen against it."
+    },
+    {
+      "build": "flowerbed",
+      "position": "0 0.39 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "beds": [
+          "-6.55 -3.4 1.3 4.4",
+          "6.55 -3.4 1.3 4.4",
+          "-6.55 -13 1.3 4.4",
+          "6.55 -13 1.3 4.4"
+        ],
+        "bands": [
+          "#ff8a1f",
+          "#fbfaf2",
+          "leaf"
+        ],
+        "thick": 30,
+        "seed": 9
+      },
+      "_comment": "Flowerbeds in the three colours of the flag: saffron marigolds on the outside, white in the middle, green nearest the avenue. Every other bed is turned round, so the two sides mirror each other."
+    },
+    {
+      "build": "lampposts",
+      "position": "0 0.32 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "params": {
+        "spots": [
+          "-5.25 -0.4",
+          "5.25 -0.4",
+          "-5.25 -6.2",
+          "5.25 -6.2",
+          "-5.25 -12",
+          "5.25 -12"
+        ],
+        "height": 3.3
+      },
+      "_comment": "Lamp posts down both sides of the avenue. Their even spacing is what shows how far away the gate is."
+    },
+    {
+      "model": "realwoodbench",
+      "position": "-5 0.32 -9.1",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "A bench on each side, its back to the lawn."
+    },
+    {
+      "model": "realwoodbench",
+      "position": "5 0.32 -9.1",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "build": "courtyard",
       "position": "0 0.32 -6.4",
       "rotation": "0 0 0",
       "contact": false,
       "params": {
-        "height": 1.0,
-        "width": 0.95
+        "width": 2.6,
+        "depth": 2.6,
+        "rise": 0.09,
+        "steps": 2
+      },
+      "_comment": "Two low steps under the wheel's pedestal: what stands in the middle of a court stands on a base of its own."
+    },
+    {
+      "build": "plinth",
+      "position": "0 0.5 -6.4",
+      "rotation": "0 0 0",
+      "contact": false,
+      "params": {
+        "height": 1.05,
+        "width": 1.05
       }
     },
     {
       "build": "chakra",
-      "position": "0 2.05 -6.4",
+      "position": "0 2.33 -6.4",
       "rotation": "0 0 0",
       "contact": false,
       "params": {
-        "radius": 0.62
-      }
+        "radius": 0.62,
+        "stand": 0.78
+      },
+      "_comment": "The wheel is mounted on a bronze stand on its pedestal: `stand` is how far the hub is above the pedestal's top."
     },
     {
       "build": "plinth",
       "position": "-4.6 0.32 -3.6",
       "rotation": "0 0 0",
       "contact": false,
-      "params": {}
+      "params": {
+        "height": 0.95,
+        "width": 0.62
+      }
     },
     {
       "build": "plinth",
       "position": "-2.3 0.32 -2.6",
       "rotation": "0 0 0",
       "contact": false,
-      "params": {}
+      "params": {
+        "height": 0.95,
+        "width": 0.62
+      }
     },
     {
       "build": "plinth",
       "position": "2.3 0.32 -2.6",
       "rotation": "0 0 0",
       "contact": false,
-      "params": {}
+      "params": {
+        "height": 0.95,
+        "width": 0.62
+      }
     },
     {
       "build": "plinth",
       "position": "4.6 0.32 -3.6",
       "rotation": "0 0 0",
       "contact": false,
-      "params": {}
+      "params": {
+        "height": 0.95,
+        "width": 0.62
+      }
+    },
+    {
+      "model": "realman",
+      "position": "2.7 0.32 -9.9",
+      "rotation": "0 150 0",
+      "scale": "1 1 1",
+      "castShadow": false,
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8,
+      "_comment": "A family come to see the gate, ten metres off: people are what give a monument its size.",
+      "seat": true
+    },
+    {
+      "model": "realwoman",
+      "position": "3.7 0.32 -9.6",
+      "rotation": "0 -40 0",
+      "scale": "1 1 1",
+      "castShadow": false,
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8,
+      "seat": true
+    },
+    {
+      "model": "realboyfar",
+      "position": "3.2 0.32 -8.9",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realgirlfar",
+      "position": "-3.4 0.32 -10.7",
+      "rotation": "0 -69 0",
+      "scale": "1 1 1",
+      "castShadow": false,
+      "_comment": "A girl looking up at the flag."
     }
   ]
 }

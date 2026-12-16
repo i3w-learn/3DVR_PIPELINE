@@ -25,3 +25,4 @@ import './blink.js';
 import './arrive.js';
 import './turn.js';
 import './travel.js';
+import './aboard.js';

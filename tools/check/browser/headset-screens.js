@@ -66,15 +66,15 @@ async function openHeadset(hubAddress, label) {
   return page;
 }
 
-const screen = (page) => page.evaluate(() => document.querySelector('#rig > a-entity[data-screen]')?.dataset.screen ?? null);
+const screen = (page) => page.evaluate(() => document.querySelector('#rig a-entity[data-screen]')?.dataset.screen ?? null);
 const becomes = (page, name, ms = 15000) =>
-  page.waitForFunction((n) => document.querySelector(`#rig > a-entity[data-screen="${n}"]`), name, { timeout: ms }).then(() => true, () => false);
+  page.waitForFunction((n) => document.querySelector(`#rig a-entity[data-screen="${n}"]`), name, { timeout: ms }).then(() => true, () => false);
 const visible = (page, selector) => page.evaluate((s) => document.querySelector(s)?.object3D.visible === true, selector);
-const panelShown = (page) => page.evaluate(() => document.querySelector('#rig > a-entity[data-screen]').object3D.visible);
+const panelShown = (page) => page.evaluate(() => document.querySelector('#rig a-entity[data-screen]').object3D.visible);
 const waiting = (page) => page.evaluate(() => !!document.querySelector('#waiting'));
 /** Something has really been painted on the panel: its middle is not empty. */
 const painted = (page) => page.evaluate(() => {
-  const map = document.querySelector('#rig > a-entity[data-screen] a-plane').getObject3D('mesh')?.material.map;
+  const map = document.querySelector('#rig a-entity[data-screen] a-plane').getObject3D('mesh')?.material.map;
   if (!map?.image) return false;
   const pixels = map.image.getContext('2d').getImageData(0, 0, map.image.width, map.image.height).data;
   let filled = 0;
@@ -142,7 +142,7 @@ const pressed = await alone.evaluate(async () => {
   if (!button) return 'there is no button';
   button.emit('click');
   await new Promise((r) => setTimeout(r, 600));
-  return document.querySelector('#rig > a-entity[data-screen]').dataset.screen;
+  return document.querySelector('#rig a-entity[data-screen]').dataset.screen;
 });
 check(pressed === 'searching', `Connect, looked at or pointed at: back to "Looking for the classroom…" (${pressed})`);
 

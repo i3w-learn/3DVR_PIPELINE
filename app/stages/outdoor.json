@@ -2,7 +2,9 @@
   "id": "outdoor",
   "sky": {
     "hdri": "cloudy.jpg",
-    "intensity": 1.15
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from, and dimmed so the sun, not the sky, lights the land: that is what makes a shadow dark."
   },
   "ground": {
     "color": "grass_color.jpg",
@@ -12,14 +14,15 @@
     "repeat": 38
   },
   "sun": {
-    "position": "11 13 -4",
-    "color": "#fff6ea",
-    "intensity": 1.15
+    "position": "11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's right, a little behind them, and much stronger than the sky's own light: every animal throws a clear dark shadow to the left and away, across the grass the child is looking at, and the side of it the child sees is the lit side."
   },
   "light": {
-    "sky": "#dbe6ee",
-    "ground": "#63704a",
-    "intensity": 0.35
+    "sky": "#dde7ee",
+    "ground": "#6b6a48",
+    "intensity": 0.15
   },
   "fog": {
     "color": "#d3dde4",
@@ -27,23 +30,88 @@
     "far": 115
   },
   "shadows": true,
+  "shadow": {
+    "extent": 16,
+    "mapSize": 2048,
+    "centre": "0 0 -8",
+    "_comment": "The box is centred eight metres in front of the child and reaches the fence and both boulders: a small box, so a small shadow picture is sharp enough."
+  },
   "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The ground rises to low hills all round, so the land has a horizon of its own and something at every distance.",
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 30,
+        "height": 5,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 41,
+        "matte": true,
+        "segments": 104
+      }
+    },
     {
       "build": "treeline",
       "position": "0 0 -10",
       "rotation": "0 0 0",
       "contact": false,
+      "castShadow": false,
       "params": {
         "model": "realoakfar",
-        "count": 40,
-        "inner": 48,
-        "outer": 105,
+        "count": 26,
+        "inner": 44,
+        "outer": 100,
         "arc": 360,
         "facing": 0,
         "height": 11.5,
         "seed": 83
       },
-      "castShadow": false
+      "_comment": "Far trees on the hills all round: two kinds, so the horizon is not one tree repeated."
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 -10",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realmangotreefar",
+        "count": 16,
+        "inner": 40,
+        "outer": 82,
+        "arc": 360,
+        "facing": 0,
+        "height": 9,
+        "seed": 57
+      }
+    },
+    {
+      "build": "grassfield",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Rough grass round the edges only. The middle, where the animals stand, is grazed short, so each one is seen whole down to its hooves and its shadow lies clean on the ground.",
+      "params": {
+        "count": 230,
+        "inner": 6,
+        "outer": 32,
+        "height": 0.3,
+        "seed": 21,
+        "avoid": [
+          "0 -3 6",
+          "0 -9 6.5",
+          "0 -14 5",
+          "-4.2 -10 2.2",
+          "7 -6 1.6",
+          "-6.5 -6.5 1.4"
+        ]
+      }
     },
     {
       "model": "realboulder",

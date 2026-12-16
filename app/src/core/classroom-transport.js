@@ -23,11 +23,13 @@
  * every second for as long as the page lives: a router that was switched off
  * and on, or a tablet that restarted, is a few seconds' gap and not a fault.
  *
- * A headset's app keeps listening for the teacher's phone on the Wi-Fi, and
- * answers `/classroom` with where it is now. Each time the socket is lost the
- * page asks, and moves to the new address if the phone has one: a phone that
- * was opened after the headset, restarted, or given a new address by the
- * router. A server that has no `/classroom` (a laptop) is not asked again.
+ * A headset's app keeps listening for the teacher's phone on the Wi-Fi,
+ * checks that it holds the kit secret, and answers `/classroom` with where it
+ * is now. Before every connection the page asks, and goes where it is told:
+ * a phone opened after the headset, restarted, or given a new address by the
+ * router is followed. While the app has no teacher that has proved itself
+ * (204), the page does not connect at all, rather than reach whoever holds
+ * an old address. A server with no `/classroom` (a laptop) is not asked again.
  *
  * One frame per message: `{"topic": …, "payload": {…}, "retain": …}`.
  *
@@ -64,6 +66,9 @@ export class ClassroomTransport extends Transport {
   /** Where to ask for the teacher's current address; null once it is known there is nowhere. */
   #ask = '/classroom';
 
+  /** Logged once while waiting for a checked teacher, not every second. */
+  #waiting = false;
+
   /** @param {string} url the meeting point, e.g. `ws://192.168.8.100:9001` */
   constructor(url) {
     super();
@@ -76,7 +81,7 @@ export class ClassroomTransport extends Transport {
   }
 
   async connect() {
-    this.#open();
+    this.#reconnect();
     return this;
   }
 
@@ -132,21 +137,33 @@ export class ClassroomTransport extends Transport {
       if (this.#socket !== socket) return;
       this.#socket = null;
       if (!this.#closed) log('○', `no connection to ${this.#url}, trying again every second`);
-      this.#retry = setTimeout(async () => {
-        await this.#follow();
-        this.#open();
-      }, RETRY_MS);
+      this.#retry = setTimeout(() => this.#reconnect(), RETRY_MS);
     };
   }
 
-  /** Moves to the teacher's new address, if the app that serves this page has heard one. */
+  /** Asks where the teacher is, then connects there; or, with no teacher yet, waits and asks again. */
+  async #reconnect() {
+    if (this.#closed) return;
+    if (await this.#follow()) return this.#open();
+    if (!this.#waiting) log('…', 'no checked teacher yet, waiting');
+    this.#waiting = true;
+    this.#retry = setTimeout(() => this.#reconnect(), RETRY_MS);
+  }
+
+  /**
+   * Asks the app that serves this page where the teacher is, and moves there.
+   * @returns false only when the app says it has no checked teacher (204):
+   *   then there is nowhere safe to connect.
+   */
   async #follow() {
-    if (!this.#ask) return;
+    if (!this.#ask) return true;
     try {
       const answer = await fetch(this.#ask, { cache: 'no-store', signal: AbortSignal.timeout(RETRY_MS) });
       if (answer.status === 404) this.#ask = null;
-      if (!answer.ok) return;
+      if (answer.status === 204) return false;
+      if (!answer.ok) return true;
       const url = (await answer.text()).trim();
+      this.#waiting = false;
       if (/^wss?:\/\//.test(url) && url !== this.#url) {
         log('→', `the teacher is now at ${url}`);
         this.#url = url;
@@ -154,6 +171,7 @@ export class ClassroomTransport extends Transport {
     } catch {
       // The app did not answer in time: try the address we have.
     }
+    return true;
   }
 }
 

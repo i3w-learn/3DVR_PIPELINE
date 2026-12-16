@@ -1,10 +1,15 @@
 /**
  * The teacher's app.
  *
- * Ten screens, one at a time, in the order a lesson happens:
+ * Eight screens, one at a time, in the order a lesson happens:
  *
- *   splash → sign in → confirm → home ⇄ library
- *                                  └→ pairing → player → rest → home
+ *   splash → home ⇄ library
+ *              └→ pairing → player → rest → home
+ *
+ * There is no sign-in. Everything runs offline, on the kit's own Wi-Fi, so
+ * there is nothing a password could protect: which devices belong together
+ * is settled by the kit secret built into the apps. The centre's name and
+ * language come from centre.json, set once when the kit is prepared.
  *
  * with the teacher guide reachable from Help. Each screen is a small object
  * with `html()` (what it looks like) and, where something on it changes by
@@ -41,15 +46,36 @@ const state = {
   lessons: [],
   picked: null, // an entry of `lessons`
   room: null,
-  wrong: false, // the last sign-in did not match
-  typed: { id: '', password: '' },
   back: 'home', // where Close on the library or the guide returns to
   afterPick: 'home',
   play: null, // { watched, last, warned, leaving }
   rest: null, // { until, lesson, minutes, headsets }
   dismissed: new Set(), // lost-connection warnings the teacher has closed, as "id@seen"
+  watching: null, // the headset whose view the lesson picture shows, or null for the teacher's own
+  pointing: false, // the next tap on the lesson picture marks where the children should look
+  pointedAt: 0, // when she last did, to say so for a moment
+  alone: false, // Play was tapped with no headset connected, and she has been told
   volume: SAFE_MAX,
+  grade: remembered('class.grade'), // which class's lessons the library shows: nur, lkg, ukg or demo
 };
+
+/** The classes, in the order the library's tabs show them. */
+const GRADES = ['nur', 'lkg', 'ukg', 'demo'];
+
+/** Which class a lesson is for, from its name: eng-lkg-…, evs-ukg-…; the short demos have none. */
+function gradeOf(lesson) {
+  return lesson.lesson.match(/^[a-z]+-(nur|lkg|ukg)-/)?.[1] ?? 'demo';
+}
+
+/** One tab per class, with how many lessons it has. */
+function gradeTabs() {
+  return `<div class="grades" role="tablist">${GRADES
+    .map((grade) => {
+      const n = state.lessons.filter((l) => gradeOf(l) === grade).length;
+      return n ? `<button type="button" role="tab" data-action="grade" data-grade="${grade}" aria-selected="${grade === state.grade}">${t(`grade_${grade}`)}<small>${n}</small></button>` : '';
+    })
+    .join('')}</div>`;
+}
 
 function remembered(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -122,15 +148,35 @@ function pairingTiles() {
     .join('');
 }
 
-/** The short rows beside the picture on the player screen. */
-function playerRows(playing) {
+/**
+ * The short rows beside the picture on the player screen. Each headset in
+ * the lesson has a See button: the picture then shows what that child is
+ * looking at.
+ */
+function playerRows(playing, started) {
   return state.room.headsets
     .filter((headset) => headset.seen)
     .map((headset) => {
       const kind = state.room.stateOf(headset, playing);
-      return `<div class="row" data-state="${kind}">${icon('headset')}<b>${headsetName(headset)}</b>${badge(kind)}</div>`;
+      const id = String(headset.id);
+      const on = state.watching === id;
+      const see = started && kind !== 'disconnected'
+        ? `<button type="button" class="see" data-action="see" data-id="${esc(id)}" aria-pressed="${on}">${icon('eye')}${t('see')}</button>`
+        : '';
+      return `<div class="row" data-state="${kind}"${on ? ' data-seeing' : ''}>${icon('headset')}<b>${headsetName(headset)}</b>${badge(kind)}${see}</div>`;
     })
     .join('');
+}
+
+/**
+ * Replace what is inside an element only when it changes. The player redraws
+ * four times a second, and swapping a button out from under the teacher's
+ * finger loses her tap.
+ */
+function setHtml(element, html) {
+  if (element.dataset.html === html) return;
+  element.innerHTML = html;
+  element.dataset.html = html;
 }
 
 /* ──────────────────────────────── the screens ──────────────────────────── */
@@ -146,48 +192,6 @@ const SCREENS = {
           <h1>${t('product')}</h1>
           <p class="programme">${esc(state.centre?.name ?? '')}</p>
           <div class="dots"><i></i><i></i><i></i></div>
-        </div>
-      </div>`,
-  },
-
-  signin: {
-    html: () => `
-      <div class="split">
-        <div class="night art">
-          ${logo}
-          <h2>${t('tagline').replace('\n', '<br>')}</h2>
-          <div class="moon sun"></div><div class="hill hill-a"></div><div class="hill hill-b"></div>
-        </div>
-        <form class="form" data-form="signin" novalidate>
-          ${languageToggle()}
-          <h1>${t('signInTitle')}</h1>
-          <p class="lead">${t('signInHelp')}</p>
-          ${state.wrong ? `<div class="banner" data-kind="error">${icon('wifiOff')}<div><b>${t('wrongTitle')}</b><span>${t('wrongHelp')}</span></div></div>` : ''}
-          <label>${t('centreId')}
-            <input name="id" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(state.typed.id)}"${state.wrong ? ' data-wrong' : ''}>
-          </label>
-          <label>${t('password')}
-            <span class="field">
-              <input name="password" type="password" autocomplete="off" placeholder="${t('passwordHint')}" value="${esc(state.typed.password)}"${state.wrong ? ' data-wrong' : ''}>
-              <button type="button" class="peek" data-action="peek" aria-label="${t('password')}">${icon('eyeOff')}</button>
-            </span>
-          </label>
-          <button class="button primary wide">${icon('chevron')}${t('signIn')}</button>
-          <p class="foot">${icon('help')}${t('lostCard', { helpline: esc(state.centre.helpline) })}</p>
-        </form>
-      </div>`,
-  },
-
-  confirm: {
-    html: () => `
-      <div class="dim">
-        ${languageToggle()}
-        <div class="card dialog">
-          <div class="house"><i></i></div>
-          <h1>${t('loggedIn')}</h1>
-          <p class="where">${esc(state.centre.name)}, ${esc(state.centre.village)} / ${esc(state.centre.district)}</p>
-          <p class="pill">${icon('info')}${t('lessonsIn', { language: LANGUAGE_NAMES_IN[state.lang][state.centre.lang] ?? state.centre.lang })}</p>
-          <button type="button" class="button primary wide" data-action="confirmed">${icon('check')}${t('okContinue')}</button>
         </div>
       </div>`,
   },
@@ -208,6 +212,7 @@ const SCREENS = {
              <p class="ready-line">${t('readyToShow', { lesson: esc(lessonName(state.picked)) })}</p>`
           : `<div class="empty-slot"><div class="easel"></div><b>${t('noLesson')}</b><span>${t('noLessonHint')}</span></div>`}
         <button type="button" class="button primary big" data-action="pair">${icon('headset')}${t('startPairing')}</button>
+        ${state.picked ? `<button type="button" class="button" data-action="preview">${icon('eye')}${t('preview')}</button>` : ''}
         <p class="pill">${icon('info')}${t(state.picked ? 'switchOn' : 'pairFirst')}</p>
       </main>`,
   },
@@ -220,9 +225,10 @@ const SCREENS = {
         ${languageToggle()}
       </header>
       <main class="library">
+        ${gradeTabs()}
         ${state.lessons
           .map((lesson) => `
-            <button type="button" class="lesson${lesson === state.picked ? ' picked' : ''}" data-action="pick" data-lesson="${lesson.lesson}"${lesson.locked ? ' disabled' : ''}>
+            <button type="button" class="lesson${lesson === state.picked ? ' picked' : ''}" data-action="pick" data-lesson="${lesson.lesson}" data-grade="${gradeOf(lesson)}"${gradeOf(lesson) === state.grade ? '' : ' hidden'}${lesson.locked ? ' disabled' : ''}>
               <img src="${lesson.picture}" alt="" loading="lazy">
               ${lesson === state.picked ? `<span class="tick">${icon('check')}</span>` : ''}
               ${lesson.locked ? `<span class="tag">${t('needsSignOff')}</span>` : ''}
@@ -283,6 +289,9 @@ const SCREENS = {
             <iframe id="lesson" title="${esc(lessonName(state.picked))}" src="${lessonAddress()}"></iframe>
             <img id="poster" src="${state.picked.picture}" alt="">
             <span class="label" id="label"></span>
+            <button type="button" class="seeing" id="seeing" data-action="see" data-id="" hidden></button>
+            <button type="button" class="point" id="point" data-action="point-mode" disabled></button>
+            <div class="tap" id="tap" data-action="point-here" hidden></div>
           </div>
           <div class="progress"><i id="bar"></i><b id="knob"></b></div>
           <div class="times"><span id="at">0:00</span><span id="total"></span></div>
@@ -338,7 +347,9 @@ const SCREENS = {
       chip.toggleAttribute('data-long', play.watched >= LONG_MS);
 
       const total = info?.total ?? state.picked.ms;
-      const at = info?.position ?? 0;
+      // Never past the end: the last step's clock can run on a moment after
+      // its time is up, and "0:10 of 0:08" reads as a fault.
+      const at = Math.min(info?.position ?? 0, total);
       const fraction = total ? Math.min(at / total, 1) : 0;
       document.getElementById('bar').style.width = `${fraction * 100}%`;
       document.getElementById('knob').style.left = `${fraction * 100}%`;
@@ -362,7 +373,33 @@ const SCREENS = {
       const paused = Boolean(info?.started && info.paused);
       document.getElementById('count').innerHTML =
         `${icon('headset')}${t(playing ? 'countPlaying' : paused ? 'countPaused' : 'countReady', { ready: on, all: headsets.length })}`;
-      document.getElementById('rows').innerHTML = playerRows(playing);
+      setHtml(document.getElementById('rows'), playerRows(playing, Boolean(info?.started && !info.over)));
+
+      // Seeing through a child's headset, and showing everyone where to look.
+      const looking = teacher()?.looking?.() ?? { id: null, live: false };
+      // A lesson that has ended takes the watching with it: left set, it
+      // would ask the headset to look again over the rest screen.
+      if (state.watching && (!info?.started || info.over)) state.watching = null;
+      if (looking.id !== state.watching) teacher()?.watch?.(state.watching);
+      const watched = state.room.headsets.find((h) => String(h.id) === state.watching);
+      const seeing = document.getElementById('seeing');
+      seeing.hidden = !watched;
+      // One line at a time on the picture: while seeing through a headset,
+      // that says what the picture is; paused or playing is in the banner.
+      document.getElementById('label').hidden = Boolean(watched);
+      if (watched) {
+        setHtml(seeing, `${icon('eye')}<span>${t(looking.live ? 'seeing' : 'seeingWait', { headset: headsetName(watched) })}</span><b>${icon('close')}${t('myView')}</b>`);
+      }
+      const point = document.getElementById('point');
+      point.disabled = !info?.started || info.over;
+      if (point.disabled) state.pointing = false;
+      const shown = Date.now() - state.pointedAt < 2500;
+      point.toggleAttribute('data-done', shown);
+      setHtml(point, shown ? `${icon('check')}<span>${t('pointed')}</span>` : `${icon('target')}<span>${t('pointMode')}</span>`);
+      const tap = document.getElementById('tap');
+      tap.hidden = !state.pointing;
+      setHtml(tap, `<span>${icon('target')}${t('pointHelp')}</span>`);
+      point.setAttribute('aria-pressed', String(state.pointing));
 
       document.getElementById('label').innerHTML = !info?.started
         ? `${icon('pause')}${t('posterReady')}`
@@ -374,15 +411,30 @@ const SCREENS = {
       // longer fills the screen; if it comes back and is lost again, she is
       // told again (its `seen` has moved on, so it is a new loss).
       const lost = headsets.find((h, i) => kinds[i] === 'disconnected' && !state.dismissed.has(lossOf(h)));
+      const quiet = headsets[kinds.indexOf('reconnecting')];
       const removed = headsets[kinds.indexOf('removed')];
+      // Nobody is with the class: before Play (after a first tap), or once
+      // every headset has gone quiet during the lesson.
+      const none = info?.started && !info.over && headsets.length > 0 && kinds.every((k) => k === 'disconnected' || k === 'reconnecting');
+      const alone = !info?.started && state.alone && !headsets.some((h, i) => kinds[i] === 'ready');
+      if (info?.started || headsets.some((h, i) => kinds[i] === 'ready')) state.alone = false;
       const banner = document.getElementById('play-banner');
-      banner.hidden = !(lost || removed || paused);
+      banner.hidden = !(none || alone || lost || quiet || removed || paused);
       let kind = '';
       let html = '';
-      if (lost) {
+      if (alone) {
+        kind = 'warn';
+        html = `${icon('alert')}<div><b>${t('aloneTitle')}</b><span>${t('aloneHelp')}</span></div>`;
+      } else if (none) {
+        kind = 'error';
+        html = `${icon('wifiOff')}<div><b>${t('noneTitle')}</b><span>${t('noneHelp')}</span></div>`;
+      } else if (lost) {
         kind = 'error';
         html = `${icon('wifiOff')}<div><b>${t('lostTitle', { headset: headsetName(lost) })}</b><span>${t('lostHelp')}</span></div>`
           + `<button type="button" class="dismiss" data-action="dismiss" data-loss="${esc(lossOf(lost))}" aria-label="${t('dismiss')}">${icon('close')}</button>`;
+      } else if (quiet) {
+        kind = 'warn';
+        html = `${icon('refresh')}<div><b>${t('quietTitle', { headset: headsetName(quiet) })}</b><span>${t('quietHelp')}</span></div>`;
       } else if (removed) {
         kind = 'warn';
         html = `${icon('alert')}<div><b>${t('removedTitle', { headset: headsetName(removed) })}</b><span>${t('removedHelp')}</span></div>`;
@@ -471,11 +523,15 @@ function teacher() {
  */
 function lessonAddress() {
   const query = new URLSearchParams({ lesson: state.picked.lesson, role: 'teacher', lang: state.lang, ...carried });
-  return `./?${query}&framed&hold`;
+  return `./?${query}&framed&hold${params.has('review') ? '&review=1' : ''}`;
 }
 
 function startPlayer() {
   state.play = { watched: 0, last: Date.now(), warned: false, leaving: false };
+  state.watching = null;
+  state.pointing = false;
+  state.pointedAt = 0;
+  state.alone = false;
   show('player');
 }
 
@@ -502,15 +558,6 @@ const ACTIONS = {
       show(state.screen);
     }
   },
-  peek(_, button) {
-    const input = button.previousElementSibling;
-    input.type = input.type === 'password' ? 'text' : 'password';
-    button.innerHTML = icon(input.type === 'password' ? 'eyeOff' : 'eye');
-  },
-  confirmed() {
-    remember('class.centre', state.centre.id);
-    show('home');
-  },
   guide() {
     state.back = state.screen;
     show('guide');
@@ -520,11 +567,31 @@ const ACTIONS = {
     state.afterPick = 'home';
     show('library');
   },
+  grade({ grade }) {
+    state.grade = grade;
+    remember('class.grade', grade);
+    show('library');
+  },
   close: () => show(state.back),
   home: () => show('home'),
   skip: () => show('home'),
   dismiss({ loss }) {
     state.dismissed.add(loss);
+  },
+  // See through headset `id`; the same one again, or the "My view" button
+  // (no id), goes back to the teacher's own view.
+  see({ id }) {
+    state.watching = id && id !== state.watching ? id : null;
+    teacher()?.watch?.(state.watching);
+  },
+  'point-mode'() {
+    state.pointing = !state.pointing;
+  },
+  'point-here'(_, target, event) {
+    const box = target.getBoundingClientRect();
+    const at = teacher()?.pointAt?.((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height);
+    state.pointing = false;
+    if (at) state.pointedAt = Date.now();
   },
   pick({ lesson }) {
     state.picked = state.lessons.find((l) => l.lesson === lesson) ?? state.picked;
@@ -533,6 +600,12 @@ const ACTIONS = {
     else show('home');
   },
   pair: () => show('pairing'),
+  // Watch the picked lesson here on the tablet, with no headset at all.
+  preview() {
+    if (!state.picked) return;
+    startPlayer();
+    state.alone = true; // she chose to watch with no headset: no warning first
+  },
   paired() {
     if (state.picked) return startPlayer();
     // Paired first, lesson after: choosing one starts it.
@@ -545,6 +618,13 @@ const ACTIONS = {
     const info = lesson?.info();
     if (!info) return;
     if (info.started && !info.paused) return lesson.pause();
+    // Starting with no headset in the room: say so first. A second tap
+    // means she knows, and wants to go on anyway.
+    const connected = state.room.headsets.some((h) => state.room.stateOf(h, false) === 'ready');
+    if (!info.started && !connected && !state.alone) {
+      state.alone = true;
+      return;
+    }
     lesson.setVolume(state.volume / SAFE_MAX);
     lesson.play();
   },
@@ -564,22 +644,8 @@ const ACTIONS = {
 root.addEventListener('click', (event) => {
   const target = event.target.closest('[data-action]');
   if (!target || target.disabled) return;
-  ACTIONS[target.dataset.action]?.(target.dataset, target);
+  ACTIONS[target.dataset.action]?.(target.dataset, target, event);
   SCREENS[state.screen].update?.();
-});
-
-root.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const form = new FormData(event.target);
-  state.typed = { id: String(form.get('id')).trim(), password: String(form.get('password')) };
-  // Both are checked together and neither is named as the wrong one, so the
-  // screen never says which centre IDs exist.
-  state.wrong = state.typed.id !== state.centre.id || state.typed.password !== state.centre.password;
-  if (state.wrong) return show('signin');
-  state.typed.password = '';
-  state.lang = state.centre.lang;
-  remember('class.lang', state.lang);
-  show('confirm');
 });
 
 root.addEventListener('input', (event) => {
@@ -617,7 +683,9 @@ async function loadLessons() {
         picture: `assets/lands/${land.id}.jpg`,
         ms,
         minutes: Math.max(1, Math.round(ms / 60000)),
-        locked: land.review === true,
+        // A test build of the app opens this page with `review`: nothing is
+        // locked there. A school's (release) build never does.
+        locked: land.review === true && !params.has('review'),
       };
     })
   );
@@ -625,16 +693,20 @@ async function loadLessons() {
 
 async function start() {
   state.centre = await json('centre.json');
+  // Until the teacher picks a language, the centre's own.
+  if (!remembered('class.lang')) state.lang = state.centre.lang;
   show('splash');
   if (carried.classroom) sendEveryoneToWaiting(carried.classroom, state.lang);
 
   const [lessons] = await Promise.all([loadLessons(), new Promise((resolve) => setTimeout(resolve, 1600))]);
   state.lessons = lessons;
   state.picked = lessons.find((l) => l.lesson === remembered('class.lesson') && !l.locked) ?? null;
+  // The library opens on the class she chose last, else the class of her
+  // lesson, else the youngest.
+  if (!GRADES.includes(state.grade)) state.grade = state.picked ? gradeOf(state.picked) : 'nur';
   state.room = new Room({ expected: state.centre.headsets, classroom: carried.classroom ?? null, demo: params.has('demo') });
 
-  // Signed in once is signed in for good, on this tablet.
-  show(remembered('class.centre') === state.centre.id ? 'home' : 'signin');
+  show('home');
 }
 
 start().catch((error) => {

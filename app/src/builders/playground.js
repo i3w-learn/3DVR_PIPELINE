@@ -14,6 +14,9 @@
 import { builder } from './built.js';
 import { builtMaterial, mergeBoxes } from './merge-boxes.js';
 
+/** How far a swing's legs lean out from upright, in degrees. */
+const LEAN = 14;
+
 /**
  * A swing frame with two seats, both swinging.
  *
@@ -49,8 +52,12 @@ AFRAME.registerComponent('swing', {
     // stops it reading as a doorway.
     for (const sx of [-1, 1]) {
       for (const sz of [-1, 1]) {
-        const leg = this.block(0.1, height, 0.1, sx * width / 2, height / 2, sz * spread / 2, frame);
-        leg.setAttribute('rotation', `${-sz * 14} 0 0`);
+        // A leg leaning 14° is shorter, top to bottom, than it is long: cut
+        // to the frame's height it stopped 2.4 cm short of the grass. Cut 3 cm
+        // longer than the lean asks, the whole of its foot is in the ground
+        // (the low corner by 2.7 cm), as a post is.
+        const leg = this.block(0.1, (height + 0.03) / Math.cos(LEAN * Math.PI / 180), 0.1, sx * width / 2, height / 2, sz * spread / 2, frame);
+        leg.setAttribute('rotation', `${-sz * LEAN} 0 0`);
       }
     }
     this.block(width + 0.2, 0.12, 0.12, 0, height, 0, frame);

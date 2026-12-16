@@ -62,6 +62,13 @@ AFRAME.registerComponent('highlight', {
       easing: 'easeInOutSine',
     });
 
+    // Left out of a bake. A thing built from boxes (a table, a stove) folds
+    // its children into one mesh a frame after it is built (see
+    // builders/merge-boxes.js), and a thing ringed in a lesson's first step
+    // had its ring folded in with them: a still, plaster-grey-yellow hoop
+    // stuck to the table for the rest of the lesson, 6 cm into the floor.
+    ring.dataset.keep = '';
+
     this.ring = ring;
     this.el.appendChild(ring);
 

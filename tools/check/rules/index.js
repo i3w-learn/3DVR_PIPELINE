@@ -13,6 +13,39 @@
  * See docs/CONTENT-CREATION-PIPELINE.md §12.6.
  */
 
+import { riverCost } from '../../../app/src/builders/river-plan.js';
+
+/**
+ * What a built thing costs to draw, where its builder can say.
+ *
+ * A model's triangles are looked up in the library. A thing that is built
+ * from numbers has no entry there, and for most of them (a wall, a numeral)
+ * that hardly matters. A whole river is another matter: its ground, its
+ * water and its grass are as heavy as a dozen models. A builder that knows
+ * what it draws says so here, by its name: `triangles`, `calls` (drawing
+ * instructions), `textures` (pictures from app/assets/textures) and, if it
+ * loads a model itself, `model`.
+ */
+const BUILT = { ...riverCost() };
+
+/** Everything in the land and the lesson that is built by a builder that says what it costs. */
+function builtThings(resolvedStage, lesson) {
+  return [...(resolvedStage.props ?? []), ...lesson.objects]
+    .filter((thing) => BUILT[thing.build])
+    .map((thing) => ({ thing, cost: BUILT[thing.build] }));
+}
+
+/** Limits on a ride: a lesson that carries the child across the land (`ride`; see app/src/behaviours/travel.js). */
+export const RIDE_LIMITS = {
+  /** Metres a second. */
+  pace: 0.8,
+  /** Seconds to come up to the pace, at the least. */
+  ease: 2,
+  /** Metres of float, and times a second. */
+  bob: 0.02,
+  bobHz: 0.3,
+};
+
 /** Budgets. Every one of these except frame rate is decidable on a laptop. */
 export const BUDGET = {
   triangles: 150_000,
@@ -241,7 +274,16 @@ export const RULES = [
           return sum + each * many * twice;
         }, 0);
 
-      const geometry = placed + forest + grass + crops + stood;
+      // Things built by a builder that says what it draws (the river). One
+      // that loads a model of its own is that model's triangles as well.
+      const built = builtThings(resolvedStage, lesson)
+        .reduce((sum, { cost }) => sum + cost.triangles + (library.models[cost.model]?.triangles ?? 0), 0);
+      // And drawn again for the shadow map if it throws a shadow.
+      const builtCasting = resolvedStage.shadows === false ? 0 : builtThings(resolvedStage, lesson)
+        .filter(({ thing }) => thing.castShadow !== false)
+        .reduce((sum, { cost }) => sum + cost.triangles + (library.models[cost.model]?.triangles ?? 0), 0);
+
+      const geometry = placed + forest + grass + crops + stood + built;
 
       // Only shadow casters are drawn twice. A prop with `castShadow: false`
       // is submitted once, which is the whole point of turning it off.
@@ -257,7 +299,7 @@ export const RULES = [
       // A caster is drawn twice — once for the camera, once for the shadow
       // map — and both are counted by the renderer. The earlier 0.8 factor was
       // a guess that ran 25% under what the device actually saw.
-      const total = resolvedStage.shadows === false ? geometry : geometry + casting;
+      const total = resolvedStage.shadows === false ? geometry : geometry + casting + builtCasting;
 
       // A lesson may carry its own cap, set on purpose and saying why. The
       // dinosaur park does: full trees were judged worth more than the
@@ -278,13 +320,18 @@ export const RULES = [
   {
     id: 'VAL_L10',
     title: 'draw-call budget (proxy)',
-    check: ({ instances, library, lesson }) => {
+    check: ({ instances, library, lesson, resolvedStage }) => {
       // A proxy, not a promise: one primitive is roughly one draw call, but
       // the renderer decides. 72 fps is only ever measured on the headset.
       const meshes = instances.reduce((sum, i) => sum + (library.models[i.model]?.meshes ?? 0), 0);
+      // One model stood in many places is one instruction for each of its pieces.
+      const stood = (resolvedStage.props ?? [])
+        .filter((prop) => prop.build === 'planted')
+        .reduce((sum, prop) => sum + (library.models[prop.params?.model]?.meshes ?? 0), 0);
+      const built = builtThings(resolvedStage, lesson).reduce((sum, { cost }) => sum + cost.calls, 0);
       const ground = 1;
       const highlightRing = 1;
-      const total = meshes + ground + highlightRing;
+      const total = meshes + stood + built + ground + highlightRing;
 
       const cap = lesson.budget?.drawCalls ?? BUDGET.drawCalls;
 
@@ -308,6 +355,14 @@ export const RULES = [
       };
 
       for (const i of instances) add(library.models[i.model]);
+
+      // What the built things bring with them: a model one loads itself, the
+      // model another stands in many places, and the pictures they are drawn with.
+      for (const { cost } of builtThings(resolvedStage, lesson)) {
+        add(library.models[cost.model]);
+        for (const picture of cost.textures ?? []) add(library.textures[picture]);
+      }
+      for (const prop of resolvedStage.props ?? []) if (prop.build === 'planted') add(library.models[prop.params?.model]);
 
       // A ground is a set of maps, not one image. Older kits name a single
       // file; both forms count toward the same budget. A land may also have no
@@ -499,6 +554,57 @@ export const RULES = [
       }
 
       return [];
+    },
+  },
+
+  {
+    id: 'VAL_L19',
+    title: 'a ride is gentle enough for a small child',
+    check: ({ lesson }) => {
+      const { ride } = lesson;
+      if (!ride) return [];
+
+      // A ride moves a seated child through the world for most of a minute.
+      // What makes that comfortable is known, and every part of it can be
+      // read off the lesson: slow, no sudden start or stop, in one straight
+      // line (so nothing the child sees turns round them), and still while
+      // they are first looking about. The builder holds a ride to the first
+      // two whatever a lesson says; a lesson that asks for more than it will
+      // get is stopped here, where its author sees why.
+      const problems = [];
+      const number = (name) => (typeof ride[name] === 'number' ? ride[name] : null);
+
+      if (number('pace') === null || ride.pace <= 0) problems.push('ride.pace must be a number of metres a second');
+      else if (ride.pace > RIDE_LIMITS.pace) problems.push(`ride.pace is ${ride.pace} m/s; the most is ${RIDE_LIMITS.pace}`);
+      if (number('ease') === null) problems.push('ride.ease must be a number of seconds');
+      else if (ride.ease < RIDE_LIMITS.ease) problems.push(`ride.ease is ${ride.ease} s; a ride takes at least ${RIDE_LIMITS.ease} s to get going and to stop`);
+      if ((ride.bob ?? 0) > RIDE_LIMITS.bob) problems.push(`ride.bob is ${ride.bob} m; the most is ${RIDE_LIMITS.bob}`);
+      if ((ride.bobHz ?? 0) > RIDE_LIMITS.bobHz) problems.push(`ride.bobHz is ${ride.bobHz}; the most is ${RIDE_LIMITS.bobHz} a second`);
+
+      const places = lesson.steps.map((step) => String(step.stand ?? '0 0 0').trim().split(/\s+/).map(Number));
+      if (places[0]?.some((n) => n !== 0)) problems.push('step 1 has a `stand`: nothing may move while the child is first looking about');
+      if (lesson.steps.some((step) => step.via?.length)) problems.push('a ride goes straight: no step of it may have a `via`');
+
+      // One straight line, level, and never back the way it came.
+      const end = places[places.length - 1] ?? [0, 0, 0];
+      const long = Math.hypot(end[0], end[2]);
+      let gone = 0;
+      places.forEach(([x, y, z], i) => {
+        if (y !== 0) problems.push(`step ${i + 1} stands at height ${y}: a ride stays level`);
+        if (!long) return;
+        const along = (x * end[0] + z * end[2]) / long;
+        const off = Math.hypot(x - (end[0] / long) * along, z - (end[2] / long) * along);
+        if (off > 0.01) problems.push(`step ${i + 1} stands ${off.toFixed(2)} m off the straight line of the ride`);
+        if (along < gone - 0.001) problems.push(`step ${i + 1} goes back the way the ride came`);
+        // A stop a hand's breadth on from the last one cannot be eased into:
+        // the boat would have to brake. The same place again is fine (it rests there).
+        const room = ((ride.pace ?? 0) * (ride.ease ?? 0)) / 2;
+        const on = along - gone;
+        if (on > 0.01 && on < room) problems.push(`step ${i + 1} is only ${on.toFixed(2)} m on from the step before; a ride needs ${room.toFixed(2)} m to stop gently`);
+        gone = Math.max(gone, along);
+      });
+
+      return problems;
     },
   },
 ];
