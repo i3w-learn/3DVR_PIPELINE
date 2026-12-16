@@ -1,46 +1,362 @@
 {
   "id": "eng-lkg-in-on-under",
-  "template": "compare",
-  "stage": "classroom",
+  "template": "identify",
+  "stage": "rooftop",
+  "notes": "On, under and in on the flat roof of a town house, with the town all round. \"Hello kids!\" first, under the three words, over a red ball on a table, a blue ball under a table and a yellow ball in a tub. Then each alone in the middle of the roof under its word (ON, UNDER, IN), and at the end all three side by side, each under its word. Each word is written in the colour of its ball. The tub is tipped a little towards the child so that the ball in it can be seen from a bench. Everything is bigger than life (a ball three times), or it could not be seen. The sentences are the ones the lesson always had, so its clips are unchanged. Words and layout both come from tools/build/inonunder.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 12,
+    "why": "The checker counts everything the lesson places at once, and twice over because the roof has sun shadows; a step shows at most two tables, a tub and three balls. Twelve models stand on and round the roof (the wall, five buildings of the town, a water tank, a washing line, a rope cot, a potted plant, a plastic chair, a kite) where a place is allowed four: it is the other buildings on every side that make it a roof and not a yard, and the things on it that make it a home. All but one are under eight thousand triangles."
+  },
   "objects": [
     {
-      "id": "on",
-      "build": "counter",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.3
+        "char": "ON",
+        "height": 0.49,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "2.700 0.760 -5.200"
+      "position": "-2.241 4.05 -6.6"
     },
     {
-      "id": "under",
-      "build": "counter",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.3
+        "char": "UNDER",
+        "height": 0.49,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "2.700 0.000 -5.200"
+      "position": "0.155 4.05 -6.6"
     },
     {
-      "id": "tub",
-      "build": "tub",
+      "id": "wordTitle3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "radius": 0.42,
-        "height": 0.26
+        "char": "IN",
+        "height": 0.49,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.600 0.000 -4.200"
+      "position": "2.396 4.05 -6.6"
     },
     {
-      "id": "in",
-      "build": "counter",
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e2b93b",
-        "size": 0.3
+        "char": "ऊपर, नीचे और अंदर",
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0.600 0.060 -4.200"
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "tableOnAlone",
+      "model": "realwoodtable",
+      "position": "0 0 -4",
+      "rotation": "0 0 0",
+      "scale": "1.011 1.63 1.304",
+      "arrive": "pop"
+    },
+    {
+      "id": "redOnAlone",
+      "model": "realredball",
+      "position": "0 1.3 -4",
+      "rotation": "0 0 0",
+      "scale": "3.41 3.41 3.41",
+      "arrive": "pop",
+      "turn": 14,
+      "contact": false
+    },
+    {
+      "id": "wordOnAlone",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ON",
+        "height": 0.56,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.97 -4.3"
+    },
+    {
+      "id": "hindiOnAlone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.33 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "tableUnderAlone",
+      "model": "realwoodtable",
+      "position": "0 0 -4",
+      "rotation": "0 0 0",
+      "scale": "1.011 1.63 1.304",
+      "arrive": "pop"
+    },
+    {
+      "id": "blueUnderAlone",
+      "model": "realblueball",
+      "position": "0 0 -4",
+      "rotation": "0 0 0",
+      "scale": "3.41 3.41 3.41",
+      "arrive": "pop",
+      "turn": 14
+    },
+    {
+      "id": "wordUnderAlone",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UNDER",
+        "height": 0.56,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.224 -4.3"
+    },
+    {
+      "id": "hindiUnderAlone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीचे",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.584 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "tubInAlone",
+      "model": "realwashtub",
+      "position": "0 0.207 -4",
+      "rotation": "24 0 0",
+      "scale": "3.27 3.27 3.27",
+      "arrive": "pop"
+    },
+    {
+      "id": "yellowInAlone",
+      "model": "realyellowball",
+      "position": "0 0.325 -3.947",
+      "rotation": "0 0 0",
+      "scale": "3.41 3.41 3.41",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "wordInAlone",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IN",
+        "height": 0.56,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.195 -4.247"
+    },
+    {
+      "id": "hindiInAlone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंदर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.555 -4.247",
+      "arrive": "pop"
+    },
+    {
+      "id": "tableOn",
+      "model": "realwoodtable",
+      "position": "-3 0 -4.9",
+      "rotation": "0 0 0",
+      "scale": "1.011 1.63 1.304",
+      "arrive": "pop"
+    },
+    {
+      "id": "redOn",
+      "model": "realredball",
+      "position": "-3 1.3 -4.9",
+      "rotation": "0 0 0",
+      "scale": "3.41 3.41 3.41",
+      "arrive": "pop",
+      "turn": 14,
+      "contact": false
+    },
+    {
+      "id": "wordOn",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ON",
+        "height": 0.56,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-3 2.97 -5.2"
+    },
+    {
+      "id": "hindiOn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-3 2.33 -5.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "tableUnder",
+      "model": "realwoodtable",
+      "position": "0 0 -4.9",
+      "rotation": "0 0 0",
+      "scale": "1.011 1.63 1.304",
+      "arrive": "pop"
+    },
+    {
+      "id": "blueUnder",
+      "model": "realblueball",
+      "position": "0 0 -4.9",
+      "rotation": "0 0 0",
+      "scale": "3.41 3.41 3.41",
+      "arrive": "pop",
+      "turn": 14
+    },
+    {
+      "id": "wordUnder",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UNDER",
+        "height": 0.56,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.224 -5.2"
+    },
+    {
+      "id": "hindiUnder",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीचे",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.584 -5.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "tubIn",
+      "model": "realwashtub",
+      "position": "2.9 0.207 -4.4",
+      "rotation": "24 0 0",
+      "scale": "3.27 3.27 3.27",
+      "arrive": "pop"
+    },
+    {
+      "id": "yellowIn",
+      "model": "realyellowball",
+      "position": "2.9 0.325 -4.347",
+      "rotation": "0 0 0",
+      "scale": "3.41 3.41 3.41",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "wordIn",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IN",
+        "height": 0.56,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.9 2.195 -4.647"
+    },
+    {
+      "id": "hindiIn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंदर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "2.9 1.555 -4.647",
+      "arrive": "pop"
     }
   ],
   "steps": [
@@ -52,7 +368,19 @@
         "mr": "नमस्ते मुलांनो! आज आपण वर, खाली आणि आत शिकूया.",
         "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଉପରେ, ତଳେ ଓ ଭିତରେ ଶିଖିବା।"
       },
-      "audio": "eng-lkg-in-on-under-s01.mp3"
+      "audio": "eng-lkg-in-on-under-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "wordTitle3",
+        "hindiTitle",
+        "tableOn",
+        "redOn",
+        "tableUnder",
+        "blueUnder",
+        "tubIn",
+        "yellowIn"
+      ]
     },
     {
       "duration": 7000,
@@ -63,7 +391,12 @@
         "or": "ନାଲି ବଲ ଟେବୁଲ ଉପରେ ଅଛି।"
       },
       "audio": "eng-lkg-in-on-under-s02.mp3",
-      "highlight": "on"
+      "show": [
+        "tableOnAlone",
+        "redOnAlone",
+        "wordOnAlone",
+        "hindiOnAlone"
+      ]
     },
     {
       "duration": 7000,
@@ -74,8 +407,12 @@
         "or": "ନୀଳ ବଲ ଟେବୁଲ ତଳେ ଅଛି।"
       },
       "audio": "eng-lkg-in-on-under-s03.mp3",
-      "highlight": "under",
-      "against": "on"
+      "show": [
+        "tableUnderAlone",
+        "blueUnderAlone",
+        "wordUnderAlone",
+        "hindiUnderAlone"
+      ]
     },
     {
       "duration": 7000,
@@ -86,8 +423,12 @@
         "or": "ହଳଦିଆ ବଲ ଟବ ଭିତରେ ଅଛି।"
       },
       "audio": "eng-lkg-in-on-under-s04.mp3",
-      "highlight": "in",
-      "against": "tub"
+      "show": [
+        "tubInAlone",
+        "yellowInAlone",
+        "wordInAlone",
+        "hindiInAlone"
+      ]
     },
     {
       "duration": 8000,
@@ -97,8 +438,21 @@
         "mr": "वर. खाली. आत.",
         "or": "ଉପରେ। ତଳେ। ଭିତରେ।"
       },
-      "audio": "eng-lkg-in-on-under-s05.mp3"
+      "audio": "eng-lkg-in-on-under-s05.mp3",
+      "show": [
+        "tableOn",
+        "redOn",
+        "wordOn",
+        "hindiOn",
+        "tableUnder",
+        "blueUnder",
+        "wordUnder",
+        "hindiUnder",
+        "tubIn",
+        "yellowIn",
+        "wordIn",
+        "hindiIn"
+      ]
     }
-  ],
-  "notes": "On, under and in, in the school's own classroom: a red ball on the table, a blue ball under it, a yellow ball in the tub. \"Hello kids!\" first, then the four old sentences, each lighting up its ball. The room and the things in it are not changed: the steps are written by tools/build/inonunder.js, and everything else stays as this file has it."
+  ]
 }

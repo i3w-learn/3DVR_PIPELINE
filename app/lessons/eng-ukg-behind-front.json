@@ -1,31 +1,300 @@
 {
   "id": "eng-ukg-behind-front",
-  "template": "compare",
-  "stage": "classroom",
+  "template": "identify",
+  "stage": "aangan",
+  "notes": "In front and behind in the walled yard of a village house, on swept earth. \"Hello kids!\" first, under the two words, over a hen in front of a rock and a hen behind one. Then one rock and one hen with no word; the same two with IN FRONT over them; another rock with the hen on its far side; the same two with BEHIND over them; and both side by side, each under its word. IN FRONT is always orange and BEHIND always purple. The hen is as tall as the rock and the one behind stands a little to one side, so that it is seen over and round the rock. Everything is far bigger than life, or it could not be seen. The sentences are the ones the lesson always had, so its clips are unchanged. Words and layout both come from tools/build/behindfront.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 170,
+    "distinctProps": 13,
+    "why": "The checker counts everything the lesson places at once, and twice over because the ground has sun shadows; a step shows at most two rocks and two hens. Thirteen models stand in and round the yard (the wall, the gate, three houses, banana plants, the pump, a clay pot, a bucket, a rope cot, a hay bale, a rangoli) where a place is allowed four: a yard is the things a family keeps in it, and with four it is an empty pen. All are small: the heaviest is the pump, at five thousand triangles."
+  },
   "objects": [
     {
-      "id": "rockA",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IN",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.428 4.05 -6.6"
+    },
+    {
+      "id": "wordTitle1b",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FRONT",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.996 4.05 -6.6"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BEHIND",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.622 4.05 -6.6"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आगे और पीछे",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "rockFrontAlone",
       "model": "realboulder",
-      "scale": "0.700 0.700 0.700",
-      "position": "-1.400 0.000 -3.400"
+      "position": "0 0 -4.3",
+      "rotation": "0 0 0",
+      "scale": "2.672 1.67 2.004",
+      "arrive": "pop"
     },
     {
-      "id": "henA",
+      "id": "henFrontAlone",
       "model": "realhen",
-      "position": "-1.400 0.000 -2.500",
-      "rotation": "0 170 0"
+      "position": "-0.3 0 -3.3",
+      "rotation": "0 35 0",
+      "scale": "3.31 3.31 3.31",
+      "arrive": "pop",
+      "clip": "peck_idle2"
     },
     {
-      "id": "rockB",
+      "id": "wordFrontAlone",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IN",
+        "height": 0.42,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.145 2.419 -4.6"
+    },
+    {
+      "id": "wordFrontAloneb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FRONT",
+        "height": 0.42,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.439 2.419 -4.6"
+    },
+    {
+      "id": "hindiFrontAlone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आगे",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.779 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "rockBehindAlone",
       "model": "realboulder",
-      "scale": "0.700 0.700 0.700",
-      "position": "1.400 0.000 -3.400"
+      "position": "0 0 -4.3",
+      "rotation": "0 0 0",
+      "scale": "2.672 1.67 2.004",
+      "arrive": "pop"
     },
     {
-      "id": "henB",
+      "id": "henBehindAlone",
       "model": "realhen",
-      "position": "1.400 0.000 -4.200",
-      "rotation": "0 10 0"
+      "position": "0.8 0 -5.7",
+      "rotation": "0 35 0",
+      "scale": "3.31 3.31 3.31",
+      "arrive": "pop",
+      "clip": "walk01"
+    },
+    {
+      "id": "wordBehindAlone",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BEHIND",
+        "height": 0.42,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.419 -4.6"
+    },
+    {
+      "id": "hindiBehindAlone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पीछे",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.779 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "rockFront",
+      "model": "realboulder",
+      "position": "-2.3 0 -5",
+      "rotation": "0 0 0",
+      "scale": "2.672 1.67 2.004",
+      "arrive": "pop"
+    },
+    {
+      "id": "henFront",
+      "model": "realhen",
+      "position": "-2.14 0 -4",
+      "rotation": "0 35 0",
+      "scale": "3.31 3.31 3.31",
+      "arrive": "pop",
+      "clip": "peck_idle2"
+    },
+    {
+      "id": "wordFront",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IN",
+        "height": 0.42,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-3.444 2.419 -5.3"
+    },
+    {
+      "id": "wordFrontb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FRONT",
+        "height": 0.42,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.861 2.419 -5.3"
+    },
+    {
+      "id": "hindiFront",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आगे",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-2.3 1.779 -5.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rockBehind",
+      "model": "realboulder",
+      "position": "2.3 0 -5",
+      "rotation": "0 0 0",
+      "scale": "2.672 1.67 2.004",
+      "arrive": "pop"
+    },
+    {
+      "id": "henBehind",
+      "model": "realhen",
+      "position": "3.744 0 -6.4",
+      "rotation": "0 35 0",
+      "scale": "3.31 3.31 3.31",
+      "arrive": "pop",
+      "clip": "walk01"
+    },
+    {
+      "id": "wordBehind",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BEHIND",
+        "height": 0.42,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.3 2.419 -5.3"
+    },
+    {
+      "id": "hindiBehind",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पीछे",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "2.3 1.779 -5.3",
+      "arrive": "pop"
     }
   ],
   "steps": [
@@ -39,8 +308,14 @@
       },
       "audio": "eng-ukg-behind-front-s01.mp3",
       "show": [
-        "rockA",
-        "henA"
+        "wordTitle1",
+        "wordTitle1b",
+        "wordTitle2",
+        "hindiTitle",
+        "rockFront",
+        "henFront",
+        "rockBehind",
+        "henBehind"
       ]
     },
     {
@@ -53,10 +328,9 @@
       },
       "audio": "eng-ukg-behind-front-s02.mp3",
       "show": [
-        "rockA",
-        "henA"
-      ],
-      "highlight": "rockA"
+        "rockFrontAlone",
+        "henFrontAlone"
+      ]
     },
     {
       "duration": 7000,
@@ -68,14 +342,15 @@
       },
       "audio": "eng-ukg-behind-front-s03.mp3",
       "show": [
-        "rockA",
-        "henA"
-      ],
-      "highlight": "henA",
-      "against": "rockA"
+        "rockFrontAlone",
+        "henFrontAlone",
+        "wordFrontAlone",
+        "wordFrontAloneb",
+        "hindiFrontAlone"
+      ]
     },
     {
-      "duration": 6000,
+      "duration": 6500,
       "script": {
         "hi": "अब देखो।",
         "en": "Now look at this one.",
@@ -84,10 +359,9 @@
       },
       "audio": "eng-ukg-behind-front-s04.mp3",
       "show": [
-        "rockB",
-        "henB"
-      ],
-      "highlight": "rockB"
+        "rockBehindAlone",
+        "henBehindAlone"
+      ]
     },
     {
       "duration": 7000,
@@ -99,11 +373,11 @@
       },
       "audio": "eng-ukg-behind-front-s05.mp3",
       "show": [
-        "rockB",
-        "henB"
-      ],
-      "highlight": "henB",
-      "against": "rockB"
+        "rockBehindAlone",
+        "henBehindAlone",
+        "wordBehindAlone",
+        "hindiBehindAlone"
+      ]
     },
     {
       "duration": 8000,
@@ -115,12 +389,16 @@
       },
       "audio": "eng-ukg-behind-front-s06.mp3",
       "show": [
-        "rockA",
-        "henA",
-        "rockB",
-        "henB"
+        "rockFront",
+        "henFront",
+        "wordFront",
+        "wordFrontb",
+        "hindiFront",
+        "rockBehind",
+        "henBehind",
+        "wordBehind",
+        "hindiBehind"
       ]
     }
-  ],
-  "notes": "In front and behind, in the school's own classroom: one hen in front of a rock, another hen behind a rock. \"Hello kids!\" first, then the five old sentences, each showing and lighting up what it always did. The room and the things in it are not changed: the steps are written by tools/build/behindfront.js, and everything else stays as this file has it."
+  ]
 }

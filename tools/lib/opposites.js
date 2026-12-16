@@ -15,7 +15,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { letterHeight } from './board.js';
+import { wordWidth } from './lawn.js';
 import { ROOT } from './paths.js';
 import { at } from './shelf.js';
 
@@ -27,7 +27,7 @@ const radians = (degrees) => (degrees * Math.PI) / 180;
  * line, the size at which the two fit side by side. Changes `plan` in place.
  */
 export function sameSize(font, plan, words, title) {
-  const wide = (text) => 1 / letterHeight(font, text, Infinity, 1);
+  const wide = (text) => wordWidth(font, text);
   const widths = title.words.map((which) => wide(words[which].word));
   const styles = new Set(Object.values(words).map((word) => word.style));
   for (const style of styles) {

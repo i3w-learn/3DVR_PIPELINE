@@ -124,11 +124,15 @@ Their authors must be credited wherever this application is distributed.
 - **realbee** — Sketchfab — "Bee" by 7SkyArtist
 - **realbeetroot** — Sketchfab — "Red Beetroot" by Bsmercantile5
 - **realbicycle** — Sketchfab — "Classic Bicycle | LowPoly | Game ready" by by__Rx
+- **realbicyclelight** — Sketchfab — "Classic Bicycle | LowPoly | Game ready" by by__Rx
 - **realbigjungletree** — Sketchfab — "Tree GN" by Node_λrt
 - **realbirdbath** — Sketchfab — "Bird Bath Antique" by fizyman
 - **realbirdtable** — Sketchfab — "Bird Table" by tonyflanagan
+- **realblackballoonlight** — Sketchfab — "Balloon" by wildheart107
 - **realblackcat** — Sketchfab — "Black Cat" by Kinga Kroliczek
+- **realblueball** — Sketchfab — "Cricket Ball 3D Photoscan (Low Poly)" by TakeRefuge3D
 - **realblueballoon** — Sketchfab — "Balloon" by wildheart107
+- **realblueballoonlight** — Sketchfab — "Balloon" by wildheart107
 - **realboat** — Sketchfab — "Old Rowboat" by TooManyDemons
 - **realbone** — Sketchfab — "Femur" by Siesta
 - **realbonfire** — Sketchfab — "Bonfire" by ToxaGrom
@@ -142,6 +146,7 @@ Their authors must be credited wherever this application is distributed.
 - **realbridge** — Sketchfab — "Old bridge" by NoodlePoodle
 - **realbrinjal** — Sketchfab — "Eggplant (Game Ready / 2K PBR)" by Meerschaum Digital
 - **realbrinjal2** — Sketchfab — "Eggplant - Material Study" by buttr_toes
+- **realbrownballoonlight** — Sketchfab — "Balloon" by wildheart107
 - **realbrushpaste** — Sketchfab — "Toothbrush & Tooth paste" by Res1n
 - **realbucket** — Sketchfab — "Simple bucket rig" by Ben Boyle
 - **realbuffalo** — Sketchfab — "Water Buffalo" by kenchoo
@@ -167,12 +172,15 @@ Their authors must be credited wherever this application is distributed.
 - **realcattail** — Sketchfab — "Cattails" by AlkaliDragon
 - **realcauliflower** — Sketchfab — "Cauliflower" by RG36c
 - **realchaatcart** — Sketchfab — "Bhelpuri Shop By Ajay |indian local shop" by AJAY
+- **realchaatcartlight** — Sketchfab — "Bhelpuri Shop By Ajay |indian local shop" by AJAY
+- **realcharpai** — Sketchfab — "Asian Charpai - Wooden Bed (Low Poly)" by 00amza
 - **realchick** — Sketchfab — "Animated Chick" by FourthGreen
 - **realchowki** — Sketchfab — "Simple Short Stool" by Blender3D
 - **realclaybowl** — Sketchfab — "Pot decorative terracotta" by Roxand
 - **realclaypot** — Sketchfab — "Plant Pot" by Decoratopia
 - **realcliff** — Sketchfab — "Cliff" by DJMaesen
 - **realclock** — Sketchfab — "Wall Clock" by FelipeMSX
+- **realclothstall** — Sketchfab — "Medieval Market Stall Asset Model 1/4" by Uğur Yakışık
 - **realclownfish** — Sketchfab — "Clownfish" by kenchoo
 - **realcoat** — Sketchfab — "Female Overcoat" by 3DGunsmith
 - **realcobra** — Sketchfab — "King Cobra" by Yanez Designs
@@ -216,6 +224,8 @@ Their authors must be credited wherever this application is distributed.
 - **realeggplant** — Sketchfab — "Eggplant" by negar
 - **realelephant** — Sketchfab — "African Elephant"
 - **realenvelope** — Sketchfab — "Envelope" by DrewA
+- **realfairstall** — Sketchfab — "Medieval Stall" by andrea.chierchia
+- **realfairtent** — Sketchfab — "Vintage Circus Tent" by Evan16
 - **realfarmer** — Sketchfab — "INDIAN VILLAGE MAN CHARACTER 3D MODEL" by saksham12x
 - **realfeather** — Sketchfab — "3 Great Feathers Pack" by Incg5764
 - **realfence** — Sketchfab — "Fence (Wood)" by trentspi
@@ -234,6 +244,7 @@ Their authors must be credited wherever this application is distributed.
 - **realfruitbowl** — Sketchfab — "Fruit Bowl" by Meerschaum Digital
 - **realfruitcart** — Sketchfab — "Low Poly African Market Cart–Fruit Vendor Stall" by KidBi-Gaming
 - **realgamla** — Sketchfab — "Flower Pot" by kj3987
+- **realgiantwheel** — Sketchfab — "Ferris wheel" by n0stardust
 - **realgift** — Sketchfab — "Gift Box" by MaX3Dd
 - **realgiftpair** — Sketchfab — "[LowPoly] Christmas Presents" by Hatty
 - **realgiraffe** — Sketchfab — "Giraffe" by BlueMesh
@@ -247,6 +258,7 @@ Their authors must be credited wherever this application is distributed.
 - **realgrasshopper** — Sketchfab — "Low Poly Grasshopper ( Animated 3D Asset )" by Pascal Chaumette
 - **realgreenapple** — Sketchfab — "Green Apple (Low Poly)" by fatihcanahisha
 - **realgreenballoon** — Sketchfab — "Balloon" by wildheart107
+- **realgreenballoonlight** — Sketchfab — "Balloon" by wildheart107
 - **realgreensnake** — Sketchfab — "Green tree python" by noahthepidge
 - **realguitar** — Sketchfab — "DD Acoustic Guitar" by piscopancer
 - **realgulal** — Sketchfab — "Holi Colors Bowl | Happy Holi" by CGS CREATOR
@@ -327,6 +339,7 @@ Their authors must be credited wherever this application is distributed.
 - **realonion** — Sketchfab — "Onion scan" by epipolar
 - **realorange** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
 - **realorangeballoon** — Sketchfab — "Balloon" by wildheart107
+- **realorangeballoonlight** — Sketchfab — "Balloon" by wildheart107
 - **realowl** — Sketchfab — "Common Barn Owl" by Innovation Studio
 - **realpachy** — Sketchfab — "PBR Pachycephalasaurus (Animated)" by Ferocious Industries
 - **realpalm** — Sketchfab — "Palm Tree Realistic" by 00amza
@@ -353,6 +366,7 @@ Their authors must be credited wherever this application is distributed.
 - **realpiggybank** — Sketchfab — "Piggy bank" by noitamina_
 - **realpineapple** — Sketchfab — "Organic Pineapple (MD2 Variant)" by JFN
 - **realpinkballoon** — Sketchfab — "Balloon" by wildheart107
+- **realpinkballoonlight** — Sketchfab — "Balloon" by wildheart107
 - **realpinkdonut** — Sketchfab — "Frosted pink donut" by 3Deez
 - **realpizzaslice** — Sketchfab — "A slice of pizza" by Aaron XR Dev
 - **realplasticchair** — Sketchfab — "Plastic Chair" by Jazavac
@@ -371,15 +385,19 @@ Their authors must be credited wherever this application is distributed.
 - **realpumpkin** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
 - **realpuppy** — Sketchfab — "Dog Puppy" by kenchoo
 - **realpurpleballoon** — Sketchfab — "Balloon" by wildheart107
+- **realpurpleballoonlight** — Sketchfab — "Balloon" by wildheart107
 - **realpurpleflower** — Sketchfab — "Low poly glowing flower" by anyaachan
 - **realpurplegrapes** — Sketchfab — "Purple Grapes" by rentless
+- **realpurplekite** — Sketchfab — "Kite" by PHAC
 - **realqueen** — Sketchfab — "Chess Piece Queen" by Amine Hosseini
 - **realrabbit** — Sketchfab — "Animated Rabbit – 3D Animal Model" by AnimalMesh 3D
 - **realracket** — Sketchfab — "Tennis Racket" by Yanez Designs
 - **realradish** — Sketchfab — "Radish" by KOREA HERITAGE SERVICE [KHS]
 - **realrange** — Sketchfab — "Snow Mountain Pack 01" by perryfactor6177258
 - **realraptor** — Sketchfab — "PBR Velociraptor (Animated)" by Ferocious Industries
+- **realredball** — Sketchfab — "Cricket Ball 3D Photoscan (Low Poly)" by TakeRefuge3D
 - **realredballoon** — Sketchfab — "Balloon" by wildheart107
+- **realredballoonlight** — Sketchfab — "Balloon" by wildheart107
 - **realredonion** — Sketchfab — "Red Onion (Game Ready / 2K PBR)" by Meerschaum Digital
 - **realredstar** — Sketchfab — "Christmas star" by AyoubBani
 - **realreeds** — Sketchfab — "Reed Plants Pack" by Nicholas-3D
@@ -431,6 +449,7 @@ Their authors must be credited wherever this application is distributed.
 - **realstumps** — Sketchfab — "Scanned Stump Collection" by That's Cool Jack
 - **realsugarcane** — Sketchfab — "Suger Cane (rigged )" by rbkavin
 - **realsunflower** — Sketchfab — "Sunflower" by zvanstone
+- **realswingride** — Sketchfab — "Carousel" by kand8998
 - **realtabla** — Sketchfab — "Tabla (Bayan)" by 868nabeel
 - **realtap** — Sketchfab — "Garden Water tap" by Shahriar Shahrabi
 - **realteacher** — Sketchfab — "Indian Office Woman" by Nodeaxis Interactive
@@ -466,8 +485,10 @@ Their authors must be credited wherever this application is distributed.
 - **realwashline** — Sketchfab — "Clothesline" by Daniela Huerfano
 - **realwashtub** — Sketchfab — "CC0 - Plastic Wash Basin 2" by plaggy
 - **realwatermelon** — Sketchfab — "Game Ready Fruit Asset Pack" by Meerschaum Digital
+- **realwatertank** — Sketchfab — "Plastic Water Tank" by Akshat
 - **realwhale** — Sketchfab — "Ballena" by pepetrincado
 - **realwheelbarrow** — Sketchfab — "Wooden Wheelbarrow" by Peter Nox
+- **realwhiteballoonlight** — Sketchfab — "Balloon" by wildheart107
 - **realwicket** — Sketchfab — "Stump" by Ahmad Gujjar
 - **realwindow** — Sketchfab — "Free Dirty Low Poly Window" by GameAssetsFin
 - **realwoman** — Sketchfab — "Sareewoman" by dk8026854
@@ -480,6 +501,8 @@ Their authors must be credited wherever this application is distributed.
 - **realxylophone** — Sketchfab — "Toy Xylophone" by Brian Trepanier
 - **realyak** — Sketchfab — "yak" by toro ardido modelos 3d
 - **realyarn** — Sketchfab — "Yarn Ball" by mikedludlam
+- **realyellowball** — Sketchfab — "Cricket Ball 3D Photoscan (Low Poly)" by TakeRefuge3D
+- **realyellowballoonlight** — Sketchfab — "Balloon" by wildheart107
 - **realyoungplant** — Sketchfab — "Baby Tomato Plant Scan (Low Poly)" by Marcos Silva
 - **realzebra** — Sketchfab — "Zebra - Rigged" by Noa Seller
 - **rhino** — Poly Pizza — "Rhinoceros" by Poly by Google
