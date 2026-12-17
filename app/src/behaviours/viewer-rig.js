@@ -118,19 +118,30 @@ AFRAME.registerComponent('viewer-rig', {
    * make the ground slope.
    */
   faceLesson() {
-    if (!this.immersive()) return;
+    if (!this.immersive()) {
+      console.log('headset · not turning the world: not in VR');
+      return;
+    }
     const camera = this.el.sceneEl.camera;
     if (!camera) return;
     const THREE = AFRAME.THREE;
-    const ahead = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
-    if (Math.hypot(ahead.x, ahead.z) < 0.2) return; // looking straight up or down
-    const turn = -Math.atan2(-ahead.x, -ahead.z);
     const rig = this.el.object3D;
+    // Measured in world space and brought back into the rig, because in a
+    // headset the pose lives in the renderer's XR camera, and the camera's
+    // own position and rotation may not have been written yet.
+    camera.updateMatrixWorld(true);
+    const eye = new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld);
+    const ahead = new THREE.Vector3(0, 0, -1).transformDirection(camera.matrixWorld);
+    const worldYaw = Math.atan2(-ahead.x, -ahead.z);
+    if (Math.hypot(ahead.x, ahead.z) < 0.2) return; // looking straight up or down
+    rig.updateMatrixWorld(true);
+    const head = rig.worldToLocal(eye.clone());
+    const turn = rig.rotation.y - worldYaw;
     rig.rotation.y = turn;
     const c = Math.cos(turn), s = Math.sin(turn);
-    const hx = camera.position.x, hz = camera.position.z;
-    rig.position.x = this.spot.x - (c * hx + s * hz);
-    rig.position.z = this.spot.z - (-s * hx + c * hz);
+    rig.position.x = this.spot.x - (c * head.x + s * head.z);
+    rig.position.z = this.spot.z - (-s * head.x + c * head.z);
+    console.log(`headset ✓ turned the world ${THREE.MathUtils.radToDeg(-worldYaw).toFixed(0)}° so the lesson is in front`);
   },
 
   /**
