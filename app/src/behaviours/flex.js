@@ -15,6 +15,8 @@
  *          curl   the same for a star that stands up facing the child: its arms
  *                 bend slowly towards and away
  *          shake  the body shivers from side to side, as a bird shakes off water
+ *          hood   a cobra: everything above a height comes up and its neck
+ *                 spreads, or it sinks down again and folds it; it sways
  *   from, to   head: the height where the neck begins to turn and where it has
  *              turned fully; arms: how far from the middle the waving begins
  *              and where it is full. Metres, at the model's own stored size.
@@ -24,7 +26,8 @@
  *   period     seconds for one wave or one shiver
  *   looks      head: where it looks, as "second degrees, second degrees, …" of
  *              the step: it holds each look and turns quickly to the next,
- *              which is how an owl does it
+ *              which is how an owl does it. hood: how far it is up, as "second
+ *              share, …": 0 is down with its neck folded, 1 is up and spread
  *   during     shake: "from to" seconds of the step it shakes in; after the
  *              last second of `every` it does it again
  *   every      seconds after which looks and shakes begin again (0: they do not)
@@ -37,7 +40,7 @@
 
 import { stepSeconds } from '../builders/lesson-seconds.js';
 
-const KINDS = { head: 1, arms: 2, shake: 3, curl: 4 };
+const KINDS = { head: 1, arms: 2, shake: 3, curl: 4, hood: 5 };
 const smooth = (k) => { const c = k < 0 ? 0 : k > 1 ? 1 : k; return c * c * (3 - 2 * c); };
 
 const HEADER = /* glsl */ `
@@ -64,6 +67,14 @@ const HEADER = /* glsl */ `
       vec2 arm = p.xy - uNeck.xy;
       float share = smoothstep(uBend.x, uBend.y, length(arm));
       p.z += sin(uBend.w + atan(arm.y, arm.x) * 2.0) * uBend.z * share;
+    #elif FLEX == 5
+      float above = max(p.y - uBend.x, 0.0);
+      float part = smoothstep(uBend.x, uBend.y, p.y);
+      float neck = smoothstep(uBend.x + 0.04, uBend.x + 0.14, p.y);
+      p.x = uNeck.x + (p.x - uNeck.x) * mix(1.0, mix(0.42, 1.14, uNeck.z), neck);
+      p.y -= above * 0.46 * (1.0 - uNeck.z);
+      p.z += 0.09 * part * (1.0 - uNeck.z);
+      p.x += sin(uBend.w) * uBend.z * part * part * (0.35 + 0.65 * uNeck.z);
     #else
       float high = p.y;
       p.xy = vec2(0.0, uBend.x) + TURN(-uNeck.z * smoothstep(0.0, max(uBend.y, 0.0001), high), (p.xy - vec2(0.0, uBend.x)));
@@ -148,7 +159,8 @@ AFRAME.registerComponent('flex', {
   looking(t) {
     const { looks } = this;
     if (!looks.length) return this.data.amount * Math.sin((t * Math.PI * 2) / this.data.period);
-    const TURNING = 0.45;
+    // An owl's head is quick. A cobra comes up slowly.
+    const TURNING = this.data.kind === 'hood' ? 1.5 : 0.45;
     let i = 0;
     while (i + 1 < looks.length && looks[i + 1][0] <= t) i += 1;
     const before = looks[i - 1] ?? looks[i];
@@ -162,6 +174,7 @@ AFRAME.registerComponent('flex', {
     const t = every > 0 ? step % every : step;
     let turned = 0;
     if (kind === 'head') turned = THREE.MathUtils.degToRad(this.looking(t));
+    if (kind === 'hood') turned = this.looking(t);
     if (kind === 'shake') {
       const [from, to] = this.shakes;
       const there = smooth(Math.min((t - from) / 0.15, (to - t) / 0.25));

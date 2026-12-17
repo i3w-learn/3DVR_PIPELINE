@@ -60,7 +60,7 @@ const CATEGORIES = ['floating', 'sunken', 'intersecting', 'zfight', 'scale', 'la
 const NOTES = new Set(['scale', 'clutter']);
 
 /** Things that are words: never "standing", never "solid", always a label. */
-const TEXT_BUILDS = ['glyph', 'wordcard', 'numbertile', 'sumsign', 'gridsign', 'letter3d'];
+const TEXT_BUILDS = ['glyph', 'cuecard', 'wordcard', 'numbertile', 'sumsign', 'gridsign', 'letter3d'];
 /** Marks, light and weather: not things, and not in anything's way. */
 const MARK_BUILDS = [
   'countlit', 'gridlit', 'pairlit', 'partarrow', 'partring', 'boldline', 'steam', 'rainfall', 'ripple', 'sunglow',
@@ -74,7 +74,8 @@ const MARK_BUILDS = [
   'livetoy', 'kanat', 'wickerlining', 'chart', 'mathsign',
   // water, light and air round the living things of the bird lake, the sea bed and the water cycle
   'waterround', 'wake', 'splash', 'nightfall', 'fireflies', 'grain', 'icebergs', 'snowfloor', 'caustics', 'sunrays', 'shoal',
-  'bubbletrail', 'bubblering', 'starline', 'oldbough',
+  'bubbletrail', 'bubblering', 'starline', 'oldbough', 'cloudpast', 'dusttrail',
+  'tremor', 'lavashow', 'feathers', 'fossil', 'roperail', 'reptileglass', 'reptileboards',
 ];
 /**
  * A thing other things are put ON or IN, perch on, live in, or are held by:

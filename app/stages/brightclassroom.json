@@ -1,0 +1,116 @@
+{
+  "id": "brightclassroom",
+  "_comment": "A bright classroom in the morning: the blackboard across the back wall, two tall windows on the left with the light falling in, the class on striped mats with a place left for the child, and the walls full of what a class makes. The room is `brightclassroom`; the teacher, the class, the writing on the board and the light are `classlife` (app/src/builders/); where it all stands is `classPlan` in app/src/builders/rooms-plan.js. WRITTEN BY tools/build/brightclassroom.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.66
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 44
+  },
+  "sun": {
+    "position": "-7 8.5 3.5",
+    "color": "#fff0d0",
+    "intensity": 1.9,
+    "_comment": "From the window side, high, a little in front of the class. The walls and the ceiling throw no shadow, so this is the light in the room."
+  },
+  "light": {
+    "sky": "#f4f4ee",
+    "ground": "#cfc2a4",
+    "intensity": 0.5
+  },
+  "fog": {
+    "color": "#d8e2e6",
+    "near": 30,
+    "far": 115
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 9,
+    "mapSize": 2048,
+    "centre": "0 0 -3.6",
+    "_comment": "A small box: only the room, so the shadow of a hand is sharp."
+  },
+  "start": {
+    "position": "0 1.15 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "brightclassroom",
+      "position": "0 0 0",
+      "contact": false
+    },
+    {
+      "build": "classlife",
+      "position": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realwindow",
+      "position": "-3.45 0.98 -4.65",
+      "rotation": "0 90 0",
+      "scale": "1.1 1.3 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realwindow",
+      "position": "-3.45 0.98 -2.9",
+      "rotation": "0 90 0",
+      "scale": "1.1 1.3 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realclock",
+      "position": "2.35 2.42 -6.08",
+      "scale": "1.25 1.25 1.25",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "fan",
+      "position": "0 3.1 -1.6",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "drop": 0.35,
+        "radius": 0.7,
+        "rpm": 34,
+        "body": "#ffffff",
+        "blade": "#eef2f4"
+      }
+    },
+    {
+      "build": "flagline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "A string of paper flags across the room under the ceiling.",
+      "params": {
+        "poles": false,
+        "height": 3.02,
+        "size": 0.2,
+        "every": 0.36,
+        "sag": 0.05,
+        "lines": "-3.35 -3.1, 3.35 -3.1"
+      }
+    },
+    {
+      "model": "realmangotree",
+      "position": "-9.5 0 -5.5",
+      "rotation": "0 30 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realmangotree",
+      "position": "-12.5 0 1.5",
+      "rotation": "0 150 0"
+    }
+  ]
+}

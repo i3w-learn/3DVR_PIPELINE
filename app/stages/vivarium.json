@@ -1,8 +1,9 @@
 {
   "id": "vivarium",
+  "_comment": "The snake house: a dim green gallery with four lit windows in its wall, each with its own small country behind the glass (sand for the cobra, forest for the green snake, hot rocks for the lizard, a pool for the turtle). The gallery, the panes and the picture boards are app/src/builders/reptilehouse.js; where everything stands is `reptilePlan` in app/src/builders/reptile-plan.js. WRITTEN BY tools/build/snakehouse.js: change the place there, not here.",
   "sky": {
     "hdri": "field.jpg",
-    "intensity": 0.5
+    "intensity": 0.3
   },
   "ground": {
     "color": "paving_color.jpg",
@@ -12,49 +13,274 @@
     "repeat": 40
   },
   "sun": {
-    "position": "5 8 4",
-    "color": "#fff1dc",
-    "intensity": 0.6
+    "position": "-2.6 8 6.5",
+    "color": "#fff0d8",
+    "intensity": 1.7,
+    "_comment": "Over the child's shoulder and down into the windows: the animals are lit from the front and throw their shadows on their own sand. The walls and the ceiling throw none."
   },
   "light": {
-    "sky": "#efe9de",
-    "ground": "#b9a98c",
-    "intensity": 1.0
+    "sky": "#e6efe8",
+    "ground": "#7a8268",
+    "intensity": 0.45
   },
-  "shadows": false,
+  "shadows": true,
+  "shadow": {
+    "extent": 11,
+    "mapSize": 2048,
+    "centre": "0 0.6 -3.4"
+  },
   "start": {
-    "position": "0 1.2 0",
+    "position": "0 1.25 0",
     "facing": 0
   },
   "props": [
     {
-      "build": "room",
-      "position": "0 0 -3",
-      "rotation": "0 0 0",
+      "build": "reptilehouse",
+      "position": "0 0 0",
+      "contact": false
+    },
+    {
+      "build": "reptileglass",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realboulder",
+      "position": "-4.49 0.61 -4.1",
+      "rotation": "0 40 0",
+      "scale": "0.85 0.7 0.8",
+      "contact": false
+    },
+    {
+      "model": "realboulder",
+      "position": "-2.89 0.62 -4.25",
+      "rotation": "0 190 0",
+      "scale": "0.62 0.5 0.6",
+      "contact": false
+    },
+    {
+      "model": "realrocks",
+      "position": "-3.13 0.65 -3.4",
+      "rotation": "0 20 0",
+      "scale": "0.34 0.34 0.34",
+      "contact": false
+    },
+    {
+      "model": "realrocks",
+      "position": "-4.47 0.65 -3.45",
+      "rotation": "0 130 0",
+      "scale": "0.3 0.3 0.3",
+      "contact": false
+    },
+    {
+      "model": "realsnakeplant",
+      "position": "-2.93 0.65 -4.41",
+      "rotation": "0 30 0",
+      "scale": "0.62 0.62 0.62",
+      "contact": false
+    },
+    {
+      "model": "realsnakeplant",
+      "position": "-4.11 0.65 -4.47",
+      "rotation": "0 100 0",
+      "scale": "0.5 0.5 0.5",
+      "contact": false
+    },
+    {
+      "build": "oldbough",
+      "position": "-3.75 0.65 -2.95",
       "contact": false,
       "params": {
-        "width": 9,
-        "depth": 8,
-        "height": 2.9,
-        "windows": 0,
-        "doors": "",
-        "wall": "#dfe6e2",
-        "dado": "#b08a5a",
-        "floor": "#a4917a",
-        "trimColor": "#7d5a36"
+        "limbs": "-1.05 0.1 -1.4 0.05, -0.6 0.42 -1.45 0.04, 0 0.62 -1.42 0.032, 0.5 0.94 -1.4 0.016 | -0.3 0.52 -1.44 0.024, -0.24 0.85 -1.4 0.009",
+        "tint": "#d9c3a0",
+        "seed": 9
       }
     },
     {
-      "build": "fan",
-      "position": "0 2.9 -2.4",
-      "rotation": "0 0 0",
+      "build": "oldbough",
+      "position": "-1.25 0.65 -2.95",
       "contact": false,
       "params": {
-        "drop": 0.4,
-        "radius": 0.66,
-        "blades": 3,
-        "rpm": 40
+        "limbs": "-1.25 0.2 -0.95 0.1, -0.65 0.3 -0.82 0.085, 0.1 0.31 -0.8 0.08, 0.7 0.42 -0.86 0.06, 1.25 0.72 -1.05 0.035 | -0.65 0.3 -0.82 0.05, -0.82 0.72 -1 0.034, -0.72 1.2 -1.1 0.014 | 0.7 0.42 -0.86 0.035, 0.86 0.2 -0.7 0.02, 0.98 0.1 -0.6 0.008",
+        "tint": "#b9c79a",
+        "seed": 21
       }
+    },
+    {
+      "model": "realfern",
+      "position": "-1.97 0.63 -4.25",
+      "rotation": "0 20 0",
+      "scale": "0.5 0.5 0.5",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "-0.59 0.63 -4.3",
+      "rotation": "0 130 0",
+      "scale": "0.55 0.55 0.55",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "-1.23 0.63 -4.45",
+      "rotation": "0 220 0",
+      "scale": "0.48 0.48 0.48",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "-2.09 0.63 -3.45",
+      "rotation": "0 80 0",
+      "scale": "0.26 0.26 0.26",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "-0.37 0.63 -3.37",
+      "rotation": "0 300 0",
+      "scale": "0.24 0.24 0.24",
+      "contact": false
+    },
+    {
+      "model": "realbamboo",
+      "position": "-2.2 0.65 -4.45",
+      "rotation": "0 40 0",
+      "scale": "0.22 0.27 0.22",
+      "contact": false
+    },
+    {
+      "model": "realbamboo",
+      "position": "-0.27 0.65 -4.45",
+      "rotation": "0 200 0",
+      "scale": "0.2 0.26 0.2",
+      "contact": false
+    },
+    {
+      "model": "realboulder",
+      "position": "2.05 0.6 -4.37",
+      "rotation": "0 70 0",
+      "scale": "1.15 0.85 0.8",
+      "contact": false
+    },
+    {
+      "model": "realboulder",
+      "position": "0.41 0.59 -4.41",
+      "rotation": "0 250 0",
+      "scale": "0.95 1.05 0.8",
+      "contact": false
+    },
+    {
+      "model": "realboulder",
+      "position": "1.27 0.51 -4.47",
+      "rotation": "0 10 0",
+      "scale": "1.5 0.7 0.7",
+      "contact": false
+    },
+    {
+      "model": "realrocks",
+      "position": "2.09 0.65 -3.41",
+      "rotation": "0 60 0",
+      "scale": "0.36 0.36 0.36",
+      "contact": false
+    },
+    {
+      "model": "realrocks",
+      "position": "0.43 0.65 -3.31",
+      "rotation": "0 200 0",
+      "scale": "0.28 0.28 0.28",
+      "contact": false
+    },
+    {
+      "model": "realstump2",
+      "position": "0.27 0.62 -3.9",
+      "rotation": "0 20 0",
+      "scale": "0.24 0.24 0.24",
+      "contact": false
+    },
+    {
+      "build": "waterbody",
+      "position": "3.33 0.608 -3.87",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.44,
+        "stretch": 1.35,
+        "color": "#1f6f74",
+        "mud": "#8a7a55",
+        "rim": 0.12,
+        "trees": 0.4,
+        "flow": 0.02
+      }
+    },
+    {
+      "model": "reallotus",
+      "position": "3.01 0.705 -4.05",
+      "rotation": "0 40 0",
+      "scale": "0.5 0.5 0.5",
+      "contact": false
+    },
+    {
+      "model": "reallotus",
+      "position": "3.55 0.705 -4.21",
+      "rotation": "0 160 0",
+      "scale": "0.38 0.38 0.38",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "4.59 0.63 -4.4",
+      "rotation": "0 60 0",
+      "scale": "0.42 0.42 0.42",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "2.85 0.63 -4.45",
+      "rotation": "0 190 0",
+      "scale": "0.36 0.36 0.36",
+      "contact": false
+    },
+    {
+      "model": "realrocks",
+      "position": "4.65 0.65 -3.45",
+      "rotation": "0 100 0",
+      "scale": "0.34 0.34 0.34",
+      "contact": false
+    },
+    {
+      "model": "realboulder",
+      "position": "4.25 0.6 -4.45",
+      "rotation": "0 120 0",
+      "scale": "0.75 0.5 0.6",
+      "contact": false
+    },
+    {
+      "build": "tuckin",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "turtle",
+        "bones": "Head.001_013, ArmFront.R.001_01, ArmFront.L.001_07, ArmBack.R.001_04, ArmBack.L.001_010",
+        "peep": "Head.001_013",
+        "during": "4.1 8.2"
+      }
+    },
+    {
+      "model": "realpottedpalm",
+      "position": "-5.5 0 2.9",
+      "rotation": "0 20 0",
+      "scale": "1.25 1.25 1.25",
+      "contact": false
+    },
+    {
+      "model": "realpottedpalm",
+      "position": "5.5 0 2.9",
+      "rotation": "0 140 0",
+      "scale": "1.25 1.25 1.25",
+      "contact": false
     }
   ]
 }

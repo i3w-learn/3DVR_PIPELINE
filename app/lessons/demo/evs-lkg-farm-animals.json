@@ -2,63 +2,350 @@
   "id": "evs-lkg-farm-animals",
   "template": "identify",
   "stage": "outdoor",
-  "stageOverride": {},
+  "notes": "Three animals come home to the edge of a village in the evening, each as it is named. The cow walks in and a crow comes down on her back; the horse trots in and eats; the elephant walks to the pond, drinks and blows the water out in a spray. Each calls once the voice has finished. Every movement runs on the lesson's clock and stops on Pause (app/src/behaviours/perform.js). The words and their clips are the ones the lesson has always had. Written by tools/build/openground.js: change the layout there.",
+  "budget": {
+    "triangles": 190000,
+    "drawCalls": 140,
+    "distinctProps": 12,
+    "why": "A village green is the things on it: an old tree, two huts, hay, a fence, a pot, a stone and the far trees, where a place is allowed four models. One animal is shown at a time; the checker counts all three, and twice over because of the sun's shadows."
+  },
   "objects": [
+    {
+      "id": "wordCow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COW",
+        "height": 0.8,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8a3b12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.7 3.7 -6.2"
+    },
+    {
+      "id": "hindiCow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गाय",
+        "height": 0.56,
+        "card": "#fff3b0"
+      },
+      "position": "0.7 2.98 -6.2",
+      "arrive": "pop"
+    },
     {
       "id": "cow",
       "model": "zebu",
-      "position": "-1.8 0 -4.2",
-      "rotation": "0 25 0",
-      "clip": "Armature|CombinedAnim|Base Layer.001"
+      "position": "-3.5 0 -5.6",
+      "scale": "1.15 1.15 1.15",
+      "contact": false,
+      "perform": {
+        "calls": 3.4,
+        "moves": {
+          "walk": {"clip": "Armature|CombinedAnim|Base Layer.003", "speed": 0.95},
+          "stand": {"clip": "Armature|CombinedAnim|Base Layer.001", "speed": 0.8}
+        },
+        "play": [
+          {"t": 0, "move": "walk"},
+          {"t": 2.8, "move": "stand", "fade": 0.45}
+        ],
+        "path": [
+          {"t": 0, "at": [-3.5, 0, -5.6], "yaw": 66},
+          {"t": 1.4, "at": [-2.05, 0, -5], "yaw": 62},
+          {"t": 2.9, "at": [-0.55, 0, -4.35], "yaw": 54, "stop": true},
+          {"t": 4.6, "at": [-0.4, 0, -4.25], "yaw": 46, "stop": true},
+          {"t": 12, "at": [-0.4, 0, -4.25], "yaw": 46, "stop": true}
+        ]
+      },
+      "sound": "cow.mp3"
+    },
+    {
+      "id": "crow",
+      "model": "realcrow",
+      "position": "6.5 4.6 -11",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "loop": [6.4, 13.4],
+        "moves": {
+          "fly": {"clip": "root|TakeOff", "from": 7.44, "to": 8.31, "speed": 1.8},
+          "flare": {"clip": "root|TakeOff", "from": 10.05, "to": 10.4, "speed": 0.8, "once": true},
+          "look": {"clip": "root|TakeOff", "from": 0.2, "to": 4.2, "speed": 1}
+        },
+        "play": [
+          {"t": 0, "move": "fly"},
+          {"t": 4.6, "move": "flare", "fade": 0.2},
+          {"t": 5.1, "move": "look", "fade": 0.3}
+        ],
+        "path": [
+          {"t": 0, "at": [6.5, 4.6, -11], "yaw": -60},
+          {"t": 2.6, "at": [4.4, 3.6, -8], "yaw": -62},
+          {"t": 4.2, "at": [1.6, 2.2, -5.4], "yaw": -72, "pitch": -6},
+          {"t": 5, "at": [-0.63, 1.36, -4.46], "yaw": -50, "pitch": -18, "stop": true},
+          {"t": 5.5, "at": [-0.63, 1.36, -4.46], "yaw": -42, "stop": true},
+          {"t": 6.4, "at": [-0.63, 1.36, -4.46], "yaw": -42, "stop": true},
+          {"t": 9, "at": [-0.63, 1.36, -4.46], "yaw": -42, "stop": true, "arc": 0.07},
+          {"t": 9.3, "at": [-0.63, 1.36, -4.46], "yaw": 60, "stop": true},
+          {"t": 13, "at": [-0.63, 1.36, -4.46], "yaw": 60, "stop": true, "arc": 0.07},
+          {"t": 13.4, "at": [-0.63, 1.36, -4.46], "yaw": -42, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "cowDust",
+      "build": "dusttrail",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "cow",
+        "long": 1.7
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordHorse",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HORSE",
+        "height": 0.8,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1b5e9b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.7 3.7 -6.2"
+    },
+    {
+      "id": "hindiHorse",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घोड़ा",
+        "height": 0.56,
+        "card": "#fff3b0"
+      },
+      "position": "0.7 2.98 -6.2",
+      "arrive": "pop"
     },
     {
       "id": "horse",
       "model": "realhorse",
-      "position": "1.9 0 -4.8",
-      "rotation": "0 -20 0",
-      "clip": "Skeleton|1 Ilde"
+      "position": "3.9 0 -6.6",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "perform": {
+        "calls": 3.2,
+        "moves": {
+          "trot": {"clip": "Skeleton|Walk", "speed": 1.75},
+          "stand": {"clip": "Skeleton|1 Ilde", "speed": 1},
+          "eat": {"clip": "Skeleton|6 Eat", "from": 0, "to": 6.6, "speed": 1}
+        },
+        "play": [
+          {"t": 0, "move": "trot"},
+          {"t": 2.45, "move": "stand", "fade": 0.4},
+          {"t": 5.6, "move": "eat", "fade": 0.6}
+        ],
+        "path": [
+          {"t": 0, "at": [3.9, 0, -6.6], "yaw": -62},
+          {"t": 1.2, "at": [2.15, 0, -5.6], "yaw": -60},
+          {"t": 2.5, "at": [0.5, 0, -4.55], "yaw": -48, "stop": true},
+          {"t": 3.4, "at": [0.35, 0, -4.45], "yaw": -40, "stop": true},
+          {"t": 12, "at": [0.35, 0, -4.45], "yaw": -40, "stop": true}
+        ]
+      },
+      "sound": "horse.mp3"
+    },
+    {
+      "id": "horseDust",
+      "build": "dusttrail",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "horse",
+        "long": 1.8,
+        "count": 46,
+        "to": 1.2
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordElephant",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ELEPHANT",
+        "height": 0.7,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#6a3fa0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.7 3.7 -6.2"
+    },
+    {
+      "id": "hindiElephant",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथी",
+        "height": 0.56,
+        "card": "#fff3b0"
+      },
+      "position": "0.7 2.98 -6.2",
+      "arrive": "pop"
     },
     {
       "id": "elephant",
       "model": "realelephant",
-      "position": "0 0 -8.5",
-      "rotation": "0 8 0",
-      "clip": "Stand_01"
+      "position": "4.5 0 -8.6",
+      "scale": "0.92 0.92 0.92",
+      "contact": false,
+      "perform": {
+        "calls": 9.2,
+        "loop": [3.2, 13.6],
+        "moves": {
+          "walk": {"clip": "Loco_WalkSlow", "speed": 1.25},
+          "dip": {"clip": "Stand_01", "from": 4.4, "to": 6.5, "speed": 0.95, "once": true},
+          "blow": {"clip": "Stand_01", "from": 8.6, "to": 10.1, "speed": 1.1, "once": true},
+          "hold": {"clip": "Stand_01", "from": 9.8, "to": 10.25, "speed": 0.35, "back": true},
+          "stand": {"clip": "Stand_01", "from": 10.2, "to": 13.2, "speed": 0.8, "back": true}
+        },
+        "play": [
+          {"t": 0, "move": "walk"},
+          {"t": 3, "move": "dip", "fade": 0.4},
+          {"t": 5.4, "move": "blow", "fade": 0.35},
+          {"t": 6.8, "move": "hold", "fade": 0.25},
+          {"t": 9, "move": "stand", "fade": 0.6}
+        ],
+        "path": [
+          {"t": 0, "at": [4.5, 0, -8.6], "yaw": -78},
+          {"t": 1.6, "at": [2.8, 0, -8.05], "yaw": -74},
+          {"t": 3.1, "at": [1.15, 0, -7.6], "yaw": -70, "stop": true},
+          {"t": 3.2, "at": [1.15, 0, -7.6], "yaw": -70, "stop": true},
+          {"t": 13.6, "at": [1.15, 0, -7.6], "yaw": -70, "stop": true}
+        ]
+      },
+      "sound": "elephant.mp3"
+    },
+    {
+      "id": "elephantDust",
+      "build": "dusttrail",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "elephant",
+        "long": 2.6,
+        "wide": 1.2,
+        "count": 40,
+        "to": 1.4
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "elephantSpray",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "during": "6.5 8.8",
+        "loop": "3.2 13.6",
+        "drops": 190,
+        "size": 0.075,
+        "high": 1.25,
+        "wide": 0.8,
+        "fall": 0.9420000000000001,
+        "aim": "-1.5 -0.35",
+        "rings": 0,
+        "seed": 3
+      },
+      "position": "-1.28 1.02 -6.75"
+    },
+    {
+      "id": "pondRings",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "during": "7 9.2",
+        "loop": "3.2 13.6",
+        "drops": 8,
+        "size": 0.02,
+        "high": 0.14,
+        "wide": 0.6,
+        "rings": 5,
+        "across": 2.2,
+        "seed": 6
+      },
+      "position": "-2.68 0.078 -7.25"
     }
   ],
   "steps": [
     {
-      "highlight": "cow",
-      "audio": "cow.mp3",
-      "duration": 6000,
+      "duration": 11000,
       "script": {
         "en": "This is a cow.",
         "hi": "यह गाय है।",
         "mr": "ही गाय आहे.",
         "or": "ଏହା ଏକ ଗାଈ।"
-      }
+      },
+      "audio": "cow.mp3",
+      "show": [
+        "wordCow",
+        "hindiCow",
+        "cow",
+        "crow",
+        "cowDust"
+      ]
     },
     {
-      "highlight": "horse",
-      "audio": "horse.mp3",
-      "duration": 6000,
+      "duration": 11000,
       "script": {
         "en": "This is a horse.",
         "hi": "यह घोड़ा है।",
         "mr": "हा घोडा आहे.",
         "or": "ଏହା ଏକ ଘୋଡ଼ା।"
-      }
+      },
+      "audio": "horse.mp3",
+      "show": [
+        "wordHorse",
+        "hindiHorse",
+        "horse",
+        "horseDust"
+      ]
     },
     {
-      "highlight": "elephant",
-      "audio": "elephant.mp3",
-      "duration": 6000,
+      "duration": 13500,
       "script": {
         "en": "This is an elephant.",
         "hi": "यह हाथी है।",
         "mr": "हा हत्ती आहे.",
         "or": "ଏହା ଏକ ହାତୀ।"
-      }
+      },
+      "audio": "elephant.mp3",
+      "show": [
+        "wordElephant",
+        "hindiElephant",
+        "elephant",
+        "elephantDust",
+        "elephantSpray",
+        "pondRings"
+      ]
     }
   ]
 }

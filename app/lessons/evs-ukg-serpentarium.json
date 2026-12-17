@@ -1,202 +1,563 @@
 {
   "id": "evs-ukg-serpentarium",
-  "template": "match",
+  "template": "identify",
   "stage": "vivarium",
   "gate": {
     "signedOff": false,
     "needs": "fear-response test with real children before release; confirm the teacher's blackout button is within reach throughout"
   },
+  "notes": "A reptile house: four lit windows in the wall of a dim gallery. LOCKED until it has been tried with real children (`gate`). All four windows first; then the glass, with two boards (look; do not knock); then the child is walked along the wall and stood before one window at a time, which brightens as the others go dark, while its animal shows what is said of it: the cobra comes up and spreads its hood, the green snake looks about on its branch, the lizard walks, the turtle goes in under its shell and looks out again. The last step is about a snake met outside, and shows none: three boards light up as the voice says them (do not touch it, go away slowly, tell a grown-up). Nothing moves quickly, nothing turns to the child, and nothing is ever on this side of the glass. The animals live in their windows all through the lesson; a step changes only the name and the boards. Every movement runs on the lesson's clock and stops on Pause. The words and their clips are as they were. Layout and place come from tools/build/snakehouse.js: change them there.",
+  "budget": {
+    "triangles": 250000,
+    "drawCalls": 150,
+    "distinctProps": 11,
+    "why": "Four small countries stand behind the glass at once (stones, branches, ferns, bamboo, a pool), where a place is allowed four models: an empty case is what this lesson had, and it said nothing about where each animal lives. A child sees one of them close and the others through darkened panes."
+  },
   "objects": [
     {
-      "id": "tank1",
-      "build": "tank",
+      "id": "wordHello1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 1.8,
-        "height": 1.1,
-        "depth": 1,
-        "stand": 0.7
+        "char": "SNAKE",
+        "height": 0.39,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#e8b23a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-3.225 0.000 -4.600",
-      "name": {
-        "en": "Glass",
-        "hi": "शीशा"
-      }
+      "position": "-1.114 2.46 -2.75"
+    },
+    {
+      "id": "wordHello2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOUSE",
+        "height": 0.39,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#e8b23a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.063 2.46 -2.75"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सर्प-घर",
+        "height": 0.25,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.17 -2.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGlass",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GLASS",
+        "height": 0.31,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7fd0e0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.52 -2.75"
+    },
+    {
+      "id": "hindiGlass",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शीशा",
+        "height": 0.25,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.23 -2.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "glassBoards",
+      "build": "reptileboards",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "step": 2,
+        "y": 1.42,
+        "z": -1.75,
+        "size": 0.86
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordCobra",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COBRA",
+        "height": 0.31,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#e0b070",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-3.75 2.46 -2.75"
+    },
+    {
+      "id": "hindiCobra",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नाग",
+        "height": 0.25,
+        "card": "#fff3b0"
+      },
+      "position": "-3.75 2.17 -2.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGreensnake1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GREEN",
+        "height": 0.21,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8fd14f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.822 2.46 -2.75"
+    },
+    {
+      "id": "wordGreensnake2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SNAKE",
+        "height": 0.21,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8fd14f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.678 2.46 -2.75"
+    },
+    {
+      "id": "hindiGreensnake",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हरा साँप",
+        "height": 0.25,
+        "card": "#fff3b0"
+      },
+      "position": "-1.25 2.17 -2.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordLizard",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LIZARD",
+        "height": 0.31,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#f0954a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.25 2.46 -2.75"
+    },
+    {
+      "id": "hindiLizard",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छिपकली",
+        "height": 0.25,
+        "card": "#fff3b0"
+      },
+      "position": "1.25 2.17 -2.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTurtle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TURTLE",
+        "height": 0.31,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5fc7b0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3.75 2.46 -2.75"
+    },
+    {
+      "id": "hindiTurtle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कछुआ",
+        "height": 0.25,
+        "card": "#fff3b0"
+      },
+      "position": "3.75 2.17 -2.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordOutside1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "A",
+        "height": 0.22,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#ff8a5c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.382 2.5 -2.75"
+    },
+    {
+      "id": "wordOutside2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SNAKE",
+        "height": 0.22,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#ff8a5c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.634 2.5 -2.75"
+    },
+    {
+      "id": "wordOutside3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OUTSIDE",
+        "height": 0.22,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#ff8a5c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.748 2.5 -2.75"
+    },
+    {
+      "id": "hindiOutside",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाहर साँप दिखे तो",
+        "height": 0.25,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.21 -2.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "outsideBoards",
+      "build": "reptileboards",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "step": 7,
+        "y": 1.46,
+        "z": -2.2,
+        "size": 0.9
+      },
+      "position": "0 0 0"
     },
     {
       "id": "cobra",
       "model": "realcobra",
-      "position": "-3.225 0.770 -4.550",
-      "rotation": "0 95 0",
-      "ring": 0.75,
-      "scale": "0.850 0.850 0.850",
-      "name": {
-        "en": "Cobra",
-        "hi": "नाग"
-      }
-    },
-    {
-      "id": "tank2",
-      "build": "tank",
-      "params": {
-        "width": 1.8,
-        "height": 1.1,
-        "depth": 1,
-        "stand": 0.7
+      "position": "-3.69 0.65 -3.87",
+      "scale": "1.42 1.42 1.42",
+      "contact": false,
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-3.69, 0.65, -3.87], "yaw": 10, "stop": true}
+        ]
       },
-      "position": "-1.075 0.000 -4.600",
-      "name": {
-        "en": "Glass",
-        "hi": "शीशा"
+      "flex": {
+        "kind": "hood",
+        "from": 0.1,
+        "to": 0.46,
+        "at": "-0.08 0.2",
+        "amount": 0.035,
+        "period": 4.6,
+        "looks": "0 0.25, 3 0.55, 4.6 1, 11.5 0.8",
+        "tint": "1.85 1.65 1.35"
       }
     },
     {
       "id": "greensnake",
       "model": "realgreensnake",
-      "position": "-1.075 0.770 -4.550",
-      "rotation": "0 73 0",
-      "ring": 0.75,
-      "scale": "1.100 1.100 1.100",
-      "name": {
-        "en": "Snake",
-        "hi": "साँप"
-      }
-    },
-    {
-      "id": "tank3",
-      "build": "tank",
-      "params": {
-        "width": 1.8,
-        "height": 1.1,
-        "depth": 1,
-        "stand": 0.7
+      "position": "-1.23 1.01 -3.75",
+      "scale": "2.15 2.15 2.15",
+      "contact": false,
+      "perform": {
+        "loop": [0, 16],
+        "path": [
+          {"t": 0, "at": [-1.23, 1.01, -3.75], "yaw": -8, "pitch": 13, "stop": true},
+          {"t": 4, "at": [-1.13, 1.015, -3.75], "yaw": 4, "pitch": 13, "size": 1.015, "stop": true},
+          {"t": 8, "at": [-1.05, 1.01, -3.75], "yaw": 16, "pitch": 13, "stop": true},
+          {"t": 12, "at": [-1.15, 1.015, -3.75], "yaw": 4, "pitch": 13, "size": 1.015, "stop": true},
+          {"t": 16, "at": [-1.23, 1.01, -3.75], "yaw": -8, "pitch": 13, "stop": true}
+        ]
       },
-      "position": "1.075 0.000 -4.600",
-      "name": {
-        "en": "Glass",
-        "hi": "शीशा"
+      "flex": {
+        "kind": "head",
+        "from": 0.085,
+        "to": 0.15,
+        "at": "0 0",
+        "looks": "0 -14, 1.4 10, 3.4 -18, 5.2 14, 7.4 -8, 9.4 12",
+        "every": 12,
+        "tint": "0.72 1.3 0.62"
       }
     },
     {
       "id": "lizard",
       "model": "reallizard",
-      "position": "1.075 0.770 -4.550",
-      "rotation": "0 47 0",
-      "ring": 0.75,
-      "scale": "3.200 3.200 3.200",
-      "name": {
-        "en": "Lizard",
-        "hi": "छिपकली"
-      }
-    },
-    {
-      "id": "tank4",
-      "build": "tank",
-      "params": {
-        "width": 1.8,
-        "height": 1.1,
-        "depth": 1,
-        "stand": 0.7
-      },
-      "position": "3.225 0.000 -4.600",
-      "name": {
-        "en": "Glass",
-        "hi": "शीशा"
+      "position": "0.83 0.66 -3.7",
+      "scale": "4.1 4.1 4.1",
+      "contact": false,
+      "perform": {
+        "loop": [0, 18],
+        "moves": {
+          "rest": {"clip": "Armature|idle", "speed": 0.7},
+          "walk": {"clip": "Armature|WALK.002", "speed": 0.8}
+        },
+        "play": [
+          {"t": 0, "move": "rest"},
+          {"t": 2.1, "move": "walk", "fade": 0.4},
+          {"t": 5.5, "move": "rest", "fade": 0.4},
+          {"t": 8.2, "move": "walk", "fade": 0.4},
+          {"t": 17.7, "move": "rest", "fade": 0.3}
+        ],
+        "path": [
+          {"t": 0, "at": [0.83, 0.66, -3.7], "yaw": 78, "stop": true},
+          {"t": 2.2, "at": [0.83, 0.66, -3.7], "yaw": 78, "stop": true},
+          {"t": 5.6, "at": [1.59, 0.665, -3.67], "yaw": 84, "stop": true},
+          {"t": 8.2, "at": [1.59, 0.665, -3.67], "yaw": 70, "stop": true},
+          {"t": 9.8, "at": [1.71, 0.68, -3.9], "yaw": 180},
+          {"t": 11.2, "at": [1.49, 0.685, -4.03], "yaw": 262},
+          {"t": 14.4, "at": [0.75, 0.68, -3.97], "yaw": 276},
+          {"t": 16.2, "at": [0.63, 0.665, -3.79], "yaw": 400},
+          {"t": 18, "at": [0.83, 0.66, -3.7], "yaw": 438, "stop": true}
+        ]
       }
     },
     {
       "id": "turtle",
       "model": "realturtle",
-      "position": "3.000 0.840 -4.600",
-      "rotation": "0 70 0",
-      "ring": 0.75,
-      "scale": "0.800 0.800 0.800",
-      "name": {
-        "en": "Turtle",
-        "hi": "कछुआ"
-      },
-      "clip": "Armature|Tortue Anim",
-      "clipSpeed": 0.7
+      "position": "4.05 0.65 -3.67",
+      "scale": "1.12 1.12 1.12",
+      "contact": false,
+      "perform": {
+        "loop": [0, 23],
+        "moves": {
+          "slow": {"clip": "Armature|Tortue Anim", "from": 4.1, "to": 5.2, "speed": 0.22, "back": true}
+        },
+        "play": [
+          {"t": 0, "move": "slow"}
+        ],
+        "path": [
+          {"t": 0, "at": [4.05, 0.65, -3.67], "yaw": -52, "stop": true},
+          {"t": 23, "at": [4.05, 0.65, -3.67], "yaw": -52, "stop": true}
+        ]
+      }
     }
   ],
   "steps": [
     {
-      "duration": 10000,
+      "duration": 10500,
       "script": {
         "hi": "यह सर्प-घर है। यहाँ साँप और दूसरे रेंगने वाले जानवर शीशे के पीछे रहते हैं।",
         "en": "This is the snake house. Snakes and other reptiles live here, behind glass.",
         "mr": "हे सर्पालय आहे. इथे साप आणि इतर सरपटणारे प्राणी काचेच्या मागे राहतात.",
         "or": "ଏହା ସାପ ଘର। ଏଠି ସାପ ଆଉ ଅନ୍ୟ ସରୀସୃପମାନେ କାଚ ପଛରେ ରହନ୍ତି।"
       },
-      "audio": "evs-ukg-serpentarium-s01.mp3"
+      "audio": "evs-ukg-serpentarium-s01.mp3",
+      "stand": "0 0 0.9",
+      "show": [
+        "wordHello1",
+        "wordHello2",
+        "hindiHello",
+        "cobra",
+        "greensnake",
+        "lizard",
+        "turtle"
+      ]
     },
     {
-      "highlight": "tank1",
-      "duration": 9500,
+      "duration": 10500,
       "script": {
         "hi": "शीशा हमें सुरक्षित रखता है। हम सिर्फ़ देखते हैं, शीशे को थपथपाते नहीं।",
         "en": "The glass keeps us safe. We only look. We do not tap on the glass.",
         "mr": "काच आपल्याला सुरक्षित ठेवते. आपण फक्त बघतो. काचेवर टकटक करत नाही.",
         "or": "କାଚ ଆମକୁ ନିରାପଦ ରଖେ। ଆମେ କେବଳ ଦେଖୁ। କାଚକୁ ଠକ ଠକ କରୁ ନାହିଁ।"
       },
-      "audio": "evs-ukg-serpentarium-s02.mp3"
+      "audio": "evs-ukg-serpentarium-s02.mp3",
+      "stand": "0 0 0.9",
+      "show": [
+        "wordGlass",
+        "hindiGlass",
+        "glassBoards",
+        "cobra",
+        "greensnake",
+        "lizard",
+        "turtle"
+      ]
     },
     {
-      "highlight": "cobra",
-      "partner": "tank1",
-      "duration": 9000,
+      "duration": 12500,
       "script": {
         "hi": "यह नाग है। यह अपना फन फैलाता है। नाग ज़हरीला होता है।",
         "en": "This is a cobra. It spreads its hood. The cobra is poisonous.",
         "mr": "हा नाग आहे. तो आपला फणा काढतो. नाग विषारी असतो.",
         "or": "ଏହା ଏକ ନାଗ ସାପ। ଏହା ନିଜ ଫଣା ଟେକେ। ନାଗ ସାପ ବିଷାକ୍ତ।"
       },
-      "audio": "evs-ukg-serpentarium-s03.mp3"
+      "audio": "evs-ukg-serpentarium-s03.mp3",
+      "stand": "-3.75 0 -0.55",
+      "show": [
+        "wordCobra",
+        "hindiCobra",
+        "cobra",
+        "greensnake",
+        "lizard",
+        "turtle"
+      ]
     },
     {
-      "highlight": "greensnake",
-      "partner": "tank2",
-      "duration": 9000,
+      "duration": 10500,
       "script": {
         "hi": "यह हरा साँप है। यह पेड़ों पर रहता है।",
         "en": "This is a green snake. It lives in trees.",
         "mr": "हा हिरवा साप आहे. तो झाडांवर राहतो.",
         "or": "ଏହା ଏକ ସବୁଜ ସାପ। ଏହା ଗଛରେ ରହେ।"
       },
-      "audio": "evs-ukg-serpentarium-s04.mp3"
+      "audio": "evs-ukg-serpentarium-s04.mp3",
+      "stand": "-1.25 0 -0.55",
+      "show": [
+        "wordGreensnake1",
+        "wordGreensnake2",
+        "hindiGreensnake",
+        "cobra",
+        "greensnake",
+        "lizard",
+        "turtle"
+      ]
     },
     {
-      "highlight": "lizard",
-      "partner": "tank3",
-      "duration": 9000,
+      "duration": 11000,
       "script": {
         "hi": "यह छिपकली है। इसके चार पैर और एक लंबी पूँछ है।",
         "en": "This is a lizard. It has four legs and a long tail.",
         "mr": "हा सरडा आहे. त्याला चार पाय आणि लांब शेपूट असतं.",
         "or": "ଏହା ଏକ ଝିଟିପିଟି। ଏହାର ଚାରୋଟି ଗୋଡ଼ ଆଉ ଗୋଟିଏ ଲମ୍ବା ଲାଞ୍ଜ ଥାଏ।"
       },
-      "audio": "evs-ukg-serpentarium-s05.mp3"
+      "audio": "evs-ukg-serpentarium-s05.mp3",
+      "stand": "1.25 0 -0.55",
+      "show": [
+        "wordLizard",
+        "hindiLizard",
+        "cobra",
+        "greensnake",
+        "lizard",
+        "turtle"
+      ]
     },
     {
-      "highlight": "turtle",
-      "partner": "tank4",
-      "duration": 9000,
+      "duration": 11500,
       "script": {
         "hi": "यह कछुआ है। यह अपने खोल में छिप जाता है।",
         "en": "This is a turtle. It hides inside its shell.",
         "mr": "हे कासव आहे. ते आपल्या कवचात लपतं.",
         "or": "ଏହା ଏକ କଇଁଛ। ଏହା ନିଜ ଖୋଳ ଭିତରେ ଲୁଚେ।"
       },
-      "audio": "evs-ukg-serpentarium-s06.mp3"
+      "audio": "evs-ukg-serpentarium-s06.mp3",
+      "stand": "3.75 0 -0.55",
+      "show": [
+        "wordTurtle",
+        "hindiTurtle",
+        "cobra",
+        "greensnake",
+        "lizard",
+        "turtle"
+      ]
     },
     {
-      "duration": 12500,
+      "duration": 14500,
       "script": {
         "hi": "अगर बाहर कहीं साँप दिखे — उसे छूना नहीं, पास नहीं जाना। धीरे से दूर हटो और किसी बड़े को बताओ।",
         "en": "If you ever see a snake outside — do not touch it, do not go near. Move away slowly and tell a grown-up.",
         "mr": "बाहेर कुठे साप दिसला — तर त्याला हात लावू नका, जवळ जाऊ नका. हळूच दूर व्हा आणि मोठ्या माणसाला सांगा.",
         "or": "ବାହାରେ କେଉଁଠି ସାପ ଦେଖିଲେ — ତାକୁ ଛୁଅଁ ନାହିଁ, ପାଖକୁ ଯାଅ ନାହିଁ। ଧୀରେ ଦୂରେଇ ଯାଅ ଆଉ ଜଣେ ବଡ଼ଙ୍କୁ କୁହ।"
       },
-      "audio": "evs-ukg-serpentarium-s07.mp3"
+      "audio": "evs-ukg-serpentarium-s07.mp3",
+      "stand": "0 0 0.35",
+      "show": [
+        "wordOutside1",
+        "wordOutside2",
+        "wordOutside3",
+        "hindiOutside",
+        "outsideBoards",
+        "cobra",
+        "greensnake",
+        "lizard",
+        "turtle"
+      ]
     }
   ]
 }

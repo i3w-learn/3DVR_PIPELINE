@@ -30,6 +30,8 @@
  *   calls  the second at which it makes its own noise (the lesson object's
  *          `sound`), once each time it is shown. After the voice has finished:
  *          an animal does not talk over the sentence about it.
+ *   tint   [red, green, blue]: how much of its own colours it is drawn with (1 is
+ *          as it is): a young one, paler than its mother, from the one model.
  *   loop   [from, to]: after second `to` it goes back to second `from`, for a
  *          step that is held longer than the part lasts.
  *
@@ -187,7 +189,11 @@ AFRAME.registerComponent('perform', {
     // wing that vanishes at the edge of the view is worse than one drawn for nothing.
     model.traverse((o) => { if (o.isSkinnedMesh) o.frustumCulled = false; });
 
-    const { moves = {} } = this.score;
+    const { moves = {}, tint } = this.score;
+    if (tint && !this.tinted) {
+      this.tinted = new THREE.Color().setRGB(...tint, THREE.LinearSRGBColorSpace);
+      model.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.color?.multiply(this.tinted); } });
+    }
     const names = Object.keys(moves);
     if (!names.length) return;
     this.mixer = new THREE.AnimationMixer(model);

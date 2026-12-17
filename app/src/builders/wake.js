@@ -7,6 +7,9 @@
  *   splash  drops thrown up, falling back, and the rings where they land: a
  *           penguin going in, or a sparrow shaking itself in a bird bath
  *
+ *   dusttrail   the dust an animal's feet lift from a dry path, hanging a
+ *           moment behind it
+ *
  * Without them a duck on a pond slides over glass. The ripples are what says
  * the water is wet and the duck is in it.
  *
@@ -188,6 +191,8 @@ AFRAME.registerComponent('splash', {
     wide: { type: 'number', default: 0.8 },
     /** How far below where they start the drops land: the bird bath is a metre up, the sea is not. */
     fall: { type: 'number', default: 0 },
+    /** Metres the drops are carried to one side and away as they fall, "x z": a spray blown out of a trunk, not a splash. */
+    aim: { type: 'vec2', default: { x: 0, y: 0 } },
     /** Rings on the water where it happened; 0 for none. */
     rings: { type: 'int', default: 4 },
     across: { type: 'number', default: 2.4 },
@@ -196,7 +201,7 @@ AFRAME.registerComponent('splash', {
   },
 
   init() {
-    const { drops, size: across, color, rings, seed, high, wide, fall, during, loop } = this.data;
+    const { drops, size: across, color, rings, seed, high, wide, fall, during, loop, aim } = this.data;
     const random = seeded(seed);
     [this.from = 0, this.to = this.from] = during.trim().split(/\s+/).map(Number);
     this.loop = loop.trim() ? loop.trim().split(/\s+/).map(Number) : null;
@@ -215,7 +220,8 @@ AFRAME.registerComponent('splash', {
       // How long it is in the air: up, and down to where it lands.
       const air = (rise + Math.sqrt(rise * rise + 2 * GRAVITY * fall)) / GRAVITY;
       const out = (wide * (0.2 + 0.8 * Math.sqrt(random()))) / air;
-      return { vx: Math.cos(angle) * out, vz: Math.sin(angle) * out, rise, air, late: random(), big: 0.5 + random() * 0.8 };
+      const push = 0.75 + random() * 0.5;
+      return { vx: Math.cos(angle) * out + (aim.x * push) / air, vz: Math.sin(angle) * out + (aim.y * push) / air, rise, air, late: random(), big: 0.5 + random() * 0.8 };
     });
 
     const group = new THREE.Group();
@@ -267,6 +273,81 @@ AFRAME.registerComponent('splash', {
 
   remove() {
     this.el.getObject3D('mesh').traverse((one) => { one.geometry?.dispose(); one.material?.dispose(); });
+    this.el.removeObject3D('mesh');
+  },
+});
+
+/* ---------------------------------------------------------------- dusttrail */
+
+let dustPicture = null;
+function softDot() {
+  if (dustPicture) return dustPicture;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  const soft = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  soft.addColorStop(0, 'rgba(255,255,255,0.8)'); soft.addColorStop(0.45, 'rgba(255,255,255,0.35)'); soft.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = soft; ctx.fillRect(0, 0, 64, 64);
+  dustPicture = new THREE.CanvasTexture(canvas);
+  return dustPicture;
+}
+
+AFRAME.registerComponent('dusttrail', {
+  schema: {
+    /** The id of the walker: a lesson object with a `perform`. Dust rises only while it is going somewhere. */
+    of: { type: 'string' },
+    count: { type: 'int', default: 36 },
+    life: { type: 'number', default: 1.9 },
+    /** Metres across a puff when it is lifted and when it is gone, and how wide the walker's feet are apart. */
+    from: { type: 'number', default: 0.25 },
+    to: { type: 'number', default: 1 },
+    wide: { type: 'number', default: 0.5 },
+    long: { type: 'number', default: 1.2 },
+    color: { type: 'color', default: '#e2c79a' },
+    opacity: { type: 'number', default: 0.34 },
+    seed: { type: 'int', default: 4 },
+  },
+
+  init() {
+    const { count, color, opacity, seed } = this.data;
+    const random = seeded(seed);
+    // Puffs that lie up against the eye: flat cards would be seen edge-on from a child's height.
+    this.mesh = batch(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: softDot(), color, transparent: true, opacity, depthWrite: false }), count);
+    this.mesh.renderOrder = 3;
+    this.each = Array.from({ length: count }, () => ({ x: random() - 0.5, z: random() - 0.5, up: 0.2 + random() * 0.6 }));
+    this.at = { x: 0, y: 0, z: 0 };
+    this.next = { x: 0, y: 0, z: 0 };
+    this.el.setObject3D('mesh', this.mesh);
+  },
+
+  tick() {
+    if (!this.el.object3D.visible) return;
+    if (!this.read) {
+      const score = document.getElementById(this.data.of)?.getAttribute('perform');
+      if (!score) return;
+      this.read = readPath(JSON.parse(score));
+    }
+    const { count, life, from, to, wide, long } = this.data;
+    const every = life / count, now = stepSeconds(), latest = Math.floor(now / every);
+    this.el.sceneEl.camera.getWorldQuaternion(flat);
+    for (let k = 0; k < count; k += 1) {
+      const n = latest - k, made = n * every, one = this.each[((n % count) + count) % count];
+      const part = partSecond(this.read.loop, Math.max(0, made));
+      placeAt(this.read, part, this.at);
+      placeAt(this.read, part + 0.1, this.next);
+      const pace = Math.hypot(this.next.x - this.at.x, this.next.z - this.at.z) / 0.1;
+      const u = (now - made) / life;
+      if (pace < 0.15 || u >= 1) { rest(this.mesh, k, this.at.x, 0.1, this.at.z); continue; }
+      put(this.mesh, k, this.at.x + one.x * wide + one.z * long * 0.3, 0.08 + one.up * u * 0.7, this.at.z + one.z * long, from + (to - from) * Math.sqrt(u), clamp01(u * 7) * (1 - u) ** 1.2 * Math.min(1, pace), 0.7 * (from + (to - from) * Math.sqrt(u)));
+    }
+    flat.identity();
+    this.mesh.instanceMatrix.needsUpdate = true;
+    this.mesh.there.needsUpdate = true;
+  },
+
+  remove() {
+    this.mesh.geometry.dispose();
+    this.mesh.material.dispose();
     this.el.removeObject3D('mesh');
   },
 });

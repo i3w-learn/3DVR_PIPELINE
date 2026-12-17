@@ -48,13 +48,13 @@ import { direct, mergeParts, place, rod } from './terrain.js';
 const CEILING = '#f6f3ec', STONE = '#f1ede2', CUPBOARD = '#b77c46', PANEL = '#cf9560', SKIRT = '#7a4c2a';
 const WHITE = '#fbfbf8', STEEL = '#ffffff';
 
-const box = (w, h, d, x, y, z, color, turn = {}) => ({ geometry: new THREE.BoxGeometry(w, h, d), matrix: place(x, y, z, turn), color });
+export const box = (w, h, d, x, y, z, color, turn = {}) => ({ geometry: new THREE.BoxGeometry(w, h, d), matrix: place(x, y, z, turn), color });
 /** A box from its two opposite corners. */
-const block = (x0, x1, y0, y1, z0, z1, color) => box(x1 - x0, y1 - y0, z1 - z0, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, color);
+export const block = (x0, x1, y0, y1, z0, z1, color) => box(x1 - x0, y1 - y0, z1 - z0, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, color);
 /** A round thing standing on its end: its two radii, how tall, and its middle. */
-const drum = (top, foot, h, x, y, z, color, turn = {}, sides = 16) => ({ geometry: new THREE.CylinderGeometry(top, foot, h, sides), matrix: place(x, y, z, turn), color });
+export const drum = (top, foot, h, x, y, z, color, turn = {}, sides = 16) => ({ geometry: new THREE.CylinderGeometry(top, foot, h, sides), matrix: place(x, y, z, turn), color });
 /** A thing turned like a pot, from its outline (`radius, height` from the bottom up). */
-const pot = (outline, x, y, z, color, turn = {}, sides = 32) => ({ geometry: new THREE.LatheGeometry(outline.map(([r, h]) => new THREE.Vector2(r, h)), sides), matrix: place(x, y, z, turn), color });
+export const pot = (outline, x, y, z, color, turn = {}, sides = 32) => ({ geometry: new THREE.LatheGeometry(outline.map(([r, h]) => new THREE.Vector2(r, h)), sides), matrix: place(x, y, z, turn), color });
 
 /* ---------------------------------------------------------------- paint -- */
 
@@ -65,7 +65,7 @@ const whim = (a, b) => {
 };
 
 /** A picture painted once, in the browser, to be laid on something. */
-function painted(width, height, paint) {
+export function painted(width, height, paint) {
   const canvas = document.createElement('canvas');
   canvas.width = width; canvas.height = height;
   paint(canvas.getContext('2d'));
@@ -214,7 +214,7 @@ function pieces(list, material, wide, tall, from = 0) {
   return new THREE.Mesh(laid(position, normal, uv), material);
 }
 
-function laid(position, normal, uv) {
+export function laid(position, normal, uv) {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
   geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3));
@@ -223,7 +223,7 @@ function laid(position, normal, uv) {
 }
 
 /** One flat floor from corner to corner; its picture is `wide` metres across. */
-function floorOf(x0, x1, z0, z1, y, wide, material) {
+export function floorOf(x0, x1, z0, z1, y, wide, material) {
   const at = [[x0, z1], [x1, z1], [x1, z0], [x0, z1], [x1, z0], [x0, z0]];
   return new THREE.Mesh(laid(at.flatMap(([x, z]) => [x, y, z]), at.flatMap(() => [0, 1, 0]), at.flatMap(([x, z]) => [x / wide, -z / wide])), material);
 }
@@ -234,12 +234,12 @@ function floorOf(x0, x1, z0, z1, y, wide, material) {
  * little light of its own instead, as a white ceiling has in a bright room.
  */
 let overhead = null;
-const ceilingMaterial = () => (overhead ??= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, emissive: '#f6f3ec', emissiveIntensity: 0.5 }));
+export const ceilingMaterial = () => (overhead ??= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, emissive: '#f6f3ec', emissiveIntensity: 0.5 }));
 
 /** Glazed white, for the bowl and the toilet; and chrome, for the taps. Each made once. */
 let glazed = null, chromed = null;
 const glazeMaterial = () => (glazed ??= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.14, metalness: 0, side: THREE.DoubleSide }));
-const chromeMaterial = () => (chromed ??= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.16, metalness: 1 }));
+export const chromeMaterial = () => (chromed ??= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.16, metalness: 1 }));
 
 /* ---------------------------------------------------------------- shade -- */
 
@@ -249,7 +249,7 @@ const chromeMaterial = () => (chromed ??= new THREE.MeshStandardMaterial({ verte
  * black that is strong at the edge and nothing a pace away from it.
  */
 let shading = null;
-function shade(bands) {
+export function shade(bands) {
   const position = [], colour = [], index = [];
   for (const [a, b, into, wide, strong] of bands) {
     const first = position.length / 3;
@@ -287,7 +287,7 @@ function curtain(x0, x1, top, foot, z, color) {
 }
 
 /** The dark along the foot and the top of a room's walls and up its corners. */
-function corners({ left: L, right: R, back: B, front: F, high: H, floor }, sides = [[L, 1], [R, -1]]) {
+export function corners({ left: L, right: R, back: B, front: F, high: H, floor }, sides = [[L, 1], [R, -1]]) {
   const y = floor + 0.004, off = 0.011, bands = [];
   bands.push([[L, y, B], [R, y, B], [0, 0, 1], 0.6, 0.34], [[L, y, F], [R, y, F], [0, 0, -1], 0.6, 0.3]);
   bands.push([[L, H, B + off], [R, H, B + off], [0, -1, 0], 0.4, 0.16], [[L, H, F - off], [R, H, F - off], [0, -1, 0], 0.4, 0.16]);
