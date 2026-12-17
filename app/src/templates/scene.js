@@ -52,7 +52,7 @@ export function createObject(object, { tappable = false } = {}) {
   const {
     id, model, build, params,
     position, rotation, scale,
-    clip, clipSpeed, wander, orbit, legwalk, blink, visible, arrive, turn,
+    clip, clipSpeed, wander, orbit, hover, legwalk, blink, visible, arrive, turn,
     audio, script, ring: ringRadius, name, labelAt, contact, aboard, afloat,
   } = object;
 
@@ -92,6 +92,10 @@ export function createObject(object, { tappable = false } = {}) {
   // A flyer circles the spot the lesson gave it. Not tied to a clip: a bird
   // with only a flap cycle still needs to go somewhere.
   if (orbit) el.setAttribute('orbit', orbit);
+
+  // A small flier that stays where the lesson put it, bobbing, its wings
+  // beating: a bee beside a flower. `true` is enough for the usual hover.
+  if (hover) el.setAttribute('hover', hover === true ? {} : hover);
 
   // A walk built here, for a rig whose pack has none. It needs `wander` to
   // know when the animal is moving; on its own it does nothing.
