@@ -53,7 +53,7 @@ export function createObject(object, { tappable = false } = {}) {
     id, model, build, params,
     position, rotation, scale,
     clip, clipSpeed, wander, orbit, hover, legwalk, blink, visible, arrive, turn,
-    audio, script, ring: ringRadius, name, labelAt, contact, aboard, afloat,
+    audio, script, ring: ringRadius, name, labelAt, contact, aboard, afloat, perform, flex,
   } = object;
 
   const el = document.createElement('a-entity');
@@ -114,6 +114,14 @@ export function createObject(object, { tappable = false } = {}) {
   // A thing shown on its own, turning slowly so all of it is seen. A number is
   // the seconds one turn takes.
   if (turn) el.setAttribute('turn', typeof turn === 'number' ? { period: turn } : turn);
+
+  // A part to play: it flies in and lands, walks, dives, in time with the
+  // voice (see behaviours/perform.js). It goes over as text, because A-Frame
+  // would read a score's own braces and semicolons as a style.
+  if (perform) el.setAttribute('perform', JSON.stringify(perform));
+
+  // A body with no bones, bent all the same: an owl's head, an octopus's arms.
+  if (flex) el.setAttribute('flex', flex);
 
   // In the boat with the child, and carried across the river with them: its
   // place is then measured from the child's seat (see behaviours/aboard.js).

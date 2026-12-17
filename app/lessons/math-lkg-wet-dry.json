@@ -3,7 +3,7 @@
   "template": "identify",
   "stage": "washroom",
   "next": "math-lkg-open-close",
-  "notes": "Wet and dry in the wash yard of a village home, on its low wooden platform. \"Hello kids!\" first, under the two words, with a tub of water and an empty tub. Then the washing on the line wet (WET: drops fall from it into a puddle) and the same washing dry (DRY); a tub with water in it and the same tub without, each tipped towards the child so the inside is seen; then the yard under a grey sky in the rain, and the yard with the sun out. The water is what makes wet something a child can see. WET is always blue and DRY always orange. The sentences that name the things are the old ones, word for word. Words and layout both come from tools/build/wetdry.js: change them there.",
+  "notes": "Wet and dry in the wash yard of a village home, on its low wooden platform. \"Hello kids!\" first, under the two words, with a tub of water and an empty tub. Then the washing on the line wet (WET: drops fall from it into a puddle) and the same washing dry (DRY); a tub with water in it and the same tub without, each tipped towards the child so the inside is seen; then the yard under a grey sky in the rain, where the drops break on the floor, it goes dark and puddles fill, and the yard with the sun out, where all of that dries up again. The water is what makes wet something a child can see. WET is always blue and DRY always orange. The sentences that name the things are the old ones, word for word. Words and layout both come from tools/build/wetdry.js: change them there.",
   "budget": {
     "triangles": 330000,
     "drawCalls": 150,
@@ -337,8 +337,17 @@
         "width": 34,
         "depth": 30,
         "height": 13,
-        "drops": 900,
-        "seed": 3
+        "drops": 520,
+        "near": 340,
+        "reach": 10.5,
+        "seed": 3,
+        "after": 0.8,
+        "fills": 6,
+        "dries": 7,
+        "drains": 9,
+        "roofs": [
+          "box 0 0.255 -4.3 2.55 1.5"
+        ]
       },
       "position": "0 0 -6"
     },
@@ -351,6 +360,54 @@
         "radius": 3.3
       },
       "position": "-30 30 -52"
+    },
+    {
+      "id": "puddle1",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.42,
+        "rainfed": 0.462,
+        "stretch": 1.6,
+        "mud": "#868b8e",
+        "color": "#9fc4d8"
+      },
+      "position": "-1.9 0.01 -4.9",
+      "rotation": "0 20 0"
+    },
+    {
+      "id": "puddle2",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.36,
+        "rainfed": 0.396,
+        "stretch": 1.6,
+        "mud": "#868b8e",
+        "color": "#9fc4d8"
+      },
+      "position": "0.45 0.01 -2.75",
+      "rotation": "0 -8 0"
+    },
+    {
+      "id": "puddle3",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.46,
+        "rainfed": 0.506,
+        "stretch": 1.6,
+        "mud": "#868b8e",
+        "color": "#9fc4d8"
+      },
+      "position": "2.15 0.01 -4.2",
+      "rotation": "0 -25 0"
     }
   ],
   "steps": [
@@ -454,7 +511,10 @@
         "wetLineDrips2",
         "wetLineDrips3",
         "wordWetLine",
-        "hindiWetLine"
+        "hindiWetLine",
+        "puddle1",
+        "puddle2",
+        "puddle3"
       ]
     },
     {
@@ -470,7 +530,10 @@
         "sunDisc",
         "dryLine",
         "wordDryLine",
-        "hindiDryLine"
+        "hindiDryLine",
+        "puddle1",
+        "puddle2",
+        "puddle3"
       ]
     },
     {

@@ -1,19 +1,19 @@
 # Object report — what is realistic, what is still drawn, and why
 
-_Generated 2026-12-16 by `npm run content:objects` from `app/lessons/`, `app/stages/`, `app/assets/library.json` and the sidecars in `raw/`. Do not edit by hand._
+_Generated 2026-12-17 by `npm run content:objects` from `app/lessons/`, `app/stages/`, `app/assets/library.json` and the sidecars in `raw/`. Do not edit by hand._
 
 ## The short version
 
 |  | Count |
 |---|---|
-| Models that lessons show | **337** |
-| — realistic | **332** |
+| Models that lessons show | **332** |
+| — realistic | **327** |
 | — still drawn | **5** |
-| Scenery models in the lands | 164 |
-| — realistic | 129 |
-| — still drawn, in lands that may be changed | 31 |
-| Things built by code that stand in for a real thing | 4 |
-| Things built by code that are meant to be simple | 46 |
+| Scenery models in the lands | 173 |
+| — realistic | 139 |
+| — still drawn, in lands that may be changed | 32 |
+| Things built by code that stand in for a real thing | 9 |
+| Things built by code that are meant to be simple | 59 |
 
 ## 1. Still to do
 
@@ -31,6 +31,7 @@ _Generated 2026-12-16 by `npm run content:objects` from `app/lessons/`, `app/sta
 
 | Model | Lands |
 |---|---|
+| `frog` | water |
 | `kitbridgeround` | kitforest |
 | `kitbush` | kitforest |
 | `kitbushlarge` | kitforest |
@@ -67,18 +68,23 @@ _Generated 2026-12-16 by `npm run content:objects` from `app/lessons/`, `app/sta
 
 | What | Kinds | Lessons | Why it is still built by code |
 |---|---|---|---|
+| `anganwadi` |  | evs-nur-school-visit | _no reason recorded — add one to `tools/build/object-report.js`_ |
 | `balloonstrings` |  | eng-nur-colors, eng-nur-colors-check | _no reason recorded — add one to `tools/build/object-report.js`_ |
+| `boatman` |  | evs-ukg-river-crossing | _no reason recorded — add one to `tools/build/object-report.js`_ |
 | `campfire` |  | evs-ukg-seasons, evs-ukg-snow-camp | Already a realistic fire: the builder places the `realbonfire` model and adds the flame. |
 | `peacock` |  | evs-ukg-national-symbols | Three candidates (Sketchfab, Tripo, Meshy) stand in the demo; waiting for Manas to pick one. |
-| `person` | girl, man, teacher, villager, woman | evs-ukg-river-crossing, evs-ukg-safe-touch | No free, realistic, Indian figure with a skeleton exists for these roles. Needs AI-made or paid models — a decision for Manas. |
+| `person` | girl, man, teacher, woman | evs-ukg-safe-touch | No free, realistic, Indian figure with a skeleton exists for these roles. Needs AI-made or paid models — a decision for Manas. |
+| `riverboat` |  | evs-ukg-river-crossing | _no reason recorded — add one to `tools/build/object-report.js`_ |
+| `schoolboard` |  | evs-nur-school-visit | _no reason recorded — add one to `tools/build/object-report.js`_ |
+| `schoolteacher` |  | evs-nur-school-visit | _no reason recorded — add one to `tools/build/object-report.js`_ |
 
 ### Left alone on purpose
 
-These drawn models appear only in the original scenes (farmyard, school, solar system), which stay as they are: `bigtree` (farmyard, playground, school), `fence` (farmyard), `rock` (farmyard), `shrub` (playground, school).
+These drawn models appear only in the original scenes (farmyard, school, solar system), which stay as they are: `bigtree` (school), `shrub` (playground, school).
 
 ## 2. Realistic models that lessons show
 
-332 models, all from Sketchfab, all CC-BY or CC0. Credits are in `docs/CREDITS.md`.
+327 models, all from Sketchfab, all CC-BY or CC0. Credits are in `docs/CREDITS.md`.
 
 | Shown as | Model | Made by | Faces | Lessons |
 |---|---|---|---|---|
@@ -102,7 +108,6 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | — | `realbasketlight` | Incg5764 | 3,308 | 3 |
 | — | `realbeanseed` | VT Indigenous Community Garden Scans | 2,834 | 1 |
 | Bear | `realbear` | WildMesh 3D | 7,508 | 3 |
-| Bee, Insect | `realbee` | 7SkyArtist | 5,726 | 2 |
 | — | `realbicycle` | by__Rx | 13,769 | 2 |
 | Banyan tree | `realbigjungletree` | Node_λrt | 8,257 | 2 |
 | — | `realbirdtable` | tonyflanagan | 2,400 | 1 |
@@ -111,7 +116,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | — | `realblueball` | TakeRefuge3D | 1,136 | 2 |
 | — | `realblueballoon` | wildheart107 | 6,656 | 1 |
 | — | `realblueballoonlight` | wildheart107 | 1,331 | 2 |
-| Boat | `realboat` | TooManyDemons | 5,484 | 3 |
+| — | `realboat` | TooManyDemons | 5,484 | 2 |
 | Bone | `realbone` | Siesta | 732 | 1 |
 | Book | `realbook` | Habib Siddick | 260 | 3 |
 | Bottle | `realbottle` | Liam.Bailey | 5,374 | 1 |
@@ -123,7 +128,6 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Bridge | `realbridge` | NoodlePoodle | 5,498 | 1 |
 | — | `realbrinjal2` | buttr_toes | 1,884 | 3 |
 | — | `realbrownballoonlight` | wildheart107 | 1,331 | 2 |
-| — | `realbrushpaste` | Res1n | 2,688 | 1 |
 | — | `realbucket` | Ben Boyle | 952 | 2 |
 | Buffalo | `realbuffalo` | kenchoo | 6,037 | 2 |
 | — | `realbulldozer` | bertanbaday | 4,562 | 1 |
@@ -144,7 +148,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Cashew | `realcashew` | adityajaiswal9968 | 1,024 | 2 |
 | Cat, Kitten | `realcat` | Evil_Katz | 4,053 | 7 |
 | — | `realcattail` | AlkaliDragon | 785 | 1 |
-| Chick | `realchick` | FourthGreen | 1,778 | 1 |
+| Chick | `realchick` | FourthGreen | 1,778 | 2 |
 | — | `realchowki` | Blender3D | 940 | 8 |
 | — | `realclaybowl` | Roxand | 4,896 | 1 |
 | — | `realclock` | FelipeMSX | 798 | 1 |
@@ -154,7 +158,6 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | — | `realcockroach2` | Drillimpact | 576 | 1 |
 | Coconut | `realcoconut` | viettextures | 1,680 | 7 |
 | — | `realcoconuthalf` | aniljaco | 7,531 | 1 |
-| — | `realcomb` | plaggy | 1,308 | 1 |
 | — | `realcookie` | Ole Gunnar Isager | 280 | 1 |
 | Corn, Grain | `realcorn` | EdgarEncinas2022 | 13,778 | 2 |
 | — | `realcorncob` | JhonnMere | 5,701 | 2 |
@@ -181,7 +184,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | — | `realdragonfly` | 7SkyArtist | 7,911 | 1 |
 | Duck | `realduck` | Nyilonelycompany | 4,165 | 6 |
 | Eagle | `realeagle` | Asim3d | 3,858 | 2 |
-| Egg | `realegg` | Bandit | 2,000 | 8 |
+| Egg | `realegg` | Bandit | 2,000 | 9 |
 | — | `realeggplant` | negar | 7,193 | 1 |
 | Elephant | `realelephant` |  | 4,806 | 10 |
 | — | `realenvelope` | DrewA | 60 | 1 |
@@ -197,7 +200,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | — | `realflatsnine` | bean(alwayshasbean) | 469 | 1 |
 | Grass | `realfodder` | NoodlePoodle | 2,320 | 1 |
 | Fox | `realfox` | AnimalMesh 3D | 6,830 | 3 |
-| Fruit | `realfruitbowl` | Meerschaum Digital | 10,410 | 6 |
+| Fruit | `realfruitbowl` | Meerschaum Digital | 10,410 | 5 |
 | Cart | `realfruitcart` | KidBi-Gaming | 12,826 | 1 |
 | — | `realgamla` | kj3987 | 2,976 | 1 |
 | — | `realgift` | MaX3Dd | 2,762 | 3 |
@@ -229,7 +232,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | — | `realhockeyball` | TakeRefuge3D | 1,136 | 1 |
 | — | `realhockeystick` | Selvaraj | 7,315 | 1 |
 | Honey | `realhoney` | plaggy | 4,988 | 2 |
-| — | `realhoneybee` | EsiHere | 2,482 | 2 |
+| Bee, Insect | `realhoneybee` | EsiHere | 2,482 | 4 |
 | — | `realhoopstand` | Nimrod Assaf | 6,044 | 1 |
 | Horse | `realhorse` |  | 7,068 | 8 |
 | — | `realhouseflylight` | victorberdugo1 | 9,961 | 1 |
@@ -259,7 +262,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | — | `realmetrotrain` | n-malmberg | 4,164 | 2 |
 | Milk | `realmilkbottle` | iKamik | 2,996 | 2 |
 | Milk | `realmilkbowl` | mornaista | 1,246 | 1 |
-| Milk | `realmilkglass` | DRSJir | 3,276 | 2 |
+| Milk | `realmilkglass` | DRSJir | 3,276 | 1 |
 | — | `realmirror` | marcomiceli29 | 714 | 1 |
 | Monkey | `realmonkey` | iRahulRajput | 3,416 | 4 |
 | — | `realmoon` | Atraxium | 1,060 | 1 |
@@ -268,7 +271,7 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | — | `realmudhouse` | Game developer | 256 | 2 |
 | — | `realmug` | yazz88 | 2,528 | 1 |
 | — | `realnamaste` | dk8026854 | 11,741 | 1 |
-| Nest | `realnest` | ToxaGrom | 5,266 | 2 |
+| Nest | `realnest` | ToxaGrom | 5,266 | 3 |
 | Octopus | `realoctopus` | Rieleto | 6,766 | 2 |
 | — | `realofficeblock` | aitortilla01 | 1,893 | 1 |
 | — | `realoldhouse` | nayan pachori | 1,119 | 1 |
@@ -349,7 +352,6 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | — | `realshuttle` | Alex Petuhov | 7,094 | 2 |
 | — | `realsitar` | boogie4631 | 3,162 | 1 |
 | — | `realsnowman` | alixor22 | 8,892 | 2 |
-| — | `realsoap` | kai9987kai | 5,370 | 1 |
 | — | `realsoccerball` | typhomnt | 7,044 | 9 |
 | — | `realsoup` | mornaista | 4,894 | 1 |
 | Sparrow | `realsparrow` | AnimalMesh 3D | 2,145 | 1 |
@@ -379,7 +381,6 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | Tomato | `realtomato2` | Aparicio Silva 3D | 1,190 | 4 |
 | — | `realtomatoflower` | zyulfikar | 1,170 | 1 |
 | — | `realtomatoplant` | zyulfikar | 17,318 | 1 |
-| — | `realtowel` | Formando Arquitectura | 5,080 | 1 |
 | — | `realtractor` | le0tard | 9,997 | 2 |
 | Train | `realtrain` | Simon Pasi | 18,822 | 2 |
 | T-Rex | `realtrex` | LasquetiSpice | 8,356 | 1 |
@@ -430,27 +431,29 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | `didi2` | classroom |
 | `realauto` | townsquare |
 | `realbamboo` | birdgarden, jungle, river, villageedge |
-| `realbananaplant` | aangan, chaupal, festivalyard, homeyard, jungle, pondside, seasonmeadow, villageedge, washroom |
+| `realbananaplant` | aangan, chaupal, festivalyard, homeyard, jungle, pondside, river, seasonmeadow, villageedge, washroom |
 | `realbandstand` | musicpark, sizepark, sportsground |
 | `realbarn` | rainmeadow, vegbed, vegfarm |
 | `realbasketlight` | playroom |
 | `realbeetroot` | cosyfarm |
 | `realbicyclelight` | melaground |
-| `realbigjungletree` | jungle, sizepark, sportsground, villageedge |
-| `realbirdbath` | birdgarden |
+| `realbigjungletree` | jungle, river, sizepark, sportsground, villageedge |
+| `realbirdbath` | birdgarden, birdlake |
 | `realbirdtable` | birdgarden |
 | `realblockcastle` | playroom |
 | `realblueballoonlight` | melaground |
-| `realboulder` | birdgarden, flowergarden, gardenbed, gardenstand, jungle, outdoor, pondside, rainmeadow, seabed, villageedge |
+| `realboulder` | birdgarden, birdlake, farmyard, flowergarden, gardenbed, gardenstand, jungle, outdoor, pondside, rainmeadow, seabed, villageedge |
+| `realboyfar` | india, river |
 | `realbrickshop` | townsquare |
+| `realbridge` | river |
 | `realbrinjal2` | cosyfarm |
 | `realbucket` | aangan, homeyard, washroom |
 | `realbusshelter` | lakeroad |
-| `realcarrot2` | cosyfarm |
-| `realcattail` | countryside, pondside |
+| `realcarrot2` | cosyfarm, habithome |
+| `realcattail` | birdlake, countryside, pondside, water |
 | `realchaatcart` | townsquare |
 | `realchaatcartlight` | melaground |
-| `realcharpai` | aangan, rooftop |
+| `realcharpai` | aangan, river, rooftop |
 | `realchowki` | melaground, playroom |
 | `realclaypot` | aangan, chaupal |
 | `realcliff` | lakeroad |
@@ -462,19 +465,21 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | `realdiamondkite` | rooftop |
 | `realdiamondkitelight` | playroom |
 | `realdoor` | festivalyard |
-| `realduck` | pondside, water |
+| `realdooropen` | habithome |
+| `realduck` | pondside, river, water |
 | `realfairtent` | melaground |
-| `realfence` | birdgarden, chaupal, countryside, flowergarden, gardenbed, gardenstand, homeyard, outdoor, paradeground, rainmeadow, seasonmeadow, sizepark, sportsground, villageedge, washroom |
+| `realfence` | birdgarden, chaupal, countryside, farmyard, flowergarden, gardenbed, gardenstand, homeyard, outdoor, paradeground, rainmeadow, seasonmeadow, sizepark, sportsground, villageedge, washroom |
 | `realfern` | birdgarden, flowergarden, forest, gardenbed, gardenstand, jungle, rainmeadow, villageedge |
 | `realfir` | snow, snowcamp |
 | `realflatsfive` | rooftop |
 | `realflatsfour` | rooftop |
 | `realflatsnine` | rooftop |
+| `realfruitbowl` | habithome |
 | `realfruitcart` | bazaar, fruitmarket |
 | `realgiantwheel` | melaground |
 | `realgiftpair` | playroom |
 | `realgiraffe` | playroom |
-| `realgrass` | river, water |
+| `realgirlfar` | india, river |
 | `realgreenballoonlight` | melaground |
 | `realhandpump` | aangan, chaupal, homeyard, townsquare, washroom |
 | `realhaybale` | aangan, countryside, rainmeadow, seasonmeadow, vegbed, vegfarm, villageedge |
@@ -484,22 +489,24 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | `realjungletree` | forest |
 | `realkidstable` | playroom |
 | `reallighthouse` | lakeroad |
-| `reallotus` | birdgarden, flowergarden, gardenbed, gardenstand, pondside, rainmeadow, water |
-| `realmangotree` | birdgarden, chaupal, countryside, festivalyard, flowergarden, gardenbed, gardenstand, homeyard, lakeroad, musicpark, paradeground, pondside, rainmeadow, river, seasonmeadow, sizepark, sportsground, townsquare, villagecity, villageedge, washroom, water |
+| `reallotus` | birdgarden, birdlake, flowergarden, gardenbed, gardenstand, pondside, rainmeadow, water |
+| `realman` | india |
+| `realmangotree` | anganwadi, birdgarden, birdlake, chaupal, countryside, festivalyard, flowergarden, gardenbed, gardenstand, habithome, homeyard, lakeroad, musicpark, paradeground, pondside, rainmeadow, seasonmeadow, sizepark, sportsground, townsquare, villagecity, villageedge, washroom, water |
 | `realmangotreefar` | washroom |
 | `realmarigold` | festivalyard, homeyard, sizepark |
 | `realmarketstall` | bazaar, fruitmarket |
 | `realmathsroom` | numberland, numberopen |
 | `realmicstand` | musicpark, paradeground |
-| `realmudhouse` | aangan, chaupal, festivalyard, homeyard, lakeroad, townsquare, villageedge |
+| `realmudhouse` | aangan, anganwadi, chaupal, festivalyard, homeyard, lakeroad, river, townsquare, villageedge |
 | `realmug` | washroom |
-| `realoak` | forest, maidan, outdoor |
+| `realoak` | farmyard, forest, maidan, outdoor, playground |
 | `realoakfull` | dinopark |
 | `realofficeblock` | rooftop |
 | `realoldchest` | playroom, seabed |
 | `realoldhouse` | townsquare |
 | `realorangeballoonlight` | melaground |
-| `realpalm` | dinopark, lakeroad, road, street, townsquare |
+| `realpalm` | dinopark, lakeroad, river, road, street, townsquare |
+| `realpalms` | river |
 | `realpalmtree` | bazaar, beach, fruitmarket |
 | `realparkbench` | flowergarden, gardenbed, gardenstand, lakeroad, sizepark, sportsground, townsquare |
 | `realpaspeaker` | musicpark, paradeground |
@@ -516,48 +523,52 @@ These drawn models appear only in the original scenes (farmyard, school, solar s
 | `realrange` | snow, snowcamp |
 | `realredballoonlight` | melaground |
 | `realroadlight` | lakeroad |
-| `realrocks` | forest, jungle, lakeroad, pondside, river, seabed, villageedge |
-| `realrug` | musicpark, numberland, numberopen, playroom |
+| `realrocks` | birdlake, forest, jungle, lakeroad, pondside, seabed, villageedge |
+| `realrubberduck` | habithome |
+| `realrug` | habithome, musicpark, numberland, numberopen, playroom |
 | `realscarecrow` | vegbed, vegfarm |
 | `realseaanchor` | seabed |
 | `realseaweed` | seabed |
 | `realsheep` | rainmeadow, seasonmeadow |
 | `realshell` | beach |
 | `realshophouse` | townsquare |
-| `realsnakeplant` | festivalyard, townsquare |
+| `realsnakeplant` | festivalyard, habithome, townsquare |
 | `realstarfish` | beach |
 | `realstump2` | birdgarden, flowergarden |
 | `realsunflower` | birdgarden, rainmeadow, sizepark, washroom |
 | `realswingride` | melaground |
 | `realteddy` | playroom |
 | `realteddylight` | playroom |
-| `realthatchhouse` | aangan, chaupal, countryside, homeyard, lakeroad, pondside, seasonmeadow, villageedge, washroom |
-| `realtomato2` | cosyfarm |
+| `realthatchhouse` | aangan, anganwadi, chaupal, countryside, homeyard, lakeroad, pondside, river, seasonmeadow, villageedge, washroom |
+| `realtomato2` | cosyfarm, habithome |
+| `realtoyshelf` | habithome |
 | `realtractor` | vegbed, vegfarm |
 | `realumbrella` | bazaar |
 | `realvegrack` | bazaar, vegbed, vegfarm |
-| `realverandahouse` | aangan, chaupal, townsquare |
+| `realverandahouse` | aangan, chaupal, river, townsquare |
 | `realvolcano` | dinopark |
 | `realwashbasin` | washroom |
 | `realwashline` | homeyard, rooftop, washroom |
 | `realwatertank` | rooftop |
 | `realwheelbarrow` | rainmeadow, vegbed, vegfarm, villageedge |
-| `realwoodbench` | chaupal, festivalyard, musicpark, rainmeadow, washroom |
+| `realwindow` | habithome |
+| `realwoman` | india |
+| `realwoodbench` | chaupal, festivalyard, india, musicpark, rainmeadow, washroom |
 | `realwoodgate` | aangan |
 | `realwoodplatform` | gardenstand, musicpark, paradeground, washroom |
-| `realwoodtable` | bazaar, fruitmarket |
+| `realwoodtable` | bazaar, fruitmarket, habithome |
 | `realyellowballoonlight` | melaground |
 | `shed` | farmyard |
 
 ## 4. Built by code, and meant to be simple
 
-`boldline`, `boxcover`, `building`, `countboard`, `countlit`, `drips`, `fieldsbelow`, `flagpole`, `footprints`, `glasstub`, `glyph`, `gridlit`, `gridsign`, `letter3d`, `numbertile`, `orrery`, `overcast`, `paintpot`, `pairlit`, `partarrow`, `partring`, `path`, `pennant`, `planet`, `rainbowband`, `rainfall`, `ribbonbelow`, `ripple`, `rootgrow`, `shape`, `shapepiece`, `shootgrow`, `soiltop`, `steam`, `stormcloud`, `sumsign`, `sun`, `sunglow`, `tank`, `tensrack`, `tenstray`, `waterbody`, `watertop`, `wheatfield`, `wordcard`, `worship`.
+`boldline`, `boxcover`, `bubblering`, `bubbletrail`, `building`, `countboard`, `countlit`, `drifts`, `drips`, `fieldsbelow`, `fireflies`, `flagpole`, `footprints`, `glasstub`, `glyph`, `grain`, `gridlit`, `gridsign`, `icebergs`, `letter3d`, `nightfall`, `numbertile`, `orrery`, `overcast`, `paintpot`, `pairlit`, `partarrow`, `partring`, `path`, `pennant`, `planet`, `rainbowband`, `rainfall`, `ribbonbelow`, `ripple`, `rootgrow`, `shape`, `shapepiece`, `shootgrow`, `snowfall`, `snowfloor`, `soiltop`, `splash`, `starline`, `steam`, `stormcloud`, `sumsign`, `sun`, `sunglow`, `tank`, `tensrack`, `tenstray`, `wake`, `waterbody`, `waterround`, `watertop`, `wheatfield`, `wordcard`, `worship`.
 
 ## 5. Model files nothing shows
 
-208 files. Some are used by a builder or a demo rather than named in a lesson; the rest are spare, kept in case a new lesson wants them.
+216 files. Some are used by a builder or a demo rather than named in a lesson; the rest are spare, kept in case a new lesson wants them.
 
-`airplane`, `ambulance`, `ant`, `apple`, `applehalf`, `banana`, `basketball`, `bear`, `bee`, `beetroot`, `bicycle`, `boat`, `bread`, `brinjal`, `broccoli`, `bull`, `bus`, `butterfly`, `cabbage`, `cake`, `capsicum`, `car`, `carrot`, `cat`, `caterpillar`, `cauliflower`, `cheetah`, `cherries`, `chilli`, `church`, `cockroach`, `coconut`, `coconuthalf`, `corn`, `cosybed`, `cosycarrot`, `cosycarrotleaf`, `cosycarrotroot`, `cosycorn`, `cosycornpart`, `cosyfarm`, `cosyfence`, `cosyfenceb`, `cosyflowera`, `cosyflowerb`, `cosyflowerc`, `cosyfoliage`, `cosygrass`, `cosyladder`, `cosyonion`, `cosyonionpart`, `cosypeas`, `cosypotato`, `cosypotatoleaf`, `cosypotatopart`, `cosypumpkin`, `cosypumpkinpart`, `cosystick`, `cosytomato`, `cosytomatohead`, `cosytomatoleaf`, `cosywheat`, `cow`, `crab`, `crocodile`, `crow`, `daisy`, `dog`, `dolphin`, `dragonfly`, `drum`, `duck`, `dumptruck`, `eagle`, `egg`, `elephant`, `fish`, `flute`, `fox`, `frog`, `giraffe`, `goat`, `grapes`, `grass`, `grasshopper`, `guitar`, `helicopter`, `hen`, `hippo`, `horse`, `housefly`, `icecream`, `jeep`, `jellyfish`, `kangaroo`, `kitbridge`, `kitcliff`, `kitcliffslope`, `kitclifftop`, `kite`, `kitriverbend`, `kitwaterfall`, `ladybug`, `lemon`, `lemonhalf`, `lion`, `milk`, `monkey`, `motorcycle`, `mouse`, `mug`, `mushroom`, `nest`, `onion`, `orange`, `owl`, `panda`, `parrot`, `peacockmeshy`, `peacocksketchfab`, `peacocktripo`, `pear`, `pearhalf`, `penguin`, `piano`, `pig`, `pineapple`, `pizza`, `plate`, `policecar`, `pot`, `pumpkin`, `racket`, `radish`, `realbasketballlight`, `realbonfire`, `realbrinjal`, `realbulldozerlight`, `realbuslight`, `realcandybar`, `realcauliflower`, `realclothstall`, `realcoralorange`, `realdonut`, `realduckplush`, `realfairstall`, `realfirfar`, `realfries`, `realgiftlight`, `realglass`, `realgrapes`, `realhousefly`, `realjuice`, `realjungletreefar`, `realmesa`, `realmilkcarton`, `realoakfar`, `realpear`, `realpurpleflower`, `realrockinghorse`, `realrubberduck`, `realseaweedclump`, `realsodacan`, `realstackrings`, `realstumps`, `realtoothbrush`, `realtoybricks`, `realtoycar`, `realtoyrobot`, `realtoyshelf`, `realtoytrain`, `realtree`, `realtrumpetlight`, `realwoodtrain`, `rhino`, `rocket`, `rose`, `sailboat`, `schoolbag`, `scooter`, `seal`, `shark`, `sheep`, `ship`, `snail`, `sparrow`, `spider`, `spoon`, `squirrel`, `starfish`, `strawberry`, `sunflower`, `taxi`, `tennisball`, `tiger`, `tomato`, `train`, `truck`, `trumpet`, `tulip`, `turtle`, `violin`, `wateringcan`, `watermelon`, `whale`, `wolf`, `yarn`, `zebra`
+`airplane`, `ambulance`, `ant`, `apple`, `applehalf`, `banana`, `basketball`, `bear`, `bee`, `beetroot`, `bicycle`, `boat`, `bread`, `brinjal`, `broccoli`, `bull`, `bus`, `butterfly`, `cabbage`, `cake`, `capsicum`, `car`, `carrot`, `cat`, `caterpillar`, `cauliflower`, `cheetah`, `cherries`, `chilli`, `church`, `cockroach`, `coconut`, `coconuthalf`, `corn`, `cosybed`, `cosycarrot`, `cosycarrotleaf`, `cosycarrotroot`, `cosycorn`, `cosycornpart`, `cosyfarm`, `cosyfence`, `cosyfenceb`, `cosyflowera`, `cosyflowerb`, `cosyflowerc`, `cosyfoliage`, `cosygrass`, `cosyladder`, `cosyonion`, `cosyonionpart`, `cosypeas`, `cosypotato`, `cosypotatoleaf`, `cosypotatopart`, `cosypumpkin`, `cosypumpkinpart`, `cosystick`, `cosytomato`, `cosytomatohead`, `cosytomatoleaf`, `cosywheat`, `cow`, `crab`, `crocodile`, `crow`, `daisy`, `dog`, `dolphin`, `dragonfly`, `drum`, `duck`, `dumptruck`, `eagle`, `egg`, `elephant`, `fence`, `fish`, `flute`, `fox`, `giraffe`, `goat`, `grapes`, `grass`, `grasshopper`, `guitar`, `helicopter`, `hen`, `hippo`, `horse`, `housefly`, `icecream`, `jeep`, `jellyfish`, `kangaroo`, `kitbridge`, `kitcliff`, `kitcliffslope`, `kitclifftop`, `kite`, `kitriverbend`, `kitwaterfall`, `ladybug`, `lemon`, `lemonhalf`, `lion`, `milk`, `monkey`, `motorcycle`, `mouse`, `mug`, `mushroom`, `nest`, `onion`, `orange`, `owl`, `panda`, `parrot`, `peacockmeshy`, `peacocksketchfab`, `peacocktripo`, `pear`, `pearhalf`, `penguin`, `piano`, `pig`, `pineapple`, `pizza`, `plate`, `policecar`, `pot`, `pumpkin`, `racket`, `radish`, `realbasketballlight`, `realbee`, `realbonfire`, `realbrinjal`, `realbrushpaste`, `realbulldozerlight`, `realbuslight`, `realcandybar`, `realcauliflower`, `realclothstall`, `realcomb`, `realcoralorange`, `realdidi`, `realdonut`, `realduckplush`, `realfairstall`, `realfirfar`, `realfries`, `realgiftlight`, `realglass`, `realgrapes`, `realgrass`, `realhousefly`, `realjuice`, `realjungletreefar`, `realmesa`, `realmilkcarton`, `realoakfar`, `realpear`, `realpurpleflower`, `realrockinghorse`, `realschoolboy`, `realschoolgirl`, `realseaweedclump`, `realsoap`, `realsodacan`, `realstackrings`, `realstumps`, `realtoothbrush`, `realtowel`, `realtoybricks`, `realtoycar`, `realtoyrobot`, `realtoytrain`, `realtree`, `realtrumpetlight`, `realwoodtrain`, `rhino`, `rock`, `rocket`, `rose`, `sailboat`, `schoolbag`, `scooter`, `seal`, `shark`, `sheep`, `ship`, `snail`, `sparrow`, `spider`, `spoon`, `squirrel`, `starfish`, `strawberry`, `sunflower`, `taxi`, `tennisball`, `tiger`, `tomato`, `train`, `truck`, `trumpet`, `tulip`, `turtle`, `violin`, `wateringcan`, `watermelon`, `whale`, `wolf`, `yarn`, `zebra`
 
 ## How the numbers are made
 

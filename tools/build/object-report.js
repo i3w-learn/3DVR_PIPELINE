@@ -67,6 +67,18 @@ const SIMPLE_ON_PURPOSE = new Set([
   'rootgrow', 'shootgrow', 'soiltop',
   // A field of wheat behind the tractor in the states lesson: thousands of stalks, drawn as the crop rows of the farm are.
   'wheatfield',
+  // Water going round, in the water cycle: light on a pond, vapour, a cloud and the drops of the ring are all the one water.
+  'waterround',
+  // What water does when a bird or a penguin is in it: the rings behind a duck, and thrown drops.
+  'wake', 'splash',
+  // Night at the bird lake, and the fireflies in it: light, not things.
+  'nightfall', 'fireflies',
+  // Seeds thrown down for the pigeons: ninety grains in one batch.
+  'grain',
+  // The penguin's shore: broken ice is flat faces, snow underfoot and drifts are the ground itself.
+  'icebergs', 'snowfloor', 'drifts', 'snowfall',
+  // Air and light in the sea: bubbles, a dolphin's ring of them, and the gold line that draws a starfish's star.
+  'bubbletrail', 'bubblering', 'starline',
 ]);
 
 /** Why each stand-in is still a stand-in. One line, in plain words. */

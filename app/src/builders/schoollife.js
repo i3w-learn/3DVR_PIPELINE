@@ -59,7 +59,7 @@ const UNIFORM = { top: '#f2f1ec', bottom: '#27335c' };
  * Fetch the models for these kinds of people. One that cannot be fetched is
  * left out, and `person` draws that kind instead.
  */
-function fetchModels(sceneEl, kinds) {
+export function fetchModels(sceneEl, kinds) {
   const models = {};
   return Promise.all(kinds.map((kind) => loadPerson(sceneEl, MODELS[kind]).then(
     (model) => { models[kind] = model; },
@@ -83,7 +83,7 @@ const eye = new THREE.Vector3();
  * the uniform; `wear` and `skin` are what a drawn one has. Shadows only out
  * of doors.
  */
-function person(models, { kind, height, tone = 0, own, wear, skin }, outdoors) {
+export function person(models, { kind, height, tone = 0, own, wear, skin }, outdoors) {
   const model = models[kind];
   const made = model
     ? modelled(model, { height, wear: { ...(own ?? UNIFORM), skin: TONES[tone % TONES.length] } })

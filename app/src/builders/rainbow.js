@@ -9,7 +9,7 @@
  * - `rainbowband` one band of the bow, or all seven. A step shows the bands
  *   it wants; a band paints itself across the sky when it is shown.
  * - `stormcloud`  a bank of cloud made of soft round puffs.
- * - `rainfall`    falling rain.
+ * - `rainfall`    falling rain, and where each drop lands: in rainfall.js.
  * - `sunglow`     the sun as the eye sees it: a white disc in a warm glow.
  * - `overcast`    not a thing but a state. While it is shown the sun's light is
  *   turned down and the sky goes grey, so the meadow under the rain cloud is
@@ -19,14 +19,14 @@
  *
  * A step shows and hides a thing in one frame, and weather does not do that:
  * a cloud that is there one frame and gone the next is a slide, not a sky. So
- * the cloud, the rain and the grey do not hang on their own entities. They
- * hang on the scene beside them, watch whether their entity is being shown,
- * and come and go over a second or so.
+ * the cloud, the rain and the grey watch whether their entity is being shown,
+ * and come and go over a second or so: when the entity is hidden what is left
+ * of them is handed to the scene, to finish there.
  *
  * The child is seated at the origin and does not walk, and everything here is
- * far off. So a puff or a raindrop is turned to face the child's seat once,
- * when it is built, and a whole cloud bank is one drawing instruction instead
- * of one for each puff.
+ * far off. So a puff is turned to face the child's seat once, when it is
+ * built, and a whole cloud bank is one drawing instruction instead of one for
+ * each puff.
  */
 
 import { seeded } from './random.js';
@@ -37,13 +37,13 @@ const EYE = new THREE.Vector3(0, 1.25, 0);
 const UP = new THREE.Vector3(0, 1, 0);
 
 /** Is this entity, and everything it hangs from, being shown? */
-function showing(el) {
+export function showing(el) {
   for (let o = el.object3D; o; o = o.parent) if (!o.visible) return false;
   return true;
 }
 
 /** Nothing here throws or takes a shadow: all of it is light or mist. */
-function noShadow(mesh) {
+export function noShadow(mesh) {
   mesh.userData.castShadow = false;
   mesh.userData.receiveShadow = false;
   mesh.castShadow = false;
@@ -51,40 +51,65 @@ function noShadow(mesh) {
   return mesh;
 }
 
-const smooth = (t) => t * t * (3 - 2 * t);
-const seconds = (dt) => Math.min(dt, 100) / 1000;
+export const smooth = (t) => t * t * (3 - 2 * t);
+export const seconds = (dt) => Math.min(dt, 100) / 1000;
 /** Move `now` towards `want` (0 or 1) by `step`. */
-const towards = (now, want, step) => (want > now ? Math.min(want, now + step) : Math.max(want, now - step));
+export const towards = (now, want, step) => (want > now ? Math.min(want, now + step) : Math.max(want, now - step));
 
 /**
- * Weather that comes and goes: a mesh hung on the scene, beside the entity
- * that owns it, so that hiding the entity does not cut it off in one frame.
- * `fade` goes from 0 to 1 while the entity is shown and back when it is not,
- * and the mesh is drawn for as long as there is any of it left.
+ * Something drawn for an entity that may outlast being shown by it: the last
+ * of the rain, a cloud that is still clearing. While the entity is shown the
+ * thing is part of it, as a thing should be. When the entity is hidden the
+ * thing is handed to the scene, at the same spot, so that it is not cut off
+ * in one frame; and handed back the next time.
+ */
+export function hung(el, object) {
+  el.object3D.updateWorldMatrix(true, false);
+  const home = el.object3D.getWorldPosition(new THREE.Vector3());
+  el.object3D.add(object);
+  object.visible = false;
+  return {
+    /** Where it belongs in the world. */
+    home,
+    /** Is the entity shown now, and is there any of the thing left to draw? */
+    show(on, any) {
+      const keeper = on ? el.object3D : el.sceneEl.object3D;
+      if (object.parent !== keeper) keeper.attach(object);
+      object.visible = any;
+    },
+    takeDown() {
+      object.parent?.remove(object);
+      object.traverse((part) => {
+        part.geometry?.dispose();
+        part.material?.dispose();
+      });
+    },
+  };
+}
+
+/**
+ * Weather that comes and goes: `fade` goes from 0 to 1 while the entity is
+ * shown and back when it is not, and the mesh is drawn for as long as there
+ * is any of it left.
  */
 const drifting = {
   hang(mesh) {
-    this.el.object3D.updateWorldMatrix(true, false);
-    this.home = this.el.object3D.getWorldPosition(new THREE.Vector3());
-    mesh.position.copy(this.home);
-    mesh.visible = false;
     this.mesh = mesh;
     this.fade = 0;
-    this.el.sceneEl.object3D.add(mesh);
+    this.hung = hung(this.el, new THREE.Group().add(mesh));
   },
 
   /** Returns how much of it there is, eased; 0 means there is nothing to move or draw. */
   comeAndGo(dt, over) {
-    this.fade = towards(this.fade, showing(this.el) ? 1 : 0, seconds(dt) / Math.max(0.01, over));
-    this.mesh.visible = this.fade > 0;
+    const on = showing(this.el);
+    this.fade = towards(this.fade, on ? 1 : 0, seconds(dt) / Math.max(0.01, over));
+    this.hung.show(on, this.fade > 0);
     return smooth(this.fade);
   },
 
   takeDown() {
-    if (!this.mesh) return;
-    this.mesh.parent?.remove(this.mesh);
-    this.mesh.geometry.dispose();
-    this.mesh.material.dispose();
+    this.hung?.takeDown();
+    this.hung = null;
     this.mesh = null;
   },
 };
@@ -324,119 +349,8 @@ AFRAME.registerComponent('stormcloud', {
     this.mesh.material.opacity = this.data.opacity * there;
     if (this.data.drift) {
       this.time += seconds(dt);
-      this.mesh.position.x = this.home.x + Math.sin(this.time / 9) * this.data.drift;
+      this.mesh.position.x = Math.sin(this.time / 9) * this.data.drift;
     }
-  },
-
-  remove() { this.takeDown(); },
-});
-
-/* --------------------------------------------------------------------- rain */
-
-/**
- * Falling rain: a box of air full of short bright streaks, each a drop drawn
- * out by its own speed, falling and coming round again at the top.
- *
- * The entity stands at the middle of the box's floor. One batch; the streaks
- * are moved by rewriting their heights each frame, which for several hundred
- * streaks is nothing.
- */
-AFRAME.registerComponent('rainfall', {
-  schema: {
-    width: { type: 'number', default: 26 },
-    depth: { type: 'number', default: 24 },
-    height: { type: 'number', default: 11 },
-    drops: { type: 'int', default: 520 },
-    /** Metres a second. Real rain falls at about nine. */
-    speed: { type: 'number', default: 8.5 },
-    length: { type: 'number', default: 0.75 },
-    /** How far the wind carries a drop sideways for each metre it falls. */
-    slant: { type: 'number', default: 0.1 },
-    /** No drop falls nearer the child's seat than this: one in the face is a white bar across the view. */
-    clear: { type: 'number', default: 2.6 },
-    color: { type: 'color', default: '#e4f1fb' },
-    opacity: { type: 'number', default: 0.62 },
-    /** Seconds the rain takes to start, and to stop. */
-    gather: { type: 'number', default: 1.2 },
-    seed: { type: 'int', default: 1 },
-  },
-
-  ...drifting,
-
-  init() {
-    this.mesh = null;
-    this.time = 0;
-  },
-
-  build() {
-    const { width, depth, height, drops, length, clear, color, opacity, seed } = this.data;
-    const random = seeded(seed);
-    const colour = new THREE.Color(color);
-
-    this.el.object3D.updateWorldMatrix(true, false);
-    const home = this.el.object3D.getWorldPosition(new THREE.Vector3());
-
-    this.drop = [];
-    const colours = [], index = [];
-    const toEye = new THREE.Vector3(), right = new THREE.Vector3();
-    for (let i = 0; i < drops; i += 1) {
-      let x = 0, z = 0, far = 0;
-      for (let tries = 0; tries < 8 && far < clear; tries += 1) {
-        x = (random() - 0.5) * width; z = (random() - 0.5) * depth;
-        far = Math.hypot(x + home.x - EYE.x, z + home.z - EYE.z);
-      }
-      toEye.set(EYE.x - x - home.x, 0, EYE.z - z - home.z).normalize();
-      right.crossVectors(UP, toEye).normalize();
-      // A drop far off is drawn a little wider, or it is thinner than a pixel and flickers.
-      const half = 0.006 + far * 0.0012;
-      this.drop.push({ x, z, rx: right.x * half, rz: right.z * half, from: random() * height, long: length * (0.7 + random() * 0.6) });
-      // Bright at the bottom, nothing at the top: a streak, not a stick.
-      colours.push(colour.r, colour.g, colour.b, 1, colour.r, colour.g, colour.b, 1, colour.r, colour.g, colour.b, 0, colour.r, colour.g, colour.b, 0);
-      const a = i * 4;
-      index.push(a, a + 1, a + 2, a + 2, a + 1, a + 3);
-    }
-
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(drops * 12), 3));
-    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 4));
-    geometry.setIndex(index);
-    // The streaks move every frame; say once where they can ever be.
-    geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, height / 2, 0), Math.hypot(width, depth, height));
-
-    const material = new THREE.MeshBasicMaterial({
-      vertexColors: true, transparent: true, opacity, side: THREE.DoubleSide,
-      depthWrite: false, fog: false, toneMapped: false,
-    });
-    const mesh = noShadow(new THREE.Mesh(geometry, material));
-    mesh.renderOrder = 5;
-    this.hang(mesh);
-  },
-
-  /** Put every drop where it is at this moment. */
-  fall() {
-    const { height, speed, slant } = this.data;
-    const position = this.mesh.geometry.attributes.position;
-    const p = position.array;
-    this.drop.forEach((d, i) => {
-      const y = height - ((d.from + this.time * speed) % height);
-      const top = y + d.long;
-      const lean = (height - y) * slant, leanTop = (height - top) * slant;
-      const o = i * 12;
-      p[o] = d.x - d.rx + lean; p[o + 1] = y; p[o + 2] = d.z - d.rz;
-      p[o + 3] = d.x + d.rx + lean; p[o + 4] = y; p[o + 5] = d.z + d.rz;
-      p[o + 6] = d.x - d.rx + leanTop; p[o + 7] = top; p[o + 8] = d.z - d.rz;
-      p[o + 9] = d.x + d.rx + leanTop; p[o + 10] = top; p[o + 11] = d.z + d.rz;
-    });
-    position.needsUpdate = true;
-  },
-
-  tick(time, dt) {
-    if (!this.mesh) this.build();
-    const there = this.comeAndGo(dt, this.data.gather);
-    if (!there) return;
-    this.mesh.material.opacity = this.data.opacity * there;
-    this.time += seconds(dt);
-    this.fall();
   },
 
   remove() { this.takeDown(); },
@@ -554,6 +468,8 @@ AFRAME.registerComponent('overcast', {
     /** What is left of the sun's light, and how many times stronger the sky's own light becomes. */
     sun: { type: 'number', default: 0.05 },
     light: { type: 'number', default: 2.5 },
+    /** How bright the ponds and puddles are left, as a share of what they were. */
+    water: { type: 'number', default: 0.66 },
     /** The veil over the sky: its colour, and how much of the sky it hides. */
     color: { type: 'color', default: '#8f99a4' },
     veil: { type: 'number', default: 0.82 },
@@ -576,7 +492,6 @@ AFRAME.registerComponent('overcast', {
     );
     veil.renderOrder = 0;
     this.hang(noShadow(veil));
-    this.mesh.position.set(0, 0, 0);
   },
 
   sunLight() {
@@ -589,6 +504,10 @@ AFRAME.registerComponent('overcast', {
     const sun = this.sunLight();
     if (sun) sun.intensity = this.was.sun;
     this.el.sceneEl.object3D.environmentIntensity = this.was.light;
+    for (const water of this.was.waters) {
+      water.uDim.value = 1;
+      water.uSunColour.value.copy(water.sunColour);
+    }
     this.was = null;
   },
 
@@ -599,7 +518,12 @@ AFRAME.registerComponent('overcast', {
     const scene = this.el.sceneEl.object3D;
     const sun = this.sunLight();
     // Remember the land's light at the moment this starts to change it.
-    if (!this.was) this.was = { sun: sun?.intensity ?? 0, light: scene.environmentIntensity ?? 1 };
+    if (!this.was) {
+      const waters = [...this.el.sceneEl.querySelectorAll('[waterbody]')]
+        .map((el) => el.components.waterbody?.uniforms).filter(Boolean)
+        .map(({ uDim, uSunColour }) => ({ uDim, uSunColour, sunColour: uSunColour.value.clone() }));
+      this.was = { sun: sun?.intensity ?? 0, light: scene.environmentIntensity ?? 1, waters };
+    }
 
     const grey = this.comeAndGo(dt, this.data.ease);
     if (!grey) { this.restore(); return; }
@@ -607,9 +531,14 @@ AFRAME.registerComponent('overcast', {
     const mixed = (share) => 1 + (share - 1) * grey;
     if (sun) sun.intensity = this.was.sun * mixed(this.data.sun);
     scene.environmentIntensity = this.was.light * mixed(this.data.light);
+    // A pond mirrors the land's own bright sky: under cloud it is duller, and the sun does not glint off it.
+    for (const { uDim, uSunColour, sunColour } of this.was.waters) {
+      uDim.value = mixed(this.data.water);
+      uSunColour.value.copy(sunColour).multiplyScalar(1 - grey);
+    }
     this.mesh.material.opacity = this.data.veil * grey;
     // The teacher's "eyes on me" turns the sky black; the veil must not paint it grey again.
-    if (scene.background?.isColor) this.mesh.visible = false;
+    this.mesh.visible = !scene.background?.isColor;
   },
 
   remove() {

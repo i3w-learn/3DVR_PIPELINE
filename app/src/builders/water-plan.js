@@ -33,16 +33,14 @@ export const WATER_COLOURS = {
   jellyfish: '#f79ad3',
 };
 
-/** The sea bed has no board: the animal being named swims over a boulder or sits on it, and its name hangs in the water over it. */
+/** The sea bed has no board: the animal being named swims round a boulder or sits on it, and its name hangs in the water over it. */
 export function seabedPlan() {
   return {
     /** The boulder: where it stands and how high its top is. Must match the first boulder in the land's file. */
     stand: { x: 0, z: -4.3, top: 0.8 },
-    /** How high over the sand the underside of a swimming animal is: clear of the boulder, with water under it. */
-    swim: 1.32,
     /** The animal's name in solid letters: the height of their feet, the tallest they may be and the widest the word may be. */
-    word: { y: 3.62, z: -4.7, most: 0.75, widest: 5.2 },
+    word: { x: 0, y: 3.5, z: -4.9, most: 0.72, widest: 5 },
     /** Its Hindi name on a card, between the animal and the word: the height of the card's foot, and how tall it is. */
-    hindi: { y: 2.82, z: -4.7, height: 0.55 },
+    hindi: { y: 2.82, z: -4.9, height: 0.5 },
   };
 }

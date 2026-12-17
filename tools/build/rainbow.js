@@ -151,7 +151,9 @@ const cloud = sky('rainCloud', 'stormcloud', plan.cloud, {
   width: plan.cloud.width, depth: plan.cloud.depth, height: plan.cloud.height, puffs: 140, size: 13, drift: 1.5, seed: 4,
 });
 const rain = sky('rainFall', 'rainfall', plan.rain, {
-  width: plan.rain.width, depth: plan.rain.depth, height: plan.rain.height, drops: 900, seed: 3,
+  width: plan.rain.width, depth: plan.rain.depth, height: plan.rain.height, drops: 520, near: 340, reach: 10.5, seed: 3,
+  // It fills the meadow's puddles, which stay for the rest of the lesson: the rainbow comes to a wet meadow.
+  fills: 6,
 });
 const grey = sky('greySky', 'overcast', { x: 0, y: 0, z: 0 }, {});
 const sun = sky('sunDisc', 'sunglow', plan.sun, { radius: plan.sun.radius });
