@@ -173,7 +173,14 @@ export function headsetScreens(elements, transport, session) {
   scene.addEventListener('enter-vr', () => {
     if (lesson && takenOff) welcomeUntil = Date.now() + WELCOME_MS;
     takenOff = false;
+    if (lesson) faceLessonSoon();
   });
+
+  // The headset's pose is only right a frame or two after the session starts
+  // or the lesson arrives, so the turn waits a moment.
+  function faceLessonSoon() {
+    setTimeout(() => rig.components['viewer-rig']?.faceLesson(), 300);
+  }
 
   function decide() {
     const now = Date.now();
@@ -253,6 +260,7 @@ export function headsetScreens(elements, transport, session) {
     lesson(on) {
       if (lesson && !on) finished = true;
       if (on) finished = false;
+      if (on && !lesson) faceLessonSoon();
       lesson = on;
       if (!on) { takenOff = false; welcomeUntil = 0; lostSince = 0; }
       refresh();
