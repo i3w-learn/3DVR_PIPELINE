@@ -149,14 +149,14 @@
       teacher's mouse pointer use — so pointing at a planet raises the same
       `click` a look or a tap does, and nothing downstream needs a third path.
 
-      `model: false`: the controller itself is not drawn. A child looking at a
-      lesson should see the lesson, not a grey plastic joystick in front of it;
-      the ray alone is enough to point with.
+      The controller model is loaded but hidden (`hidden-controller`): A-Frame
+      only aims the ray correctly once the model is in, and a child looking at
+      a lesson should see the lesson, not a grey plastic joystick.
     -->
-    <a-entity laser-controls="hand: left; model: false"
+    <a-entity laser-controls="hand: left" hidden-controller
               raycaster="objects: .clickable; far: 40"
               line="color: #ffe14d; opacity: 0.55"></a-entity>
-    <a-entity laser-controls="hand: right; model: false"
+    <a-entity laser-controls="hand: right" hidden-controller
               raycaster="objects: .clickable; far: 40"
               line="color: #ffe14d; opacity: 0.55"></a-entity>
 
