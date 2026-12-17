@@ -41,7 +41,9 @@ import { at, cap } from '../lib/shelf.js';
  * above) so the child sees its side or its three-quarter view, not its nose.
  * `tip` tips it towards the child, so its back (a ladybird's spots, a
  * butterfly's wings) is what is seen. `hover` holds a flier in the air that
- * many metres over the stump. `clip` is a movement the model came with.
+ * many metres over the stump. `lift` (metres) is how far a tipped insect is
+ * raised so its feet stay on the stump, where the guess from its box is wrong.
+ * `clip` is a movement the model came with.
  */
 const INSECTS = [
   {
@@ -80,7 +82,7 @@ const INSECTS = [
     say: { en: 'This is a mosquito. The mosquito bites us.', hi: 'यह मच्छर है। मच्छर हमें काटता है।' },
   },
   {
-    id: 'cockroach', model: 'realcockroach2', word: 'COCKROACH', hindi: 'तिलचट्टा', size: 2.7, face: 50,
+    id: 'cockroach', model: 'realcockroach2', word: 'COCKROACH', hindi: 'तिलचट्टा', size: 3.0, face: 50, tip: 22, lift: 0.12,
     clip: 'giant_cockroach_armature|idle', clipSpeed: 0.8,
     say: { en: 'This is a cockroach. The cockroach runs very fast.', hi: 'यह तिलचट्टा है। तिलचट्टा बहुत तेज़ भागता है।' },
   },
@@ -178,9 +180,10 @@ function placed(id, insect, [right, up, near] = [0, insect.hover ?? 0, 0]) {
   const k = Math.floor((insect.size / Math.max(size.width, size.depth)) * 20) / 20;
   const face = ((insect.face ?? 0) * Math.PI) / 180;
   const tip = ((insect.tip ?? 0) * Math.PI) / 180;
-  // Tipped towards the child, the near edge swings below where it sat: lift it by that much.
+  // Tipped towards the child, the near edge swings below where it sat: lift it by that much,
+  // unless the insect says how much (its box is not its body: legs and feelers stick out).
   const deep = Math.abs(size.width * Math.sin(face)) + Math.abs(size.depth * Math.cos(face));
-  const lift = (deep / 2) * Math.sin(tip) * k;
+  const lift = insect.lift ?? (deep / 2) * Math.sin(tip) * k;
 
   const thing = {
     id, model: insect.model,
