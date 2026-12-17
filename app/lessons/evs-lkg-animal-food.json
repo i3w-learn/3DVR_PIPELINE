@@ -6,132 +6,151 @@
     {
       "id": "cow",
       "model": "zebu",
-      "position": "-3.600 0.000 -6.600",
-      "rotation": "0 64 0",
+      "position": "-3.248 0.000 -5.514",
+      "rotation": "0 62 0",
       "ring": 1.38,
       "name": {
         "en": "Cow",
         "hi": "गाय"
       },
       "clip": "Armature|CombinedAnim|Base Layer.001",
-      "clipSpeed": 0.8
+      "clipSpeed": 0.8,
+      "arrive": "pop"
     },
     {
       "id": "grass",
       "model": "realfodder",
-      "position": "-2.200 0.000 -4.400",
-      "scale": "0.800 0.800 0.800",
-      "ring": 0.45,
+      "position": "-1.113 0.000 -4.463",
+      "scale": "1.000 1.000 1.000",
+      "ring": 0.6,
       "name": {
         "en": "Grass",
         "hi": "घास"
       },
-      "castShadow": false
+      "castShadow": false,
+      "arrive": "pop"
     },
     {
       "id": "hen",
       "model": "realhen",
-      "position": "-1.500 0.000 -4.400",
-      "rotation": "0 54 0",
-      "ring": 0.371,
+      "position": "-0.790 0.000 -3.717",
+      "rotation": "0 48 0",
       "scale": "1.391 1.391 1.391",
+      "ring": 0.45,
       "name": {
         "en": "Hen",
         "hi": "मुर्गी"
       },
       "clip": "peck_idle2",
-      "clipSpeed": 0.45
+      "clipSpeed": 0.45,
+      "arrive": "pop"
     },
     {
       "id": "corn",
       "model": "realcorn",
-      "position": "-0.900 0.000 -3.100",
-      "scale": "1.600 1.600 1.600",
-      "ring": 0.192,
+      "position": "0.000 0.000 -3.100",
+      "scale": "2.200 2.200 2.200",
+      "ring": 0.28,
       "name": {
         "en": "Grain",
         "hi": "दाना"
-      }
+      },
+      "arrive": "pop"
     },
     {
       "id": "dog",
       "model": "realdog",
-      "position": "0.400 0.000 -5.000",
-      "rotation": "0 -40 0",
+      "position": "0.209 0.000 -3.995",
+      "rotation": "0 35 0",
       "ring": 0.71,
       "name": {
         "en": "Dog",
         "hi": "कुत्ता"
       },
       "clip": "Animation",
-      "clipSpeed": 0.8
+      "clipSpeed": 0.8,
+      "arrive": "pop"
     },
     {
       "id": "bone",
       "model": "realbone",
-      "position": "0.300 0.000 -3.200",
-      "scale": "1.290 1.290 1.290",
-      "ring": 0.261,
+      "position": "0.936 0.000 -3.060",
+      "scale": "1.500 1.500 1.500",
+      "ring": 0.34,
       "name": {
         "en": "Bone",
         "hi": "हड्डी"
-      }
+      },
+      "arrive": "pop"
     },
     {
       "id": "cat",
       "model": "realcat",
-      "position": "2.000 0.000 -4.400",
-      "rotation": "0 -59 0",
-      "ring": 0.371,
+      "position": "1.319 0.000 -3.350",
+      "rotation": "0 -58 0",
       "scale": "1.404 1.404 1.404",
+      "ring": 0.5,
       "name": {
         "en": "Cat",
         "hi": "बिल्ली"
       },
       "clip": "Take 001",
-      "clipSpeed": 0.8
+      "clipSpeed": 0.8,
+      "arrive": "pop"
     },
     {
       "id": "milk",
       "model": "realmilkbowl",
-      "position": "1.500 0.000 -3.000",
+      "position": "0.429 0.000 -2.868",
       "scale": "2.667 2.667 2.667",
-      "ring": 0.232,
+      "ring": 0.3,
       "name": {
         "en": "Milk",
         "hi": "दूध"
       },
-      "castShadow": false
+      "castShadow": false,
+      "arrive": "pop"
     },
     {
       "id": "rabbit",
       "model": "realrabbit",
-      "position": "3.900 0.000 -5.600",
-      "rotation": "0 -70 0",
-      "ring": 0.35,
-      "scale": "1.600 1.600 1.600",
+      "position": "2.013 0.000 -2.985",
+      "rotation": "0 -72 0",
+      "scale": "2.000 2.000 2.000",
+      "ring": 0.4,
       "name": {
         "en": "Rabbit",
         "hi": "खरगोश"
       },
+      "labelAt": "2.013 0.58 -2.985",
       "clip": "Rabbit|jackrabbit_idle_eating",
-      "clipSpeed": 0.8
+      "clipSpeed": 0.8,
+      "arrive": "pop"
     },
     {
       "id": "carrot",
       "model": "realcarrot",
-      "position": "2.900 0.000 -3.600",
-      "scale": "1.600 1.600 1.600",
-      "ring": 0.173,
+      "position": "1.124 0.000 -2.782",
+      "rotation": "0 90 0",
+      "scale": "2.600 2.600 2.600",
+      "ring": 0.32,
       "name": {
         "en": "Carrot",
         "hi": "गाजर"
       },
-      "castShadow": false
+      "castShadow": false,
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
+      "show": [
+        "cow",
+        "hen",
+        "dog",
+        "cat",
+        "rabbit"
+      ],
       "duration": 10000,
       "script": {
         "hi": "नमस्ते बच्चो! सबको भूख लगती है — जानवरों को भी। देखो, कौन क्या खाता है।",
@@ -142,6 +161,9 @@
       "audio": "evs-lkg-animal-food-s01.mp3"
     },
     {
+      "show": [
+        "cow"
+      ],
       "highlight": "cow",
       "duration": 6500,
       "script": {
@@ -153,6 +175,10 @@
       "audio": "evs-lkg-animal-food-s02.mp3"
     },
     {
+      "show": [
+        "cow",
+        "grass"
+      ],
       "highlight": "grass",
       "partner": "cow",
       "duration": 7500,
@@ -165,6 +191,9 @@
       "audio": "evs-lkg-animal-food-s03.mp3"
     },
     {
+      "show": [
+        "hen"
+      ],
       "highlight": "hen",
       "duration": 6000,
       "script": {
@@ -176,6 +205,10 @@
       "audio": "evs-lkg-animal-food-s04.mp3"
     },
     {
+      "show": [
+        "hen",
+        "corn"
+      ],
       "highlight": "corn",
       "partner": "hen",
       "duration": 7500,
@@ -188,6 +221,9 @@
       "audio": "evs-lkg-animal-food-s05.mp3"
     },
     {
+      "show": [
+        "dog"
+      ],
       "highlight": "dog",
       "duration": 6000,
       "script": {
@@ -199,6 +235,10 @@
       "audio": "evs-lkg-animal-food-s06.mp3"
     },
     {
+      "show": [
+        "dog",
+        "bone"
+      ],
       "highlight": "bone",
       "partner": "dog",
       "duration": 7500,
@@ -211,6 +251,9 @@
       "audio": "evs-lkg-animal-food-s07.mp3"
     },
     {
+      "show": [
+        "cat"
+      ],
       "highlight": "cat",
       "duration": 6000,
       "script": {
@@ -222,6 +265,10 @@
       "audio": "evs-lkg-animal-food-s08.mp3"
     },
     {
+      "show": [
+        "cat",
+        "milk"
+      ],
       "highlight": "milk",
       "partner": "cat",
       "duration": 7500,
@@ -234,6 +281,9 @@
       "audio": "evs-lkg-animal-food-s09.mp3"
     },
     {
+      "show": [
+        "rabbit"
+      ],
       "highlight": "rabbit",
       "duration": 6000,
       "script": {
@@ -245,6 +295,10 @@
       "audio": "evs-lkg-animal-food-s10.mp3"
     },
     {
+      "show": [
+        "rabbit",
+        "carrot"
+      ],
       "highlight": "carrot",
       "partner": "rabbit",
       "duration": 7500,

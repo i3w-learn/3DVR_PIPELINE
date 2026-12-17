@@ -26,3 +26,4 @@ import './arrive.js';
 import './turn.js';
 import './travel.js';
 import './aboard.js';
+import './hover.js';
