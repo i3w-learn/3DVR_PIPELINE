@@ -1,8 +1,11 @@
 {
   "id": "dinopark",
+  "_comment": "The dinosaur park: a valley of ferns and palms with a smoking mountain at the end of it, seen from behind a low rope rail, with a nest of eggs and a rain puddle on the child's own side. Where things stand and when the small surprises happen is `dinoPlan` in app/src/builders/dino-plan.js. WRITTEN BY tools/build/dinopark.js: change the place there, not here.",
   "sky": {
     "hdri": "cloudy.jpg",
-    "intensity": 1.1
+    "intensity": 0.42,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from."
   },
   "ground": {
     "color": "grass_color.jpg",
@@ -12,58 +15,64 @@
     "repeat": 60
   },
   "sun": {
-    "position": "9 13 5",
-    "color": "#fff1d6",
-    "intensity": 1.05
+    "position": "-11.8 11.7 7",
+    "color": "#ffeccd",
+    "intensity": 2.25,
+    "_comment": "Low, from the child's left and a little behind: every dinosaur throws a long clear shadow to the right, and a flier's shadow arrives before it does."
   },
   "light": {
-    "sky": "#d6e6dc",
-    "ground": "#4f6040",
-    "intensity": 0.45
+    "sky": "#dfe8e4",
+    "ground": "#5a6040",
+    "intensity": 0.24
   },
   "fog": {
-    "color": "#c3d3cf",
-    "near": 32,
-    "far": 210
+    "color": "#cfdad3",
+    "near": 30,
+    "far": 200
   },
   "shadows": true,
   "shadow": {
-    "centre": "3 0 -22",
-    "extent": 32,
-    "_comment": "The box is centred twenty-two metres in front of the child and is a little wider than usual: the whole park is in front of them, and the Apatosaurus at the back, tail and all, should be shaded too."
+    "extent": 30,
+    "mapSize": 3072,
+    "centre": "2 0 -15",
+    "_comment": "From the rail to the trees: where every named animal comes."
   },
   "start": {
-    "position": "0 1.2 1.5",
+    "position": "0 1.25 0.2",
     "facing": 0
   },
   "props": [
     {
-      "build": "mist",
+      "build": "dunes",
       "position": "0 0 0",
-      "rotation": "0 0 0",
       "contact": false,
+      "castShadow": false,
+      "_comment": "The valley: mossy earth, level in the middle and rising to low hills.",
       "params": {
-        "count": 80,
-        "inner": 50,
-        "outer": 140,
-        "size": 16,
-        "height": 3,
-        "opacity": 0.2,
-        "color": "#d4dddb"
+        "texture": "earth",
+        "radius": 175,
+        "inner": 60,
+        "height": 13,
+        "repeat": 66,
+        "arc": 360,
+        "facing": 0,
+        "seed": 12,
+        "matte": true,
+        "segments": 120,
+        "tint": "#b9c486"
       }
     },
     {
       "model": "realvolcano",
-      "position": "72.00 -3.50 -112.00",
+      "position": "40 -3.5 -112",
       "rotation": "0 0 0",
       "scale": "0.8 1.05 0.8",
-      "castShadow": false,
-      "contact": false
+      "contact": false,
+      "castShadow": false
     },
     {
       "build": "eruption",
-      "position": "72.00 43.80 -112.00",
-      "rotation": "0 0 0",
+      "position": "40 43.8 -112",
       "contact": false,
       "params": {
         "height": 70,
@@ -73,157 +82,350 @@
           "x": -20,
           "y": 4
         },
-        "bombs": 6
+        "bombs": 4
       }
     },
     {
       "model": "realvolcano",
-      "position": "-92.00 -3.50 78.00",
+      "position": "-92 -3.5 78",
       "rotation": "0 140 0",
       "scale": "0.7 0.95 0.7",
-      "castShadow": false,
-      "contact": false
+      "contact": false,
+      "castShadow": false
     },
     {
       "build": "eruption",
-      "position": "-92.00 39.30 78.00",
-      "rotation": "0 0 0",
+      "position": "-92 39.3 78",
       "contact": false,
       "params": {
         "height": 48,
         "mouth": 4.5,
-        "puffs": 48,
+        "puffs": 40,
         "wind": {
           "x": 12,
           "y": -8
-        },
-        "bombs": 3
-      }
-    },
-    {
-      "model": "realvolcano",
-      "position": "108.00 -3.50 14.00",
-      "rotation": "0 250 0",
-      "scale": "0.6 0.85 0.6",
-      "castShadow": false,
-      "contact": false
-    },
-    {
-      "build": "eruption",
-      "position": "108.00 34.80 14.00",
-      "rotation": "0 0 0",
-      "contact": false,
-      "params": {
-        "height": 40,
-        "mouth": 4,
-        "puffs": 38,
-        "wind": {
-          "x": -6,
-          "y": -14
         },
         "bombs": 0
       }
     },
     {
-      "build": "treeline",
+      "model": "realvolcano",
+      "position": "-104 -3.5 -70",
+      "rotation": "0 250 0",
+      "scale": "0.6 0.8 0.6",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "mist",
       "position": "0 0 0",
-      "rotation": "0 0 0",
+      "contact": false,
+      "_comment": "Morning mist along the foot of the hills: what stands in it comes out of it.",
+      "params": {
+        "count": 84,
+        "inner": 46,
+        "outer": 130,
+        "size": 16,
+        "height": 3,
+        "opacity": 0.2,
+        "color": "#dbe3dd"
+      }
+    },
+    {
+      "build": "mist",
+      "position": "0 0 0",
       "contact": false,
       "params": {
+        "count": 26,
+        "inner": 30,
+        "outer": 44,
+        "size": 8,
+        "height": 1.4,
+        "opacity": 0.13,
+        "color": "#e6ece6",
+        "seed": 8
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
         "model": "realoakfar",
-        "count": 16,
-        "inner": 42,
+        "count": 18,
+        "inner": 44,
         "outer": 96,
         "arc": 360,
         "height": 12,
         "seed": 103
-      },
-      "castShadow": false
+      }
     },
     {
       "build": "treeline",
       "position": "0 0 0",
-      "rotation": "0 0 0",
       "contact": false,
+      "castShadow": false,
       "params": {
         "model": "realjungletreefar",
-        "count": 8,
-        "inner": 42,
-        "outer": 96,
+        "count": 14,
+        "inner": 40,
+        "outer": 92,
         "arc": 360,
         "height": 14,
         "seed": 37
-      },
-      "castShadow": false
+      }
     },
     {
       "model": "realoakfull",
-      "position": "-27.00 0.00 -22.00",
+      "position": "-17 0 -19",
       "rotation": "0 40 0",
-      "scale": "0.9 0.9 0.9"
+      "scale": "0.8 0.8 0.8",
+      "contact": false
     },
     {
       "model": "realjunglefull",
-      "position": "30.00 0.00 -22.00",
+      "position": "23 0 -20",
       "rotation": "0 200 0",
-      "scale": "1 1 1"
+      "scale": "0.85 0.85 0.85",
+      "contact": false
     },
     {
       "model": "realoakfull",
-      "position": "-21.00 0.00 -6.00",
+      "position": "-19 0 -4",
       "rotation": "0 130 0",
-      "scale": "0.9 0.9 0.9"
-    },
-    {
-      "model": "realjunglefull",
-      "position": "23.00 0.00 -5.00",
-      "rotation": "0 75 0",
-      "scale": "0.85 0.85 0.85"
-    },
-    {
-      "model": "realoakfull",
-      "position": "-12.00 0.00 -74.00",
-      "rotation": "0 300 0",
-      "scale": "1.05 1.05 1.05",
+      "scale": "0.85 0.85 0.85",
+      "contact": false,
       "castShadow": false
     },
     {
       "model": "realjunglefull",
-      "position": "16.00 0.00 -76.00",
+      "position": "18 0 -3",
+      "rotation": "0 75 0",
+      "scale": "0.75 0.75 0.75",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realpalm",
+      "position": "-9.8 0 -14",
+      "rotation": "0 60 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realpalm",
+      "position": "-12.6 0 -11.5",
+      "rotation": "0 170 0",
+      "scale": "0.85 0.85 0.85",
+      "contact": false
+    },
+    {
+      "model": "realpalm",
+      "position": "13.5 0 -13.5",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realpalm",
+      "position": "2 0 -46",
+      "rotation": "0 90 0",
+      "scale": "1.3 1.3 1.3",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realpalm",
+      "position": "-9 0 -40",
+      "rotation": "0 20 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 -9",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Ferns, thick to the sides and thin in the middle, where the dinosaurs come.",
+      "params": {
+        "model": "realfern",
+        "count": 26,
+        "inner": 11,
+        "outer": 20,
+        "arc": 300,
+        "facing": 0,
+        "height": 1,
+        "seed": 5
+      }
+    },
+    {
+      "model": "realfern",
+      "position": "-4.6 0 -5.2",
       "rotation": "0 20 0",
       "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "-6.1 0 -5.6",
+      "rotation": "0 140 0",
+      "scale": "1.25 1.25 1.25",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "-7.9 0 -6.4",
+      "rotation": "0 60 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "5.2 0 -5.3",
+      "rotation": "0 200 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "6.8 0 -5.8",
+      "rotation": "0 320 0",
+      "scale": "1.3 1.3 1.3",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "8.6 0 -6.4",
+      "rotation": "0 100 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "-3.5 0 -3.1",
+      "rotation": "0 260 0",
+      "scale": "0.75 0.75 0.75",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "3.9 0 -2.9",
+      "rotation": "0 40 0",
+      "scale": "0.8 0.8 0.8",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "-6.3 0 -11.4",
+      "rotation": "0 10 0",
+      "scale": "1.35 1.35 1.35",
+      "contact": false
+    },
+    {
+      "model": "realfern",
+      "position": "7.1 0 -12.3",
+      "rotation": "0 250 0",
+      "scale": "1.4 1.4 1.4",
+      "contact": false
+    },
+    {
+      "model": "realboulder",
+      "position": "-6.9 -0.1 -7.6",
+      "rotation": "0 60 0",
+      "scale": "1.9 1.9 1.9",
+      "contact": false
+    },
+    {
+      "model": "realboulder",
+      "position": "8.8 -0.15 -8.4",
+      "rotation": "0 200 0",
+      "scale": "2.3 2.3 2.3",
+      "contact": false
+    },
+    {
+      "model": "realrocks",
+      "position": "6.4 0 -7.4",
+      "rotation": "0 30 0",
+      "scale": "1.6 1.6 1.6",
+      "contact": false,
       "castShadow": false
     },
     {
-      "model": "realpalm",
-      "position": "-15.00 0.00 -15.00",
-      "rotation": "0 60 0",
-      "scale": "1 1 1"
+      "model": "realstumps",
+      "position": "-8.8 0 -9.4",
+      "rotation": "0 70 0",
+      "scale": "0.8 0.8 0.8",
+      "contact": false
     },
     {
-      "model": "realpalm",
-      "position": "19.50 0.00 -18.00",
-      "rotation": "0 180 0",
-      "scale": "1.1 1.1 1.1"
+      "build": "roperail",
+      "position": "0 0 -5.2",
+      "contact": false,
+      "params": {
+        "length": 17,
+        "gap": 1.9
+      }
     },
     {
-      "model": "realpalm",
-      "position": "2.00 0.00 -70.00",
-      "rotation": "0 90 0",
-      "scale": "1.2 1.2 1.2",
+      "model": "realnest",
+      "position": "-1.55 0 -3.15",
+      "rotation": "0 25 0",
+      "scale": "3.1 3.1 3.1",
+      "contact": true,
+      "_comment": "The nest on the child's side of the rail. Its eggs are `dinonest`."
+    },
+    {
+      "build": "dinonest",
+      "position": "-1.55 0 -3.15",
+      "contact": false
+    },
+    {
+      "build": "waterbody",
+      "position": "1.75 0 -3.3",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "A puddle by the child: it shivers when the Apatosaurus walks.",
+      "params": {
+        "shape": "pond",
+        "radius": 0.5,
+        "stretch": 1.6,
+        "color": "#4a5a4c",
+        "mud": "#4f4630",
+        "trees": 2,
+        "rim": 0.2
+      }
+    },
+    {
+      "build": "tremor",
+      "position": "1.75 0.085 -3.3",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "holdlegs",
+      "position": "0 0 0",
+      "contact": false,
       "castShadow": false
     },
     {
       "build": "grassfield",
       "position": "0 0 0",
-      "rotation": "0 0 0",
       "contact": false,
+      "castShadow": false,
       "params": {
-        "count": 640,
-        "inner": 1.2,
-        "outer": 40,
-        "height": 0.72,
-        "seed": 9
+        "count": 330,
+        "inner": 5,
+        "outer": 34,
+        "height": 0.5,
+        "seed": 9,
+        "avoid": [
+          "0 -8.6 4.2",
+          "-4 -9 2.6",
+          "4 -9 2.6",
+          "0.5 -6.8 3.4"
+        ]
       }
     }
   ]

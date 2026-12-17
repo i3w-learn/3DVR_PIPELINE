@@ -90,6 +90,11 @@ document.querySelector(unusedCursor)?.remove();
 scene.addEventListener('lesson-error', (event) => {
   document.querySelector('#error').textContent = event.detail.message;
 });
+// And stops saying so when one has been built: a headset refused a locked lesson
+// is not still complaining of it in the lesson the teacher opens instead.
+document.querySelector('#stage')?.addEventListener('lesson-step', () => {
+  document.querySelector('#error').textContent = '';
+});
 
 scene.addEventListener('loaded', async () => {
   // Sharper in the headset. By default WebXR renders at the device's

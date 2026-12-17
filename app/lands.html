@@ -172,7 +172,8 @@
   fetch('lands.json', { cache: 'no-cache' })
     .then((r) => r.json())
     .then(({ lands }) => {
-      GROUPS = Object.entries(GROUP).map(([key, g]) => ({ ...g, lands: lands.filter((l) => l.group === key) }));
+      // A heading with nothing under it says that something is missing: it is left out.
+      GROUPS = Object.entries(GROUP).map(([key, g]) => ({ ...g, lands: lands.filter((l) => l.group === key) })).filter((g) => g.lands.length);
       render();
     })
     .catch((error) => {

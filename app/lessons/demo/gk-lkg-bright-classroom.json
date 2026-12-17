@@ -1,0 +1,265 @@
+{
+  "id": "gk-lkg-bright-classroom",
+  "template": "identify",
+  "stage": "brightclassroom",
+  "notes": "Our classroom, with everybody in it doing what the voice says: the class looks round and the teacher says namaste; the nearest friends pat the empty mat; the teacher stands by the board and shows it; she writes A, B, C on it, the chalk line growing under her hand; and the light grows at the windows, with a sparrow on the sill. The words, their order and the clips are those of gk-lkg-our-classroom (the school tour's own room, which is left as it is): the clips are named `our_classroom_s1` to `_s5`. Laid out by tools/build/brightclassroom.js: change it there.",
+  "budget": {
+    "distinctProps": 4,
+    "why": "Not in the checker's sum, because they are built and not placed: the room, the teacher (7,900 triangles) and the six children of the class (5,700 to 5,900 each). The school visit has eleven such people."
+  },
+  "objects": [
+    {
+      "id": "wordClassroom",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLASSROOM",
+        "height": 0.3,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b3261e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.12 2.24 -4.3"
+    },
+    {
+      "id": "hindiClassroom",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कक्षा",
+        "height": 0.27,
+        "card": "#fff3b0"
+      },
+      "position": "-0.12 1.93 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFriends",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FRIENDS",
+        "height": 0.4,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#0f8a4a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.24 -4.3"
+    },
+    {
+      "id": "hindiFriends",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दोस्त",
+        "height": 0.27,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.93 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDidi",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DIDI",
+        "height": 0.4,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2255c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.12 2.24 -4.3"
+    },
+    {
+      "id": "hindiDidi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दीदी",
+        "height": 0.27,
+        "card": "#fff3b0"
+      },
+      "position": "-0.12 1.93 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBlackboard",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BLACKBOARD",
+        "height": 0.3,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.12 2.24 -4.3"
+    },
+    {
+      "id": "hindiBlackboard",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ब्लैकबोर्ड",
+        "height": 0.27,
+        "card": "#fff3b0"
+      },
+      "position": "-0.12 1.93 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWindows",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WINDOWS",
+        "height": 0.29,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1864ab",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.05 2.24 -4.3"
+    },
+    {
+      "id": "hindiWindows",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खिड़कियाँ",
+        "height": 0.27,
+        "card": "#fff3b0"
+      },
+      "position": "-1.05 1.93 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "sparrow",
+      "model": "realsparrow2",
+      "position": "-3.305 0.98 -3.25",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "sound": "sparrow.mp3",
+      "perform": {
+        "calls": 4.3,
+        "loop": [0, 9],
+        "path": [
+          {"t": 0, "at": [-3.305, 0.98, -3.195], "yaw": 60, "stop": true},
+          {"t": 0.9, "at": [-3.305, 0.98, -3.195], "yaw": 20, "stop": true, "arc": 0.07},
+          {"t": 1.1, "at": [-3.305, 0.98, -3.0300000000000002], "yaw": 20, "stop": true},
+          {"t": 1.5, "at": [-3.305, 0.98, -3.0300000000000002], "yaw": 10, "stop": true, "arc": 0.07},
+          {"t": 1.7, "at": [-3.305, 0.98, -2.865], "yaw": 10, "stop": true},
+          {"t": 2.4, "at": [-3.305, 0.98, -2.865], "yaw": 80, "stop": true},
+          {"t": 2.9, "at": [-3.305, 0.98, -2.865], "yaw": 80, "pitch": 34, "stop": true},
+          {"t": 3.2, "at": [-3.305, 0.98, -2.865], "yaw": 80, "pitch": 0, "stop": true},
+          {"t": 4.1, "at": [-3.305, 0.98, -2.865], "yaw": 96, "stop": true},
+          {"t": 4.6, "at": [-3.305, 0.98, -2.865], "yaw": 88, "pitch": -12, "stop": true},
+          {"t": 6.4, "at": [-3.305, 0.98, -2.865], "yaw": 70, "stop": true},
+          {"t": 6.9, "at": [-3.305, 0.98, -2.865], "yaw": 160, "stop": true, "arc": 0.07},
+          {"t": 7.1000000000000005, "at": [-3.305, 0.98, -3.0300000000000002], "yaw": 160, "stop": true},
+          {"t": 7.6, "at": [-3.305, 0.98, -3.0300000000000002], "yaw": 160, "stop": true, "arc": 0.07},
+          {"t": 7.8, "at": [-3.305, 0.98, -3.195], "yaw": 160, "stop": true},
+          {"t": 9, "at": [-3.305, 0.98, -3.195], "yaw": 60, "stop": true}
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "duration": 8000,
+      "script": {
+        "en": "Now we are inside. This is our classroom.",
+        "hi": "अब हम अंदर हैं। यह हमारी कक्षा है।",
+        "mr": "आता आपण आत आहोत. हा आपला वर्ग आहे.",
+        "or": "ବର୍ତ୍ତମାନ ଆମେ ଭିତରେ। ଏହା ଆମର ଶ୍ରେଣୀ କକ୍ଷ।"
+      },
+      "audio": "our_classroom_s1.mp3",
+      "show": [
+        "wordClassroom",
+        "hindiClassroom"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "en": "Your friends are sitting on the mats. Sit down with them.",
+        "hi": "तुम्हारे दोस्त दरी पर बैठे हैं। उनके साथ बैठ जाओ।",
+        "mr": "तुमचे मित्र सतरंजीवर बसले आहेत. त्यांच्यासोबत बसा.",
+        "or": "ତୁମର ସାଙ୍ଗମାନେ ଚଟାଣିରେ ବସିଛନ୍ତି। ସେମାନଙ୍କ ସହ ବସ।"
+      },
+      "audio": "our_classroom_s2.mp3",
+      "show": [
+        "wordFriends",
+        "hindiFriends"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "en": "Didi is standing near the board. She will teach us today.",
+        "hi": "दीदी बोर्ड के पास खड़ी हैं। आज वे हमें पढ़ाएँगी।",
+        "mr": "ताई फळ्याजवळ उभ्या आहेत. आज त्या आपल्याला शिकवतील.",
+        "or": "ଦିଦି ବୋର୍ଡ ପାଖରେ ଠିଆ ହୋଇଛନ୍ତି। ଆଜି ସେ ଆମକୁ ପଢ଼ାଇବେ।"
+      },
+      "audio": "our_classroom_s3.mp3",
+      "show": [
+        "wordDidi",
+        "hindiDidi"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "en": "This is the blackboard. Teacher writes on it.",
+        "hi": "यह ब्लैकबोर्ड है। शिक्षिका इस पर लिखती हैं।",
+        "mr": "हा फळा आहे. बाई त्यावर लिहितात.",
+        "or": "ଏହା ବ୍ଲାକବୋର୍ଡ। ଶିକ୍ଷୟିତ୍ରୀ ଏଥିରେ ଲେଖନ୍ତି।"
+      },
+      "audio": "our_classroom_s4.mp3",
+      "show": [
+        "wordBlackboard",
+        "hindiBlackboard"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "en": "Look at the windows. The light comes in from there.",
+        "hi": "खिड़कियाँ देखो। रोशनी वहीं से आती है।",
+        "mr": "खिडक्या बघा. उजेड तिथूनच येतो.",
+        "or": "ଝରକା ଦେଖ। ଆଲୋକ ସେଠାରୁ ଆସେ।"
+      },
+      "audio": "our_classroom_s5.mp3",
+      "show": [
+        "wordWindows",
+        "hindiWindows",
+        "sparrow"
+      ]
+    }
+  ]
+}

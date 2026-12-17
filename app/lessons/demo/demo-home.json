@@ -1,8 +1,137 @@
 {
   "id": "demo-home",
-  "template": "explore",
-  "stage": "home",
-  "objects": [],
+  "template": "identify",
+  "stage": "familyhome",
+  "notes": "A family in its one-room home. Step 1: the mother cooking, the girl drawing on the mat, the boy coming in from the yard, all looking up and waving. Step 2: the stove, the cupboard and the mats, each doing something at the second it is named (flames leap, the doors swing open, a rolled mat runs out over the floor), with its name over it. The words and their order are the ones the lesson always had, so their clips still fit. Laid out by tools/build/familyhome.js: change it there.",
+  "budget": {
+    "distinctProps": 7,
+    "why": "Seven different models stand in the home (window, rope bed, cat, clock, plant, and the mango tree in the yard, twice) where a place is allowed four: a home is known by its things. They are light. Not in the checker's sum, because they are built and not placed: the room, the mother (7,900 triangles) and the two children (5,700 and 5,900)."
+  },
+  "objects": [
+    {
+      "id": "wordHome",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOME",
+        "height": 0.39,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b3261e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.2 2.12 -3.4"
+    },
+    {
+      "id": "hindiHome",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घर",
+        "height": 0.28,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.78 -3.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordStove",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STOVE",
+        "height": 0.23,
+        "depth": 0.12,
+        "drop": 0.5,
+        "color": "#d9480f",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "wait": 0.35
+      },
+      "position": "-1.95 2.22 -3.35"
+    },
+    {
+      "id": "hindiStove",
+      "build": "cuecard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चूल्हा",
+        "height": 0.22,
+        "card": "#fff3b0",
+        "at": 0.44999999999999996
+      },
+      "position": "-1.95 1.93 -3.35"
+    },
+    {
+      "id": "wordCupboard",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CUPBOARD",
+        "height": 0.17,
+        "depth": 0.12,
+        "drop": 0.5,
+        "color": "#0b7285",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "wait": 1.1
+      },
+      "position": "0.5 2.22 -3.65"
+    },
+    {
+      "id": "hindiCupboard",
+      "build": "cuecard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अलमारी",
+        "height": 0.22,
+        "card": "#fff3b0",
+        "at": 1.2000000000000002
+      },
+      "position": "0.5 1.93 -3.65"
+    },
+    {
+      "id": "wordMats",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MATS",
+        "height": 0.21,
+        "depth": 0.12,
+        "drop": 0.5,
+        "color": "#6a2c91",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "wait": 1.9
+      },
+      "position": "0.72 0.1 -3.16"
+    },
+    {
+      "id": "hindiMats",
+      "build": "cuecard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चटाई",
+        "height": 0.22,
+        "card": "#fff3b0",
+        "at": 2
+      },
+      "position": "1.46 0.09 -3.16"
+    }
+  ],
   "steps": [
     {
       "duration": 8000,
@@ -12,7 +141,11 @@
         "mr": "हे घर आहे. आपण इथे राहतो.",
         "or": "ଏହା ଏକ ଘର। ଆମେ ଏଠାରେ ରହୁ।"
       },
-      "audio": "demo-home-s01.mp3"
+      "audio": "demo-home-s01.mp3",
+      "show": [
+        "wordHome",
+        "hindiHome"
+      ]
     },
     {
       "duration": 8000,
@@ -22,7 +155,15 @@
         "mr": "चूल, कपाट, चटया — सगळं एकाच खोलीत.",
         "or": "ଚୁଲି, ଆଲମାରି, ମସିଣା — ସବୁ ଗୋଟିଏ ଘରେ।"
       },
-      "audio": "demo-home-s02.mp3"
+      "audio": "demo-home-s02.mp3",
+      "show": [
+        "wordStove",
+        "hindiStove",
+        "wordCupboard",
+        "hindiCupboard",
+        "wordMats",
+        "hindiMats"
+      ]
     }
   ]
 }

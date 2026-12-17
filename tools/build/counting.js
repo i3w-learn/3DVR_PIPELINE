@@ -329,9 +329,13 @@ function said(step) {
   return { opening: true };
 }
 
-/** Counting runs on, one lesson into the next, and ends in the touch game. */
+/**
+ * Counting from 21 runs on, one lesson into the next, and ends in the touch
+ * game. 1 to 20 stands by itself and stops at 20: Manas asked for the counting
+ * land to go that far and no further (17 December 2026). The two longer
+ * lessons are still there to be opened on their own.
+ */
 const RUNS_ON = {
-  'math-nur-count-1-20': 'math-nur-count-21-50',
   'math-nur-count-21-50': 'math-nur-count-51-100',
   'math-nur-count-51-100': 'math-nur-count-check',
 };

@@ -2,79 +2,51 @@
   "id": "evs-lkg-body-parts",
   "template": "identify",
   "stage": "bodystudio",
-  "notes": "The parts of the body, taught on a picture-book boy standing on a page of plain bright yellow, with nothing else on it (Manas asked for the yellow page on 12 December 2026). \"Hello kids! This is our body…\" first, the whole of him under MY BODY. Then one part at a time: a dark arrow and a ring point at the head, the hair, the eyes, the ears, the nose, the mouth, the hands, the tummy, the legs and the feet, and the part's name hangs in the air over his head in solid letters and in Hindi. For the head and what is on it he stands near, because the parts of a face are small; for the hands and the tummy a little further; for the whole body, the legs and the feet he stands far, where his feet can be seen. He is the same size in all three places, 1.6 m, taller than life. The last step shows him near again with rings round his nose and his ears, for the children to touch their own. Steps 2 to 12 say what the lesson has always said, so their clips are the old ones; step 1 is the old line with \"Hello kids!\". Words and layout both come from tools/build/bodyparts.js: change them there.",
-  "budget": {
-    "triangles": 150000,
-    "drawCalls": 120,
-    "why": "The boy is placed three times (far for his whole body, legs and feet, nearer for his hands and tummy, and near for the parts of his face), but a step shows one of him; the checker counts all three, and twice over because the page has sun shadows. Nothing else stands on the page."
-  },
+  "notes": "The parts of the body, shown by a real boy on a page of plain bright yellow with nothing else on it (Manas asked for the yellow page on 12 December 2026, and on 17 December for the drawn figure to be done properly). One part at a time: a dark arrow and a ring point at it, its name hangs in the air over him in solid letters and in Hindi, and he shows it himself. He pats his head, runs his fingers through his hair, looks about under his hand, listens, sniffs, eats and talks, claps, rubs his tummy, marches, taps his toes. On the last step he touches his nose and then his ears with the children. He steps up close for the parts of the face and back for his legs and feet; he is 1.4 m tall, so that up close his eyes are level with theirs. What he does, and the arrows and rings fixed to him, are app/src/builders/bodychild.js. The words are the ones the lesson has always had, so their clips are the old ones. Words and layout both come from tools/build/bodyparts.js: change them there.",
   "objects": [
     {
       "id": "child",
-      "model": "realkid",
-      "position": "0 0 -2.45",
-      "scale": "1.391 1.391 1.391",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 4
+      "build": "bodychild",
+      "position": "0 0 0",
+      "contact": false,
+      "params": {
+        "acts": "body head hair eyes ears nose mouth hands tummy legs feet touch",
+        "height": 1.4
       }
     },
     {
-      "id": "childMid",
-      "model": "realkid",
-      "position": "0 0 -2.05",
-      "scale": "1.391 1.391 1.391",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 4
-      }
-    },
-    {
-      "id": "childNear",
-      "model": "realkid",
-      "position": "0 0 -1.5",
-      "scale": "1.391 1.391 1.391",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 4
-      }
-    },
-    {
-      "id": "wordBodyPart1",
+      "id": "wordBody1",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "MY",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.53,
+        "depth": 0.22,
         "drop": 3,
         "color": "#c2185b",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.68 3.45 -5"
+      "position": "-1.223 2.66 -3.7"
     },
     {
-      "id": "wordBody",
+      "id": "wordBody2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "BODY",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.53,
+        "depth": 0.22,
         "drop": 3,
         "color": "#c2185b",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.963 3.45 -5"
+      "position": "0.695 2.66 -3.7"
     },
     {
       "id": "hindiBody",
@@ -83,10 +55,10 @@
       "castShadow": false,
       "params": {
         "char": "मेरा शरीर",
-        "height": 0.55,
+        "height": 0.44,
         "card": "#ffffff"
       },
-      "position": "0 2.78 -5",
+      "position": "0 2.08 -3.7",
       "arrive": "pop"
     },
     {
@@ -96,15 +68,15 @@
       "castShadow": false,
       "params": {
         "char": "HEAD",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.62,
+        "depth": 0.22,
         "drop": 3,
         "color": "#1565c0",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.45 -5"
+      "position": "0 2.66 -3.7"
     },
     {
       "id": "hindiHead",
@@ -113,37 +85,10 @@
       "castShadow": false,
       "params": {
         "char": "सिर",
-        "height": 0.55,
+        "height": 0.44,
         "card": "#ffffff"
       },
-      "position": "0 2.78 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "headRing",
-      "build": "partring",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "wide": 0.461,
-        "tall": 0.538,
-        "thick": 0.009,
-        "color": "#16163a"
-      },
-      "position": "0 1.34 -1.226",
-      "arrive": "pop"
-    },
-    {
-      "id": "headArrow",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.2,
-        "from": 180,
-        "color": "#16163a"
-      },
-      "position": "-0.246 1.34 -1.227",
+      "position": "0 2.08 -3.7",
       "arrive": "pop"
     },
     {
@@ -153,15 +98,15 @@
       "castShadow": false,
       "params": {
         "char": "HAIR",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.62,
+        "depth": 0.22,
         "drop": 3,
         "color": "#5d3a1a",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.45 -5"
+      "position": "0 2.66 -3.7"
     },
     {
       "id": "hindiHair",
@@ -170,23 +115,10 @@
       "castShadow": false,
       "params": {
         "char": "बाल",
-        "height": 0.55,
+        "height": 0.44,
         "card": "#ffffff"
       },
-      "position": "0 2.78 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "hairArrow",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.2,
-        "from": 120,
-        "color": "#16163a"
-      },
-      "position": "-0.077 1.556 -1.275",
+      "position": "0 2.08 -3.7",
       "arrive": "pop"
     },
     {
@@ -196,15 +128,15 @@
       "castShadow": false,
       "params": {
         "char": "EYES",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.62,
+        "depth": 0.22,
         "drop": 3,
         "color": "#0b7a33",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.45 -5"
+      "position": "0 2.66 -3.7"
     },
     {
       "id": "hindiEyes",
@@ -213,37 +145,10 @@
       "castShadow": false,
       "params": {
         "char": "आँखें",
-        "height": 0.55,
+        "height": 0.44,
         "card": "#ffffff"
       },
-      "position": "0 2.78 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "eyesRing",
-      "build": "partring",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "wide": 0.262,
-        "tall": 0.095,
-        "thick": 0.009,
-        "color": "#16163a"
-      },
-      "position": "0 1.267 -1.258",
-      "arrive": "pop"
-    },
-    {
-      "id": "eyesArrow",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.2,
-        "from": 180,
-        "color": "#16163a"
-      },
-      "position": "-0.142 1.267 -1.258",
+      "position": "0 2.08 -3.7",
       "arrive": "pop"
     },
     {
@@ -253,15 +158,15 @@
       "castShadow": false,
       "params": {
         "char": "EARS",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.62,
+        "depth": 0.22,
         "drop": 3,
         "color": "#7b2fb5",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.45 -5"
+      "position": "0 2.66 -3.7"
     },
     {
       "id": "hindiEars",
@@ -270,64 +175,10 @@
       "castShadow": false,
       "params": {
         "char": "कान",
-        "height": 0.55,
+        "height": 0.44,
         "card": "#ffffff"
       },
-      "position": "0 2.78 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "earRingLeft",
-      "build": "partring",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "wide": 0.08,
-        "tall": 0.121,
-        "thick": 0.009,
-        "color": "#16163a"
-      },
-      "position": "-0.198 1.225 -1.402",
-      "arrive": "pop"
-    },
-    {
-      "id": "earArrowLeft",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.201,
-        "from": 180,
-        "color": "#16163a"
-      },
-      "position": "-0.246 1.225 -1.403",
-      "arrive": "pop"
-    },
-    {
-      "id": "earRingRight",
-      "build": "partring",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "wide": 0.08,
-        "tall": 0.121,
-        "thick": 0.009,
-        "color": "#16163a"
-      },
-      "position": "0.198 1.225 -1.402",
-      "arrive": "pop"
-    },
-    {
-      "id": "earArrowRight",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.201,
-        "from": 0,
-        "color": "#16163a"
-      },
-      "position": "0.246 1.225 -1.403",
+      "position": "0 2.08 -3.7",
       "arrive": "pop"
     },
     {
@@ -337,15 +188,15 @@
       "castShadow": false,
       "params": {
         "char": "NOSE",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.62,
+        "depth": 0.22,
         "drop": 3,
         "color": "#d42a20",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.45 -5"
+      "position": "0 2.66 -3.7"
     },
     {
       "id": "hindiNose",
@@ -354,37 +205,10 @@
       "castShadow": false,
       "params": {
         "char": "नाक",
-        "height": 0.55,
+        "height": 0.44,
         "card": "#ffffff"
       },
-      "position": "0 2.78 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "noseRing",
-      "build": "partring",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "wide": 0.077,
-        "tall": 0.069,
-        "thick": 0.009,
-        "color": "#16163a"
-      },
-      "position": "-0.003 1.19 -1.242",
-      "arrive": "pop"
-    },
-    {
-      "id": "noseArrow",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.2,
-        "from": 205,
-        "color": "#16163a"
-      },
-      "position": "-0.043 1.173 -1.242",
+      "position": "0 2.08 -3.7",
       "arrive": "pop"
     },
     {
@@ -394,15 +218,15 @@
       "castShadow": false,
       "params": {
         "char": "MOUTH",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.61,
+        "depth": 0.22,
         "drop": 3,
         "color": "#ad1457",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.45 -5"
+      "position": "0 2.66 -3.7"
     },
     {
       "id": "hindiMouth",
@@ -411,37 +235,10 @@
       "castShadow": false,
       "params": {
         "char": "मुँह",
-        "height": 0.55,
+        "height": 0.44,
         "card": "#ffffff"
       },
-      "position": "0 2.78 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "mouthRing",
-      "build": "partring",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "wide": 0.162,
-        "tall": 0.071,
-        "thick": 0.009,
-        "color": "#16163a"
-      },
-      "position": "0.005 1.146 -1.258",
-      "arrive": "pop"
-    },
-    {
-      "id": "mouthArrow",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.2,
-        "from": 205,
-        "color": "#16163a"
-      },
-      "position": "-0.077 1.126 -1.258",
+      "position": "0 2.08 -3.7",
       "arrive": "pop"
     },
     {
@@ -451,15 +248,15 @@
       "castShadow": false,
       "params": {
         "char": "HANDS",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.62,
+        "depth": 0.22,
         "drop": 3,
         "color": "#00756b",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.45 -5"
+      "position": "0 2.66 -3.7"
     },
     {
       "id": "hindiHands",
@@ -468,64 +265,10 @@
       "castShadow": false,
       "params": {
         "char": "हाथ",
-        "height": 0.55,
+        "height": 0.44,
         "card": "#ffffff"
       },
-      "position": "0 2.78 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "handRingLeft",
-      "build": "partring",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "wide": 0.151,
-        "tall": 0.196,
-        "thick": 0.02,
-        "color": "#16163a"
-      },
-      "position": "-0.37 0.606 -1.906",
-      "arrive": "pop"
-    },
-    {
-      "id": "handArrowLeft",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.408,
-        "from": 180,
-        "color": "#16163a"
-      },
-      "position": "-0.455 0.605 -1.907",
-      "arrive": "pop"
-    },
-    {
-      "id": "handRingRight",
-      "build": "partring",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "wide": 0.151,
-        "tall": 0.196,
-        "thick": 0.02,
-        "color": "#16163a"
-      },
-      "position": "0.37 0.606 -1.906",
-      "arrive": "pop"
-    },
-    {
-      "id": "handArrowRight",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.408,
-        "from": 0,
-        "color": "#16163a"
-      },
-      "position": "0.455 0.605 -1.907",
+      "position": "0 2.08 -3.7",
       "arrive": "pop"
     },
     {
@@ -535,15 +278,15 @@
       "castShadow": false,
       "params": {
         "char": "TUMMY",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.62,
+        "depth": 0.22,
         "drop": 3,
         "color": "#c2185b",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.45 -5"
+      "position": "0 2.66 -3.7"
     },
     {
       "id": "hindiTummy",
@@ -552,37 +295,10 @@
       "castShadow": false,
       "params": {
         "char": "पेट",
-        "height": 0.55,
+        "height": 0.44,
         "card": "#ffffff"
       },
-      "position": "0 2.78 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "tummyRing",
-      "build": "partring",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "wide": 0.286,
-        "tall": 0.241,
-        "thick": 0.02,
-        "color": "#16163a"
-      },
-      "position": "0 0.782 -1.822",
-      "arrive": "pop"
-    },
-    {
-      "id": "tummyArrow",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.406,
-        "from": 180,
-        "color": "#16163a"
-      },
-      "position": "-0.15 0.782 -1.822",
+      "position": "0 2.08 -3.7",
       "arrive": "pop"
     },
     {
@@ -592,15 +308,15 @@
       "castShadow": false,
       "params": {
         "char": "LEGS",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.62,
+        "depth": 0.22,
         "drop": 3,
         "color": "#1565c0",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.45 -5"
+      "position": "0 2.66 -3.7"
     },
     {
       "id": "hindiLegs",
@@ -609,50 +325,10 @@
       "castShadow": false,
       "params": {
         "char": "पैर",
-        "height": 0.55,
+        "height": 0.44,
         "card": "#ffffff"
       },
-      "position": "0 2.78 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "legsRing",
-      "build": "partring",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "wide": 0.381,
-        "tall": 0.457,
-        "thick": 0.02,
-        "color": "#16163a"
-      },
-      "position": "0 0.448 -2.257",
-      "arrive": "pop"
-    },
-    {
-      "id": "legsArrowLeft",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.411,
-        "from": 180,
-        "color": "#16163a"
-      },
-      "position": "-0.201 0.448 -2.257",
-      "arrive": "pop"
-    },
-    {
-      "id": "legsArrowRight",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.411,
-        "from": 0,
-        "color": "#16163a"
-      },
-      "position": "0.201 0.448 -2.257",
+      "position": "0 2.08 -3.7",
       "arrive": "pop"
     },
     {
@@ -662,15 +338,15 @@
       "castShadow": false,
       "params": {
         "char": "FEET",
-        "height": 0.72,
-        "depth": 0.26,
+        "height": 0.62,
+        "depth": 0.22,
         "drop": 3,
         "color": "#6a1b9a",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.45 -5"
+      "position": "0 2.66 -3.7"
     },
     {
       "id": "hindiFeet",
@@ -679,56 +355,16 @@
       "castShadow": false,
       "params": {
         "char": "पंजे",
-        "height": 0.55,
+        "height": 0.44,
         "card": "#ffffff"
       },
-      "position": "0 2.78 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "feetRing",
-      "build": "partring",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "wide": 0.519,
-        "tall": 0.229,
-        "thick": 0.02,
-        "color": "#16163a"
-      },
-      "position": "0 0.149 -2.215",
-      "arrive": "pop"
-    },
-    {
-      "id": "feetArrowLeft",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.412,
-        "from": 160,
-        "color": "#16163a"
-      },
-      "position": "-0.267 0.165 -2.215",
-      "arrive": "pop"
-    },
-    {
-      "id": "feetArrowRight",
-      "build": "partarrow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 0.412,
-        "from": 20,
-        "color": "#16163a"
-      },
-      "position": "0.267 0.165 -2.215",
+      "position": "0 2.08 -3.7",
       "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "duration": 8500,
+      "duration": 9000,
       "script": {
         "hi": "नमस्ते बच्चो! यह हमारा शरीर है। चलो इसके हिस्सों के नाम सीखें।",
         "en": "Hello kids! This is our body. Let us learn the names of its parts.",
@@ -737,8 +373,8 @@
       },
       "audio": "evs-lkg-body-parts-s01.mp3",
       "show": [
-        "wordBodyPart1",
-        "wordBody",
+        "wordBody1",
+        "wordBody2",
         "hindiBody",
         "child"
       ]
@@ -755,9 +391,7 @@
       "show": [
         "wordHead",
         "hindiHead",
-        "childNear",
-        "headRing",
-        "headArrow"
+        "child"
       ]
     },
     {
@@ -772,8 +406,7 @@
       "show": [
         "wordHair",
         "hindiHair",
-        "childNear",
-        "hairArrow"
+        "child"
       ]
     },
     {
@@ -788,9 +421,7 @@
       "show": [
         "wordEyes",
         "hindiEyes",
-        "childNear",
-        "eyesRing",
-        "eyesArrow"
+        "child"
       ]
     },
     {
@@ -805,11 +436,7 @@
       "show": [
         "wordEars",
         "hindiEars",
-        "childNear",
-        "earRingLeft",
-        "earArrowLeft",
-        "earRingRight",
-        "earArrowRight"
+        "child"
       ]
     },
     {
@@ -824,9 +451,7 @@
       "show": [
         "wordNose",
         "hindiNose",
-        "childNear",
-        "noseRing",
-        "noseArrow"
+        "child"
       ]
     },
     {
@@ -841,9 +466,7 @@
       "show": [
         "wordMouth",
         "hindiMouth",
-        "childNear",
-        "mouthRing",
-        "mouthArrow"
+        "child"
       ]
     },
     {
@@ -858,11 +481,7 @@
       "show": [
         "wordHands",
         "hindiHands",
-        "childMid",
-        "handRingLeft",
-        "handArrowLeft",
-        "handRingRight",
-        "handArrowRight"
+        "child"
       ]
     },
     {
@@ -877,9 +496,7 @@
       "show": [
         "wordTummy",
         "hindiTummy",
-        "childMid",
-        "tummyRing",
-        "tummyArrow"
+        "child"
       ]
     },
     {
@@ -894,10 +511,7 @@
       "show": [
         "wordLegs",
         "hindiLegs",
-        "child",
-        "legsRing",
-        "legsArrowLeft",
-        "legsArrowRight"
+        "child"
       ]
     },
     {
@@ -912,14 +526,11 @@
       "show": [
         "wordFeet",
         "hindiFeet",
-        "child",
-        "feetRing",
-        "feetArrowLeft",
-        "feetArrowRight"
+        "child"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 10000,
       "script": {
         "hi": "अब अपनी नाक छुओ! अब अपने कान छुओ!",
         "en": "Now touch your own nose! Now touch your ears!",
@@ -928,15 +539,10 @@
       },
       "audio": "evs-lkg-body-parts-s12.mp3",
       "show": [
-        "wordBodyPart1",
-        "wordBody",
+        "wordBody1",
+        "wordBody2",
         "hindiBody",
-        "childNear",
-        "noseRing",
-        "earRingLeft",
-        "earArrowLeft",
-        "earRingRight",
-        "earArrowRight"
+        "child"
       ]
     }
   ]

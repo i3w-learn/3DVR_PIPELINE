@@ -188,7 +188,9 @@ async function audit(context, id) {
     await sleep(3500); // arrivals
 
     // what is actually in the scene
-    const scene = await page.evaluate(() => {
+    // A land with no ground of its own (the balloon's is thirty metres below the basket) has nothing to be under.
+    const grounded = Boolean((await (await fetch(new URL(`stages/${lesson.stage}.json`, BASE))).json()).ground);
+    const scene = await page.evaluate((grounded) => {
       const out = { models: 0, missing: [], odd: [], fps: null, objects: 0, visible: 0 };
       const stage = document.querySelector('#stage');
       const box = new THREE.Box3();
@@ -207,7 +209,7 @@ async function audit(context, id) {
         box.getSize(size);
         const nums = [box.min.x, box.min.y, box.min.z, box.max.x, box.max.y, box.max.z];
         if (nums.some((n) => !Number.isFinite(n))) out.odd.push(`${el.id}: position is not a number`);
-        else if (box.max.y < -0.3) out.odd.push(`${el.id}: wholly under the ground (top at ${box.max.y.toFixed(2)} m)`);
+        else if (grounded && box.max.y < -0.3) out.odd.push(`${el.id}: wholly under the ground (top at ${box.max.y.toFixed(2)} m)`);
       }
       // a dark patch far wider than a child's table is a pool, not a contact shadow
       for (const el of stage.querySelectorAll('[contact-shadow]')) {
@@ -221,7 +223,7 @@ async function audit(context, id) {
       const err = document.querySelector('#error')?.textContent ?? '';
       if (err) out.error = err;
       return out;
-    });
+    }, grounded);
     if (scene.error) result.problems.push(`error on screen: ${scene.error.slice(0, 220)}`);
     for (const m of scene.missing) result.problems.push(`model did not load: ${m}`);
     for (const o of scene.odd) result.problems.push(o);

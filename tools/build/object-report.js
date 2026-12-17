@@ -79,6 +79,16 @@ const SIMPLE_ON_PURPOSE = new Set([
   'icebergs', 'snowfloor', 'drifts', 'snowfall',
   // Air and light in the sea: bubbles, a dolphin's ring of them, and the gold line that draws a starfish's star.
   'bubbletrail', 'bubblering', 'starline',
+  // Clouds that go past a balloon, and the dust at an animal's feet: air, not things.
+  'cloudpast', 'dusttrail',
+  // The dinosaur park's surprises: an egg that hatches, a puddle that shivers, sparks, feathers, bones laid bare and the rope rail. They are things that happen.
+  'dinonest', 'tremor', 'lavashow', 'feathers', 'fossil', 'roperail',
+  // The snake house: its hall, the glass, and the picture boards that say how to behave.
+  'reptilehouse', 'reptileglass', 'reptileboards',
+  // A Hindi name card that comes up as its word is said.
+  'cuecard',
+  // The boy of the body lesson: the real school boy, with the arrows and rings that are fixed to him.
+  'bodychild',
 ]);
 
 /** Why each stand-in is still a stand-in. One line, in plain words. */
