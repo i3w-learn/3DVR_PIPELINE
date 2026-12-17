@@ -76,6 +76,8 @@ export class LessonSync {
   /** The step the child was last stood at in this lesson, or null: the first place is arrived at, not walked to. */
   #stoodAt = null;
   #awaiting = null;
+  /** Whether the last sound was an animal's own call, which stops with its step. */
+  #calling = false;
   #loaded = null; // { lesson, stage } currently built
   #skyColour = null; // remembered so blackout can be undone
 
@@ -123,6 +125,13 @@ export class LessonSync {
     this.#elements.stage.addEventListener('arrived', (event) => {
       if (!event.detail.first) return;
       console.log(`lesson ✓ arrived: ${event.detail.id}`);
+      this.#sound(event.detail.id);
+    });
+    // An animal with a part to play (behaviours/perform.js) calls when its part
+    // says so: the crow caws once the voice has finished with it.
+    this.#elements.stage.addEventListener('performer-calls', (event) => {
+      console.log(`lesson ✓ calls: ${event.detail.id}`);
+      this.#calling = true;
       this.#sound(event.detail.id);
     });
     // An animal that was called speaks on arrival, not on being picked.
@@ -543,6 +552,11 @@ export class LessonSync {
 
     const { stage, voice } = this.#elements;
     const stepIndex = this.#session.step;
+
+    // A call belongs to its own step. Next pressed in the middle of it, the
+    // owl does not go on hooting over the duck.
+    if (this.#calling) this.#elements.sfx?.components?.sound?.stopSound();
+    this.#calling = false;
 
     this.#template.applyStep(stage, this.#loaded, stepIndex);
 

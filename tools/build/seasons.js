@@ -35,7 +35,7 @@ import path from 'node:path';
 import { loadFont, loadTables, stepsFor } from '../lib/board.js';
 import { INK, ids, signs, sky, thing } from '../lib/nature.js';
 import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { at, n3 } from '../lib/shelf.js';
 
 const LESSON = 'evs-ukg-seasons';
 
@@ -79,14 +79,15 @@ const PLAN = {
   rain: { x: 0, y: 0, z: -6, width: 34, depth: 30, height: 13 },
   /** Winter mist: a pale bank lying along the hills, under the grey sky. */
   mist: { x: 0, y: 3.2, z: -27, width: 120, depth: 12, height: 5 },
-  umbrella: { x: -1.8, z: -4.3, tall: 2 },
-  child: { x: -1.42, z: -4.1, tall: 1.15 },
+  child: { x: -1.6, z: -3.7, tall: 1.15 },
+  /** Held in the child's hand, over their head: its handle is at `up`, and the dome of it reaches `wide` each way. */
+  umbrella: { right: 0.3, near: 0.04, up: 0.42, tall: 1.5, wide: 0.69, rim: 0.735 },
   fire: { x: 1.9, z: -4.4, radius: 0.75 },
   /** Puddles: where on the lawn, how far across, and how they are turned. */
   puddles: [
-    { x: 0.4, z: -7.6, radius: 0.8, yaw: 25 },
-    { x: -3.9, z: -7.4, radius: 0.6, yaw: -30 },
-    { x: 3.6, z: -8.6, radius: 0.68, yaw: 70 },
+    { x: 0.5, z: -4.1, radius: 0.62, yaw: 8 },
+    { x: -3.6, z: -5.6, radius: 0.55, yaw: -30 },
+    { x: 2.9, z: -6, radius: 0.66, yaw: 30 },
   ],
 };
 
@@ -104,22 +105,29 @@ const grey = sky('greySky', 'overcast', { x: 0, y: 0, z: 0 });
 const cloud = sky('rainCloud', 'stormcloud', PLAN.cloud, {
   width: PLAN.cloud.width, depth: PLAN.cloud.depth, height: PLAN.cloud.height, puffs: 140, size: 13, drift: 1.5, seed: 4,
 });
+/** Where the umbrella's handle is, and the top and the rim of its dome: the rain stops there. */
+const held = { x: PLAN.child.x + PLAN.umbrella.right, y: PLAN.umbrella.up, z: PLAN.child.z + PLAN.umbrella.near };
+const dome = [held.x, held.y + PLAN.umbrella.tall, held.z, PLAN.umbrella.wide, held.y + PLAN.umbrella.tall * PLAN.umbrella.rim].map(n3).join(' ');
 const rain = sky('rainFall', 'rainfall', PLAN.rain, {
-  width: PLAN.rain.width, depth: PLAN.rain.depth, height: PLAN.rain.height, drops: 900, seed: 3,
+  width: PLAN.rain.width, depth: PLAN.rain.depth, height: PLAN.rain.height, drops: 520, near: 340, reach: 10.5, seed: 3,
+  // The puddles start when the rain does and are full while the voice is telling of them.
+  // By the winter step the grass is dry again, or the fire would shine in it.
+  after: 1.2, fills: 13, drains: 6, dries: 2,
+  // It rains on the umbrella only while there is an umbrella: see `roofs` in rainfall.js.
+  roofs: [`cone ${dome} #umbrella`],
 });
 const mist = sky('winterMist', 'stormcloud', PLAN.mist, {
   width: PLAN.mist.width, depth: PLAN.mist.depth, height: PLAN.mist.height, puffs: 90, size: 11,
   top: '#f3f6f8', base: '#e3e8ec', opacity: 0.85, drift: 1.2, gather: 2, seed: 9,
 });
 
-const umbrella = thing(library, 'umbrella', 'realumbrella', PLAN.umbrella, PLAN.umbrella.tall, 20, { arrive: 'pop' });
+const umbrella = thing(library, 'umbrella', 'realumbrella', held, PLAN.umbrella.tall, 20, { arrive: 'pop', contact: false });
 const child = thing(library, 'umbrellaChild', 'realkid', PLAN.child, PLAN.child.tall, 12, { arrive: 'pop' });
 const puddles = PLAN.puddles.map((puddle, i) => ({
   id: `puddle${i + 1}`, build: 'waterbody', contact: false, castShadow: false,
-  params: { shape: 'pond', radius: puddle.radius, stretch: 1.5, mud: '#5a5236' },
+  params: { shape: 'pond', radius: puddle.radius, rainfed: Number(n3(puddle.radius * 1.1)), stretch: 1.5, mud: '#5a5236' },
   position: at(puddle.x, 0, puddle.z),
   rotation: `0 ${puddle.yaw} 0`,
-  arrive: { how: 'pop', duration: 2.4 },
 }));
 const fire = {
   id: 'fire', build: 'campfire', contact: false,
@@ -149,7 +157,7 @@ step(THREE.say, LENGTH.three, { show: ids(threeSign) });
 step(SUMMER.say, LENGTH.season, { show: [...ids(summerSign), sun.id] });
 
 // "In the monsoon the clouds come, and it rains.": the light goes dull, the shadows go, and it rains.
-step(MONSOON.say, LENGTH.season, { show: [...ids(monsoonSign), grey.id, cloud.id, rain.id] });
+step(MONSOON.say, LENGTH.season, { show: [...ids(monsoonSign), grey.id, cloud.id, rain.id, ...ids(puddles)] });
 
 // "In the rain we carry an umbrella. Puddles fill up on the ground.": it goes on raining.
 step(UMBRELLA.say, LENGTH.season, { show: [...ids(umbrellaSign), grey.id, cloud.id, rain.id, umbrella.id, child.id, ...ids(puddles)] });

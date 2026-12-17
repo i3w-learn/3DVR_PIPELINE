@@ -202,8 +202,17 @@
         "width": 34,
         "depth": 30,
         "height": 13,
-        "drops": 900,
-        "seed": 3
+        "drops": 520,
+        "near": 340,
+        "reach": 10.5,
+        "seed": 3,
+        "after": 1.2,
+        "fills": 13,
+        "drains": 6,
+        "dries": 2,
+        "roofs": [
+          "cone -1.3 1.92 -3.66 0.69 1.522 #umbrella"
+        ]
       },
       "position": "0 0 -6"
     },
@@ -230,15 +239,16 @@
     {
       "id": "umbrella",
       "model": "realumbrella",
-      "position": "-1.8 0 -4.3",
+      "position": "-1.3 0.42 -3.66",
       "rotation": "0 20 0",
-      "scale": "1.053 1.053 1.053",
-      "arrive": "pop"
+      "scale": "0.789 0.789 0.789",
+      "arrive": "pop",
+      "contact": false
     },
     {
       "id": "umbrellaChild",
       "model": "realkid",
-      "position": "-1.42 0 -4.1",
+      "position": "-1.6 0 -3.7",
       "rotation": "0 12 0",
       "scale": "1 1 1",
       "arrive": "pop"
@@ -250,16 +260,13 @@
       "castShadow": false,
       "params": {
         "shape": "pond",
-        "radius": 0.8,
+        "radius": 0.62,
+        "rainfed": 0.682,
         "stretch": 1.5,
         "mud": "#5a5236"
       },
-      "position": "0.4 0 -7.6",
-      "rotation": "0 25 0",
-      "arrive": {
-        "how": "pop",
-        "duration": 2.4
-      }
+      "position": "0.5 0 -4.1",
+      "rotation": "0 8 0"
     },
     {
       "id": "puddle2",
@@ -268,16 +275,13 @@
       "castShadow": false,
       "params": {
         "shape": "pond",
-        "radius": 0.6,
+        "radius": 0.55,
+        "rainfed": 0.605,
         "stretch": 1.5,
         "mud": "#5a5236"
       },
-      "position": "-3.9 0 -7.4",
-      "rotation": "0 -30 0",
-      "arrive": {
-        "how": "pop",
-        "duration": 2.4
-      }
+      "position": "-3.6 0 -5.6",
+      "rotation": "0 -30 0"
     },
     {
       "id": "puddle3",
@@ -286,16 +290,13 @@
       "castShadow": false,
       "params": {
         "shape": "pond",
-        "radius": 0.68,
+        "radius": 0.66,
+        "rainfed": 0.726,
         "stretch": 1.5,
         "mud": "#5a5236"
       },
-      "position": "3.6 0 -8.6",
-      "rotation": "0 70 0",
-      "arrive": {
-        "how": "pop",
-        "duration": 2.4
-      }
+      "position": "2.9 0 -6",
+      "rotation": "0 30 0"
     },
     {
       "id": "fire",
@@ -362,7 +363,10 @@
         "hindiMonsoon",
         "greySky",
         "rainCloud",
-        "rainFall"
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3"
       ]
     },
     {

@@ -2,10 +2,10 @@
   "id": "evs-ukg-water-cycle",
   "template": "identify",
   "stage": "pondside",
-  "notes": "The water cycle over one pond. \"Hello kids!\" first, over the pond on a bright morning. Then one thing at a time, each with its name in solid letters and in Hindi this side of the water: the SUN on the pond, VAPOUR rising off it, the vapour gathered into a white CLOUD, then the sky gone grey and the RAIN coming down (the light goes dull and the shadows go). Last, all four in their places at once (sun on the left, vapour going up, cloud on top, a shower coming down into the pond on the right) with an arrow up and an arrow down: the WATER CYCLE. The sun, the vapour, the cloud and the rain are drawn (app/src/builders/rainbow.js, vapour.js); the pond and everything round it is real. Words and layout both come from tools/build/watercycle.js: change them there.",
+  "notes": "The water cycle over one pond, each thing turning into the next. \"Hello kids!\" first, over a pond that stands low. Then, each with its name in solid letters and in Hindi this side of the water: the SUN on the pond, which glitters, and the first wisps off it; VAPOUR climbing, with beads of water in it; a white CLOUD growing out of the vapour; then that same cloud swollen and grey and the RAIN coming out of it, breaking on the bank and ringing the water, and the pond filling. Last, the whole round at once (sun and vapour on the left, the cloud, rain on the right, drops going round between an arrow up and an arrow down): the WATER CYCLE. `waterRound` (app/src/builders/waterround.js) draws the light, the vapour, the cloud and the ring; its `acts` (\"still sun vapour cloud rain round\") are the steps in order, so a step added here needs an act there. The rain is app/src/builders/rainfall.js; the pond and everything round it is real. Words and layout both come from tools/build/watercycle.js: change them there.",
   "budget": {
     "distinctProps": 10,
-    "why": "Ten models stand round the pond (mango tree, the far tree of the tree line, lotus, bulrush, boulder, rocks, duck, thatched hut, banana plant, daisies) where a place is allowed four: a pond with one tree beside it is a puddle in a lawn. All are light; the heaviest is the boulder at 4,500 triangles. Nothing the lesson itself shows is a model: the sun, the vapour, the cloud and the rain are drawn."
+    "why": "Ten models stand round the pond (mango tree, the far tree of the tree line, lotus, bulrush, boulder, rocks, duck, thatched hut, banana plant, daisies) where a place is allowed four: a pond with one tree beside it is a puddle in a lawn. All are light; the heaviest is the boulder at 4,500 triangles. Nothing the lesson itself shows is a model: the sun, the vapour, the cloud and the rain are drawn, the vapour and the cloud in three batches and each rain in two."
   },
   "objects": [
     {
@@ -187,64 +187,32 @@
       "position": "-43.1 32.5 -51.4"
     },
     {
-      "id": "vapourRise",
-      "build": "steam",
+      "id": "waterRound",
+      "build": "waterround",
       "contact": false,
       "castShadow": false,
       "params": {
-        "width": 4.6,
-        "height": 8.6,
-        "size": 2.5,
-        "puffs": 72,
-        "life": 7,
-        "opacity": 0.9,
-        "seed": 3
+        "acts": "still sun vapour cloud rain round",
+        "across": 11,
+        "deep": 6.5,
+        "cloud": "0 8.3 -3",
+        "cloudSize": "6.4 2.7 2.2",
+        "sun": "-43.1 32.5 -39.9",
+        "ring": "-1 4.6 7.4 4.4"
       },
-      "position": "-5.2 0.1 -12.5"
-    },
-    {
-      "id": "whiteCloud",
-      "build": "stormcloud",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "width": 14.5,
-        "depth": 5,
-        "height": 2.4,
-        "puffs": 48,
-        "size": 3.7,
-        "top": "#ffffff",
-        "base": "#c3ced9",
-        "opacity": 0.97,
-        "drift": 0.8,
-        "gather": 2.2,
-        "seed": 6
-      },
-      "position": "0 8.7 -15"
+      "position": "0 0 -11.5"
     },
     {
       "id": "greySky",
       "build": "overcast",
       "contact": false,
       "castShadow": false,
-      "params": {},
-      "position": "0 0 0"
-    },
-    {
-      "id": "greyCloud",
-      "build": "stormcloud",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "width": 100,
-        "depth": 16,
-        "height": 8,
-        "puffs": 140,
-        "size": 13,
-        "drift": 1.5,
-        "seed": 4
+        "veil": 0.62,
+        "sun": 0.12,
+        "light": 2.3
       },
-      "position": "0 16 -30"
+      "position": "0 0 0"
     },
     {
       "id": "rainFall",
@@ -252,13 +220,20 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "width": 34,
-        "depth": 30,
-        "height": 13,
-        "drops": 900,
-        "seed": 3
+        "width": 23,
+        "depth": 16,
+        "height": 8.2,
+        "drops": 380,
+        "near": 380,
+        "reach": 13.5,
+        "clear": 2.4,
+        "slant": 0.04,
+        "seed": 3,
+        "after": 2.4,
+        "fills": 10,
+        "drains": 20
       },
-      "position": "0 0 -6"
+      "position": "0 0 -10"
     },
     {
       "id": "rainShower",
@@ -266,16 +241,23 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "width": 5.5,
-        "depth": 4,
-        "height": 7.8,
-        "drops": 300,
-        "slant": 0.03,
-        "clear": 0.1,
-        "opacity": 0.85,
-        "seed": 8
+        "width": 6,
+        "depth": 6,
+        "height": 8.4,
+        "drops": 90,
+        "near": 170,
+        "reach": 17,
+        "slant": 0.02,
+        "size": 0.05,
+        "color": "#7fb8ea",
+        "opacity": 0.9,
+        "seed": 8,
+        "after": 0.3,
+        "wets": false,
+        "fills": 10,
+        "drains": 20
       },
-      "position": "5.2 0 -13.5"
+      "position": "5.4 0 -12.6"
     },
     {
       "id": "arrowUp",
@@ -314,7 +296,9 @@
         "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଦେଖିବା ବର୍ଷା କେଉଁଠୁ ଆସେ।"
       },
       "audio": "evs-ukg-water-cycle-s01.mp3",
-      "show": []
+      "show": [
+        "waterRound"
+      ]
     },
     {
       "duration": 8000,
@@ -328,6 +312,7 @@
       "show": [
         "wordSun",
         "hindiSun",
+        "waterRound",
         "sunDisc"
       ]
     },
@@ -343,8 +328,8 @@
       "show": [
         "wordVapour",
         "hindiVapour",
-        "sunDisc",
-        "vapourRise"
+        "waterRound",
+        "sunDisc"
       ]
     },
     {
@@ -359,8 +344,8 @@
       "show": [
         "wordCloud",
         "hindiCloud",
-        "vapourRise",
-        "whiteCloud"
+        "waterRound",
+        "sunDisc"
       ]
     },
     {
@@ -375,8 +360,8 @@
       "show": [
         "wordRain",
         "hindiRain",
+        "waterRound",
         "greySky",
-        "greyCloud",
         "rainFall"
       ]
     },
@@ -393,9 +378,8 @@
         "wordRound1",
         "wordRound2",
         "hindiRound",
+        "waterRound",
         "sunDisc",
-        "vapourRise",
-        "whiteCloud",
         "rainShower",
         "arrowUp",
         "arrowDown"

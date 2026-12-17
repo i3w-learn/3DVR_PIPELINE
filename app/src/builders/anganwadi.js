@@ -252,7 +252,7 @@ function cards(list) {
  * metres to one whole picture, so the grain runs on across every block of a
  * wall and is the same size on all of them.
  */
-function textured(parts, tile) {
+export function textured(parts, tile) {
   const geometry = mergeParts(parts);
   const at = geometry.getAttribute('position'), facing = geometry.getAttribute('normal');
   const uv = new Float32Array(at.count * 2);

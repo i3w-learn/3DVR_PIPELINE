@@ -72,6 +72,9 @@ const MARK_BUILDS = [
   'cloud', 'snowfall', 'mist', 'bubbles', 'starfield', 'rainbow', 'eruption', 'drifts', 'reef', 'seawater',
   'cosysky', 'paintsky', 'shapesky', 'landbelow', 'ridgebelow', 'grovebelow', 'streetlamp', 'fan', 'portal',
   'livetoy', 'kanat', 'wickerlining', 'chart', 'mathsign',
+  // water, light and air round the living things of the bird lake, the sea bed and the water cycle
+  'waterround', 'wake', 'splash', 'nightfall', 'fireflies', 'grain', 'icebergs', 'snowfloor', 'caustics', 'sunrays', 'shoal',
+  'bubbletrail', 'bubblering', 'starline', 'oldbough',
 ];
 /**
  * A thing other things are put ON or IN, perch on, live in, or are held by:
@@ -96,7 +99,7 @@ const HOLDS = [
 const NOT_HOLDS = 'mango|tomato|potato|panda|seal|rocket|coconut|human|cookie|whole|garden|golden|matra|seat|rockinghorse|pangolin|german';
 
 /** A land where being in the water is the lesson. */
-const WET_STAGES = ['sea', 'seabed', 'water', 'river', 'pondside', 'lakeroad', 'washroom'];
+const WET_STAGES = ['sea', 'seabed', 'water', 'river', 'pondside', 'lakeroad', 'washroom', 'birdlake'];
 
 /** Words in a lesson's id that say it is ABOUT size: two sizes of one thing is then the lesson. */
 const ABOUT_SIZE = new Set(['big', 'small', 'tall', 'short', 'long', 'size', 'sizes', 'thick', 'thin', 'wide', 'narrow', 'near', 'far', 'heavy', 'light', 'more', 'less', 'same', 'different', 'opposites', 'compare', 'half', 'whole', 'full', 'empty', 'one', 'many']);

@@ -187,8 +187,25 @@ const rainCloud = {
 };
 const rainFall = {
   id: 'rainFall', build: 'rainfall', contact: false, castShadow: false,
-  params: { width: 34, depth: 30, height: 13, drops: 900, seed: 3 }, position: '0 0 -6',
+  params: {
+    width: 34, depth: 30, height: 13, drops: 520, near: 340, reach: 10.5, seed: 3,
+    // The puddles fill while it rains, and in the next step they and the wet yard dry in the sun: that is the lesson.
+    after: 0.8, fills: 6, dries: 7, drains: 9,
+    // What lands on the wooden platform breaks on top of it.
+    roofs: [`box ${yard.stand.x} ${yard.stand.top} ${yard.stand.z} ${yard.stand.wide} 1.5`],
+  },
+  position: '0 0 -6',
 };
+/** Puddles on the yard floor, left and right of the platform and this side of it: nothing until it rains. */
+const puddles = [
+  { x: -1.9, z: -4.9, radius: 0.42, yaw: 20 },
+  { x: 0.45, z: -2.75, radius: 0.36, yaw: -8 },
+  { x: 2.15, z: -4.2, radius: 0.46, yaw: -25 },
+].map(({ x, z, radius, yaw }, i) => ({
+  id: `puddle${i + 1}`, build: 'waterbody', contact: false, castShadow: false,
+  params: { shape: 'pond', radius, rainfed: Number((radius * 1.1).toFixed(3)), stretch: 1.6, mud: '#868b8e', color: '#9fc4d8' },
+  position: at(x, 0.01, z), rotation: `0 ${yaw} 0`,
+}));
 const sunDisc = { id: 'sunDisc', build: 'sunglow', contact: false, castShadow: false, params: { radius: 3.3 }, position: '-30 30 -52' };
 
 const placed = [
@@ -196,7 +213,7 @@ const placed = [
   ...wetLine, ...wetLineWord, ...dryLine, ...dryLineWord,
   ...wetTub, ...wetTubWord, ...dryTub, ...dryTubWord,
   ...wetTubToo, ...dryTubToo,
-  greySky, rainCloud, rainFall, sunDisc,
+  greySky, rainCloud, rainFall, sunDisc, ...puddles,
 ];
 const objects = strip(placed);
 
@@ -223,14 +240,14 @@ step({ en: 'This tub has water in it. It is wet inside.', hi: 'इस टब म
 // …and the same tub with none.
 step({ en: 'This tub has no water. It is dry.', hi: 'इस टब में पानी नहीं है। यह सूखा है।' }, LENGTH.short, show(dryTub, dryTubWord));
 
-// The whole yard in the rain: the sky goes grey, and the washing on the line drips.
+// The whole yard in the rain: the sky goes grey, the floor goes dark and puddles fill, and the washing on the line drips.
 step(
   { en: 'It is raining. In the rain, everything gets wet.', hi: 'बारिश हो रही है। बारिश में सब कुछ गीला हो जाता है।' },
-  LENGTH.sky, show(greySky, rainCloud, rainFall, wetLine, wetLineWord),
+  LENGTH.sky, show(greySky, rainCloud, rainFall, wetLine, wetLineWord, puddles),
 );
 
-// The sun comes out, and the washing is dry.
-step({ en: 'The sun is out. In the sun, things dry.', hi: 'धूप निकली है। धूप में चीज़ें सूख जाती हैं।' }, LENGTH.sky, show(sunDisc, dryLine, dryLineWord));
+// The sun comes out: the puddles shrink, the floor goes pale again, and the washing is dry.
+step({ en: 'The sun is out. In the sun, things dry.', hi: 'धूप निकली है। धूप में चीज़ें सूख जाती हैं।' }, LENGTH.sky, show(sunDisc, dryLine, dryLineWord, puddles));
 
 // The end: the title again over the two tubs, and a question that sends the child looking round.
 step(
@@ -247,7 +264,7 @@ await write(file, {
   notes:
     'Wet and dry in the wash yard of a village home, on its low wooden platform. "Hello kids!" first, under the two words, with a tub of water and an empty tub. ' +
     'Then the washing on the line wet (WET: drops fall from it into a puddle) and the same washing dry (DRY); a tub with water in it and the same tub without, each tipped towards the child so the inside is seen; ' +
-    'then the yard under a grey sky in the rain, and the yard with the sun out. The water is what makes wet something a child can see. WET is always blue and DRY always orange. ' +
+    'then the yard under a grey sky in the rain, where the drops break on the floor, it goes dark and puddles fill, and the yard with the sun out, where all of that dries up again. The water is what makes wet something a child can see. WET is always blue and DRY always orange. ' +
     'The sentences that name the things are the old ones, word for word. Words and layout both come from tools/build/wetdry.js: change them there.',
   budget: BUDGET,
   objects,

@@ -30,6 +30,7 @@
  */
 
 import { seeded } from './random.js';
+import { rainNow } from './rain-now.js';
 
 /* ---------------------------------------------------------------- water -- */
 
@@ -154,6 +155,8 @@ const stripWander = (x) => 0.6 * Math.sin(x * 0.137 + 1.1) + 0.4 * Math.sin(x * 
 const SHORE = /* glsl */ `
   uniform vec2 uHalf;
   uniform float uWander;
+  /** How far a pond has drawn in from its full shore, as a share of its size: 0 is full, 1 is gone (rain-now.js). */
+  uniform float uDry;
 
   // Metres into the water from its edge; less than nothing on the bank.
   float into(vec2 p) {
@@ -162,6 +165,7 @@ const SHORE = /* glsl */ `
       float r = max(length(q), 0.0001);
       float angle = atan(q.y, q.x);
       float edge = 1.0 + uWander * (0.5 * sin(3.0 * angle + 1.7) + 0.3 * sin(5.0 * angle + 4.2) + 0.2 * sin(8.0 * angle + 0.6));
+      edge *= 1.0 - uDry;
       // How fast r grows in a metre here: that turns a share of the pond into metres.
       float quick = length(q / uHalf) / r;
       return (edge - r) / max(quick, 0.0001);
@@ -239,6 +243,8 @@ const WATER_FRAGMENT = /* glsl */ `
   uniform vec3 uRound;
   /** x: how far above its true line a mirrored ray looks into the sky; y: the most the water ever mirrors. */
   uniform vec2 uMirror;
+  /** 1 by day. Less at night or under cloud: the sky photograph it mirrors is a bright one (nightfall.js). */
+  uniform float uDim;
   varying vec3 vWorld;
   varying vec2 vAt;
   ${SHORE}
@@ -317,7 +323,7 @@ const WATER_FRAGMENT = /* glsl */ `
     // And far away it is the colour of the haze, like the land beside it.
     colour = mix(colour, uFogColour, smoothstep(uFog.x, uFog.y, far));
 
-    gl_FragColor = vec4(colour, solid);
+    gl_FragColor = vec4(colour * uDim, solid);
     #include <colorspace_fragment>
   }`;
 
@@ -350,6 +356,14 @@ AFRAME.registerComponent('waterbody', {
      * water. The sea has none.
      */
     trees: { type: 'number', default: 3 },
+    /**
+     * Metres of a pond, in from its near shore, that only rain fills. In a lesson that
+     * brings rain the water stands that far back until it has rained, with
+     * its wet bed showing, and comes up as it rains. As much as the radius
+     * or more and it is a puddle: dry ground until then. In a lesson with
+     * no rain it is simply full.
+     */
+    rainfed: { type: 'number', default: 0 },
   },
 
   init() {
@@ -405,12 +419,15 @@ AFRAME.registerComponent('waterbody', {
       uDrift: { value: strip ? new THREE.Vector2(flow / size, 0) : new THREE.Vector2((flow * 0.6) / size, flow / size) },
       // A beach shelves gently; a pond is knee deep a stride from the bank.
       uBed: { value: new THREE.Vector2(sea ? 0.1 : 0.42, sea ? 2.5 : clamp(radius * 0.25, 0.08, 1.4)) },
-      uRound: { value: new THREE.Vector3(sea ? 0 : this.data.trees, 24, sea ? 0 : 1) },
+      // A puddle the rain leaves has no bank to speak of: it mirrors the sky.
+      uRound: { value: new THREE.Vector3(sea ? 0 : this.data.trees, 24, sea ? 0 : this.data.rainfed >= radius ? 0.3 : 1) },
       // The sea is seen from far off and low, where it would mirror only the
       // white of the horizon: it looks higher into the blue, and keeps a
       // quarter of its own colour.
       uMirror: { value: new THREE.Vector2(sea ? 0.34 : 0.16, sea ? 0.74 : 0.93) },
       uSwell: { value: swell },
+      uDim: { value: 1 },
+      uDry: { value: 0 },
     };
     this.material = new THREE.ShaderMaterial({
       uniforms: this.uniforms,
@@ -448,7 +465,10 @@ AFRAME.registerComponent('waterbody', {
   bank(strip, half, wander, rim, mud) {
     // Across the band, from under the water out to the grass: how far from
     // the shore (in rims), how much of it is there, and how dark it is.
-    const ACROSS = [[-1.3, 1, 0.74], [0, 0.9, 0.8], [0.4, 0.55, 0.9], [1, 0, 1]];
+    // Where the water draws back until it rains, the bed that shows goes in as far as that and a little more.
+    const { rainfed } = this.data;
+    const under = rainfed > 0 ? Math.max(1.3, (rainfed + 0.4) / (rim * 0.4)) : 1.3;
+    const ACROSS = [[-under, 1, 0.74], [0, 0.9, 0.8], [0.4, 0.55, 0.9], [1, 0, 1]];
     // The wet margin is wide in one place and narrow in the next: a band of
     // one width all the way round is a ring, however soft its edge.
     const pondRim = (angle) => 0.72 + 0.42 * Math.sin(4 * angle + 2.1) * Math.sin(1.5 * angle + 0.4);
@@ -496,7 +516,7 @@ AFRAME.registerComponent('waterbody', {
         const q = [Math.cos(angle) * edge, Math.sin(angle) * edge];
         const quick = Math.hypot(q[0] / half[0], q[1] / half[1]) / edge;
         for (const across of ACROSS) {
-          const r = edge + across[0] * rim * pondRim(angle) * quick;
+          const r = Math.max(0, edge + across[0] * rim * pondRim(angle) * quick);
           put(Math.cos(angle) * r * half[0], Math.sin(angle) * r * half[1], across, across[0] < 0 ? 1 : pondPatch(angle));
         }
       }
@@ -525,6 +545,14 @@ AFRAME.registerComponent('waterbody', {
     if (!this.uniforms) return;
     this.clock += Math.min(delta, 100) / 1000;
     this.uniforms.uTime.value = this.clock;
+
+    const { rainfed, radius } = this.data;
+    if (rainfed > 0) {
+      const low = rainNow.low;
+      this.uniforms.uDry.value = Math.min(1, (rainfed * low) / radius);
+      // A puddle that has not filled yet leaves no mark on the ground at all.
+      if (rainfed >= radius) this.el.getObject3D('bank').material.opacity = 1 - low * low * low;
+    }
 
     const scene = this.el.sceneEl.object3D;
     const sky = borrowSky(scene);
