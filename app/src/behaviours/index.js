@@ -11,6 +11,7 @@
  */
 
 import './auto-open.js';
+import './hidden-controller.js';
 import './highlight.js';
 import './natural-idle.js';
 import './preview-move.js';
