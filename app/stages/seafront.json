@@ -1,0 +1,312 @@
+{
+  "id": "seafront",
+  "_comment": "A sea-front promenade in a big Indian city, for the things-that-fly lesson (tools/build/thingsthatfly.js, which writes this file). The child stands on pale stone paving behind a low sea wall: in front the sea runs to the horizon under a whole open sky, so a bird, a kite, an aeroplane, a helicopter, a balloon and a rocket all have room to fly. The city's towers stand round the bay on the right; behind the child are palms, lamps, the sea-front road and blocks of flats. Out in the sea on the left is a flat concrete island, the rocket's launch pad. No grass and no hills: the ground is stone, the horizon is water.",
+  "sky": {
+    "hdri": "beach.jpg",
+    "intensity": 0.9
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 90
+  },
+  "sun": {
+    "position": "11 8 12",
+    "color": "#fff0d6",
+    "intensity": 2.1,
+    "_comment": "Where the sky image has its sun: low, behind and to the child's right. Shadows fall forward and to the left, out on to the open paving."
+  },
+  "light": {
+    "sky": "#d6e8f4",
+    "ground": "#cfc6b3",
+    "intensity": 0.28
+  },
+  "fog": {
+    "color": "#e2e2dc",
+    "near": 90,
+    "far": 360
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 20,
+    "mapSize": 3072,
+    "centre": "0 0 -2",
+    "contactLift": 0.03
+  },
+  "start": {
+    "position": "0 1.25 0.4",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "waterbody",
+      "position": "-40 0 -85",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The sea: from the foot of the sea wall out to the horizon, and away to the left. The bay on the right ends at x 110, where the city stands.",
+      "params": {
+        "shape": "river",
+        "length": 300,
+        "width": 160,
+        "color": "#2d7a92",
+        "flow": 0.04,
+        "mud": "#8a8170",
+        "swell": 0.07
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0 -0.45",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The promenade the child stands on: pale stone paving, so every shadow on it is dark.",
+      "params": {
+        "length": 220,
+        "width": 8.5,
+        "kerb": 0,
+        "surface": "paving",
+        "repeat": 70
+      }
+    },
+    {
+      "build": "wall",
+      "position": "0 0 -4.7",
+      "contact": false,
+      "_comment": "The sea wall: lower than the child's eyes, so the sea and the whole sky show over it.",
+      "params": {
+        "length": 220,
+        "height": 0.72,
+        "thickness": 0.42,
+        "pillarEvery": 3.6,
+        "gate": 0,
+        "wall": "#d9d1c0",
+        "trim": "#a29884"
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0 8.4",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The sea-front road behind the child, and the flats beyond it.",
+      "params": {
+        "length": 220,
+        "width": 7,
+        "kerb": 0.14,
+        "surface": "plaster",
+        "tint": "#8e8c87",
+        "repeat": 60,
+        "kerbColor": "#cfc9bc",
+        "lane": true
+      }
+    },
+    {
+      "model": "realcliff",
+      "position": "-30 -1 -92",
+      "rotation": "0 30 0",
+      "scale": "2.6 2.6 2.6",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The rocket's island out in the sea on the left: a rock with the launch pad on its top."
+    },
+    {
+      "model": "realroadlight",
+      "position": "-30 0 -4.15",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realroadlight",
+      "position": "-11 0 -4.15",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realroadlight",
+      "position": "11 0 -4.15",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realroadlight",
+      "position": "30 0 -4.15",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realpalm",
+      "position": "-21 0 3.3",
+      "rotation": "0 -189 0",
+      "scale": "0.95 0.95 0.95"
+    },
+    {
+      "model": "realpalm",
+      "position": "-8.5 0 3.3",
+      "rotation": "0 -76.5 0",
+      "scale": "0.95 0.95 0.95"
+    },
+    {
+      "model": "realpalm",
+      "position": "8.5 0 3.3",
+      "rotation": "0 76.5 0",
+      "scale": "0.95 0.95 0.95"
+    },
+    {
+      "model": "realpalm",
+      "position": "21 0 3.3",
+      "rotation": "0 189 0",
+      "scale": "0.95 0.95 0.95"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-2.55 0 -3.75",
+      "rotation": "0 20 0",
+      "scale": "0.95 0.95 0.95"
+    },
+    {
+      "model": "realsunflower",
+      "position": "-1.75 0 -3.9",
+      "rotation": "0 160 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-1.05 0 -3.85",
+      "rotation": "0 -30 0",
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "model": "realparkbench",
+      "position": "-8.6 0 -3.7",
+      "rotation": "0 180 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realchaatcartlight",
+      "position": "5.4 0 -2.1",
+      "rotation": "0 -110 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realsailboat",
+      "position": "34 0 -62",
+      "rotation": "0 70 0",
+      "scale": "1.6 1.6 1.6",
+      "contact": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "-46 0 21",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realofficeblock",
+      "position": "-21 0 24",
+      "rotation": "0 180 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "2 0 21",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realofficeblock",
+      "position": "27 0 24",
+      "rotation": "0 180 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "52 0 21",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realhighrise",
+      "position": "80 0 44",
+      "rotation": "0 180 0",
+      "scale": "0.7 0.7 0.7",
+      "contact": false
+    },
+    {
+      "model": "realhighrise",
+      "position": "128 0 -52",
+      "rotation": "0 -90 0",
+      "scale": "0.6 0.6 0.6",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realofficeblock",
+      "position": "120 0 -88",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realhighrise",
+      "position": "142 0 -118",
+      "rotation": "0 -90 0",
+      "scale": "0.75 0.75 0.75",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "118 0 -140",
+      "rotation": "0 -90 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realhighrise",
+      "position": "160 0 -80",
+      "rotation": "0 -90 0",
+      "scale": "0.55 0.55 0.55",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realofficeblock",
+      "position": "135 0 -170",
+      "rotation": "0 -90 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "116 0 -30",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realofficeblock",
+      "position": "150 0 -30",
+      "rotation": "0 -90 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false,
+      "castShadow": false
+    }
+  ]
+}

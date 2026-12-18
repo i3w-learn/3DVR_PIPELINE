@@ -1,0 +1,115 @@
+{
+  "id": "havelihall",
+  "_comment": "The hall of an old haveli: ochre walls over a deep red dado, a dark wooden floor, a Persian carpet, an armchair, a carved door, a lamp on a table, a palm in a pot. The fourth wall is open behind the child (room.js), and the afternoon sun comes in low through it from behind on the right, so the clock and the furniture throw long shadows on the floor and the back wall. The grandfather clock and the mouse are the lesson's own (tools/build/rhymehickory.js). Made for \"Hickory Dickory Dock\".",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.45
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "4.5 4.2 9",
+    "color": "#ffe8c4",
+    "intensity": 2.1,
+    "_comment": "Low, from behind on the right, through the open side of the hall."
+  },
+  "light": {
+    "sky": "#f3e6d0",
+    "ground": "#7a5a40",
+    "intensity": 0.62
+  },
+  "fog": {
+    "color": "#e6dccb",
+    "near": 30,
+    "far": 90
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 7,
+    "mapSize": 2048,
+    "centre": "0 0 -2.8",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "room",
+      "contact": false,
+      "position": "0 0 -1.6",
+      "_comment": "The hall: ochre plaster over a deep red dado, a dark floor, windows down both sides.",
+      "params": {
+        "width": 7,
+        "depth": 6,
+        "height": 3.5,
+        "windows": 2,
+        "doors": "",
+        "wall": "#e7cf9f",
+        "dado": "#7c2f28",
+        "floor": "#6e4a32",
+        "trimColor": "#4e2e1c",
+        "ceiling": "#efe3c9"
+      }
+    },
+    {
+      "_comment": "A Persian carpet in the middle of the floor.",
+      "model": "realrug",
+      "position": "0 0.012 -2.3",
+      "rotation": "0 90 0",
+      "scale": "1.9 1.9 1.9",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "_comment": "A carved wooden door in the back wall, on the left.",
+      "model": "realdoor",
+      "position": "-2.35 0 -4.46",
+      "rotation": "0 0 0",
+      "scale": "1.12 1.12 1.12"
+    },
+    {
+      "_comment": "An old armchair in the left corner, turned to the room.",
+      "model": "realarmchair",
+      "position": "-2.55 0 -2",
+      "rotation": "0 70 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "_comment": "A wooden table on the right with a brass lamp on it.",
+      "model": "realwoodtable",
+      "position": "2.75 0 -2.2",
+      "rotation": "0 -90 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "reallantern",
+      "position": "2.75 0.72 -2",
+      "rotation": "0 20 0",
+      "scale": "1 1 1"
+    },
+    {
+      "_comment": "A palm in a pot in the back right corner.",
+      "model": "realpottedpalm",
+      "position": "2.85 0 -4.07",
+      "rotation": "0 30 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "_comment": "The mouse's hole at the foot of the back wall.",
+      "build": "mousehole",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.45 0 -4.515",
+      "params": {
+        "width": 0.24
+      }
+    }
+  ]
+}

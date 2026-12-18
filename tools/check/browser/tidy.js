@@ -76,6 +76,7 @@ const MARK_BUILDS = [
   'waterround', 'wake', 'splash', 'nightfall', 'fireflies', 'grain', 'icebergs', 'snowfloor', 'caustics', 'sunrays', 'shoal',
   'bubbletrail', 'bubblering', 'starline', 'oldbough', 'cloudpast', 'dusttrail',
   'tremor', 'lavashow', 'feathers', 'fossil', 'roperail', 'reptileglass', 'reptileboards',
+  'snowsettle',
 ];
 /**
  * A thing other things are put ON or IN, perch on, live in, or are held by:

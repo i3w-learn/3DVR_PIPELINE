@@ -1,0 +1,98 @@
+{
+  "id": "gaonchhat",
+  "_comment": "The flat mud roof of a village house at night, where the family sleeps out on rope cots in the hot months. A floor of mud plaster, a low mud wall all round, the child's own charpai under them, clay pots and a lantern on the wall; beyond the wall, the thatched and mud roofs of the rest of the village and dark palms, all stood below the roof (their feet are under the ground) so that only their tops show, which is what tells a child they are up high. No grass anywhere. The night itself is the lesson's: tools/build/rhymetwinkle.js turns the sky dark and fills it with stars (skytime), so this stage on its own is the same roof by day. Made for 'Twinkle Twinkle Little Star', the first rhyme.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "Painted over at night by the lesson's sky; by day, a soft cloudy sky over the village."
+  },
+  "ground": {
+    "color": "earth_color.jpg",
+    "normal": "earth_normal.jpg",
+    "rough": "earth_rough.jpg",
+    "ao": "earth_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left. At night the lesson's sky turns this light into pale moonlight from the moon's side, so the wall and the pots still throw soft shadows."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#a8926e",
+    "intensity": 0.27
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 40,
+    "far": 160
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 18,
+    "mapSize": 3072,
+    "centre": "0 0 -2",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 -1.75",
+      "_comment": "The roof: mud plaster, smoothed by hand (white plaster dyed a warm brown).",
+      "params": { "length": 10.8, "width": 10.4, "kerb": 0, "surface": "plaster", "tint": "#cfa57c", "repeat": 10 }
+    },
+    {
+      "_comment": "The low mud wall all round, cut down to a little over a seated child's eye: beyond it only roofs, palms and the sky.",
+      "model": "realmudwall", "position": "-2.6 0 -7", "rotation": "0 0 0", "scale": "0.85 0.55 1"
+    },
+    { "model": "realmudwall", "position": "2.6 0 -7", "rotation": "0 0 0", "scale": "0.85 0.55 1" },
+    { "model": "realmudwall", "position": "-2.6 0 3.6", "rotation": "0 180 0", "scale": "0.85 0.55 1" },
+    { "model": "realmudwall", "position": "2.6 0 3.6", "rotation": "0 180 0", "scale": "0.85 0.55 1" },
+    { "model": "realmudwall", "position": "-5.2 0 -4.35", "rotation": "0 90 0", "scale": "0.85 0.55 1" },
+    { "model": "realmudwall", "position": "-5.2 0 0.95", "rotation": "0 90 0", "scale": "0.85 0.55 1" },
+    { "model": "realmudwall", "position": "5.2 0 -4.35", "rotation": "0 -90 0", "scale": "0.85 0.55 1" },
+    { "model": "realmudwall", "position": "5.2 0 0.95", "rotation": "0 -90 0", "scale": "0.85 0.55 1" },
+    {
+      "_comment": "The child's own rope cot, under them: looking down, they see its frame and webbing.",
+      "model": "realcharpai", "position": "0 0 0.75", "rotation": "0 90 0", "scale": "1.3 1.3 1.3"
+    },
+    {
+      "_comment": "A second cot on the right, where the rest of the family sleeps.",
+      "model": "realcharpai", "position": "3.6 0 -1.4", "rotation": "0 82 0", "scale": "1.3 1.3 1.3"
+    },
+    {
+      "_comment": "Clay water pots by the wall, and a lantern on the wall's top with a warm glow round it.",
+      "model": "realmatka", "position": "-4.3 0 -6.2", "rotation": "0 20 0", "scale": "1 1 1"
+    },
+    { "model": "realmatka", "position": "-3.6 0 -6.35", "rotation": "0 70 0", "scale": "0.85 0.85 0.85" },
+    { "model": "reallantern", "position": "4.2 1.27 -6.75", "rotation": "0 0 0", "scale": "0.9 0.9 0.9" },
+    { "build": "cardlamp", "contact": false, "castShadow": false, "position": "4.2 1.55 -6.5", "params": { "intensity": 4, "reach": 3.5 } },
+    {
+      "_comment": "The village round about: mud and thatched houses, stood below the roof so that only their roofs show over the wall.",
+      "model": "realthatchhouse", "position": "-14 -2.4 -22", "rotation": "0 20 0", "scale": "1.1 1.1 1.1"
+    },
+    { "model": "realmudhouse", "position": "6 -2.5 -24", "rotation": "0 -10 0", "scale": "1.2 1.2 1.2" },
+    { "model": "realthatchhouse", "position": "19 -2.4 -17", "rotation": "0 -40 0", "scale": "1.1 1.1 1.1" },
+    { "model": "realmudhouse", "position": "-23 -2.5 -6", "rotation": "0 80 0", "scale": "1.2 1.2 1.2" },
+    { "model": "realthatchhouse", "position": "22 -2.4 5", "rotation": "0 -100 0", "scale": "1.1 1.1 1.1" },
+    { "model": "realmudhouse", "position": "-17 -2.5 16", "rotation": "0 160 0", "scale": "1.2 1.2 1.2" },
+    { "model": "realthatchhouse", "position": "10 -2.4 20", "rotation": "0 190 0", "scale": "1.1 1.1 1.1" },
+    { "model": "realmudhouse", "position": "-4 -2.5 -38", "rotation": "0 5 0", "scale": "1.3 1.3 1.3" },
+    {
+      "_comment": "Palms over the village, dark against the night sky.",
+      "model": "realpalm", "position": "-9 -2 -20", "rotation": "0 0 0", "scale": "1 1 1"
+    },
+    { "model": "realpalm", "position": "14 -2 -30", "rotation": "0 60 0", "scale": "1.1 1.1 1.1" },
+    { "model": "realpalm", "position": "-26 -2 8", "rotation": "0 120 0", "scale": "1 1 1" },
+    { "model": "realpalm", "position": "18 -2 14", "rotation": "0 200 0", "scale": "0.95 0.95 0.95" }
+  ]
+}

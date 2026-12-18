@@ -1,0 +1,242 @@
+{
+  "id": "roadcrossing",
+  "_comment": "A town crossing, for the road safety lesson (tools/build/roadsafety.js). The child stands on the near footpath and looks across a two-lane street: the near lane comes from the right (India keeps left), the far lane from the left. A zebra crossing goes across a little to the left, and the traffic light stands on the far footpath at its right-hand edge with its lamps to the child. Shops and blocks of flats line both sides, so every way the child turns is town. The light, the road paint, the vehicles, the woman on the scooter and the mother and girl who cross are `roadlife` (app/src/builders/roadlife.js), which plays app/src/builders/road-plan.js step by step. WRITTEN BY tools/build/roadsafety.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.36,
+    "turn": 40,
+    "_comment": "Dimmed, so the sun and not the sky lights the street: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 56,
+    "matte": true
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff1dc",
+    "intensity": 2.25,
+    "_comment": "Low, behind the child and to the left: every car, pole and person throws its shadow forward and to the right, across the road where the child can see it."
+  },
+  "light": {
+    "sky": "#e6ecf0",
+    "ground": "#b9b0a0",
+    "intensity": 0.17
+  },
+  "fog": {
+    "color": "#d9dfe4",
+    "near": 38,
+    "far": 125
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 22,
+    "mapSize": 3072,
+    "centre": "0 0 -5",
+    "_comment": "The street in front of the child, the crossing and both footpaths."
+  },
+  "start": {
+    "position": "0 1.2 0.3",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "path",
+      "position": "0 0 -4.9",
+      "rotation": "0 90 0",
+      "contact": false,
+      "params": {
+        "length": 170,
+        "width": 7.2,
+        "kerb": 0.15,
+        "surface": "asphalt",
+        "repeat": 42,
+        "lane": true,
+        "kerbColor": "#c9c4b8"
+      }
+    },
+    {
+      "build": "roadlife",
+      "position": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realflatsfour",
+      "position": "-44 0 -16.925",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "-24.5 0 -17.91",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realshophouse",
+      "position": "-7.6 0 -15.27",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realbrickshop",
+      "position": "0.6 0 -15",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realshophouse",
+      "position": "8.6 0 -15.27",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realflatsfour",
+      "position": "21.5 0 -16.925",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "43 0 -17.91",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "-26 0 11.06",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realshophouse",
+      "position": "-8.5 0 8.42",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realbrickshop",
+      "position": "0 0 8.15",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realshophouse",
+      "position": "8.4 0 8.42",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realflatsfour",
+      "position": "22 0 10.075",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realflatsfour",
+      "position": "44 0 10.075",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "-10 0 -42",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realofficeblock",
+      "position": "22 0 -58",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "52 0 -36",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "-55 0 -30",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realhighrise",
+      "position": "-34 0 -80",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "scale": "0.42 0.42 0.42"
+    },
+    {
+      "model": "realflatsnine",
+      "position": "6 0 40",
+      "rotation": "0 180 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realroadlight",
+      "position": "-13 0 -9.5",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realroadlight",
+      "position": "13.5 0 -9.5",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realroadlight",
+      "position": "-19 0 -0.65",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realroadlight",
+      "position": "7 0 -0.65",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realbusshelter",
+      "position": "12.6 0 -10.25",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realchaatcart",
+      "position": "-8.5 0 1.9",
+      "rotation": "0 200 0",
+      "contact": false
+    },
+    {
+      "model": "realpostbox",
+      "position": "-6.2 0 -10.3",
+      "rotation": "0 10 0",
+      "contact": false
+    },
+    {
+      "model": "realpottedplant",
+      "position": "4.6 0 -11",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-11.2 0 -11",
+      "rotation": "0 0 0",
+      "contact": false
+    }
+  ]
+}

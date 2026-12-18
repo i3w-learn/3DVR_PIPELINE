@@ -59,6 +59,17 @@ const DEVANAGARI_WORDS = {
   police: 'पुलिस', pumpkin: 'पम्पकिन', rabbit: 'रैबिट', rhino: 'राइनो', sheep: 'शीप', ship: 'शिप',
   starfish: 'स्टारफ़िश', tomato: 'टमैटो', turtle: 'टर्टल', van: 'वैन', whale: 'व्हेल', yak: 'याक', zebu: 'ज़ेबू',
   zero: 'ज़ीरो',
+  // Rhymes, said in English inside a Hindi or Marathi line ("Twinkle, twinkle, little star — चमको चमको…").
+  twinkle: 'ट्विंकल', little: 'लिटिल', star: 'स्टार', how: 'हाउ', wonder: 'वंडर', what: 'व्हॉट', you: 'यू', are: 'आर',
+  above: 'अबव', world: 'वर्ल्ड', so: 'सो', high: 'हाई', like: 'लाइक', diamond: 'डायमंड', sky: 'स्काई',
+  baa: 'बा', black: 'ब्लैक', have: 'हैव', any: 'एनी', wool: 'वूल', yes: 'यस', sir: 'सर', three: 'थ्री', bags: 'बैग्स',
+  full: 'फ़ुल', one: 'वन', for: 'फ़ॉर', master: 'मास्टर', dame: 'डेम', and: 'ऐंड', boy: 'बॉय', who: 'हू', lives: 'लिव्ज़',
+  down: 'डाउन', lane: 'लेन', rain: 'रेन', go: 'गो', away: 'अवे', come: 'कम', again: 'अगेन', another: 'अनदर', day: 'डे',
+  johnny: 'जॉनी', wants: 'वॉन्ट्स', to: 'टू', play: 'प्ले',
+  row: 'रो', your: 'योर', boat: 'बोट', gently: 'जेंटली', stream: 'स्ट्रीम', merrily: 'मेरिली', life: 'लाइफ़', is: 'इज़',
+  but: 'बट', dream: 'ड्रीम', hickory: 'हिकरी', dickory: 'डिकरी', dock: 'डॉक', mouse: 'माउस', ran: 'रैन', clock: 'क्लॉक',
+  struck: 'स्ट्रक', humpty: 'हम्प्टी', dumpty: 'डम्प्टी', sat: 'सैट', wall: 'वॉल', had: 'हैड', great: 'ग्रेट', fall: 'फ़ॉल',
+  all: 'ऑल', kings: 'किंग्स', horses: 'हॉर्सेज़', men: 'मेन', could: 'कुड', not: 'नॉट', put: 'पुट', together: 'टुगेदर',
   // Names in the peacock comparison, which only a reviewer hears.
   tripo: 'ट्रिपो', meshy: 'मेशी', sketchfab: 'स्केचफ़ैब',
   // The phonics sounds: the bare consonant, which is exactly what "buh" is trying to write.
@@ -72,6 +83,7 @@ export const WORDS = {
     ...DEVANAGARI_WORDS,
     apple: 'ॲपल', cat: 'कॅट', tap: 'टॅप', parrot: 'पॅरट', banyan: 'बॅनियन',
     ambulance: 'ॲम्ब्युलन्स', ant: 'ॲंट', crab: 'क्रॅब', mango: 'मँगो', rabbit: 'रॅबिट', van: 'व्हॅन', sketchfab: 'स्केचफॅब',
+    ran: 'रॅन', sat: 'सॅट', had: 'हॅड',
   },
   or: {
     apple: 'ଆପଲ', banana: 'ବନାନା', cat: 'କ୍ୟାଟ', dog: 'ଡଗ', elephant: 'ଏଲିଫାଣ୍ଟ', fish: 'ଫିସ', goat: 'ଗୋଟ', hen: 'ହେନ',
@@ -87,6 +99,17 @@ export const WORDS = {
     onion: 'ଅନିଅନ', owl: 'ଆଉଲ', police: 'ପୋଲିସ', pumpkin: 'ପମ୍ପକିନ', rabbit: 'ରାବିଟ', rhino: 'ରାଇନୋ', sheep: 'ସିପ',
     ship: 'ସିପ', starfish: 'ଷ୍ଟାରଫିସ', tomato: 'ଟମାଟୋ', turtle: 'ଟର୍ଟଲ', van: 'ଭ୍ୟାନ', whale: 'ହ୍ୱେଲ', yak: 'ୟାକ',
     zebu: 'ଜେବୁ', zero: 'ଜିରୋ', tripo: 'ଟ୍ରିପୋ', meshy: 'ମେସି', sketchfab: 'ସ୍କେଚଫାବ',
+    // Rhymes, said in English inside an Odia line.
+    twinkle: 'ଟ୍ୱିଙ୍କଲ', little: 'ଲିଟିଲ', star: 'ଷ୍ଟାର', how: 'ହାଉ', wonder: 'ୱଣ୍ଡର', what: 'ୱାଟ', you: 'ୟୁ', are: 'ଆର',
+    above: 'ଏବଭ', world: 'ୱାର୍ଲ୍ଡ', so: 'ସୋ', high: 'ହାଇ', like: 'ଲାଇକ', diamond: 'ଡାଇମଣ୍ଡ', sky: 'ସ୍କାଇ',
+    baa: 'ବା', black: 'ବ୍ଲାକ', have: 'ହାଭ', any: 'ଏନି', wool: 'ୱୁଲ', yes: 'ୟେସ', sir: 'ସର', three: 'ଥ୍ରୀ', bags: 'ବ୍ୟାଗ୍ସ',
+    full: 'ଫୁଲ', one: 'ୱନ', for: 'ଫର', master: 'ମାଷ୍ଟର', dame: 'ଡେମ', and: 'ଆଣ୍ଡ', boy: 'ବୟ', who: 'ହୁ', lives: 'ଲିଭ୍ସ',
+    down: 'ଡାଉନ', lane: 'ଲେନ', rain: 'ରେନ', go: 'ଗୋ', away: 'ଅୱେ', come: 'କମ', again: 'ଅଗେନ', another: 'ଅନଦର', day: 'ଡେ',
+    johnny: 'ଜନି', wants: 'ୱାଣ୍ଟ୍ସ', to: 'ଟୁ', play: 'ପ୍ଲେ',
+    row: 'ରୋ', your: 'ୟୋର', boat: 'ବୋଟ', gently: 'ଜେଣ୍ଟଲି', stream: 'ଷ୍ଟ୍ରିମ', merrily: 'ମେରିଲି', life: 'ଲାଇଫ', is: 'ଇଜ',
+    but: 'ବଟ', dream: 'ଡ୍ରିମ', hickory: 'ହିକରି', dickory: 'ଡିକରି', dock: 'ଡକ', mouse: 'ମାଉସ', ran: 'ରାନ', clock: 'କ୍ଲକ',
+    struck: 'ଷ୍ଟ୍ରକ', humpty: 'ହମ୍ପଟି', dumpty: 'ଡମ୍ପଟି', sat: 'ସାଟ', wall: 'ୱାଲ', had: 'ହାଡ', great: 'ଗ୍ରେଟ', fall: 'ଫଲ',
+    all: 'ଅଲ', kings: 'କିଙ୍ଗସ', horses: 'ହର୍ସେସ', men: 'ମେନ', could: 'କୁଡ', not: 'ନଟ', put: 'ପୁଟ', together: 'ଟୁଗେଦର',
     a: 'ଆ', buh: 'ବ', kuh: 'କ', duh: 'ଡ', eh: 'ଏ', fuh: 'ଫ', guh: 'ଗ', huh: 'ହ', ih: 'ଇ', juh: 'ଜ', luh: 'ଲ', muh: 'ମ',
     nuh: 'ନ', oh: 'ଅ', puh: 'ପ', kwuh: 'କ୍ୱ', ruh: 'ର', sss: 'ସ', tuh: 'ଟ', uh: 'ଅ', vuh: 'ଭ', wuh: 'ୱ', ks: 'କ୍ସ', yuh: 'ୟ', zuh: 'ଜ',
   },

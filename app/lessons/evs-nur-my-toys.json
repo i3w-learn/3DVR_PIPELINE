@@ -1,0 +1,3300 @@
+{
+  "id": "evs-nur-my-toys",
+  "template": "identify",
+  "stage": "toyshop",
+  "notes": "My toys, in a small bazaar toy shop at the edge of a fair: the child stands inside among shelves packed with toys and looks out through the open front at the stalls and the giant wheel. \"Hello kids!\" first, under MY TOYS. Then one toy at a time on the rug in the middle of the floor, each doing what the voice says as it is named: the ball bounces across the floor, the top spins, the toy train runs round its track, the car zooms across and back, four alphabet blocks hop one by one onto a tower, the teddy sways hello, the doll turns to show her cap, the drum jumps at each beat, the balloon floats up to the ceiling, and a boy in the lane flies a kite over the fair. Each name hangs over the toy in solid letters with its Hindi on a card. The last step names all ten with all ten in view. Covers the sheet's Nursery EVS \"My toys\". Words, layout and the place all come from tools/build/mytoys.js (the shop itself from app/src/builders/toyshop.js): change them there.",
+  "budget": {
+    "triangles": 345000,
+    "drawCalls": 115,
+    "distinctProps": 30,
+    "why": "A toy shop is known by its toys: thirteen shelf units carry some 90 small toys, all light copies (a few hundred to two thousand triangles) drawn kind by kind with one stroke each (`planted`), and over them four kites and a bunch of six balloons. Through the open front the fair has to be seen to be a fair: two stalls, a cloth stall, a tent, the giant wheel and the swing ride, all light. Each step adds one toy, and the last step all ten together; the boy in the lane comes only with the kite. The checker adds up every toy of every step as if all were shown at once, and the shop twice over for its sun shadows. Measured in the browser (renderer.info, shadow pass included): about 172,000 triangles on a one-toy step and 230,000 on the last step, which shows all ten. Draw calls: each kind of shelf toy is one call, so fourteen kinds of toy and the shelves are fifteen calls for some ninety toys."
+  },
+  "objects": [
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MY",
+        "height": 0.34,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.73 1.78 -2.95"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOYS",
+        "height": 0.34,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.446 1.78 -2.95"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मेरे खिलौने",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.36 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBall",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BALL",
+        "height": 0.38,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.78 -2.95"
+    },
+    {
+      "id": "hindiBall",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गेंद",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.36 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball",
+      "model": "realsoccerball",
+      "scale": "1.9 1.9 1.9",
+      "contact": false,
+      "position": "-0.85 0 -2.5",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.85,
+              0,
+              -2.5
+            ],
+            "roll": 0,
+            "stop": true,
+            "arc": 0.5
+          },
+          {
+            "t": 0.85,
+            "at": [
+              -0.425,
+              0,
+              -2.5
+            ],
+            "roll": -135,
+            "stop": true,
+            "arc": 0.4540779881161892
+          },
+          {
+            "t": 1.7,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "roll": -270,
+            "stop": true,
+            "arc": 0.4151471862576143
+          },
+          {
+            "t": 2.55,
+            "at": [
+              0.425,
+              0,
+              -2.5
+            ],
+            "roll": -405,
+            "stop": true,
+            "arc": 0.3891344560986456
+          },
+          {
+            "t": 3.4,
+            "at": [
+              0.85,
+              0,
+              -2.5
+            ],
+            "roll": -540,
+            "stop": true,
+            "arc": 0.38
+          },
+          {
+            "t": 4.25,
+            "at": [
+              0.425,
+              0,
+              -2.5
+            ],
+            "roll": -405,
+            "stop": true,
+            "arc": 0.3891344560986456
+          },
+          {
+            "t": 5.1,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "roll": -270,
+            "stop": true,
+            "arc": 0.41514718625761426
+          },
+          {
+            "t": 5.95,
+            "at": [
+              -0.425,
+              0,
+              -2.5
+            ],
+            "roll": -135,
+            "stop": true,
+            "arc": 0.4540779881161892
+          },
+          {
+            "t": 6.8,
+            "at": [
+              -0.85,
+              0,
+              -2.5
+            ],
+            "roll": 0,
+            "stop": true,
+            "arc": 0
+          }
+        ],
+        "loop": [
+          0,
+          6.8
+        ]
+      }
+    },
+    {
+      "id": "wordTop",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOP",
+        "height": 0.38,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d84315",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.78 -2.95"
+    },
+    {
+      "id": "hindiTop",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लट्टू",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.36 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "top",
+      "model": "realspinningtop",
+      "scale": "9 9 9",
+      "contact": false,
+      "position": "0 0 -2.5",
+      "perform": {
+        "moves": {
+          "spin": {
+            "clip": "Spin animation",
+            "speed": 2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "spin"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.14,
+              0,
+              -2.5
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 6
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0.129,
+              0,
+              -2.462
+            ],
+            "yaw": 300,
+            "pitch": 4.243,
+            "roll": 4.243
+          },
+          {
+            "t": 1,
+            "at": [
+              0.099,
+              0,
+              -2.429
+            ],
+            "yaw": 600,
+            "pitch": 6,
+            "roll": 0
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0.054,
+              0,
+              -2.408
+            ],
+            "yaw": 900,
+            "pitch": 4.243,
+            "roll": -4.243
+          },
+          {
+            "t": 2,
+            "at": [
+              0,
+              0,
+              -2.4
+            ],
+            "yaw": 1200,
+            "pitch": 0,
+            "roll": -6
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.054,
+              0,
+              -2.408
+            ],
+            "yaw": 1500,
+            "pitch": -4.243,
+            "roll": -4.243
+          },
+          {
+            "t": 3,
+            "at": [
+              -0.099,
+              0,
+              -2.429
+            ],
+            "yaw": 1800,
+            "pitch": -6,
+            "roll": 0
+          },
+          {
+            "t": 3.5,
+            "at": [
+              -0.129,
+              0,
+              -2.462
+            ],
+            "yaw": 2100,
+            "pitch": -4.243,
+            "roll": 4.243
+          },
+          {
+            "t": 4,
+            "at": [
+              -0.14,
+              0,
+              -2.5
+            ],
+            "yaw": 2400,
+            "pitch": 0,
+            "roll": 6
+          },
+          {
+            "t": 4.5,
+            "at": [
+              -0.129,
+              0,
+              -2.538
+            ],
+            "yaw": 2700,
+            "pitch": 4.243,
+            "roll": 4.243
+          },
+          {
+            "t": 5,
+            "at": [
+              -0.099,
+              0,
+              -2.571
+            ],
+            "yaw": 3000,
+            "pitch": 6,
+            "roll": 0
+          },
+          {
+            "t": 5.5,
+            "at": [
+              -0.054,
+              0,
+              -2.592
+            ],
+            "yaw": 3300,
+            "pitch": 4.243,
+            "roll": -4.243
+          },
+          {
+            "t": 6,
+            "at": [
+              0,
+              0,
+              -2.6
+            ],
+            "yaw": 3600,
+            "pitch": 0,
+            "roll": -6
+          },
+          {
+            "t": 6.5,
+            "at": [
+              0.054,
+              0,
+              -2.592
+            ],
+            "yaw": 3900,
+            "pitch": -4.243,
+            "roll": -4.243
+          },
+          {
+            "t": 7,
+            "at": [
+              0.099,
+              0,
+              -2.571
+            ],
+            "yaw": 4200,
+            "pitch": -6,
+            "roll": 0
+          },
+          {
+            "t": 7.5,
+            "at": [
+              0.129,
+              0,
+              -2.538
+            ],
+            "yaw": 4500,
+            "pitch": -4.243,
+            "roll": 4.243
+          },
+          {
+            "t": 8,
+            "at": [
+              0.14,
+              0,
+              -2.5
+            ],
+            "yaw": 4800,
+            "pitch": 0,
+            "roll": 6
+          }
+        ],
+        "loop": [
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "id": "wordTrain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TRAIN",
+        "height": 0.38,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2e7d32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.78 -2.95"
+    },
+    {
+      "id": "hindiTrain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रेलगाड़ी",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.36 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "track",
+      "build": "toytrack",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0.036 -2.5",
+      "params": {
+        "radius": 0.7,
+        "wide": 0.22
+      }
+    },
+    {
+      "id": "train",
+      "model": "realtoytrain",
+      "scale": "2 2 2",
+      "contact": false,
+      "position": "0.7 0.05 -2.5",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.7,
+              0.05,
+              -2.5
+            ]
+          },
+          {
+            "t": 0.25,
+            "at": [
+              0.676,
+              0.05,
+              -2.319
+            ]
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0.606,
+              0.05,
+              -2.15
+            ]
+          },
+          {
+            "t": 0.75,
+            "at": [
+              0.495,
+              0.05,
+              -2.005
+            ]
+          },
+          {
+            "t": 1,
+            "at": [
+              0.35,
+              0.05,
+              -1.894
+            ]
+          },
+          {
+            "t": 1.25,
+            "at": [
+              0.181,
+              0.05,
+              -1.824
+            ]
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.05,
+              -1.8
+            ]
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.181,
+              0.05,
+              -1.824
+            ]
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.35,
+              0.05,
+              -1.894
+            ]
+          },
+          {
+            "t": 2.25,
+            "at": [
+              -0.495,
+              0.05,
+              -2.005
+            ]
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.606,
+              0.05,
+              -2.15
+            ]
+          },
+          {
+            "t": 2.75,
+            "at": [
+              -0.676,
+              0.05,
+              -2.319
+            ]
+          },
+          {
+            "t": 3,
+            "at": [
+              -0.7,
+              0.05,
+              -2.5
+            ]
+          },
+          {
+            "t": 3.25,
+            "at": [
+              -0.676,
+              0.05,
+              -2.681
+            ]
+          },
+          {
+            "t": 3.5,
+            "at": [
+              -0.606,
+              0.05,
+              -2.85
+            ]
+          },
+          {
+            "t": 3.75,
+            "at": [
+              -0.495,
+              0.05,
+              -2.995
+            ]
+          },
+          {
+            "t": 4,
+            "at": [
+              -0.35,
+              0.05,
+              -3.106
+            ]
+          },
+          {
+            "t": 4.25,
+            "at": [
+              -0.181,
+              0.05,
+              -3.176
+            ]
+          },
+          {
+            "t": 4.5,
+            "at": [
+              0,
+              0.05,
+              -3.2
+            ]
+          },
+          {
+            "t": 4.75,
+            "at": [
+              0.181,
+              0.05,
+              -3.176
+            ]
+          },
+          {
+            "t": 5,
+            "at": [
+              0.35,
+              0.05,
+              -3.106
+            ]
+          },
+          {
+            "t": 5.25,
+            "at": [
+              0.495,
+              0.05,
+              -2.995
+            ]
+          },
+          {
+            "t": 5.5,
+            "at": [
+              0.606,
+              0.05,
+              -2.85
+            ]
+          },
+          {
+            "t": 5.75,
+            "at": [
+              0.676,
+              0.05,
+              -2.681
+            ]
+          },
+          {
+            "t": 6,
+            "at": [
+              0.7,
+              0.05,
+              -2.5
+            ]
+          }
+        ],
+        "nose": 90,
+        "loop": [
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "id": "wordCar",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CAR",
+        "height": 0.38,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#6a1b9a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.78 -2.95"
+    },
+    {
+      "id": "hindiCar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कार",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.36 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "car",
+      "model": "realtoycar",
+      "scale": "3 3 3",
+      "contact": false,
+      "position": "-1.3 0 -2.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              0,
+              -2.4
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              -1.3,
+              0,
+              -2.4
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              1.1,
+              0,
+              -2.4
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.35,
+              0,
+              -2.75
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 3.3,
+            "at": [
+              1.1,
+              0,
+              -3.05
+            ],
+            "yaw": -90
+          },
+          {
+            "t": 4.6,
+            "at": [
+              -1.1,
+              0,
+              -3.05
+            ],
+            "yaw": -90
+          },
+          {
+            "t": 5.3,
+            "at": [
+              -1.35,
+              0,
+              -2.7
+            ],
+            "yaw": -180
+          },
+          {
+            "t": 6,
+            "at": [
+              -1.3,
+              0,
+              -2.4
+            ],
+            "yaw": -270,
+            "stop": true
+          },
+          {
+            "t": 7,
+            "at": [
+              -1.3,
+              0,
+              -2.4
+            ],
+            "yaw": -270,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          7
+        ]
+      }
+    },
+    {
+      "id": "wordBlocks",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BLOCKS",
+        "height": 0.37,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.78 -2.95"
+    },
+    {
+      "id": "hindiBlocks",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ब्लॉक",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.36 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "blockA",
+      "build": "toyblock",
+      "contact": false,
+      "position": "-0.66 0 -2.85",
+      "params": {
+        "size": 0.26,
+        "color": "#e53935",
+        "letter": "A"
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.66,
+              0,
+              -2.85
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -0.66,
+              0,
+              -2.85
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.45
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0,
+              0,
+              -2.35
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              0,
+              0,
+              -2.35
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "blockB",
+      "build": "toyblock",
+      "contact": false,
+      "position": "-0.22 0 -2.85",
+      "params": {
+        "size": 0.26,
+        "color": "#1e88e5",
+        "letter": "B"
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.22,
+              0,
+              -2.85
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.45,
+            "at": [
+              -0.22,
+              0,
+              -2.85
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.45
+          },
+          {
+            "t": 3.15,
+            "at": [
+              0,
+              0.26,
+              -2.35
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              0,
+              0.26,
+              -2.35
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "blockC",
+      "build": "toyblock",
+      "contact": false,
+      "position": "0.22 0 -2.85",
+      "params": {
+        "size": 0.26,
+        "color": "#43a047",
+        "letter": "C"
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.22,
+              0,
+              -2.85
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.22,
+              0,
+              -2.85
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.45
+          },
+          {
+            "t": 4.5,
+            "at": [
+              0,
+              0.52,
+              -2.35
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              0,
+              0.52,
+              -2.35
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "blockD",
+      "build": "toyblock",
+      "contact": false,
+      "position": "0.66 0 -2.85",
+      "params": {
+        "size": 0.26,
+        "color": "#fdd835",
+        "letter": "D"
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.66,
+              0,
+              -2.85
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 5.15,
+            "at": [
+              0.66,
+              0,
+              -2.85
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.45
+          },
+          {
+            "t": 5.85,
+            "at": [
+              0,
+              0.78,
+              -2.35
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              0,
+              0.78,
+              -2.35
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordTeddy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TEDDY",
+        "height": 0.38,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5d4037",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.78 -2.95"
+    },
+    {
+      "id": "hindiTeddy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टेडी भालू",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.36 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "teddy",
+      "model": "realteddy",
+      "scale": "2.6 2.6 2.6",
+      "contact": false,
+      "position": "0 0 -2.5",
+      "rotation": "0 0 0",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0,
+            "roll": -9,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0,
+            "roll": 9,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0,
+            "roll": -9,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0,
+            "roll": 9,
+            "stop": true
+          },
+          {
+            "t": 4,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0,
+            "roll": -9,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0,
+            "roll": 9,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0,
+            "roll": -9,
+            "stop": true
+          },
+          {
+            "t": 7,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0,
+            "roll": 9,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0,
+            "roll": -9,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "id": "wordDoll",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOLL",
+        "height": 0.38,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#ad1457",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.78 -2.95"
+    },
+    {
+      "id": "hindiDoll",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुड़िया",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.36 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "doll",
+      "model": "realdoll",
+      "scale": "1.9 1.9 1.9",
+      "contact": false,
+      "position": "0 0 -2.5",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 1.25,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 17.678
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 25
+          },
+          {
+            "t": 3.75,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 17.678
+          },
+          {
+            "t": 5,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 6.25,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": -17.678
+          },
+          {
+            "t": 7.5,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": -25
+          },
+          {
+            "t": 8.75,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": -17.678
+          },
+          {
+            "t": 10,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 0
+          }
+        ],
+        "loop": [
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "id": "wordDrum",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DRUM",
+        "height": 0.38,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#00695c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.78 -2.95"
+    },
+    {
+      "id": "hindiDrum",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ड्रम",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.36 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "drum",
+      "model": "realtoydrum",
+      "scale": "2 2 2",
+      "contact": false,
+      "position": "0 0 -2.5",
+      "rotation": "0 15 0",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "stop": true
+          },
+          {
+            "t": 1.82,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 2,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 2.37,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 2.55,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 2.92,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 3.1,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 4.42,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 4.6,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 4.97,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 5.15,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 5.52,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 5.7,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 7.02,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 7.2,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 7.57,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 7.75,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8.12,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 8.3,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 9.5,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          9.5
+        ]
+      }
+    },
+    {
+      "id": "wordBalloon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BALLOON",
+        "height": 0.3,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d32f2f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.78 -2.95"
+    },
+    {
+      "id": "hindiBalloon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुब्बारा",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.36 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloon",
+      "build": "toyballoon",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.12 0.95 -2.6",
+      "params": {
+        "model": "realredballoon",
+        "scale": 1.8,
+        "string": 0.88
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.12,
+              0.95,
+              -2.6
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              1.12,
+              0.95,
+              -2.6
+            ],
+            "stop": true
+          },
+          {
+            "t": 3.4,
+            "at": [
+              1.17,
+              1.7,
+              -2.68
+            ]
+          },
+          {
+            "t": 4.6,
+            "at": [
+              1.22,
+              2.83,
+              -2.8
+            ],
+            "stop": true
+          },
+          {
+            "t": 9,
+            "at": [
+              1.22,
+              2.83,
+              -2.8
+            ],
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.035,
+          "every": 2.2
+        }
+      }
+    },
+    {
+      "id": "wordKite",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "KITE",
+        "height": 0.38,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#283593",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.78 -2.95"
+    },
+    {
+      "id": "hindiKite",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पतंग",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.36 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "kiteBoy",
+      "model": "realboy",
+      "contact": true,
+      "position": "-1.1 0 -6.4",
+      "rotation": "0 200 0"
+    },
+    {
+      "id": "kiteKite",
+      "model": "realpatang",
+      "contact": false,
+      "castShadow": false,
+      "scale": "3 3 3",
+      "position": "-3.4 2.85 -9.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.4,
+              2.85,
+              -9.2
+            ],
+            "yaw": -18,
+            "roll": -8,
+            "pitch": -6
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -2.9,
+              3.2,
+              -9.5
+            ],
+            "yaw": -15,
+            "roll": 10,
+            "pitch": -12
+          },
+          {
+            "t": 4.4,
+            "at": [
+              -3.9,
+              2.65,
+              -9
+            ],
+            "yaw": -20,
+            "roll": -14,
+            "pitch": -4
+          },
+          {
+            "t": 6.4,
+            "at": [
+              -3.1,
+              3.05,
+              -9.3
+            ],
+            "yaw": -16,
+            "roll": 6,
+            "pitch": -10
+          },
+          {
+            "t": 8.4,
+            "at": [
+              -3.4,
+              2.85,
+              -9.2
+            ],
+            "yaw": -18,
+            "roll": -8,
+            "pitch": -6
+          }
+        ],
+        "loop": [
+          0,
+          8.4
+        ]
+      }
+    },
+    {
+      "id": "kiteString",
+      "build": "kiteline",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kite": "kiteKite",
+        "sag": 0.06
+      },
+      "position": "-1.3 1 -6.52"
+    },
+    {
+      "id": "allTrack",
+      "build": "toytrack",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0.036 -2.5",
+      "params": {
+        "radius": 0.7,
+        "wide": 0.22
+      }
+    },
+    {
+      "id": "allTrain",
+      "model": "realtoytrain",
+      "scale": "2 2 2",
+      "contact": false,
+      "position": "0.7 0.05 -2.5",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.7,
+              0.05,
+              -2.5
+            ]
+          },
+          {
+            "t": 0.292,
+            "at": [
+              0.676,
+              0.05,
+              -2.319
+            ]
+          },
+          {
+            "t": 0.583,
+            "at": [
+              0.606,
+              0.05,
+              -2.15
+            ]
+          },
+          {
+            "t": 0.875,
+            "at": [
+              0.495,
+              0.05,
+              -2.005
+            ]
+          },
+          {
+            "t": 1.167,
+            "at": [
+              0.35,
+              0.05,
+              -1.894
+            ]
+          },
+          {
+            "t": 1.458,
+            "at": [
+              0.181,
+              0.05,
+              -1.824
+            ]
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0,
+              0.05,
+              -1.8
+            ]
+          },
+          {
+            "t": 2.042,
+            "at": [
+              -0.181,
+              0.05,
+              -1.824
+            ]
+          },
+          {
+            "t": 2.333,
+            "at": [
+              -0.35,
+              0.05,
+              -1.894
+            ]
+          },
+          {
+            "t": 2.625,
+            "at": [
+              -0.495,
+              0.05,
+              -2.005
+            ]
+          },
+          {
+            "t": 2.917,
+            "at": [
+              -0.606,
+              0.05,
+              -2.15
+            ]
+          },
+          {
+            "t": 3.208,
+            "at": [
+              -0.676,
+              0.05,
+              -2.319
+            ]
+          },
+          {
+            "t": 3.5,
+            "at": [
+              -0.7,
+              0.05,
+              -2.5
+            ]
+          },
+          {
+            "t": 3.792,
+            "at": [
+              -0.676,
+              0.05,
+              -2.681
+            ]
+          },
+          {
+            "t": 4.083,
+            "at": [
+              -0.606,
+              0.05,
+              -2.85
+            ]
+          },
+          {
+            "t": 4.375,
+            "at": [
+              -0.495,
+              0.05,
+              -2.995
+            ]
+          },
+          {
+            "t": 4.667,
+            "at": [
+              -0.35,
+              0.05,
+              -3.106
+            ]
+          },
+          {
+            "t": 4.958,
+            "at": [
+              -0.181,
+              0.05,
+              -3.176
+            ]
+          },
+          {
+            "t": 5.25,
+            "at": [
+              0,
+              0.05,
+              -3.2
+            ]
+          },
+          {
+            "t": 5.542,
+            "at": [
+              0.181,
+              0.05,
+              -3.176
+            ]
+          },
+          {
+            "t": 5.833,
+            "at": [
+              0.35,
+              0.05,
+              -3.106
+            ]
+          },
+          {
+            "t": 6.125,
+            "at": [
+              0.495,
+              0.05,
+              -2.995
+            ]
+          },
+          {
+            "t": 6.417,
+            "at": [
+              0.606,
+              0.05,
+              -2.85
+            ]
+          },
+          {
+            "t": 6.708,
+            "at": [
+              0.676,
+              0.05,
+              -2.681
+            ]
+          },
+          {
+            "t": 7,
+            "at": [
+              0.7,
+              0.05,
+              -2.5
+            ]
+          }
+        ],
+        "nose": 90,
+        "loop": [
+          0,
+          7
+        ]
+      }
+    },
+    {
+      "id": "allBlockA",
+      "build": "toyblock",
+      "contact": false,
+      "position": "-0.66 0 -3",
+      "params": {
+        "size": 0.26,
+        "color": "#e53935",
+        "letter": "A"
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 9,
+            "at": [
+              0,
+              0,
+              -2.5
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "allBlockB",
+      "build": "toyblock",
+      "contact": false,
+      "position": "-0.22 0 -3",
+      "params": {
+        "size": 0.26,
+        "color": "#1e88e5",
+        "letter": "B"
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.26,
+              -2.5
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 9,
+            "at": [
+              0,
+              0.26,
+              -2.5
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "allBlockC",
+      "build": "toyblock",
+      "contact": false,
+      "position": "0.22 0 -3",
+      "params": {
+        "size": 0.26,
+        "color": "#43a047",
+        "letter": "C"
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.52,
+              -2.5
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 9,
+            "at": [
+              0,
+              0.52,
+              -2.5
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "allBlockD",
+      "build": "toyblock",
+      "contact": false,
+      "position": "0.66 0 -3",
+      "params": {
+        "size": 0.26,
+        "color": "#fdd835",
+        "letter": "D"
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.78,
+              -2.5
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 9,
+            "at": [
+              0,
+              0.78,
+              -2.5
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "allTeddy",
+      "model": "realteddy",
+      "scale": "2.6 2.6 2.6",
+      "contact": false,
+      "position": "-1.2 0 -2.55",
+      "rotation": "0 25 0",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.2,
+              0,
+              -2.55
+            ],
+            "yaw": 25,
+            "roll": -9,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              -1.2,
+              0,
+              -2.55
+            ],
+            "yaw": 25,
+            "roll": 9,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -1.2,
+              0,
+              -2.55
+            ],
+            "yaw": 25,
+            "roll": -9,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -1.2,
+              0,
+              -2.55
+            ],
+            "yaw": 25,
+            "roll": 9,
+            "stop": true
+          },
+          {
+            "t": 4,
+            "at": [
+              -1.2,
+              0,
+              -2.55
+            ],
+            "yaw": 25,
+            "roll": -9,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              -1.2,
+              0,
+              -2.55
+            ],
+            "yaw": 25,
+            "roll": 9,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              -1.2,
+              0,
+              -2.55
+            ],
+            "yaw": 25,
+            "roll": -9,
+            "stop": true
+          },
+          {
+            "t": 7,
+            "at": [
+              -1.2,
+              0,
+              -2.55
+            ],
+            "yaw": 25,
+            "roll": 9,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              -1.2,
+              0,
+              -2.55
+            ],
+            "yaw": 25,
+            "roll": -9,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "id": "allDoll",
+      "model": "realdoll",
+      "scale": "1.9 1.9 1.9",
+      "contact": false,
+      "position": "-1.85 0 -2.35",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.85,
+              0,
+              -2.35
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -1.85,
+              0,
+              -2.35
+            ],
+            "yaw": 17.678
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -1.85,
+              0,
+              -2.35
+            ],
+            "yaw": 25
+          },
+          {
+            "t": 3.75,
+            "at": [
+              -1.85,
+              0,
+              -2.35
+            ],
+            "yaw": 17.678
+          },
+          {
+            "t": 5,
+            "at": [
+              -1.85,
+              0,
+              -2.35
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 6.25,
+            "at": [
+              -1.85,
+              0,
+              -2.35
+            ],
+            "yaw": -17.678
+          },
+          {
+            "t": 7.5,
+            "at": [
+              -1.85,
+              0,
+              -2.35
+            ],
+            "yaw": -25
+          },
+          {
+            "t": 8.75,
+            "at": [
+              -1.85,
+              0,
+              -2.35
+            ],
+            "yaw": -17.678
+          },
+          {
+            "t": 10,
+            "at": [
+              -1.85,
+              0,
+              -2.35
+            ],
+            "yaw": 0
+          }
+        ],
+        "loop": [
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "id": "allDrum",
+      "model": "realtoydrum",
+      "scale": "2 2 2",
+      "contact": false,
+      "position": "1.2 0 -2.45",
+      "rotation": "0 15 0",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "stop": true
+          },
+          {
+            "t": 1.82,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 2,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 2.37,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 2.55,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 2.92,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 3.1,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 4.42,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 4.6,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 4.97,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 5.15,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 5.52,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 5.7,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 7.02,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 7.2,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 7.57,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 7.75,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8.12,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "stop": true,
+            "arc": 0.05
+          },
+          {
+            "t": 8.3,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 9.5,
+            "at": [
+              1.2,
+              0,
+              -2.45
+            ],
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          9.5
+        ]
+      }
+    },
+    {
+      "id": "allCar",
+      "model": "realtoycar",
+      "scale": "3 3 3",
+      "contact": false,
+      "position": "1.95 0 -2.85",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.95,
+              0,
+              -2.85
+            ],
+            "yaw": -60,
+            "stop": true
+          },
+          {
+            "t": 9,
+            "at": [
+              1.95,
+              0,
+              -2.85
+            ],
+            "yaw": -60,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "allBall",
+      "model": "realsoccerball",
+      "scale": "1.9 1.9 1.9",
+      "contact": false,
+      "position": "-0.95 0 -3.65",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.95,
+              0,
+              -3.65
+            ],
+            "roll": 0,
+            "stop": true,
+            "arc": 0.5
+          },
+          {
+            "t": 0.85,
+            "at": [
+              -0.775,
+              0,
+              -3.65
+            ],
+            "roll": -135,
+            "stop": true,
+            "arc": 0.4540779881161892
+          },
+          {
+            "t": 1.7,
+            "at": [
+              -0.6,
+              0,
+              -3.65
+            ],
+            "roll": -270,
+            "stop": true,
+            "arc": 0.4151471862576143
+          },
+          {
+            "t": 2.55,
+            "at": [
+              -0.425,
+              0,
+              -3.65
+            ],
+            "roll": -405,
+            "stop": true,
+            "arc": 0.3891344560986456
+          },
+          {
+            "t": 3.4,
+            "at": [
+              -0.25,
+              0,
+              -3.65
+            ],
+            "roll": -540,
+            "stop": true,
+            "arc": 0.38
+          },
+          {
+            "t": 4.25,
+            "at": [
+              -0.425,
+              0,
+              -3.65
+            ],
+            "roll": -405,
+            "stop": true,
+            "arc": 0.3891344560986456
+          },
+          {
+            "t": 5.1,
+            "at": [
+              -0.6,
+              0,
+              -3.65
+            ],
+            "roll": -270,
+            "stop": true,
+            "arc": 0.41514718625761426
+          },
+          {
+            "t": 5.95,
+            "at": [
+              -0.775,
+              0,
+              -3.65
+            ],
+            "roll": -135,
+            "stop": true,
+            "arc": 0.4540779881161892
+          },
+          {
+            "t": 6.8,
+            "at": [
+              -0.95,
+              0,
+              -3.65
+            ],
+            "roll": 0,
+            "stop": true,
+            "arc": 0
+          }
+        ],
+        "loop": [
+          0,
+          6.8
+        ]
+      }
+    },
+    {
+      "id": "allTop",
+      "model": "realspinningtop",
+      "scale": "9 9 9",
+      "contact": false,
+      "position": "0.7 0 -3.65",
+      "perform": {
+        "moves": {
+          "spin": {
+            "clip": "Spin animation",
+            "speed": 2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "spin"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.84,
+              0,
+              -3.65
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 6
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0.829,
+              0,
+              -3.612
+            ],
+            "yaw": 300,
+            "pitch": 4.243,
+            "roll": 4.243
+          },
+          {
+            "t": 1,
+            "at": [
+              0.799,
+              0,
+              -3.579
+            ],
+            "yaw": 600,
+            "pitch": 6,
+            "roll": 0
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0.754,
+              0,
+              -3.558
+            ],
+            "yaw": 900,
+            "pitch": 4.243,
+            "roll": -4.243
+          },
+          {
+            "t": 2,
+            "at": [
+              0.7,
+              0,
+              -3.55
+            ],
+            "yaw": 1200,
+            "pitch": 0,
+            "roll": -6
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.646,
+              0,
+              -3.558
+            ],
+            "yaw": 1500,
+            "pitch": -4.243,
+            "roll": -4.243
+          },
+          {
+            "t": 3,
+            "at": [
+              0.601,
+              0,
+              -3.579
+            ],
+            "yaw": 1800,
+            "pitch": -6,
+            "roll": 0
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.571,
+              0,
+              -3.612
+            ],
+            "yaw": 2100,
+            "pitch": -4.243,
+            "roll": 4.243
+          },
+          {
+            "t": 4,
+            "at": [
+              0.56,
+              0,
+              -3.65
+            ],
+            "yaw": 2400,
+            "pitch": 0,
+            "roll": 6
+          },
+          {
+            "t": 4.5,
+            "at": [
+              0.571,
+              0,
+              -3.688
+            ],
+            "yaw": 2700,
+            "pitch": 4.243,
+            "roll": 4.243
+          },
+          {
+            "t": 5,
+            "at": [
+              0.601,
+              0,
+              -3.721
+            ],
+            "yaw": 3000,
+            "pitch": 6,
+            "roll": 0
+          },
+          {
+            "t": 5.5,
+            "at": [
+              0.646,
+              0,
+              -3.742
+            ],
+            "yaw": 3300,
+            "pitch": 4.243,
+            "roll": -4.243
+          },
+          {
+            "t": 6,
+            "at": [
+              0.7,
+              0,
+              -3.75
+            ],
+            "yaw": 3600,
+            "pitch": 0,
+            "roll": -6
+          },
+          {
+            "t": 6.5,
+            "at": [
+              0.754,
+              0,
+              -3.742
+            ],
+            "yaw": 3900,
+            "pitch": -4.243,
+            "roll": -4.243
+          },
+          {
+            "t": 7,
+            "at": [
+              0.799,
+              0,
+              -3.721
+            ],
+            "yaw": 4200,
+            "pitch": -6,
+            "roll": 0
+          },
+          {
+            "t": 7.5,
+            "at": [
+              0.829,
+              0,
+              -3.688
+            ],
+            "yaw": 4500,
+            "pitch": -4.243,
+            "roll": 4.243
+          },
+          {
+            "t": 8,
+            "at": [
+              0.84,
+              0,
+              -3.65
+            ],
+            "yaw": 4800,
+            "pitch": 0,
+            "roll": 6
+          }
+        ],
+        "loop": [
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "id": "allBalloon",
+      "build": "toyballoon",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.22 2.83 -2.8",
+      "params": {
+        "model": "realredballoon",
+        "scale": 1.8,
+        "string": 0.88
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.22,
+              2.83,
+              -2.8
+            ],
+            "stop": true
+          },
+          {
+            "t": 9,
+            "at": [
+              1.22,
+              2.83,
+              -2.8
+            ],
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.035,
+          "every": 2.2
+        }
+      }
+    },
+    {
+      "id": "allKiteBoy",
+      "model": "realboy",
+      "contact": true,
+      "position": "-1.1 0 -6.4",
+      "rotation": "0 200 0"
+    },
+    {
+      "id": "allKiteKite",
+      "model": "realpatang",
+      "contact": false,
+      "castShadow": false,
+      "scale": "3 3 3",
+      "position": "-3.4 2.85 -9.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.4,
+              2.85,
+              -9.2
+            ],
+            "yaw": -18,
+            "roll": -8,
+            "pitch": -6
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -2.9,
+              3.2,
+              -9.5
+            ],
+            "yaw": -15,
+            "roll": 10,
+            "pitch": -12
+          },
+          {
+            "t": 4.4,
+            "at": [
+              -3.9,
+              2.65,
+              -9
+            ],
+            "yaw": -20,
+            "roll": -14,
+            "pitch": -4
+          },
+          {
+            "t": 6.4,
+            "at": [
+              -3.1,
+              3.05,
+              -9.3
+            ],
+            "yaw": -16,
+            "roll": 6,
+            "pitch": -10
+          },
+          {
+            "t": 8.4,
+            "at": [
+              -3.4,
+              2.85,
+              -9.2
+            ],
+            "yaw": -18,
+            "roll": -8,
+            "pitch": -6
+          }
+        ],
+        "loop": [
+          0,
+          8.4
+        ]
+      }
+    },
+    {
+      "id": "allKiteString",
+      "build": "kiteline",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kite": "allKiteKite",
+        "sag": 0.06
+      },
+      "position": "-1.3 1 -6.52"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "नमस्ते बच्चो! ये हैं मेरे खिलौने। चलो खेलें!",
+        "en": "Hello kids! These are my toys. Let us play!",
+        "mr": "नमस्कार मुलांनो! ही आहेत माझी खेळणी. चला खेळूया!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଏଗୁଡ଼ିକ ମୋର ଖେଳଣା। ଆସ ଖେଳିବା!"
+      },
+      "audio": "evs-nur-my-toys-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह गेंद है। गेंद टप, टप, टप उछलती है!",
+        "en": "This is a ball. The ball goes bounce, bounce, bounce!",
+        "mr": "हा चेंडू आहे. चेंडू टप, टप, टप उड्या मारतो!",
+        "or": "ଏହା ଏକ ବଲ୍। ବଲ୍ ଟପ୍, ଟପ୍, ଟପ୍ ଡେଇଁଥାଏ!"
+      },
+      "audio": "evs-nur-my-toys-s02.mp3",
+      "show": [
+        "wordBall",
+        "hindiBall",
+        "ball"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह लट्टू है। लट्टू गोल-गोल घूमता है।",
+        "en": "This is a top. The top spins round and round.",
+        "mr": "हा भोवरा आहे. भोवरा गोल गोल फिरतो.",
+        "or": "ଏହା ଲାଟୁ। ଲାଟୁ ଗୋଲ ଗୋଲ ଘୂରେ।"
+      },
+      "audio": "evs-nur-my-toys-s03.mp3",
+      "show": [
+        "wordTop",
+        "hindiTop",
+        "top"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह खिलौना रेलगाड़ी है। छुक छुक! यह गोल-गोल चलती है।",
+        "en": "This is a toy train. Choo choo! It goes round and round.",
+        "mr": "ही खेळण्यातली आगगाडी आहे. झुक झुक! ती गोल गोल फिरते.",
+        "or": "ଏହା ଖେଳଣା ରେଳଗାଡ଼ି। ଛୁକ୍ ଛୁକ୍! ଏହା ଗୋଲ ଗୋଲ ଚାଲେ।"
+      },
+      "audio": "evs-nur-my-toys-s04.mp3",
+      "show": [
+        "wordTrain",
+        "hindiTrain",
+        "track",
+        "train"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह खिलौना कार है। कार तेज़ दौड़ती है।",
+        "en": "This is a toy car. The car runs fast.",
+        "mr": "ही खेळण्यातली गाडी आहे. गाडी वेगात धावते.",
+        "or": "ଏହା ଖେଳଣା କାର୍। କାର୍ ଜୋରରେ ଦୌଡ଼େ।"
+      },
+      "audio": "evs-nur-my-toys-s05.mp3",
+      "show": [
+        "wordCar",
+        "hindiCar",
+        "car"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "ये ब्लॉक हैं। हम एक ब्लॉक के ऊपर दूसरा ब्लॉक रखते हैं।",
+        "en": "These are blocks. We put one block on top of another.",
+        "mr": "हे ठोकळे आहेत. आपण एका ठोकळ्यावर दुसरा ठोकळा ठेवतो.",
+        "or": "ଏଗୁଡ଼ିକ ବ୍ଲକ୍। ଆମେ ଗୋଟିଏ ବ୍ଲକ୍ ଉପରେ ଆଉ ଗୋଟିଏ ବ୍ଲକ୍ ରଖୁ।"
+      },
+      "audio": "evs-nur-my-toys-s06.mp3",
+      "show": [
+        "wordBlocks",
+        "hindiBlocks",
+        "blockA",
+        "blockB",
+        "blockC",
+        "blockD"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह टेडी भालू है। यह नरम और प्यारा है।",
+        "en": "This is a teddy bear. It is soft and cuddly.",
+        "mr": "हे टेडी अस्वल आहे. ते मऊ आणि गोंडस आहे.",
+        "or": "ଏହା ଟେଡି ଭାଲୁ। ଏହା ନରମ ଓ ସୁନ୍ଦର।"
+      },
+      "audio": "evs-nur-my-toys-s07.mp3",
+      "show": [
+        "wordTeddy",
+        "hindiTeddy",
+        "teddy"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह गुड़िया है। गुड़िया ने प्यारी टोपी पहनी है।",
+        "en": "This is a doll. The doll wears a pretty cap.",
+        "mr": "ही बाहुली आहे. बाहुलीने छान टोपी घातली आहे.",
+        "or": "ଏହା ପୁତୁଳି। ପୁତୁଳି ସୁନ୍ଦର ଟୋପି ପିନ୍ଧିଛି।"
+      },
+      "audio": "evs-nur-my-toys-s08.mp3",
+      "show": [
+        "wordDoll",
+        "hindiDoll",
+        "doll"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह ड्रम है। ढम, ढम, ढम! हम ड्रम बजाते हैं।",
+        "en": "This is a drum. Dum, dum, dum! We beat the drum.",
+        "mr": "हा ड्रम आहे. ढम, ढम, ढम! आपण ड्रम वाजवतो.",
+        "or": "ଏହା ଡ୍ରମ୍। ଢମ୍, ଢମ୍, ଢମ୍! ଆମେ ଡ୍ରମ୍ ବଜାଉ।"
+      },
+      "audio": "evs-nur-my-toys-s09.mp3",
+      "show": [
+        "wordDrum",
+        "hindiDrum",
+        "drum"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह गुब्बारा है। गुब्बारा ऊपर, ऊपर, ऊपर जाता है!",
+        "en": "This is a balloon. The balloon goes up, up, up!",
+        "mr": "हा फुगा आहे. फुगा वर, वर, वर जातो!",
+        "or": "ଏହା ବେଲୁନ୍। ବେଲୁନ୍ ଉପରକୁ, ଉପରକୁ, ଉପରକୁ ଯାଏ!"
+      },
+      "audio": "evs-nur-my-toys-s10.mp3",
+      "show": [
+        "wordBalloon",
+        "hindiBalloon",
+        "balloon"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह पतंग है। पतंग आसमान में ऊँची उड़ती है।",
+        "en": "This is a kite. The kite flies high in the sky.",
+        "mr": "हा पतंग आहे. पतंग आकाशात उंच उडतो.",
+        "or": "ଏହା ଗୁଡ଼ି। ଗୁଡ଼ି ଆକାଶରେ ଉଚ୍ଚରେ ଉଡ଼େ।"
+      },
+      "audio": "evs-nur-my-toys-s11.mp3",
+      "show": [
+        "wordKite",
+        "hindiKite",
+        "kiteBoy",
+        "kiteKite",
+        "kiteString"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "गेंद, लट्टू, रेलगाड़ी, कार, ब्लॉक, टेडी, गुड़िया, ड्रम, गुब्बारा और पतंग। मुझे अपने खिलौने बहुत पसंद हैं!",
+        "en": "Ball, top, train, car, blocks, teddy, doll, drum, balloon and kite. I love my toys!",
+        "mr": "चेंडू, भोवरा, आगगाडी, गाडी, ठोकळे, टेडी, बाहुली, ड्रम, फुगा आणि पतंग. मला माझी खेळणी खूप आवडतात!",
+        "or": "ବଲ୍, ଲାଟୁ, ରେଳଗାଡ଼ି, କାର୍, ବ୍ଲକ୍, ଟେଡି, ପୁତୁଳି, ଡ୍ରମ୍, ବେଲୁନ୍ ଓ ଗୁଡ଼ି। ମୋତେ ମୋ ଖେଳଣା ବହୁତ ଭଲ ଲାଗେ!"
+      },
+      "audio": "evs-nur-my-toys-s12.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "allTrack",
+        "allTrain",
+        "allBlockA",
+        "allBlockB",
+        "allBlockC",
+        "allBlockD",
+        "allTeddy",
+        "allDoll",
+        "allDrum",
+        "allCar",
+        "allBall",
+        "allTop",
+        "allBalloon",
+        "allKiteBoy",
+        "allKiteKite",
+        "allKiteString"
+      ]
+    }
+  ]
+}

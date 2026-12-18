@@ -1,0 +1,1628 @@
+{
+  "id": "hin-nur-kavita-machhli",
+  "template": "identify",
+  "stage": "talab",
+  "notes": "The Hindi poem \"मछली जल की रानी है\", a line a step, under the water of a village pond. A goldfish, the queen of the water, swims proudly (QUEEN), loops through the water that is her life (WATER), darts off from a hand that comes down into the water (HAND), is lifted OUT, gasps and flaps, and is put straight back and swims off happy (OUT); then \"पानी ही उसका घर है\" (HOME), the whole poem together, and bye. Each line: key word in solid letters, the line on a caption card, the word in Hindi. Said in Hindi in every language, with the meaning after it in English, Marathi and Odia. Words and layout come from tools/build/kavitamachhli.js (the pattern is in tools/lib/rhyme.js): change them there.",
+  "budget": {
+    "distinctProps": 10,
+    "triangles": 200000,
+    "drawCalls": 150,
+    "why": "A pond floor is made of many small plants and stones: weed and reed clumps all round (cheap, a few hundred triangles each), round stones, boulders, ferns and floating lotus. The goldfish is about 7,000 triangles and only one is ever shown, but each step has its own copy of it and the checker adds all eight at once and doubles them for shadows; the hand, the surface, the water, the light and the far shoal are drawn in code. Measured in the browser, a step draws well under 150,000."
+  },
+  "objects": [
+    {
+      "id": "cardLamp1",
+      "build": "cardlamp",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "intensity": 2.4,
+        "reach": 1.7
+      },
+      "position": "-1.3 1.7 -4.2"
+    },
+    {
+      "id": "cardLamp2",
+      "build": "cardlamp",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "intensity": 2.4,
+        "reach": 1.7
+      },
+      "position": "1.3 1.7 -4.2"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FISH",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffb347",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#c96a12"
+      },
+      "position": "0 2.05 -5"
+    },
+    {
+      "id": "captionTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मछली जल की रानी है",
+        "height": 0.3,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.55 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मछली",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.16 -4.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मछली जल की रानी है,",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जीवन उसका पानी है।",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.84 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथ लगाओ डर जाएगी,",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.48 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाहर निकालो मर जाएगी।",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.12 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "fishHello",
+      "model": "realgoldfish",
+      "position": "1.8 0.95 -3.2",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "swim": {
+            "clip": "Scene",
+            "speed": 0.9
+          },
+          "flap": {
+            "clip": "Scene",
+            "speed": 3.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "swim"
+          }
+        ],
+        "bank": 0.4,
+        "climb": 0.5,
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.8,
+              0.95,
+              -3.2
+            ]
+          },
+          {
+            "t": 1.2000000000000002,
+            "at": [
+              1.494427190999916,
+              1.0641267819554183,
+              -2.635726157799226
+            ]
+          },
+          {
+            "t": 2.4000000000000004,
+            "at": [
+              0.694427190999916,
+              1.0205342302750968,
+              -2.286985744356653
+            ]
+          },
+          {
+            "t": 3.5999999999999996,
+            "at": [
+              -0.29442719099991577,
+              0.8794657697249032,
+              -2.286985744356653
+            ]
+          },
+          {
+            "t": 4.800000000000001,
+            "at": [
+              -1.094427190999916,
+              0.8358732180445815,
+              -2.635726157799226
+            ]
+          },
+          {
+            "t": 6,
+            "at": [
+              -1.4000000000000001,
+              0.95,
+              -3.2
+            ]
+          },
+          {
+            "t": 7.199999999999999,
+            "at": [
+              -1.0944271909999161,
+              1.0641267819554183,
+              -3.764273842200774
+            ]
+          },
+          {
+            "t": 8.399999999999999,
+            "at": [
+              -0.2944271909999161,
+              1.0205342302750968,
+              -4.113014255643348
+            ]
+          },
+          {
+            "t": 9.600000000000001,
+            "at": [
+              0.6944271909999156,
+              0.8794657697249032,
+              -4.113014255643348
+            ]
+          },
+          {
+            "t": 10.8,
+            "at": [
+              1.4944271909999158,
+              0.8358732180445815,
+              -3.7642738422007747
+            ]
+          },
+          {
+            "t": 12,
+            "at": [
+              1.8,
+              0.9499999999999998,
+              -3.2000000000000006
+            ]
+          }
+        ],
+        "loop": [
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "id": "fishQueen",
+      "model": "realgoldfish",
+      "position": "-3.2 1.2 -4.2",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "swim": {
+            "clip": "Scene",
+            "speed": 0.9
+          },
+          "flap": {
+            "clip": "Scene",
+            "speed": 3.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "swim"
+          }
+        ],
+        "bank": 0.4,
+        "climb": 0.5,
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.2,
+              1.2,
+              -4.2
+            ]
+          },
+          {
+            "t": 2,
+            "at": [
+              -1.6,
+              1.05,
+              -3
+            ]
+          },
+          {
+            "t": 3.6,
+            "at": [
+              -0.2,
+              0.92,
+              -2.3
+            ]
+          },
+          {
+            "t": 5,
+            "at": [
+              0.9,
+              0.9,
+              -2.5
+            ]
+          },
+          {
+            "t": 6.4,
+            "at": [
+              0.6,
+              0.95,
+              -2
+            ],
+            "yaw": 170,
+            "stop": true
+          },
+          {
+            "t": 8.4,
+            "at": [
+              0.6,
+              0.97,
+              -2
+            ],
+            "yaw": 190,
+            "stop": true
+          },
+          {
+            "t": 10,
+            "at": [
+              -0.6,
+              1,
+              -2.8
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordQueen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "QUEEN",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffb347",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#c96a12"
+      },
+      "position": "0 2.05 -5"
+    },
+    {
+      "id": "captionQueen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मछली जल की रानी है,",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.55 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiQueen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रानी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.16 -4.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "fishWater",
+      "model": "realgoldfish",
+      "position": "-0.6 1 -2.8",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "swim": {
+            "clip": "Scene",
+            "speed": 1.1
+          },
+          "flap": {
+            "clip": "Scene",
+            "speed": 3.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "swim"
+          }
+        ],
+        "bank": 0.4,
+        "climb": 0.5,
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.6,
+              1,
+              -2.8
+            ]
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0.8,
+              1.2,
+              -2.3
+            ]
+          },
+          {
+            "t": 3,
+            "at": [
+              1.6,
+              0.9,
+              -3.3
+            ]
+          },
+          {
+            "t": 4.5,
+            "at": [
+              0.4,
+              0.8,
+              -3.6
+            ]
+          },
+          {
+            "t": 6,
+            "at": [
+              -1,
+              1.05,
+              -2.6
+            ]
+          },
+          {
+            "t": 7.5,
+            "at": [
+              -1.7,
+              0.9,
+              -3.4
+            ]
+          },
+          {
+            "t": 9,
+            "at": [
+              -0.4,
+              0.95,
+              -3.3
+            ]
+          },
+          {
+            "t": 10.5,
+            "at": [
+              0.8,
+              1.15,
+              -2.4
+            ]
+          }
+        ],
+        "loop": [
+          0,
+          10.5
+        ]
+      }
+    },
+    {
+      "id": "wordWater",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#5fc8ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#1f7ab8"
+      },
+      "position": "0 2.05 -5"
+    },
+    {
+      "id": "captionWater",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जीवन उसका पानी है।",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.55 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiWater",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पानी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.16 -4.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "fishHand",
+      "model": "realgoldfish",
+      "position": "-0.2 0.95 -2.8",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "swim": {
+            "clip": "Scene",
+            "speed": 1
+          },
+          "flap": {
+            "clip": "Scene",
+            "speed": 3.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "swim"
+          },
+          {
+            "t": 2.8,
+            "move": "flap",
+            "fade": 0.1
+          },
+          {
+            "t": 4.6,
+            "move": "swim",
+            "fade": 0.6
+          }
+        ],
+        "bank": 0.4,
+        "climb": 0.5,
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.2,
+              0.95,
+              -2.8
+            ]
+          },
+          {
+            "t": 1.4,
+            "at": [
+              0.7999999999999999,
+              0.95,
+              -3
+            ],
+            "stop": true,
+            "yaw": 150
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0.85,
+              0.93,
+              -3.0500000000000003
+            ],
+            "stop": true,
+            "yaw": 210
+          },
+          {
+            "t": 2.9,
+            "at": [
+              0.35,
+              1,
+              -3.4
+            ]
+          },
+          {
+            "t": 3.6,
+            "at": [
+              -2.4,
+              1.1,
+              -4.4
+            ]
+          },
+          {
+            "t": 4.4,
+            "at": [
+              -3.6,
+              1,
+              -5.6
+            ]
+          },
+          {
+            "t": 7,
+            "at": [
+              -2.2,
+              0.9,
+              -4.6
+            ]
+          },
+          {
+            "t": 9,
+            "at": [
+              -1.2,
+              0.9,
+              -3.6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordHand",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HAND",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ff9e80",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#c4502e"
+      },
+      "position": "0 2.05 -5"
+    },
+    {
+      "id": "captionHand",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथ लगाओ डर जाएगी,",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.55 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiHand",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथ",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.16 -4.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "handScare",
+      "build": "kavitahand",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.95 3.65 -3.1",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.95,
+              3.65,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              0.95,
+              3.55,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.95,
+              1.25,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              0.95,
+              1.25,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              0.95,
+              3.65,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ringsHand",
+      "build": "pondsurface",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 2.74 -2",
+      "params": {
+        "radius": 0.01,
+        "opacity": 0,
+        "rings": "1 0.95 -3.1; 5.9 0.95 -3.1"
+      }
+    },
+    {
+      "id": "fishOut",
+      "model": "realgoldfish",
+      "position": "-0.9 0.95 -2.8",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "swim": {
+            "clip": "Scene",
+            "speed": 1.1
+          },
+          "flap": {
+            "clip": "Scene",
+            "speed": 3.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "swim"
+          },
+          {
+            "t": 2.6,
+            "move": "flap",
+            "fade": 0.2
+          },
+          {
+            "t": 6.4,
+            "move": "swim",
+            "fade": 0.5
+          }
+        ],
+        "bank": 0.4,
+        "climb": 0.5,
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.9,
+              0.95,
+              -2.8
+            ]
+          },
+          {
+            "t": 1.6,
+            "at": [
+              0.95,
+              1.05,
+              -3.1
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.95,
+              1.06,
+              -3.1
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.95,
+              3.15,
+              -2.8000000000000003
+            ],
+            "stop": true,
+            "yaw": 90,
+            "roll": 30
+          },
+          {
+            "t": 5,
+            "at": [
+              0.95,
+              3.19,
+              -2.8000000000000003
+            ],
+            "stop": true,
+            "yaw": 90,
+            "roll": -25
+          },
+          {
+            "t": 6,
+            "at": [
+              0.95,
+              1.15,
+              -3.1
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 6.6,
+            "at": [
+              0.6499999999999999,
+              1.05,
+              -3.3000000000000003
+            ]
+          },
+          {
+            "t": 8,
+            "at": [
+              -1.2,
+              1.15,
+              -4.2
+            ]
+          },
+          {
+            "t": 9.5,
+            "at": [
+              -1.6,
+              1,
+              -3.2
+            ]
+          },
+          {
+            "t": 11,
+            "at": [
+              -0.4,
+              0.95,
+              -2.8
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordOut",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OUT",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffd23f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b88a00"
+      },
+      "position": "0 2.05 -5"
+    },
+    {
+      "id": "captionOut",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाहर निकालो मर जाएगी।",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.55 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiOut",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाहर",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.16 -4.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "handOut",
+      "build": "kavitahand",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.95 3.65 -3.1",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.95,
+              3.65,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              0.95,
+              3.55,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              0.95,
+              0.98,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.95,
+              0.98,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.95,
+              3.05,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -38,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              0.95,
+              3.09,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -38,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              0.95,
+              1.07,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 6.5,
+            "at": [
+              0.95,
+              1.07,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              0.95,
+              3.65,
+              -3.1
+            ],
+            "yaw": 180,
+            "pitch": -12,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ringsOut",
+      "build": "pondsurface",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 2.74 -2",
+      "params": {
+        "radius": 0.01,
+        "opacity": 0,
+        "rings": "0.9 0.95 -3.1; 3.5 0.95 -3.1; 5.7 0.95 -3.1; 7.6 0.95 -3.1"
+      }
+    },
+    {
+      "id": "fishHome",
+      "model": "realgoldfish",
+      "position": "-1.4 1 -3",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "swim": {
+            "clip": "Scene",
+            "speed": 1.1
+          },
+          "flap": {
+            "clip": "Scene",
+            "speed": 3.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "swim"
+          }
+        ],
+        "bank": 0.4,
+        "climb": 0.5,
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.4,
+              1,
+              -3
+            ]
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -1.1326237921249263,
+              1.1141267819554184,
+              -3.4937396119256774
+            ]
+          },
+          {
+            "t": 1.8,
+            "at": [
+              -0.4326237921249266,
+              1.0705342302750969,
+              -3.798887473687929
+            ]
+          },
+          {
+            "t": 2.6999999999999997,
+            "at": [
+              0.4326237921249261,
+              0.9294657697249032,
+              -3.798887473687929
+            ]
+          },
+          {
+            "t": 3.6,
+            "at": [
+              1.1326237921249263,
+              0.8858732180445815,
+              -3.493739611925678
+            ]
+          },
+          {
+            "t": 4.5,
+            "at": [
+              1.4,
+              0.9999999999999999,
+              -3
+            ]
+          },
+          {
+            "t": 5.3999999999999995,
+            "at": [
+              1.1326237921249265,
+              1.1141267819554184,
+              -2.5062603880743226
+            ]
+          },
+          {
+            "t": 6.3,
+            "at": [
+              0.4326237921249268,
+              1.0705342302750969,
+              -2.201112526312071
+            ]
+          },
+          {
+            "t": 7.2,
+            "at": [
+              -0.43262379212492597,
+              0.9294657697249032,
+              -2.201112526312071
+            ]
+          },
+          {
+            "t": 8.1,
+            "at": [
+              -1.132623792124926,
+              0.8858732180445815,
+              -2.506260388074322
+            ]
+          },
+          {
+            "t": 9,
+            "at": [
+              -1.4,
+              0.9999999999999999,
+              -2.9999999999999996
+            ]
+          }
+        ],
+        "loop": [
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "id": "wordHome",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOME",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#7ee08a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#2f8f3c"
+      },
+      "position": "0 2.05 -5"
+    },
+    {
+      "id": "captionHome",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पानी ही उसका घर है।",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.55 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiHome",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घर",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.16 -4.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "fishTogether",
+      "model": "realgoldfish",
+      "position": "1.9 0.75 -2.7",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "swim": {
+            "clip": "Scene",
+            "speed": 0.9
+          },
+          "flap": {
+            "clip": "Scene",
+            "speed": 3.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "swim"
+          }
+        ],
+        "bank": 0.4,
+        "climb": 0.5,
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.9,
+              0.75,
+              -2.7
+            ]
+          },
+          {
+            "t": 1.3,
+            "at": [
+              1.5371322893124,
+              0.8641267819554184,
+              -2.029924812386581
+            ]
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.5871322893124001,
+              0.8205342302750968,
+              -1.6157955714235253
+            ]
+          },
+          {
+            "t": 3.9,
+            "at": [
+              -0.5871322893123999,
+              0.6794657697249032,
+              -1.615795571423525
+            ]
+          },
+          {
+            "t": 5.2,
+            "at": [
+              -1.5371322893124,
+              0.6358732180445815,
+              -2.0299248123865805
+            ]
+          },
+          {
+            "t": 6.5,
+            "at": [
+              -1.9,
+              0.75,
+              -2.7
+            ]
+          },
+          {
+            "t": 7.8,
+            "at": [
+              -1.5371322893124,
+              0.8641267819554184,
+              -3.3700751876134194
+            ]
+          },
+          {
+            "t": 9.1,
+            "at": [
+              -0.5871322893124004,
+              0.8205342302750968,
+              -3.784204428576475
+            ]
+          },
+          {
+            "t": 10.4,
+            "at": [
+              0.5871322893123997,
+              0.6794657697249032,
+              -3.7842044285764755
+            ]
+          },
+          {
+            "t": 11.700000000000001,
+            "at": [
+              1.5371322893124,
+              0.6358732180445815,
+              -3.37007518761342
+            ]
+          },
+          {
+            "t": 13,
+            "at": [
+              1.9,
+              0.7499999999999999,
+              -2.7000000000000006
+            ]
+          }
+        ],
+        "loop": [
+          0,
+          13
+        ]
+      }
+    },
+    {
+      "id": "fishBye",
+      "model": "realgoldfish",
+      "position": "0 0.95 -2.3",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "swim": {
+            "clip": "Scene",
+            "speed": 1.1
+          },
+          "flap": {
+            "clip": "Scene",
+            "speed": 3.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "swim"
+          }
+        ],
+        "bank": 0.4,
+        "climb": 0.5,
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.95,
+              -2.3
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.97,
+              -2.3
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              1,
+              1.2,
+              -3.6
+            ]
+          },
+          {
+            "t": 5,
+            "at": [
+              2.2,
+              1.4,
+              -6.5
+            ]
+          },
+          {
+            "t": 7,
+            "at": [
+              2.8,
+              1.5,
+              -10
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffb347",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#c96a12"
+      },
+      "position": "0 2.05 -5"
+    },
+    {
+      "id": "captionBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा, मछली रानी!",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.55 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.16 -4.85",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10920,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: मछली जल की रानी है।",
+        "en": "Hello kids! Let's say a Hindi poem: Machhli jal ki rani hai — the fish is the queen of the water.",
+        "mr": "नमस्कार मुलांनो! चला, एक हिंदी कविता म्हणूया: मछली जल की रानी है — मासा पाण्याची राणी आहे.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ହିନ୍ଦୀ କବିତା କହିବା: मछली जल की रानी है — ମାଛ ପାଣିର ରାଣୀ।"
+      },
+      "audio": "hin-nur-kavita-machhli-s01.mp3",
+      "show": [
+        "cardLamp1",
+        "cardLamp2",
+        "fishHello",
+        "wordTitle",
+        "captionTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 7200,
+      "script": {
+        "hi": "मछली जल की रानी है,",
+        "en": "Machhli jal ki rani hai — the fish is the queen of the water.",
+        "mr": "मछली जल की रानी है — मासा पाण्याची राणी आहे.",
+        "or": "मछली जल की रानी है — ମାଛ ପାଣିର ରାଣୀ।"
+      },
+      "audio": "hin-nur-kavita-machhli-s02.mp3",
+      "show": [
+        "cardLamp1",
+        "cardLamp2",
+        "fishQueen",
+        "wordQueen",
+        "captionQueen",
+        "hindiQueen"
+      ]
+    },
+    {
+      "duration": 6580,
+      "script": {
+        "hi": "जीवन उसका पानी है।",
+        "en": "Jeevan uska paani hai — water is her life.",
+        "mr": "जीवन उसका पानी है — पाणी हेच तिचं जीवन आहे.",
+        "or": "जीवन उसका पानी है — ପାଣି ହିଁ ତା'ର ଜୀବନ।"
+      },
+      "audio": "hin-nur-kavita-machhli-s03.mp3",
+      "show": [
+        "cardLamp1",
+        "cardLamp2",
+        "fishWater",
+        "wordWater",
+        "captionWater",
+        "hindiWater"
+      ]
+    },
+    {
+      "duration": 7580,
+      "script": {
+        "hi": "हाथ लगाओ डर जाएगी,",
+        "en": "Haath lagaao, dar jaayegi — touch her, and she gets scared.",
+        "mr": "हाथ लगाओ डर जाएगी — हात लावला तर ती घाबरते.",
+        "or": "हाथ लगाओ डर जाएगी — ହାତ ଲଗାଇଲେ ସେ ଡରିଯାଏ।"
+      },
+      "audio": "hin-nur-kavita-machhli-s04.mp3",
+      "show": [
+        "cardLamp1",
+        "cardLamp2",
+        "fishHand",
+        "wordHand",
+        "captionHand",
+        "hindiHand",
+        "handScare",
+        "ringsHand"
+      ]
+    },
+    {
+      "duration": 7580,
+      "script": {
+        "hi": "बाहर निकालो मर जाएगी।",
+        "en": "Baahar nikaalo, mar jaayegi — take her out, and she cannot live.",
+        "mr": "बाहर निकालो मर जाएगी — पाण्याबाहेर काढलं तर ती जगू शकत नाही.",
+        "or": "बाहर निकालो मर जाएगी — ପାଣିରୁ ବାହାର କଲେ ସେ ବଞ୍ଚିପାରେ ନାହିଁ।"
+      },
+      "audio": "hin-nur-kavita-machhli-s05.mp3",
+      "show": [
+        "cardLamp1",
+        "cardLamp2",
+        "fishOut",
+        "wordOut",
+        "captionOut",
+        "hindiOut",
+        "handOut",
+        "ringsOut"
+      ]
+    },
+    {
+      "duration": 12160,
+      "script": {
+        "hi": "इसलिए मछली को पानी में ही रहने दो। पानी ही उसका घर है।",
+        "en": "So let the fish stay in the water. Water is her home.",
+        "mr": "म्हणून माशाला पाण्यातच राहू द्या. पाणी हेच तिचं घर आहे.",
+        "or": "ତେଣୁ ମାଛକୁ ପାଣିରେ ହିଁ ରହିବାକୁ ଦିଅ। ପାଣି ହିଁ ତା'ର ଘର।"
+      },
+      "audio": "hin-nur-kavita-machhli-s06.mp3",
+      "show": [
+        "cardLamp1",
+        "cardLamp2",
+        "fishHome",
+        "wordHome",
+        "captionHome",
+        "hindiHome"
+      ]
+    },
+    {
+      "duration": 18620,
+      "script": {
+        "hi": "अब सब मिलकर बोलो! मछली जल की रानी है, जीवन उसका पानी है। हाथ लगाओ डर जाएगी, बाहर निकालो मर जाएगी।",
+        "en": "Now let's say it all together! Machhli jal ki rani hai, jeevan uska paani hai. Haath lagaao, dar jaayegi, baahar nikaalo, mar jaayegi.",
+        "mr": "आता सगळे मिळून म्हणूया! मछली जल की रानी है, जीवन उसका पानी है. हाथ लगाओ डर जाएगी, बाहर निकालो मर जाएगी.",
+        "or": "ଏବେ ସମସ୍ତେ ମିଶି କୁହ! मछली जल की रानी है, जीवन उसका पानी है। हाथ लगाओ डर जाएगी, बाहर निकालो मर जाएगी।"
+      },
+      "audio": "hin-nur-kavita-machhli-s07.mp3",
+      "show": [
+        "cardLamp1",
+        "cardLamp2",
+        "fishTogether",
+        "captionVerse1",
+        "captionVerse2",
+        "captionVerse3",
+        "captionVerse4"
+      ]
+    },
+    {
+      "duration": 7200,
+      "script": {
+        "hi": "शाबाश बच्चो! टाटा, मछली रानी!",
+        "en": "Well done, kids! Bye-bye, fish queen!",
+        "mr": "शाबास मुलांनो! टाटा, मासोळी राणी!",
+        "or": "ବାଃ ପିଲାମାନେ! ଟାଟା, ମାଛ ରାଣୀ!"
+      },
+      "audio": "hin-nur-kavita-machhli-s08.mp3",
+      "show": [
+        "cardLamp1",
+        "cardLamp2",
+        "fishBye",
+        "wordBye",
+        "captionBye",
+        "hindiBye"
+      ]
+    }
+  ]
+}

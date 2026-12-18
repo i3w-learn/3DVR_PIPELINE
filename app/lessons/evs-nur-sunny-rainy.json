@@ -1,0 +1,862 @@
+{
+  "id": "evs-nur-sunny-rainy",
+  "template": "identify",
+  "stage": "societyyard",
+  "notes": "A sunny day and a rainy day, as one housing-society courtyard through one day. \"Hello kids!\" first. SUNNY: the sun and dark shadows. CAP: a boy in a cap. CLOTHES: the washing drying on the line. CLOUDS: grey sky, a dark cloud, the shadows go. RAIN: drops land and splash, the cement darkens, puddles fill. UMBRELLA: the boy under an umbrella, the rain breaking on it. RAINCOAT: a girl in a yellow raincoat. PAPER BOAT: it sails across the big puddle. FROG: it hops across the cement and into a puddle, splash, croak. RAINBOW: the rain stops, the sun comes back, a rainbow over the wall. Each name in solid letters and in Hindi. The weather, puddles and rainbow are drawn. Words and layout both come from tools/build/sunnyrainy.js: change them there.",
+  "budget": {
+    "distinctProps": 10,
+    "triangles": 175000,
+    "why": "Ten models make the courtyard (the boundary wall, two kinds of block of flats, a veranda house, an old house, a shop, the washing line, a bicycle, plastic chairs, potted plants) where a place is allowed four: a society yard is made of many small things, and a wall alone is a car park. The flats are light (under 1,000 triangles each) and throw no shadow. The lesson adds six real things, each shown in its own step (boy 18,400, girl in a raincoat 10,000, frog 6,500, cap 4,400, umbrella 3,800, boat 12); the count adds them all at once and doubles them for shadows, which no step ever shows together, so the total is raised to 175,000. The sun, the cloud, the rain, the puddles and the rainbow are drawn."
+  },
+  "objects": [
+    {
+      "id": "wordSunny",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SUNNY",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#f5a300",
+        "side": "#8a4b00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.2 2.5 -6.8"
+    },
+    {
+      "id": "hindiSunny",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "धूप",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.8 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCap",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CAP",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.2 2.5 -6.8"
+    },
+    {
+      "id": "hindiCap",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टोपी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.8 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordClothes",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOTHES",
+        "height": 0.58,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7a3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.2 2.5 -6.8"
+    },
+    {
+      "id": "hindiClothes",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कपड़े",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.8 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordClouds",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOUDS",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5d6f80",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.2 2.5 -6.8"
+    },
+    {
+      "id": "hindiClouds",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बादल",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.8 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RAIN",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.2 2.5 -6.8"
+    },
+    {
+      "id": "hindiRain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बारिश",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.8 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordUmbrella",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UMBRELLA",
+        "height": 0.46,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.2 2.5 -6.8"
+    },
+    {
+      "id": "hindiUmbrella",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छाता",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.8 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRaincoat",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RAINCOAT",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.2 2.5 -6.8"
+    },
+    {
+      "id": "hindiRaincoat",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रेनकोट",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.8 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBoat1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PAPER",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.734 2.5 -6.8"
+    },
+    {
+      "id": "wordBoat2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BOAT",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.295 2.5 -6.8"
+    },
+    {
+      "id": "hindiBoat",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कागज़ की नाव",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.8 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFrog",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FROG",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.2 2.5 -6.8"
+    },
+    {
+      "id": "hindiFrog",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मेंढक",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.8 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRainbow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RAINBOW",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7a3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.2 2.5 -6.8"
+    },
+    {
+      "id": "hindiRainbow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इंद्रधनुष",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 1.8 -6.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "sunDisc",
+      "build": "sunglow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 4.2
+      },
+      "position": "-40 30 -50"
+    },
+    {
+      "id": "greySky",
+      "build": "overcast",
+      "contact": false,
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 0"
+    },
+    {
+      "id": "rainCloud",
+      "build": "stormcloud",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 90,
+        "depth": 18,
+        "height": 8,
+        "puffs": 140,
+        "size": 13,
+        "drift": 1.5,
+        "seed": 6
+      },
+      "position": "0 16 -26"
+    },
+    {
+      "id": "rainFall",
+      "build": "rainfall",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 30,
+        "depth": 28,
+        "height": 13,
+        "drops": 520,
+        "near": 340,
+        "reach": 10,
+        "seed": 5,
+        "after": 0.8,
+        "fills": 6,
+        "drains": 0,
+        "dries": 6,
+        "roofs": [
+          "cone -1 1.92 -2.96 0.69 1.522 #umbrella"
+        ]
+      },
+      "position": "0 0 -5"
+    },
+    {
+      "id": "puddle1",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.95,
+        "rainfed": 1.045,
+        "stretch": 1.5,
+        "mud": "#5c5a55",
+        "color": "#3a5560",
+        "trees": 0
+      },
+      "position": "0.3 0 -4.4",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "puddle2",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.62,
+        "rainfed": 0.682,
+        "stretch": 1.5,
+        "mud": "#5c5a55",
+        "color": "#3a5560",
+        "trees": 0
+      },
+      "position": "-2.6 0 -5.6",
+      "rotation": "0 -25 0"
+    },
+    {
+      "id": "puddle3",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.7,
+        "rainfed": 0.77,
+        "stretch": 1.5,
+        "mud": "#5c5a55",
+        "color": "#3a5560",
+        "trees": 0
+      },
+      "position": "3.1 0 -6.4",
+      "rotation": "0 20 0"
+    },
+    {
+      "id": "bow",
+      "build": "rainbowband",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "band": -1,
+        "radius": 44,
+        "width": 1.7,
+        "opacity": 0.92,
+        "sweep": 2.4
+      },
+      "position": "0 0 -58"
+    },
+    {
+      "id": "boy",
+      "model": "realkid",
+      "position": "-1.3 0 -3",
+      "rotation": "0 14 0",
+      "scale": "1 1 1",
+      "arrive": "pop"
+    },
+    {
+      "id": "cap",
+      "model": "realcap",
+      "contact": false,
+      "position": "-1.3 0.985 -2.92",
+      "rotation": "0 14 0",
+      "scale": "2.118 2.118 2.118",
+      "arrive": "pop"
+    },
+    {
+      "id": "umbrella",
+      "model": "realumbrella",
+      "position": "-1 0.42 -2.96",
+      "rotation": "0 20 0",
+      "scale": "0.789 0.789 0.789",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "girl",
+      "model": "realraincoatgirl",
+      "position": "1.3 0 -3.4",
+      "rotation": "0 -14 0",
+      "scale": "1 1 1",
+      "arrive": "pop"
+    },
+    {
+      "id": "boat",
+      "model": "realpaperboat",
+      "contact": false,
+      "castShadow": true,
+      "position": "-0.65 0.075 -4.3",
+      "scale": "2.727 2.727 2.727",
+      "arrive": "pop",
+      "perform": {
+        "bob": {
+          "high": 0.012,
+          "every": 1.6
+        },
+        "loop": [
+          0,
+          16
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.6499999999999999,
+              0.075,
+              -4.300000000000001
+            ],
+            "yaw": 8
+          },
+          {
+            "t": 4,
+            "at": [
+              0.09999999999999998,
+              0.075,
+              -4.5200000000000005
+            ],
+            "yaw": -6
+          },
+          {
+            "t": 8,
+            "at": [
+              1.05,
+              0.075,
+              -4.3500000000000005
+            ],
+            "yaw": 10
+          },
+          {
+            "t": 12,
+            "at": [
+              0.35,
+              0.075,
+              -4.180000000000001
+            ],
+            "yaw": 175
+          },
+          {
+            "t": 16,
+            "at": [
+              -0.6499999999999999,
+              0.075,
+              -4.300000000000001
+            ],
+            "yaw": 368
+          }
+        ]
+      }
+    },
+    {
+      "id": "boatWake",
+      "build": "wake",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "boat",
+        "level": 0.075,
+        "every": 0.5,
+        "life": 2.6,
+        "from": 0.18,
+        "to": 0.9
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "frog",
+      "model": "realfrog",
+      "contact": false,
+      "position": "-4.3 0 -4.4",
+      "scale": "1.4 1.4 1.4",
+      "sound": "frog.mp3",
+      "arrive": "pop",
+      "perform": {
+        "nose": 90,
+        "calls": 5.6,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -4.3,
+              0,
+              -4.4
+            ],
+            "stop": true,
+            "arc": 0.28
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -3.85,
+              0,
+              -4.75
+            ],
+            "stop": true,
+            "arc": 0.28
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -3.4,
+              0,
+              -5.05
+            ],
+            "stop": true,
+            "arc": 0.45
+          },
+          {
+            "t": 3.8,
+            "at": [
+              -2.6,
+              0.034999999999999996,
+              -5.6
+            ],
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "frogSplash",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "during": "3.8 3.8",
+        "drops": 60,
+        "size": 0.04,
+        "high": 0.55,
+        "wide": 0.6,
+        "rings": 5,
+        "across": 1.4,
+        "seed": 4
+      },
+      "position": "-2.6 0.075 -5.6"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 6500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम धूप वाला दिन और बारिश वाला दिन देखेंगे।",
+        "en": "Hello kids! Today we will see a sunny day and a rainy day.",
+        "mr": "नमस्कार मुलांनो! आज आपण उन्हाचा दिवस आणि पावसाचा दिवस पाहूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଖରା ଦିନ ଓ ବର୍ଷା ଦିନ ଦେଖିବା।"
+      },
+      "audio": "evs-nur-sunny-rainy-s01.mp3",
+      "show": []
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "देखो, सूरज चमक रहा है। आज धूप वाला दिन है!",
+        "en": "Look, the sun is shining. It is a sunny day!",
+        "mr": "बघा, सूर्य चमकतोय. आज उन्हाचा दिवस आहे!",
+        "or": "ଦେଖ, ସୂର୍ଯ୍ୟ ଝଲସୁଛି। ଆଜି ଖରା ଦିନ!"
+      },
+      "audio": "evs-nur-sunny-rainy-s02.mp3",
+      "show": [
+        "wordSunny",
+        "hindiSunny",
+        "sunDisc"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "धूप में हम टोपी पहनते हैं।",
+        "en": "On a sunny day, we wear a cap.",
+        "mr": "उन्हात आपण टोपी घालतो.",
+        "or": "ଖରାରେ ଆମେ ଟୋପି ପିନ୍ଧୁ।"
+      },
+      "audio": "evs-nur-sunny-rainy-s03.mp3",
+      "show": [
+        "wordCap",
+        "hindiCap",
+        "sunDisc",
+        "boy",
+        "cap"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "धूप हमारे गीले कपड़े सुखाती है।",
+        "en": "The sun dries our wet clothes.",
+        "mr": "ऊन आपले ओले कपडे सुकवते.",
+        "or": "ଖରା ଆମର ଓଦା ଲୁଗା ଶୁଖାଏ।"
+      },
+      "audio": "evs-nur-sunny-rainy-s04.mp3",
+      "show": [
+        "wordClothes",
+        "hindiClothes",
+        "sunDisc"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "अरे! काले बादल आ रहे हैं।",
+        "en": "Oh! Dark clouds are coming.",
+        "mr": "अरे! काळे ढग येत आहेत.",
+        "or": "ଆରେ! କଳା ବାଦଲ ଆସୁଛି।"
+      },
+      "audio": "evs-nur-sunny-rainy-s05.mp3",
+      "show": [
+        "wordClouds",
+        "hindiClouds",
+        "greySky",
+        "rainCloud"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "अब बारिश हो रही है। टप, टप, छप!",
+        "en": "Now it is raining. Drip, drop, splash!",
+        "mr": "आता पाऊस पडतोय. टप, टप, छप!",
+        "or": "ଏବେ ବର୍ଷା ହେଉଛି। ଟପ୍, ଟପ୍, ଛପ୍!"
+      },
+      "audio": "evs-nur-sunny-rainy-s06.mp3",
+      "show": [
+        "wordRain",
+        "hindiRain",
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "बारिश में हम छाता खोलते हैं।",
+        "en": "In the rain, we open an umbrella.",
+        "mr": "पावसात आपण छत्री उघडतो.",
+        "or": "ବର୍ଷାରେ ଆମେ ଛତା ଖୋଲୁ।"
+      },
+      "audio": "evs-nur-sunny-rainy-s07.mp3",
+      "show": [
+        "wordUmbrella",
+        "hindiUmbrella",
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3",
+        "boy",
+        "umbrella"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "हम रेनकोट भी पहन सकते हैं।",
+        "en": "We can wear a raincoat, too.",
+        "mr": "आपण रेनकोटसुद्धा घालू शकतो.",
+        "or": "ଆମେ ରେନକୋଟ ମଧ୍ୟ ପିନ୍ଧିପାରିବା।"
+      },
+      "audio": "evs-nur-sunny-rainy-s08.mp3",
+      "show": [
+        "wordRaincoat",
+        "hindiRaincoat",
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3",
+        "girl"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "चलो, पानी में कागज़ की नाव चलाएँ!",
+        "en": "Let us sail a paper boat in the puddle!",
+        "mr": "चला, पाण्यात कागदाची होडी सोडूया!",
+        "or": "ଚାଲ, ପାଣିରେ କାଗଜ ଡଙ୍ଗା ଭସାଇବା!"
+      },
+      "audio": "evs-nur-sunny-rainy-s09.mp3",
+      "show": [
+        "wordBoat1",
+        "wordBoat2",
+        "hindiBoat",
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3",
+        "boat",
+        "boatWake"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "बारिश में मेंढक कूदता है। टर्र, टर्र!",
+        "en": "A frog hops in the rain. Croak, croak!",
+        "mr": "पावसात बेडूक उड्या मारतो. डराव, डराव!",
+        "or": "ବର୍ଷାରେ ବେଙ୍ଗ ଡେଇଁଥାଏ। ଟର୍, ଟର୍!"
+      },
+      "audio": "evs-nur-sunny-rainy-s10.mp3",
+      "show": [
+        "wordFrog",
+        "hindiFrog",
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3",
+        "frog",
+        "frogSplash"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "बारिश रुक गई। सूरज निकल आया, और देखो, इंद्रधनुष!",
+        "en": "The rain stops. The sun comes out, and look, a rainbow!",
+        "mr": "पाऊस थांबला. सूर्य उगवला, आणि बघा, इंद्रधनुष्य!",
+        "or": "ବର୍ଷା ଥମିଗଲା। ସୂର୍ଯ୍ୟ ବାହାରିଲା, ଆଉ ଦେଖ, ଇନ୍ଦ୍ରଧନୁ!"
+      },
+      "audio": "evs-nur-sunny-rainy-s11.mp3",
+      "show": [
+        "wordRainbow",
+        "hindiRainbow",
+        "sunDisc",
+        "bow",
+        "puddle1",
+        "puddle2",
+        "puddle3"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "धूप वाला दिन और बारिश वाला दिन। दोनों में मज़ा है!",
+        "en": "A sunny day and a rainy day. Both are fun!",
+        "mr": "उन्हाचा दिवस आणि पावसाचा दिवस. दोन्हीत मजा आहे!",
+        "or": "ଖରା ଦିନ ଆଉ ବର୍ଷା ଦିନ। ଦୁଇଟିରେ ମଜା!"
+      },
+      "audio": "evs-nur-sunny-rainy-s12.mp3",
+      "show": [
+        "sunDisc",
+        "bow",
+        "puddle1",
+        "puddle2",
+        "puddle3",
+        "boy",
+        "cap",
+        "girl"
+      ]
+    }
+  ]
+}

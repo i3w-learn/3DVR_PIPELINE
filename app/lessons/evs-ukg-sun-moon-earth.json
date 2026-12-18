@@ -1,0 +1,978 @@
+{
+  "id": "evs-ukg-sun-moon-earth",
+  "template": "identify",
+  "stage": "nearspace",
+  "notes": "The Sun, the Earth and the Moon, close up in space. \"Hello kids!\" with all three; then the Sun (it glows brighter), its light and heat (sparks stream across and the dark Earth lights up), the Earth (it turns until India faces the child), India (a pin with its name), the Earth spinning (two whole turns), day (India turns into the Sun's light) and night (on round into the dark), the Moon going once round the Earth, and the Moon shining with the Sun's light (sparks stream to it). Then one big Moon as seen from the Earth: full, half (the lit part shrinks), new (gone). Last, all three again. Moves are timed on the step's clock (app/src/builders/sunmoonearth.js). Words and layout come from tools/build/sunmoonearth.js: change them there.",
+  "budget": {
+    "distinctProps": 4,
+    "triangles": 60000,
+    "why": "Everything here is drawn in code: the Sun, the Earth with its clouds and air, the Moon and the stars. No downloaded models."
+  },
+  "objects": [
+    {
+      "id": "theSun",
+      "build": "sun",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 2,
+        "intensity": 0,
+        "distance": 0,
+        "spin": 120
+      },
+      "position": "-8 2.6 -9"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SUN",
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 3,
+        "color": "#f6b81c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.879 3.55 -6.4"
+    },
+    {
+      "id": "wordTitleb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOON",
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 3,
+        "color": "#f4f1e8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.796 3.55 -6.4"
+    },
+    {
+      "id": "wordTitlec",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EARTH",
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 3,
+        "color": "#6cc0ff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.483 3.55 -6.4"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूरज, चाँद और पृथ्वी",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "earthHello",
+      "build": "earthmoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "earthAt": "1.5 1.15 -6.5",
+        "radius": 1.5,
+        "sunAt": "-8 2.6 -9",
+        "from": 200,
+        "to": 140,
+        "over": 9,
+        "wait": 0,
+        "moon": "orbit",
+        "moonFrom": 300,
+        "moonTo": 345,
+        "moonOver": 9,
+        "moonWait": 0
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordSun",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SUN",
+        "height": 0.62,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#f6b81c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.6 3.55 -6.4"
+    },
+    {
+      "id": "hindiSun",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूरज",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "earthSun",
+      "build": "earthmoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "earthAt": "1.5 1.15 -6.5",
+        "radius": 1.5,
+        "sunAt": "-8 2.6 -9",
+        "from": 140,
+        "to": 120,
+        "over": 8,
+        "wait": 0,
+        "flare": true
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordLight",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LIGHT",
+        "height": 0.62,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#ffcf3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.6 3.55 -6.4"
+    },
+    {
+      "id": "hindiLight",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रोशनी",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "earthLight",
+      "build": "earthmoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "earthAt": "1.5 1.15 -6.5",
+        "radius": 1.5,
+        "sunAt": "-8 2.6 -9",
+        "from": 120,
+        "to": 100,
+        "over": 9,
+        "wait": 0,
+        "lightFrom": 0.08,
+        "lightTo": 1,
+        "stream": "earth"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordEarth",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EARTH",
+        "height": 0.62,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#6cc0ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.6 3.55 -6.4"
+    },
+    {
+      "id": "hindiEarth",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पृथ्वी",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "earthEarth",
+      "build": "earthmoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "earthAt": "1.5 1.15 -6.5",
+        "radius": 1.5,
+        "sunAt": "-8 2.6 -9",
+        "from": 100,
+        "to": 90,
+        "over": 3,
+        "wait": 0.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordIndia",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "INDIA",
+        "height": 0.62,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#ff8a2a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.6 3.55 -6.4"
+    },
+    {
+      "id": "hindiIndia",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भारत",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "earthIndia",
+      "build": "earthmoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "earthAt": "1.5 1.15 -6.5",
+        "radius": 1.5,
+        "sunAt": "-8 2.6 -9",
+        "from": 90,
+        "to": 90,
+        "over": 1,
+        "wait": 0,
+        "india": true,
+        "point": true
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordSpin",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SPIN",
+        "height": 0.62,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#7ff0c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.6 3.55 -6.4"
+    },
+    {
+      "id": "hindiSpin",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घूमना",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "earthSpin",
+      "build": "earthmoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "earthAt": "1.5 1.15 -6.5",
+        "radius": 1.5,
+        "sunAt": "-8 2.6 -9",
+        "from": 90,
+        "to": -630,
+        "over": 8,
+        "wait": 0.6,
+        "india": true
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordDay",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DAY",
+        "height": 0.62,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#ffc23a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.6 3.55 -6.4"
+    },
+    {
+      "id": "hindiDay",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दिन",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "earthDay",
+      "build": "earthmoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "earthAt": "1.5 1.15 -6.5",
+        "radius": 1.5,
+        "sunAt": "-8 2.6 -9",
+        "from": 90,
+        "to": -230,
+        "over": 4.5,
+        "wait": 0.5,
+        "india": true
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordNight",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NIGHT",
+        "height": 0.62,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#9fb8ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.6 3.55 -6.4"
+    },
+    {
+      "id": "hindiNight",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रात",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "earthNight",
+      "build": "earthmoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "earthAt": "1.5 1.15 -6.5",
+        "radius": 1.5,
+        "sunAt": "-8 2.6 -9",
+        "from": -230,
+        "to": -310,
+        "over": 4,
+        "wait": 0.8,
+        "india": true
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordMoon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOON",
+        "height": 0.62,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#f4f1e8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.6 3.55 -6.4"
+    },
+    {
+      "id": "hindiMoon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चाँद",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "earthMoon",
+      "build": "earthmoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "earthAt": "1.5 1.15 -6.5",
+        "radius": 1.5,
+        "sunAt": "-8 2.6 -9",
+        "from": 50,
+        "to": -40,
+        "over": 10,
+        "wait": 0,
+        "moon": "orbit",
+        "moonFrom": -60,
+        "moonTo": 300,
+        "moonOver": 9,
+        "moonWait": 0.8
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordShine",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOONLIGHT",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#e9e4ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.6 3.55 -6.4"
+    },
+    {
+      "id": "hindiShine",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चाँदनी",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "earthShine",
+      "build": "earthmoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "earthAt": "1.5 1.15 -6.5",
+        "radius": 1.5,
+        "sunAt": "-8 2.6 -9",
+        "from": -40,
+        "to": -60,
+        "over": 10,
+        "wait": 0,
+        "moon": "orbit",
+        "moonFrom": 230,
+        "moonTo": 260,
+        "moonOver": 10,
+        "moonWait": 0,
+        "stream": "moon"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordFull",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FULL",
+        "height": 0.37,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#fff6c8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.608 3.55 -6.4"
+    },
+    {
+      "id": "wordFullb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOON",
+        "height": 0.37,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#fff6c8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.144 3.55 -6.4"
+    },
+    {
+      "id": "hindiFull",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पूरा चाँद",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "moonFull",
+      "build": "moonphase",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 1.45,
+        "from": 0,
+        "to": 0
+      },
+      "position": "-0.6 1.2 -6.4"
+    },
+    {
+      "id": "wordHalf",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HALF",
+        "height": 0.37,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#fff0a8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.608 3.55 -6.4"
+    },
+    {
+      "id": "wordHalfb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOON",
+        "height": 0.37,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#fff0a8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.168 3.55 -6.4"
+    },
+    {
+      "id": "hindiHalf",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आधा चाँद",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "moonHalf",
+      "build": "moonphase",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 1.45,
+        "from": 0,
+        "to": 90,
+        "over": 4,
+        "wait": 1.2
+      },
+      "position": "-0.6 1.2 -6.4"
+    },
+    {
+      "id": "wordNew",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NEW",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#b9c6ff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.635 3.55 -6.4"
+    },
+    {
+      "id": "wordNewb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOON",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#b9c6ff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.141 3.55 -6.4"
+    },
+    {
+      "id": "hindiNew",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अमावस्या",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "-0.6 2.98 -6.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "moonNew",
+      "build": "moonphase",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 1.45,
+        "from": 90,
+        "to": 180,
+        "over": 4.5,
+        "wait": 1.2
+      },
+      "position": "-0.6 1.2 -6.4"
+    },
+    {
+      "id": "earthEnd",
+      "build": "earthmoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "earthAt": "1.5 1.15 -6.5",
+        "radius": 1.5,
+        "sunAt": "-8 2.6 -9",
+        "from": 30,
+        "to": -150,
+        "over": 14,
+        "wait": 0,
+        "moon": "orbit",
+        "moonFrom": 0,
+        "moonTo": 270,
+        "moonOver": 14,
+        "moonWait": 0,
+        "india": true
+      },
+      "position": "0 0 0"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम सूरज, चाँद और पृथ्वी के बारे में सीखेंगे।",
+        "en": "Hello kids! Today we will learn about the Sun, the Moon and the Earth.",
+        "mr": "नमस्कार मुलांनो! आज आपण सूर्य, चंद्र आणि पृथ्वी यांच्याबद्दल शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ସୂର୍ଯ୍ୟ, ଜହ୍ନ ଓ ପୃଥିବୀ ବିଷୟରେ ଶିଖିବା।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s01.mp3",
+      "show": [
+        "theSun",
+        "wordTitle",
+        "wordTitleb",
+        "wordTitlec",
+        "hindiTitle",
+        "earthHello"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह सूरज है। सूरज आग का एक बड़ा गोला है।",
+        "en": "This is the Sun. The Sun is a big ball of fire.",
+        "mr": "हा सूर्य आहे. सूर्य हा आगीचा एक मोठा गोळा आहे.",
+        "or": "ଏହା ସୂର୍ଯ୍ୟ। ସୂର୍ଯ୍ୟ ନିଆଁର ଏକ ବଡ଼ ଗୋଲା।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s02.mp3",
+      "show": [
+        "theSun",
+        "wordSun",
+        "hindiSun",
+        "earthSun"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "सूरज हमें रोशनी और गर्मी देता है।",
+        "en": "The Sun gives us light and heat.",
+        "mr": "सूर्य आपल्याला प्रकाश आणि उष्णता देतो.",
+        "or": "ସୂର୍ଯ୍ୟ ଆମକୁ ଆଲୋକ ଓ ଉତ୍ତାପ ଦିଏ।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s03.mp3",
+      "show": [
+        "theSun",
+        "wordLight",
+        "hindiLight",
+        "earthLight"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह पृथ्वी है। हम पृथ्वी पर रहते हैं।",
+        "en": "This is the Earth. We live on the Earth.",
+        "mr": "ही पृथ्वी आहे. आपण पृथ्वीवर राहतो.",
+        "or": "ଏହା ପୃଥିବୀ। ଆମେ ପୃଥିବୀରେ ରହୁ।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s04.mp3",
+      "show": [
+        "theSun",
+        "wordEarth",
+        "hindiEarth",
+        "earthEarth"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह भारत है। भारत हमारा देश है।",
+        "en": "This is India. India is our country.",
+        "mr": "हा भारत आहे. भारत आपला देश आहे.",
+        "or": "ଏହା ଭାରତ। ଭାରତ ଆମର ଦେଶ।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s05.mp3",
+      "show": [
+        "theSun",
+        "wordIndia",
+        "hindiIndia",
+        "earthIndia"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "पृथ्वी हर समय गोल-गोल घूमती रहती है।",
+        "en": "The Earth spins round and round, all the time.",
+        "mr": "पृथ्वी सतत गोल गोल फिरत असते.",
+        "or": "ପୃଥିବୀ ସବୁବେଳେ ଗୋଲ ଗୋଲ ହୋଇ ଘୂରୁଥାଏ।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s06.mp3",
+      "show": [
+        "theSun",
+        "wordSpin",
+        "hindiSpin",
+        "earthSpin"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "पृथ्वी का जो हिस्सा सूरज की ओर होता है, वहाँ दिन होता है।",
+        "en": "The side of the Earth that faces the Sun has day.",
+        "mr": "पृथ्वीची जी बाजू सूर्याकडे असते, तिथे दिवस असतो.",
+        "or": "ପୃଥିବୀର ଯେଉଁ ପାଖ ସୂର୍ଯ୍ୟ ଆଡ଼କୁ ଥାଏ, ସେଠାରେ ଦିନ ହୁଏ।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s07.mp3",
+      "show": [
+        "theSun",
+        "wordDay",
+        "hindiDay",
+        "earthDay"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "जो हिस्सा सूरज से दूर होता है, वहाँ रात होती है।",
+        "en": "The side away from the Sun has night.",
+        "mr": "जी बाजू सूर्यापासून दूर असते, तिथे रात्र असते.",
+        "or": "ଯେଉଁ ପାଖ ସୂର୍ଯ୍ୟଠାରୁ ଦୂରରେ ଥାଏ, ସେଠାରେ ରାତି ହୁଏ।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s08.mp3",
+      "show": [
+        "theSun",
+        "wordNight",
+        "hindiNight",
+        "earthNight"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "यह चाँद है। चाँद पृथ्वी के चारों ओर घूमता है।",
+        "en": "This is the Moon. The Moon goes round and round the Earth.",
+        "mr": "हा चंद्र आहे. चंद्र पृथ्वीभोवती गोल गोल फिरतो.",
+        "or": "ଏହା ଜହ୍ନ। ଜହ୍ନ ପୃଥିବୀ ଚାରିପଟେ ଘୂରେ।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s09.mp3",
+      "show": [
+        "theSun",
+        "wordMoon",
+        "hindiMoon",
+        "earthMoon"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "चाँद की अपनी रोशनी नहीं होती। सूरज की रोशनी से चाँद चमकता है।",
+        "en": "The Moon has no light of its own. The Sun's light makes it shine.",
+        "mr": "चंद्राला स्वतःचा प्रकाश नसतो. सूर्याच्या प्रकाशामुळे चंद्र चमकतो.",
+        "or": "ଜହ୍ନର ନିଜର ଆଲୋକ ନାହିଁ। ସୂର୍ଯ୍ୟର ଆଲୋକରେ ଜହ୍ନ ଚମକେ।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s10.mp3",
+      "show": [
+        "theSun",
+        "wordShine",
+        "hindiShine",
+        "earthShine"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "जब हमें पूरा चाँद दिखता है, उसे पूर्णिमा कहते हैं।",
+        "en": "When we see all of the Moon, it is a full moon.",
+        "mr": "जेव्हा आपल्याला पूर्ण चंद्र दिसतो, तेव्हा त्याला पौर्णिमा म्हणतात.",
+        "or": "ଯେତେବେଳେ ଆମେ ପୂରା ଜହ୍ନ ଦେଖୁ, ତାହାକୁ ପୂର୍ଣ୍ଣିମା କୁହାଯାଏ।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s11.mp3",
+      "show": [
+        "wordFull",
+        "wordFullb",
+        "hindiFull",
+        "moonFull"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "कुछ रातों को हमें आधा चाँद ही दिखता है।",
+        "en": "On some nights, we see only half of the Moon.",
+        "mr": "काही रात्री आपल्याला फक्त अर्धा चंद्र दिसतो.",
+        "or": "କିଛି ରାତିରେ ଆମେ କେବଳ ଅଧା ଜହ୍ନ ଦେଖୁ।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s12.mp3",
+      "show": [
+        "wordHalf",
+        "wordHalfb",
+        "hindiHalf",
+        "moonHalf"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "किसी रात चाँद बिल्कुल नहीं दिखता। इसे अमावस्या कहते हैं।",
+        "en": "On some nights, we cannot see the Moon at all. This is the new moon.",
+        "mr": "काही रात्री चंद्र अजिबात दिसत नाही. याला अमावस्या म्हणतात.",
+        "or": "କିଛି ରାତିରେ ଜହ୍ନ ଆଦୌ ଦେଖାଯାଏ ନାହିଁ। ଏହାକୁ ଅମାବାସ୍ୟା କୁହାଯାଏ।"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s13.mp3",
+      "show": [
+        "wordNew",
+        "wordNewb",
+        "hindiNew",
+        "moonNew"
+      ]
+    },
+    {
+      "duration": 12500,
+      "script": {
+        "hi": "सूरज हमें रोशनी देता है। पृथ्वी घूमती है। चाँद पृथ्वी के चारों ओर घूमता है। शाबाश बच्चो!",
+        "en": "The Sun gives us light. The Earth spins. The Moon goes round the Earth. Well done, kids!",
+        "mr": "सूर्य आपल्याला प्रकाश देतो. पृथ्वी फिरते. चंद्र पृथ्वीभोवती फिरतो. शाब्बास मुलांनो!",
+        "or": "ସୂର୍ଯ୍ୟ ଆମକୁ ଆଲୋକ ଦିଏ। ପୃଥିବୀ ଘୂରେ। ଜହ୍ନ ପୃଥିବୀ ଚାରିପଟେ ଘୂରେ। ବହୁତ ଭଲ ପିଲାମାନେ!"
+      },
+      "audio": "evs-ukg-sun-moon-earth-s14.mp3",
+      "show": [
+        "theSun",
+        "wordTitle",
+        "wordTitleb",
+        "wordTitlec",
+        "hindiTitle",
+        "earthEnd"
+      ]
+    }
+  ]
+}

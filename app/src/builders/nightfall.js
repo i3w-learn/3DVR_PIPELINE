@@ -30,7 +30,7 @@ function showing(el) {
 
 /** The moon as it looks from a field: a bright disc with its grey seas, in a wide soft glow. Painted once. */
 let moonPicture = null;
-function paintMoon() {
+export function paintMoon() {
   if (moonPicture) return moonPicture;
   const SIZE = 512, mid = SIZE / 2, R = 92;
   const canvas = document.createElement('canvas');

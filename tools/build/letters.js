@@ -39,11 +39,16 @@ const OUT = path.join(FONTS_DIR, 'letters-3d.json');
 
 const LATIN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 const DIGITS = '0123456789';
+/**
+ * The apostrophe, for a name such as "O'CLOCK" in the time lesson (tools/build/clocktime.js),
+ * and the hyphen, for "T-SHIRT" in the clothes lesson (tools/build/clothes.js).
+ */
+const MARKS = "'-";
 const SWAR = 'अआइईउऊऋएऐओऔ';
 const VYANJAN = 'कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह';
 
 const FACES = [
-  { file: 'NotoSans-Regular.ttf', chars: LATIN + DIGITS },
+  { file: 'NotoSans-Regular.ttf', chars: LATIN + DIGITS + MARKS },
   { file: 'NotoSansDevanagari-Regular.ttf', chars: SWAR + VYANJAN },
 ];
 

@@ -1,0 +1,3234 @@
+{
+  "id": "eng-lkg-story-thirsty-crow",
+  "template": "identify",
+  "stage": "dhoopyard",
+  "notes": "The Thirsty Crow, the first story told in the story pattern (see tools/build/storycrow.js): \"Hello kids!\" under the title, then one beat of the story a step, each with its key word in solid letters and Hindi on a card, the scene acting it, and the moral last. In a dry village yard on a hot day: the crow sits in a dead tree, flies about looking for water (down to the dry hand pump), lands on a low clay pot a step in front of the child, leans in and cannot reach the low water, thinks, then carries pebbles from the heap beside the pot one by one; each plops in and the water comes up, until he can drink. He caws and flies away. Moral: never give up. Covers the sheet's LKG English \"Story: The Thirsty Crow\" and LKG/UKG Hindi \"कहानी: प्यासा कौआ\". The crow's trips, the pebbles and the water are all on one beat, written in the tool (`trip`).",
+  "objects": [
+    {
+      "id": "potLow",
+      "build": "crowpot",
+      "contact": false,
+      "params": {
+        "low": 0.32,
+        "rise": 0.045,
+        "had": 0,
+        "plops": "",
+        "sips": "",
+        "stone": 0.055
+      },
+      "position": "-0.22 0 -1"
+    },
+    {
+      "id": "heapFull",
+      "build": "pebbleheap",
+      "contact": false,
+      "params": {
+        "count": 8,
+        "gone": "",
+        "stone": 0.055
+      },
+      "position": "0.52 0 -1.02"
+    },
+    {
+      "id": "crow1",
+      "model": "realcrow",
+      "position": "-1.2 1.31 -3.3",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.2,
+              1.31,
+              -3.3
+            ],
+            "yaw": 25,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THIRSTY",
+        "height": 0.28,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1f2a44",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.051 2.6 -4.8"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CROW",
+        "height": 0.28,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1f2a44",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.688 2.6 -4.8"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "प्यासा कौआ",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.75 2.02 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow2",
+      "model": "realcrow",
+      "position": "-1.2 1.31 -3.3",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          },
+          "caw": {
+            "clip": "root|TakeOff",
+            "from": 4.55,
+            "to": 6.1,
+            "speed": 0.95,
+            "once": true
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          },
+          {
+            "t": 3.2,
+            "move": "caw"
+          },
+          {
+            "t": 4.8,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.2,
+              1.31,
+              -3.3
+            ],
+            "yaw": 25,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -1.2,
+              1.31,
+              -3.3
+            ],
+            "yaw": -20,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              -1.2,
+              1.31,
+              -3.3
+            ],
+            "yaw": 25,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "id": "wordHot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOT",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.75 2.6 -4.8"
+    },
+    {
+      "id": "hindiHot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गर्मी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.75 2.02 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow3",
+      "model": "realcrow",
+      "position": "-1.2 1.31 -3.3",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "fly": {
+            "clip": "root|TakeOff",
+            "from": 7.44,
+            "to": 8.31,
+            "speed": 1.7
+          },
+          "flare": {
+            "clip": "root|TakeOff",
+            "from": 10.05,
+            "to": 10.4,
+            "speed": 0.8,
+            "once": true
+          },
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          },
+          {
+            "t": 0.9,
+            "move": "fly",
+            "fade": 0.2
+          },
+          {
+            "t": 6.2,
+            "move": "flare",
+            "fade": 0.2
+          },
+          {
+            "t": 6.55,
+            "move": "look",
+            "fade": 0.3
+          },
+          {
+            "t": 7.7,
+            "move": "fly",
+            "fade": 0.2
+          },
+          {
+            "t": 10.9,
+            "move": "flare",
+            "fade": 0.2
+          },
+          {
+            "t": 11.3,
+            "move": "look",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.2,
+              1.31,
+              -3.3
+            ],
+            "yaw": 25,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              -1.2,
+              1.31,
+              -3.3
+            ],
+            "yaw": 25,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -1.8,
+              2.1,
+              -4.3
+            ]
+          },
+          {
+            "t": 3,
+            "at": [
+              -1.5,
+              3.1,
+              -6.8
+            ]
+          },
+          {
+            "t": 4.6,
+            "at": [
+              1.4,
+              2.9,
+              -6
+            ]
+          },
+          {
+            "t": 5.9,
+            "at": [
+              2.5500000000000003,
+              1.97,
+              -3.75
+            ]
+          },
+          {
+            "t": 6.5,
+            "at": [
+              2.5500000000000003,
+              1.62,
+              -3.75
+            ],
+            "yaw": -60,
+            "stop": true
+          },
+          {
+            "t": 7.6,
+            "at": [
+              2.5500000000000003,
+              1.62,
+              -3.75
+            ],
+            "yaw": -110,
+            "stop": true
+          },
+          {
+            "t": 8.4,
+            "at": [
+              3.2,
+              2.4,
+              -2.6
+            ]
+          },
+          {
+            "t": 9.6,
+            "at": [
+              0.6,
+              2.7,
+              -2.4
+            ]
+          },
+          {
+            "t": 10.6,
+            "at": [
+              -0.7,
+              1.75,
+              -3.2
+            ]
+          },
+          {
+            "t": 11.2,
+            "at": [
+              -1.2,
+              1.31,
+              -3.3
+            ],
+            "yaw": 25,
+            "pitch": -18,
+            "stop": true
+          },
+          {
+            "t": 11.6,
+            "at": [
+              -1.2,
+              1.31,
+              -3.3
+            ],
+            "yaw": 25,
+            "stop": true
+          }
+        ],
+        "bank": 0.4
+      }
+    },
+    {
+      "id": "wordThirsty",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THIRSTY",
+        "height": 0.51,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.75 2.6 -4.8"
+    },
+    {
+      "id": "hindiThirsty",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "प्यासा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.75 2.02 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow4",
+      "model": "realcrow",
+      "position": "-1.2 1.31 -3.3",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "fly": {
+            "clip": "root|TakeOff",
+            "from": 7.44,
+            "to": 8.31,
+            "speed": 1.7
+          },
+          "flare": {
+            "clip": "root|TakeOff",
+            "from": 10.05,
+            "to": 10.4,
+            "speed": 0.8,
+            "once": true
+          },
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          },
+          {
+            "t": 1.3,
+            "move": "fly",
+            "fade": 0.2
+          },
+          {
+            "t": 3.2,
+            "move": "flare",
+            "fade": 0.2
+          },
+          {
+            "t": 3.7,
+            "move": "look",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.2,
+              1.31,
+              -3.3
+            ],
+            "yaw": 25,
+            "stop": true
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -1.2,
+              1.31,
+              -3.3
+            ],
+            "yaw": 60,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.8,
+              1.7,
+              -3
+            ]
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -0.4,
+              1.25,
+              -1.9
+            ]
+          },
+          {
+            "t": 3.5,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": -15,
+            "stop": true
+          },
+          {
+            "t": 3.9,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          }
+        ],
+        "bank": 0.3
+      }
+    },
+    {
+      "id": "wordPot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POT",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#a0461f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.75 2.6 -4.8"
+    },
+    {
+      "id": "hindiPot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घड़ा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.75 2.02 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow5",
+      "model": "realcrow",
+      "position": "-0.005 0.465 -1",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": -55,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": -55,
+            "stop": true
+          },
+          {
+            "t": 4.1,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 5.5,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": -58,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": -58,
+            "stop": true
+          },
+          {
+            "t": 6.8,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordWater",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c5fc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.75 2.6 -4.8"
+    },
+    {
+      "id": "hindiWater",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पानी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.75 2.02 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow6",
+      "model": "realcrow",
+      "position": "-0.005 0.465 -1",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          },
+          "caw": {
+            "clip": "root|TakeOff",
+            "from": 4.55,
+            "to": 6.1,
+            "speed": 0.95,
+            "once": true
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          },
+          {
+            "t": 5.9,
+            "move": "caw"
+          },
+          {
+            "t": 7.5,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -40,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -140,
+            "stop": true
+          },
+          {
+            "t": 4.4,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": 90,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 5.8,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": 90,
+            "pitch": -25,
+            "stop": true
+          },
+          {
+            "t": 7.5,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": 90,
+            "pitch": -25,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordPebbles",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PEBBLES",
+        "height": 0.48,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5d6470",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.75 2.6 -4.8"
+    },
+    {
+      "id": "hindiPebbles",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कंकड़",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.75 2.02 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow7",
+      "model": "realcrow",
+      "position": "-0.005 0.465 -1",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0.6,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 0.82,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": 90,
+            "arc": 0.22
+          },
+          {
+            "t": 1.3,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 1.52,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 1.65,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 1.85,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 2.05,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": -90,
+            "arc": 0.26
+          },
+          {
+            "t": 2.55,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 2.75,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 3.15,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 3.4,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 3.62,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": 90,
+            "arc": 0.22
+          },
+          {
+            "t": 4.1,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 4.32,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 4.45,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 4.65,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 4.85,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": -90,
+            "arc": 0.26
+          },
+          {
+            "t": 5.35,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 5.55,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 5.7,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 5.95,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 6.2,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 6.42,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": 90,
+            "arc": 0.22
+          },
+          {
+            "t": 6.9,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 7.12,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 7.25,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 7.45,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 7.65,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": -90,
+            "arc": 0.26
+          },
+          {
+            "t": 8.15,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 8.35,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 8.5,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 8.75,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          }
+        ]
+      }
+    },
+    {
+      "id": "pebble71",
+      "build": "pebble",
+      "contact": false,
+      "params": {
+        "stone": 0.055,
+        "seed": 7
+      },
+      "position": "0.52 0.05 -1.02",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.58,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 1.65,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 1.85,
+            "at": [
+              0.52,
+              0.13,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.05,
+            "at": [
+              0.12,
+              0.13,
+              -1.02
+            ],
+            "stop": true,
+            "arc": 0.26
+          },
+          {
+            "t": 2.55,
+            "at": [
+              -0.205,
+              0.595,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.75,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.85,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 3.15,
+            "at": [
+              -0.19,
+              0.185,
+              -1
+            ]
+          },
+          {
+            "t": 3.2,
+            "at": [
+              -0.19,
+              0.145,
+              -1
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pebble72",
+      "build": "pebble",
+      "contact": false,
+      "params": {
+        "stone": 0.055,
+        "seed": 8
+      },
+      "position": "0.52 0.05 -1.02",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 4.38,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 4.4,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 4.45,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 4.65,
+            "at": [
+              0.52,
+              0.13,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 4.85,
+            "at": [
+              0.12,
+              0.13,
+              -1.02
+            ],
+            "stop": true,
+            "arc": 0.26
+          },
+          {
+            "t": 5.35,
+            "at": [
+              -0.205,
+              0.595,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 5.55,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 5.7,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 5.65,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 5.95,
+            "at": [
+              -0.19,
+              0.23,
+              -1
+            ]
+          },
+          {
+            "t": 6,
+            "at": [
+              -0.19,
+              0.19,
+              -1
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pebble73",
+      "build": "pebble",
+      "contact": false,
+      "params": {
+        "stone": 0.055,
+        "seed": 9
+      },
+      "position": "0.52 0.05 -1.02",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 7.18,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 7.2,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 7.25,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 7.45,
+            "at": [
+              0.52,
+              0.13,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 7.65,
+            "at": [
+              0.12,
+              0.13,
+              -1.02
+            ],
+            "stop": true,
+            "arc": 0.26
+          },
+          {
+            "t": 8.15,
+            "at": [
+              -0.205,
+              0.595,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 8.35,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 8.5,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 8.45,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 8.75,
+            "at": [
+              -0.19,
+              0.275,
+              -1
+            ]
+          },
+          {
+            "t": 8.8,
+            "at": [
+              -0.19,
+              0.235,
+              -1
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "potDrop",
+      "build": "crowpot",
+      "contact": false,
+      "params": {
+        "low": 0.32,
+        "rise": 0.045,
+        "had": 0,
+        "plops": "3.15,5.95,8.75",
+        "sips": "",
+        "stone": 0.055
+      },
+      "position": "-0.22 0 -1"
+    },
+    {
+      "id": "heapDrop",
+      "build": "pebbleheap",
+      "contact": false,
+      "params": {
+        "count": 8,
+        "gone": "1.6,4.4,7.2",
+        "stone": 0.055
+      },
+      "position": "0.52 0 -1.02"
+    },
+    {
+      "id": "wordOneByOne1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ONE",
+        "height": 0.34,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.26 2.6 -4.8"
+    },
+    {
+      "id": "wordOneByOne2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BY",
+        "height": 0.34,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.75 2.6 -4.8"
+    },
+    {
+      "id": "wordOneByOne3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ONE",
+        "height": 0.34,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.76 2.6 -4.8"
+    },
+    {
+      "id": "hindiOneByOne",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "एक-एक करके",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.75 2.02 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow8",
+      "model": "realcrow",
+      "position": "-0.005 0.465 -1",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0.3,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 0.52,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": 90,
+            "arc": 0.22
+          },
+          {
+            "t": 1,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 1.22,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": -90,
+            "arc": 0.26
+          },
+          {
+            "t": 2.25,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 2.45,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 2.6,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 2.85,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 2.95,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 3.17,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": 90,
+            "arc": 0.22
+          },
+          {
+            "t": 3.65,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 3.87,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 4,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 4.2,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 4.4,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": -90,
+            "arc": 0.26
+          },
+          {
+            "t": 4.9,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 5.1,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 5.25,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 5.5,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 5.6,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 5.82,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": 90,
+            "arc": 0.22
+          },
+          {
+            "t": 6.3,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 6.52,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 6.65,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90,
+            "pitch": -40
+          },
+          {
+            "t": 6.85,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": 90
+          },
+          {
+            "t": 7.05,
+            "at": [
+              0.32,
+              0,
+              -1.02
+            ],
+            "stop": true,
+            "yaw": -90,
+            "arc": 0.26
+          },
+          {
+            "t": 7.55,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          },
+          {
+            "t": 7.75,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 7.9,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90,
+            "pitch": -35
+          },
+          {
+            "t": 8.15,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "stop": true,
+            "yaw": -90
+          }
+        ]
+      }
+    },
+    {
+      "id": "pebble81",
+      "build": "pebble",
+      "contact": false,
+      "params": {
+        "stone": 0.055,
+        "seed": 10
+      },
+      "position": "0.52 0.05 -1.02",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.28,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.3,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.52,
+              0.13,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.12,
+              0.13,
+              -1.02
+            ],
+            "stop": true,
+            "arc": 0.26
+          },
+          {
+            "t": 2.25,
+            "at": [
+              -0.205,
+              0.595,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.45,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.55,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.85,
+            "at": [
+              -0.19,
+              0.32,
+              -1
+            ]
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -0.19,
+              0.28,
+              -1
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pebble82",
+      "build": "pebble",
+      "contact": false,
+      "params": {
+        "stone": 0.055,
+        "seed": 11
+      },
+      "position": "0.52 0.05 -1.02",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.93,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.95,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 4,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 4.2,
+            "at": [
+              0.52,
+              0.13,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 4.4,
+            "at": [
+              0.12,
+              0.13,
+              -1.02
+            ],
+            "stop": true,
+            "arc": 0.26
+          },
+          {
+            "t": 4.9,
+            "at": [
+              -0.205,
+              0.595,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 5.1,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 5.25,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 5.2,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 5.5,
+            "at": [
+              -0.19,
+              0.365,
+              -1
+            ]
+          },
+          {
+            "t": 5.55,
+            "at": [
+              -0.19,
+              0.325,
+              -1
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pebble83",
+      "build": "pebble",
+      "contact": false,
+      "params": {
+        "stone": 0.055,
+        "seed": 12
+      },
+      "position": "0.52 0.05 -1.02",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 6.58,
+            "at": [
+              0.52,
+              0.05,
+              -1.02
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 6.6,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 6.65,
+            "at": [
+              0.557,
+              -0.029,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 6.85,
+            "at": [
+              0.52,
+              0.13,
+              -1.02
+            ],
+            "stop": true
+          },
+          {
+            "t": 7.05,
+            "at": [
+              0.12,
+              0.13,
+              -1.02
+            ],
+            "stop": true,
+            "arc": 0.26
+          },
+          {
+            "t": 7.55,
+            "at": [
+              -0.205,
+              0.595,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 7.75,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 7.9,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 7.85,
+            "at": [
+              -0.243,
+              0.457,
+              -1
+            ],
+            "stop": true
+          },
+          {
+            "t": 8.15,
+            "at": [
+              -0.19,
+              0.41,
+              -1
+            ]
+          },
+          {
+            "t": 8.2,
+            "at": [
+              -0.19,
+              0.37,
+              -1
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "potUp",
+      "build": "crowpot",
+      "contact": false,
+      "params": {
+        "low": 0.185,
+        "rise": 0.045,
+        "had": 3,
+        "plops": "2.85,5.5,8.15",
+        "sips": "",
+        "stone": 0.055
+      },
+      "position": "-0.22 0 -1"
+    },
+    {
+      "id": "heapUp",
+      "build": "pebbleheap",
+      "contact": false,
+      "params": {
+        "count": 5,
+        "gone": "1.3,3.95,6.6",
+        "stone": 0.055
+      },
+      "position": "0.52 0 -1.02"
+    },
+    {
+      "id": "wordUp",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UP",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#00756b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.75 2.6 -4.8"
+    },
+    {
+      "id": "hindiUp",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.75 2.02 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow9",
+      "model": "realcrow",
+      "position": "-0.005 0.465 -1",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": -50,
+            "stop": true
+          },
+          {
+            "t": 2.65,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": -50,
+            "stop": true
+          },
+          {
+            "t": 3.15,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": 25,
+            "stop": true
+          },
+          {
+            "t": 3.6,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": 25,
+            "stop": true
+          },
+          {
+            "t": 3.9,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 4.3,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": -50,
+            "stop": true
+          },
+          {
+            "t": 4.65,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": -50,
+            "stop": true
+          },
+          {
+            "t": 5.15,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": 25,
+            "stop": true
+          },
+          {
+            "t": 5.6,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": 25,
+            "stop": true
+          },
+          {
+            "t": 5.9,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 6.3,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": -50,
+            "stop": true
+          },
+          {
+            "t": 6.65,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": -50,
+            "stop": true
+          },
+          {
+            "t": 7.15,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": 25,
+            "stop": true
+          },
+          {
+            "t": 7.6,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "pitch": 25,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "potSip",
+      "build": "crowpot",
+      "contact": false,
+      "params": {
+        "low": 0.05,
+        "rise": 0.045,
+        "had": 6,
+        "plops": "",
+        "sips": "2.35,4.35,6.35",
+        "stone": 0.055
+      },
+      "position": "-0.22 0 -1"
+    },
+    {
+      "id": "heapLeft",
+      "build": "pebbleheap",
+      "contact": false,
+      "params": {
+        "count": 2,
+        "gone": "",
+        "stone": 0.055
+      },
+      "position": "0.52 0 -1.02"
+    },
+    {
+      "id": "wordDrink",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DRINK",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c5fc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.75 2.6 -4.8"
+    },
+    {
+      "id": "hindiDrink",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पीना",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.75 2.02 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow10",
+      "model": "realcrow",
+      "position": "-0.005 0.465 -1",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "fly": {
+            "clip": "root|TakeOff",
+            "from": 7.44,
+            "to": 8.31,
+            "speed": 1.7
+          },
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          },
+          "caw": {
+            "clip": "root|TakeOff",
+            "from": 4.55,
+            "to": 6.1,
+            "speed": 0.95,
+            "once": true
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          },
+          {
+            "t": 1,
+            "move": "caw"
+          },
+          {
+            "t": 3.3,
+            "move": "fly",
+            "fade": 0.15
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -20,
+            "stop": true
+          },
+          {
+            "t": 3.4,
+            "at": [
+              -0.005,
+              0.465,
+              -1
+            ],
+            "yaw": -20,
+            "stop": true
+          },
+          {
+            "t": 4,
+            "at": [
+              -0.6,
+              1.2,
+              -1.6
+            ]
+          },
+          {
+            "t": 5.2,
+            "at": [
+              -2.4,
+              2.8,
+              -4.5
+            ]
+          },
+          {
+            "t": 6.6,
+            "at": [
+              -5.5,
+              5.5,
+              -10
+            ],
+            "size": 0.6
+          },
+          {
+            "t": 7.6,
+            "at": [
+              -8,
+              8,
+              -15
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ],
+        "bank": 0.4
+      }
+    },
+    {
+      "id": "potFull",
+      "build": "crowpot",
+      "contact": false,
+      "params": {
+        "low": 0.05,
+        "rise": 0.045,
+        "had": 6,
+        "plops": "",
+        "sips": "",
+        "stone": 0.055
+      },
+      "position": "-0.22 0 -1"
+    },
+    {
+      "id": "wordHappy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HAPPY",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.75 2.6 -4.8"
+    },
+    {
+      "id": "hindiHappy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खुश",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.75 2.02 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow11",
+      "model": "realcrow",
+      "position": "-1.2 1.31 -3.3",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.2,
+              1.31,
+              -3.3
+            ],
+            "yaw": 25,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "id": "wordMoral1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NEVER",
+        "height": 0.28,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.139 2.6 -4.8"
+    },
+    {
+      "id": "wordMoral2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GIVE",
+        "height": 0.28,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.137 2.6 -4.8"
+    },
+    {
+      "id": "wordMoral3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UP",
+        "height": 0.28,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.025 2.6 -4.8"
+    },
+    {
+      "id": "hindiMoral",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हार मत मानो",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.75 2.02 -4.8",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कहानी सुनें। इसका नाम है प्यासा कौआ।",
+        "en": "Hello kids! Let us hear a story. It is called The Thirsty Crow.",
+        "mr": "नमस्कार मुलांनो! चला, एक गोष्ट ऐकूया. तिचं नाव आहे तहानलेला कावळा.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ଗପ ଶୁଣିବା। ଏହାର ନାଁ ହେଲା ଶୋଷିଲା କାଉ।"
+      },
+      "audio": "eng-lkg-story-thirsty-crow-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "crow1",
+        "potLow",
+        "heapFull"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "गर्मी का दिन था। सूरज बहुत तेज़ था, और ज़मीन सूखी थी।",
+        "en": "It was a hot summer day. The sun was very hot, and the ground was dry.",
+        "mr": "उन्हाळ्याचा दिवस होता. ऊन खूप कडक होतं, आणि जमीन कोरडी होती.",
+        "or": "ଖରାଦିନ ଥିଲା। ଖରା ବହୁତ ପ୍ରଖର ଥିଲା, ଆଉ ମାଟି ଶୁଖିଲା ଥିଲା।"
+      },
+      "audio": "eng-lkg-story-thirsty-crow-s02.mp3",
+      "show": [
+        "wordHot",
+        "hindiHot",
+        "crow2",
+        "potLow",
+        "heapFull"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "एक कौआ बहुत प्यासा था। वह पानी ढूँढ़ते हुए इधर-उधर उड़ा।",
+        "en": "A crow was very thirsty. He flew here and there, looking for water.",
+        "mr": "एक कावळा खूप तहानलेला होता. तो पाणी शोधत इकडे-तिकडे उडाला.",
+        "or": "ଗୋଟିଏ କାଉକୁ ବହୁତ ଶୋଷ ଲାଗିଥିଲା। ସେ ପାଣି ଖୋଜି ଏଣେତେଣେ ଉଡ଼ିଲା।"
+      },
+      "audio": "eng-lkg-story-thirsty-crow-s03.mp3",
+      "show": [
+        "wordThirsty",
+        "hindiThirsty",
+        "crow3",
+        "potLow",
+        "heapFull"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "आख़िर में उसे पानी का एक घड़ा दिखा। वह उड़कर घड़े पर बैठ गया।",
+        "en": "At last, he saw a pot of water. He flew down and sat on the pot.",
+        "mr": "शेवटी त्याला पाण्याचं एक मडकं दिसलं. तो खाली उडून मडक्यावर बसला.",
+        "or": "ଶେଷରେ ସେ ପାଣିର ଗୋଟିଏ ମାଠିଆ ଦେଖିଲା। ସେ ଉଡ଼ିଆସି ମାଠିଆ ଉପରେ ବସିଲା।"
+      },
+      "audio": "eng-lkg-story-thirsty-crow-s04.mp3",
+      "show": [
+        "wordPot",
+        "hindiPot",
+        "crow4",
+        "potLow",
+        "heapFull"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "पर पानी बहुत नीचे, घड़े की तली में था। उसकी चोंच पानी तक नहीं पहुँची।",
+        "en": "But the water was low, at the bottom of the pot. His beak could not reach it.",
+        "mr": "पण पाणी खूप खाली, मडक्याच्या तळाशी होतं. त्याची चोच पाण्यापर्यंत पोहोचली नाही.",
+        "or": "କିନ୍ତୁ ପାଣି ବହୁତ ତଳେ, ମାଠିଆର ତଳିରେ ଥିଲା। ତା'ର ଥଣ୍ଟ ପାଣି ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚିଲା ନାହିଁ।"
+      },
+      "audio": "eng-lkg-story-thirsty-crow-s05.mp3",
+      "show": [
+        "wordWater",
+        "hindiWater",
+        "crow5",
+        "potLow",
+        "heapFull"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "कौए ने हार नहीं मानी। उसने सोचा और सोचा। फिर उसे कुछ कंकड़ दिखे।",
+        "en": "The crow did not give up. He thought and thought. Then he saw some pebbles.",
+        "mr": "कावळ्याने हार मानली नाही. त्याने खूप विचार केला. मग त्याला काही खडे दिसले.",
+        "or": "କାଉ ହାର ମାନିଲା ନାହିଁ। ସେ ଭାବିଲା ଆଉ ଭାବିଲା। ତା'ପରେ ସେ କିଛି ଗୋଡ଼ି ଦେଖିଲା।"
+      },
+      "audio": "eng-lkg-story-thirsty-crow-s06.mp3",
+      "show": [
+        "wordPebbles",
+        "hindiPebbles",
+        "crow6",
+        "potLow",
+        "heapFull"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "उसने एक कंकड़ उठाया और घड़े में डाल दिया। छपाक! फिर एक और, और एक और।",
+        "en": "He picked up a pebble and dropped it into the pot. Plop! Then another, and another.",
+        "mr": "त्याने एक खडा उचलला आणि मडक्यात टाकला. डुबुक! मग आणखी एक, आणि आणखी एक.",
+        "or": "ସେ ଗୋଟିଏ ଗୋଡ଼ି ଉଠାଇ ମାଠିଆରେ ପକାଇଲା। ଟୁପ୍! ତା'ପରେ ଆଉ ଗୋଟିଏ, ଆଉ ଗୋଟିଏ।"
+      },
+      "audio": "eng-lkg-story-thirsty-crow-s07.mp3",
+      "show": [
+        "wordOneByOne1",
+        "wordOneByOne2",
+        "wordOneByOne3",
+        "hindiOneByOne",
+        "crow7",
+        "pebble71",
+        "pebble72",
+        "pebble73",
+        "potDrop",
+        "heapDrop"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "छपाक, छपाक, छपाक! धीरे-धीरे पानी ऊपर, ऊपर, ऊपर आ गया!",
+        "en": "Plop, plop, plop! Slowly, the water came up, up, up!",
+        "mr": "डुबुक, डुबुक, डुबुक! हळूहळू पाणी वर, वर, वर आलं!",
+        "or": "ଟୁପ୍, ଟୁପ୍, ଟୁପ୍! ଧୀରେ ଧୀରେ ପାଣି ଉପରକୁ, ଉପରକୁ, ଉପରକୁ ଆସିଲା!"
+      },
+      "audio": "eng-lkg-story-thirsty-crow-s08.mp3",
+      "show": [
+        "wordUp",
+        "hindiUp",
+        "crow8",
+        "pebble81",
+        "pebble82",
+        "pebble83",
+        "potUp",
+        "heapUp"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "अब पानी ऊपर आ गया था। कौए ने ठंडा पानी पिया।",
+        "en": "Now the water was at the top. The crow drank the cool water.",
+        "mr": "आता पाणी वर आलं होतं. कावळ्याने थंड पाणी प्यायलं.",
+        "or": "ଏବେ ପାଣି ଉପରକୁ ଆସିଗଲା। କାଉ ଥଣ୍ଡା ପାଣି ପିଇଲା।"
+      },
+      "audio": "eng-lkg-story-thirsty-crow-s09.mp3",
+      "show": [
+        "wordDrink",
+        "hindiDrink",
+        "crow9",
+        "potSip",
+        "heapLeft"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "कौआ खुश हो गया। काँव, काँव! वह उड़ गया।",
+        "en": "The crow was happy. Caw, caw! He flew away.",
+        "mr": "कावळा खूश झाला. काव, काव! तो उडून गेला.",
+        "or": "କାଉ ଖୁସି ହେଲା। କା, କା! ସେ ଉଡ଼ିଗଲା।"
+      },
+      "audio": "eng-lkg-story-thirsty-crow-s10.mp3",
+      "show": [
+        "wordHappy",
+        "hindiHappy",
+        "crow10",
+        "potFull",
+        "heapLeft"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "सोचो और कोशिश करो। कभी हार मत मानो! जहाँ चाह, वहाँ राह।",
+        "en": "Think and try. Never give up! Where there is a will, there is a way.",
+        "mr": "विचार करा आणि प्रयत्न करा. कधीही हार मानू नका! जिथे इच्छा, तिथे मार्ग.",
+        "or": "ଭାବ ଆଉ ଚେଷ୍ଟା କର। କେବେ ହାର ମାନ ନାହିଁ! ଇଚ୍ଛା ଥିଲେ ଉପାୟ ଅଛି।"
+      },
+      "audio": "eng-lkg-story-thirsty-crow-s11.mp3",
+      "show": [
+        "wordMoral1",
+        "wordMoral2",
+        "wordMoral3",
+        "hindiMoral",
+        "crow11",
+        "potFull",
+        "heapLeft"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1185 @@
+{
+  "id": "eng-nur-rhyme-hickory",
+  "template": "identify",
+  "stage": "havelihall",
+  "notes": "The rhyme \"Hickory Dickory Dock\", a line a step, in the hall of an old haveli. A tall grandfather clock (drawn, app/src/builders/rhymeplay.js) swings its pendulum; a little mouse peeps out of its hole (Hello), runs to the clock (CLOCK), runs up it to the top (UP); the hands come to one and the clock strikes ONE with a real chime (the mouse's sound, clockchime.mp3) and the mouse jumps; it runs down (DOWN) and home into its hole (MOUSE); then the whole rhyme together. Each line: key word in solid letters, the line on a caption card, the word in Hindi. The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia. Words, layout and the place come from tools/build/rhymehickory.js (the rhyme pattern is in tools/lib/rhyme.js): change them there.",
+  "budget": {
+    "distinctProps": 8,
+    "triangles": 60000,
+    "why": "A hall is known by its furniture: a carpet, a door, an armchair, a table with a lamp and a palm in a pot, all light models (the lamp is the heaviest at six thousand triangles). The room, the grandfather clock and the mouse hole are drawn in code."
+  },
+  "objects": [
+    {
+      "id": "cardLamp",
+      "build": "cardlamp",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "intensity": 2.2,
+        "reach": 2.2
+      },
+      "position": "-1.45 1.95 -2.6"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HICKORY",
+        "height": 0.2,
+        "depth": 0.06,
+        "drop": 3,
+        "color": "#e0a050",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#8a5420"
+      },
+      "position": "-2.162 2.45 -3.6"
+    },
+    {
+      "id": "wordTitleb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DICKORY",
+        "height": 0.2,
+        "depth": 0.06,
+        "drop": 3,
+        "color": "#e0a050",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#8a5420"
+      },
+      "position": "-0.738 2.45 -3.6"
+    },
+    {
+      "id": "captionTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Hickory Dickory Dock",
+        "height": 0.24,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.45 1.88 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घड़ी और चूहा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.45 1.45 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Hickory, dickory, dock,",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.45 2.55 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The mouse ran up the clock.",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.45 2.21 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The clock struck one,",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.45 1.87 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The mouse ran down,",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.45 1.53 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse5",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Hickory, dickory, dock.",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.45 1.19 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TICK",
+        "height": 0.35,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#e0a050",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#8a5420"
+      },
+      "position": "-2.229 2.45 -3.6"
+    },
+    {
+      "id": "wordByeb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOCK",
+        "height": 0.35,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#e0a050",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#8a5420"
+      },
+      "position": "-0.788 2.45 -3.6"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टिक टिक",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.45 1.88 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "clockHello",
+      "build": "grandclock",
+      "contact": false,
+      "params": {
+        "height": 2.5,
+        "minute0": 55,
+        "minute1": 55
+      },
+      "position": "0.85 0 -4.26"
+    },
+    {
+      "id": "mouseHello",
+      "model": "mouse",
+      "contact": false,
+      "position": "-0.45 0 -4.455",
+      "scale": "2.2 2.2 2.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.45,
+              0,
+              -4.455
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -0.45,
+              0,
+              -4.455
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 150,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 110,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 200,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 160,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "clockClock",
+      "build": "grandclock",
+      "contact": false,
+      "params": {
+        "height": 2.5,
+        "minute0": 55,
+        "minute1": 55,
+        "swing": 13
+      },
+      "position": "0.85 0 -4.26"
+    },
+    {
+      "id": "mouseClock",
+      "model": "mouse",
+      "contact": false,
+      "position": "-0.2 0 -4.065",
+      "scale": "2.2 2.2 2.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 160,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 69,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0.39999999999999997,
+              0,
+              -3.84
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0.39999999999999997,
+              0,
+              -3.84
+            ],
+            "yaw": 160,
+            "pitch": -25,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              0.39999999999999997,
+              0,
+              -3.84
+            ],
+            "yaw": 160,
+            "pitch": -25,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordClock",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOCK",
+        "height": 0.53,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#e0a050",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#8a5420"
+      },
+      "position": "-1.45 2.45 -3.6"
+    },
+    {
+      "id": "captionClock",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Hickory, dickory, dock,",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.45 1.88 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiClock",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घड़ी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.45 1.45 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "clockUp",
+      "build": "grandclock",
+      "contact": false,
+      "params": {
+        "height": 2.5,
+        "minute0": 55,
+        "minute1": 55
+      },
+      "position": "0.85 0 -4.26"
+    },
+    {
+      "id": "mouseUp",
+      "model": "mouse",
+      "contact": false,
+      "position": "0.4 0 -3.84",
+      "scale": "2.2 2.2 2.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.39999999999999997,
+              0,
+              -3.84
+            ],
+            "yaw": 160,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0.39999999999999997,
+              0,
+              -3.84
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              0.5687499999999999,
+              0.02,
+              -3.939583333333333
+            ],
+            "yaw": 180,
+            "pitch": -85,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              0.5687499999999999,
+              2.3958333333333335,
+              -3.939583333333333
+            ],
+            "yaw": 180,
+            "pitch": -85
+          },
+          {
+            "t": 3.6,
+            "at": [
+              0.6208333333333333,
+              2.494375,
+              -4.2
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 4.2,
+            "at": [
+              0.6208333333333333,
+              2.494375,
+              -4.2
+            ],
+            "yaw": 160,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordUp",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UP",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#7fd07a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#2f7a2e"
+      },
+      "position": "-1.45 2.45 -3.6"
+    },
+    {
+      "id": "captionUp",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The mouse ran up the clock.",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.45 1.88 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiUp",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.45 1.45 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "clockOne",
+      "build": "grandclock",
+      "contact": false,
+      "params": {
+        "height": 2.5,
+        "minute0": 55,
+        "minute1": 60,
+        "wait": 0.3,
+        "over": 1.6,
+        "strike": 2.4
+      },
+      "position": "0.85 0 -4.26"
+    },
+    {
+      "id": "mouseOne",
+      "model": "mouse",
+      "contact": false,
+      "position": "0.621 2.494 -4.2",
+      "scale": "2.2 2.2 2.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.6208333333333333,
+              2.494375,
+              -4.2
+            ],
+            "yaw": 160,
+            "stop": true
+          },
+          {
+            "t": 2.45,
+            "at": [
+              0.6208333333333333,
+              2.494375,
+              -4.2
+            ],
+            "yaw": 160,
+            "stop": true
+          },
+          {
+            "t": 2.65,
+            "at": [
+              0.6208333333333333,
+              2.714375,
+              -4.2
+            ],
+            "yaw": 175,
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              0.6208333333333333,
+              2.494375,
+              -4.2
+            ],
+            "yaw": 190,
+            "stop": true
+          },
+          {
+            "t": 4,
+            "at": [
+              0.6208333333333333,
+              2.494375,
+              -4.2
+            ],
+            "yaw": 170,
+            "stop": true
+          }
+        ],
+        "calls": 2.4
+      },
+      "sound": "clockchime.mp3"
+    },
+    {
+      "id": "wordOne",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ONE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffd23f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#c98a00"
+      },
+      "position": "-1.45 2.45 -3.6"
+    },
+    {
+      "id": "captionOne",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The clock struck one,",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.45 1.88 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiOne",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "एक बजा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.45 1.45 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "clockDown",
+      "build": "grandclock",
+      "contact": false,
+      "params": {
+        "height": 2.5,
+        "minute0": 60,
+        "minute1": 60
+      },
+      "position": "0.85 0 -4.26"
+    },
+    {
+      "id": "mouseDown",
+      "model": "mouse",
+      "contact": false,
+      "position": "0.621 2.494 -4.2",
+      "scale": "2.2 2.2 2.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.6208333333333333,
+              2.494375,
+              -4.2
+            ],
+            "yaw": 170,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              0.5687499999999999,
+              2.3958333333333335,
+              -3.939583333333333
+            ],
+            "yaw": 0,
+            "pitch": 85,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              0.5687499999999999,
+              0.06,
+              -3.939583333333333
+            ],
+            "yaw": 0,
+            "pitch": 85
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.31874999999999987,
+              0,
+              -3.7495833333333333
+            ],
+            "yaw": -95
+          },
+          {
+            "t": 3.2,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 170,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordDown",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOWN",
+        "height": 0.54,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#8fb8ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#3c64b0"
+      },
+      "position": "-1.45 2.45 -3.6"
+    },
+    {
+      "id": "captionDown",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The mouse ran down,",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.45 1.88 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiDown",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीचे",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.45 1.45 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "clockMouse",
+      "build": "grandclock",
+      "contact": false,
+      "params": {
+        "height": 2.5,
+        "minute0": 60,
+        "minute1": 60
+      },
+      "position": "0.85 0 -4.26"
+    },
+    {
+      "id": "mouseMouse",
+      "model": "mouse",
+      "contact": false,
+      "position": "-0.2 0 -4.065",
+      "scale": "2.2 2.2 2.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 170,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.45,
+              0,
+              -4.455
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -0.45,
+              0,
+              -4.915
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordMouse",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOUSE",
+        "height": 0.48,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#c9b29a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#6e5a48"
+      },
+      "position": "-1.45 2.45 -3.6"
+    },
+    {
+      "id": "captionMouse",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Hickory, dickory, dock.",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.45 1.88 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiMouse",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चूहा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.45 1.45 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "clockTogether",
+      "build": "grandclock",
+      "contact": false,
+      "params": {
+        "height": 2.5,
+        "minute0": 60,
+        "minute1": 60,
+        "swing": 11
+      },
+      "position": "0.85 0 -4.26"
+    },
+    {
+      "id": "mouseTogether",
+      "model": "mouse",
+      "contact": false,
+      "position": "-0.45 0 -4.715",
+      "scale": "2.2 2.2 2.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.45,
+              0,
+              -4.715
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -0.45,
+              0,
+              -4.455
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              -0.45,
+              0,
+              -4.455
+            ],
+            "yaw": 150,
+            "stop": true
+          },
+          {
+            "t": 9,
+            "at": [
+              -0.45,
+              0,
+              -4.455
+            ],
+            "yaw": 210,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "clockBye",
+      "build": "grandclock",
+      "contact": false,
+      "params": {
+        "height": 2.5,
+        "minute0": 60,
+        "minute1": 60
+      },
+      "position": "0.85 0 -4.26"
+    },
+    {
+      "id": "mouseBye",
+      "model": "mouse",
+      "contact": false,
+      "position": "-0.45 0 -4.455",
+      "scale": "2.2 2.2 2.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.45,
+              0,
+              -4.455
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 160,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.2,
+              0.05,
+              -4.0649999999999995
+            ],
+            "yaw": 180,
+            "pitch": -20,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -0.2,
+              0.05,
+              -4.0649999999999995
+            ],
+            "yaw": 180,
+            "pitch": -20,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              -0.2,
+              0,
+              -4.0649999999999995
+            ],
+            "yaw": 180,
+            "stop": true
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "duration": 9380,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: Hickory Dickory Dock.",
+        "en": "Hello kids! Let's say a rhyme: Hickory Dickory Dock.",
+        "mr": "नमस्कार मुलांनो! चला, एक बडबडगीत म्हणूया: Hickory Dickory Dock.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ଛଡ଼ା କହିବା: Hickory Dickory Dock."
+      },
+      "audio": "eng-nur-rhyme-hickory-s01.mp3",
+      "show": [
+        "cardLamp",
+        "clockHello",
+        "mouseHello",
+        "wordTitle",
+        "wordTitleb",
+        "captionTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 6500,
+      "script": {
+        "hi": "Hickory, dickory, dock, — टिक टिक करती घड़ी,",
+        "en": "Hickory, dickory, dock,",
+        "mr": "Hickory, dickory, dock, — टिक टिक करतं घड्याळ,",
+        "or": "Hickory, dickory, dock, — ଟିକ୍ ଟିକ୍ କରେ ଘଣ୍ଟା,"
+      },
+      "audio": "eng-nur-rhyme-hickory-s02.mp3",
+      "show": [
+        "cardLamp",
+        "clockClock",
+        "mouseClock",
+        "wordClock",
+        "captionClock",
+        "hindiClock"
+      ]
+    },
+    {
+      "duration": 7520,
+      "script": {
+        "hi": "The mouse ran up the clock. — चूहा घड़ी पर ऊपर चढ़ा।",
+        "en": "The mouse ran up the clock.",
+        "mr": "The mouse ran up the clock. — उंदीर घड्याळावर वर चढला.",
+        "or": "The mouse ran up the clock. — ମୂଷା ଘଣ୍ଟା ଉପରକୁ ଚଢ଼ିଲା।"
+      },
+      "audio": "eng-nur-rhyme-hickory-s03.mp3",
+      "show": [
+        "cardLamp",
+        "clockUp",
+        "mouseUp",
+        "wordUp",
+        "captionUp",
+        "hindiUp"
+      ]
+    },
+    {
+      "duration": 7580,
+      "script": {
+        "hi": "The clock struck one, — घड़ी ने एक बजाया,",
+        "en": "The clock struck one,",
+        "mr": "The clock struck one, — घड्याळात एक वाजला,",
+        "or": "The clock struck one, — ଘଣ୍ଟାରେ ଗୋଟେ ବାଜିଲା,"
+      },
+      "audio": "eng-nur-rhyme-hickory-s04.mp3",
+      "show": [
+        "cardLamp",
+        "clockOne",
+        "mouseOne",
+        "wordOne",
+        "captionOne",
+        "hindiOne"
+      ]
+    },
+    {
+      "duration": 6500,
+      "script": {
+        "hi": "The mouse ran down, — चूहा नीचे भागा,",
+        "en": "The mouse ran down,",
+        "mr": "The mouse ran down, — उंदीर खाली पळाला,",
+        "or": "The mouse ran down, — ମୂଷା ତଳକୁ ଦୌଡ଼ିଲା,"
+      },
+      "audio": "eng-nur-rhyme-hickory-s05.mp3",
+      "show": [
+        "cardLamp",
+        "clockDown",
+        "mouseDown",
+        "wordDown",
+        "captionDown",
+        "hindiDown"
+      ]
+    },
+    {
+      "duration": 6500,
+      "script": {
+        "hi": "Hickory, dickory, dock. — टिक टिक करती घड़ी।",
+        "en": "Hickory, dickory, dock.",
+        "mr": "Hickory, dickory, dock. — टिक टिक करतं घड्याळ.",
+        "or": "Hickory, dickory, dock. — ଟିକ୍ ଟିକ୍ କରେ ଘଣ୍ଟା।"
+      },
+      "audio": "eng-nur-rhyme-hickory-s06.mp3",
+      "show": [
+        "cardLamp",
+        "clockMouse",
+        "mouseMouse",
+        "wordMouse",
+        "captionMouse",
+        "hindiMouse"
+      ]
+    },
+    {
+      "duration": 21220,
+      "script": {
+        "hi": "अब सब मिलकर बोलो! Hickory, dickory, dock, the mouse ran up the clock. The clock struck one, the mouse ran down, hickory, dickory, dock.",
+        "en": "Now let's say it all together! Hickory, dickory, dock, the mouse ran up the clock. The clock struck one, the mouse ran down, hickory, dickory, dock.",
+        "mr": "आता सगळे मिळून म्हणूया! Hickory, dickory, dock, the mouse ran up the clock. The clock struck one, the mouse ran down, hickory, dickory, dock.",
+        "or": "ଏବେ ସମସ୍ତେ ମିଶି କହିବା! Hickory, dickory, dock, the mouse ran up the clock. The clock struck one, the mouse ran down, hickory, dickory, dock."
+      },
+      "audio": "eng-nur-rhyme-hickory-s07.mp3",
+      "show": [
+        "cardLamp",
+        "clockTogether",
+        "mouseTogether",
+        "captionVerse1",
+        "captionVerse2",
+        "captionVerse3",
+        "captionVerse4",
+        "captionVerse5"
+      ]
+    },
+    {
+      "duration": 8140,
+      "script": {
+        "hi": "शाबाश बच्चो! टिक टिक, टाटा!",
+        "en": "Well done, kids! Tick tock, bye bye!",
+        "mr": "शाबास मुलांनो! टिक टॉक, टाटा!",
+        "or": "ବାହା ପିଲାମାନେ! ଟିକ୍ ଟକ୍, ଟାଟା!"
+      },
+      "audio": "eng-nur-rhyme-hickory-s08.mp3",
+      "show": [
+        "cardLamp",
+        "clockBye",
+        "mouseBye",
+        "wordBye",
+        "wordByeb",
+        "hindiBye"
+      ]
+    }
+  ]
+}

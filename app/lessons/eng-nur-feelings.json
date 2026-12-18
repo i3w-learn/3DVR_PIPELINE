@@ -1,0 +1,510 @@
+{
+  "id": "eng-nur-feelings",
+  "template": "identify",
+  "stage": "feelingroom",
+  "notes": "Feelings, in a child's bedroom, one at a time, and each one is a girl FEELING it because of something that happens as the voice says it. \"Hello kids!\": she waves. Happy: a gift at her feet, she jumps for joy and claps. Sad: her ice cream is on the floor, head down, rubbing her eyes, tears running. Angry: a ball rolls in and knocks her tower of blocks down, fists on her hips, stamping. Scared: lightning flashes in the window, she shrinks down with her hands over her face. Surprised: a jack-in-the-box springs open, she jumps back with her hands on her cheeks. Sleepy: bedtime, a long yawn, rubbing her eyes, Zs floating up. The name of each feeling hangs over the bed in solid letters with its Hindi on a card, and its face (a round picture-card face, feelingface.js) beside her: her own face is a model's and cannot change. Last, the six faces side by side and the question \"How do you feel today?\". What she does on each step is `acts` in app/stages/feelingroom.json (\"hello happy sad angry scared surprised sleepy ask\"). Words, layout and the place all come from tools/build/feelings.js: change them there.",
+  "budget": {
+    "distinctProps": 8,
+    "why": "Eight different models stand in the bedroom (the room itself, teddy, penguin clock, chest of drawers, toy shelf, rug, and the gift and the ice cream of two steps) where a place is allowed four: a child's room is known by her things, and a room with a bed alone is a box. Not in the checker's sum, because they are built and not placed: the girl (5,900 triangles), the tower, the ball, the jack-in-the-box, the tears, the Zs and the six faces (a few hundred each)."
+  },
+  "objects": [
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FEELINGS",
+        "height": 0.39,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#ff8a3d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.05 2.62 -4.1"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भावनाएँ",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0.05 2.2 -4.06",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHappy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HAPPY",
+        "height": 0.44,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#f2a900",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.05 2.62 -4.1"
+    },
+    {
+      "id": "hindiHappy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खुश",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0.05 2.2 -4.06",
+      "arrive": "pop"
+    },
+    {
+      "id": "faceHappy",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "happy",
+        "size": 0.56
+      },
+      "position": "-1.2 1.6 -2.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "thingHappy",
+      "model": "realgift",
+      "position": "0.82 0 -2.25",
+      "rotation": "0 -20 0",
+      "scale": "1.15 1.15 1.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSad",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAD",
+        "height": 0.44,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#2f78d0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.05 2.62 -4.1"
+    },
+    {
+      "id": "hindiSad",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उदास",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0.05 2.2 -4.06",
+      "arrive": "pop"
+    },
+    {
+      "id": "faceSad",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "sad",
+        "size": 0.56
+      },
+      "position": "-1.2 1.6 -2.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "thingSad",
+      "model": "realicecream",
+      "position": "0.82 0.05 -2.25",
+      "rotation": "100 70 0",
+      "scale": "1.5 1.5 1.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordAngry",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ANGRY",
+        "height": 0.44,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e0352b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.05 2.62 -4.1"
+    },
+    {
+      "id": "hindiAngry",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुस्सा",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0.05 2.2 -4.06",
+      "arrive": "pop"
+    },
+    {
+      "id": "faceAngry",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "angry",
+        "size": 0.56
+      },
+      "position": "-1.2 1.6 -2.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordScared",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SCARED",
+        "height": 0.44,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8a4fd1",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.05 2.62 -4.1"
+    },
+    {
+      "id": "hindiScared",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डर",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0.05 2.2 -4.06",
+      "arrive": "pop"
+    },
+    {
+      "id": "faceScared",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "scared",
+        "size": 0.56
+      },
+      "position": "-1.2 1.6 -2.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSurprised",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SURPRISED",
+        "height": 0.33,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#f0508a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.05 2.62 -4.1"
+    },
+    {
+      "id": "hindiSurprised",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हैरान",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0.05 2.2 -4.06",
+      "arrive": "pop"
+    },
+    {
+      "id": "faceSurprised",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "surprised",
+        "size": 0.56
+      },
+      "position": "-1.2 1.6 -2.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSleepy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SLEEPY",
+        "height": 0.44,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1f9e8f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.05 2.62 -4.1"
+    },
+    {
+      "id": "hindiSleepy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नींद",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0.05 2.2 -4.06",
+      "arrive": "pop"
+    },
+    {
+      "id": "faceSleepy",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "sleepy",
+        "size": 0.56
+      },
+      "position": "-1.2 1.6 -2.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowHappy",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "happy",
+        "size": 0.4
+      },
+      "position": "-1.25 1.72 -3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowSad",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "sad",
+        "size": 0.4
+      },
+      "position": "-0.73 1.72 -3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowAngry",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "angry",
+        "size": 0.4
+      },
+      "position": "-0.21 1.72 -3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowScared",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "scared",
+        "size": 0.4
+      },
+      "position": "0.31 1.72 -3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowSurprised",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "surprised",
+        "size": 0.4
+      },
+      "position": "0.83 1.72 -3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowSleepy",
+      "build": "feelingface",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "mood": "sleepy",
+        "size": 0.4
+      },
+      "position": "1.35 1.72 -3.3",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम भावनाओं के बारे में सीखेंगे।",
+        "en": "Hello kids! Today we will learn about feelings.",
+        "mr": "नमस्कार मुलांनो! आज आपण भावनांबद्दल शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଭାବନା ବିଷୟରେ ଶିଖିବା।"
+      },
+      "audio": "eng-nur-feelings-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "उसे एक तोहफ़ा मिला। वह खुश है!",
+        "en": "She got a gift. She feels happy!",
+        "mr": "तिला एक भेट मिळाली. ती आनंदी आहे!",
+        "or": "ସେ ଗୋଟିଏ ଉପହାର ପାଇଲା। ସେ ଖୁସି!"
+      },
+      "audio": "eng-nur-feelings-s02.mp3",
+      "show": [
+        "wordHappy",
+        "hindiHappy",
+        "faceHappy",
+        "thingHappy"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "उसकी आइसक्रीम गिर गई। वह उदास है।",
+        "en": "Her ice cream fell down. She feels sad.",
+        "mr": "तिचं आईस्क्रीम खाली पडलं. ती दुःखी आहे.",
+        "or": "ତା'ର ଆଇସକ୍ରିମ୍ ତଳେ ପଡ଼ିଗଲା। ସେ ଦୁଃଖୀ।"
+      },
+      "audio": "eng-nur-feelings-s03.mp3",
+      "show": [
+        "wordSad",
+        "hindiSad",
+        "faceSad",
+        "thingSad"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "गेंद ने उसका टावर गिरा दिया। उसे गुस्सा आया!",
+        "en": "The ball knocked down her tower. She feels angry!",
+        "mr": "चेंडूने तिचा मनोरा पाडला. तिला राग आला!",
+        "or": "ବଲ୍ ତା'ର ଟାୱାର ଭାଙ୍ଗିଦେଲା। ତା'ର ରାଗ ହେଲା!"
+      },
+      "audio": "eng-nur-feelings-s04.mp3",
+      "show": [
+        "wordAngry",
+        "hindiAngry",
+        "faceAngry"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "बादल गरजे, बिजली चमकी! वह डर गई।",
+        "en": "Thunder and lightning! She feels scared.",
+        "mr": "ढगांचा गडगडाट आणि वीज! ती घाबरली.",
+        "or": "ମେଘ ଗର୍ଜିଲା, ବିଜୁଳି ଚମକିଲା! ସେ ଡରିଗଲା।"
+      },
+      "audio": "eng-nur-feelings-s05.mp3",
+      "show": [
+        "wordScared",
+        "hindiScared",
+        "faceScared"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "डिब्बे से एक खिलौना उछला! वह हैरान है!",
+        "en": "A toy jumped out of the box! She feels surprised!",
+        "mr": "डब्यातून एक खेळणं उडी मारून बाहेर आलं! ती चकित झाली!",
+        "or": "ବାକ୍ସରୁ ଗୋଟିଏ ଖେଳଣା ଡେଇଁ ବାହାରିଲା! ସେ ଆଶ୍ଚର୍ଯ୍ୟ ହୋଇଗଲା!"
+      },
+      "audio": "eng-nur-feelings-s06.mp3",
+      "show": [
+        "wordSurprised",
+        "hindiSurprised",
+        "faceSurprised"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "सोने का समय हो गया। उसे नींद आ रही है।",
+        "en": "It is bedtime. She feels sleepy.",
+        "mr": "झोपायची वेळ झाली. तिला झोप येत आहे.",
+        "or": "ଶୋଇବା ସମୟ ହେଲା। ତାକୁ ନିଦ ଲାଗୁଛି।"
+      },
+      "audio": "eng-nur-feelings-s07.mp3",
+      "show": [
+        "wordSleepy",
+        "hindiSleepy",
+        "faceSleepy"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "आज तुम कैसा महसूस कर रहे हो? खुश, उदास, गुस्सा, डर, हैरान या नींद?",
+        "en": "How do you feel today? Happy, sad, angry, scared, surprised or sleepy?",
+        "mr": "आज तुम्हाला कसं वाटतंय? आनंदी, दुःखी, रागावलेले, घाबरलेले, चकित की झोपाळू?",
+        "or": "ଆଜି ତୁମକୁ କେମିତି ଲାଗୁଛି? ଖୁସି, ଦୁଃଖୀ, ରାଗ, ଡର, ଆଶ୍ଚର୍ଯ୍ୟ ନା ନିଦ?"
+      },
+      "audio": "eng-nur-feelings-s08.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello",
+        "rowHappy",
+        "rowSad",
+        "rowAngry",
+        "rowScared",
+        "rowSurprised",
+        "rowSleepy"
+      ]
+    }
+  ]
+}

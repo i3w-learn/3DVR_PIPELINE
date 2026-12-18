@@ -1,0 +1,530 @@
+{
+  "id": "evs-lkg-home-safety",
+  "template": "identify",
+  "stage": "safehome",
+  "notes": "Safe and unsafe at home, in the living room of a town flat with a balcony. \"Hello kids!\" first, under SAFE AT HOME, the boy and his mummy waving. Then one danger a step, each the same way: the boy goes up to it, his hand goes out, a red \"no\" sign springs up over it, he steps back and shakes his head. HOT IRON (mummy ironing, steam rising), SOCKET (the switchboard low on the wall), KNIFE, SCISSORS and MEDICINE (each on the low table; mummy comes and takes it), BALCONY (he puts a knee up to climb its wall). WET FLOOR is the safe way itself: he walks slowly round the shining wet patch, under a green tick. Last, both wave under the tick: \"Be careful, and stay safe at home!\" Covers the sheet's Nursery EVS \"Safe and unsafe things at home\" and LKG EVS \"Safety at home\". What happens on each step is `acts` (\"hello iron socket knife scissors medicine balcony wet bye\"). Words, layout and the place come from tools/build/homesafety.js: change them there.",
+  "budget": {
+    "triangles": 150000,
+    "distinctProps": 16,
+    "why": "A home is known by its things: the room itself (one model, about 29,000 triangles, with its kitchen, television wall and lamps), the door, a clock, the switchboard, the balcony's chair and pots, and the town's buildings beyond the balcony (five kinds, a few thousand each, throwing no shadow). Each step adds one or two things: the ironing board, the low table and a knife, scissors or a bottle, or the wet-floor sign, mop and bucket. Not in the checker's sum, because they are built and not placed: the boy and his mummy (about 6,000 triangles each), the red sign, the tick, the steam and the wet shine."
+  },
+  "objects": [
+    {
+      "id": "ironboard",
+      "model": "realironboard",
+      "position": "0.15 0.08 -2.55",
+      "rotation": "0 0 0",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "table",
+      "model": "realwoodtable",
+      "position": "0.2 0.08 -2.45",
+      "scale": "0.55 0.78 0.6",
+      "contact": false
+    },
+    {
+      "id": "knife",
+      "model": "realkitchenknife",
+      "position": "0.2 0.7 -2.43",
+      "rotation": "0 65 0",
+      "scale": "1.6 1.6 1.6",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "scissors",
+      "model": "realscissorpair",
+      "position": "0.2 0.7 -2.43",
+      "rotation": "0 60 0",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "syrup",
+      "model": "realsyrup",
+      "position": "0.2 0.7 -2.43",
+      "rotation": "0 -20 0",
+      "scale": "1.9 1.9 1.9",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "wetsign",
+      "model": "realwetsign",
+      "position": "-0.85 0.08 -2.7",
+      "rotation": "0 25 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "mop",
+      "model": "realmop",
+      "position": "2.05 0.08 -3.35",
+      "rotation": "0 -60 -10",
+      "contact": false
+    },
+    {
+      "id": "bucket",
+      "model": "realbucket",
+      "position": "1.35 0.08 -4.15",
+      "scale": "1.4 1.4 1.4",
+      "contact": false
+    },
+    {
+      "id": "wordTitlePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAFE",
+        "height": 0.28,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c0392b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.126 2.38 -3.9"
+    },
+    {
+      "id": "wordTitlePart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AT",
+        "height": 0.28,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c0392b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.236 2.38 -3.9"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOME",
+        "height": 0.28,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c0392b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.79 2.38 -3.9"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घर में सुरक्षा",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "-0.1 1.94 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordIronPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOT",
+        "height": 0.36,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d35400",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.882 2.38 -3.9"
+    },
+    {
+      "id": "wordIron",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IRON",
+        "height": 0.36,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d35400",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.552 2.38 -3.9"
+    },
+    {
+      "id": "hindiIron",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गरम इस्त्री",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "-0.1 1.94 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSocket",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SOCKET",
+        "height": 0.36,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.9 2.38 -3.9"
+    },
+    {
+      "id": "hindiSocket",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बिजली का सॉकेट",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "-0.9 1.94 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordKnife",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "KNIFE",
+        "height": 0.36,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.1 2.38 -3.9"
+    },
+    {
+      "id": "hindiKnife",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चाकू",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "-0.1 1.94 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordScissors",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SCISSORS",
+        "height": 0.33,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f7f86",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.1 2.38 -3.9"
+    },
+    {
+      "id": "hindiScissors",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कैंची",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "-0.1 1.94 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordMedicine",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MEDICINE",
+        "height": 0.31,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.1 2.38 -3.9"
+    },
+    {
+      "id": "hindiMedicine",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दवाई",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "-0.1 1.94 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBalcony",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BALCONY",
+        "height": 0.33,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#9c3d10",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.2 2.38 -3.6"
+    },
+    {
+      "id": "hindiBalcony",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बालकनी",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "1.2 1.94 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWetPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WET",
+        "height": 0.36,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0b6fa4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.09 2.38 -3.9"
+    },
+    {
+      "id": "wordWet",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLOOR",
+        "height": 0.36,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0b6fa4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.552 2.38 -3.9"
+    },
+    {
+      "id": "hindiWet",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गीला फ़र्श",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "-0.1 1.94 -3.9",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो सीखें कि घर में सुरक्षित कैसे रहें।",
+        "en": "Hello kids! Let us learn how to stay safe at home.",
+        "mr": "नमस्कार मुलांनो! चला, घरात सुरक्षित कसं राहायचं ते शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଘରେ କିପରି ସୁରକ୍ଷିତ ରହିବା ଶିଖିବା।"
+      },
+      "audio": "evs-lkg-home-safety-s01.mp3",
+      "show": [
+        "wordTitlePart1",
+        "wordTitlePart2",
+        "wordTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "मम्मी कपड़े इस्त्री कर रही हैं। इस्त्री बहुत गरम है! गरम इस्त्री को कभी मत छुओ।",
+        "en": "Mummy is ironing. The iron is very hot! Never touch a hot iron.",
+        "mr": "आई कपड्यांना इस्त्री करत आहे. इस्त्री खूप गरम आहे! गरम इस्त्रीला कधीही हात लावू नका.",
+        "or": "ମା ଲୁଗା ଇସ୍ତ୍ରି କରୁଛନ୍ତି। ଇସ୍ତ୍ରି ବହୁତ ଗରମ! ଗରମ ଇସ୍ତ୍ରିକୁ କେବେ ଛୁଅଁ ନାହିଁ।"
+      },
+      "audio": "evs-lkg-home-safety-s02.mp3",
+      "show": [
+        "wordIronPart1",
+        "wordIron",
+        "hindiIron",
+        "ironboard"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह बिजली का सॉकेट है। सॉकेट में कभी उँगली मत डालो!",
+        "en": "This is a plug socket. Never put your fingers in a plug socket!",
+        "mr": "हे विजेचं सॉकेट आहे. सॉकेटमध्ये कधीही बोट घालू नका!",
+        "or": "ଏହା ବିଜୁଳି ସକେଟ୍। ସକେଟ୍‌ରେ କେବେ ଆଙ୍ଗୁଠି ପୁରାଅ ନାହିଁ!"
+      },
+      "audio": "evs-lkg-home-safety-s03.mp3",
+      "show": [
+        "wordSocket",
+        "hindiSocket"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "चाकू बहुत तेज़ होता है। चाकू सिर्फ़ बड़ों के लिए है।",
+        "en": "A knife is very sharp. Knives are only for grown-ups.",
+        "mr": "सुरी खूप धारदार असते. सुरी फक्त मोठ्यांसाठी असते.",
+        "or": "ଛୁରୀ ବହୁତ ଧାରୁଆ। ଛୁରୀ କେବଳ ବଡ଼ମାନଙ୍କ ପାଇଁ।"
+      },
+      "audio": "evs-lkg-home-safety-s04.mp3",
+      "show": [
+        "wordKnife",
+        "hindiKnife",
+        "table",
+        "knife"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "कैंची भी तेज़ होती है। कैंची से कभी मत खेलो।",
+        "en": "Scissors are sharp too. Never play with scissors.",
+        "mr": "कात्रीसुद्धा धारदार असते. कात्रीशी कधीही खेळू नका.",
+        "or": "କଇଁଚି ମଧ୍ୟ ଧାରୁଆ। କଇଁଚି ସହ କେବେ ଖେଳ ନାହିଁ।"
+      },
+      "audio": "evs-lkg-home-safety-s05.mp3",
+      "show": [
+        "wordScissors",
+        "hindiScissors",
+        "table",
+        "scissors"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "दवाई टॉफ़ी नहीं है। दवाई सिर्फ़ मम्मी या पापा से ही लो।",
+        "en": "Medicine is not a sweet. Take medicine only from Mummy or Papa.",
+        "mr": "औषध म्हणजे खाऊ नाही. औषध फक्त आई किंवा बाबांकडूनच घ्या.",
+        "or": "ଔଷଧ ଚକୋଲେଟ୍ ନୁହେଁ। ଔଷଧ କେବଳ ମା କିମ୍ବା ବାପାଙ୍କଠାରୁ ହିଁ ନିଅ।"
+      },
+      "audio": "evs-lkg-home-safety-s06.mp3",
+      "show": [
+        "wordMedicine",
+        "hindiMedicine",
+        "table",
+        "syrup"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "बालकनी की दीवार पर कभी मत चढ़ो। तुम गिर सकते हो!",
+        "en": "Never climb on the balcony wall. You can fall down!",
+        "mr": "बाल्कनीच्या भिंतीवर कधीही चढू नका. तुम्ही खाली पडू शकता!",
+        "or": "ବାଲକୋନି କାନ୍ଥ ଉପରେ କେବେ ଚଢ଼ ନାହିଁ। ତୁମେ ତଳେ ପଡ଼ିଯାଇପାର!"
+      },
+      "audio": "evs-lkg-home-safety-s07.mp3",
+      "show": [
+        "wordBalcony",
+        "hindiBalcony"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "फ़र्श गीला है। धीरे-धीरे चलो, दौड़ो मत!",
+        "en": "The floor is wet. Walk slowly, do not run!",
+        "mr": "फरशी ओली आहे. हळूहळू चाला, धावू नका!",
+        "or": "ଚଟାଣ ଓଦା ଅଛି। ଧୀରେ ଧୀରେ ଚାଲ, ଦୌଡ଼ ନାହିଁ!"
+      },
+      "audio": "evs-lkg-home-safety-s08.mp3",
+      "show": [
+        "wordWetPart1",
+        "wordWet",
+        "hindiWet",
+        "wetsign",
+        "mop",
+        "bucket"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "सावधान रहो, और घर में सुरक्षित रहो!",
+        "en": "Be careful, and stay safe at home!",
+        "mr": "काळजी घ्या, आणि घरात सुरक्षित राहा!",
+        "or": "ସାବଧାନ ରୁହ, ଆଉ ଘରେ ସୁରକ୍ଷିତ ରୁହ!"
+      },
+      "audio": "evs-lkg-home-safety-s09.mp3",
+      "show": [
+        "wordTitlePart1",
+        "wordTitlePart2",
+        "wordTitle",
+        "hindiTitle"
+      ]
+    }
+  ]
+}

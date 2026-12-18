@@ -1,0 +1,1265 @@
+{
+  "id": "math-nur-sort-colour",
+  "template": "identify",
+  "stage": "dhobighat",
+  "notes": "Sorting by colour, at a dhobi ghat on a river bank. \"Hello kids!\" first, under SORTING, over a heap of eight mixed things on a durrie and three plastic tubs, red, blue and yellow. Then one thing per step: it is named (\"This is a red shirt.\"), hops where it lies, and jumps into the tub of its colour (\"The red shirt goes in the red tub.\"). Red shirt, blue bucket, yellow towel, red ball, blue towel, yellow duck; then a green tub slides in for the green shirt and the green mug. The last step shows all four tubs with their things: \"All sorted!\". Covers the sheet's Nursery Maths \"Sorting by colour\". When each thing moves is written in tools/build/sortcolour.js (`BEAT`), to the pace of the voice: change it there. Words, layout and the place all come from that tool.",
+  "budget": {
+    "triangles": 240000,
+    "drawCalls": 140,
+    "distinctProps": 16,
+    "why": "A dhobi ghat is known by what stands round it: the river with a boat, wash lines, wash tubs and a bucket, a rope cot, the donkey, and the houses of the town on the far bank and round the landing (no lawn, no hills). The lesson places every thing three times over (lying in the heap, jumping, sitting in its tub), and the checker counts them all; a step shows each thing once. The heaviest are the two towels (5,000 triangles each) and the two shirts (4,200 each)."
+  },
+  "objects": [
+    {
+      "id": "durrie",
+      "model": "realrug",
+      "contact": false,
+      "position": "0 0 -1.5",
+      "scale": "1.388 1 0.511"
+    },
+    {
+      "id": "tubred",
+      "model": "realtubred",
+      "contact": false,
+      "position": "-1.65 0 -2.7",
+      "scale": "1.636 1.636 1.636"
+    },
+    {
+      "id": "tubblue",
+      "model": "realtubblue",
+      "contact": false,
+      "position": "-0.55 0 -2.7",
+      "scale": "1.636 1.636 1.636"
+    },
+    {
+      "id": "tubyellow",
+      "model": "realtubyellow",
+      "contact": false,
+      "position": "0.55 0 -2.7",
+      "scale": "1.636 1.636 1.636"
+    },
+    {
+      "id": "tubgreen",
+      "model": "realtubgreen",
+      "contact": false,
+      "position": "1.65 0 -2.7",
+      "scale": "1.636 1.636 1.636"
+    },
+    {
+      "id": "tubgreenIn",
+      "model": "realtubgreen",
+      "contact": false,
+      "position": "1.65 0 -2.7",
+      "scale": "1.636 1.636 1.636",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.6,
+              0,
+              -2.7
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.3,
+            "at": [
+              3.6,
+              0,
+              -2.7
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              1.65,
+              0,
+              -2.7
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "heapredshirt",
+      "model": "realtshirtred",
+      "contact": false,
+      "position": "-0.7 0.057 -1.62",
+      "rotation": "-90 10 0",
+      "scale": "0.625 0.625 0.625"
+    },
+    {
+      "id": "heapbluebucket",
+      "model": "realbucket",
+      "contact": false,
+      "position": "0.15 0.012 -1.75",
+      "rotation": "0 0 0",
+      "scale": "1.067 1.067 1.067"
+    },
+    {
+      "id": "heapyellowtowel",
+      "model": "realtowelyellow",
+      "contact": false,
+      "position": "0.62 0.012 -1.3",
+      "rotation": "0 15 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "id": "heapredball",
+      "model": "realredball",
+      "contact": false,
+      "position": "-0.2 0.012 -1.28",
+      "rotation": "0 0 0",
+      "scale": "1.156 1.156 1.156"
+    },
+    {
+      "id": "heapbluetowel",
+      "model": "realtowelblue",
+      "contact": false,
+      "position": "-0.62 0.012 -1.22",
+      "rotation": "0 -20 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "id": "heapyellowduck",
+      "model": "realrubberduck",
+      "contact": false,
+      "position": "0.7 0.012 -1.72",
+      "rotation": "0 30 0",
+      "scale": "1.529 1.529 1.529"
+    },
+    {
+      "id": "heapgreenshirt",
+      "model": "realtshirtgreen",
+      "contact": false,
+      "position": "-0.3 0.057 -1.85",
+      "rotation": "-90 -8 0",
+      "scale": "0.625 0.625 0.625"
+    },
+    {
+      "id": "heapgreenmug",
+      "model": "realmuggreen",
+      "contact": false,
+      "position": "0.25 0.012 -1.3",
+      "rotation": "0 40 0",
+      "scale": "1.439 1.439 1.439"
+    },
+    {
+      "id": "inredshirt",
+      "model": "realtshirtred",
+      "contact": false,
+      "position": "-1.75 0.085 -2.7",
+      "rotation": "0 10 0",
+      "scale": "0.625 0.625 0.625"
+    },
+    {
+      "id": "inbluebucket",
+      "model": "realbucket",
+      "contact": false,
+      "position": "-0.65 0.184 -2.7",
+      "rotation": "0 0 0",
+      "scale": "1.067 1.067 1.067"
+    },
+    {
+      "id": "inyellowtowel",
+      "model": "realtowelyellow",
+      "contact": false,
+      "position": "0.45 0.308 -2.7",
+      "rotation": "0 15 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "id": "inredball",
+      "model": "realredball",
+      "contact": false,
+      "position": "-1.55 0.22 -2.7",
+      "rotation": "0 0 0",
+      "scale": "1.156 1.156 1.156"
+    },
+    {
+      "id": "inbluetowel",
+      "model": "realtowelblue",
+      "contact": false,
+      "position": "-0.45 0.308 -2.7",
+      "rotation": "0 -20 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "id": "inyellowduck",
+      "model": "realrubberduck",
+      "contact": false,
+      "position": "0.65 0.251 -2.7",
+      "rotation": "0 30 0",
+      "scale": "1.529 1.529 1.529"
+    },
+    {
+      "id": "ingreenshirt",
+      "model": "realtshirtgreen",
+      "contact": false,
+      "position": "1.55 0.085 -2.7",
+      "rotation": "0 -8 0",
+      "scale": "0.625 0.625 0.625"
+    },
+    {
+      "id": "ingreenmug",
+      "model": "realmuggreen",
+      "contact": false,
+      "position": "1.75 0.281 -2.7",
+      "rotation": "0 40 0",
+      "scale": "1.439 1.439 1.439"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SORTING",
+        "height": 0.48,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -3.6"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रंग से छाँटो",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.02 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRed",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RED",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -3.6"
+    },
+    {
+      "id": "hindiRed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लाल",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.02 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "moveredshirt",
+      "model": "realtshirtred",
+      "contact": false,
+      "position": "-0.7 0.057 -1.62",
+      "scale": "0.625 0.625 0.625",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.7,
+              0.057,
+              -1.62
+            ],
+            "yaw": 10,
+            "pitch": -90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              -0.7,
+              0.057,
+              -1.62
+            ],
+            "yaw": 10,
+            "pitch": -90,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.7,
+              0.057,
+              -1.62
+            ],
+            "yaw": 10,
+            "pitch": -90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.7,
+              0.057,
+              -1.62
+            ],
+            "yaw": 10,
+            "pitch": -90,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.85
+          },
+          {
+            "t": 3.4,
+            "at": [
+              -1.75,
+              0.085,
+              -2.7
+            ],
+            "yaw": 10,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBlue",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BLUE",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c5fc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -3.6"
+    },
+    {
+      "id": "hindiBlue",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीला",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.02 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "movebluebucket",
+      "model": "realbucket",
+      "contact": false,
+      "position": "0.15 0.012 -1.75",
+      "scale": "1.067 1.067 1.067",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.15,
+              0.012,
+              -1.75
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              0.15,
+              0.012,
+              -1.75
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.15,
+              0.012,
+              -1.75
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.15,
+              0.012,
+              -1.75
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.85
+          },
+          {
+            "t": 3.4,
+            "at": [
+              -0.65,
+              0.184,
+              -2.7
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordYellow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YELLOW",
+        "height": 0.51,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#e0a800",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -3.6"
+    },
+    {
+      "id": "hindiYellow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पीला",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.02 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "moveyellowtowel",
+      "model": "realtowelyellow",
+      "contact": false,
+      "position": "0.62 0.012 -1.3",
+      "scale": "0.9 0.9 0.9",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.62,
+              0.012,
+              -1.3
+            ],
+            "yaw": 15,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              0.62,
+              0.012,
+              -1.3
+            ],
+            "yaw": 15,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.62,
+              0.012,
+              -1.3
+            ],
+            "yaw": 15,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.62,
+              0.012,
+              -1.3
+            ],
+            "yaw": 15,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.85
+          },
+          {
+            "t": 3.4,
+            "at": [
+              0.45,
+              0.308,
+              -2.7
+            ],
+            "yaw": 15,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "moveredball",
+      "model": "realredball",
+      "contact": false,
+      "position": "-0.2 0.012 -1.28",
+      "scale": "1.156 1.156 1.156",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.2,
+              0.012,
+              -1.28
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              -0.2,
+              0.012,
+              -1.28
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.2,
+              0.012,
+              -1.28
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.2,
+              0.012,
+              -1.28
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.85
+          },
+          {
+            "t": 3.4,
+            "at": [
+              -1.55,
+              0.22,
+              -2.7
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "movebluetowel",
+      "model": "realtowelblue",
+      "contact": false,
+      "position": "-0.62 0.012 -1.22",
+      "scale": "0.9 0.9 0.9",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.62,
+              0.012,
+              -1.22
+            ],
+            "yaw": -20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              -0.62,
+              0.012,
+              -1.22
+            ],
+            "yaw": -20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.62,
+              0.012,
+              -1.22
+            ],
+            "yaw": -20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.62,
+              0.012,
+              -1.22
+            ],
+            "yaw": -20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.85
+          },
+          {
+            "t": 3.4,
+            "at": [
+              -0.45,
+              0.308,
+              -2.7
+            ],
+            "yaw": -20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "moveyellowduck",
+      "model": "realrubberduck",
+      "contact": false,
+      "position": "0.7 0.012 -1.72",
+      "scale": "1.529 1.529 1.529",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.7,
+              0.012,
+              -1.72
+            ],
+            "yaw": 30,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              0.7,
+              0.012,
+              -1.72
+            ],
+            "yaw": 30,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.7,
+              0.012,
+              -1.72
+            ],
+            "yaw": 30,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.7,
+              0.012,
+              -1.72
+            ],
+            "yaw": 30,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.85
+          },
+          {
+            "t": 3.4,
+            "at": [
+              0.65,
+              0.251,
+              -2.7
+            ],
+            "yaw": 30,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordGreen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GREEN",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2e8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -3.6"
+    },
+    {
+      "id": "hindiGreen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हरा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.02 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "movegreenshirt",
+      "model": "realtshirtgreen",
+      "contact": false,
+      "position": "-0.3 0.057 -1.85",
+      "scale": "0.625 0.625 0.625",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.3,
+              0.057,
+              -1.85
+            ],
+            "yaw": -8,
+            "pitch": -90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -0.3,
+              0.057,
+              -1.85
+            ],
+            "yaw": -8,
+            "pitch": -90,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -0.3,
+              0.057,
+              -1.85
+            ],
+            "yaw": -8,
+            "pitch": -90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              -0.3,
+              0.057,
+              -1.85
+            ],
+            "yaw": -8,
+            "pitch": -90,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.85
+          },
+          {
+            "t": 5.5,
+            "at": [
+              1.55,
+              0.085,
+              -2.7
+            ],
+            "yaw": -8,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "movegreenmug",
+      "model": "realmuggreen",
+      "contact": false,
+      "position": "0.25 0.012 -1.3",
+      "scale": "1.439 1.439 1.439",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.25,
+              0.012,
+              -1.3
+            ],
+            "yaw": 40,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              0.25,
+              0.012,
+              -1.3
+            ],
+            "yaw": 40,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.25,
+              0.012,
+              -1.3
+            ],
+            "yaw": 40,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.25,
+              0.012,
+              -1.3
+            ],
+            "yaw": 40,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true,
+            "arc": 0.85
+          },
+          {
+            "t": 3.4,
+            "at": [
+              1.75,
+              0.281,
+              -2.7
+            ],
+            "yaw": 40,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordDone1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ALL",
+        "height": 0.35,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.108 2.55 -3.6"
+    },
+    {
+      "id": "wordDone2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SORTED",
+        "height": 0.35,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.527 2.55 -3.6"
+    },
+    {
+      "id": "hindiDone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सब छँट गया",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.02 -3.6",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम चीज़ों को रंग से छाँटेंगे। ये टब देखो: लाल, नीला और पीला।",
+        "en": "Hello kids! Today we will sort things by colour. Look at the tubs: red, blue and yellow.",
+        "mr": "नमस्कार मुलांनो! आज आपण वस्तू रंगाप्रमाणे वेगळ्या करूया. हे टब बघा: लाल, निळा आणि पिवळा.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଜିନିଷଗୁଡ଼ିକୁ ରଙ୍ଗ ଅନୁସାରେ ଅଲଗା କରିବା। ଏହି ଟବଗୁଡ଼ିକୁ ଦେଖ: ଲାଲ, ନୀଳ ଓ ହଳଦିଆ।"
+      },
+      "audio": "math-nur-sort-colour-s01.mp3",
+      "show": [
+        "wordTitle",
+        "hindiTitle",
+        "durrie",
+        "tubred",
+        "tubblue",
+        "tubyellow",
+        "heapredshirt",
+        "heapbluebucket",
+        "heapyellowtowel",
+        "heapredball",
+        "heapbluetowel",
+        "heapyellowduck",
+        "heapgreenshirt",
+        "heapgreenmug"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह लाल कमीज़ है। लाल कमीज़ लाल टब में जाती है।",
+        "en": "This is a red shirt. The red shirt goes in the red tub.",
+        "mr": "हा लाल शर्ट आहे. लाल शर्ट लाल टबमध्ये जातो.",
+        "or": "ଏହା ଏକ ଲାଲ ସାର୍ଟ। ଲାଲ ସାର୍ଟ ଲାଲ ଟବରେ ଯାଏ।"
+      },
+      "audio": "math-nur-sort-colour-s02.mp3",
+      "show": [
+        "wordRed",
+        "hindiRed",
+        "durrie",
+        "tubred",
+        "tubblue",
+        "tubyellow",
+        "heapbluebucket",
+        "heapyellowtowel",
+        "heapredball",
+        "heapbluetowel",
+        "heapyellowduck",
+        "heapgreenshirt",
+        "heapgreenmug",
+        "moveredshirt"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह नीली बाल्टी है। नीली बाल्टी नीले टब में जाती है।",
+        "en": "This is a blue bucket. The blue bucket goes in the blue tub.",
+        "mr": "ही निळी बादली आहे. निळी बादली निळ्या टबमध्ये जाते.",
+        "or": "ଏହା ଏକ ନୀଳ ବାଲ୍ଟି। ନୀଳ ବାଲ୍ଟି ନୀଳ ଟବରେ ଯାଏ।"
+      },
+      "audio": "math-nur-sort-colour-s03.mp3",
+      "show": [
+        "wordBlue",
+        "hindiBlue",
+        "durrie",
+        "tubred",
+        "tubblue",
+        "tubyellow",
+        "heapyellowtowel",
+        "heapredball",
+        "heapbluetowel",
+        "heapyellowduck",
+        "heapgreenshirt",
+        "heapgreenmug",
+        "inredshirt",
+        "movebluebucket"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह पीला तौलिया है। पीला तौलिया पीले टब में जाता है।",
+        "en": "This is a yellow towel. The yellow towel goes in the yellow tub.",
+        "mr": "हा पिवळा टॉवेल आहे. पिवळा टॉवेल पिवळ्या टबमध्ये जातो.",
+        "or": "ଏହା ଏକ ହଳଦିଆ ତଉଲିଆ। ହଳଦିଆ ତଉଲିଆ ହଳଦିଆ ଟବରେ ଯାଏ।"
+      },
+      "audio": "math-nur-sort-colour-s04.mp3",
+      "show": [
+        "wordYellow",
+        "hindiYellow",
+        "durrie",
+        "tubred",
+        "tubblue",
+        "tubyellow",
+        "heapredball",
+        "heapbluetowel",
+        "heapyellowduck",
+        "heapgreenshirt",
+        "heapgreenmug",
+        "inredshirt",
+        "inbluebucket",
+        "moveyellowtowel"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह लाल गेंद है। लाल गेंद लाल टब में जाती है।",
+        "en": "This is a red ball. The red ball goes in the red tub.",
+        "mr": "हा लाल चेंडू आहे. लाल चेंडू लाल टबमध्ये जातो.",
+        "or": "ଏହା ଏକ ଲାଲ ବଲ। ଲାଲ ବଲ ଲାଲ ଟବରେ ଯାଏ।"
+      },
+      "audio": "math-nur-sort-colour-s05.mp3",
+      "show": [
+        "wordRed",
+        "hindiRed",
+        "durrie",
+        "tubred",
+        "tubblue",
+        "tubyellow",
+        "heapbluetowel",
+        "heapyellowduck",
+        "heapgreenshirt",
+        "heapgreenmug",
+        "inredshirt",
+        "inbluebucket",
+        "inyellowtowel",
+        "moveredball"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह नीला तौलिया है। नीला तौलिया नीले टब में जाता है।",
+        "en": "This is a blue towel. The blue towel goes in the blue tub.",
+        "mr": "हा निळा टॉवेल आहे. निळा टॉवेल निळ्या टबमध्ये जातो.",
+        "or": "ଏହା ଏକ ନୀଳ ତଉଲିଆ। ନୀଳ ତଉଲିଆ ନୀଳ ଟବରେ ଯାଏ।"
+      },
+      "audio": "math-nur-sort-colour-s06.mp3",
+      "show": [
+        "wordBlue",
+        "hindiBlue",
+        "durrie",
+        "tubred",
+        "tubblue",
+        "tubyellow",
+        "heapyellowduck",
+        "heapgreenshirt",
+        "heapgreenmug",
+        "inredshirt",
+        "inbluebucket",
+        "inyellowtowel",
+        "inredball",
+        "movebluetowel"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह पीली बत्तख है। पीली बत्तख पीले टब में जाती है।",
+        "en": "This is a yellow duck. The yellow duck goes in the yellow tub.",
+        "mr": "हे पिवळं बदक आहे. पिवळं बदक पिवळ्या टबमध्ये जातं.",
+        "or": "ଏହା ଏକ ହଳଦିଆ ବତକ। ହଳଦିଆ ବତକ ହଳଦିଆ ଟବରେ ଯାଏ।"
+      },
+      "audio": "math-nur-sort-colour-s07.mp3",
+      "show": [
+        "wordYellow",
+        "hindiYellow",
+        "durrie",
+        "tubred",
+        "tubblue",
+        "tubyellow",
+        "heapgreenshirt",
+        "heapgreenmug",
+        "inredshirt",
+        "inbluebucket",
+        "inyellowtowel",
+        "inredball",
+        "inbluetowel",
+        "moveyellowduck"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "यह आया हरा टब! यह हरी कमीज़ है। हरी कमीज़ हरे टब में जाती है।",
+        "en": "Here comes a green tub! This is a green shirt. The green shirt goes in the green tub.",
+        "mr": "हा आला हिरवा टब! हा हिरवा शर्ट आहे. हिरवा शर्ट हिरव्या टबमध्ये जातो.",
+        "or": "ଏହି ଆସିଲା ସବୁଜ ଟବ! ଏହା ଏକ ସବୁଜ ସାର୍ଟ। ସବୁଜ ସାର୍ଟ ସବୁଜ ଟବରେ ଯାଏ।"
+      },
+      "audio": "math-nur-sort-colour-s08.mp3",
+      "show": [
+        "wordGreen",
+        "hindiGreen",
+        "durrie",
+        "tubred",
+        "tubblue",
+        "tubyellow",
+        "tubgreenIn",
+        "heapgreenmug",
+        "inredshirt",
+        "inbluebucket",
+        "inyellowtowel",
+        "inredball",
+        "inbluetowel",
+        "inyellowduck",
+        "movegreenshirt"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह हरा मग है। हरा मग हरे टब में जाता है।",
+        "en": "This is a green mug. The green mug goes in the green tub.",
+        "mr": "हा हिरवा मग आहे. हिरवा मग हिरव्या टबमध्ये जातो.",
+        "or": "ଏହା ଏକ ସବୁଜ ମଗ। ସବୁଜ ମଗ ସବୁଜ ଟବରେ ଯାଏ।"
+      },
+      "audio": "math-nur-sort-colour-s09.mp3",
+      "show": [
+        "wordGreen",
+        "hindiGreen",
+        "durrie",
+        "tubred",
+        "tubblue",
+        "tubyellow",
+        "tubgreen",
+        "inredshirt",
+        "inbluebucket",
+        "inyellowtowel",
+        "inredball",
+        "inbluetowel",
+        "inyellowduck",
+        "ingreenshirt",
+        "movegreenmug"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "सब छँट गया! लाल के साथ लाल, नीले के साथ नीला, पीले के साथ पीला, हरे के साथ हरा। शाबाश बच्चो!",
+        "en": "All sorted! Red with red, blue with blue, yellow with yellow, green with green. Well done, kids!",
+        "mr": "सगळं वेगळं झालं! लालसोबत लाल, निळ्यासोबत निळा, पिवळ्यासोबत पिवळा, हिरव्यासोबत हिरवा. छान मुलांनो!",
+        "or": "ସବୁ ଅଲଗା ହୋଇଗଲା! ଲାଲ ସହ ଲାଲ, ନୀଳ ସହ ନୀଳ, ହଳଦିଆ ସହ ହଳଦିଆ, ସବୁଜ ସହ ସବୁଜ। ବାହାବା ପିଲାମାନେ!"
+      },
+      "audio": "math-nur-sort-colour-s10.mp3",
+      "show": [
+        "wordDone1",
+        "wordDone2",
+        "hindiDone",
+        "durrie",
+        "tubred",
+        "tubblue",
+        "tubyellow",
+        "tubgreen",
+        "inredshirt",
+        "inbluebucket",
+        "inyellowtowel",
+        "inredball",
+        "inbluetowel",
+        "inyellowduck",
+        "ingreenshirt",
+        "ingreenmug"
+      ]
+    }
+  ]
+}

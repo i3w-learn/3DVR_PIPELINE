@@ -73,6 +73,8 @@ const SIMPLE_ON_PURPOSE = new Set([
   'wake', 'splash',
   // Night at the bird lake, and the fireflies in it: light, not things.
   'nightfall', 'fireflies',
+  // Day and night on the roof: the sky through a whole day, a kite's string, a quilt over a sleeper and the "Z z z" over them.
+  'skytime', 'kiteline', 'quilt', 'sleepz',
   // Seeds thrown down for the pigeons: ninety grains in one batch.
   'grain',
   // The penguin's shore: broken ice is flat faces, snow underfoot and drifts are the ground itself.
@@ -89,6 +91,20 @@ const SIMPLE_ON_PURPOSE = new Set([
   'cuecard',
   // The boy of the body lesson: the real school boy, with the arrows and rings that are fixed to him.
   'bodychild',
+  // The town crossing: the traffic light whose lamps change when the lesson says, the road paint, and the real vehicles and people it drives and walks.
+  'roadlife',
+  // The tree lane: the boy who walks it (the school's own real figure), the banyan's hanging roots, the peepal's platform and threads, the banana bunch, the sapling's heap of earth and its water.
+  'treelife',
+  'placeslife',
+  // The clothes lesson: snow that settles white on the lane, and the schoolboy in the school's uniform (the school's own real figure).
+  'snowsettle', 'clothesfolk',
+  // The save-water courtyard: its walls, tap, kitchen platform and bins, and the water, the girl and her mother that move in it.
+  'savewaterlife',
+  'twinklestar', 'littleworld',
+  // The countdown lesson: the launch pad and its steel tower, and the fire and smoke of the launch, which follow the lesson's clock.
+  'launchtower', 'rocketfire',
+  // The count-and-match lesson: a saucer for each cup. The free tea sets are cups alone, and a dinner plate made small reads as a plate.
+  'saucer',
 ]);
 
 /** Why each stand-in is still a stand-in. One line, in plain words. */
