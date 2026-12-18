@@ -1,0 +1,776 @@
+{
+  "id": "evs-nur-clothes",
+  "template": "identify",
+  "stage": "pahadibazaar",
+  "notes": "Our clothes, in the stone lane of a hill town, at a cloth seller's rail, ONE thing at a time. \"Hello kids!\" first, under CLOTHES. Then T-SHIRT and FROCK on hangers on the rail, KURTA on the seller's dummy, SAREE worn by a mother, UNIFORM worn by a schoolboy. Then which clothes for which weather, and the weather really changes: SUMMER (strong sun, dark shadows; T-shirt and frock, light cotton), WINTER (the sky goes grey, snow falls and settles white on the lane), SWEATER (still snowing; a sweater on the rail and a woollen cap on the table), RAIN (grey sky, a cloud, rain that splashes, puddles fill), RAINCOAT (still raining; a girl in a yellow raincoat under an umbrella the rain breaks on). Last, the right clothes for every season, in the sun again. Each name hangs in solid letters with its Hindi on a card. Covers the sheet's LKG GK \"Our clothes\" and UKG EVS \"Seasons and clothes\". One grey sky (`greySky`) serves winter and rain, as in the seasons lesson. The snow on the lane is app/src/builders/snowsettle.js. Words, layout and the place all come from tools/build/clothes.js: change them there.",
+  "budget": {
+    "triangles": 215000,
+    "distinctProps": 11,
+    "why": "A hill-town lane is known by its things: the mountains and the snow peaks, far firs, near firs, the cloth stall, two kinds of shop and an old house, a bench and pots. All are light (the shops and houses are under 2,000 triangles each; the mountains 8,500). Each step adds one piece of clothing or one person; the heaviest are the mother in the saree and the girl in the raincoat, 15,000 triangles each, never shown together. The checker adds up every piece of clothing and every person as if all stood there at once; no step shows more than two of them, so what is on screen at any moment is well under this. The sun, cloud, rain, snow and the snow on the lane are drawn."
+  },
+  "objects": [
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOTHES",
+        "height": 0.48,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.7"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कपड़े",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTshirt",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "T-SHIRT",
+        "height": 0.54,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.7"
+    },
+    {
+      "id": "hindiTshirt",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टी-शर्ट",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFrock",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FROCK",
+        "height": 0.56,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d81b60",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.7"
+    },
+    {
+      "id": "hindiFrock",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फ्रॉक",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordKurta",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "KURTA",
+        "height": 0.56,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2e7d32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.7"
+    },
+    {
+      "id": "hindiKurta",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कुर्ता",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSaree",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAREE",
+        "height": 0.56,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.7"
+    },
+    {
+      "id": "hindiSaree",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "साड़ी",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordUniform",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UNIFORM",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#283593",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.7"
+    },
+    {
+      "id": "hindiUniform",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्कूल की वर्दी",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSummer",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SUMMER",
+        "height": 0.48,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#f5a300",
+        "side": "#8a4b00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.7"
+    },
+    {
+      "id": "hindiSummer",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गर्मी",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWinter",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WINTER",
+        "height": 0.54,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#3f6fb3",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.7"
+    },
+    {
+      "id": "hindiWinter",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सर्दी",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSweater",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SWEATER",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8e2440",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.7"
+    },
+    {
+      "id": "hindiSweater",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्वेटर",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RAIN",
+        "height": 0.56,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.7"
+    },
+    {
+      "id": "hindiRain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बारिश",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRaincoat",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RAINCOAT",
+        "height": 0.41,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.7"
+    },
+    {
+      "id": "hindiRaincoat",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रेनकोट",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.98 -3.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "rack",
+      "model": "realclothrack",
+      "position": "0 0 -2.45",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "id": "tshirt",
+      "model": "realtshirthanger",
+      "position": "0 0.7 -2.45",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "frock",
+      "model": "realkidfrock",
+      "position": "0 0.66 -2.45",
+      "rotation": "0 0 0",
+      "scale": "0.975 0.975 0.975",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "sweater",
+      "model": "realsweater",
+      "position": "0 0.8 -2.45",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "kurta",
+      "model": "realkurta",
+      "position": "0 0 -2.9",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "arrive": "pop"
+    },
+    {
+      "id": "saree",
+      "model": "realsareewoman",
+      "position": "0 0 -2.9",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "arrive": "pop"
+    },
+    {
+      "id": "uniform",
+      "build": "clothesfolk",
+      "position": "0 0 -2.6",
+      "params": {
+        "kind": "boy",
+        "height": 1.12,
+        "pose": "wave"
+      },
+      "arrive": "pop"
+    },
+    {
+      "id": "capTable",
+      "model": "realwoodtable",
+      "position": "0.95 0 -2.45",
+      "scale": "0.42 0.95 0.5",
+      "contact": false
+    },
+    {
+      "id": "cap",
+      "model": "realwoolcap",
+      "position": "0.95 0.76 -2.45",
+      "rotation": "0 -20 0",
+      "scale": "1.636 1.636 1.636",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "sunDisc",
+      "build": "sunglow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 4.4
+      },
+      "position": "-40 34 -52"
+    },
+    {
+      "id": "greySky",
+      "build": "overcast",
+      "contact": false,
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 0"
+    },
+    {
+      "id": "rainCloud",
+      "build": "stormcloud",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 100,
+        "depth": 18,
+        "height": 8,
+        "puffs": 140,
+        "size": 13,
+        "drift": 1.5,
+        "seed": 4
+      },
+      "position": "0 17 -30"
+    },
+    {
+      "id": "snowFall",
+      "build": "snowfall",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "count": 520,
+        "radius": 13,
+        "ceiling": 10,
+        "speed": 0.6,
+        "size": 0.08
+      },
+      "position": "0 0 -3"
+    },
+    {
+      "id": "snowCover",
+      "build": "snowsettle",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 11,
+        "fills": 7,
+        "most": 0.9
+      },
+      "position": "0 0 -3"
+    },
+    {
+      "id": "raincoatGirl",
+      "model": "realraincoatgirl",
+      "position": "-0.25 0 -2.6",
+      "rotation": "0 0 0",
+      "scale": "1.048 1.048 1.048",
+      "arrive": "pop"
+    },
+    {
+      "id": "umbrella",
+      "model": "realumbrella",
+      "position": "-0.01 0.5 -2.52",
+      "rotation": "0 20 0",
+      "scale": "0.737 0.737 0.737",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "rainFall",
+      "build": "rainfall",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 30,
+        "depth": 26,
+        "height": 13,
+        "drops": 520,
+        "near": 340,
+        "reach": 10.5,
+        "seed": 5,
+        "after": 1.2,
+        "fills": 12,
+        "drains": 6,
+        "dries": 2,
+        "roofs": [
+          "cone -0.01 1.9 -2.52 0.65 1.529 #umbrella"
+        ]
+      },
+      "position": "0 0 -5"
+    },
+    {
+      "id": "puddle1",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.6,
+        "rainfed": 0.66,
+        "stretch": 1.5,
+        "mud": "#5a5650"
+      },
+      "position": "0.9 0 -3.4",
+      "rotation": "0 10 0"
+    },
+    {
+      "id": "puddle2",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.5,
+        "rainfed": 0.55,
+        "stretch": 1.5,
+        "mud": "#5a5650"
+      },
+      "position": "-1.9 0 -4.6",
+      "rotation": "0 -25 0"
+    },
+    {
+      "id": "puddle3",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.62,
+        "rainfed": 0.682,
+        "stretch": 1.5,
+        "mud": "#5a5650"
+      },
+      "position": "2.4 0 -5.2",
+      "rotation": "0 30 0"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम अपने कपड़ों के बारे में सीखेंगे।",
+        "en": "Hello kids! Today we will learn about our clothes.",
+        "mr": "नमस्कार मुलांनो! आज आपण आपल्या कपड्यांबद्दल शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଆମ ପୋଷାକ ବିଷୟରେ ଶିଖିବା।"
+      },
+      "audio": "evs-nur-clothes-s01.mp3",
+      "show": [
+        "wordTitle",
+        "hindiTitle",
+        "rack"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह टी-शर्ट है। खेलते समय हम इसे पहनते हैं।",
+        "en": "This is a T-shirt. We wear it when we play.",
+        "mr": "हा टी-शर्ट आहे. खेळताना आपण तो घालतो.",
+        "or": "ଏହା ଟି-ସାର୍ଟ। ଖେଳିବା ବେଳେ ଆମେ ଏହାକୁ ପିନ୍ଧୁ।"
+      },
+      "audio": "evs-nur-clothes-s02.mp3",
+      "show": [
+        "wordTshirt",
+        "hindiTshirt",
+        "rack",
+        "tshirt"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह फ्रॉक है। लड़कियाँ सुंदर फ्रॉक पहनती हैं।",
+        "en": "This is a frock. Girls wear a pretty frock.",
+        "mr": "हा फ्रॉक आहे. मुली सुंदर फ्रॉक घालतात.",
+        "or": "ଏହା ଫ୍ରକ୍। ଝିଅମାନେ ସୁନ୍ଦର ଫ୍ରକ୍ ପିନ୍ଧନ୍ତି।"
+      },
+      "audio": "evs-nur-clothes-s03.mp3",
+      "show": [
+        "wordFrock",
+        "hindiFrock",
+        "rack",
+        "frock"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह कुर्ता है। त्योहार पर हम कुर्ता पहनते हैं।",
+        "en": "This is a kurta. We wear a kurta on festivals.",
+        "mr": "हा कुर्ता आहे. सणाला आपण कुर्ता घालतो.",
+        "or": "ଏହା କୁର୍ତ୍ତା। ପର୍ବରେ ଆମେ କୁର୍ତ୍ତା ପିନ୍ଧୁ।"
+      },
+      "audio": "evs-nur-clothes-s04.mp3",
+      "show": [
+        "wordKurta",
+        "hindiKurta",
+        "kurta"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह साड़ी है। माँ साड़ी पहनती हैं।",
+        "en": "This is a saree. Mother wears a saree.",
+        "mr": "ही साडी आहे. आई साडी नेसते.",
+        "or": "ଏହା ଶାଢ଼ୀ। ମା ଶାଢ଼ୀ ପିନ୍ଧନ୍ତି।"
+      },
+      "audio": "evs-nur-clothes-s05.mp3",
+      "show": [
+        "wordSaree",
+        "hindiSaree",
+        "saree"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह स्कूल की वर्दी है। हम इसे पहनकर स्कूल जाते हैं।",
+        "en": "This is a school uniform. We wear it to school.",
+        "mr": "हा शाळेचा गणवेश आहे. तो घालून आपण शाळेत जातो.",
+        "or": "ଏହା ସ୍କୁଲ ପୋଷାକ। ଏହାକୁ ପିନ୍ଧି ଆମେ ସ୍କୁଲ ଯାଉ।"
+      },
+      "audio": "evs-nur-clothes-s06.mp3",
+      "show": [
+        "wordUniform",
+        "hindiUniform",
+        "uniform"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "गर्मी में धूप तेज़ होती है। हम हल्के सूती कपड़े पहनते हैं।",
+        "en": "In summer the sun is hot. We wear light cotton clothes.",
+        "mr": "उन्हाळ्यात ऊन खूप असतं. आपण हलके सुती कपडे घालतो.",
+        "or": "ଗ୍ରୀଷ୍ମରେ ଖରା ବହୁତ ଟାଣ। ଆମେ ହାଲୁକା ସୂତା ପୋଷାକ ପିନ୍ଧୁ।"
+      },
+      "audio": "evs-nur-clothes-s07.mp3",
+      "show": [
+        "wordSummer",
+        "hindiSummer",
+        "sunDisc",
+        "rack",
+        "tshirt"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "सर्दी में बहुत ठंड होती है और बर्फ़ गिरती है।",
+        "en": "In winter it is very cold, and snow falls.",
+        "mr": "हिवाळ्यात खूप थंडी असते आणि बर्फ पडतो.",
+        "or": "ଶୀତରେ ବହୁତ ଥଣ୍ଡା ହୁଏ, ଆଉ ବରଫ ପଡ଼େ।"
+      },
+      "audio": "evs-nur-clothes-s08.mp3",
+      "show": [
+        "wordWinter",
+        "hindiWinter",
+        "greySky",
+        "snowFall",
+        "snowCover",
+        "rack"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "हम गरम स्वेटर और ऊनी टोपी पहनते हैं।",
+        "en": "We wear a warm sweater and a woollen cap.",
+        "mr": "आपण उबदार स्वेटर आणि लोकरीची टोपी घालतो.",
+        "or": "ଆମେ ଗରମ ସ୍ୱେଟର ଓ ଉଲ ଟୋପି ପିନ୍ଧୁ।"
+      },
+      "audio": "evs-nur-clothes-s09.mp3",
+      "show": [
+        "wordSweater",
+        "hindiSweater",
+        "greySky",
+        "snowFall",
+        "snowCover",
+        "rack",
+        "sweater",
+        "capTable",
+        "cap"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "बरसात में खूब बारिश होती है।",
+        "en": "In the rainy season it rains a lot.",
+        "mr": "पावसाळ्यात खूप पाऊस पडतो.",
+        "or": "ବର୍ଷା ଋତୁରେ ବହୁତ ବର୍ଷା ହୁଏ।"
+      },
+      "audio": "evs-nur-clothes-s10.mp3",
+      "show": [
+        "wordRain",
+        "hindiRain",
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "हम रेनकोट पहनते हैं और छाता लेते हैं।",
+        "en": "We wear a raincoat and carry an umbrella.",
+        "mr": "आपण रेनकोट घालतो आणि छत्री घेतो.",
+        "or": "ଆମେ ରେନକୋଟ ପିନ୍ଧୁ ଓ ଛତା ନେଉ।"
+      },
+      "audio": "evs-nur-clothes-s11.mp3",
+      "show": [
+        "wordRaincoat",
+        "hindiRaincoat",
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3",
+        "raincoatGirl",
+        "umbrella"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "हर मौसम में हम सही कपड़े पहनते हैं!",
+        "en": "We wear the right clothes for every season!",
+        "mr": "प्रत्येक ऋतूत आपण योग्य कपडे घालतो!",
+        "or": "ପ୍ରତ୍ୟେକ ଋତୁରେ ଆମେ ଠିକ୍ ପୋଷାକ ପିନ୍ଧୁ!"
+      },
+      "audio": "evs-nur-clothes-s12.mp3",
+      "show": [
+        "wordTitle",
+        "hindiTitle",
+        "sunDisc",
+        "rack",
+        "frock"
+      ]
+    }
+  ]
+}

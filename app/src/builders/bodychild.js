@@ -75,6 +75,8 @@ AFRAME.registerComponent('bodychild', {
     bottom: { type: 'color', default: '#27335c' },
     /** The colour of the arrows and the rings. */
     mark: { type: 'color', default: '#16163a' },
+    /** How far off he stands for the parts of the face, in metres (minus is away). The senses lesson stands him further back, with the things he sees, hears and smells beside him. */
+    near: { type: 'number', default: PLACES.near },
   },
 
   init() {
@@ -302,7 +304,8 @@ AFRAME.registerComponent('bodychild', {
     const { mesh, pose: p } = this.boy;
 
     // To where this step wants him, at a walk, from wherever he is.
-    const goal = PLACES[WHERE[act] ?? 'far'];
+    const where = WHERE[act] ?? 'far';
+    const goal = where === 'near' ? this.data.near : PLACES[where];
     if (this.act !== act) {
       this.act = act;
       this.way = { from: this.spot ?? goal, since: performance.now() };

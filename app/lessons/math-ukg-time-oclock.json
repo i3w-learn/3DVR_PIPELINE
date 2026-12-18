@@ -1,0 +1,884 @@
+{
+  "id": "math-ukg-time-oclock",
+  "template": "identify",
+  "stage": "ghantaghar",
+  "notes": "Telling the time, o'clock, in the clock-tower square of an old town. \"Hello kids!\" first, before the tower's big clock. Then what a clock has: its twelve numbers light up one after the other as they are counted; the short hand glows as it is named, then the long hand, which goes once all the way round. Then the rule, at three o'clock: the long hand on twelve, the short hand on three. Then a day by the clock, the hands turning round to each time as it is said: seven o'clock, wake up and brush (a toothbrush and paste on a chowki); eight, school (the school bus drives up); one, lunch (a thali); four, play (a football rolls in); nine, sleep (night falls, the clock face is lit, a teddy on a cot). Last, both hands on twelve. Each time hangs in the air in solid letters with the Hindi on a card. The hands run on the lesson's clock: the same on every headset, still on Pause. Words, layout and the clock's part come from `node tools/build/clocktime.js`: change them there.",
+  "budget": {
+    "triangles": 320000,
+    "drawCalls": 160,
+    "distinctProps": 14,
+    "why": "The square is closed on every side by the town's own buildings (flats, shops, an old house, a veranda house), with lamps, benches, a snack cart, an auto and pigeons round the edge: an open side would show the same green field every other lesson looks out on. The sun shadows count the square's things twice. The clock tower is a few hundred boxes baked into one mesh, and its face and hands are six small meshes more. The thali is the heaviest thing a step adds."
+  },
+  "objects": [
+    {
+      "id": "clock",
+      "build": "clocktower",
+      "castShadow": true,
+      "params": {
+        "plan": [
+          "12:00",
+          "12:00 numbers",
+          "12:00 hour",
+          "1:00 minute",
+          "3:00",
+          "7:00",
+          "8:00",
+          "1:00",
+          "4:00",
+          "9:00 night",
+          "12:00"
+        ],
+        "face": 6.6,
+        "radius": 1.55
+      },
+      "position": "0 0 -11"
+    },
+    {
+      "id": "step1Word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOCK",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.95 -5.6"
+    },
+    {
+      "id": "step1Hindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घड़ी",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.36 -5.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "step2Word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#c0280f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.251 2.95 -5.6"
+    },
+    {
+      "id": "step2Word2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TO",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#c0280f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.229 2.95 -5.6"
+    },
+    {
+      "id": "step2Word3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "12",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#c0280f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.022 2.95 -5.6"
+    },
+    {
+      "id": "step2Hindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1 से 12",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.36 -5.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "step3Word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHORT",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#d8340f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.247 2.95 -5.6"
+    },
+    {
+      "id": "step3Word2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HAND",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#d8340f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.41 2.95 -5.6"
+    },
+    {
+      "id": "step3Hindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोटी सुई",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.36 -5.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "step4Word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LONG",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#d8340f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.247 2.95 -5.6"
+    },
+    {
+      "id": "step4Word2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HAND",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#d8340f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.247 2.95 -5.6"
+    },
+    {
+      "id": "step4Hindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बड़ी सुई",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.36 -5.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "step5Word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.827 2.95 -5.6"
+    },
+    {
+      "id": "step5Word2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "O'CLOCK",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.362 2.95 -5.6"
+    },
+    {
+      "id": "step5Hindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3 बजे",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.36 -5.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "step6Word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "7",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.827 2.95 -5.6"
+    },
+    {
+      "id": "step6Word2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "O'CLOCK",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.362 2.95 -5.6"
+    },
+    {
+      "id": "step6Hindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "7 बजे",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.36 -5.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "chowki",
+      "model": "realchowki",
+      "position": "0 0 -2.8",
+      "rotation": "0 0 0",
+      "scale": "1.4 1.4 1.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "toothbrush",
+      "model": "realtoothbrush",
+      "contact": false,
+      "position": "-0.05 0.63 -2.66",
+      "rotation": "0 80 0",
+      "scale": "5 5 5",
+      "arrive": "pop"
+    },
+    {
+      "id": "paste",
+      "model": "realbrushpaste",
+      "contact": false,
+      "position": "0.05 0.63 -2.94",
+      "rotation": "0 96 0",
+      "scale": "4.2 4.2 4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "step7Word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "8",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.827 2.95 -5.6"
+    },
+    {
+      "id": "step7Word2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "O'CLOCK",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.362 2.95 -5.6"
+    },
+    {
+      "id": "step7Hindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "8 बजे",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.36 -5.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "bus",
+      "model": "realschoolbus",
+      "position": "16 0 -7.2",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              16,
+              0,
+              -7.2
+            ],
+            "yaw": -90
+          },
+          {
+            "t": 3.6,
+            "at": [
+              0.6,
+              0,
+              -7.2
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 20,
+            "at": [
+              0.6,
+              0,
+              -7.2
+            ],
+            "yaw": -90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "step8Word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.827 2.95 -5.6"
+    },
+    {
+      "id": "step8Word2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "O'CLOCK",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.362 2.95 -5.6"
+    },
+    {
+      "id": "step8Hindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1 बजा",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.36 -5.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "thali",
+      "model": "realthali",
+      "contact": false,
+      "position": "0 0.63 -2.8",
+      "rotation": "0 200 0",
+      "scale": "3 3 3",
+      "arrive": "pop"
+    },
+    {
+      "id": "step9Word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#00838a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.827 2.95 -5.6"
+    },
+    {
+      "id": "step9Word2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "O'CLOCK",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#00838a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.362 2.95 -5.6"
+    },
+    {
+      "id": "step9Hindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4 बजे",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.36 -5.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball",
+      "model": "realsoccerball",
+      "position": "4.2 0 -2.8",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              4.2,
+              0,
+              -2.8
+            ],
+            "yaw": 0,
+            "roll": 0
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.2,
+              0,
+              -2.8
+            ],
+            "yaw": 0,
+            "roll": 1040,
+            "stop": true
+          },
+          {
+            "t": 20,
+            "at": [
+              0.2,
+              0,
+              -2.8
+            ],
+            "yaw": 0,
+            "roll": 1040,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "step10Word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "9",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#ffd23f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.827 2.95 -5.6"
+    },
+    {
+      "id": "step10Word2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "O'CLOCK",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#ffd23f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.362 2.95 -5.6"
+    },
+    {
+      "id": "step10Hindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "9 बजे",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.36 -5.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "night",
+      "build": "nightfall",
+      "contact": false,
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 0"
+    },
+    {
+      "id": "cot",
+      "model": "realcharpai",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.25 1.25",
+      "arrive": "pop"
+    },
+    {
+      "id": "teddy",
+      "model": "realteddy",
+      "contact": false,
+      "position": "0 0.585 -3",
+      "rotation": "0 0 0",
+      "scale": "2.3 2.3 2.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "step11Word1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "12",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.827 2.95 -5.6"
+    },
+    {
+      "id": "step11Word2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "O'CLOCK",
+        "height": 0.5,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.591 2.95 -5.6"
+    },
+    {
+      "id": "step11Hindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "12 बजे",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.36 -5.45",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "नमस्ते बच्चो! इस बड़ी घड़ी को देखो। आज हम समय देखना सीखेंगे।",
+        "en": "Hello kids! Look at the big clock. Today we will learn to tell the time.",
+        "mr": "नमस्कार मुलांनो! हे मोठं घड्याळ बघा. आज आपण वेळ बघायला शिकू या.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଏହି ବଡ଼ ଘଣ୍ଟାକୁ ଦେଖ। ଆଜି ଆମେ ସମୟ ଦେଖିବା ଶିଖିବା।"
+      },
+      "audio": "math-ukg-time-oclock-s01.mp3",
+      "show": [
+        "clock",
+        "step1Word1",
+        "step1Hindi"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "घड़ी में एक से बारह तक, बारह अंक होते हैं।",
+        "en": "A clock has twelve numbers, from one to twelve.",
+        "mr": "घड्याळात एक ते बारा असे बारा अंक असतात.",
+        "or": "ଘଣ୍ଟାରେ ଏକରୁ ବାର ପର୍ଯ୍ୟନ୍ତ ବାରଟି ସଂଖ୍ୟା ଥାଏ।"
+      },
+      "audio": "math-ukg-time-oclock-s02.mp3",
+      "show": [
+        "clock",
+        "step2Word1",
+        "step2Word2",
+        "step2Word3",
+        "step2Hindi"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "यह छोटी सुई है। यह घंटा बताती है।",
+        "en": "This is the short hand. It tells the hour.",
+        "mr": "हा लहान काटा आहे. तो तास दाखवतो.",
+        "or": "ଏହା ଛୋଟ କଣ୍ଟା। ଏହା ଘଣ୍ଟା କହେ।"
+      },
+      "audio": "math-ukg-time-oclock-s03.mp3",
+      "show": [
+        "clock",
+        "step3Word1",
+        "step3Word2",
+        "step3Hindi"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह बड़ी सुई है। यह पूरा चक्कर लगाती है।",
+        "en": "This is the long hand. It goes all the way round.",
+        "mr": "हा मोठा काटा आहे. तो पूर्ण फेरी मारतो.",
+        "or": "ଏହା ବଡ଼ କଣ୍ଟା। ଏହା ପୂରା ଗୋଟିଏ ଚକ୍କର ବୁଲେ।"
+      },
+      "audio": "math-ukg-time-oclock-s04.mp3",
+      "show": [
+        "clock",
+        "step4Word1",
+        "step4Word2",
+        "step4Hindi"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "बड़ी सुई बारह पर है। छोटी सुई तीन पर है। तीन बजे हैं।",
+        "en": "The long hand is on twelve. The short hand is on three. It is three o'clock.",
+        "mr": "मोठा काटा बारावर आहे. लहान काटा तीनवर आहे. तीन वाजले आहेत.",
+        "or": "ବଡ଼ କଣ୍ଟା ବାରରେ ଅଛି। ଛୋଟ କଣ୍ଟା ତିନିରେ ଅଛି। ତିନିଟା ବାଜିଛି।"
+      },
+      "audio": "math-ukg-time-oclock-s05.mp3",
+      "show": [
+        "clock",
+        "step5Word1",
+        "step5Word2",
+        "step5Hindi"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "सात बजे हैं। उठने और दाँत साफ़ करने का समय।",
+        "en": "It is seven o'clock. Time to wake up and brush our teeth.",
+        "mr": "सात वाजले आहेत. उठायची आणि दात घासायची वेळ झाली.",
+        "or": "ସାତଟା ବାଜିଛି। ଉଠିବା ଓ ଦାନ୍ତ ଘଷିବାର ସମୟ।"
+      },
+      "audio": "math-ukg-time-oclock-s06.mp3",
+      "show": [
+        "clock",
+        "step6Word1",
+        "step6Word2",
+        "step6Hindi",
+        "chowki",
+        "toothbrush",
+        "paste"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "आठ बजे हैं। स्कूल जाने का समय।",
+        "en": "It is eight o'clock. Time to go to school.",
+        "mr": "आठ वाजले आहेत. शाळेत जायची वेळ झाली.",
+        "or": "ଆଠଟା ବାଜିଛି। ସ୍କୁଲ ଯିବାର ସମୟ।"
+      },
+      "audio": "math-ukg-time-oclock-s07.mp3",
+      "show": [
+        "clock",
+        "step7Word1",
+        "step7Word2",
+        "step7Hindi",
+        "bus"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "एक बजा है। खाना खाने का समय।",
+        "en": "It is one o'clock. Time to eat lunch.",
+        "mr": "एक वाजला आहे. जेवायची वेळ झाली.",
+        "or": "ଗୋଟାଏ ବାଜିଛି। ଦିନ ଖାଇବାର ସମୟ।"
+      },
+      "audio": "math-ukg-time-oclock-s08.mp3",
+      "show": [
+        "clock",
+        "step8Word1",
+        "step8Word2",
+        "step8Hindi",
+        "chowki",
+        "thali"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "चार बजे हैं। खेलने का समय।",
+        "en": "It is four o'clock. Time to play.",
+        "mr": "चार वाजले आहेत. खेळायची वेळ झाली.",
+        "or": "ଚାରିଟା ବାଜିଛି। ଖେଳିବାର ସମୟ।"
+      },
+      "audio": "math-ukg-time-oclock-s09.mp3",
+      "show": [
+        "clock",
+        "step9Word1",
+        "step9Word2",
+        "step9Hindi",
+        "ball"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "नौ बजे हैं। सोने का समय। शुभ रात्रि!",
+        "en": "It is nine o'clock. Time to sleep. Good night!",
+        "mr": "नऊ वाजले आहेत. झोपायची वेळ झाली. शुभ रात्री!",
+        "or": "ନଅଟା ବାଜିଛି। ଶୋଇବାର ସମୟ। ଶୁଭ ରାତ୍ରି!"
+      },
+      "audio": "math-ukg-time-oclock-s10.mp3",
+      "show": [
+        "clock",
+        "step10Word1",
+        "step10Word2",
+        "step10Hindi",
+        "night",
+        "cot",
+        "teddy"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "दोनों सुइयाँ बारह पर हैं। बारह बजे हैं। शाबाश बच्चो!",
+        "en": "Both hands are on twelve. It is twelve o'clock. Well done, kids!",
+        "mr": "दोन्ही काटे बारावर आहेत. बारा वाजले आहेत. शाब्बास मुलांनो!",
+        "or": "ଦୁଇଟି କଣ୍ଟା ବାରରେ ଅଛି। ବାରଟା ବାଜିଛି। ଶାବାଶ ପିଲାମାନେ!"
+      },
+      "audio": "math-ukg-time-oclock-s11.mp3",
+      "show": [
+        "clock",
+        "step11Word1",
+        "step11Word2",
+        "step11Hindi"
+      ]
+    }
+  ]
+}

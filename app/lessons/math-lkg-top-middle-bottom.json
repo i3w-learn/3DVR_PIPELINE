@@ -1,0 +1,1464 @@
+{
+  "id": "math-lkg-top-middle-bottom",
+  "template": "identify",
+  "stage": "ghat",
+  "notes": "Top, middle and bottom on a wooden shoe stand at the foot of a river ghat, then before, after and between on three boats numbered 4, 5 and 6. \"Hello kids!\" first. A cat jumps up onto the TOP shelf; chappals go on the MIDDLE shelf; shoes on the BOTTOM shelf; then all three again, each swelling as it is named. Then the boats: 4, 5, 6 read out, then BEFORE 5 (the 4 jumps up and stays big), AFTER 5 (the 6), BETWEEN 4 and 6 (the 5). Covers the sheet's LKG Maths \"Top, middle and bottom\" and \"Before, after, between\". When each thing moves is written in tools/build/topmiddle.js, to the pace of the voice: change it there.",
+  "budget": {
+    "triangles": 200000,
+    "drawCalls": 120,
+    "distinctProps": 9,
+    "why": "A ghat is its stone steps, the old houses on top of them, a rope cot and pots on the landing and the wooden boats on the river: houses of four kinds, a cot, pots and boats. The checker adds up every object of every step as if all were shown at once (three cats, four pairs of shoes and three copies of each number); a step shows one cat, at most three pairs of shoes and three numbers. Measured in the browser: about 83,000 triangles and 76 draw calls on the busiest step (the last)."
+  },
+  "objects": [
+    {
+      "id": "rack",
+      "model": "realshoerack",
+      "contact": false,
+      "position": "0 0 -2.2",
+      "scale": "1.35 1.35 1.35"
+    },
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOP",
+        "height": 0.21,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.412 2.5 -3.6"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MIDDLE",
+        "height": 0.21,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.391 2.5 -3.6"
+    },
+    {
+      "id": "wordTitle3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BOTTOM",
+        "height": 0.21,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.021 2.5 -3.6"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर बीच नीचे",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.99 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "catWait",
+      "model": "realcat",
+      "contact": false,
+      "position": "-1.5 0 -2.6",
+      "rotation": "0 60 0",
+      "scale": "1.25 1.25 1.25",
+      "clip": "Take 001",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "chappalWait",
+      "model": "realchappal",
+      "contact": false,
+      "position": "1.2 0 -2.3",
+      "rotation": "0 30 0",
+      "scale": "1.35 1.35 1.35"
+    },
+    {
+      "id": "shoesWait",
+      "model": "realshoes",
+      "contact": false,
+      "position": "1.6 0 -2.75",
+      "rotation": "0 -25 0",
+      "scale": "1.35 1.35 1.35"
+    },
+    {
+      "id": "catTop",
+      "model": "realcat",
+      "contact": false,
+      "position": "0.12 0.998 -2.2",
+      "rotation": "0 -20 0",
+      "scale": "1.25 1.25 1.25",
+      "clip": "Take 001",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "chappalMid",
+      "model": "realchappal",
+      "contact": false,
+      "position": "0 0.674 -2.18",
+      "rotation": "0 0 0",
+      "scale": "1.35 1.35 1.35"
+    },
+    {
+      "id": "shoesLow",
+      "model": "realshoes",
+      "contact": false,
+      "position": "-0.18 0.349 -2.18",
+      "rotation": "0 10 0",
+      "scale": "1.35 1.35 1.35"
+    },
+    {
+      "id": "shoesLow2",
+      "model": "realshoes",
+      "contact": false,
+      "position": "0.22 0.349 -2.18",
+      "rotation": "0 -8 0",
+      "scale": "1.35 1.35 1.35"
+    },
+    {
+      "id": "wordTop",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOP",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.6"
+    },
+    {
+      "id": "hindiTop",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.99 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "catJump",
+      "model": "realcat",
+      "contact": false,
+      "position": "-1.5 0 -2.6",
+      "rotation": "0 60 0",
+      "scale": "1.25 1.25 1.25",
+      "clip": "Take 001",
+      "clipSpeed": 0.8,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.5,
+              0,
+              -2.6
+            ],
+            "yaw": 20,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              -1.5,
+              0,
+              -2.6
+            ],
+            "yaw": 20,
+            "stop": true
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -0.8,
+              0,
+              -1.9000000000000001
+            ],
+            "yaw": -20
+          },
+          {
+            "t": 1.65,
+            "at": [
+              -0.8,
+              0,
+              -1.9000000000000001
+            ],
+            "yaw": -20,
+            "stop": true,
+            "arc": 0.55
+          },
+          {
+            "t": 2.35,
+            "at": [
+              0.12,
+              0.998,
+              -2.2
+            ],
+            "yaw": -20,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordMiddle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MIDDLE",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c5fc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.6"
+    },
+    {
+      "id": "hindiMiddle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बीच",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.99 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "chappalGo",
+      "model": "realchappal",
+      "contact": false,
+      "position": "1.2 0 -2.3",
+      "rotation": "0 30 0",
+      "scale": "1.35 1.35 1.35",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.2,
+              0,
+              -2.3
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              1.2,
+              0,
+              -2.3
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.4
+          },
+          {
+            "t": 1.4,
+            "at": [
+              0,
+              0.674,
+              -2.18
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBottom",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BOTTOM",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.6"
+    },
+    {
+      "id": "hindiBottom",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीचे",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.99 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "shoesGo",
+      "model": "realshoes",
+      "contact": false,
+      "position": "1.6 0 -2.75",
+      "rotation": "0 -25 0",
+      "scale": "1.35 1.35 1.35",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.6,
+              0,
+              -2.75
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              1.6,
+              0,
+              -2.75
+            ],
+            "yaw": 10,
+            "stop": true,
+            "arc": 0.3
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -0.18,
+              0.349,
+              -2.18
+            ],
+            "yaw": 10,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordAll1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOP",
+        "height": 0.21,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.412 2.5 -3.6"
+    },
+    {
+      "id": "wordAll2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MIDDLE",
+        "height": 0.21,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.391 2.5 -3.6"
+    },
+    {
+      "id": "wordAll3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BOTTOM",
+        "height": 0.21,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.021 2.5 -3.6"
+    },
+    {
+      "id": "hindiAll",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर बीच नीचे",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.99 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "catPop",
+      "model": "realcat",
+      "contact": false,
+      "position": "0.12 0.998 -2.2",
+      "rotation": "0 -20 0",
+      "scale": "1.25 1.25 1.25",
+      "clip": "Take 001",
+      "clipSpeed": 0.8,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.12,
+              0.998,
+              -2.2
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -20
+          },
+          {
+            "t": 0.4,
+            "at": [
+              0.12,
+              0.998,
+              -2.2
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -20
+          },
+          {
+            "t": 0.65,
+            "at": [
+              0.12,
+              0.998,
+              -2.2
+            ],
+            "size": 1.35,
+            "stop": true,
+            "yaw": -20
+          },
+          {
+            "t": 1,
+            "at": [
+              0.12,
+              0.998,
+              -2.2
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -20
+          }
+        ]
+      }
+    },
+    {
+      "id": "chappalPop",
+      "model": "realchappal",
+      "contact": false,
+      "position": "0 0.674 -2.18",
+      "rotation": "0 0 0",
+      "scale": "1.35 1.35 1.35",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.674,
+              -2.18
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": 0
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0,
+              0.674,
+              -2.18
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": 0
+          },
+          {
+            "t": 2.45,
+            "at": [
+              0,
+              0.674,
+              -2.18
+            ],
+            "size": 1.5,
+            "stop": true,
+            "yaw": 0
+          },
+          {
+            "t": 2.8,
+            "at": [
+              0,
+              0.674,
+              -2.18
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "shoesPop",
+      "model": "realshoes",
+      "contact": false,
+      "position": "-0.18 0.349 -2.18",
+      "rotation": "0 10 0",
+      "scale": "1.35 1.35 1.35",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.18,
+              0.349,
+              -2.18
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": 10
+          },
+          {
+            "t": 4,
+            "at": [
+              -0.18,
+              0.349,
+              -2.18
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": 10
+          },
+          {
+            "t": 4.25,
+            "at": [
+              -0.18,
+              0.349,
+              -2.18
+            ],
+            "size": 1.4,
+            "stop": true,
+            "yaw": 10
+          },
+          {
+            "t": 4.6,
+            "at": [
+              -0.18,
+              0.349,
+              -2.18
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "boat4",
+      "model": "realboat",
+      "contact": false,
+      "position": "-3.1 0 -9.4",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "boat5",
+      "model": "realboat",
+      "contact": false,
+      "position": "0 0 -9.4",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "boat6",
+      "model": "realboat",
+      "contact": false,
+      "position": "3.1 0 -9.4",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "num4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 1.1,
+        "depth": 0.16,
+        "drop": 0,
+        "color": "#fff6e0",
+        "side": "#8a5a2b",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-3.1 1 -7.9"
+    },
+    {
+      "id": "num5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 1.1,
+        "depth": 0.16,
+        "drop": 0,
+        "color": "#fff6e0",
+        "side": "#8a5a2b",
+        "float": false,
+        "shadow": false
+      },
+      "position": "0 1 -7.9"
+    },
+    {
+      "id": "num6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 1.1,
+        "depth": 0.16,
+        "drop": 0,
+        "color": "#fff6e0",
+        "side": "#8a5a2b",
+        "float": false,
+        "shadow": false
+      },
+      "position": "3.1 1 -7.9"
+    },
+    {
+      "id": "wordNumbers1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.5,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.628 2.5 -3.6"
+    },
+    {
+      "id": "wordNumbers2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 0.5,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.6"
+    },
+    {
+      "id": "wordNumbers3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 0.5,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.628 2.5 -3.6"
+    },
+    {
+      "id": "hindiNumbers",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चार पाँच छह",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.99 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "read4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 1.1,
+        "depth": 0.16,
+        "drop": 0,
+        "color": "#fff6e0",
+        "side": "#8a5a2b",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-3.1 1 -7.9",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.1,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -3.1,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3.25,
+            "at": [
+              -3.1,
+              1,
+              -7.9
+            ],
+            "size": 1.4,
+            "stop": true
+          },
+          {
+            "t": 3.6,
+            "at": [
+              -3.1,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "read5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 1.1,
+        "depth": 0.16,
+        "drop": 0,
+        "color": "#fff6e0",
+        "side": "#8a5a2b",
+        "float": false,
+        "shadow": false
+      },
+      "position": "0 1 -7.9",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 4.05,
+            "at": [
+              0,
+              1,
+              -7.9
+            ],
+            "size": 1.4,
+            "stop": true
+          },
+          {
+            "t": 4.4,
+            "at": [
+              0,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "read6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 1.1,
+        "depth": 0.16,
+        "drop": 0,
+        "color": "#fff6e0",
+        "side": "#8a5a2b",
+        "float": false,
+        "shadow": false
+      },
+      "position": "3.1 1 -7.9",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.1,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              3.1,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 4.85,
+            "at": [
+              3.1,
+              1,
+              -7.9
+            ],
+            "size": 1.4,
+            "stop": true
+          },
+          {
+            "t": 5.2,
+            "at": [
+              3.1,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBefore",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BEFORE",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.6"
+    },
+    {
+      "id": "hindiBefore",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पहले",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.99 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "ansBefore",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 1.1,
+        "depth": 0.16,
+        "drop": 0,
+        "color": "#fff6e0",
+        "side": "#8a5a2b",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-3.1 1 -7.9",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.1,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -3.1,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 2.65,
+            "at": [
+              -3.1,
+              1,
+              -7.9
+            ],
+            "size": 1.6,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -3.1,
+              1,
+              -7.9
+            ],
+            "size": 1.3,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordAfter",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AFTER",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#00756b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.6"
+    },
+    {
+      "id": "hindiAfter",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाद में",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.99 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "ansAfter",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 1.1,
+        "depth": 0.16,
+        "drop": 0,
+        "color": "#fff6e0",
+        "side": "#8a5a2b",
+        "float": false,
+        "shadow": false
+      },
+      "position": "3.1 1 -7.9",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.1,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              3.1,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 2.65,
+            "at": [
+              3.1,
+              1,
+              -7.9
+            ],
+            "size": 1.6,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              3.1,
+              1,
+              -7.9
+            ],
+            "size": 1.3,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBetween",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BETWEEN",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#6a3d9a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.5 -3.6"
+    },
+    {
+      "id": "hindiBetween",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बीच में",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.99 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "ansBetween",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 1.1,
+        "depth": 0.16,
+        "drop": 0,
+        "color": "#fff6e0",
+        "side": "#8a5a2b",
+        "float": false,
+        "shadow": false
+      },
+      "position": "0 1 -7.9",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              0,
+              1,
+              -7.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3.15,
+            "at": [
+              0,
+              1,
+              -7.9
+            ],
+            "size": 1.6,
+            "stop": true
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0,
+              1,
+              -7.9
+            ],
+            "size": 1.3,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBye1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WELL",
+        "height": 0.41,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.984 2.5 -3.6"
+    },
+    {
+      "id": "wordBye2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DONE",
+        "height": 0.41,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.881 2.5 -3.6"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शाबाश",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.99 -3.6",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम ऊपर, बीच और नीचे सीखेंगे।",
+        "en": "Hello kids! Today we will learn top, middle and bottom.",
+        "mr": "नमस्कार मुलांनो! आज आपण वर, मध्ये आणि खाली शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଉପର, ମଝି ଓ ତଳ ଶିଖିବା।"
+      },
+      "audio": "math-lkg-top-middle-bottom-s01.mp3",
+      "show": [
+        "rack",
+        "wordTitle1",
+        "wordTitle2",
+        "wordTitle3",
+        "hindiTitle",
+        "catWait",
+        "chappalWait",
+        "shoesWait"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "बिल्ली ऊपर कूदी। अब बिल्ली सबसे ऊपर वाले खाने पर है। ऊपर!",
+        "en": "The cat jumps up. Now the cat is on the top shelf. Top!",
+        "mr": "मांजर वर उडी मारते. आता मांजर सगळ्यात वरच्या कप्प्यावर आहे. वर!",
+        "or": "ବିରାଡ଼ି ଉପରକୁ ଡେଇଁଲା। ଏବେ ବିରାଡ଼ି ସବୁଠୁ ଉପର ଥାକରେ ଅଛି। ଉପର!"
+      },
+      "audio": "math-lkg-top-middle-bottom-s02.mp3",
+      "show": [
+        "rack",
+        "wordTop",
+        "hindiTop",
+        "catJump",
+        "chappalWait",
+        "shoesWait"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "चप्पलें बीच वाले खाने में रखीं। बीच में!",
+        "en": "The chappals go on the middle shelf. Middle!",
+        "mr": "चपला मधल्या कप्प्यात ठेवल्या. मध्ये!",
+        "or": "ଚପଲ ମଝି ଥାକରେ ରଖାଗଲା। ମଝି!"
+      },
+      "audio": "math-lkg-top-middle-bottom-s03.mp3",
+      "show": [
+        "rack",
+        "wordMiddle",
+        "hindiMiddle",
+        "chappalGo",
+        "catTop",
+        "shoesWait"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "जूते सबसे नीचे वाले खाने में रखे। नीचे!",
+        "en": "The shoes go on the bottom shelf. Bottom!",
+        "mr": "बूट सगळ्यात खालच्या कप्प्यात ठेवले. खाली!",
+        "or": "ଜୋତା ସବୁଠୁ ତଳ ଥାକରେ ରଖାଗଲା। ତଳ!"
+      },
+      "audio": "math-lkg-top-middle-bottom-s04.mp3",
+      "show": [
+        "rack",
+        "wordBottom",
+        "hindiBottom",
+        "shoesGo",
+        "catTop",
+        "chappalMid",
+        "shoesLow2"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "बिल्ली ऊपर है। चप्पलें बीच में हैं। जूते नीचे हैं।",
+        "en": "The cat is on the top. The chappals are in the middle. The shoes are at the bottom.",
+        "mr": "मांजर वर आहे. चपला मध्ये आहेत. बूट खाली आहेत.",
+        "or": "ବିରାଡ଼ି ଉପରେ ଅଛି। ଚପଲ ମଝିରେ ଅଛି। ଜୋତା ତଳେ ଅଛି।"
+      },
+      "audio": "math-lkg-top-middle-bottom-s05.mp3",
+      "show": [
+        "rack",
+        "wordAll1",
+        "wordAll2",
+        "wordAll3",
+        "hindiAll",
+        "catPop",
+        "chappalPop",
+        "shoesPop",
+        "shoesLow2"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "इन नावों को देखो। इनके नंबर हैं चार, पाँच और छह।",
+        "en": "Look at these boats. Their numbers are four, five and six.",
+        "mr": "या होड्या बघा. त्यांचे नंबर आहेत चार, पाच आणि सहा.",
+        "or": "ଏହି ଡଙ୍ଗାଗୁଡ଼ିକୁ ଦେଖ। ସେମାନଙ୍କ ନମ୍ବର ହେଲା ଚାରି, ପାଞ୍ଚ ଓ ଛଅ।"
+      },
+      "audio": "math-lkg-top-middle-bottom-s06.mp3",
+      "show": [
+        "boat4",
+        "boat5",
+        "boat6",
+        "wordNumbers1",
+        "wordNumbers2",
+        "wordNumbers3",
+        "hindiNumbers",
+        "read4",
+        "read5",
+        "read6"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "पाँच से पहले कौन सा नंबर आता है? चार! चार, पाँच से पहले आता है।",
+        "en": "Which number comes before five? Four! Four comes before five.",
+        "mr": "पाचच्या आधी कोणता नंबर येतो? चार! चार पाचच्या आधी येतो.",
+        "or": "ପାଞ୍ଚ ଆଗରୁ କେଉଁ ନମ୍ବର ଆସେ? ଚାରି! ଚାରି ପାଞ୍ଚ ଆଗରୁ ଆସେ।"
+      },
+      "audio": "math-lkg-top-middle-bottom-s07.mp3",
+      "show": [
+        "boat4",
+        "boat5",
+        "boat6",
+        "wordBefore",
+        "hindiBefore",
+        "ansBefore",
+        "num5",
+        "num6"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "पाँच के बाद कौन सा नंबर आता है? छह! छह, पाँच के बाद आता है।",
+        "en": "Which number comes after five? Six! Six comes after five.",
+        "mr": "पाचच्या नंतर कोणता नंबर येतो? सहा! सहा पाचच्या नंतर येतो.",
+        "or": "ପାଞ୍ଚ ପରେ କେଉଁ ନମ୍ବର ଆସେ? ଛଅ! ଛଅ ପାଞ୍ଚ ପରେ ଆସେ।"
+      },
+      "audio": "math-lkg-top-middle-bottom-s08.mp3",
+      "show": [
+        "boat4",
+        "boat5",
+        "boat6",
+        "wordAfter",
+        "hindiAfter",
+        "ansAfter",
+        "num4",
+        "num5"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "चार और छह के बीच में कौन सा नंबर है? पाँच! पाँच बीच में है।",
+        "en": "Which number is between four and six? Five! Five is in between.",
+        "mr": "चार आणि सहाच्या मध्ये कोणता नंबर आहे? पाच! पाच मध्ये आहे.",
+        "or": "ଚାରି ଓ ଛଅ ମଝିରେ କେଉଁ ନମ୍ବର ଅଛି? ପାଞ୍ଚ! ପାଞ୍ଚ ମଝିରେ ଅଛି।"
+      },
+      "audio": "math-lkg-top-middle-bottom-s09.mp3",
+      "show": [
+        "boat4",
+        "boat5",
+        "boat6",
+        "wordBetween",
+        "hindiBetween",
+        "ansBetween",
+        "num4",
+        "num6"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "शाबाश बच्चो! ऊपर, बीच, नीचे। पहले, बाद में, बीच में।",
+        "en": "Well done, kids! Top, middle, bottom. Before, after, between.",
+        "mr": "शाब्बास मुलांनो! वर, मध्ये, खाली. आधी, नंतर, मध्ये.",
+        "or": "ଶାବାଶ ପିଲାମାନେ! ଉପର, ମଝି, ତଳ। ଆଗରୁ, ପରେ, ମଝିରେ।"
+      },
+      "audio": "math-lkg-top-middle-bottom-s10.mp3",
+      "show": [
+        "rack",
+        "wordBye1",
+        "wordBye2",
+        "hindiBye",
+        "catTop",
+        "chappalMid",
+        "shoesLow",
+        "shoesLow2",
+        "boat4",
+        "boat5",
+        "boat6",
+        "num4",
+        "num5",
+        "num6"
+      ]
+    }
+  ]
+}

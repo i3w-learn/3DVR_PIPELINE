@@ -1,0 +1,228 @@
+{
+  "id": "skyroof",
+  "_comment": "The same town roof as the rooftop (a cement floor, a low parapet, the black water tank, a washing line, plants in pots and two plastic chairs, with the town's upper floors over the wall on every side), made for day and night (tools/build/daynight.js): the whole sky is open over it, and the sun rises on the child's left, crosses in front of them and sets on their right, over the roofs. No kites hang in this sky, because it is also the night sky; the lesson flies its own kite in the step about playing. The rope cot stands in front of the child, a little to the right, because in summer a family sleeps up here, and the lesson puts a child to bed on it.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "Dimmed so the sun, not the sky, lights the roof: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Where the land's light starts from. During the lesson the sky (builders/daynight.js, skytime) moves it with the sun and then the moon, and puts it back when the lesson ends."
+  },
+  "light": {
+    "sky": "#e6edf2",
+    "ground": "#b3a999",
+    "intensity": 0.24,
+    "_comment": "A little more of the sky's own light than the open places have: two of the four walls face away from the sun, and a pale floor throws light back up at them."
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 48,
+    "far": 180
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 22,
+    "mapSize": 3072,
+    "centre": "0 0 -3",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 -1.75",
+      "_comment": "The terrace floor: cement, as the roof of a town house is (white plaster dyed a warm grey).",
+      "params": {
+        "length": 12.5,
+        "width": 14,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#cbbfae",
+        "repeat": 12
+      }
+    },
+    {
+      "_comment": "The parapet, all round: the courtyard wall cut down to a little over a seated child's eye, so that nothing at street level is seen beyond it.",
+      "model": "realyardwall",
+      "position": "-3.5 0 -8",
+      "rotation": "0 0 0",
+      "scale": "1.135 0.6 1"
+    },
+    {
+      "model": "realyardwall",
+      "position": "3.5 0 -8",
+      "rotation": "0 0 0",
+      "scale": "1.135 0.6 1"
+    },
+    {
+      "model": "realyardwall",
+      "position": "-3.5 0 4.5",
+      "rotation": "0 180 0",
+      "scale": "1.135 0.6 1"
+    },
+    {
+      "model": "realyardwall",
+      "position": "3.5 0 4.5",
+      "rotation": "0 180 0",
+      "scale": "1.135 0.6 1"
+    },
+    {
+      "model": "realyardwall",
+      "position": "-7 0 -4.875",
+      "rotation": "0 90 0",
+      "scale": "1.015 0.6 1"
+    },
+    {
+      "model": "realyardwall",
+      "position": "-7 0 1.375",
+      "rotation": "0 90 0",
+      "scale": "1.015 0.6 1"
+    },
+    {
+      "model": "realyardwall",
+      "position": "7 0 -4.875",
+      "rotation": "0 -90 0",
+      "scale": "1.015 0.6 1"
+    },
+    {
+      "model": "realyardwall",
+      "position": "7 0 1.375",
+      "rotation": "0 -90 0",
+      "scale": "1.015 0.6 1"
+    },
+    {
+      "_comment": "The town round about: other buildings, stood below the roof (their feet are under the floor) so that only their upper floors rise over the parapet. Out in front they stand to the sides, and nothing tall is straight ahead or where the sun comes up (front left) and goes down (front right): the child must see the sun rise and set, and the words hang against open sky.",
+      "model": "realflatsfour",
+      "position": "-21 -8 -12",
+      "rotation": "0 60 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realflatsfive",
+      "position": "31 -8 -14",
+      "rotation": "0 -60 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realofficeblock",
+      "position": "-17 -10 -62",
+      "rotation": "0 10 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realhighrise",
+      "position": "19 -10 -78",
+      "rotation": "0 0 0",
+      "scale": "0.48 0.48 0.48"
+    },
+    {
+      "model": "realflatsnine",
+      "position": "-46 -8 -22",
+      "rotation": "0 60 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realflatsfive",
+      "position": "-28 -9 4",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realflatsnine",
+      "position": "28 -10 2",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realflatsfour",
+      "position": "-12 -8 24",
+      "rotation": "0 180 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realflatsfive",
+      "position": "20 -9 28",
+      "rotation": "0 170 0",
+      "scale": "1 1 1"
+    },
+    {
+      "_comment": "What a family keeps on its roof: the water tank, the washing line, a rope cot, plants in pots and two plastic chairs.",
+      "model": "realwatertank",
+      "position": "-6.0 0 1.6",
+      "rotation": "0 0 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realwashline",
+      "position": "5.3 0 -6.2",
+      "rotation": "0 65 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realcharpai",
+      "position": "0.95 0 -2.55",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.25 1.25",
+      "_comment": "The rope cot, out in front: the family sleeps on the roof on a summer night."
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-3.6 0 -7.3",
+      "rotation": "0 0 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "2.4 0 -7.35",
+      "rotation": "0 70 0",
+      "scale": "0.75 0.75 0.75"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-6.3 0 -6.9",
+      "rotation": "0 140 0",
+      "scale": "0.85 0.85 0.85"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "6.2 0 3.6",
+      "rotation": "0 200 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-2.2 0 3.8",
+      "rotation": "0 20 0",
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "model": "realplasticchair",
+      "position": "-6.1 0 -4.2",
+      "rotation": "0 75 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realplasticchair",
+      "position": "-5.9 0 -2.9",
+      "rotation": "0 115 0",
+      "scale": "1.1 1.1 1.1"
+    }
+  ]
+}

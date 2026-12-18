@@ -1,0 +1,527 @@
+{
+  "id": "evs-nur-my-family",
+  "template": "identify",
+  "stage": "familyroom",
+  "notes": "Meena (the girl of the \"myself\" lesson) shows the class her family in their sitting room. \"Hello kids! I am Meena. Come, meet my family.\" first, Meena alone under MY FAMILY. Then one person at a time, each in their own place in the room, with who they are over the sofa in solid letters and in Hindi on a card: mother, father, grandmother (दादी), grandfather (दादा), brother Raju, big sister Rani, and the baby sitting in the middle of the sofa. Then everyone together where each stood, as a family stands for a photograph, for the last two steps. Everyone is life size. The grandmother is a scan whose arms were brought down (tools/build/grandma.js); the baby was sat down (tools/build/sittingbaby.js). Steps 2, 3 and 6 are the same sentences as in eng-lkg-myself. Words and layout both come from tools/build/myfamily.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 120,
+    "distinctProps": 7,
+    "why": "Eight people (two of them with a moving skeleton) and a furnished room: the room itself, a sofa, an armchair, a rug and a clock, and two plain blocks of flats seen through the window and past the open side, so the room is in a town and not on an empty plain. Each person is placed once and kept in their place for the family picture of the last steps, so nobody is counted twice; the checker counts every one of them at once and twice over for the sun's shadows, but a step before the last two shows one person. A sitting room with a sofa, chairs and a rug is what makes it a home and not a box."
+  },
+  "objects": [
+    {
+      "id": "wordFamilyPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MY",
+        "height": 0.29,
+        "depth": 0.12,
+        "drop": 2,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.878 2.42 -1.5"
+    },
+    {
+      "id": "wordFamily",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FAMILY",
+        "height": 0.29,
+        "depth": 0.12,
+        "drop": 2,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.388 2.42 -1.5"
+    },
+    {
+      "id": "hindiFamily",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मेरा परिवार",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -1.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordMother",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOTHER",
+        "height": 0.3,
+        "depth": 0.12,
+        "drop": 2,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.42 -1.5"
+    },
+    {
+      "id": "hindiMother",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "माँ",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -1.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFather",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FATHER",
+        "height": 0.3,
+        "depth": 0.12,
+        "drop": 2,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.42 -1.5"
+    },
+    {
+      "id": "hindiFather",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पिता",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -1.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGrandmother",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GRANDMOTHER",
+        "height": 0.19,
+        "depth": 0.12,
+        "drop": 2,
+        "color": "#00857a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.42 -1.5"
+    },
+    {
+      "id": "hindiGrandmother",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दादी",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -1.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGrandfather",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GRANDFATHER",
+        "height": 0.21,
+        "depth": 0.12,
+        "drop": 2,
+        "color": "#9c4a12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.42 -1.5"
+    },
+    {
+      "id": "hindiGrandfather",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दादा",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -1.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBrother",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BROTHER",
+        "height": 0.3,
+        "depth": 0.12,
+        "drop": 2,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.42 -1.5"
+    },
+    {
+      "id": "hindiBrother",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भाई",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -1.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSister",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SISTER",
+        "height": 0.3,
+        "depth": 0.12,
+        "drop": 2,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.42 -1.5"
+    },
+    {
+      "id": "hindiSister",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बहन",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -1.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBaby",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BABY",
+        "height": 0.3,
+        "depth": 0.12,
+        "drop": 2,
+        "color": "#5c6bc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.42 -1.5"
+    },
+    {
+      "id": "hindiBaby",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुन्ना",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -1.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "grandfather",
+      "model": "realturbanman",
+      "position": "-1.6 0.012 -1.05",
+      "scale": "0.988 0.988 0.988",
+      "arrive": "pop",
+      "rotation": "0 30 0",
+      "turn": {
+        "period": 11,
+        "swing": 10
+      }
+    },
+    {
+      "id": "grandmother",
+      "model": "realgrandma",
+      "position": "-0.82 0.012 -1.12",
+      "scale": "0.981 0.981 0.981",
+      "arrive": "pop",
+      "rotation": "0 16 0",
+      "turn": {
+        "period": 11,
+        "swing": 10
+      }
+    },
+    {
+      "id": "mother",
+      "model": "realwoman",
+      "position": "0.82 0.012 -1.12",
+      "scale": "0.999 0.999 0.999",
+      "arrive": "pop",
+      "rotation": "0 -16 0",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "father",
+      "model": "realman",
+      "position": "1.62 0.012 -1.05",
+      "scale": "0.999 0.999 0.999",
+      "arrive": "pop",
+      "rotation": "0 -31 0",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "sister",
+      "model": "realbigsister",
+      "position": "-1.22 0.012 -0.5",
+      "scale": "0.998 0.998 0.998",
+      "arrive": "pop",
+      "rotation": "0 29 0",
+      "turn": {
+        "period": 11,
+        "swing": 10
+      }
+    },
+    {
+      "id": "brother",
+      "model": "realboy",
+      "position": "-0.55 0.012 -0.42",
+      "scale": "0.949 0.949 0.949",
+      "arrive": "pop",
+      "rotation": "0 23 0",
+      "turn": {
+        "period": 11,
+        "swing": 10
+      }
+    },
+    {
+      "id": "baby",
+      "model": "realsittingbaby",
+      "position": "0 0.44 -1.688",
+      "scale": "1.002 1.002 1.002",
+      "arrive": "pop"
+    },
+    {
+      "id": "meena",
+      "model": "realgirl",
+      "position": "0.75 0.012 -0.45",
+      "scale": "0.971 0.971 0.971",
+      "arrive": "pop",
+      "rotation": "0 -27 0",
+      "turn": {
+        "period": 11,
+        "swing": 10
+      }
+    }
+  ],
+  "steps": [
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "नमस्ते बच्चो! मैं मीना हूँ। आओ, मेरे परिवार से मिलो।",
+        "en": "Hello kids! I am Meena. Come, meet my family.",
+        "mr": "नमस्ते मुलांनो! मी मीना आहे. चला, माझ्या कुटुंबाला भेटा.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ମୁଁ ମୀନା। ଆସ, ମୋ ପରିବାରକୁ ଭେଟ।"
+      },
+      "audio": "evs-nur-my-family-s01.mp3",
+      "show": [
+        "wordFamilyPart1",
+        "wordFamily",
+        "hindiFamily",
+        "meena"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह मेरी माँ हैं।",
+        "en": "This is my mother.",
+        "mr": "ही माझी आई आहे.",
+        "or": "ଏ ମୋ ମାଆ।"
+      },
+      "audio": "evs-nur-my-family-s02.mp3",
+      "show": [
+        "wordMother",
+        "hindiMother",
+        "mother"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "यह मेरे पिता हैं।",
+        "en": "This is my father.",
+        "mr": "हे माझे बाबा आहेत.",
+        "or": "ଏ ମୋ ବାପା।"
+      },
+      "audio": "evs-nur-my-family-s03.mp3",
+      "show": [
+        "wordFather",
+        "hindiFather",
+        "father"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "यह मेरी दादी हैं।",
+        "en": "This is my grandmother.",
+        "mr": "ही माझी आजी आहे.",
+        "or": "ଏ ମୋ ଜେଜେମା।"
+      },
+      "audio": "evs-nur-my-family-s04.mp3",
+      "show": [
+        "wordGrandmother",
+        "hindiGrandmother",
+        "grandmother"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "यह मेरे दादा हैं।",
+        "en": "This is my grandfather.",
+        "mr": "हे माझे आजोबा आहेत.",
+        "or": "ଏ ମୋ ଜେଜେବାପା।"
+      },
+      "audio": "evs-nur-my-family-s05.mp3",
+      "show": [
+        "wordGrandfather",
+        "hindiGrandfather",
+        "grandfather"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह मेरा भाई राजू है।",
+        "en": "This is my brother, Raju.",
+        "mr": "हा माझा भाऊ राजू आहे.",
+        "or": "ଏ ମୋ ଭାଇ ରାଜୁ।"
+      },
+      "audio": "evs-nur-my-family-s06.mp3",
+      "show": [
+        "wordBrother",
+        "hindiBrother",
+        "brother"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह मेरी बड़ी बहन रानी है।",
+        "en": "This is my big sister, Rani.",
+        "mr": "ही माझी मोठी बहीण राणी आहे.",
+        "or": "ଏ ମୋ ବଡ଼ ଭଉଣୀ ରାଣୀ।"
+      },
+      "audio": "evs-nur-my-family-s07.mp3",
+      "show": [
+        "wordSister",
+        "hindiSister",
+        "sister"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह हमारा मुन्ना है। वह सोफ़े पर बैठा है।",
+        "en": "This is our baby. He is sitting on the sofa.",
+        "mr": "हे आमचं छोटं बाळ आहे. ते सोफ्यावर बसलं आहे.",
+        "or": "ଏ ଆମ ଛୋଟ ଛୁଆ। ସେ ସୋଫା ଉପରେ ବସିଛି।"
+      },
+      "audio": "evs-nur-my-family-s08.mp3",
+      "show": [
+        "wordBaby",
+        "hindiBaby",
+        "baby"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह मेरा परिवार है। हम सब साथ रहते हैं।",
+        "en": "This is my family. We all live together.",
+        "mr": "हे माझं कुटुंब आहे. आम्ही सगळे एकत्र राहतो.",
+        "or": "ଏ ମୋ ପରିବାର। ଆମେ ସମସ୍ତେ ଏକାଠି ରହୁ।"
+      },
+      "audio": "evs-nur-my-family-s09.mp3",
+      "show": [
+        "wordFamilyPart1",
+        "wordFamily",
+        "hindiFamily",
+        "grandfather",
+        "grandmother",
+        "mother",
+        "father",
+        "sister",
+        "brother",
+        "baby",
+        "meena"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "मुझे अपने परिवार से बहुत प्यार है। तुम्हारे परिवार में कौन-कौन है?",
+        "en": "I love my family. Who is in your family?",
+        "mr": "माझं माझ्या कुटुंबावर खूप प्रेम आहे. तुमच्या कुटुंबात कोण कोण आहे?",
+        "or": "ମୁଁ ମୋ ପରିବାରକୁ ବହୁତ ଭଲ ପାଏ। ତୁମ ପରିବାରରେ କିଏ କିଏ ଅଛନ୍ତି?"
+      },
+      "audio": "evs-nur-my-family-s10.mp3",
+      "show": [
+        "wordFamilyPart1",
+        "wordFamily",
+        "hindiFamily",
+        "grandfather",
+        "grandmother",
+        "mother",
+        "father",
+        "sister",
+        "brother",
+        "baby",
+        "meena"
+      ]
+    }
+  ]
+}

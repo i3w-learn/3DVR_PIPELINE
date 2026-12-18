@@ -1,0 +1,1214 @@
+{
+  "id": "evs-ukg-butterfly-life-cycle",
+  "template": "identify",
+  "stage": "paudhnursery",
+  "notes": "The life cycle of a butterfly on one milkweed plant (आक), drawn about seven times life size, in a big clay pot in the middle aisle of a plant nursery. \"Hello kids!\" first, with a monarch butterfly fluttering round the plant. EGG: the butterfly settles on the leaf and leaves an egg there. CATERPILLAR: the egg hatches. EAT: the caterpillar crawls to the edge and bites the leaf away. GROW: it eats on and grows big and fat. PUPA: it hangs from the twig in a J and closes a green case over itself. CHANGE: the case goes dark and clear and the wings show. BUTTERFLY: the case splits and it climbs out. FLY: it dries its wings and flies away. LIFE CYCLE: the four stages round a circle with arrows, each lit as it is named. Covers the sheet's UKG EVS \"Life cycle of a butterfly\". When each thing happens is written in tools/build/butterflycycle.js, to the pace of the voice: change it there.",
+  "budget": {
+    "triangles": 160000,
+    "drawCalls": 170,
+    "distinctProps": 16,
+    "why": "A plant nursery is its rows of potted plants of many kinds (four kinds of pot plant, marigolds, sunflowers, clay pots), the shade houses, the brick walls, a water tank, a shed, a wheelbarrow, a potting table, a bucket and a watering can, and the town over the walls. The plant and everything on it are drawn in code (a few thousand triangles); one butterfly is shown at a time."
+  },
+  "objects": [
+    {
+      "id": "pot",
+      "model": "realclaypot",
+      "position": "0.1 0 -1.15",
+      "scale": "2.4 2.4 2.4",
+      "contact": false
+    },
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LIFE",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.174 2.55 -2.7"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CYCLE",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.479 2.55 -2.7"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जीवन चक्र",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-0.2 2.1 -2.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "plant1",
+      "build": "milkweedlife",
+      "contact": false,
+      "position": "0.1 0.72 -1.15",
+      "params": {
+        "scene": "plant"
+      }
+    },
+    {
+      "id": "flyHello",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "-0.47 2.14 -0.92",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.45
+          }
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.47000000000000003,
+              2.14,
+              -0.92
+            ]
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -0.020000000000000004,
+              2.34,
+              -0.72
+            ]
+          },
+          {
+            "t": 3,
+            "at": [
+              0.63,
+              2.09,
+              -1.07
+            ]
+          },
+          {
+            "t": 4.2,
+            "at": [
+              0.28,
+              1.9100000000000001,
+              -1.32
+            ]
+          },
+          {
+            "t": 5,
+            "at": [
+              0.08,
+              1.79,
+              -1.27
+            ],
+            "stop": true,
+            "yaw": 200
+          },
+          {
+            "t": 7.5,
+            "at": [
+              0.08,
+              1.79,
+              -1.27
+            ],
+            "stop": true,
+            "yaw": 200
+          },
+          {
+            "t": 8.8,
+            "at": [
+              -0.47000000000000003,
+              2.14,
+              -0.92
+            ]
+          }
+        ],
+        "play": [
+          {
+            "t": 0,
+            "move": "flap"
+          },
+          {
+            "t": 4.9,
+            "move": "slow",
+            "fade": 0.4
+          },
+          {
+            "t": 7.4,
+            "move": "flap",
+            "fade": 0.3
+          }
+        ],
+        "loop": [
+          0,
+          8.8
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 0.5
+        }
+      }
+    },
+    {
+      "id": "wordEgg",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EGG",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b0661c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.2 2.55 -2.7"
+    },
+    {
+      "id": "hindiEgg",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंडा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-0.2 2.1 -2.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "plant2",
+      "build": "milkweedlife",
+      "contact": false,
+      "position": "0.1 0.72 -1.15",
+      "params": {
+        "scene": "eggs",
+        "at": 4.2
+      }
+    },
+    {
+      "id": "flyEgg",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "0.08 1.79 -1.27",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.45
+          }
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.08,
+              1.79,
+              -1.27
+            ],
+            "yaw": 200,
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              0.08,
+              1.79,
+              -1.27
+            ],
+            "yaw": 200
+          },
+          {
+            "t": 1.9,
+            "at": [
+              -0.5880000000000001,
+              1.5330000000000001,
+              -0.831
+            ]
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -0.388,
+              1.2730000000000001,
+              -1.061
+            ],
+            "stop": true,
+            "yaw": 150
+          },
+          {
+            "t": 4.1,
+            "at": [
+              -0.388,
+              1.2730000000000001,
+              -1.061
+            ],
+            "stop": true,
+            "yaw": 150
+          },
+          {
+            "t": 5.1,
+            "at": [
+              -0.938,
+              1.733,
+              -0.7809999999999999
+            ]
+          },
+          {
+            "t": 6.800000000000001,
+            "at": [
+              -1.52,
+              3.19,
+              -2.77
+            ]
+          },
+          {
+            "t": 8.6,
+            "at": [
+              -2.92,
+              4.1899999999999995,
+              -5.27
+            ],
+            "stop": true
+          }
+        ],
+        "play": [
+          {
+            "t": 0,
+            "move": "slow"
+          },
+          {
+            "t": 0.5,
+            "move": "flap",
+            "fade": 0.3
+          },
+          {
+            "t": 2.8,
+            "move": "slow",
+            "fade": 0.3
+          },
+          {
+            "t": 4.1,
+            "move": "flap",
+            "fade": 0.2
+          }
+        ],
+        "bob": {
+          "high": 0.02,
+          "every": 0.5
+        }
+      }
+    },
+    {
+      "id": "wordCaterpillar",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CATERPILLAR",
+        "height": 0.32,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1f7a3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.2 2.55 -2.7"
+    },
+    {
+      "id": "hindiCaterpillar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इल्ली",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-0.2 2.1 -2.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "plant3",
+      "build": "milkweedlife",
+      "contact": false,
+      "position": "0.1 0.72 -1.15",
+      "params": {
+        "scene": "hatch",
+        "at": 1.6,
+        "over": 4,
+        "sizeTo": 0.07
+      }
+    },
+    {
+      "id": "wordEat",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EAT",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.2 2.55 -2.7"
+    },
+    {
+      "id": "hindiEat",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खाना",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-0.2 2.1 -2.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "plant4",
+      "build": "milkweedlife",
+      "contact": false,
+      "position": "0.1 0.72 -1.15",
+      "params": {
+        "scene": "eat",
+        "at": 0.5,
+        "over": 9,
+        "bitesFrom": 0,
+        "bitesTo": 6,
+        "sizeFrom": 0.07,
+        "sizeTo": 0.11
+      }
+    },
+    {
+      "id": "wordGrow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GROW",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#00756b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.2 2.55 -2.7"
+    },
+    {
+      "id": "hindiGrow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बढ़ना",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-0.2 2.1 -2.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "plant5",
+      "build": "milkweedlife",
+      "contact": false,
+      "position": "0.1 0.72 -1.15",
+      "params": {
+        "scene": "grow",
+        "at": 0.3,
+        "over": 8,
+        "bitesFrom": 6,
+        "bitesTo": 15,
+        "sizeFrom": 0.11,
+        "sizeTo": 0.3
+      }
+    },
+    {
+      "id": "wordPupa",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PUPA",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2e7d32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.2 2.55 -2.7"
+    },
+    {
+      "id": "hindiPupa",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "प्यूपा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-0.2 2.1 -2.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "plant6",
+      "build": "milkweedlife",
+      "contact": false,
+      "position": "0.1 0.72 -1.15",
+      "params": {
+        "scene": "pupa",
+        "at": 3.5,
+        "over": 4,
+        "bitesTo": 15,
+        "sizeTo": 0.3
+      }
+    },
+    {
+      "id": "wordChange",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CHANGE",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#6a3d9a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.2 2.55 -2.7"
+    },
+    {
+      "id": "hindiChange",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बदलाव",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-0.2 2.1 -2.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "plant7",
+      "build": "milkweedlife",
+      "contact": false,
+      "position": "0.1 0.72 -1.15",
+      "params": {
+        "scene": "change",
+        "at": 1.2,
+        "over": 5,
+        "bitesTo": 15
+      }
+    },
+    {
+      "id": "wordButterfly",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BUTTERFLY",
+        "height": 0.38,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d0581a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.2 2.55 -2.7"
+    },
+    {
+      "id": "hindiButterfly",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तितली",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-0.2 2.1 -2.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "plant8",
+      "build": "milkweedlife",
+      "contact": false,
+      "position": "0.1 0.72 -1.15",
+      "params": {
+        "scene": "emerge",
+        "at": 2.2,
+        "bitesTo": 15
+      }
+    },
+    {
+      "id": "flyOut",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "0.425 1.225 -1.118",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "moves": {
+          "closed": {
+            "clip": "metarig|!",
+            "from": 0.6,
+            "to": 0.6
+          },
+          "dry": {
+            "clip": "metarig|!",
+            "speed": 0.8
+          }
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.425,
+              1.225,
+              -1.118
+            ],
+            "size": 0.01,
+            "yaw": 90,
+            "pitch": 80,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0.425,
+              1.225,
+              -1.118
+            ],
+            "size": 0.01,
+            "yaw": 90,
+            "pitch": 80,
+            "stop": true
+          },
+          {
+            "t": 3.4000000000000004,
+            "at": [
+              0.425,
+              1.121,
+              -1.088
+            ],
+            "size": 0.45,
+            "yaw": 90,
+            "pitch": 80,
+            "stop": true
+          },
+          {
+            "t": 7.7,
+            "at": [
+              0.425,
+              1.121,
+              -1.088
+            ],
+            "size": 1,
+            "yaw": 90,
+            "pitch": 80,
+            "stop": true
+          }
+        ],
+        "play": [
+          {
+            "t": 0,
+            "move": "closed"
+          },
+          {
+            "t": 6.4,
+            "move": "dry",
+            "fade": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordFly",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLY",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c5fc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.2 2.55 -2.7"
+    },
+    {
+      "id": "hindiFly",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उड़ना",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-0.2 2.1 -2.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "plant9",
+      "build": "milkweedlife",
+      "contact": false,
+      "position": "0.1 0.72 -1.15",
+      "params": {
+        "scene": "empty",
+        "bitesTo": 15
+      }
+    },
+    {
+      "id": "flyAway",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "0.425 1.121 -1.088",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "dry": {
+            "clip": "metarig|!",
+            "speed": 0.8
+          }
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.425,
+              1.121,
+              -1.088
+            ],
+            "yaw": 90,
+            "pitch": 80,
+            "stop": true
+          },
+          {
+            "t": 5.2,
+            "at": [
+              0.425,
+              1.121,
+              -1.088
+            ],
+            "yaw": 90,
+            "pitch": 80,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              0.675,
+              1.371,
+              -0.7380000000000001
+            ]
+          },
+          {
+            "t": 7.2,
+            "at": [
+              0.024999999999999967,
+              1.821,
+              -0.4880000000000001
+            ]
+          },
+          {
+            "t": 8.6,
+            "at": [
+              -1.175,
+              2.3209999999999997,
+              -1.488
+            ]
+          },
+          {
+            "t": 10.7,
+            "at": [
+              -3.575,
+              4.621,
+              -7.088
+            ],
+            "stop": true
+          }
+        ],
+        "play": [
+          {
+            "t": 0,
+            "move": "dry"
+          },
+          {
+            "t": 5,
+            "move": "flap",
+            "fade": 0.3
+          }
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 0.45
+        }
+      }
+    },
+    {
+      "id": "wordCycle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LIFE",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.174 3.05 -2.7"
+    },
+    {
+      "id": "wordCycle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CYCLE",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.479 3.05 -2.7"
+    },
+    {
+      "id": "hindiCycle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जीवन चक्र",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-0.2 2.6 -2.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "ring",
+      "build": "lifering",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 1.3 -1.9",
+      "params": {
+        "radius": 0.5,
+        "beats": "0.4,1.2,2.5,3.3",
+        "round": 6.5
+      }
+    },
+    {
+      "id": "stage1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EGG अंडा",
+        "height": 0.085,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -1.85"
+    },
+    {
+      "id": "stage2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CATERPILLAR इल्ली",
+        "height": 0.085,
+        "card": "#fff3b0"
+      },
+      "position": "0.56 1.1 -1.85"
+    },
+    {
+      "id": "stage3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PUPA प्यूपा",
+        "height": 0.085,
+        "card": "#fff3b0"
+      },
+      "position": "0 0.53 -1.85"
+    },
+    {
+      "id": "stage4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BUTTERFLY तितली",
+        "height": 0.085,
+        "card": "#fff3b0"
+      },
+      "position": "-0.56 1.1 -1.85"
+    },
+    {
+      "id": "flyRing",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "-0.5 1.28 -1.88",
+      "scale": "1.5 1.5 1.5",
+      "perform": {
+        "moves": {
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.45
+          }
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.5,
+              1.28,
+              -1.88
+            ],
+            "yaw": 0,
+            "pitch": 70,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.5,
+              1.28,
+              -1.88
+            ],
+            "yaw": 0,
+            "pitch": 70,
+            "stop": true
+          }
+        ],
+        "play": [
+          {
+            "t": 0,
+            "move": "slow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBye1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WELL",
+        "height": 0.37,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.088 3.05 -2.7"
+    },
+    {
+      "id": "wordBye2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DONE",
+        "height": 0.37,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.595 3.05 -2.7"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शाबाश",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-0.2 2.6 -2.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "ring2",
+      "build": "lifering",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 1.3 -1.9",
+      "params": {
+        "radius": 0.5,
+        "beats": "",
+        "round": 0.8
+      }
+    }
+  ],
+  "steps": [
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम देखेंगे कि तितली कैसे बड़ी होती है। इसे जीवन चक्र कहते हैं।",
+        "en": "Hello kids! Today we will see how a butterfly grows. This is its life cycle.",
+        "mr": "नमस्कार मुलांनो! आज आपण पाहूया फुलपाखरू कसे मोठे होते. याला त्याचे जीवनचक्र म्हणतात.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଦେଖିବା ପ୍ରଜାପତି କେମିତି ବଡ଼ ହୁଏ। ଏହାକୁ ତା'ର ଜୀବନ ଚକ୍ର କୁହାଯାଏ।"
+      },
+      "audio": "evs-ukg-butterfly-life-cycle-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "pot",
+        "plant1",
+        "flyHello"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "तितली आक के पत्ते पर एक छोटा सा अंडा देती है। यह अंडा है।",
+        "en": "A butterfly lays a tiny egg on a milkweed leaf. This is an egg.",
+        "mr": "फुलपाखरू रुईच्या पानावर एक छोटेसे अंडे घालते. हे अंडे आहे.",
+        "or": "ପ୍ରଜାପତି ଅରଖ ପତ୍ରରେ ଗୋଟିଏ ଛୋଟ ଅଣ୍ଡା ଦିଏ। ଏହା ଅଣ୍ଡା।"
+      },
+      "audio": "evs-ukg-butterfly-life-cycle-s02.mp3",
+      "show": [
+        "wordEgg",
+        "hindiEgg",
+        "pot",
+        "plant2",
+        "flyEgg"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "देखो! अंडा फूटता है और एक छोटी सी इल्ली बाहर आती है।",
+        "en": "Look! The egg hatches, and a tiny caterpillar comes out.",
+        "mr": "बघा! अंडे फुटते आणि एक छोटीशी अळी बाहेर येते.",
+        "or": "ଦେଖ! ଅଣ୍ଡା ଫୁଟେ, ଆଉ ଗୋଟିଏ ଛୋଟ ଶୁଆପୋକ ବାହାରି ଆସେ।"
+      },
+      "audio": "evs-ukg-butterfly-life-cycle-s03.mp3",
+      "show": [
+        "wordCaterpillar",
+        "hindiCaterpillar",
+        "pot",
+        "plant3"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "इल्ली को बहुत भूख लगी है। वह पत्ता खाती ही जाती है।",
+        "en": "The caterpillar is very hungry. It eats and eats the leaf.",
+        "mr": "अळीला खूप भूक लागली आहे. ती पान खातच राहते.",
+        "or": "ଶୁଆପୋକକୁ ବହୁତ ଭୋକ ଲାଗିଛି। ସେ ପତ୍ର ଖାଉଛି ଆଉ ଖାଉଛି।"
+      },
+      "audio": "evs-ukg-butterfly-life-cycle-s04.mp3",
+      "show": [
+        "wordEat",
+        "hindiEat",
+        "pot",
+        "plant4"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "वह इतना खाती है कि बड़ी और मोटी हो जाती है।",
+        "en": "It eats so much that it grows big and fat.",
+        "mr": "ती इतकी खाते की मोठी आणि जाड होते.",
+        "or": "ସେ ଏତେ ଖାଏ ଯେ ବଡ଼ ଆଉ ମୋଟା ହୋଇଯାଏ।"
+      },
+      "audio": "evs-ukg-butterfly-life-cycle-s05.mp3",
+      "show": [
+        "wordGrow",
+        "hindiGrow",
+        "pot",
+        "plant5"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "अब इल्ली एक टहनी से लटक जाती है और अपने ऊपर एक सख्त हरा खोल बना लेती है। यह प्यूपा है।",
+        "en": "Now the caterpillar hangs from a twig and covers itself in a hard green case. This is a pupa.",
+        "mr": "आता अळी एका फांदीला लटकते आणि स्वतःभोवती एक कडक हिरवे कवच तयार करते. याला प्युपा म्हणतात.",
+        "or": "ଏବେ ଶୁଆପୋକ ଗୋଟିଏ ଡାଳରୁ ଝୁଲିପଡ଼େ ଆଉ ନିଜ ଚାରିପଟେ ଗୋଟିଏ ଶକ୍ତ ସବୁଜ ଖୋଳ ତିଆରି କରେ। ଏହା ପ୍ୟୁପା।"
+      },
+      "audio": "evs-ukg-butterfly-life-cycle-s06.mp3",
+      "show": [
+        "wordPupa",
+        "hindiPupa",
+        "pot",
+        "plant6"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "प्यूपा के अंदर इल्ली बदल रही है। देखो, पंख दिखने लगे!",
+        "en": "Inside the pupa, the caterpillar is changing. Look, you can see the wings!",
+        "mr": "प्युपाच्या आत अळी बदलत आहे. बघा, पंख दिसू लागले!",
+        "or": "ପ୍ୟୁପା ଭିତରେ ଶୁଆପୋକ ବଦଳୁଛି। ଦେଖ, ଡେଣା ଦେଖାଯାଉଛି!"
+      },
+      "audio": "evs-ukg-butterfly-life-cycle-s07.mp3",
+      "show": [
+        "wordChange",
+        "hindiChange",
+        "pot",
+        "plant7"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "प्यूपा खुलता है और बाहर निकलती है एक तितली!",
+        "en": "The pupa opens, and out comes a butterfly!",
+        "mr": "प्युपा उघडतो आणि बाहेर येते एक फुलपाखरू!",
+        "or": "ପ୍ୟୁପା ଖୋଲିଯାଏ, ଆଉ ବାହାରି ଆସେ ଗୋଟିଏ ପ୍ରଜାପତି!"
+      },
+      "audio": "evs-ukg-butterfly-life-cycle-s08.mp3",
+      "show": [
+        "wordButterfly",
+        "hindiButterfly",
+        "pot",
+        "plant8",
+        "flyOut"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "तितली अपने पंख सुखाती है। फिर वह उड़ जाती है!",
+        "en": "The butterfly dries its wings. Then it flies away!",
+        "mr": "फुलपाखरू आपले पंख वाळवते. मग ते उडून जाते!",
+        "or": "ପ୍ରଜାପତି ତା'ର ଡେଣା ଶୁଖାଏ। ତା'ପରେ ସେ ଉଡ଼ିଯାଏ!"
+      },
+      "audio": "evs-ukg-butterfly-life-cycle-s09.mp3",
+      "show": [
+        "wordFly",
+        "hindiFly",
+        "pot",
+        "plant9",
+        "flyAway"
+      ]
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "hi": "अंडा, इल्ली, प्यूपा, तितली। तितली फिर से अंडे देती है, और यह चक्र चलता रहता है। यही है तितली का जीवन चक्र।",
+        "en": "Egg, caterpillar, pupa, butterfly. The butterfly lays eggs again, and it goes round and round. This is the life cycle of a butterfly.",
+        "mr": "अंडे, अळी, प्युपा, फुलपाखरू. फुलपाखरू पुन्हा अंडी घालते, आणि हे चक्र असेच फिरत राहते. हेच फुलपाखराचे जीवनचक्र आहे.",
+        "or": "ଅଣ୍ଡା, ଶୁଆପୋକ, ପ୍ୟୁପା, ପ୍ରଜାପତି। ପ୍ରଜାପତି ପୁଣି ଅଣ୍ଡା ଦିଏ, ଆଉ ଏହା ଘୂରି ଘୂରି ଚାଲେ। ଏହା ହେଉଛି ପ୍ରଜାପତିର ଜୀବନ ଚକ୍ର।"
+      },
+      "audio": "evs-ukg-butterfly-life-cycle-s10.mp3",
+      "show": [
+        "wordCycle1",
+        "wordCycle2",
+        "hindiCycle",
+        "ring",
+        "stage1",
+        "stage2",
+        "stage3",
+        "stage4",
+        "flyRing"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "शाबाश बच्चो! अब तुम जानते हो कि तितली कैसे बड़ी होती है।",
+        "en": "Well done, kids! Now you know how a butterfly grows.",
+        "mr": "शाब्बास मुलांनो! आता तुम्हाला माहीत आहे की फुलपाखरू कसे मोठे होते.",
+        "or": "ବହୁତ ଭଲ ପିଲାମାନେ! ଏବେ ତୁମେ ଜାଣିଲ ପ୍ରଜାପତି କେମିତି ବଡ଼ ହୁଏ।"
+      },
+      "audio": "evs-ukg-butterfly-life-cycle-s11.mp3",
+      "show": [
+        "wordBye1",
+        "wordBye2",
+        "hindiBye",
+        "ring2",
+        "stage1",
+        "stage2",
+        "stage3",
+        "stage4",
+        "flyRing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3151 @@
+{
+  "id": "math-nur-patterns",
+  "template": "identify",
+  "stage": "haat",
+  "notes": "Patterns, laid out on a seller's long table in a village haat. \"Hello kids!\" first, under PATTERNS, over a finished row of red and blue balls. Then five patterns, each building itself one thing at a time in time with the voice, and each ending with a \"?\" in the sixth place while the voice asks \"What comes next?\", and the right thing dropping into it: red ball / blue ball; big pot / small pot; apple / banana; marigold / rose / rose (ABB); teddy / car / duck (ABC). Then a pattern that grows: piles of one, two, three, four toy blocks, and five. The last step clears the table and points at the marigold garland across the stall, orange and yellow again and again: patterns are everywhere. Covers the sheet's Nursery Maths \"Simple patterns\", LKG Maths \"Patterns\" and UKG Maths \"Patterns\". When each thing arrives is written in tools/build/patterns.js (`beat`), to the pace of the voice: change it there. Words, layout and the place all come from that tool.",
+  "budget": {
+    "triangles": 360000,
+    "drawCalls": 180,
+    "distinctProps": 18,
+    "why": "A haat is known by its stalls and what stands round them: the seller's table and cloth stall, a long market stall, two more stalls, an umbrella stall, a potter's pots, a chaat cart, a buffalo, a hay bale, a goat, a rope cot, and mud, thatched and old village houses closing every side so there is no green field. The lesson places every pattern's things at once (the checker counts them all, twice over because of the sun shadows), but a step shows one pattern of six things. The heaviest are the marigolds and roses of the flower pattern (16,000 and 10,000 triangles each), each in its own small pot, shown only in that step; the most any one step draws is about 144,000 with the haat (the flower step), before shadows."
+  },
+  "objects": [
+    {
+      "id": "garland",
+      "model": "realgarland",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 1.378 -3.7",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PATTERNS",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.78 -2.9"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पैटर्न",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.26 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hello1",
+      "model": "realredball",
+      "contact": false,
+      "position": "-1.4 0.76 -1.95",
+      "scale": "1.333 1.333 1.333"
+    },
+    {
+      "id": "hello2",
+      "model": "realblueball",
+      "contact": false,
+      "position": "-0.84 0.76 -1.95",
+      "scale": "1.333 1.333 1.333"
+    },
+    {
+      "id": "hello3",
+      "model": "realredball",
+      "contact": false,
+      "position": "-0.28 0.76 -1.95",
+      "scale": "1.333 1.333 1.333"
+    },
+    {
+      "id": "hello4",
+      "model": "realblueball",
+      "contact": false,
+      "position": "0.28 0.76 -1.95",
+      "scale": "1.333 1.333 1.333"
+    },
+    {
+      "id": "hello5",
+      "model": "realredball",
+      "contact": false,
+      "position": "0.84 0.76 -1.95",
+      "scale": "1.333 1.333 1.333"
+    },
+    {
+      "id": "hello6",
+      "model": "realblueball",
+      "contact": false,
+      "position": "1.4 0.76 -1.95",
+      "scale": "1.333 1.333 1.333"
+    },
+    {
+      "id": "wordColour1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RED",
+        "height": 0.46,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.988 2.78 -2.9"
+    },
+    {
+      "id": "wordColour2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BLUE",
+        "height": 0.46,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c5fc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.78 2.78 -2.9"
+    },
+    {
+      "id": "hindiColour",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लाल नीला",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.26 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "colour1",
+      "model": "realredball",
+      "contact": false,
+      "position": "-1.4 0.76 -1.95",
+      "scale": "1.333 1.333 1.333",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.95,
+            "at": [
+              -1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.11,
+            "at": [
+              -1.4,
+              0.85,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.27,
+            "at": [
+              -1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "colour2",
+      "model": "realblueball",
+      "contact": false,
+      "position": "-0.84 0.76 -1.95",
+      "scale": "1.333 1.333 1.333",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.95,
+            "at": [
+              -0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.11,
+            "at": [
+              -0.84,
+              0.85,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.27,
+            "at": [
+              -0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "colour3",
+      "model": "realredball",
+      "contact": false,
+      "position": "-0.28 0.76 -1.95",
+      "scale": "1.333 1.333 1.333",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.95,
+            "at": [
+              -0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.11,
+            "at": [
+              -0.28,
+              0.85,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.27,
+            "at": [
+              -0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "colour4",
+      "model": "realblueball",
+      "contact": false,
+      "position": "0.28 0.76 -1.95",
+      "scale": "1.333 1.333 1.333",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.95,
+            "at": [
+              0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.11,
+            "at": [
+              0.28,
+              0.85,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.27,
+            "at": [
+              0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "colour5",
+      "model": "realredball",
+      "contact": false,
+      "position": "0.84 0.76 -1.95",
+      "scale": "1.333 1.333 1.333",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.5,
+            "at": [
+              0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.95,
+            "at": [
+              0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 5.11,
+            "at": [
+              0.84,
+              0.85,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 5.27,
+            "at": [
+              0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askColour",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "?",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "1.4 1 -1.95",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 5.7,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 7.25,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 7.4,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "colourAnswer",
+      "model": "realblueball",
+      "contact": false,
+      "position": "1.4 0.76 -1.95",
+      "scale": "1.333 1.333 1.333",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 7.4,
+            "at": [
+              1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 7.85,
+            "at": [
+              1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 8.01,
+            "at": [
+              1.4,
+              0.85,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 8.17,
+            "at": [
+              1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordSize1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BIG",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.144 2.78 -2.9"
+    },
+    {
+      "id": "wordSize2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SMALL",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.647 2.78 -2.9"
+    },
+    {
+      "id": "hindiSize",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बड़ा छोटा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.26 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "size1",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "-1.4 0.76 -1.95",
+      "scale": "1.279 1.279 1.279",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.95,
+            "at": [
+              -1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "size2",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "-0.84 0.76 -1.95",
+      "scale": "0.665 0.665 0.665",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.95,
+            "at": [
+              -0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "size3",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "-0.28 0.76 -1.95",
+      "scale": "1.279 1.279 1.279",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.95,
+            "at": [
+              -0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "size4",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "0.28 0.76 -1.95",
+      "scale": "0.665 0.665 0.665",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.95,
+            "at": [
+              0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "size5",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "0.84 0.76 -1.95",
+      "scale": "1.279 1.279 1.279",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.5,
+            "at": [
+              0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.95,
+            "at": [
+              0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askSize",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "?",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "1.4 1 -1.95",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 5.7,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 7.25,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 7.4,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sizeAnswer",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "1.4 0.76 -1.95",
+      "scale": "0.665 0.665 0.665",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 7.4,
+            "at": [
+              1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 7.85,
+            "at": [
+              1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordFruit1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "APPLE",
+        "height": 0.3,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.005 2.78 -2.9"
+    },
+    {
+      "id": "wordFruit2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BANANA",
+        "height": 0.3,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.749 2.78 -2.9"
+    },
+    {
+      "id": "hindiFruit",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सेब केला",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.26 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "fruit1",
+      "model": "realapple",
+      "contact": false,
+      "position": "-1.4 0.76 -1.95",
+      "scale": "3.75 3.75 3.75",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.95,
+            "at": [
+              -1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fruit2",
+      "model": "realbanana",
+      "contact": false,
+      "position": "-0.84 0.76 -1.95",
+      "scale": "2.421 2.421 2.421",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.3,
+            "at": [
+              -0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fruit3",
+      "model": "realapple",
+      "contact": false,
+      "position": "-0.28 0.76 -1.95",
+      "scale": "3.75 3.75 3.75",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.1,
+            "at": [
+              -0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.55,
+            "at": [
+              -0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fruit4",
+      "model": "realbanana",
+      "contact": false,
+      "position": "0.28 0.76 -1.95",
+      "scale": "2.421 2.421 2.421",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fruit5",
+      "model": "realapple",
+      "contact": false,
+      "position": "0.84 0.76 -1.95",
+      "scale": "3.75 3.75 3.75",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.15,
+            "at": [
+              0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askFruit",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "?",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "1.4 1 -1.95",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 4.8,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 5.1,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.25,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fruitAnswer",
+      "model": "realbanana",
+      "contact": false,
+      "position": "1.4 0.76 -1.95",
+      "scale": "2.421 2.421 2.421",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 6.85,
+            "at": [
+              1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordFlowers",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLOWERS",
+        "height": 0.47,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.78 -2.9"
+    },
+    {
+      "id": "hindiFlowers",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फूल",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.26 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowers1Pot",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "-1.4 0.76 -1.95",
+      "scale": "0.667 0.667 0.667",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.95,
+            "at": [
+              -1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flowers1",
+      "model": "realgenda",
+      "contact": false,
+      "position": "-1.4 0.92 -1.95",
+      "scale": "0.855 0.855 0.855",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.4,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -1.4,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.95,
+            "at": [
+              -1.4,
+              0.92,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flowers2Pot",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "-0.84 0.76 -1.95",
+      "scale": "0.667 0.667 0.667",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.65,
+            "at": [
+              -0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flowers2",
+      "model": "realrose",
+      "contact": false,
+      "position": "-0.84 0.92 -1.95",
+      "scale": "0.84 0.84 0.84",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.84,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -0.84,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.65,
+            "at": [
+              -0.84,
+              0.92,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flowers3Pot",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "-0.28 0.76 -1.95",
+      "scale": "0.667 0.667 0.667",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              -0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.35,
+            "at": [
+              -0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flowers3",
+      "model": "realrose",
+      "contact": false,
+      "position": "-0.28 0.92 -1.95",
+      "scale": "0.84 0.84 0.84",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.28,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              -0.28,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.35,
+            "at": [
+              -0.28,
+              0.92,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flowers4Pot",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "0.28 0.76 -1.95",
+      "scale": "0.667 0.667 0.667",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.45,
+            "at": [
+              0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flowers4",
+      "model": "realgenda",
+      "contact": false,
+      "position": "0.28 0.92 -1.95",
+      "scale": "0.855 0.855 0.855",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.28,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              0.28,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.45,
+            "at": [
+              0.28,
+              0.92,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flowers5Pot",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "0.84 0.76 -1.95",
+      "scale": "0.667 0.667 0.667",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              0.84,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.15,
+            "at": [
+              0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flowers5",
+      "model": "realrose",
+      "contact": false,
+      "position": "0.84 0.92 -1.95",
+      "scale": "0.84 0.84 0.84",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.84,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              0.84,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.15,
+            "at": [
+              0.84,
+              0.92,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askFlowers",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "?",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "1.4 1 -1.95",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 4.8,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 5.1,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.45,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.6,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flowersAnswerPot",
+      "model": "realclaypot",
+      "contact": false,
+      "position": "1.4 0.76 -1.95",
+      "scale": "0.667 0.667 0.667",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 6.6,
+            "at": [
+              1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 7.05,
+            "at": [
+              1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flowersAnswer",
+      "model": "realrose",
+      "contact": false,
+      "position": "1.4 0.92 -1.95",
+      "scale": "0.84 0.84 0.84",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 6.6,
+            "at": [
+              1.4,
+              1.47,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 7.05,
+            "at": [
+              1.4,
+              0.92,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordToys",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOYS",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#00756b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.78 -2.9"
+    },
+    {
+      "id": "hindiToys",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खिलौने",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.26 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "toys1",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "-1.4 0.76 -1.95",
+      "scale": "1.133 1.133 1.133",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 15,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 15,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.95,
+            "at": [
+              -1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 15,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "toys2",
+      "model": "realtoycar",
+      "contact": false,
+      "position": "-0.84 0.76 -1.95",
+      "scale": "1.667 1.667 1.667",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.39,
+              0.76,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": -90,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -0.39,
+              0.76,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": -90,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -0.39,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": -90,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.05,
+            "at": [
+              -0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": -90,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "toys3",
+      "model": "realrubberduck",
+      "contact": false,
+      "position": "-0.28 0.76 -1.95",
+      "scale": "2.038 2.038 2.038",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              -0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.35,
+            "at": [
+              -0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "toys4",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "0.28 0.76 -1.95",
+      "scale": "1.133 1.133 1.133",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 15,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              0.28,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 15,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.45,
+            "at": [
+              0.28,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 15,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "toys5",
+      "model": "realtoycar",
+      "contact": false,
+      "position": "0.84 0.76 -1.95",
+      "scale": "1.667 1.667 1.667",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.29,
+              0.76,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": -90,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              1.29,
+              0.76,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": -90,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.85,
+            "at": [
+              1.29,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": -90,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.55,
+            "at": [
+              0.84,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": -90,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askToys",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "?",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "1.4 1 -1.95",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 4.8,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 5.1,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.25,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              1.4,
+              1,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "toysAnswer",
+      "model": "realrubberduck",
+      "contact": false,
+      "position": "1.4 0.76 -1.95",
+      "scale": "2.038 2.038 2.038",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              1.4,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 6.85,
+            "at": [
+              1.4,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 20,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordGrow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GROWING",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#6a3d9a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.78 -2.9"
+    },
+    {
+      "id": "hindiGrow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बढ़ता पैटर्न",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.26 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "pile1",
+      "build": "blockstack",
+      "contact": false,
+      "params": {
+        "count": 1,
+        "size": 0.15,
+        "colors": "#d6332b"
+      },
+      "position": "-1.12 0.76 -1.95",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.12,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -1.12,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.95,
+            "at": [
+              -1.12,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pile2",
+      "build": "blockstack",
+      "contact": false,
+      "params": {
+        "count": 2,
+        "size": 0.15,
+        "colors": "#d6332b,#f2a900"
+      },
+      "position": "-0.56 0.76 -1.95",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.56,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -0.56,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.05,
+            "at": [
+              -0.56,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pile3",
+      "build": "blockstack",
+      "contact": false,
+      "params": {
+        "count": 3,
+        "size": 0.15,
+        "colors": "#d6332b,#f2a900,#1c6fd0"
+      },
+      "position": "0 0.76 -1.95",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.7,
+            "at": [
+              0,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.15,
+            "at": [
+              0,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pile4",
+      "build": "blockstack",
+      "contact": false,
+      "params": {
+        "count": 4,
+        "size": 0.15,
+        "colors": "#d6332b,#f2a900,#1c6fd0,#2f8f3a"
+      },
+      "position": "0.56 0.76 -1.95",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.56,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.56,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.25,
+            "at": [
+              0.56,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pile5",
+      "build": "blockstack",
+      "contact": false,
+      "params": {
+        "count": 5,
+        "size": 0.15,
+        "colors": "#d6332b,#f2a900,#1c6fd0,#2f8f3a,#7b2fb5"
+      },
+      "position": "1.12 0.76 -1.95",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.12,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 6.9,
+            "at": [
+              1.12,
+              1.31,
+              -1.95
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 7.35,
+            "at": [
+              1.12,
+              0.76,
+              -1.95
+            ],
+            "size": 1,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askGrow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "?",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "1.12 1.16 -1.95",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.12,
+              1.16,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              1.12,
+              1.16,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              1.12,
+              1.16,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.75,
+            "at": [
+              1.12,
+              1.16,
+              -1.95
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.9,
+            "at": [
+              1.12,
+              1.16,
+              -1.95
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम पैटर्न सीखेंगे। पैटर्न बार-बार दोहराया जाता है।",
+        "en": "Hello kids! Today we will learn patterns. A pattern goes on again and again.",
+        "mr": "नमस्कार मुलांनो! आज आपण पॅटर्न शिकूया. पॅटर्न पुन्हा पुन्हा येतो.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ପାଟର୍ନ ଶିଖିବା। ପାଟର୍ନ ବାରମ୍ବାର ଆସେ।"
+      },
+      "audio": "math-nur-patterns-s01.mp3",
+      "show": [
+        "wordTitle",
+        "hindiTitle",
+        "hello1",
+        "hello2",
+        "hello3",
+        "hello4",
+        "hello5",
+        "hello6",
+        "garland"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "लाल गेंद, नीली गेंद, लाल गेंद, नीली गेंद, लाल गेंद। आगे क्या आएगा? नीली गेंद!",
+        "en": "Red ball, blue ball, red ball, blue ball, red ball. What comes next? A blue ball!",
+        "mr": "लाल चेंडू, निळा चेंडू, लाल चेंडू, निळा चेंडू, लाल चेंडू. पुढे काय येईल? निळा चेंडू!",
+        "or": "ନାଲି ବଲ, ନୀଳ ବଲ, ନାଲି ବଲ, ନୀଳ ବଲ, ନାଲି ବଲ। ପରେ କଣ ଆସିବ? ନୀଳ ବଲ!"
+      },
+      "audio": "math-nur-patterns-s02.mp3",
+      "show": [
+        "wordColour1",
+        "wordColour2",
+        "hindiColour",
+        "colour1",
+        "colour2",
+        "colour3",
+        "colour4",
+        "colour5",
+        "askColour",
+        "colourAnswer",
+        "garland"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "बड़ा गमला, छोटा गमला, बड़ा गमला, छोटा गमला, बड़ा गमला। आगे क्या आएगा? छोटा गमला!",
+        "en": "Big pot, small pot, big pot, small pot, big pot. What comes next? A small pot!",
+        "mr": "मोठी कुंडी, लहान कुंडी, मोठी कुंडी, लहान कुंडी, मोठी कुंडी. पुढे काय येईल? लहान कुंडी!",
+        "or": "ବଡ଼ ଟବ, ଛୋଟ ଟବ, ବଡ଼ ଟବ, ଛୋଟ ଟବ, ବଡ଼ ଟବ। ପରେ କଣ ଆସିବ? ଛୋଟ ଟବ!"
+      },
+      "audio": "math-nur-patterns-s03.mp3",
+      "show": [
+        "wordSize1",
+        "wordSize2",
+        "hindiSize",
+        "size1",
+        "size2",
+        "size3",
+        "size4",
+        "size5",
+        "askSize",
+        "sizeAnswer",
+        "garland"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "सेब, केला, सेब, केला, सेब। आगे क्या आएगा? केला!",
+        "en": "Apple, banana, apple, banana, apple. What comes next? A banana!",
+        "mr": "सफरचंद, केळं, सफरचंद, केळं, सफरचंद. पुढे काय येईल? केळं!",
+        "or": "ସେଓ, କଦଳୀ, ସେଓ, କଦଳୀ, ସେଓ। ପରେ କଣ ଆସିବ? କଦଳୀ!"
+      },
+      "audio": "math-nur-patterns-s04.mp3",
+      "show": [
+        "wordFruit1",
+        "wordFruit2",
+        "hindiFruit",
+        "fruit1",
+        "fruit2",
+        "fruit3",
+        "fruit4",
+        "fruit5",
+        "askFruit",
+        "fruitAnswer",
+        "garland"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "नारंगी, लाल, लाल। नारंगी, लाल। आगे क्या आएगा? एक और लाल फूल!",
+        "en": "Orange, red, red. Orange, red. What comes next? Another red flower!",
+        "mr": "केशरी, लाल, लाल. केशरी, लाल. पुढे काय येईल? आणखी एक लाल फूल!",
+        "or": "କମଳା, ନାଲି, ନାଲି। କମଳା, ନାଲି। ପରେ କଣ ଆସିବ? ଆଉ ଏକ ନାଲି ଫୁଲ!"
+      },
+      "audio": "math-nur-patterns-s05.mp3",
+      "show": [
+        "wordFlowers",
+        "hindiFlowers",
+        "flowers1Pot",
+        "flowers1",
+        "flowers2Pot",
+        "flowers2",
+        "flowers3Pot",
+        "flowers3",
+        "flowers4Pot",
+        "flowers4",
+        "flowers5Pot",
+        "flowers5",
+        "askFlowers",
+        "flowersAnswerPot",
+        "flowersAnswer",
+        "garland"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "टेडी, गाड़ी, बत्तख। टेडी, गाड़ी। आगे क्या आएगा? बत्तख!",
+        "en": "Teddy, car, duck. Teddy, car. What comes next? The duck!",
+        "mr": "टेडी, गाडी, बदक. टेडी, गाडी. पुढे काय येईल? बदक!",
+        "or": "ଟେଡି, ଗାଡ଼ି, ବତକ। ଟେଡି, ଗାଡ଼ି। ପରେ କଣ ଆସିବ? ବତକ!"
+      },
+      "audio": "math-nur-patterns-s06.mp3",
+      "show": [
+        "wordToys",
+        "hindiToys",
+        "toys1",
+        "toys2",
+        "toys3",
+        "toys4",
+        "toys5",
+        "askToys",
+        "toysAnswer",
+        "garland"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "एक ब्लॉक, दो ब्लॉक, तीन ब्लॉक, चार ब्लॉक। आगे क्या आएगा? पाँच ब्लॉक! यह पैटर्न बढ़ता जाता है।",
+        "en": "One block, two blocks, three blocks, four blocks. What comes next? Five blocks! This pattern grows.",
+        "mr": "एक ठोकळा, दोन ठोकळे, तीन ठोकळे, चार ठोकळे. पुढे काय येईल? पाच ठोकळे! हा पॅटर्न वाढत जातो.",
+        "or": "ଗୋଟିଏ ବ୍ଲକ, ଦୁଇଟି ବ୍ଲକ, ତିନୋଟି ବ୍ଲକ, ଚାରୋଟି ବ୍ଲକ। ପରେ କଣ ଆସିବ? ପାଞ୍ଚୋଟି ବ୍ଲକ! ଏହି ପାଟର୍ନ ବଢ଼ି ଚାଲେ।"
+      },
+      "audio": "math-nur-patterns-s07.mp3",
+      "show": [
+        "wordGrow",
+        "hindiGrow",
+        "pile1",
+        "pile2",
+        "pile3",
+        "pile4",
+        "pile5",
+        "askGrow",
+        "garland"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "पैटर्न हर जगह हैं! इस माला में नारंगी, पीला, नारंगी, पीला आता है। क्या तुम भी एक पैटर्न बना सकते हो?",
+        "en": "Patterns are everywhere! This garland goes orange, yellow, orange, yellow. Can you make a pattern?",
+        "mr": "पॅटर्न सगळीकडे असतात! या माळेत केशरी, पिवळा, केशरी, पिवळा असं येतं. तुम्ही पण एक पॅटर्न बनवू शकता का?",
+        "or": "ପାଟର୍ନ ସବୁଠି ଅଛି! ଏହି ମାଳରେ କମଳା, ହଳଦିଆ, କମଳା, ହଳଦିଆ ଆସେ। ତୁମେ ବି ଗୋଟିଏ ପାଟର୍ନ ତିଆରି କରିପାରିବ କି?"
+      },
+      "audio": "math-nur-patterns-s08.mp3",
+      "show": [
+        "wordTitle",
+        "hindiTitle",
+        "garland"
+      ]
+    }
+  ]
+}
