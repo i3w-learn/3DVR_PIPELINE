@@ -139,17 +139,17 @@ const HINDI = { 10: 'दस', 9: 'नौ', 8: 'आठ', 7: 'सात', 6: 'छ�
 
 /** The count, step by step: which numbers each step says, and the second each comes up. */
 const COUNT = [
-  { numbers: [10, 9, 8], beat: [0.3, 1.3, 2.3], say: { en: 'Ten. Nine. Eight.', hi: 'दस। नौ। आठ।' } },
-  { numbers: [7, 6, 5, 4], beat: [0.3, 1.3, 2.3, 3.3], say: { en: 'Seven. Six. Five. Four.', hi: 'सात। छह। पाँच। चार।' } },
-  { numbers: [3, 2, 1], beat: [0.3, 1.3, 2.3], say: { en: 'Three. Two. One.', hi: 'तीन। दो। एक।' } },
+  { numbers: [10, 9, 8], beat: [0.1, 0.8, 1.3], say: { en: 'Ten. Nine. Eight.', hi: 'दस। नौ। आठ।' } },
+  { numbers: [7, 6, 5, 4], beat: [0.1, 0.9, 1.6, 2.1], say: { en: 'Seven. Six. Five. Four.', hi: 'सात। छह। पाँच। चार।' } },
+  { numbers: [3, 2, 1], beat: [0.1, 0.85, 1.5], say: { en: 'Three. Two. One.', hi: 'तीन। दो। एक।' } },
 ];
 
 const HELLO = { key: 'Title', word: 'COUNTDOWN', hindi: 'उल्टी गिनती', say: { en: 'Hello kids! The rocket is ready to fly. Let us count back from ten!', hi: 'नमस्ते बच्चो! रॉकेट उड़ने के लिए तैयार है। चलो दस से उल्टी गिनती गिनें!' } };
 const BLAST = { ignite: 0.7, lift: 1.7, say: { en: 'Zero! Blast off! Up goes the rocket!', hi: 'शून्य! रॉकेट ऊपर उड़ चला!' } };
 const GONE = { say: { en: 'Where is the rocket? It has gone up into the sky. Now there are zero rockets here. Zero means nothing.', hi: 'रॉकेट कहाँ है? वह आसमान में उड़ गया। अब यहाँ शून्य रॉकेट हैं। शून्य का मतलब है कुछ नहीं।' } };
-const MANGOES = { beat: [2.8, 3.5, 4.2], say: { en: 'Here is a basket with three mangoes. One, two, three.', hi: 'यह टोकरी है, इसमें तीन आम हैं। एक, दो, तीन।' } };
-const TAKEOUT = { beat: [1.6, 2.6, 3.6], say: { en: 'Let us take them out. Two. One. Zero! The basket is empty.', hi: 'चलो इन्हें बाहर निकालें। दो। एक। शून्य! टोकरी खाली है।' } };
-const NEST = { beat: [2.6, 4.6], say: { en: 'Two birds sit in the nest. One flies away. The other flies away. Zero birds! The nest is empty.', hi: 'घोंसले में दो चिड़ियाँ बैठी हैं। एक उड़ गई। दूसरी भी उड़ गई। शून्य चिड़ियाँ! घोंसला खाली है।' } };
+const MANGOES = { beat: [2.9, 3.45, 3.95], say: { en: 'Here is a basket with three mangoes. One, two, three.', hi: 'यह टोकरी है, इसमें तीन आम हैं। एक, दो, तीन।' } };
+const TAKEOUT = { beat: [1.7, 2.1, 2.5], say: { en: 'Let us take them out. Two. One. Zero! The basket is empty.', hi: 'चलो इन्हें बाहर निकालें। दो। एक। शून्य! टोकरी खाली है।' } };
+const NEST = { beat: [2.3, 3.6], say: { en: 'Two birds sit in the nest. One flies away. The other flies away. Zero birds! The nest is empty.', hi: 'घोंसले में दो चिड़ियाँ बैठी हैं। एक उड़ गई। दूसरी भी उड़ गई। शून्य चिड़ियाँ! घोंसला खाली है।' } };
 const BYE = { say: { en: 'Well done, kids! We counted back from ten to zero. Zero means nothing!', hi: 'शाबाश बच्चो! हमने दस से शून्य तक उल्टी गिनती गिनी। शून्य का मतलब है कुछ नहीं!' } };
 
 /** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */

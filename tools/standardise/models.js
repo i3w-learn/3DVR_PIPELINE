@@ -25,7 +25,7 @@ import sharp from 'sharp';
 import { readSidecar, SidecarError } from '../lib/sidecar.js';
 import { readDocument, writeDocument } from '../lib/gltf-io.js';
 import { applyContract, ContractError } from '../lib/contract.js';
-import { holdInPlace, keepOnlyClips } from '../lib/clips.js';
+import { holdInPlace, keepOnlyClips, thinMorphs } from '../lib/clips.js';
 import { normaliseMaterials } from '../lib/materials.js';
 import { smoothNormals } from '../lib/normals.js';
 import { dropNodes, keepNodes, keepPieces } from '../lib/subset.js';
@@ -98,6 +98,9 @@ async function standardise(id) {
   const subset = dropNodes(document, sidecar.dropNodes);
   subset.dropped.push(...keepNodes(document, sidecar.keepNodes).dropped);
   keepPieces(document, sidecar.keepPieces);
+
+  // A walk baked as a morph frame per tick: keep every Nth (before simplify, which carries targets along).
+  thinMorphs(document, sidecar.morphEvery);
 
   // A figure that arrived in a T-pose gets its arms put down before it is
   // measured: arms out, it is two metres wide and the contract sizes it wrong.

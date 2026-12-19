@@ -1,0 +1,2489 @@
+{
+  "id": "eng-lkg-story-lion-mouse",
+  "template": "identify",
+  "stage": "girjungle",
+  "notes": "The Lion and the Mouse, told in the story pattern of the Thirsty Crow (see tools/build/storycrow.js): \"Hello kids!\" under the title, then one beat of the story a step, each with its key word in solid letters and Hindi on a card, the animals acting it, and the moral last. In a clearing of the Gir jungle in the dry season: the lion sleeps under a big tree; a mouse runs over his back; he wakes, pounces and holds it; it begs, he laughs and lets it go. Later a hunter's net falls on him (only the net is seen, never a hunter); he roars; the mouse runs to the net and bites the ropes, a strand parting at each bite, until there is a hole; the net falls off, he stands, and the mouse rides on his back. Moral: be kind; no one is too small to help. Covers the sheet's LKG English \"Story: The Lion and the Mouse\" and the Hindi \"कहानी: शेर और चूहा\".",
+  "budget": {
+    "triangles": 340000,
+    "drawCalls": 210,
+    "distinctProps": 8,
+    "why": "The checker adds up every object of every step: the lion is placed thirteen times and the mouse eleven (one each per step, because each step plays its own part), and counts them all at once. A step shows one lion, one mouse and at most one net: measured in the browser, the busiest step draws about 92,000 triangles. A Gir clearing is known by its big shade tree, grey rock outcrops and boulders, a fallen log, and the forest beyond; the bare trees and hills are built from numbers. The heavy ones (the shade tree, the rocks) are few and far; the story's own net is built from numbers too."
+  },
+  "objects": [
+    {
+      "id": "lion1",
+      "model": "reallion",
+      "position": "0.05 -0.55 -2.8",
+      "rotation": "0 -42 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "sleep": {
+            "clip": "Unreal Take",
+            "from": 0.05,
+            "to": 0.05
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "sleep"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.012,
+          "every": 3.2
+        }
+      }
+    },
+    {
+      "id": "mouse1",
+      "model": "realfieldmouse",
+      "position": "1.3 0 -2.05",
+      "rotation": "0 -100 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "fidget": {
+            "clip": "SandMouseALL_Idle2"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "fidget"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ],
+            "yaw": -100,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ],
+            "yaw": -70,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ],
+            "yaw": -110,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LION",
+        "height": 0.25,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8a4b0f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.31 2.55 -4.9"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AND",
+        "height": 0.25,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8a4b0f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.669 2.55 -4.9"
+    },
+    {
+      "id": "wordTitle3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOUSE",
+        "height": 0.25,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8a4b0f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.879 2.55 -4.9"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शेर और चूहा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion2",
+      "model": "reallion",
+      "position": "0.05 -0.55 -2.8",
+      "rotation": "0 -42 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "sleep": {
+            "clip": "Unreal Take",
+            "from": 0.05,
+            "to": 0.05
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "sleep"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.012,
+          "every": 3.2
+        }
+      }
+    },
+    {
+      "id": "wordSleep",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SLEEP",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#3b4a8c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.9 2.55 -4.9"
+    },
+    {
+      "id": "hindiSleep",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सोना",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion3",
+      "model": "reallion",
+      "position": "0.05 -0.55 -2.8",
+      "rotation": "0 -42 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "sleep": {
+            "clip": "Unreal Take",
+            "from": 0.05,
+            "to": 0.05
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "sleep"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.012,
+          "every": 3.2
+        }
+      }
+    },
+    {
+      "id": "mouse3",
+      "model": "realfieldmouse",
+      "position": "1.3 0 -2.05",
+      "rotation": "0 -100 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "run": {
+            "clip": "SandMouseALL_Run",
+            "speed": 1.1
+          },
+          "sit": {
+            "clip": "SandMouseALL_Idle"
+          },
+          "fidget": {
+            "clip": "SandMouseALL_Idle2"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "fidget"
+          },
+          {
+            "t": 1.2,
+            "move": "run",
+            "fade": 0.15
+          },
+          {
+            "t": 7.2,
+            "move": "sit",
+            "fade": 0.2
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ],
+            "yaw": -100,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0.886,
+              0,
+              -3.056
+            ]
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.422,
+              0.42,
+              -3.138
+            ],
+            "arc": 0.05
+          },
+          {
+            "t": 3.4,
+            "at": [
+              -0.08,
+              0.42,
+              -2.581
+            ]
+          },
+          {
+            "t": 3.9,
+            "at": [
+              -0.652,
+              0.05,
+              -2.692
+            ]
+          },
+          {
+            "t": 4.5,
+            "at": [
+              -0.426,
+              0,
+              -3.094
+            ]
+          },
+          {
+            "t": 5.1,
+            "at": [
+              0.221,
+              0.42,
+              -2.915
+            ],
+            "arc": 0.05
+          },
+          {
+            "t": 5.9,
+            "at": [
+              -0.214,
+              0.42,
+              -2.432
+            ]
+          },
+          {
+            "t": 6.6,
+            "at": [
+              -0.251,
+              0,
+              -1.793
+            ]
+          },
+          {
+            "t": 7.2,
+            "at": [
+              -0.493,
+              0,
+              -1.674
+            ],
+            "yaw": -20,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordMouse",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOUSE",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#6b5a4a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.9 2.55 -4.9"
+    },
+    {
+      "id": "hindiMouse",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चूहा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion4",
+      "model": "reallion",
+      "position": "0.05 -0.55 -2.8",
+      "rotation": "0 -42 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "sleep": {
+            "clip": "Unreal Take",
+            "from": 0.05,
+            "to": 0.05
+          },
+          "look": {
+            "clip": "Unreal Take",
+            "speed": 0.8
+          },
+          "snarl": {
+            "clip": "Unreal Take",
+            "speed": 1.3
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "sleep"
+          },
+          {
+            "t": 1.3,
+            "move": "look",
+            "fade": 0.4
+          },
+          {
+            "t": 3.2,
+            "move": "snarl",
+            "fade": 0.2
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 1.4,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0.05,
+              -0.3,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 4.4,
+            "at": [
+              0.05,
+              -0.3,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 4.8,
+            "at": [
+              -0.151,
+              -0.3,
+              -2.577
+            ],
+            "yaw": -42,
+            "stop": true,
+            "arc": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "mouse4",
+      "model": "realfieldmouse",
+      "position": "-0.493 0 -1.674",
+      "rotation": "0 -20 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "sit": {
+            "clip": "SandMouseALL_Idle"
+          },
+          "fidget": {
+            "clip": "SandMouseALL_Idle2"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "sit"
+          },
+          {
+            "t": 2.4,
+            "move": "fidget",
+            "fade": 0.15
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.493,
+              0,
+              -1.674
+            ],
+            "yaw": -20,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -0.493,
+              0,
+              -1.674
+            ],
+            "yaw": -20,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -0.493,
+              0,
+              -1.674
+            ],
+            "yaw": 70,
+            "stop": true
+          },
+          {
+            "t": 4.4,
+            "at": [
+              -0.493,
+              0,
+              -1.674
+            ],
+            "yaw": 70,
+            "stop": true
+          },
+          {
+            "t": 4.7,
+            "at": [
+              -0.514,
+              0,
+              -1.531
+            ],
+            "yaw": 40,
+            "stop": true,
+            "arc": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordAngry",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ANGRY",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.9 2.55 -4.9"
+    },
+    {
+      "id": "hindiAngry",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुस्सा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion5",
+      "model": "reallion",
+      "position": "-0.151 -0.3 -2.577",
+      "rotation": "0 -42 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "Unreal Take",
+            "speed": 0.8
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.151,
+              -0.3,
+              -2.577
+            ],
+            "yaw": -42,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "mouse5",
+      "model": "realfieldmouse",
+      "position": "-0.514 0 -1.531",
+      "rotation": "0 40 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "fidget": {
+            "clip": "SandMouseALL_Idle2"
+          },
+          "gnaw": {
+            "clip": "SandMouseALL_Attack",
+            "speed": 1.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "gnaw"
+          },
+          {
+            "t": 2.2,
+            "move": "fidget",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.514,
+              0,
+              -1.531
+            ],
+            "yaw": 40,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -0.514,
+              0,
+              -1.531
+            ],
+            "yaw": 60,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              -0.514,
+              0,
+              -1.531
+            ],
+            "yaw": 40,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "id": "wordPlease",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLEASE",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.9 2.55 -4.9"
+    },
+    {
+      "id": "hindiPlease",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कृपया",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion6",
+      "model": "reallion",
+      "position": "-0.151 -0.3 -2.577",
+      "rotation": "0 -42 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "sleep": {
+            "clip": "Unreal Take",
+            "from": 0.05,
+            "to": 0.05
+          },
+          "look": {
+            "clip": "Unreal Take",
+            "speed": 0.8
+          },
+          "snarl": {
+            "clip": "Unreal Take",
+            "speed": 1.3
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "snarl"
+          },
+          {
+            "t": 2.5,
+            "move": "look",
+            "fade": 0.4
+          },
+          {
+            "t": 8.4,
+            "move": "sleep",
+            "fade": 0.6
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.151,
+              -0.3,
+              -2.577
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              -0.151,
+              -0.3,
+              -2.577
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 5.6,
+            "at": [
+              0.05,
+              -0.3,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 7.6,
+            "at": [
+              0.05,
+              -0.3,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 8.6,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "mouse6",
+      "model": "realfieldmouse",
+      "position": "-0.514 0 -1.531",
+      "rotation": "0 40 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "run": {
+            "clip": "SandMouseALL_Run",
+            "speed": 1.1
+          },
+          "sit": {
+            "clip": "SandMouseALL_Idle"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "sit"
+          },
+          {
+            "t": 5.3,
+            "move": "run",
+            "fade": 0.15
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.514,
+              0,
+              -1.531
+            ],
+            "yaw": 40,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              -0.514,
+              0,
+              -1.531
+            ],
+            "yaw": 40,
+            "stop": true
+          },
+          {
+            "t": 5.8,
+            "at": [
+              -0.172,
+              0,
+              -1.089
+            ]
+          },
+          {
+            "t": 6.6,
+            "at": [
+              0.4,
+              0,
+              -1.6
+            ]
+          },
+          {
+            "t": 7.4,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ]
+          },
+          {
+            "t": 7.7,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ],
+            "yaw": -100,
+            "stop": true
+          },
+          {
+            "t": 8.1,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ],
+            "yaw": -100,
+            "size": 0.001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordLetGo1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LET",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.165 2.55 -4.9"
+    },
+    {
+      "id": "wordLetGo2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GO",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.711 2.55 -4.9"
+    },
+    {
+      "id": "hindiLetGo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोड़ दिया",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion7",
+      "model": "reallion",
+      "position": "0.05 -0.55 -2.8",
+      "rotation": "0 -42 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "sleep": {
+            "clip": "Unreal Take",
+            "from": 0.05,
+            "to": 0.05
+          },
+          "snarl": {
+            "clip": "Unreal Take",
+            "speed": 1.3
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "sleep"
+          },
+          {
+            "t": 3.4,
+            "move": "snarl",
+            "fade": 0.2
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 5.45,
+            "at": [
+              0.05,
+              -0.46,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 5.9,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 6.6,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 7.05,
+            "at": [
+              0.05,
+              -0.46,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 7.5,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 8.2,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 8.65,
+            "at": [
+              0.05,
+              -0.46,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 9.1,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "net7",
+      "build": "lionnet",
+      "contact": false,
+      "params": {
+        "long": 1.55,
+        "wide": 0.75,
+        "high": 0.8,
+        "hole": "45 0.12",
+        "drop": 3,
+        "heave": "5,6.6,8.2"
+      },
+      "position": "0.05 0 -2.8",
+      "rotation": "0 -42 0"
+    },
+    {
+      "id": "wordNet",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NET",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5d4037",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.9 2.55 -4.9"
+    },
+    {
+      "id": "hindiNet",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जाल",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion8",
+      "model": "reallion",
+      "position": "0.05 -0.55 -2.8",
+      "rotation": "0 -42 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "snarl": {
+            "clip": "Unreal Take",
+            "speed": 1.3
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "snarl"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 1.05,
+            "at": [
+              0.05,
+              -0.46,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 2.65,
+            "at": [
+              0.05,
+              -0.46,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 3.1,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 4.25,
+            "at": [
+              0.05,
+              -0.46,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 4.7,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 5.85,
+            "at": [
+              0.05,
+              -0.46,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 6.3,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          }
+        ],
+        "calls": 2.6
+      },
+      "sound": "bigroar.mp3"
+    },
+    {
+      "id": "net8",
+      "build": "lionnet",
+      "contact": false,
+      "params": {
+        "long": 1.55,
+        "wide": 0.75,
+        "high": 0.8,
+        "hole": "45 0.12",
+        "heave": "0.6,2.2,3.8,5.4"
+      },
+      "position": "0.05 0 -2.8",
+      "rotation": "0 -42 0"
+    },
+    {
+      "id": "wordRoar",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROAR",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d84315",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.9 2.55 -4.9"
+    },
+    {
+      "id": "hindiRoar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दहाड़",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion9",
+      "model": "reallion",
+      "position": "0.05 -0.55 -2.8",
+      "rotation": "0 -42 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "Unreal Take",
+            "speed": 0.8
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 1.45,
+            "at": [
+              0.05,
+              -0.46,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 7,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 7.45,
+            "at": [
+              0.05,
+              -0.46,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 7.9,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "net9",
+      "build": "lionnet",
+      "contact": false,
+      "params": {
+        "long": 1.55,
+        "wide": 0.75,
+        "high": 0.8,
+        "hole": "45 0.12",
+        "heave": "1,7"
+      },
+      "position": "0.05 0 -2.8",
+      "rotation": "0 -42 0"
+    },
+    {
+      "id": "mouse9",
+      "model": "realfieldmouse",
+      "position": "1.3 0 -2.05",
+      "rotation": "0 -100 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "run": {
+            "clip": "SandMouseALL_Run",
+            "speed": 1.1
+          },
+          "fidget": {
+            "clip": "SandMouseALL_Idle2"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "fidget"
+          },
+          {
+            "t": 3,
+            "move": "run",
+            "fade": 0.15
+          },
+          {
+            "t": 5.1,
+            "move": "fidget",
+            "fade": 0.2
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ],
+            "yaw": -100,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ],
+            "yaw": -100,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ],
+            "yaw": -100,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              1.3,
+              0,
+              -2.05
+            ],
+            "yaw": -120,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.5,
+              0,
+              -1.6
+            ]
+          },
+          {
+            "t": 4.8,
+            "at": [
+              -0.292,
+              0,
+              -1.493
+            ]
+          },
+          {
+            "t": 5.1,
+            "at": [
+              -0.292,
+              0,
+              -1.493
+            ],
+            "yaw": 165.336,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordHelp",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HELP",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.9 2.55 -4.9"
+    },
+    {
+      "id": "hindiHelp",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मदद",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion10",
+      "model": "reallion",
+      "position": "0.05 -0.55 -2.8",
+      "rotation": "0 -42 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "Unreal Take",
+            "speed": 0.8
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "net10",
+      "build": "lionnet",
+      "contact": false,
+      "params": {
+        "long": 1.55,
+        "wide": 0.75,
+        "high": 0.8,
+        "hole": "45 0.12",
+        "bites": "2,3,4,5,6"
+      },
+      "position": "0.05 0 -2.8",
+      "rotation": "0 -42 0"
+    },
+    {
+      "id": "mouse10",
+      "model": "realfieldmouse",
+      "position": "-0.292 0 -1.493",
+      "rotation": "0 165.336 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "fidget": {
+            "clip": "SandMouseALL_Idle2"
+          },
+          "gnaw": {
+            "clip": "SandMouseALL_Attack",
+            "speed": 1.4
+          }
+        },
+        "play": [
+          {
+            "t": 1.55,
+            "move": "gnaw",
+            "fade": 0.1
+          },
+          {
+            "t": 2.55,
+            "move": "gnaw",
+            "fade": 0.1
+          },
+          {
+            "t": 3.55,
+            "move": "gnaw",
+            "fade": 0.1
+          },
+          {
+            "t": 4.55,
+            "move": "gnaw",
+            "fade": 0.1
+          },
+          {
+            "t": 5.55,
+            "move": "gnaw",
+            "fade": 0.1
+          },
+          {
+            "t": 7,
+            "move": "fidget",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.292,
+              0,
+              -1.493
+            ],
+            "yaw": 165.336,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBite",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BITE",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#00756b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.9 2.55 -4.9"
+    },
+    {
+      "id": "hindiBite",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कुतरना",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion11",
+      "model": "reallion",
+      "position": "0.05 -0.55 -2.8",
+      "rotation": "0 -42 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "Unreal Take",
+            "speed": 0.8
+          },
+          "snarl": {
+            "clip": "Unreal Take",
+            "speed": 1.3
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          },
+          {
+            "t": 3,
+            "move": "snarl",
+            "fade": 0.3
+          },
+          {
+            "t": 5,
+            "move": "look",
+            "fade": 0.4
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              0.05,
+              -0.55,
+              -2.8
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -0.05,
+              0,
+              -2.689
+            ],
+            "yaw": -42,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              -0.05,
+              0,
+              -2.689
+            ],
+            "yaw": -35,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "net11",
+      "build": "lionnet",
+      "contact": false,
+      "params": {
+        "long": 1.55,
+        "wide": 0.75,
+        "high": 0.8,
+        "hole": "45 0.12",
+        "had": 5,
+        "slack": 1
+      },
+      "position": "0.05 0 -2.8",
+      "rotation": "0 -42 0"
+    },
+    {
+      "id": "mouse11",
+      "model": "realfieldmouse",
+      "position": "-0.292 0 -1.493",
+      "rotation": "0 165.336 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "run": {
+            "clip": "SandMouseALL_Run",
+            "speed": 1.1
+          },
+          "sit": {
+            "clip": "SandMouseALL_Idle"
+          },
+          "fidget": {
+            "clip": "SandMouseALL_Idle2"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "fidget"
+          },
+          {
+            "t": 0.3,
+            "move": "run",
+            "fade": 0.1
+          },
+          {
+            "t": 1.4,
+            "move": "sit",
+            "fade": 0.2
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.292,
+              0,
+              -1.493
+            ],
+            "yaw": 165.336,
+            "stop": true
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -0.292,
+              0,
+              -1.493
+            ],
+            "yaw": 165.336,
+            "stop": true
+          },
+          {
+            "t": 1.1,
+            "at": [
+              0.5,
+              0,
+              -1.45
+            ]
+          },
+          {
+            "t": 1.4,
+            "at": [
+              0.5,
+              0,
+              -1.45
+            ],
+            "yaw": -80,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordFree",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FREE",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#f57c00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.9 2.55 -4.9"
+    },
+    {
+      "id": "hindiFree",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आज़ाद",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "netOff",
+      "build": "lionnet",
+      "contact": false,
+      "params": {
+        "long": 1.55,
+        "wide": 0.75,
+        "high": 0.8,
+        "hole": "45 0.12",
+        "had": 5,
+        "slack": 0
+      },
+      "position": "0.05 0 -2.8",
+      "rotation": "0 -42 0"
+    },
+    {
+      "id": "lion12",
+      "model": "reallion",
+      "position": "-0.05 0 -2.689",
+      "rotation": "0 -35 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "Unreal Take",
+            "speed": 0.8
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.05,
+              0,
+              -2.689
+            ],
+            "yaw": -35,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "mouse12",
+      "model": "realfieldmouse",
+      "position": "0.5 0 -1.45",
+      "rotation": "0 -80 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "run": {
+            "clip": "SandMouseALL_Run",
+            "speed": 1.1
+          },
+          "sit": {
+            "clip": "SandMouseALL_Idle"
+          },
+          "fidget": {
+            "clip": "SandMouseALL_Idle2"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "sit"
+          },
+          {
+            "t": 3,
+            "move": "run",
+            "fade": 0.15
+          },
+          {
+            "t": 4.6,
+            "move": "fidget",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.5,
+              0,
+              -1.45
+            ],
+            "yaw": -80,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              0.5,
+              0,
+              -1.45
+            ],
+            "yaw": -80,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.351,
+              0,
+              -2.462
+            ]
+          },
+          {
+            "t": 4.4,
+            "at": [
+              -0.03,
+              0.95,
+              -2.669
+            ],
+            "yaw": -42,
+            "arc": 0.25,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              -0.03,
+              0.95,
+              -2.669
+            ],
+            "yaw": -35,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordFriends",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FRIENDS",
+        "height": 0.51,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.9 2.55 -4.9"
+    },
+    {
+      "id": "hindiFriends",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दोस्त",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion13",
+      "model": "reallion",
+      "position": "-0.05 0 -2.689",
+      "rotation": "0 -35 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "Unreal Take",
+            "speed": 0.8
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.05,
+              0,
+              -2.689
+            ],
+            "yaw": -35,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "mouse13",
+      "model": "realfieldmouse",
+      "position": "-0.03 0.95 -2.669",
+      "rotation": "0 -35 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "fidget": {
+            "clip": "SandMouseALL_Idle2"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "fidget"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.03,
+              0.95,
+              -2.669
+            ],
+            "yaw": -35,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          7
+        ]
+      }
+    },
+    {
+      "id": "wordMoral1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BE",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2e7d32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.281 2.55 -4.9"
+    },
+    {
+      "id": "wordMoral2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "KIND",
+        "height": 0.55,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2e7d32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.524 2.55 -4.9"
+    },
+    {
+      "id": "hindiMoral",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दयालु बनो",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.97 -4.9",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कहानी सुनें। इसका नाम है शेर और चूहा।",
+        "en": "Hello kids! Let us hear a story. It is called The Lion and the Mouse.",
+        "mr": "नमस्कार मुलांनो! चला, एक गोष्ट ऐकूया. तिचे नाव आहे सिंह आणि उंदीर.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଚାଲ ଏକ ଗପ ଶୁଣିବା। ଏହାର ନାମ ସିଂହ ଓ ମୂଷା।"
+      },
+      "audio": "eng-lkg-story-lion-mouse-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "wordTitle3",
+        "hindiTitle",
+        "lion1",
+        "mouse1"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "एक गर्म दोपहर, जंगल में एक बड़ा शेर पेड़ के नीचे सो रहा था।",
+        "en": "One hot afternoon, a big lion was sleeping under a tree in the jungle.",
+        "mr": "एका उन्हाळी दुपारी, जंगलात एक मोठा सिंह झाडाखाली झोपला होता.",
+        "or": "ଗୋଟିଏ ଗରମ ଅପରାହ୍ନରେ, ଜଙ୍ଗଲରେ ଗୋଟିଏ ବଡ଼ ସିଂହ ଗଛ ତଳେ ଶୋଇଥିଲା।"
+      },
+      "audio": "eng-lkg-story-lion-mouse-s02.mp3",
+      "show": [
+        "wordSleep",
+        "hindiSleep",
+        "lion2"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "एक छोटा चूहा खेलने निकला। वह शेर के ऊपर इधर-उधर दौड़ने लगा!",
+        "en": "A little mouse came out to play. He ran up and down, right over the lion!",
+        "mr": "एक छोटा उंदीर खेळायला बाहेर आला. तो सिंहाच्या अंगावरून इकडे-तिकडे पळू लागला!",
+        "or": "ଗୋଟିଏ ଛୋଟ ମୂଷା ଖେଳିବାକୁ ବାହାରିଲା। ସେ ସିଂହ ଦେହ ଉପରେ ଏଣେ ତେଣେ ଦୌଡ଼ିଲା!"
+      },
+      "audio": "eng-lkg-story-lion-mouse-s03.mp3",
+      "show": [
+        "wordMouse",
+        "hindiMouse",
+        "lion3",
+        "mouse3"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "शेर जाग गया। उसे गुस्सा आया! उसने अपने बड़े पंजे से छोटे चूहे को पकड़ लिया।",
+        "en": "The lion woke up. He was angry! He caught the little mouse with his big paw.",
+        "mr": "सिंह जागा झाला. त्याला राग आला! त्याने आपल्या मोठ्या पंजाने छोट्या उंदराला पकडले.",
+        "or": "ସିଂହ ଉଠିପଡ଼ିଲା। ତାକୁ ରାଗ ହେଲା! ସେ ନିଜ ବଡ଼ ପଞ୍ଝାରେ ଛୋଟ ମୂଷାକୁ ଧରିପକାଇଲା।"
+      },
+      "audio": "eng-lkg-story-lion-mouse-s04.mp3",
+      "show": [
+        "wordAngry",
+        "hindiAngry",
+        "lion4",
+        "mouse4"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "चूहा बोला, \"कृपया मुझे छोड़ दो। एक दिन मैं तुम्हारी मदद करूँगा।\"",
+        "en": "\"Please let me go,\" said the mouse. \"One day, I will help you.\"",
+        "mr": "उंदीर म्हणाला, \"कृपया मला सोडा. एक दिवस मी तुमची मदत करेन.\"",
+        "or": "ମୂଷା କହିଲା, \"ଦୟାକରି ମୋତେ ଛାଡ଼ିଦିଅ। ଦିନେ ମୁଁ ତୁମକୁ ସାହାଯ୍ୟ କରିବି।\""
+      },
+      "audio": "eng-lkg-story-lion-mouse-s05.mp3",
+      "show": [
+        "wordPlease",
+        "hindiPlease",
+        "lion5",
+        "mouse5"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "शेर हँसा। \"एक छोटा चूहा मेरी क्या मदद करेगा?\" पर उसने चूहे को छोड़ दिया।",
+        "en": "The lion laughed. \"How can a little mouse help me?\" But he let the mouse go.",
+        "mr": "सिंह हसला. \"एवढासा उंदीर माझी काय मदत करणार?\" पण त्याने उंदराला सोडून दिले.",
+        "or": "ସିଂହ ହସିଲା। \"ଛୋଟିଆ ମୂଷାଟିଏ ମୋତେ କ'ଣ ସାହାଯ୍ୟ କରିବ?\" କିନ୍ତୁ ସେ ମୂଷାକୁ ଛାଡ଼ିଦେଲା।"
+      },
+      "audio": "eng-lkg-story-lion-mouse-s06.mp3",
+      "show": [
+        "wordLetGo1",
+        "wordLetGo2",
+        "hindiLetGo",
+        "lion6",
+        "mouse6"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "कुछ दिन बाद, शेर पर शिकारी का जाल गिरा। शेर फँस गया! वह बाहर नहीं निकल पाया।",
+        "en": "Some days later, a hunter's net fell on the lion. He was caught! He could not get out.",
+        "mr": "काही दिवसांनी, सिंहावर शिकाऱ्याचे जाळे पडले. सिंह अडकला! त्याला बाहेर पडता येईना.",
+        "or": "କିଛି ଦିନ ପରେ, ସିଂହ ଉପରେ ଶିକାରୀର ଜାଲ ପଡ଼ିଲା। ସିଂହ ଫସିଗଲା! ସେ ବାହାରି ପାରିଲା ନାହିଁ।"
+      },
+      "audio": "eng-lkg-story-lion-mouse-s07.mp3",
+      "show": [
+        "wordNet",
+        "hindiNet",
+        "lion7",
+        "net7"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "शेर मदद के लिए ज़ोर-ज़ोर से दहाड़ने लगा।",
+        "en": "The lion roared and roared for help.",
+        "mr": "मदतीसाठी सिंह जोरजोरात गर्जना करू लागला.",
+        "or": "ସାହାଯ୍ୟ ପାଇଁ ସିଂହ ଜୋର ଜୋରରେ ଗର୍ଜିବାକୁ ଲାଗିଲା।"
+      },
+      "audio": "eng-lkg-story-lion-mouse-s08.mp3",
+      "show": [
+        "wordRoar",
+        "hindiRoar",
+        "lion8",
+        "net8"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "छोटे चूहे ने उसकी आवाज़ सुनी। वह दौड़कर शेर के पास आया और बोला, \"मैं तुम्हारी मदद करूँगा!\"",
+        "en": "The little mouse heard him. He ran to the lion and said, \"I will help you!\"",
+        "mr": "छोट्या उंदराने त्याचा आवाज ऐकला. तो धावत सिंहाकडे आला आणि म्हणाला, \"मी तुमची मदत करेन!\"",
+        "or": "ଛୋଟ ମୂଷା ତାର ଡାକ ଶୁଣିଲା। ସେ ଦୌଡ଼ି ସିଂହ ପାଖକୁ ଆସି କହିଲା, \"ମୁଁ ତୁମକୁ ସାହାଯ୍ୟ କରିବି!\""
+      },
+      "audio": "eng-lkg-story-lion-mouse-s09.mp3",
+      "show": [
+        "wordHelp",
+        "hindiHelp",
+        "lion9",
+        "net9",
+        "mouse9"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "उसने अपने तेज़ दाँतों से रस्सियाँ कुतर दीं। कट, कट, कट! उसने एक बड़ा छेद बना दिया।",
+        "en": "He bit the ropes with his sharp teeth. Snip, snip, snip! He made a big hole.",
+        "mr": "त्याने आपल्या धारदार दातांनी दोऱ्या कुरतडल्या. कट, कट, कट! त्याने मोठे भोक पाडले.",
+        "or": "ସେ ନିଜ ଧାରୁଆ ଦାନ୍ତରେ ଦଉଡ଼ି କାଟିଲା। କଟ, କଟ, କଟ! ସେ ଗୋଟିଏ ବଡ଼ କଣା କରିଦେଲା।"
+      },
+      "audio": "eng-lkg-story-lion-mouse-s10.mp3",
+      "show": [
+        "wordBite",
+        "hindiBite",
+        "lion10",
+        "net10",
+        "mouse10"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "शेर जाल से बाहर आ गया। वह आज़ाद हो गया!",
+        "en": "The lion came out of the net. He was free!",
+        "mr": "सिंह जाळ्यातून बाहेर आला. तो मुक्त झाला!",
+        "or": "ସିଂହ ଜାଲରୁ ବାହାରି ଆସିଲା। ସେ ମୁକ୍ତ ହୋଇଗଲା!"
+      },
+      "audio": "eng-lkg-story-lion-mouse-s11.mp3",
+      "show": [
+        "wordFree",
+        "hindiFree",
+        "lion11",
+        "net11",
+        "mouse11"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "शेर बोला, \"धन्यवाद, छोटे दोस्त!\" उस दिन से वे अच्छे दोस्त बन गए।",
+        "en": "\"Thank you, little friend!\" said the lion. From that day, they were good friends.",
+        "mr": "सिंह म्हणाला, \"धन्यवाद, छोट्या मित्रा!\" त्या दिवसापासून ते चांगले मित्र झाले.",
+        "or": "ସିଂହ କହିଲା, \"ଧନ୍ୟବାଦ, ଛୋଟ ବନ୍ଧୁ!\" ସେହି ଦିନଠାରୁ ସେମାନେ ଭଲ ବନ୍ଧୁ ହୋଇଗଲେ।"
+      },
+      "audio": "eng-lkg-story-lion-mouse-s12.mp3",
+      "show": [
+        "wordFriends",
+        "hindiFriends",
+        "netOff",
+        "lion12",
+        "mouse12"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "सब पर दया करो। कोई भी मदद करने के लिए छोटा नहीं होता। भलाई कभी बेकार नहीं जाती।",
+        "en": "Be kind to everyone. No one is too small to help. A kindness is never wasted.",
+        "mr": "सर्वांशी दयाळूपणे वागा. मदत करायला कोणीही लहान नसतो. केलेला चांगुलपणा कधीच वाया जात नाही.",
+        "or": "ସମସ୍ତଙ୍କ ପ୍ରତି ଦୟାଳୁ ହୁଅ। ସାହାଯ୍ୟ କରିବାକୁ କେହି ଛୋଟ ନୁହେଁ। ଭଲ କାମ କେବେ ବୃଥା ଯାଏ ନାହିଁ।"
+      },
+      "audio": "eng-lkg-story-lion-mouse-s13.mp3",
+      "show": [
+        "wordMoral1",
+        "wordMoral2",
+        "hindiMoral",
+        "netOff",
+        "lion13",
+        "mouse13"
+      ]
+    }
+  ]
+}

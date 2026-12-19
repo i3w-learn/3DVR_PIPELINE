@@ -1,0 +1,904 @@
+{
+  "id": "eng-ukg-describing-words",
+  "template": "identify",
+  "stage": "chidiyaghar",
+  "notes": "Describing words, on a walk through a city zoo (app/stages/chidiyaghar.json). \"Hello kids!\": a girl and a boy wave. Then each word with a thing that shows it: the BIG elephant walks up its yard and trumpets (the girl points); a SMALL mouse darts across the walk; the TALL giraffe by its tree (the boy points up); on the kiosk counter a RED apple, HOT tea with steam rising, a COLD ice cream with cold mist rolling down (the child is walked up to the counter); a SOFT pillow on the bench that the girl pats and that squashes under her hand; a HARD stone the boy knocks on; a HAPPY girl jumping and clapping; and all four children wave goodbye. Each word hangs over its scene: the word in solid letters, a sentence on a white card (\"The elephant is big.\"), its Hindi on a yellow card. What the children do on each step is `wordfolk` in app/stages/chidiyaghar.json (app/src/builders/wordfolk.js). Words, layout and the place all come from tools/build/describingwords.js: change them there.",
+  "budget": {
+    "distinctProps": 16,
+    "maxTriangles": 140000,
+    "why": "A zoo walk is known by its things: railings, yards with rocks and trees, the walls, a kiosk, a bench, lamps, and the animals the lesson names on their own steps. Not in the checker's sum, because they are built and not placed: the children (about 6,000 triangles each; a page shows one to four), the pillow and the buildings."
+  },
+  "objects": [
+    {
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DESCRIBING",
+        "height": 0.18,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.545 2.6 -4.7"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WORDS",
+        "height": 0.18,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.945 2.6 -4.7"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "विशेषण",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBig",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BIG",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#5b3fa0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.4 2.6 -5.2"
+    },
+    {
+      "id": "lineBig",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The elephant is big.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0.4 2.08 -5.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBig",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बड़ा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0.4 1.66 -5.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "elephant",
+      "model": "realelephant",
+      "position": "-9.1 0 -13.6",
+      "scale": "1.009 1.009 1.009",
+      "contact": false,
+      "perform": {
+        "calls": 6.4,
+        "moves": {
+          "walk": {
+            "clip": "Loco_WalkSlow",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Stand_01",
+            "speed": 0.75
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk"
+          },
+          {
+            "t": 5.7,
+            "move": "stand",
+            "fade": 0.6
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -9.1,
+              0,
+              -13.6
+            ]
+          },
+          {
+            "t": 5,
+            "at": [
+              -6,
+              0,
+              -9.9
+            ]
+          },
+          {
+            "t": 6,
+            "at": [
+              -5.6,
+              0,
+              -9.6
+            ],
+            "yaw": 70,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -5.6,
+              0,
+              -9.6
+            ],
+            "yaw": 70,
+            "stop": true
+          }
+        ]
+      },
+      "sound": "elephant.mp3"
+    },
+    {
+      "id": "wordSmall",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SMALL",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f7f86",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineSmall",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The mouse is small.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiSmall",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोटा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "mouse",
+      "model": "mouse",
+      "position": "-2.6 0 -2.2",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "bob": {
+          "high": 0.006,
+          "every": 0.25
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.6,
+              0,
+              -2.2
+            ]
+          },
+          {
+            "t": 1,
+            "at": [
+              -1.6,
+              0,
+              -2.35
+            ],
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -1.6,
+              0,
+              -2.35
+            ],
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              -0.4,
+              0,
+              -2.25
+            ],
+            "stop": true
+          },
+          {
+            "t": 3.3,
+            "at": [
+              -0.4,
+              0,
+              -2.25
+            ],
+            "stop": true
+          },
+          {
+            "t": 4.1,
+            "at": [
+              0.25,
+              0,
+              -2.4
+            ],
+            "yaw": 120,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0.25,
+              0,
+              -2.4
+            ],
+            "yaw": 120,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordTall",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TALL",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1 2.6 -5"
+    },
+    {
+      "id": "lineTall",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The giraffe is tall.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "-1 2.08 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTall",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लंबा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-1 1.66 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "giraffe",
+      "model": "realgiraffe",
+      "position": "5.6 0 -11",
+      "rotation": "0 -75 0",
+      "clip": "Take 01",
+      "clipSpeed": 0.7,
+      "arrive": "fade",
+      "contact": false
+    },
+    {
+      "id": "wordRed",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RED",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d42a1f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2 2.6 -4.3"
+    },
+    {
+      "id": "lineRed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The apple is red.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "2 2.08 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiRed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लाल",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "2 1.66 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "apple",
+      "model": "realapple",
+      "position": "2 0.8 -2.55",
+      "rotation": "0 0 0",
+      "scale": "3.2 3.2 3.2",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 8,
+        "swing": 40
+      }
+    },
+    {
+      "id": "wordHot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOT",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2 2.6 -4.3"
+    },
+    {
+      "id": "lineHot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The tea is hot.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "2 2.08 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiHot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गरम",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "2 1.66 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "tea",
+      "model": "realteacup",
+      "position": "2 0.8 -2.55",
+      "rotation": "0 -30 0",
+      "scale": "4 4 4",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "teaSteam",
+      "build": "steam",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.2,
+        "height": 0.7,
+        "size": 0.14,
+        "puffs": 12,
+        "life": 2.6,
+        "opacity": 0.85
+      },
+      "position": "2 1.02 -2.55"
+    },
+    {
+      "id": "wordCold",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COLD",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2 2.6 -4.3"
+    },
+    {
+      "id": "lineCold",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The ice cream is cold.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "2 2.08 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiCold",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ठंडा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "2 1.66 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "iceCream",
+      "model": "realicecream",
+      "position": "2 0.8 -2.55",
+      "rotation": "0 20 0",
+      "scale": "2.4 2.4 2.4",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "iceMist",
+      "build": "steam",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.16,
+        "height": 0.5,
+        "size": 0.16,
+        "puffs": 14,
+        "life": 3.2,
+        "opacity": 0.95,
+        "sink": true,
+        "color": "#9fd6ff"
+      },
+      "position": "2 1.28 -2.55"
+    },
+    {
+      "id": "wordSoft",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SOFT",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.1 2.6 -4.6"
+    },
+    {
+      "id": "lineSoft",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The pillow is soft.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "-2.1 2.08 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiSoft",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नरम",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-2.1 1.66 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHard",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HARD",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#5a5f66",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineHard",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The stone is hard.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiHard",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कठोर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHappy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HAPPY",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineHappy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The girl is happy.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiHappy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खुश",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordByePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DESCRIBING",
+        "height": 0.18,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.545 2.6 -4.7"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WORDS",
+        "height": 0.18,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.945 2.6 -4.7"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "विशेषण",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "नमस्ते बच्चो! विशेषण शब्द बताते हैं कि कोई चीज़ कैसी दिखती है या कैसी लगती है। चलो देखें!",
+        "en": "Hello kids! Describing words tell us how something looks or feels. Let's look!",
+        "mr": "नमस्कार मुलांनो! विशेषणं सांगतात की एखादी गोष्ट कशी दिसते किंवा कशी वाटते. चला, पाहूया!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ବିଶେଷଣ ଶବ୍ଦ କହେ କୌଣସି ଜିନିଷ କେମିତି ଦେଖାଯାଏ ବା କେମିତି ଲାଗେ। ଚାଲ ଦେଖିବା!"
+      },
+      "audio": "eng-ukg-describing-words-s01.mp3",
+      "show": [
+        "wordHelloPart1",
+        "wordHello",
+        "hindiHello"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "हाथी बड़ा है। बड़ा!",
+        "en": "The elephant is big. Big!",
+        "mr": "हत्ती मोठा आहे. मोठा!",
+        "or": "ହାତୀ ବଡ଼। ବଡ଼!"
+      },
+      "audio": "eng-ukg-describing-words-s02.mp3",
+      "show": [
+        "wordBig",
+        "lineBig",
+        "hindiBig",
+        "elephant"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "चूहा छोटा है। छोटा!",
+        "en": "The mouse is small. Small!",
+        "mr": "उंदीर लहान आहे. लहान!",
+        "or": "ମୂଷା ଛୋଟ। ଛୋଟ!"
+      },
+      "audio": "eng-ukg-describing-words-s03.mp3",
+      "show": [
+        "wordSmall",
+        "lineSmall",
+        "hindiSmall",
+        "mouse"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "जिराफ़ लंबा है। लंबा!",
+        "en": "The giraffe is tall. Tall!",
+        "mr": "जिराफ उंच आहे. उंच!",
+        "or": "ଜିରାଫ ଡେଙ୍ଗା। ଡେଙ୍ଗା!"
+      },
+      "audio": "eng-ukg-describing-words-s04.mp3",
+      "show": [
+        "wordTall",
+        "lineTall",
+        "hindiTall",
+        "giraffe"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "सेब लाल है। लाल!",
+        "en": "The apple is red. Red!",
+        "mr": "सफरचंद लाल आहे. लाल!",
+        "or": "ସେଓ ନାଲି। ନାଲି!"
+      },
+      "audio": "eng-ukg-describing-words-s05.mp3",
+      "show": [
+        "wordRed",
+        "lineRed",
+        "hindiRed",
+        "apple"
+      ],
+      "stand": "1.3 0 -0.7"
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "चाय गरम है। गरम!",
+        "en": "The tea is hot. Hot!",
+        "mr": "चहा गरम आहे. गरम!",
+        "or": "ଚା ଗରମ। ଗରମ!"
+      },
+      "audio": "eng-ukg-describing-words-s06.mp3",
+      "show": [
+        "wordHot",
+        "lineHot",
+        "hindiHot",
+        "tea",
+        "teaSteam"
+      ],
+      "stand": "1.3 0 -0.7"
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "आइसक्रीम ठंडी है। ठंडी!",
+        "en": "The ice cream is cold. Cold!",
+        "mr": "आईस्क्रीम थंड आहे. थंड!",
+        "or": "ଆଇସକ୍ରିମ ଥଣ୍ଡା। ଥଣ୍ଡା!"
+      },
+      "audio": "eng-ukg-describing-words-s07.mp3",
+      "show": [
+        "wordCold",
+        "lineCold",
+        "hindiCold",
+        "iceCream",
+        "iceMist"
+      ],
+      "stand": "1.3 0 -0.7"
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "तकिया नरम है। नरम!",
+        "en": "The pillow is soft. Soft!",
+        "mr": "उशी मऊ आहे. मऊ!",
+        "or": "ତକିଆ ନରମ। ନରମ!"
+      },
+      "audio": "eng-ukg-describing-words-s08.mp3",
+      "show": [
+        "wordSoft",
+        "lineSoft",
+        "hindiSoft"
+      ],
+      "stand": "-1.3 0 -0.6"
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "पत्थर कठोर है। कठोर!",
+        "en": "The stone is hard. Hard!",
+        "mr": "दगड कठीण आहे. कठीण!",
+        "or": "ପଥର ଟାଣ। ଟାଣ!"
+      },
+      "audio": "eng-ukg-describing-words-s09.mp3",
+      "show": [
+        "wordHard",
+        "lineHard",
+        "hindiHard"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "लड़की खुश है। खुश!",
+        "en": "The girl is happy. Happy!",
+        "mr": "मुलगी आनंदी आहे. आनंदी!",
+        "or": "ଝିଅଟି ଖୁସି। ଖୁସି!"
+      },
+      "audio": "eng-ukg-describing-words-s10.mp3",
+      "show": [
+        "wordHappy",
+        "lineHappy",
+        "hindiHappy"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "बड़ा, छोटा, लंबा, लाल, गरम, ठंडा, नरम, कठोर, खुश। ये विशेषण शब्द हैं!",
+        "en": "Big, small, tall, red, hot, cold, soft, hard, happy. These are describing words!",
+        "mr": "मोठा, लहान, उंच, लाल, गरम, थंड, मऊ, कठीण, आनंदी. ही विशेषणं आहेत!",
+        "or": "ବଡ଼, ଛୋଟ, ଡେଙ୍ଗା, ନାଲି, ଗରମ, ଥଣ୍ଡା, ନରମ, ଟାଣ, ଖୁସି। ଏଗୁଡ଼ିକ ବିଶେଷଣ ଶବ୍ଦ!"
+      },
+      "audio": "eng-ukg-describing-words-s11.mp3",
+      "show": [
+        "wordByePart1",
+        "wordBye",
+        "hindiBye"
+      ]
+    }
+  ]
+}

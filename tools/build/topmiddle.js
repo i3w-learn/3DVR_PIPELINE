@@ -256,7 +256,7 @@ for (const part of PARTS) {
 /* ---- Step 5: all three again, each swelling as it is named. ---- */
 const ALL = {
   say: { en: 'The cat is on the top. The chappals are in the middle. The shoes are at the bottom.', hi: 'बिल्ली ऊपर है। चप्पलें बीच में हैं। जूते नीचे हैं।' },
-  beats: { cat: 0.4, chappal: 2.2, shoes: 4.0 },
+  beats: { cat: 0.5, chappal: 2.0, shoes: 3.7 },
 };
 {
   const label = sign('All', HELLO.word, HELLO.hindi, HELLO.ink);
@@ -289,7 +289,7 @@ objects.push(...plain);
 {
   const say = { en: 'Look at these boats. Their numbers are four, five and six.', hi: 'इन नावों को देखो। इनके नंबर हैं चार, पाँच और छह।' };
   const label = sign('Numbers', '4 5 6', 'चार पाँच छह', INK.numbers);
-  const beat = [3.0, 3.8, 4.6];
+  const beat = [3.0, 3.6, 4.4]; // "4, 5 and 6" in the English voice
   const read = [4, 5, 6].map((n, i) => numeral(`read${n}`, n, { path: pop(numberAt(BOATS.xs[n - 4]), beat[i], { big: 1.4 }) }));
   objects.push(...label, ...read);
   step(say, 9000, { show: [...ids(boats), ...ids(label), ...ids(read)] });

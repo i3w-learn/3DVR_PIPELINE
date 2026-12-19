@@ -1,0 +1,1780 @@
+{
+  "id": "gk-ukg-land-water-forms",
+  "template": "identify",
+  "stage": "burjnazara",
+  "notes": "Land and water forms, seen from an old fort high on a hill (app/stages/burjnazara.json). The child stands on the roof of a stone bastion and is never moved. \"Hello kids!\" first, with LAND AND WATER over the view. Then one form a step: it glows while an arrow points down at it and its name hangs over it in solid letters and in Hindi, and something that lives there does what the voice says. MOUNTAIN, far ahead, snow on top, two eagles circling in front. HILL, on the right, goats walking on it. PLAIN, down in front, fields and a tractor ploughing. DESERT, far right, golden dunes and a camel walking. RIVER, winding across the plain from the mountains to the sea, a boat drifting down it. LAKE, on the plain, a rowing boat on it. SEA, on the left, two sailing boats. ISLAND, in the sea, with a lighthouse. OCEAN, far out to the left, a ship crossing it. Last, all of it together. What has come stays, so the land fills with life step by step. The land and its glow are app/src/builders/landforms.js, its shape app/src/builders/landforms-plan.js. Words, names and living things come from tools/build/landforms.js: change them there.",
+  "budget": {
+    "triangles": 140000,
+    "drawCalls": 90,
+    "distinctProps": 10,
+    "why": "What the checker counts is the living things and the lighthouse, each drawn several times life size so it can be seen from the fort: two eagles, three goats, a tractor (10,000 triangles, shown only on the plain step), a camel (26,000 triangles, shown only on the desert step), two kinds of boat, two sailing boats and a ship. None throws a shadow, because the sun's shadows reach only the bastion. Not in its sum, because they are built and not placed: the land (one mesh of about 50,000 triangles, from the rock under the fort to the horizon), its trees (mango trees and palms, each kind one batch, about 30,000 together), the water and the bastion. Ten kinds of model, where a place is allowed four, because each form has its own life: that is what tells a child the sea is sailed on and the desert walked over."
+  },
+  "objects": [
+    {
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LAND",
+        "height": 3.03,
+        "depth": 1.288,
+        "drop": 4.545,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-14.376 3.956 -46",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "wordHelloPart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AND",
+        "height": 3.03,
+        "depth": 1.288,
+        "drop": 4.545,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.661 3.956 -46",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 3.03,
+        "depth": 1.288,
+        "drop": 4.545,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "12.715 3.956 -46",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ज़मीन और पानी",
+        "height": 3.22,
+        "card": "#fff3b0"
+      },
+      "position": "0 0 -46",
+      "rotation": "0 0 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "arrowMountain",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 78.959,
+        "from": 90
+      },
+      "position": "230 383.525 -900"
+    },
+    {
+      "id": "wordMountain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOUNTAIN",
+        "height": 33,
+        "depth": 16.8,
+        "drop": 49.5,
+        "color": "#6d3fa8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "148.559 377.456 -581.318",
+      "rotation": "0 -14.335 0"
+    },
+    {
+      "id": "hindiMountain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पहाड़",
+        "height": 42,
+        "card": "#fff3b0"
+      },
+      "position": "148.559 325.856 -581.318",
+      "rotation": "0 -14.335 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "eagleOne",
+      "model": "realeagle",
+      "scale": "9 9 9",
+      "contact": false,
+      "castShadow": false,
+      "position": "104 38 -300",
+      "perform": {
+        "bank": 0.5,
+        "loop": [
+          0,
+          26
+        ],
+        "moves": {
+          "soar": {
+            "clip": "motion4",
+            "from": 2.15,
+            "to": 2.4,
+            "speed": 0.12,
+            "back": true
+          },
+          "fly": {
+            "clip": "motion4",
+            "from": 0,
+            "to": 3.25,
+            "speed": 2.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "soar"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              104,
+              38,
+              -300
+            ]
+          },
+          {
+            "t": 2.167,
+            "at": [
+              99.445,
+              39.732,
+              -283
+            ]
+          },
+          {
+            "t": 4.333,
+            "at": [
+              87,
+              39.732,
+              -270.555
+            ]
+          },
+          {
+            "t": 6.5,
+            "at": [
+              70,
+              38,
+              -266
+            ]
+          },
+          {
+            "t": 8.667,
+            "at": [
+              53,
+              36.268,
+              -270.555
+            ]
+          },
+          {
+            "t": 10.833,
+            "at": [
+              40.555,
+              36.268,
+              -283
+            ]
+          },
+          {
+            "t": 13,
+            "at": [
+              36,
+              38,
+              -300
+            ]
+          },
+          {
+            "t": 15.167,
+            "at": [
+              40.555,
+              39.732,
+              -317
+            ]
+          },
+          {
+            "t": 17.333,
+            "at": [
+              53,
+              39.732,
+              -329.445
+            ]
+          },
+          {
+            "t": 19.5,
+            "at": [
+              70,
+              38,
+              -334
+            ]
+          },
+          {
+            "t": 21.667,
+            "at": [
+              87,
+              36.268,
+              -329.445
+            ]
+          },
+          {
+            "t": 23.833,
+            "at": [
+              99.445,
+              36.268,
+              -317
+            ]
+          },
+          {
+            "t": 26,
+            "at": [
+              104,
+              38,
+              -300
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "eagleTwo",
+      "model": "realeagle",
+      "scale": "9 9 9",
+      "contact": false,
+      "castShadow": false,
+      "position": "132.522 50.486 -341.81",
+      "perform": {
+        "bank": 0.5,
+        "loop": [
+          0,
+          32
+        ],
+        "moves": {
+          "soar": {
+            "clip": "motion4",
+            "from": 2.15,
+            "to": 2.4,
+            "speed": 0.12,
+            "back": true
+          },
+          "fly": {
+            "clip": "motion4",
+            "from": 0,
+            "to": 3.25,
+            "speed": 2.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "soar"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              132.522,
+              50.486,
+              -341.81
+            ]
+          },
+          {
+            "t": 2.667,
+            "at": [
+              115.768,
+              50.111,
+              -355.665
+            ]
+          },
+          {
+            "t": 5.333,
+            "at": [
+              108.187,
+              51.625,
+              -376.041
+            ]
+          },
+          {
+            "t": 8,
+            "at": [
+              111.81,
+              53.514,
+              -397.478
+            ]
+          },
+          {
+            "t": 10.667,
+            "at": [
+              125.665,
+              53.889,
+              -414.232
+            ]
+          },
+          {
+            "t": 13.333,
+            "at": [
+              146.041,
+              52.375,
+              -421.813
+            ]
+          },
+          {
+            "t": 16,
+            "at": [
+              167.478,
+              50.486,
+              -418.19
+            ]
+          },
+          {
+            "t": 18.667,
+            "at": [
+              184.232,
+              50.111,
+              -404.335
+            ]
+          },
+          {
+            "t": 21.333,
+            "at": [
+              191.813,
+              51.625,
+              -383.959
+            ]
+          },
+          {
+            "t": 24,
+            "at": [
+              188.19,
+              53.514,
+              -362.522
+            ]
+          },
+          {
+            "t": 26.667,
+            "at": [
+              174.335,
+              53.889,
+              -345.768
+            ]
+          },
+          {
+            "t": 29.333,
+            "at": [
+              153.959,
+              52.375,
+              -338.187
+            ]
+          },
+          {
+            "t": 32,
+            "at": [
+              132.522,
+              50.486,
+              -341.81
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrowHill",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 22.13,
+        "from": 90
+      },
+      "position": "178 19.168 -190"
+    },
+    {
+      "id": "wordHill",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HILL",
+        "height": 19.527,
+        "depth": 7.29,
+        "drop": 29.29,
+        "color": "#2f7d32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "178 75.04 -190",
+      "rotation": "0 -43.132 0"
+    },
+    {
+      "id": "hindiHill",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पहाड़ी",
+        "height": 18.225,
+        "card": "#fff3b0"
+      },
+      "position": "178 52.65 -190",
+      "rotation": "0 -43.132 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "goatOne",
+      "model": "realgoat",
+      "scale": "7 7 7",
+      "contact": false,
+      "castShadow": false,
+      "position": "150 -17.805 -160",
+      "perform": {
+        "loop": [
+          0,
+          40
+        ],
+        "moves": {
+          "walk": {
+            "clip": "Armature|walk",
+            "speed": 0.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              150,
+              -17.805,
+              -160
+            ]
+          },
+          {
+            "t": 10,
+            "at": [
+              160,
+              -2.195,
+              -170
+            ]
+          },
+          {
+            "t": 20,
+            "at": [
+              172,
+              3.555,
+              -168
+            ]
+          },
+          {
+            "t": 30,
+            "at": [
+              160,
+              -2.195,
+              -170
+            ]
+          },
+          {
+            "t": 40,
+            "at": [
+              150,
+              -17.805,
+              -160
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "goatTwo",
+      "model": "realgoat",
+      "scale": "7 7 7",
+      "contact": false,
+      "castShadow": false,
+      "position": "142 -12.394 -186",
+      "perform": {
+        "loop": [
+          0,
+          46
+        ],
+        "moves": {
+          "walk": {
+            "clip": "Armature|walk",
+            "speed": 0.8
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              142,
+              -12.394,
+              -186
+            ]
+          },
+          {
+            "t": 11.5,
+            "at": [
+              154,
+              -0.553,
+              -196
+            ]
+          },
+          {
+            "t": 23,
+            "at": [
+              166,
+              10.628,
+              -192
+            ]
+          },
+          {
+            "t": 34.5,
+            "at": [
+              154,
+              -0.553,
+              -196
+            ]
+          },
+          {
+            "t": 46,
+            "at": [
+              142,
+              -12.394,
+              -186
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "goatThree",
+      "model": "realgoat",
+      "scale": "7 7 7",
+      "contact": false,
+      "castShadow": false,
+      "position": "160 -20.986 -150",
+      "perform": {
+        "loop": [
+          0,
+          30
+        ],
+        "moves": {
+          "stand": {
+            "clip": "Armature|idle",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              160,
+              -20.986,
+              -150
+            ],
+            "yaw": -120,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              160,
+              -20.986,
+              -150
+            ],
+            "yaw": -120,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrowPlain",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 12.841,
+        "from": 90
+      },
+      "position": "-18 -27.031 -150"
+    },
+    {
+      "id": "wordPlain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLAIN",
+        "height": 11.331,
+        "depth": 4.23,
+        "drop": 16.996,
+        "color": "#b4560f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-18 5.39 -150",
+      "rotation": "0 6.843 0"
+    },
+    {
+      "id": "hindiPlain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मैदान",
+        "height": 10.575,
+        "card": "#fff3b0"
+      },
+      "position": "-18 -7.603 -150",
+      "rotation": "0 6.843 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "tractor",
+      "model": "realtractor",
+      "scale": "2.6 2.6 2.6",
+      "contact": false,
+      "castShadow": false,
+      "position": "-62 -30.012 -132",
+      "perform": {
+        "bob": {
+          "high": 0.05,
+          "every": 0.7
+        },
+        "loop": [
+          0,
+          60
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -62,
+              -30.012,
+              -132
+            ]
+          },
+          {
+            "t": 10,
+            "at": [
+              -30,
+              -30.042,
+              -144
+            ]
+          },
+          {
+            "t": 20,
+            "at": [
+              4,
+              -29.997,
+              -156
+            ]
+          },
+          {
+            "t": 30,
+            "at": [
+              30,
+              -30.16,
+              -166
+            ]
+          },
+          {
+            "t": 40,
+            "at": [
+              4,
+              -29.997,
+              -156
+            ]
+          },
+          {
+            "t": 50,
+            "at": [
+              -30,
+              -30.042,
+              -144
+            ]
+          },
+          {
+            "t": 60,
+            "at": [
+              -62,
+              -30.012,
+              -132
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrowDesert",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 17.663,
+        "from": 90
+      },
+      "position": "205 -10.828 -34"
+    },
+    {
+      "id": "wordDesert",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DESERT",
+        "height": 15.585,
+        "depth": 5.818,
+        "drop": 23.378,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "205 33.766 -34",
+      "rotation": "0 -80.583 0"
+    },
+    {
+      "id": "hindiDesert",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रेगिस्तान",
+        "height": 14.546,
+        "card": "#fff3b0"
+      },
+      "position": "205 15.895 -34",
+      "rotation": "0 -80.583 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "camel",
+      "model": "realcamel",
+      "scale": "5.5 5.5 5.5",
+      "contact": false,
+      "castShadow": false,
+      "position": "176 -20.775 -62",
+      "perform": {
+        "nose": 180,
+        "loop": [
+          0,
+          70
+        ],
+        "moves": {
+          "walk": {
+            "clip": "Armature|WalkCycle",
+            "speed": 0.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              176,
+              -20.775,
+              -62
+            ]
+          },
+          {
+            "t": 8.75,
+            "at": [
+              190,
+              -25.672,
+              -48
+            ]
+          },
+          {
+            "t": 17.5,
+            "at": [
+              204,
+              -24.321,
+              -34
+            ]
+          },
+          {
+            "t": 26.25,
+            "at": [
+              218,
+              -19.077,
+              -20
+            ]
+          },
+          {
+            "t": 35,
+            "at": [
+              232,
+              -27.425,
+              -6
+            ]
+          },
+          {
+            "t": 43.75,
+            "at": [
+              218,
+              -19.077,
+              -20
+            ]
+          },
+          {
+            "t": 52.5,
+            "at": [
+              204,
+              -24.321,
+              -34
+            ]
+          },
+          {
+            "t": 61.25,
+            "at": [
+              190,
+              -25.672,
+              -48
+            ]
+          },
+          {
+            "t": 70,
+            "at": [
+              176,
+              -20.775,
+              -62
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrowRiver",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 28.924,
+        "from": 90
+      },
+      "position": "14 -31.032 -340"
+    },
+    {
+      "id": "wordRiver",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RIVER",
+        "height": 25.522,
+        "depth": 9.528,
+        "drop": 38.282,
+        "color": "#0d47a1",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "14 41.994 -340",
+      "rotation": "0 -2.358 0"
+    },
+    {
+      "id": "hindiRiver",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नदी",
+        "height": 23.82,
+        "card": "#fff3b0"
+      },
+      "position": "14 12.729 -340",
+      "rotation": "0 -2.358 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "riverBoat",
+      "model": "realhouseboat",
+      "scale": "2.4 2.4 2.4",
+      "contact": false,
+      "castShadow": false,
+      "position": "23.004 -30.85 -377.427",
+      "perform": {
+        "bob": {
+          "high": 0.12,
+          "every": 2.6
+        },
+        "loop": [
+          0,
+          90
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              23.004,
+              -30.85,
+              -377.427
+            ]
+          },
+          {
+            "t": 6.429,
+            "at": [
+              17.906,
+              -30.85,
+              -354.414
+            ]
+          },
+          {
+            "t": 12.857,
+            "at": [
+              11.51,
+              -30.85,
+              -332.245
+            ]
+          },
+          {
+            "t": 19.286,
+            "at": [
+              4.041,
+              -30.85,
+              -310.204
+            ]
+          },
+          {
+            "t": 25.714,
+            "at": [
+              -6,
+              -30.85,
+              -290
+            ]
+          },
+          {
+            "t": 32.143,
+            "at": [
+              -20.501,
+              -30.85,
+              -271.738
+            ]
+          },
+          {
+            "t": 38.571,
+            "at": [
+              -37.889,
+              -30.85,
+              -255.207
+            ]
+          },
+          {
+            "t": 45,
+            "at": [
+              -56.396,
+              -30.85,
+              -240.398
+            ]
+          },
+          {
+            "t": 51.429,
+            "at": [
+              -37.889,
+              -30.85,
+              -255.207
+            ]
+          },
+          {
+            "t": 57.857,
+            "at": [
+              -20.501,
+              -30.85,
+              -271.738
+            ]
+          },
+          {
+            "t": 64.286,
+            "at": [
+              -6,
+              -30.85,
+              -290
+            ]
+          },
+          {
+            "t": 70.714,
+            "at": [
+              4.041,
+              -30.85,
+              -310.204
+            ]
+          },
+          {
+            "t": 77.143,
+            "at": [
+              11.51,
+              -30.85,
+              -332.245
+            ]
+          },
+          {
+            "t": 83.571,
+            "at": [
+              17.906,
+              -30.85,
+              -354.414
+            ]
+          },
+          {
+            "t": 90,
+            "at": [
+              23.004,
+              -30.85,
+              -377.427
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrowLake",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 14.782,
+        "from": 90
+      },
+      "position": "88 -27.5 -150"
+    },
+    {
+      "id": "wordLake",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LAKE",
+        "height": 13.043,
+        "depth": 4.869,
+        "drop": 19.565,
+        "color": "#00796b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "88 9.821 -150",
+      "rotation": "0 -30.399 0"
+    },
+    {
+      "id": "hindiLake",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "झील",
+        "height": 12.174,
+        "card": "#fff3b0"
+      },
+      "position": "88 -5.135 -150",
+      "rotation": "0 -30.399 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "lakeBoat",
+      "model": "realboat",
+      "scale": "2.4 2.4 2.4",
+      "contact": false,
+      "castShadow": false,
+      "position": "66 -30.5 -146",
+      "perform": {
+        "bob": {
+          "high": 0.08,
+          "every": 2.4
+        },
+        "loop": [
+          0,
+          50
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              66,
+              -30.5,
+              -146
+            ]
+          },
+          {
+            "t": 25,
+            "at": [
+              106,
+              -30.5,
+              -156
+            ]
+          },
+          {
+            "t": 50,
+            "at": [
+              66,
+              -30.5,
+              -146
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrowSea",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 39.669,
+        "from": 90
+      },
+      "position": "-330 -28.6 -330"
+    },
+    {
+      "id": "wordSea",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SEA",
+        "height": 35.002,
+        "depth": 13.067,
+        "drop": 52.503,
+        "color": "#283593",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-330 71.552 -330",
+      "rotation": "0 45 0"
+    },
+    {
+      "id": "hindiSea",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "समुद्र",
+        "height": 32.668,
+        "card": "#fff3b0"
+      },
+      "position": "-330 31.416 -330",
+      "rotation": "0 45 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "sailOne",
+      "model": "realsailboat",
+      "scale": "2.6 2.6 2.6",
+      "contact": false,
+      "castShadow": false,
+      "position": "-250 -31.6 -300",
+      "perform": {
+        "bob": {
+          "high": 0.25,
+          "every": 3.1
+        },
+        "loop": [
+          0,
+          120
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -250,
+              -31.6,
+              -300
+            ]
+          },
+          {
+            "t": 30,
+            "at": [
+              -300,
+              -31.6,
+              -380
+            ]
+          },
+          {
+            "t": 60,
+            "at": [
+              -360,
+              -31.6,
+              -460
+            ]
+          },
+          {
+            "t": 90,
+            "at": [
+              -300,
+              -31.6,
+              -380
+            ]
+          },
+          {
+            "t": 120,
+            "at": [
+              -250,
+              -31.6,
+              -300
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sailTwo",
+      "model": "realsailboat",
+      "scale": "2.3 2.3 2.3",
+      "contact": false,
+      "castShadow": false,
+      "position": "-420 -31.6 -260",
+      "perform": {
+        "bob": {
+          "high": 0.25,
+          "every": 3.4
+        },
+        "loop": [
+          0,
+          140
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -420,
+              -31.6,
+              -260
+            ]
+          },
+          {
+            "t": 35,
+            "at": [
+              -380,
+              -31.6,
+              -170
+            ]
+          },
+          {
+            "t": 70,
+            "at": [
+              -330,
+              -31.6,
+              -90
+            ]
+          },
+          {
+            "t": 105,
+            "at": [
+              -380,
+              -31.6,
+              -170
+            ]
+          },
+          {
+            "t": 140,
+            "at": [
+              -420,
+              -31.6,
+              -260
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrowIsland",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 29.407,
+        "from": 90
+      },
+      "position": "-283 25.786 -199"
+    },
+    {
+      "id": "wordIsland",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ISLAND",
+        "height": 25.947,
+        "depth": 9.687,
+        "drop": 38.921,
+        "color": "#8a5a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-283 100.029 -199",
+      "rotation": "0 54.886 0"
+    },
+    {
+      "id": "hindiIsland",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "द्वीप",
+        "height": 24.217,
+        "card": "#fff3b0"
+      },
+      "position": "-283 70.277 -199",
+      "rotation": "0 54.886 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "lighthouse",
+      "model": "reallighthouse",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "castShadow": false,
+      "position": "-283 -14.214 -199"
+    },
+    {
+      "id": "arrowOcean",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 130.38,
+        "from": 90
+      },
+      "position": "-980 -25.6 -1180"
+    },
+    {
+      "id": "wordOcean",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OCEAN",
+        "height": 45,
+        "depth": 16.8,
+        "drop": 67.5,
+        "color": "#ad1457",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-383.341 120.421 -461.573",
+      "rotation": "0 39.71 0"
+    },
+    {
+      "id": "hindiOcean",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "महासागर",
+        "height": 42,
+        "card": "#fff3b0"
+      },
+      "position": "-383.341 68.821 -461.573",
+      "rotation": "0 39.71 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "ship",
+      "model": "realship",
+      "scale": "5 5 5",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1150 -31.6 -1050",
+      "perform": {
+        "bob": {
+          "high": 0.3,
+          "every": 5
+        },
+        "loop": [
+          0,
+          240
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1150,
+              -31.6,
+              -1050
+            ]
+          },
+          {
+            "t": 120,
+            "at": [
+              -850,
+              -31.6,
+              -1320
+            ]
+          },
+          {
+            "t": 240,
+            "at": [
+              -1150,
+              -31.6,
+              -1050
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordByePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LAND",
+        "height": 3.03,
+        "depth": 1.288,
+        "drop": 4.545,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-14.376 3.956 -46",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "wordByePart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AND",
+        "height": 3.03,
+        "depth": 1.288,
+        "drop": 4.545,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.661 3.956 -46",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 3.03,
+        "depth": 1.288,
+        "drop": 4.545,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "12.715 3.956 -46",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ज़मीन और पानी",
+        "height": 3.22,
+        "card": "#fff3b0"
+      },
+      "position": "0 0 -46",
+      "rotation": "0 0 0",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 11500,
+      "script": {
+        "hi": "नमस्ते बच्चो! हम पहाड़ी पर बने एक पुराने किले पर खड़े हैं। देखो, हमारे चारों ओर ज़मीन और पानी!",
+        "en": "Hello kids! We are standing on an old fort, high up on a hill. Look at the land and the water all around us!",
+        "mr": "नमस्कार मुलांनो! आपण टेकडीवरच्या एका जुन्या किल्ल्यावर उभे आहोत. बघा, आपल्या सगळीकडे जमीन आणि पाणी!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆମେ ପାହାଡ଼ ଉପରେ ଥିବା ଏକ ପୁରୁଣା ଦୁର୍ଗରେ ଠିଆ ହୋଇଛୁ। ଦେଖ, ଆମ ଚାରିପାଖରେ ମାଟି ଆଉ ପାଣି!"
+      },
+      "audio": "gk-ukg-land-water-forms-s01.mp3",
+      "show": [
+        "wordHelloPart1",
+        "wordHelloPart2",
+        "wordHello",
+        "hindiHello"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "दूर पहाड़ हैं। पहाड़ बहुत, बहुत ऊँचा होता है। उसकी चोटी बर्फ़ से ढकी है।",
+        "en": "Far away are the mountains. A mountain is very, very high. Its top is covered with snow.",
+        "mr": "दूरवर पर्वत आहेत. पर्वत खूप, खूप उंच असतो. त्याचं शिखर बर्फाने झाकलेलं आहे.",
+        "or": "ଦୂରରେ ପର୍ବତ ଅଛି। ପର୍ବତ ବହୁତ, ବହୁତ ଉଚ୍ଚ। ତାର ଶିଖର ବରଫରେ ଢାଙ୍କି ହୋଇଛି।"
+      },
+      "audio": "gk-ukg-land-water-forms-s02.mp3",
+      "show": [
+        "arrowMountain",
+        "wordMountain",
+        "hindiMountain",
+        "eagleOne",
+        "eagleTwo"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "दाईं ओर देखो। ये पहाड़ियाँ हैं। पहाड़ी भी ऊँची ज़मीन है, पर पहाड़ से छोटी।",
+        "en": "Look to the right. These are hills. A hill is high land too, but smaller than a mountain.",
+        "mr": "उजवीकडे बघा. या टेकड्या आहेत. टेकडीसुद्धा उंच जमीन असते, पण पर्वतापेक्षा लहान.",
+        "or": "ଡାହାଣ ପଟକୁ ଦେଖ। ଏଗୁଡ଼ିକ ପାହାଡ଼। ପାହାଡ଼ ମଧ୍ୟ ଉଚ୍ଚ ଜମି, କିନ୍ତୁ ପର୍ବତଠାରୁ ଛୋଟ।"
+      },
+      "audio": "gk-ukg-land-water-forms-s03.mp3",
+      "show": [
+        "arrowHill",
+        "wordHill",
+        "hindiHill",
+        "eagleOne",
+        "eagleTwo",
+        "goatOne",
+        "goatTwo",
+        "goatThree"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "हमारे सामने नीचे मैदान है। यहाँ ज़मीन समतल और चौड़ी है। किसान यहाँ फ़सल उगाते हैं।",
+        "en": "Down in front of us is a plain. The land is flat and wide. Farmers grow crops here.",
+        "mr": "आपल्या समोर खाली मैदान आहे. इथे जमीन सपाट आणि पसरलेली आहे. शेतकरी इथे पिकं घेतात.",
+        "or": "ଆମ ସାମ୍ନାରେ ତଳେ ସମତଳ ଭୂମି ଅଛି। ଏଠି ଜମି ସମତଳ ଆଉ ଚଉଡ଼ା। ଚାଷୀମାନେ ଏଠି ଫସଲ ଚାଷ କରନ୍ତି।"
+      },
+      "audio": "gk-ukg-land-water-forms-s04.mp3",
+      "show": [
+        "arrowPlain",
+        "wordPlain",
+        "hindiPlain",
+        "eagleOne",
+        "eagleTwo",
+        "goatOne",
+        "goatTwo",
+        "goatThree",
+        "tractor"
+      ]
+    },
+    {
+      "duration": 13500,
+      "script": {
+        "hi": "अब दूर दाईं ओर देखो। यह रेगिस्तान है। यह सूखा और रेतीला है, यहाँ पानी बहुत कम है। ऊँट रेत पर चलता है।",
+        "en": "Now look far to the right. This is a desert. It is dry and sandy, with very little water. A camel walks on the sand.",
+        "mr": "आता दूर उजवीकडे बघा. हे वाळवंट आहे. ते कोरडं आणि वाळूचं आहे, इथे पाणी खूप कमी असतं. उंट वाळूवर चालतो.",
+        "or": "ଏବେ ଦୂର ଡାହାଣ ପଟକୁ ଦେଖ। ଏହା ମରୁଭୂମି। ଏହା ଶୁଖିଲା ଓ ବାଲିଆ, ଏଠି ପାଣି ବହୁତ କମ୍। ଓଟ ବାଲି ଉପରେ ଚାଲେ।"
+      },
+      "audio": "gk-ukg-land-water-forms-s05.mp3",
+      "show": [
+        "arrowDesert",
+        "wordDesert",
+        "hindiDesert",
+        "eagleOne",
+        "eagleTwo",
+        "goatOne",
+        "goatTwo",
+        "goatThree",
+        "camel"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "यह नदी है। इसका पानी पहाड़ों से निकलकर, मैदान से होते हुए, समुद्र तक बहता है।",
+        "en": "This is a river. Its water flows from the mountains, across the plain, all the way to the sea.",
+        "mr": "ही नदी आहे. तिचं पाणी पर्वतांतून निघून, मैदानातून वाहत, समुद्रापर्यंत जातं.",
+        "or": "ଏହା ନଦୀ। ଏହାର ପାଣି ପର୍ବତରୁ ବାହାରି, ସମତଳ ଦେଇ, ସମୁଦ୍ର ପର୍ଯ୍ୟନ୍ତ ବହିଯାଏ।"
+      },
+      "audio": "gk-ukg-land-water-forms-s06.mp3",
+      "show": [
+        "arrowRiver",
+        "wordRiver",
+        "hindiRiver",
+        "eagleOne",
+        "eagleTwo",
+        "goatOne",
+        "goatTwo",
+        "goatThree",
+        "riverBoat"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "यह झील है। इसके चारों ओर ज़मीन है, और बीच में पानी। इस पर एक नाव तैर रही है।",
+        "en": "This is a lake. It is water with land all around it. A boat floats on it.",
+        "mr": "हे तळं आहे. त्याच्या भोवती जमीन आहे आणि मध्ये पाणी. त्यावर एक होडी तरंगते आहे.",
+        "or": "ଏହା ହ୍ରଦ। ଏହାର ଚାରିପାଖରେ ଜମି, ଆଉ ମଝିରେ ପାଣି। ଏହା ଉପରେ ଏକ ଡଙ୍ଗା ଭାସୁଛି।"
+      },
+      "audio": "gk-ukg-land-water-forms-s07.mp3",
+      "show": [
+        "arrowLake",
+        "wordLake",
+        "hindiLake",
+        "eagleOne",
+        "eagleTwo",
+        "goatOne",
+        "goatTwo",
+        "goatThree",
+        "riverBoat",
+        "lakeBoat"
+      ]
+    },
+    {
+      "duration": 11500,
+      "script": {
+        "hi": "अब बाईं ओर देखो। यह समुद्र है। यह बहुत बड़ा है, और इसका पानी खारा है। इस पर नावें चलती हैं।",
+        "en": "Now look to the left. This is the sea. It is very big, and its water is salty. Boats sail on it.",
+        "mr": "आता डावीकडे बघा. हा समुद्र आहे. तो खूप मोठा आहे, आणि त्याचं पाणी खारट असतं. त्यावर होड्या चालतात.",
+        "or": "ଏବେ ବାମ ପଟକୁ ଦେଖ। ଏହା ସମୁଦ୍ର। ଏହା ବହୁତ ବଡ଼, ଆଉ ଏହାର ପାଣି ଲୁଣିଆ। ଏହା ଉପରେ ଡଙ୍ଗା ଚାଲେ।"
+      },
+      "audio": "gk-ukg-land-water-forms-s08.mp3",
+      "show": [
+        "arrowSea",
+        "wordSea",
+        "hindiSea",
+        "eagleOne",
+        "eagleTwo",
+        "goatOne",
+        "goatTwo",
+        "goatThree",
+        "riverBoat",
+        "lakeBoat",
+        "sailOne",
+        "sailTwo"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "यह द्वीप है। इसके चारों ओर पानी है, और बीच में ज़मीन। इस पर एक प्रकाश-स्तंभ खड़ा है।",
+        "en": "This is an island. It is land with water all around it. A lighthouse stands on it.",
+        "mr": "हे बेट आहे. त्याच्या भोवती पाणी आहे आणि मध्ये जमीन. त्यावर एक दीपगृह उभं आहे.",
+        "or": "ଏହା ଦ୍ୱୀପ। ଏହାର ଚାରିପାଖରେ ପାଣି, ଆଉ ମଝିରେ ଜମି। ଏହା ଉପରେ ଏକ ଆଲୋକସ୍ତମ୍ଭ ଠିଆ ହୋଇଛି।"
+      },
+      "audio": "gk-ukg-land-water-forms-s09.mp3",
+      "show": [
+        "arrowIsland",
+        "wordIsland",
+        "hindiIsland",
+        "eagleOne",
+        "eagleTwo",
+        "goatOne",
+        "goatTwo",
+        "goatThree",
+        "riverBoat",
+        "lakeBoat",
+        "sailOne",
+        "sailTwo",
+        "lighthouse"
+      ]
+    },
+    {
+      "duration": 11500,
+      "script": {
+        "hi": "बहुत दूर, समुद्र महासागर बन जाता है। महासागर सबसे बड़ा जल है। बड़े जहाज़ उसे पार करते हैं।",
+        "en": "Far, far away, the sea becomes an ocean. An ocean is the biggest water of all. Big ships cross it.",
+        "mr": "खूप दूर, समुद्र महासागर होतो. महासागर हे सगळ्यात मोठं पाणी आहे. मोठी जहाजं तो पार करतात.",
+        "or": "ବହୁତ ଦୂରରେ, ସମୁଦ୍ର ମହାସାଗର ହୋଇଯାଏ। ମହାସାଗର ସବୁଠାରୁ ବଡ଼ ପାଣି। ବଡ଼ ବଡ଼ ଜାହାଜ ତାକୁ ପାର କରନ୍ତି।"
+      },
+      "audio": "gk-ukg-land-water-forms-s10.mp3",
+      "show": [
+        "arrowOcean",
+        "wordOcean",
+        "hindiOcean",
+        "eagleOne",
+        "eagleTwo",
+        "goatOne",
+        "goatTwo",
+        "goatThree",
+        "riverBoat",
+        "lakeBoat",
+        "sailOne",
+        "sailTwo",
+        "lighthouse",
+        "ship"
+      ]
+    },
+    {
+      "duration": 13500,
+      "script": {
+        "hi": "पहाड़, पहाड़ी, मैदान, रेगिस्तान और द्वीप ज़मीन हैं। नदी, झील, समुद्र और महासागर पानी हैं। शाबाश बच्चो!",
+        "en": "Mountains, hills, plains, deserts and islands are land. Rivers, lakes, seas and oceans are water. Well done, kids!",
+        "mr": "पर्वत, टेकड्या, मैदानं, वाळवंट आणि बेटं ही जमीन आहे. नदी, तळी, समुद्र आणि महासागर हे पाणी आहे. शाब्बास मुलांनो!",
+        "or": "ପର୍ବତ, ପାହାଡ଼, ସମତଳ, ମରୁଭୂମି ଓ ଦ୍ୱୀପ ହେଉଛି ଜମି। ନଦୀ, ହ୍ରଦ, ସମୁଦ୍ର ଓ ମହାସାଗର ହେଉଛି ପାଣି। ବହୁତ ଭଲ ପିଲାମାନେ!"
+      },
+      "audio": "gk-ukg-land-water-forms-s11.mp3",
+      "show": [
+        "wordByePart1",
+        "wordByePart2",
+        "wordBye",
+        "hindiBye",
+        "eagleOne",
+        "eagleTwo",
+        "goatOne",
+        "goatTwo",
+        "goatThree",
+        "riverBoat",
+        "lakeBoat",
+        "sailOne",
+        "sailTwo",
+        "lighthouse",
+        "ship"
+      ]
+    }
+  ]
+}

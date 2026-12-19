@@ -1,0 +1,62 @@
+{
+  "id": "burjnazara",
+  "_comment": "The view from an old fort on a hill (बुर्ज से नज़ारा): the place the land-and-water-forms lesson is taught in. The child stands on the roof of a round stone bastion, an iron railing in front and a battlement behind, high on a rock over a wide land, and is never moved. Far ahead, mountains with snow on their tops; to the right, round hills, and far right a desert of golden dunes; down in front, a plain of fields with a river winding across it from the mountains to the sea, and a lake; to the left the sea, an island with a lighthouse, and far out the open ocean. The land, its trees and its own shadows are `formsland`, the sea, the lake and the river `formswater`, the bastion `formsbastion` (app/src/builders/landforms.js); the shape of it all is app/src/builders/landforms-plan.js. `acts` is what each step names, in step order: that form glows while it is named. WRITTEN BY tools/build/landforms.js: change the place there, not here.",
+  "sky": {
+    "hdri": "beach.jpg",
+    "intensity": 0.5,
+    "turn": 0
+  },
+  "sun": {
+    "position": "16 11 10",
+    "color": "#fff0d8",
+    "intensity": 2.4,
+    "_comment": "Low on the child's right and a little behind, where the sky picture has its sun. The railing and the battlement throw dark shadows across the bastion's roof; far off, the land shades itself from the same sun (formsland), so the hills lay long shadows over the plain to the left and each mountain shades its neighbour."
+  },
+  "light": {
+    "sky": "#dce8f2",
+    "ground": "#b8a98a",
+    "intensity": 0.2
+  },
+  "fog": {
+    "color": "#dfe5ea",
+    "near": 650,
+    "far": 3400
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 6,
+    "mapSize": 2048,
+    "centre": "0 -1 0.5",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.15 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "formsland",
+      "position": "0 -30 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sun": "16 11 10",
+        "acts": "hello, mountain, hill, plain, desert, river, lake, sea, island, ocean, bye"
+      }
+    },
+    {
+      "build": "formswater",
+      "position": "0 -30 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "acts": "hello, mountain, hill, plain, desert, river, lake, sea, island, ocean, bye"
+      }
+    },
+    {
+      "build": "formsbastion",
+      "position": "0 0 0",
+      "contact": false
+    }
+  ]
+}

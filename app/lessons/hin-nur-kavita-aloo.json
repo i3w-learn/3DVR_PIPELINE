@@ -1,0 +1,466 @@
+{
+  "id": "hin-nur-kavita-aloo",
+  "template": "identify",
+  "stage": "sabzimandi",
+  "notes": "The Hindi poem \"आलू कचालू बेटा कहाँ गए थे\", a line a step, in a vegetable mandi. On a crate in front of the child, Mummy Aloo looks all round for her son (POTATO); Beta Aloo is asleep in the basket of brinjals (SLEEP); a brinjal kicks him out and he cries (KICK); Mummy hugs him and he laughs (LOVE); together; bye. Key words are in English in the solid letters (the 3D letters have no Hindi vowel signs), in Hindi on the cards. Said in Hindi in every language, with the meaning in English, Marathi and Odia. Words and layout come from tools/build/kavitaaloo.js: change them there.",
+  "budget": {
+    "distinctProps": 12,
+    "triangles": 200000,
+    "drawCalls": 140,
+    "why": "A mandi is a tin shed, heaps and baskets: the shed, the heaps (one shape drawn many times), the crate, the basket, the brinjals and the potato family are drawn in code; the models are a rack, a cart, a table, a chair, a few houses, and an auto. Measured in the browser (19 December 2026), shadows included, the busiest step draws about 142,000 triangles."
+  },
+  "objects": [
+    {
+      "id": "alooFamily",
+      "build": "aloolife",
+      "contact": false,
+      "params": {
+        "acts": "hello search sleep kick love happy bye",
+        "crate": 0.4230769230769231
+      },
+      "position": "0 0.55 -2.45",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POTATO",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#d9a45a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#8a5a20"
+      },
+      "position": "0 2.75 -3.7"
+    },
+    {
+      "id": "captionTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आलू कचालू",
+        "height": 0.3,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.23 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आलू",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आलू कचालू बेटा कहाँ गए थे?",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.75 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगन की टोकरी में सो रहे थे।",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.43 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगन ने लात मारी, रो रहे थे।",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.11 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मम्मी ने प्यार किया, हँस रहे थे।",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.79 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPotato",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POTATO",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#d9a45a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#8a5a20"
+      },
+      "position": "0 2.75 -3.7"
+    },
+    {
+      "id": "captionPotato",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आलू कचालू बेटा कहाँ गए थे?",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.23 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiPotato",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आलू",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSleep",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SLEEP",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#8fb8ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#2f5fa8"
+      },
+      "position": "0 2.75 -3.7"
+    },
+    {
+      "id": "captionSleep",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगन की टोकरी में सो रहे थे।",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.23 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiSleep",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सो रहे थे",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordKick",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "KICK",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#b06bd6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#5a2470"
+      },
+      "position": "0 2.75 -3.7"
+    },
+    {
+      "id": "captionKick",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगन ने लात मारी, रो रहे थे।",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.23 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiKick",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लात",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordLove",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LOVE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ff6f91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b02a50"
+      },
+      "position": "0 2.75 -3.7"
+    },
+    {
+      "id": "captionLove",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मम्मी ने प्यार किया, हँस रहे थे।",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.23 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiLove",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "प्यार",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffd23f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b88a00"
+      },
+      "position": "0 2.75 -3.7"
+    },
+    {
+      "id": "captionBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा, आलू कचालू!",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.23 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -3.55",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10060,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: आलू कचालू।",
+        "en": "Hello kids! Let's say a Hindi poem: Aloo kachaloo — Little Potato!",
+        "mr": "नमस्कार मुलांनो! चला, एक हिंदी कविता म्हणूया: आलू कचालू — छोटा बटाटा!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ହିନ୍ଦୀ କବିତା କହିବା: आलू कचालू — ଛୋଟ ଆଳୁ!"
+      },
+      "audio": "hin-nur-kavita-aloo-s01.mp3",
+      "show": [
+        "alooFamily",
+        "wordTitle",
+        "captionTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 8820,
+      "script": {
+        "hi": "आलू कचालू बेटा कहाँ गए थे?",
+        "en": "Aloo kachaloo beta kahaan gaye the? — Little Potato, where had you gone?",
+        "mr": "आलू कचालू बेटा कहाँ गए थे? — छोट्या बटाट्या, तू कुठे गेला होतास?",
+        "or": "आलू कचालू बेटा कहाँ गए थे? — ଛୋଟ ଆଳୁ, ତୁମେ କୁଆଡ଼େ ଯାଇଥିଲ?"
+      },
+      "audio": "hin-nur-kavita-aloo-s02.mp3",
+      "show": [
+        "alooFamily",
+        "wordPotato",
+        "captionPotato",
+        "hindiPotato"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "बैंगन की टोकरी में सो रहे थे।",
+        "en": "Baingan ki tokri mein so rahe the — I was asleep in the basket of brinjals.",
+        "mr": "बैंगन की टोकरी में सो रहे थे — मी वांग्यांच्या टोपलीत झोपलो होतो.",
+        "or": "बैंगन की टोकरी में सो रहे थे — ମୁଁ ବାଇଗଣ ଟୋକେଇରେ ଶୋଇଥିଲି।"
+      },
+      "audio": "hin-nur-kavita-aloo-s03.mp3",
+      "show": [
+        "alooFamily",
+        "wordSleep",
+        "captionSleep",
+        "hindiSleep"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "बैंगन ने लात मारी, रो रहे थे।",
+        "en": "Baingan ne laat maari, ro rahe the — A brinjal kicked me, and I was crying.",
+        "mr": "बैंगन ने लात मारी, रो रहे थे — एका वांग्याने लाथ मारली, आणि मी रडत होतो.",
+        "or": "बैंगन ने लात मारी, रो रहे थे — ଗୋଟିଏ ବାଇଗଣ ଗୋଇଠା ମାରିଲା, ଆଉ ମୁଁ କାନ୍ଦୁଥିଲି।"
+      },
+      "audio": "hin-nur-kavita-aloo-s04.mp3",
+      "show": [
+        "alooFamily",
+        "wordKick",
+        "captionKick",
+        "hindiKick"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "मम्मी ने प्यार किया, हँस रहे थे।",
+        "en": "Mummy ne pyaar kiya, hans rahe the — Mummy gave me a hug, and I was laughing!",
+        "mr": "मम्मी ने प्यार किया, हँस रहे थे — आईने मला मिठी मारली, आणि मी हसू लागलो!",
+        "or": "मम्मी ने प्यार किया, हँस रहे थे — ମାଆ ମୋତେ କୋଳେଇ ନେଲେ, ଆଉ ମୁଁ ହସୁଥିଲି!"
+      },
+      "audio": "hin-nur-kavita-aloo-s05.mp3",
+      "show": [
+        "alooFamily",
+        "wordLove",
+        "captionLove",
+        "hindiLove"
+      ]
+    },
+    {
+      "duration": 25320,
+      "script": {
+        "hi": "अब सब मिलकर बोलो! आलू कचालू बेटा कहाँ गए थे? बैंगन की टोकरी में सो रहे थे। बैंगन ने लात मारी, रो रहे थे। मम्मी ने प्यार किया, हँस रहे थे।",
+        "en": "Now let's say it all together! Aloo kachaloo beta kahaan gaye the? Baingan ki tokri mein so rahe the. Baingan ne laat maari, ro rahe the. Mummy ne pyaar kiya, hans rahe the.",
+        "mr": "आता सगळे मिळून म्हणूया! आलू कचालू बेटा कहाँ गए थे? बैंगन की टोकरी में सो रहे थे। बैंगन ने लात मारी, रो रहे थे। मम्मी ने प्यार किया, हँस रहे थे।",
+        "or": "ଏବେ ସମସ୍ତେ ମିଶି କୁହ! आलू कचालू बेटा कहाँ गए थे? बैंगन की टोकरी में सो रहे थे। बैंगन ने लात मारी, रो रहे थे। मम्मी ने प्यार किया, हँस रहे थे।"
+      },
+      "audio": "hin-nur-kavita-aloo-s06.mp3",
+      "show": [
+        "alooFamily",
+        "captionVerse1",
+        "captionVerse2",
+        "captionVerse3",
+        "captionVerse4"
+      ]
+    },
+    {
+      "duration": 8200,
+      "script": {
+        "hi": "शाबाश बच्चो! टाटा, आलू कचालू!",
+        "en": "Well done, kids! Bye-bye, Little Potato!",
+        "mr": "शाबास मुलांनो! टाटा, आलू कचालू!",
+        "or": "ବାଃ ପିଲାମାନେ! ଟାଟା, ଆଳୁ କଚାଳୁ!"
+      },
+      "audio": "hin-nur-kavita-aloo-s07.mp3",
+      "show": [
+        "alooFamily",
+        "wordBye",
+        "captionBye",
+        "hindiBye"
+      ]
+    }
+  ]
+}

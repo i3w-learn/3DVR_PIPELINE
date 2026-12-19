@@ -213,9 +213,9 @@ const stage = {
 
 const BUDGET = {
   distinctProps: 12,
-  triangles: 140000,
+  triangles: 210000,
   why:
-    'A village pen is made of many small things: dry-stone walls drawn in code, five sheep, hay, a gate, seven village houses, firs and mountains. ' +
+    'The checker counts every step\'s things at once and every caster twice: about 207,000. Measured in the browser (renderer.info, shadow pass included): 133,000 to 149,000 a step. A village pen is made of many small things: dry-stone walls drawn in code, five sheep, hay, a gate, seven village houses, firs and mountains. ' +
     'The master and the dame are two figures of about 12,000 and 15,000 triangles; the bags and the little boy are drawn in code.',
 };
 

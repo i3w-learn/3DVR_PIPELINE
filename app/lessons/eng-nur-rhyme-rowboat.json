@@ -1,0 +1,1361 @@
+{
+  "id": "eng-nur-rhyme-rowboat",
+  "template": "identify",
+  "stage": "streamride",
+  "ride": {
+    "pace": 0.5,
+    "ease": 2.5,
+    "bob": 0.012,
+    "bobHz": 0.25
+  },
+  "notes": "The rhyme \"Row, Row, Row Your Boat\", a line a step, sitting in a little rowing boat that goes down a village stream: the land slides past (a ride, travel.js). The oars row by themselves (drawn, app/src/builders/rhymeplay.js); ducks paddle past (STREAM); splashes fly off the oars and fish leap beside the boat (MERRILY); the light turns soft and golden (DREAM); then the whole rhyme together, and the boat comes to rest. Each line: key word in solid letters, the line on a caption card, the word in Hindi, all riding in the boat. The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia. Words, layout and the place come from tools/build/rhymerowboat.js (the rhyme pattern is in tools/lib/rhyme.js): change them there, and run it again after content:timing so the boat's stands follow the step lengths.",
+  "budget": {
+    "distinctProps": 8,
+    "triangles": 140000,
+    "why": "A stream is known by its banks going by: palms, bamboo and far jungle trees in turns along both sides for the forty metres of the ride, reeds and rocks at the water's edge (no shadows), three village houses set back, the boat, a mother duck with two ducklings, and two leaping fish. The water, the oars and the splashes are drawn in code."
+  },
+  "objects": [
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROW",
+        "height": 0.22,
+        "depth": 0.07,
+        "drop": 3,
+        "color": "#ffb04a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a8611c"
+      },
+      "position": "-1.897 2.25 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "wordTitleb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YOUR",
+        "height": 0.22,
+        "depth": 0.07,
+        "drop": 3,
+        "color": "#ffb04a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a8611c"
+      },
+      "position": "-0.947 2.25 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "wordTitlec",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BOAT",
+        "height": 0.22,
+        "depth": 0.07,
+        "drop": 3,
+        "color": "#ffb04a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a8611c"
+      },
+      "position": "0.05 2.25 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "captionTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Row, Row, Row Your Boat",
+        "height": 0.22,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-0.9 1.72 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नाव चलाओ",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.9 1.32 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "captionVerse1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Row, row, row your boat,",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-0.9 2.35 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "captionVerse2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Gently down the stream.",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-0.9 2.03 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "captionVerse3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Merrily, merrily, merrily, merrily,",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-0.9 1.71 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "captionVerse4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Life is but a dream.",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-0.9 1.39 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.44,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#ffb04a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a8611c"
+      },
+      "position": "-1.594 2.25 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "wordByeb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.44,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#ffb04a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a8611c"
+      },
+      "position": "-0.206 2.25 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.9 1.72 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "skyHello",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "from": 15.5,
+        "to": 15.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0
+      }
+    },
+    {
+      "id": "oarsHello",
+      "build": "rowoars",
+      "aboard": true,
+      "contact": false,
+      "position": "0 0.145 0",
+      "params": {
+        "rowing": false,
+        "ease": false,
+        "phase": 0,
+        "rate": 0.45,
+        "from": 0.6,
+        "wide": 0.6,
+        "y": 0.62,
+        "z": -1.5
+      }
+    },
+    {
+      "id": "skyRow",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "from": 15.5,
+        "to": 15.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0
+      }
+    },
+    {
+      "id": "oarsRow",
+      "build": "rowoars",
+      "aboard": true,
+      "contact": false,
+      "position": "0 0.145 0",
+      "params": {
+        "rowing": true,
+        "ease": true,
+        "phase": 0,
+        "rate": 0.45,
+        "from": 0.6,
+        "wide": 0.6,
+        "y": 0.62,
+        "z": -1.5
+      }
+    },
+    {
+      "id": "wordRow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROW",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffb04a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a8611c"
+      },
+      "position": "-0.9 2.25 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "captionRow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Row, row, row your boat,",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-0.9 1.72 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "hindiRow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नाव चलाओ",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.9 1.32 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "skyStream",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "from": 15.5,
+        "to": 15.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0
+      }
+    },
+    {
+      "id": "oarsStream",
+      "build": "rowoars",
+      "aboard": true,
+      "contact": false,
+      "position": "0 0.145 0",
+      "params": {
+        "rowing": true,
+        "ease": false,
+        "phase": 0.33,
+        "rate": 0.45,
+        "from": 0.6,
+        "wide": 0.6,
+        "y": 0.62,
+        "z": -1.5
+      }
+    },
+    {
+      "id": "wordStream",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STREAM",
+        "height": 0.41,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#7fd3e8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#2a7d93"
+      },
+      "position": "-0.9 2.25 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "captionStream",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Gently down the stream.",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-0.9 1.72 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "hindiStream",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "धारा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.9 1.32 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "skyMerrily",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "from": 15.5,
+        "to": 15.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0
+      }
+    },
+    {
+      "id": "oarsMerrily",
+      "build": "rowoars",
+      "aboard": true,
+      "contact": false,
+      "position": "0 0.145 0",
+      "params": {
+        "rowing": true,
+        "ease": false,
+        "phase": 0.48,
+        "rate": 0.45,
+        "from": 0.6,
+        "wide": 0.6,
+        "y": 0.62,
+        "z": -1.5
+      }
+    },
+    {
+      "id": "wordMerrily",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MERRILY",
+        "height": 0.37,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#ff8fb3",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b0406a"
+      },
+      "position": "-0.9 2.25 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "captionMerrily",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Merrily, merrily, merrily, merrily,",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-0.9 1.72 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "hindiMerrily",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खुशी-खुशी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.9 1.32 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "skyDream",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "from": 15.5,
+        "to": 18.1,
+        "over": 4.5,
+        "wait": 0.4,
+        "stars": 0
+      }
+    },
+    {
+      "id": "oarsDream",
+      "build": "rowoars",
+      "aboard": true,
+      "contact": false,
+      "position": "0 0.145 0",
+      "params": {
+        "rowing": true,
+        "ease": false,
+        "phase": 0.98,
+        "rate": 0.45,
+        "from": 0.6,
+        "wide": 0.6,
+        "y": 0.62,
+        "z": -1.5
+      }
+    },
+    {
+      "id": "wordDream",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DREAM",
+        "height": 0.45,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#c8b0ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#6a4fb0"
+      },
+      "position": "-0.9 2.25 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "captionDream",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Life is but a dream.",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-0.9 1.72 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "hindiDream",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सपना",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.9 1.32 -4.4",
+      "aboard": true
+    },
+    {
+      "id": "skyTogether",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "from": 18.1,
+        "to": 18.1,
+        "over": 1,
+        "wait": 0,
+        "stars": 0
+      }
+    },
+    {
+      "id": "oarsTogether",
+      "build": "rowoars",
+      "aboard": true,
+      "contact": false,
+      "position": "0 0.145 0",
+      "params": {
+        "rowing": true,
+        "ease": false,
+        "phase": 0.355,
+        "rate": 0.45,
+        "from": 0.6,
+        "wide": 0.6,
+        "y": 0.62,
+        "z": -1.5
+      }
+    },
+    {
+      "id": "skyBye",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "from": 18.1,
+        "to": 18.1,
+        "over": 1,
+        "wait": 0,
+        "stars": 0
+      }
+    },
+    {
+      "id": "oarsBye",
+      "build": "rowoars",
+      "aboard": true,
+      "contact": false,
+      "position": "0 0.145 0",
+      "params": {
+        "rowing": false,
+        "ease": false,
+        "phase": 0.346,
+        "rate": 0.45,
+        "from": 0.6,
+        "wide": 0.6,
+        "y": 0.62,
+        "z": -1.5
+      }
+    },
+    {
+      "id": "duck1",
+      "model": "realduck",
+      "contact": false,
+      "position": "2.2 -0.025 -15.6",
+      "scale": "2 2 2",
+      "perform": {
+        "moves": {
+          "swim": {
+            "clip": "walk",
+            "speed": 0.7
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "swim"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.2,
+              -0.02500000000000001,
+              -15.6
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 11,
+            "at": [
+              2.2,
+              -0.02500000000000001,
+              -3.5999999999999996
+            ],
+            "yaw": 0
+          }
+        ],
+        "calls": 2.5
+      },
+      "sound": "duck.mp3"
+    },
+    {
+      "id": "duckWake1",
+      "build": "wake",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "of": "duck1",
+        "level": 0.079,
+        "every": 0.5,
+        "life": 2.4,
+        "from": 0.3,
+        "to": 1.4
+      }
+    },
+    {
+      "id": "duck2",
+      "model": "realduck",
+      "contact": false,
+      "position": "2.75 -0.025 -16.9",
+      "scale": "1.1 1.1 1.1",
+      "perform": {
+        "moves": {
+          "swim": {
+            "clip": "walk",
+            "speed": 0.7
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "swim"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.75,
+              -0.02500000000000001,
+              -16.9
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 11,
+            "at": [
+              2.75,
+              -0.02500000000000001,
+              -4.8999999999999995
+            ],
+            "yaw": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "duckWake2",
+      "build": "wake",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "of": "duck2",
+        "level": 0.079,
+        "every": 0.5,
+        "life": 2.4,
+        "from": 0.165,
+        "to": 0.77
+      }
+    },
+    {
+      "id": "duck3",
+      "model": "realduck",
+      "contact": false,
+      "position": "1.75 -0.025 -17.7",
+      "scale": "1.1 1.1 1.1",
+      "perform": {
+        "moves": {
+          "swim": {
+            "clip": "walk",
+            "speed": 0.7
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "swim"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.75,
+              -0.02500000000000001,
+              -17.7
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 11,
+            "at": [
+              1.75,
+              -0.02500000000000001,
+              -5.699999999999999
+            ],
+            "yaw": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "duckWake3",
+      "build": "wake",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "of": "duck3",
+        "level": 0.079,
+        "every": 0.5,
+        "life": 2.4,
+        "from": 0.165,
+        "to": 0.77
+      }
+    },
+    {
+      "id": "oarSplashL",
+      "build": "splash",
+      "aboard": true,
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.8 0.075 -2.2",
+      "params": {
+        "during": "1.16 1.16",
+        "loop": "1.16 3.38",
+        "drops": 26,
+        "size": 0.03,
+        "high": 0.45,
+        "wide": 0.45,
+        "rings": 2,
+        "across": 1.1,
+        "seed": 3
+      }
+    },
+    {
+      "id": "oarSplashR",
+      "build": "splash",
+      "aboard": true,
+      "contact": false,
+      "castShadow": false,
+      "position": "1.8 0.075 -2.2",
+      "params": {
+        "during": "1.16 1.16",
+        "loop": "1.16 3.38",
+        "drops": 26,
+        "size": 0.03,
+        "high": 0.45,
+        "wide": 0.45,
+        "rings": 2,
+        "across": 1.1,
+        "seed": 5
+      }
+    },
+    {
+      "id": "fish1",
+      "model": "fish",
+      "contact": false,
+      "castShadow": true,
+      "position": "-2.3 -0.125 -11.2",
+      "scale": "2.4 2.4 2.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.3,
+              -0.125,
+              -11.200000000000001
+            ],
+            "yaw": 0,
+            "pitch": -50,
+            "stop": true
+          },
+          {
+            "t": 1.1500000000000001,
+            "at": [
+              -2.3,
+              -0.125,
+              -11.200000000000001
+            ],
+            "yaw": 0,
+            "pitch": -50
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -2.3,
+              1.275,
+              -10.700000000000001
+            ],
+            "yaw": 0,
+            "pitch": 0
+          },
+          {
+            "t": 2.0500000000000003,
+            "at": [
+              -2.3,
+              -0.125,
+              -10.200000000000001
+            ],
+            "yaw": 0,
+            "pitch": 55
+          },
+          {
+            "t": 2.1,
+            "at": [
+              -2.3,
+              -0.325,
+              -10.15
+            ],
+            "yaw": 0,
+            "pitch": 60,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fishSplash1a",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "position": "-2.3 0.075 -11.2",
+      "params": {
+        "during": "1.20 1.20",
+        "drops": 22,
+        "size": 0.03,
+        "high": 0.5,
+        "wide": 0.4,
+        "rings": 3,
+        "across": 1.4,
+        "seed": 7
+      }
+    },
+    {
+      "id": "fishSplash1b",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "position": "-2.3 0.075 -10.2",
+      "params": {
+        "during": "2.05 2.05",
+        "drops": 22,
+        "size": 0.03,
+        "high": 0.5,
+        "wide": 0.4,
+        "rings": 3,
+        "across": 1.4,
+        "seed": 8
+      }
+    },
+    {
+      "id": "fish2",
+      "model": "fish",
+      "contact": false,
+      "castShadow": true,
+      "position": "2.6 -0.125 -12",
+      "scale": "2.4 2.4 2.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.6,
+              -0.125,
+              -12
+            ],
+            "yaw": 0,
+            "pitch": -50,
+            "stop": true
+          },
+          {
+            "t": 2.75,
+            "at": [
+              2.6,
+              -0.125,
+              -12
+            ],
+            "yaw": 0,
+            "pitch": -50
+          },
+          {
+            "t": 3.2,
+            "at": [
+              2.6,
+              1.4749999999999999,
+              -11.5
+            ],
+            "yaw": 0,
+            "pitch": 0
+          },
+          {
+            "t": 3.6500000000000004,
+            "at": [
+              2.6,
+              -0.125,
+              -11
+            ],
+            "yaw": 0,
+            "pitch": 55
+          },
+          {
+            "t": 3.7,
+            "at": [
+              2.6,
+              -0.325,
+              -10.95
+            ],
+            "yaw": 0,
+            "pitch": 60,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fishSplash2a",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "position": "2.6 0.075 -12",
+      "params": {
+        "during": "2.80 2.80",
+        "drops": 22,
+        "size": 0.03,
+        "high": 0.5,
+        "wide": 0.4,
+        "rings": 3,
+        "across": 1.4,
+        "seed": 9
+      }
+    },
+    {
+      "id": "fishSplash2b",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "position": "2.6 0.075 -11",
+      "params": {
+        "during": "3.65 3.65",
+        "drops": 22,
+        "size": 0.03,
+        "high": 0.5,
+        "wide": 0.4,
+        "rings": 3,
+        "across": 1.4,
+        "seed": 10
+      }
+    },
+    {
+      "id": "fish3",
+      "model": "fish",
+      "contact": false,
+      "castShadow": true,
+      "position": "-2.9 -0.125 -13",
+      "scale": "2.4 2.4 2.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.9,
+              -0.125,
+              -13
+            ],
+            "yaw": 0,
+            "pitch": -50,
+            "stop": true
+          },
+          {
+            "t": 4.75,
+            "at": [
+              -2.9,
+              -0.125,
+              -13
+            ],
+            "yaw": 0,
+            "pitch": -50
+          },
+          {
+            "t": 5.2,
+            "at": [
+              -2.9,
+              1.075,
+              -12.5
+            ],
+            "yaw": 0,
+            "pitch": 0
+          },
+          {
+            "t": 5.65,
+            "at": [
+              -2.9,
+              -0.125,
+              -12
+            ],
+            "yaw": 0,
+            "pitch": 55
+          },
+          {
+            "t": 5.7,
+            "at": [
+              -2.9,
+              -0.325,
+              -11.95
+            ],
+            "yaw": 0,
+            "pitch": 60,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fishSplash3a",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "position": "-2.9 0.075 -13",
+      "params": {
+        "during": "4.80 4.80",
+        "drops": 22,
+        "size": 0.03,
+        "high": 0.5,
+        "wide": 0.4,
+        "rings": 3,
+        "across": 1.4,
+        "seed": 11
+      }
+    },
+    {
+      "id": "fishSplash3b",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "position": "-2.9 0.075 -12",
+      "params": {
+        "during": "5.65 5.65",
+        "drops": 22,
+        "size": 0.03,
+        "high": 0.5,
+        "wide": 0.4,
+        "rings": 3,
+        "across": 1.4,
+        "seed": 12
+      }
+    },
+    {
+      "id": "fish4",
+      "model": "fish",
+      "contact": false,
+      "castShadow": true,
+      "position": "2.2 -0.125 -13.9",
+      "scale": "2.4 2.4 2.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.2,
+              -0.125,
+              -13.9
+            ],
+            "yaw": 0,
+            "pitch": -50,
+            "stop": true
+          },
+          {
+            "t": 6.55,
+            "at": [
+              2.2,
+              -0.125,
+              -13.9
+            ],
+            "yaw": 0,
+            "pitch": -50
+          },
+          {
+            "t": 7,
+            "at": [
+              2.2,
+              1.375,
+              -13.4
+            ],
+            "yaw": 0,
+            "pitch": 0
+          },
+          {
+            "t": 7.45,
+            "at": [
+              2.2,
+              -0.125,
+              -12.9
+            ],
+            "yaw": 0,
+            "pitch": 55
+          },
+          {
+            "t": 7.5,
+            "at": [
+              2.2,
+              -0.325,
+              -12.85
+            ],
+            "yaw": 0,
+            "pitch": 60,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fishSplash4a",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "position": "2.2 0.075 -13.9",
+      "params": {
+        "during": "6.60 6.60",
+        "drops": 22,
+        "size": 0.03,
+        "high": 0.5,
+        "wide": 0.4,
+        "rings": 3,
+        "across": 1.4,
+        "seed": 13
+      }
+    },
+    {
+      "id": "fishSplash4b",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "position": "2.2 0.075 -12.9",
+      "params": {
+        "during": "7.45 7.45",
+        "drops": 22,
+        "size": 0.03,
+        "high": 0.5,
+        "wide": 0.4,
+        "rings": 3,
+        "across": 1.4,
+        "seed": 14
+      }
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10620,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: Row Row Row Your Boat.",
+        "en": "Hello kids! Let's say a rhyme: Row Row Row Your Boat.",
+        "mr": "नमस्कार मुलांनो! चला, एक बडबडगीत म्हणूया: Row Row Row Your Boat.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ଛଡ଼ା କହିବା: Row Row Row Your Boat."
+      },
+      "audio": "eng-nur-rhyme-rowboat-s01.mp3",
+      "show": [
+        "skyHello",
+        "oarsHello",
+        "wordTitle",
+        "wordTitleb",
+        "wordTitlec",
+        "captionTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "Row, row, row your boat, — नाव चलाओ, नाव चलाओ,",
+        "en": "Row, row, row your boat,",
+        "mr": "Row, row, row your boat, — होडी वल्हव, होडी वल्हव,",
+        "or": "Row, row, row your boat, — ଡଙ୍ଗା ବାହ, ଡଙ୍ଗା ବାହ,"
+      },
+      "audio": "eng-nur-rhyme-rowboat-s02.mp3",
+      "show": [
+        "skyRow",
+        "oarsRow",
+        "wordRow",
+        "captionRow",
+        "hindiRow"
+      ],
+      "stand": "0 0 -4.00"
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "Gently down the stream. — धीरे-धीरे धारा के साथ।",
+        "en": "Gently down the stream.",
+        "mr": "Gently down the stream. — हळूहळू प्रवाहाबरोबर.",
+        "or": "Gently down the stream. — ଧୀରେ ଧୀରେ ସ୍ରୋତ ସାଙ୍ଗରେ।"
+      },
+      "audio": "eng-nur-rhyme-rowboat-s03.mp3",
+      "show": [
+        "skyStream",
+        "oarsStream",
+        "wordStream",
+        "captionStream",
+        "hindiStream",
+        "duck1",
+        "duckWake1",
+        "duck2",
+        "duckWake2",
+        "duck3",
+        "duckWake3"
+      ],
+      "stand": "0 0 -7.50"
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "Merrily, merrily, merrily, merrily, — खुशी-खुशी, खुशी-खुशी,",
+        "en": "Merrily, merrily, merrily, merrily,",
+        "mr": "Merrily, merrily, merrily, merrily, — आनंदाने, आनंदाने, आनंदाने, आनंदाने,",
+        "or": "Merrily, merrily, merrily, merrily, — ଖୁସିରେ, ଖୁସିରେ, ଖୁସିରେ, ଖୁସିରେ,"
+      },
+      "audio": "eng-nur-rhyme-rowboat-s04.mp3",
+      "show": [
+        "skyMerrily",
+        "oarsMerrily",
+        "wordMerrily",
+        "captionMerrily",
+        "hindiMerrily",
+        "oarSplashL",
+        "oarSplashR",
+        "fish1",
+        "fishSplash1a",
+        "fishSplash1b",
+        "fish2",
+        "fishSplash2a",
+        "fishSplash2b",
+        "fish3",
+        "fishSplash3a",
+        "fishSplash3b",
+        "fish4",
+        "fishSplash4a",
+        "fishSplash4b"
+      ],
+      "stand": "0 0 -12.50"
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "Life is but a dream. — जीवन है एक सपना।",
+        "en": "Life is but a dream.",
+        "mr": "Life is but a dream. — आयुष्य म्हणजे एक स्वप्न.",
+        "or": "Life is but a dream. — ଜୀବନ ଗୋଟିଏ ସପନ।"
+      },
+      "audio": "eng-nur-rhyme-rowboat-s05.mp3",
+      "show": [
+        "skyDream",
+        "oarsDream",
+        "wordDream",
+        "captionDream",
+        "hindiDream"
+      ],
+      "stand": "0 0 -16.25"
+    },
+    {
+      "duration": 19980,
+      "script": {
+        "hi": "अब सब मिलकर बोलो! Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
+        "en": "Now let's say it all together! Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
+        "mr": "आता सगळे मिळून म्हणूया! Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
+        "or": "ଏବେ ସମସ୍ତେ ମିଶି କହିବା! Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream."
+      },
+      "audio": "eng-nur-rhyme-rowboat-s06.mp3",
+      "show": [
+        "skyTogether",
+        "oarsTogether",
+        "captionVerse1",
+        "captionVerse2",
+        "captionVerse3",
+        "captionVerse4"
+      ],
+      "stand": "0 0 -26.24"
+    },
+    {
+      "duration": 8140,
+      "script": {
+        "hi": "शाबाश बच्चो! टाटा, छोटी नाव!",
+        "en": "Well done, kids! Bye bye, little boat!",
+        "mr": "शाबास मुलांनो! टाटा, छोट्या होडी!",
+        "or": "ବାହା ପିଲାମାନେ! ଟାଟା, ଛୋଟ ଡଙ୍ଗା!"
+      },
+      "audio": "eng-nur-rhyme-rowboat-s07.mp3",
+      "show": [
+        "skyBye",
+        "oarsBye",
+        "wordBye",
+        "wordByeb",
+        "hindiBye"
+      ],
+      "stand": "0 0 -26.24"
+    }
+  ]
+}

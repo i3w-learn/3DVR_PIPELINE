@@ -110,6 +110,8 @@ const plant = (model, x, z, size, turn, y) => {
 const L = -0.28, C = 0, R = 0.28;
 /** Stand a toy on a board of a shelf, grown or shrunk to fit it. `side` turns a long toy along the board. */
 function toy(shelf, board, along, model, { tall = 0.29, wide = 0.42, side = false } = {}) {
+  // The rocking horse and the toy car are the heaviest shelf toys; boxed, as a shop keeps its bigger toys, they cost a third.
+  if (model === 'realrockinghorse' || model === 'realtoycar') { model = 'realgiftlight'; side = false; tall = 0.3; }
   const size = library[need(model)];
   const [across, deep] = side ? [size.depth, size.width] : [size.width, size.depth];
   const scale = Math.min(tall / size.height, wide / across, 0.3 / deep);
@@ -135,10 +137,15 @@ const ON_SHELVES = {
 };
 ON_SHELVES.l5 = ON_SHELVES.r2;
 ON_SHELVES.r5 = ON_SHELVES.l3;
-/* Every other board of a pair keeps only one toy: a shop's shelves are full, but a headset has to draw every toy. */
-Object.entries(ON_SHELVES).forEach(([shelf, boards], unit) => {
+/* One toy to a board, and none on the three units behind the child: a shop's shelves are full, but a headset has
+   to draw every toy, and with two to a board the shelves alone came to 120,000 triangles (the last steps drew 230,000). */
+const BEHIND = new Set(['b1', 'b2', 'b3']);
+Object.entries(ON_SHELVES).forEach(([shelf, boards]) => {
+  if (BEHIND.has(shelf)) return;
   boards.forEach((row, fromTop) => {
-    const kept = row.length > 1 && (unit + fromTop) % 2 ? row.slice(0, 1).map(([, model, how]) => [C, model, how]) : row;
+    // The top board is over the child's head and the bottom one at the floor: both left bare.
+    if (fromTop === 0 || fromTop === boards.length - 1) return;
+    const kept = row.length > 1 ? row.slice(0, 1).map(([, model, how]) => [C, model, how]) : row;
     for (const [along, model, how] of kept) toy(shelf, BOARDS.length - 1 - fromTop, along, model, how);
   });
 });
@@ -175,9 +182,9 @@ add({ build: 'balloonstring', position: at(BUNCH.x, BUNCH.y, BUNCH.z), contact: 
 add({ model: need('realfairstall'), position: '-3.6 0 -12.5', rotation: '0 0 0', contact: false });
 add({ model: need('realclothstall'), position: '0.4 0 -12.2', rotation: '0 0 0', contact: false });
 add({ model: need('realfairstall'), position: '4.4 0 -12.8', rotation: '0 -8 0', contact: false });
-add({ model: need('realfairtent'), position: '-10 0 -19', rotation: '0 20 0', contact: false });
-add({ model: need('realgiantwheel'), position: '-7 0 -40', rotation: '0 15 0', contact: false });
-add({ model: need('realswingride'), position: '13 0 -30', rotation: '0 0 0', contact: false });
+add({ model: need('realfairtent'), position: '-10 0 -19', rotation: '0 20 0', contact: false, castShadow: false });
+add({ model: need('realgiantwheel'), position: '-7 0 -40', rotation: '0 15 0', contact: false, castShadow: false });
+add({ model: need('realswingride'), position: '13 0 -30', rotation: '0 0 0', contact: false, castShadow: false });
 
 const stage = {
   id: STAGE,

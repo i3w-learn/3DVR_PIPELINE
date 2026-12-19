@@ -1,0 +1,86 @@
+{
+  "id": "gaonshala",
+  "_comment": "A bright village school room (गाँव की पाठशाला): the place \"Things in my classroom\" is taught in. Lime-washed walls with a blue band below, a polished red floor, a tin roof on steel trusses, barred windows with blue shutters on the left, a door on the right. The blackboard across the far wall with an alphabet chart on its left and the clock and a number chart on its right; the teacher's table at the front on the left; two rows of desks and benches; a water pot and a plant in the corners. The room, the class, the teacher and all they do are `classthings` (app/src/builders/classthings.js); `acts` is what happens, in step order. Where everything stands is `classPlanOf` in app/src/builders/classthings-plan.js. The walls and the roof throw no shadow: the sun comes in from behind the child, so every desk, bench, child and the teacher throws a dark one on the red floor. WRITTEN BY tools/build/classthings.js: change the place there, not here.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.36,
+    "_comment": "Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "drymud_color.jpg",
+    "normal": "drymud_normal.jpg",
+    "rough": "drymud_rough.jpg",
+    "ao": "drymud_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "4 9 8",
+    "color": "#fff2de",
+    "intensity": 2.2,
+    "_comment": "High, behind the child and to their right: every desk, child and the teacher throws a clear dark shadow forward and to the left on the red floor."
+  },
+  "light": {
+    "sky": "#f3efe2",
+    "ground": "#b9876a",
+    "intensity": 0.42
+  },
+  "fog": {
+    "color": "#e6e2d6",
+    "near": 40,
+    "far": 160
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 6.5,
+    "mapSize": 2048,
+    "centre": "0 0 -2.8",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.1 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "classthings",
+      "position": "0 0 0",
+      "params": {
+        "acts": "hello blackboard chalk duster desk bench bag book pencil eraser clock dustbin fan bye"
+      },
+      "contact": false
+    },
+    {
+      "build": "chair",
+      "position": "-2.75 0.02 -4.45",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "build": "waterpot",
+      "position": "-3.25 0.02 -5.15",
+      "rotation": "0 45 0",
+      "contact": false
+    },
+    {
+      "model": "realpottedplant",
+      "position": "3.2 0.02 -5.1",
+      "rotation": "0 20 0",
+      "contact": false,
+      "scale": "0.75 0.75 0.75"
+    },
+    {
+      "model": "schoolbag",
+      "position": "-2 0.02 -3.2",
+      "rotation": "0 80 0",
+      "contact": false,
+      "scale": "0.7 0.7 0.7"
+    },
+    {
+      "model": "schoolbag",
+      "position": "2 0.02 -3.2",
+      "rotation": "0 -100 0",
+      "contact": false,
+      "scale": "0.7 0.7 0.7"
+    }
+  ]
+}

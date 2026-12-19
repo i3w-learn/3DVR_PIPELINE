@@ -77,7 +77,7 @@ const BOUGH = [round(-0.6 + TREE_SHIFT), 1.31, -3.3];
 /** The pot, a step in front of the child and a little left; the heap of pebbles on its right. */
 const POT = { x: -0.22, z: -1.0, top: 0.46 };
 const HEAP = { x: 0.52, z: -1.02 };
-const STONE = 0.055;
+const STONE = 0.075;
 
 /** The hand pump that gives no water, and its empty bucket. */
 const PUMP = { x: 2.6, z: -3.9 };
@@ -269,21 +269,19 @@ function trip(T, n) {
   const letGo = T + 2.25;
   const fall = 0.3;
   const water = levelAfter(n);
-  const carried = crowPath.filter((p) => p.t >= T + 0.92 && p.t <= T + 2.3);
+  // In the beak from the moment it is picked up until it is let go: wherever the beak is, never under the ground.
+  const beak = (p) => { const b = beakAt(p.at, p.yaw, p.pitch ?? 0); b[1] = Math.max(b[1], round(STONE * 0.5)); return b; };
+  const carried = crowPath.filter((p) => p.t > pick && p.t < letGo);
   const heapTop = [HEAP.x, round(STONE * 0.9), HEAP.z];
   const pebblePath = [
     { t: 0, at: heapTop, size: TINY, stop: true },
     { t: round(pick - 0.02), at: heapTop, size: TINY, stop: true },
-    ...carried.filter((p) => p.t >= pick).map((p) => ({ t: p.t, at: beakAt(p.at, p.yaw, p.pitch ?? 0), stop: true, ...(p.arc ? { arc: p.arc } : {}) })),
-  ];
-  pebblePath.splice(2, 0, { t: round(pick), at: beakAt(ATHEAP, 90, -40), stop: true });
-  pebblePath.sort((a, b) => a.t - b.t);
-  const atLetGo = beakAt(RIM, -90, -35);
-  pebblePath.push(
-    { t: letGo, at: atLetGo, stop: true },
+    { t: round(pick), at: beak({ at: ATHEAP, yaw: 90, pitch: -40 }), size: 1, stop: true }, // a size is held until the next one names it
+    ...carried.map((p) => ({ t: p.t, at: beak(p), stop: true, ...(p.arc ? { arc: p.arc } : {}) })),
+    { t: letGo, at: beak({ at: RIM, yaw: -90, pitch: -35 }), stop: true },
     { t: round(letGo + fall), at: [round(POT.x + 0.03), water, POT.z] },
     { t: round(letGo + fall + 0.05), at: [round(POT.x + 0.03), round(water - 0.04), POT.z], size: TINY, stop: true },
-  );
+  ];
   return { crowPath, pebblePath, pick, plop: round(letGo + fall) };
 }
 
@@ -327,7 +325,7 @@ objects.push(crow2);
 step(BEATS.hot.say, LENGTH.hot, { show: [...word(BEATS.hot), crow2.id, potFirst.id, heapFull.id] });
 
 /* 3. Thirsty: off the tree, out over the yard, down to the dry pump (nothing comes), on round, and back to the tree. */
-const PUMP_TOP = [PUMP.x - 0.05, 1.62, PUMP.z + 0.15];
+const PUMP_TOP = [PUMP.x, round(library[need('realhandpump')].height + 0.01), PUMP.z];
 const crow3 = crow('crow3', [
   onBough(0),
   { t: 1.0, at: BOUGH, yaw: 25, stop: true },
@@ -464,6 +462,12 @@ const lesson = {
     'In a dry village yard on a hot day: the crow sits in a dead tree, flies about looking for water (down to the dry hand pump), lands on a low clay pot a step in front of the child, leans in and cannot reach the low water, ' +
     'thinks, then carries pebbles from the heap beside the pot one by one; each plops in and the water comes up, until he can drink. He caws and flies away. Moral: never give up. ' +
     'Covers the sheet\'s LKG English "Story: The Thirsty Crow" and LKG/UKG Hindi "कहानी: प्यासा कौआ". The crow\'s trips, the pebbles and the water are all on one beat, written in the tool (`trip`).',
+  budget: {
+    distinctProps: 8,
+    why:
+      'A village edge in May is known by its houses (mud, thatch and an older one), the mud walls between them, the dry hand pump with its bucket and clay pot, and a rope cot in the sun. ' +
+      'Every one is small and light (the eight together are under 15,000 triangles); the story\'s own things, the pot, the pebbles and the water, are built from numbers.',
+  },
   objects,
   steps,
 };

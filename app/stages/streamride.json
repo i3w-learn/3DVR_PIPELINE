@@ -1,0 +1,130 @@
+{
+  "id": "streamride",
+  "_comment": "A stream through a village in the tropics: brown earth banks, palms and bamboo, reeds at the edge of the water, village houses set back. The child sits in a small rowing boat (the river lesson's boat) and the land slides past (travel.js `ride`). The boat and the oars ride with the child (`aboard`). The sun is high and to the left so the trees throw clear shadows across the banks and the water. Made for \"Row, Row, Row Your Boat\" (tools/build/rhymerowboat.js).",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 1,
+    "turn": 150
+  },
+  "ground": {
+    "color": "earth_color.jpg",
+    "normal": "earth_normal.jpg",
+    "rough": "earth_rough.jpg",
+    "ao": "earth_ao.jpg",
+    "repeat": 70
+  },
+  "sun": {
+    "position": "-8 11 -3",
+    "color": "#fff1d6",
+    "intensity": 2.2
+  },
+  "light": {
+    "sky": "#dfe7ee",
+    "ground": "#6b5a40",
+    "intensity": 0.5
+  },
+  "fog": {
+    "color": "#cfd6dc",
+    "near": 26,
+    "far": 95
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 10,
+    "mapSize": 2048,
+    "centre": "0 0 -3"
+  },
+  "start": {
+    "position": "0 1.345 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "waterbody",
+      "castShadow": false,
+      "contact": false,
+      "position": "0 0 -30",
+      "rotation": "0 90 0",
+      "_comment": "The stream: a strip of water 8 m wide running away from the child, turned to lie along the way the boat goes.",
+      "params": {
+        "shape": "river",
+        "length": 140,
+        "width": 8,
+        "color": "#2b5a5c",
+        "flow": 0.25,
+        "mud": "#5f4c34",
+        "rim": 1.4,
+        "trees": 0
+      }
+    },
+    {
+      "build": "riverboat",
+      "aboard": true,
+      "contact": false,
+      "_comment": "The boat, carried with the child: its floor just over the water.",
+      "position": "0 -0.415 -0.98",
+      "rotation": "0 180 0",
+      "scale": "1.4 1.4 1.4"
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": true,
+      "params": {
+        "model": "realpalm",
+        "spots": "6.90 6.12 0.93 191, 6.04 1.34 1.14 58, 6.37 -5.59 1.11 208, 5.84 -9.21 0.99 20, 6.69 -15.29 1.09 208, 5.97 -21.52 0.93 303, 6.67 -26.52 1.13 16, 6.13 -30.87 0.92 264, 5.90 -34.50 0.96 43"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": true,
+      "params": {
+        "model": "realbamboo",
+        "spots": "-6.22 6.10 0.95 212, -5.56 -5.12 0.90 136, -6.04 -8.50 1.00 277, -6.89 -21.14 1.01 295, -6.19 -25.12 0.87 181, -6.04 -34.77 0.88 200"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": true,
+      "params": {
+        "model": "realjungletreefar",
+        "spots": "-8.12 0.64 1.07 304, -8.76 -13.27 1.00 53, -7.33 -29.97 1.24 154"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realjungletreefar",
+        "spots": "-15.78 4.49 1.15 133, 14.27 5.75 1.44 227, -14.47 -3.32 1.33 157, 13.85 -4.94 1.10 317, -13.81 -14.37 1.15 29, 16.47 -13.82 1.31 37, -15.36 -22.51 1.45 346, 15.59 -22.59 1.33 175, -12.57 -31.39 1.36 358, 16.26 -33.46 1.16 233, -17.83 -41.63 1.47 136, 16.56 -40.38 1.13 103"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realreeds",
+        "spots": "-4.10 1.97 0.99 81, 4.13 1.26 0.83 199, -3.93 -6.28 1.04 337, 4.15 -6.98 0.93 306, -4.04 -11.20 0.99 0, 4.00 -12.04 0.85 291, -3.74 -20.66 1.10 221, 4.12 -17.66 1.08 354, -3.73 -27.33 0.98 142, 3.95 -25.87 0.82 22, -3.98 -33.92 0.93 261, 3.95 -33.65 0.98 134"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": true,
+      "params": {
+        "model": "realmudhouse",
+        "spots": "-14.00 -9.00 0.85 90, 14.50 -21.00 0.85 -90, -15.00 -33.00 0.85 90"
+      }
+    }
+  ]
+}

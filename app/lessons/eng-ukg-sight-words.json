@@ -1,0 +1,1067 @@
+{
+  "id": "eng-ukg-sight-words",
+  "template": "identify",
+  "stage": "kitabmela",
+  "notes": "Sight words, at a book fair in a school courtyard (app/stages/kitabmela.json). \"Hello kids!\": a girl and a boy wave. Then ten sight words, each in a sentence that happens as it is said: THE (the boy kicks the red ball), IS (a cat lying on the mat; the girl points), A (a dog runs across the courtyard), I (the girl jumps for joy), SEE (a kite high over the courtyard; the boy points up), CAN (two children clap), GO (two children walk off to the school gate with their bags), MY (a bag on the bench; the girl points), WE (four children wave), IT (the crow on the bench caws and flies away); and the ten words again at the end. Each word hangs over its scene: the word in solid red letters, the sentence on a white card, its Hindi on a yellow card. The hi/mr/or voices say the English sentence, its meaning, and the word. What the children do on each step is `wordfolk` in app/stages/kitabmela.json (app/src/builders/wordfolk.js). Words, layout and the place come from tools/build/sightwords.js and tools/lib/kitabmela.js: change them there.",
+  "budget": {
+    "distinctProps": 16,
+    "maxTriangles": 140000,
+    "why": "A book fair in a school courtyard is known by its things: book stalls, racks and a table of books, banners, flags, the school and its wall, a bench, trees and the town over the walls. Not in the checker's sum, because they are built and not placed: the children (about 6,000 triangles each; a page shows one to four), the ball, the stalls, the racks and the buildings."
+  },
+  "objects": [
+    {
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SIGHT",
+        "height": 0.28,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.848 2.6 -4.7"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WORDS",
+        "height": 0.28,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.706 2.6 -4.7"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "देखते ही पढ़ो",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordThe",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THE",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c8202f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineThe",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The ball is red.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiThe",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गेंद लाल है।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordIs",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IS",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c8202f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineIs",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "The cat is on the mat.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiIs",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बिल्ली चटाई पर है।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "cat",
+      "model": "realcat",
+      "position": "1.7 0.02 -3.5",
+      "rotation": "0 -40 0",
+      "scale": "1.5 1.5 1.5",
+      "clip": "Take 001",
+      "clipSpeed": 0.8,
+      "arrive": "fade",
+      "sound": "cat.mp3",
+      "contact": false
+    },
+    {
+      "id": "wordA",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "A",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c8202f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineA",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "A dog runs.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiA",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "एक कुत्ता दौड़ता है।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "dog",
+      "model": "realdog",
+      "position": "-5 0 -4.4",
+      "scale": "0.818 0.818 0.818",
+      "contact": false,
+      "perform": {
+        "calls": 6,
+        "moves": {
+          "run": {
+            "clip": "Animation",
+            "speed": 2
+          },
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "run"
+          },
+          {
+            "t": 5.4,
+            "move": "stand",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -5,
+              0,
+              -4.4
+            ]
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -3.2,
+              0,
+              -4.1
+            ]
+          },
+          {
+            "t": 3.6,
+            "at": [
+              1.2,
+              0,
+              -3.8
+            ]
+          },
+          {
+            "t": 5.2,
+            "at": [
+              4.2,
+              0,
+              -4.6
+            ]
+          },
+          {
+            "t": 5.6,
+            "at": [
+              4.6,
+              0,
+              -4.9
+            ],
+            "yaw": -60,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              4.6,
+              0,
+              -4.9
+            ],
+            "yaw": -60,
+            "stop": true
+          }
+        ]
+      },
+      "sound": "dog.mp3"
+    },
+    {
+      "id": "wordI",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "I",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c8202f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineI",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "I can jump.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiI",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मैं कूद सकती हूँ।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSee",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SEE",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c8202f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineSee",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "I see the kite.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiSee",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुझे पतंग दिखती है।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "kite",
+      "model": "realdiamondkite",
+      "position": "3.2 6.6 -12",
+      "scale": "3.2 3.2 3.2",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.85,
+              6.6,
+              -12
+            ],
+            "yaw": 0,
+            "roll": -12,
+            "pitch": -10
+          },
+          {
+            "t": 1.6,
+            "at": [
+              3.55,
+              6.85,
+              -12
+            ],
+            "yaw": 0,
+            "roll": 14,
+            "pitch": -10
+          },
+          {
+            "t": 3.2,
+            "at": [
+              2.85,
+              6.6,
+              -12
+            ],
+            "yaw": 0,
+            "roll": -12,
+            "pitch": -10
+          },
+          {
+            "t": 4.8,
+            "at": [
+              3.55,
+              6.6,
+              -12
+            ],
+            "yaw": 0,
+            "roll": 14,
+            "pitch": -10
+          },
+          {
+            "t": 6.4,
+            "at": [
+              2.85,
+              6.85,
+              -12
+            ],
+            "yaw": 0,
+            "roll": -12,
+            "pitch": -10
+          },
+          {
+            "t": 8,
+            "at": [
+              3.55,
+              6.6,
+              -12
+            ],
+            "yaw": 0,
+            "roll": 14,
+            "pitch": -10
+          },
+          {
+            "t": 9.6,
+            "at": [
+              2.85,
+              6.6,
+              -12
+            ],
+            "yaw": 0,
+            "roll": -12,
+            "pitch": -10
+          },
+          {
+            "t": 11.2,
+            "at": [
+              3.55,
+              6.85,
+              -12
+            ],
+            "yaw": 0,
+            "roll": 14,
+            "pitch": -10
+          },
+          {
+            "t": 12.8,
+            "at": [
+              2.85,
+              6.6,
+              -12
+            ],
+            "yaw": 0,
+            "roll": -12,
+            "pitch": -10
+          },
+          {
+            "t": 14.4,
+            "at": [
+              3.55,
+              6.6,
+              -12
+            ],
+            "yaw": 0,
+            "roll": 14,
+            "pitch": -10
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordCan",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CAN",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c8202f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineCan",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "We can clap.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiCan",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हम ताली बजा सकते हैं।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GO",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c8202f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineGo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "We go to school.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiGo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हम स्कूल जाते हैं।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordMy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MY",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c8202f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineMy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "My bag is on the bench.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiMy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मेरा बस्ता बेंच पर है।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "bag",
+      "model": "schoolbag",
+      "position": "-2.4 0.45 -3.65",
+      "rotation": "0 10 0",
+      "scale": "1.3 1.3 1.3",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "wordWe",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WE",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c8202f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineWe",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "We wave to you.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiWe",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हम तुम्हें हाथ हिलाते हैं।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordIt",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IT",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c8202f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.7"
+    },
+    {
+      "id": "lineIt",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "It can fly.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiIt",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "यह उड़ सकता है।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "crow",
+      "model": "realcrow",
+      "position": "-1.93 0.88 -4.24",
+      "scale": "2.547 2.547 2.547",
+      "contact": false,
+      "perform": {
+        "bank": 0.4,
+        "moves": {
+          "fly": {
+            "clip": "root|TakeOff",
+            "from": 7.44,
+            "to": 8.31,
+            "speed": 1.7
+          },
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          },
+          "caw": {
+            "clip": "root|TakeOff",
+            "from": 4.55,
+            "to": 6.1,
+            "speed": 0.95,
+            "once": true
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          },
+          {
+            "t": 1,
+            "move": "caw"
+          },
+          {
+            "t": 3,
+            "move": "fly",
+            "fade": 0.15
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.93,
+              0.88,
+              -4.24
+            ],
+            "yaw": 30,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              -1.93,
+              0.88,
+              -4.24
+            ],
+            "yaw": 30,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              -2.23,
+              1.48,
+              -4.54
+            ]
+          },
+          {
+            "t": 4.4,
+            "at": [
+              -3.6,
+              2.6,
+              -5.6
+            ]
+          },
+          {
+            "t": 5.8,
+            "at": [
+              -6.4,
+              4.6,
+              -8.8
+            ],
+            "size": 0.7
+          },
+          {
+            "t": 7.2,
+            "at": [
+              -10,
+              7.5,
+              -14
+            ],
+            "size": 0.01,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordByePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SIGHT",
+        "height": 0.28,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.848 2.6 -4.7"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WORDS",
+        "height": 0.28,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.706 2.6 -4.7"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "देखते ही पढ़ो",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.08 -4.7",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "नमस्ते बच्चो! कुछ छोटे शब्द बार-बार आते हैं। चलो उन्हें देखते ही पढ़ना सीखें!",
+        "en": "Hello kids! Some little words come again and again. Let's learn to read them on sight!",
+        "mr": "नमस्कार मुलांनो! काही छोटे शब्द पुन्हा पुन्हा येतात. चला, ते पाहताक्षणी वाचायला शिकूया!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! କିଛି ଛୋଟ ଶବ୍ଦ ବାରମ୍ବାର ଆସନ୍ତି। ଚାଲ, ସେଗୁଡ଼ିକୁ ଦେଖିବା ମାତ୍ରେ ପଢ଼ିବା ଶିଖିବା!"
+      },
+      "audio": "eng-ukg-sight-words-s01.mp3",
+      "show": [
+        "wordHelloPart1",
+        "wordHello",
+        "hindiHello"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "The ball is red. गेंद लाल है। यह शब्द है — THE.",
+        "en": "The ball is red. Read the word: THE!",
+        "mr": "The ball is red. चेंडू लाल आहे. हा शब्द आहे — THE.",
+        "or": "The ball is red. ବଲଟି ନାଲି। ଶବ୍ଦଟି ହେଲା — THE."
+      },
+      "audio": "eng-ukg-sight-words-s02.mp3",
+      "show": [
+        "wordThe",
+        "lineThe",
+        "hindiThe"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "The cat is on the mat. बिल्ली चटाई पर है। यह शब्द है — IS.",
+        "en": "The cat is on the mat. Read the word: IS!",
+        "mr": "The cat is on the mat. मांजर चटईवर आहे. हा शब्द आहे — IS.",
+        "or": "The cat is on the mat. ବିରାଡ଼ି ମସିଣା ଉପରେ ଅଛି। ଶବ୍ଦଟି ହେଲା — IS."
+      },
+      "audio": "eng-ukg-sight-words-s03.mp3",
+      "show": [
+        "wordIs",
+        "lineIs",
+        "hindiIs",
+        "cat"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "A dog runs. एक कुत्ता दौड़ता है। यह शब्द है — A.",
+        "en": "A dog runs. Read the word: A!",
+        "mr": "A dog runs. एक कुत्रा धावतो. हा शब्द आहे — A.",
+        "or": "A dog runs. ଗୋଟିଏ କୁକୁର ଦୌଡ଼େ। ଶବ୍ଦଟି ହେଲା — A."
+      },
+      "audio": "eng-ukg-sight-words-s04.mp3",
+      "show": [
+        "wordA",
+        "lineA",
+        "hindiA",
+        "dog"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "I can jump. मैं कूद सकती हूँ। यह शब्द है — I.",
+        "en": "I can jump. Read the word: I!",
+        "mr": "I can jump. मी उडी मारू शकते. हा शब्द आहे — I.",
+        "or": "I can jump. ମୁଁ ଡେଇଁ ପାରେ। ଶବ୍ଦଟି ହେଲା — I."
+      },
+      "audio": "eng-ukg-sight-words-s05.mp3",
+      "show": [
+        "wordI",
+        "lineI",
+        "hindiI"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "I see the kite. मुझे पतंग दिखती है। यह शब्द है — SEE.",
+        "en": "I see the kite. Read the word: SEE!",
+        "mr": "I see the kite. मला पतंग दिसतो. हा शब्द आहे — SEE.",
+        "or": "I see the kite. ମୁଁ ଗୁଡ଼ି ଦେଖୁଛି। ଶବ୍ଦଟି ହେଲା — SEE."
+      },
+      "audio": "eng-ukg-sight-words-s06.mp3",
+      "show": [
+        "wordSee",
+        "lineSee",
+        "hindiSee",
+        "kite"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "We can clap. हम ताली बजा सकते हैं। यह शब्द है — CAN.",
+        "en": "We can clap. Read the word: CAN!",
+        "mr": "We can clap. आपण टाळ्या वाजवू शकतो. हा शब्द आहे — CAN.",
+        "or": "We can clap. ଆମେ ତାଳି ମାରି ପାରୁ। ଶବ୍ଦଟି ହେଲା — CAN."
+      },
+      "audio": "eng-ukg-sight-words-s07.mp3",
+      "show": [
+        "wordCan",
+        "lineCan",
+        "hindiCan"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "We go to school. हम स्कूल जाते हैं। यह शब्द है — GO.",
+        "en": "We go to school. Read the word: GO!",
+        "mr": "We go to school. आपण शाळेत जातो. हा शब्द आहे — GO.",
+        "or": "We go to school. ଆମେ ସ୍କୁଲ ଯାଉ। ଶବ୍ଦଟି ହେଲା — GO."
+      },
+      "audio": "eng-ukg-sight-words-s08.mp3",
+      "show": [
+        "wordGo",
+        "lineGo",
+        "hindiGo"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "My bag is on the bench. मेरा बस्ता बेंच पर है। यह शब्द है — MY.",
+        "en": "My bag is on the bench. Read the word: MY!",
+        "mr": "My bag is on the bench. माझे दप्तर बाकावर आहे. हा शब्द आहे — MY.",
+        "or": "My bag is on the bench. ମୋ ବ୍ୟାଗ ବେଞ୍ଚ ଉପରେ ଅଛି। ଶବ୍ଦଟି ହେଲା — MY."
+      },
+      "audio": "eng-ukg-sight-words-s09.mp3",
+      "show": [
+        "wordMy",
+        "lineMy",
+        "hindiMy",
+        "bag"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "We wave to you. हम तुम्हें हाथ हिलाते हैं। यह शब्द है — WE.",
+        "en": "We wave to you. Read the word: WE!",
+        "mr": "We wave to you. आम्ही तुम्हाला हात हलवतो. हा शब्द आहे — WE.",
+        "or": "We wave to you. ଆମେ ତୁମକୁ ହାତ ହଲାଉ। ଶବ୍ଦଟି ହେଲା — WE."
+      },
+      "audio": "eng-ukg-sight-words-s10.mp3",
+      "show": [
+        "wordWe",
+        "lineWe",
+        "hindiWe"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "It can fly. यह उड़ सकता है। यह शब्द है — IT.",
+        "en": "It can fly. Read the word: IT!",
+        "mr": "It can fly. तो उडू शकतो. हा शब्द आहे — IT.",
+        "or": "It can fly. ଏହା ଉଡ଼ି ପାରେ। ଶବ୍ଦଟି ହେଲା — IT."
+      },
+      "audio": "eng-ukg-sight-words-s11.mp3",
+      "show": [
+        "wordIt",
+        "lineIt",
+        "hindiIt",
+        "crow"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "The, is, A, I, see, can, go, my, we, it. अब तुम इन्हें पढ़ सकते हो!",
+        "en": "The, is, a, I, see, can, go, my, we, it. Now you can read them!",
+        "mr": "The, is, A, I, see, can, go, my, we, it. आता तुम्ही हे शब्द वाचू शकता!",
+        "or": "The, is, A, I, see, can, go, my, we, it. ଏବେ ତୁମେ ଏଗୁଡ଼ିକ ପଢ଼ି ପାରିବ!"
+      },
+      "audio": "eng-ukg-sight-words-s12.mp3",
+      "show": [
+        "wordByePart1",
+        "wordBye",
+        "hindiBye"
+      ]
+    }
+  ]
+}

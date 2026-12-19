@@ -1,0 +1,454 @@
+{
+  "id": "gk-ukg-means-of-communication",
+  "template": "identify",
+  "stage": "mohallagali",
+  "notes": "The means of communication, in a lane of an old town (app/stages/mohallagali.json), each one somebody USING it. \"Hello kids!\": a girl and a boy wave. Then: the girl walks to the red post box with a letter and drops it in; a woman at the phone booth lifts the handset to her ear and talks; a boy strolls across the lane with a mobile at his ear, talking; grandmother on the charpai turns the radio's knob and notes of music float up out of it while she sways; two children on a mat watch a cartoon on the television, and point and laugh; grandmother reads the newspaper, held open in both hands; a girl types an email on the computer and clicks send, and the letter flies off the screen and a tick comes up; two friends talk face to face, one talking while the other nods, by turns; and all five wave goodbye. The name of each hangs over its corner of the lane in solid letters, with its Hindi on a card under it. What the people do on each step is `acts` in app/stages/mohallagali.json (\"hello letter telephone mobile radio television newspaper computer talk bye\"); they are app/src/builders/commlife.js. Words, layout and the place all come from tools/build/communication.js: change them there.",
+  "budget": {
+    "distinctProps": 16,
+    "why": "Fifteen different models stand in the lane (the post box, the charpai, the radio, the television, four kinds of house, a yard wall, a street light, a neem, a bicycle, a pot and two plants) where a place is allowed four: the lesson is the things themselves, and a lane is known by its houses. The heaviest is the neem tree; the houses are one to two thousand triangles each. Not in the checker's sum, because they are built and not placed: the five people (about 6,000 triangles each; a page shows one to five of them), the phone booth, stool, cabinet, mat, table and computer (one mesh), the telephone, and what is held."
+  },
+  "objects": [
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COMMUNICATION",
+        "height": 0.14,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.3 -3.9"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "संचार के साधन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordLetter",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LETTER",
+        "height": 0.37,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.75 2.3 -3.9"
+    },
+    {
+      "id": "hindiLetter",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पत्र",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-1.75 1.84 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTelephone",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TELEPHONE",
+        "height": 0.21,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.85 2.3 -3.9"
+    },
+    {
+      "id": "hindiTelephone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टेलीफ़ोन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0.85 1.84 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordMobile",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOBILE",
+        "height": 0.34,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.3 -3.9"
+    },
+    {
+      "id": "hindiMobile",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मोबाइल फ़ोन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRadio",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RADIO",
+        "height": 0.44,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#9c3d10",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2 2.5 -5.9"
+    },
+    {
+      "id": "hindiRadio",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रेडियो",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "-2 2.02 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTelevision",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TELEVISION",
+        "height": 0.25,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f7f86",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.1 2.5 -5.9"
+    },
+    {
+      "id": "hindiTelevision",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टेलीविज़न",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "2.1 2.02 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordNewspaper",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NEWSPAPER",
+        "height": 0.25,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#5a4a9c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2 2.5 -5.9"
+    },
+    {
+      "id": "hindiNewspaper",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अख़बार",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "-2 2.02 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordComputer",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COMPUTER",
+        "height": 0.27,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.2 2.5 -5.9"
+    },
+    {
+      "id": "hindiComputer",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कंप्यूटर",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 2.02 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTalk",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TALKING",
+        "height": 0.3,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.3 -3.9"
+    },
+    {
+      "id": "hindiTalk",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बातचीत",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COMMUNICATION",
+        "height": 0.14,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.3 -3.9"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "संचार के साधन",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.9",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 13500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम सीखेंगे कि हम एक-दूसरे तक बात और खबर कैसे पहुँचाते हैं। इन्हें संचार के साधन कहते हैं।",
+        "en": "Hello kids! Today we will learn how we send news and talk to each other. These are the means of communication.",
+        "mr": "नमस्कार मुलांनो! आज आपण शिकूया की आपण एकमेकांपर्यंत बातमी कशी पोहोचवतो आणि कसे बोलतो. यांना संपर्काची साधने म्हणतात.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଶିଖିବା ଆମେ କିପରି ଖବର ପଠାଉ ଓ ପରସ୍ପର ସହ କଥା ହେଉ। ଏଗୁଡ଼ିକୁ ଯୋଗାଯୋଗର ମାଧ୍ୟମ କୁହାଯାଏ।"
+      },
+      "audio": "gk-ukg-means-of-communication-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "हम पत्र लिखते हैं और उसे लेटरबॉक्स में डालते हैं। डाकिया उसे दूर तक पहुँचाता है।",
+        "en": "We write a letter and drop it in the post box. The postman takes it far away.",
+        "mr": "आपण पत्र लिहितो आणि ते टपालपेटीत टाकतो. पोस्टमन ते दूरपर्यंत पोहोचवतो.",
+        "or": "ଆମେ ଚିଠି ଲେଖି ଡାକବାକ୍ସରେ ପକାଉ। ଡାକବାଲା ତାକୁ ବହୁ ଦୂରକୁ ନେଇଯାଏ।"
+      },
+      "audio": "gk-ukg-means-of-communication-s02.mp3",
+      "show": [
+        "wordLetter",
+        "hindiLetter"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "टेलीफ़ोन पर हम दूर बैठे किसी से बात कर सकते हैं। हैलो नानी!",
+        "en": "On the telephone we can talk to someone far away. Hello, Nani!",
+        "mr": "टेलिफोनवर आपण दूर असलेल्या कोणाशीही बोलू शकतो. हॅलो आजी!",
+        "or": "ଟେଲିଫୋନରେ ଆମେ ଦୂରରେ ଥିବା କାହା ସହ କଥା ହୋଇପାରିବା। ହେଲୋ ଆଈ!"
+      },
+      "audio": "gk-ukg-means-of-communication-s03.mp3",
+      "show": [
+        "wordTelephone",
+        "hindiTelephone"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "मोबाइल फ़ोन हमारे साथ हर जगह जाता है। हम चलते-चलते भी बात कर सकते हैं।",
+        "en": "A mobile phone goes everywhere with us. We can talk while we walk.",
+        "mr": "मोबाईल फोन आपल्यासोबत सगळीकडे येतो. आपण चालता चालता बोलू शकतो.",
+        "or": "ମୋବାଇଲ ଫୋନ ଆମ ସହ ସବୁଆଡ଼େ ଯାଏ। ଆମେ ଚାଲୁ ଚାଲୁ କଥା ହୋଇପାରିବା।"
+      },
+      "audio": "gk-ukg-means-of-communication-s04.mp3",
+      "show": [
+        "wordMobile",
+        "hindiMobile"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "दादी रेडियो चलाती हैं। रेडियो पर हम गाने और समाचार सुनते हैं।",
+        "en": "Grandma turns on the radio. We listen to songs and news on the radio.",
+        "mr": "आजी रेडिओ लावते. रेडिओवर आपण गाणी आणि बातम्या ऐकतो.",
+        "or": "ଜେଜେମା ରେଡିଓ ଚଲାନ୍ତି। ରେଡିଓରେ ଆମେ ଗୀତ ଓ ଖବର ଶୁଣୁ।"
+      },
+      "audio": "gk-ukg-means-of-communication-s05.mp3",
+      "show": [
+        "wordRadio",
+        "hindiRadio"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "टेलीविज़न पर हम समाचार, कहानियाँ और कार्टून देख और सुन सकते हैं।",
+        "en": "On the television we can see and hear news, stories and cartoons.",
+        "mr": "टीव्हीवर आपण बातम्या, गोष्टी आणि कार्टून पाहू आणि ऐकू शकतो.",
+        "or": "ଟେଲିଭିଜନରେ ଆମେ ଖବର, ଗପ ଓ କାର୍ଟୁନ ଦେଖିପାରିବା ଓ ଶୁଣିପାରିବା।"
+      },
+      "audio": "gk-ukg-means-of-communication-s06.mp3",
+      "show": [
+        "wordTelevision",
+        "hindiTelevision"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "दादी हर सुबह अख़बार में खबरें पढ़ती हैं।",
+        "en": "Every morning, Grandma reads the news in the newspaper.",
+        "mr": "आजी रोज सकाळी वर्तमानपत्रात बातम्या वाचते.",
+        "or": "ଜେଜେମା ପ୍ରତିଦିନ ସକାଳେ ଖବରକାଗଜରେ ଖବର ପଢ଼ନ୍ତି।"
+      },
+      "audio": "gk-ukg-means-of-communication-s07.mp3",
+      "show": [
+        "wordNewspaper",
+        "hindiNewspaper"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "कंप्यूटर पर हम ईमेल लिखकर भेज सकते हैं। वह पल भर में पहुँच जाता है!",
+        "en": "On a computer we can write an email and send it. It reaches in a second!",
+        "mr": "संगणकावर आपण ईमेल लिहून पाठवू शकतो. तो क्षणात पोहोचतो!",
+        "or": "କମ୍ପ୍ୟୁଟରରେ ଆମେ ଇମେଲ ଲେଖି ପଠାଇପାରିବା। ତାହା ଗୋଟିଏ କ୍ଷଣରେ ପହଞ୍ଚିଯାଏ!"
+      },
+      "audio": "gk-ukg-means-of-communication-s08.mp3",
+      "show": [
+        "wordComputer",
+        "hindiComputer"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "और सबसे आसान तरीका: हम आमने-सामने एक-दूसरे से बात करते हैं!",
+        "en": "And the easiest way of all: we talk to each other, face to face!",
+        "mr": "आणि सगळ्यात सोपा मार्ग: आपण समोरासमोर एकमेकांशी बोलतो!",
+        "or": "ଆଉ ସବୁଠାରୁ ସହଜ ଉପାୟ: ଆମେ ମୁହାଁମୁହିଁ ପରସ୍ପର ସହ କଥା ହେଉ!"
+      },
+      "audio": "gk-ukg-means-of-communication-s09.mp3",
+      "show": [
+        "wordTalk",
+        "hindiTalk"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "पत्र, टेलीफ़ोन, मोबाइल, रेडियो, टेलीविज़न, अख़बार और कंप्यूटर। ये हैं संचार के साधन!",
+        "en": "Letter, telephone, mobile, radio, television, newspaper and computer. These are the means of communication!",
+        "mr": "पत्र, टेलिफोन, मोबाईल, रेडिओ, टीव्ही, वर्तमानपत्र आणि संगणक. ही आहेत संपर्काची साधने!",
+        "or": "ଚିଠି, ଟେଲିଫୋନ, ମୋବାଇଲ, ରେଡିଓ, ଟେଲିଭିଜନ, ଖବରକାଗଜ ଓ କମ୍ପ୍ୟୁଟର। ଏଗୁଡ଼ିକ ଯୋଗାଯୋଗର ମାଧ୍ୟମ!"
+      },
+      "audio": "gk-ukg-means-of-communication-s10.mp3",
+      "show": [
+        "wordBye",
+        "hindiBye"
+      ]
+    }
+  ]
+}

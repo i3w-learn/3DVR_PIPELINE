@@ -1,0 +1,568 @@
+{
+  "id": "eng-nur-rhyme-jackjill",
+  "template": "identify",
+  "stage": "pahadkuan",
+  "notes": "The rhyme \"Jack and Jill\", a line a step, on a dry rocky hill above a village with a well on top. Jack and Jill wave from the foot of the stone steps, climb them to the well (HILL), let the pail down the well on the rope and pull it up full (WATER); Jack trips at the edge and tumbles head over heels down the hill, and sits up at the bottom rubbing his head (FELL DOWN); Jill comes tumbling after (TUMBLING); then they get up, laugh and wave: nobody is hurt (FINE); then the whole rhyme together, and bye-bye. Each line: key word in solid letters, the line on a caption card, the word in Hindi. The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia. \"Broke his crown\" is given as \"slipped and fell\" in the meanings, and no hurt is shown. Words and layout come from tools/build/rhymejackjill.js (the rhyme pattern is described there and in tools/lib/rhyme.js): change them there.",
+  "budget": {
+    "distinctProps": 9,
+    "triangles": 150000,
+    "why": "The checker counts every step's things at once and every caster twice. A village hill is made of many things: the hill drawn in code (about 10,000 triangles), seven rocks, a shrub, an acacia, seven village houses, a wall and a goat. Jack and Jill are two children of about 6,000 triangles each; the well, the steps, the pail and the rope are drawn in code."
+  },
+  "objects": [
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "JACK",
+        "height": 0.45,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#c0532d",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#5e2412"
+      },
+      "position": "-1.32 4.25 -5.2"
+    },
+    {
+      "id": "wordTitleb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AND",
+        "height": 0.45,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#c0532d",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#5e2412"
+      },
+      "position": "0.358 4.25 -5.2"
+    },
+    {
+      "id": "wordTitlec",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "JILL",
+        "height": 0.45,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#c0532d",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#5e2412"
+      },
+      "position": "1.878 4.25 -5.2"
+    },
+    {
+      "id": "captionTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Jack and Jill",
+        "height": 0.28,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0.2 3.74 -5.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जैक और जिल",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 3.37 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Jack and Jill went up the hill,",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0.2 4.45 -5.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "To fetch a pail of water.",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0.2 4.08 -5.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Jack fell down and broke his crown,",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0.2 3.71 -5.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "And Jill came tumbling after.",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0.2 3.34 -5.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#c0532d",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#5e2412"
+      },
+      "position": "-0.667 4.25 -5.2"
+    },
+    {
+      "id": "wordByeb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#c0532d",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#5e2412"
+      },
+      "position": "1.067 4.25 -5.2"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 3.74 -5.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHill",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HILL",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#c0532d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#5e2412"
+      },
+      "position": "0.2 4.25 -5.2"
+    },
+    {
+      "id": "captionHill",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Jack and Jill went up the hill,",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0.2 3.74 -5.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiHill",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पहाड़ी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 3.37 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWater",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#2e7dd1",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#123f75"
+      },
+      "position": "0.2 4.25 -5.2"
+    },
+    {
+      "id": "captionWater",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "To fetch a pail of water.",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0.2 3.74 -5.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiWater",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पानी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 3.37 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFell",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FELL",
+        "height": 0.51,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#7b4fc4",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#3c2370"
+      },
+      "position": "-1.19 4.25 -5.2"
+    },
+    {
+      "id": "wordFellb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOWN",
+        "height": 0.51,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#7b4fc4",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#3c2370"
+      },
+      "position": "1.165 4.25 -5.2"
+    },
+    {
+      "id": "captionFell",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Jack fell down and broke his crown,",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0.2 3.74 -5.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiFell",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गिर गया",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 3.37 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTumbling",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TUMBLING",
+        "height": 0.52,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#1f9a8a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0d4f46"
+      },
+      "position": "0.2 4.25 -5.2"
+    },
+    {
+      "id": "captionTumbling",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "And Jill came tumbling after.",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0.2 3.74 -5.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTumbling",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लुढ़कती",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 3.37 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFine",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FINE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#e0602a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#7a2e0c"
+      },
+      "position": "0.2 4.25 -5.2"
+    },
+    {
+      "id": "captionFine",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Jack and Jill are fine!",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0.2 3.74 -5.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiFine",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ठीक हैं",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.2 3.37 -5.1",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 9380,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: Jack and Jill.",
+        "en": "Hello kids! Let's say a rhyme: Jack and Jill.",
+        "mr": "नमस्कार मुलांनो! चला, एक बडबडगीत म्हणूया: Jack and Jill.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ଛଡ଼ା କହିବା: Jack and Jill."
+      },
+      "audio": "eng-nur-rhyme-jackjill-s01.mp3",
+      "show": [
+        "wordTitle",
+        "wordTitleb",
+        "wordTitlec",
+        "captionTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 9640,
+      "script": {
+        "hi": "Jack and Jill went up the hill, — जैक और जिल पहाड़ी पर चढ़े,",
+        "en": "Jack and Jill went up the hill,",
+        "mr": "Jack and Jill went up the hill, — जॅक आणि जिल टेकडीवर चढले,",
+        "or": "Jack and Jill went up the hill, — ଜାକ ଓ ଜିଲ ପାହାଡ଼ ଉପରକୁ ଚଢ଼ିଲେ,"
+      },
+      "audio": "eng-nur-rhyme-jackjill-s02.mp3",
+      "show": [
+        "wordHill",
+        "captionHill",
+        "hindiHill"
+      ]
+    },
+    {
+      "duration": 8420,
+      "script": {
+        "hi": "To fetch a pail of water. — एक बाल्टी पानी लाने।",
+        "en": "To fetch a pail of water.",
+        "mr": "To fetch a pail of water. — एक बादली पाणी आणायला.",
+        "or": "To fetch a pail of water. — ଗୋଟିଏ ବାଲ୍ଟି ପାଣି ଆଣିବାକୁ।"
+      },
+      "audio": "eng-nur-rhyme-jackjill-s03.mp3",
+      "show": [
+        "wordWater",
+        "captionWater",
+        "hindiWater"
+      ]
+    },
+    {
+      "duration": 8440,
+      "script": {
+        "hi": "Jack fell down and broke his crown, — जैक फिसलकर नीचे गिर गया,",
+        "en": "Jack fell down and broke his crown,",
+        "mr": "Jack fell down and broke his crown, — जॅक घसरून खाली पडला,",
+        "or": "Jack fell down and broke his crown, — ଜାକ ଖସି ତଳକୁ ପଡ଼ିଗଲା,"
+      },
+      "audio": "eng-nur-rhyme-jackjill-s04.mp3",
+      "show": [
+        "wordFell",
+        "wordFellb",
+        "captionFell",
+        "hindiFell"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "And Jill came tumbling after. — और जिल भी पीछे-पीछे लुढ़कती आई।",
+        "en": "And Jill came tumbling after.",
+        "mr": "And Jill came tumbling after. — आणि जिलसुद्धा मागोमाग घरंगळत आली.",
+        "or": "And Jill came tumbling after. — ଆଉ ଜିଲ ବି ପଛେ ପଛେ ଗଡ଼ି ଗଡ଼ି ଆସିଲା।"
+      },
+      "audio": "eng-nur-rhyme-jackjill-s05.mp3",
+      "show": [
+        "wordTumbling",
+        "captionTumbling",
+        "hindiTumbling"
+      ]
+    },
+    {
+      "duration": 10620,
+      "script": {
+        "hi": "दोनों उठ खड़े हुए! जैक और जिल ठीक हैं, और वे हँसते हैं।",
+        "en": "Up they get! Jack and Jill are fine, and they laugh.",
+        "mr": "दोघे उठून उभे राहिले! जॅक आणि जिल ठीक आहेत, आणि ते हसतात.",
+        "or": "ଦୁହେଁ ଉଠି ଠିଆ ହେଲେ! ଜାକ ଓ ଜିଲ ଭଲ ଅଛନ୍ତି, ଆଉ ସେମାନେ ହସୁଛନ୍ତି।"
+      },
+      "audio": "eng-nur-rhyme-jackjill-s06.mp3",
+      "show": [
+        "wordFine",
+        "captionFine",
+        "hindiFine"
+      ]
+    },
+    {
+      "duration": 24320,
+      "script": {
+        "hi": "अब सब मिलकर बोलो! Jack and Jill went up the hill, to fetch a pail of water. Jack fell down and broke his crown, and Jill came tumbling after.",
+        "en": "Now let's say it all together! Jack and Jill went up the hill, to fetch a pail of water. Jack fell down and broke his crown, and Jill came tumbling after.",
+        "mr": "आता सगळे मिळून म्हणूया! Jack and Jill went up the hill, to fetch a pail of water. Jack fell down and broke his crown, and Jill came tumbling after.",
+        "or": "ଏବେ ସମସ୍ତେ ମିଶି କହିବା! Jack and Jill went up the hill, to fetch a pail of water. Jack fell down and broke his crown, and Jill came tumbling after."
+      },
+      "audio": "eng-nur-rhyme-jackjill-s07.mp3",
+      "show": [
+        "captionVerse1",
+        "captionVerse2",
+        "captionVerse3",
+        "captionVerse4"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "शाबाश बच्चो! टाटा, जैक और जिल!",
+        "en": "Well done, kids! Bye-bye, Jack and Jill!",
+        "mr": "शाब्बास मुलांनो! टाटा, जॅक आणि जिल!",
+        "or": "ବାଃ ପିଲାମାନେ! ଟାଟା, ଜାକ ଓ ଜିଲ!"
+      },
+      "audio": "eng-nur-rhyme-jackjill-s08.mp3",
+      "show": [
+        "wordBye",
+        "wordByeb",
+        "hindiBye"
+      ]
+    }
+  ]
+}

@@ -69,7 +69,7 @@ const stage = {
     '(tools/build/rhymehickory.js). Made for "Hickory Dickory Dock".',
   sky: { hdri: 'cloudy.jpg', intensity: 0.45 },
   ground: { color: 'paving_color.jpg', normal: 'paving_normal.jpg', rough: 'paving_rough.jpg', ao: 'paving_ao.jpg', repeat: 40 },
-  sun: { position: '4.5 4.2 9', color: '#ffe8c4', intensity: 2.1, _comment: 'Low, from behind on the right, through the open side of the hall.' },
+  sun: { position: '4.5 4.2 9', color: '#ffe8c4', intensity: 2.1, _comment: 'Low, from behind on the right. The back part of the hall throws no shadow, so the light comes in as if through a wide doorway behind the child: long shadows of the clock and the furniture.' },
   light: { sky: '#f3e6d0', ground: '#7a5a40', intensity: 0.62 },
   fog: { color: '#e6dccb', near: 30, far: 90 },
   shadows: true,
@@ -80,6 +80,11 @@ const stage = {
       build: 'room', contact: false, position: at(0, 0, ROOM.z),
       _comment: 'The hall: ochre plaster over a deep red dado, a dark floor, windows down both sides.',
       params: { width: ROOM.width, depth: ROOM.depth, height: ROOM.height, windows: 2, doors: '', wall: '#e7cf9f', dado: '#7c2f28', floor: '#6e4a32', trimColor: '#4e2e1c', ceiling: '#efe3c9' },
+    },
+    {
+      build: 'room', contact: false, castShadow: false, position: at(0, 0, ROOM.z + ROOM.depth / 2 + 1), rotation: '0 180 0',
+      _comment: 'The rest of the hall behind the child, turned round, so its back wall closes the open side: the child is inside the house whichever way they look.',
+      params: { width: ROOM.width, depth: 2, height: ROOM.height, windows: 0, doors: '', wall: '#e7cf9f', dado: '#7c2f28', floor: '#6e4a32', trimColor: '#4e2e1c', ceiling: '#efe3c9' },
     },
     { _comment: 'A Persian carpet in the middle of the floor.', model: 'realrug', position: at(0, 0.012, -2.3), rotation: '0 90 0', scale: '1.9 1.9 1.9', contact: false, castShadow: false },
     { _comment: 'A carved wooden door in the back wall, on the left.', model: 'realdoor', position: at(-2.35, 0, BACK + 0.06), rotation: '0 0 0', scale: '1.12 1.12 1.12' },
@@ -109,7 +114,7 @@ const FRONT_Z = CLOCK.z + 0.25 * K;
 const TOP = [CLOCK.x - 0.22 * K, 2.385 * K + 0.01, CLOCK.z + 0.06];
 const DOOR = [HOLE.x, 0, HOLE.z + 0.06];
 const OUT = [HOLE.x + 0.25, 0, HOLE.z + 0.45];
-const MOUSE_SIZE = 2.2;
+const MOUSE_SIZE = 3;
 
 const mouse = (id, path, more = {}) => ({
   id, model: 'mouse', contact: false,

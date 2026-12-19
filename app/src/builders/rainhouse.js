@@ -12,12 +12,12 @@
  *                a window a boy can stand at.
  *   johnnylife   little Johnny, line by line:
  *                hello    he waves from the window;
- *                rain     hands on the sill, he looks up at the rain;
- *                day      chin in his hands, sad: not today;
- *                play     he holds up his ball: he wants to play;
+ *                rainy    hands on the sill, he looks up at the rain;
+ *                someday  chin in his hands, sad: not today;
+ *                wantsplay he holds up his ball: he wants to play;
  *                goaway   he waves the rain away (and it goes: the lesson
  *                         stops the rain on this line);
- *                sun      he runs out of the door into the yard and jumps
+ *                sunout   he runs out of the door into the yard and jumps
  *                         into the puddle with his ball (the splash is the
  *                         lesson's);
  *                together, bye  out in the yard with his ball; he waves.
@@ -145,7 +145,7 @@ AFRAME.registerComponent('rainhouse', {
       shape.lineTo(-back + 0.2, high - 0.15);
       shape.closePath();
       const g = new THREE.ShapeGeometry(shape);
-      parts.push({ geometry: g, matrix: place(s * (half - 0.01), 0, 0, { ry: s * Math.PI / 2 }), color: wall, shade: [0.85, 1] });
+      parts.push({ geometry: g, matrix: place(s * (half - 0.01), 0, 0, { ry: -Math.PI / 2 }), color: wall, shade: [0.85, 1] });
     }
     // Wooden posts holding up the deep eave at the corners.
     for (const x of [-half + 0.2, half - 0.2]) parts.push(rod([x, 0, eave - 0.15], [x, high - 0.15, eave - 0.15], 0.07, '#5e3f24', 8));
@@ -175,13 +175,13 @@ const a = new THREE.Vector3();
 
 AFRAME.registerComponent('johnnylife', {
   schema: {
-    acts: { type: 'string', default: 'hello rain day play goaway sun together bye' },
+    acts: { type: 'string', default: 'hello rainy someday wantsplay goaway sunout together bye' },
     /** Where the house's front wall stands (its middle at the foot), in the land: "x z". */
     house: { type: 'string', default: '0 -5.4' },
     /** Where he stands in the yard after he has run out, facing the child: "x z", and the puddle he jumps into. */
     yard: { type: 'string', default: '0.7 -2.7' },
     puddle: { type: 'string', default: '0.15 -2.35' },
-    /** Seconds into the `sun` step at which his feet land in the puddle (the lesson's splash is timed to it). */
+    /** Seconds into the `sunout` step at which his feet land in the puddle (the lesson's splash is timed to it). */
     lands: { type: 'number', default: 4.4 },
   },
 
@@ -322,7 +322,7 @@ AFRAME.registerComponent('johnnylife', {
   },
 
   /** "Rain, rain, go away": hands on the sill, he looks up at the rain. */
-  rain(t) {
+  rainy(t) {
     this.atWindow(t);
     const on = smooth(t / 0.7);
     for (const s of [1, -1]) { const p = this.sill(s); this.reach(s, p.x, p.y, p.z, on); }
@@ -331,7 +331,7 @@ AFRAME.registerComponent('johnnylife', {
   },
 
   /** "Come again another day": chin in his hands, elbows on the sill. Not today. */
-  day(t) {
+  someday(t) {
     this.atWindow(t);
     const on = smooth(t / 0.8);
     const { x, z } = this.window;
@@ -343,7 +343,7 @@ AFRAME.registerComponent('johnnylife', {
   },
 
   /** "Little Johnny wants to play": he holds up his ball and looks at it, then at the child. */
-  play(t) {
+  wantsplay(t) {
     this.atWindow(t);
     const { x, z } = this.window;
     const up = smooth((t - 0.4) / 0.8);
@@ -369,7 +369,7 @@ AFRAME.registerComponent('johnnylife', {
   },
 
   /** The sun is out: away from the window, out of the door, into the yard, and a jump into the puddle. */
-  sun(t) {
+  sunout(t) {
     const start = 0.6;
     const ran = Math.max(0, t - start) * RUN;
     if (t < start) {

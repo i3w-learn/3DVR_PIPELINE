@@ -315,7 +315,7 @@ const STEPS = [
   },
   {
     key: 'Flats', word: 'FLATS', hindi: 'फ़्लैट', color: COLOURS.flats, place: 2, things: [...CITY, FLATS],
-    sign: { y: 12.8, z: -26, most: 2.6, widest: 14, card: 1.5, cardY: 11.0 },
+    sign: { y: 9.6, z: -19, most: 2.4, widest: 14, card: 1.5, cardY: 11.2 },
     say: { en: 'These are flats. Many families live here, one above the other.', hi: 'ये फ़्लैट हैं। इनमें बहुत से परिवार एक के ऊपर एक रहते हैं।' },
   },
   {

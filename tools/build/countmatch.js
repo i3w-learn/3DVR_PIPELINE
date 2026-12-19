@@ -192,7 +192,7 @@ const HELLO = {
 
 /* Cups and saucers: three saucers wait on the table; a cup drops onto each as it is counted. */
 {
-  const beat = [1.0, 2.9, 4.8];
+  const beat = [0.3, 2.3, 4.3]; // "one cup", "two cups", "three cups" in the English voice
   const label = sign('Cups', 'CUP SAUCER', 'कप और प्लेट', INK.cups);
   const plates = CUP_X.map((x, i) => saucer(`saucer${i + 1}`, x));
   const cups = CUP_X.map((x, i) => cup(`cup${i + 1}`, x, ON_SAUCER, drop([x, ON_SAUCER, ROW_Z], beat[i], { yaw: CUP.yaw })));

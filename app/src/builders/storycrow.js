@@ -94,7 +94,8 @@ function pebbleGeometry(size, random) {
   return geometry;
 }
 
-const STONES = ['#8f8a82', '#a29a8c', '#7d776f', '#b3a58f', '#6f6a64', '#9b8f7d'];
+/** Dark river stones: they must stand out on pale dry mud. */
+const STONES = ['#5e5a55', '#6b645b', '#4f4b47', '#7a6d5c', '#57524c', '#685d50'];
 
 function pebbleMesh(size, random) {
   const mesh = new THREE.Mesh(

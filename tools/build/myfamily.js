@@ -100,7 +100,7 @@ const FAMILY = {
   sister: { model: 'realbigsister', tall: 1.25, x: -1.22, z: -0.5 },
   brother: { model: 'realboy', tall: 1.12, x: -0.55, z: -0.42, face: 8 },
   baby: { model: 'realsittingbaby', tall: 0.44, x: 0, y: SEAT, z: SOFA_Z + 0.08, still: true },
-  meena: { model: 'realgirl', tall: 1.02, x: 0.75, z: -0.45, face: -8 },
+  meena: { model: 'realgirlmid', tall: 1.02, x: 0.75, z: -0.45, face: -8 },
 };
 
 

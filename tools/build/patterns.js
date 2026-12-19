@@ -165,36 +165,37 @@ const KINDS = {
  * The patterns. `row` is the five things shown, in the order they come;
  * `answer` is the sixth. `beat` is the second each of the five arrives, then
  * the second the "?" appears, then the second the answer drops in.
+ * Measured from the recorded English clips (Whisper word times, 2026-12-19).
  */
 const PATTERNS = [
   {
     key: 'Colour', word: 'RED BLUE', hindi: 'लाल नीला', ink: [INK.red, INK.blue],
     row: ['red', 'blue', 'red', 'blue', 'red'], answer: 'blue',
-    beat: [0.5, 1.5, 2.5, 3.5, 4.5, 5.7, 7.4],
+    beat: [0.2, 1.2, 2.0, 3.0, 4.0, 5.0, 6.5],
     say: { en: 'Red ball, blue ball, red ball, blue ball, red ball. What comes next? A blue ball!', hi: 'लाल गेंद, नीली गेंद, लाल गेंद, नीली गेंद, लाल गेंद। आगे क्या आएगा? नीली गेंद!' },
   },
   {
     key: 'Size', word: 'BIG SMALL', hindi: 'बड़ा छोटा', ink: [INK.size, INK.size],
     row: ['bigpot', 'smallpot', 'bigpot', 'smallpot', 'bigpot'], answer: 'smallpot',
-    beat: [0.5, 1.5, 2.5, 3.5, 4.5, 5.7, 7.4],
+    beat: [0.2, 1.1, 2.1, 3.0, 4.0, 4.9, 6.4],
     say: { en: 'Big pot, small pot, big pot, small pot, big pot. What comes next? A small pot!', hi: 'बड़ा गमला, छोटा गमला, बड़ा गमला, छोटा गमला, बड़ा गमला। आगे क्या आएगा? छोटा गमला!' },
   },
   {
     key: 'Fruit', word: 'APPLE BANANA', hindi: 'सेब केला', ink: [INK.red, INK.fruit],
     row: ['apple', 'banana', 'apple', 'banana', 'apple'], answer: 'banana',
-    beat: [0.5, 1.3, 2.1, 2.9, 3.7, 4.8, 6.4],
+    beat: [0.2, 0.8, 1.3, 1.9, 2.4, 3.0, 4.6],
     say: { en: 'Apple, banana, apple, banana, apple. What comes next? A banana!', hi: 'सेब, केला, सेब, केला, सेब। आगे क्या आएगा? केला!' },
   },
   {
     key: 'Flowers', word: 'FLOWERS', hindi: 'फूल', ink: [INK.flower],
     row: ['marigold', 'rose', 'rose', 'marigold', 'rose'], answer: 'rose',
-    beat: [0.5, 1.2, 1.9, 3.0, 3.7, 4.8, 6.6],
+    beat: [0.2, 1.2, 1.6, 2.1, 2.8, 3.2, 4.8],
     say: { en: 'Orange, red, red. Orange, red. What comes next? Another red flower!', hi: 'नारंगी, लाल, लाल। नारंगी, लाल। आगे क्या आएगा? एक और लाल फूल!' },
   },
   {
     key: 'Toys', word: 'TOYS', hindi: 'खिलौने', ink: [INK.toys],
     row: ['teddy', 'car', 'duck', 'teddy', 'car'], answer: 'duck',
-    beat: [0.5, 1.2, 1.9, 3.0, 3.7, 4.8, 6.4],
+    beat: [0.2, 0.9, 1.6, 2.3, 3.0, 3.5, 4.8],
     say: { en: 'Teddy, car, duck. Teddy, car. What comes next? The duck!', hi: 'टेडी, गाड़ी, बत्तख। टेडी, गाड़ी। आगे क्या आएगा? बत्तख!' },
   },
 ];
@@ -204,7 +205,7 @@ const GROWING = {
   key: 'Grow', word: 'GROWING', hindi: 'बढ़ता पैटर्न', ink: INK.grow,
   block: 0.15, colors: ['#d6332b', '#f2a900', '#1c6fd0', '#2f8f3a', '#7b2fb5'],
   places: [-1.12, -0.56, 0, 0.56, 1.12],
-  beat: [0.5, 1.6, 2.7, 3.8, 5.0, 6.9],
+  beat: [0.2, 1.2, 2.3, 3.2, 4.2, 5.6],
   say: { en: 'One block, two blocks, three blocks, four blocks. What comes next? Five blocks! This pattern grows.', hi: 'एक ब्लॉक, दो ब्लॉक, तीन ब्लॉक, चार ब्लॉक। आगे क्या आएगा? पाँच ब्लॉक! यह पैटर्न बढ़ता जाता है।' },
 };
 

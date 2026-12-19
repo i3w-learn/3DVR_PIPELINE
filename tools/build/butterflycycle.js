@@ -196,8 +196,8 @@ function milkweed(params) {
 
 /* ---- the butterfly ---- */
 
-/** The monarch, about seven times life size, like the plant. */
-const FLY = { model: need('realbutterfly2'), scale: 2.6 };
+/** The monarch, about five times life size, a little less than the plant so it is not too big so near the child. */
+const FLY = { model: need('realbutterfly2'), scale: 1.9 };
 
 /**
  * The model's own animation, in pieces (found by looking at each clip moment
@@ -323,8 +323,8 @@ for (const part of ON_PLANT) {
 /* ---- Step 8: out comes the butterfly. ---- */
 /** Where the butterfly hangs on its empty case: just under it, head up. */
 const hangAt = [hangTop[0], round(hangTop[1] - HANG.pupa * 0.95), round(hangTop[2] + 0.03)];
-/** How it hangs: body upright under its case, head up, side on to the child so both wings show as one. */
-const HANGS = { yaw: Number(process.env.BFYAW ?? 90), pitch: Number(process.env.BFPITCH ?? 80) };
+/** How it hangs: body upright under its case, head up, its back to the child so both wings show as they open. */
+const HANGS = { yaw: 0, pitch: 80 };
 {
   const SPLIT = 2.2;
   const label = sign('Butterfly', 'BUTTERFLY', 'तितली', INK.butterfly);
@@ -367,15 +367,6 @@ const HANGS = { yaw: Number(process.env.BFYAW ?? 90), pitch: Number(process.env.
     11000,
     { show: [...ids(label), ...plant.id, fly.id] },
   );
-}
-
-if (process.env.BFDEBUG) {
-  const poses = [0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1];
-  const flies = poses.map((p, i) => {
-    MOVES[`p${i}`] = { clip: process.env.BFDEBUG, from: p, to: p };
-    return butterfly(`dbg${i}`, { path: [{ t: 0, at: [-1.4 + i * 0.4, 1.25, -1.6], yaw: Number(process.env.BFYAW ?? 0), pitch: Number(process.env.BFPITCH ?? 0), stop: true }], play: [{ t: 0, move: `p${i}` }] }, 1.4);
-  });
-  step({ en: 'Well done, kids! Now you know how a butterfly grows.', hi: 'शाबाश बच्चो! अब तुम जानते हो कि तितली कैसे बड़ी होती है।' }, 8000, { show: ids(flies) });
 }
 
 /* ---- Steps 10-11: the life cycle as a circle. ---- */

@@ -1,0 +1,713 @@
+{
+  "id": "eng-ukg-this-that",
+  "template": "identify",
+  "stage": "bandarghat",
+  "notes": "This and That, on the stone quay of a fishing harbour (app/stages/bandarghat.json). \"Hello kids!\": a girl and a boy wave. THIS: the girl lays her hand on the boat drawn up beside her (\"This is a boat.\"); THAT: the boy points out to sea at a boat far away, and the word hangs big and far out over it. THIS: a crab scuttles to their feet; THAT: the lighthouse on its rock. THESE: shells on the bench, which the boy touches; THOSE: two ships on the horizon. Then both wave. Near words hang near the child, far words big and far over the far thing; THIS/THESE are warm colours, THAT/THOSE cool. What the children do on each step is `wordfolk` in app/stages/bandarghat.json (app/src/builders/wordfolk.js). Words, layout and the place all come from tools/build/thisthat.js: change them there.",
+  "budget": {
+    "distinctProps": 18,
+    "triangles": 260000,
+    "drawCalls": 140,
+    "why": "A fishing harbour is known by its things: the sea and its boats, the lighthouse, the quay's barrels and crates, the fish market and the town behind. The checker adds up every step's things at once (the far boat, the crab, the shells and the ships are never on screen together), and twice for the sun's shadows; measured in the browser a step draws under 150,000. Not in the checker's sum, because they are built and not placed: the two children (about 6,000 triangles each), the wall and the buildings."
+  },
+  "objects": [
+    {
+      "id": "wordHello0Part1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THIS",
+        "height": 0.38,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.826 2.6 -4.6"
+    },
+    {
+      "id": "wordHello0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THAT",
+        "height": 0.38,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.75 2.6 -4.6"
+    },
+    {
+      "id": "hindiHello0",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "यह और वह",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.08 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordThisboat1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THIS",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1 2.6 -4.9"
+    },
+    {
+      "id": "lineThisboat1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "This is a boat.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "-1 2.08 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiThisboat1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "यह नाव है।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "-1 1.66 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordThatboat2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THAT",
+        "height": 1.848,
+        "depth": 1.1440000000000001,
+        "drop": 3,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-5.5 8.336 -25"
+    },
+    {
+      "id": "lineThatboat2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "That is a boat.",
+        "height": 1.6720000000000002,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "-5.5 6.048 -25",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiThatboat2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "वह नाव है।",
+        "height": 1.4960000000000002,
+        "card": "#fff3b0"
+      },
+      "position": "-5.5 4.2 -25",
+      "arrive": "pop"
+    },
+    {
+      "id": "farBoat",
+      "model": "realboat",
+      "position": "-7.5 0 -28",
+      "scale": "1.667 1.667 1.667",
+      "contact": false,
+      "perform": {
+        "bob": {
+          "high": 0.12,
+          "every": 3.2
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -7.5,
+              0,
+              -28
+            ],
+            "yaw": 95
+          },
+          {
+            "t": 30,
+            "at": [
+              -1,
+              0,
+              -28
+            ],
+            "yaw": 95
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordThiscrab3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THIS",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -4.6"
+    },
+    {
+      "id": "lineThiscrab3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "This is a crab.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiThiscrab3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "यह केकड़ा है।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "crab",
+      "model": "realcrab",
+      "position": "1.6 0.02 -2.5",
+      "scale": "2.263 2.263 2.263",
+      "contact": false,
+      "perform": {
+        "bob": {
+          "high": 0.01,
+          "every": 0.21
+        },
+        "moves": {
+          "scuttle": {
+            "clip": "Dance",
+            "speed": 3.6
+          },
+          "wave": {
+            "clip": "Dance",
+            "speed": 0.85
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "scuttle"
+          },
+          {
+            "t": 1.8,
+            "move": "wave",
+            "fade": 0.2
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.6,
+              0.02,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0.15,
+              0.02,
+              -2.4
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0.15,
+              0.02,
+              -2.4
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordThatlight4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THAT",
+        "height": 1.848,
+        "depth": 1.1440000000000001,
+        "drop": 3,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "4.5 10.636 -30",
+      "rotation": "0 -8 0"
+    },
+    {
+      "id": "lineThatlight4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "That is a lighthouse.",
+        "height": 1.6720000000000002,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "4.5 8.348 -30",
+      "rotation": "0 -8 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiThatlight4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "वह दीपस्तंभ है।",
+        "height": 1.4960000000000002,
+        "card": "#fff3b0"
+      },
+      "position": "4.5 6.5 -30",
+      "rotation": "0 -8 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTheseshells5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THESE",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.9 2.6 -4.8"
+    },
+    {
+      "id": "lineTheseshells5",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "These are shells.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0.9 2.08 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTheseshells5",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ये सीपियाँ हैं।",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0.9 1.66 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "shell1",
+      "model": "realshell",
+      "position": "0.8 0.45 -3.15",
+      "rotation": "0 20 0",
+      "scale": "1.7 1.7 1.7",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "shell2",
+      "model": "realshell",
+      "position": "1.1 0.45 -3.02",
+      "rotation": "0 -40 0",
+      "scale": "1.7 1.7 1.7",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "shell3",
+      "model": "realshell",
+      "position": "1.4 0.45 -3.15",
+      "rotation": "0 70 0",
+      "scale": "1.7 1.7 1.7",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "shell4",
+      "model": "realshell",
+      "position": "1.7 0.45 -3.02",
+      "rotation": "0 -10 0",
+      "scale": "1.7 1.7 1.7",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "wordThoseships6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THOSE",
+        "height": 2.94,
+        "depth": 1.82,
+        "drop": 3,
+        "color": "#5f3dc4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 14.08 -60"
+    },
+    {
+      "id": "lineThoseships6",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Those are ships.",
+        "height": 2.66,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 10.44 -60",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiThoseships6",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "वे जहाज़ हैं।",
+        "height": 2.3800000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "0 7.5 -60",
+      "arrive": "pop"
+    },
+    {
+      "id": "shipLeft",
+      "model": "realship",
+      "position": "-48 0 -150",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -48,
+              0,
+              -150
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 30,
+            "at": [
+              -38,
+              0,
+              -150
+            ],
+            "yaw": 90
+          }
+        ]
+      }
+    },
+    {
+      "id": "shipRight",
+      "model": "realship",
+      "position": "40 0 -175",
+      "scale": "2.75 2.75 2.75",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              40,
+              0,
+              -175
+            ],
+            "yaw": -90
+          },
+          {
+            "t": 30,
+            "at": [
+              31,
+              0,
+              -175
+            ],
+            "yaw": -90
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBye7Part1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THIS",
+        "height": 0.38,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.826 2.6 -4.6"
+    },
+    {
+      "id": "wordBye7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THAT",
+        "height": 0.38,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.75 2.6 -4.6"
+    },
+    {
+      "id": "lineBye7",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "This is near. That is far.",
+        "height": 0.38,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBye7",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "यह पास, वह दूर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.6",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 13500,
+      "script": {
+        "hi": "नमस्ते बच्चो! पास की चीज़ के लिए हम दिस कहते हैं, यानी यह। दूर की चीज़ के लिए हम दैट कहते हैं, यानी वह। चलो देखें!",
+        "en": "Hello kids! We say this for a thing that is near. We say that for a thing that is far. Let's look!",
+        "mr": "नमस्कार मुलांनो! जवळच्या वस्तूसाठी आपण दिस म्हणतो, म्हणजे हे. दूरच्या वस्तूसाठी आपण दॅट म्हणतो, म्हणजे ते. चला पाहूया!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ପାଖ ଜିନିଷ ପାଇଁ ଆମେ ଦିସ୍ କହୁ, ମାନେ ଏହା। ଦୂର ଜିନିଷ ପାଇଁ ଆମେ ଦ୍ୟାଟ୍ କହୁ, ମାନେ ସେହା। ଚାଲ ଦେଖିବା!"
+      },
+      "audio": "eng-ukg-this-that-s01.mp3",
+      "show": [
+        "wordHello0Part1",
+        "wordHello0",
+        "hindiHello0"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "दिस इज़ अ बोट। यह नाव है। नाव मेरे पास है। दिस!",
+        "en": "This is a boat. It is near me. This!",
+        "mr": "दिस इज अ बोट. ही होडी आहे. होडी माझ्या जवळ आहे. दिस!",
+        "or": "ଦିସ୍ ଇଜ୍ ଏ ବୋଟ୍। ଏହା ଡଙ୍ଗା। ଡଙ୍ଗାଟି ମୋ ପାଖରେ ଅଛି। ଦିସ୍!"
+      },
+      "audio": "eng-ukg-this-that-s02.mp3",
+      "show": [
+        "wordThisboat1",
+        "lineThisboat1",
+        "hindiThisboat1"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "दैट इज़ अ बोट। वह नाव है। नाव बहुत दूर है। दैट!",
+        "en": "That is a boat. It is far away. That!",
+        "mr": "दॅट इज अ बोट. ती होडी आहे. होडी खूप दूर आहे. दॅट!",
+        "or": "ଦ୍ୟାଟ୍ ଇଜ୍ ଏ ବୋଟ୍। ସେହା ଡଙ୍ଗା। ଡଙ୍ଗାଟି ବହୁତ ଦୂରରେ ଅଛି। ଦ୍ୟାଟ୍!"
+      },
+      "audio": "eng-ukg-this-that-s03.mp3",
+      "show": [
+        "wordThatboat2",
+        "lineThatboat2",
+        "hindiThatboat2",
+        "farBoat"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "दिस इज़ अ क्रैब। यह केकड़ा है। केकड़ा मेरे पास है। दिस!",
+        "en": "This is a crab. It is near me. This!",
+        "mr": "दिस इज अ क्रॅब. हा खेकडा आहे. खेकडा माझ्या जवळ आहे. दिस!",
+        "or": "ଦିସ୍ ଇଜ୍ ଏ କ୍ରାବ୍। ଏହା କଙ୍କଡ଼ା। କଙ୍କଡ଼ାଟି ମୋ ପାଖରେ ଅଛି। ଦିସ୍!"
+      },
+      "audio": "eng-ukg-this-that-s04.mp3",
+      "show": [
+        "wordThiscrab3",
+        "lineThiscrab3",
+        "hindiThiscrab3",
+        "crab"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "दैट इज़ अ लाइटहाउस। वह दीपस्तंभ है। वह बहुत दूर है। दैट!",
+        "en": "That is a lighthouse. It is far away. That!",
+        "mr": "दॅट इज अ लाइटहाउस. ते दीपगृह आहे. ते खूप दूर आहे. दॅट!",
+        "or": "ଦ୍ୟାଟ୍ ଇଜ୍ ଏ ଲାଇଟହାଉସ୍। ସେହା ଆଲୋକସ୍ତମ୍ଭ। ତାହା ବହୁତ ଦୂରରେ ଅଛି। ଦ୍ୟାଟ୍!"
+      },
+      "audio": "eng-ukg-this-that-s05.mp3",
+      "show": [
+        "wordThatlight4",
+        "lineThatlight4",
+        "hindiThatlight4"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "दीज़ आर शेल्स। ये सीपियाँ हैं। बहुत सारी, मेरे पास। दीज़!",
+        "en": "These are shells. Many things, near me. These!",
+        "mr": "दीज आर शेल्स. हे शिंपले आहेत. खूप सारे, माझ्या जवळ. दीज!",
+        "or": "ଦିଜ୍ ଆର୍ ସେଲ୍ସ। ଏଗୁଡ଼ିକ ଶାମୁକା। ଅନେକ, ମୋ ପାଖରେ। ଦିଜ୍!"
+      },
+      "audio": "eng-ukg-this-that-s06.mp3",
+      "show": [
+        "wordTheseshells5",
+        "lineTheseshells5",
+        "hindiTheseshells5",
+        "shell1",
+        "shell2",
+        "shell3",
+        "shell4"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "दोज़ आर शिप्स। वे जहाज़ हैं। बहुत सारे, बहुत दूर। दोज़!",
+        "en": "Those are ships. Many things, far away. Those!",
+        "mr": "दोज आर शिप्स. ती जहाजे आहेत. खूप सारी, खूप दूर. दोज!",
+        "or": "ଦୋଜ୍ ଆର୍ ସିପ୍ସ। ସେଗୁଡ଼ିକ ଜାହାଜ। ଅନେକ, ବହୁତ ଦୂରରେ। ଦୋଜ୍!"
+      },
+      "audio": "eng-ukg-this-that-s07.mp3",
+      "show": [
+        "wordThoseships6",
+        "lineThoseships6",
+        "hindiThoseships6",
+        "shipLeft",
+        "shipRight"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "दिस और दीज़ पास की चीज़ों के लिए। दैट और दोज़ दूर की चीज़ों के लिए। शाबाश बच्चो!",
+        "en": "This and these are near. That and those are far. Well done, kids!",
+        "mr": "दिस आणि दीज जवळच्या वस्तूंसाठी. दॅट आणि दोज दूरच्या वस्तूंसाठी. शाब्बास मुलांनो!",
+        "or": "ଦିସ୍ ଓ ଦିଜ୍ ପାଖ ଜିନିଷ ପାଇଁ। ଦ୍ୟାଟ୍ ଓ ଦୋଜ୍ ଦୂର ଜିନିଷ ପାଇଁ। ବାହା ପିଲାମାନେ!"
+      },
+      "audio": "eng-ukg-this-that-s08.mp3",
+      "show": [
+        "wordBye7Part1",
+        "wordBye7",
+        "lineBye7",
+        "hindiBye7"
+      ]
+    }
+  ]
+}

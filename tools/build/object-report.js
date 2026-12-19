@@ -96,6 +96,27 @@ const SIMPLE_ON_PURPOSE = new Set([
   // The tree lane: the boy who walks it (the school's own real figure), the banyan's hanging roots, the peepal's platform and threads, the banana bunch, the sapling's heap of earth and its water.
   'treelife',
   'placeslife',
+  'monumentlife',
+  // The birds' nests path: the nest post, the sparrow's hole in the wall, the weavers' branch and hanging nests, the dead tree and the woodpecker's hole, the tailorbird's sewn leaves, the chicks.
+  'nestlife',
+  // The second three Hindi poems: the feast's shamiana, Uncle Monkey's clothes, the rasgullas and the steam of उई-उई, a child of the place; the potato family on their crate with the basket and brinjals; the mandi shed and its heaps of vegetables.
+  'shamiana', 'bandarkapde', 'rasgullabowl', 'ouchpuffs', 'kavitakid', 'aloolife', 'mandished', 'sabziheap',
+  // The little red hen's jobs, which change as the story is told: her plot (the grains going in, the water, the wheat growing and being cut), the turning chakki and its flour, the chulha and its roti, the plate and the rotis she shares, and spilt grains.
+  'henplot', 'chakki', 'chulha', 'rotiplate', 'roti', 'grainscatter',
+  // The means of communication lane: its phone booth, stool, cabinet, mat and computer, the telephone and what the people hold and use, and the screens.
+  'commlife',
+  // The measurement market row: the table, plank, counter and balance, the jug, cups and ruler, and the melon, feather and apples the people measure.
+  'naaplife',
+  // The air-around-us salt pans: the pans, bunds and salt heaps, and everything the wind moves (wind sock, kite, pinwheel, clothes, leaves, windmills, balloon, breath).
+  'airlife',
+  // The sounds-around-me verandah: the counter and stove, the shrine and its bell, the posts and clock, the table and phone, the front wall and its door, the tin-roofed shed and its rain, and the body each sound comes out of.
+  'soundlife', 'soundsource',
+  // The tooth clinic: its room, basin, chair and lamp, the big model of the teeth, the friendly tooth, and what the girl and the dentist hold.
+  'teethlife',
+  // The skip-counting chowk: the chappal seller's step display, and the children's handprints in paint on the wall.
+  'tierstand', 'handprint',
+  // The book fair of the sight words and "A and An" lessons: its stalls of books in piles and racks.
+  'bookstall',
   // The clothes lesson: snow that settles white on the lane, and the schoolboy in the school's uniform (the school's own real figure).
   'snowsettle', 'clothesfolk',
   // The save-water courtyard: its walls, tap, kitchen platform and bins, and the water, the girl and her mother that move in it.

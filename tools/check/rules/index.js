@@ -480,7 +480,7 @@ export const RULES = [
       // Devanagari face (see `needsShaping` there). So its letters need not
       // be in the atlas — "पाँच" is drawn right, chandrabindu and all, and
       // was being refused for a sheet it never touches.
-      const shaped = (text) => [...text].length > 1 && /[\u093a-\u094f\u0955-\u0957\u0962\u0963\u093c]/.test(text);
+      const shaped = (text) => [...text].length > 1 && /[\u0901\u093a-\u094f\u0955-\u0957\u0962\u0963\u093c]/.test(text);
 
       return solid.concat(drawn.flatMap(([text, where]) => {
         const missing = [...new Set([...text])]

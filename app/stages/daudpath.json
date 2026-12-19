@@ -1,0 +1,148 @@
+{
+  "id": "daudpath",
+  "_comment": "A race track of pale sandy earth across red scrubland, for the story of the hare and the tortoise: start (bunting) on the left, finish (bunting) on the right, both about four metres off; a mango tree on the far side halfway (where the hare naps), rocks and thorn scrub, far trees, bare brown hills: no lawn (Manas, 16 December 2026). WRITTEN BY tools/build/storyharetortoise.js: change the place there, not here.",
+  "sky": {
+    "hdri": "beach.jpg",
+    "intensity": 0.55,
+    "turn": 0,
+    "_comment": "A clear sky; the sun lights the place, so the shadows are dark."
+  },
+  "ground": {
+    "color": "sand_color.jpg",
+    "normal": "sand_normal.jpg",
+    "rough": "sand_rough.jpg",
+    "ao": "sand_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "-8 13 7",
+    "color": "#fff0d2",
+    "intensity": 2.6,
+    "_comment": "High and hard, from behind the child on the left: the runners throw short dark shadows away to the right."
+  },
+  "light": {
+    "sky": "#e4ecf2",
+    "ground": "#b98a62",
+    "intensity": 0.3
+  },
+  "fog": {
+    "color": "#e9dcc4",
+    "near": 40,
+    "far": 140
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 11,
+    "mapSize": 3072,
+    "centre": "0 0 -4",
+    "contactLift": 0.02,
+    "_comment": "Tight round the track, so the animals' shadows are sharp."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.35 0.004 -3.8",
+      "rotation": "0 -102.308 0",
+      "params": {
+        "length": 9.629,
+        "width": 1.8,
+        "kerb": 0,
+        "surface": "earth",
+        "repeat": 7,
+        "tint": "#e0b38e"
+      },
+      "_comment": "The race track, start (left) to finish (right)."
+    },
+    {
+      "build": "flagline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "lines": "-3.505 -2.544, -2.855 -5.524; 1.995 -1.344, 2.645 -4.324",
+        "height": 1.9,
+        "every": 0.34,
+        "size": 0.24,
+        "sag": 0.08
+      },
+      "_comment": "Bunting on two poles across the track at the start and at the finish; the near pole stands well off the track so it never hides a runner."
+    },
+    {
+      "model": "realmangotree",
+      "position": "-0.566 0 -6.508",
+      "rotation": "0 40 0",
+      "scale": "0.8 0.8 0.8",
+      "contact": false,
+      "_comment": "The tree the hare naps under: on the far side of the track, a little before halfway."
+    },
+    {
+      "model": "realboulder",
+      "position": "-1.769 0 -5.747",
+      "rotation": "0 30 0",
+      "contact": false
+    },
+    {
+      "model": "realboulder",
+      "position": "0.828 0 -1.803",
+      "rotation": "0 120 0",
+      "scale": "0.8 0.8 0.8",
+      "contact": false
+    },
+    {
+      "model": "realrocks",
+      "position": "1.51 0 -4.93",
+      "rotation": "0 70 0",
+      "contact": false
+    },
+    {
+      "model": "realrocks",
+      "position": "-1.759 0 -2.623",
+      "rotation": "0 -20 0",
+      "contact": false
+    },
+    {
+      "model": "realboulder",
+      "position": "-4.07 0 -6.556",
+      "rotation": "0 200 0",
+      "scale": "1.3 1.1 1.3",
+      "contact": false
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realmangotreefar",
+        "count": 16,
+        "inner": 22,
+        "outer": 60,
+        "arc": 360,
+        "facing": 0,
+        "height": 8,
+        "seed": 31
+      }
+    },
+    {
+      "build": "hills",
+      "params": {
+        "radius": 110,
+        "count": 16,
+        "height": 20,
+        "width": 42,
+        "color": "#a27a50",
+        "haze": "#e7d6bb",
+        "seed": 12
+      },
+      "position": "0 0 0",
+      "castShadow": false,
+      "contact": false
+    }
+  ]
+}

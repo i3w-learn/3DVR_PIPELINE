@@ -1,0 +1,2175 @@
+{
+  "id": "math-ukg-skip-counting",
+  "template": "identify",
+  "stage": "mochichowk",
+  "notes": "Skip counting, at a cobbler's corner of a small town. \"Hello kids!\" under SKIP COUNTING. Then three runs: in twos, a pair of chappals lands on the seller's step display as each number is said (2 … 20); in fives, a child's painted handprint comes up on the whitewashed wall for each number (5 … 50), five fingers each; in tens, a ten-rupee note stands up on the display for each number (10 … 100). Every number is its own step, its figures over the display with its Hindi name on a card. Each run opens by saying what one group is and closes by saying the whole run over everything counted. Covers the sheet's UKG Maths \"Skip counting\". Words, layout and the place all come from tools/build/skipcount.js: change them there.",
+  "budget": {
+    "triangles": 170000,
+    "drawCalls": 150,
+    "distinctProps": 14,
+    "why": "A cobbler's corner is known by what stands in it: his umbrella, his shoe rack with shoes on it, a cycle, a charpai, a neem tree and the houses of the town round the square. The heaviest are the neem (9,000 triangles), the shoes (6,800 a pair, two pairs) and the cycle (4,500). The lesson's own things are light: twenty chappal pairs at 256 triangles, ten notes at 12, ten flat handprints."
+  },
+  "objects": [
+    {
+      "id": "stand",
+      "build": "tierstand",
+      "contact": false,
+      "position": "0 0 -2.35",
+      "params": {
+        "width": 2.6,
+        "tiers": "0.34 0.42, 0.68 0.42"
+      }
+    },
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SKIP",
+        "height": 0.24,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.054 2.72 -3.5"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COUNTING",
+        "height": 0.24,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.454 2.72 -3.5"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छलांग वाली गिनती",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "pair1",
+      "model": "realchappal",
+      "contact": false,
+      "arrive": "pop",
+      "position": "-0.98 0.685 -2.56",
+      "rotation": "52 -5 0",
+      "scale": "1.486 1.486 1.486"
+    },
+    {
+      "id": "pair2",
+      "model": "realchappal",
+      "contact": false,
+      "arrive": "pop",
+      "position": "-0.49 0.685 -2.56",
+      "rotation": "52 -1 0",
+      "scale": "1.486 1.486 1.486"
+    },
+    {
+      "id": "pair3",
+      "model": "realchappal",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0 0.685 -2.56",
+      "rotation": "52 3 0",
+      "scale": "1.486 1.486 1.486"
+    },
+    {
+      "id": "pair4",
+      "model": "realchappal",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0.49 0.685 -2.56",
+      "rotation": "52 -4 0",
+      "scale": "1.486 1.486 1.486"
+    },
+    {
+      "id": "pair5",
+      "model": "realchappal",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0.98 0.685 -2.56",
+      "rotation": "52 0 0",
+      "scale": "1.486 1.486 1.486"
+    },
+    {
+      "id": "pair6",
+      "model": "realchappal",
+      "contact": false,
+      "arrive": "pop",
+      "position": "-0.98 0.345 -2.14",
+      "rotation": "52 4 0",
+      "scale": "1.486 1.486 1.486"
+    },
+    {
+      "id": "pair7",
+      "model": "realchappal",
+      "contact": false,
+      "arrive": "pop",
+      "position": "-0.49 0.345 -2.14",
+      "rotation": "52 -3 0",
+      "scale": "1.486 1.486 1.486"
+    },
+    {
+      "id": "pair8",
+      "model": "realchappal",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0 0.345 -2.14",
+      "rotation": "52 1 0",
+      "scale": "1.486 1.486 1.486"
+    },
+    {
+      "id": "pair9",
+      "model": "realchappal",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0.49 0.345 -2.14",
+      "rotation": "52 5 0",
+      "scale": "1.486 1.486 1.486"
+    },
+    {
+      "id": "pair10",
+      "model": "realchappal",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0.98 0.345 -2.14",
+      "rotation": "52 -2 0",
+      "scale": "1.486 1.486 1.486"
+    },
+    {
+      "id": "wordtwos",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TWOS",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditwos",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दो-दो",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtwos2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "2",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditwos2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दो",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtwos4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditwos4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चार",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtwos6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditwos6",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छह",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtwos8",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "8",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditwos8",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtwos10",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "10",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditwos10",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtwos12",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "12",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditwos12",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बारह",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtwos14",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "14",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditwos14",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चौदह",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtwos16",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "16",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditwos16",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सोलह",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtwos18",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "18",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditwos18",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अठारह",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtwos20",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "20",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditwos20",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बीस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hand1",
+      "build": "handprint",
+      "contact": false,
+      "castShadow": false,
+      "arrive": "pop",
+      "params": {
+        "size": 0.5,
+        "color": "#c8261e",
+        "tilt": -6
+      },
+      "position": "-1.72 1.66 -4.244"
+    },
+    {
+      "id": "hand2",
+      "build": "handprint",
+      "contact": false,
+      "castShadow": false,
+      "arrive": "pop",
+      "params": {
+        "size": 0.5,
+        "color": "#e0a10b",
+        "tilt": 1
+      },
+      "position": "-0.86 1.66 -4.244"
+    },
+    {
+      "id": "hand3",
+      "build": "handprint",
+      "contact": false,
+      "castShadow": false,
+      "arrive": "pop",
+      "params": {
+        "size": 0.5,
+        "color": "#c8261e",
+        "tilt": -5
+      },
+      "position": "0 1.66 -4.244"
+    },
+    {
+      "id": "hand4",
+      "build": "handprint",
+      "contact": false,
+      "castShadow": false,
+      "arrive": "pop",
+      "params": {
+        "size": 0.5,
+        "color": "#e0a10b",
+        "tilt": 2
+      },
+      "position": "0.86 1.66 -4.244"
+    },
+    {
+      "id": "hand5",
+      "build": "handprint",
+      "contact": false,
+      "castShadow": false,
+      "arrive": "pop",
+      "params": {
+        "size": 0.5,
+        "color": "#c8261e",
+        "tilt": -4
+      },
+      "position": "1.72 1.66 -4.244"
+    },
+    {
+      "id": "hand6",
+      "build": "handprint",
+      "contact": false,
+      "castShadow": false,
+      "arrive": "pop",
+      "params": {
+        "size": 0.5,
+        "color": "#c8261e",
+        "tilt": 3
+      },
+      "position": "-1.72 1.06 -4.244"
+    },
+    {
+      "id": "hand7",
+      "build": "handprint",
+      "contact": false,
+      "castShadow": false,
+      "arrive": "pop",
+      "params": {
+        "size": 0.5,
+        "color": "#e0a10b",
+        "tilt": -3
+      },
+      "position": "-0.86 1.06 -4.244"
+    },
+    {
+      "id": "hand8",
+      "build": "handprint",
+      "contact": false,
+      "castShadow": false,
+      "arrive": "pop",
+      "params": {
+        "size": 0.5,
+        "color": "#c8261e",
+        "tilt": 4
+      },
+      "position": "0 1.06 -4.244"
+    },
+    {
+      "id": "hand9",
+      "build": "handprint",
+      "contact": false,
+      "castShadow": false,
+      "arrive": "pop",
+      "params": {
+        "size": 0.5,
+        "color": "#e0a10b",
+        "tilt": -2
+      },
+      "position": "0.86 1.06 -4.244"
+    },
+    {
+      "id": "hand10",
+      "build": "handprint",
+      "contact": false,
+      "castShadow": false,
+      "arrive": "pop",
+      "params": {
+        "size": 0.5,
+        "color": "#c8261e",
+        "tilt": 5
+      },
+      "position": "1.72 1.06 -4.244"
+    },
+    {
+      "id": "wordfives",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIVES",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#be185d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hindifives",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पाँच-पाँच",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordfives5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#be185d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hindifives5",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पाँच",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordfives10",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "10",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#be185d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hindifives10",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordfives15",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "15",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#be185d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hindifives15",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पंद्रह",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordfives20",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "20",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#be185d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hindifives20",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बीस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordfives25",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "25",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#be185d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hindifives25",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पच्चीस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordfives30",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "30",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#be185d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hindifives30",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तीस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordfives35",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "35",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#be185d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hindifives35",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पैंतीस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordfives40",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "40",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#be185d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hindifives40",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चालीस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordfives45",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "45",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#be185d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hindifives45",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पैंतालीस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordfives50",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "50",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#be185d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hindifives50",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पचास",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "note1",
+      "model": "realnote10",
+      "contact": false,
+      "arrive": "pop",
+      "position": "-0.98 0.684 -2.48",
+      "rotation": "-22 0 -1",
+      "scale": "3.1 3.1 3.1"
+    },
+    {
+      "id": "note2",
+      "model": "realnote10",
+      "contact": false,
+      "arrive": "pop",
+      "position": "-0.49 0.684 -2.48",
+      "rotation": "-22 0 0",
+      "scale": "3.1 3.1 3.1"
+    },
+    {
+      "id": "note3",
+      "model": "realnote10",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0 0.684 -2.48",
+      "rotation": "-22 0 1",
+      "scale": "3.1 3.1 3.1"
+    },
+    {
+      "id": "note4",
+      "model": "realnote10",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0.49 0.684 -2.48",
+      "rotation": "-22 0 -1",
+      "scale": "3.1 3.1 3.1"
+    },
+    {
+      "id": "note5",
+      "model": "realnote10",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0.98 0.684 -2.48",
+      "rotation": "-22 0 0",
+      "scale": "3.1 3.1 3.1"
+    },
+    {
+      "id": "note6",
+      "model": "realnote10",
+      "contact": false,
+      "arrive": "pop",
+      "position": "-0.98 0.344 -2.06",
+      "rotation": "-22 0 1",
+      "scale": "3.1 3.1 3.1"
+    },
+    {
+      "id": "note7",
+      "model": "realnote10",
+      "contact": false,
+      "arrive": "pop",
+      "position": "-0.49 0.344 -2.06",
+      "rotation": "-22 0 -1",
+      "scale": "3.1 3.1 3.1"
+    },
+    {
+      "id": "note8",
+      "model": "realnote10",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0 0.344 -2.06",
+      "rotation": "-22 0 0",
+      "scale": "3.1 3.1 3.1"
+    },
+    {
+      "id": "note9",
+      "model": "realnote10",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0.49 0.344 -2.06",
+      "rotation": "-22 0 1",
+      "scale": "3.1 3.1 3.1"
+    },
+    {
+      "id": "note10",
+      "model": "realnote10",
+      "contact": false,
+      "arrive": "pop",
+      "position": "0.98 0.344 -2.06",
+      "rotation": "-22 0 -1",
+      "scale": "3.1 3.1 3.1"
+    },
+    {
+      "id": "wordtens",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TENS",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d6b45",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditens",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दस-दस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtens10",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "10",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d6b45",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditens10",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtens20",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "20",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d6b45",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditens20",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बीस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtens30",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "30",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d6b45",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditens30",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तीस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtens40",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "40",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d6b45",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditens40",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चालीस",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtens50",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "50",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d6b45",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditens50",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पचास",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtens60",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "60",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d6b45",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditens60",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "साठ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtens70",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "70",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d6b45",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditens70",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सत्तर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtens80",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "80",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d6b45",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditens80",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अस्सी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtens90",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "90",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d6b45",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditens90",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नब्बे",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordtens100",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "100",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d6b45",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.5"
+    },
+    {
+      "id": "hinditens100",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सौ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDone1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WELL",
+        "height": 0.34,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.816 2.72 -3.5"
+    },
+    {
+      "id": "wordDone2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DONE",
+        "height": 0.34,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.73 2.72 -3.5"
+    },
+    {
+      "id": "hindiDone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शाबाश",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.5",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम छलांग लगाकर गिनेंगे। हम दो-दो, पाँच-पाँच और दस-दस करके गिनेंगे!",
+        "en": "Hello kids! Today we will skip count. We jump over numbers, and count in twos, fives and tens!",
+        "mr": "नमस्कार मुलांनो! आज आपण उड्या मारत मोजूया. आपण दोन-दोन, पाच-पाच आणि दहा-दहा करून मोजूया!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଡେଇଁ ଡେଇଁ ଗଣିବା। ଆମେ ଦୁଇ-ଦୁଇ, ପାଞ୍ଚ-ପାଞ୍ଚ ଓ ଦଶ-ଦଶ କରି ଗଣିବା!"
+      },
+      "audio": "math-ukg-skip-counting-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "stand"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "देखो, चप्पलें! एक जोड़ी में दो चप्पलें होती हैं। चलो दो-दो करके गिनें।",
+        "en": "Look, chappals! One pair has two chappals. Let us count in twos.",
+        "mr": "बघा, चपला! एका जोडीत दोन चपला असतात. चला, दोन-दोन करून मोजूया.",
+        "or": "ଦେଖ, ଚପଲ! ଗୋଟିଏ ଯୋଡ଼ାରେ ଦୁଇଟି ଚପଲ ଥାଏ। ଆସ, ଦୁଇ-ଦୁଇ କରି ଗଣିବା।"
+      },
+      "audio": "math-ukg-skip-counting-s02.mp3",
+      "show": [
+        "wordtwos",
+        "hinditwos",
+        "stand"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "दो।",
+        "en": "Two.",
+        "mr": "दोन.",
+        "or": "ଦୁଇ।"
+      },
+      "audio": "math-ukg-skip-counting-s03.mp3",
+      "show": [
+        "wordtwos2",
+        "hinditwos2",
+        "stand",
+        "pair1"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "चार।",
+        "en": "Four.",
+        "mr": "चार.",
+        "or": "ଚାରି।"
+      },
+      "audio": "math-ukg-skip-counting-s04.mp3",
+      "show": [
+        "wordtwos4",
+        "hinditwos4",
+        "stand",
+        "pair1",
+        "pair2"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "छह।",
+        "en": "Six.",
+        "mr": "सहा.",
+        "or": "ଛଅ।"
+      },
+      "audio": "math-ukg-skip-counting-s05.mp3",
+      "show": [
+        "wordtwos6",
+        "hinditwos6",
+        "stand",
+        "pair1",
+        "pair2",
+        "pair3"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "आठ।",
+        "en": "Eight.",
+        "mr": "आठ.",
+        "or": "ଆଠ।"
+      },
+      "audio": "math-ukg-skip-counting-s06.mp3",
+      "show": [
+        "wordtwos8",
+        "hinditwos8",
+        "stand",
+        "pair1",
+        "pair2",
+        "pair3",
+        "pair4"
+      ]
+    },
+    {
+      "duration": 3500,
+      "script": {
+        "hi": "दस।",
+        "en": "Ten.",
+        "mr": "दहा.",
+        "or": "ଦଶ।"
+      },
+      "audio": "math-ukg-skip-counting-s07.mp3",
+      "show": [
+        "wordtwos10",
+        "hinditwos10",
+        "stand",
+        "pair1",
+        "pair2",
+        "pair3",
+        "pair4",
+        "pair5"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "बारह।",
+        "en": "Twelve.",
+        "mr": "बारा.",
+        "or": "ବାର।"
+      },
+      "audio": "math-ukg-skip-counting-s08.mp3",
+      "show": [
+        "wordtwos12",
+        "hinditwos12",
+        "stand",
+        "pair1",
+        "pair2",
+        "pair3",
+        "pair4",
+        "pair5",
+        "pair6"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "चौदह।",
+        "en": "Fourteen.",
+        "mr": "चौदा.",
+        "or": "ଚଉଦ।"
+      },
+      "audio": "math-ukg-skip-counting-s09.mp3",
+      "show": [
+        "wordtwos14",
+        "hinditwos14",
+        "stand",
+        "pair1",
+        "pair2",
+        "pair3",
+        "pair4",
+        "pair5",
+        "pair6",
+        "pair7"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "सोलह।",
+        "en": "Sixteen.",
+        "mr": "सोळा.",
+        "or": "ଷୋହଳ।"
+      },
+      "audio": "math-ukg-skip-counting-s10.mp3",
+      "show": [
+        "wordtwos16",
+        "hinditwos16",
+        "stand",
+        "pair1",
+        "pair2",
+        "pair3",
+        "pair4",
+        "pair5",
+        "pair6",
+        "pair7",
+        "pair8"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "अठारह।",
+        "en": "Eighteen.",
+        "mr": "अठरा.",
+        "or": "ଅଠର।"
+      },
+      "audio": "math-ukg-skip-counting-s11.mp3",
+      "show": [
+        "wordtwos18",
+        "hinditwos18",
+        "stand",
+        "pair1",
+        "pair2",
+        "pair3",
+        "pair4",
+        "pair5",
+        "pair6",
+        "pair7",
+        "pair8",
+        "pair9"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "बीस।",
+        "en": "Twenty.",
+        "mr": "वीस.",
+        "or": "କୋଡ଼ିଏ।"
+      },
+      "audio": "math-ukg-skip-counting-s12.mp3",
+      "show": [
+        "wordtwos20",
+        "hinditwos20",
+        "stand",
+        "pair1",
+        "pair2",
+        "pair3",
+        "pair4",
+        "pair5",
+        "pair6",
+        "pair7",
+        "pair8",
+        "pair9",
+        "pair10"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "दो, चार, छह, आठ, दस, बारह, चौदह, सोलह, अठारह, बीस! बीस चप्पलें।",
+        "en": "Two, four, six, eight, ten, twelve, fourteen, sixteen, eighteen, twenty! Twenty chappals.",
+        "mr": "दोन, चार, सहा, आठ, दहा, बारा, चौदा, सोळा, अठरा, वीस! वीस चपला.",
+        "or": "ଦୁଇ, ଚାରି, ଛଅ, ଆଠ, ଦଶ, ବାର, ଚଉଦ, ଷୋହଳ, ଅଠର, କୋଡ଼ିଏ! କୋଡ଼ିଏଟି ଚପଲ।"
+      },
+      "audio": "math-ukg-skip-counting-s13.mp3",
+      "show": [
+        "wordtwos20",
+        "hinditwos20",
+        "stand",
+        "pair1",
+        "pair2",
+        "pair3",
+        "pair4",
+        "pair5",
+        "pair6",
+        "pair7",
+        "pair8",
+        "pair9",
+        "pair10"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "अब दीवार देखो। हर हाथ के छापे में पाँच उँगलियाँ हैं। चलो पाँच-पाँच करके गिनें।",
+        "en": "Now look at the wall. Each handprint has five fingers. Let us count in fives.",
+        "mr": "आता भिंतीकडे बघा. प्रत्येक हाताच्या ठशात पाच बोटे आहेत. चला, पाच-पाच करून मोजूया.",
+        "or": "ଏବେ କାନ୍ଥକୁ ଦେଖ। ପ୍ରତ୍ୟେକ ହାତ ଛାପରେ ପାଞ୍ଚଟି ଆଙ୍ଗୁଠି ଅଛି। ଆସ, ପାଞ୍ଚ-ପାଞ୍ଚ କରି ଗଣିବା।"
+      },
+      "audio": "math-ukg-skip-counting-s14.mp3",
+      "show": [
+        "wordfives",
+        "hindifives"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "पाँच।",
+        "en": "Five.",
+        "mr": "पाच.",
+        "or": "ପାଞ୍ଚ।"
+      },
+      "audio": "math-ukg-skip-counting-s15.mp3",
+      "show": [
+        "wordfives5",
+        "hindifives5",
+        "hand1"
+      ]
+    },
+    {
+      "duration": 6500,
+      "script": {
+        "hi": "दस।",
+        "en": "Ten.",
+        "mr": "दहा.",
+        "or": "ଦଶ।"
+      },
+      "audio": "math-ukg-skip-counting-s16.mp3",
+      "show": [
+        "wordfives10",
+        "hindifives10",
+        "hand1",
+        "hand2"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "पंद्रह।",
+        "en": "Fifteen.",
+        "mr": "पंधरा.",
+        "or": "ପନ୍ଦର।"
+      },
+      "audio": "math-ukg-skip-counting-s17.mp3",
+      "show": [
+        "wordfives15",
+        "hindifives15",
+        "hand1",
+        "hand2",
+        "hand3"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "बीस।",
+        "en": "Twenty.",
+        "mr": "वीस.",
+        "or": "କୋଡ଼ିଏ।"
+      },
+      "audio": "math-ukg-skip-counting-s18.mp3",
+      "show": [
+        "wordfives20",
+        "hindifives20",
+        "hand1",
+        "hand2",
+        "hand3",
+        "hand4"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "पच्चीस।",
+        "en": "Twenty-five.",
+        "mr": "पंचवीस.",
+        "or": "ପଚିଶି।"
+      },
+      "audio": "math-ukg-skip-counting-s19.mp3",
+      "show": [
+        "wordfives25",
+        "hindifives25",
+        "hand1",
+        "hand2",
+        "hand3",
+        "hand4",
+        "hand5"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "तीस।",
+        "en": "Thirty.",
+        "mr": "तीस.",
+        "or": "ତିରିଶି।"
+      },
+      "audio": "math-ukg-skip-counting-s20.mp3",
+      "show": [
+        "wordfives30",
+        "hindifives30",
+        "hand1",
+        "hand2",
+        "hand3",
+        "hand4",
+        "hand5",
+        "hand6"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "पैंतीस।",
+        "en": "Thirty-five.",
+        "mr": "पस्तीस.",
+        "or": "ପଞ୍ଚତିରିଶି।"
+      },
+      "audio": "math-ukg-skip-counting-s21.mp3",
+      "show": [
+        "wordfives35",
+        "hindifives35",
+        "hand1",
+        "hand2",
+        "hand3",
+        "hand4",
+        "hand5",
+        "hand6",
+        "hand7"
+      ]
+    },
+    {
+      "duration": 3500,
+      "script": {
+        "hi": "चालीस।",
+        "en": "Forty.",
+        "mr": "चाळीस.",
+        "or": "ଚାଳିଶି।"
+      },
+      "audio": "math-ukg-skip-counting-s22.mp3",
+      "show": [
+        "wordfives40",
+        "hindifives40",
+        "hand1",
+        "hand2",
+        "hand3",
+        "hand4",
+        "hand5",
+        "hand6",
+        "hand7",
+        "hand8"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "पैंतालीस।",
+        "en": "Forty-five.",
+        "mr": "पंचेचाळीस.",
+        "or": "ପଞ୍ଚଚାଳିଶି।"
+      },
+      "audio": "math-ukg-skip-counting-s23.mp3",
+      "show": [
+        "wordfives45",
+        "hindifives45",
+        "hand1",
+        "hand2",
+        "hand3",
+        "hand4",
+        "hand5",
+        "hand6",
+        "hand7",
+        "hand8",
+        "hand9"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "पचास।",
+        "en": "Fifty.",
+        "mr": "पन्नास.",
+        "or": "ପଚାଶ।"
+      },
+      "audio": "math-ukg-skip-counting-s24.mp3",
+      "show": [
+        "wordfives50",
+        "hindifives50",
+        "hand1",
+        "hand2",
+        "hand3",
+        "hand4",
+        "hand5",
+        "hand6",
+        "hand7",
+        "hand8",
+        "hand9",
+        "hand10"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "पाँच, दस, पंद्रह, बीस, पच्चीस, तीस, पैंतीस, चालीस, पैंतालीस, पचास! पचास उँगलियाँ।",
+        "en": "Five, ten, fifteen, twenty, twenty-five, thirty, thirty-five, forty, forty-five, fifty! Fifty fingers.",
+        "mr": "पाच, दहा, पंधरा, वीस, पंचवीस, तीस, पस्तीस, चाळीस, पंचेचाळीस, पन्नास! पन्नास बोटे.",
+        "or": "ପାଞ୍ଚ, ଦଶ, ପନ୍ଦର, କୋଡ଼ିଏ, ପଚିଶି, ତିରିଶି, ପଞ୍ଚତିରିଶି, ଚାଳିଶି, ପଞ୍ଚଚାଳିଶି, ପଚାଶ! ପଚାଶଟି ଆଙ୍ଗୁଠି।"
+      },
+      "audio": "math-ukg-skip-counting-s25.mp3",
+      "show": [
+        "wordfives50",
+        "hindifives50",
+        "hand1",
+        "hand2",
+        "hand3",
+        "hand4",
+        "hand5",
+        "hand6",
+        "hand7",
+        "hand8",
+        "hand9",
+        "hand10"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "ये दस रुपये के नोट हैं। हर नोट दस रुपये का है। चलो दस-दस करके गिनें।",
+        "en": "Here are ten rupee notes. Each note is ten rupees. Let us count in tens.",
+        "mr": "या दहा रुपयांच्या नोटा आहेत. प्रत्येक नोट दहा रुपयांची आहे. चला, दहा-दहा करून मोजूया.",
+        "or": "ଏଗୁଡ଼ିକ ଦଶ ଟଙ୍କିଆ ନୋଟ୍। ପ୍ରତ୍ୟେକ ନୋଟ୍ ଦଶ ଟଙ୍କାର। ଆସ, ଦଶ-ଦଶ କରି ଗଣିବା।"
+      },
+      "audio": "math-ukg-skip-counting-s26.mp3",
+      "show": [
+        "wordtens",
+        "hinditens",
+        "stand"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "दस।",
+        "en": "Ten.",
+        "mr": "दहा.",
+        "or": "ଦଶ।"
+      },
+      "audio": "math-ukg-skip-counting-s27.mp3",
+      "show": [
+        "wordtens10",
+        "hinditens10",
+        "stand",
+        "note1"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "बीस।",
+        "en": "Twenty.",
+        "mr": "वीस.",
+        "or": "କୋଡ଼ିଏ।"
+      },
+      "audio": "math-ukg-skip-counting-s28.mp3",
+      "show": [
+        "wordtens20",
+        "hinditens20",
+        "stand",
+        "note1",
+        "note2"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "तीस।",
+        "en": "Thirty.",
+        "mr": "तीस.",
+        "or": "ତିରିଶି।"
+      },
+      "audio": "math-ukg-skip-counting-s29.mp3",
+      "show": [
+        "wordtens30",
+        "hinditens30",
+        "stand",
+        "note1",
+        "note2",
+        "note3"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "चालीस।",
+        "en": "Forty.",
+        "mr": "चाळीस.",
+        "or": "ଚାଳିଶି।"
+      },
+      "audio": "math-ukg-skip-counting-s30.mp3",
+      "show": [
+        "wordtens40",
+        "hinditens40",
+        "stand",
+        "note1",
+        "note2",
+        "note3",
+        "note4"
+      ]
+    },
+    {
+      "duration": 3500,
+      "script": {
+        "hi": "पचास।",
+        "en": "Fifty.",
+        "mr": "पन्नास.",
+        "or": "ପଚାଶ।"
+      },
+      "audio": "math-ukg-skip-counting-s31.mp3",
+      "show": [
+        "wordtens50",
+        "hinditens50",
+        "stand",
+        "note1",
+        "note2",
+        "note3",
+        "note4",
+        "note5"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "साठ।",
+        "en": "Sixty.",
+        "mr": "साठ.",
+        "or": "ଷାଠିଏ।"
+      },
+      "audio": "math-ukg-skip-counting-s32.mp3",
+      "show": [
+        "wordtens60",
+        "hinditens60",
+        "stand",
+        "note1",
+        "note2",
+        "note3",
+        "note4",
+        "note5",
+        "note6"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "सत्तर।",
+        "en": "Seventy.",
+        "mr": "सत्तर.",
+        "or": "ସତୁରି।"
+      },
+      "audio": "math-ukg-skip-counting-s33.mp3",
+      "show": [
+        "wordtens70",
+        "hinditens70",
+        "stand",
+        "note1",
+        "note2",
+        "note3",
+        "note4",
+        "note5",
+        "note6",
+        "note7"
+      ]
+    },
+    {
+      "duration": 4000,
+      "script": {
+        "hi": "अस्सी।",
+        "en": "Eighty.",
+        "mr": "ऐंशी.",
+        "or": "ଅଶୀ।"
+      },
+      "audio": "math-ukg-skip-counting-s34.mp3",
+      "show": [
+        "wordtens80",
+        "hinditens80",
+        "stand",
+        "note1",
+        "note2",
+        "note3",
+        "note4",
+        "note5",
+        "note6",
+        "note7",
+        "note8"
+      ]
+    },
+    {
+      "duration": 3500,
+      "script": {
+        "hi": "नब्बे।",
+        "en": "Ninety.",
+        "mr": "नव्वद.",
+        "or": "ନବେ।"
+      },
+      "audio": "math-ukg-skip-counting-s35.mp3",
+      "show": [
+        "wordtens90",
+        "hinditens90",
+        "stand",
+        "note1",
+        "note2",
+        "note3",
+        "note4",
+        "note5",
+        "note6",
+        "note7",
+        "note8",
+        "note9"
+      ]
+    },
+    {
+      "duration": 3500,
+      "script": {
+        "hi": "सौ।",
+        "en": "One hundred.",
+        "mr": "शंभर.",
+        "or": "ଶହେ।"
+      },
+      "audio": "math-ukg-skip-counting-s36.mp3",
+      "show": [
+        "wordtens100",
+        "hinditens100",
+        "stand",
+        "note1",
+        "note2",
+        "note3",
+        "note4",
+        "note5",
+        "note6",
+        "note7",
+        "note8",
+        "note9",
+        "note10"
+      ]
+    },
+    {
+      "duration": 11500,
+      "script": {
+        "hi": "दस, बीस, तीस, चालीस, पचास, साठ, सत्तर, अस्सी, नब्बे, सौ! सौ रुपये।",
+        "en": "Ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred! One hundred rupees.",
+        "mr": "दहा, वीस, तीस, चाळीस, पन्नास, साठ, सत्तर, ऐंशी, नव्वद, शंभर! शंभर रुपये.",
+        "or": "ଦଶ, କୋଡ଼ିଏ, ତିରିଶି, ଚାଳିଶି, ପଚାଶ, ଷାଠିଏ, ସତୁରି, ଅଶୀ, ନବେ, ଶହେ! ଶହେ ଟଙ୍କା।"
+      },
+      "audio": "math-ukg-skip-counting-s37.mp3",
+      "show": [
+        "wordtens100",
+        "hinditens100",
+        "stand",
+        "note1",
+        "note2",
+        "note3",
+        "note4",
+        "note5",
+        "note6",
+        "note7",
+        "note8",
+        "note9",
+        "note10"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "शाबाश बच्चो! हमने दो-दो, पाँच-पाँच और दस-दस करके गिना।",
+        "en": "Well done, kids! We counted in twos, in fives and in tens.",
+        "mr": "शाबास मुलांनो! आपण दोन-दोन, पाच-पाच आणि दहा-दहा करून मोजले.",
+        "or": "ବାହା ପିଲାମାନେ! ଆମେ ଦୁଇ-ଦୁଇ, ପାଞ୍ଚ-ପାଞ୍ଚ ଓ ଦଶ-ଦଶ କରି ଗଣିଲେ।"
+      },
+      "audio": "math-ukg-skip-counting-s38.mp3",
+      "show": [
+        "wordDone1",
+        "wordDone2",
+        "hindiDone",
+        "stand"
+      ]
+    }
+  ]
+}

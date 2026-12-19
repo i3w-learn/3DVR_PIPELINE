@@ -1,0 +1,2246 @@
+{
+  "id": "eng-lkg-story-hare-tortoise",
+  "template": "identify",
+  "stage": "daudpath",
+  "notes": "The Hare and the Tortoise, told in the story pattern (see tools/build/storycrow.js): \"Hello kids!\" under the title, then one beat of the story a step, each with its key word in solid letters and Hindi on a card, the animals acting it, and the moral last. On a sandy race track across dry scrubland: the hare shows off, running rings round the tortoise; the race starts and the hare is far ahead in moments; he naps under the mango tree (Z z z) while the tortoise walks on, never stopping, past him and over the finish line; the hare wakes and runs, too late. A deer, a fox and a monkey watch at the finish; the monkey jumps for joy. Moral: slow and steady wins the race. Covers the sheet's LKG English \"Story: The Hare and the Tortoise\" and Hindi \"कहानी: खरगोश और कछुआ\" (the Hindi narration tells it in Hindi).",
+  "budget": {
+    "triangles": 560000,
+    "distinctProps": 8,
+    "why": "One hare and one tortoise are on screen at a time, but each step has its own copy of each (a part replays from its first second, so every step that moves them differently needs its own), and the checker adds all ten copies of each together, twice over for the sun shadow. In the browser the busiest step (the moral, with the words, both runners and the three watchers) draws about 105,000 triangles a frame, shadows included. The place itself is light: a mango tree, three boulders, two heaps of stones, far trees and hills."
+  },
+  "objects": [
+    {
+      "id": "hare1",
+      "model": "realhare",
+      "position": "-3.032 0 -4.713",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "idle": {
+            "clip": "Armature|Idle  "
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "idle"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.032,
+              0,
+              -4.713
+            ],
+            "yaw": 20,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "tort1",
+      "model": "realtortoise",
+      "position": "-3.168 0 -4.087",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "still": {
+            "clip": "Object_0",
+            "from": 0.05,
+            "to": 0.05
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "still"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.168,
+              0,
+              -4.087
+            ],
+            "yaw": 35,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HARE",
+        "height": 0.17,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.745 2.35 -3.2"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AND",
+        "height": 0.17,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.436 2.35 -3.2"
+    },
+    {
+      "id": "wordTitle3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TORTOISE",
+        "height": 0.17,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.441 2.35 -3.2"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खरगोश और कछुआ",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.75 1.88 -3.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "hare2",
+      "model": "realhare",
+      "position": "-3.032 0 -4.713",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "idle": {
+            "clip": "Armature|Idle  "
+          },
+          "run": {
+            "clip": "Armature|run ",
+            "speed": 1.6
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "idle"
+          },
+          {
+            "t": 1.1,
+            "move": "run",
+            "fade": 0.15
+          },
+          {
+            "t": 5.5,
+            "move": "idle",
+            "fade": 0.25
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.032,
+              0,
+              -4.713
+            ],
+            "yaw": 20,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -3.032,
+              0,
+              -4.713
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -1.822,
+              0,
+              -4.449
+            ]
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -0.598,
+              0,
+              -4.775
+            ]
+          },
+          {
+            "t": 3.5,
+            "at": [
+              -1.308,
+              0,
+              -2.576
+            ]
+          },
+          {
+            "t": 4.3,
+            "at": [
+              -2.595,
+              0,
+              -2.754
+            ]
+          },
+          {
+            "t": 5,
+            "at": [
+              -3.567,
+              0,
+              -3.581
+            ]
+          },
+          {
+            "t": 5.6,
+            "at": [
+              -3.197,
+              0,
+              -4.749
+            ],
+            "yaw": 60,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              -3.197,
+              0,
+              -4.749
+            ],
+            "yaw": 60,
+            "stop": true
+          },
+          {
+            "t": 6.7,
+            "at": [
+              -3.197,
+              0,
+              -4.749
+            ],
+            "yaw": 60,
+            "arc": 0.18
+          },
+          {
+            "t": 7,
+            "at": [
+              -3.197,
+              0,
+              -4.749
+            ],
+            "yaw": 60,
+            "stop": true,
+            "arc": 0.18
+          },
+          {
+            "t": 7.3,
+            "at": [
+              -3.197,
+              0,
+              -4.749
+            ],
+            "yaw": 60,
+            "stop": true
+          }
+        ],
+        "bank": 0.15
+      }
+    },
+    {
+      "id": "tort2",
+      "model": "realtortoise",
+      "position": "-3.168 0 -4.087",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "still": {
+            "clip": "Object_0",
+            "from": 0.05,
+            "to": 0.05
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "still"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.168,
+              0,
+              -4.087
+            ],
+            "yaw": 35,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              -3.168,
+              0,
+              -4.087
+            ],
+            "yaw": 35,
+            "stop": true
+          },
+          {
+            "t": 7.5,
+            "at": [
+              -3.168,
+              0,
+              -4.087
+            ],
+            "yaw": -40,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordFast",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FAST",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.75 2.35 -3.2"
+    },
+    {
+      "id": "hindiFast",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तेज़",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.75 1.88 -3.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "tort3",
+      "model": "realtortoise",
+      "position": "-4.268 0 -4.327",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "plod": {
+            "clip": "Object_0",
+            "speed": 0.9
+          },
+          "still": {
+            "clip": "Object_0",
+            "from": 0.05,
+            "to": 0.05
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "still"
+          },
+          {
+            "t": 0.5,
+            "move": "plod",
+            "fade": 0.3
+          },
+          {
+            "t": 6,
+            "move": "still",
+            "fade": 0.4
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -4.268,
+              0,
+              -4.327
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              -4.268,
+              0,
+              -4.327
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              -3.168,
+              0,
+              -4.087
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 7.4,
+            "at": [
+              -3.168,
+              0,
+              -4.087
+            ],
+            "yaw": -40,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hare3",
+      "model": "realhare",
+      "position": "-3.197 0 -4.749",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "idle": {
+            "clip": "Armature|Idle  "
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "idle"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.197,
+              0,
+              -4.749
+            ],
+            "yaw": 60,
+            "stop": true
+          },
+          {
+            "t": 4,
+            "at": [
+              -3.197,
+              0,
+              -4.749
+            ],
+            "yaw": 20,
+            "stop": true
+          },
+          {
+            "t": 7,
+            "at": [
+              -3.197,
+              0,
+              -4.749
+            ],
+            "yaw": 60,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          7
+        ]
+      }
+    },
+    {
+      "id": "wordSlow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SLOW",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#00756b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.75 2.35 -3.2"
+    },
+    {
+      "id": "hindiSlow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "धीमा",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.75 1.88 -3.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "hare4",
+      "model": "realhare",
+      "position": "-3.032 0 -4.713",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "idle": {
+            "clip": "Armature|Idle  "
+          },
+          "run": {
+            "clip": "Armature|run ",
+            "speed": 1.6
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "idle"
+          },
+          {
+            "t": 2.5,
+            "move": "run",
+            "fade": 0.1
+          },
+          {
+            "t": 5.6,
+            "move": "idle",
+            "fade": 0.25
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.032,
+              0,
+              -4.713
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              -3.032,
+              0,
+              -4.713
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 4,
+            "at": [
+              -1.382,
+              0,
+              -4.353
+            ]
+          },
+          {
+            "t": 5,
+            "at": [
+              -0.282,
+              0,
+              -4.113
+            ]
+          },
+          {
+            "t": 5.8,
+            "at": [
+              0.29,
+              0,
+              -4.09
+            ],
+            "yaw": 227.692,
+            "stop": true
+          },
+          {
+            "t": 7,
+            "at": [
+              0.29,
+              0,
+              -4.09
+            ],
+            "yaw": 227.692,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "tort4",
+      "model": "realtortoise",
+      "position": "-3.168 0 -4.087",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Object_0",
+            "speed": 1.4
+          },
+          "still": {
+            "clip": "Object_0",
+            "from": 0.05,
+            "to": 0.05
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "still"
+          },
+          {
+            "t": 2.6,
+            "move": "walk",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.168,
+              0,
+              -4.087
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -3.168,
+              0,
+              -4.087
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 6.15,
+            "at": [
+              -2.783,
+              0,
+              -4.003
+            ],
+            "yaw": 77.692
+          },
+          {
+            "t": 9.5,
+            "at": [
+              -2.398,
+              0,
+              -3.919
+            ],
+            "yaw": 77.692
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordRace",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RACE",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c5fc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.75 2.35 -3.2"
+    },
+    {
+      "id": "hindiRace",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दौड़",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.75 1.88 -3.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "hare5",
+      "model": "realhare",
+      "position": "0.29 0 -4.09",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "idle": {
+            "clip": "Armature|Idle  "
+          },
+          "walk": {
+            "clip": "Armature|walk",
+            "speed": 1.1
+          },
+          "nap": {
+            "clip": "Armature|Idle  ",
+            "from": 0.4,
+            "to": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "idle"
+          },
+          {
+            "t": 3.6,
+            "move": "walk",
+            "fade": 0.25
+          },
+          {
+            "t": 6.4,
+            "move": "nap",
+            "fade": 0.6
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.29,
+              0,
+              -4.09
+            ],
+            "yaw": 227.692,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              0.29,
+              0,
+              -4.09
+            ],
+            "yaw": 227.692,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.29,
+              0,
+              -4.09
+            ],
+            "yaw": 277.692,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": -150
+          },
+          {
+            "t": 6.6,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 30,
+            "stop": true
+          },
+          {
+            "t": 7,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 30,
+            "pitch": -14,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "tort5",
+      "model": "realtortoise",
+      "position": "-2.398 0 -3.919",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Object_0",
+            "speed": 1.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.398,
+              0,
+              -3.919
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 6.5,
+            "at": [
+              -1.793,
+              0,
+              -3.787
+            ],
+            "yaw": 77.692
+          },
+          {
+            "t": 13,
+            "at": [
+              -1.188,
+              0,
+              -3.655
+            ],
+            "yaw": 77.692
+          }
+        ]
+      }
+    },
+    {
+      "id": "sleepZ5",
+      "build": "sleepz",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 0.3,
+        "rise": 0.9,
+        "every": 3.4
+      },
+      "position": "-0.154 0.92 -5.069",
+      "arrive": "fade"
+    },
+    {
+      "id": "wordSleep",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SLEEP",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5b3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.75 2.35 -3.2"
+    },
+    {
+      "id": "hindiSleep",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सोना",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.75 1.88 -3.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "hare6",
+      "model": "realhare",
+      "position": "-0.304 0 -5.069",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "nap": {
+            "clip": "Armature|Idle  ",
+            "from": 0.4,
+            "to": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "nap"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 30,
+            "pitch": -14,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 30,
+            "pitch": -20,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 30,
+            "pitch": -14,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          3.2
+        ]
+      }
+    },
+    {
+      "id": "sleepZ6",
+      "build": "sleepz",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 0.3,
+        "rise": 0.9,
+        "every": 3.4
+      },
+      "position": "-0.154 0.92 -5.069"
+    },
+    {
+      "id": "tort6",
+      "model": "realtortoise",
+      "position": "-1.188 0 -3.655",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Object_0",
+            "speed": 1.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.188,
+              0,
+              -3.655
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 3.667,
+            "at": [
+              -0.565,
+              0,
+              -3.519
+            ],
+            "yaw": 77.692
+          },
+          {
+            "t": 7.333,
+            "at": [
+              0.058,
+              0,
+              -3.383
+            ],
+            "yaw": 77.692
+          },
+          {
+            "t": 11,
+            "at": [
+              0.682,
+              0,
+              -3.247
+            ],
+            "yaw": 77.692
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordSteady",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STEADY",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.75 2.35 -3.2"
+    },
+    {
+      "id": "hindiSteady",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लगातार",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.75 1.88 -3.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "hare7",
+      "model": "realhare",
+      "position": "-0.304 0 -5.069",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "nap": {
+            "clip": "Armature|Idle  ",
+            "from": 0.4,
+            "to": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "nap"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 30,
+            "pitch": -14,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 30,
+            "pitch": -20,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 30,
+            "pitch": -14,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          3.2
+        ]
+      }
+    },
+    {
+      "id": "sleepZ7",
+      "build": "sleepz",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 0.3,
+        "rise": 0.9,
+        "every": 3.4
+      },
+      "position": "-0.154 0.92 -5.069"
+    },
+    {
+      "id": "tort7",
+      "model": "realtortoise",
+      "position": "0.682 0 -3.247",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Object_0",
+            "speed": 1.4
+          },
+          "still": {
+            "clip": "Object_0",
+            "from": 0.05,
+            "to": 0.05
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk"
+          },
+          {
+            "t": 6.1,
+            "move": "still",
+            "fade": 0.5
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.682,
+              0,
+              -3.247
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 2.067,
+            "at": [
+              1.415,
+              0,
+              -3.087
+            ],
+            "yaw": 77.692
+          },
+          {
+            "t": 4.133,
+            "at": [
+              2.148,
+              0,
+              -2.927
+            ],
+            "yaw": 77.692
+          },
+          {
+            "t": 6.2,
+            "at": [
+              2.882,
+              0,
+              -2.767
+            ],
+            "yaw": 77.692,
+            "stop": true
+          },
+          {
+            "t": 7.2,
+            "at": [
+              2.882,
+              0,
+              -2.767
+            ],
+            "yaw": 20,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "deer",
+      "model": "realdeer",
+      "position": "3.944 0 -5.524",
+      "rotation": "0 -110 0",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "eat": {
+            "clip": "Stand_Eating_01",
+            "speed": 0.8
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "eat"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.944,
+              0,
+              -5.524
+            ],
+            "yaw": -110,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fox",
+      "model": "realfox",
+      "position": "3.773 0 -1.57",
+      "rotation": "0 -120 0",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "idle": {
+            "clip": "A3_Stand_Idle_01"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "idle"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.773,
+              0,
+              -1.57
+            ],
+            "yaw": -120,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "monkeyRock",
+      "model": "realboulder",
+      "position": "3.844 0 -4.011",
+      "rotation": "0 10 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false
+    },
+    {
+      "id": "monkeySit",
+      "model": "realmonkey",
+      "position": "3.844 0.5 -4.011",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "monkeyCheer7",
+      "model": "realmonkey",
+      "position": "3.844 0.5 -4.011",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true
+          },
+          {
+            "t": 6.3,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true,
+            "arc": 0.28
+          },
+          {
+            "t": 6.85,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true,
+            "arc": 0.28
+          },
+          {
+            "t": 7.4,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true,
+            "arc": 0.28
+          },
+          {
+            "t": 7.95,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true,
+            "arc": 0.28
+          },
+          {
+            "t": 8.7,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordFinish",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FINISH",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.75 2.35 -3.2"
+    },
+    {
+      "id": "hindiFinish",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मंज़िल",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.75 1.88 -3.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "hare8",
+      "model": "realhare",
+      "position": "-0.304 0 -5.069",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "idle": {
+            "clip": "Armature|Idle  "
+          },
+          "run": {
+            "clip": "Armature|run ",
+            "speed": 1.6
+          },
+          "nap": {
+            "clip": "Armature|Idle  ",
+            "from": 0.4,
+            "to": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "nap"
+          },
+          {
+            "t": 1.1,
+            "move": "idle",
+            "fade": 0.2
+          },
+          {
+            "t": 3,
+            "move": "run",
+            "fade": 0.1
+          },
+          {
+            "t": 6,
+            "move": "idle",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 30,
+            "pitch": -14,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 30,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 30,
+            "stop": true,
+            "arc": 0.25
+          },
+          {
+            "t": 1.9,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 80,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -0.304,
+              0,
+              -5.069
+            ],
+            "yaw": 80,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              -0.007,
+              0,
+              -4.053
+            ]
+          },
+          {
+            "t": 5.2,
+            "at": [
+              1.643,
+              0,
+              -3.693
+            ]
+          },
+          {
+            "t": 6.1,
+            "at": [
+              1.993,
+              0,
+              -3.975
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "tort8",
+      "model": "realtortoise",
+      "position": "2.882 0 -2.767",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "still": {
+            "clip": "Object_0",
+            "from": 0.05,
+            "to": 0.05
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "still"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.882,
+              0,
+              -2.767
+            ],
+            "yaw": 20,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sleepZ8",
+      "build": "sleepz",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 0.3,
+        "rise": 0.9,
+        "every": 3.4
+      },
+      "position": "-0.154 0.92 -5.069",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.154,
+              0.92,
+              -5.069
+            ],
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              -0.154,
+              0.92,
+              -5.069
+            ],
+            "stop": true
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -0.154,
+              0.92,
+              -5.069
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordWake1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WAKE",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#a0461f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.236 2.35 -3.2"
+    },
+    {
+      "id": "wordWake2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UP",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#a0461f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.72 2.35 -3.2"
+    },
+    {
+      "id": "hindiWake",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जागना",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.75 1.88 -3.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "tort9",
+      "model": "realtortoise",
+      "position": "2.882 0 -2.767",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "still": {
+            "clip": "Object_0",
+            "from": 0.05,
+            "to": 0.05
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "still"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.882,
+              0,
+              -2.767
+            ],
+            "yaw": 20,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              2.882,
+              0,
+              -2.767
+            ],
+            "yaw": -10,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              2.882,
+              0,
+              -2.767
+            ],
+            "yaw": 20,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "id": "hare9",
+      "model": "realhare",
+      "position": "1.993 0 -3.975",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "idle": {
+            "clip": "Armature|Idle  "
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "idle"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.993,
+              0,
+              -3.975
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              1.993,
+              0,
+              -3.975
+            ],
+            "yaw": 0,
+            "pitch": -14,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "monkeyCheer9",
+      "model": "realmonkey",
+      "position": "3.844 0.5 -4.011",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true,
+            "arc": 0.28
+          },
+          {
+            "t": 1.55,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true,
+            "arc": 0.28
+          },
+          {
+            "t": 2.1,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true,
+            "arc": 0.28
+          },
+          {
+            "t": 2.6500000000000004,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true,
+            "arc": 0.28
+          },
+          {
+            "t": 3.4,
+            "at": [
+              3.844,
+              0.5,
+              -4.011
+            ],
+            "yaw": -140,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordWin",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WIN",
+        "height": 0.42,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.75 2.35 -3.2"
+    },
+    {
+      "id": "hindiWin",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जीत",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.75 1.88 -3.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "tort10",
+      "model": "realtortoise",
+      "position": "2.882 0 -2.767",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "still": {
+            "clip": "Object_0",
+            "from": 0.05,
+            "to": 0.05
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "still"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.882,
+              0,
+              -2.767
+            ],
+            "yaw": 20,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hare10",
+      "model": "realhare",
+      "position": "1.993 0 -3.975",
+      "scale": "2.2 2.2 2.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "idle": {
+            "clip": "Armature|Idle  "
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "idle"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.993,
+              0,
+              -3.975
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordMoral1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SLOW",
+        "height": 0.19,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.83 2.35 -3.2"
+    },
+    {
+      "id": "wordMoral2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AND",
+        "height": 0.19,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.635 2.35 -3.2"
+    },
+    {
+      "id": "wordMoral3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STEADY",
+        "height": 0.19,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.555 2.35 -3.2"
+    },
+    {
+      "id": "hindiMoral",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "धीरे-धीरे, लगातार",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.75 1.88 -3.2",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कहानी सुनें। इसका नाम है खरगोश और कछुआ।",
+        "en": "Hello kids! Let us hear a story. It is called The Hare and the Tortoise.",
+        "mr": "नमस्कार मुलांनो! चला, एक गोष्ट ऐकूया. तिचं नाव आहे ससा आणि कासव.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଚାଲ, ଗୋଟିଏ ଗପ ଶୁଣିବା। ଏହାର ନାମ ଠେକୁଆ ଓ କଇଁଛ।"
+      },
+      "audio": "eng-lkg-story-hare-tortoise-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "wordTitle3",
+        "hindiTitle",
+        "hare1",
+        "tort1",
+        "deer",
+        "fox",
+        "monkeyRock",
+        "monkeySit"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "एक खरगोश था। वह बहुत तेज़ दौड़ता था। वह कछुए पर हँसा। तुम कितने धीमे हो!",
+        "en": "Once there was a hare. He could run very fast. He laughed at the tortoise. You are so slow!",
+        "mr": "एक ससा होता. तो खूप वेगाने धावायचा. तो कासवाला हसला. तू किती हळू चालतोस!",
+        "or": "ଗୋଟିଏ ଠେକୁଆ ଥିଲା। ସେ ବହୁତ ଜୋରରେ ଦୌଡ଼ୁଥିଲା। ସେ କଇଁଛକୁ ଦେଖି ହସିଲା। ତୁମେ କେତେ ଧୀର!"
+      },
+      "audio": "eng-lkg-story-hare-tortoise-s02.mp3",
+      "show": [
+        "wordFast",
+        "hindiFast",
+        "hare2",
+        "tort2",
+        "deer",
+        "fox",
+        "monkeyRock",
+        "monkeySit"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "कछुआ धीरे-धीरे, एक-एक कदम चलता था। उसने कहा, चलो, दौड़ लगाते हैं!",
+        "en": "The tortoise walked slowly, step by step. He said, let us have a race!",
+        "mr": "कासव हळूहळू, एकेक पाऊल टाकत चालायचं. ते म्हणालं, चल, आपण शर्यत लावूया!",
+        "or": "କଇଁଛ ଧୀରେ ଧୀରେ, ପାଦେ ପାଦେ ଚାଲୁଥିଲା। ସେ କହିଲା, ଚାଲ, ଦୌଡ଼ ପ୍ରତିଯୋଗିତା କରିବା!"
+      },
+      "audio": "eng-lkg-story-hare-tortoise-s03.mp3",
+      "show": [
+        "wordSlow",
+        "hindiSlow",
+        "tort3",
+        "hare3",
+        "deer",
+        "fox",
+        "monkeyRock",
+        "monkeySit"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "एक, दो, तीन, दौड़ो! दौड़ शुरू हुई। खरगोश बहुत आगे निकल गया।",
+        "en": "Ready, steady, go! The race began. The hare ran far ahead.",
+        "mr": "एक, दोन, तीन, धावा! शर्यत सुरू झाली. ससा खूप पुढे निघून गेला.",
+        "or": "ଏକ, ଦୁଇ, ତିନି, ଦୌଡ଼! ଦୌଡ଼ ଆରମ୍ଭ ହେଲା। ଠେକୁଆ ବହୁତ ଆଗକୁ ଚାଲିଗଲା।"
+      },
+      "audio": "eng-lkg-story-hare-tortoise-s04.mp3",
+      "show": [
+        "wordRace",
+        "hindiRace",
+        "hare4",
+        "tort4",
+        "deer",
+        "fox",
+        "monkeyRock",
+        "monkeySit"
+      ]
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "hi": "कछुआ बहुत पीछे था। खरगोश ने सोचा, मैं थोड़ा सो लेता हूँ। वह पेड़ के नीचे लेटकर सो गया।",
+        "en": "The tortoise was far behind. I have time for a nap, said the hare. He lay down under a tree and fell asleep.",
+        "mr": "कासव खूप मागे होतं. ससा म्हणाला, मी थोडी झोप काढतो. तो झाडाखाली आडवा झाला आणि झोपी गेला.",
+        "or": "କଇଁଛ ବହୁତ ପଛରେ ଥିଲା। ଠେକୁଆ କହିଲା, ମୁଁ ଟିକେ ଶୋଇଯାଏ। ସେ ଗଛ ତଳେ ଶୋଇପଡ଼ିଲା।"
+      },
+      "audio": "eng-lkg-story-hare-tortoise-s05.mp3",
+      "show": [
+        "wordSleep",
+        "hindiSleep",
+        "hare5",
+        "tort5",
+        "sleepZ5",
+        "deer",
+        "fox",
+        "monkeyRock",
+        "monkeySit"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "कछुआ रुका नहीं। धीरे-धीरे, लगातार, वह सोते हुए खरगोश के पास से आगे निकल गया।",
+        "en": "The tortoise did not stop. Slowly and steadily, he walked on, past the sleeping hare.",
+        "mr": "कासव थांबलं नाही. हळूहळू, न थांबता, ते झोपलेल्या सशाच्या पुढे निघून गेलं.",
+        "or": "କଇଁଛ ରହିଲା ନାହିଁ। ଧୀରେ ଧୀରେ, ଲଗାତାର, ସେ ଶୋଇଥିବା ଠେକୁଆକୁ ପଛରେ ପକାଇ ଆଗକୁ ଚାଲିଲା।"
+      },
+      "audio": "eng-lkg-story-hare-tortoise-s06.mp3",
+      "show": [
+        "wordSteady",
+        "hindiSteady",
+        "hare6",
+        "sleepZ6",
+        "tort6",
+        "deer",
+        "fox",
+        "monkeyRock",
+        "monkeySit"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "वह चलता रहा, चलता रहा, और मंज़िल तक पहुँच गया!",
+        "en": "On and on he walked, and he reached the finish line!",
+        "mr": "ते चालत राहिलं, चालत राहिलं, आणि शेवटच्या रेषेपर्यंत पोहोचलं!",
+        "or": "ସେ ଚାଲିଲା, ଚାଲିଲା, ଆଉ ଶେଷ ରେଖାରେ ପହଞ୍ଚିଗଲା!"
+      },
+      "audio": "eng-lkg-story-hare-tortoise-s07.mp3",
+      "show": [
+        "wordFinish",
+        "hindiFinish",
+        "hare7",
+        "sleepZ7",
+        "tort7",
+        "deer",
+        "fox",
+        "monkeyRock",
+        "monkeyCheer7"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "खरगोश की नींद खुली। वह पूरी तेज़ी से दौड़ा। पर अब बहुत देर हो चुकी थी!",
+        "en": "The hare woke up. He ran as fast as he could. But it was too late!",
+        "mr": "ससा जागा झाला. तो जीव तोडून धावला. पण खूप उशीर झाला होता!",
+        "or": "ଠେକୁଆ ଉଠିଲା। ସେ ଯେତେ ଜୋରରେ ପାରିଲା ଦୌଡ଼ିଲା। କିନ୍ତୁ ବହୁତ ଡେରି ହୋଇଗଲାଣି!"
+      },
+      "audio": "eng-lkg-story-hare-tortoise-s08.mp3",
+      "show": [
+        "wordWake1",
+        "wordWake2",
+        "hindiWake",
+        "hare8",
+        "tort8",
+        "sleepZ8",
+        "deer",
+        "fox",
+        "monkeyRock",
+        "monkeySit"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "कछुआ दौड़ जीत गया! सब जानवरों ने उसके लिए तालियाँ बजाईं।",
+        "en": "The tortoise won the race! All the animals cheered for him.",
+        "mr": "कासव शर्यत जिंकलं! सगळ्या प्राण्यांनी त्याच्यासाठी टाळ्या वाजवल्या.",
+        "or": "କଇଁଛ ଦୌଡ଼ ଜିତିଲା! ସବୁ ପଶୁ ତା ପାଇଁ ତାଳି ମାରିଲେ।"
+      },
+      "audio": "eng-lkg-story-hare-tortoise-s09.mp3",
+      "show": [
+        "wordWin",
+        "hindiWin",
+        "tort9",
+        "hare9",
+        "deer",
+        "fox",
+        "monkeyRock",
+        "monkeyCheer9"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "धीरे-धीरे और लगातार चलने वाला ही जीतता है। घमंड मत करो, और कोशिश मत छोड़ो!",
+        "en": "Slow and steady wins the race. Do not show off, and never stop trying!",
+        "mr": "हळू पण सतत चालणारा जिंकतो. बढाई मारू नका, आणि प्रयत्न सोडू नका!",
+        "or": "ଧୀର ଓ ସ୍ଥିର ଜଣ ଜିତେ। ଅହଙ୍କାର କର ନାହିଁ, ଆଉ ଚେଷ୍ଟା ଛାଡ଼ ନାହିଁ!"
+      },
+      "audio": "eng-lkg-story-hare-tortoise-s10.mp3",
+      "show": [
+        "wordMoral1",
+        "wordMoral2",
+        "wordMoral3",
+        "hindiMoral",
+        "tort10",
+        "hare10",
+        "deer",
+        "fox",
+        "monkeyRock",
+        "monkeySit"
+      ]
+    }
+  ]
+}

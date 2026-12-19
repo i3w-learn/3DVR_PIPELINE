@@ -1,0 +1,637 @@
+{
+  "id": "math-ukg-3d-shapes",
+  "template": "identify",
+  "stage": "partyhall",
+  "notes": "The five 3D shapes at a birthday party in a hall (app/stages/partyhall.json). \"Hello kids!\" from the door end; then the child stands at the long table, opposite one shape at a time: a big dice drops onto the table and spins (cube); a long gift box pops up (cuboid); a ball bounces along the table (sphere); a toy drum (cylinder); a party hat drops onto the table (cone). Beside each real thing its plain shape stands in one bright colour and turns slowly (`solidshape`, app/src/builders/solids.js). Then all five together. Each name hangs over its place in solid letters, with its Hindi on a card under it. Words, layout and the place all come from tools/build/solidshapes.js: change them there.",
+  "budget": {
+    "distinctProps": 14,
+    "why": "Thirteen different models are in the hall (table, chairs, door, palm, clock, presents, seven colours of balloon; and on their own steps the dice, gift box, ball, drum and party hat) where a place is allowed four: a party is known by its things, and the lesson is five of them. The heaviest is the drum, at five thousand triangles; each balloon is thirteen hundred. Not in the checker's sum, because they are built and not placed: the hall, the bunting, the balloon strings and the five plain shapes."
+  },
+  "objects": [
+    {
+      "id": "dice",
+      "model": "realdice",
+      "position": "-1.45 0.8 -1.75",
+      "rotation": "0 20 0",
+      "scale": "4 4 4",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.33,
+              1.35,
+              -1.75
+            ],
+            "yaw": 0,
+            "pitch": 30,
+            "roll": 20
+          },
+          {
+            "t": 0.55,
+            "at": [
+              -1.3900000000000001,
+              0.8,
+              -1.75
+            ],
+            "yaw": 90,
+            "pitch": 0,
+            "roll": 0,
+            "arc": 0.12
+          },
+          {
+            "t": 1.05,
+            "at": [
+              -1.4300000000000002,
+              0.8,
+              -1.75
+            ],
+            "yaw": 160,
+            "arc": 0.04
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -1.4500000000000002,
+              0.8,
+              -1.75
+            ],
+            "yaw": 200,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "diceStill",
+      "model": "realdice",
+      "position": "-1.45 0.8 -1.75",
+      "rotation": "0 200 0",
+      "scale": "4 4 4",
+      "contact": false
+    },
+    {
+      "id": "gift",
+      "model": "realgift",
+      "position": "-0.82 0.8 -1.75",
+      "rotation": "0 0 0",
+      "scale": "1.45 0.62 1",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "ball",
+      "model": "realredball",
+      "position": "-0.13 0.8 -1.75",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.49,
+              0.8,
+              -1.75
+            ],
+            "yaw": -90,
+            "arc": 0.3
+          },
+          {
+            "t": 0.7,
+            "at": [
+              0.16999999999999998,
+              0.8,
+              -1.75
+            ],
+            "yaw": -90,
+            "arc": 0.16
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -0.05,
+              0.8,
+              -1.75
+            ],
+            "yaw": -90,
+            "arc": 0.06
+          },
+          {
+            "t": 1.65,
+            "at": [
+              -0.13,
+              0.8,
+              -1.75
+            ],
+            "yaw": -90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ballStill",
+      "model": "realredball",
+      "position": "-0.13 0.8 -1.75",
+      "contact": false
+    },
+    {
+      "id": "drum",
+      "model": "realtoydrum",
+      "position": "0.5 0.8 -1.75",
+      "rotation": "0 30 0",
+      "scale": "0.8 0.8 0.8",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "hat",
+      "model": "realpartyhat",
+      "position": "1.19 0.8 -1.75",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.19,
+              1.4,
+              -1.75
+            ],
+            "yaw": 0,
+            "roll": 25
+          },
+          {
+            "t": 0.8,
+            "at": [
+              1.19,
+              0.8,
+              -1.75
+            ],
+            "yaw": 40,
+            "roll": 0,
+            "arc": 0.05
+          },
+          {
+            "t": 1.2,
+            "at": [
+              1.19,
+              0.8,
+              -1.75
+            ],
+            "yaw": 60,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hatStill",
+      "model": "realpartyhat",
+      "position": "1.19 0.8 -1.75",
+      "rotation": "0 60 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "id": "plainCube",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "color": "#e63946",
+        "size": 0.18
+      },
+      "position": "-1.17 0.8 -1.75",
+      "turn": 7,
+      "arrive": "pop"
+    },
+    {
+      "id": "plainCuboid",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cuboid",
+        "color": "#2a7de1",
+        "size": 0.12
+      },
+      "position": "-0.51 0.8 -1.75",
+      "turn": 7,
+      "arrive": "pop"
+    },
+    {
+      "id": "plainSphere",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "sphere",
+        "color": "#f4b400",
+        "size": 0.2
+      },
+      "position": "0.15 0.8 -1.75",
+      "turn": 7,
+      "arrive": "pop"
+    },
+    {
+      "id": "plainCylinder",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cylinder",
+        "color": "#2a9d5c",
+        "size": 0.22
+      },
+      "position": "0.81 0.8 -1.75",
+      "turn": 7,
+      "arrive": "pop"
+    },
+    {
+      "id": "plainCone",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cone",
+        "color": "#8e44c9",
+        "size": 0.24
+      },
+      "position": "1.47 0.8 -1.75",
+      "turn": 7,
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3D",
+        "height": 0.29,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8541c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.925 1.85 -2.45"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHAPES",
+        "height": 0.29,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8541c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.351 1.85 -2.45"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ठोस आकार",
+        "height": 0.16,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.56 -2.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCube",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CUBE",
+        "height": 0.22,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e63946",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.32 1.42 -2.05"
+    },
+    {
+      "id": "hindiCube",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घन",
+        "height": 0.13,
+        "card": "#fff3b0"
+      },
+      "position": "-1.32 1.2 -2.05",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCuboid",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CUBOID",
+        "height": 0.17,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#2a7de1",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.66 1.42 -2.05"
+    },
+    {
+      "id": "hindiCuboid",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घनाभ",
+        "height": 0.13,
+        "card": "#fff3b0"
+      },
+      "position": "-0.66 1.2 -2.05",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSphere",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SPHERE",
+        "height": 0.18,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e09a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.42 -2.05"
+    },
+    {
+      "id": "hindiSphere",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गोला",
+        "height": 0.13,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.2 -2.05",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCylinder",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CYLINDER",
+        "height": 0.14,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#2a9d5c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.66 1.42 -2.05"
+    },
+    {
+      "id": "hindiCylinder",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बेलन",
+        "height": 0.13,
+        "card": "#fff3b0"
+      },
+      "position": "0.66 1.2 -2.05",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCone",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CONE",
+        "height": 0.22,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8e44c9",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.32 1.42 -2.05"
+    },
+    {
+      "id": "hindiCone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शंकु",
+        "height": 0.13,
+        "card": "#fff3b0"
+      },
+      "position": "1.32 1.2 -2.05",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordByePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3D",
+        "height": 0.29,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8541c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.925 1.85 -2.45"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHAPES",
+        "height": 0.29,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8541c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.351 1.85 -2.45"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ठोस आकार",
+        "height": 0.16,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.56 -2.45",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम ठोस आकार सीखेंगे। इन्हें हम हाथ में पकड़ सकते हैं।",
+        "en": "Hello kids! Today we will learn 3D shapes. We can hold them in our hands.",
+        "mr": "नमस्ते मुलांनो! आज आपण त्रिमितीय आकार शिकूया. ते आपण हातात धरू शकतो.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ତ୍ରିମାତ୍ରିକ ଆକୃତି ଶିଖିବା। ଏଗୁଡ଼ିକୁ ଆମେ ହାତରେ ଧରିପାରିବା।"
+      },
+      "audio": "math-ukg-3d-shapes-s01.mp3",
+      "show": [
+        "wordHelloPart1",
+        "wordHello",
+        "hindiHello"
+      ],
+      "stand": "0 0 0.6"
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह घन है। पासा एक घन है। इसके छह चौकोर मुख होते हैं।",
+        "en": "This is a cube. A dice is a cube. It has six square faces.",
+        "mr": "हा घन आहे. फासा हा घन आहे. त्याला सहा चौकोनी पृष्ठे असतात.",
+        "or": "ଏହା ଘନ। ପଶା ଗୋଟିଏ ଘନ। ଏହାର ଛଅଟି ବର୍ଗାକାର ପୃଷ୍ଠ ଅଛି।"
+      },
+      "audio": "math-ukg-3d-shapes-s02.mp3",
+      "show": [
+        "wordCube",
+        "hindiCube",
+        "dice",
+        "plainCube"
+      ],
+      "stand": "-1.32 0 -0.85"
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह घनाभ है। उपहार का डिब्बा एक घनाभ है। यह लंबे डिब्बे जैसा होता है।",
+        "en": "This is a cuboid. A gift box is a cuboid. It is like a long box.",
+        "mr": "ही इष्टिकाचिती आहे. भेटवस्तूचा खोका इष्टिकाचिती आहे. तो लांब खोक्यासारखा असतो.",
+        "or": "ଏହା ଆୟତଘନ। ଉପହାର ବାକ୍ସ ଗୋଟିଏ ଆୟତଘନ। ଏହା ଲମ୍ବା ବାକ୍ସ ପରି।"
+      },
+      "audio": "math-ukg-3d-shapes-s03.mp3",
+      "show": [
+        "wordCuboid",
+        "hindiCuboid",
+        "gift",
+        "plainCuboid"
+      ],
+      "stand": "-0.66 0 -0.85"
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "यह गोला है। गेंद एक गोला है। यह चारों ओर से गोल है, इसलिए लुढ़कती और उछलती है।",
+        "en": "This is a sphere. A ball is a sphere. It is round all over, so it can roll and bounce.",
+        "mr": "हा गोल आहे. चेंडू गोल आहे. तो सगळीकडून गोल असतो, म्हणून तो घरंगळतो आणि उड्या मारतो.",
+        "or": "ଏହା ଗୋଲକ। ବଲ୍ ଗୋଟିଏ ଗୋଲକ। ଏହା ଚାରିଆଡ଼ୁ ଗୋଲ, ତେଣୁ ଗଡ଼ିପାରେ ଓ ଡେଇଁପାରେ।"
+      },
+      "audio": "math-ukg-3d-shapes-s04.mp3",
+      "show": [
+        "wordSphere",
+        "hindiSphere",
+        "ball",
+        "plainSphere"
+      ],
+      "stand": "0 0 -0.85"
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "यह बेलन है। ढोल एक बेलन है। यह ऊपर से गोल और नीचे से भी गोल है।",
+        "en": "This is a cylinder. A drum is a cylinder. It is round at the top and round at the bottom.",
+        "mr": "ही वृत्तचिती आहे. ढोल वृत्तचिती आहे. तो वरून गोल आणि खालूनही गोल असतो.",
+        "or": "ଏହା ବେଲନ। ଢୋଲ ଗୋଟିଏ ବେଲନ। ଏହା ଉପରେ ଗୋଲ ଓ ତଳେ ମଧ୍ୟ ଗୋଲ।"
+      },
+      "audio": "math-ukg-3d-shapes-s05.mp3",
+      "show": [
+        "wordCylinder",
+        "hindiCylinder",
+        "drum",
+        "plainCylinder"
+      ],
+      "stand": "0.66 0 -0.85"
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "यह शंकु है। पार्टी टोपी एक शंकु है। यह नीचे से गोल और ऊपर से नुकीली होती है।",
+        "en": "This is a cone. A party hat is a cone. It is round at the bottom and has a point at the top.",
+        "mr": "हा शंकू आहे. पार्टीची टोपी शंकू आहे. ती खालून गोल आणि वरून टोकदार असते.",
+        "or": "ଏହା ଶଙ୍କୁ। ପାର୍ଟି ଟୋପି ଗୋଟିଏ ଶଙ୍କୁ। ଏହା ତଳେ ଗୋଲ ଓ ଉପରେ ଛୁଞ୍ଚିଆ।"
+      },
+      "audio": "math-ukg-3d-shapes-s06.mp3",
+      "show": [
+        "wordCone",
+        "hindiCone",
+        "hat",
+        "plainCone"
+      ],
+      "stand": "1.32 0 -0.85"
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "घन, घनाभ, गोला, बेलन और शंकु। ये हैं ठोस आकार!",
+        "en": "Cube, cuboid, sphere, cylinder and cone. These are 3D shapes!",
+        "mr": "घन, इष्टिकाचिती, गोल, वृत्तचिती आणि शंकू. हे आहेत त्रिमितीय आकार!",
+        "or": "ଘନ, ଆୟତଘନ, ଗୋଲକ, ବେଲନ ଓ ଶଙ୍କୁ। ଏଗୁଡ଼ିକ ତ୍ରିମାତ୍ରିକ ଆକୃତି!"
+      },
+      "audio": "math-ukg-3d-shapes-s07.mp3",
+      "show": [
+        "wordByePart1",
+        "wordBye",
+        "hindiBye",
+        "diceStill",
+        "gift",
+        "ballStill",
+        "drum",
+        "hatStill",
+        "plainCube",
+        "plainCuboid",
+        "plainSphere",
+        "plainCylinder",
+        "plainCone"
+      ],
+      "stand": "0 0 0.6"
+    }
+  ]
+}

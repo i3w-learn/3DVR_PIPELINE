@@ -1,0 +1,1211 @@
+{
+  "id": "gk-ukg-monuments",
+  "template": "identify",
+  "stage": "smarakyatra",
+  "notes": "Monuments of India, each where it stands. \"Hello kids!\" at the Taj Mahal under MONUMENTS; then one monument a step, and between them the view goes dark and the child is at the next: the TAJ MAHAL in Agra at the head of its water channel, the QUTUB MINAR in Delhi over a stone courtyard, INDIA GATE in Delhi at the end of its red avenue, the CHARMINAR in Hyderabad over a bazaar road with shops and autos, and the GATEWAY OF INDIA in Mumbai by the sea with ships and a sailing boat. Visitors stroll and pigeons wheel at every monument (monumentlife). The last step asks the child to keep monuments clean. Each place but the Taj is a set of lesson things 800 m off along +x, shown only on its own step. Words, layout and the stage all come from tools/build/monuments.js: change them there.",
+  "budget": {
+    "triangles": 900000,
+    "drawCalls": 420,
+    "distinctProps": 22,
+    "why": "Five monuments in one lesson, 800 m apart, one place to a step: the Taj Mahal (the land), the Qutub Minar, India Gate, the Charminar and the Gateway of India. The checker adds every place together, and twice over for the sun shadows; a step shows one place. The heaviest place is the Charminar (the monument, 113,000 triangles thinned to what it is, with its bazaar of shops and autos), drawn without shadows from the monument."
+  },
+  "objects": [
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MONUMENTS",
+        "height": 0.64,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 6.6 -8"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्मारक",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 5.85 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "taj",
+      "model": "realtajmahalb",
+      "position": "0 0 -150",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "tajLife",
+      "build": "monumentlife",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "walkers": "-4.5 -6 -5 -40 woman; 5.2 -30 5.5 -8 woman; -6.2 -14 -6.5 -46 girl; 6.4 -9 6.2 -36 boy",
+        "flock": "0 34 -120",
+        "wide": 30,
+        "size": 4
+      }
+    },
+    {
+      "id": "wordTaj1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TAJ",
+        "height": 0.75,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d4ed8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.142 6.6 -8"
+    },
+    {
+      "id": "wordTaj2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MAHAL",
+        "height": 0.75,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d4ed8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.021 6.6 -8"
+    },
+    {
+      "id": "hindiTaj",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ताजमहल",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 5.85 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordQutub1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "QUTUB",
+        "height": 0.59,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b91c1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "794.192 6.6 -8"
+    },
+    {
+      "id": "wordQutub2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MINAR",
+        "height": 0.59,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b91c1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "797.485 6.6 -8"
+    },
+    {
+      "id": "hindiQutub",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "क़ुतुब मीनार",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "795.8 5.85 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "qutubGround",
+      "build": "dunes",
+      "position": "800 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 340,
+        "repeat": 90,
+        "segments": 64,
+        "matte": true,
+        "inner": 130,
+        "height": 7,
+        "texture": "plaster",
+        "tint": "#c7b08e",
+        "seed": 9
+      }
+    },
+    {
+      "id": "qutubCourt",
+      "build": "path",
+      "position": "800 0.012 -50",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 110,
+        "width": 60,
+        "kerb": 0.2,
+        "surface": "paving",
+        "repeat": 30,
+        "tint": "#d9b49a",
+        "kerbColor": "#b2644a"
+      }
+    },
+    {
+      "id": "qutubTree1",
+      "model": "realmangotreefar",
+      "position": "774 0 -40",
+      "rotation": "0 0 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false
+    },
+    {
+      "id": "qutubTree2",
+      "model": "realmangotreefar",
+      "position": "824 0 -46",
+      "rotation": "0 61 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false
+    },
+    {
+      "id": "qutubTree3",
+      "model": "realmangotreefar",
+      "position": "770 0 -78",
+      "rotation": "0 122 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "qutubTree4",
+      "model": "realmangotreefar",
+      "position": "830 0 -84",
+      "rotation": "0 183 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "qutubTree5",
+      "model": "realmangotreefar",
+      "position": "784 0 -110",
+      "rotation": "0 244 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "qutubTree6",
+      "model": "realmangotreefar",
+      "position": "818 0 -112",
+      "rotation": "0 305 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "qutubBench1",
+      "model": "realparkbench",
+      "position": "796 0 -10",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "qutubBench2",
+      "model": "realparkbench",
+      "position": "804.2 0 -13",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "qutubLife",
+      "build": "monumentlife",
+      "position": "800 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "walkers": "-3 -7 -6 -40 woman; 4 -32 3 -9 boy; -8 -20 6 -24 woman",
+        "flock": "0 48 -90",
+        "wide": 18,
+        "size": 4
+      }
+    },
+    {
+      "id": "qutub",
+      "model": "realqutubminar",
+      "position": "800 0 -95",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "wordGate1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "INDIA",
+        "height": 0.74,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7a3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1598.41 6.6 -8"
+    },
+    {
+      "id": "wordGate2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GATE",
+        "height": 0.74,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7a3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1601.775 6.6 -8"
+    },
+    {
+      "id": "hindiGate",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इंडिया गेट",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "1600 5.85 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "gateGround",
+      "build": "dunes",
+      "position": "1600 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 340,
+        "repeat": 90,
+        "segments": 64,
+        "matte": true,
+        "inner": 150,
+        "height": 3,
+        "texture": "plaster",
+        "tint": "#bfae95",
+        "seed": 13
+      }
+    },
+    {
+      "id": "gateAvenue",
+      "build": "path",
+      "position": "1600 0.012 -45",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 100,
+        "width": 22,
+        "kerb": 0.12,
+        "surface": "paving",
+        "repeat": 34,
+        "tint": "#c47a5a",
+        "kerbColor": "#e6dfd2"
+      }
+    },
+    {
+      "id": "gateLampL0",
+      "model": "realroadlight",
+      "position": "1587.5 0 -16",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "gateLampR0",
+      "model": "realroadlight",
+      "position": "1612.5 0 -16",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "gateLampL1",
+      "model": "realroadlight",
+      "position": "1587.5 0 -34",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateLampR1",
+      "model": "realroadlight",
+      "position": "1612.5 0 -34",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateLampL2",
+      "model": "realroadlight",
+      "position": "1587.5 0 -52",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateLampR2",
+      "model": "realroadlight",
+      "position": "1612.5 0 -52",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateLampL3",
+      "model": "realroadlight",
+      "position": "1587.5 0 -70",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateLampR3",
+      "model": "realroadlight",
+      "position": "1612.5 0 -70",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateTree1",
+      "model": "realmangotreefar",
+      "position": "1572 0 -30",
+      "rotation": "0 0 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateTree2",
+      "model": "realmangotreefar",
+      "position": "1628 0 -34",
+      "rotation": "0 53 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateTree3",
+      "model": "realmangotreefar",
+      "position": "1566 0 -70",
+      "rotation": "0 106 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateTree4",
+      "model": "realmangotreefar",
+      "position": "1634 0 -74",
+      "rotation": "0 159 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateTree5",
+      "model": "realmangotreefar",
+      "position": "1560 0 -110",
+      "rotation": "0 212 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateTree6",
+      "model": "realmangotreefar",
+      "position": "1640 0 -112",
+      "rotation": "0 265 0",
+      "scale": "1.286 1.286 1.286",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gateCart",
+      "model": "realfruitcart",
+      "position": "1592.5 0 -14",
+      "rotation": "0 60 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "gateLife",
+      "build": "monumentlife",
+      "position": "1600 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "walkers": "-4 -8 -6 -44 woman; 5 -40 4 -10 girl; -2 -26 8 -22 boy; 7 -12 7 -48 woman",
+        "flock": "0 30 -70",
+        "wide": 20,
+        "size": 4
+      }
+    },
+    {
+      "id": "indiagate",
+      "model": "realindiagate",
+      "position": "1600 0 -95",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "wordChar",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CHARMINAR",
+        "height": 0.7,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#0f766e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2400 6.6 -8"
+    },
+    {
+      "id": "hindiChar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चारमीनार",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "2400 5.85 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "charGround",
+      "build": "dunes",
+      "position": "2400 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 340,
+        "repeat": 90,
+        "segments": 64,
+        "matte": true,
+        "inner": 150,
+        "height": 4,
+        "texture": "plaster",
+        "tint": "#bcb2a2",
+        "seed": 17
+      }
+    },
+    {
+      "id": "charRoad",
+      "build": "path",
+      "position": "2400 0.012 -50",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 110,
+        "width": 14,
+        "kerb": 0.14,
+        "surface": "asphalt",
+        "repeat": 36,
+        "kerbColor": "#cfc8ba"
+      }
+    },
+    {
+      "id": "charShopL0",
+      "model": "realshophouse",
+      "position": "2387.5 0 -14",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "charShopR0",
+      "model": "realbrickshop",
+      "position": "2412.5 0 -18",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "charShopL1",
+      "model": "realbrickshop",
+      "position": "2387.5 0 -26",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "charShopR1",
+      "model": "realshophouse",
+      "position": "2412.5 0 -30",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "charShopL2",
+      "model": "realshophouse",
+      "position": "2387.5 0 -38",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "charShopR2",
+      "model": "realbrickshop",
+      "position": "2412.5 0 -42",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "charShopL3",
+      "model": "realbrickshop",
+      "position": "2387.5 0 -50",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "charShopR3",
+      "model": "realshophouse",
+      "position": "2412.5 0 -54",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "charShopL4",
+      "model": "realshophouse",
+      "position": "2387.5 0 -62",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "charShopR4",
+      "model": "realbrickshop",
+      "position": "2412.5 0 -66",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "charFlatsL",
+      "model": "realflatsfive",
+      "position": "2366 0 -40",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "charFlatsR",
+      "model": "realflatsfive",
+      "position": "2436 0 -48",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "charAuto1",
+      "model": "realauto",
+      "position": "2396.8 0 -16",
+      "rotation": "0 10 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "charCart",
+      "model": "realfruitcart",
+      "position": "2405.6 0 -11",
+      "rotation": "0 -70 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "charLife",
+      "build": "monumentlife",
+      "position": "2400 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "walkers": "-5.5 -6 -5.5 -42 woman; 5.8 -38 5.8 -16 woman; -4.8 -22 -5.4 -8 girl; 6 -20 5.6 -46 boy",
+        "flock": "0 40 -80",
+        "birds": 18,
+        "wide": 22,
+        "size": 4
+      }
+    },
+    {
+      "id": "charminar",
+      "model": "realcharminar",
+      "position": "2400 0 -100",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "wordGateway1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GATEWAY",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3198.422 6.6 -8"
+    },
+    {
+      "id": "wordGateway2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OF",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3200.615 6.6 -8"
+    },
+    {
+      "id": "wordGateway3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "INDIA",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3202.193 6.6 -8"
+    },
+    {
+      "id": "hindiGateway",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गेटवे ऑफ़ इंडिया",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "3200 5.85 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "gatewayGround",
+      "build": "dunes",
+      "position": "3200 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 340,
+        "repeat": 90,
+        "segments": 64,
+        "matte": true,
+        "inner": 160,
+        "height": 2,
+        "texture": "plaster",
+        "tint": "#bdb5a8",
+        "seed": 23,
+        "arc": 200,
+        "facing": 180
+      }
+    },
+    {
+      "id": "gatewaySea",
+      "build": "waterbody",
+      "position": "3200 0.02 -250",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "river",
+        "length": 520,
+        "width": 280,
+        "color": "#2f6676",
+        "flow": 0.04,
+        "mud": "#6b6a5c",
+        "swell": 0.08,
+        "trees": 0
+      }
+    },
+    {
+      "id": "gatewayFront",
+      "build": "path",
+      "position": "3200 0.012 -32",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 66,
+        "width": 70,
+        "kerb": 0.2,
+        "surface": "paving",
+        "repeat": 26,
+        "tint": "#d8c7a8",
+        "kerbColor": "#d9d2c4"
+      }
+    },
+    {
+      "id": "gatewayLampL0",
+      "model": "realroadlight",
+      "position": "3184 0 -14",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "gatewayLampR0",
+      "model": "realroadlight",
+      "position": "3216 0 -14",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "gatewayLampL1",
+      "model": "realroadlight",
+      "position": "3184 0 -28",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gatewayLampR1",
+      "model": "realroadlight",
+      "position": "3216 0 -28",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gatewayLampL2",
+      "model": "realroadlight",
+      "position": "3184 0 -42",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gatewayLampR2",
+      "model": "realroadlight",
+      "position": "3216 0 -42",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gatewayPalm1",
+      "model": "realpalm",
+      "position": "3178 0 -10",
+      "rotation": "0 0 0",
+      "scale": "1.125 1.125 1.125"
+    },
+    {
+      "id": "gatewayPalm2",
+      "model": "realpalm",
+      "position": "3223 0 -16",
+      "rotation": "0 120 0",
+      "scale": "1.25 1.25 1.25"
+    },
+    {
+      "id": "gatewayBoat1",
+      "model": "realship",
+      "position": "3154 0 -100",
+      "rotation": "0 70 0",
+      "scale": "0.7 0.7 0.7",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gatewayBoat2",
+      "model": "realship",
+      "position": "3240 0 -120",
+      "rotation": "0 -60 0",
+      "scale": "0.8 0.8 0.8",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "gatewayBoat3",
+      "model": "realsailboat",
+      "position": "3130 0 -150",
+      "rotation": "0 90 0",
+      "scale": "1.333 1.333 1.333",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "loop": [
+          0,
+          60
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3130,
+              0,
+              -150
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 60,
+            "at": [
+              3280,
+              0,
+              -150
+            ],
+            "yaw": 90
+          }
+        ]
+      }
+    },
+    {
+      "id": "gatewayBench",
+      "model": "realparkbench",
+      "position": "3195.8 0 -9",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "gatewayLife",
+      "build": "monumentlife",
+      "position": "3200 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "walkers": "-4 -7 -6 -36 woman; 5 -32 4 -8 boy; -9 -20 9 -18 woman; 7 -10 8 -38 girl",
+        "flock": "0 18 -50",
+        "birds": 20,
+        "wide": 18,
+        "size": 3
+      }
+    },
+    {
+      "id": "gatewayindia",
+      "model": "realgatewayindia",
+      "position": "3200 0 -60",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MONUMENTS",
+        "height": 0.64,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3200 6.6 -8"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्मारक",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "3200 5.85 -8",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 13500,
+      "script": {
+        "hi": "नमस्ते बच्चो! भारत में बहुत सी सुंदर पुरानी इमारतें हैं। इन्हें स्मारक कहते हैं। चलो, इन्हें देखने चलें!",
+        "en": "Hello kids! India has many beautiful old buildings. We call them monuments. Let us go and see them!",
+        "mr": "नमस्कार मुलांनो! भारतात खूप सुंदर जुन्या इमारती आहेत. त्यांना स्मारके म्हणतात. चला, त्या बघायला जाऊया!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଭାରତରେ ଅନେକ ସୁନ୍ଦର ପୁରୁଣା କୋଠା ଅଛି। ସେଗୁଡ଼ିକୁ ସ୍ମାରକୀ କୁହାଯାଏ। ଚାଲ, ସେଗୁଡ଼ିକ ଦେଖିବାକୁ ଯିବା!"
+      },
+      "audio": "gk-ukg-monuments-s01.mp3",
+      "stand": "0 0 0",
+      "show": [
+        "wordHello",
+        "hindiHello",
+        "taj",
+        "tajLife"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "यह ताजमहल है, आगरा में। यह सफ़ेद संगमरमर से बना है। इसे देखने दुनिया भर से लोग आते हैं।",
+        "en": "This is the Taj Mahal, in Agra. It is made of white marble. People come from all over the world to see it.",
+        "mr": "हा ताजमहाल आहे, आग्र्यात. तो पांढऱ्या संगमरवराचा बनला आहे. तो बघायला जगभरातून लोक येतात.",
+        "or": "ଏହା ତାଜମହଲ, ଆଗ୍ରାରେ। ଏହା ଧଳା ମାର୍ବଲରେ ତିଆରି। ଏହାକୁ ଦେଖିବାକୁ ସାରା ଦୁନିଆରୁ ଲୋକେ ଆସନ୍ତି।"
+      },
+      "audio": "gk-ukg-monuments-s02.mp3",
+      "stand": "0 0 0",
+      "show": [
+        "wordTaj1",
+        "wordTaj2",
+        "hindiTaj",
+        "taj",
+        "tajLife"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "यह क़ुतुब मीनार है, दिल्ली में। यह बहुत, बहुत ऊँची मीनार है। ऊपर देखो, ऊपर, ऊपर!",
+        "en": "This is the Qutub Minar, in Delhi. It is a very, very tall tower. Look up, up, up!",
+        "mr": "हा कुतुबमिनार आहे, दिल्लीत. हा खूप, खूप उंच मिनार आहे. वर बघा, वर, वर!",
+        "or": "ଏହା କୁତୁବ ମିନାର, ଦିଲ୍ଲୀରେ। ଏହା ବହୁତ, ବହୁତ ଉଚ୍ଚ ମିନାର। ଉପରକୁ ଦେଖ, ଉପରକୁ, ଉପରକୁ!"
+      },
+      "audio": "gk-ukg-monuments-s03.mp3",
+      "stand": "800 0 0",
+      "show": [
+        "wordQutub1",
+        "wordQutub2",
+        "hindiQutub",
+        "qutubGround",
+        "qutubCourt",
+        "qutubTree1",
+        "qutubTree2",
+        "qutubTree3",
+        "qutubTree4",
+        "qutubTree5",
+        "qutubTree6",
+        "qutubBench1",
+        "qutubBench2",
+        "qutubLife",
+        "qutub"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "यह इंडिया गेट है, दिल्ली में। यह एक बड़ा दरवाज़ा है। यह हमें हमारे बहादुर सैनिकों की याद दिलाता है।",
+        "en": "This is India Gate, in Delhi. It is a big arch. It helps us remember our brave soldiers.",
+        "mr": "हे इंडिया गेट आहे, दिल्लीत. ही एक मोठी कमान आहे. ती आपल्याला आपल्या शूर सैनिकांची आठवण करून देते.",
+        "or": "ଏହା ଇଣ୍ଡିଆ ଗେଟ, ଦିଲ୍ଲୀରେ। ଏହା ଏକ ବଡ଼ ତୋରଣ। ଏହା ଆମକୁ ଆମର ସାହସୀ ସୈନିକମାନଙ୍କୁ ମନେ ପକାଇଦିଏ।"
+      },
+      "audio": "gk-ukg-monuments-s04.mp3",
+      "stand": "1600 0 0",
+      "show": [
+        "wordGate1",
+        "wordGate2",
+        "hindiGate",
+        "gateGround",
+        "gateAvenue",
+        "gateLampL0",
+        "gateLampR0",
+        "gateLampL1",
+        "gateLampR1",
+        "gateLampL2",
+        "gateLampR2",
+        "gateLampL3",
+        "gateLampR3",
+        "gateTree1",
+        "gateTree2",
+        "gateTree3",
+        "gateTree4",
+        "gateTree5",
+        "gateTree6",
+        "gateCart",
+        "gateLife",
+        "indiagate"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "यह चारमीनार है, हैदराबाद में। चार यानी चार। इसकी चार मीनारें गिनो: एक, दो, तीन, चार!",
+        "en": "This is the Charminar, in Hyderabad. Char means four. Count its four minarets: one, two, three, four!",
+        "mr": "हा चारमिनार आहे, हैदराबादमध्ये. चार म्हणजे चार. त्याचे चार मिनार मोजा: एक, दोन, तीन, चार!",
+        "or": "ଏହା ଚାରମିନାର, ହାଇଦ୍ରାବାଦରେ। ଚାର ମାନେ ଚାରି। ଏହାର ଚାରିଟି ମିନାର ଗଣ: ଏକ, ଦୁଇ, ତିନି, ଚାରି!"
+      },
+      "audio": "gk-ukg-monuments-s05.mp3",
+      "stand": "2400 0 0",
+      "show": [
+        "wordChar",
+        "hindiChar",
+        "charGround",
+        "charRoad",
+        "charShopL0",
+        "charShopR0",
+        "charShopL1",
+        "charShopR1",
+        "charShopL2",
+        "charShopR2",
+        "charShopL3",
+        "charShopR3",
+        "charShopL4",
+        "charShopR4",
+        "charFlatsL",
+        "charFlatsR",
+        "charAuto1",
+        "charCart",
+        "charLife",
+        "charminar"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "यह गेटवे ऑफ़ इंडिया है, मुंबई में। यह समुद्र के किनारे खड़ा है, और इसके पास से नावें जाती हैं।",
+        "en": "This is the Gateway of India, in Mumbai. It stands by the sea, and boats sail past it.",
+        "mr": "हे गेटवे ऑफ इंडिया आहे, मुंबईत. ते समुद्राच्या काठी उभे आहे, आणि त्याच्याजवळून बोटी जातात.",
+        "or": "ଏହା ଗେଟୱେ ଅଫ୍ ଇଣ୍ଡିଆ, ମୁମ୍ବାଇରେ। ଏହା ସମୁଦ୍ର କୂଳରେ ଠିଆ ହୋଇଛି, ଆଉ ଏହା ପାଖ ଦେଇ ଡଙ୍ଗା ଯାଆନ୍ତି।"
+      },
+      "audio": "gk-ukg-monuments-s06.mp3",
+      "stand": "3200 0 0",
+      "show": [
+        "wordGateway1",
+        "wordGateway2",
+        "wordGateway3",
+        "hindiGateway",
+        "gatewayGround",
+        "gatewaySea",
+        "gatewayFront",
+        "gatewayLampL0",
+        "gatewayLampR0",
+        "gatewayLampL1",
+        "gatewayLampR1",
+        "gatewayLampL2",
+        "gatewayLampR2",
+        "gatewayPalm1",
+        "gatewayPalm2",
+        "gatewayBoat1",
+        "gatewayBoat2",
+        "gatewayBoat3",
+        "gatewayBench",
+        "gatewayLife",
+        "gatewayindia"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "स्मारक हमारा ख़ज़ाना हैं। हम इन्हें साफ़ रखते हैं, और इन पर कभी कुछ नहीं लिखते। बाय बाय, बच्चो!",
+        "en": "Monuments are our treasure. We keep them clean, and we never write on them. Bye bye, kids!",
+        "mr": "स्मारके आपला खजिना आहेत. आपण ती स्वच्छ ठेवतो, आणि त्यांच्यावर कधीच काही लिहित नाही. बाय बाय, मुलांनो!",
+        "or": "ସ୍ମାରକୀ ଆମର ଧନ। ଆମେ ସେଗୁଡ଼ିକୁ ସଫା ରଖୁ, ଆଉ ସେଥିରେ କେବେ କିଛି ଲେଖୁନା। ବାଏ ବାଏ, ପିଲାମାନେ!"
+      },
+      "audio": "gk-ukg-monuments-s07.mp3",
+      "stand": "3200 0 0",
+      "show": [
+        "wordBye",
+        "hindiBye",
+        "gatewayGround",
+        "gatewaySea",
+        "gatewayFront",
+        "gatewayLampL0",
+        "gatewayLampR0",
+        "gatewayLampL1",
+        "gatewayLampR1",
+        "gatewayLampL2",
+        "gatewayLampR2",
+        "gatewayPalm1",
+        "gatewayPalm2",
+        "gatewayBoat1",
+        "gatewayBoat2",
+        "gatewayBoat3",
+        "gatewayBench",
+        "gatewayLife",
+        "gatewayindia"
+      ]
+    }
+  ]
+}
