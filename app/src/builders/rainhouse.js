@@ -1,25 +1,40 @@
 /**
  * The village house of the rhyme "Rain Rain Go Away"
- * (tools/build/rhymerainrain.js), and little Johnny in it.
+ * (tools/build/rhymerainrain.js), and little Johnny on its verandah.
  *
- *   rainhouse    the front of a Konkan village house, seen across its red
- *                earth yard: lime-washed walls with a band of red oxide at
- *                the foot, a wide low window with its blue shutters open, an
- *                open door, and a roof of clay tiles running down to deep
- *                eaves. Behind the window and the door is the dim room
- *                (walls, floor, ceiling), so it reads as a house and not a
- *                painted front. One mesh, drawn here: nothing downloaded has
- *                a window a boy can stand at.
- *   johnnylife   little Johnny, line by line:
- *                hello    he waves from the window;
- *                rainy    hands on the sill, he looks up at the rain;
- *                someday  chin in his hands, sad: not today;
+ *   rainhouse    a Konkan village house seen from its red earth yard, from
+ *                two steps away: a verandah along its whole front, the floor
+ *                of red oxide a step above the yard, wooden posts and low
+ *                sitting walls at its edge, and behind it the lime-washed
+ *                wall with a band of red oxide at the foot, the wide door
+ *                open on the dim room and a window with blue shutters either
+ *                side. One long roof of clay tiles comes down from the ridge
+ *                right over the verandah to a LOW eave, as such roofs do.
+ *                While it rains the water runs off that eave in a row of
+ *                drips that land in the yard: a curtain between the boy and
+ *                the child (`rains`: the last step it rains on; the eave
+ *                drips dry at the start of the next).
+ *                One mesh, drawn here.
+ *
+ *                Why a low eave: the boy has to be near to be seen (he is
+ *                under three metres from the child), so his roof is near
+ *                too, and a roof that near hides the sky the rhyme's words
+ *                hang in unless it is low. This eave is as high in the view
+ *                as the old house's was from twice as far.
+ *
+ *   johnnylife   little Johnny, line by line. He is kept in by the rain: he
+ *                stands at the edge of the verandah, dry under the eave, the
+ *                drips coming down just in front of him, his ball at his feet.
+ *                hello    he waves to the child;
+ *                rainy    he looks up at the rain and holds a hand out to it;
+ *                someday  cheek on his hand, a sigh: not today;
  *                wantsplay he holds up his ball: he wants to play;
- *                goaway   he waves the rain away (and it goes: the lesson
- *                         stops the rain on this line);
- *                sunout   he runs out of the door into the yard and jumps
- *                         into the puddle with his ball (the splash is the
- *                         lesson's);
+ *                goaway   he shoos the rain away with both hands (and it
+ *                         goes: the lesson stops the rain on this line), then
+ *                         holds a hand out: no more drops;
+ *                sunout   a jump for joy, then down into the yard he runs,
+ *                         round it, and into the puddle with his ball (the
+ *                         splash is the lesson's);
  *                together, bye  out in the yard with his ball; he waves.
  *
  * As in treelife.js nothing here remembers anything: each frame asks "second
@@ -30,6 +45,7 @@
 import { stepNumber, stepSeconds } from './lesson-seconds.js';
 import { gaitOf, hop, lookAt, stand, walk, wave } from './people-moves.js';
 import { AT, graspAt, strike } from './people-rig.js';
+import { noShadow } from './rainbow.js';
 import { fetchModels, person } from './schoollife.js';
 import { flatMaterial, mergeParts, place, rod } from './terrain.js';
 
@@ -37,17 +53,46 @@ const clamp01 = (k) => (k < 0 ? 0 : k > 1 ? 1 : k);
 const smooth = (k) => { const c = clamp01(k); return c * c * (3 - 2 * c); };
 const during = (t, from, to, soft = 0.35) => clamp01(Math.min((t - from) / soft, (to - t) / soft));
 
-/** The house's sizes, in metres, in its own space: its front wall along x at z = 0, the room behind it (−z). */
+/**
+ * The house's sizes, in metres, in its own space: the front edge of the verandah along x at z = 0, the yard before
+ * it (+z), the verandah and then the room behind it (−z).
+ */
 export const HOUSE = {
-  wide: 9.6, high: 2.75, deep: 3.6,
-  // A low window with no bars across it, a little taller than Johnny and near the middle of the house: with a
-  // narrow barred one a metre and more up the wall, only the top of his head showed over the sill, behind iron.
-  window: { x: -1.45, sill: 0.56, top: 2.02, wide: 1.8 },
-  door: { x: 2.2, wide: 1.0, high: 2.1 },
-  eave: 0.95, ridge: 4.3,
+  wide: 8.4,
+  /** The verandah: how high its floor is above the yard, and how deep it is, from its edge back to the house wall. */
+  porch: { floor: 0.2, deep: 1.9 },
+  /** The room behind the wall. */
+  deep: 3.2,
+  /** The door, in the middle: Johnny stands before it, so the dim room is what is behind his yellow shirt. Heights from the floor. */
+  door: { x: 0, wide: 1.5, high: 2.05 },
+  windows: [-2.7, 2.7],
+  window: { sill: 0.95, top: 1.95, wide: 1.0 },
+  /** The roof's edge: how far out past the verandah, and how high. Low, see above. */
+  eave: { out: 0.3, high: 2.06 },
+  /** Metres the roof climbs for each metre back, and where its ridge is. */
+  pitch: 0.45,
+  ridge: -3.2,
+  /** The posts along the verandah's edge; the way out is between the middle two. */
+  posts: [-4.05, -2.6, -1.05, 1.05, 2.6, 4.05],
+};
+
+/** How high the top of the roof is, `z` back. */
+const roofAt = (z) => {
+  const top = HOUSE.eave.high + HOUSE.pitch * (HOUSE.eave.out - HOUSE.ridge);
+  return z >= HOUSE.ridge ? HOUSE.eave.high + HOUSE.pitch * (HOUSE.eave.out - z) : top - HOUSE.pitch * (HOUSE.ridge - z);
 };
 
 const box = (w, h, d, x, y, z, color, shade = [0.9, 1.04]) => ({ geometry: new THREE.BoxGeometry(w, h, d), matrix: place(x + 0, y, z), color, shade, _w: w });
+
+/** How many drips hang along the eave, and what pulls them down (metres a second, every second). */
+const DRIPS = 74;
+const PULL = 9.8;
+
+const dripAt = new THREE.Matrix4();
+const dripSize = new THREE.Vector3();
+const dripPlace = new THREE.Vector3();
+const NO_TURN = new THREE.Quaternion();
+const LAID = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
 
 AFRAME.registerComponent('rainhouse', {
   schema: {
@@ -55,98 +100,152 @@ AFRAME.registerComponent('rainhouse', {
     band: { type: 'color', default: '#9c3b26' },
     trim: { type: 'color', default: '#2f6fa3' },
     tile: { type: 'color', default: '#a8502e' },
+    /** The last step of the lesson it rains on: the eave drips till then, and drips dry in the first seconds of the next. 0: it never drips. */
+    rains: { type: 'int', default: 0 },
   },
 
   init() {
     const { wall, band, trim, tile } = this.data;
-    const { wide, high, deep, window: win, door, eave, ridge } = HOUSE;
+    const { wide, porch, deep, door, windows, window: win, eave, ridge } = HOUSE;
     const parts = [];
     const t = 0.24; // the wall's thickness
     const half = wide / 2;
-    const fz = -t / 2; // the middle of the front wall
+    const floor = porch.floor;
+    const wz = -porch.deep; // the face of the house wall
+    const fz = wz - t / 2; // its middle
+    const wood = '#5e3f24';
+    const oxide = '#8f3a28';
 
-    // The front wall, as pieces round the window and the door.
-    const wl = win.x - win.wide / 2, wr = win.x + win.wide / 2;
-    const dl = door.x - door.wide / 2, dr = door.x + door.wide / 2;
+    // The floor: red oxide under the verandah and the room, with a kerb of stone along the verandah's edge.
+    parts.push(box(wide + 0.3, floor, porch.deep + deep + t, 0, floor / 2 - 0.004, -(porch.deep + deep + t) / 2 - 0.08, oxide, [0.8, 1]));
+    parts.push(box(wide + 0.36, floor, 0.16, 0, floor / 2, -0.07, '#9a9184', [0.8, 1.02]));
+
+    // The house wall, as pieces round the door and the two windows.
+    const top = roofAt(wz) - 0.06;
     const piece = (x0, x1, y0, y1, color = wall) => parts.push(box(x1 - x0, y1 - y0, t, (x0 + x1) / 2, (y0 + y1) / 2, fz, color));
-    piece(-half, wl, 0, high);
-    piece(wl, wr, 0, win.sill);
-    piece(wl, wr, win.top, high);
-    piece(wr, dl, 0, high);
-    piece(dl, dr, door.high, high);
-    piece(dr, half, 0, high);
-    // The band of red oxide at the foot, standing a hair proud of the wall (not across the door).
-    const bandHigh = 0.55;
-    for (const [x0, x1] of [[-half, dl], [dr, half]]) parts.push(box(x1 - x0, bandHigh, 0.02, (x0 + x1) / 2, bandHigh / 2, 0.012, band, [0.85, 1]));
-    // The window: a frame, a sill, and the two shutters swung open against the wall. No bars: Johnny is what is to be seen in it.
-    const fw = 0.07;
-    parts.push(box(win.wide + fw * 2, fw, 0.1, win.x, win.top + fw / 2, 0.02, trim));
-    parts.push(box(win.wide + fw * 2 + 0.1, 0.06, 0.34, win.x, win.sill - 0.03, -0.01, '#d8c99c'));
-    for (const s of [-1, 1]) parts.push(box(fw, win.top - win.sill, 0.1, win.x + s * (win.wide / 2 + fw / 2), (win.top + win.sill) / 2, 0.02, trim));
-    for (const s of [-1, 1]) {
-      const hinge = win.x + s * (win.wide / 2 + fw);
-      const sw = win.wide / 2;
-      // Open flat against the wall, beside the window.
-      parts.push({ geometry: new THREE.BoxGeometry(sw, win.top - win.sill, 0.04), matrix: place(hinge + s * sw / 2, (win.top + win.sill) / 2, 0.06), color: trim, shade: [0.85, 1.05] });
-      // Two panels picked out on each shutter.
-      for (const k of [0.3, 0.7]) parts.push({ geometry: new THREE.BoxGeometry(sw * 0.7, (win.top - win.sill) * 0.32, 0.012), matrix: place(hinge + s * sw / 2, win.sill + (win.top - win.sill) * k, 0.085), color: '#4a86b8' });
+    const holes = [
+      ...windows.map((x) => ({ x0: x - win.wide / 2, x1: x + win.wide / 2, y0: floor + win.sill, y1: floor + win.top })),
+      { x0: door.x - door.wide / 2, x1: door.x + door.wide / 2, y0: floor, y1: floor + door.high },
+    ].sort((p, q) => p.x0 - q.x0);
+    let x = -half;
+    for (const hole of holes) {
+      piece(x, hole.x0, floor, top);
+      if (hole.y0 > floor) piece(hole.x0, hole.x1, floor, hole.y0);
+      piece(hole.x0, hole.x1, hole.y1, top);
+      x = hole.x1;
     }
-    // The door: its frame, and the door leaf swung open into the room.
-    parts.push(box(door.wide + fw * 2, fw, 0.1, door.x, door.high + fw / 2, 0.02, '#6b4a2b'));
-    for (const s of [-1, 1]) parts.push(box(fw, door.high, 0.1, door.x + s * (door.wide / 2 + fw / 2), door.high / 2, 0.02, '#6b4a2b'));
-    parts.push({ geometry: new THREE.BoxGeometry(door.wide * 0.95, door.high - 0.02, 0.05), matrix: place(dr - 0.05, door.high / 2, -t - door.wide * 0.45, { ry: Math.PI / 2 }), color: '#7a5532', shade: [0.85, 1.05] });
-    // A doorstep of stone.
-    parts.push(box(door.wide + 0.5, 0.1, 0.45, door.x, 0.05, 0.2, '#8f8678', [0.85, 1]));
+    piece(x, half, floor, top);
+    // The band of red oxide at the foot, standing a hair proud of the wall (not across the door).
+    const bandHigh = 0.5;
+    const dl = door.x - door.wide / 2, dr = door.x + door.wide / 2;
+    for (const [x0, x1] of [[-half, dl], [dr, half]]) parts.push(box(x1 - x0, bandHigh, 0.02, (x0 + x1) / 2, floor + bandHigh / 2, wz + 0.012, band, [0.85, 1]));
 
-    // The room behind: dark walls (Johnny's yellow shirt and his face are to stand out against them), a floor of red oxide, a ceiling of planks.
-    const room = '#6f6656';
-    parts.push(box(wide, high, t, 0, high / 2, -deep, room, [0.6, 0.9]));
-    for (const s of [-1, 1]) parts.push(box(t, high, deep, s * (half - t / 2), high / 2, -deep / 2, room, [0.6, 0.9]));
-    parts.push(box(wide, 0.04, deep, 0, 0.02, -deep / 2, '#7d3524', [0.7, 0.9]));
-    parts.push(box(wide, 0.06, deep, 0, high - 0.03, -deep / 2, '#6b5236', [0.7, 0.9]));
-    // A shelf with a few pots, seen through the window; a calendar by the door.
-    parts.push(box(1.4, 0.05, 0.3, win.x, 1.45, -deep + 0.27, '#6b4a2b'));
-    for (let i = 0; i < 3; i += 1) parts.push({ geometry: new THREE.CylinderGeometry(0.08, 0.07, 0.16, 10), matrix: place(win.x - 0.45 + i * 0.45, 1.56, -deep + 0.27), color: i === 1 ? '#c9a24a' : '#b0b6bc' });
-    parts.push(box(0.4, 0.55, 0.01, door.x - 0.9, 1.5, -deep + 0.13, '#e9e4d6'));
-    parts.push(box(0.36, 0.2, 0.012, door.x - 0.9, 1.65, -deep + 0.135, '#c0392b'));
+    // The windows: a frame, a sill, and the two shutters swung open against the wall.
+    const fw = 0.07;
+    const tall = win.top - win.sill, mid = floor + (win.top + win.sill) / 2;
+    for (const wx of windows) {
+      parts.push(box(win.wide + fw * 2, fw, 0.1, wx, floor + win.top + fw / 2, wz + 0.02, trim));
+      parts.push(box(win.wide + fw * 2 + 0.1, 0.06, 0.3, wx, floor + win.sill - 0.03, wz + 0.02, '#d8c99c'));
+      for (const s of [-1, 1]) parts.push(box(fw, tall, 0.1, wx + s * (win.wide / 2 + fw / 2), mid, wz + 0.02, trim));
+      // The dim room is seen through it.
+      parts.push(box(win.wide, tall, 0.02, wx, mid, wz - t - 0.02, '#4a4238', [0.8, 1]));
+      for (const s of [-1, 1]) {
+        const hinge = wx + s * (win.wide / 2 + fw);
+        const sw = win.wide / 2;
+        parts.push({ geometry: new THREE.BoxGeometry(sw, tall, 0.04), matrix: place(hinge + s * sw / 2, mid, wz + 0.06), color: trim, shade: [0.85, 1.05] });
+        // Two panels picked out on each shutter.
+        for (const k of [0.3, 0.7]) parts.push({ geometry: new THREE.BoxGeometry(sw * 0.7, tall * 0.32, 0.012), matrix: place(hinge + s * sw / 2, floor + win.sill + tall * k, wz + 0.085), color: '#4a86b8' });
+      }
+    }
 
-    // The roof: two slopes of clay tiles from the ridge, out over the eaves, ribbed with rows of tiles.
-    const front = eave, back = deep + eave * 0.6;
-    const ridgeZ = -deep / 2;
+    // The door: its frame, and its two leaves swung right open, flat against the wall.
+    const doorWood = '#6b4a2b';
+    parts.push(box(door.wide + fw * 2, fw + 0.02, 0.12, door.x, floor + door.high + fw / 2, wz + 0.03, doorWood));
+    for (const s of [-1, 1]) {
+      parts.push(box(fw, door.high, 0.12, door.x + s * (door.wide / 2 + fw / 2), floor + door.high / 2, wz + 0.03, doorWood));
+      const leaf = door.wide / 2;
+      const lx = door.x + s * (door.wide / 2 + fw + leaf / 2);
+      parts.push(box(leaf, door.high - 0.02, 0.05, lx, floor + door.high / 2, wz + 0.05, '#7a5532', [0.85, 1.05]));
+      for (const k of [0.27, 0.73]) parts.push(box(leaf * 0.7, door.high * 0.36, 0.014, lx, floor + door.high * k, wz + 0.08, '#8a6238', [0.9, 1.05]));
+    }
+    // The threshold, of stone.
+    parts.push(box(door.wide + 0.2, 0.05, 0.4, door.x, floor + 0.02, wz - 0.06, '#8f8678', [0.85, 1]));
+
+    // The room behind: dark and bare (Johnny's yellow shirt and his face are to stand out against it; a shelf of pots
+    // on its back wall sat on his head), with a ceiling of planks.
+    const room = '#544b40';
+    const back = -(porch.deep + deep);
+    const roomHigh = Math.min(roofAt(back) - 0.08, 2.9);
+    parts.push(box(wide, roomHigh, t, 0, roomHigh / 2, back, room, [0.6, 0.9]));
+    parts.push(box(wide, 0.06, deep, 0, roomHigh - 0.03, wz - deep / 2, '#4f3f2c', [0.7, 0.9]));
+    // The side walls of the house, up into the roof.
+    for (const s of [-1, 1]) {
+      const shape = new THREE.Shape();
+      shape.moveTo(wz, 0);
+      shape.lineTo(wz, roofAt(wz) - 0.04);
+      shape.lineTo(ridge, roofAt(ridge) - 0.04);
+      shape.lineTo(back, roofAt(back) - 0.04);
+      shape.lineTo(back, 0);
+      shape.closePath();
+      parts.push({ geometry: new THREE.ShapeGeometry(shape), matrix: place(s * (half - 0.01), 0, 0, { ry: -Math.PI / 2 }), color: wall, shade: [0.85, 1] });
+    }
+
+    // The verandah's edge: posts of wood on stone feet, a beam along their heads, and between them low walls to sit on
+    // (none across the middle: that is the way out).
+    const pz = -0.16;
+    const beam = roofAt(pz) - 0.1;
+    for (const px of HOUSE.posts) {
+      parts.push(rod([px, floor, pz], [px, beam, pz], 0.065, wood, 8));
+      parts.push(box(0.2, 0.16, 0.2, px, floor + 0.08, pz, '#9a9184', [0.85, 1]));
+      parts.push(box(0.2, 0.07, 0.2, px, beam - 0.03, pz, wood));
+    }
+    parts.push(box(wide + 0.5, 0.11, 0.1, 0, beam + 0.02, pz, wood, [0.9, 1]));
+    const seat = 0.4;
+    const laterite = '#a5492f';
+    for (const s of [-1, 1]) {
+      const x0 = s * HOUSE.posts[3], x1 = s * (half + 0.02);
+      parts.push(box(Math.abs(x1 - x0), seat, 0.26, (x0 + x1) / 2, floor + seat / 2, pz, laterite, [0.8, 1]));
+      parts.push(box(Math.abs(x1 - x0) + 0.04, 0.05, 0.32, (x0 + x1) / 2, floor + seat + 0.025, pz, '#d8c99c', [0.9, 1.05]));
+      // And along the verandah's ends.
+      parts.push(box(0.26, seat, porch.deep - 0.3, s * (half - 0.11), floor + seat / 2, -porch.deep / 2 - 0.15, laterite, [0.8, 1]));
+      parts.push(box(0.32, 0.05, porch.deep - 0.3, s * (half - 0.11), floor + seat + 0.025, -porch.deep / 2 - 0.15, '#d8c99c', [0.9, 1.05]));
+    }
+    // A wooden bench under one window and a clay water pot on its stand under the other.
+    const bx = windows[1], bz = wz + 0.32;
+    parts.push(box(1.3, 0.05, 0.36, bx, floor + 0.42, bz, '#7a5532', [0.9, 1.05]));
+    for (const sx of [-0.56, 0.56]) parts.push(box(0.07, 0.4, 0.32, bx + sx, floor + 0.2, bz, wood));
+    parts.push(box(1.3, 0.3, 0.04, bx, floor + 0.72, wz + 0.12, '#7a5532', [0.9, 1.05]));
+    const potX = windows[0];
+    parts.push({ geometry: new THREE.CylinderGeometry(0.2, 0.24, 0.3, 10), matrix: place(potX, floor + 0.15, bz), color: wood });
+    parts.push({ geometry: new THREE.SphereGeometry(0.27, 14, 10), matrix: place(potX, floor + 0.52, bz, { sy: 0.86 }), color: '#a9603c', shade: [0.75, 1.05] });
+    parts.push({ geometry: new THREE.CylinderGeometry(0.12, 0.1, 0.1, 12), matrix: place(potX, floor + 0.78, bz), color: '#9c5534' });
+
+    // The roof: two slopes of clay tiles from the ridge, the front one right over the verandah to the low eave,
+    // ribbed with rows of tiles.
+    const backEdge = back - 0.5;
     const slopes = [
-      { from: [ridgeZ, ridge], to: [front, high - 0.15] },
-      { from: [ridgeZ, ridge], to: [-back, high - 0.15] },
+      { from: [ridge, roofAt(ridge)], to: [eave.out, eave.high] },
+      { from: [ridge, roofAt(ridge)], to: [backEdge, roofAt(backEdge)] },
     ];
+    const roofWide = wide + 0.9;
     for (const { from, to } of slopes) {
       const dz = to[0] - from[0], dy = to[1] - from[1];
       const long = Math.hypot(dz, dy);
       const tilt = Math.atan2(dy, dz);
       const midZ = (from[0] + to[0]) / 2, midY = (from[1] + to[1]) / 2;
-      parts.push({ geometry: new THREE.BoxGeometry(wide + 0.8, 0.06, long), matrix: place(0, midY, midZ, { rx: -tilt }), color: tile, shade: [0.8, 1.05] });
+      parts.push({ geometry: new THREE.BoxGeometry(roofWide, 0.06, long), matrix: place(0, midY, midZ, { rx: -tilt }), color: tile, shade: [0.8, 1.05] });
       // Ribs: a half-round row of tiles every 0.25 m, down the slope.
-      const ribs = Math.floor((wide + 0.6) / 0.25);
+      const ribs = Math.floor((roofWide - 0.2) / 0.25);
       for (let i = 0; i <= ribs; i += 1) {
-        const x = -(wide + 0.6) / 2 + i * 0.25;
+        const rx = -(roofWide - 0.2) / 2 + i * 0.25;
         const shadeTone = i % 3 === 0 ? '#9a4528' : i % 3 === 1 ? '#b0583a' : '#a44e30';
-        parts.push({ ...rod([x, from[1] + 0.035, from[0]], [x, to[1] + 0.035, to[0]], 0.05, shadeTone, 5), shade: [0.75, 1.05] });
+        parts.push({ ...rod([rx, from[1] + 0.035, from[0]], [rx, to[1] + 0.035, to[0]], 0.05, shadeTone, 5), shade: [0.75, 1.05] });
       }
       // The eave's edge: a wooden fascia board.
-      if (to[0] > 0) parts.push(box(wide + 0.8, 0.14, 0.05, 0, to[1] - 0.04, to[0] + 0.02, '#5e3f24'));
+      if (to[0] > 0) parts.push(box(roofWide, 0.13, 0.05, 0, to[1] - 0.035, to[0] + 0.02, wood));
     }
     // The ridge, capped.
-    parts.push({ ...rod([-(wide + 0.8) / 2, ridge + 0.06, ridgeZ], [(wide + 0.8) / 2, ridge + 0.06, ridgeZ], 0.09, '#8e3f24', 8) });
-    // The gable ends, closing the roof's triangles.
-    for (const s of [-1, 1]) {
-      const shape = new THREE.Shape();
-      shape.moveTo(front - 0.2, high - 0.15);
-      shape.lineTo(ridgeZ, ridge);
-      shape.lineTo(-back + 0.2, high - 0.15);
-      shape.closePath();
-      const g = new THREE.ShapeGeometry(shape);
-      parts.push({ geometry: g, matrix: place(s * (half - 0.01), 0, 0, { ry: -Math.PI / 2 }), color: wall, shade: [0.85, 1] });
-    }
-    // Wooden posts holding up the deep eave at the corners.
-    for (const x of [-half + 0.2, half - 0.2]) parts.push(rod([x, 0, eave - 0.15], [x, high - 0.15, eave - 0.15], 0.07, '#5e3f24', 8));
+    parts.push({ ...rod([-roofWide / 2, roofAt(ridge) + 0.06, ridge], [roofWide / 2, roofAt(ridge) + 0.06, ridge], 0.09, '#8e3f24', 8) });
 
     const mesh = new THREE.Mesh(mergeParts(parts), flatMaterial());
     mesh.material.side = THREE.DoubleSide;
@@ -155,58 +254,118 @@ AFRAME.registerComponent('rainhouse', {
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     this.el.setObject3D('mesh', mesh);
+
+    if (this.data.rains > 0) this.hangDrips(roofWide);
+  },
+
+  /**
+   * The water that runs off the eave: a row of drips, each of which lets go, falls faster and faster and lands in
+   * the yard with a ring. Where each one is comes from the step's own seconds, so it holds while the lesson is held.
+   */
+  hangDrips(roofWide) {
+    const water = new THREE.MeshBasicMaterial({ color: '#eaf5fd', transparent: true, opacity: 0.9, depthWrite: false });
+    this.drops = noShadow(new THREE.InstancedMesh(new THREE.SphereGeometry(0.011, 6, 5), water, DRIPS));
+    this.rings = noShadow(new THREE.InstancedMesh(new THREE.RingGeometry(0.78, 1, 18), water.clone(), DRIPS));
+    this.rings.material.opacity = 0.5;
+    this.rings.material.side = THREE.DoubleSide;
+    for (const mesh of [this.drops, this.rings]) { mesh.frustumCulled = false; mesh.visible = false; }
+    // Each drip's own place along the eave, how often it lets go, and when.
+    let seed = 7;
+    const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    // Two to each valley between the rows of tiles, one letting go as the other is half way down.
+    const streams = DRIPS / 2;
+    this.drips = [];
+    for (let i = 0; i < streams; i += 1) {
+      const stream = {
+        x: -roofWide / 2 + 0.1 + ((i + 0.3 + 0.4 * random()) / streams) * (roofWide - 0.2),
+        every: 0.74 + 0.3 * random(), from: random() * 2, lasts: 0.2 + 0.8 * random(), size: 0.85 + 0.4 * random(),
+      };
+      this.drips.push(stream, { ...stream, from: stream.from + stream.every / 2 });
+    }
+    const group = new THREE.Group();
+    group.add(this.drops, this.rings);
+    this.el.setObject3D('drips', group);
+  },
+
+  tick() {
+    if (!this.drips) return;
+    const { rains } = this.data;
+    const step = stepNumber(), t = stepSeconds();
+    // All of them while it rains; fewer and fewer in the first seconds after; then none.
+    const going = step <= rains ? 1 : step === rains + 1 ? 1 - t / 4.2 : 0;
+    this.drops.visible = this.rings.visible = going > 0;
+    if (going <= 0) return;
+    const high = HOUSE.eave.high - 0.1, z = HOUSE.eave.out + 0.04;
+    const fall = Math.sqrt((2 * (high - 0.03)) / PULL);
+    this.drips.forEach((drip, i) => {
+      const since = (t + drip.from) % drip.every;
+      const falling = drip.lasts <= going && since < fall;
+      // A falling drop is drawn out longer the faster it goes.
+      const long = 2.4 + since * 14;
+      dripPlace.set(drip.x, high - (PULL / 2) * since * since + 0.011 * long, z);
+      dripSize.set(drip.size, drip.size * long, drip.size).multiplyScalar(falling ? 1 : 0);
+      this.drops.setMatrixAt(i, dripAt.compose(dripPlace, NO_TURN, dripSize));
+      // Its ring on the ground, widening for a third of a second.
+      const landed = since - fall;
+      const wide = drip.lasts <= going && landed > 0 && landed < 0.34 ? 0.03 + landed * 0.42 : 0;
+      dripPlace.set(drip.x, 0.045, z);
+      dripSize.set(wide, wide, wide);
+      this.rings.setMatrixAt(i, dripAt.compose(dripPlace, LAID, dripSize));
+    });
+    this.drops.instanceMatrix.needsUpdate = true;
+    this.rings.instanceMatrix.needsUpdate = true;
   },
 
   remove() {
     this.el.getObject3D('mesh')?.geometry.dispose();
     this.el.removeObject3D('mesh');
+    if (this.drips) {
+      for (const mesh of [this.drops, this.rings]) { mesh.geometry.dispose(); mesh.material.dispose(); }
+      this.el.removeObject3D('drips');
+    }
   },
 });
 
 /* -------------------------------------------------------------- johnny */
 
-/**
- * How fast Johnny runs out to play, in metres a second; how tall he is out in the yard; and how tall at the window.
- * He is drawn bigger at the window than he is: there he is nearly five metres from the child and half hidden by
- * the wall, and at his true size he was a speck in it. He comes down to his own size as he runs out to the yard,
- * getting nearer all the while, so nobody sees him change (the stage's trick of a big figure at the back).
- */
-const RUN = 2.3;
-const TALL = 1.25;
-const AT_WINDOW = 1.6;
+/** How fast Johnny runs out to play, in metres a second, and how tall he is. */
+const RUN = 2.2;
+const TALL = 1.4;
+/** How far back from the verandah's edge he stands: dry, half a metre and more inside the line of drips. */
+const INSIDE = 0.3;
+/** Seconds a jump takes, crouch to standing again; his feet are down again 0.6 of the way through. */
+const JUMP = 0.9;
 
 const a = new THREE.Vector3();
+const b = new THREE.Vector3();
 
 AFRAME.registerComponent('johnnylife', {
   schema: {
     acts: { type: 'string', default: 'hello rainy someday wantsplay goaway sunout together bye' },
-    /** Where the house's front wall stands (its middle at the foot), in the land: "x z". */
-    house: { type: 'string', default: '0 -5.4' },
-    /** Where he stands in the yard after he has run out, facing the child: "x z", and the puddle he jumps into. */
-    yard: { type: 'string', default: '0.7 -2.7' },
-    puddle: { type: 'string', default: '0.15 -2.35' },
+    /** Where the front edge of the house's verandah is (its middle), in the land: "x z". */
+    house: { type: 'string', default: '0 -2.3' },
+    /** The places he runs through in the yard, in order, as "x z, x z, …"; from the last he jumps into the puddle. */
+    yard: { type: 'string', default: '0.55 -2.0, 1.5 -1.9, 1.8 -1.5, 1.3 -1.25, 0.8 -1.7' },
+    puddle: { type: 'string', default: '0.1 -2.0' },
     /** Seconds into the `sunout` step at which his feet land in the puddle (the lesson's splash is timed to it). */
-    lands: { type: 'number', default: 4.4 },
+    lands: { type: 'number', default: 5.7 },
   },
 
   init() {
     this.acts = this.data.acts.split(/\s+/).filter((act) => typeof this[act] === 'function');
-    const xz = (text) => text.trim().split(/\s+/).map(Number);
-    const [hx, hz] = xz(this.data.house);
-    this.house = { x: hx, z: hz };
-    const [yx, yz] = xz(this.data.yard);
-    this.yard = { x: yx, z: yz };
-    const [px, pz] = xz(this.data.puddle);
-    this.puddle = { x: px, z: pz };
-    // At the window: right up to it, facing out (towards +z).
-    this.window = { x: hx + HOUSE.window.x, z: hz - 0.4 };
-    // The way out: across the room behind the wall, out of the door, into the yard.
-    const inside = { x: hx + HOUSE.door.x - 0.1, z: hz - 1.1 };
-    const step = { x: hx + HOUSE.door.x, z: hz + 0.55 };
-    this.way = [this.window, { x: this.window.x + 0.4, z: hz - 1.1 }, inside, step, this.yard];
-    this.wayLong = this.way.slice(1).reduce((sum, q, i) => sum + Math.hypot(q.x - this.way[i].x, q.z - this.way[i].z), 0);
-    /** How many times his yard size he is drawn this frame. */
-    this.grow = 1;
+    const xz = (text) => { const [x, z] = text.trim().split(/\s+/).map(Number); return { x, z }; };
+    this.house = xz(this.data.house);
+    this.puddle = xz(this.data.puddle);
+    this.floor = HOUSE.porch.floor + 0.02;
+    // On the verandah: at its edge, before the open door, facing out (towards +z).
+    this.spot = { x: this.house.x + HOUSE.door.x, z: this.house.z - INSIDE };
+    // The way out: off the verandah, round the yard and to the puddle's side, as one smooth line.
+    const through = [this.spot, ...this.data.yard.split(',').map(xz)];
+    this.yard = through[through.length - 1];
+    this.way = new THREE.CatmullRomCurve3(through.map(({ x, z }) => new THREE.Vector3(x, 0, z)), false, 'centripetal');
+    this.wayLong = this.way.getLength();
+    /** The second of the `sunout` step he sets off at, to be in the puddle at `lands`. */
+    this.setsOff = this.data.lands - JUMP * 0.6 - this.wayLong / RUN;
     this.root = new THREE.Group();
     this.undo = new THREE.Matrix4();
     this.el.setObject3D('life', this.root);
@@ -217,10 +376,9 @@ AFRAME.registerComponent('johnnylife', {
     loader.load('assets/models/realredball.glb', (gltf) => {
       if (this.left) return;
       this.ball = gltf.scene;
-      // Measured and set to a child's play ball, about 0.22 m across.
+      // Measured and set to a child's play ball, about 0.24 m across.
       const size = new THREE.Box3().setFromObject(this.ball).getSize(new THREE.Vector3());
-      this.ballSize = 0.22 / Math.max(size.x, size.y, size.z, 0.01);
-      this.ball.scale.setScalar(this.ballSize);
+      this.ball.scale.setScalar(0.24 / Math.max(size.x, size.y, size.z, 0.01));
       this.ball.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
       this.ball.visible = false;
       this.root.add(this.ball);
@@ -248,7 +406,6 @@ AFRAME.registerComponent('johnnylife', {
     made.mesh.visible = true;
     made.mesh.position.set(x, y, z);
     made.mesh.rotation.y = facing;
-    made.mesh.scale.setScalar(this.grow);
     return made;
   },
 
@@ -257,20 +414,13 @@ AFRAME.registerComponent('johnnylife', {
     const made = this.boy, p = made.pose;
     const at = made.mesh.position, facing = made.mesh.rotation.y;
     const dx = x - at.x, dz = z - at.z;
-    lookAt(p, dx * Math.cos(facing) - dz * Math.sin(facing), dx * Math.sin(facing) + dz * Math.cos(facing), y - (at.y + (made.size.h * 0.9 + p[AT.y]) * this.grow), much);
+    lookAt(p, dx * Math.cos(facing) - dz * Math.sin(facing), dx * Math.sin(facing) + dz * Math.cos(facing), y - (at.y + made.size.h * 0.9 + p[AT.y]), much);
   },
 
   atChild(much = 1) { this.gaze(0, 1.2, 0, much); },
 
-  /** A hand at a place in the land. */
-  reach(s, x, y, z, much = 1) {
-    const made = this.boy, p = made.pose;
-    const at = made.mesh.position, facing = made.mesh.rotation.y;
-    const dx = x - at.x, dz = z - at.z;
-    // (His own metres: a place in the land is that much nearer to a figure drawn bigger.)
-    const g = this.grow;
-    graspAt(made, p, s, (dx * Math.cos(facing) - dz * Math.sin(facing)) / g, (y - at.y) / g, (dx * Math.sin(facing) + dz * Math.cos(facing)) / g, much);
-  },
+  /** A hand at a place measured from where he stands: `x` to his own +x side, `y` up from his feet, `z` before him. */
+  hold(s, x, y, z, much = 1) { graspAt(this.boy, this.boy.pose, s, x, y, z, much); },
 
   pose() { strike(this.boy); this.boy.mesh.updateWorldMatrix(true, true); },
 
@@ -282,126 +432,141 @@ AFRAME.registerComponent('johnnylife', {
   },
 
   /** The ball, in his right hand (after `pose`). */
-  holdBall(drop = 0.06) {
+  holdBall(drop = 0.1) {
     if (!this.ball) return;
     this.hand(1, a);
     this.ball.visible = true;
-    this.ball.scale.setScalar(this.ballSize * this.grow);
-    this.ball.position.set(a.x, a.y - drop * this.grow, a.z);
+    this.ball.position.set(a.x, a.y - drop, a.z);
   },
 
-  /** At the window, at ease. */
-  atWindow(t) {
-    const { x, z } = this.window;
-    this.grow = AT_WINDOW / TALL;
-    this.at(x, z, 0);
+  /** The ball, waiting on the verandah floor beside him. */
+  ballWaits() {
+    if (!this.ball) return;
+    this.ball.visible = true;
+    this.ball.position.set(this.spot.x - 0.48, this.floor + 0.1, this.spot.z - 0.12);
+  },
+
+  /** On the verandah, at ease, facing out. */
+  onVerandah(t) {
+    const { x, z } = this.spot;
+    this.at(x, z, 0, this.floor);
     stand(this.boy, this.boy.pose, t, 1.3);
   },
 
-  /** Sill: where his hands rest. */
-  sill(s) { const { x, z } = this.window; return { x: x + s * 0.22, y: HOUSE.window.sill + 0.04, z: z + 0.34 }; },
-
-  /** In the yard, at ease, facing the child. */
-  inYard(t) {
-    const { x, z } = this.yard;
+  /** In the puddle, at ease, facing the child. */
+  inPuddle(t) {
+    const { x, z } = this.puddle;
     this.at(x, z, Math.atan2(-x, -z));
     stand(this.boy, this.boy.pose, t, 2.3);
   },
 
-  /** Running along his way out, `gone` metres from the window: answers where he is, or null once in the yard. */
-  runOut(gone, t) {
-    let left = gone;
-    for (let i = 0; i < this.way.length - 1; i += 1) {
-      const p = this.way[i], q = this.way[i + 1];
-      const long = Math.hypot(q.x - p.x, q.z - p.z);
-      if (left <= long) {
-        const k = left / long;
-        this.grow = AT_WINDOW / TALL + (1 - AT_WINDOW / TALL) * smooth(gone / this.wayLong);
-        this.at(p.x + (q.x - p.x) * k, p.z + (q.z - p.z) * k, Math.atan2(q.x - p.x, q.z - p.z));
-        walk(this.boy, this.boy.pose, gone, this.gait, t, 2.3);
-        return true;
-      }
-      left -= long;
-    }
-    return false;
+  /** A hand held out past his chest, palm up, to feel for drops: `much` of the way. */
+  feelRain(s, t, much) {
+    const h = this.boy.size.h;
+    this.hold(s, s * h * 0.27, h * (0.68 + 0.012 * Math.sin(t * 2.3)), h * 0.27, much);
   },
 
   /* ------------------------------------------------------- the lines -- */
 
   hello(t) {
-    this.atWindow(t);
+    this.onVerandah(t);
     wave(this.boy, this.boy.pose, t, during(t, 0.5, 99), 1);
     this.atChild();
     this.pose();
+    this.ballWaits();
   },
 
-  /** "Rain, rain, go away": hands on the sill, he looks up at the rain. */
+  /** "Rain, rain, go away": he looks up at the rain coming off the roof and holds a hand out to it; then his head sinks. */
   rainy(t) {
-    this.atWindow(t);
-    const on = smooth(t / 0.7);
-    for (const s of [1, -1]) { const p = this.sill(s); this.reach(s, p.x, p.y, p.z, on); }
-    this.gaze(this.window.x + 0.4, 3.6, this.window.z + 3, smooth((t - 0.3) / 0.8));
+    this.onVerandah(t);
+    const { x, z } = this.spot;
+    const h = this.boy.size.h;
+    const out = during(t, 0.9, 4.6, 0.7);
+    this.feelRain(1, t, out);
+    // A slow shake of the head as the hand comes back: no playing out there.
+    const sad = smooth((t - 4.6) / 0.8);
+    this.boy.pose[AT.chest] += 0.1 * sad;
+    this.gaze(x + 0.5, this.floor + h * 0.9 + 1.5 * (1 - sad) - 0.9 * sad, z + 1.8, smooth((t - 0.2) / 0.8));
+    this.boy.pose[AT.head + 1] += 0.3 * sad * Math.sin((t - 4.6) * 3.2);
     this.pose();
+    this.ballWaits();
   },
 
-  /** "Come again another day": chin in his hands, elbows on the sill. Not today. */
+  /** "Come again another day": his cheek on his hand, the other arm across him, a sigh, his eyes on the rain. Not today. */
   someday(t) {
-    this.atWindow(t);
-    const on = smooth(t / 0.8);
-    const { x, z } = this.window;
-    const chin = this.boy.size.h * this.grow * 0.84;
-    for (const s of [1, -1]) this.reach(s, x + s * 0.07, chin, z + 0.2, on);
-    this.boy.pose[AT.lean] += 0.12 * on;
-    this.gaze(x + Math.sin(t * 0.4) * 0.8, 1.0, z + 4, 0.8);
+    this.onVerandah(t);
+    const { x, z } = this.spot;
+    const h = this.boy.size.h;
+    const on = smooth(t / 0.9);
+    const p = this.boy.pose;
+    p[AT.tilt] += 0.05 * on;
+    p[AT.chest] += (0.1 + 0.03 * Math.sin(t * 1.1)) * on;
+    this.hold(1, h * 0.065, h * 0.775, h * 0.095, on);
+    this.hold(-1, h * 0.1, h * 0.6, h * 0.1, on);
+    this.gaze(x + Math.sin(t * 0.5) * 0.7, this.floor + h * 0.55, z + 2.4, 0.9 * on);
+    p[AT.head + 2] += -0.3 * on;
     this.pose();
+    this.ballWaits();
   },
 
   /** "Little Johnny wants to play": he holds up his ball and looks at it, then at the child. */
   wantsplay(t) {
-    this.atWindow(t);
-    const { x, z } = this.window;
-    const up = smooth((t - 0.4) / 0.8);
-    const h = this.boy.size.h * this.grow;
-    // The ball held up in the window, out to his side and over his shoulder (held in front of him it hid his face
-    // from the yard), going up and down a little as he jiggles it.
-    this.reach(1, x + 0.42, h * (0.72 + 0.3 * up) + 0.04 * Math.sin(t * 5) * up, z + 0.3, 1);
-    const sill = this.sill(-1);
-    this.reach(-1, sill.x, sill.y, sill.z, smooth(t / 0.6));
-    if (t < 3.4) this.gaze(x + 0.42, h * 1.02, z + 0.3, up); else this.atChild(smooth((t - 3.4) / 0.6));
+    this.onVerandah(t);
+    const h = this.boy.size.h;
+    const up = smooth((t - 0.3) / 0.8);
+    // The ball held up, out to his side and over his shoulder (held in front of him it hid his face from the
+    // yard), going up and down as he jiggles it. He rises on his toes with it.
+    const jig = Math.sin(t * 5) * up;
+    this.hold(1, h * 0.3, h * (0.62 + 0.36 * up) + 0.045 * jig, h * 0.2, 1);
+    this.hold(-1, -h * 0.2, h * 0.52, h * 0.16, 0.6 * up);
+    if (t < 3.2) { this.gaze(this.spot.x + 0.42, this.floor + h * 1.05, this.spot.z + 0.3, up); } else this.atChild(smooth((t - 3.2) / 0.6));
     this.pose();
-    this.holdBall();
+    this.holdBall(0.06);
   },
 
-  /** "Rain, rain, go away!": both hands shoo the rain off, and it goes; he looks up as the sun comes. */
+  /** "Rain, rain, go away!": both hands shoo the rain off, and it goes; then a hand held out: no more drops, and up he looks at the sun. */
   goaway(t) {
-    this.atWindow(t);
-    const shoo = during(t, 0.3, 3.4, 0.4);
+    this.onVerandah(t);
+    const { x, z } = this.spot;
+    const h = this.boy.size.h;
+    const shoo = during(t, 0.3, 3.6, 0.4);
     wave(this.boy, this.boy.pose, t * 1.2, shoo, 1);
     wave(this.boy, this.boy.pose, t * 1.2 + 0.5, shoo, -1);
-    if (t < 3.6) this.gaze(this.window.x, 3.2, this.window.z + 3.5, 0.7);
-    else this.gaze(this.window.x - 2, 4.5, this.window.z + 4, smooth((t - 3.6) / 0.6));
+    this.feelRain(-1, t, during(t, 4.3, 99, 0.6));
+    if (t < 3.8) this.gaze(x, this.floor + h + 1.3, z + 2.2, 0.8);
+    else this.gaze(x - 2.4, this.floor + h + 1.7, z + 2.6, smooth((t - 3.8) / 0.6));
     this.pose();
+    this.ballWaits();
   },
 
-  /** The sun is out: away from the window, out of the door, into the yard, and a jump into the puddle. */
+  /** The sun is out: a jump for joy on the verandah, then down into the yard, round it at a run, and a jump into the puddle. */
   sunout(t) {
-    const start = 0.6;
-    const ran = Math.max(0, t - start) * RUN;
-    if (t < start) {
-      this.atWindow(t);
-      this.atChild(0.5);
-      this.pose();
-      return;
-    }
-    if (this.runOut(ran, t)) {
-      this.pose();
-      this.holdBall(0.1);
-      return;
-    }
-    // In the yard: a look at the child, then a jump into the puddle beside him, landing at `lands`.
     const { lands } = this.data;
-    const jump = 0.9; // seconds the jump takes, take-off to standing
-    const k = clamp01((t - (lands - jump * 0.6)) / jump);
+    const ran = (t - this.setsOff) * RUN;
+    if (ran < 0) {
+      this.onVerandah(t);
+      // Up goes the ball, twice, as he jumps; between the jumps he looks at the child.
+      const first = (t - 0.7) / JUMP, second = (t - 2.0) / JUMP;
+      const k = first > 0 && first < 1 ? first : second > 0 && second < 1 ? second : -1;
+      if (k >= 0) hop(this.boy, this.boy.pose, k, t, 1.3);
+      if (t < 0.7) this.gaze(this.spot.x - 2.4, this.floor + this.boy.size.h + 1.7, this.spot.z + 2.6, 1); else this.atChild(smooth((t - 0.7) / 0.4));
+      this.pose();
+      this.holdBall();
+      return;
+    }
+    if (ran < this.wayLong) {
+      const k = ran / this.wayLong;
+      this.way.getPointAt(k, a);
+      this.way.getTangentAt(k, b);
+      // Down off the verandah in his first two strides.
+      this.at(a.x, a.z, Math.atan2(b.x, b.z), 0.02 + (this.floor - 0.02) * (1 - smooth(ran / 0.6)));
+      walk(this.boy, this.boy.pose, ran, this.gait, t, 2.3);
+      this.pose();
+      this.holdBall();
+      return;
+    }
+    // At the puddle's side: a jump into it, landing at `lands`; then he stands in it and looks at the child.
+    const k = clamp01((t - (lands - JUMP * 0.6)) / JUMP);
     const from = this.yard, to = this.puddle;
     const s = smooth(clamp01((k - 0.2) / 0.55));
     const x = from.x + (to.x - from.x) * s, z = from.z + (to.z - from.z) * s;
@@ -410,27 +575,23 @@ AFRAME.registerComponent('johnnylife', {
     else stand(this.boy, this.boy.pose, t, 2.3);
     if (k >= 1) this.atChild();
     this.pose();
-    this.holdBall(0.1);
+    this.holdBall();
   },
 
-  /** Out in the yard by the puddle with his ball, happy, bouncing it a little. */
+  /** Out in the yard in the puddle with his ball, happy. */
   together(t) {
-    const { x, z } = this.puddle;
-    this.at(x, z, Math.atan2(-x, -z));
-    stand(this.boy, this.boy.pose, t, 2.3);
+    this.inPuddle(t);
     this.atChild(0.8);
     this.pose();
-    this.holdBall(0.1);
+    this.holdBall();
   },
 
   bye(t) {
-    const { x, z } = this.puddle;
-    this.at(x, z, Math.atan2(-x, -z));
-    stand(this.boy, this.boy.pose, t, 2.3);
+    this.inPuddle(t);
     wave(this.boy, this.boy.pose, t, during(t, 0.3, 99), -1);
     this.atChild();
     this.pose();
-    this.holdBall(0.1);
+    this.holdBall();
   },
 
   /* ------------------------------------------------------------ frames -- */
@@ -444,7 +605,6 @@ AFRAME.registerComponent('johnnylife', {
     this.undo.copy(this.root.matrixWorld).invert();
     this.boy.mesh.visible = false;
     if (this.ball) this.ball.visible = false;
-    this.grow = 1;
     this[act](into);
   },
 });
