@@ -2,44 +2,68 @@
  * The land and the water seen from the fort on the hill, for the
  * land-and-water-forms lesson (app/stages/burjnazara.json).
  *
- *   formsland     the whole land to the horizon, in one mesh: the rock under
- *                 the fort, the plain with its fields, the hills, the
- *                 mountains with snow on their tops, the desert's dunes, the
- *                 beach and the island; with the trees that stand on it
+ *   formsland     the whole land to the horizon: the rock under the fort, the
+ *                 plain with its fields and its village, the wooded hills, the
+ *                 desert's dunes, the beach and the island, the snow mountains
+ *                 far ahead, and every tree that stands on it
  *   formswater    the sea out to the horizon, the lake, and the river that
  *                 comes down from the mountains and across the plain to the sea
  *   formsbastion  the stone bastion the child stands on: its roof, an iron
- *                 railing along the front, a battlement behind
+ *                 railing along the front, a battlement behind, a flag
  *
  * The shape of everything is in landforms-plan.js, which the lesson's tool
  * reads too, so a camel stands on a dune and not inside it.
  *
+ * ## Why it looks like land and not like a drawing of it
+ *
+ * The ground is photographs of ground. Each point of the land knows how much
+ * it is grass, sand and rock (the rest is earth), and the four photographs are
+ * mixed by that, each laid twice: once small, for the grain close by, and once
+ * big, so that a kilometre off the land still has light and dark in it and
+ * never shows the same square over and over. The colour of a place (golden
+ * for the dunes, pale for the beach, dry green for the plain) is worked out
+ * for each point and only tints the photographs.
+ *
+ * The fields are drawn for every dot of the screen, not for every point of the
+ * land: which field a place is in, which crop grows in it (yellow mustard,
+ * green wheat, dark paddy, brown ploughed earth, pale stubble), its rows, and
+ * the footpath round it. So their edges are sharp from any distance.
+ *
+ * The mountains are real models of snow mountains, stood beyond the foothills.
+ *
+ * The trees are pictures of real trees. A wood wants a thousand trees and a
+ * headset cannot draw a thousand models, so each kind of tree is drawn ONCE,
+ * when the place opens, into a small picture, and that picture is stood up a
+ * thousand times, each turned to face the fort. The child never leaves the
+ * fort, so a flat tree is never seen from the side. Each throws a shadow.
+ *
+ * The water is coloured by how deep it is: clear and green over the sand at
+ * the shore, deep blue further out, and white where the waves lap the beach.
+ * It mirrors the sky.
+ *
  * ## Lit up as it is named
  *
- * When a step names a form ("This is a desert"), that form glows: a warm light
- * breathes over it, and only over it. Every point of the land knows how much
- * it is of each land form (a weight from 0 to 1, from the plan), and the water
- * knows which of the sea and the ocean each part of it is (near the shore or
- * far out). Which form is named on which step is `acts`, written into the
- * place by tools/build/landforms.js in step order.
+ * When a step names a form ("This is a desert"), that form brightens a little
+ * and breathes, and only that form. Which form is named on which step is
+ * `acts`, written into the place by tools/build/landforms.js in step order.
  *
  * ## Shadows
  *
  * The sun's own shadows reach only the bastion (a few metres round the child);
- * a hill's shadow on the plain is a kilometre long. So the land works out its
- * own: every point looks along the line to the sun, and if a hill or a
- * mountain is in the way it is drawn dark. The low sun from the right lays the
- * hills' shadows across the plain and each mountain's on its neighbour.
+ * a hill's shadow on the plain is a hundred metres long. So the land works out
+ * its own: every point looks along the line to the sun, and if a hill or a
+ * dune is in the way it is drawn dark.
  */
 
 import {
-  ACTS, ISLAND, LAKE, LAKE_LEVEL, RIVER, RIVER_LINE, SEA_LEVEL, SNOW_LINE,
-  coastX, fbm, height, noise, riverDistance, shape, smooth,
+  ACTS, HILLS, ISLAND, LAKE, LAKE_LEVEL, MEADOW, MOUNTAINS, RIVER, RIVER_ALONG, RIVER_LEVEL, RIVER_LINE, ROCK_WIDE, SEA_LEVEL, VILLAGE,
+  coastX, fbm, height, lakeDistance, noise, riverDistance, shape, smooth,
 } from './landforms-plan.js';
 import { stepNumber, stepSeconds } from './lesson-seconds.js';
 import { seeded } from './random.js';
 
 const TEXTURES = 'assets/textures/';
+const MODELS = 'assets/models/';
 const loader = new THREE.TextureLoader();
 
 function tiled(file, srgb = true) {
@@ -57,7 +81,11 @@ function takeDown(el, names) {
     if (!made) continue;
     made.traverse((part) => {
       part.geometry?.dispose();
-      for (const material of [].concat(part.material ?? [])) material.dispose();
+      part.userData.picture?.dispose();
+      for (const material of [].concat(part.material ?? [])) {
+        for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
+        material.dispose();
+      }
     });
     el.removeObject3D(name);
   }
@@ -71,21 +99,30 @@ function named(acts) {
 /** How bright the glow over a named form is: it comes up over a second and breathes. */
 function glowNow() {
   const t = stepSeconds();
-  return smooth(0.3, 1.4, t) * (0.62 + 0.38 * Math.sin(t * 2.6));
+  return smooth(0.3, 1.4, t) * (0.6 + 0.4 * Math.sin(t * 2.6));
 }
 
-const GLOW = new THREE.Color('#ffcf6a');
+const GLOW = new THREE.Color('#ffd27a');
+const C = (hex) => new THREE.Color(hex);
+
+/** A loader for the place's models, with the scene's own unpacker. */
+function modelLoader(el) {
+  const gltf = new THREE.GLTFLoader();
+  const draco = el.sceneEl.systems['gltf-model']?.getDRACOLoader?.();
+  if (draco) gltf.setDRACOLoader(draco);
+  return (model) => new Promise((resolve, reject) => gltf.load(`${MODELS}${model}.glb`, (loaded) => resolve(loaded.scene), undefined, reject));
+}
 
 /* ---------------------------------------------------------------- land -- */
 
-/** Rings out from the child: close together near, further apart far, as the eye sees them. */
+/** Rings out from the child: close together near, further apart far, as the eye sees them; still close out to the mountains' feet, so the trees there stand on the land and not under it. */
 function rings() {
   const out = [];
-  for (let r = 2; r < 2700;) {
+  for (let r = 2; r < 2600;) {
     out.push(r);
-    r += Math.max(1.6, r * 0.056);
+    r += Math.max(1.8, r * (r < 650 ? 0.04 : r < 1400 ? 0.048 : 0.11));
   }
-  out.push(2700);
+  out.push(2600);
   return out;
 }
 
@@ -93,92 +130,122 @@ function rings() {
 function angles(count) {
   return Array.from({ length: count }, (_, i) => {
     const u = (i / count) * 2 - 1;
-    return Math.PI * (u - (0.3 / Math.PI) * Math.sin(Math.PI * u));
+    return Math.PI * (u - (0.42 / Math.PI) * Math.sin(Math.PI * u));
   });
 }
 
-const C = (hex) => new THREE.Color(hex);
+/** What a place's ground looks like on average, before its photograph gives it grain. */
 const LOOK = {
-  field: ['#6c8a3c', '#a99a45', '#7d6042', '#9a8758', '#7c9646', '#61793a', '#a08c55'].map(C),
-  plain: C('#8f8a57'),
-  plainDry: C('#a39567'),
-  hill: C('#6d7a3c'),
-  hillDry: C('#8f8150'),
-  rock: C('#7d6c5a'),
-  rockDark: C('#5a5048'),
-  forest: C('#3f5a2c'),
-  snow: C('#f2f5f8'),
-  sand: C('#c8955a'),
-  sandLight: C('#e0b273'),
-  beach: C('#e2cf9e'),
-  wet: C('#a89569'),
-  seabed: C('#5e7a6c'),
-  island: C('#4f7d36'),
-  bank: C('#c9b58c'),
-  fort: C('#9c7f62'),
+  meadow: C('#8a9650'),
+  meadowDry: C('#ab9f62'),
+  hill: C('#6a8a3c'),
+  hillDry: C('#93934e'),
+  wood: C('#3f5c2a'),
+  rock: C('#8d877a'),
+  rockDark: C('#69635a'),
+  crag: C('#a08a6c'),
+  sand: C('#d48a3c'),
+  sandLight: C('#e6ab5c'),
+  beach: C('#e2cc98'),
+  wet: C('#b9a57a'),
+  seabed: C('#7d9c86'),
+  island: C('#6a943e'),
+  bank: C('#cdb98c'),
+  scrub: C('#b39a62'),
+  farBlue: C('#55705c'),
 };
 
-/** The colour of the land at x z, `h` metres over the plain. */
-function colourAt(x, z, h, form, slope, out) {
+/** Where crops are grown: the plain in front of the fort, out to the foothills. 0 to 1. */
+function farmed(x, z, form) {
   const r = Math.hypot(x, z);
+  return form.plain * smooth(ROCK_WIDE + 14, ROCK_WIDE + 34, r) * smooth(760, 600, r) * smooth(60, 0, z)
+    * smooth(24, 44, x - coastX(z)) * smooth(RIVER.width * 1.2, RIVER.width * 1.9, riverDistance(x, z)) * smooth(1.25, 1.6, lakeDistance(x, z));
+}
 
-  // The plain: a patchwork of fields in front of the fort, dry grass beyond.
-  const gx = Math.floor((x * 0.94 + z * 0.34) / 46), gz = Math.floor((-x * 0.34 + z * 0.94) / 31);
-  const pick = Math.floor(((Math.sin(gx * 12.99 + gz * 78.23) * 43758.55) % 1 + 1) % 1 * LOOK.field.length);
-  const farmed = smooth(900, 600, r) * smooth(70, 100, r);
-  out.copy(LOOK.plain).lerp(LOOK.plainDry, 0.5 + 0.5 * fbm(x / 90, z / 90, 7));
-  out.lerp(LOOK.field[pick], farmed * 0.65);
+/**
+ * The colour of the land at x z, `h` metres over the plain, and what its
+ * ground is made of: `made` is filled with how much is grass, sand, rock and
+ * field (what is left over is earth).
+ */
+function groundAt(x, z, h, form, slope, out, made) {
+  const r = Math.hypot(x, z);
+  const patch = 0.5 + 0.5 * fbm(x / 80, z / 80, 7);
+  let grass = 0.25 + 0.3 * patch, sand = 0, rock = 0;
+
+  // The plain: meadow, greener in some places and drier in others.
+  out.copy(LOOK.meadow).lerp(LOOK.meadowDry, patch);
+  const field = farmed(x, z, form);
 
   // The river's and the lake's sandy banks.
-  const dr = riverDistance(x, z);
-  out.lerp(LOOK.bank, 1 - smooth(RIVER.width * 0.9, RIVER.width * 1.6, dr));
-  const dl = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz);
-  out.lerp(LOOK.bank, 1 - smooth(1.05, 1.45, dl));
+  const bank = Math.max(1 - smooth(RIVER.width * 0.85, RIVER.width * 1.5, riverDistance(x, z)), 1 - smooth(1.02, 1.36, lakeDistance(x, z)));
+  if (bank > 0) { out.lerp(LOOK.bank, bank); sand = Math.max(sand, bank); }
 
-  // Hills: dry grass, rock where they are steep.
+  // Hills: grass, darker where the woods are, rock where they are steep.
   if (form.hill > 0) {
-    const grass = new THREE.Color().copy(LOOK.hill).lerp(LOOK.hillDry, 0.5 + 0.5 * fbm(x / 35, z / 35, 13));
-    grass.lerp(LOOK.rock, smooth(0.45, 0.8, slope));
-    out.lerp(grass, smooth(0, 0.35, form.hill));
+    const k = smooth(0, 0.3, form.hill);
+    const green = new THREE.Color().copy(LOOK.hill).lerp(LOOK.hillDry, 0.5 + 0.5 * fbm(x / 34, z / 34, 13));
+    green.lerp(LOOK.wood, 0.5 * smooth(-0.55, -0.05, fbm(x / 75, z / 75, 61, 2)));
+    const bare = smooth(0.2, 0.42, slope + 0.1 * fbm(x / 12, z / 12, 15));
+    green.lerp(LOOK.rock, bare * 0.85);
+    out.lerp(green, k);
+    grass += (0.85 - grass) * k * (1 - bare);
+    rock = Math.max(rock, k * bare);
   }
 
-  // Mountains: forest low down, bare rock above, snow on top.
-  if (form.mountain > 0) {
-    const m = new THREE.Color().copy(LOOK.rock).lerp(LOOK.rockDark, 0.5 + 0.5 * noise(x / 40, z / 40, 17));
-    m.lerp(LOOK.forest, smooth(110, 40, h) * 0.9);
-    const snowLine = SNOW_LINE + 45 * fbm(x / 80, z / 80, 19);
-    m.lerp(LOOK.snow, smooth(snowLine - 12, snowLine + 18, h) * (1 - 0.55 * smooth(0.75, 0.95, slope)));
-    out.lerp(m, form.mountain);
+  // The mountains' feet: dark woods, grey rock on the ridges.
+  if (form.foot > 0) {
+    const m = new THREE.Color().copy(LOOK.wood).lerp(LOOK.hill, 0.25 + 0.25 * fbm(x / 70, z / 70, 17));
+    const bare = smooth(0.2, 0.42, slope) * 0.7 + 0.75 * smooth(95, 150, h + 20 * fbm(x / 60, z / 60, 27));
+    m.lerp(LOOK.rock, Math.min(1, bare)).lerp(LOOK.rockDark, 0.3 * (0.5 + 0.5 * noise(x / 45, z / 45, 19)));
+    out.lerp(m, form.foot);
+    grass += (0.8 - grass) * form.foot * (1 - Math.min(1, bare));
+    rock = Math.max(rock, form.foot * Math.min(1, bare));
   }
 
   // Far blue hills round the land side of the horizon.
-  if (r > 1400 && h > 8) out.lerp(LOOK.forest, smooth(8, 40, h) * 0.8);
+  if (r > 1400 && h > 8) out.lerp(LOOK.farBlue, smooth(8, 40, h) * 0.8 * (1 - form.desert));
 
-  // The desert: golden sand, paler on the crests.
+  // The desert: golden sand, paler on the crests; a strip of dry scrub where it meets the green land.
   if (form.desert > 0) {
-    const sand = new THREE.Color().copy(LOOK.sand).lerp(LOOK.sandLight, smooth(4, 10, h));
-    out.lerp(sand, form.desert);
+    const gold = new THREE.Color().copy(LOOK.sand).lerp(LOOK.sandLight, 0.5 + 0.5 * fbm(x / 55, z / 55, 44));
+    out.lerp(LOOK.scrub, smooth(0, 0.5, form.desert)).lerp(gold, smooth(0.25, 0.8, form.desert));
+    sand = Math.max(sand, smooth(0.15, 0.7, form.desert));
+    grass *= 1 - smooth(0, 0.5, form.desert);
+    rock *= 1 - form.desert;
   }
 
   // The beach and the sea bed.
-  if (h < 2.2 && (form.sea > 0 || form.island > 0 || x - coastX(z) < 30)) {
-    const s = new THREE.Color().copy(LOOK.beach).lerp(LOOK.wet, smooth(0.2, -1.4, h)).lerp(LOOK.seabed, smooth(-1.8, -4, h));
-    out.lerp(s, smooth(2.2, 0.8, h));
+  if (h < 2.4 && (form.sea > 0 || form.island > 0 || x - coastX(z) < 34)) {
+    const shore = new THREE.Color().copy(LOOK.beach).lerp(LOOK.wet, smooth(0.3, -1.3, h)).lerp(LOOK.seabed, smooth(-1.8, -4.5, h));
+    const k = smooth(2.4, 0.9, h);
+    out.lerp(shore, k);
+    sand = Math.max(sand, k);
+    grass *= 1 - k;
   }
   // The island: green on top.
-  if (form.island > 0 && h > 2.2) out.lerp(LOOK.island, smooth(2.2, 5, h) * form.island);
+  if (form.island > 0 && h > 2.2) {
+    const k = smooth(2.2, 4.6, h) * form.island;
+    out.lerp(LOOK.island, k);
+    grass += (0.9 - grass) * k;
+  }
 
   // The rock the fort stands on.
   if (form.rock > 0) {
-    const stone = new THREE.Color().copy(LOOK.rock).lerp(LOOK.fort, 0.5 + 0.5 * noise(x / 4, z / 4, 23));
-    out.lerp(stone, form.rock * smooth(4, 10, h));
+    const k = form.rock * smooth(3, 9, h);
+    const stone = new THREE.Color().copy(LOOK.crag).lerp(LOOK.rock, 0.5 + 0.5 * noise(x / 5, z / 5, 23));
+    out.lerp(stone, k);
+    rock = Math.max(rock, k);
+    grass *= 1 - k;
   }
+
+  const whole = Math.max(1, grass + sand + rock);
+  made.set(grass / whole, sand / whole, rock / whole, field);
   return out;
 }
 
-/** The land's heights every 12 metres, over the part of it that can throw a shadow anyone sees. */
+/** The land's heights every 10 metres, over the part of it that can throw a shadow anyone sees. */
 function heightMap() {
-  const CELL = 12, X0 = -1500, Z0 = -2000, NX = 251, NZ = 230;
+  const CELL = 10, X0 = -700, Z0 = -1200, NX = 201, NZ = 150;
   const grid = new Float32Array(NX * NZ);
   for (let j = 0; j < NZ; j += 1) for (let i = 0; i < NX; i += 1) grid[j * NX + i] = shape(X0 + i * CELL, Z0 + j * CELL).h;
   return {
@@ -192,30 +259,103 @@ function heightMap() {
   };
 }
 
+/** The land's own colour: four photographs of ground mixed, the fields drawn in, the hills' shadows laid over. */
+const LAND_VERTEX_HEAD = `
+attribute vec4 made;
+attribute vec4 formA;
+attribute float lit;
+varying vec4 vMade;
+varying vec2 vLand;
+varying float vLit;
+varying float vPicked;
+uniform vec4 uPickA;`;
+const LAND_VERTEX_BODY = `
+vMade = made;
+vLand = position.xz;
+vLit = lit;
+vPicked = dot(formA, uPickA);`;
+const LAND_FRAGMENT_HEAD = `
+varying vec4 vMade;
+varying vec2 vLand;
+varying float vLit;
+varying float vPicked;
+uniform sampler2D tGrass;
+uniform sampler2D tEarth;
+uniform sampler2D tSand;
+uniform sampler2D tRock;
+uniform vec3 uCrop[6];
+uniform vec3 uGlow;
+float landHash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }`;
+const LAND_FRAGMENT_BODY = `
+{
+  vec2 p = vLand;
+  // Each ground twice: small for its grain, big so the far land is not flat. Each over its own average, so it only gives light and dark.
+  vec3 earth = (texture2D(tEarth, p * 0.151).rgb * 0.55 + texture2D(tEarth, p * 0.0173).rgb * 0.45) / vec3(0.318, 0.293, 0.100);
+  vec3 grass = (texture2D(tGrass, p * 0.173).rgb * 0.5 + texture2D(tGrass, p * 0.0231).rgb * 0.5) / vec3(0.120, 0.154, 0.031);
+  vec3 sand = (texture2D(tSand, p * 0.117).rgb * 0.5 + texture2D(tSand, p * 0.0137).rgb * 0.5) / vec3(0.283, 0.238, 0.196);
+  vec3 rock = (texture2D(tRock, p * 0.061).rgb * 0.5 + texture2D(tRock, p * 0.0097).rgb * 0.5) / vec3(0.167, 0.118, 0.048);
+  // Their colour is the land's own; only a little of the photograph's is kept.
+  earth = mix(vec3(dot(earth, vec3(0.333))), earth, 0.35);
+  grass = mix(vec3(dot(grass, vec3(0.333))), grass, 0.3);
+  sand = mix(vec3(dot(sand, vec3(0.333))), sand, 0.1);
+  rock = mix(vec3(dot(rock, vec3(0.333))), rock, 0.3);
+  float wEarth = max(0.0, 1.0 - vMade.x - vMade.y - vMade.z);
+  vec3 grain = earth * wEarth + grass * vMade.x + sand * vMade.y + rock * vMade.z;
+  grain = clamp(mix(vec3(1.0), grain, 1.15), 0.35, 1.9);
+  vec3 ground = diffuseColor.rgb * grain;
+
+  if (vMade.w > 0.004) {
+    // The fields: laid a little askew, each row of them shifted along like bricks in a wall.
+    vec2 q = vec2(p.x * 0.94 + p.y * 0.34, -p.x * 0.34 + p.y * 0.94);
+    float row = floor(q.y / 46.0);
+    vec2 cell = vec2((q.x + landHash(vec2(row, 3.0)) * 64.0) / 64.0, q.y / 46.0);
+    vec2 id = floor(cell);
+    vec2 f = fract(cell);
+    float crop = landHash(id);
+    float other = landHash(id + 31.7);
+    vec3 grown = crop < 0.24 ? uCrop[0] : crop < 0.46 ? uCrop[1] : crop < 0.62 ? uCrop[2] : crop < 0.84 ? uCrop[3] : uCrop[4];
+    grown *= 0.88 + 0.24 * other;
+    // Its rows, along the field or across it; too far off to tell apart, they are left out.
+    float phase = (other < 0.5 ? q.x : q.y) * (crop >= 0.46 && crop < 0.62 ? 1.75 : 2.6);
+    float rows = sin(phase) * (1.0 - smoothstep(0.9, 2.4, fwidth(phase)));
+    grown *= 1.0 + 0.2 * rows;
+    grown *= mix(vec3(1.0), (crop >= 0.46 && crop < 0.62) ? earth : grass, 0.7);
+    // The footpath round it.
+    vec2 edge = min(f, 1.0 - f) * vec2(64.0, 46.0);
+    float path = 1.0 - smoothstep(0.8, 2.0 + 0.004 * length(p), min(edge.x, edge.y));
+    grown = mix(grown, uCrop[5] * earth, path);
+    ground = mix(ground, grown, vMade.w);
+  }
+  diffuseColor.rgb = ground * vLit * 0.6;
+}`;
+
 AFRAME.registerComponent('formsland', {
   schema: {
     /** Where the sun is, as a direction from the land: the same as the place's sun. */
-    sun: { type: 'vec3', default: { x: 14, y: 10, z: 9 } },
+    sun: { type: 'vec3', default: { x: 16, y: 12, z: 9 } },
     acts: { type: 'array', default: ACTS },
     seed: { type: 'number', default: 8 },
   },
 
   init() {
+    this.sun = new THREE.Vector3(this.data.sun.x, this.data.sun.y, this.data.sun.z).normalize();
+    this.peaks = [];
     this.build();
-    this.plant();
+    this.plant().catch((problem) => console.warn('formsland: could not plant the land', problem));
   },
 
   build() {
-    const R = rings(), A = angles(224);
+    const R = rings(), A = angles(216);
     const nr = R.length, na = A.length;
     const count = nr * na;
     const position = new Float32Array(count * 3);
     const colour = new Float32Array(count * 3);
+    const made = new Float32Array(count * 4);
     const formA = new Float32Array(count * 4);
-    const formB = new Float32Array(count);
-    const uv = new Float32Array(count * 2);
-    const sun = new THREE.Vector3(this.data.sun.x, this.data.sun.y, this.data.sun.z).normalize();
+    const lit = new Float32Array(count);
+    const sun = this.sun;
     const c = new THREE.Color();
+    const mix = new THREE.Vector4();
 
     // First the heights, so slopes and shadows can be read off them.
     const forms = new Array(count);
@@ -224,12 +364,9 @@ AFRAME.registerComponent('formsland', {
         const k = i * na + j;
         const x = Math.sin(A[j]) * R[i], z = -Math.cos(A[j]) * R[i];
         const form = shape(x, z);
-        const h = height(x, z);
         forms[k] = form;
-        position.set([x, h, z], k * 3);
-        uv.set([x / 9, z / 9], k * 2);
-        formA.set([form.mountain, smooth(0, 0.35, form.hill), form.plain, form.desert], k * 4);
-        formB[k] = form.island;
+        position.set([x, height(x, z), z], k * 3);
+        formA.set([smooth(0, 0.3, form.hill), form.plain, form.desert, form.island], k * 4);
       }
     }
 
@@ -246,45 +383,66 @@ AFRAME.registerComponent('formsland', {
     geometry.computeVertexNormals();
     const normal = geometry.getAttribute('normal');
 
-    // Then the colours, darkened where a hill or a mountain stands between the point and the sun.
+    // Then the colours, and the shadow of whatever hill or dune stands between the point and the sun.
     // The sun's line is looked along on a coarse map of the heights, read once: working the
     // land's shape out afresh at every point of every line would take a headset seconds.
     const heights = heightMap();
     for (let k = 0; k < count; k += 1) {
       const x = position[k * 3], h = position[k * 3 + 1], z = position[k * 3 + 2];
-      const slope = 1 - normal.getY(k);
-      colourAt(x, z, h, forms[k], slope, c);
-      let lit = 1;
-      if (Math.hypot(x, z) < 2000) {
-        for (let along = 6; along < 1100; along *= 1.12) {
+      groundAt(x, z, h, forms[k], 1 - normal.getY(k), c, mix);
+      colour.set([c.r, c.g, c.b], k * 3);
+      made.set([mix.x, mix.y, mix.z, mix.w], k * 4);
+      let shade = 1;
+      if (Math.hypot(x, z) < 1150 && h > -1.2) {
+        for (let along = 7; along < 420; along *= 1.14) {
           const y = h + sun.y * along;
-          if (y > 470) break;
-          if (heights.at(x + sun.x * along, z + sun.z * along) > y + 0.5) { lit = 0.42; break; }
+          if (y > 110) break;
+          if (heights.at(x + sun.x * along, z + sun.z * along) > y + 0.6) { shade = 0.62; break; }
         }
       }
-      colour.set([c.r * lit, c.g * lit, c.b * lit], k * 3);
+      // Every slope a little brighter facing the sun and darker turned from it than the light alone
+      // makes it; most of all on the dunes, whose whole shape is their bright side and their dark one.
+      const facing = smooth(0.3, 0.92, normal.getX(k) * sun.x + normal.getY(k) * sun.y + normal.getZ(k) * sun.z);
+      const strong = forms[k].desert;
+      lit[k] = shade * ((0.86 + 0.2 * facing) * (1 - strong) + (0.6 + 0.52 * facing) * strong);
+    }
+    // A shadow's edge is as sharp as the land's points are close: soften it once, so it has no saw teeth.
+    const soft = new Float32Array(count);
+    for (let i = 0; i < nr; i += 1) {
+      for (let j = 0; j < na; j += 1) {
+        const k = i * na + j;
+        const inward = Math.max(0, i - 1) * na + j, outward = Math.min(nr - 1, i + 1) * na + j;
+        soft[k] = (lit[k] * 2 + lit[i * na + ((j + 1) % na)] + lit[i * na + ((j + na - 1) % na)] + lit[inward] + lit[outward]) / 6;
+      }
     }
     geometry.setAttribute('color', new THREE.BufferAttribute(colour, 3));
-    geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    geometry.setAttribute('made', new THREE.BufferAttribute(made, 4));
     geometry.setAttribute('formA', new THREE.BufferAttribute(formA, 4));
-    geometry.setAttribute('formB', new THREE.BufferAttribute(formB, 1));
-    geometry.computeBoundingSphere();
+    geometry.setAttribute('lit', new THREE.BufferAttribute(soft, 1));
 
-    // A photographed ground for the grain of the earth close up: its light and dark only, not its colour.
-    const grain = tiled('drymud_color.jpg', false);
-    const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, map: grain });
-    this.uniforms = { uPickA: { value: new THREE.Vector4() }, uPickB: { value: 0 }, uGlow: { value: GLOW } };
+    const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 });
+    this.uniforms = {
+      uPickA: { value: new THREE.Vector4() },
+      uGlow: { value: GLOW },
+      tGrass: { value: tiled('grass_color.jpg') },
+      tEarth: { value: tiled('earth_color.jpg') },
+      tSand: { value: tiled('sand_color.jpg') },
+      tRock: { value: tiled('rockmoss_color.jpg') },
+      // Mustard in flower, young wheat, ploughed earth, paddy, stubble; and the footpath between fields.
+      uCrop: { value: ['#d9b92c', '#86a83c', '#8f6a48', '#5c8f38', '#c2a964', '#c9b48a'].map(C) },
+    };
     material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, this.uniforms);
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nattribute vec4 formA;\nattribute float formB;\nvarying float vPicked;\nuniform vec4 uPickA;\nuniform float uPickB;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPicked = dot(formA, uPickA) + formB * uPickB;');
+        .replace('#include <common>', `#include <common>${LAND_VERTEX_HEAD}`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>${LAND_VERTEX_BODY}`);
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying float vPicked;\nuniform vec3 uGlow;')
-        // The grain: the picture's brightness round its own middle, so the colour is the land's.
-        .replace('#include <map_fragment>', 'vec4 grainTexel = texture2D( map, vMapUv );\nfloat grain = dot(grainTexel.rgb, vec3(0.333));\ndiffuseColor.rgb *= clamp(1.0 + (grain - 0.42) * 1.5, 0.6, 1.4);')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uGlow * vPicked * 0.55;');
+        .replace('#include <common>', `#include <common>${LAND_FRAGMENT_HEAD}`)
+        .replace('#include <color_fragment>', `#include <color_fragment>${LAND_FRAGMENT_BODY}`)
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uGlow * vPicked * 0.2;');
     };
+    this.landMaterial = material;
+
     // Cut into slices round the child, each its own mesh with its own bounds, so a
     // headset draws only the slices in front of the eyes, not the land behind.
     const land = new THREE.Group();
@@ -310,9 +468,8 @@ AFRAME.registerComponent('formsland', {
         slice.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
         const mesh = new THREE.Mesh(slice, material);
         mesh.castShadow = false;
-        mesh.receiveShadow = true;
+        mesh.receiveShadow = false;
         mesh.userData.castShadow = false;
-        mesh.userData.receiveShadow = true;
         land.add(mesh);
       }
     }
@@ -321,202 +478,514 @@ AFRAME.registerComponent('formsland', {
   },
 
   /**
-   * Trees, each a real model drawn many times in one batch: mango trees on the
-   * plain and the hills, palms along the beach and on the island. They stand
-   * where the plan says the land is, out of the river, the lake and the sea.
+   * Everything that stands on the land: the mountains and the village (real
+   * models), and the trees (a picture of each real tree, stood up many times).
    */
-  plant() {
-    const random = seeded(this.data.seed);
-    const spots = { realmangotreefar: [], realpalm: [] };
-    const free = (x, z) => riverDistance(x, z) > RIVER.width * 1.5
-      && Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz) > 1.5
-      && x - coastX(z) > 25 && Math.hypot(x, z) > 85;
+  async plant() {
+    const load = modelLoader(this.el);
+    const standing = new THREE.Group();
+    this.el.setObject3D('standing', standing);
+    const alive = () => Boolean(this.el.parentNode) && this.el.getObject3D('standing') === standing;
 
-    // Mango trees: in clumps on the plain, along the river, and up the hills.
-    const clumps = [[-30, -140, 30, 5], [40, -260, 35, 4], [-90, -320, 40, 4], [120, -420, 45, 4], [-60, -480, 50, 3], [10, -560, 50, 3],
-      [150, -200, 40, 4], [200, -300, 40, 3], [60, -95, 20, 2]];
-    for (const [cx, cz, spread, n] of clumps) {
-      for (let i = 0; i < n; i += 1) {
-        const a = random() * Math.PI * 2, d = Math.sqrt(random()) * spread;
-        const x = cx + Math.cos(a) * d, z = cz + Math.sin(a) * d;
-        const form = shape(x, z);
-        if (!free(x, z) || form.desert > 0.1 || form.mountain > 0.05) continue;
-        spots.realmangotreefar.push([x, height(x, z), z, 10 + random() * 4]);
+    // The mountains.
+    const mountains = Promise.all([...new Set(MOUNTAINS.map((each) => each.model))].map(async (model) => {
+      const made = await load(model);
+      if (!alive()) return;
+      const stands = MOUNTAINS.filter((each) => each.model === model).map((each) => new THREE.Matrix4().compose(
+        new THREE.Vector3(each.x, each.base, each.z),
+        new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (each.turn * Math.PI) / 180),
+        new THREE.Vector3(each.wide, each.high, each.wide),
+      ));
+      const { cut } = MOUNTAINS.find((each) => each.model === model);
+      for (const copies of copiesOf(made, stands)) {
+        copies.material = copies.material.clone();
+        copies.material.emissive = GLOW.clone();
+        copies.material.emissiveIntensity = 0;
+        copies.material.emissiveMap = null;
+        // Its flat skirt of snow is left out: nothing lower than `cut` is drawn (the land rises under it instead).
+        const uniforms = { uPart: { value: copies.userData.part }, uCut: { value: cut } };
+        copies.material.onBeforeCompile = (shader) => {
+          Object.assign(shader.uniforms, uniforms);
+          shader.vertexShader = shader.vertexShader
+            .replace('#include <common>', '#include <common>\nuniform mat4 uPart;\nvarying vec3 vOwn;')
+            .replace('#include <begin_vertex>', '#include <begin_vertex>\nvOwn = (uPart * vec4(position, 1.0)).xyz;');
+          shader.fragmentShader = shader.fragmentShader
+            .replace('#include <common>', '#include <common>\nuniform float uCut;\nvarying vec3 vOwn;')
+            // The edge it is cut along wanders up and down, as a snow line does.
+            .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (vOwn.y < uCut + 1.6 * sin(vOwn.x * 0.31 + vOwn.z * 0.17) + 1.1 * sin(vOwn.x * 0.83 - vOwn.z * 0.59) + 0.6 * sin(vOwn.z * 1.9 + vOwn.x * 1.3)) discard;');
+        };
+        this.peaks.push(copies.material);
+        standing.add(copies);
       }
-    }
-    // Palms on the island, round its top, and a few along the beach.
-    for (let i = 0; i < 6; i += 1) {
-      const a = (i / 6) * Math.PI * 2 + random() * 0.6, d = ISLAND.radius * (0.15 + random() * 0.4);
-      const x = ISLAND.x + Math.cos(a) * d, z = ISLAND.z + Math.sin(a) * d;
-      spots.realpalm.push([x, height(x, z), z, 13 + random() * 4]);
-    }
-    for (const z of [-130, -280]) {
-      const x = coastX(z) + 14 + random() * 6;
-      spots.realpalm.push([x, height(x, z), z, 12 + random() * 3]);
-    }
+    }));
 
-    const gltf = new THREE.GLTFLoader();
-    const draco = this.el.sceneEl.systems['gltf-model']?.getDRACOLoader?.();
-    if (draco) gltf.setDRACOLoader(draco);
-    const grove = new THREE.Group();
-    this.el.setObject3D('trees', grove);
-    for (const [model, list] of Object.entries(spots)) {
-      if (!list.length) continue;
-      gltf.load(`assets/models/${model}.glb`, (loaded) => {
-        if (!this.el.parentNode) return;
-        const tree = loaded.scene;
-        tree.updateMatrixWorld(true);
-        const tall = new THREE.Box3().setFromObject(tree).getSize(new THREE.Vector3()).y || 1;
-        const up = new THREE.Vector3(0, 1, 0), turn = new THREE.Quaternion();
-        const stands = list.map(([x, y, z, h], i) => new THREE.Matrix4().compose(
-          new THREE.Vector3(x, y - 0.3, z), turn.setFromAxisAngle(up, i * 2.4).clone(), new THREE.Vector3(h / tall, h / tall, h / tall),
-        ));
-        const placed = new THREE.Matrix4();
-        tree.traverse((part) => {
-          if (!part.isMesh) return;
-          const copies = new THREE.InstancedMesh(part.geometry, part.material, stands.length);
-          stands.forEach((spot, i) => copies.setMatrixAt(i, placed.multiplyMatrices(spot, part.matrixWorld)));
-          copies.instanceMatrix.needsUpdate = true;
-          copies.castShadow = false;
-          copies.userData.castShadow = false;
-          copies.computeBoundingSphere();
-          grove.add(copies);
-        });
-      });
-    }
+    // The village: a few houses among the fields.
+    const houses = Promise.all([...new Set(VILLAGE.houses.map(([model]) => model))].map(async (model) => {
+      const made = await load(model);
+      if (!alive()) return;
+      const stands = VILLAGE.houses.filter(([name]) => name === model).map(([, x, z, turn]) => new THREE.Matrix4().compose(
+        new THREE.Vector3(x, height(x, z) - 0.1, z),
+        new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (turn * Math.PI) / 180),
+        new THREE.Vector3(HOUSE_SIZE, HOUSE_SIZE, HOUSE_SIZE),
+      ));
+      for (const copies of copiesOf(made, stands)) standing.add(copies);
+    }));
+
+    // The trees: one picture of each kind, then all of them stood up in one batch.
+    const kinds = Object.keys(TREES);
+    const trees = Promise.all(kinds.map(load)).then((models) => {
+      if (!alive()) return;
+      const pictures = picturesOf(this.el.sceneEl.renderer, models, kinds.map((kind) => TREES[kind]));
+      const list = treeSpots(seeded(this.data.seed), kinds);
+      standing.add(treeShadows(list, this.sun));
+      standing.add(flatTrees(pictures, list));
+    });
+
+    await Promise.all([mountains, houses, trees]);
   },
 
   tick() {
     if (!this.uniforms) return;
     const act = named(this.data.acts);
     const glow = glowNow();
-    const pick = this.uniforms.uPickA.value;
-    pick.set(act === 'mountain' ? glow : 0, act === 'hill' ? glow : 0, act === 'plain' ? glow : 0, act === 'desert' ? glow : 0);
-    this.uniforms.uPickB.value = act === 'island' ? glow : 0;
+    this.uniforms.uPickA.value.set(act === 'hill' ? glow : 0, act === 'plain' ? glow : 0, act === 'desert' ? glow : 0, act === 'island' ? glow : 0);
+    for (const material of this.peaks) material.emissiveIntensity = act === 'mountain' ? glow * 0.16 : 0;
   },
 
-  remove() { takeDown(this.el, ['land', 'trees']); },
+  remove() {
+    takeDown(this.el, ['land', 'standing']);
+    for (const key of ['tGrass', 'tEarth', 'tSand', 'tRock']) this.uniforms?.[key].value.dispose();
+  },
 });
+
+/** How many times its own size a village house is drawn, so it can be seen from the fort. */
+const HOUSE_SIZE = 1.5;
+
+/** A model drawn in several places at once: one batch for each of its parts. */
+function copiesOf(model, stands) {
+  model.updateMatrixWorld(true);
+  const out = [];
+  const placed = new THREE.Matrix4();
+  model.traverse((part) => {
+    if (!part.isMesh) return;
+    const copies = new THREE.InstancedMesh(part.geometry, part.material, stands.length);
+    stands.forEach((spot, i) => copies.setMatrixAt(i, placed.multiplyMatrices(spot, part.matrixWorld)));
+    copies.instanceMatrix.needsUpdate = true;
+    copies.castShadow = false;
+    copies.receiveShadow = false;
+    copies.userData.castShadow = false;
+    copies.computeBoundingSphere();
+    copies.userData.part = part.matrixWorld.clone();
+    out.push(copies);
+  });
+  return out;
+}
+
+/* --------------------------------------------------------------- trees -- */
+
+/**
+ * Each kind of tree: how tall it stands, from and to, in metres, and the
+ * colour its picture is cleared to (its own leaf colour, so its edges do not
+ * go dark).
+ */
+const TREES = {
+  realoakfull: { tall: [7, 11], behind: '#34521f' },
+  realneem: { tall: [6.5, 9.5], behind: '#2f4a22' },
+  realpalm: { tall: [9, 13], behind: '#3f5c26' },
+};
+
+/** Where every tree stands: a list of [x, height of the ground, z, how tall, which kind, how dark]. */
+function treeSpots(random, kinds) {
+  const spots = [];
+  const put = (model, x, z, grow = 1, dark = 1) => {
+    const [low, high] = TREES[model].tall;
+    spots.push([x, height(x, z), z, (low + random() * (high - low)) * grow, kinds.indexOf(model), dark]);
+  };
+  const dry = (x, z) => riverDistance(x, z) > RIVER.width * 1.15 && lakeDistance(x, z) > 1.22 && x - coastX(z) > 26 && Math.hypot(x, z) > ROCK_WIDE + 12;
+  const nearHouse = (x, z) => VILLAGE.houses.some(([, hx, hz]) => Math.hypot(x - hx, z - hz) < 9);
+  /** `count` tries inside a box; a tree stands where `chance` lets it: it answers [which kind, how likely, how much bigger, how dark]. */
+  const scatter = (count, [x0, x1, z0, z1], chance) => {
+    for (let i = 0; i < count; i += 1) {
+      const x = x0 + random() * (x1 - x0), z = z0 + random() * (z1 - z0);
+      const pick = random(), kind = random();
+      if (!dry(x, z)) continue;
+      const model = chance(x, z, shape(x, z), kind);
+      if (model && pick < model[1]) put(model[0], x, z, model[2], model[3]);
+    }
+  };
+
+  // The hills: woods, thick in some places and open grass in others.
+  for (const [hx, hz, , wide] of HILLS) {
+    scatter(Math.round(wide * wide * 0.26), [hx - wide, hx + wide, hz - wide, hz + wide], (x, z, form, kind) => {
+      if (form.hill < 0.03 || form.desert > 0.2) return null;
+      if (Math.hypot(x - MEADOW.x, z - MEADOW.z) < MEADOW.radius) return null; // the goats' meadow
+      const wood = smooth(-0.55, -0.05, fbm(x / 75, z / 75, 61, 2));
+      return [kind < 0.8 ? 'realoakfull' : 'realneem', 0.1 + 0.6 * wood, 0.8, 1.22];
+    });
+  }
+  // The mountains' feet: dark conifer woods. A kilometre off, so each is drawn bigger than life, or it is a dot.
+  scatter(2800, [-560, 980, -1300, -740], (x, z, form, kind) => {
+    if (form.foot < 0.2 || form.desert > 0.1) return null;
+    return [kind < 0.8 ? 'realoakfull' : 'realneem', 0.25 + 0.7 * smooth(-0.3, 0.2, fbm(x / 90, z / 90, 63)), 1.9, 0.95];
+  });
+  // The plain: trees along the footpaths between fields, in small clumps, and thick along the river and round the lake.
+  scatter(1900, [-330, 300, -780, -70], (x, z, form, kind) => {
+    if (form.plain < 0.7) return null;
+    const river = 1 - smooth(RIVER.width * 1.2, RIVER.width * 2.6, riverDistance(x, z));
+    const lake = 1 - smooth(1.25, 1.75, lakeDistance(x, z));
+    const clump = smooth(0.4, 0.58, fbm(x / 38, z / 38, 67));
+    return [kind < 0.55 ? 'realneem' : 'realoakfull', Math.max(0.03, river * 0.6, lake * 0.5, clump * 0.5)];
+  });
+  // Round the village, shade trees.
+  for (let i = 0; i < 18; i += 1) {
+    const a = random() * Math.PI * 2, d = 14 + random() * 26;
+    const x = VILLAGE.x + Math.cos(a) * d, z = VILLAGE.z + Math.sin(a) * d * 0.7;
+    if (dry(x, z) && !nearHouse(x, z)) put(i % 3 ? 'realneem' : 'realoakfull', x, z);
+  }
+  // Palms: along the beach, and all over the island.
+  for (let z = -90; z > -760; z -= 12 + random() * 22) {
+    const x = coastX(z) + 17 + random() * 12;
+    if (riverDistance(x, z) > RIVER.width * 1.6) put('realpalm', x, z);
+  }
+  for (let i = 0; i < 34; i += 1) {
+    const a = random() * Math.PI * 2, d = ISLAND.radius * Math.sqrt(random()) * 0.74;
+    const x = ISLAND.x + Math.cos(a) * d, z = ISLAND.z + Math.sin(a) * d;
+    if (height(x, z) > 2.2 && Math.hypot(x - ISLAND.x + 8, z - ISLAND.z - 6) > 9) put('realpalm', x, z, 1.15);
+  }
+  return spots;
+}
+
+/** How many dots wide and tall each tree's picture is. */
+const PICTURE = 256;
+
+/**
+ * A picture of each model, side by side in one sheet, each taken once from
+ * where the fort sees it (a little from above, the sun on its right): what
+ * `flatTrees` stands up in its place.
+ */
+function picturesOf(renderer, models, looks) {
+  const fine = renderer.extensions.has('EXT_color_buffer_half_float') || renderer.extensions.has('EXT_color_buffer_float');
+  const target = new THREE.WebGLRenderTarget(PICTURE * models.length, PICTURE, {
+    type: fine ? THREE.HalfFloatType : THREE.UnsignedByteType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter,
+  });
+  target.scissorTest = true;
+  // Taken without disturbing what the scene is drawing: everything is put back after.
+  const was = { target: renderer.getRenderTarget(), xr: renderer.xr.enabled, colour: renderer.getClearColor(new THREE.Color()), alpha: renderer.getClearAlpha(), shadows: renderer.shadowMap.autoUpdate };
+  renderer.xr.enabled = false;
+  renderer.shadowMap.autoUpdate = false;
+  const across = models.map((model, i) => {
+    model.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3()), middle = box.getCenter(new THREE.Vector3());
+    const wide = Math.max(size.x, size.z) * 1.04, tall = size.y * 1.02;
+    const scene = new THREE.Scene();
+    scene.add(model);
+    scene.add(new THREE.HemisphereLight('#e6f0fa', '#7d8a4c', 1.5));
+    const sun = new THREE.DirectionalLight('#fff3df', 3.2);
+    sun.position.set(7, 6, 3);
+    scene.add(sun);
+    const camera = new THREE.OrthographicCamera(-wide / 2, wide / 2, tall / 2, -tall / 2, 0.1, 200);
+    const TILT = 0.14;
+    camera.position.set(middle.x, middle.y + Math.sin(TILT) * 60, middle.z + Math.cos(TILT) * 60);
+    camera.lookAt(middle);
+    target.viewport.set(i * PICTURE, 0, PICTURE, PICTURE);
+    target.scissor.set(i * PICTURE, 0, PICTURE, PICTURE);
+    renderer.setRenderTarget(target);
+    renderer.setClearColor(new THREE.Color(looks[i].behind), 0);
+    renderer.clear();
+    renderer.render(scene, camera);
+    scene.remove(model);
+    model.traverse((part) => {
+      part.geometry?.dispose();
+      for (const material of [].concat(part.material ?? [])) {
+        for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
+        material.dispose();
+      }
+    });
+    return wide / tall;
+  });
+  renderer.setRenderTarget(was.target);
+  renderer.setClearColor(was.colour, was.alpha);
+  renderer.xr.enabled = was.xr;
+  renderer.shadowMap.autoUpdate = was.shadows;
+  return { target, across };
+}
+
+/**
+ * Every tree: its kind's picture stood up at its spot, turned to face the
+ * fort, a little its own green. Drawn furthest first, so each tree's soft edge
+ * lies over the trees behind it; the child never moves, so the order holds.
+ */
+function flatTrees({ target, across }, list) {
+  const sorted = [...list].sort((a, b) => Math.hypot(b[0], b[2]) - Math.hypot(a[0], a[2]));
+  const card = new THREE.PlaneGeometry(1, 1);
+  card.translate(0, 0.5, 0);
+  const which = new Float32Array(sorted.length);
+  const material = new THREE.MeshBasicMaterial({ map: target.texture, transparent: true, depthWrite: false, side: THREE.DoubleSide, alphaTest: 0.04 });
+  const kinds = across.length;
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float which;')
+      .replace('#include <uv_vertex>', `#include <uv_vertex>\nvMapUv = vec2((which + 0.012 + 0.976 * uv.x) / ${kinds.toFixed(1)}, uv.y);`);
+  };
+  const trees = new THREE.InstancedMesh(card, material, sorted.length);
+  const at = new THREE.Vector3(), turn = new THREE.Quaternion(), size = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), placed = new THREE.Matrix4();
+  const tint = new THREE.Color();
+  sorted.forEach(([x, y, z, tall, kind, dark], i) => {
+    at.set(x, y - 0.2 + (Math.hypot(x, z) > 700 ? 2.5 : 0), z);
+    turn.setFromAxisAngle(up, Math.atan2(-x, -z));
+    // Every other one is the picture the other way round, so a wood is not one tree over and over.
+    size.set(tall * across[kind] * (noise(x / 2.3, z / 2.3, 75) > 0 ? 1 : -1), tall, 1);
+    trees.setMatrixAt(i, placed.compose(at, turn, size));
+    which[i] = kind;
+    const shade = (0.74 + 0.3 * (0.5 + 0.5 * noise(x / 9, z / 9, 71))) * dark;
+    trees.setColorAt(i, tint.setRGB(shade * (0.98 + 0.1 * noise(x / 3, z / 3, 73)), shade, shade * 0.9));
+  });
+  card.setAttribute('which', new THREE.InstancedBufferAttribute(which, 1));
+  trees.instanceMatrix.needsUpdate = true;
+  trees.instanceColor.needsUpdate = true;
+  trees.castShadow = false;
+  trees.receiveShadow = false;
+  trees.userData.castShadow = false;
+  trees.frustumCulled = false;
+  trees.renderOrder = 3;
+  trees.userData.picture = target;
+  return trees;
+}
+
+/** A soft round dark spot, for the shadow under a tree. */
+function shadowSpot() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 64; canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  const fade = ctx.createRadialGradient(32, 32, 4, 32, 32, 31);
+  fade.addColorStop(0, 'rgba(0,0,0,0.5)');
+  fade.addColorStop(0.55, 'rgba(0,0,0,0.38)');
+  fade.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(canvas);
+}
+
+/** Every tree's shadow: a dark spot lying on the ground, stretched away from the sun. */
+function treeShadows(list, sun) {
+  const card = new THREE.PlaneGeometry(1, 1);
+  card.rotateX(-Math.PI / 2);
+  const material = new THREE.MeshBasicMaterial({ map: shadowSpot(), color: '#1c2a16', transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const near = list.filter(([x, , z]) => Math.hypot(x, z) < 560);
+  const shadows = new THREE.InstancedMesh(card, material, near.length);
+  const away = new THREE.Vector3(-sun.x, 0, -sun.z).normalize();
+  const long = Math.min(1.9, Math.hypot(sun.x, sun.z) / sun.y);
+  const at = new THREE.Vector3(), turn = new THREE.Quaternion(), lie = new THREE.Quaternion(), size = new THREE.Vector3(), placed = new THREE.Matrix4();
+  const up = new THREE.Vector3(0, 1, 0), slope = new THREE.Vector3();
+  const heading = Math.atan2(away.x, away.z);
+  near.forEach(([x, , z, tall], i) => {
+    const reach = tall * long * 0.5;
+    const cx = x + away.x * reach * 0.8, cz = z + away.z * reach * 0.8;
+    const y = height(cx, cz);
+    // Laid along the slope of the ground under it.
+    slope.set(height(cx - 3, cz) - height(cx + 3, cz), 6, height(cx, cz - 3) - height(cx, cz + 3)).normalize();
+    lie.setFromUnitVectors(up, slope);
+    turn.setFromAxisAngle(up, heading).premultiply(lie);
+    at.set(cx, y + 0.35, cz);
+    size.set(tall * 0.62, 1, tall * 0.5 + reach * 1.5);
+    shadows.setMatrixAt(i, placed.compose(at, turn, size));
+  });
+  shadows.instanceMatrix.needsUpdate = true;
+  shadows.castShadow = false;
+  shadows.receiveShadow = false;
+  shadows.userData.castShadow = false;
+  shadows.frustumCulled = false;
+  shadows.renderOrder = 2;
+  return shadows;
+}
 
 /* --------------------------------------------------------------- water -- */
 
-/** A flat ribbon along a line, `width(i)` wide at point i, at height `y(i)`. */
-function ribbon(line, width, y) {
-  const positions = [], uvs = [], index = [];
-  let run = 0;
-  line.forEach(([x, z], i) => {
-    const [px, pz] = line[Math.max(0, i - 1)], [nx, nz] = line[Math.min(line.length - 1, i + 1)];
-    let dx = nx - px, dz = nz - pz;
-    const l = Math.hypot(dx, dz) || 1;
-    dx /= l; dz /= l;
-    if (i) run += Math.hypot(x - line[i - 1][0], z - line[i - 1][1]);
-    const w = width(i) / 2;
-    positions.push(x - dz * w, y(i), z + dx * w, x + dz * w, y(i), z - dx * w);
-    uvs.push(0, run / 8, (w * 2) / 8, run / 8);
-    if (i) {
-      const a = (i - 1) * 2;
-      index.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
-    }
+/** Ripples for the water to catch the sky with: many small waves crossing, drawn so the picture joins itself at its edges. */
+function ripplePicture() {
+  const N = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = N; canvas.height = N;
+  const ctx = canvas.getContext('2d');
+  const image = ctx.createImageData(N, N);
+  const random = seeded(31);
+  const waves = Array.from({ length: 22 }, (_, i) => {
+    const kx = Math.round((random() * 2 - 1) * (4 + i)), ky = Math.round((random() * 2 - 1) * (4 + i * 1.2)) || 5;
+    return { kx, ky, phase: random() * Math.PI * 2, high: 1 / (1 + 0.07 * (kx * kx + ky * ky)) };
   });
+  for (let y = 0; y < N; y += 1) {
+    for (let x = 0; x < N; x += 1) {
+      let dx = 0, dy = 0;
+      for (const { kx, ky, phase, high } of waves) {
+        const lean = Math.cos(((kx * x + ky * y) / N) * Math.PI * 2 + phase) * high;
+        dx += lean * kx; dy += lean * ky;
+      }
+      const nx = -dx * 0.3, ny = -dy * 0.3, l = Math.hypot(nx, ny, 1);
+      image.data.set([(nx / l * 0.5 + 0.5) * 255, (ny / l * 0.5 + 0.5) * 255, (1 / l * 0.5 + 0.5) * 255, 255], (y * N + x) * 4);
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  return canvas;
+}
+
+function rippled(canvas, every) {
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.anisotropy = 8;
+  texture.userData.every = every;
+  return texture;
+}
+
+/**
+ * Water: coloured by how deep it is at each point (`depth`, metres, given for
+ * every corner of its shape), clear at its very edge so it has no hard line
+ * against the sand, white where waves lap a beach, and a mirror for the sky.
+ */
+function waterLook({ shallow, deep, clears = 0.4, foam = 0, ripples, strength = 0.4, split = false }) {
+  const material = new THREE.MeshStandardMaterial({
+    color: '#ffffff', roughness: 0.32, metalness: 0, normalMap: ripples, normalScale: new THREE.Vector2(strength, strength), envMapIntensity: 1.5, transparent: true,
+  });
+  const uniforms = {
+    uShallow: { value: C(shallow) }, uDeep: { value: C(deep) }, uClears: { value: clears }, uFoam: { value: foam }, uTime: { value: 0 },
+    uLit: { value: 0 }, uLitFar: { value: 0 }, uGlow: { value: GLOW },
+  };
+  material.userData.uniforms = uniforms;
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float depth;\nvarying float vDepth;\nvarying vec2 vAt;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvDepth = depth;\nvAt = (modelMatrix * vec4(position, 1.0)).xz;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vDepth;\nvarying vec2 vAt;\nuniform vec3 uShallow;\nuniform vec3 uDeep;\nuniform float uClears;\nuniform float uFoam;\nuniform float uTime;\nuniform float uLit;\nuniform float uLitFar;\nuniform vec3 uGlow;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+{
+  float d = max(vDepth, 0.0);
+  diffuseColor.rgb = mix(uShallow, uDeep, 1.0 - exp(-d * uClears));
+  diffuseColor.a = smoothstep(0.0, 0.3, d);
+  // Waves lapping the beach: white lines that run in to the shore and fade.
+  float wobble = sin(vAt.x * 0.071 + vAt.y * 0.043) + 0.6 * sin(vAt.x * 0.19 - vAt.y * 0.13);
+  float lap = sin(d * 4.4 + uTime * 1.1 + wobble);
+  float white = smoothstep(0.62, 0.96, lap) * (1.0 - smoothstep(0.25, 1.9, d)) + (1.0 - smoothstep(0.05, 0.42, d)) * 0.8;
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97), clamp(white, 0.0, 1.0) * uFoam);
+}`)
+      // Ripples at three sizes laid over each other, each turned a different way, so the same wave is never seen twice.
+      .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replace(
+        'texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0',
+        '( texture2D( normalMap, vNormalMapUv ).xyz + texture2D( normalMap, mat2( 0.8, -0.6, 0.6, 0.8 ) * vNormalMapUv * 0.413 + vec2( 0.31, 0.57 ) ).xyz + texture2D( normalMap, mat2( 0.47, 0.883, -0.883, 0.47 ) * vNormalMapUv * 0.137 + vec2( 0.13, 0.81 ) ).xyz ) * 0.66667 - 1.0',
+      ))
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+${split ? 'float outer = smoothstep(560.0, 820.0, length(vAt));\ntotalEmissiveRadiance += uGlow * (uLit * (1.0 - outer) + uLitFar * outer) * 0.1;' : 'totalEmissiveRadiance += uGlow * uLit * 0.12;'}`);
+  };
+  return material;
+}
+
+/** A shape from points and their depths, in rows of the same length. */
+function sheet(points, perRow, every) {
+  const positions = [], uvs = [], depths = [], index = [];
+  points.forEach(([x, y, z, depth]) => {
+    positions.push(x, y, z);
+    uvs.push(x / every, z / every);
+    depths.push(depth);
+  });
+  const rows = points.length / perRow;
+  for (let j = 0; j < rows - 1; j += 1) {
+    for (let i = 0; i < perRow - 1; i += 1) {
+      const a = j * perRow + i, b = a + 1, c = a + perRow, d = c + 1;
+      index.push(a, c, b, b, c, d);
+    }
+  }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setAttribute('depth', new THREE.Float32BufferAttribute(depths, 1));
   geometry.setIndex(index);
   geometry.computeVertexNormals();
   return geometry;
-}
-
-function waterLook(color, ripples, glowing) {
-  const material = new THREE.MeshStandardMaterial({
-    color, roughness: 0.08, metalness: 0.1, normalMap: ripples, normalScale: new THREE.Vector2(0.45, 0.45), envMapIntensity: 2.2,
-    emissive: GLOW, emissiveIntensity: 0,
-  });
-  if (glowing) {
-    // The sea and the ocean are one sheet: the sea near the shore, the ocean far out.
-    material.onBeforeCompile = (shader) => {
-      Object.assign(shader.uniforms, glowing);
-      shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying float vOut;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvOut = length(position.xz);');
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying float vOut;\nuniform float uSea;\nuniform float uOcean;\nuniform vec3 uGlow;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat outer = smoothstep(620.0, 900.0, vOut);\ntotalEmissiveRadiance += uGlow * (uSea * (1.0 - outer) + uOcean * outer) * 0.45;');
-    };
-  }
-  return material;
 }
 
 AFRAME.registerComponent('formswater', {
   schema: {
     acts: { type: 'array', default: ACTS },
     /** Metres a second the river's ripples run downstream. */
-    flow: { type: 'number', default: 1.2 },
+    flow: { type: 'number', default: 1.6 },
   },
 
   init() {
-    this.ripples = tiled('sand_normal.jpg', false);
-    this.waves = tiled('sand_normal.jpg', false);
-    this.seaGlow = { uSea: { value: 0 }, uOcean: { value: 0 }, uGlow: { value: GLOW } };
+    const picture = ripplePicture();
+    this.waves = rippled(picture, 44);
+    this.still = rippled(picture, 26);
+    this.running = rippled(picture, 14);
     const water = new THREE.Group();
 
-    // The sea: from the coast out to the horizon. Its land edge is a few metres in under the beach.
+    // The sea: from just under the beach out to the horizon. Fine near the shore and round the island, where its colour changes; coarse beyond.
+    const out = [-7, 0, 5, 11, 18, 26, 35, 46, 58, 72, 88, 106, 126, 150, 178, 210, 250, 310, 400, 560, 900, 1700, 4600];
     const rows = [];
-    for (let z = 700; z > -4200;) {
+    for (let z = 700; z > -4400;) {
       rows.push(z);
-      z -= Math.max(4, Math.abs(z) * 0.04);
+      z -= Math.max(8, Math.abs(z + 300) * 0.08);
     }
-    const positions = [], uvs = [], index = [];
-    rows.forEach((z, i) => {
-      const edge = coastX(z) + 6;
-      positions.push(-4500, 0, z, edge, 0, z);
-      uvs.push(-4500 / 14, z / 14, edge / 14, z / 14);
-      if (i) {
-        const a = (i - 1) * 2;
-        index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    const seaPoints = [];
+    for (const z of rows) {
+      const edge = coastX(z);
+      for (const s of out) {
+        const x = edge - s;
+        seaPoints.push([x, 0, z, SEA_LEVEL - height(x, z)]);
       }
-    });
-    const seaShape = new THREE.BufferGeometry();
-    seaShape.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    seaShape.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-    seaShape.setIndex(index);
-    seaShape.computeVertexNormals();
-    const sea = new THREE.Mesh(seaShape, waterLook('#1f5f7c', this.waves, this.seaGlow));
-    sea.position.y = SEA_LEVEL;
-    water.add(sea);
+    }
+    // Its own front faces up: the rows run away from the child and the columns to the left.
+    this.sea = new THREE.Mesh(sheet(seaPoints, out.length, 44), waterLook({ shallow: '#4fb3a6', deep: '#0f456e', clears: 0.4, foam: 1, ripples: this.waves, strength: 0.028, split: true }));
+    this.sea.material.side = THREE.DoubleSide;
+    this.sea.position.y = SEA_LEVEL;
+    water.add(this.sea);
 
-    // The lake: an oval a little bigger than its cut, so its edge is under the bank.
-    const lakeShape = new THREE.CircleGeometry(1, 64);
-    lakeShape.rotateX(-Math.PI / 2);
-    lakeShape.scale(LAKE.rx * 1.12, 1, LAKE.rz * 1.12);
-    const lakeUv = lakeShape.getAttribute('uv');
-    const lakeAt = lakeShape.getAttribute('position');
-    for (let i = 0; i < lakeAt.count; i += 1) lakeUv.setXY(i, lakeAt.getX(i) / 8, lakeAt.getZ(i) / 8);
-    this.lake = new THREE.Mesh(lakeShape, waterLook('#2d6a73', this.waves));
-    this.lake.position.set(LAKE.x, LAKE_LEVEL, LAKE.z);
+    // The lake: rings from its middle out to a little past its shore, so its edge is under the bank.
+    const lakePoints = [];
+    const AROUND = 56;
+    for (const k of [0.02, 0.3, 0.55, 0.75, 0.9, 1.0, 1.1, 1.22]) {
+      for (let i = 0; i <= AROUND; i += 1) {
+        const a = (i / AROUND) * Math.PI * 2;
+        const x = LAKE.x + Math.cos(a) * LAKE.rx * k, z = LAKE.z + Math.sin(a) * LAKE.rz * k;
+        lakePoints.push([x, 0, z, LAKE_LEVEL - height(x, z)]);
+      }
+    }
+    this.lake = new THREE.Mesh(sheet(lakePoints, AROUND + 1, 26), waterLook({ shallow: '#5fae9c', deep: '#16566e', clears: 0.55, foam: 0.25, ripples: this.still, strength: 0.035 }));
+    this.lake.material.side = THREE.DoubleSide;
+    this.lake.position.y = LAKE_LEVEL;
     water.add(this.lake);
 
-    // The river: narrow where it comes down the mountain, full width on the plain,
+    // The river: narrow where it comes down from the mountains, full width on the plain,
     // and down to the sea's level where it runs into it.
     const line = RIVER_LINE;
-    const length = [0];
-    for (let i = 1; i < line.length; i += 1) length.push(length[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
-    const total = length[length.length - 1];
-    const ys = line.map(([x, z], i) => {
-      const above = shape(x, z).h - 0.9;
-      const toSea = smooth(total - 40, total, length[i]);
-      // Coming down the mountain it runs a little proud of its bed, so the falls are not lost in it.
-      return (above > 0 ? above + 1.2 : Math.max(-0.9, above)) * (1 - toSea) + SEA_LEVEL * toSea + 0.05;
+    const length = RIVER_ALONG, ys = RIVER_LEVEL;
+    const ACROSS = [-1, -0.72, -0.38, 0, 0.38, 0.72, 1];
+    // It ends where it meets the sea, thinning away to nothing over its last metres, so no end of it lies on the sea.
+    const mouth = line.findIndex(([x, z]) => x < coastX(z) - 2);
+    const last = mouth < 0 ? line.length - 1 : mouth;
+    const riverPoints = [];
+    line.slice(0, last + 1).forEach(([x, z], i) => {
+      const [px, pz] = line[Math.max(0, i - 1)], [nx, nz] = line[Math.min(line.length - 1, i + 1)];
+      const l = Math.hypot(nx - px, nz - pz) || 1;
+      const sx = -(nz - pz) / l, sz = (nx - px) / l;
+      const half = RIVER.width * (0.5 + 0.42 * smooth(0, 260, length[i]));
+      for (const k of ACROSS) {
+        const ax = x + sx * half * k, az = z + sz * half * k;
+        riverPoints.push([ax, ys[i], az, Math.min(3, ys[i] - height(ax, az)) * smooth(length[last], length[last] - 34, length[i])]);
+      }
     });
-    // Smooth the climb down the mountain, so the water never runs uphill.
-    for (let i = ys.length - 2; i >= 0; i -= 1) ys[i] = Math.max(ys[i], ys[i + 1]);
-    const width = (i) => RIVER.width * 1.9 * (0.35 + 0.65 * smooth(0, 160, length[i]));
-    this.river = new THREE.Mesh(ribbon(line, width, (i) => ys[i]), waterLook('#2f6f88', this.ripples));
+    const riverShape = sheet(riverPoints, ACROSS.length, 14);
+    // Its ripples run along it, not across the land: one turn of the picture every 14 metres downstream.
+    const riverUv = riverShape.getAttribute('uv');
+    line.slice(0, last + 1).forEach((_, i) => ACROSS.forEach((k, n) => riverUv.setXY(i * ACROSS.length + n, (k * RIVER.width) / 14, length[i] / 14)));
+    this.river = new THREE.Mesh(riverShape, waterLook({ shallow: '#68b3a0', deep: '#185a7c', clears: 0.6, foam: 0.3, ripples: this.running, strength: 0.09 }));
+    this.river.material.side = THREE.DoubleSide;
     water.add(this.river);
 
     water.traverse((part) => {
       if (!part.isMesh) return;
       part.castShadow = false;
-      part.receiveShadow = true;
+      part.receiveShadow = false;
       part.userData.castShadow = false;
     });
     this.el.setObject3D('water', water);
@@ -524,21 +993,27 @@ AFRAME.registerComponent('formswater', {
 
   tick(time, dt) {
     const step = Math.min(dt || 16, 100) / 1000;
-    this.ripples.offset.y -= step * (this.data.flow / 8);
-    this.waves.offset.x += step * 0.012;
-    this.waves.offset.y += step * 0.02;
+    this.running.offset.y -= step * (this.data.flow / 14);
+    this.waves.offset.x += step * 0.011;
+    this.waves.offset.y += step * 0.019;
+    this.still.offset.x += step * 0.006;
+    this.still.offset.y -= step * 0.004;
     const act = named(this.data.acts);
     const glow = glowNow();
-    this.seaGlow.uSea.value = act === 'sea' ? glow : 0;
-    this.seaGlow.uOcean.value = act === 'ocean' ? glow : 0;
-    this.lake.material.emissiveIntensity = act === 'lake' ? glow * 0.4 : 0;
-    this.river.material.emissiveIntensity = act === 'river' ? glow * 0.5 : 0;
+    const seconds = time / 1000;
+    for (const [mesh, lit, far] of [[this.sea, act === 'sea', act === 'ocean'], [this.lake, act === 'lake', false], [this.river, act === 'river', false]]) {
+      const uniforms = mesh.material.userData.uniforms;
+      uniforms.uTime.value = seconds;
+      uniforms.uLit.value = lit ? glow : 0;
+      uniforms.uLitFar.value = far ? glow : 0;
+    }
   },
 
   remove() {
     takeDown(this.el, ['water']);
-    this.ripples?.dispose();
     this.waves?.dispose();
+    this.still?.dispose();
+    this.running?.dispose();
   },
 });
 
@@ -617,7 +1092,7 @@ AFRAME.registerComponent('formsbastion', {
 
     // The battlement behind: a low wall, and stone teeth (merlons) along it.
     const blockStone = tiled('paving_color.jpg');
-    const block = new THREE.MeshStandardMaterial({ map: blockStone, normalMap: stoneNormal, color: '#c9976a', roughness: 0.95 });
+    const block = new THREE.MeshStandardMaterial({ map: blockStone, normalMap: stoneNormal, color: '#e0bd92', roughness: 0.95 });
     const wallFrom = Math.PI * 0.68, wallTo = Math.PI * 1.32;
     const pieces = 9;
     for (let i = 0; i < pieces; i += 1) {
@@ -645,4 +1120,3 @@ AFRAME.registerComponent('formsbastion', {
 
   remove() { takeDown(this.el, ['bastion']); },
 });
-

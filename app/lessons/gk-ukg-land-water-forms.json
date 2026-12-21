@@ -2,12 +2,12 @@
   "id": "gk-ukg-land-water-forms",
   "template": "identify",
   "stage": "burjnazara",
-  "notes": "Land and water forms, seen from an old fort high on a hill (app/stages/burjnazara.json). The child stands on the roof of a stone bastion and is never moved. \"Hello kids!\" first, with LAND AND WATER over the view. Then one form a step: it glows while an arrow points down at it and its name hangs over it in solid letters and in Hindi, and something that lives there does what the voice says. MOUNTAIN, far ahead, snow on top, two eagles circling in front. HILL, on the right, goats walking on it. PLAIN, down in front, fields and a tractor ploughing. DESERT, far right, golden dunes and a camel walking. RIVER, winding across the plain from the mountains to the sea, a boat drifting down it. LAKE, on the plain, a rowing boat on it. SEA, on the left, two sailing boats. ISLAND, in the sea, with a lighthouse. OCEAN, far out to the left, a ship crossing it. Last, all of it together. What has come stays, so the land fills with life step by step. The land and its glow are app/src/builders/landforms.js, its shape app/src/builders/landforms-plan.js. Words, names and living things come from tools/build/landforms.js: change them there.",
+  "notes": "Land and water forms, seen from an old fort high on a rock by the sea (app/stages/burjnazara.json). The child stands on the roof of a stone bastion and is never moved, and never has to turn: every form is in front, inside 40 degrees to each side. \"Hello kids!\" first, with LAND AND WATER in the sky over the mountains. Then one form a step: it brightens a little while an arrow points down at it and its name hangs over it in solid letters and in Hindi, and something that lives there does what the voice says. MOUNTAIN, far ahead, real snow mountains over wooded foothills, two eagles circling in front. HILL, a little to the right, wooded, goats on its grass. PLAIN, down in front, fields of mustard, wheat and paddy with a village, and a tractor working. DESERT, further right, golden dunes to the horizon and a camel walking. RIVER, winding across the plain from the mountains' feet to the sea, a boat drifting down it. LAKE, at the foot of the hills, a rowing boat on it. SEA, on the left, two sailing boats. ISLAND, in the sea, with palms and a lighthouse. OCEAN, far out to the left, a ship crossing it. Last, all of it together. What has come stays, so the land fills with life step by step. The land and how it is drawn are app/src/builders/landforms.js, its shape app/src/builders/landforms-plan.js. Words, names and living things come from tools/build/landforms.js: change them there.",
   "budget": {
     "triangles": 140000,
     "drawCalls": 90,
     "distinctProps": 10,
-    "why": "What the checker counts is the living things and the lighthouse, each drawn several times life size so it can be seen from the fort: two eagles, three goats, a tractor (10,000 triangles, shown only on the plain step), a camel (26,000 triangles, shown only on the desert step), two kinds of boat, two sailing boats and a ship. None throws a shadow, because the sun's shadows reach only the bastion. Not in its sum, because they are built and not placed: the land (one mesh of about 50,000 triangles, from the rock under the fort to the horizon), its trees (mango trees and palms, each kind one batch, about 30,000 together), the water and the bastion. Ten kinds of model, where a place is allowed four, because each form has its own life: that is what tells a child the sea is sailed on and the desert walked over."
+    "why": "What the checker counts is the living things and the lighthouse, each drawn several times life size so it can be seen from the fort: two eagles, three goats, a tractor (10,000 triangles, shown only on the plain step), a camel (26,000 triangles, shown only on the desert step), two kinds of boat, two sailing boats and a ship. None throws a shadow, because the sun's shadows reach only the bastion. Not in its sum, because they are built and not placed (measured in the browser, the whole view is 120,000 to 170,000 triangles a frame, most on the camel's step): the land (one mesh of about 56,000 triangles, cut into slices so only what is in front is drawn, about 35,000), three snow mountains (real models, 20,000 together), the village's six houses (4,300), the water (8,000), the bastion (4,000), and about 5,000 trees, which cost 2 triangles each because each is a picture of a real tree stood up facing the fort, with 2 more for its shadow. Ten kinds of model, where a place is allowed four, because each form has its own life: that is what tells a child the sea is sailed on and the desert walked over."
   },
   "objects": [
     {
@@ -25,7 +25,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-14.376 3.956 -46",
+      "position": "-14.376 28.456 -46",
       "rotation": "0 0 0"
     },
     {
@@ -43,7 +43,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.661 3.956 -46",
+      "position": "-1.661 28.456 -46",
       "rotation": "0 0 0"
     },
     {
@@ -61,7 +61,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "12.715 3.956 -46",
+      "position": "12.715 28.456 -46",
       "rotation": "0 0 0"
     },
     {
@@ -74,7 +74,7 @@
         "height": 3.22,
         "card": "#fff3b0"
       },
-      "position": "0 0 -46",
+      "position": "0 24.5 -46",
       "rotation": "0 0 0",
       "arrive": "pop"
     },
@@ -84,10 +84,10 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "length": 78.959,
+        "length": 91.706,
         "from": 90
       },
-      "position": "230 383.525 -900"
+      "position": "79 480 -1076"
     },
     {
       "id": "wordMountain",
@@ -104,8 +104,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "148.559 377.456 -581.318",
-      "rotation": "0 -14.335 0"
+      "position": "43.934 396.92 -598.389",
+      "rotation": "0 -4.199 0"
     },
     {
       "id": "hindiMountain",
@@ -117,8 +117,8 @@
         "height": 42,
         "card": "#fff3b0"
       },
-      "position": "148.559 325.856 -581.318",
-      "rotation": "0 -14.335 0",
+      "position": "43.934 345.32 -598.389",
+      "rotation": "0 -4.199 0",
       "arrive": "pop"
     },
     {
@@ -127,7 +127,7 @@
       "scale": "9 9 9",
       "contact": false,
       "castShadow": false,
-      "position": "104 38 -300",
+      "position": "48.037 16 -229.685",
       "perform": {
         "bank": 0.5,
         "loop": [0, 26],
@@ -139,19 +139,19 @@
           {"t": 0, "move": "soar"}
         ],
         "path": [
-          {"t": 0, "at": [104, 38, -300]},
-          {"t": 2.167, "at": [99.445, 39.732, -283]},
-          {"t": 4.333, "at": [87, 39.732, -270.555]},
-          {"t": 6.5, "at": [70, 38, -266]},
-          {"t": 8.667, "at": [53, 36.268, -270.555]},
-          {"t": 10.833, "at": [40.555, 36.268, -283]},
-          {"t": 13, "at": [36, 38, -300]},
-          {"t": 15.167, "at": [40.555, 39.732, -317]},
-          {"t": 17.333, "at": [53, 39.732, -329.445]},
-          {"t": 19.5, "at": [70, 38, -334]},
-          {"t": 21.667, "at": [87, 36.268, -329.445]},
-          {"t": 23.833, "at": [99.445, 36.268, -317]},
-          {"t": 26, "at": [104, 38, -300]}
+          {"t": 0, "at": [48.037, 16, -229.685]},
+          {"t": 2.167, "at": [43.214, 17.732, -211.685]},
+          {"t": 4.333, "at": [30.037, 17.732, -198.508]},
+          {"t": 6.5, "at": [12.037, 16, -193.685]},
+          {"t": 8.667, "at": [-5.963, 14.268, -198.508]},
+          {"t": 10.833, "at": [-19.14, 14.268, -211.685]},
+          {"t": 13, "at": [-23.963, 16, -229.685]},
+          {"t": 15.167, "at": [-19.14, 17.732, -247.685]},
+          {"t": 17.333, "at": [-5.963, 17.732, -260.862]},
+          {"t": 19.5, "at": [12.037, 16, -265.685]},
+          {"t": 21.667, "at": [30.037, 14.268, -260.862]},
+          {"t": 23.833, "at": [43.214, 14.268, -247.685]},
+          {"t": 26, "at": [48.037, 16, -229.685]}
         ]
       }
     },
@@ -161,7 +161,7 @@
       "scale": "9 9 9",
       "contact": false,
       "castShadow": false,
-      "position": "132.522 50.486 -341.81",
+      "position": "54.259 32.486 -277.896",
       "perform": {
         "bank": 0.5,
         "loop": [0, 32],
@@ -173,19 +173,19 @@
           {"t": 0, "move": "soar"}
         ],
         "path": [
-          {"t": 0, "at": [132.522, 50.486, -341.81]},
-          {"t": 2.667, "at": [115.768, 50.111, -355.665]},
-          {"t": 5.333, "at": [108.187, 51.625, -376.041]},
-          {"t": 8, "at": [111.81, 53.514, -397.478]},
-          {"t": 10.667, "at": [125.665, 53.889, -414.232]},
-          {"t": 13.333, "at": [146.041, 52.375, -421.813]},
-          {"t": 16, "at": [167.478, 50.486, -418.19]},
-          {"t": 18.667, "at": [184.232, 50.111, -404.335]},
-          {"t": 21.333, "at": [191.813, 51.625, -383.959]},
-          {"t": 24, "at": [188.19, 53.514, -362.522]},
-          {"t": 26.667, "at": [174.335, 53.889, -345.768]},
-          {"t": 29.333, "at": [153.959, 52.375, -338.187]},
-          {"t": 32, "at": [132.522, 50.486, -341.81]}
+          {"t": 0, "at": [54.259, 32.486, -277.896]},
+          {"t": 2.667, "at": [35.112, 32.111, -293.731]},
+          {"t": 5.333, "at": [26.448, 33.625, -317.018]},
+          {"t": 8, "at": [30.588, 35.514, -341.517]},
+          {"t": 10.667, "at": [46.423, 35.889, -360.664]},
+          {"t": 13.333, "at": [69.71, 34.375, -369.328]},
+          {"t": 16, "at": [94.209, 32.486, -365.188]},
+          {"t": 18.667, "at": [113.356, 32.111, -349.353]},
+          {"t": 21.333, "at": [122.02, 33.625, -326.066]},
+          {"t": 24, "at": [117.88, 35.514, -301.567]},
+          {"t": 26.667, "at": [102.045, 35.889, -282.42]},
+          {"t": 29.333, "at": [78.758, 34.375, -273.756]},
+          {"t": 32, "at": [54.259, 32.486, -277.896]}
         ]
       }
     },
@@ -195,10 +195,10 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "length": 22.13,
+        "length": 22.74,
         "from": 90
       },
-      "position": "178 19.168 -190"
+      "position": "126 24.255 -236"
     },
     {
       "id": "wordHill",
@@ -207,16 +207,16 @@
       "castShadow": false,
       "params": {
         "char": "HILL",
-        "height": 19.527,
-        "depth": 7.29,
-        "drop": 29.29,
+        "height": 20.065,
+        "depth": 7.491,
+        "drop": 30.097,
         "color": "#2f7d32",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "178 75.04 -190",
-      "rotation": "0 -43.132 0"
+      "position": "126 81.666 -236",
+      "rotation": "0 -28.098 0"
     },
     {
       "id": "hindiHill",
@@ -225,20 +225,20 @@
       "castShadow": false,
       "params": {
         "char": "पहाड़ी",
-        "height": 18.225,
+        "height": 18.727,
         "card": "#fff3b0"
       },
-      "position": "178 52.65 -190",
-      "rotation": "0 -43.132 0",
+      "position": "126 58.659 -236",
+      "rotation": "0 -28.098 0",
       "arrive": "pop"
     },
     {
       "id": "goatOne",
       "model": "realgoat",
-      "scale": "7 7 7",
+      "scale": "10 10 10",
       "contact": false,
       "castShadow": false,
-      "position": "150 -17.805 -160",
+      "position": "97 -39.04 -195",
       "perform": {
         "loop": [0, 40],
         "moves": {
@@ -248,21 +248,21 @@
           {"t": 0, "move": "walk"}
         ],
         "path": [
-          {"t": 0, "at": [150, -17.805, -160]},
-          {"t": 10, "at": [160, -2.195, -170]},
-          {"t": 20, "at": [172, 3.555, -168]},
-          {"t": 30, "at": [160, -2.195, -170]},
-          {"t": 40, "at": [150, -17.805, -160]}
+          {"t": 0, "at": [97, -39.04, -195]},
+          {"t": 10, "at": [108, -34.614, -194]},
+          {"t": 20, "at": [120, -26.877, -197]},
+          {"t": 30, "at": [108, -34.614, -194]},
+          {"t": 40, "at": [97, -39.04, -195]}
         ]
       }
     },
     {
       "id": "goatTwo",
       "model": "realgoat",
-      "scale": "7 7 7",
+      "scale": "10 10 10",
       "contact": false,
       "castShadow": false,
-      "position": "142 -12.394 -186",
+      "position": "126 -4.093 -212",
       "perform": {
         "loop": [0, 46],
         "moves": {
@@ -272,21 +272,21 @@
           {"t": 0, "move": "walk"}
         ],
         "path": [
-          {"t": 0, "at": [142, -12.394, -186]},
-          {"t": 11.5, "at": [154, -0.553, -196]},
-          {"t": 23, "at": [166, 10.628, -192]},
-          {"t": 34.5, "at": [154, -0.553, -196]},
-          {"t": 46, "at": [142, -12.394, -186]}
+          {"t": 0, "at": [126, -4.093, -212]},
+          {"t": 11.5, "at": [114, -5.544, -213]},
+          {"t": 23, "at": [102, -20.183, -210]},
+          {"t": 34.5, "at": [114, -5.544, -213]},
+          {"t": 46, "at": [126, -4.093, -212]}
         ]
       }
     },
     {
       "id": "goatThree",
       "model": "realgoat",
-      "scale": "7 7 7",
+      "scale": "10 10 10",
       "contact": false,
       "castShadow": false,
-      "position": "160 -20.986 -150",
+      "position": "128 -19.924 -201",
       "perform": {
         "loop": [0, 30],
         "moves": {
@@ -296,8 +296,8 @@
           {"t": 0, "move": "stand"}
         ],
         "path": [
-          {"t": 0, "at": [160, -20.986, -150], "yaw": -120, "stop": true},
-          {"t": 30, "at": [160, -20.986, -150], "yaw": -120, "stop": true}
+          {"t": 0, "at": [128, -19.924, -201], "yaw": -120, "stop": true},
+          {"t": 30, "at": [128, -19.924, -201], "yaw": -120, "stop": true}
         ]
       }
     },
@@ -307,10 +307,25 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "length": 12.841,
+        "length": 11.911,
         "from": 90
       },
-      "position": "-18 -27.031 -150"
+      "position": "6 -37.952 -140"
+    },
+    {
+      "id": "boardPlain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 15.764,
+        "width": 55.128,
+        "card": "#fffbe6"
+      },
+      "position": "6.104 -10.613 -142.43",
+      "rotation": "0 -2.454 0",
+      "arrive": "pop"
     },
     {
       "id": "wordPlain",
@@ -319,16 +334,16 @@
       "castShadow": false,
       "params": {
         "char": "PLAIN",
-        "height": 11.331,
-        "depth": 4.23,
-        "drop": 16.996,
-        "color": "#b4560f",
+        "height": 10.51,
+        "depth": 3.924,
+        "drop": 15.764,
+        "color": "#e04a00",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-18 5.39 -150",
-      "rotation": "0 6.843 0"
+      "position": "6 -7.88 -140",
+      "rotation": "0 -2.454 0"
     },
     {
       "id": "hindiPlain",
@@ -337,20 +352,20 @@
       "castShadow": false,
       "params": {
         "char": "मैदान",
-        "height": 10.575,
+        "height": 9.809,
         "card": "#fff3b0"
       },
-      "position": "-18 -7.603 -150",
-      "rotation": "0 6.843 0",
+      "position": "6 -19.931 -140",
+      "rotation": "0 -2.454 0",
       "arrive": "pop"
     },
     {
       "id": "tractor",
       "model": "realtractor",
-      "scale": "2.6 2.6 2.6",
+      "scale": "3 3 3",
       "contact": false,
       "castShadow": false,
-      "position": "-62 -30.012 -132",
+      "position": "-18 -42.07 -152",
       "perform": {
         "bob": {
           "high": 0.05,
@@ -358,13 +373,13 @@
         },
         "loop": [0, 60],
         "path": [
-          {"t": 0, "at": [-62, -30.012, -132]},
-          {"t": 10, "at": [-30, -30.042, -144]},
-          {"t": 20, "at": [4, -29.997, -156]},
-          {"t": 30, "at": [30, -30.16, -166]},
-          {"t": 40, "at": [4, -29.997, -156]},
-          {"t": 50, "at": [-30, -30.042, -144]},
-          {"t": 60, "at": [-62, -30.012, -132]}
+          {"t": 0, "at": [-18, -42.07, -152]},
+          {"t": 10, "at": [-2, -41.944, -156]},
+          {"t": 20, "at": [14, -41.969, -160]},
+          {"t": 30, "at": [30, -42.073, -164]},
+          {"t": 40, "at": [14, -41.969, -160]},
+          {"t": 50, "at": [-2, -41.944, -156]},
+          {"t": 60, "at": [-18, -42.07, -152]}
         ]
       }
     },
@@ -374,10 +389,10 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "length": 17.663,
+        "length": 16.15,
         "from": 90
       },
-      "position": "205 -10.828 -34"
+      "position": "127.135 -15.825 -141.198"
     },
     {
       "id": "wordDesert",
@@ -386,16 +401,16 @@
       "castShadow": false,
       "params": {
         "char": "DESERT",
-        "height": 15.585,
-        "depth": 5.818,
-        "drop": 23.378,
+        "height": 14.25,
+        "depth": 5.32,
+        "drop": 21.375,
         "color": "#c2185b",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "205 33.766 -34",
-      "rotation": "0 -80.583 0"
+      "position": "127.135 24.949 -141.198",
+      "rotation": "0 -42 0"
     },
     {
       "id": "hindiDesert",
@@ -404,20 +419,20 @@
       "castShadow": false,
       "params": {
         "char": "रेगिस्तान",
-        "height": 14.546,
+        "height": 13.3,
         "card": "#fff3b0"
       },
-      "position": "205 15.895 -34",
-      "rotation": "0 -80.583 0",
+      "position": "127.135 8.609 -141.198",
+      "rotation": "0 -42 0",
       "arrive": "pop"
     },
     {
       "id": "camel",
       "model": "realcamel",
-      "scale": "5.5 5.5 5.5",
+      "scale": "6 6 6",
       "contact": false,
       "castShadow": false,
-      "position": "176 -20.775 -62",
+      "position": "110.309 -33.774 -110.309",
       "perform": {
         "nose": 180,
         "loop": [0, 70],
@@ -428,15 +443,15 @@
           {"t": 0, "move": "walk"}
         ],
         "path": [
-          {"t": 0, "at": [176, -20.775, -62]},
-          {"t": 8.75, "at": [190, -25.672, -48]},
-          {"t": 17.5, "at": [204, -24.321, -34]},
-          {"t": 26.25, "at": [218, -19.077, -20]},
-          {"t": 35, "at": [232, -27.425, -6]},
-          {"t": 43.75, "at": [218, -19.077, -20]},
-          {"t": 52.5, "at": [204, -24.321, -34]},
-          {"t": 61.25, "at": [190, -25.672, -48]},
-          {"t": 70, "at": [176, -20.775, -62]}
+          {"t": 0, "at": [110.309, -33.774, -110.309]},
+          {"t": 8.75, "at": [115.644, -33.718, -121.863]},
+          {"t": 17.5, "at": [120.444, -35.243, -133.766]},
+          {"t": 26.25, "at": [124.694, -36.987, -145.998]},
+          {"t": 35, "at": [128.381, -37.87, -158.538]},
+          {"t": 43.75, "at": [124.694, -36.987, -145.998]},
+          {"t": 52.5, "at": [120.444, -35.243, -133.766]},
+          {"t": 61.25, "at": [115.644, -33.718, -121.863]},
+          {"t": 70, "at": [110.309, -33.774, -110.309]}
         ]
       }
     },
@@ -446,10 +461,25 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "length": 28.924,
+        "length": 29.676,
         "from": 90
       },
-      "position": "14 -31.032 -340"
+      "position": "28 -42.224 -348"
+    },
+    {
+      "id": "boardRiver",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 39.277,
+        "width": 132.174,
+        "card": "#fffbe6"
+      },
+      "position": "28.486 25.891 -354.041",
+      "rotation": "0 -4.6 0",
+      "arrive": "pop"
     },
     {
       "id": "wordRiver",
@@ -458,16 +488,16 @@
       "castShadow": false,
       "params": {
         "char": "RIVER",
-        "height": 25.522,
-        "depth": 9.528,
-        "drop": 38.282,
+        "height": 26.184,
+        "depth": 9.775,
+        "drop": 39.277,
         "color": "#0d47a1",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "14 41.994 -340",
-      "rotation": "0 -2.358 0"
+      "position": "28 32.698 -348",
+      "rotation": "0 -4.6 0"
     },
     {
       "id": "hindiRiver",
@@ -476,11 +506,11 @@
       "castShadow": false,
       "params": {
         "char": "नदी",
-        "height": 23.82,
+        "height": 24.439,
         "card": "#fff3b0"
       },
-      "position": "14 12.729 -340",
-      "rotation": "0 -2.358 0",
+      "position": "28 2.674 -348",
+      "rotation": "0 -4.6 0",
       "arrive": "pop"
     },
     {
@@ -489,7 +519,7 @@
       "scale": "2.4 2.4 2.4",
       "contact": false,
       "castShadow": false,
-      "position": "23.004 -30.85 -377.427",
+      "position": "-56.884 -42.238 -479.068",
       "perform": {
         "bob": {
           "high": 0.12,
@@ -497,21 +527,23 @@
         },
         "loop": [0, 90],
         "path": [
-          {"t": 0, "at": [23.004, -30.85, -377.427]},
-          {"t": 6.429, "at": [17.906, -30.85, -354.414]},
-          {"t": 12.857, "at": [11.51, -30.85, -332.245]},
-          {"t": 19.286, "at": [4.041, -30.85, -310.204]},
-          {"t": 25.714, "at": [-6, -30.85, -290]},
-          {"t": 32.143, "at": [-20.501, -30.85, -271.738]},
-          {"t": 38.571, "at": [-37.889, -30.85, -255.207]},
-          {"t": 45, "at": [-56.396, -30.85, -240.398]},
-          {"t": 51.429, "at": [-37.889, -30.85, -255.207]},
-          {"t": 57.857, "at": [-20.501, -30.85, -271.738]},
-          {"t": 64.286, "at": [-6, -30.85, -290]},
-          {"t": 70.714, "at": [4.041, -30.85, -310.204]},
-          {"t": 77.143, "at": [11.51, -30.85, -332.245]},
-          {"t": 83.571, "at": [17.906, -30.85, -354.414]},
-          {"t": 90, "at": [23.004, -30.85, -377.427]}
+          {"t": 0, "at": [-56.884, -42.238, -479.068]},
+          {"t": 5.625, "at": [-37.072, -42.238, -455.584]},
+          {"t": 11.25, "at": [-17.368, -42.238, -432.766]},
+          {"t": 16.875, "at": [-0.096, -42.238, -407.361]},
+          {"t": 22.5, "at": [17.657, -42.238, -380.892]},
+          {"t": 28.125, "at": [27.781, -42.238, -355.793]},
+          {"t": 33.75, "at": [21.888, -42.238, -332.205]},
+          {"t": 39.375, "at": [1.35, -42.238, -310.148]},
+          {"t": 45, "at": [-22.514, -42.238, -290.876]},
+          {"t": 50.625, "at": [1.35, -42.238, -310.148]},
+          {"t": 56.25, "at": [21.888, -42.238, -332.205]},
+          {"t": 61.875, "at": [27.781, -42.238, -355.793]},
+          {"t": 67.5, "at": [17.657, -42.238, -380.892]},
+          {"t": 73.125, "at": [-0.096, -42.238, -407.361]},
+          {"t": 78.75, "at": [-17.368, -42.238, -432.766]},
+          {"t": 84.375, "at": [-37.072, -42.238, -455.584]},
+          {"t": 90, "at": [-56.884, -42.238, -479.068]}
         ]
       }
     },
@@ -521,10 +553,25 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "length": 14.782,
+        "length": 18.145,
         "from": 90
       },
-      "position": "88 -27.5 -150"
+      "position": "48 -39.6 -208"
+    },
+    {
+      "id": "boardLake",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 24.015,
+        "width": 68.386,
+        "card": "#fffbe6"
+      },
+      "position": "48.833 2.047 -211.611",
+      "rotation": "0 -12.995 0",
+      "arrive": "pop"
     },
     {
       "id": "wordLake",
@@ -533,16 +580,16 @@
       "castShadow": false,
       "params": {
         "char": "LAKE",
-        "height": 13.043,
-        "depth": 4.869,
-        "drop": 19.565,
+        "height": 16.01,
+        "depth": 5.977,
+        "drop": 24.015,
         "color": "#00796b",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "88 9.821 -150",
-      "rotation": "0 -30.399 0"
+      "position": "48 6.21 -208",
+      "rotation": "0 -12.995 0"
     },
     {
       "id": "hindiLake",
@@ -551,20 +598,20 @@
       "castShadow": false,
       "params": {
         "char": "झील",
-        "height": 12.174,
+        "height": 14.943,
         "card": "#fff3b0"
       },
-      "position": "88 -5.135 -150",
-      "rotation": "0 -30.399 0",
+      "position": "48 -12.148 -208",
+      "rotation": "0 -12.995 0",
       "arrive": "pop"
     },
     {
       "id": "lakeBoat",
       "model": "realboat",
-      "scale": "2.4 2.4 2.4",
+      "scale": "2.6 2.6 2.6",
       "contact": false,
       "castShadow": false,
-      "position": "66 -30.5 -146",
+      "position": "28 -42.6 -204",
       "perform": {
         "bob": {
           "high": 0.08,
@@ -572,9 +619,9 @@
         },
         "loop": [0, 50],
         "path": [
-          {"t": 0, "at": [66, -30.5, -146]},
-          {"t": 25, "at": [106, -30.5, -156]},
-          {"t": 50, "at": [66, -30.5, -146]}
+          {"t": 0, "at": [28, -42.6, -204]},
+          {"t": 25, "at": [64, -42.6, -213]},
+          {"t": 50, "at": [28, -42.6, -204]}
         ]
       }
     },
@@ -584,10 +631,10 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "length": 39.669,
+        "length": 28.061,
         "from": 90
       },
-      "position": "-330 -28.6 -330"
+      "position": "-170 -39.4 -283"
     },
     {
       "id": "wordSea",
@@ -596,16 +643,16 @@
       "castShadow": false,
       "params": {
         "char": "SEA",
-        "height": 35.002,
-        "depth": 13.067,
-        "drop": 52.503,
+        "height": 24.76,
+        "depth": 9.244,
+        "drop": 37.14,
         "color": "#283593",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-330 71.552 -330",
-      "rotation": "0 45 0"
+      "position": "-170 31.447 -283",
+      "rotation": "0 30.994 0"
     },
     {
       "id": "hindiSea",
@@ -614,20 +661,20 @@
       "castShadow": false,
       "params": {
         "char": "समुद्र",
-        "height": 32.668,
+        "height": 23.109,
         "card": "#fff3b0"
       },
-      "position": "-330 31.416 -330",
-      "rotation": "0 45 0",
+      "position": "-170 3.055 -283",
+      "rotation": "0 30.994 0",
       "arrive": "pop"
     },
     {
       "id": "sailOne",
       "model": "realsailboat",
-      "scale": "2.6 2.6 2.6",
+      "scale": "4.5 4.5 4.5",
       "contact": false,
       "castShadow": false,
-      "position": "-250 -31.6 -300",
+      "position": "-146 -43.4 -215",
       "perform": {
         "bob": {
           "high": 0.25,
@@ -635,21 +682,21 @@
         },
         "loop": [0, 120],
         "path": [
-          {"t": 0, "at": [-250, -31.6, -300]},
-          {"t": 30, "at": [-300, -31.6, -380]},
-          {"t": 60, "at": [-360, -31.6, -460]},
-          {"t": 90, "at": [-300, -31.6, -380]},
-          {"t": 120, "at": [-250, -31.6, -300]}
+          {"t": 0, "at": [-146, -43.4, -215]},
+          {"t": 30, "at": [-160, -43.4, -250]},
+          {"t": 60, "at": [-176, -43.4, -292]},
+          {"t": 90, "at": [-160, -43.4, -250]},
+          {"t": 120, "at": [-146, -43.4, -215]}
         ]
       }
     },
     {
       "id": "sailTwo",
       "model": "realsailboat",
-      "scale": "2.3 2.3 2.3",
+      "scale": "6 6 6",
       "contact": false,
       "castShadow": false,
-      "position": "-420 -31.6 -260",
+      "position": "-330 -43.4 -470",
       "perform": {
         "bob": {
           "high": 0.25,
@@ -657,11 +704,11 @@
         },
         "loop": [0, 140],
         "path": [
-          {"t": 0, "at": [-420, -31.6, -260]},
-          {"t": 35, "at": [-380, -31.6, -170]},
-          {"t": 70, "at": [-330, -31.6, -90]},
-          {"t": 105, "at": [-380, -31.6, -170]},
-          {"t": 140, "at": [-420, -31.6, -260]}
+          {"t": 0, "at": [-330, -43.4, -470]},
+          {"t": 35, "at": [-372, -43.4, -520]},
+          {"t": 70, "at": [-420, -43.4, -580]},
+          {"t": 105, "at": [-372, -43.4, -520]},
+          {"t": 140, "at": [-330, -43.4, -470]}
         ]
       }
     },
@@ -671,10 +718,10 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "length": 28.443,
+        "length": 32.132,
         "from": 90
       },
-      "position": "-253 3.978 -219"
+      "position": "-230 -8.328 -300"
     },
     {
       "id": "wordIsland",
@@ -683,16 +730,16 @@
       "castShadow": false,
       "params": {
         "char": "ISLAND",
-        "height": 17.97,
-        "depth": 9.321,
-        "drop": 26.955,
+        "height": 28.352,
+        "depth": 10.585,
+        "drop": 42.527,
         "color": "#8a5a00",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-214 75.639 -255",
-      "rotation": "0 40.004 0"
+      "position": "-230 72.795 -300",
+      "rotation": "0 37.476 0"
     },
     {
       "id": "hindiIsland",
@@ -701,11 +748,11 @@
       "castShadow": false,
       "params": {
         "char": "द्वीप",
-        "height": 23.303,
+        "height": 26.461,
         "card": "#fff3b0"
       },
-      "position": "-214 47.01 -255",
-      "rotation": "0 40.004 0",
+      "position": "-230 40.286 -300",
+      "rotation": "0 37.476 0",
       "arrive": "pop"
     },
     {
@@ -714,7 +761,7 @@
       "scale": "1.5 1.5 1.5",
       "contact": false,
       "castShadow": false,
-      "position": "-283 -14.214 -199"
+      "position": "-252 -27.937 -294"
     },
     {
       "id": "arrowOcean",
@@ -722,10 +769,10 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "length": 130.38,
+        "length": 106.25,
         "from": 90
       },
-      "position": "-980 -25.6 -1180"
+      "position": "-643.798 -35.4 -1071.459"
     },
     {
       "id": "wordOcean",
@@ -742,8 +789,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-383.341 120.421 -461.573",
-      "rotation": "0 39.71 0"
+      "position": "-309.023 113.198 -514.3",
+      "rotation": "0 31 0"
     },
     {
       "id": "hindiOcean",
@@ -755,8 +802,8 @@
         "height": 42,
         "card": "#fff3b0"
       },
-      "position": "-383.341 68.821 -461.573",
-      "rotation": "0 39.71 0",
+      "position": "-309.023 61.598 -514.3",
+      "rotation": "0 31 0",
       "arrive": "pop"
     },
     {
@@ -765,7 +812,7 @@
       "scale": "5 5 5",
       "contact": false,
       "castShadow": false,
-      "position": "-1150 -31.6 -1050",
+      "position": "-675.953 -43.4 -930.37",
       "perform": {
         "bob": {
           "high": 0.3,
@@ -773,9 +820,9 @@
         },
         "loop": [0, 240],
         "path": [
-          {"t": 0, "at": [-1150, -31.6, -1050]},
-          {"t": 120, "at": [-850, -31.6, -1320]},
-          {"t": 240, "at": [-1150, -31.6, -1050]}
+          {"t": 0, "at": [-675.953, -43.4, -930.37]},
+          {"t": 120, "at": [-630.253, -43.4, -1137.006]},
+          {"t": 240, "at": [-675.953, -43.4, -930.37]}
         ]
       }
     },
@@ -794,7 +841,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-14.376 3.956 -46",
+      "position": "-14.376 28.456 -46",
       "rotation": "0 0 0"
     },
     {
@@ -812,7 +859,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.661 3.956 -46",
+      "position": "-1.661 28.456 -46",
       "rotation": "0 0 0"
     },
     {
@@ -830,7 +877,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "12.715 3.956 -46",
+      "position": "12.715 28.456 -46",
       "rotation": "0 0 0"
     },
     {
@@ -843,7 +890,7 @@
         "height": 3.22,
         "card": "#fff3b0"
       },
-      "position": "0 0 -46",
+      "position": "0 24.5 -46",
       "rotation": "0 0 0",
       "arrive": "pop"
     }
@@ -913,6 +960,7 @@
       "audio": "gk-ukg-land-water-forms-s04.mp3",
       "show": [
         "arrowPlain",
+        "boardPlain",
         "wordPlain",
         "hindiPlain",
         "eagleOne",
@@ -955,6 +1003,7 @@
       "audio": "gk-ukg-land-water-forms-s06.mp3",
       "show": [
         "arrowRiver",
+        "boardRiver",
         "wordRiver",
         "hindiRiver",
         "eagleOne",
@@ -976,6 +1025,7 @@
       "audio": "gk-ukg-land-water-forms-s07.mp3",
       "show": [
         "arrowLake",
+        "boardLake",
         "wordLake",
         "hindiLake",
         "eagleOne",

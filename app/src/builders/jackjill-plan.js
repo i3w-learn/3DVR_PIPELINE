@@ -10,8 +10,14 @@
  * the child.
  */
 
-/** The middle of the hill, how high its flat top is, how wide the flat top is, and where its foot meets the flat ground. */
-export const HILL = { x: 0.4, z: -7.4, top: 1.9, flat: 1.3, foot: 5.4 };
+/**
+ * The middle of the hill, how high its flat top is, how wide the flat top is, and where its foot meets the flat ground.
+ *
+ * A small steep knoll, close: its foot is a step and a half in front of the child and the well is under five metres
+ * away. The first hill was higher (1.9 m), half as wide again and seven metres off, and the two children at the well
+ * on top of it were too small to see what they did there.
+ */
+export const HILL = { x: 0.4, z: -5.1, top: 1.45, flat: 1.3, foot: 3.5 };
 
 const clamp01 = (k) => (k < 0 ? 0 : k > 1 ? 1 : k);
 
@@ -58,10 +64,13 @@ export const SPOTS = {
   jillWell: { x: WELL.x - 0.9, z: WELL.z + 0.35 },
 };
 
-/** The tumbles: from the top edge down the front-left face to near its foot, where each ends up sitting. */
+/**
+ * The tumbles: from the top edge down the front-left face to its foot, where each ends up sitting. They roll a little
+ * across the slope, to the child's left: straight down it they would stop at the child's toes.
+ */
 export const TUMBLE = {
-  jack: { from: onHill(HILL.flat - 0.05, -14), to: onHill(HILL.foot - 0.45, -10) },
-  jill: { from: onHill(HILL.flat - 0.05, -36), to: onHill(HILL.foot - 0.5, -30) },
+  jack: { from: onHill(HILL.flat - 0.05, -14), to: onHill(HILL.foot, -25) },
+  jill: { from: onHill(HILL.flat - 0.05, -36), to: onHill(HILL.foot - 0.05, -50) },
 };
 
 /** Where the pail lands when Jack falls: on its side at the top edge, the water spilt. */

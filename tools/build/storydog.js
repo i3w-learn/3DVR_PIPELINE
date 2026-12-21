@@ -27,6 +27,14 @@
  * earth banks with reeds, mud and thatch houses and a big shady tree on the
  * far side, and bare hills behind. No lawn.
  *
+ * The story is told in two spots. Its first three steps (hello, hungry, the
+ * bone) are told in a house's yard on the far bank, with the child standing
+ * in the yard (`stand`) and the dog two or three steps away: seen from the
+ * near bank he was a speck across the water. From the bridge step on the
+ * child stands by the stream, where the dog comes to them. The two spots
+ * are far enough apart that the view cuts from one to the other, as a film
+ * does, and does not walk.
+ *
  * The sheet asked for: LKG/UKG English "Story: The Greedy Dog" and Hindi
  * "कहानी: लालची कुत्ता".
  */
@@ -60,8 +68,16 @@ const DECK = BRIDGE.height;
 const NEAR_END = round(BRIDGE.z + BRIDGE.length / 2);
 const FAR_END = round(BRIDGE.z - BRIDGE.length / 2);
 
-/** The bone, lying in the open on the far bank, right of the bridge, where the child sees it. */
-const BONE_AT = [0.35, 0.03, -6.5];
+/**
+ * The yard on the far bank where the story begins: the child stands here, in front of a village house, for the first
+ * three steps, with the dog two or three steps away. It is more than fourteen metres from the place by the stream where
+ * the rest is told, so going from the one to the other is not a walk: the view goes dark for a moment and the child is
+ * there (travel.js), as a film cuts from one scene to the next.
+ */
+const YARD = { x: 12.5, z: -7.6 };
+const yard = (dx, dz, y = 0) => [round(YARD.x + dx), y, round(YARD.z + dz)];
+/** The bone, lying in the open in the yard, in front of the child and a little to the left: the child sees it before the dog does. */
+const BONE_AT = yard(-1.0, -2.6, 0.03);
 
 const props = [
   // The stream itself, and the bridge over it.
@@ -83,16 +99,25 @@ const props = [
   { model: need('realrocks'), position: '2.4 0 -6.2', rotation: '0 70 0', contact: false },
   { model: need('realrocks'), position: '-2.6 0 -1.9', rotation: '0 10 0', contact: false },
 
-  // The far bank: the big shady tree the bone lies under, the village behind.
+  // The far bank: the big shady tree by the bridge, the village behind.
   // The tree is the deep-green one (the lime one shouts louder than the dog). The thatch house stands behind it on the left:
   // the middle of the far bank is left open, so the story's word hangs against hills and sky and not against a roof.
   { model: need('realmangotreedeep'), position: '-4.6 0 -9.2', rotation: '0 30 0', contact: false },
   { model: need('realthatchhouse'), position: '-3.2 0 -16', rotation: '0 14 0', contact: false },
-  { model: need('realmudhouse'), position: '10.5 0 -11', rotation: '0 -30 0', contact: false },
   { model: need('realmudhouse'), position: '-10.5 0 -13', rotation: '0 25 0', contact: false },
-  { model: need('realmudwall'), position: '6.6 0 -9.4', rotation: '0 -8 0', contact: false },
-  { model: need('realcharpai'), position: '4.9 0 -8.7', rotation: '0 -15 0', contact: false },
-  { model: need('realclaypot'), position: '3.9 0 -8.3', rotation: '0 0 0', contact: false },
+
+  // The yard, further along the far bank to the right: a house on its right, a mud wall behind and on its left,
+  // a rope cot and a water pot, a tree and a thatch roof over the wall. The story's first three steps are told here.
+  { model: need('realmudhouse'), position: at(...yard(7.4, -4.6)), rotation: '0 -90 0', contact: false },
+  { model: need('realmudwall'), position: at(...yard(1.2, -8.4)), rotation: '0 0 0', contact: false },
+  { model: need('realmudwall'), position: at(...yard(-4.6, -5.4)), rotation: '0 90 0', contact: false },
+  { model: need('realcharpai'), position: at(...yard(-1.9, -4.9)), rotation: '0 18 0', contact: false },
+  { model: need('realclaypot'), position: at(...yard(2.3, -4.3)), rotation: '0 0 0', scale: '1.4 1.4 1.4', contact: false },
+  { model: need('realclaypot'), position: at(...yard(2.75, -4.0)), rotation: '0 70 0', contact: false },
+  { model: need('realthatchhouse'), position: at(...yard(-6.2, -12.5)), rotation: '0 10 0', contact: false },
+  { model: need('realhandpump'), position: at(...yard(-3.7, -3.4)), rotation: '0 90 0', contact: false },
+  { model: need('realbananaplant'), position: at(...yard(-5.4, -9.4)), rotation: '0 40 0', contact: false, castShadow: false },
+  { model: need('realmangotreedeep'), position: at(...yard(10.5, -9.5)), rotation: '0 100 0', contact: false, castShadow: false },
 
   // The near bank, behind and beside the child: more houses and a wall, so it is a village all round.
   { model: need('realthatchhouse'), position: '-8 0 5', rotation: '0 150 0', contact: false },
@@ -109,7 +134,8 @@ const stage = {
   id: STAGE,
   _comment:
     'A village stream in the dry months, for the story of the greedy dog. A slow brown-green stream across the view, a footbridge of planks on posts on the left, ' +
-    'stony earth banks with reeds and boulders, a big mango tree, mud and thatch houses and a rope cot on the far bank, houses behind the child, bare hills all round: no lawn. ' +
+    'stony earth banks with reeds and boulders, a big mango tree and mud and thatch houses on the far bank, houses behind the child, bare hills all round: no lawn. ' +
+    'Further along the far bank, to the right, is a house\'s yard (a mud wall on two sides, a rope cot, water pots, a hand pump, a banana plant): the story\'s first three steps are told there, with the child standing in it. ' +
     'The bridge, the dog in the water and the splash are app/src/builders/storydog.js. WRITTEN BY tools/build/storydog.js: change the place there, not here.',
   sky: { hdri: 'field.jpg', intensity: 0.5, turn: 40, _comment: 'Dimmed so the sun, not the sky, lights the place: that is what makes a shadow dark.' },
   ground: { color: 'earth_color.jpg', normal: 'earth_normal.jpg', rough: 'earth_rough.jpg', ao: 'earth_ao.jpg', repeat: 36 },
@@ -120,7 +146,7 @@ const stage = {
   light: { sky: '#dfe8ee', ground: '#b99e7c', intensity: 0.3 },
   fog: { color: '#e3dccd', near: 45, far: 160 },
   shadows: true,
-  shadow: { extent: 11, mapSize: 3072, centre: '-0.8 0 -4.4', contactLift: 0.02, _comment: 'Tight round the bridge and the far bank where the dog goes, so his shadow is sharp.' },
+  shadow: { extent: 11, mapSize: 3072, centre: '-0.8 0 -4.4', contactLift: 0.02, _comment: 'Tight round the bridge and the far bank where the dog goes, so his shadow is sharp. The land slides under the child when they stand in the yard, so there the same box lies round the yard.' },
   start: { position: '0 1.25 0.2', facing: 0 },
   props,
 };
@@ -133,6 +159,12 @@ const WHERE = {
   word: { x: 1.1, y: 2.42, z: -4.6, most: 0.5, widest: 2.6 },
   hindi: { y: 1.96, height: 0.34 },
 };
+
+/** In the yard the word hangs the same way off from the child, over the back wall. */
+const IN_YARD = { x: round(YARD.x - 0.9), z: round(YARD.z) };
+const STAND_IN_YARD = at(YARD.x, 0, YARD.z);
+/** The dark of the cut from the yard to the stream, in milliseconds (travel.js): the step it opens is that much longer. */
+const CUT = 700;
 
 /** The dog: a little over life, so he reads across the stream. */
 const K = 1.2;
@@ -261,7 +293,7 @@ const BEATS = {
 };
 
 /** How long each step stays up, in ms; `content:timing` lengthens any its clip outlasts. */
-const LENGTH = { hello: 8000, hungry: 10500, bone: 10000, bridge: 10500, water: 10000, greedy: 9000, bark: 10000, gone: 11000, sad: 11000, moral: 9000 };
+const LENGTH = { hello: 8000, hungry: 10500, bone: 10000, bridge: 11000 + CUT, water: 10000, greedy: 9000, bark: 10000, gone: 11000, sad: 11000, moral: 9000 };
 
 const font = await loadFont();
 const tables = await loadTables();
@@ -272,8 +304,8 @@ const ids = (list) => list.map((one) => one.id);
 const objects = [];
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-const word = (beat) => {
-  const made = sign(beat.key, beat.word, beat.hindi, beat.ink);
+const word = (beat, more) => {
+  const made = sign(beat.key, beat.word, beat.hindi, beat.ink, more);
   objects.push(...made);
   return ids(made);
 };
@@ -281,42 +313,43 @@ const word = (beat) => {
 const P = (t, where, more = {}) => ({ t, at: where, ...more });
 const still = (t, where, yaw, pitch = 0) => ({ t, at: where, yaw, pitch, stop: true });
 
-/* 1. Hello: the dog on the far bank, looking about; the stream and the bridge in front. */
-const HOME = [1.6, 0, -6.8];
+/* 1. Hello: the dog in the yard, two steps from the child, looking about; the bone lies near, where he has not looked yet. */
+const HOME = yard(0.9, -3.1);
 const dog1 = dog('dog1', [still(0, HOME, -30), still(2, HOME, 20), still(4, HOME, -30)], [{ t: 0, move: 'stand' }], { loop: [0, 4] });
 objects.push(dog1);
-step(BEATS.hello.say, LENGTH.hello, { show: [...word(BEATS.hello), dog1.id, 'boneLying'] });
+step(BEATS.hello.say, LENGTH.hello, { show: [...word(BEATS.hello, IN_YARD), dog1.id, 'boneLying'], stand: STAND_IN_YARD });
 
-/* 2. Hungry: he walks along the far bank, nose down, sniffing here and there. */
-const SNIFF1 = [2.3, 0, -7.0];
-const SNIFF2 = [3.3, 0, -6.6];
+/* 2. Hungry: he goes round the yard, nose down: at the water pot, then under the rope cot. Nothing. (Each turn is a stop: the path tool swings wide between a moving point and a stop.) */
+const SNIFF1 = yard(1.6, -3.9);
+const SNIFF2 = yard(-0.6, -4.1);
 const dog2 = dog('dog2', [
   still(0, HOME, -30),
-  still(0.8, HOME, 60),
-  P(2.0, SNIFF1, { yaw: 80, stop: true }),
-  still(2.4, SNIFF1, 100, -14),
-  still(3.6, SNIFF1, 100, -14),
-  still(4.0, SNIFF1, 60),
-  P(5.6, SNIFF2, { yaw: 40, stop: true }),
-  still(6.0, SNIFF2, 10, -14),
-  still(7.2, SNIFF2, 10, -14),
-  still(7.8, SNIFF2, -60),
-  still(8.8, SNIFF2, -120),
+  still(0.8, HOME, 145),
+  P(2.0, SNIFF1, { yaw: 145, stop: true }),
+  still(2.4, SNIFF1, 120, -14),
+  still(3.6, SNIFF1, 120, -14),
+  still(4.2, SNIFF1, 258),
+  P(5.6, SNIFF2, { yaw: 258, stop: true }),
+  still(6.0, SNIFF2, 230, -14),
+  still(7.2, SNIFF2, 230, -14),
+  still(7.8, SNIFF2, 270),
+  still(8.8, SNIFF2, 320),
 ], [
   { t: 0, move: 'stand' }, { t: 0.8, move: 'walk', fade: 0.2 }, { t: 2.0, move: 'stand', fade: 0.3 },
-  { t: 4.0, move: 'walk', fade: 0.2 }, { t: 5.6, move: 'stand', fade: 0.3 },
+  { t: 4.2, move: 'walk', fade: 0.2 }, { t: 5.6, move: 'stand', fade: 0.3 },
 ]);
 objects.push(dog2);
-step(BEATS.hungry.say, LENGTH.hungry, { show: [...word(BEATS.hungry), dog2.id, 'boneLying'] });
+step(BEATS.hungry.say, LENGTH.hungry, { show: [...word(BEATS.hungry, IN_YARD), dog2.id, 'boneLying'], stand: STAND_IN_YARD });
 
-/* 3. The bone: he sees it lying near the water, goes to it, picks it up, and lifts his head, pleased. */
+/* 3. The bone: he turns, sees it lying there, trots to it, right in front of the child, picks it up and lifts his head, pleased. */
 const BY_BONE = [round(BONE_AT[0] + MOUTH.fwd + 0.02), 0, BONE_AT[2]];
 const PICK = 4.2;
 const dog3Path = [
-  still(0, SNIFF2, -120),
-  still(1.0, SNIFF2, -110),
-  P(2.6, BY_BONE, { yaw: -90, stop: true }),
-  still(3.4, BY_BONE, -90, -16),
+  still(0, SNIFF2, -40),
+  still(0.9, SNIFF2, -20),
+  P(2.5, BY_BONE, { yaw: -50, stop: true }),
+  still(3.0, BY_BONE, -90),
+  still(3.5, BY_BONE, -90, -16),
   still(PICK, BY_BONE, -90, -16),
   still(PICK + 0.6, BY_BONE, -90, 6),
   still(5.6, BY_BONE, -90, 0),
@@ -324,7 +357,7 @@ const dog3Path = [
   still(7.4, BY_BONE, -60, 0),
   still(8.2, BY_BONE, -30, 4),
 ];
-const dog3 = dog('dog3', dog3Path, [{ t: 0, move: 'stand' }, { t: 1.0, move: 'walk', fade: 0.2 }, { t: 2.6, move: 'stand', fade: 0.3 }]);
+const dog3 = dog('dog3', dog3Path, [{ t: 0, move: 'stand' }, { t: 0.9, move: 'walk', fade: 0.2 }, { t: 2.5, move: 'stand', fade: 0.3 }]);
 // The bone lies on the ground until he takes it; from then on it is in his mouth.
 const lying = { at: BONE_AT, yaw: 8, stop: true };
 const bone3 = carried('bone3', dog3Path.filter((p) => p.t >= PICK), [
@@ -333,19 +366,22 @@ const bone3 = carried('bone3', dog3Path.filter((p) => p.t >= PICK), [
 // From step 1 it lies there, waiting to be found.
 const boneLying = { id: 'boneLying', model: need('realbone'), position: at(...BONE_AT), scale: at(BONE.k, BONE.k, BONE.k), contact: false, perform: { tint: BONE.tint, path: [{ t: 0, ...lying }] } };
 objects.push(dog3, bone3, boneLying);
-step(BEATS.bone.say, LENGTH.bone, { show: [...word(BEATS.bone), dog3.id, bone3.id] });
+step(BEATS.bone.say, LENGTH.bone, { show: [...word(BEATS.bone, IN_YARD), dog3.id, bone3.id], stand: STAND_IN_YARD });
 
-/* 4. The bridge: with the bone in his mouth he trots to the bridge, up onto the planks, out over the water, and stops in the middle. */
+/*
+ * 4. The bridge. The child is by the stream now (no `stand`: the middle of the land; the view cuts there). The dog comes
+ * trotting along the far bank from the yard with the bone in his mouth, up onto the planks, out over the water, and stops in the middle.
+ */
+const FROM_YARD = [2.5, 0, -6.95];
 const dog4Path = [
-  still(0, BY_BONE, -30),
-  still(0.5, BY_BONE, -100),
+  P(0, FROM_YARD, { yaw: -92, stop: true }),
   P(2.9, [BRIDGE.x, 0, round(FAR_END - BRIDGE.ramp - 0.15)], { yaw: -40 }),
   P(3.6, [BRIDGE.x, DECK, round(FAR_END + 0.1)], { yaw: 0 }),
   P(6.0, STOP, { yaw: 0, stop: true }),
   still(7.0, STOP, 40),
   still(8.0, STOP, LOOK.yaw, -6),
 ];
-const dog4 = dog('dog4', dog4Path, [{ t: 0, move: 'stand' }, { t: 0.4, move: 'walk', fade: 0.2 }, { t: 5.4, move: 'stand', fade: 0.3 }]);
+const dog4 = dog('dog4', dog4Path, [{ t: 0, move: 'walk' }, { t: 5.4, move: 'stand', fade: 0.3 }]);
 const bone4 = carried('bone4', dog4Path);
 objects.push(dog4, bone4);
 step(BEATS.bridge.say, LENGTH.bridge, { show: [...word(BEATS.bridge), dog4.id, bone4.id] });
@@ -435,18 +471,20 @@ const lesson = {
   stage: STAGE,
   notes:
     'The Greedy Dog, told in the story pattern (see tools/build/storycrow.js): "Hello kids!" under the title, then one beat of the story a step, each with its key word in solid letters and Hindi on a card, the scene acting it, and the moral last. ' +
-    'At a village stream: the hungry dog sniffs along the far bank, finds a bone under the mango tree, carries it onto a plank bridge, stops over the water and looks down: a dog with a bone looks back up at him from the water. ' +
+    'In a village by a stream. The first three steps are told in a house\'s yard on the far bank, where the child stands (`stand`) with the dog two or three steps away: the hungry dog sniffs at the water pots and under the rope cot, then finds a bone lying right in front of the child and picks it up. ' +
+    'Then the view cuts to the stream (the two spots are more than fourteen metres apart, so it is a cut, not a walk; the bridge step is 700 ms longer for it): he trots along the far bank, carries the bone onto a plank bridge, stops over the water and looks down: a dog with a bone looks back up at him from the water. ' +
     'He wants that bone too, barks, his own bone drops, the bone in the water comes up to meet it, splash, and both are gone; the real one is seen sinking. The other dog is still there, with no bone: it was his reflection. He walks home sad. Moral: do not be greedy. ' +
     'Covers the sheet\'s English "Story: The Greedy Dog" and Hindi "कहानी: लालची कुत्ता". The reflection is drawn through the water (`inwater`, app/src/builders/storydog.js), head to head with him rather than under the planks, where it could not be seen.',
   budget: {
-    distinctProps: 9,
-    triangles: 215000,
+    distinctProps: 11,
+    triangles: 245000,
     drawCalls: 130,
     why:
-      'The checker counts every step\'s things at once and every caster twice (about 212,000); measured in the browser (renderer.info, shadow pass included) a step draws 53,000 to 68,000 triangles in 107 to 126 draws, ' +
+      'The checker counts every step\'s things at once and every caster twice (about 239,000); measured in the browser (renderer.info, shadow pass included) a step draws 45,000 to 80,000 triangles in 42 to 117 draws, ' +
       'the most on the bark step, where the dog, his bone, the dog and bone in the water, the sinking bone and the splash are all up. ' +
       'A village stream is known by its reeds and stones, the big tree, the mud and thatch houses and a wall, a rope cot and a pot by a door. ' +
-      'Every one is small (all nine together are about 25,000 triangles); the bridge, the water, the dog in the water and the splash are built from numbers.',
+      'The yard where the story starts, with the dog close to the child, added two kinds of thing, a hand pump and a banana plant (8,500 triangles together), and a second house, wall, tree and pot of kinds already there: ' +
+      'that is the 30,000 more than before. The bridge, the water, the dog in the water and the splash are built from numbers.',
   },
   objects,
   steps,

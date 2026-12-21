@@ -2,10 +2,12 @@
   "id": "eng-nur-classroom-things",
   "template": "identify",
   "stage": "gaonshala",
-  "notes": "Things in my classroom, in a village school room (app/stages/gaonshala.json). One thing a step, each named over it in solid letters with its Hindi, and each shown being used. BLACKBOARD: the teacher runs her hand along it. CHALK: she writes A, B, C. DUSTER: she wipes it clean, row by row. DESK: the boy pats his desk. BENCH: he sits down on it. BAG: his bag opens and he takes his book out. BOOK: the girl opens her book and turns a page. PENCIL: she writes a b c. ERASER: she rubs it out. CLOCK: the teacher points at it; it ticks. DUSTBIN: the girl throws a paper in. FAN: the two fans start and spin. What happens on each step is `acts` in app/stages/gaonshala.json; it is app/src/builders/classthings.js. Words, layout and the place all come from tools/build/classthings.js: change them there.",
+  "notes": "Things in my classroom, in a real school room (app/stages/gaonshala.json). One thing a step, each named over it in solid letters with its Hindi, and each shown being used. The child is walked to each thing (`stand`); a step with a walk is longer by the time the walk takes. BLACKBOARD: the teacher runs her hand along it. CHALK: she writes A, B, C. DUSTER: she wipes it clean, row by row. DESK: the boy pats his desk. BENCH: he sits down on it. BAG: his bag opens and he takes his book out. BOOK: the girl opens her book and turns a page. PENCIL: she writes a b c. ERASER: she rubs it out. CLOCK: the teacher points at it; it ticks. DUSTBIN: the girl throws a paper in. FAN: the two fans start and spin. On the chalk, duster, pencil and eraser steps a big one hangs in the air beside the name, because the real one is too small to see across a room. What happens on each step is `acts` in app/stages/gaonshala.json; it is app/src/builders/classthings.js. Words, layout and the place all come from tools/build/classthings.js: change them there.",
   "budget": {
-    "distinctProps": 2,
-    "why": "Almost everything here is built, not placed: the room, the desks and benches, the board, the clock, the fans, the bin, the bag, the books, and the five people (about 6,000 triangles a child and 8,000 the teacher). The only models are a small plant and two school bags on the floor (4,000 triangles each)."
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 16,
+    "why": "A real room is many kinds of thing: the room itself (20,000 triangles), one kind of low wooden table used eight times as the four desks and four benches, the teacher's table and chair, two school bags, a toy shelf drawn twice with five kinds of toy on it, a plant, a carpet with a children's table, and two mango trees outside the windows. Everything in the sun is counted twice by the checker, for its shadow. The class and the teacher (about 6,000 triangles a child and 8,000 the teacher), the slate, the clock, the fans, the bin, the bag and the books are built, not placed."
   },
   "objects": [
     {
@@ -15,15 +17,15 @@
       "castShadow": false,
       "params": {
         "char": "CLASSROOM",
-        "height": 0.16,
-        "depth": 0.20800000000000002,
+        "height": 0.17,
+        "depth": 0.221,
         "drop": 3,
-        "color": "#1c7ed6",
+        "color": "#f03e3e",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.112 -3.4"
+      "position": "0 2.749 -3.4"
     },
     {
       "id": "hindiHello",
@@ -32,10 +34,10 @@
       "castShadow": false,
       "params": {
         "char": "कक्षा",
-        "height": 0.272,
+        "height": 0.28900000000000003,
         "card": "#fff3b0"
       },
-      "position": "0 1.696 -3.4",
+      "position": "0 2.307 -3.4",
       "arrive": "pop"
     },
     {
@@ -45,15 +47,15 @@
       "castShadow": false,
       "params": {
         "char": "BLACKBOARD",
-        "height": 0.13,
-        "depth": 0.182,
+        "height": 0.11,
+        "depth": 0.14300000000000002,
         "drop": 3,
-        "color": "#2b8a3e",
+        "color": "#f59f00",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.018 -3.4"
+      "position": "0 2.277 -4.3"
     },
     {
       "id": "hindiBlackboard",
@@ -62,10 +64,10 @@
       "castShadow": false,
       "params": {
         "char": "श्यामपट्ट",
-        "height": 0.238,
+        "height": 0.18700000000000003,
         "card": "#fff3b0"
       },
-      "position": "0 1.654 -3.4",
+      "position": "0 1.991 -4.3",
       "arrive": "pop"
     },
     {
@@ -75,16 +77,15 @@
       "castShadow": false,
       "params": {
         "char": "CHALK",
-        "height": 0.27,
-        "depth": 0.182,
+        "height": 0.22,
+        "depth": 0.14300000000000002,
         "drop": 3,
         "color": "#7048e8",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.2 2.018 -3.4",
-      "rotation": "0 4 0"
+      "position": "0 2.277 -4.3"
     },
     {
       "id": "hindiChalk",
@@ -93,11 +94,10 @@
       "castShadow": false,
       "params": {
         "char": "चॉक",
-        "height": 0.238,
+        "height": 0.18700000000000003,
         "card": "#fff3b0"
       },
-      "position": "-0.2 1.654 -3.4",
-      "rotation": "0 4 0",
+      "position": "0 1.991 -4.3",
       "arrive": "pop"
     },
     {
@@ -107,16 +107,15 @@
       "castShadow": false,
       "params": {
         "char": "DUSTER",
-        "height": 0.23,
-        "depth": 0.182,
+        "height": 0.18,
+        "depth": 0.14300000000000002,
         "drop": 3,
         "color": "#c2255c",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.2 2.018 -3.4",
-      "rotation": "0 -4 0"
+      "position": "0 2.277 -4.3"
     },
     {
       "id": "hindiDuster",
@@ -125,11 +124,10 @@
       "castShadow": false,
       "params": {
         "char": "डस्टर",
-        "height": 0.238,
+        "height": 0.18700000000000003,
         "card": "#fff3b0"
       },
-      "position": "0.2 1.654 -3.4",
-      "rotation": "0 -4 0",
+      "position": "0 1.991 -4.3",
       "arrive": "pop"
     },
     {
@@ -142,13 +140,13 @@
         "height": 0.231,
         "depth": 0.14300000000000002,
         "drop": 3,
-        "color": "#a0522d",
+        "color": "#f03e3e",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.25 1.517 -2.55",
-      "rotation": "0 36 0"
+      "position": "-1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
     },
     {
       "id": "hindiDesk",
@@ -160,8 +158,8 @@
         "height": 0.18700000000000003,
         "card": "#fff3b0"
       },
-      "position": "-1.25 1.231 -2.55",
-      "rotation": "0 36 0",
+      "position": "-1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
       "arrive": "pop"
     },
     {
@@ -179,8 +177,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.05 1.617 -2.2",
-      "rotation": "0 37 0"
+      "position": "-1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
     },
     {
       "id": "hindiBench",
@@ -192,8 +190,8 @@
         "height": 0.18700000000000003,
         "card": "#fff3b0"
       },
-      "position": "-1.05 1.331 -2.2",
-      "rotation": "0 37 0",
+      "position": "-1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
       "arrive": "pop"
     },
     {
@@ -211,8 +209,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.48 1.517 -2.57",
-      "rotation": "0 40 0"
+      "position": "-1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
     },
     {
       "id": "hindiBag",
@@ -224,8 +222,8 @@
         "height": 0.18700000000000003,
         "card": "#fff3b0"
       },
-      "position": "-1.48 1.231 -2.57",
-      "rotation": "0 40 0",
+      "position": "-1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
       "arrive": "pop"
     },
     {
@@ -243,8 +241,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.2 1.517 -2.6",
-      "rotation": "0 -6 0"
+      "position": "1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
     },
     {
       "id": "hindiBook",
@@ -256,8 +254,8 @@
         "height": 0.18700000000000003,
         "card": "#fff3b0"
       },
-      "position": "0.2 1.231 -2.6",
-      "rotation": "0 -6 0",
+      "position": "1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
       "arrive": "pop"
     },
     {
@@ -275,8 +273,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.2 1.517 -2.6",
-      "rotation": "0 -6 0"
+      "position": "1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
     },
     {
       "id": "hindiPencil",
@@ -288,8 +286,8 @@
         "height": 0.18700000000000003,
         "card": "#fff3b0"
       },
-      "position": "0.2 1.231 -2.6",
-      "rotation": "0 -6 0",
+      "position": "1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
       "arrive": "pop"
     },
     {
@@ -307,8 +305,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.2 1.517 -2.6",
-      "rotation": "0 -6 0"
+      "position": "1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
     },
     {
       "id": "hindiEraser",
@@ -320,8 +318,8 @@
         "height": 0.18700000000000003,
         "card": "#fff3b0"
       },
-      "position": "0.2 1.231 -2.6",
-      "rotation": "0 -6 0",
+      "position": "1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
       "arrive": "pop"
     },
     {
@@ -331,16 +329,16 @@
       "castShadow": false,
       "params": {
         "char": "CLOCK",
-        "height": 0.27,
-        "depth": 0.182,
+        "height": 0.22,
+        "depth": 0.14300000000000002,
         "drop": 3,
-        "color": "#5f3dc4",
+        "color": "#e8590c",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.53 2.258 -3.4",
-      "rotation": "0 -30 0"
+      "position": "0.76 2.017 -4.5",
+      "rotation": "0 -3 0"
     },
     {
       "id": "hindiClock",
@@ -349,11 +347,11 @@
       "castShadow": false,
       "params": {
         "char": "घड़ी",
-        "height": 0.238,
+        "height": 0.18700000000000003,
         "card": "#fff3b0"
       },
-      "position": "1.53 1.894 -3.4",
-      "rotation": "0 -30 0",
+      "position": "0.76 1.731 -4.5",
+      "rotation": "0 -3 0",
       "arrive": "pop"
     },
     {
@@ -363,16 +361,16 @@
       "castShadow": false,
       "params": {
         "char": "DUSTBIN",
-        "height": 0.13,
-        "depth": 0.117,
+        "height": 0.18,
+        "depth": 0.156,
         "drop": 3,
-        "color": "#2f9e44",
+        "color": "#f03e3e",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.35 0.723 -2.3",
-      "rotation": "0 -13 0"
+      "position": "2.036 1.224 -1.332",
+      "rotation": "0 -1 0"
     },
     {
       "id": "hindiDustbin",
@@ -381,11 +379,11 @@
       "castShadow": false,
       "params": {
         "char": "कूड़ेदान",
-        "height": 0.15300000000000002,
+        "height": 0.20400000000000001,
         "card": "#fff3b0"
       },
-      "position": "0.35 0.489 -2.3",
-      "rotation": "0 -13 0",
+      "position": "2.036 0.912 -1.332",
+      "rotation": "0 -1 0",
       "arrive": "pop"
     },
     {
@@ -398,12 +396,12 @@
         "height": 0.294,
         "depth": 0.182,
         "drop": 3,
-        "color": "#0c8599",
+        "color": "#f59f00",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.008 -3.1"
+      "position": "0 2.378 -2.5"
     },
     {
       "id": "hindiFan",
@@ -415,7 +413,7 @@
         "height": 0.238,
         "card": "#fff3b0"
       },
-      "position": "0 1.644 -3.1",
+      "position": "0 2.014 -2.5",
       "arrive": "pop"
     },
     {
@@ -425,15 +423,15 @@
       "castShadow": false,
       "params": {
         "char": "CLASSROOM",
-        "height": 0.16,
-        "depth": 0.20800000000000002,
+        "height": 0.17,
+        "depth": 0.221,
         "drop": 3,
-        "color": "#1c7ed6",
+        "color": "#f03e3e",
         "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.112 -3.4"
+      "position": "0 2.749 -3.4"
     },
     {
       "id": "hindiBye",
@@ -442,10 +440,10 @@
       "castShadow": false,
       "params": {
         "char": "कक्षा",
-        "height": 0.272,
+        "height": 0.28900000000000003,
         "card": "#fff3b0"
       },
-      "position": "0 1.696 -3.4",
+      "position": "0 2.307 -3.4",
       "arrive": "pop"
     }
   ],
@@ -463,10 +461,10 @@
         "wordHello",
         "hindiHello"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "0 0 0.9"
     },
     {
-      "duration": 8000,
+      "duration": 10500,
       "script": {
         "hi": "यह श्यामपट्ट है। टीचर इस पर लिखती हैं।",
         "en": "This is the blackboard. The teacher writes on it.",
@@ -478,7 +476,7 @@
         "wordBlackboard",
         "hindiBlackboard"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "0 0 -1.5"
     },
     {
       "duration": 9500,
@@ -493,7 +491,7 @@
         "wordChalk",
         "hindiChalk"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "0 0 -1.5"
     },
     {
       "duration": 9000,
@@ -508,10 +506,10 @@
         "wordDuster",
         "hindiDuster"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "0 0 -1.5"
     },
     {
-      "duration": 8000,
+      "duration": 10500,
       "script": {
         "hi": "यह डेस्क है। हम अपनी किताबें डेस्क पर रखते हैं।",
         "en": "This is a desk. We keep our books on the desk.",
@@ -523,7 +521,7 @@
         "wordDesk",
         "hindiDesk"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "-1.45 0 0.75"
     },
     {
       "duration": 8000,
@@ -538,7 +536,7 @@
         "wordBench",
         "hindiBench"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "-1.45 0 0.75"
     },
     {
       "duration": 9000,
@@ -553,10 +551,10 @@
         "wordBag",
         "hindiBag"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "-1.45 0 0.75"
     },
     {
-      "duration": 8500,
+      "duration": 11000,
       "script": {
         "hi": "यह किताब है। लड़की अपनी किताब खोलती है।",
         "en": "This is a book. The girl opens her book.",
@@ -568,7 +566,7 @@
         "wordBook",
         "hindiBook"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "1.35 0 0.5"
     },
     {
       "duration": 8500,
@@ -583,7 +581,7 @@
         "wordPencil",
         "hindiPencil"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "1.35 0 0.5"
     },
     {
       "duration": 8500,
@@ -598,10 +596,10 @@
         "wordEraser",
         "hindiEraser"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "1.35 0 0.5"
     },
     {
-      "duration": 8500,
+      "duration": 10500,
       "script": {
         "hi": "यह घड़ी है। टिक, टिक! यह हमें समय बताती है।",
         "en": "This is a clock. Tick, tock! It tells us the time.",
@@ -613,10 +611,10 @@
         "wordClock",
         "hindiClock"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "0.6 0 -1.5"
     },
     {
-      "duration": 8500,
+      "duration": 11500,
       "script": {
         "hi": "यह कूड़ेदान है। लड़की कागज़ कूड़ेदान में डालती है।",
         "en": "This is a dustbin. The girl throws paper in the dustbin.",
@@ -628,10 +626,10 @@
         "wordDustbin",
         "hindiDustbin"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "2 0 0.75"
     },
     {
-      "duration": 8000,
+      "duration": 10000,
       "script": {
         "hi": "यह पंखा है। सर्र! पंखा गोल-गोल घूमता है।",
         "en": "This is a fan. Whirr! The fan goes round and round.",
@@ -643,7 +641,7 @@
         "wordFan",
         "hindiFan"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "0 0 0.9"
     },
     {
       "duration": 15000,
@@ -658,7 +656,7 @@
         "wordBye",
         "hindiBye"
       ],
-      "stand": "0 0 -0.8"
+      "stand": "0 0 0.9"
     }
   ]
 }

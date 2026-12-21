@@ -1,41 +1,43 @@
 {
   "id": "dantclinic",
-  "_comment": "A children's tooth clinic (दाँतों का क्लिनिक): the place the our-teeth lesson is taught in. Mint walls with a deeper band below, pale tiles, a window and a poster of a smiling tooth on the back wall. On the left a counter with a white basin and a mirror; in the middle the dentist's chair with its lamp; on the right a counter with a big model of the teeth, a friendly tooth, and a plate. The room, the chair, the model, the tooth, the girl and the dentist and all they do are `teethlife` (app/src/builders/teethlife.js); `acts` is what happens, in step order. Where everything stands is `teethPlan` in app/src/builders/teeth-plan.js. The walls throw no shadow: the sun comes in from the open side behind the child, so the chair, the counters and the people each throw a dark one on the floor. WRITTEN BY tools/build/ourteeth.js: change the place there, not here.",
+  "_comment": "A children's tooth clinic (दाँतों का क्लिनिक): the place the our-teeth lesson is taught in. A warm, bright room: sunny yellow walls of real plaster with a sea-green band and pale stars below, big cream and green floor tiles, white woodwork, a window with orange curtains onto a garden, and posters (a smiling tooth, brush morning and night, good food and sweets, how tall are you). On the left a cupboard with orange doors, a white basin, a tap and a mirror; in the middle the dentist's orange chair with its lamp on an arm, its tray of tools and its rinsing bowl; on the right a cupboard with blue doors, and on it a big model of the teeth, a friendly tooth, and a plate. Toys for the wait: a shelf of them and a rocking horse far left, balloons far right, a sofa and a carpet with a children's table beside the child. The room, the chair, the model, the tooth, the girl and the dentist and all they do are `teethlife` (app/src/builders/teethlife.js); `acts` is what happens, in step order. Where everything stands is `teethPlan` in app/src/builders/teeth-plan.js. The walls and the ceiling throw no shadow: the sun comes in over the wall behind the child, so the chair, the cupboards and the people each throw a dark one on the floor. WRITTEN BY tools/build/ourteeth.js: change the place there, not here.",
   "sky": {
-    "hdri": "cloudy.jpg",
-    "intensity": 0.3,
-    "_comment": "Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark."
+    "hdri": "field.jpg",
+    "intensity": 0.32,
+    "_comment": "A blue sky through the window. Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark."
   },
   "ground": {
-    "color": "paving_color.jpg",
-    "normal": "paving_normal.jpg",
-    "rough": "paving_rough.jpg",
-    "ao": "paving_ao.jpg",
-    "repeat": 40
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 44,
+    "_comment": "The garden, seen through the window."
   },
   "sun": {
     "position": "5 8 7",
     "color": "#fff2de",
     "intensity": 2.2,
-    "_comment": "High, behind the child and to their right: every chair, counter and person throws a clear dark shadow forward and to the left on the pale tiles."
+    "_comment": "High, behind the child and to their right: every chair, cupboard and person throws a clear dark shadow forward and to the left on the pale tiles."
   },
   "light": {
-    "sky": "#93a9bd",
-    "ground": "#ffffff",
-    "intensity": 0.5,
-    "_comment": "The soft light from above is dim and cool, so a shadow on the white tiles is dark and clear; the soft light from below is white and strong, so the ceiling, which the sun never reaches, is white and not a grey lid."
+    "sky": "#b9c4cc",
+    "ground": "#ffe9c4",
+    "intensity": 0.3,
+    "_comment": "The soft light of a room is dim, so a shadow on the pale tiles is dark and clear, and warm from below, as yellow walls throw it back. The ceiling and the walls give back some of their own colour (teethlife.js), so they stay bright though this is dim."
   },
   "fog": {
-    "color": "#dfe7e6",
-    "near": 40,
-    "far": 160
+    "color": "#dfe9ee",
+    "near": 60,
+    "far": 200
   },
   "shadows": true,
   "shadow": {
     "extent": 6,
-    "mapSize": 2048,
+    "mapSize": 3072,
     "centre": "0 0 -2.6",
-    "contactLift": 0.02
+    "contactLift": 0.02,
+    "_comment": "The box is the far part of the room, where everything happens, so a shadow is drawn sharp."
   },
   "start": {
     "position": "0 1.15 0",
@@ -52,22 +54,90 @@
     },
     {
       "model": "realpottedplant",
-      "position": "2.85 0 -5",
+      "position": "2.9 0 -5.05",
       "rotation": "0 30 0",
+      "contact": false,
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "params": {
+        "model": "realtoyshelf",
+        "spots": "-3.2 -4.98 1 90 0"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realteddylight",
+        "spots": "-3.2 -5.18 1 90 1.058, -3.2 -4.78 0.9 90 0.4"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realstackrings",
+        "spots": "-3.2 -4.78 1 90 0.717, -3.2 -5.16 0.9 90 0.075"
+      }
+    },
+    {
+      "model": "realrockinghorse",
+      "position": "-2.5 0 -4.05",
+      "rotation": "0 55 0",
       "contact": false,
       "scale": "1.1 1.1 1.1"
     },
     {
-      "model": "realplasticchair",
-      "position": "3 0 -0.2",
-      "rotation": "0 -90 0",
-      "contact": false
+      "model": "realrug",
+      "position": "-2.2 0.02 0.4",
+      "rotation": "0 0 0",
+      "contact": false,
+      "scale": "1.15 1.15 1.15",
+      "castShadow": false
     },
     {
-      "model": "realplasticchair",
-      "position": "3 0 0.55",
-      "rotation": "0 -90 0",
-      "contact": false
+      "model": "realkidstable",
+      "position": "-2.2 0 0.4",
+      "rotation": "0 25 0",
+      "contact": false,
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "build": "flagline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "lines": "-3.28 -5.5, -3.28 -1.5, -3.28 2.48, 0 2.48, 3.28 2.48, 3.28 -1.5, 3.28 -5.5",
+        "height": 3.15,
+        "every": 0.42,
+        "size": 0.25,
+        "sag": 0.04,
+        "poles": false
+      }
+    },
+    {
+      "model": "realmangotree",
+      "position": "-3.4 0 -12.5",
+      "rotation": "0 40 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-2 0 -18",
+      "rotation": "0 160 0",
+      "contact": false,
+      "scale": "1.15 1.15 1.15",
+      "castShadow": false
     }
   ]
 }

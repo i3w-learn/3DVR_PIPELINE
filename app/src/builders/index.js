@@ -130,6 +130,7 @@ import './rhymestar.js';
 import './rhymeplay.js';
 import './baabaa.js';
 import './rainhouse.js';
+import './societyyard.js';
 import './launchsite.js';
 import './ghat.js';
 import './petcarelife.js';

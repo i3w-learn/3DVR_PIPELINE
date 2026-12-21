@@ -4,7 +4,7 @@
  *
  *   rainhouse    the front of a Konkan village house, seen across its red
  *                earth yard: lime-washed walls with a band of red oxide at
- *                the foot, a barred window with its blue shutters open, an
+ *                the foot, a wide low window with its blue shutters open, an
  *                open door, and a roof of clay tiles running down to deep
  *                eaves. Behind the window and the door is the dim room
  *                (walls, floor, ceiling), so it reads as a house and not a
@@ -40,7 +40,9 @@ const during = (t, from, to, soft = 0.35) => clamp01(Math.min((t - from) / soft,
 /** The house's sizes, in metres, in its own space: its front wall along x at z = 0, the room behind it (−z). */
 export const HOUSE = {
   wide: 9.6, high: 2.75, deep: 3.6,
-  window: { x: -2.1, sill: 0.72, top: 1.9, wide: 1.3 },
+  // A low window with no bars across it, a little taller than Johnny and near the middle of the house: with a
+  // narrow barred one a metre and more up the wall, only the top of his head showed over the sill, behind iron.
+  window: { x: -1.45, sill: 0.56, top: 2.02, wide: 1.8 },
   door: { x: 2.2, wide: 1.0, high: 2.1 },
   eave: 0.95, ridge: 4.3,
 };
@@ -76,15 +78,11 @@ AFRAME.registerComponent('rainhouse', {
     // The band of red oxide at the foot, standing a hair proud of the wall (not across the door).
     const bandHigh = 0.55;
     for (const [x0, x1] of [[-half, dl], [dr, half]]) parts.push(box(x1 - x0, bandHigh, 0.02, (x0 + x1) / 2, bandHigh / 2, 0.012, band, [0.85, 1]));
-    // The window: a frame, five iron bars, a sill, and the two shutters swung open against the wall.
+    // The window: a frame, a sill, and the two shutters swung open against the wall. No bars: Johnny is what is to be seen in it.
     const fw = 0.07;
     parts.push(box(win.wide + fw * 2, fw, 0.1, win.x, win.top + fw / 2, 0.02, trim));
-    parts.push(box(win.wide + fw * 2 + 0.1, 0.06, 0.2, win.x, win.sill - 0.03, 0.06, '#d8c99c'));
+    parts.push(box(win.wide + fw * 2 + 0.1, 0.06, 0.34, win.x, win.sill - 0.03, -0.01, '#d8c99c'));
     for (const s of [-1, 1]) parts.push(box(fw, win.top - win.sill, 0.1, win.x + s * (win.wide / 2 + fw / 2), (win.top + win.sill) / 2, 0.02, trim));
-    for (let i = 1; i <= 5; i += 1) {
-      const x = wl + (win.wide * i) / 6;
-      parts.push(rod([x, win.sill, -0.03], [x, win.top, -0.03], 0.012, '#3a3a3a', 6));
-    }
     for (const s of [-1, 1]) {
       const hinge = win.x + s * (win.wide / 2 + fw);
       const sw = win.wide / 2;
@@ -100,8 +98,8 @@ AFRAME.registerComponent('rainhouse', {
     // A doorstep of stone.
     parts.push(box(door.wide + 0.5, 0.1, 0.45, door.x, 0.05, 0.2, '#8f8678', [0.85, 1]));
 
-    // The room behind: dim walls, a floor of red oxide, a ceiling of planks.
-    const room = '#bfb08c';
+    // The room behind: dark walls (Johnny's yellow shirt and his face are to stand out against them), a floor of red oxide, a ceiling of planks.
+    const room = '#6f6656';
     parts.push(box(wide, high, t, 0, high / 2, -deep, room, [0.6, 0.9]));
     for (const s of [-1, 1]) parts.push(box(t, high, deep, s * (half - t / 2), high / 2, -deep / 2, room, [0.6, 0.9]));
     parts.push(box(wide, 0.04, deep, 0, 0.02, -deep / 2, '#7d3524', [0.7, 0.9]));
@@ -167,9 +165,15 @@ AFRAME.registerComponent('rainhouse', {
 
 /* -------------------------------------------------------------- johnny */
 
-/** How fast Johnny runs out to play, in metres a second; and how tall he is. */
+/**
+ * How fast Johnny runs out to play, in metres a second; how tall he is out in the yard; and how tall at the window.
+ * He is drawn bigger at the window than he is: there he is nearly five metres from the child and half hidden by
+ * the wall, and at his true size he was a speck in it. He comes down to his own size as he runs out to the yard,
+ * getting nearer all the while, so nobody sees him change (the stage's trick of a big figure at the back).
+ */
 const RUN = 2.3;
-const TALL = 1.12;
+const TALL = 1.25;
+const AT_WINDOW = 1.6;
 
 const a = new THREE.Vector3();
 
@@ -194,12 +198,15 @@ AFRAME.registerComponent('johnnylife', {
     this.yard = { x: yx, z: yz };
     const [px, pz] = xz(this.data.puddle);
     this.puddle = { x: px, z: pz };
-    // At the window: just inside it, facing out (towards +z).
-    this.window = { x: hx + HOUSE.window.x, z: hz - 0.42 };
+    // At the window: right up to it, facing out (towards +z).
+    this.window = { x: hx + HOUSE.window.x, z: hz - 0.4 };
     // The way out: across the room behind the wall, out of the door, into the yard.
     const inside = { x: hx + HOUSE.door.x - 0.1, z: hz - 1.1 };
     const step = { x: hx + HOUSE.door.x, z: hz + 0.55 };
     this.way = [this.window, { x: this.window.x + 0.4, z: hz - 1.1 }, inside, step, this.yard];
+    this.wayLong = this.way.slice(1).reduce((sum, q, i) => sum + Math.hypot(q.x - this.way[i].x, q.z - this.way[i].z), 0);
+    /** How many times his yard size he is drawn this frame. */
+    this.grow = 1;
     this.root = new THREE.Group();
     this.undo = new THREE.Matrix4();
     this.el.setObject3D('life', this.root);
@@ -212,7 +219,8 @@ AFRAME.registerComponent('johnnylife', {
       this.ball = gltf.scene;
       // Measured and set to a child's play ball, about 0.22 m across.
       const size = new THREE.Box3().setFromObject(this.ball).getSize(new THREE.Vector3());
-      this.ball.scale.setScalar(0.22 / Math.max(size.x, size.y, size.z, 0.01));
+      this.ballSize = 0.22 / Math.max(size.x, size.y, size.z, 0.01);
+      this.ball.scale.setScalar(this.ballSize);
       this.ball.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
       this.ball.visible = false;
       this.root.add(this.ball);
@@ -240,6 +248,7 @@ AFRAME.registerComponent('johnnylife', {
     made.mesh.visible = true;
     made.mesh.position.set(x, y, z);
     made.mesh.rotation.y = facing;
+    made.mesh.scale.setScalar(this.grow);
     return made;
   },
 
@@ -248,7 +257,7 @@ AFRAME.registerComponent('johnnylife', {
     const made = this.boy, p = made.pose;
     const at = made.mesh.position, facing = made.mesh.rotation.y;
     const dx = x - at.x, dz = z - at.z;
-    lookAt(p, dx * Math.cos(facing) - dz * Math.sin(facing), dx * Math.sin(facing) + dz * Math.cos(facing), y - (at.y + made.size.h * 0.9 + p[AT.y]), much);
+    lookAt(p, dx * Math.cos(facing) - dz * Math.sin(facing), dx * Math.sin(facing) + dz * Math.cos(facing), y - (at.y + (made.size.h * 0.9 + p[AT.y]) * this.grow), much);
   },
 
   atChild(much = 1) { this.gaze(0, 1.2, 0, much); },
@@ -258,7 +267,9 @@ AFRAME.registerComponent('johnnylife', {
     const made = this.boy, p = made.pose;
     const at = made.mesh.position, facing = made.mesh.rotation.y;
     const dx = x - at.x, dz = z - at.z;
-    graspAt(made, p, s, dx * Math.cos(facing) - dz * Math.sin(facing), y - at.y, dx * Math.sin(facing) + dz * Math.cos(facing), much);
+    // (His own metres: a place in the land is that much nearer to a figure drawn bigger.)
+    const g = this.grow;
+    graspAt(made, p, s, (dx * Math.cos(facing) - dz * Math.sin(facing)) / g, (y - at.y) / g, (dx * Math.sin(facing) + dz * Math.cos(facing)) / g, much);
   },
 
   pose() { strike(this.boy); this.boy.mesh.updateWorldMatrix(true, true); },
@@ -275,18 +286,20 @@ AFRAME.registerComponent('johnnylife', {
     if (!this.ball) return;
     this.hand(1, a);
     this.ball.visible = true;
-    this.ball.position.set(a.x, a.y - drop, a.z);
+    this.ball.scale.setScalar(this.ballSize * this.grow);
+    this.ball.position.set(a.x, a.y - drop * this.grow, a.z);
   },
 
   /** At the window, at ease. */
   atWindow(t) {
     const { x, z } = this.window;
+    this.grow = AT_WINDOW / TALL;
     this.at(x, z, 0);
     stand(this.boy, this.boy.pose, t, 1.3);
   },
 
   /** Sill: where his hands rest. */
-  sill(s) { const { x, z } = this.window; return { x: x + s * 0.22, y: HOUSE.window.sill + 0.04, z: z + 0.36 }; },
+  sill(s) { const { x, z } = this.window; return { x: x + s * 0.22, y: HOUSE.window.sill + 0.04, z: z + 0.34 }; },
 
   /** In the yard, at ease, facing the child. */
   inYard(t) {
@@ -303,6 +316,7 @@ AFRAME.registerComponent('johnnylife', {
       const long = Math.hypot(q.x - p.x, q.z - p.z);
       if (left <= long) {
         const k = left / long;
+        this.grow = AT_WINDOW / TALL + (1 - AT_WINDOW / TALL) * smooth(gone / this.wayLong);
         this.at(p.x + (q.x - p.x) * k, p.z + (q.z - p.z) * k, Math.atan2(q.x - p.x, q.z - p.z));
         walk(this.boy, this.boy.pose, gone, this.gait, t, 2.3);
         return true;
@@ -335,8 +349,8 @@ AFRAME.registerComponent('johnnylife', {
     this.atWindow(t);
     const on = smooth(t / 0.8);
     const { x, z } = this.window;
-    const chin = this.boy.size.h * 0.84;
-    for (const s of [1, -1]) this.reach(s, x + s * 0.06, chin, z + 0.16, on);
+    const chin = this.boy.size.h * this.grow * 0.84;
+    for (const s of [1, -1]) this.reach(s, x + s * 0.07, chin, z + 0.2, on);
     this.boy.pose[AT.lean] += 0.12 * on;
     this.gaze(x + Math.sin(t * 0.4) * 0.8, 1.0, z + 4, 0.8);
     this.pose();
@@ -347,12 +361,13 @@ AFRAME.registerComponent('johnnylife', {
     this.atWindow(t);
     const { x, z } = this.window;
     const up = smooth((t - 0.4) / 0.8);
-    const h = this.boy.size.h;
-    // The ball held up in the window, going up and down a little as he jiggles it.
-    this.reach(1, x + 0.12, h * (0.7 + 0.22 * up) + 0.04 * Math.sin(t * 5) * up, z + 0.3, 1);
+    const h = this.boy.size.h * this.grow;
+    // The ball held up in the window, out to his side and over his shoulder (held in front of him it hid his face
+    // from the yard), going up and down a little as he jiggles it.
+    this.reach(1, x + 0.42, h * (0.72 + 0.3 * up) + 0.04 * Math.sin(t * 5) * up, z + 0.3, 1);
     const sill = this.sill(-1);
     this.reach(-1, sill.x, sill.y, sill.z, smooth(t / 0.6));
-    if (t < 3.4) this.gaze(x + 0.12, h * 0.95, z + 0.3, up); else this.atChild(smooth((t - 3.4) / 0.6));
+    if (t < 3.4) this.gaze(x + 0.42, h * 1.02, z + 0.3, up); else this.atChild(smooth((t - 3.4) / 0.6));
     this.pose();
     this.holdBall();
   },
@@ -429,6 +444,7 @@ AFRAME.registerComponent('johnnylife', {
     this.undo.copy(this.root.matrixWorld).invert();
     this.boy.mesh.visible = false;
     if (this.ball) this.ball.visible = false;
+    this.grow = 1;
     this[act](into);
   },
 });

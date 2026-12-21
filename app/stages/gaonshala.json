@@ -1,46 +1,59 @@
 {
   "id": "gaonshala",
-  "_comment": "A bright village school room (गाँव की पाठशाला): the place \"Things in my classroom\" is taught in. Lime-washed walls with a blue band below, a polished red floor, a tin roof on steel trusses, barred windows with blue shutters on the left, a door on the right. The blackboard across the far wall with an alphabet chart on its left and the clock and a number chart on its right; the teacher's table at the front on the left; two rows of desks and benches; a water pot and a plant in the corners. The room, the class, the teacher and all they do are `classthings` (app/src/builders/classthings.js); `acts` is what happens, in step order. Where everything stands is `classPlanOf` in app/src/builders/classthings-plan.js. The walls and the roof throw no shadow: the sun comes in from behind the child, so every desk, bench, child and the teacher throws a dark one on the red floor. WRITTEN BY tools/build/classthings.js: change the place there, not here.",
+  "_comment": "A school room: the place \"Things in my classroom\" is taught in. The room is a real model of a classroom (`realplayroom`): blue walls with dark wooden posts, a plank floor, windows with green curtains on the child's left, a blackboard on the far wall with the door beside it, a map on the right wall. In it: four real wooden desks with benches, down the two sides and turned in to the middle, so every face and every desk top is seen; the teacher's table and chair under the map; an alphabet chart, a number chart and a big clock on the far wall; two ceiling fans; toy shelves; a plant; a reading corner behind; mango trees outside the windows. Our slate over the blackboard, the class, the teacher and all they do are `classthings` (app/src/builders/classthings.js); `acts` is what happens, in step order. Where everything stands is `classPlanOf` in app/src/builders/classthings-plan.js. The room throws no shadow: the sun comes in from the window side, so every desk, bench, child and the teacher throws a dark one on the floor. WRITTEN BY tools/build/classthings.js: change the place there, not here.",
   "sky": {
-    "hdri": "field.jpg",
-    "intensity": 0.36,
+    "hdri": "cloudy.jpg",
+    "intensity": 0.34,
+    "turn": 5,
     "_comment": "Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark."
   },
   "ground": {
-    "color": "drymud_color.jpg",
-    "normal": "drymud_normal.jpg",
-    "rough": "drymud_rough.jpg",
-    "ao": "drymud_ao.jpg",
-    "repeat": 40
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 44,
+    "_comment": "The school garden, seen through the windows."
   },
   "sun": {
-    "position": "4 9 8",
-    "color": "#fff2de",
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
     "intensity": 2.2,
-    "_comment": "High, behind the child and to their right: every desk, child and the teacher throws a clear dark shadow forward and to the left on the red floor."
+    "_comment": "From the window side, the child's left, and a little behind them: every desk, child and the teacher throws a clear dark shadow to the right and away, and the side of each the child sees is lit."
   },
   "light": {
-    "sky": "#f3efe2",
-    "ground": "#b9876a",
-    "intensity": 0.42
+    "sky": "#e6edf2",
+    "ground": "#c79a80",
+    "intensity": 0.26,
+    "_comment": "The soft light of a room: its pale walls and wooden floor throw light back."
   },
   "fog": {
-    "color": "#e6e2d6",
-    "near": 40,
-    "far": 160
+    "color": "#d6dfe4",
+    "near": 60,
+    "far": 200
   },
   "shadows": true,
   "shadow": {
-    "extent": 6.5,
-    "mapSize": 2048,
-    "centre": "0 0 -2.8",
-    "contactLift": 0.02
+    "extent": 9,
+    "mapSize": 3072,
+    "centre": "0.8 0 -1",
+    "contactLift": 0.02,
+    "_comment": "The box is the room and no more, so a shadow is drawn sharp."
   },
   "start": {
-    "position": "0 1.1 0",
-    "facing": 0
+    "position": "0 0.9 0",
+    "facing": 0,
+    "_comment": "The eyes of a child sitting in class: level with the other children, and near enough to a desk top to see what is on it."
   },
   "props": [
+    {
+      "model": "realplayroom",
+      "position": "0.86 -0.05 0",
+      "rotation": "0 180 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The room: blue walls, dark wooden posts and rails, a plank floor, windows with green curtains on the child's left, the blackboard straight ahead with the door beside it, a map on the right wall, a book cupboard behind."
+    },
     {
       "build": "classthings",
       "position": "0 0 0",
@@ -50,37 +63,185 @@
       "contact": false
     },
     {
-      "build": "chair",
-      "position": "-2.75 0.02 -4.45",
-      "rotation": "0 0 0",
-      "contact": false
+      "model": "realchowki",
+      "position": "-1.4 0.02 -1.6",
+      "rotation": "0 -120 0",
+      "contact": false,
+      "scale": "1.418 1.156 0.926"
     },
     {
-      "build": "waterpot",
-      "position": "-3.25 0.02 -5.15",
-      "rotation": "0 45 0",
-      "contact": false
+      "model": "realchowki",
+      "position": "-1.833 0.02 -1.85",
+      "rotation": "0 -120 0",
+      "contact": false,
+      "scale": "1.418 0.667 0.568"
+    },
+    {
+      "model": "realchowki",
+      "position": "1.4 0.02 -1.6",
+      "rotation": "0 120 0",
+      "contact": false,
+      "scale": "1.418 1.156 0.926"
+    },
+    {
+      "model": "realchowki",
+      "position": "1.833 0.02 -1.85",
+      "rotation": "0 120 0",
+      "contact": false,
+      "scale": "1.418 0.667 0.568"
+    },
+    {
+      "model": "realchowki",
+      "position": "-1.5 0.02 -3.7",
+      "rotation": "0 -96 0",
+      "contact": false,
+      "scale": "1.418 1.156 0.926"
+    },
+    {
+      "model": "realchowki",
+      "position": "-1.997 0.02 -3.752",
+      "rotation": "0 -96 0",
+      "contact": false,
+      "scale": "1.418 0.667 0.568"
+    },
+    {
+      "model": "realchowki",
+      "position": "1.5 0.02 -3.7",
+      "rotation": "0 96 0",
+      "contact": false,
+      "scale": "1.418 1.156 0.926"
+    },
+    {
+      "model": "realchowki",
+      "position": "1.997 0.02 -3.752",
+      "rotation": "0 96 0",
+      "contact": false,
+      "scale": "1.418 0.667 0.568"
+    },
+    {
+      "model": "realwoodtable",
+      "position": "3.55 0.02 -3",
+      "rotation": "0 -90 0",
+      "contact": false,
+      "scale": "0.649 0.925 0.595"
+    },
+    {
+      "model": "realplasticchair",
+      "position": "4.17 0.02 -3",
+      "rotation": "0 -90 0",
+      "contact": false,
+      "scale": "1.05 1.05 1.05"
+    },
+    {
+      "model": "schoolbag",
+      "position": "-1.965 0.02 -4.533",
+      "rotation": "0 -16 0",
+      "contact": false,
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "model": "schoolbag",
+      "position": "1.965 0.02 -4.533",
+      "rotation": "0 -4 0",
+      "contact": false,
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "params": {
+        "model": "realtoyshelf",
+        "spots": "4.17 -4.25 1.2 -90 0.02, 4.17 -0.95 1.2 -90 0.02"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realteddylight",
+        "spots": "4.17 -4.5 0.95 -90 1.27, 4.17 -0.75 0.95 -90 0.86"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realduckplush",
+        "spots": "4.17 -4.03 0.9 -90 0.86, 4.17 -1.17 0.9 -90 1.27"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realblueball",
+        "spots": "4.17 -4 1 -90 1.65, 4.17 -1.15 1 -90 0.48"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realstackrings",
+        "spots": "4.17 -4.45 1 -90 0.48, 4.17 -0.75 1 -90 1.65"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realtoycar",
+        "spots": "4.17 -4.05 1.1 -90 0.09, 4.17 -1.1 1.1 -90 0.09"
+      }
     },
     {
       "model": "realpottedplant",
-      "position": "3.2 0.02 -5.1",
+      "position": "2.95 0.02 -4.8",
       "rotation": "0 20 0",
       "contact": false,
-      "scale": "0.75 0.75 0.75"
+      "scale": "0.85 0.85 0.85"
     },
     {
-      "model": "schoolbag",
-      "position": "-2 0.02 -3.2",
-      "rotation": "0 80 0",
+      "model": "realrug",
+      "position": "0.3 0.032 3.3",
+      "rotation": "0 90 0",
       "contact": false,
-      "scale": "0.7 0.7 0.7"
+      "scale": "1.5 1 1.3",
+      "castShadow": false
     },
     {
-      "model": "schoolbag",
-      "position": "2 0.02 -3.2",
-      "rotation": "0 -100 0",
+      "model": "realkidstable",
+      "position": "0.3 0.02 3.3",
+      "rotation": "0 20 0",
       "contact": false,
-      "scale": "0.7 0.7 0.7"
+      "scale": "1.3 1.3 1.3",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-9.5 0 -4.5",
+      "rotation": "0 30 0",
+      "contact": false,
+      "scale": "1.05 1.05 1.05",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-11 0 2.5",
+      "rotation": "0 150 0",
+      "contact": false,
+      "castShadow": false
     }
   ]
 }

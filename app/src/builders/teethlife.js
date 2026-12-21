@@ -15,7 +15,21 @@
  *   bye      everybody waves, and the friendly tooth hops
  *
  * The sweets and the fruit are models, and the lesson's own (they are shown
- * on their steps by tools/build/ourteeth.js); everything else is drawn here.
+ * on their steps by tools/build/ourteeth.js), and so are the toys, the plant
+ * and the trees in the garden; everything else is drawn here.
+ *
+ * The room is made to be a place a child likes to be in: sunny yellow walls
+ * with a sea-green band and stars, painted over a photograph of real plaster
+ * so they are walls and not sheets of colour; cream and green floor tiles; a
+ * window onto the garden with orange curtains; posters; an orange dentist's
+ * chair with its lamp, tray and rinsing bowl; cupboards with orange and blue
+ * doors; balloons, a sofa, a blue door. The walls and the ceiling throw no
+ * shadow, so the sun comes in over the wall behind the child and every chair,
+ * cupboard and person throws a dark one on the tiles.
+ *
+ * The child is walked to what each step is about (`stand` in the lesson,
+ * `stands` in the plan); what happens on a step waits for the walk (`walks`),
+ * as the voice does.
  *
  * As in airlife.js, nothing here remembers anything: each frame everything is
  * asked "it is second 3 of the step called `rinse`, where are you?", and the
@@ -72,103 +86,534 @@ function shaded(geometry, material, shadow = true) {
 
 /* ----------------------------------------------------------- the place -- */
 
+const TAU = Math.PI * 2;
+/** Dots of canvas to a metre of wall or floor. */
+const DOTS = 150;
+const tinted = (color, rough = 0.6, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+
+/** A photograph of a real surface (app/assets/textures), fetched once. */
+const photos = {};
+function photo(file) {
+  photos[file] ??= new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => resolve(null);
+    image.src = `assets/textures/${file}`;
+  });
+  return photos[file];
+}
+
 /**
- * The shell of the room: the tiled floor, three walls, the ceiling, a window
- * and a poster. None of it throws a shadow, so the sun comes in from the open
- * side behind the child and every chair and person throws theirs on the floor.
+ * A painted surface, `wide` by `high` metres: `paint` draws the colours, and
+ * the photograph of real plaster (or of a cement floor) is laid over them, so
+ * a wall is a painted WALL, with the marks of the trowel in it, and not a
+ * sheet of colour. `each` is how many metres one copy of the photograph covers.
  */
-function shell(plan) {
-  const { room } = plan;
-  const wide = room.right - room.left, deep = room.near - room.back, mid = (room.left + room.right) / 2, midZ = (room.near + room.back) / 2;
-  const parts = [];
-  // The floor: pale tiles, with thin grey joints between them.
-  parts.push(box(wide, 0.02, deep, mid, 0.0, midZ, '#e9e6df'));
-  for (let x = room.left + 0.6; x < room.right; x += 0.6) parts.push(box(0.012, 0.004, deep, x, 0.012, midZ, '#c9c4ba'));
-  for (let z = room.back + 0.6; z < room.near; z += 0.6) parts.push(box(wide, 0.004, 0.012, mid, 0.012, z, '#c9c4ba'));
-  // The walls: mint above, a deeper band below, and a white skirting.
-  const wall = '#dcefe9', dado = '#7fc4b4';
-  parts.push(box(wide, room.high, 0.1, mid, room.high / 2, room.back - 0.05, wall));
-  parts.push(box(wide, 1.05, 0.02, mid, 0.525, room.back + 0.01, dado));
-  for (const s of [-1, 1]) {
-    const x = s < 0 ? room.left : room.right;
-    parts.push(box(0.1, room.high, deep, x + s * 0.05, room.high / 2, midZ, wall));
-    parts.push(box(0.02, 1.05, deep, x - s * 0.01, 0.525, midZ, dado));
-  }
-  parts.push(box(wide, 0.06, deep, mid, room.high + 0.03, midZ, '#f4f4f0'));
-  // A window in the back wall, on the left: a white frame round panes of sky.
-  const win = { x: -1.75, y: 1.75, w: 1.3, h: 1.0 };
-  parts.push(box(win.w + 0.12, win.h + 0.12, 0.05, win.x, win.y, room.back + 0.02, '#ffffff'));
-  parts.push(box(win.w, win.h, 0.03, win.x, win.y, room.back + 0.04, '#a9d4ee'));
-  parts.push(box(0.05, win.h, 0.04, win.x, win.y, room.back + 0.06, '#ffffff'));
-  parts.push(box(win.w, 0.05, 0.04, win.x, win.y, room.back + 0.06, '#ffffff'));
-  // A poster on the back wall, on the right: a smiling tooth on yellow.
-  const po = { x: 1.6, y: 1.65, w: 0.8, h: 1.0 };
-  parts.push(box(po.w, po.h, 0.02, po.x, po.y, room.back + 0.03, '#ffd43b'));
-  parts.push(ball(0.2, po.x, po.y + 0.08, room.back + 0.05, '#ffffff', 1.1, 1, 0.15));
-  parts.push(box(0.09, 0.2, 0.03, po.x - 0.1, po.y - 0.14, room.back + 0.05, '#ffffff', { rz: 0.15 }));
-  parts.push(box(0.09, 0.2, 0.03, po.x + 0.1, po.y - 0.14, room.back + 0.05, '#ffffff', { rz: -0.15 }));
-  parts.push(ball(0.022, po.x - 0.07, po.y + 0.12, room.back + 0.08, '#222222'));
-  parts.push(ball(0.022, po.x + 0.07, po.y + 0.12, room.back + 0.08, '#222222'));
-  parts.push({ geometry: new THREE.TorusGeometry(0.06, 0.012, 6, 14, Math.PI), matrix: place(po.x, po.y + 0.06, room.back + 0.08, { rz: Math.PI }), color: '#d6332b' });
-  // Ceiling lights: two long white panels.
-  for (const x of [-1.2, 1.2]) parts.push(box(0.4, 0.03, 1.6, x, room.high - 0.02, -2.5, '#ffffff'));
-  const mesh = thing(parts, false);
+function paintedTexture(wide, high, paint, file = 'plaster_color.jpg', each = 2.4, much = 0.72) {
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(wide * DOTS); canvas.height = Math.round(high * DOTS);
+  const c = canvas.getContext('2d');
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  paint(c, canvas.width, canvas.height);
+  photo(file).then((image) => {
+    if (!image) return;
+    const size = each * DOTS;
+    c.save();
+    c.globalCompositeOperation = 'multiply';
+    c.globalAlpha = much;
+    for (let x = 0; x < canvas.width; x += size) for (let y = 0; y < canvas.height; y += size) c.drawImage(image, x, y, size, size);
+    // The photograph is a pale grey; twice over would dull the paint, so lift it back a little.
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'soft-light';
+    c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillRect(0, 0, canvas.width, canvas.height);
+    c.restore();
+    texture.needsUpdate = true;
+  });
+  return texture;
+}
+
+/** A flat sheet that takes shadows and throws none. */
+function sheet(geometry, material) {
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.userData.castShadow = false;
   mesh.userData.receiveShadow = true;
   return mesh;
 }
 
-/** The furniture: the basin counter, the counter on the right with its plate, and the dentist's chair and lamp. One mesh that throws shadows. */
+/** A box with its edges rounded off: `w` across, `h` up, `d` front to back. */
+function soft(w, h, d, r, material) {
+  const shape = new THREE.Shape(), x = w / 2 - r, y = h / 2 - r;
+  shape.absarc(x, y, r, 0, Math.PI / 2); shape.absarc(-x, y, r, Math.PI / 2, Math.PI);
+  shape.absarc(-x, -y, r, Math.PI, Math.PI * 1.5); shape.absarc(x, -y, r, Math.PI * 1.5, TAU);
+  const bevel = Math.min(r, d / 4);
+  const geometry = new THREE.ExtrudeGeometry(shape, { depth: d - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 5 });
+  geometry.translate(0, 0, -(d - 2 * bevel) / 2);
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.userData.receiveShadow = false;
+  return mesh;
+}
+
+/** Wood: a warm brown with the grain of a plank drawn along it. */
+let grain = null;
+function wood(tint = '#ffffff') {
+  if (!grain) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 256;
+    const c = canvas.getContext('2d');
+    c.fillStyle = '#c69256'; c.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 90; i += 1) {
+      const y = (i * 97) % 256;
+      c.strokeStyle = i % 3 === 0 ? 'rgba(90,52,20,0.32)' : 'rgba(240,200,150,0.25)';
+      c.lineWidth = 1 + (i % 4);
+      c.beginPath(); c.moveTo(0, y);
+      for (let x = 0; x <= 256; x += 32) c.lineTo(x, y + 5 * Math.sin((x + i * 31) / 41));
+      c.stroke();
+    }
+    grain = new THREE.CanvasTexture(canvas);
+    grain.colorSpace = THREE.SRGBColorSpace;
+    grain.wrapS = grain.wrapT = THREE.RepeatWrapping;
+  }
+  return new THREE.MeshStandardMaterial({ map: grain, color: tint, roughness: 0.55 });
+}
+
+/** The colours of the room. */
+const PAINT = { wall: '#ffd033', dado: '#12a594', star: '#5fd6c6', floorA: '#fff0d2', floorB: '#a9e4d8', joint: '#b9ae99', trim: '#fffaf0' };
+const DADO = 1.05;
+
+/** A wall's paint: sunny yellow above, sea green below with a white line along its top and a row of pale stars. */
+function wallPaint(c, w, h) {
+  const dado = DADO * DOTS;
+  c.fillStyle = PAINT.wall; c.fillRect(0, 0, w, h);
+  c.fillStyle = PAINT.dado; c.fillRect(0, h - dado, w, dado);
+  c.fillStyle = PAINT.star;
+  for (let x = 40, i = 0; x < w; x += 96, i += 1) {
+    const y = h - dado * (i % 2 ? 0.36 : 0.66), r = i % 2 ? 15 : 20;
+    c.beginPath();
+    for (let k = 0; k < 10; k += 1) { const q = (k * TAU) / 10 - Math.PI / 2, rr = k % 2 ? r * 0.45 : r; c[k ? 'lineTo' : 'moveTo'](x + Math.cos(q) * rr, y + Math.sin(q) * rr); }
+    c.fill();
+  }
+}
+
+/** The posters: each a painter for a sheet 400 dots wide and 500 high. */
+const face = (c, x, y, s, glad = true) => {
+  c.fillStyle = '#22303c';
+  for (const k of [-1, 1]) { c.beginPath(); c.ellipse(x + k * 26 * s, y, 8 * s, 11 * s, 0, 0, TAU); c.fill(); }
+  c.fillStyle = '#ff9db0';
+  for (const k of [-1, 1]) { c.beginPath(); c.ellipse(x + k * 46 * s, y + 22 * s, 12 * s, 7 * s, 0, 0, TAU); c.fill(); }
+  c.strokeStyle = '#d6332b'; c.lineWidth = 6 * s; c.lineCap = 'round';
+  c.beginPath(); if (glad) c.arc(x, y + 14 * s, 24 * s, 0.15 * Math.PI, 0.85 * Math.PI); else c.arc(x, y + 44 * s, 20 * s, 1.2 * Math.PI, 1.8 * Math.PI); c.stroke();
+};
+const toothShape = (c, x, y, s, fill = '#ffffff') => {
+  c.fillStyle = fill; c.strokeStyle = '#9fb7c9'; c.lineWidth = 5 * s; c.lineJoin = 'round';
+  c.beginPath();
+  c.moveTo(x - 70 * s, y - 40 * s);
+  c.bezierCurveTo(x - 80 * s, y - 110 * s, x - 10 * s, y - 100 * s, x, y - 82 * s);
+  c.bezierCurveTo(x + 10 * s, y - 100 * s, x + 80 * s, y - 110 * s, x + 70 * s, y - 40 * s);
+  c.bezierCurveTo(x + 66 * s, y + 10 * s, x + 56 * s, y + 90 * s, x + 34 * s, y + 92 * s);
+  c.bezierCurveTo(x + 16 * s, y + 92 * s, x + 20 * s, y + 30 * s, x, y + 30 * s);
+  c.bezierCurveTo(x - 20 * s, y + 30 * s, x - 16 * s, y + 92 * s, x - 34 * s, y + 92 * s);
+  c.bezierCurveTo(x - 56 * s, y + 90 * s, x - 66 * s, y + 10 * s, x - 70 * s, y - 40 * s);
+  c.fill(); c.stroke();
+};
+const brushShape = (c, x, y, long, turn, colour) => {
+  c.save(); c.translate(x, y); c.rotate(turn);
+  c.fillStyle = colour; c.beginPath(); c.roundRect(-long / 2, -9, long, 18, 9); c.fill();
+  c.fillStyle = '#ffffff'; c.strokeStyle = '#9fb7c9'; c.lineWidth = 2;
+  c.beginPath(); c.roundRect(long / 2 - 62, -30, 56, 24, 5); c.fill(); c.stroke();
+  c.restore();
+};
+const title = (c, text, y, colour, size = 54) => {
+  c.fillStyle = colour; c.font = `bold ${size}px "Comic Sans MS", "Chalkboard SE", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(text, 200, y);
+};
+const POSTERS = {
+  /** A big glad tooth with its brush. */
+  smile(c) {
+    c.fillStyle = '#7cc4f5'; c.fillRect(0, 0, 400, 500);
+    c.fillStyle = '#a5d8ff'; for (const [x, y, r] of [[60, 70, 34], [330, 110, 26], [70, 420, 28], [340, 400, 36]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+    toothShape(c, 200, 240, 1.25); face(c, 200, 200, 1.25);
+    brushShape(c, 290, 380, 190, -0.5, '#ff7043');
+    title(c, 'SMILE!', 460, '#ffffff', 60);
+  },
+  /** Morning and night: a sun and a moon, and a brush under each. */
+  twice(c) {
+    c.fillStyle = '#fff3bf'; c.fillRect(0, 0, 400, 250);
+    c.fillStyle = '#364fc7'; c.fillRect(0, 250, 400, 250);
+    c.fillStyle = '#ffa94d'; c.beginPath(); c.arc(120, 110, 56, 0, TAU); c.fill();
+    c.strokeStyle = '#ffa94d'; c.lineWidth = 12; c.lineCap = 'round';
+    for (let i = 0; i < 10; i += 1) { const q = (i * TAU) / 10; c.beginPath(); c.moveTo(120 + Math.cos(q) * 72, 110 + Math.sin(q) * 72); c.lineTo(120 + Math.cos(q) * 96, 110 + Math.sin(q) * 96); c.stroke(); }
+    brushShape(c, 290, 150, 170, -0.25, '#20c997');
+    c.fillStyle = '#ffe066'; c.beginPath(); c.arc(120, 370, 56, 0, TAU); c.fill();
+    c.fillStyle = '#364fc7'; c.beginPath(); c.arc(146, 352, 50, 0, TAU); c.fill();
+    c.fillStyle = '#ffe066'; for (const [x, y] of [[220, 300], [330, 290], [270, 350], [360, 380]]) { c.beginPath(); c.arc(x, y, 6, 0, TAU); c.fill(); }
+    brushShape(c, 290, 430, 170, -0.25, '#ff8787');
+    title(c, '2', 215, '#e8590c', 70);
+  },
+  /** Good food and bad: an apple and a carrot with a tick, sweets with a cross. */
+  food(c) {
+    c.fillStyle = '#ebfbee'; c.fillRect(0, 0, 400, 250);
+    c.fillStyle = '#fff0f6'; c.fillRect(0, 250, 400, 250);
+    c.fillStyle = '#e03131'; c.beginPath(); c.arc(105, 130, 56, 0, TAU); c.fill();
+    c.fillStyle = '#2f9e44'; c.beginPath(); c.ellipse(128, 66, 26, 11, -0.6, 0, TAU); c.fill();
+    c.fillStyle = '#fd7e14'; c.beginPath(); c.moveTo(190, 80); c.lineTo(250, 70); c.lineTo(230, 200); c.fill();
+    c.fillStyle = '#2f9e44'; c.fillRect(206, 46, 10, 34); c.fillRect(224, 40, 10, 36);
+    c.strokeStyle = '#2f9e44'; c.lineWidth = 20; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(290, 130); c.lineTo(320, 165); c.lineTo(372, 90); c.stroke();
+    c.fillStyle = '#f783ac'; c.beginPath(); c.arc(100, 350, 50, 0, TAU); c.fill();
+    c.strokeStyle = '#ffffff'; c.lineWidth = 9; c.beginPath(); c.arc(100, 350, 30, 0, TAU * 0.8); c.stroke();
+    c.strokeStyle = '#a0522d'; c.lineWidth = 10; c.beginPath(); c.moveTo(100, 400); c.lineTo(100, 470); c.stroke();
+    c.fillStyle = '#7950f2'; c.beginPath(); c.roundRect(170, 322, 76, 54, 10); c.fill();
+    c.beginPath(); c.moveTo(170, 349); c.lineTo(146, 326); c.lineTo(146, 372); c.fill();
+    c.beginPath(); c.moveTo(246, 349); c.lineTo(270, 326); c.lineTo(270, 372); c.fill();
+    c.strokeStyle = '#e03131'; c.lineWidth = 20;
+    c.beginPath(); c.moveTo(300, 310); c.lineTo(370, 390); c.moveTo(370, 310); c.lineTo(300, 390); c.stroke();
+  },
+  /** How tall are you: a giraffe beside a ruler. */
+  tall(c) {
+    c.fillStyle = '#e7f5ff'; c.fillRect(0, 0, 400, 500);
+    c.fillStyle = '#ffd43b'; c.fillRect(150, 110, 54, 330);
+    c.beginPath(); c.ellipse(190, 90, 62, 40, -0.3, 0, TAU); c.fill();
+    c.fillStyle = '#e67700'; for (const [x, y] of [[166, 160], [186, 220], [164, 280], [188, 340], [168, 400]]) { c.beginPath(); c.ellipse(x, y, 13, 16, 0, 0, TAU); c.fill(); }
+    c.fillStyle = '#22303c'; c.beginPath(); c.arc(206, 80, 7, 0, TAU); c.fill();
+    c.strokeStyle = '#e67700'; c.lineWidth = 8; c.beginPath(); c.moveTo(160, 56); c.lineTo(152, 26); c.moveTo(186, 52); c.lineTo(188, 22); c.stroke();
+    c.fillStyle = '#69db7c'; c.fillRect(0, 440, 400, 60);
+    c.strokeStyle = '#1c7ed6'; c.lineWidth = 6; c.beginPath(); c.moveTo(300, 30); c.lineTo(300, 440); c.stroke();
+    c.lineWidth = 5; for (let i = 0; i <= 10; i += 1) { c.beginPath(); c.moveTo(300, 440 - i * 41); c.lineTo(i % 2 ? 326 : 346, 440 - i * 41); c.stroke(); }
+  },
+};
+
+/** A poster in a white frame, standing just off a wall. */
+function poster(kind, wide, high) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 400; canvas.height = 500;
+  POSTERS[kind](canvas.getContext('2d'));
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  const group = new THREE.Group();
+  const frame = soft(wide + 0.08, high + 0.08, 0.035, 0.015, tinted(PAINT.trim, 0.5));
+  frame.userData.castShadow = false;
+  const picture = sheet(new THREE.PlaneGeometry(wide, high), new THREE.MeshStandardMaterial({ map: texture, roughness: 0.75 }));
+  picture.position.z = 0.02;
+  group.add(frame, picture);
+  return group;
+}
+
+/** A curtain that hangs in folds: `wide` across, `long` down from its rod at 0. */
+function curtain(wide, long, colour) {
+  const geometry = new THREE.PlaneGeometry(wide, long, 24, 1);
+  const at = geometry.getAttribute('position');
+  for (let i = 0; i < at.count; i += 1) at.setZ(i, 0.035 * Math.sin((at.getX(i) / wide) * TAU * 3.5));
+  geometry.translate(0, -long / 2, 0);
+  geometry.computeVertexNormals();
+  const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: colour, roughness: 0.95, side: THREE.DoubleSide }));
+  mesh.userData.castShadow = false;
+  return mesh;
+}
+
+/**
+ * The shell of the room: a tiled floor, four painted walls with a window in
+ * the far one, the ceiling and its lamps, the woodwork along the walls, and
+ * the posters. None of it throws a shadow, so the sun comes in over the
+ * window wall and every chair and person throws theirs on the floor.
+ */
+function shell(plan) {
+  const { room, window: win } = plan;
+  const wide = room.right - room.left, deep = room.near - room.back, mid = (room.left + room.right) / 2, midZ = (room.near + room.back) / 2;
+  const group = new THREE.Group();
+
+  // The floor: big tiles, cream and pale sea green, with the grain of real cement in them.
+  const tile = 0.6;
+  const floor = sheet(new THREE.PlaneGeometry(wide, deep).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({
+    map: paintedTexture(wide, deep, (c, w, h) => {
+      const side = tile * DOTS;
+      for (let i = 0; i * side < w; i += 1) for (let j = 0; j * side < h; j += 1) {
+        c.fillStyle = (i + j) % 2 ? PAINT.floorB : PAINT.floorA;
+        c.fillRect(i * side, j * side, side, side);
+      }
+      c.strokeStyle = PAINT.joint; c.lineWidth = 2.5;
+      for (let x = 0; x <= w; x += side) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+      for (let y = 0; y <= h; y += side) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+    }, 'paving_color.jpg', 1.8, 1),
+    roughness: 0.5,
+  }));
+  floor.position.set(mid, 0.012, midZ);
+  group.add(floor);
+
+  // The far wall, with the window cut out of it.
+  // A wall gives back a little of its own colour whatever the light, so the one the sun never reaches is still yellow and not khaki.
+  const wallOf = (span) => { const map = paintedTexture(span, room.high, wallPaint); return new THREE.MeshStandardMaterial({ map, emissiveMap: map, emissive: '#ffffff', emissiveIntensity: 0.36, roughness: 0.92 }); };
+  const shape = new THREE.Shape([new THREE.Vector2(room.left, 0), new THREE.Vector2(room.right, 0), new THREE.Vector2(room.right, room.high), new THREE.Vector2(room.left, room.high)]);
+  shape.holes.push(new THREE.Path([new THREE.Vector2(win.x - win.w / 2, win.low), new THREE.Vector2(win.x - win.w / 2, win.low + win.h), new THREE.Vector2(win.x + win.w / 2, win.low + win.h), new THREE.Vector2(win.x + win.w / 2, win.low)]));
+  const far = new THREE.ShapeGeometry(shape), uv = far.getAttribute('uv'), xy = far.getAttribute('position');
+  for (let i = 0; i < uv.count; i += 1) uv.setXY(i, (xy.getX(i) - room.left) / wide, xy.getY(i) / room.high);
+  const back = sheet(far, wallOf(wide));
+  back.position.z = room.back;
+  group.add(back);
+  // The two side walls and the wall behind the child.
+  for (const s of [-1, 1]) {
+    const wall = sheet(new THREE.PlaneGeometry(deep, room.high), wallOf(deep));
+    wall.position.set(s < 0 ? room.left : room.right, room.high / 2, midZ);
+    wall.rotation.y = -s * Math.PI / 2;
+    group.add(wall);
+  }
+  const near = sheet(new THREE.PlaneGeometry(wide, room.high), wallOf(wide));
+  near.position.set(mid, room.high / 2, room.near);
+  near.rotation.y = Math.PI;
+  group.add(near);
+  // The ceiling.
+  // The sun never reaches the ceiling: it is lit by the room, so it gives back most of its own white.
+  const lid = paintedTexture(wide, deep, (c, w, h) => { c.fillStyle = '#fffaf0'; c.fillRect(0, 0, w, h); });
+  const ceiling = sheet(new THREE.PlaneGeometry(wide, deep).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ map: lid, emissiveMap: lid, emissive: '#ffffff', emissiveIntensity: 0.62, roughness: 0.95 }));
+  ceiling.position.set(mid, room.high, midZ);
+  ceiling.userData.receiveShadow = false;
+  group.add(ceiling);
+
+  // The woodwork, all white: a skirting board, a rail along the top of the green, and a cornice under the ceiling.
+  const parts = [];
+  const runs = [[0.09, 0.03, 0.045], [0.07, 0.045, DADO], [0.1, 0.06, room.high - 0.05]];
+  for (const [tall, out, y] of runs) {
+    for (const s of [-1, 1]) parts.push(box(out, tall, deep, (s < 0 ? room.left : room.right) - s * out / 2, y, midZ, PAINT.trim));
+    parts.push(box(wide, tall, out, mid, y, room.near - out / 2, PAINT.trim));
+    // Along the far wall, not across the window.
+    if (y > win.low && y < win.low + win.h) {
+      parts.push(box(win.x - win.w / 2 - room.left, tall, out, (room.left + win.x - win.w / 2) / 2, y, room.back + out / 2, PAINT.trim));
+      parts.push(box(room.right - win.x - win.w / 2, tall, out, (room.right + win.x + win.w / 2) / 2, y, room.back + out / 2, PAINT.trim));
+    } else parts.push(box(wide, tall, out, mid, y, room.back + out / 2, PAINT.trim));
+  }
+  // Round the window: a deep white sill, and the sides and top of the hole in the wall.
+  parts.push(box(win.w + 0.24, 0.05, 0.26, win.x, win.low - 0.025, room.back - 0.02, PAINT.trim));
+  parts.push(box(win.w + 0.16, 0.08, 0.2, win.x, win.low + win.h + 0.04, room.back - 0.08, PAINT.trim));
+  for (const s of [-1, 1]) parts.push(box(0.08, win.h, 0.2, win.x + s * (win.w / 2 + 0.04), win.low + win.h / 2, room.back - 0.08, PAINT.trim));
+  // The curtain rod, and a flower pot on the sill.
+  parts.push(rod([win.x - win.w / 2 - 0.3, win.low + win.h + 0.2, room.back + 0.1], [win.x + win.w / 2 + 0.3, win.low + win.h + 0.2, room.back + 0.1], 0.016, '#b0793f', 8));
+  parts.push({ geometry: new THREE.CylinderGeometry(0.075, 0.055, 0.11, 14), matrix: place(win.x + 0.38, win.low + 0.055, room.back + 0.03), color: '#e8590c' });
+  for (const [dx, dy, r, colour] of [[0, 0.17, 0.06, '#f03e7b'], [-0.06, 0.13, 0.045, '#ffd43b'], [0.06, 0.14, 0.05, '#f03e7b'], [0, 0.12, 0.05, '#37b24d']]) parts.push(ball(r, win.x + 0.38 + dx, win.low + dy, room.back + 0.03, colour));
+  const trim = thing(parts, false);
+  group.add(trim);
+
+  // Two short orange curtains, drawn back to the sides of the window.
+  for (const s of [-1, 1]) {
+    const drape = curtain(0.42, win.h + 0.3, '#ff922b');
+    drape.position.set(win.x + s * (win.w / 2 + 0.06), win.low + win.h + 0.2, room.back + 0.1);
+    group.add(drape);
+  }
+
+  // The ceiling lamps: two round white ones, lit.
+  for (const z of [-3.6, -0.8]) {
+    const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.33, 0.07, 28), new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#fff4d6', emissiveIntensity: 0.9, roughness: 0.5 }));
+    lamp.position.set(mid, room.high - 0.035, z);
+    lamp.userData.castShadow = false;
+    group.add(lamp);
+  }
+
+  // Three balloons on strings, tied to a little weight on the floor.
+  const { balloons } = plan.toys;
+  const strings = [box(0.12, 0.05, 0.12, balloons.x, 0.04, balloons.z, '#ffffff')];
+  for (const [dx, dz, y, colour] of [[-0.2, 0.05, 1.62, '#e03131'], [0.04, -0.1, 1.95, '#1c7ed6'], [0.24, 0.08, 1.5, '#ffd43b']]) {
+    const balloon = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 14).scale(1, 1.18, 1), tinted(colour, 0.22));
+    balloon.position.set(balloons.x + dx, y, balloons.z + dz);
+    balloon.userData.receiveShadow = false;
+    group.add(balloon);
+    strings.push({ geometry: new THREE.ConeGeometry(0.025, 0.04, 8), matrix: place(balloons.x + dx, y - 0.215, balloons.z + dz), color: colour });
+    strings.push(rod([balloons.x, 0.05, balloons.z], [balloons.x + dx, y - 0.22, balloons.z + dz], 0.004, '#f1f3f5', 4));
+  }
+  group.add(thing(strings, false));
+
+  // The door, in the wall behind the child: sea blue in a white frame, with a round window and a steel handle.
+  // The sun never reaches this side of it, so it gives back some of its own colour, as the walls do.
+  const { door } = plan;
+  const lit = (color, much = 0.35) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: much, roughness: 0.5 });
+  const entry = new THREE.Group();
+  entry.position.set(door.x, 0, door.z);
+  entry.rotation.y = Math.PI;
+  const leaf = soft(door.wide, door.high, 0.05, 0.02, lit('#1098ad'));
+  leaf.position.set(0, door.high / 2 + 0.01, 0.03);
+  const porthole = new THREE.Mesh(new THREE.CircleGeometry(0.2, 28), lit('#d6f0fb', 0.5));
+  porthole.position.set(0, door.high * 0.72, 0.058);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 8, 28), lit('#fffaf0'));
+  ring.position.copy(porthole.position);
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.26, 10), tinted('#dfe6ea', 0.25, 0.85));
+  handle.position.set(door.wide / 2 - 0.12, door.high * 0.5, 0.085);
+  const panel = soft(door.wide - 0.3, door.high * 0.34, 0.02, 0.02, lit('#15aabf'));
+  panel.position.set(0, door.high * 0.24, 0.058);
+  entry.add(leaf, porthole, ring, handle, panel);
+  entry.add(thing([
+    box(0.09, door.high + 0.09, 0.09, -door.wide / 2 - 0.045, (door.high + 0.09) / 2, 0.02, PAINT.trim),
+    box(0.09, door.high + 0.09, 0.09, door.wide / 2 + 0.045, (door.high + 0.09) / 2, 0.02, PAINT.trim),
+    box(door.wide + 0.18, 0.09, 0.09, 0, door.high + 0.055, 0.02, PAINT.trim),
+  ], false));
+  entry.traverse((object) => { if (object.isMesh) object.userData.castShadow = false; });
+  group.add(entry);
+
+  // The posters.
+  for (const { kind, x, y, z, turn, w, h } of plan.posters) {
+    const one = poster(kind, w, h);
+    one.position.set(x, y, z);
+    one.rotation.y = turn;
+    group.add(one);
+  }
+  return group;
+}
+
+/** A cupboard under a counter: a white carcass on a dark plinth, `doors` coloured doors with round knobs on the face at +z, and a wooden top. Built about its own middle, on the floor. */
+function cupboard(w, h, d, doors, colour) {
+  const group = new THREE.Group();
+  group.add(thing([
+    box(w - 0.04, 0.08, d - 0.06, 0, 0.04, -0.01, '#5c6670'),
+    box(w, h - 0.13, d, 0, 0.08 + (h - 0.13) / 2, 0, '#fffaf2'),
+  ]));
+  const top = soft(w + 0.06, 0.05, d + 0.06, 0.02, wood('#ffe3b8'));
+  top.position.y = h - 0.025;
+  group.add(top);
+  const each = (w - 0.06) / doors;
+  for (let i = 0; i < doors; i += 1) {
+    const x = -w / 2 + 0.03 + each * (i + 0.5);
+    const door = soft(each - 0.03, h - 0.24, 0.03, 0.02, tinted(colour, 0.5));
+    door.position.set(x, 0.1 + (h - 0.24) / 2 + 0.02, d / 2 + 0.008);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 8), tinted('#ffffff', 0.3));
+    knob.position.set(x + (i % 2 ? -1 : 1) * (each / 2 - 0.08), h - 0.3, d / 2 + 0.04);
+    knob.userData.castShadow = false;
+    group.add(door, knob);
+  }
+  return group;
+}
+
+/**
+ * The furniture: the basin's cupboard with its tap and a mug of brushes, the
+ * counter on the right with its plate, and the dentist's chair with its lamp
+ * arm, its tray of tools and its rinsing bowl. All of it throws shadows.
+ */
 function furniture(plan) {
   const { basin, bench, chair, room, plate } = plan;
-  const parts = [];
-  // The basin counter, against the left wall: a white cabinet with a grey top and two doors.
-  const bx = room.left + basin.deep / 2, bz = (basin.from + basin.to) / 2, bl = basin.to - basin.from;
-  parts.push(box(basin.deep, basin.top - 0.04, bl, bx, (basin.top - 0.04) / 2, bz, '#f6f5f2'));
-  parts.push(box(basin.deep + 0.04, 0.04, bl + 0.04, bx, basin.top - 0.02, bz, '#9aa3a8'));
-  for (const s of [-1, 1]) {
-    parts.push(box(0.01, basin.top - 0.16, bl / 2 - 0.04, bx + basin.deep / 2 + 0.005, (basin.top - 0.04) / 2, bz + s * bl / 4, '#e8eef0'));
-    parts.push(box(0.02, 0.1, 0.015, bx + basin.deep / 2 + 0.015, basin.top - 0.2, bz + s * 0.06, '#8a9095'));
-  }
-  // The tap: a steel pipe up from the counter at the wall, and its spout over the bowl.
+  const group = new THREE.Group();
+  const steel = tinted('#dfe6ea', 0.25, 0.85);
+
+  // The basin's cupboard, against the left wall: coral doors, a wooden top.
+  const bz = (basin.from + basin.to) / 2, bl = basin.to - basin.from;
+  const sink = cupboard(bl, basin.top, basin.deep, 2, '#f4511e');
+  sink.position.set(room.left + basin.deep / 2, 0, bz);
+  sink.rotation.y = Math.PI / 2;
+  group.add(sink);
+  // Small white and green tiles on the wall behind it.
+  const splash = sheet(new THREE.PlaneGeometry(bl + 0.1, 0.3), new THREE.MeshStandardMaterial({ map: paintedTexture(bl + 0.1, 0.3, (c, w, h) => {
+    const side = h / 3;
+    for (let i = 0; i * side < w; i += 1) for (let j = 0; j < 3; j += 1) { c.fillStyle = (i + j) % 2 ? '#ffffff' : '#8fded2'; c.fillRect(i * side + 1, j * side + 1, side - 2, side - 2); }
+  }), roughness: 0.3 }));
+  splash.position.set(room.left + 0.012, basin.top + 0.15, bz);
+  splash.rotation.y = Math.PI / 2;
+  group.add(splash);
+  // The tap: a steel pipe up from the counter at the wall, bending over the bowl.
   const { bowl } = basin;
-  parts.push(rod([room.left + 0.08, basin.top, bowl.z], [room.left + 0.08, basin.top + 0.32, bowl.z], 0.016, '#b8c0c4', 8));
-  parts.push(rod([room.left + 0.08, basin.top + 0.32, bowl.z], [bowl.x + 0.02, basin.top + 0.3, bowl.z], 0.014, '#b8c0c4', 8));
-  // The steel cup she rinses from, when it stands on the counter, is `cup` (it moves).
-  // The counter on the right: a wooden top on a white cupboard.
-  parts.push(box(bench.wide, bench.top - 0.05, bench.deep, bench.x, (bench.top - 0.05) / 2, bench.z, '#f6f5f2'));
-  parts.push(box(bench.wide + 0.04, 0.05, bench.deep + 0.04, bench.x, bench.top - 0.025, bench.z, '#b07a48'));
-  for (const s of [-1, 1]) parts.push(box(bench.wide / 2 - 0.05, 0.02, 0.01, bench.x + s * bench.wide / 4, bench.top - 0.14, bench.z + bench.deep / 2 + 0.005, '#8a9095'));
-  // The plate the sweets and the fruit are put on.
-  parts.push({ geometry: new THREE.CylinderGeometry(plate.r, plate.r * 0.8, 0.025, 24), matrix: place(plate.x, bench.top + 0.013, plate.z), color: '#f2f4f5' });
-  // The friendly tooth's little round stand.
-  parts.push({ geometry: new THREE.CylinderGeometry(0.16, 0.18, 0.06, 20), matrix: place(plan.tooth.x, bench.top + 0.03, plan.tooth.z), color: '#3d8bd9' });
+  const tap = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+    new THREE.Vector3(room.left + 0.09, basin.top, bowl.z), new THREE.Vector3(room.left + 0.09, basin.top + 0.28, bowl.z),
+    new THREE.Vector3(room.left + 0.16, basin.top + 0.36, bowl.z), new THREE.Vector3(bowl.x - 0.02, basin.top + 0.34, bowl.z), new THREE.Vector3(bowl.x + 0.02, basin.top + 0.27, bowl.z),
+  ]), 20, 0.017, 8), steel);
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 12), tinted('#1c7ed6', 0.4));
+  knob.position.set(room.left + 0.09, basin.top + 0.02, bowl.z + 0.12);
+  group.add(tap, knob);
+  // A yellow mug with two brushes in it, and a bar of soap.
+  const mugAt = { x: room.left + 0.16, z: bowl.z - 0.42 };
+  group.add(thing([
+    { geometry: new THREE.CylinderGeometry(0.045, 0.04, 0.1, 16), matrix: place(mugAt.x, basin.top + 0.05, mugAt.z), color: '#ffd43b' },
+    box(0.014, 0.17, 0.012, mugAt.x - 0.012, basin.top + 0.12, mugAt.z, '#e64980', { rz: 0.22 }),
+    box(0.022, 0.035, 0.016, mugAt.x - 0.034, basin.top + 0.21, mugAt.z, '#ffffff', { rz: 0.22 }),
+    box(0.014, 0.17, 0.012, mugAt.x + 0.014, basin.top + 0.12, mugAt.z + 0.01, '#1c7ed6', { rz: -0.2 }),
+    box(0.022, 0.035, 0.016, mugAt.x + 0.034, basin.top + 0.21, mugAt.z + 0.01, '#ffffff', { rz: -0.2 }),
+  ]));
+  const soap = soft(0.09, 0.03, 0.06, 0.014, tinted('#ffc9de', 0.4));
+  soap.position.set(room.left + 0.16, basin.top + 0.02, bowl.z + 0.4);
+  group.add(soap);
+
+  // The counter on the right: blue doors on the side the child sees and on the end, a wooden top.
+  const demo = cupboard(bench.wide, bench.top, bench.deep, 3, '#1c7ed6');
+  demo.position.set(bench.x, 0, bench.z);
+  group.add(demo);
+  // The plate the sweets and the fruit are put on, and the friendly tooth's little round stand.
+  group.add(thing([
+    { geometry: new THREE.CylinderGeometry(plate.r, plate.r * 0.8, 0.025, 28), matrix: place(plate.x, bench.top + 0.013, plate.z), color: '#fdfdfb' },
+    { geometry: new THREE.TorusGeometry(plate.r * 0.96, 0.008, 6, 28), matrix: place(plate.x, bench.top + 0.026, plate.z, { rx: Math.PI / 2 }), color: '#ff922b' },
+    { geometry: new THREE.CylinderGeometry(0.17, 0.2, 0.06, 24), matrix: place(plan.tooth.x, bench.top + 0.03, plan.tooth.z), color: '#f76707' },
+  ]));
 
   // The dentist's chair, built facing +z about its own foot, then turned and put in place.
-  const chairParts = [];
-  const blue = '#2c8fb0', steel = '#c3cacd';
-  chairParts.push({ geometry: new THREE.CylinderGeometry(0.32, 0.36, 0.05, 20), matrix: place(0, 0.025, 0), color: steel });
-  chairParts.push({ geometry: new THREE.CylinderGeometry(0.08, 0.1, chair.seat - 0.12, 12), matrix: place(0, (chair.seat - 0.12) / 2 + 0.05, 0), color: steel });
-  chairParts.push(box(0.56, 0.12, 0.6, 0, chair.seat - 0.04, 0.02, blue));
-  // The back, leaning back, and the head rest at its top.
-  chairParts.push(box(0.54, 0.75, 0.12, 0, chair.seat + 0.34, -0.38, blue, { rx: -0.42 }));
-  chairParts.push(box(0.3, 0.16, 0.12, 0, chair.seat + 0.78, -0.58, blue, { rx: -0.42 }));
-  // The leg rest, going down and forward from the seat.
-  chairParts.push(box(0.5, 0.1, 0.62, 0, chair.seat - 0.16, 0.55, blue, { rx: 0.42 }));
-  // Arm rests.
-  for (const s of [-1, 1]) chairParts.push(box(0.07, 0.06, 0.42, s * 0.32, chair.seat + 0.2, -0.02, '#e9ecee'));
-  // The lamp's pole, beside the chair on the right, and its arm reaching over.
-  const pole = { x: 0.55, z: -0.5 };
-  chairParts.push(rod([pole.x, 0, pole.z], [pole.x, chair.lamp.up + 0.15, pole.z], 0.03, steel, 8));
-  chairParts.push(rod([pole.x, chair.lamp.up + 0.15, pole.z], [0.05, chair.lamp.up + 0.05, chair.lamp.out - 0.5], 0.022, steel, 8));
-  // The little round tray table for tools, on the left.
-  chairParts.push(rod([-0.55, 0, 0.1], [-0.55, 0.9, 0.1], 0.02, steel, 6));
-  chairParts.push({ geometry: new THREE.CylinderGeometry(0.2, 0.2, 0.025, 18), matrix: place(-0.55, 0.9, 0.1), color: '#e2e7ea' });
-  const turn = new THREE.Matrix4().makeRotationY(chair.facing).premultiply(new THREE.Matrix4().makeTranslation(chair.x, 0, chair.z));
-  for (const part of chairParts) {
-    part.matrix = part.matrix ? part.matrix.clone().premultiply(turn) : turn.clone();
-    parts.push(part);
+  const seat = new THREE.Group();
+  seat.position.set(chair.x, 0, chair.z);
+  seat.rotation.y = chair.facing;
+  group.add(seat);
+  const pad = tinted('#f0452a', 0.42), shell = tinted('#fbfbf8', 0.35), dark = tinted('#5c6670', 0.5);
+  const put = (mesh, x, y, z, rx = 0) => { mesh.position.set(x, y, z); mesh.rotation.x = rx; seat.add(mesh); return mesh; };
+  // Its foot and the lift under the seat.
+  put(new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.4, 0.05, 28), shell), 0, 0.025, 0);
+  put(new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, chair.seat - 0.17, 18), shell), 0, (chair.seat - 0.17) / 2 + 0.05, 0);
+  put(soft(0.5, 0.08, 0.56, 0.03, dark), 0, chair.seat - 0.14, 0.02);
+  // The cushions: the seat, the back leaning back with a head rest at its top, and the leg rest going down and forward.
+  put(soft(0.58, 0.13, 0.5, 0.05, pad), 0, chair.seat - 0.035, -0.04);
+  put(soft(0.56, 0.78, 0.13, 0.05, pad), 0, chair.seat + 0.34, -0.31, -0.42);
+  put(soft(0.3, 0.2, 0.11, 0.045, pad), 0, chair.seat + 0.79, -0.515, -0.42);
+  put(soft(0.5, 0.11, 0.66, 0.045, pad), 0, chair.seat - 0.165, 0.49, 0.42);
+  put(soft(0.44, 0.03, 0.2, 0.012, shell), 0, chair.seat - 0.325, 0.83, 0.42);
+  // The white shell behind the back, and the arm rests on their stalks.
+  put(soft(0.5, 0.7, 0.05, 0.02, shell), 0, chair.seat + 0.31, -0.38, -0.42);
+  for (const s of [-1, 1]) {
+    put(soft(0.08, 0.055, 0.44, 0.025, shell), s * 0.33, chair.seat + 0.2, -0.02);
+    put(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.2, 8), steel), s * 0.33, chair.seat + 0.09, -0.12);
   }
-  return thing(parts, true);
+  // The lamp's pole, beside the chair on the right, and its arm in two parts reaching over, with a round joint at each bend.
+  const pole = { x: 0.6, z: -0.5 }, elbow = [0.42, chair.lamp.up + 0.32, -0.3], head = [0.05, chair.lamp.up + 0.06, chair.lamp.out - 0.5];
+  const tube = (from, to, r, material) => {
+    const one = new THREE.Vector3(...from), two = new THREE.Vector3(...to);
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, one.distanceTo(two), 10), material);
+    mesh.position.copy(one).add(two).multiplyScalar(0.5);
+    mesh.quaternion.setFromUnitVectors(UP, two.clone().sub(one).normalize());
+    seat.add(mesh);
+  };
+  put(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.04, 20), shell), pole.x, 0.02, pole.z);
+  tube([pole.x, 0.02, pole.z], [pole.x, chair.lamp.up, pole.z], 0.028, shell);
+  tube([pole.x, chair.lamp.up, pole.z], elbow, 0.022, shell);
+  tube(elbow, head, 0.02, shell);
+  for (const at of [[pole.x, chair.lamp.up, pole.z], elbow]) put(new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 10), tinted('#19a89a', 0.4)), ...at);
+  // The tray of tools on its stalk, on the left: a mirror, a pick, a little cup.
+  tube([-0.58, 0, 0.1], [-0.58, 0.92, 0.1], 0.022, shell);
+  put(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.17, 0.04, 18), shell), -0.58, 0.02, 0.1);
+  put(soft(0.42, 0.03, 0.3, 0.012, steel), -0.58, 0.93, 0.1);
+  seat.add(thing([
+    box(0.012, 0.012, 0.2, -0.68, 0.955, 0.1, '#aab4ba'), box(0.012, 0.012, 0.2, -0.63, 0.955, 0.1, '#aab4ba'),
+    { geometry: new THREE.CylinderGeometry(0.03, 0.025, 0.06, 12), matrix: place(-0.47, 0.975, 0.16), color: '#74c0fc' },
+    box(0.1, 0.02, 0.07, -0.49, 0.955, 0.03, '#ffffff'),
+  ]));
+  // The rinsing bowl on its own white stand, behind the tray.
+  put(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.8, 16), shell), -0.62, 0.4, -0.42);
+  const rim = [];
+  for (let i = 0; i <= 6; i += 1) rim.push(new THREE.Vector2(0.06 + 0.08 * Math.sin((i / 6) * Math.PI / 2), 0.07 * (i / 6)));
+  put(new THREE.Mesh(new THREE.LatheGeometry(rim, 20), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.2, side: THREE.DoubleSide })), -0.62, 0.8, -0.42);
+  // The dentist's round stool, on five little feet.
+  put(new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.07, 20), tinted('#19a89a', 0.45)), 0.95, 0.47, 0.75);
+  put(new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 8), steel), 0.95, 0.24, 0.75);
+  for (let i = 0; i < 5; i += 1) { const q = (i * TAU) / 5; tube([0.95, 0.06, 0.75], [0.95 + Math.cos(q) * 0.2, 0.03, 0.75 + Math.sin(q) * 0.2], 0.014, dark); }
+  seat.traverse((object) => { if (object.isMesh && object.userData.receiveShadow === undefined) object.userData.receiveShadow = false; });
+
+  // The sofa the families wait on: sea blue, with two soft cushions, built facing +z and turned to the room.
+  const { sofa } = plan;
+  const couch = new THREE.Group();
+  couch.position.set(sofa.x, 0, sofa.z);
+  couch.rotation.y = sofa.facing;
+  group.add(couch);
+  const cloth = tinted('#1098ad', 0.8), deep = tinted('#0b7285', 0.8);
+  const lay = (mesh, x, y, z, rx = 0, rz = 0) => { mesh.position.set(x, y, z); mesh.rotation.set(rx, 0, rz); couch.add(mesh); };
+  lay(soft(sofa.wide, 0.22, 0.8, 0.05, deep), 0, 0.23, 0);
+  for (const s of [-1, 1]) {
+    lay(soft(sofa.wide / 2 - 0.2, 0.15, 0.62, 0.06, cloth), s * (sofa.wide / 4 - 0.09), 0.4, 0.07);
+    lay(soft(sofa.wide / 2 - 0.2, 0.5, 0.18, 0.07, cloth), s * (sofa.wide / 4 - 0.09), 0.68, -0.27, -0.16);
+    lay(soft(0.2, 0.5, 0.84, 0.08, deep), s * (sofa.wide / 2 - 0.1), 0.4, 0);
+  }
+  lay(soft(sofa.wide, 0.62, 0.14, 0.05, deep), 0, 0.5, -0.36, -0.1);
+  lay(soft(0.36, 0.36, 0.12, 0.05, tinted('#ffd43b', 0.85)), -sofa.wide / 4 - 0.12, 0.64, -0.08, -0.35, 0.2);
+  lay(soft(0.34, 0.34, 0.12, 0.05, tinted('#f06595', 0.85)), sofa.wide / 4 + 0.14, 0.63, -0.08, -0.35, -0.25);
+  couch.add(thing([-1, 1].flatMap((s) => [-1, 1].map((f) => box(0.07, 0.12, 0.07, s * (sofa.wide / 2 - 0.12), 0.06, f * 0.3, '#8d5a34')))));
+  return group;
 }
 
 /** Where a point given in the chair's own space is, in the room. */
@@ -350,21 +795,47 @@ AFRAME.registerComponent('teethlife', {
     }
     const bowl = shaded(new THREE.LatheGeometry(profile, 28), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.2, side: THREE.DoubleSide }));
     bowl.position.set(basin.bowl.x, basin.top, basin.bowl.z);
+    // The mirror: pale blue glass with the white streaks of a shine across it, in an orange frame.
+    const high = basin.mirror.high - basin.mirror.low;
+    const silver = document.createElement('canvas');
+    silver.width = 256; silver.height = 256;
+    const pen = silver.getContext('2d');
+    const fade = pen.createLinearGradient(0, 0, 256, 256);
+    fade.addColorStop(0, '#f1faff'); fade.addColorStop(0.5, '#bfe3f7'); fade.addColorStop(1, '#e3f4fd');
+    pen.fillStyle = fade; pen.fillRect(0, 0, 256, 256);
+    pen.strokeStyle = 'rgba(255,255,255,0.85)'; pen.lineCap = 'round';
+    for (const [x, wide] of [[70, 22], [112, 9]]) { pen.lineWidth = wide; pen.beginPath(); pen.moveTo(x + 60, 30); pen.lineTo(x - 30, 200); pen.stroke(); }
+    const shine = new THREE.CanvasTexture(silver);
+    shine.colorSpace = THREE.SRGBColorSpace;
     const glass = new THREE.Mesh(
-      new THREE.PlaneGeometry(basin.mirror.wide, basin.mirror.high - basin.mirror.low),
-      new THREE.MeshStandardMaterial({ color: '#dfe9ee', roughness: 0.06, metalness: 0.95 })
+      new THREE.PlaneGeometry(basin.mirror.wide, high),
+      new THREE.MeshStandardMaterial({ map: shine, emissiveMap: shine, emissive: '#ffffff', emissiveIntensity: 0.25, roughness: 0.12 })
     );
     glass.rotation.y = Math.PI / 2;
-    glass.position.set(room.left + 0.03, (basin.mirror.low + basin.mirror.high) / 2, basin.mirror.z);
+    glass.position.set(room.left + 0.045, (basin.mirror.low + basin.mirror.high) / 2, basin.mirror.z);
     glass.userData.castShadow = false;
-    const frame = thing([box(0.03, basin.mirror.high - basin.mirror.low + 0.06, basin.mirror.wide + 0.06, room.left + 0.015, (basin.mirror.low + basin.mirror.high) / 2, basin.mirror.z, '#ffffff')], false);
+    const frame = soft(basin.mirror.wide + 0.12, high + 0.12, 0.04, 0.018, tinted('#ff922b', 0.5));
+    frame.rotation.y = Math.PI / 2;
+    frame.position.set(room.left + 0.022, (basin.mirror.low + basin.mirror.high) / 2, basin.mirror.z);
+    frame.userData.castShadow = false;
     root.add(bowl, frame, glass);
 
     // The lamp over the chair: its head, which glows when it is switched on.
     const { chair } = plan;
     const lampAt = inChair(chair, 0.05, chair.lamp.up, chair.lamp.out - 0.5);
     this.lampMaterial = new THREE.MeshStandardMaterial({ color: '#f2f4f5', emissive: '#fff6c8', emissiveIntensity: 0, roughness: 0.4 });
-    const lamp = shaded(new THREE.CylinderGeometry(0.06, 0.16, 0.12, 18), this.lampMaterial);
+    // A round sea-green shade with a handle each side, and the white face of the light inside it.
+    const lamp = shaded(new THREE.CylinderGeometry(0.08, 0.21, 0.13, 24), tinted('#12a594', 0.4));
+    const glow = shaded(new THREE.CircleGeometry(0.19, 24), this.lampMaterial, false);
+    glow.rotation.x = Math.PI / 2;
+    glow.position.y = -0.068;
+    lamp.add(glow);
+    for (const s of [-1, 1]) {
+      const grip = shaded(new THREE.CylinderGeometry(0.012, 0.012, 0.12, 6), tinted('#fbfbf8', 0.4), false);
+      grip.rotation.z = Math.PI / 2;
+      grip.position.set(s * 0.24, -0.03, 0);
+      lamp.add(grip);
+    }
     lamp.position.set(lampAt.x, lampAt.y, lampAt.z);
     lamp.rotation.set(0.5, chair.facing, 0);
     root.add(lamp);
@@ -440,7 +911,7 @@ AFRAME.registerComponent('teethlife', {
     this.root.traverse((object) => {
       if (!object.isMesh || object.isSkinnedMesh) return;
       object.geometry.dispose();
-      if (object.material !== flatMaterial()) object.material.dispose();
+      if (object.material !== flatMaterial()) { object.material.map?.dispose(); object.material.dispose(); }
     });
     this.el.removeObject3D('life');
   },
@@ -469,7 +940,8 @@ AFRAME.registerComponent('teethlife', {
     lookAt(p, dx * Math.cos(facing) - dz * Math.sin(facing), dx * Math.sin(facing) + dz * Math.cos(facing), y - (at.y + made.size.h * 0.9 + p[AT.y]), much);
   },
 
-  atChild(who, much = 1) { this.gaze(who, 0, 1.15, 0, much); },
+  /** Look at the child, where they stand on this step. */
+  atChild(who, much = 1) { const [x, z] = this.plan.stands[this.shown] ?? [0, 0]; this.gaze(who, x, this.plan.eye, z, much); },
 
   /** Put a hand at a place. */
   reach(who, s, x, y, z, much = 1) {
@@ -814,7 +1286,8 @@ AFRAME.registerComponent('teethlife', {
     p[AT.lean] = -0.32;
     p[AT.z] = -0.03;
     p[AT.chest] = 0.02 + 0.012 * Math.sin(t * 1.9);
-    for (const leg of [AT.legR, AT.legL]) { p[leg] = 1.25; p[leg + 1] = 0.05; p[leg + 3] = 0.75; p[leg + 4] = 0.1; }
+    // Her legs lie out along the leg rest.
+    for (const leg of [AT.legR, AT.legL]) { p[leg] = 1.42; p[leg + 1] = 0.05; p[leg + 3] = 0.34; p[leg + 4] = 0.1; }
     // Hands on the arm rests.
     for (const s of [1, -1]) {
       const rest = inChair(chair, s * 0.3, chair.seat + 0.25, 0.05);
@@ -902,6 +1375,7 @@ AFRAME.registerComponent('teethlife', {
     this.root.updateWorldMatrix(true, false);
     this.undo.copy(this.root.matrixWorld).invert();
     for (const made of Object.values(this.people)) made.mesh.visible = false;
-    this[act](into);
+    // The child is walked to this step's place first: what happens waits for them, as the voice does.
+    this[act](Math.max(0, into - (this.plan.walks[act] ?? 0)));
   },
 });

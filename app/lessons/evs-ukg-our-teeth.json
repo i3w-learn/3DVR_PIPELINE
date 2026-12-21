@@ -2,10 +2,10 @@
   "id": "evs-ukg-our-teeth",
   "template": "identify",
   "stage": "dantclinic",
-  "notes": "Our teeth, in a children's tooth clinic (app/stages/dantclinic.json). \"Hello kids!\": the girl and the dentist wave, and the friendly tooth on the counter bobs. MILK TEETH: the dentist points at her big model of the teeth; they glow, a lower front tooth wobbles, falls out onto the counter, and a new one grows in its place. FRONT TEETH: the model's front teeth light up and snap shut; the girl bites her apple and the bite is gone from it. BACK TEETH: the back teeth light up and grind; she chews. BRUSH: at the basin, in front of the mirror, she brushes, with froth at her mouth. UP AND DOWN: the dentist brushes the big model with a big brush, up and down, then round and round. RINSE: she drinks from her steel cup, swishes, and spits into the basin. SWEETS: sweets on the plate; the friendly tooth frowns, shivers and goes brown in spots, and the dentist shakes a finger. FRUIT: fruit on the plate; the spots go, it smiles, shines and hops. DENTIST: the girl in the chair under the lamp, the dentist looking in her mouth with a little mirror. SMILE: everybody waves. The name of each hangs in the air in solid letters, with its Hindi on a card under it. What happens on each step is `acts` in app/stages/dantclinic.json (\"hello milk front back brush updown rinse sweets fruit dentist bye\"); it is app/src/builders/teethlife.js. Words, layout and the place all come from tools/build/ourteeth.js: change them there.",
+  "notes": "Our teeth, in a children's tooth clinic (app/stages/dantclinic.json). \"Hello kids!\": the girl and the dentist wave, and the friendly tooth on the counter bobs. MILK TEETH: the dentist points at her big model of the teeth; they glow, a lower front tooth wobbles, falls out onto the counter, and a new one grows in its place. FRONT TEETH: the model's front teeth light up and snap shut; the girl bites her apple and the bite is gone from it. BACK TEETH: the back teeth light up and grind; she chews. BRUSH: at the basin, in front of the mirror, she brushes, with froth at her mouth. UP AND DOWN: the dentist brushes the big model with a big brush, up and down, then round and round. BRUSH also shows a real brush and paste, big, in the air by the name. RINSE: she drinks from her steel cup, swishes, and spits into the basin. SWEETS: sweets on the plate; the friendly tooth frowns, shivers and goes brown in spots, and the dentist shakes a finger. FRUIT: fruit on the plate; the spots go, it smiles, shines and hops. DENTIST: the girl in the chair under the lamp, the dentist looking in her mouth with a little mirror. SMILE: everybody waves. The name of each hangs in the air in solid letters, with its Hindi on a card under it. The child is walked to what each step is about (`stand`: the big model, the basin, the counter, the chair), so it is big and in the middle; a step with a walk is longer by the time the walk takes, and what happens on it waits for the walk, as the voice does. What happens on each step is `acts` in app/stages/dantclinic.json (\"hello milk front back brush updown rinse sweets fruit dentist bye\"); it is app/src/builders/teethlife.js. Words, layout and the place all come from tools/build/ourteeth.js: change them there.",
   "budget": {
     "distinctProps": 9,
-    "why": "A clinic is known by its things: the sweets (a lollipop, a heart toffee, a chocolate bar) and the fruit (an apple, a banana, a carrot) are six small models shown three at a time on one plate, and the clock, the plant and the waiting chairs say what kind of room it is. All are light (the lollipop is the heaviest at 6,900 triangles). Not in the checker's sum, because they are built and not placed: the girl (about 5,900 triangles) and the dentist (about 7,900), the room, the counters, the chair and its lamp, the big model of the teeth and the friendly tooth, together under 20,000."
+    "why": "A children's clinic is known by its things. In the lesson: the sweets (a lollipop, a heart toffee, a chocolate bar) and the fruit (an apple, a banana, a carrot), six small models shown three at a time on one plate, and a real brush and paste shown big on the BRUSH step. In the place: a plant, a rocking horse, a carpet with a children's table, two trees in the garden, and a shelf with two teddies and two ring toys. All are light (the lollipop is the heaviest at 6,900 triangles). Not in the checker's sum, because they are built and not placed: the girl (about 5,900 triangles) and the dentist (about 7,900), and the room, the cupboards, the dentist's chair with its lamp, the sofa, the door, the balloons, the big model of the teeth and the friendly tooth, together about 30,000. The whole view is about 65,000 triangles."
   },
   "objects": [
     {
@@ -61,6 +61,15 @@
       "position": "1.6 0.826 -2.2",
       "rotation": "0 60 0",
       "scale": "2.2 2.2 2.2"
+    },
+    {
+      "id": "heroBrushPaste",
+      "model": "realbrushpaste",
+      "contact": false,
+      "arrive": "pop",
+      "position": "-0.75 1.38 -2.4",
+      "rotation": "0 90 0",
+      "scale": "4.4 4.4 4.4"
     },
     {
       "id": "wordHello",
@@ -491,10 +500,11 @@
       "show": [
         "wordHello",
         "hindiHello"
-      ]
+      ],
+      "stand": "0 0 0"
     },
     {
-      "duration": 12000,
+      "duration": 13000,
       "script": {
         "hi": "छोटे बच्चों के दूध के दाँत होते हैं। जब हम बड़े होते हैं, तो दूध का दाँत गिर जाता है, और उसकी जगह नया, मज़बूत दाँत आता है।",
         "en": "Little children have milk teeth. When we grow up, a milk tooth falls out, and a new, strong tooth grows in its place.",
@@ -506,7 +516,8 @@
         "wordMilkPart1",
         "wordMilk",
         "hindiMilk"
-      ]
+      ],
+      "stand": "0.5 0 -0.5"
     },
     {
       "duration": 9500,
@@ -521,7 +532,8 @@
         "wordFrontPart1",
         "wordFront",
         "hindiFront"
-      ]
+      ],
+      "stand": "0.5 0 -0.5"
     },
     {
       "duration": 9000,
@@ -536,10 +548,11 @@
         "wordBackPart1",
         "wordBack",
         "hindiBack"
-      ]
+      ],
+      "stand": "0.5 0 -0.5"
     },
     {
-      "duration": 9000,
+      "duration": 11000,
       "script": {
         "hi": "हम दिन में दो बार ब्रश करते हैं: सुबह, और रात को सोने से पहले।",
         "en": "We brush our teeth two times a day: in the morning, and at night before we sleep.",
@@ -549,11 +562,13 @@
       "audio": "evs-ukg-our-teeth-s05.mp3",
       "show": [
         "wordBrush",
-        "hindiBrush"
-      ]
+        "hindiBrush",
+        "heroBrushPaste"
+      ],
+      "stand": "-0.8 0 -0.5"
     },
     {
-      "duration": 10000,
+      "duration": 12500,
       "script": {
         "hi": "धीरे-धीरे ब्रश करो, ऊपर-नीचे, और गोल-गोल। हर दाँत को ब्रश करो!",
         "en": "Brush gently, up and down, and round and round. Brush every tooth!",
@@ -566,10 +581,11 @@
         "wordUpdownPart2",
         "wordUpdown",
         "hindiUpdown"
-      ]
+      ],
+      "stand": "1 0 -0.6"
     },
     {
-      "duration": 9500,
+      "duration": 12000,
       "script": {
         "hi": "फिर हम साफ़ पानी से कुल्ला करते हैं, और पानी बाहर थूक देते हैं।",
         "en": "Then we rinse our mouth with clean water, and spit it out.",
@@ -580,10 +596,11 @@
       "show": [
         "wordRinse",
         "hindiRinse"
-      ]
+      ],
+      "stand": "-0.8 0 -0.5"
     },
     {
-      "duration": 9000,
+      "duration": 11500,
       "script": {
         "hi": "बहुत ज़्यादा मिठाई और टॉफ़ी हमारे दाँतों को खराब करती हैं। अरे, दाँत उदास हो गया!",
         "en": "Too many sweets and toffees hurt our teeth. Oh no, the tooth is sad!",
@@ -597,7 +614,8 @@
         "sweetLolly",
         "sweetHeart",
         "sweetBar"
-      ]
+      ],
+      "stand": "1.3 0 -0.7"
     },
     {
       "duration": 9500,
@@ -614,10 +632,11 @@
         "fruitApple",
         "fruitBanana",
         "fruitCarrot"
-      ]
+      ],
+      "stand": "1.3 0 -0.7"
     },
     {
-      "duration": 10000,
+      "duration": 12000,
       "script": {
         "hi": "हम दाँत दिखाने डॉक्टर के पास जाते हैं। मुँह खोलो! तुम्हारे दाँत स्वस्थ हैं।",
         "en": "We visit the dentist to check our teeth. Open wide! Your teeth are healthy.",
@@ -628,10 +647,11 @@
       "show": [
         "wordDentist",
         "hindiDentist"
-      ]
+      ],
+      "stand": "0 0 -1.5"
     },
     {
-      "duration": 8000,
+      "duration": 10000,
       "script": {
         "hi": "रोज़ ब्रश करो, अच्छा खाना खाओ, और मुस्कुराओ! बाय-बाय, बच्चो!",
         "en": "Brush every day, eat good food, and smile! Bye bye, kids!",
@@ -642,7 +662,8 @@
       "show": [
         "wordBye",
         "hindiBye"
-      ]
+      ],
+      "stand": "0 0 0"
     }
   ]
 }

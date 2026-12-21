@@ -46,8 +46,12 @@ const LINE = {
   four: 'Rain, rain, go away!',
 };
 
-/** The house's front wall: its middle at the foot (rainhouse.js has its sizes). */
-const HOUSE = { x: 0, z: -4.6 };
+/**
+ * The house's front wall: its middle at the foot (rainhouse.js has its sizes). As near as the yard lets it stand:
+ * Johnny is at its window for five of the eight steps, and at 4.6 m off he was a speck in it. Nearer than this and
+ * the eave would be over the puddle he jumps into.
+ */
+const HOUSE = { x: 0, z: -4.0 };
 /** Where Johnny ends up in the yard, and the puddle he jumps into. */
 const YARD = { x: 0.7, z: -2.75 };
 const PUDDLE = { x: 0.1, z: -2.35 };
@@ -58,7 +62,9 @@ const LANDS = 5.7;
  * Where the words hang: in front of the eave. The key word stands over the ridge, against the sky (on the red tiles it could not be read);
  * the two cards sit on the roof below it, so the wall, the window and Johnny are never behind them.
  */
-const ROW = { word: { y: 3.04, z: -3.3 }, caption: { y: 2.56, z: -3.25 }, hindi: { y: 2.14, z: -3.2 } };
+const ROW = { word: { y: 2.8, z: -2.7 }, caption: { y: 2.48, z: -2.65 }, hindi: { y: 2.1, z: -2.6 } };
+/** The words came 0.6 m nearer with the house, so they are made that much smaller: they look the size they were. */
+const SIZE = { word: 0.38, widest: 2.8, caption: 0.185, hindi: 0.3 };
 
 const STEPS = [
   {
@@ -118,7 +124,7 @@ const stage = {
   id: STAGE,
   _comment:
     'The yard of a village house on the Konkan coast in the monsoon, for the rhyme "Rain Rain Go Away": red laterite earth underfoot, the lime-washed house ahead with its band of red oxide, ' +
-    'a barred window (where little Johnny stands) and an open door under a deep roof of clay tiles (rainhouse.js), coconut palms and banana plants round it, low walls of red laterite stone closing the yard, ' +
+    'a wide low window (where little Johnny stands, seen from the waist up) and an open door under a deep roof of clay tiles (rainhouse.js), coconut palms and banana plants round it, low walls of red laterite stone closing the yard, ' +
     'and neighbours\' houses beyond. No grass and no green lawn (Manas, 16 December 2026): red earth and stone. The rain, the grey sky, the puddles, the sun and the rainbow are the lesson\'s. ' +
     'WRITTEN BY tools/build/rhymerainrain.js: change the place there, not here.',
   sky: { hdri: 'cloudy.jpg', intensity: 0.36, turn: -30, _comment: 'Dimmed so the sun, not the sky, lights the yard once the rain has gone: that is what makes a shadow dark.' },
@@ -149,7 +155,7 @@ const stage = {
     { model: 'realbananaplant', position: '5.7 0 -4.2', rotation: '0 200 0', scale: '0.9 0.9 0.9' },
 
     // A bucket under the eave.
-    { model: 'realbucket', position: '3.4 0 -3.9', rotation: '0 0 0', scale: '1 1 1' },
+    { model: 'realbucket', position: at(3.4, 0, HOUSE.z + 0.7), rotation: '0 0 0', scale: '1 1 1' },
 
     // The neighbours' houses, beyond the walls.
     { model: 'realverandahouse', position: '-12 0 -4', rotation: '0 70 0', scale: '1 1 1' },
@@ -222,19 +228,19 @@ const raining = [greySky, rainCloud, rainFall, ...wetPuddles];
 const after = [sunDisc, bow, ...keptPuddles];
 
 const title = [
-  ...keyWord(font, 'wordTitle', 'RAIN RAIN', '#1557d6', { y: ROW.word.y, z: ROW.word.z, most: 0.46, widest: 3.4, side: '#0b2f7a' }),
-  caption('captionTitle', 'Rain Rain Go Away', 0, ROW.caption.y, ROW.caption.z, 0.24),
-  hindiCard('hindiTitle', 'बारिश, बारिश, जाओ', 0, ROW.hindi.y, ROW.hindi.z),
+  ...keyWord(font, 'wordTitle', 'RAIN RAIN', '#1557d6', { y: ROW.word.y, z: ROW.word.z, most: SIZE.word, widest: SIZE.widest, side: '#0b2f7a' }),
+  caption('captionTitle', 'Rain Rain Go Away', 0, ROW.caption.y, ROW.caption.z, SIZE.caption + 0.015),
+  hindiCard('hindiTitle', 'बारिश, बारिश, जाओ', 0, ROW.hindi.y, ROW.hindi.z, SIZE.hindi),
 ];
 objects.push(...title);
 
 const verse = [LINE.one, LINE.two, LINE.three, LINE.four].map((text, i) =>
-  caption(`captionVerse${i + 1}`, text, 0, 3.2 - i * 0.34, ROW.caption.z, 0.22));
+  caption(`captionVerse${i + 1}`, text, 0, 2.98 - i * 0.3, ROW.caption.z, SIZE.caption));
 objects.push(...verse);
 
 const bye = [
-  ...keyWord(font, 'wordBye', 'BYE BYE', '#1557d6', { y: ROW.word.y, z: ROW.word.z, most: 0.42, widest: 2.5, side: '#0b2f7a' }),
-  hindiCard('hindiBye', 'टाटा', 0, ROW.caption.y, ROW.caption.z),
+  ...keyWord(font, 'wordBye', 'BYE BYE', '#1557d6', { y: ROW.word.y, z: ROW.word.z, most: SIZE.word - 0.03, widest: 2.1, side: '#0b2f7a' }),
+  hindiCard('hindiBye', 'टाटा', 0, ROW.caption.y - 0.08, ROW.caption.z, SIZE.hindi),
 ];
 objects.push(...bye);
 
@@ -252,9 +258,9 @@ for (const s of STEPS) {
 
   if (s.word) {
     const named = [
-      ...keyWord(font, `word${s.key}`, s.word, s.ink, { y: ROW.word.y, z: ROW.word.z, side: s.side, most: 0.46, widest: 3.3 }),
-      caption(`caption${s.key}`, s.caption ?? s.line, 0, ROW.caption.y, ROW.caption.z, 0.22),
-      hindiCard(`hindi${s.key}`, s.hindi, 0, ROW.hindi.y, ROW.hindi.z),
+      ...keyWord(font, `word${s.key}`, s.word, s.ink, { y: ROW.word.y, z: ROW.word.z, side: s.side, most: SIZE.word, widest: SIZE.widest - 0.05 }),
+      caption(`caption${s.key}`, s.caption ?? s.line, 0, ROW.caption.y, ROW.caption.z, SIZE.caption),
+      hindiCard(`hindi${s.key}`, s.hindi, 0, ROW.hindi.y, ROW.hindi.z, SIZE.hindi),
     ];
     objects.push(...named);
     shown.push(...named);

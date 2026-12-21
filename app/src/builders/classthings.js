@@ -1,6 +1,6 @@
 /**
- * `classthings`: the village school room of "Things in my classroom", and
- * everything in it that moves.
+ * `classthings`: the school room of "Things in my classroom", and everything
+ * in it that moves.
  *
  *   hello       the class waves; the teacher folds her hands
  *   blackboard  the teacher runs her hand along the board
@@ -17,11 +17,20 @@
  *   fan         the two ceiling fans start and spin round
  *   bye         everybody waves
  *
- * The room itself is drawn here too: lime-washed walls with a blue band
- * below, a red floor, a tin roof on steel trusses, barred windows on the
- * left, a door on the right. The walls and roof throw no shadow, so the sun
- * from behind the child lights the room and every desk, child and the
- * teacher throws a dark shadow on the floor.
+ * The room itself is a model of a real school room (`realplayroom`, placed
+ * by tools/build/classthings.js), and so are the wooden desks and benches,
+ * the teacher's table and the toy shelves. What is drawn here is what the
+ * lesson works with: our slate in its wooden frame over the room's
+ * blackboard, the alphabet and number charts, the children's paintings, the
+ * clock, the fans, the dustbin, the bags and books, and a big chalk, duster,
+ * pencil and eraser shown in the air by the name on their steps, since the
+ * real ones in a hand are too small to see.
+ *
+ * Each desk, its bench, its child and their things stand together in a "pod":
+ * a group that keeps the plan's own places (desk facing the board) and is
+ * turned as a whole, so the four desks make a horseshoe and the child sees
+ * the faces and the desk tops. The child is walked to each thing (`stand` in
+ * the lesson); what happens on a step waits for the walk, as the voice does.
  *
  * Everything is worked out from the lesson's own clock (`stepNumber`,
  * `stepSeconds`, `lessonSeconds`): nothing is remembered from one frame to
@@ -51,7 +60,7 @@ const PAGE = 230;
 const DOTS = 300;
 
 const UP = new THREE.Vector3(0, 1, 0);
-const a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3();
+const a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3(), e = new THREE.Vector3(), f = new THREE.Vector3();
 
 const box = (w, h, dd, x, y, z, color, more = {}) => ({ geometry: new THREE.BoxGeometry(w, h, dd), matrix: place(x, y, z, more), color });
 const cyl = (r1, r2, h, x, y, z, color, seg = 16, more = {}) => ({ geometry: new THREE.CylinderGeometry(r1, r2, h, seg), matrix: place(x, y, z, more), color });
@@ -169,247 +178,298 @@ function zigzag(rows, from, to) {
 
 /* -------------------------------------------------------------- the room -- */
 
-/** The shell: floor, walls (lime-wash above, blue below), windows, door, charts. Throws no shadow. */
-function shell(plan) {
-  const { room, windows, door } = plan;
-  const L = room.left, R = room.right, B = room.back, F = room.front, H = room.wall;
-  const wide = R - L, deep = F - B, midZ = (B + F) / 2;
-  const lime = '#f1ecdc', band = '#5d8fc2', skirting = '#41678f';
-  const parts = [];
-  // The floor: red oxide, polished, with a darker border.
-  parts.push(box(wide, 0.02, deep, 0, 0.01, midZ, '#9c3b2b'));
-  parts.push(box(wide - 0.4, 0.004, deep - 0.4, 0, 0.022, midZ, '#a8452f'));
-  // The back wall.
-  const dado = 1.0;
-  parts.push(box(wide, H - dado, 0.12, 0, dado + (H - dado) / 2, B - 0.06, lime));
-  parts.push(box(wide, dado, 0.12, 0, dado / 2, B - 0.06, band));
-  // The gable over it, up to the ridge.
-  const gable = new THREE.Shape([new THREE.Vector2(L, H), new THREE.Vector2(R, H), new THREE.Vector2(0, room.ridge)]);
-  for (const z of [B - 0.12, F]) parts.push({ geometry: new THREE.ExtrudeGeometry(gable, { depth: 0.12, bevelEnabled: false }), matrix: place(0, 0, z), color: lime });
-  // The side walls, with holes for the windows on the left and the door on the right: built as pieces round them.
-  const side = (x, s, holes) => {
-    let z = B;
-    const cuts = [...holes].sort((p, q) => p.from - q.from);
-    for (const cut of cuts) {
-      if (cut.from > z) {
-        parts.push(box(0.12, dado, cut.from - z, x, dado / 2, (z + cut.from) / 2, band));
-        parts.push(box(0.12, H - dado, cut.from - z, x, dado + (H - dado) / 2, (z + cut.from) / 2, lime));
-      }
-      // Under the hole, and over it.
-      if (cut.low > 0) {
-        parts.push(box(0.12, Math.min(dado, cut.low), cut.to - cut.from, x, Math.min(dado, cut.low) / 2, (cut.from + cut.to) / 2, band));
-        if (cut.low > dado) parts.push(box(0.12, cut.low - dado, cut.to - cut.from, x, (dado + cut.low) / 2, (cut.from + cut.to) / 2, lime));
-      }
-      parts.push(box(0.12, H - cut.high, cut.to - cut.from, x, (cut.high + H) / 2, (cut.from + cut.to) / 2, lime));
-      z = cut.to;
+/** Wood: a brown with the grain of a plank drawn along it. One texture, tinted by each material that uses it. */
+let grain = null;
+function woodMaterial(tint = '#ffffff', rough = 0.7) {
+  if (!grain) {
+    const { c, texture } = canvasOf(256, 256);
+    c.fillStyle = '#9a6a3c'; c.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 90; i += 1) {
+      const y = (i * 97) % 256, dark = i % 3 === 0;
+      c.strokeStyle = dark ? 'rgba(70,40,15,0.35)' : 'rgba(225,180,125,0.22)';
+      c.lineWidth = 1 + (i % 4);
+      c.beginPath(); c.moveTo(0, y);
+      for (let x = 0; x <= 256; x += 32) c.lineTo(x, y + 5 * Math.sin((x + i * 31) / 41));
+      c.stroke();
     }
-    parts.push(box(0.12, dado, F - z, x, dado / 2, (z + F) / 2, band));
-    parts.push(box(0.12, H - dado, F - z, x, dado + (H - dado) / 2, (z + F) / 2, lime));
-    // A dark line along the top of the band.
-    parts.push(box(0.125, 0.04, deep, x, dado, midZ, skirting));
-    void s;
-  };
-  side(L - 0.06, -1, windows.spans.map(([from, to]) => ({ from, to, low: windows.low, high: windows.high })));
-  side(R + 0.06, 1, [{ from: door.from, to: door.to, low: 0, high: door.high }, { from: -4.3, to: -3.2, low: windows.low, high: windows.high }]);
-  // The front wall behind the child, with a wide doorway in the middle.
-  for (const s of [-1, 1]) {
-    const x0 = s * 0.75, x1 = s * R;
-    parts.push(box(Math.abs(x1 - x0), dado, 0.12, (x0 + x1) / 2, dado / 2, F + 0.06, band));
-    parts.push(box(Math.abs(x1 - x0), H - dado, 0.12, (x0 + x1) / 2, dado + (H - dado) / 2, F + 0.06, lime));
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    grain = texture;
   }
-  parts.push(box(1.5, H - 2.2, 0.12, 0, 2.2 + (H - 2.2) / 2, F + 0.06, lime));
-  // The windows: a green frame, iron bars, and blue wooden shutters folded back against the wall.
-  for (const [from, to] of windows.spans) {
-    const zm = (from + to) / 2, ym = (windows.low + windows.high) / 2, h = windows.high - windows.low, w = to - from;
-    for (const [z, y, bw, bh] of [[zm, windows.low, w + 0.12, 0.06], [zm, windows.high, w + 0.12, 0.06], [from, ym, 0.06, h], [to, ym, 0.06, h]]) parts.push(box(0.16, bh, bw, L + 0.01, y, z, '#2f7d4f'));
-    for (let i = 1; i < 6; i += 1) parts.push(cyl(0.012, 0.012, h, L, ym, from + (w * i) / 6, '#3a3a3a', 6));
-    for (const [s, z] of [[-1, from], [1, to]]) parts.push(box(0.03, h - 0.04, w / 2, L + 0.04 + 0.01, ym, z + s * (w / 4 + 0.04), '#3d7fb8', { ry: 0 }));
-  }
-  // The right wall's window, the same.
-  {
-    const from = -4.3, to = -3.2, zm = (from + to) / 2, ym = (windows.low + windows.high) / 2, h = windows.high - windows.low, w = to - from;
-    for (const [z, y, bw, bh] of [[zm, windows.low, w + 0.12, 0.06], [zm, windows.high, w + 0.12, 0.06], [from, ym, 0.06, h], [to, ym, 0.06, h]]) parts.push(box(0.16, bh, bw, R - 0.01, y, z, '#2f7d4f'));
-    for (let i = 1; i < 6; i += 1) parts.push(cyl(0.012, 0.012, h, R, ym, from + (w * i) / 6, '#3a3a3a', 6));
-  }
-  // The door on the right: two wooden leaves, shut, in a frame.
-  const dz = (door.from + door.to) / 2, dw = door.to - door.from;
-  parts.push(box(0.06, door.high, dw, R - 0.02, door.high / 2, dz, '#7a4a28'));
-  for (const s of [-1, 1]) for (const y of [0.45, 1.05, 1.65]) parts.push(box(0.02, 0.42, dw / 2 - 0.1, R - 0.06, y, dz + s * dw / 4, '#8d5a34'));
-  parts.push(box(0.1, 0.08, dw + 0.16, R - 0.03, door.high + 0.04, dz, '#5a3418'));
-  // The ceiling: steel trusses under the tin, a ridge beam, rafters.
-  const steel = '#4a4f55';
-  for (const z of [-4.6, -2.6, -0.6]) {
-    parts.push(box(wide, 0.06, 0.06, 0, H - 0.03, z, steel));
-    parts.push(rod([L, H, z], [0, room.ridge - 0.04, z], 0.03, steel, 6));
-    parts.push(rod([R, H, z], [0, room.ridge - 0.04, z], 0.03, steel, 6));
-    parts.push(rod([0, H, z], [0, room.ridge - 0.04, z], 0.025, steel, 6));
-    for (const s of [-1, 1]) parts.push(rod([s * 1.85, H, z], [0, room.ridge - 0.04, z], 0.02, steel, 6));
-  }
-  parts.push(box(0.08, 0.08, deep, 0, room.ridge - 0.06, midZ, steel));
-  for (const s of [-1, 1]) for (const k of [0.33, 0.66]) parts.push(box(0.05, 0.05, deep, s * R * k, room.roofAt(R * k) - 0.06, midZ, steel));
-  return thing(parts, false);
+  return new THREE.MeshStandardMaterial({ map: grain, color: tint, roughness: rough });
 }
 
-/** The tin roof: two slopes of grey corrugated sheet, seen from inside. */
-function roof(plan) {
-  const { room } = plan;
-  const { c, texture } = canvasOf(16, 64);
-  const shine = c.createLinearGradient(0, 0, 0, 64);
-  for (let i = 0; i <= 8; i += 1) shine.addColorStop(i / 8, i % 2 ? '#8e959a' : '#c3c8cc');
-  c.fillStyle = shine; c.fillRect(0, 0, 16, 64);
-  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-  const deep = room.front - room.back + 0.5, over = room.right + 0.2;
-  const run = Math.hypot(over, room.ridge - room.wall), tilt = Math.atan2(room.ridge - room.wall, over);
-  texture.repeat.set(1, deep / 0.45);
-  const material = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.55, metalness: 0.3, side: THREE.DoubleSide });
+/** A box of wood. */
+function plank(w, h, dd, x, y, z, tint, shadow = true) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, dd), woodMaterial(tint));
+  mesh.position.set(x, y, z);
+  mesh.userData.castShadow = shadow;
+  return mesh;
+}
+
+/**
+ * What the room's model does not have: the wooden frame of our slate and the
+ * ledge along its foot, a register and a box of chalk on the teacher's table,
+ * and the frames of the charts.
+ */
+function fittings(plan) {
+  const { table, board, ledge, numbers, alphabet } = plan;
   const group = new THREE.Group();
-  for (const s of [-1, 1]) {
-    // Across the room from the ridge down to the wall on side s, along the room from end to end.
-    const sheet = new THREE.Mesh(new THREE.PlaneGeometry(run, deep).rotateX(-Math.PI / 2), material);
-    sheet.rotation.z = -s * tilt;
-    sheet.position.set((s * over) / 2, (room.ridge + room.wall) / 2 + 0.02, (room.back + room.front) / 2);
-    sheet.userData.castShadow = false;
-    group.add(sheet);
-  }
+  // The board's wooden frame (it hides the model's own board behind it), and the ledge along its foot.
+  const bw = board.right - board.left, bh = board.high - board.low, bx = (board.left + board.right) / 2, by = (board.low + board.high) / 2;
+  const frame = '#b98a5a';
+  for (const [w, h, x, y] of [[bw + 0.24, 0.12, bx, board.high + 0.06], [bw + 0.24, 0.12, bx, board.low - 0.06], [0.12, bh, board.left - 0.06, by], [0.12, bh, board.right + 0.06, by]]) group.add(plank(w, h, 0.07, x, y, board.z - 0.012, frame, false));
+  group.add(plank(bw + 0.2, 0.035, 0.13, bx, ledge.y - 0.02, board.z + 0.06, frame, false));
+  // Frames round the two charts.
+  group.add(plank(alphabet.wide + 0.09, alphabet.high + 0.09, 0.03, alphabet.x, alphabet.y, alphabet.z - 0.018, '#c79a68', false));
+  group.add(plank(numbers.wide + 0.09, numbers.high + 0.09, 0.03, numbers.x, numbers.y, numbers.z - 0.018, '#c79a68', false));
+  // On the teacher's table: a register, a box of coloured chalk, and a little brass bell.
+  const on = new THREE.Group();
+  on.position.set(table.x, table.high, table.z);
+  on.rotation.y = (table.yaw * Math.PI) / 180;
+  const parts = [
+    box(0.24, 0.035, 0.32, -0.28, 0.018, 0.02, '#7b1f2b', { ry: 0.2 }),
+    box(0.22, 0.012, 0.3, -0.28, 0.04, 0.02, '#f6f1e2', { ry: 0.2 }),
+    box(0.16, 0.07, 0.1, 0.22, 0.035, -0.1, '#f7f4ea'),
+    cyl(0.05, 0.065, 0.06, 0.02, 0.03, 0.14, '#d9a520', 16),
+    cyl(0.012, 0.012, 0.05, 0.02, 0.08, 0.14, '#5a3a1c', 8),
+  ];
+  for (let i = 0; i < 5; i += 1) parts.push(cyl(0.011, 0.011, 0.09, 0.165 + i * 0.027, 0.075, -0.1, ['#ffffff', '#ffd8e8', '#fff3a8', '#cfe9ff', '#d3f9d8'][i], 8));
+  on.add(thing(parts));
+  group.add(on);
   return group;
 }
 
-/** The desks and benches, the teacher's table, the board's frame and ledge, the charts' frames. */
-function furniture(plan) {
-  const { desk, rows, columns, table, board, ledge, room } = plan;
-  const wood = '#8a5a33', top = '#a06a3a', dark = '#5e3a1e';
-  const parts = [];
-  for (const row of rows) for (const x of columns) {
-    // The desk: a sloping-looking top, a board in front, a shelf under, four legs.
-    parts.push(box(desk.wide, 0.035, desk.deep, x, desk.high - 0.018, row.desk, top));
-    parts.push(box(desk.wide, 0.24, 0.02, x, desk.high - 0.16, row.desk - desk.deep / 2 + 0.01, wood));
-    parts.push(box(desk.wide - 0.06, 0.02, desk.deep - 0.08, x, desk.high - 0.17, row.desk, wood));
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) parts.push(box(0.045, desk.high, 0.045, x + sx * (desk.wide / 2 - 0.04), desk.high / 2, row.desk + sz * (desk.deep / 2 - 0.03), dark));
-    // The bench behind it.
-    parts.push(box(desk.wide, 0.04, desk.benchDeep, x, desk.bench - 0.02, row.bench, top));
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) parts.push(box(0.04, desk.bench - 0.04, 0.04, x + sx * (desk.wide / 2 - 0.06), (desk.bench - 0.04) / 2, row.bench + sz * (desk.benchDeep / 2 - 0.03), dark));
-    parts.push(box(desk.wide - 0.1, 0.03, 0.03, x, 0.1, row.bench, dark));
-  }
-  // The teacher's table, with a register and a box of chalk on it.
-  const { x: tx, z: tz } = table;
-  parts.push(box(table.wide, 0.04, table.deep, tx, table.high - 0.02, tz, top));
-  parts.push(box(table.wide - 0.08, 0.16, 0.02, tx, table.high - 0.12, tz - table.deep / 2 + 0.03, wood));
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) parts.push(box(0.05, table.high - 0.04, 0.05, tx + sx * (table.wide / 2 - 0.05), (table.high - 0.04) / 2, tz + sz * (table.deep / 2 - 0.05), dark));
-  parts.push(box(0.22, 0.03, 0.3, tx - 0.22, table.high + 0.015, tz, '#7b1f2b'));
-  parts.push(box(0.12, 0.06, 0.08, tx + 0.2, table.high + 0.03, tz - 0.08, '#f2f2ea'));
-  for (let i = 0; i < 4; i += 1) parts.push(cyl(0.008, 0.008, 0.07, tx + 0.165 + i * 0.022, table.high + 0.07, tz - 0.08, ['#ffffff', '#ffd8e8', '#fff3a8', '#cfe9ff'][i], 6));
-  // The board's wooden frame, and the ledge along its foot.
-  const bw = board.right - board.left, bh = board.high - board.low, bx = (board.left + board.right) / 2, by = (board.low + board.high) / 2;
-  for (const [w, h, x, y] of [[bw + 0.16, 0.08, bx, board.high + 0.04], [bw + 0.16, 0.08, bx, board.low - 0.04], [0.08, bh, board.left - 0.04, by], [0.08, bh, board.right + 0.04, by]]) parts.push(box(w, h, 0.05, x, y, board.z - 0.005, '#6b4423'));
-  parts.push(box(bw + 0.1, 0.03, 0.1, bx, ledge.y - 0.035, board.z + 0.04, '#6b4423'));
-  // Frames round the two charts.
-  parts.push(box(1.0, 1.2, 0.02, -2.65, 1.7, room.back + 0.01, '#6b4423'));
-  parts.push(box(0.9, 0.62, 0.02, 2.55, 1.35, room.back + 0.01, '#6b4423'));
-  return thing(parts);
+/**
+ * What the class has painted, pinned in a row along the right wall: a sun, a
+ * flower, a house, a fish, a tree. Each a sheet of paper on a coloured mount.
+ */
+function paintings(plan) {
+  const { room } = plan;
+  const group = new THREE.Group();
+  const draw = [
+    (c) => { c.fillStyle = '#ffd43b'; c.beginPath(); c.arc(128, 128, 54, 0, TAU); c.fill(); c.strokeStyle = '#ff922b'; c.lineWidth = 12; c.lineCap = 'round'; for (let i = 0; i < 10; i += 1) { const q = (i * TAU) / 10; c.beginPath(); c.moveTo(128 + Math.cos(q) * 72, 128 + Math.sin(q) * 72); c.lineTo(128 + Math.cos(q) * 104, 128 + Math.sin(q) * 104); c.stroke(); } },
+    (c) => { c.strokeStyle = '#2f9e44'; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath(); c.moveTo(128, 232); c.lineTo(128, 130); c.stroke(); c.fillStyle = '#2f9e44'; c.beginPath(); c.ellipse(162, 190, 34, 14, -0.5, 0, TAU); c.fill(); c.fillStyle = '#f06595'; for (let i = 0; i < 6; i += 1) { const q = (i * TAU) / 6; c.beginPath(); c.arc(128 + Math.cos(q) * 40, 100 + Math.sin(q) * 40, 27, 0, TAU); c.fill(); } c.fillStyle = '#ffd43b'; c.beginPath(); c.arc(128, 100, 24, 0, TAU); c.fill(); },
+    (c) => { c.fillStyle = '#74c0fc'; c.fillRect(58, 120, 140, 104); c.fillStyle = '#e03131'; c.beginPath(); c.moveTo(40, 124); c.lineTo(128, 44); c.lineTo(216, 124); c.fill(); c.fillStyle = '#8d5a34'; c.fillRect(108, 160, 40, 64); c.fillStyle = '#fff3bf'; c.fillRect(160, 140, 28, 28); c.fillStyle = '#40c057'; c.fillRect(20, 224, 216, 14); },
+    (c) => { c.fillStyle = '#ff922b'; c.beginPath(); c.ellipse(118, 128, 70, 44, 0, 0, TAU); c.fill(); c.beginPath(); c.moveTo(178, 128); c.lineTo(232, 84); c.lineTo(232, 172); c.fill(); c.fillStyle = '#ffffff'; c.beginPath(); c.arc(82, 116, 13, 0, TAU); c.fill(); c.fillStyle = '#22303c'; c.beginPath(); c.arc(80, 116, 6, 0, TAU); c.fill(); c.fillStyle = '#4dabf7'; for (const [x, y, r] of [[40, 60, 9], [58, 34, 6], [204, 46, 7]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); } },
+    (c) => { c.fillStyle = '#8d5a34'; c.fillRect(112, 140, 32, 92); c.fillStyle = '#37b24d'; for (const [x, y, r] of [[128, 96, 56], [84, 124, 38], [172, 124, 38]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); } c.fillStyle = '#e03131'; for (const [x, y] of [[104, 84], [150, 70], [160, 118], [96, 126]]) { c.beginPath(); c.arc(x, y, 8, 0, TAU); c.fill(); } },
+  ];
+  const mounts = ['#4dabf7', '#ffd43b', '#f783ac', '#69db7c', '#b197fc'];
+  draw.forEach((paint, i) => {
+    const z = 0.55 + i * 0.78, tilt = [0.04, -0.05, 0.03, -0.03, 0.05][i];
+    const mount = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), tinted(mounts[i], 0.9));
+    const sheet = picture(256, 256, 0.5, 0.5, (c, w, h) => { c.fillStyle = '#fffdf5'; c.fillRect(0, 0, w, h); paint(c); });
+    for (const [mesh, off] of [[mount, 0.012], [sheet, 0.02]]) {
+      mesh.position.set(room.right - 0.06 - off, 1.78, z);
+      mesh.rotation.set(0, -Math.PI / 2, tilt);
+      mesh.userData.castShadow = false;
+      group.add(mesh);
+    }
+  });
+  return group;
 }
 
 /** The alphabet chart, left of the board. */
 function alphabetChart(plan) {
-  const mesh = picture(400, 480, 0.92, 1.12, (c, w, h) => {
+  const { alphabet } = plan;
+  const mesh = picture(420, 510, alphabet.wide, alphabet.high, (c, w, h) => {
     c.fillStyle = '#fff8e1'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#1c7ed6'; c.fillRect(0, 0, w, 54);
+    c.fillStyle = '#ffffff'; c.font = 'bold 34px "Comic Sans MS", "Chalkboard SE", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('A B C', w / 2, 29);
     const colours = ['#d6336c', '#1c7ed6', '#2b8a3e', '#e8590c', '#7048e8', '#0c8599'];
-    c.font = 'bold 54px "Comic Sans MS", "Chalkboard SE", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = 'bold 52px "Comic Sans MS", "Chalkboard SE", sans-serif';
     'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((letter, i) => {
       c.fillStyle = colours[i % colours.length];
-      c.fillText(letter, 50 + (i % 5) * 75, 48 + Math.floor(i / 5) * 78);
+      c.fillText(letter, 52 + (i % 5) * 79, 100 + Math.floor(i / 5) * 74);
     });
   });
-  mesh.position.set(-2.65, 1.7, plan.room.back + 0.025);
+  mesh.position.set(alphabet.x, alphabet.y, alphabet.z);
   return mesh;
 }
 
-/** The number chart, under the clock. */
+/** The number chart, over the clock. */
 function numberChart(plan) {
-  const mesh = picture(420, 280, 0.82, 0.55, (c, w, h) => {
+  const { numbers } = plan;
+  const mesh = picture(450, 300, numbers.wide, numbers.high, (c, w, h) => {
     c.fillStyle = '#e7f5ff'; c.fillRect(0, 0, w, h);
-    c.font = 'bold 72px "Comic Sans MS", "Chalkboard SE", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = 'bold 78px "Comic Sans MS", "Chalkboard SE", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     const colours = ['#d6336c', '#1c7ed6', '#2b8a3e', '#e8590c', '#7048e8'];
-    for (let i = 0; i < 10; i += 1) { c.fillStyle = colours[i % 5]; c.fillText(String(i + 1), 44 + (i % 5) * 83, 76 + Math.floor(i / 5) * 128); }
+    for (let i = 0; i < 10; i += 1) { c.fillStyle = colours[i % 5]; c.fillText(String(i + 1), 50 + (i % 5) * 88, 84 + Math.floor(i / 5) * 134); }
   });
-  mesh.position.set(2.55, 1.35, plan.room.back + 0.025);
+  mesh.position.set(numbers.x, numbers.y, numbers.z);
   return mesh;
+}
+
+/* -------------------------------------------------- the small things, big -- */
+
+const tinted = (color, rough = 0.6, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+/** A round rod along x, from `from` to `to`. */
+function along(r1, r2, from, to, material, seg = 20) {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, to - from, seg).rotateZ(-Math.PI / 2), material);
+  mesh.position.x = (from + to) / 2;
+  return mesh;
+}
+/** A box with its edges rounded off, `w` along x. */
+function soft(w, h, dd, r, material) {
+  const shape = new THREE.Shape(), x = w / 2 - r, y = h / 2 - r;
+  shape.absarc(x, y, r, 0, Math.PI / 2); shape.absarc(-x, y, r, Math.PI / 2, Math.PI);
+  shape.absarc(-x, -y, r, Math.PI, Math.PI * 1.5); shape.absarc(x, -y, r, Math.PI * 1.5, TAU);
+  const bevel = Math.min(r, dd / 4);
+  const geometry = new THREE.ExtrudeGeometry(shape, { depth: dd - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 5 });
+  geometry.translate(0, 0, -(dd - 2 * bevel) / 2);
+  return new THREE.Mesh(geometry, material);
+}
+
+/**
+ * The four things too small to see across a room, each made big, `long`
+ * metres from end to end and lying along x: a group that the builder shows
+ * on its own step, beside its name.
+ */
+function heroOf(kind, L) {
+  const inner = new THREE.Group();
+  if (kind === 'chalk') {
+    // Three sticks of chalk, white, yellow and pink, lying across one another.
+    [['#ffffff', 0, 0.12, 0.42], ['#ffd43b', 0.2 * L, -0.02, -0.32], ['#ff8fb5', -0.2 * L, -0.12, -0.05]].forEach(([colour, y, zed, tilt]) => {
+      const stick = along(0.075 * L, 0.085 * L, -L * 0.45, L * 0.45, tinted(colour, 1));
+      stick.rotation.z = tilt;
+      stick.position.set(0, y, zed * L);
+      inner.add(stick);
+    });
+  } else if (kind === 'duster') {
+    // A board duster: a wooden back you hold, and thick grey felt under it.
+    const back = soft(L, 0.2 * L, 0.34 * L, 0.06 * L, woodMaterial('#ffd9a8', 0.6));
+    back.position.y = 0.12 * L;
+    const felt = soft(L * 0.97, 0.2 * L, 0.38 * L, 0.03 * L, tinted('#4a5560', 1));
+    felt.position.y = -0.08 * L;
+    const dust = soft(L * 0.9, 0.025 * L, 0.34 * L, 0.01 * L, tinted('#f1f3f5', 1));
+    dust.position.y = -0.185 * L;
+    inner.add(back, felt, dust);
+    inner.rotation.set(0.3, 0, 0.22);
+  } else if (kind === 'pencil') {
+    // A pencil: six-sided and yellow, a sharpened wooden end with a black point, a brass band and a pink rubber.
+    const r = 0.05 * L;
+    inner.add(along(r, r, -0.3 * L, 0.34 * L, tinted('#ffc233', 0.45), 6));
+    inner.add(along(r * 0.2, r * 0.98, -0.445 * L, -0.3 * L, tinted('#e8c39e', 0.8), 6));
+    inner.add(along(0.001, r * 0.3, -0.5 * L, -0.43 * L, tinted('#2b2b33', 0.5), 10));
+    inner.add(along(r * 1.06, r * 1.06, 0.34 * L, 0.41 * L, tinted('#c9a227', 0.3, 0.7), 16));
+    inner.add(along(r, r * 0.96, 0.41 * L, 0.5 * L, tinted('#f783ac', 0.9), 16));
+    inner.rotation.z = 0.5;
+  } else {
+    // An eraser: pink at one end, blue at the other, in a white paper band.
+    const pink = soft(0.5 * L, 0.3 * L, 0.5 * L, 0.05 * L, tinted('#f783ac', 0.9));
+    pink.position.x = -0.25 * L;
+    const blue = soft(0.5 * L, 0.3 * L, 0.5 * L, 0.05 * L, tinted('#4dabf7', 0.9));
+    blue.position.x = 0.25 * L;
+    const band = soft(0.42 * L, 0.315 * L, 0.52 * L, 0.03 * L, tinted('#fbfaf5', 0.8));
+    inner.add(pink, blue, band);
+    inner.rotation.set(0.45, 0, 0.18);
+  }
+  const group = new THREE.Group();
+  group.add(inner);
+  return group;
 }
 
 /* ------------------------------------------------------------ the things -- */
 
-/** A ceiling fan: a rod down from the roof, the motor, and three blades that turn. */
+/** A ceiling fan: a rod down from the ceiling, the motor, and three blades that turn. */
 function fanOf(plan, x, z) {
   const { fans, room } = plan;
-  const top = room.roofAt(x);
   const stays = thing([
-    rod([x, top, z], [x, fans.y + 0.12, z], 0.018, '#e9e6dc', 8),
-    cyl(0.09, 0.11, 0.1, x, fans.y + 0.07, z, '#ece8de', 20),
+    cyl(0.07, 0.05, 0.06, x, room.ceiling - 0.03, z, '#6b4a2e', 14),
+    rod([x, room.ceiling - 0.03, z], [x, fans.y + 0.13, z], 0.016, '#8a8f96', 8),
+    cyl(0.1, 0.13, 0.1, x, fans.y + 0.08, z, '#f3efe4', 24),
+    cyl(0.135, 0.135, 0.02, x, fans.y + 0.02, z, '#c9a227', 24),
   ], false);
   const spins = new THREE.Group();
   spins.position.set(x, fans.y, z);
-  const blades = [cyl(0.07, 0.07, 0.04, 0, 0, 0, '#d9d4c6', 18)];
+  const blades = [cyl(0.08, 0.06, 0.05, 0, -0.015, 0, '#e9e4d6', 18)];
   for (let i = 0; i < 3; i += 1) {
-    const q = (i * TAU) / 3;
-    blades.push(box(fans.blade, 0.012, 0.11, Math.cos(q) * (fans.blade / 2 + 0.06), -0.01, -Math.sin(q) * (fans.blade / 2 + 0.06), '#e8e3d6', { ry: q, rx: 0.08 }));
+    const q = (i * TAU) / 3, mid = fans.blade / 2 + 0.07;
+    blades.push(box(0.16, 0.014, 0.05, Math.cos(q) * 0.13, -0.012, -Math.sin(q) * 0.13, '#c9a227', { ry: q }));
+    blades.push(box(fans.blade, 0.012, 0.15, Math.cos(q) * mid, -0.012, -Math.sin(q) * mid, '#f6f2e6', { ry: q, rx: 0.1 }));
   }
   spins.add(thing(blades));
   return { stays, spins };
 }
 
-/** The clock: a white face in a dark rim, twelve marks, and three hands. */
+/** The clock: a white face with its twelve numbers in a red rim, and three hands. */
 function clockOf(plan) {
   const { clock } = plan;
   const group = new THREE.Group();
   group.position.set(clock.x, clock.y, clock.z);
-  const parts = [
-    { geometry: new THREE.CylinderGeometry(clock.r, clock.r, 0.03, 40), matrix: place(0, 0, 0.015, { rx: Math.PI / 2 }), color: '#fbfaf5' },
-    { geometry: new THREE.TorusGeometry(clock.r, 0.025, 8, 40), matrix: place(0, 0, 0.03), color: '#2b2b33' },
-  ];
-  for (let i = 0; i < 12; i += 1) {
-    const q = (i * TAU) / 12, long = i % 3 ? 0.03 : 0.055;
-    parts.push(box(0.014, long, 0.006, Math.sin(q) * (clock.r - 0.03 - long / 2), Math.cos(q) * (clock.r - 0.03 - long / 2), 0.034, '#2b2b33', { rz: -q }));
-  }
-  parts.push(cyl(0.018, 0.018, 0.02, 0, 0, 0.05, '#2b2b33', 12, { rx: Math.PI / 2 }));
-  group.add(thing(parts, false));
+  const r = clock.r;
+  group.add(thing([
+    { geometry: new THREE.CylinderGeometry(r * 1.08, r * 1.08, 0.05, 48), matrix: place(0, 0, 0.025, { rx: Math.PI / 2 }), color: '#d6332b' },
+    { geometry: new THREE.TorusGeometry(r * 1.04, 0.022, 10, 48), matrix: place(0, 0, 0.05), color: '#b02a22' },
+    cyl(0.022, 0.022, 0.03, 0, 0, 0.075, '#2b2b33', 14, { rx: Math.PI / 2 }),
+  ], false));
+  const face = picture(512, 512, r * 2, r * 2, (c, w) => {
+    const m = w / 2;
+    c.fillStyle = '#d6332b'; c.fillRect(0, 0, w, w);
+    c.fillStyle = '#fffdf6'; c.beginPath(); c.arc(m, m, m - 4, 0, TAU); c.fill();
+    c.fillStyle = '#22303c'; c.font = 'bold 62px "Comic Sans MS", "Chalkboard SE", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    for (let i = 1; i <= 12; i += 1) { const q = (i * TAU) / 12; c.fillText(String(i), m + Math.sin(q) * m * 0.77, m - Math.cos(q) * m * 0.77 + 4); }
+    c.strokeStyle = '#22303c'; c.lineCap = 'round';
+    for (let i = 0; i < 60; i += 1) {
+      const q = (i * TAU) / 60, from = m * (i % 5 ? 0.95 : 0.92);
+      c.lineWidth = i % 5 ? 2 : 5;
+      c.beginPath(); c.moveTo(m + Math.sin(q) * from, m - Math.cos(q) * from); c.lineTo(m + Math.sin(q) * m * 0.975, m - Math.cos(q) * m * 0.975); c.stroke();
+    }
+  });
+  face.geometry.dispose();
+  face.geometry = new THREE.CircleGeometry(r, 48);
+  face.position.z = 0.052;
+  group.add(face);
   const hand = (long, wide, color, z) => {
     const pivot = new THREE.Group();
     pivot.position.z = z;
-    pivot.add(thing([box(wide, long, 0.006, 0, long / 2 - 0.02, 0, color)], false));
+    pivot.add(thing([box(wide, long, 0.008, 0, long / 2 - 0.03, 0, color)], false));
     group.add(pivot);
     return pivot;
   };
-  return { group, hours: hand(clock.r * 0.55, 0.022, '#2b2b33', 0.04), minutes: hand(clock.r * 0.8, 0.016, '#2b2b33', 0.046), seconds: hand(clock.r * 0.86, 0.006, '#d9362b', 0.052) };
+  return { group, hours: hand(r * 0.5, 0.034, '#22303c', 0.06), minutes: hand(r * 0.74, 0.024, '#22303c', 0.066), seconds: hand(r * 0.8, 0.009, '#d9362b', 0.072) };
 }
 
-/** The dustbin: a green bin, open at the top, with a rim. */
+/** The dustbin: a green bin, open at the top, with a rim and two bands, and paper in it. */
 function dustbinOf(plan) {
   const { dustbin } = plan;
+  const { x, z, r, high } = dustbin;
   return thing([
-    { geometry: new THREE.CylinderGeometry(dustbin.r, dustbin.r * 0.82, dustbin.high, 24, 1, true), matrix: place(dustbin.x, dustbin.high / 2, dustbin.z), color: '#2f9e44' },
-    cyl(dustbin.r * 0.82, dustbin.r * 0.82, 0.02, dustbin.x, 0.01, dustbin.z, '#277a37', 24),
-    { geometry: new THREE.TorusGeometry(dustbin.r, 0.014, 6, 24), matrix: place(dustbin.x, dustbin.high, dustbin.z, { rx: Math.PI / 2 }), color: '#1f6b2e' },
+    { geometry: new THREE.CylinderGeometry(r, r * 0.8, high, 28, 1, true), matrix: place(x, high / 2, z), color: '#2f9e44' },
+    { geometry: new THREE.CylinderGeometry(r * 0.97, r * 0.78, high - 0.02, 28, 1, true), matrix: place(x, high / 2, z), color: '#1b5e2a' },
+    cyl(r * 0.8, r * 0.8, 0.02, x, 0.012, z, '#1b5e2a', 28),
+    { geometry: new THREE.TorusGeometry(r, 0.018, 8, 28), matrix: place(x, high, z, { rx: Math.PI / 2 }), color: '#237a35' },
+    { geometry: new THREE.TorusGeometry(r * 0.935, 0.009, 6, 28), matrix: place(x, high * 0.66, z, { rx: Math.PI / 2 }), color: '#237a35' },
+    { geometry: new THREE.TorusGeometry(r * 0.87, 0.009, 6, 28), matrix: place(x, high * 0.33, z, { rx: Math.PI / 2 }), color: '#237a35' },
     // Paper already in it.
-    { geometry: new THREE.IcosahedronGeometry(0.05, 0), matrix: place(dustbin.x + 0.04, dustbin.high - 0.12, dustbin.z - 0.03), color: '#f4f1e8' },
+    { geometry: new THREE.IcosahedronGeometry(0.06, 0), matrix: place(x + 0.05, high - 0.12, z - 0.03), color: '#f4f1e8' },
+    { geometry: new THREE.IcosahedronGeometry(0.05, 0), matrix: place(x - 0.06, high - 0.15, z + 0.04), color: '#e9e4d2' },
   ]);
 }
 
-/** A school bag standing on the desk, its front to the boy (+z): the body, and a flap on a hinge at the top of the front. */
+/** A school bag standing on the desk, its front to the boy (+z): the body with a pocket and straps, and a flap on a hinge at the top of the front. */
 function bagOf(plan) {
   const { bag, desk } = plan;
   const group = new THREE.Group();
   group.position.set(bag.x, desk.high, bag.z);
-  const W = 0.34, H = 0.36, D = 0.15;
+  const W = 0.36, H = 0.4, D = 0.17;
+  const body = soft(W, H, D, 0.05, tinted('#d6336c', 0.85));
+  body.position.y = H / 2;
+  const pocket = soft(W - 0.1, 0.17, 0.05, 0.03, tinted('#f06595', 0.85));
+  pocket.position.set(0, 0.12, D / 2 + 0.01);
+  group.add(body, pocket);
   group.add(thing([
-    box(W, H, D, 0, H / 2, 0, '#c92a2a'),
-    box(W - 0.06, 0.1, 0.03, 0, 0.1, D / 2 + 0.012, '#a51d1d'),
-    // The strap to carry it by, over the top.
-    rod([-0.08, H, 0], [0, H + 0.06, 0], 0.012, '#2b2b2b', 6),
-    rod([0, H + 0.06, 0], [0.08, H, 0], 0.012, '#2b2b2b', 6),
+    box(W - 0.14, 0.012, 0.012, 0, 0.19, D / 2 + 0.036, '#ffd43b'),
+    // The handle to carry it by, over the top, and two straps down its back.
+    rod([-0.07, H - 0.01, -0.02], [0, H + 0.06, -0.02], 0.013, '#3b3b48', 6),
+    rod([0, H + 0.06, -0.02], [0.07, H - 0.01, -0.02], 0.013, '#3b3b48', 6),
+    box(0.05, H - 0.08, 0.02, -0.1, H / 2, -D / 2 - 0.01, '#3b3b48'),
+    box(0.05, H - 0.08, 0.02, 0.1, H / 2, -D / 2 - 0.01, '#3b3b48'),
   ]));
-  // Inside it, at the top: the edge of a book, seen when it is open.
+  // The flap, over the top and a little way down the front, with a yellow buckle.
   const hinge = new THREE.Group();
   hinge.position.set(0, H, D / 2);
-  hinge.add(thing([box(W + 0.01, 0.02, D + 0.01, 0, 0.012, -D / 2, '#1d3a73'), box(W + 0.01, 0.2, 0.02, 0, -0.09, 0.006, '#1d3a73'), box(0.06, 0.035, 0.03, 0, -0.17, 0.016, '#f2c230')]));
+  hinge.add(thing([box(W + 0.012, 0.022, D + 0.012, 0, 0.012, -D / 2, '#1c5fb8'), box(W + 0.012, 0.2, 0.022, 0, -0.09, 0.008, '#1c5fb8'), box(0.07, 0.045, 0.03, 0, -0.165, 0.02, '#ffd43b')]));
   group.add(hinge);
   return { group, hinge };
 }
@@ -443,11 +503,27 @@ AFRAME.registerComponent('classthings', {
     this.since = 0;
     this.undo = new THREE.Matrix4();
     const plan = this.plan;
-    const { board, letters, writing, wiping, ledge, desk } = plan;
+    const { board, letters, writing, wiping, desk } = plan;
     const root = new THREE.Group();
     this.root = root;
 
-    root.add(shell(plan), roof(plan), furniture(plan), alphabetChart(plan), numberChart(plan), dustbinOf(plan));
+    root.add(fittings(plan), alphabetChart(plan), numberChart(plan), paintings(plan));
+
+    // The pods: each a desk's own space, turned and put in its place in the room (see classthings-plan.js).
+    this.pods = {};
+    for (const [name, pod] of Object.entries(plan.pods)) {
+      const outer = new THREE.Group(), inner = new THREE.Group();
+      outer.position.set(pod.at[0], 0, pod.at[1]);
+      outer.rotation.y = (pod.yaw * Math.PI) / 180;
+      inner.position.set(-pod.pivot[0], 0, -pod.pivot[1]);
+      outer.add(inner);
+      root.add(outer);
+      outer.updateMatrix(); inner.updateMatrix();
+      inner.userData.toRoom = new THREE.Matrix4().multiplyMatrices(outer.matrix, inner.matrix);
+      inner.userData.fromRoom = inner.userData.toRoom.clone().invert();
+      this.pods[name] = inner;
+    }
+    this.pods.girl.add(dustbinOf(plan));
 
     // The board's face, which is written on and wiped.
     const bw = board.right - board.left, bh = board.high - board.low;
@@ -465,29 +541,29 @@ AFRAME.registerComponent('classthings', {
     this.toBoard = (x, y) => [(x - board.left) * DOTS, (board.high - y) * DOTS];
 
     // The chalk in her hand, and the stick that lies on the ledge.
-    this.chalk = thing([{ geometry: new THREE.CylinderGeometry(0.008, 0.008, 0.07, 8).translate(0, 0.035, 0), matrix: place(0, 0, 0), color: '#ffffff' }], false);
+    this.chalk = thing([{ geometry: new THREE.CylinderGeometry(0.012, 0.012, 0.09, 8).translate(0, 0.045, 0), matrix: place(0, 0, 0), color: '#ffffff' }], false);
     root.add(this.chalk);
     // The duster: a wooden back and a grey felt face.
-    this.duster = thing([box(0.15, 0.04, 0.06, 0, 0.03, 0, '#9c6a3c'), box(0.15, 0.022, 0.06, 0, 0, 0, '#6f7378')]);
+    this.duster = thing([box(0.2, 0.05, 0.08, 0, 0.038, 0, '#c08a52'), box(0.2, 0.03, 0.085, 0, 0, 0, '#6f7378')]);
     root.add(this.duster);
 
-    // The clock, the fans, the bin is in the room already.
+    // The clock and the fans.
     this.clock = clockOf(plan);
     root.add(this.clock.group);
     this.fans = plan.fans.at.map(([x, z]) => { const fan = fanOf(plan, x, z); root.add(fan.stays, fan.spins); return fan; });
 
     // The bag, and the book he takes out of it.
     this.bag = bagOf(plan);
-    root.add(this.bag.group);
-    this.boyBook = thing([box(0.17, 0.025, 0.23, 0, 0.0125, 0, '#1c5fb8'), box(0.16, 0.026, 0.22, 0.004, 0.0125, 0, '#f6f2e6'), box(0.012, 0.024, 0.2, -0.084, 0.013, 0, '#f2c230')]);
-    root.add(this.boyBook);
+    this.pods.boy.add(this.bag.group);
+    this.boyBook = thing([box(0.2, 0.03, 0.27, 0, 0.015, 0, '#1c5fb8'), box(0.19, 0.031, 0.26, 0.004, 0.015, 0, '#f6f2e6'), box(0.014, 0.029, 0.24, -0.098, 0.0155, 0, '#f2c230')]);
+    this.pods.boy.add(this.boyBook);
 
     // The girl's book, and the page she writes on.
     const { book } = plan;
     this.book = bookOf(book.wide, book.long, '#e8590c');
     this.book.group.position.set(book.x, desk.high, book.z);
-    root.add(this.book.group);
-    this.page = canvasOf(192, 270);
+    this.pods.girl.add(this.book.group);
+    this.page = canvasOf(256, 340);
     this.paper = new THREE.Mesh(new THREE.PlaneGeometry(book.wide - 0.016, book.long - 0.02), new THREE.MeshStandardMaterial({ map: this.page.texture, roughness: 0.95 }));
     this.paper.rotation.x = -Math.PI / 2;
     this.paper.position.set(book.wide / 2, 0.0008, 0);
@@ -502,22 +578,31 @@ AFRAME.registerComponent('classthings', {
     this.written = null;
     // On the page, in page metres from its middle: three small letters along the top line.
     const PW = book.wide - 0.016, PL = book.long - 0.02;
-    this.small = strokesOf(SMALL, (n, u, v) => [-0.05 + n * 0.05 + (u - 0.5) * 0.038, 0.045 + v * 0.045], 1.5, 6.4);
-    this.toPage = (x, y) => [(x / PW + 0.5) * 192, (0.5 - y / PL) * 270];
-    this.rub = zigzag([0.084, 0.064, 0.048], -0.075, 0.05);
+    this.small = strokesOf(SMALL, (n, u, v) => [-0.068 + n * 0.068 + (u - 0.5) * 0.052, 0.05 + v * 0.065], 1.5, 6.4);
+    this.toPage = (x, y) => [(x / PW + 0.5) * 256, (0.5 - y / PL) * 340];
+    this.rub = zigzag([0.108, 0.082, 0.058], -0.1, 0.085);
 
     // The pencil, its point at its own 0 0 0 and its end up +y; the eraser.
     this.pencil = thing([
-      { geometry: new THREE.ConeGeometry(0.0045, 0.018, 6).rotateX(Math.PI).translate(0, 0.009, 0), matrix: place(0, 0, 0), color: '#e8c39e' },
-      { geometry: new THREE.CylinderGeometry(0.0045, 0.0045, 0.13, 6).translate(0, 0.083, 0), matrix: place(0, 0, 0), color: '#f2c230' },
-      { geometry: new THREE.CylinderGeometry(0.0047, 0.0047, 0.012, 6).translate(0, 0.154, 0), matrix: place(0, 0, 0), color: '#f06595' },
+      { geometry: new THREE.ConeGeometry(0.006, 0.024, 6).rotateX(Math.PI).translate(0, 0.012, 0), matrix: place(0, 0, 0), color: '#e8c39e' },
+      { geometry: new THREE.CylinderGeometry(0.006, 0.006, 0.15, 6).translate(0, 0.099, 0), matrix: place(0, 0, 0), color: '#f2c230' },
+      { geometry: new THREE.CylinderGeometry(0.0063, 0.0063, 0.016, 6).translate(0, 0.182, 0), matrix: place(0, 0, 0), color: '#f06595' },
     ]);
-    root.add(this.pencil);
-    this.eraser = thing([box(0.045, 0.014, 0.026, 0, 0.007, 0, '#f783ac'), box(0.046, 0.0145, 0.01, 0, 0.007, -0.008, '#4dabf7')]);
-    root.add(this.eraser);
+    this.pods.girl.add(this.pencil);
+    this.eraser = thing([box(0.06, 0.018, 0.034, 0, 0.009, 0, '#f783ac'), box(0.061, 0.0185, 0.013, 0, 0.009, -0.0105, '#4dabf7')]);
+    this.pods.girl.add(this.eraser);
     // The paper she throws away.
-    this.ball = thing([{ geometry: new THREE.IcosahedronGeometry(0.035, 0), matrix: place(0, 0, 0), color: '#f4f1e8' }]);
-    root.add(this.ball);
+    this.ball = thing([{ geometry: new THREE.IcosahedronGeometry(0.045, 0), matrix: place(0, 0, 0), color: '#f4f1e8' }]);
+    this.pods.girl.add(this.ball);
+
+    // The chalk, the duster, the pencil and the eraser again, big, each for its own step.
+    this.heroes = Object.fromEntries(Object.entries(plan.heroes).map(([act, at]) => {
+      const hero = heroOf(act, at.long);
+      hero.position.set(at.x, at.y, at.z);
+      hero.visible = false;
+      root.add(hero);
+      return [act, hero];
+    }));
 
     this.el.setObject3D('life', root);
 
@@ -530,7 +615,13 @@ AFRAME.registerComponent('classthings', {
         boy: kid('boy', plan.boy.height, 3),
         ...Object.fromEntries(plan.others.map((one, i) => [`other${i}`, kid(one.kind, one.height, i * 2)])),
       };
-      for (const made of Object.values(this.people)) root.add(made.mesh);
+      // Each child goes into their own pod; the teacher is in the room itself.
+      const home = { teacher: root, girl: this.pods.girl, boy: this.pods.boy, ...Object.fromEntries(plan.others.map((one, i) => [`other${i}`, this.pods[one.pod]])) };
+      for (const [name, made] of Object.entries(this.people)) {
+        home[name].add(made.mesh);
+        made.toRoom = home[name].userData.toRoom ?? null;
+        made.fromRoom = home[name].userData.fromRoom ?? null;
+      }
       this.gaits = { teacher: gaitOf(this.people.teacher, { bounce: 0.1 }), boy: gaitOf(this.people.boy) };
       // Said again, so the shadows are set on those who have just arrived.
       this.el.setObject3D('life', root);
@@ -543,14 +634,14 @@ AFRAME.registerComponent('classthings', {
     this.root.traverse((object) => {
       if (!object.geometry || object.isSkinnedMesh) return;
       object.geometry.dispose();
-      if (object.material && object.material !== flatMaterial()) { object.material.map?.dispose(); object.material.dispose?.(); }
+      if (object.material && object.material !== flatMaterial()) { if (object.material.map !== grain) object.material.map?.dispose(); object.material.dispose?.(); }
     });
     this.el.removeObject3D('life');
   },
 
   /* -------------------------------------------------------------- helpers -- */
 
-  /** Stand somebody at a place on the floor, facing a way (radians: 0 looks at +z). */
+  /** Stand somebody at a place on the floor, facing a way (radians: 0 looks at +z). In their own space: their pod's, or the room's. */
   put(made, x, z, facing, y = 0.024) {
     made.mesh.visible = true;
     made.mesh.position.set(x, y, z);
@@ -569,15 +660,33 @@ AFRAME.registerComponent('classthings', {
   /** Where the child's eyes are now, in the room. */
   child() {
     const rig = document.querySelector('#rig')?.object3D;
-    if (!rig) return d.set(0, 1.15, 0);
+    if (!rig) return d.set(0, this.plan.eye, 0);
     rig.getWorldPosition(d);
-    d.y = 1.15;
+    d.y = this.plan.eye;
     return d.applyMatrix4(this.undo);
   },
 
-  lookAtChild(made, much = 1) { const k = this.child(); gazeAt(made, k.x, k.y, k.z, much); },
+  /** A place in the room, as it is in the space somebody is in (their pod's). */
+  own(made, x, y, z) {
+    e.set(x, y, z);
+    return made.fromRoom ? e.applyMatrix4(made.fromRoom) : e;
+  },
 
-  /** Where a hand is, in the room. */
+  /** Where somebody is, in the room. */
+  placeOf(made) {
+    f.copy(made.mesh.position);
+    return made.toRoom ? f.applyMatrix4(made.toRoom) : f;
+  },
+
+  /** Turn somebody's head to a place in the room. */
+  gazeRoom(made, x, y, z, much = 1) { const k = this.own(made, x, y, z); gazeAt(made, k.x, k.y, k.z, much); },
+
+  lookAtChild(made, much = 1) { const k = this.child(); this.gazeRoom(made, k.x, k.y, k.z, much); },
+
+  /** The way somebody at (x, z) of their own space faces to look at a place in the room. */
+  facingRoom(made, x, z, rx, rz) { const k = this.own(made, rx, 0, rz); return this.facing(x, z, k.x, k.z); },
+
+  /** Where a hand is, in the space its owner is in. */
   hand(made, s, out) {
     made.mesh.updateWorldMatrix(true, true);
     return handOf(made, s, out);
@@ -642,11 +751,11 @@ AFRAME.registerComponent('classthings', {
     const blank = () => {
       c.fillStyle = '#fbf8ef'; c.fillRect(0, 0, w, h);
       c.strokeStyle = '#9cc3e6'; c.lineWidth = 2;
-      for (let y = 40; y < h; y += 30) { c.beginPath(); c.moveTo(10, y); c.lineTo(w - 10, y); c.stroke(); }
-      c.strokeStyle = '#f08c8c'; c.beginPath(); c.moveTo(26, 0); c.lineTo(26, h); c.stroke();
+      for (let y = 48; y < h; y += 36) { c.beginPath(); c.moveTo(10, y); c.lineTo(w - 10, y); c.stroke(); }
+      c.strokeStyle = '#f08c8c'; c.beginPath(); c.moveTo(30, 0); c.lineTo(30, h); c.stroke();
     };
     blank();
-    const pencil = ['#2f2f3a'], widths = [[7, 1]];
+    const pencil = ['#2f2f3a'], widths = [[9, 1]];
     if (this.on('pencil')) drawStrokes(c, this.small, Math.round(t * 20) / 20, this.toPage, pencil, widths);
     if (this.on('eraser')) {
       drawStrokes(c, this.small, 99, this.toPage, pencil, widths);
@@ -658,7 +767,7 @@ AFRAME.registerComponent('classthings', {
         for (let s = 0; s <= gone; s += 0.004) {
           onStroke(this.rub, s, p);
           const [x, y] = this.toPage(p[0], p[1]);
-          c.rect(x - 16, y - 14, 32, 28);
+          c.rect(x - 22, y - 22, 44, 44);
         }
         c.clip();
         blank();
@@ -696,7 +805,8 @@ AFRAME.registerComponent('classthings', {
     this.reached = into;
     this.since = performance.now();
     this.act = act;
-    const t = into;
+    // The voice waits until the child has been walked to this step's place; so does everything here.
+    const t = Math.max(0, into - (this.plan.walks[act] ?? 0));
     const clock = lessonSeconds();
 
     this.root.updateWorldMatrix(true, false);
@@ -711,6 +821,7 @@ AFRAME.registerComponent('classthings', {
     this.chalk.visible = false;
     this.ball.visible = false;
     this.restThings();
+    this.heroesAt(t);
     if (!this.people) return;
 
     this.teacherAt(t, clock);
@@ -719,12 +830,25 @@ AFRAME.registerComponent('classthings', {
     this.othersAt(t, clock);
   },
 
+  /** The big chalk, duster, pencil and eraser: each pops up beside its name on its own step, and sways. */
+  heroesAt(t) {
+    for (const [act, hero] of Object.entries(this.heroes)) {
+      const on = this.on(act) && t > 0.2;
+      hero.visible = on;
+      if (!on) continue;
+      const k = clamp01((t - 0.2) / 0.5);
+      hero.scale.setScalar(Math.max(0.001, k < 1 ? smooth(k) * (1 + 0.3 * Math.sin(k * Math.PI)) : 1));
+      hero.rotation.y = 0.55 * Math.sin(t * 0.8);
+      hero.position.y = this.plan.heroes[act].y + 0.025 * Math.sin(t * 1.7);
+    }
+  },
+
   /** Where the duster, the pencil and the eraser lie when nobody is using them. */
   restThings() {
     const { ledge, board, pencil, eraser, desk } = this.plan;
-    this.duster.position.set(ledge.duster, ledge.y + 0.011, board.z + 0.05);
+    this.duster.position.set(ledge.duster, ledge.y + 0.014, board.z + 0.06);
     this.duster.rotation.set(0, 0, 0);
-    this.pencil.position.set(pencil.x, desk.high + 0.005, pencil.z);
+    this.pencil.position.set(pencil.x, desk.high + 0.007, pencil.z);
     this.pencil.rotation.set(0, 0.3, -Math.PI / 2);
     this.eraser.position.set(eraser.x, desk.high, eraser.z);
     this.eraser.rotation.set(0, 0.4, 0);
@@ -787,7 +911,8 @@ AFRAME.registerComponent('classthings', {
   teacherAt(t, clock) {
     const { teacher, board, letters, writing, wiping, ledge, clock: wall } = this.plan;
     const made = this.people.teacher, p = made.pose, seed = 2.2;
-    const home = teacher.home, toChild = this.facing(home.x, home.z, 0, 0);
+    const kid = this.child(), kx = kid.x, kz = kid.z;
+    const home = teacher.home, toChild = this.facing(home.x, home.z, kx, kz);
     const facingBoard = Math.PI + 0.42;
 
     if (this.on('blackboard')) {
@@ -795,12 +920,12 @@ AFRAME.registerComponent('classthings', {
       const k = smooth((t - 0.6) / 4.2);
       const x = lerp(board.left - 0.35, board.right - 0.6, k);
       const turnBack = smooth((t - 5.2) / 0.6);
-      this.put(made, x, teacher.writes + 0.05, lerp(Math.PI / 2 + 0.25, this.facing(x, teacher.writes, 0, 0), turnBack));
+      this.put(made, x, teacher.writes + 0.05, lerp(Math.PI / 2 + 0.25, this.facing(x, teacher.writes, kx, kz), turnBack));
       if (k > 0 && k < 1) walk(made, p, (board.right - 0.6 - board.left + 0.35) * k, this.gaits.teacher, t, seed);
       else stand(made, p, t, seed);
       const s = this.sideOf(made, x, board.z - 0.5);
-      reachTo(made, s, x - 0.05, 1.55, board.z + 0.05, during(t, 0.5, 5.2, 0.4));
-      gazeAt(made, x - 0.3, 1.5, board.z, 1 - turnBack);
+      reachTo(made, s, x - 0.05, 1.6, board.z + 0.05, during(t, 0.5, 5.2, 0.4));
+      gazeAt(made, x - 0.3, 1.6, board.z, 1 - turnBack);
       if (turnBack > 0) this.lookAtChild(made, turnBack);
       strike(made);
       return;
@@ -812,7 +937,7 @@ AFRAME.registerComponent('classthings', {
       const n = this.big.findLast((one) => one.from <= Math.max(t, writing.from))?.letter ?? 0;
       const done = smooth((t - writing.to - 0.1) / 0.6);
       const x = letters.at[n] + 0.5 + 0.4 * done;
-      this.put(made, x, teacher.writes + 0.25 * done, lerp(facingBoard, this.facing(x, teacher.writes, 0, 0), done));
+      this.put(made, x, teacher.writes + 0.25 * done, lerp(facingBoard, this.facing(x, teacher.writes, kx, kz), done));
       stand(made, p, t, seed);
       const s = 1;
       if (done < 1) {
@@ -845,7 +970,7 @@ AFRAME.registerComponent('classthings', {
       reachTo(made, s, held[0] + 0.03, held[1] - 0.02, board.z + 0.1, 1);
       gazeAt(made, held[0], held[1], board.z, 0.9);
       strike(made);
-      this.duster.position.set(held[0], held[1] - 0.03, board.z + 0.045);
+      this.duster.position.set(held[0], held[1] - 0.03, board.z + 0.05);
       this.duster.rotation.set(Math.PI / 2, 0, 0);
       if (back >= 1) this.duster.rotation.set(0, 0, 0);
       return;
@@ -854,7 +979,7 @@ AFRAME.registerComponent('classthings', {
     if (this.on('clock')) {
       // Over to the clock, and up at it with a pointing hand.
       const x = wall.x - 0.55, z = teacher.writes + 0.2;
-      this.put(made, x, z, lerp(facingBoard - 0.6, this.facing(x, z, 0, 0), smooth((t - 6.3) / 0.6)));
+      this.put(made, x, z, lerp(facingBoard - 0.6, this.facing(x, z, kx, kz), smooth((t - 6.3) / 0.6)));
       stand(made, p, t, seed);
       const s = this.sideOf(made, wall.x, wall.z);
       reachTo(made, s, wall.x - 0.18, wall.y - 0.05, wall.z + 0.35, during(t, 0.8, 6.2, 0.5));
@@ -865,17 +990,15 @@ AFRAME.registerComponent('classthings', {
     }
 
     // At her place by her table, watching what happens.
-    this.put(made, home.x, home.z, toChild + 0.15);
+    this.put(made, home.x, home.z, toChild);
     stand(made, p, t, seed);
     if (this.on('hello')) namaste(made, p, during(t, 0.4, 5.5, 0.5));
     if (this.on('bye')) wave(made, p, t, during(t, 0.6, 99), -1);
-    const watching = {
-      desk: this.people.boy.mesh.position, bench: this.people.boy.mesh.position, bag: this.people.boy.mesh.position,
-      book: this.people.girl.mesh.position, pencil: this.people.girl.mesh.position, eraser: this.people.girl.mesh.position,
-      dustbin: { x: this.plan.dustbin.x, z: this.plan.dustbin.z },
-    }[this.act];
+    const watching = this.on('desk', 'bench', 'bag') ? this.placeOf(this.people.boy)
+      : this.on('book', 'pencil', 'eraser') ? this.placeOf(this.people.girl)
+        : this.on('dustbin') ? this.plan.dustbin.room : null;
     if (watching) gazeAt(made, watching.x, 0.6, watching.z, 0.8);
-    else if (this.on('fan')) gazeAt(made, -1.3, 2.8, -3.1, during(t, 0.8, 6, 0.6));
+    else if (this.on('fan')) gazeAt(made, this.plan.fans.at[0][0], this.plan.fans.y, this.plan.fans.at[0][1], during(t, 0.8, 6, 0.6));
     else this.lookAtChild(made, 0.8);
     strike(made);
     void clock;
@@ -891,7 +1014,8 @@ AFRAME.registerComponent('classthings', {
 
     if (!seated && !this.on('bench')) {
       const w = boy.waits;
-      const facing = this.on('desk') ? -Math.PI / 2 - 0.15 : this.on('hello') || this.on('bye') ? this.facing(w.x, w.z, 0, 0) : Math.PI - 0.2;
+      const kid = this.child();
+      const facing = this.on('desk') ? -Math.PI / 2 - 0.15 : this.on('hello') || this.on('bye') ? this.facingRoom(made, w.x, w.z, kid.x, kid.z) : this.facingRoom(made, w.x, w.z, 0, this.plan.board.z);
       this.put(made, w.x, w.z, facing);
       stand(made, p, t, seed);
       if (this.on('hello')) { wave(made, p, t, during(t, 0.5, 5.5), 1); this.lookAtChild(made, 0.8); }
@@ -903,7 +1027,7 @@ AFRAME.registerComponent('classthings', {
           reachTo(made, s, edge, desk.high + 0.04 + up, deskZ + dz, pat);
         }
         gazeAt(made, deskX, desk.high, deskZ, 0.8);
-      } else gazeAt(made, 0, 1.4, this.plan.board.z, 0.6);
+      } else this.gazeRoom(made, 0, 1.5, this.plan.board.z, 0.6);
       strike(made);
       return;
     }
@@ -912,7 +1036,7 @@ AFRAME.registerComponent('classthings', {
       // Round the end of the bench, then down onto it.
       const w = boy.waits;
       const go = smooth((t - 0.8) / 1.6), sit = smooth((t - 2.6) / 0.9);
-      const x = lerp(w.x, boy.x, go), z = lerp(w.z, boy.z + 0.02, go) + Math.sin(go * Math.PI) * 0.35;
+      const x = lerp(w.x, boy.x, go), z = lerp(w.z, boy.z + 0.02, go) + Math.sin(go * Math.PI) * 0.3;
       this.put(made, x, z, lerp(this.facing(w.x, w.z, boy.x, boy.z + 0.4), Math.PI, smooth((t - 2.0) / 0.8)), lerp(0.024, seatY, sit));
       if (go > 0 && go < 1) walk(made, p, 1.0 * go, this.gaits.boy, t, seed);
       else if (sit > 0) sitTo(sit);
@@ -975,9 +1099,9 @@ AFRAME.registerComponent('classthings', {
     } else if (this.on('pencil')) {
       const tip = penAt(this.small, Math.min(6.4, Math.max(1.5, t)), [0, 0, 0]);
       this.paper.localToWorld(a.set(tip[0], tip[1], 0.004 + 0.012 * tip[2]));
-      a.applyMatrix4(this.undo);
+      a.applyMatrix4(this.undo).applyMatrix4(made.fromRoom);
       const hold = during(t, 0.6, 7.2, 0.5);
-      reachTo(made, pageSide, a.x + 0.02, a.y + 0.07, a.z + 0.05, hold);
+      reachTo(made, pageSide, a.x + 0.02, a.y + 0.09, a.z + 0.06, hold);
       gazeAt(made, a.x, a.y, a.z, 0.9);
       strike(made);
       if (hold > 0.05) {
@@ -992,7 +1116,7 @@ AFRAME.registerComponent('classthings', {
       onStroke(this.rub, this.rub.long * k, on);
       const wobble = t > 1.5 && t < 5.5 ? 0.008 * Math.sin(t * 22) : 0;
       this.paper.localToWorld(a.set(on[0] + wobble, on[1], 0.006));
-      a.applyMatrix4(this.undo);
+      a.applyMatrix4(this.undo).applyMatrix4(made.fromRoom);
       const hold = during(t, 0.6, 6.6, 0.5);
       b.set(this.plan.eraser.x, desk.high, this.plan.eraser.z).lerp(a, hold);
       this.eraser.position.copy(b);
@@ -1049,12 +1173,13 @@ AFRAME.registerComponent('classthings', {
   watch(made, t) {
     const { board, clock, fans, dustbin } = this.plan;
     const P = this.people;
-    if (this.on('blackboard', 'chalk', 'duster')) gazeAt(made, 0, 1.5, board.z, 0.8);
-    else if (this.on('clock')) gazeAt(made, clock.x, clock.y, clock.z, 0.8);
-    else if (this.on('fan')) gazeAt(made, fans.at[made === P.girl ? 1 : 0][0], fans.y, fans.at[0][1], during(t, 1.0, 7, 0.6));
-    else if (this.on('dustbin')) gazeAt(made, dustbin.x, 0.4, dustbin.z, 0.7);
-    else if (this.on('desk', 'bench', 'bag') && made !== P.boy) gazeAt(made, P.boy.mesh.position.x, 0.7, P.boy.mesh.position.z, 0.7);
-    else if (this.on('book', 'pencil', 'eraser') && made !== P.girl) gazeAt(made, P.girl.mesh.position.x, 0.6, P.girl.mesh.position.z, 0.7);
-    else gazeAt(made, P.teacher.mesh.position.x, 1.3, P.teacher.mesh.position.z, 0.6);
+    const see = (at, y, much) => this.gazeRoom(made, at.x, y, at.z, much);
+    if (this.on('blackboard', 'chalk', 'duster')) this.gazeRoom(made, 0, 1.5, board.z, 0.8);
+    else if (this.on('clock')) this.gazeRoom(made, clock.x, clock.y, clock.z, 0.8);
+    else if (this.on('fan')) this.gazeRoom(made, fans.at[made === P.girl ? 1 : 0][0], fans.y, fans.at[0][1], during(t, 1.0, 7, 0.6));
+    else if (this.on('dustbin')) see(dustbin.room, 0.4, 0.7);
+    else if (this.on('desk', 'bench', 'bag') && made !== P.boy) see(this.placeOf(P.boy), 0.7, 0.7);
+    else if (this.on('book', 'pencil', 'eraser') && made !== P.girl) see(this.placeOf(P.girl), 0.6, 0.7);
+    else see(P.teacher.mesh.position, 1.3, 0.6);
   },
 });

@@ -124,8 +124,8 @@ const stage = {
   light: { sky: '#e4ecf2', ground: '#b98d68', intensity: 0.28 },
   fog: { color: '#e6dac6', near: 45, far: 170 },
   shadows: true,
-  shadow: { extent: 13, mapSize: 3072, centre: `${HILL.x} 0 -6`, contactLift: 0.02, _comment: 'Round the hill from its foot to the well, so every shadow on it is sharp.' },
-  start: { position: '0 1.25 1.0', facing: 0, _comment: 'Where the teacher\'s laptop looks from: a step back, so the children at the foot of the hill are seen down to their feet. The child in the headset stands where they always do.' },
+  shadow: { extent: 11, mapSize: 3072, centre: `${HILL.x} 0 -4`, contactLift: 0.02, _comment: 'Round the hill from its foot to the well, so every shadow on it is sharp.' },
+  start: { position: '0 1.25 1.4', facing: 0, _comment: 'Where the teacher\'s laptop looks from: a step and a half back, so the children at the foot of the hill, who are close now, are seen down to their feet. The child in the headset stands where they always do.' },
   props: [
     // The hill, its steps and its well (one ground with the flat land).
     { build: 'jackhill', contact: false, castShadow: false, position: '0 0 0', params: { texture: 'drymud', repeat: 34 } },
@@ -134,14 +134,14 @@ const stage = {
     onLand('realneem', WELL.x + 1.35, WELL.z - 1.0, 40, 0.62, 0.05),
 
     // Rocks on the slopes, kept off the steps and the ways the children tumble.
-    rock(3.1, 62, 20, 1.4), rock(4.4, 80, 140, 1.8), rock(4.9, -62, 200, 1.7), rock(3.3, -95, 300, 1.4), rock(5.1, 42, 90, 1.2),
-    rock(2.4, 135, 60, 1.6), rock(3.8, -140, 110, 1.9),
+    rock(2.1, 62, 20, 1.1), rock(2.9, 82, 140, 1.4), rock(3.2, -84, 200, 1.3), rock(2.2, -108, 300, 1.1), rock(3.4, 44, 90, 1.0),
+    rock(1.7, 135, 60, 1.2), rock(2.6, -140, 110, 1.5),
 
     // Dry shrubs on the hill's sides.
-    { ...onLand('shrub', onHill(4.2, 120).x, onHill(4.2, 120).z, 160, 0.7, 0.05), contact: false },
+    { ...onLand('shrub', onHill(2.8, 120).x, onHill(2.8, 120).z, 160, 0.7, 0.05), contact: false },
 
-    // A goat grazing at the foot of the hill, by the steps.
-    { model: 'realgoat', position: `${r2(STEPS.from.x + 1.9)} 0 ${r2(STEPS.from.z + 0.6)}`, rotation: '0 -60 0', contact: false },
+    // A goat grazing at the foot of the hill, right of the steps. (Nearer the child and further right, only its head showed, cut off by the edge of the teacher's screen.)
+    { model: 'realgoat', position: `${r2(STEPS.from.x + 2.6)} 0 ${r2(STEPS.from.z - 0.95)}`, rotation: '0 -75 0', contact: false },
 
     // The village round the foot of the hill.
     { model: 'realmudhouse', position: '-12.5 0 -7', rotation: '0 70 0', scale: '1 1 1' },
