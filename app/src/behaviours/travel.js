@@ -59,17 +59,7 @@
  * is level with the rest again.
  */
 
-/** Metres a second: an easy walk. */
-const PACE = 1.7;
-
-/** Seconds to get up to that pace, and to ease off it. */
-const EASE = 0.7;
-
-/** Further than this, in metres, is not walked: the view goes dark and the child is there. */
-const TOO_FAR = 14;
-
-/** How long the dark of such a jump lasts, in milliseconds. */
-const DARK = 320;
+import { DARK, SAME_PLACE, TOO_FAR, along } from './walk-time.js';
 
 /** Metres a second: no ride goes faster, whatever its lesson says. */
 const RIDE_FASTEST = 0.8;
@@ -91,21 +81,6 @@ const point = (text) => {
   const [x = 0, y = 0, z = 0] = String(text ?? '0 0 0').trim().split(/\s+/).map(Number);
   return new THREE.Vector3(x || 0, y || 0, z || 0);
 };
-
-/**
- * How far along the way the child is, as a part of it (0 to 1), `seconds`
- * after setting off: up to pace, steady, and easing off.
- */
-function along(seconds, length) {
-  const ease = Math.min(EASE, length / PACE);
-  const whole = length / PACE + ease;
-  const t = Math.min(seconds, whole);
-  let gone;
-  if (t < ease) gone = (PACE * t * t) / (2 * ease);
-  else if (t < whole - ease) gone = PACE * (t - ease / 2);
-  else gone = length - (PACE * (whole - t) ** 2) / (2 * ease);
-  return { part: Math.min(1, gone / length), whole };
-}
 
 /**
  * A ride over `length` metres that begins at `speed` (0 from rest, or the
@@ -209,7 +184,7 @@ AFRAME.registerComponent('travel', {
    */
   go(stand, { via = [], atOnce = false, jump = false, ride = null } = {}) {
     const goal = point(stand);
-    const sameGoal = goal.distanceTo(this.goal) < 0.01;
+    const sameGoal = goal.distanceTo(this.goal) < SAME_PLACE;
     this.goal.copy(goal);
 
     if (atOnce) {

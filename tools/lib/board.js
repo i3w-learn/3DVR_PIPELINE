@@ -101,15 +101,40 @@ export function title(word, hindi, color, mid, z) {
 
 /**
  * The steps of one lesson, added one at a time. Each gets its clip's name
- * from its place (`<lesson>-s07.mp3`), and keeps a length `content:timing`
- * gave it to fit its clip, if the lesson as it stands has the same sentence.
+ * from its place (`<lesson>-s07.mp3`), and keeps the length `content:timing`
+ * gave it to fit its clip.
+ *
+ * Which length is a step's own: the one the step in the same place had, if
+ * that step said the same sentence. A lesson may say one sentence many times
+ * ("Ten.", "Listen! What is that sound?"), each time with its own clip and its
+ * own length, so the sentence alone does not say which length is meant.
+ *
+ * Where the lesson has changed shape (a step added, taken out or moved) the
+ * place no longer answers, and the sentence is gone by instead: the first
+ * time it is said gets the length of the first time it was said before, the
+ * second the second, and so on. A sentence said more often than before has
+ * no length to keep, and starts from the one its tool gives it.
  */
 export function stepsFor(lesson, tables, old) {
-  const timed = new Map((old?.steps ?? []).map((step) => [step.script?.en, step.duration]));
+  const before = old?.steps ?? [];
+  /** Each sentence's lengths in the lesson as it stands, in the order it is said. */
+  const said = new Map();
+  for (const step of before) {
+    const en = step.script?.en;
+    if (!said.has(en)) said.set(en, []);
+    said.get(en).push(step.duration);
+  }
+  /** How many times each sentence has been added so far. */
+  const count = new Map();
+
   const steps = [];
   const add = (say, length, more) => {
+    const nth = count.get(say.en) ?? 0;
+    count.set(say.en, nth + 1);
+    const was = before[steps.length];
+    const kept = was?.script?.en === say.en ? was.duration : said.get(say.en)?.[nth];
     steps.push({
-      duration: Math.max(length, timed.get(say.en) ?? 0),
+      duration: Math.max(length, kept ?? 0),
       script: line(tables, say),
       audio: `${lesson}-s${String(steps.length + 1).padStart(2, '0')}.mp3`,
       ...more,

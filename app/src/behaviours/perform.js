@@ -34,6 +34,26 @@
  *          as it is): a young one, paler than its mother, from the one model.
  *   loop   [from, to]: after second `to` it goes back to second `from`, for a
  *          step that is held longer than the part lasts.
+ *   exact  true: it never goes past a place it is given (see below).
+ *
+ * ## A place it passes through, and going past it
+ *
+ * At a place that is not a `stop` it keeps moving, and how fast it is moving
+ * there is taken from the stretch before and the stretch after, the shorter
+ * of the two counting for more. That is what makes a flight round a bend
+ * smooth. It also means a quick change just before a long steady stretch
+ * arrives still changing fast, carries on past the place it was given, and
+ * comes back: a mouse turned nose-up in half a second, to climb for two,
+ * went on turning for another 45 degrees, onto its back. The same happens to
+ * where it is: told to wait at a place and then leave, it drifts off the
+ * place while it waits.
+ *
+ * `exact: true` stops that for the whole part: between two places, nothing
+ * about it (where it is, how it is turned, its size) goes outside what the
+ * two places say. A number that is the same at two places running stays so
+ * between them. Without `exact` a part is played as it always has been:
+ * many parts were set by eye on the looser curve, so it is not the rule for
+ * all. The other cure is to make each such place a `stop`.
  *
  * ## The same on every headset, and still when paused
  *
@@ -63,23 +83,43 @@ const nearest = (from, to) => from + Math.atan2(Math.sin(to - from), Math.cos(to
  * there is no corner at a place it passes through; at a `stop` the slope is
  * nothing, and it settles.
  */
-function channel(times, values, stops, loopAt) {
+function channel(times, values, stops, loopAt, exact = false) {
   const n = times.length;
   const slope = new Float64Array(n);
+  /** The plain slope of the piece from place `i` to the next. */
+  const straight = (i) => (values[i + 1] - values[i]) / (times[i + 1] - times[i]);
   for (let i = 0; i < n; i += 1) {
     if (stops[i] || i === 0 || i === n - 1) continue;
     // The slope a place has between its neighbours, each side weighed by how short it is:
     // a quick hop next to a long glide must not throw the glide off its line.
     const a = times[i] - times[i - 1], b = times[i + 1] - times[i];
     slope[i] = (((values[i] - values[i - 1]) / a) * b + ((values[i + 1] - values[i]) / b) * a) / (a + b);
+    if (exact) slope[i] = within(slope[i], straight(i - 1), straight(i));
   }
   if (n > 1) {
     if (!stops[0]) slope[0] = (values[1] - values[0]) / (times[1] - times[0]);
     if (!stops[n - 1]) slope[n - 1] = (values[n - 1] - values[n - 2]) / (times[n - 1] - times[n - 2]);
   }
   // Where a loop closes, it leaves at the slope it came round with.
-  if (loopAt >= 0 && !stops[n - 1]) slope[n - 1] = slope[loopAt];
+  if (loopAt >= 0 && !stops[n - 1]) {
+    // The last piece runs on into the first of the loop: for `exact` the place where they meet is held to both.
+    if (exact) slope[loopAt] = within(slope[loopAt], straight(n - 2), straight(loopAt));
+    slope[n - 1] = slope[loopAt];
+  }
   return { values, slope };
+}
+
+/**
+ * A slope that cannot carry the curve past the places on either side of it
+ * (`exact`). `came` and `goes` are the plain slopes of the two pieces that
+ * meet there. Where the number turns back, or stays as it is on one side, it
+ * is at rest; otherwise it is no steeper than three times the gentler piece,
+ * which is as steep as a curve of this kind can be and still not go past.
+ */
+function within(slope, came, goes) {
+  if (came * goes <= 0) return 0;
+  const most = 3 * Math.min(Math.abs(came), Math.abs(goes));
+  return Math.abs(slope) > most ? Math.sign(slope) * most : slope;
 }
 
 /** Which piece of the path second `t` is in, and how far through it. */
@@ -117,7 +157,7 @@ export function readPath(score) {
   const times = path.map((p) => p.t);
   const stops = path.map((p) => Boolean(p.stop));
   const loopAt = score.loop ? times.findIndex((t) => Math.abs(t - score.loop[0]) < 1e-6) : -1;
-  const track = (values, still = stops) => channel(times, values, still, loopAt);
+  const track = (values, still = stops) => channel(times, values, still, loopAt, Boolean(score.exact));
   const out = { times, arcs: path.map((p) => p.arc ?? 0), loop: score.loop ?? null };
   ['x', 'y', 'z'].forEach((axis, k) => { out[axis] = track(path.map((p) => p.at[k])); });
 
