@@ -1,6 +1,6 @@
 {
   "id": "naalapul",
-  "_comment": "A village stream in the dry months, for the story of the greedy dog. A slow brown-green stream across the view, a footbridge of planks on posts on the left, stony earth banks with reeds and boulders, a big mango tree and mud and thatch houses on the far bank, houses behind the child, bare hills all round: no lawn. Further along the far bank, to the right, is a house's yard (a mud wall on two sides, a rope cot, water pots, a hand pump, a banana plant): the story's first three steps are told there, with the child standing in it. The bridge, the dog in the water and the splash are app/src/builders/storydog.js. WRITTEN BY tools/build/storydog.js: change the place there, not here.",
+  "_comment": "A village stream in the dry months, for the story of the greedy dog. A slow brown-green stream across the view, a footbridge of planks on posts on the left, stony earth banks with reeds and boulders, a big mango tree and mud and thatch houses on the far bank, houses behind the child, bare hills all round: no lawn. Further along the far bank, to the right, is the yard of the dog's house: a floor of swept ochre mud plaster, the mud house close behind with a dung-washed patch and a rangoli at its door, a tulsi on its stand, a rope cot, the dog's bowl, a hand pump with wet earth, a bucket and water pots, hens pecking, washing on a line, a low mud wall with thatch roofs over it. The story's first three steps are told there, with the child standing in it. The bridge, the dog in the water, the splash, and the yard's floor marks, tulsi and washing are app/src/builders/storydog.js. WRITTEN BY tools/build/storydog.js: change the place there, not here.",
   "sky": {
     "hdri": "field.jpg",
     "intensity": 0.5,
@@ -142,67 +142,244 @@
       "contact": false
     },
     {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "13.4 0 -13.5",
+      "params": {
+        "length": 13.2,
+        "width": 18.8,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#b8794a",
+        "repeat": 12
+      },
+      "_comment": "The floor of the yard: swept mud plaster, warm ochre."
+    },
+    {
+      "build": "yardmark",
+      "params": {
+        "kind": "swept",
+        "width": 15,
+        "depth": 9.5,
+        "seed": 21
+      },
+      "position": "14.8 0.045 -13.1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
       "model": "realmudhouse",
-      "position": "19.9 0 -12.2",
-      "rotation": "0 -90 0",
+      "position": "10.6 0 -19.1",
+      "rotation": "0 24 0",
       "contact": false
     },
     {
-      "model": "realmudwall",
-      "position": "13.7 0 -16",
-      "rotation": "0 0 0",
-      "contact": false
+      "build": "yardmark",
+      "params": {
+        "kind": "lipai",
+        "width": 3.3,
+        "depth": 2.1,
+        "seed": 7
+      },
+      "position": "12.768 0.055 -14.723",
+      "rotation": "0 24 0",
+      "contact": false,
+      "castShadow": false
     },
     {
-      "model": "realmudwall",
-      "position": "7.9 0 -13",
-      "rotation": "0 90 0",
+      "id": "yardRangoli",
+      "model": "realrangoli",
+      "position": "12.768 0.075 -14.723",
+      "rotation": "0 24 0",
+      "scale": "1.3 1.3 1.3",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "tulsi",
+      "params": {
+        "height": 1.6,
+        "seed": 11
+      },
+      "position": "16.5 0 -15.9",
+      "rotation": "0 -12 0",
       "contact": false
     },
     {
       "model": "realcharpai",
-      "position": "10.6 0 -12.5",
-      "rotation": "0 18 0",
+      "position": "17.8 0 -13.45",
+      "rotation": "0 -12 0",
+      "scale": "1.25 1.25 1.25",
       "contact": false
     },
     {
+      "id": "yardBowl",
+      "model": "realclaybowl",
+      "position": "13.68 0 -12.28",
+      "scale": "0.8 0.8 0.8",
+      "contact": false
+    },
+    {
+      "id": "yardMatka",
+      "model": "realmatka",
+      "position": "12.05 0 -12.8",
+      "rotation": "0 40 0",
+      "scale": "0.8 0.8 0.8",
+      "contact": false
+    },
+    {
+      "id": "yardPot",
       "model": "realclaypot",
-      "position": "14.8 0 -11.9",
-      "rotation": "0 0 0",
-      "scale": "1.4 1.4 1.4",
+      "position": "11.38 0 -13",
+      "rotation": "0 130 0",
+      "scale": "0.95 0.95 0.95",
       "contact": false
     },
     {
-      "model": "realclaypot",
-      "position": "15.25 0 -11.6",
-      "rotation": "0 70 0",
-      "contact": false
+      "build": "yardmark",
+      "params": {
+        "kind": "wet",
+        "width": 2.6,
+        "depth": 2.2,
+        "seed": 5
+      },
+      "position": "20.95 0.055 -14.5",
+      "contact": false,
+      "castShadow": false
     },
     {
-      "model": "realthatchhouse",
-      "position": "6.3 0 -20.1",
-      "rotation": "0 10 0",
-      "contact": false
-    },
-    {
+      "id": "yardPump",
       "model": "realhandpump",
-      "position": "8.8 0 -11",
-      "rotation": "0 90 0",
+      "position": "21.3 0 -14.9",
+      "rotation": "0 -55 0",
+      "scale": "1.1 1.1 1.1",
       "contact": false
+    },
+    {
+      "id": "yardBucket",
+      "model": "realbucket",
+      "position": "20.85 0 -14.5",
+      "rotation": "0 20 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false
+    },
+    {
+      "id": "yardHen1",
+      "model": "realhen",
+      "position": "17.5 0 -16.2",
+      "rotation": "0 -110 0",
+      "clip": "peck_idle2",
+      "clipSpeed": 0.5,
+      "contact": false
+    },
+    {
+      "id": "yardHen2",
+      "model": "realhen",
+      "position": "19.3 0 -12.9",
+      "rotation": "0 -120 0",
+      "scale": "0.92 0.92 0.92",
+      "clip": "peck_idle2",
+      "clipSpeed": 0.62,
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "18.4 0 -19.9",
+      "rotation": "0 0 0",
+      "scale": "1.45 0.52 1",
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "22.75 0 -16.7",
+      "rotation": "0 -90 0",
+      "scale": "1 0.52 1",
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "22.75 0 -10.45",
+      "rotation": "0 -90 0",
+      "scale": "1 0.52 1",
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "6.4 0 -15.1",
+      "rotation": "0 0 0",
+      "scale": "1.1 0.52 1",
+      "contact": false
+    },
+    {
+      "build": "washing",
+      "params": {
+        "length": 4.4,
+        "height": 2.05,
+        "seed": 4
+      },
+      "position": "19.7 0 -18.6",
+      "rotation": "0 4 0",
+      "contact": false
+    },
+    {
+      "model": "realclaypot",
+      "position": "22 0 -19.2",
+      "scale": "1.5 1.5 1.5",
+      "contact": false
+    },
+    {
+      "model": "realclaypot",
+      "position": "21.95 0 -18.45",
+      "rotation": "0 70 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false
+    },
+    {
+      "id": "yardHay",
+      "model": "realhaybale",
+      "position": "21.9 0 -17",
+      "rotation": "0 8 0",
+      "scale": "2 2 2",
+      "contact": false
+    },
+    {
+      "build": "yardonly",
+      "params": {
+        "ids": "yardRangoli, yardBowl, yardMatka, yardPot, yardPump, yardBucket, yardHen1, yardHen2, yardHay",
+        "within": 12
+      },
+      "position": "15 0 -12.5",
+      "contact": false,
+      "castShadow": false
     },
     {
       "model": "realbananaplant",
-      "position": "7.1 0 -17",
+      "position": "24 0 -20.9",
       "rotation": "0 40 0",
+      "scale": "0.9 0.9 0.9",
       "contact": false,
       "castShadow": false
     },
     {
-      "model": "realmangotreedeep",
-      "position": "23 0 -17.1",
-      "rotation": "0 100 0",
+      "model": "realbananaplant",
+      "position": "7.4 0 -16.4",
+      "rotation": "0 170 0",
+      "scale": "0.8 0.8 0.8",
       "contact": false,
       "castShadow": false
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "26.5 0 -26.5",
+      "rotation": "0 -18 0",
+      "contact": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "29.2 0 -14",
+      "rotation": "0 -90 0",
+      "contact": false
     },
     {
       "model": "realthatchhouse",
