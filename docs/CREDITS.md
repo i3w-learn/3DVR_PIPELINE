@@ -708,6 +708,7 @@ No attribution is required for these. They are listed for the record.
 - Poly Haven — Kloofendal 48d Partly Cloudy (Pure Sky)
 - Poly Haven — Shrub 02
 - Poly Haven — Syferfontein 1d Clear (Pure Sky)
+- Poly Haven — aerial_rocks_02
 - Poly Haven — forest_leaves_02
 - Poly Haven — mud_cracked_dry_03
 - Poly Pizza — "Backpack" by Quaternius
