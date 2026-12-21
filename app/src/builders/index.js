@@ -158,3 +158,4 @@ import './soundlife.js';
 import './bookstall.js';
 import './parktalk.js';
 import './classthings.js';
+import './racefarm.js';
