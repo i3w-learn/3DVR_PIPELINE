@@ -52,17 +52,18 @@ const LINE = {
 
 /** Where things hang, in front of the child, over the middle of the roof (the wall is at z = −7). */
 const ROW = {
-  word: { y: 2.2, z: -5.4 },
-  caption: { y: 1.62, z: -5.3 },
-  hindi: { y: 1.2, z: -5.25 },
+  // Lifted (21 Dec 2026) so the cards sit on the night sky, clear of the village roofs behind.
+  word: { y: 2.75, z: -5.4 },
+  caption: { y: 2.12, z: -5.3 },
+  hindi: { y: 1.66, z: -5.25 },
 };
 
 /** Where the star is: far off and high when the rhyme begins; close, over the words; high over the little world. */
-const FAR = { at: '0 7.5 -18', size: 0.8 };
-const CLOSE = { at: '0 4.05 -6.2', size: 1.1 };
-const CLOSER = { at: '0 3.95 -5.7', size: 1.25 };
-const WORLD = { x: -2.9, y: 2.25, z: -6.0, radius: 0.55 };
-const HIGH = { at: `${WORLD.x} 4.7 -6.4`, size: 0.85 };
+const FAR = { at: '0 11 -18', size: 0.8 };
+const CLOSE = { at: '0 4.55 -6.2', size: 1.1 };
+const CLOSER = { at: '0 4.45 -5.7', size: 1.25 };
+const WORLD = { x: -2.9, y: 2.75, z: -6.0, radius: 0.55 };
+const HIGH = { at: `${WORLD.x} 5.2 -6.4`, size: 0.85 };
 
 /** The night: held at half past nine, stars out. `stars` brings the big twinkling ones forward. */
 const night = (id, stars) => ({
@@ -126,13 +127,13 @@ const STEPS = [
       en: `Now let's say it all together! ${LINE.one} ${LINE.two.replace(/^How/, 'how')} ${LINE.three} ${LINE.four.replace(/^Like/, 'like')}`,
       hi: `अब सब मिलकर बोलो! ${LINE.one} ${LINE.two.replace(/^How/, 'how')} ${LINE.three} ${LINE.four.replace(/^Like/, 'like')}`,
     },
-    star: [CLOSE, { at: '0 4.0 -6.4', size: 1 }, { over: 2, twinkle: 0.9 }],
+    star: [CLOSE, { at: '0 4.75 -6.4', size: 1 }, { over: 2, twinkle: 0.9 }],
     stars: 0.8,
   },
   {
     key: 'Bye', bye: true,
     say: { en: 'Well done, kids! Good night, little star!', hi: 'शाबाश बच्चो! शुभ रात्रि, छोटे तारे!' },
-    star: [{ at: '0 4.0 -6.4', size: 1 }, FAR, { over: 4, wait: 1.2, twinkle: 1 }],
+    star: [{ at: '0 4.75 -6.4', size: 1 }, FAR, { over: 4, wait: 1.2, twinkle: 1 }],
     stars: 1,
   },
 ];
@@ -158,7 +159,7 @@ const ids = (things) => things.map((thing) => thing.id);
 const lamps = [-1.3, 1.3].map((x, i) => ({
   id: `cardLamp${i + 1}`, build: 'cardlamp', contact: false, castShadow: false,
   params: { intensity: 3.2, reach: 1.7 },
-  position: at(x, 1.75, -4.55),
+  position: at(x, 2.2, -4.55),
 }));
 objects.push(...lamps);
 
@@ -172,7 +173,7 @@ objects.push(...title);
 
 // The whole rhyme, a card a line, for saying it together.
 const verse = [LINE.one, LINE.two, LINE.three, LINE.four].map((text, i) =>
-  caption(`captionVerse${i + 1}`, text, 0, 2.42 - i * 0.38, -5.3, 0.27));
+  caption(`captionVerse${i + 1}`, text, 0, 3.0 - i * 0.42, -5.3, 0.3));
 objects.push(...verse);
 
 // Good night.
@@ -197,12 +198,12 @@ for (const s of STEPS) {
   if (s.word) {
     const named = [
       ...keyWord(font, `word${s.key}`, s.word, s.ink, { y: ROW.word.y, z: ROW.word.z, side: s.side }),
-      hindiCard(`hindi${s.key}`, s.hindi, 0, ROW.hindi.y, ROW.hindi.z),
+      hindiCard(`hindi${s.key}`, s.hindi, 0, ROW.hindi.y, ROW.hindi.z, 0.42),
     ];
     const lines = s.lines ?? [s.line];
     // One line: on the caption row. Two lines: the second just under it, the Hindi card lower.
-    lines.forEach((text, i) => named.push(caption(`caption${s.key}${i ? i + 1 : ''}`, text, 0, ROW.caption.y - i * 0.33, ROW.caption.z)));
-    if (lines.length > 1) named.find((o) => o.id === `hindi${s.key}`).position = at(0, ROW.hindi.y - 0.3, ROW.hindi.z);
+    lines.forEach((text, i) => named.push(caption(`caption${s.key}${i ? i + 1 : ''}`, text, 0, ROW.caption.y - i * 0.36, ROW.caption.z, 0.3)));
+    if (lines.length > 1) named.find((o) => o.id === `hindi${s.key}`).position = at(0, ROW.hindi.y - 0.36, ROW.hindi.z);
     objects.push(...named);
     shown.push(...named);
   }
