@@ -655,6 +655,8 @@ Their authors must be credited wherever this application is distributed.
 - **dinoroar.mp3** — Openverse — "Large Dinosaur Roar" by BESTROFLMAN
 - **goat.mp3** — Openverse — "Baby Goat Bleating" by OBXJohn
 - **pteranodon.mp3** — Openverse — "Pterodactyl by Louie the Cat.wav" by bunker2001
+- **twinkle-song** — The Green Orbs — "Twinkle Twinkle Little Star (vocal)" (YouTube Audio Library; listed as CC BY 3.0 on directory.audio)  
+  https://directory.audio/free-music/children-s/4083-the-green-orbs-twinkle-twinkle-little-star-vocal
 
 ## Public domain (CC0)
 
