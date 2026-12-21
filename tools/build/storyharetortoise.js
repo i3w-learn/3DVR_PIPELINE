@@ -35,7 +35,7 @@
  *   B  the bale         steps 5 and 6: the child WALKS here along the race while
  *                       the tortoise plods round the bend in front of them; the
  *                       hare hops up on a bale by the track, lies down and sleeps
- *                       (Z z z); the tortoise comes down to the child and past him
+ *                       (eyes shut, Z z z); the tortoise comes down to the child and past him
  *   C  the finish line  steps 7 to 10: the child walks on beside the tortoise; he
  *                       crosses the line with the hare still asleep in the same
  *                       picture; the hare wakes and runs, too late; the cheering;
@@ -398,24 +398,24 @@ const POLE_HIGH = 2.9;
   );
 }
 
-// A bunch of balloons tied to the far pole at the start and at the finish.
+// A bunch of balloons tied to the far pole at the finish. (The bunch at the start is the lesson's, not the farm's:
+// it is let go when the race moves on. See `the balloons at the start`, below.)
+const TIED = 1.2;
+const BALLOON_BIG = 2.2;
+/** Each balloon: its colour, and where its knot floats from the pole (to the child's right, up, towards the child). */
+const BUNCH = [['realredballoonlight', 0.6, 2.1, 0.1], ['realyellowballoonlight', 1.15, 1.75, -0.12], ['realblueballoonlight', 0.4, 2.65, 0.24]];
 {
-  const TIED = 1.2;
-  /** Each balloon: its colour, and where its knot floats from the pole (to the child's right, up, towards the child). */
-  const BUNCH = [['realredballoonlight', 0.6, 2.1, 0.1], ['realyellowballoonlight', 1.15, 1.75, -0.12], ['realblueballoonlight', 0.4, 2.65, 0.24]];
-  const poles = [onTrack(0, FAR_POLE), onTrack(S_FINISH, FAR_POLE)];
+  const [x, , z] = onTrack(S_FINISH, FAR_POLE);
   for (const [model, dx, y, dz] of BUNCH) {
     props.push({
       build: 'planted', position: '0 0 0', contact: false,
-      params: { model: need(model), spots: poles.map(([x, , z]) => `${round(x + dx)} ${round(z + dz)} 2.2 0 ${y}`).join(', ') },
+      params: { model: need(model), spots: `${round(x + dx)} ${round(z + dz)} ${BALLOON_BIG} 0 ${y}` },
     });
   }
-  for (const [x, , z] of poles) {
-    props.push({
-      build: 'balloonstrings', position: at(x, TIED, z), contact: false, castShadow: false,
-      params: { ends: BUNCH.map(([, dx, y, dz]) => `${dx} ${round(y - TIED)} ${dz}`).join(', ') },
-    });
-  }
+  props.push({
+    build: 'balloonstrings', position: at(x, TIED, z), contact: false, castShadow: false,
+    params: { ends: BUNCH.map(([, dx, y, dz]) => `${dx} ${round(y - TIED)} ${dz}`).join(', ') },
+  });
 }
 
 // The fields, and the pond.
@@ -517,7 +517,7 @@ const stage = {
   id: STAGE,
   _comment:
     'A race path through a picture-book farm, for the story of the hare and the tortoise told in story mode (Manas, 21 December 2026: the look of the cosy farm walk, with the child walking along the race, and the tortoise always in sight). ' +
-    'The path comes down from a red barn to the START line (a white band, bunting over it, balloons); swings away round a bend in front of a field of corn and back to a bale of hay, where the hare naps; ' +
+    'The path comes down from a red barn to the START line (a white band, bunting over it; its balloons are the lesson\'s own, let go when the race moves on); swings away round a bend in front of a field of corn and back to a bale of hay, where the hare naps; ' +
     'then runs on over the FINISH line (black and white squares, a red ribbon, bunting, balloons), where the farm animals wait in front of a duck pond and a wheat field. Round trees to the left and right and behind; ahead the child sees over the fields to soft hills. ' +
     'The child stands at three places beside it, always facing the same way, with the path three metres ahead and the race going from left to right. Nothing grows between the child and the race. ' +
     'The sky and the ground are the cosy farm\'s (app/src/builders/cosyfarm.js); the lines on the path are drawn by app/src/builders/racefarm.js. ' +
@@ -830,11 +830,15 @@ const H_NAP_S = S_BED - 0.5;
 const H_NAP = onTrack(H_NAP_S, HLANE);
 /** Over his head as he sleeps. */
 const Z_AT = (([x, , z]) => [x, round(BALE_HIGH + 0.6), z])(onTrack(S_BED + 0.6, -1.9));
-const zzz = (id, way = null) => ({
-  id, build: 'sleepz', contact: false, castShadow: false,
-  params: { size: 0.58, rise: 1.3, every: 3.2 },
+/**
+ * The hare asleep (builders/racefarm.js `napping`): the eyes of `sleeper` shut, his chest rising and falling, and
+ * "Z z z" floating up from his head, from second `from` of the step (left out: from its start) to second `to` (left
+ * out: to its end). `lean` is how far the letters drift to the child's right as they rise: away from the word in the sky.
+ */
+const nap = (id, sleeper, { from, to, lean }) => ({
+  id, build: 'napping', contact: false, castShadow: false,
+  params: { of: sleeper, ...(from === undefined ? {} : { from: round(from) }), ...(to === undefined ? {} : { to: round(to) }), size: 0.9, rise: 1.35, lean, every: 3.4 },
   position: at(...Z_AT),
-  ...(way ? { perform: { path: way.map(([t, size]) => ({ t, at: Z_AT, size, stop: true })) } } : {}),
 });
 
 /*
@@ -859,7 +863,8 @@ const hare5 = hare('hare5', [
   still(DOWN, BED_FEET, BED_YAW),
   still(DOWN + 0.8, BED, BED_YAW, LIE),
 ], [{ t: 0, move: 'idle' }, { t: WALK + 2.05, move: 'run', fade: 0.1 }, { t: WALK + 2.8, move: 'idle', fade: 0.2 }, { t: DOWN + 0.2, move: 'nap', fade: 0.6 }]);
-const z5 = zzz('sleepZ5', [[0, TINY], [DOWN + 0.9, TINY], [DOWN + 1.3, 1]]);
+// His eyes shut as his head goes down; the letters begin a moment after.
+const z5 = nap('sleepZ5', 'hare5', { from: DOWN + 0.65, lean: 1.15 });
 const tort5 = plod('tort5', SINCE.sleep, HAD.sleep + WALK);
 objects.push(hare5, tort5, z5);
 step(BEATS.sleep.say, LENGTH.sleep, { show: [...word(BEATS.sleep, 'B'), hare5.id, tort5.id, z5.id], stand: spot(B) });
@@ -869,7 +874,7 @@ const asleep = (id) => hare(id, [
   still(0, BED, BED_YAW, { ...LIE, size: 1 }), still(1.7, BED, BED_YAW, { ...LIE, size: 1.035 }), still(3.4, BED, BED_YAW, { ...LIE, size: 1 }),
 ], [{ t: 0, move: 'nap' }], { loop: [0, 3.4] });
 const hare6 = asleep('hare6');
-const z6 = zzz('sleepZ6');
+const z6 = nap('sleepZ6', 'hare6', { lean: 1.15 });
 const tort6 = plod('tort6', SINCE.steady, HAD.steady);
 objects.push(hare6, z6, tort6);
 step(BEATS.steady.say, LENGTH.steady, { show: [...word(BEATS.steady, 'B'), hare6.id, z6.id, tort6.id], stand: spot(B) });
@@ -963,7 +968,8 @@ for (const s of steps) s.show.push(...WATCH, tapeWhole.id);
 const OVER = WALK2 + OVER_AFTER;
 const T_STOPS = round((T_END_S - plodded(SINCE.finish)) / PACE);
 const hare7 = asleep('hare7');
-const z7 = zzz('sleepZ7');
+// From the finish the word hangs to the right of him: the letters drift left.
+const z7 = nap('sleepZ7', 'hare7', { lean: -1 });
 const tort7 = tortoise('tort7', [
   ...along(plodded(SINCE.finish), T_END_S, 0, T_STOPS, TLANE, { every: 0.45, stopFirst: false }),
   still(T_STOPS + 1.1, T_END, T_END_YAW),
@@ -993,7 +999,8 @@ const hare8 = hare('hare8', [
   still(RUN + 1.85, H_END, heading(H_END_S), { pitch: 9 }),
   still(RUN + 2.9, H_END, heading(H_END_S) - 20, { pitch: -14 }),
 ], [{ t: 0, move: 'nap' }, { t: UP + 0.2, move: 'idle', fade: 0.2 }, { t: RUN - 0.05, move: 'run', fade: 0.1 }, { t: RUN + 1.5, move: 'idle', fade: 0.3 }]);
-const z8 = zzz('sleepZ8', [[0, 1], [UP - 0.1, 1], [UP + 0.15, TINY]]);
+// His eyes open a moment before he is up.
+const z8 = nap('sleepZ8', 'hare8', { to: UP - 0.1, lean: -1 });
 const tort8 = tortoise('tort8', [
   still(0, T_END, T_END_YAW), still(RUN + 0.6, T_END, T_END_YAW), still(RUN + 1.8, T_END, towards(T_END, H_END) + 35), still(RUN + 5, T_END, T_END_YAW),
 ], [{ t: 0, move: 'still' }]);
@@ -1028,6 +1035,47 @@ const hare10 = hare('hare10', [
 objects.push(tort10, hare10);
 step(BEATS.moral.say, LENGTH.moral, { show: [...word(BEATS.moral, 'C'), tort10.id, hare10.id, ...WATCH, tapeDown.id], stand: spot(C) });
 
+/* ---- the balloons at the start ---- */
+/*
+ * A bunch tied to the far pole of the start line, as at the finish, for the four steps played there. From the bale
+ * that pole is at the left edge of the picture with the barn behind it, and the bunch, seen so far to one side,
+ * was drawn very large across the barn. So when the child walks on (step 5) the bunch is let go: the three float up
+ * and away over the farm, one after another, trailing their strings, and are gone before the child arrives. From
+ * the bale and from the finish the picture is the barn, the pole and its flags.
+ */
+{
+  const [px, , pz] = onTrack(0, FAR_POLE);
+  const tied = BUNCH.map(([model, dx, y, dz], n) => ({
+    id: `startBalloon${n + 1}`, build: 'planted', position: '0 0 0', contact: false,
+    params: { model: need(model), spots: `${round(px + dx)} ${round(pz + dz)} ${BALLOON_BIG} 0 ${y}` },
+  }));
+  tied.push({
+    id: 'startStrings', build: 'balloonstrings', position: at(px, TIED, pz), contact: false, castShadow: false,
+    params: { ends: BUNCH.map(([, dx, y, dz]) => `${dx} ${round(y - TIED)} ${dz}`).join(', ') },
+  });
+  /** One balloon let go at second `t0`: slowly at first, then up and away to the child's left, smaller as it goes. */
+  const loose = BUNCH.flatMap(([model, dx, y, dz], n) => {
+    const from = [round(px + dx), y, round(pz + dz)];
+    const t0 = n * 0.3;
+    const way = [
+      { t: 0, at: from, size: 1, stop: true },
+      ...(t0 ? [{ t: t0, at: from, size: 1, stop: true }] : []),
+      { t: t0 + 1.1, at: [round(from[0] - 0.15), round(y + 1.3), from[2]], size: 1 },
+      { t: t0 + 2.6, at: [round(from[0] - 0.9 - n * 0.3), round(y + 5.2), round(from[2] - 0.6)], size: 1 },
+      { t: t0 + 5.5, at: [round(from[0] - 3.4 - n * 0.8), round(y + 13.5), round(from[2] - 2.5)], size: 0.6 },
+      { t: t0 + 7.5, at: [round(from[0] - 5 - n), round(y + 19), round(from[2] - 4)], size: TINY, stop: true },
+    ];
+    const perform = { path: way.map((p) => ({ ...p, t: round(p.t) })) };
+    return [
+      { id: `looseBalloon${n + 1}`, build: 'planted', position: at(...from), contact: false, castShadow: false, params: { model: need(model), spots: `0 0 ${BALLOON_BIG} 0 0` }, perform },
+      { id: `looseString${n + 1}`, build: 'balloonstrings', position: at(...from), contact: false, castShadow: false, params: { ends: `${round(0.06 - n * 0.05)} -1.05 0.03`, bow: 0.08 }, perform },
+    ];
+  });
+  objects.push(...tied, ...loose);
+  steps.slice(0, 4).forEach((s) => s.show.push(...ids(tied)));
+  steps[4].show.push(...ids(loose));
+}
+
 /* ---- the ducks on the pond: there in every step ---- */
 {
   const swim = (id, cx, cz, r, long, from) => {
@@ -1054,8 +1102,8 @@ const lesson = {
     'The Hare and the Tortoise in STORY MODE (Manas, 21 December 2026): a race along a path through a picture-book farm in the look of the cosy farm walk, the child walked along it from scene to scene, and the tortoise in sight, whole and close, in every step. ' +
     'Told in the story pattern (see tools/build/storycrow.js): "Hello kids!" under the title, then one beat of the story a step, each with its key word in solid letters and Hindi on a card, the animals acting it, and the moral last. ' +
     'Steps 1 to 4 at the START line (`stand`): the hare shows off, dashing up the path and back and laughing at the tortoise; the tortoise plods up and says let us race; go, and the hare is off in a cloud of dust and round the bend in moments while the tortoise sets off in front of the child. ' +
-    'Step 5 WALKS the child along the race to a bale of hay, the tortoise plodding into the bend in front of them; the hare looks back at him, hops up on the bale by the track, lies down and sleeps (Z z z). Step 6: the tortoise comes round the bend, down to the child and past the sleeping hare. ' +
-    'Step 7 walks the child on beside the tortoise to the FINISH line: he walks through the ribbon with the hare still asleep in the same picture; the farm animals hop and paper flies. Step 8, from the same place: the hare wakes, jumps up, sees, runs, and pulls up too late. ' +
+    'Step 5 WALKS the child along the race to a bale of hay, the tortoise plodding into the bend in front of them (the balloons at the start are let go as they leave, and float away: from the bale they would be very large across the barn); the hare looks back at him, hops up on the bale by the track, lies down and sleeps: his eyes shut, his chest rises and falls, and Z z z floats up (builders/racefarm.js `napping`). Step 6: the tortoise comes round the bend, down to the child and past the sleeping hare. ' +
+    'Step 7 walks the child on beside the tortoise to the FINISH line: he walks through the ribbon with the hare still asleep in the same picture; the farm animals hop and paper flies. Step 8, from the same place: the hare wakes (his eyes open), jumps up, sees, runs, and pulls up too late. ' +
     'Steps 9 and 10: the tortoise has won, the animals cheer, the hare hangs his head; the moral. A step that opens with a walk is longer by that time, and its parts begin that much later. The tortoise walks at one pace from "go!" to the line, and the line is where that puts him as the voice says so. ' +
     'Covers the sheet\'s LKG English "Story: The Hare and the Tortoise" and Hindi "कहानी: खरगोश और कछुआ" (the Hindi narration tells it in Hindi). The place (app/stages/daudpath.json) and this lesson are both written by tools/build/storyharetortoise.js: change them there.',
   budget: {
@@ -1064,7 +1112,7 @@ const lesson = {
     distinctProps: 8,
     why:
       'The checker adds up every object the lesson names, but the lesson never shows them all at once. One hare and one tortoise are on screen at a time; each step has its own copy of each (a part replays from its first second, so every step that moves them differently needs its own), which is ten of each in the sum, counted twice over for the sun shadow: that alone is about 425,000 of the triangles and 20 of the draws. ' +
-      'The eight farm animals at the finish are likewise three sets (watching, cheering once, cheering on) of which one is shown; with them, the word and Hindi card of each step, and the dust, ribbon and paper of single steps, a step shows about 17 of the lesson\'s 83 objects. ' +
+      'The eight farm animals at the finish are likewise three sets (watching, cheering once, cheering on) of which one is shown; with them, the word and Hindi card of each step, the dust, ribbon and paper of single steps, and the balloons at the start (one bunch tied for steps 1 to 4, one let go in step 5), a step shows about 19 of the lesson\'s 93 objects. ' +
       'The whole farm stands at once, because the story is a walk through it; its fields, trees, fences, flowers and balloons are each ONE small model drawn in many places with one instruction (the `planted` builder), and the sky, the ground, the path, the pond, the flags, the lines, the ribbon, the dust and the paper are drawn by builders and download nothing.',
   },
   objects,

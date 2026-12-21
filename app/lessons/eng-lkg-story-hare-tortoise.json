@@ -2,12 +2,12 @@
   "id": "eng-lkg-story-hare-tortoise",
   "template": "identify",
   "stage": "daudpath",
-  "notes": "The Hare and the Tortoise in STORY MODE (Manas, 21 December 2026): a race along a path through a picture-book farm in the look of the cosy farm walk, the child walked along it from scene to scene, and the tortoise in sight, whole and close, in every step. Told in the story pattern (see tools/build/storycrow.js): \"Hello kids!\" under the title, then one beat of the story a step, each with its key word in solid letters and Hindi on a card, the animals acting it, and the moral last. Steps 1 to 4 at the START line (`stand`): the hare shows off, dashing up the path and back and laughing at the tortoise; the tortoise plods up and says let us race; go, and the hare is off in a cloud of dust and round the bend in moments while the tortoise sets off in front of the child. Step 5 WALKS the child along the race to a bale of hay, the tortoise plodding into the bend in front of them; the hare looks back at him, hops up on the bale by the track, lies down and sleeps (Z z z). Step 6: the tortoise comes round the bend, down to the child and past the sleeping hare. Step 7 walks the child on beside the tortoise to the FINISH line: he walks through the ribbon with the hare still asleep in the same picture; the farm animals hop and paper flies. Step 8, from the same place: the hare wakes, jumps up, sees, runs, and pulls up too late. Steps 9 and 10: the tortoise has won, the animals cheer, the hare hangs his head; the moral. A step that opens with a walk is longer by that time, and its parts begin that much later. The tortoise walks at one pace from \"go!\" to the line, and the line is where that puts him as the voice says so. Covers the sheet's LKG English \"Story: The Hare and the Tortoise\" and Hindi \"कहानी: खरगोश और कछुआ\" (the Hindi narration tells it in Hindi). The place (app/stages/daudpath.json) and this lesson are both written by tools/build/storyharetortoise.js: change them there.",
+  "notes": "The Hare and the Tortoise in STORY MODE (Manas, 21 December 2026): a race along a path through a picture-book farm in the look of the cosy farm walk, the child walked along it from scene to scene, and the tortoise in sight, whole and close, in every step. Told in the story pattern (see tools/build/storycrow.js): \"Hello kids!\" under the title, then one beat of the story a step, each with its key word in solid letters and Hindi on a card, the animals acting it, and the moral last. Steps 1 to 4 at the START line (`stand`): the hare shows off, dashing up the path and back and laughing at the tortoise; the tortoise plods up and says let us race; go, and the hare is off in a cloud of dust and round the bend in moments while the tortoise sets off in front of the child. Step 5 WALKS the child along the race to a bale of hay, the tortoise plodding into the bend in front of them (the balloons at the start are let go as they leave, and float away: from the bale they would be very large across the barn); the hare looks back at him, hops up on the bale by the track, lies down and sleeps: his eyes shut, his chest rises and falls, and Z z z floats up (builders/racefarm.js `napping`). Step 6: the tortoise comes round the bend, down to the child and past the sleeping hare. Step 7 walks the child on beside the tortoise to the FINISH line: he walks through the ribbon with the hare still asleep in the same picture; the farm animals hop and paper flies. Step 8, from the same place: the hare wakes (his eyes open), jumps up, sees, runs, and pulls up too late. Steps 9 and 10: the tortoise has won, the animals cheer, the hare hangs his head; the moral. A step that opens with a walk is longer by that time, and its parts begin that much later. The tortoise walks at one pace from \"go!\" to the line, and the line is where that puts him as the voice says so. Covers the sheet's LKG English \"Story: The Hare and the Tortoise\" and Hindi \"कहानी: खरगोश और कछुआ\" (the Hindi narration tells it in Hindi). The place (app/stages/daudpath.json) and this lesson are both written by tools/build/storyharetortoise.js: change them there.",
   "budget": {
     "triangles": 660000,
     "drawCalls": 150,
     "distinctProps": 8,
-    "why": "The checker adds up every object the lesson names, but the lesson never shows them all at once. One hare and one tortoise are on screen at a time; each step has its own copy of each (a part replays from its first second, so every step that moves them differently needs its own), which is ten of each in the sum, counted twice over for the sun shadow: that alone is about 425,000 of the triangles and 20 of the draws. The eight farm animals at the finish are likewise three sets (watching, cheering once, cheering on) of which one is shown; with them, the word and Hindi card of each step, and the dust, ribbon and paper of single steps, a step shows about 17 of the lesson's 83 objects. The whole farm stands at once, because the story is a walk through it; its fields, trees, fences, flowers and balloons are each ONE small model drawn in many places with one instruction (the `planted` builder), and the sky, the ground, the path, the pond, the flags, the lines, the ribbon, the dust and the paper are drawn by builders and download nothing."
+    "why": "The checker adds up every object the lesson names, but the lesson never shows them all at once. One hare and one tortoise are on screen at a time; each step has its own copy of each (a part replays from its first second, so every step that moves them differently needs its own), which is ten of each in the sum, counted twice over for the sun shadow: that alone is about 425,000 of the triangles and 20 of the draws. The eight farm animals at the finish are likewise three sets (watching, cheering once, cheering on) of which one is shown; with them, the word and Hindi card of each step, the dust, ribbon and paper of single steps, and the balloons at the start (one bunch tied for steps 1 to 4, one let go in step 5), a step shows about 19 of the lesson's 93 objects. The whole farm stands at once, because the story is a walk through it; its fields, trees, fences, flowers and balloons are each ONE small model drawn in many places with one instruction (the `planted` builder), and the sky, the ground, the path, the pond, the flags, the lines, the ribbon, the dust and the paper are drawn by builders and download nothing."
   },
   "objects": [
     {
@@ -1493,49 +1493,18 @@
     },
     {
       "id": "sleepZ5",
-      "build": "sleepz",
+      "build": "napping",
       "contact": false,
       "castShadow": false,
       "params": {
-        "size": 0.58,
-        "rise": 1.3,
-        "every": 3.2
+        "of": "hare5",
+        "from": 9.778,
+        "size": 0.9,
+        "rise": 1.35,
+        "lean": 1.15,
+        "every": 3.4
       },
-      "position": "7.317 1.3 -6.25",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              7.317,
-              1.3,
-              -6.25
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 10.028,
-            "at": [
-              7.317,
-              1.3,
-              -6.25
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 10.428,
-            "at": [
-              7.317,
-              1.3,
-              -6.25
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "7.317 1.3 -6.25"
     },
     {
       "id": "wordSleep",
@@ -1636,13 +1605,15 @@
     },
     {
       "id": "sleepZ6",
-      "build": "sleepz",
+      "build": "napping",
       "contact": false,
       "castShadow": false,
       "params": {
-        "size": 0.58,
-        "rise": 1.3,
-        "every": 3.2
+        "of": "hare6",
+        "size": 0.9,
+        "rise": 1.35,
+        "lean": 1.15,
+        "every": 3.4
       },
       "position": "7.317 1.3 -6.25"
     },
@@ -2100,13 +2071,15 @@
     },
     {
       "id": "sleepZ7",
-      "build": "sleepz",
+      "build": "napping",
       "contact": false,
       "castShadow": false,
       "params": {
-        "size": 0.58,
-        "rise": 1.3,
-        "every": 3.2
+        "of": "hare7",
+        "size": 0.9,
+        "rise": 1.35,
+        "lean": -1,
+        "every": 3.4
       },
       "position": "7.317 1.3 -6.25"
     },
@@ -3322,49 +3295,18 @@
     },
     {
       "id": "sleepZ8",
-      "build": "sleepz",
+      "build": "napping",
       "contact": false,
       "castShadow": false,
       "params": {
-        "size": 0.58,
-        "rise": 1.3,
-        "every": 3.2
+        "of": "hare8",
+        "to": 0.35,
+        "size": 0.9,
+        "rise": 1.35,
+        "lean": -1,
+        "every": 3.4
       },
-      "position": "7.317 1.3 -6.25",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              7.317,
-              1.3,
-              -6.25
-            ],
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 0.35,
-            "at": [
-              7.317,
-              1.3,
-              -6.25
-            ],
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 0.6,
-            "at": [
-              7.317,
-              1.3,
-              -6.25
-            ],
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "7.317 1.3 -6.25"
     },
     {
       "id": "dust8",
@@ -4485,6 +4427,458 @@
       "arrive": "pop"
     },
     {
+      "id": "startBalloon1",
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "params": {
+        "model": "realredballoonlight",
+        "spots": "2.037 -4.803 2.2 0 2.1"
+      }
+    },
+    {
+      "id": "startBalloon2",
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "params": {
+        "model": "realyellowballoonlight",
+        "spots": "2.587 -5.023 2.2 0 1.75"
+      }
+    },
+    {
+      "id": "startBalloon3",
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "params": {
+        "model": "realblueballoonlight",
+        "spots": "1.837 -4.663 2.2 0 2.65"
+      }
+    },
+    {
+      "id": "startStrings",
+      "build": "balloonstrings",
+      "position": "1.437 1.2 -4.903",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0.6 0.9 0.1, 1.15 0.55 -0.12, 0.4 1.45 0.24"
+      }
+    },
+    {
+      "id": "looseBalloon1",
+      "build": "planted",
+      "position": "2.037 2.1 -4.803",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realredballoonlight",
+        "spots": "0 0 2.2 0 0"
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.037,
+              2.1,
+              -4.803
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 1.1,
+            "at": [
+              1.887,
+              3.4,
+              -4.803
+            ],
+            "size": 1
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.137,
+              7.3,
+              -5.403
+            ],
+            "size": 1
+          },
+          {
+            "t": 5.5,
+            "at": [
+              -1.363,
+              15.6,
+              -7.303
+            ],
+            "size": 0.6
+          },
+          {
+            "t": 7.5,
+            "at": [
+              -2.963,
+              21.1,
+              -8.803
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "looseString1",
+      "build": "balloonstrings",
+      "position": "2.037 2.1 -4.803",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0.06 -1.05 0.03",
+        "bow": 0.08
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.037,
+              2.1,
+              -4.803
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 1.1,
+            "at": [
+              1.887,
+              3.4,
+              -4.803
+            ],
+            "size": 1
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.137,
+              7.3,
+              -5.403
+            ],
+            "size": 1
+          },
+          {
+            "t": 5.5,
+            "at": [
+              -1.363,
+              15.6,
+              -7.303
+            ],
+            "size": 0.6
+          },
+          {
+            "t": 7.5,
+            "at": [
+              -2.963,
+              21.1,
+              -8.803
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "looseBalloon2",
+      "build": "planted",
+      "position": "2.587 1.75 -5.023",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realyellowballoonlight",
+        "spots": "0 0 2.2 0 0"
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.587,
+              1.75,
+              -5.023
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 0.3,
+            "at": [
+              2.587,
+              1.75,
+              -5.023
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 1.4,
+            "at": [
+              2.437,
+              3.05,
+              -5.023
+            ],
+            "size": 1
+          },
+          {
+            "t": 2.9,
+            "at": [
+              1.387,
+              6.95,
+              -5.623
+            ],
+            "size": 1
+          },
+          {
+            "t": 5.8,
+            "at": [
+              -1.613,
+              15.25,
+              -7.523
+            ],
+            "size": 0.6
+          },
+          {
+            "t": 7.8,
+            "at": [
+              -3.413,
+              20.75,
+              -9.023
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "looseString2",
+      "build": "balloonstrings",
+      "position": "2.587 1.75 -5.023",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0.01 -1.05 0.03",
+        "bow": 0.08
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.587,
+              1.75,
+              -5.023
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 0.3,
+            "at": [
+              2.587,
+              1.75,
+              -5.023
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 1.4,
+            "at": [
+              2.437,
+              3.05,
+              -5.023
+            ],
+            "size": 1
+          },
+          {
+            "t": 2.9,
+            "at": [
+              1.387,
+              6.95,
+              -5.623
+            ],
+            "size": 1
+          },
+          {
+            "t": 5.8,
+            "at": [
+              -1.613,
+              15.25,
+              -7.523
+            ],
+            "size": 0.6
+          },
+          {
+            "t": 7.8,
+            "at": [
+              -3.413,
+              20.75,
+              -9.023
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "looseBalloon3",
+      "build": "planted",
+      "position": "1.837 2.65 -4.663",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realblueballoonlight",
+        "spots": "0 0 2.2 0 0"
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.837,
+              2.65,
+              -4.663
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              1.837,
+              2.65,
+              -4.663
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 1.7,
+            "at": [
+              1.687,
+              3.95,
+              -4.663
+            ],
+            "size": 1
+          },
+          {
+            "t": 3.2,
+            "at": [
+              0.337,
+              7.85,
+              -5.263
+            ],
+            "size": 1
+          },
+          {
+            "t": 6.1,
+            "at": [
+              -3.163,
+              16.15,
+              -7.163
+            ],
+            "size": 0.6
+          },
+          {
+            "t": 8.1,
+            "at": [
+              -5.163,
+              21.65,
+              -8.663
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "looseString3",
+      "build": "balloonstrings",
+      "position": "1.837 2.65 -4.663",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "-0.04 -1.05 0.03",
+        "bow": 0.08
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.837,
+              2.65,
+              -4.663
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              1.837,
+              2.65,
+              -4.663
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 1.7,
+            "at": [
+              1.687,
+              3.95,
+              -4.663
+            ],
+            "size": 1
+          },
+          {
+            "t": 3.2,
+            "at": [
+              0.337,
+              7.85,
+              -5.263
+            ],
+            "size": 1
+          },
+          {
+            "t": 6.1,
+            "at": [
+              -3.163,
+              16.15,
+              -7.163
+            ],
+            "size": 0.6
+          },
+          {
+            "t": 8.1,
+            "at": [
+              -5.163,
+              21.65,
+              -8.663
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
       "id": "pondDuckA",
       "model": "duck",
       "position": "13.11 0.03 -10.4",
@@ -4693,6 +5087,10 @@
         "duckAWatch",
         "duckBWatch",
         "tapeWhole",
+        "startBalloon1",
+        "startBalloon2",
+        "startBalloon3",
+        "startStrings",
         "pondDuckA",
         "pondDuckB"
       ],
@@ -4722,6 +5120,10 @@
         "duckAWatch",
         "duckBWatch",
         "tapeWhole",
+        "startBalloon1",
+        "startBalloon2",
+        "startBalloon3",
+        "startStrings",
         "pondDuckA",
         "pondDuckB"
       ],
@@ -4750,6 +5152,10 @@
         "duckAWatch",
         "duckBWatch",
         "tapeWhole",
+        "startBalloon1",
+        "startBalloon2",
+        "startBalloon3",
+        "startStrings",
         "pondDuckA",
         "pondDuckB"
       ],
@@ -4779,6 +5185,10 @@
         "duckAWatch",
         "duckBWatch",
         "tapeWhole",
+        "startBalloon1",
+        "startBalloon2",
+        "startBalloon3",
+        "startStrings",
         "pondDuckA",
         "pondDuckB"
       ],
@@ -4808,6 +5218,12 @@
         "duckAWatch",
         "duckBWatch",
         "tapeWhole",
+        "looseBalloon1",
+        "looseString1",
+        "looseBalloon2",
+        "looseString2",
+        "looseBalloon3",
+        "looseString3",
         "pondDuckA",
         "pondDuckB"
       ],
