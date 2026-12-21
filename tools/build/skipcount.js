@@ -261,13 +261,6 @@ const done = sign('Done', 'WELL DONE', 'शाबाश', INK.title);
 objects.push(...done);
 step(BYE, LENGTH.bye, { show: [...ids(done), stand.id] });
 
-// `stepsFor` remembers a step's fitted length by its sentence, and "Ten." and "Twenty." are said in more than one run,
-// each with its own clip. Give every step back the length its own place in the lesson had, so a rebuild changes nothing.
-steps.forEach((made, i) => {
-  const was = old?.steps?.[i];
-  if (was && was.script?.en === made.script.en && was.audio === made.audio) made.duration = was.duration;
-});
-
 /** The checker allows a place four different models; this square has more. */
 const BUDGET = {
   triangles: 170000,
