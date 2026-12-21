@@ -11,7 +11,7 @@ bash tools/tts/setup.sh            # once: the voice engine, ~6 GB, no account n
 npm run content:translations       # fill Marathi and Odia text into the lessons
 npm run content:audio-names        # give every line a file name
 node tools/build/narration.js hi --provider parler   # speak one language (en, hi, mr, or)
-npm run content:timing             # make each step last as long as its sentence
+npm run content:timing             # make each step last as long as its sentence (and the walk to it)
 npm run content:build              # library, credits, index, and the checks
 ```
 
