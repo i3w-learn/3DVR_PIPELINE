@@ -14,7 +14,10 @@
  *      sung in a quiet room.
  *
  * Then run `npm run content:timing` so each step lasts as long as its clip.
- * The music box under it is the lesson's `music` field (tools/build/musicbox.py).
+ *
+ * Twinkle Twinkle's sung lines are NOT made here any more: they are a real
+ * singer's recording, cut in by tools/build/twinkleclips.py. Running this on
+ * that lesson would speak over them — run twinkleclips.py again afterwards.
  */
 
 import { execFileSync } from 'node:child_process';

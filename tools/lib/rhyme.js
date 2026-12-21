@@ -21,7 +21,8 @@
  *   skips it; `narration.js` reports any it cannot say. A Hindi poem is the
  *   other way round: Hindi lines in every language, meaning added in en/mr/or.
  *
- *   The voice is a speaking voice (it cannot sing), so lines are said, slowly.
+ *   The voice is a speaking voice (it cannot sing), so lines are said, slowly — unless a real
+ *   singer's recording is cut into the clips, as for Twinkle Twinkle (tools/build/twinkleclips.py).
  *   `rhymeLength` gives a step enough time for that; once the clips exist,
  *   `npm run content:timing` sets each step to its clip.
  */
