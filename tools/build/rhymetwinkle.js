@@ -231,6 +231,9 @@ const lesson = {
     'The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia. ' +
     'Words and layout come from tools/build/rhymetwinkle.js (the rhyme pattern is described there and in tools/lib/rhyme.js): change them there.',
   budget: BUDGET,
+  // A lullaby: a music box plays the tune softly under the voice, on a loop
+  // (made by tools/build/musicbox.py). The voice is a soft, slow lullaby: tools/build/lullaby.js.
+  music: { src: 'twinkle-musicbox.mp3', volume: 0.22 },
   objects,
   steps,
 };

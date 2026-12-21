@@ -71,6 +71,8 @@ export class LessonSync {
    * channel, until she carries on: nothing is said that the class misses.
    */
   #paused = false;
+  #volume = 1; // the teacher's volume, 0 to 1
+  #musicShare = 0.2; // the lesson music's share of it
   #held = new Map(); // channel → clip still to play once unpaused
 
   /** The step the child was last stood at in this lesson, or null: the first place is arrived at, not walked to. */
@@ -222,6 +224,7 @@ export class LessonSync {
     stage?.emit('lesson-pause', { paused: false }, false);
     this.#held.clear();
     for (const channel of [voice, sfx]) channel?.components?.sound?.stopSound();
+    this.#music(null);
     if (this.#template) this.#template.teardown(stage);
     this.#template = null;
     this.#loaded = null;
@@ -267,6 +270,24 @@ export class LessonSync {
     }
 
     this.#loaded = loaded;
+    this.#music(loaded.lesson.music);
+  }
+
+  /**
+   * A lesson's own music, e.g. the music box under a lullaby: on a loop, soft,
+   * under the voice, for as long as the lesson is open. `null` stops it.
+   * `music.volume` is its share of the teacher's volume, so the voice stays on top.
+   */
+  #music(music) {
+    const channel = this.#elements.music;
+    const sound = channel?.components?.sound;
+    if (!sound) return;
+    sound.stopSound();
+    delete channel.dataset.heldMidway;
+    this.#musicShare = music?.volume ?? 0.2;
+    if (!music) return;
+    channel.setAttribute('sound', 'volume', this.#musicShare * this.#volume);
+    this.#play(channel, `assets/music/${music.src}`);
   }
 
   /**
@@ -635,7 +656,7 @@ export class LessonSync {
 
   /** Transient actions that are not state, so they are never retained. */
   #onCommand({ cmd, level }) {
-    const { scene, voice, sfx } = this.#elements;
+    const { scene, voice, sfx, music } = this.#elements;
     console.log(`lesson ✓ command: ${cmd}`);
 
     // Blackout is the "eyes on me" control, so it has to be absolute: both
@@ -647,7 +668,7 @@ export class LessonSync {
       this.#paused = true;
       // A land with a life of its own holds still too (see lesson-seconds.js).
       this.#elements.stage?.emit('lesson-pause', { paused: true }, false);
-      for (const channel of [voice, sfx]) {
+      for (const channel of [voice, sfx, music]) {
         const sound = channel?.components?.sound;
         if (sound?.isPlaying) {
           sound.pauseSound();
@@ -658,18 +679,20 @@ export class LessonSync {
     if (cmd === 'unpause' && this.#paused) {
       this.#paused = false;
       this.#elements.stage?.emit('lesson-pause', { paused: false }, false);
-      for (const channel of [voice, sfx]) {
+      for (const channel of [voice, sfx, music]) {
         if (!channel) continue;
         if (this.#held.has(channel)) play(channel, this.#held.get(channel));
         else if ('heldMidway' in channel.dataset) channel.components?.sound?.playSound();
         delete channel.dataset.heldMidway;
       }
       this.#held.clear();
-      for (const channel of [voice, sfx]) if (channel) delete channel.dataset.held;
+      for (const channel of [voice, sfx, music]) if (channel) delete channel.dataset.held;
     }
     if (cmd === 'volume' && typeof level === 'number') {
       const volume = Math.max(0, Math.min(level, 1));
       for (const channel of [voice, sfx]) channel?.setAttribute('sound', 'volume', volume);
+      this.#volume = volume;
+      music?.setAttribute('sound', 'volume', this.#musicShare * volume);
     }
   }
 
