@@ -1,77 +1,198 @@
 /**
- * Where everything is in the rhyme "Jack and Jill" (tools/build/rhymejackjill.js):
- * the hill, the stone steps up it, the well on top, and the ways Jack and Jill
- * go. Read by the lesson tool (to stand rocks and trees on the hill) and by
- * jackjill.js (to draw the hill and move the children), so the two agree.
+ * Where everything is in the rhyme "Jack and Jill" (tools/build/rhymejackjill.js),
+ * and WHEN each thing in it happens: the hill, the path up it, the well on
+ * top, the ways Jack and Jill go, and the beats of every step. Read by the
+ * lesson tool (to stand trees and flowers on the hill, hang the words and
+ * move the child) and by jackjill.js (to draw the hill and move the
+ * children), so the two agree. Nothing here touches the scene: Node reads it.
  *
- * The child stands at the origin, facing −z. The hill rises ahead: a round
- * hump of dry earth with a flat top where the well is. The stone steps climb
- * its front-right face; Jack and Jill tumble down its front-left face, towards
- * the child.
- */
-
-/**
- * The middle of the hill, how high its flat top is, how wide the flat top is, and where its foot meets the flat ground.
+ * The land. The child starts at the foot (the origin), facing −z. Ahead is one
+ * round green hill with a brown earth path up its front and a stone well on
+ * its top, against the sky. For "went up the hill" the child walks up the
+ * path behind Jack and Jill to a place part of the way up (`UP`), and stays
+ * there to the end: from there the well is under four metres away, a little
+ * above the child's eyes, and the last of the path comes down the steep top
+ * of the hill straight to the child's feet. That is where Jack tumbles.
  *
- * A small steep knoll, close: its foot is a step and a half in front of the child and the well is under five metres
- * away. The first hill was higher (1.9 m), half as wide again and seven metres off, and the two children at the well
- * on top of it were too small to see what they did there.
+ * Why the child moves: seen from the foot, two children at a well on top of
+ * a real hill are a tenth of the view high, and nobody can see what they do
+ * there. That was the fault of the first two versions of this lesson.
  */
-export const HILL = { x: 0.4, z: -5.1, top: 1.45, flat: 1.3, foot: 3.5 };
 
 const clamp01 = (k) => (k < 0 ? 0 : k > 1 ? 1 : k);
+const smooth = (k) => { const c = clamp01(k); return c * c * (3 - 2 * c); };
+const r2 = (n) => Math.round(n * 100) / 100;
+
+/**
+ * The hill: where its middle is, how much wider it is than deep, how high and
+ * how far out its round body goes, and the knob on top of it, which is flat
+ * for `flat` metres round the middle (the well stands there) and falls
+ * steeply to nothing by `knobFoot`.
+ */
+export const HILL = { x: 0.75, z: -9.6, wide: 1.3, base: 2.1, radius: 7.3, knob: 0.7, flat: 1.05, knobFoot: 2.5 };
 
 /** How high the ground is at a place, in metres. Flat everywhere but the hill. */
 export function heightAt(x, z) {
-  const dx = (x - HILL.x) * 0.92, dz = z - HILL.z;
-  const r = Math.hypot(dx, dz);
-  const s = clamp01((r - HILL.flat) / (HILL.foot - HILL.flat));
-  // Rounded at the top edge and spreading out at the foot, as a heap of earth settles.
-  const fall = s * s * (3 - 2 * s);
-  // A little unevenness on the slope, none on the top or the flat.
-  const bearing = Math.atan2(dx, dz);
-  const lumps = 0.09 * Math.sin(bearing * 3 + 1.3) * Math.sin(Math.PI * s);
-  return HILL.top * (1 - fall) + lumps;
+  const r = Math.hypot((x - HILL.x) / HILL.wide, z - HILL.z);
+  const s = r / HILL.radius;
+  const base = s < 1 ? HILL.base * (1 - s * s) ** 1.3 : 0;
+  const knob = HILL.knob * (1 - smooth((r - HILL.flat) / (HILL.knobFoot - HILL.flat)));
+  return base + knob;
 }
 
-/** A place on the hill at `r` metres from its middle, `deg` degrees round from straight at the child (+ to the child's right). */
-export function onHill(r, deg) {
-  const a = (deg * Math.PI) / 180;
-  return { x: HILL.x + (r * Math.sin(a)) / 0.92, z: HILL.z + r * Math.cos(a) };
-}
+/** The top of the hill. */
+export const TOP = heightAt(HILL.x, HILL.z);
 
-/** The stone steps: from the foot of the hill to its top, up the front-right face. */
-export const STEPS = { from: onHill(HILL.foot + 0.4, 12), to: onHill(HILL.flat - 0.15, 10), wide: 1.05, every: 0.36 };
+/** Where the child stands: at the foot for the hello, and part of the way up from then on ("x y z", as a step's `stand`). */
+const UP_Z = -5.65;
+export const STANDS = {
+  foot: [0, 0, 0],
+  up: [0, r2(heightAt(0, UP_Z)), UP_Z],
+};
 
 /**
- * The well on the hilltop, towards its front edge: further back, the brow of
- * the hill would hide it from the child below. Its posts stand front and back
- * of it, the beam across; Jack works the rope from its right side, Jill
- * watches from its left, so the child sees both and the pail going down.
+ * The well on the hilltop: a ring of stones, two wooden posts left and right
+ * of it with a beam across, a wheel under the beam and the rope over the
+ * wheel. Seen square on from where the child stands.
  */
-export const WELL = { x: HILL.x - 0.1, z: HILL.z + 0.35, radius: 0.6, high: 0.72, posts: 0.78, beam: 1.85 };
+export const WELL = { x: 1.5, z: -9.55, radius: 0.62, high: 0.8, posts: 0.95, beam: 2.15, wheel: 0.11 };
 
-/** Where the two children stand: at the foot of the steps, and at the well. */
+/* ------------------------------------------------------------------ ways -- */
+
+/**
+ * A smooth line through `points` ([x, z] each), as many short straight pieces:
+ * `{ pts, at, length }`, `at[i]` being how far along `pts[i]` is.
+ */
+export function way(points, step = 0.08) {
+  const pts = [];
+  const last = points.length - 1;
+  for (let i = 0; i < last; i += 1) {
+    const p0 = points[Math.max(0, i - 1)], p1 = points[i], p2 = points[i + 1], p3 = points[Math.min(last, i + 2)];
+    const n = Math.max(2, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / step));
+    for (let j = 0; j < n; j += 1) {
+      const t = j / n, t2 = t * t, t3 = t2 * t;
+      const f = (k) => 0.5 * (2 * p1[k] + (p2[k] - p0[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * t3);
+      pts.push({ x: f(0), z: f(1) });
+    }
+  }
+  pts.push({ x: points[last][0], z: points[last][1] });
+  return measured(pts);
+}
+
+function measured(pts) {
+  const at = [0];
+  for (let i = 1; i < pts.length; i += 1) at.push(at[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].z - pts[i - 1].z));
+  return { pts, at, length: at[at.length - 1] };
+}
+
+/** `gone` metres along a way: where that is and which way it runs there. Past either end: the end. */
+export function along(line, gone) {
+  const { pts, at } = line;
+  const g = Math.max(0, Math.min(line.length, gone));
+  let lo = 0, hi = at.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (at[mid] <= g) lo = mid; else hi = mid; }
+  const k = (g - at[lo]) / Math.max(1e-6, at[hi] - at[lo]);
+  const p = pts[lo], q = pts[hi];
+  return { x: p.x + (q.x - p.x) * k, z: p.z + (q.z - p.z) * k, facing: Math.atan2(q.x - p.x, q.z - p.z), done: gone >= line.length };
+}
+
+/** The part of a way between two distances along it, moved `off` metres to its right (less than nought: to its left), then on to `end` ([x, z]) if there is one. */
+export function lane(line, from, to, off, end) {
+  const pts = [];
+  for (let g = from; g < to; g += 0.08) {
+    const w = along(line, g);
+    pts.push({ x: w.x - Math.cos(w.facing) * off, z: w.z + Math.sin(w.facing) * off });
+  }
+  if (end) {
+    // Round the corner to the place it ends at, not straight at it.
+    const p = pts[pts.length - 1];
+    const far = Math.hypot(end[0] - p.x, end[1] - p.z);
+    const n = Math.max(2, Math.ceil(far / 0.08));
+    for (let i = 1; i <= n; i += 1) pts.push({ x: p.x + ((end[0] - p.x) * i) / n, z: p.z + ((end[1] - p.z) * i) / n });
+  }
+  return measured(pts);
+}
+
+/**
+ * The brown path, down its middle: from behind the child at the foot, up the
+ * front of the hill, past where the child stands for the rest of the rhyme,
+ * round the left of the steep top and across it to the well.
+ */
+export const PATH = way([
+  [0.5, 5], [0.1, 1.6], [0, 0], [0, -2.3], [0.22, -3.7], [0, -4.8], [0, UP_Z],
+  [-0.3, -6.6], [-0.5, -7.35], [-1.05, -8.15], [-0.75, -8.8], [0, -9.05], [0.7, -9.05],
+]);
+export const PATH_WIDE = 1.25;
+
+/** How far along the path a place on it is (the nearest of its pieces). */
+function alongPath(x, z) {
+  let best = 0, least = Infinity;
+  PATH.pts.forEach((p, i) => { const d = Math.hypot(p.x - x, p.z - z); if (d < least) { least = d; best = i; } });
+  return PATH.at[best];
+}
+
+/**
+ * Where the two children stand. Jill is on the child's left and Jack on the
+ * right all the way through, so they never have to cross.
+ */
 export const SPOTS = {
-  jackFoot: { x: STEPS.from.x - 0.1, z: STEPS.from.z + 0.05 },
-  jillFoot: { x: STEPS.from.x - 0.85, z: STEPS.from.z - 0.15 },
-  /** At the well's right side, facing it, to work the rope. */
-  jackWell: { x: WELL.x + WELL.radius + 0.36, z: WELL.z + 0.1 },
-  /** In front of it, on his way to the edge. */
-  jackFront: { x: WELL.x + 0.5, z: WELL.z + 0.86 },
-  /** In front of the well, on her way round it. */
-  jillFront: { x: WELL.x, z: WELL.z + 0.82 },
-  jillWell: { x: WELL.x - 0.9, z: WELL.z + 0.35 },
+  /** At the foot, facing the child (their places on the path: see `CLIMB`). */
+  jillFoot: { x: -0.5, z: -2.3 },
+  jackFoot: { x: 0.5, z: -2.3 },
+  /** At the well: Jack at its left side, where he works the rope and hides neither the well nor the pail; Jill a step to his left, watching. */
+  jackWell: { x: 0.75, z: -9.2 },
+  jillWell: { x: -0.3, z: -9.35 },
+  /** In front of the child after the tumble, two steps away (so they are seen whole, feet and all): where they sit, get up, laugh and wave. */
+  jackNear: { x: 0, z: -7.6 },
+  jillNear: { x: -1, z: -7.55 },
 };
+
+/** The ways they walk up: side by side on the path, Jill on its left and Jack on its right, and each to their place at the well. */
+const SET_OFF = alongPath(0, SPOTS.jackFoot.z);
+const CROWN = alongPath(-0.75, -8.8);
+export const CLIMB = {
+  jack: lane(PATH, SET_OFF, CROWN + 0.75, 0.5, [SPOTS.jackWell.x, SPOTS.jackWell.z]),
+  jill: lane(PATH, SET_OFF, CROWN + 0.35, -0.5, [SPOTS.jillWell.x, SPOTS.jillWell.z]),
+  /** How far up their ways they have got when the child, walking behind them, stops: just past the place the tumbles end. */
+  ahead: alongPath(-0.8, -7.75) - SET_OFF,
+};
+
+/** Where each trips, on the path at the edge of the top; and the tumbles, down the path to the child's feet. */
+export const TUMBLE = {
+  jack: way([[0, -8.98], [-0.6, -8.7], [-0.5, -8.15], [SPOTS.jackNear.x, SPOTS.jackNear.z]], 0.06),
+  jill: way([[-0.42, -9.02], [-0.98, -8.7], [-1.22, -8.15], [SPOTS.jillNear.x, SPOTS.jillNear.z]], 0.06),
+};
+
+/** Where the pail bounces as it rolls down beside Jack, and where it comes to rest on its side. */
+export const PAIL_BOUNCES = [[0.42, -8.5], [0.72, -8.1], [0.92, -7.85]];
+export const PAIL_REST = { x: 1.05, z: -7.65 };
+
+/* ----------------------------------------------------------------- beats -- */
 
 /**
- * The tumbles: from the top edge down the front-left face to its foot, where each ends up sitting. They roll a little
- * across the slope, to the child's left: straight down it they would stop at the child's toes.
+ * WHEN things happen in each step: every number is a part of the step's
+ * SPOKEN time (0 is the moment the voice begins, 1 the end of the step), so a
+ * step made longer (a slower voice, a sung line) stretches its acting with
+ * it and nothing here need change. To move a moment (the trip onto the word
+ * "fell", say), change its number here. The steps' lengths are handed to
+ * `jackjilllife` by the lesson tool (`times`), with the seconds the child
+ * spends walking before the voice starts (`walks`): run the tool again after
+ * the lengths change.
  */
-export const TUMBLE = {
-  jack: { from: onHill(HILL.flat - 0.05, -14), to: onHill(HILL.foot, -25) },
-  jill: { from: onHill(HILL.flat - 0.05, -36), to: onHill(HILL.foot - 0.05, -50) },
+export const BEATS = {
+  /** They wave from the start; Jack holds the pail up between `show`; Jill gives a hop at `hop`. */
+  hello: { show: [0.4, 0.62], hop: 0.68 },
+  /** They reach the well at `arrive`. (They set off as the step begins and are `CLIMB.ahead` up the path when the child stops walking.) */
+  up: { arrive: 0.55 },
+  /** The pail is on the hook by `hook`, at the bottom by `down`, starts up at `dip` (full), is up by `top`; they cheer from `cheer`. */
+  fetch: { hook: 0.1, down: 0.36, dip: 0.44, top: 0.74, cheer: 0.8 },
+  /** Jack has the pail off the hook by `take`, trips at `trip`, is sitting at the child's feet by `land`, and holds his head from `hold`. */
+  fell: { take: 0.05, trip: 0.16, land: 0.52, hold: 0.58 },
+  /** Jill runs to the edge, trips at `trip` and is sitting beside Jack by `land`; his stars are gone by `stars`. */
+  tumble: { trip: 0.1, land: 0.5, stars: 0.42 },
+  /** Up between `up`, dusting themselves off between `dust`, jumping between `jump`, laughing from `laugh`, waving from `wave`. */
+  fine: { up: [0.02, 0.14], dust: [0.15, 0.27], jump: [0.29, 0.47], laugh: 0.47, wave: 0.74 },
+  /** They clap along, and wave from `wave`. */
+  together: { wave: 0.82 },
+  bye: { hop: 0.45 },
 };
-
-/** Where the pail lands when Jack falls: on its side at the top edge, the water spilt. */
-export const SPILL = onHill(HILL.flat - 0.25, -6);
