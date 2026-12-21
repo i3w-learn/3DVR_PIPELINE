@@ -131,22 +131,27 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /** Where a name hangs: over the tubs, against the river and the far bank. */
 const WHERE = {
-  word: { x: 0, y: 2.6, z: -4.4, most: 0.55, widest: 3.2 },
-  hindi: { y: 2.07, height: 0.36 },
+  word: { x: 0, y: 2.9, z: -5.2, most: 0.62, widest: 3.6 },
+  hindi: { y: 2.3, height: 0.42 },
 };
 
 const INK = { title: '#7b2fb5', red: '#d6332b', blue: '#1c5fc0', yellow: '#e0a800', green: '#2e8f3a' };
 const HINDI = { red: 'लाल', blue: 'नीला', yellow: 'पीला', green: 'हरा' };
 
 /** The tubs, left to right; the green one comes later. */
-const TUB = { size: 0.36, z: -3.55 };
-const TUBS = { red: -1.65, blue: -0.55, yellow: 0.55, green: 1.65 };
+const TUB = { size: 0.44, z: -4.15 };
+const TUBS = { red: -1.95, blue: -0.65, yellow: 0.65, green: 1.95 };
 const tubModel = (colour) => need(`realtub${colour}`);
 const tubScale = TUB.size / library.realtubred.height;
 const RIM = round(library.realtubred.height * tubScale);
 
 /** The plain jute mat the heap lies on: none of the four colours, so it does not read as a fifth. */
-const RUG = { z: -2.4, wide: 2.0, deep: 1.05 };
+const RUG = { z: -2.95, wide: 2.4, deep: 1.15 };
+/**
+ * The heap and the tubs stand a little further off and are a little bigger than they were: the heap lay so near the child's feet
+ * that it was under the bottom of the teacher's screen. `BIG` is how much bigger each thing is and how much wider the heap is spread (each thing's `heap` place is written for the old, smaller durrie at z -2.4).
+ */
+const BIG = 1.2;
 
 /**
  * The things, in the order they are sorted. `size` is how tall it is made
@@ -183,7 +188,7 @@ const LENGTH = { hello: 8000, thing: 7500, green: 9500, bye: 10000 };
 function fit(thing) {
   const box = library[need(thing.model)];
   const longest = Math.max(box.width, box.height, box.depth);
-  const s = thing.size / longest;
+  const s = (thing.size * BIG) / longest;
   // A shirt on its hanger lies flat on the durrie, as folded washing does, and stands up in the tub.
   return { s, high: box.height * s, deep: box.depth * s };
 }
@@ -191,15 +196,16 @@ function fit(thing) {
 /** Where it lies in the heap: [x, y, z], and its pose there. */
 function heapPlace(thing) {
   const { deep } = fit(thing);
-  if (thing.lie) return { where: [thing.heap[0], round(deep / 2 + 0.01), thing.heap[1]], pose: { yaw: thing.yaw, pitch: -90, roll: 0 } };
-  return { where: [thing.heap[0], 0.012, thing.heap[1]], pose: { yaw: thing.yaw, pitch: 0, roll: 0 } };
+  const x = round(thing.heap[0] * BIG), z = round(RUG.z + (thing.heap[1] + 2.4) * BIG);
+  if (thing.lie) return { where: [x, round(deep / 2 + 0.01), z], pose: { yaw: thing.yaw, pitch: -90, roll: 0 } };
+  return { where: [x, 0.012, z], pose: { yaw: thing.yaw, pitch: 0, roll: 0 } };
 }
 
 /** Where it sits in its tub: low enough to be in it, high enough that most of it shows over the rim. */
 function tubPlace(thing) {
   const { high } = fit(thing);
   const y = Math.max(0.05, RIM - high * 0.4);
-  return { where: [round(TUBS[thing.colour] + thing.side * 0.1), round(y), TUB.z], pose: { yaw: thing.yaw, pitch: 0, roll: 0 } };
+  return { where: [round(TUBS[thing.colour] + thing.side * 0.13), round(y), TUB.z], pose: { yaw: thing.yaw, pitch: 0, roll: 0 } };
 }
 
 /** A model at a place and pose, still. */
@@ -254,7 +260,7 @@ const firstTubs = tubs.slice(0, 3).map((one) => one.id);
 const greenIn = {
   ...tub('green'), id: 'tubgreenIn',
   perform: { path: [
-    { t: 0, at: [3.6, 0, TUB.z], yaw: 0, stop: true }, { t: BEAT.tubIn[0], at: [3.6, 0, TUB.z], yaw: 0, stop: true },
+    { t: 0, at: [4.2, 0, TUB.z], yaw: 0, stop: true }, { t: BEAT.tubIn[0], at: [4.2, 0, TUB.z], yaw: 0, stop: true },
     { t: BEAT.tubIn[1], at: [TUBS.green, 0, TUB.z], yaw: 0, stop: true },
   ] },
 };

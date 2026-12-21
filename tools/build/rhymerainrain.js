@@ -47,15 +47,18 @@ const LINE = {
 };
 
 /** The house's front wall: its middle at the foot (rainhouse.js has its sizes). */
-const HOUSE = { x: 0, z: -5.4 };
+const HOUSE = { x: 0, z: -4.6 };
 /** Where Johnny ends up in the yard, and the puddle he jumps into. */
 const YARD = { x: 0.7, z: -2.75 };
 const PUDDLE = { x: 0.1, z: -2.35 };
 /** Seconds into the sun step at which his feet land in the puddle. */
 const LANDS = 5.7;
 
-/** Where the words hang: in front of the house, between the window (left) and the door (right). */
-const ROW = { word: { y: 2.6, z: -3.85 }, caption: { y: 2.02, z: -3.8 }, hindi: { y: 1.58, z: -3.75 } };
+/**
+ * Where the words hang: in front of the eave. The key word stands over the ridge, against the sky (on the red tiles it could not be read);
+ * the two cards sit on the roof below it, so the wall, the window and Johnny are never behind them.
+ */
+const ROW = { word: { y: 3.04, z: -3.3 }, caption: { y: 2.56, z: -3.25 }, hindi: { y: 2.14, z: -3.2 } };
 
 const STEPS = [
   {
@@ -66,24 +69,24 @@ const STEPS = [
     },
   },
   {
-    key: 'Rain', word: 'RAIN', hindi: 'बारिश', ink: '#2e7dd1', side: '#123f75', line: LINE.one, rain: true,
+    key: 'Rain', word: 'RAIN', hindi: 'बारिश', ink: '#1557d6', side: '#0b2f7a', line: LINE.one, rain: true,
     say: rhymeSay(LINE.one, 'बारिश, बारिश, चली जाओ,'),
   },
   {
-    key: 'Day', word: 'ANOTHER DAY', hindi: 'किसी और दिन', ink: '#7b4fc4', side: '#3c2370', line: LINE.two, rain: true,
+    key: 'Day', word: 'ANOTHER DAY', hindi: 'किसी और दिन', ink: '#7b2fbe', side: '#451a6e', line: LINE.two, rain: true,
     say: rhymeSay(LINE.two, 'किसी और दिन फिर आना।'),
   },
   {
-    key: 'Play', word: 'PLAY', hindi: 'खेलना', ink: '#e0602a', side: '#7a2e0c', line: LINE.three, rain: true,
+    key: 'Play', word: 'PLAY', hindi: 'खेलना', ink: '#cf1414', side: '#7a0c0c', line: LINE.three, rain: true,
     say: rhymeSay(LINE.three, 'छोटा जॉनी खेलना चाहता है।'),
   },
   {
     // The last line, and the rain goes as it is said: the grey lifts and the sun comes.
-    key: 'GoAway', word: 'GO AWAY', hindi: 'चली जाओ', ink: '#1f9a8a', side: '#0d4f46', line: LINE.four, clearing: true,
+    key: 'GoAway', word: 'GO AWAY', hindi: 'चली जाओ', ink: '#00838a', side: '#004f53', line: LINE.four, clearing: true,
     say: rhymeSay(LINE.four, 'बारिश, बारिश, चली जाओ!'),
   },
   {
-    key: 'Sun', word: 'SUN', hindi: 'धूप', ink: '#f5a300', side: '#8a4b00', sunny: true, splash: true,
+    key: 'Sun', word: 'SUN', hindi: 'धूप', ink: '#e25a00', side: '#8a3600', sunny: true, splash: true,
     caption: 'Johnny runs out to play!',
     say: {
       en: 'The rain has gone and the sun is out! Now Johnny runs out to play.',
@@ -128,7 +131,7 @@ const stage = {
   start: { position: '0 1.25 0.2', facing: 0 },
   props: [
     { build: 'path', contact: false, castShadow: false, position: '0 0 -3', _comment: 'The yard: red laterite earth, beaten hard.', params: { length: 50, width: 40, kerb: 0, surface: 'earth', tint: '#b8684a', repeat: 24 } },
-    { build: 'path', contact: false, castShadow: false, position: '2.2 0.004 -3.9', _comment: 'A path of flat stones from the door into the yard.', params: { length: 3, width: 1.1, kerb: 0, surface: 'plaster', tint: '#9d8f7c', repeat: 3 } },
+    { build: 'path', contact: false, castShadow: false, position: at(2.2, 0.004, HOUSE.z + 1.15), _comment: 'A path of flat stones from the door into the yard.', params: { length: 2.3, width: 1.1, kerb: 0, surface: 'plaster', tint: '#9d8f7c', repeat: 3 } },
     { build: 'rainhouse', contact: false, castShadow: true, position: at(HOUSE.x, 0, HOUSE.z) },
 
     // Red laterite walls round the yard, with a gap behind the child for the gate.
@@ -139,14 +142,14 @@ const stage = {
     { model: 'realwoodgate', position: '0 0 4.2', rotation: '0 0 0', scale: '0.85 0.85 0.85' },
 
     // Coconut palms and banana plants round the house and the yard.
-    { model: 'realpalmtree', position: '-7.6 0 -6.8', rotation: '0 30 0', scale: '1 1 1' },
-    { model: 'realpalmtree', position: '7.4 0 -7.6', rotation: '0 140 0', scale: '1.1 1.1 1.1' },
+    { model: 'realpalmtree', position: '-7.6 0 -6.0', rotation: '0 30 0', scale: '1 1 1' },
+    { model: 'realpalmtree', position: '7.4 0 -6.8', rotation: '0 140 0', scale: '1.1 1.1 1.1' },
     { model: 'realpalmtree', position: '9 0 1', rotation: '0 80 0', scale: '1.05 1.05 1.05' },
-    { model: 'realbananaplant', position: '-5.6 0 -6.6', rotation: '0 10 0', scale: '1 1 1' },
+    { model: 'realbananaplant', position: '-5.6 0 -5.8', rotation: '0 10 0', scale: '1 1 1' },
     { model: 'realbananaplant', position: '5.7 0 -4.2', rotation: '0 200 0', scale: '0.9 0.9 0.9' },
 
     // A bucket under the eave.
-    { model: 'realbucket', position: '3.4 0 -4.7', rotation: '0 0 0', scale: '1 1 1' },
+    { model: 'realbucket', position: '3.4 0 -3.9', rotation: '0 0 0', scale: '1 1 1' },
 
     // The neighbours' houses, beyond the walls.
     { model: 'realverandahouse', position: '-12 0 -4', rotation: '0 70 0', scale: '1 1 1' },
@@ -208,7 +211,7 @@ const puddle = (id, x, z, radius, turn, rainfed) => ({
 const wetPuddles = [puddle('puddle1', PUDDLE.x, PUDDLE.z, 0.85, 10, true), puddle('puddle2', -2.7, -1.6, 0.6, -25, true), puddle('puddle3', 3.3, -1.2, 0.5, 40, true)];
 const keptPuddles = [puddle('puddleKept1', PUDDLE.x, PUDDLE.z, 0.85, 10, false), puddle('puddleKept2', -2.7, -1.6, 0.6, -25, false), puddle('puddleKept3', 3.3, -1.2, 0.5, 40, false)];
 const sunDisc = { id: 'sunDisc', build: 'sunglow', contact: false, castShadow: false, params: { radius: 4.2 }, position: '-40 30 -50' };
-const bow = { id: 'bow', build: 'rainbowband', contact: false, castShadow: false, params: { band: -1, radius: 44, width: 1.7, opacity: 0.92, sweep: 2.4 }, position: '0 0 -58' };
+const bow = { id: 'bow', build: 'rainbowband', contact: false, castShadow: false, params: { band: -1, radius: 44, width: 1.7, opacity: 0.92, sweep: 2.4 }, position: '0 11 -58', _comment: 'Lifted, so the arch stands clear over the roof and the key word is read inside it, on the sky; its feet are behind the roof and the palms.' };
 const splash = {
   id: 'johnnySplash', build: 'splash', contact: false, castShadow: false,
   params: { during: `${LANDS} ${LANDS}`, drops: 70, size: 0.045, high: 0.6, wide: 0.7, rings: 5, across: 1.5, seed: 4 },
@@ -219,18 +222,18 @@ const raining = [greySky, rainCloud, rainFall, ...wetPuddles];
 const after = [sunDisc, bow, ...keptPuddles];
 
 const title = [
-  ...keyWord(font, 'wordTitle', 'RAIN RAIN', '#2e7dd1', { y: ROW.word.y, z: ROW.word.z, most: 0.52, widest: 4.2, side: '#123f75' }),
-  caption('captionTitle', 'Rain Rain Go Away', 0, ROW.caption.y, ROW.caption.z, 0.28),
+  ...keyWord(font, 'wordTitle', 'RAIN RAIN', '#1557d6', { y: ROW.word.y, z: ROW.word.z, most: 0.46, widest: 3.4, side: '#0b2f7a' }),
+  caption('captionTitle', 'Rain Rain Go Away', 0, ROW.caption.y, ROW.caption.z, 0.24),
   hindiCard('hindiTitle', 'बारिश, बारिश, जाओ', 0, ROW.hindi.y, ROW.hindi.z),
 ];
 objects.push(...title);
 
 const verse = [LINE.one, LINE.two, LINE.three, LINE.four].map((text, i) =>
-  caption(`captionVerse${i + 1}`, text, 0, 2.62 - i * 0.37, -3.8, 0.26));
+  caption(`captionVerse${i + 1}`, text, 0, 3.2 - i * 0.34, ROW.caption.z, 0.22));
 objects.push(...verse);
 
 const bye = [
-  ...keyWord(font, 'wordBye', 'BYE BYE', '#2e7dd1', { y: ROW.word.y, z: ROW.word.z, most: 0.52, widest: 4, side: '#123f75' }),
+  ...keyWord(font, 'wordBye', 'BYE BYE', '#1557d6', { y: ROW.word.y, z: ROW.word.z, most: 0.42, widest: 2.5, side: '#0b2f7a' }),
   hindiCard('hindiBye', 'टाटा', 0, ROW.caption.y, ROW.caption.z),
 ];
 objects.push(...bye);
@@ -249,8 +252,8 @@ for (const s of STEPS) {
 
   if (s.word) {
     const named = [
-      ...keyWord(font, `word${s.key}`, s.word, s.ink, { y: ROW.word.y, z: ROW.word.z, side: s.side, most: 0.52, widest: 3.8 }),
-      caption(`caption${s.key}`, s.caption ?? s.line, 0, ROW.caption.y, ROW.caption.z, 0.26),
+      ...keyWord(font, `word${s.key}`, s.word, s.ink, { y: ROW.word.y, z: ROW.word.z, side: s.side, most: 0.46, widest: 3.3 }),
+      caption(`caption${s.key}`, s.caption ?? s.line, 0, ROW.caption.y, ROW.caption.z, 0.22),
       hindiCard(`hindi${s.key}`, s.hindi, 0, ROW.hindi.y, ROW.hindi.z),
     ];
     objects.push(...named);

@@ -57,7 +57,7 @@ const WORDS = [
     // A bowl of grapes drops onto the low wooden chowki in front.
     thing: [
       { id: 'chowkiAngoor', model: 'realchowki', position: at(FRONT.x, 0, FRONT.z), rotation: '0 10 0', scale: '1.2 1.2 1.2' },
-      { id: 'angoor', model: 'realgrapes', position: at(FRONT.x, 0.44, FRONT.z), scale: '4.5 4.5 4.5', contact: false, arrive: { how: 'fall', from: 2.5 } },
+      { id: 'angoor', model: 'realgrapes', position: at(FRONT.x, 0.54, FRONT.z), scale: '5.5 5.5 5.5', contact: false, arrive: { how: 'fall', from: 2.5 } },
     ],
   },
   {
@@ -116,11 +116,11 @@ const WORDS = [
   },
   {
     mark: 'dot', key: 'Pankha', hi: 'पंखा', roman: 'Pankha', english: 'a fan', solid: 'FAN',
-    // A hand fan waves to and fro in the air in front of the child.
+    // A hand fan waves to and fro in the air, in the middle in front of the child, low enough to be seen against the sand and not the wall.
     thing: [{
-      id: 'pankha', model: 'realhandfan', position: at(1.7, 0.95, -3.0), scale: '3.2 3.2 3.2', contact: false,
+      id: 'pankha', model: 'realhandfan', position: at(FRONT.x, 0.5, -2.7), scale: '3.4 3.4 3.4', contact: false,
       perform: {
-        path: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => ({ t: i * 0.55, at: [1.7, 0.95, -3.0], yaw: i % 2 ? 28 : -28, roll: i % 2 ? 6 : -6, stop: true })),
+        path: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => ({ t: i * 0.55, at: [FRONT.x, 0.5, -2.7], yaw: i % 2 ? 28 : -28, roll: i % 2 ? 6 : -6, stop: true })),
       },
     }],
   },
@@ -160,9 +160,10 @@ const WORDS = [
     mark: 'moon', key: 'Baansuri', hi: 'बाँसुरी', roman: 'Baansuri', english: 'a flute', solid: 'FLUTE',
     // A bamboo flute floats up and turns gently in the air.
     thing: [{
-      id: 'baansuri', model: 'realbansuri', position: at(FRONT.x, 1.05, -2.6), scale: '2.6 2.6 2.6', contact: false,
+      // Low, big and tilted: at eye height it was a thin line lost against the wall.
+      id: 'baansuri', model: 'realbansuri', position: at(FRONT.x, 0.62, -2.3), scale: '3.2 3.2 3.2', contact: false,
       perform: {
-        path: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ t: i * 1.1, at: [FRONT.x, 1.05 + (i % 2 ? 0.08 : 0), -2.6], yaw: i % 2 ? 12 : -12, roll: i % 2 ? 8 : -2, stop: true })),
+        path: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ t: i * 1.1, at: [FRONT.x, 0.62 + (i % 2 ? 0.08 : 0), -2.3], yaw: i % 2 ? 12 : -12, roll: i % 2 ? 26 : 16, stop: true })),
       },
       arrive: { how: 'pop' },
     }],
@@ -229,12 +230,13 @@ const stage = {
     { model: 'realthatchhouse', position: '3.5 0 -15', rotation: '0 -10 0', contact: false },
     { model: 'realmudhouse', position: '12 0 -10', rotation: '0 -40 0', contact: false },
     // Sides and behind.
-    { model: 'realneem', position: '-7 0 -2', rotation: '0 40 0', scale: '0.8 0.8 0.8', contact: false },
+    // The neem stands by the wall on the left: its long shadow falls on the wall and behind it, not across the sand where the things are shown.
+    { model: 'realneem', position: '-8.6 0 -8.4', rotation: '0 40 0', scale: '0.8 0.8 0.8', contact: false },
     { model: 'realpricklypear', position: '5.6 0 -2.6', contact: false },
     { model: 'realpricklypear', position: '-5.2 0 1.5', rotation: '0 70 0', contact: false },
     { model: 'realcharpai', position: '4.6 0 0.8', rotation: '0 80 0', contact: false },
-    { model: 'realmatka', position: '3.6 0 -2.6', contact: false },
-    { model: 'realmatka', position: '3.9 0 -2.2', scale: '0.8 0.8 0.8', contact: false },
+    { model: 'realmatka', position: '3.4 0 -5.6', contact: false },
+    { model: 'realmatka', position: '3.85 0 -5.3', scale: '0.8 0.8 0.8', contact: false },
     { model: 'realboulder', position: '-3.4 0 4.5', scale: '1.4 1.4 1.4', contact: false },
     { model: 'realmudhouse', position: '1 0 9', rotation: '0 180 0', contact: false },
   ],
@@ -316,9 +318,9 @@ for (const mark of ['dot', 'moon']) {
 // Together: both marks, side by side, with three words of each under them.
 const together = [
   card('togetherDot', MARK.dot.on, MARK.dot.ink, -2.7, { feet: 2.3 }),
-  card('togetherDotWords', 'अंगूर  पतंग  बंदर', MARK.dot.ink, -2.7, { height: 0.5, feet: 1.6 }),
+  card('togetherDotWords', 'अंगूर  पतंग  बंदर', MARK.dot.ink, -2.7, { height: 0.66, feet: 1.5 }),
   card('togetherMoon', MARK.moon.on, MARK.moon.ink, 2.7, { feet: 2.3 }),
-  card('togetherMoonWords', 'चाँद  ऊँट  साँप', MARK.moon.ink, 2.7, { height: 0.5, feet: 1.6 }),
+  card('togetherMoonWords', 'चाँद  ऊँट  साँप', MARK.moon.ink, 2.7, { height: 0.66, feet: 1.5 }),
 ];
 objects.push(...together);
 step(SAY.together, rhymeLength(SAY.together.hi, 2500), { show: ids(together) });

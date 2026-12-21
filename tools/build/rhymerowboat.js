@@ -16,7 +16,7 @@
  * `aboard`) with two oars that row by themselves (`rowoars`, drawn in
  * app/src/builders/rhymeplay.js). It is a ride (travel.js): the land slides
  * past at a walking pace while the child stays in the boat, so palms,
- * bamboo, reeds, rocks and a few village huts go by on both banks. The words
+ * bamboo, banana plants and a few village huts go by on both banks. The words
  * ride in the boat with the child, a little ahead over the bow.
  *
  *   Hello    the boat waits at the start, oars resting
@@ -82,40 +82,35 @@ function banks() {
   const random = seeded(11);
   const r = (a, b) => a + (b - a) * random();
   /** Each kind of thing is one `planted` batch: fetched once, drawn in all its places at once. */
-  const spots = { realpalm: [], realbamboo: [], realjungletreefar: [], far: [], realreeds: [], realmudhouse: [] };
+  const spots = { realpalm: [], realbamboo: [], realbananaplant: [], far: [], realmudhouse: [] };
   const put = (model, x, z, size, turn = r(0, 360)) => spots[model].push(`${x.toFixed(2)} ${z.toFixed(2)} ${size.toFixed(2)} ${Math.round(turn)}`);
   // Trees in turns along both banks, from just behind the start to past the end of the ride.
-  const TREES = ['realpalm', 'realbamboo', 'realpalm', 'realjungletreefar', 'realpalm', 'realbamboo'];
+  // Palms, bamboo and banana plants: clean shapes a child knows (the hanging jungle trees looked like a tangle from the boat).
+  const TREES = ['realpalm', 'realbamboo', 'realpalm', 'realbananaplant', 'realpalm', 'realbamboo'];
   let i = 0;
   for (let z = 6; z > -40; z -= 5.2) {
     for (const side of [-1, 1]) {
       const model = TREES[(i += 1) % TREES.length];
-      const far = model === 'realjungletreefar';
-      put(model, side * r(HALF + 1.2, HALF + (far ? 6 : 3.2)), z + r(-1.6, 1.6), model === 'realbamboo' ? r(0.8, 1.05) : r(0.9, 1.25));
+      const low = model === 'realbananaplant';
+      put(model, side * r(HALF + (low ? 1.6 : 1.2), HALF + (low ? 2.6 : 3.2)), z + r(-1.6, 1.6), model === 'realbamboo' ? r(0.8, 1.05) : r(0.9, 1.25));
     }
   }
-  // A second, farther row of jungle trees, so the banks are not a single line.
-  for (let z = 4; z > -44; z -= 9) for (const side of [-1, 1]) put('far', side * r(HALF + 8, HALF + 14), z + r(-2, 2), r(1.1, 1.5));
-  // Reeds at the water's edge.
-  for (let z = 2; z > -40; z -= 7) {
-    for (const side of [-1, 1]) {
-      put('realreeds', side * r(HALF - 0.3, HALF + 0.3), z + r(-2, 2), r(0.8, 1.1));
-    }
-  }
+  // A few big dark mango trees farther back, so the banks are not a single line (four: each is 4,000 triangles).
+  for (const [side, z] of [[-1, -5], [1, -13], [-1, -24], [1, -33]]) put('far', side * r(HALF + 9, HALF + 13), z + r(-1.5, 1.5), r(1.2, 1.5));
   // A few village huts back from the banks.
   for (const [x, z, turn] of [[-14, -9, 90], [14.5, -21, -90], [-15, -33, 90]]) put('realmudhouse', x, z, 0.85, turn);
-  // The far trees and the reeds throw no shadow, to keep the drawing light.
-  const quiet = new Set(['far', 'realreeds']);
+  // The far trees throw no shadow, to keep the drawing light.
+  const quiet = new Set(['far']);
   return Object.entries(spots).map(([kind, list]) => ({
     build: 'planted', position: '0 0 0', contact: false, castShadow: !quiet.has(kind),
-    params: { model: kind === 'far' ? 'realjungletreefar' : kind, spots: list.join(', ') },
+    params: { model: kind === 'far' ? 'realmangotreedeep' : kind, spots: list.join(', ') },
   }));
 }
 
 const stage = {
   id: STAGE,
   _comment:
-    'A stream through a village in the tropics: brown earth banks, palms and bamboo, reeds at the edge of the water, village houses set back. ' +
+    'A stream through a village in the tropics: red-brown earth banks, palms, bamboo and banana plants, dark mango trees and village houses set back, wooded hills all round. ' +
     'The child sits in a small rowing boat (the river lesson\'s boat) and the land slides past (travel.js `ride`). The boat and the oars ride with the child (`aboard`). ' +
     'The sun is high and to the left so the trees throw clear shadows across the banks and the water. Made for "Row, Row, Row Your Boat" (tools/build/rhymerowboat.js).',
   sky: { hdri: 'cloudy.jpg', intensity: 1.0, turn: 150 },
@@ -137,7 +132,17 @@ const stage = {
       _comment: 'The boat, carried with the child: its floor just over the water.',
       position: at(0, -0.56 + WATER + 0.07, -0.98), rotation: '0 180 0', scale: '1.4 1.4 1.4',
     },
+    ...[-1, 1].map((side) => ({
+      build: 'path', contact: false, castShadow: false, position: at(side * (HALF + 1.2 + 24), 0.004, -30),
+      _comment: 'The bank: red-brown earth, not a yellow lawn.',
+      params: { length: 150, width: 48, kerb: 0, surface: 'earth', tint: '#9c6b4b', repeat: 30 },
+    })),
     ...banks(),
+    {
+      build: 'hills', contact: false, castShadow: false, position: '0 0 -15',
+      _comment: 'Wooded hills all round, so the land does not run flat to the edge of the world.',
+      params: { radius: 78, count: 18, height: 13, width: 30, color: '#3f6a3a', haze: '#9fb49a', seed: 5 },
+    },
   ],
 };
 
@@ -160,6 +165,9 @@ const oars = (id, { rowing = true, ease = false, phase = 0 } = {}) => ({
   params: { rowing, ease, phase, rate: RATE, from: 0.6, wide: 0.6, y: 0.62, z: -1.5 },
 });
 
+/** The hour the dream ends at: the sun low and golden but still up, so the banks and the cards are not dark. */
+const DUSK = 17.7;
+
 const STEPS = [
   {
     key: 'Hello', title: true, still: true, oars: { rowing: false },
@@ -167,24 +175,24 @@ const STEPS = [
     sky: [15.5, 15.5],
   },
   {
-    key: 'Row', word: 'ROW', hindi: 'नाव चलाओ', ink: '#ffb04a', side: '#a8611c', line: LINE.one,
+    key: 'Row', word: 'ROW', hindi: 'नाव चलाओ', ink: '#e25a00', side: '#8a3600', line: LINE.one,
     say: rhymeSay(LINE.one, 'नाव चलाओ, नाव चलाओ,'),
     oars: { ease: true }, sky: [15.5, 15.5],
   },
   {
-    key: 'Stream', word: 'STREAM', hindi: 'धारा', ink: '#7fd3e8', side: '#2a7d93', line: LINE.two,
+    key: 'Stream', word: 'STREAM', hindi: 'धारा', ink: '#1557d6', side: '#0b2f7a', line: LINE.two,
     say: rhymeSay(LINE.two, 'धीरे-धीरे धारा के साथ।'),
     sky: [15.5, 15.5], ducks: true,
   },
   {
-    key: 'Merrily', word: 'MERRILY', hindi: 'खुशी-खुशी', ink: '#ff8fb3', side: '#b0406a', line: LINE.three,
+    key: 'Merrily', word: 'MERRILY', hindi: 'खुशी-खुशी', ink: '#d6156f', side: '#7d0c41', line: LINE.three,
     say: rhymeSay(LINE.three, 'खुशी-खुशी, खुशी-खुशी,'),
     sky: [15.5, 15.5], fish: true, splashes: true, extra: 1600,
   },
   {
-    key: 'Dream', word: 'DREAM', hindi: 'सपना', ink: '#c8b0ff', side: '#6a4fb0', line: LINE.four,
+    key: 'Dream', word: 'DREAM', hindi: 'सपना', ink: '#7b2fbe', side: '#451a6e', line: LINE.four,
     say: rhymeSay(LINE.four, 'जीवन है एक सपना।'),
-    sky: [15.5, 18.1, 4.5, 0.4], extra: 1800,
+    sky: [15.5, DUSK, 4.5, 0.4], extra: 1800,
   },
   {
     key: 'Together', together: true,
@@ -192,12 +200,12 @@ const STEPS = [
       en: "Now let's say it all together! Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
       hi: 'अब सब मिलकर बोलो! Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.',
     },
-    sky: [18.1, 18.1], extra: 2500,
+    sky: [DUSK, DUSK], extra: 2500,
   },
   {
     key: 'Bye', bye: true, stop: true, oars: { rowing: false },
     say: { en: 'Well done, kids! Bye bye, little boat!', hi: 'शाबाश बच्चो! टाटा, छोटी नाव!' },
-    sky: [18.1, 18.1],
+    sky: [DUSK, DUSK],
   },
 ];
 
@@ -205,7 +213,7 @@ const BUDGET = {
   distinctProps: 8,
   triangles: 140000,
   why:
-    'A stream is known by its banks going by: palms, bamboo and far jungle trees in turns along both sides for the forty metres of the ride, reeds and rocks at the water\'s edge (no shadows), ' +
+    'A stream is known by its banks going by: palms, bamboo and banana plants in turns along both sides for the forty metres of the ride, four dark mango trees behind them (no shadows), ' +
     'three village houses set back, the boat, a mother duck with two ducklings, and two leaping fish. The water, the oars and the splashes are drawn in code.',
 };
 
@@ -218,8 +226,16 @@ const { steps, add: step } = stepsFor(LESSON, tables, old);
 const objects = [];
 const ids = (things) => things.map((thing) => thing.id);
 
+// The sun is ahead of the boat, so the cards face away from it: a small lamp in front of them, riding with the boat.
+const lamps = aboard([{
+  id: 'cardLamp', build: 'cardlamp', contact: false, castShadow: false,
+  params: { intensity: 2.6, reach: 2.6 },
+  position: at(TEXT.x, 1.8, TEXT.z + 1.15),
+}]);
+objects.push(...lamps);
+
 const title = aboard([
-  ...keyWord(font, 'wordTitle', 'ROW YOUR BOAT', '#ffb04a', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.4, widest: 2.6, side: '#a8611c' }),
+  ...keyWord(font, 'wordTitle', 'ROW YOUR BOAT', '#cf1414', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.4, widest: 2.6, side: '#7a0c0c' }),
   caption('captionTitle', 'Row, Row, Row Your Boat', TEXT.x, TEXT.caption, TEXT.z, 0.22),
   hindiCard('hindiTitle', 'नाव चलाओ', TEXT.x, TEXT.hindi, TEXT.z),
 ]);
@@ -229,7 +245,7 @@ const verse = aboard(Object.values(LINE).map((text, i) => caption(`captionVerse$
 objects.push(...verse);
 
 const bye = aboard([
-  ...keyWord(font, 'wordBye', 'BYE BYE', '#ffb04a', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.45, widest: 2.4, side: '#a8611c' }),
+  ...keyWord(font, 'wordBye', 'BYE BYE', '#cf1414', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.45, widest: 2.4, side: '#7a0c0c' }),
   hindiCard('hindiBye', 'टाटा', TEXT.x, TEXT.caption, TEXT.z),
 ]);
 objects.push(...bye);
@@ -238,7 +254,7 @@ objects.push(...bye);
 const later = [];
 
 for (const s of STEPS) {
-  const shown = [];
+  const shown = [...lamps];
   const theSky = sky(`sky${s.key}`, ...s.sky);
   const theOars = oars(`oars${s.key}`, s.oars ?? {});
   objects.push(theSky, theOars);

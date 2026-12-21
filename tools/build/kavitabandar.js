@@ -54,12 +54,14 @@ const LINE = {
 const lineSay = (l) => ({ hi: l.hi, en: `${l.roman.replace(/[,.!]$/, '')} — ${l.means}` });
 
 /** The shamiana, the table under it, and the girl behind the table. */
-const TENT = { x: 0.6, z: -8.6, width: 9, depth: 5.6 };
+// Set back and kept low (3 m), so its striped roof ends below the key word: the solid letters stand against the sky, not against stripes.
+const TENT = { x: 0.6, z: -9.9, width: 9, depth: 5.6, height: 3.0 };
 const TABLE = { x: 2.4, z: -4.75 };
-const GIRL = { x: 2.55, z: -5.5, facing: 0 };
+// The girl stands at the open end of the table, turned a little towards the monkey: behind the table only her skirt showed under it.
+const GIRL = { x: 3.85, z: -4.45, facing: -25 };
 const BOWL = { x: 1.85, y: 0.78, z: -4.6 };
-/** The words: a little to the left, in front. */
-const ROW = { x: -2.0, word: { y: 2.55, z: -4.6 }, caption: { y: 2.03, z: -4.5 }, hindi: { y: 1.64, z: -4.45 } };
+/** The words: a little to the left, in front; the key word clear above the tent's roof. */
+const ROW = { x: -1.2, word: { y: 2.9, z: -4.6 }, caption: { y: 2.36, z: -4.5 }, hindi: { y: 1.9, z: -4.45 } };
 
 /* --------------------------------------------------------- the monkey -- */
 
@@ -96,11 +98,11 @@ const STEPS = [
   {
     key: 'Hello', title: true, act: 'hello', look: [-3, -5],
     say: { hi: 'नमस्ते बच्चो! आओ, एक कविता बोलें: बंदर मामा पहन पजामा।', en: 'Hello kids! Let\'s say a Hindi poem: Bandar mama pahan pajama — Uncle Monkey in his pyjamas!' },
-    bandar: bandar('Hello', [[0, -7.5, -4.6], [9, -3.2, -4.3, { yaw: 90, stop: true }], [14, -3.2, -4.3, { yaw: 90, stop: true }]], [[0, 'walk'], [8.8, 'stand']]),
+    bandar: bandar('Hello', [[0, -5.6, -4.6], [6.5, -2.4, -4.3, { yaw: 90, stop: true }], [7.3, -2.4, -4.3, { yaw: 20, stop: true }], [14, -2.4, -4.3, { yaw: 20, stop: true }]], [[0, 'walk'], [6.3, 'stand']]),
   },
   {
     key: 'Pyjama', word: 'PYJAMA', hindi: 'पजामा', ink: '#7fb2ff', side: '#2f5fa8', line: LINE.one, act: 'look', look: [FRONT.x, FRONT.z],
-    bandar: bandar('Pyjama', [[0, -3.2, -4.3, { yaw: 90 }], [4.5, FRONT.x, FRONT.z, { yaw: 0, stop: true }], [12, FRONT.x, FRONT.z, { yaw: 0, stop: true }]], [[0, 'walk'], [4.3, 'stand']]),
+    bandar: bandar('Pyjama', [[0, -2.4, -4.3, { yaw: 90 }], [4.5, FRONT.x, FRONT.z, { yaw: 0, stop: true }], [12, FRONT.x, FRONT.z, { yaw: 0, stop: true }]], [[0, 'walk'], [4.3, 'stand']]),
   },
   {
     key: 'Feast', word: 'FEAST', hindi: 'दावत', ink: '#ffb347', side: '#b8661a', line: LINE.two, act: 'namaste', look: [EAT.x, EAT.z],
@@ -151,7 +153,9 @@ const STEPS = [
   {
     key: 'Bye', word: 'BYE', hindi: 'टाटा', ink: '#ffd23f', side: '#b88a00', captionText: 'टाटा, बंदर मामा!', act: 'wave', look: [-3, -4.5],
     say: { hi: 'शाबाश बच्चो! टाटा, बंदर मामा!', en: 'Well done, kids! Bye-bye, Uncle Monkey!' },
-    bandar: bandar('Bye', [[0, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true }], [1.2, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true, arc: 0.25 }], [2.2, EAT.x - 1.2, EAT.z + 0.9, { yaw: -90 }], [9, -7.5, -4.6, { yaw: -90 }]], [[0, 'stand'], [1.9, 'walk']]),
+    bandar: // He stays and hops while the voice says goodbye, and only then walks off, slowly: the place is not left empty half-way through.
+    bandar('Bye', [[0, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true }], [1.2, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true, arc: 0.25 }], [3.2, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true, arc: 0.25 }],
+      [6.5, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true }], [7.5, EAT.x - 1.2, EAT.z + 0.9, { yaw: -90 }], [17, -5.2, -4.5, { yaw: -90 }]], [[0, 'stand'], [7.2, 'walk']]),
   },
 ];
 
@@ -172,13 +176,14 @@ const stage = {
   shadow: { extent: 14, mapSize: 3072, centre: '0.5 0 -5', contactLift: 0.02 },
   start: { position: '0 1.1 0', facing: 0 },
   props: [
-    { build: 'shamiana', position: at(TENT.x, 0, TENT.z), contact: false, params: { width: TENT.width, depth: TENT.depth, height: 3.3 } },
+    { build: 'shamiana', position: at(TENT.x, 0, TENT.z), contact: false, params: { width: TENT.width, depth: TENT.depth, height: TENT.height } },
     { model: 'realwoodtable', position: at(TABLE.x, 0, TABLE.z), rotation: '0 0 0', contact: false },
-    { model: 'realmatka', position: at(TABLE.x + 1.5, 0, TABLE.z - 0.4), contact: false },
-    { model: 'realplasticchair', position: '-1.4 0 -7.8', rotation: '0 20 0', contact: false },
-    { model: 'realplasticchair', position: '-0.6 0 -8.2', rotation: '0 -10 0', contact: false },
-    { model: 'realgarland', position: at(TENT.x, 2.9, TENT.z + TENT.depth / 2 + 0.02), contact: false, castShadow: false },
-    { build: 'flagline', position: '0 0 0', contact: false, castShadow: false, params: { poles: false, height: 3.25, size: 0.26, every: 0.4, sag: 0.12, lines: `-3.9 -5.8, 5.1 -5.8` } },
+    { model: 'realmatka', position: at(TABLE.x - 1.3, 0, TABLE.z - 0.9), contact: false },
+    { model: 'realplasticchair', position: at(-1.4, 0, TENT.z + 0.8), rotation: '0 20 0', contact: false },
+    { model: 'realplasticchair', position: at(-0.6, 0, TENT.z + 0.4), rotation: '0 -10 0', contact: false },
+    { model: 'realplasticchair', position: at(2.2, 0, TENT.z + 0.6), rotation: '0 -25 0', contact: false },
+    { model: 'realgarland', position: at(TENT.x, TENT.height - 0.4, TENT.z + TENT.depth / 2 + 0.02), contact: false, castShadow: false },
+    { build: 'flagline', position: '0 0 0', contact: false, castShadow: false, params: { poles: false, height: TENT.height - 0.05, size: 0.26, every: 0.4, sag: 0.12, lines: `${TENT.x - TENT.width / 2} ${TENT.z + TENT.depth / 2}, ${TENT.x + TENT.width / 2} ${TENT.z + TENT.depth / 2}` } },
     // The village round the ground.
     { model: 'realmudhouse', position: '-9 0 -9', rotation: '0 50 0', contact: false },
     { model: 'realthatchhouse', position: '9.5 0 -10', rotation: '0 -40 0', contact: false },
@@ -221,13 +226,13 @@ objects.push(girl);
 
 const title = [
   ...keyWord(font, 'wordTitle', 'MONKEY', '#c98a4a', { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: '#6f4520', widest: 3 }),
-  caption('captionTitle', 'बंदर मामा पहन पजामा', ROW.x, ROW.caption.y, ROW.caption.z, 0.3),
+  caption('captionTitle', 'बंदर मामा पहन पजामा', ROW.x, ROW.caption.y, ROW.caption.z, 0.34),
   hindiCard('hindiTitle', 'बंदर', ROW.x, ROW.hindi.y, ROW.hindi.z),
 ];
 objects.push(...title);
 
 const verse = [[LINE.one, LINE.two], [LINE.three, LINE.four], [LINE.five], [LINE.six]].map((lines, i) =>
-  caption(`captionVerse${i + 1}`, lines.map((l) => l.hi).join(' '), ROW.x, 2.55 - i * 0.34, -4.5, 0.22));
+  caption(`captionVerse${i + 1}`, lines.map((l) => l.hi).join(' '), ROW.x, 3.0 - i * 0.37, -4.5, 0.25));
 objects.push(...verse);
 
 for (const s of STEPS) {
@@ -256,7 +261,7 @@ for (const s of STEPS) {
   if (s.word) {
     const named = [
       ...keyWord(font, `word${s.key}`, s.word, s.ink, { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: s.side, widest: 3 }),
-      caption(`caption${s.key}`, s.captionText ?? s.line.hi, ROW.x, ROW.caption.y, ROW.caption.z, s.line?.hi.length > 30 ? 0.2 : 0.26),
+      caption(`caption${s.key}`, s.captionText ?? s.line.hi, ROW.x, ROW.caption.y, ROW.caption.z, s.line?.hi.length > 30 ? 0.24 : 0.32),
       hindiCard(`hindi${s.key}`, s.hindi, ROW.x, ROW.hindi.y, ROW.hindi.z),
     ];
     objects.push(...named);

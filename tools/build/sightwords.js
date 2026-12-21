@@ -60,9 +60,11 @@ const FOLK = {
     { who: 'girl', x: -0.5, z: -2.7, face: 8, do: 'wave' },
     { who: 'boy', x: 0.5, z: -2.8, face: -8, do: 'wave' },
   ],
-  the: [{ who: 'boy', x: -1.3, z: -3.0, face: 80, do: 'kick', from: 1.2 }],
+  // Near the child and in the middle: the ball is what the sentence is about, and far off to the right it was a red dot.
+  the: [{ who: 'boy', x: -1.0, z: -2.9, face: 80, do: 'kick', from: 1.2 }],
   is: [{ who: 'girl', x: 0.35, z: -2.85, face: 70, do: 'point', at: [MAT.x, 0.2, MAT.z], from: 1.0 }],
-  a: [{ who: 'boy', x: 1.2, z: -2.6, face: -30, do: 'stand', at: [0, 0.3, -4.2] }],
+  // He stands back, beside the mat, and the dog runs past in front of him (it used to run behind him and was hidden).
+  a: [{ who: 'boy', x: 0.6, z: -3.9, face: -20, do: 'stand', at: [0, 0.3, -2.9] }],
   i: [{ who: 'girl', x: 0, z: -2.9, face: 0, do: 'happy', from: 0.6 }],
   see: [{ who: 'boy', x: 0.6, z: -3.0, face: 165, do: 'point', at: KITE, from: 1.6 }],
   can: [
@@ -73,7 +75,7 @@ const FOLK = {
     { who: 'girl', x: -0.4, z: -2.9, face: 0, do: 'walk', to: [GATE.x - 0.4, GATE.z + 0.6], from: 1.2, hold: true },
     { who: 'boy', x: 0.45, z: -3.0, face: 0, do: 'walk', to: [GATE.x + 0.45, GATE.z + 0.6], from: 1.4, hold: true },
   ],
-  my: [{ who: 'girl', x: -1.2, z: -2.8, face: -70, do: 'point', at: [BENCH.x + 0.1, BENCH.seat + 0.2, BENCH.z], from: 0.6 }],
+  my: [{ who: 'girl', x: -0.55, z: -2.9, face: -70, do: 'point', at: [BENCH.x + 0.1, BENCH.seat + 0.2, BENCH.z], from: 0.6 }],
   we: [
     { who: 'girl2', x: -1.3, z: -3.2, face: 15, do: 'wave' },
     { who: 'girl', x: -0.45, z: -2.9, face: 6, do: 'wave', both: true },
@@ -88,7 +90,7 @@ const FOLK = {
     { who: 'boy2', x: 1.25, z: -3.25, face: -15, do: 'clap', from: 0.4 },
   ],
 };
-const BALL = { from: [-1.06, -2.96], to: [2.4, -3.7], time: 2.8 };
+const BALL = { from: [-0.76, -2.86], to: [0.7, -3.0], time: 2.8 };
 
 /* ------------------------------------------------------------ the steps -- */
 
@@ -132,11 +134,22 @@ const ACTS = STEPS.map((step) => step.act);
 /* ------------------------------------------------------- the place -- */
 
 const folk = { acts: ACTS.join(' '), plan: JSON.stringify({ acts: FOLK, ball: BALL }) };
-const props = kitabmelaProps(need, folk);
+/**
+ * The words hang in the middle of the view, so the middle is kept clear for them: the school is one floor (with two, the word sat on
+ * its windows and blue trim and could not be read), and the flags hang along the compound wall, under the cards, not across the word.
+ */
+const clearSky = (prop) => {
+  if (prop.build === 'building') return { ...prop, params: { ...prop.params, floors: 1 } };
+  if (prop.build === 'flagline') return { ...prop, params: { ...prop.params, lines: '-7 -11.1, 7 -11.1', height: 2.9 } };
+  // The white flats, once hidden by the school's top floor, go round to the right, out from behind the word.
+  if (prop.model === 'realflatsfive') return { ...prop, position: '42 0 -20', rotation: '0 -60 0' };
+  return prop;
+};
+const props = kitabmelaProps(need, folk).map(clearSky);
 const stage = kitabmelaStage(
   STAGE, props,
   'A book fair in a town school\'s courtyard (किताब मेला): the place the sight words lesson is taught in. ' +
-  'The child stands on the mud-plastered courtyard; ahead a line of flags, the compound wall with its gate and BOOK FAIR banners, and the two-floor school behind it. ' +
+  'The child stands on the mud-plastered courtyard; ahead the compound wall with its gate, BOOK FAIR banners and a line of flags, and the low school behind it. ' +
   'Book stalls under striped awnings left and right, racks of books, a table of books, a bench, a jute mat, a neem and a mango tree, and the town\'s houses over the walls. ' +
   'The children, the ball and what they do on each step are `wordfolk` (app/src/builders/wordfolk.js). ' +
   'WRITTEN BY tools/build/sightwords.js (the place itself is tools/lib/kitabmela.js): change it there, not here.',
@@ -155,6 +168,12 @@ function actor(id, model, long, score, more = {}) {
   return { id, model, position: at(...score.path[0].at), scale: `${k} ${k} ${k}`, contact: false, perform: tidy(score), ...more };
 }
 
+/** The crow's round: a circle over the left-hand book stall, starting and ending at its near corner. */
+const ROUND = Array.from({ length: 9 }, (_, i) => {
+  const a = ((41 + i * 45) * Math.PI) / 180;
+  return [Math.round((-4.3 + 1.9 * Math.cos(a)) * 100) / 100, Math.round((-6.3 + 1.9 * Math.sin(a)) * 100) / 100];
+});
+
 const WITH = {
   // The cat lies on the mat, its tail and head going as cats' do.
   cat: () => [{
@@ -164,12 +183,12 @@ const WITH = {
   // A dog runs across the courtyard from the left, right in front of the child, and away to the right.
   dog: () => [actor('dog', 'realdog', 1.0, {
     path: [
-      { t: 0, at: [-5.0, 0, -4.4] },
-      { t: 1.2, at: [-3.2, 0, -4.1] },
-      { t: 3.6, at: [1.2, 0, -3.8] },
-      { t: 5.2, at: [4.2, 0, -4.6] },
-      { t: 5.6, at: [4.6, 0, -4.9], yaw: -60, stop: true },
-      { t: 30, at: [4.6, 0, -4.9], yaw: -60, stop: true },
+      { t: 0, at: [-5.0, 0, -3.6] },
+      { t: 1.2, at: [-3.2, 0, -3.1] },
+      { t: 3.6, at: [1.2, 0, -2.7] },
+      { t: 5.2, at: [3.3, 0, -3.6] },
+      { t: 5.6, at: [3.6, 0, -3.9], yaw: -60, stop: true },
+      { t: 30, at: [3.6, 0, -3.9], yaw: -60, stop: true },
     ],
     moves: { run: { clip: 'Animation', speed: 2.0 }, stand: { clip: 'Animation', from: 0, to: 0 } },
     play: [{ t: 0, move: 'run' }, { t: 5.4, move: 'stand', fade: 0.3 }],
@@ -192,12 +211,12 @@ const WITH = {
     path: [
       { t: 0, at: PERCH, yaw: 30, stop: true },
       { t: 2.6, at: PERCH, yaw: 30, stop: true },
-      // Away to the left, over the book stall and the neem: never behind the cards in the middle.
+      // Up, and round and round over the book stall on the left: in view for as long as the voice speaks (it used to fly off and leave
+      // the courtyard empty), and never behind the cards in the middle.
       { t: 3.2, at: [PERCH[0] - 0.3, PERCH[1] + 0.6, PERCH[2] - 0.3] },
-      { t: 4.4, at: [-3.6, 2.6, -5.6] },
-      { t: 5.8, at: [-6.4, 4.6, -8.8], size: 0.7 },
-      { t: 7.2, at: [-10, 7.5, -14], size: 0.01, stop: true },
+      ...ROUND.map(([x, z], i) => ({ t: 4.2 + i * 0.75, at: [x, 2.7 + 0.3 * Math.sin((i * Math.PI) / 4), z] })),
     ],
+    loop: [4.2, 4.2 + (ROUND.length - 1) * 0.75],
     moves: {
       fly: { clip: 'root|TakeOff', from: 7.44, to: 8.31, speed: 1.7 },
       look: { clip: 'root|TakeOff', from: 0.2, to: 4.2, speed: 0.9 },

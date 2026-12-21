@@ -40,66 +40,80 @@ const plan = classPlanOf();
 const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 const need = (model) => { if (!library[model]) throw new Error(`${model} is not in the library`); return model; };
 
+/**
+ * Where the child stands, for every step: a little way into the room from its
+ * back wall, just behind the near benches. From the very back the things on
+ * the desks and at the board were too small to see. It is the same place on
+ * every step, so nobody is walked anywhere.
+ */
+const SEAT = { x: 0, z: -0.8 };
+
 /** A sign over a thing at (x, z), turned to face the child. `base` is how high its lowest card is; `k` how big it is. */
-const over = (x, z, base, k = 0.7) => ({ x, z, base, k, widest: 2.0, turn: Math.round((Math.atan2(-x, -z) * 180) / Math.PI) });
+const over = (x, z, base, k = 0.7) => ({ x, z, base, k, widest: 2.0, turn: Math.round((Math.atan2(-(x - SEAT.x), -(z - SEAT.z)) * 180) / Math.PI) });
+/** The names of the things at the far wall hang half way down the room, big enough to read, their feet just over the top of the board as the child sees it. */
+const FAR = { z: -3.4, base: 1.36, k: 0.7 };
+/** The names of the things on the near desks hang low over them: the child is close, and a high sign would be over their head. */
+const NEAR = { base: 1.0, k: 0.55 };
 
 const { board, clock, dustbin, girl, boy, bag, fans } = plan;
+/** The names of the things on the girl's desk hang this far to the left of it: straight over the desk they hung across the wall clock and the number chart. */
+const BOOK_LEFT = 0.62;
 const nearDesk = plan.rows[0].desk;
 const STEPS = [
   {
-    act: 'hello', spot: over(0, -3.9, 2.0, 0.8), word: 'CLASSROOM', hindi: 'कक्षा', length: 8000,
+    act: 'hello', spot: over(0, FAR.z, FAR.base, 0.8), word: 'CLASSROOM', hindi: 'कक्षा', length: 8000,
     say: { en: 'Hello kids! This is our classroom. Let\'s see the things in it!', hi: 'नमस्ते बच्चो! यह हमारी कक्षा है। चलो इसकी चीज़ें देखें!' },
   },
   {
-    act: 'blackboard', spot: over(0, board.z + 0.5, 2.2, 0.75), word: 'BLACKBOARD', hindi: 'श्यामपट्ट', length: 8000,
+    act: 'blackboard', spot: over(0, FAR.z, FAR.base, FAR.k), word: 'BLACKBOARD', hindi: 'श्यामपट्ट', length: 8000,
     say: { en: 'This is the blackboard. The teacher writes on it.', hi: 'यह श्यामपट्ट है। टीचर इस पर लिखती हैं।' },
   },
   {
-    act: 'chalk', spot: over(-0.3, board.z + 0.5, 2.2, 0.7), word: 'CHALK', hindi: 'चॉक', length: 9500,
+    act: 'chalk', spot: over(-0.2, FAR.z, FAR.base, FAR.k), word: 'CHALK', hindi: 'चॉक', length: 9500,
     say: { en: 'This is chalk. The teacher writes A, B, C with the chalk.', hi: 'यह चॉक है। टीचर चॉक से A, B, C लिखती हैं।' },
   },
   {
-    act: 'duster', spot: over(0.3, board.z + 0.5, 2.2, 0.7), word: 'DUSTER', hindi: 'डस्टर', length: 9000,
+    act: 'duster', spot: over(0.2, FAR.z, FAR.base, FAR.k), word: 'DUSTER', hindi: 'डस्टर', length: 9000,
     say: { en: 'This is a duster. It wipes the blackboard clean.', hi: 'यह डस्टर है। यह श्यामपट्ट को साफ़ करता है।' },
   },
   {
-    act: 'desk', spot: over(plan.columns[0], nearDesk - 0.1, 1.35, 0.6), word: 'DESK', hindi: 'डेस्क', length: 8000,
+    act: 'desk', spot: over(plan.columns[0], nearDesk - 0.1, NEAR.base, NEAR.k), word: 'DESK', hindi: 'डेस्क', length: 8000,
     say: { en: 'This is a desk. We keep our books on the desk.', hi: 'यह डेस्क है। हम अपनी किताबें डेस्क पर रखते हैं।' },
   },
   {
-    act: 'bench', spot: over(boy.x - 0.1, boy.z - 0.25, 1.25, 0.6), word: 'BENCH', hindi: 'बेंच', length: 8000,
+    act: 'bench', spot: over(boy.x - 0.1, boy.z - 0.25, NEAR.base + 0.1, NEAR.k), word: 'BENCH', hindi: 'बेंच', length: 8000,
     say: { en: 'This is a bench. The boy sits on the bench.', hi: 'यह बेंच है। लड़का बेंच पर बैठता है।' },
   },
   {
-    act: 'bag', spot: over(bag.x, bag.z - 0.1, 1.3, 0.6), word: 'BAG', hindi: 'बस्ता', length: 9000,
+    act: 'bag', spot: over(bag.x, bag.z - 0.1, NEAR.base, NEAR.k), word: 'BAG', hindi: 'बस्ता', length: 9000,
     say: { en: 'This is a school bag. The boy takes out his book.', hi: 'यह बस्ता है। लड़का अपनी किताब निकालता है।' },
   },
   {
-    act: 'book', spot: over(plan.book.x, nearDesk - 0.15, 1.3, 0.6), word: 'BOOK', hindi: 'किताब', length: 8500,
+    act: 'book', spot: over(plan.book.x - BOOK_LEFT, nearDesk - 0.15, NEAR.base, NEAR.k), word: 'BOOK', hindi: 'किताब', length: 8500,
     say: { en: 'This is a book. The girl opens her book.', hi: 'यह किताब है। लड़की अपनी किताब खोलती है।' },
   },
   {
-    act: 'pencil', spot: over(plan.book.x, nearDesk - 0.15, 1.3, 0.6), word: 'PENCIL', hindi: 'पेंसिल', length: 8500,
+    act: 'pencil', spot: over(plan.book.x - BOOK_LEFT, nearDesk - 0.15, NEAR.base, NEAR.k), word: 'PENCIL', hindi: 'पेंसिल', length: 8500,
     say: { en: 'This is a pencil. She writes with her pencil.', hi: 'यह पेंसिल है। वह पेंसिल से लिखती है।' },
   },
   {
-    act: 'eraser', spot: over(plan.book.x, nearDesk - 0.15, 1.3, 0.6), word: 'ERASER', hindi: 'रबड़', length: 8500,
+    act: 'eraser', spot: over(plan.book.x - BOOK_LEFT, nearDesk - 0.15, NEAR.base, NEAR.k), word: 'ERASER', hindi: 'रबड़', length: 8500,
     say: { en: 'This is an eraser. It rubs out the pencil marks.', hi: 'यह रबड़ है। यह पेंसिल के निशान मिटाता है।' },
   },
   {
-    act: 'clock', spot: over(clock.x - 0.75, clock.z + 0.45, 2.15, 0.55), word: 'CLOCK', hindi: 'घड़ी', length: 8500,
+    act: 'clock', spot: over(clock.x * 0.6, FAR.z, 1.6, 0.7), word: 'CLOCK', hindi: 'घड़ी', length: 8500,
     say: { en: 'This is a clock. Tick, tock! It tells us the time.', hi: 'यह घड़ी है। टिक, टिक! यह हमें समय बताती है।' },
   },
   {
-    act: 'dustbin', spot: over(dustbin.x, dustbin.z - 0.25, 0.7, 0.45), word: 'DUSTBIN', hindi: 'कूड़ेदान', length: 8500,
+    act: 'dustbin', spot: over(dustbin.x, dustbin.z - 0.25, 0.3, 0.45), word: 'DUSTBIN', hindi: 'कूड़ेदान', length: 8500,
     say: { en: 'This is a dustbin. The girl throws paper in the dustbin.', hi: 'यह कूड़ेदान है। लड़की कागज़ कूड़ेदान में डालती है।' },
   },
   {
-    act: 'fan', spot: over(0, fans.at[0][1], 1.5, 0.7), word: 'FAN', hindi: 'पंखा', length: 8000,
+    act: 'fan', spot: over(0, fans.at[0][1], 1.35, 0.7), word: 'FAN', hindi: 'पंखा', length: 8000,
     say: { en: 'This is a fan. Whirr! The fan goes round and round.', hi: 'यह पंखा है। सर्र! पंखा गोल-गोल घूमता है।' },
   },
   {
-    act: 'bye', spot: over(0, -3.9, 2.0, 0.8), word: 'CLASSROOM', hindi: 'कक्षा', length: 12500,
+    act: 'bye', spot: over(0, FAR.z, FAR.base, 0.8), word: 'CLASSROOM', hindi: 'कक्षा', length: 12500,
     say: {
       en: 'Blackboard, chalk, duster, desk, bench, bag, book, pencil, eraser, clock, dustbin and fan. Bye bye, kids!',
       hi: 'श्यामपट्ट, चॉक, डस्टर, डेस्क, बेंच, बस्ता, किताब, पेंसिल, रबड़, घड़ी, कूड़ेदान और पंखा। बाय-बाय, बच्चो!',
@@ -172,7 +186,7 @@ for (const each of STEPS) {
   const key = each.act[0].toUpperCase() + each.act.slice(1);
   const things = wordSign(font, key, each.spot, each.word, null, each.hindi, CLASS_COLOURS[each.act]);
   objects.push(...things);
-  step(each.say, each.length, { show: things.map((thing) => thing.id) });
+  step(each.say, each.length, { show: things.map((thing) => thing.id), stand: at(SEAT.x, 0, SEAT.z) });
 }
 
 const lesson = {

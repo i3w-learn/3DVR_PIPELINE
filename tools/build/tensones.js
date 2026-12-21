@@ -99,7 +99,8 @@ const placeAt = (t) => [round(rack.place(t).x), round(rack.place(t).y), round(BO
 
 const stick = (id, where, perform) => ({
   id, build: 'icestick', contact: false,
-  params: { color: ['#d6a45e', '#cf9a52', '#dbab68'][id.length % 3] },
+  // Pale, new wood: the darker tan it was nearly vanished against the red of a lit box.
+  params: { color: ['#f4dfb2', '#efd6a2', '#f7e6c0'][id.length % 3] },
   position: at(...where),
   ...(perform ? { perform } : { arrive: { how: 'fall', from: 0.45, duration: 0.7 } }),
 });

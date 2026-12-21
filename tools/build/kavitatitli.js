@@ -56,8 +56,10 @@ const lineSay = (l) => ({ hi: l.hi, en: `${l.roman.replace(/[,.]$/, '')} — ${l
 const HIBISCUS = { x: -1.3, z: -2.6, top: [-1.25, 1.02, -2.55] };
 const SUNFLOWER = { x: 1.2, z: -2.9, top: [1.16, 1.3, -2.68] };
 const MARIGOLD = { x: 0.05, z: -2.1, top: [0.05, 0.79, -2.05] };
+/** Where she shows her wings: close in front of the child, a little under their eyes. */
+const WINGS_SHOW = [0.1, 1.0, -1.35];
 /** The girl on the path, to the right. */
-const GIRL = { x: 2.3, z: -2.2, facing: -110 };
+const GIRL = { x: 2.05, z: -2.35, facing: -110 };  // (a little in from the right: at x 2.3 her arm was cut off by the edge of the teacher's screen)
 /** The words: high in the middle, over the flowers. */
 const ROW = { x: 0, word: { y: 2.7, z: -4 }, caption: { y: 2.2, z: -3.9 }, hindi: { y: 1.84, z: -3.85 } };
 
@@ -97,17 +99,24 @@ const STEPS = [
   {
     key: 'Butterfly', word: 'BUTTERFLY', hindi: 'तितली', ink: '#ff9f43', side: '#b3591a', line: LINE.one, act: 'look', look: [0, -1.6],
     // She comes right up to the child and circles in front of their face.
-    titli: titli('Butterfly', [[0, [-0.4, 1.25, -2.6]], [2, [0, 1.25, -1.5]], ...circle(0, 1.25, -1.5, 0.35, 3, 6, 0.8)], [[0, 'flap']], { loop: [3, 7.8] }),
+    // (Low, at the height of the child's chest: at eye height she flew across the cards.)
+    titli: titli('Butterfly', [[0, [-0.4, 1.25, -2.6]], [2, [0, 0.92, -1.5]], ...circle(0, 0.92, -1.5, 0.35, 3, 6, 0.8)], [[0, 'flap']], { loop: [3, 7.8] }),
   },
   {
-    key: 'Clever', word: 'CLEVER', hindi: 'सयानी', ink: '#7bd88f', side: '#2f7a45', line: LINE.two, act: 'reach', look: [1.4, -2.1],
+    key: 'Clever', word: 'CLEVER', hindi: 'सयानी', ink: '#7bd88f', side: '#2f7a45', line: LINE.two, act: 'reach', look: [1.2, -2.3],
     // She flies to the girl, who reaches for her; she slips up and away, out of reach.
-    titli: titli('Clever', [[0, [0, 1.25, -1.5]], [2, [1.45, 1.05, -2.15]], [2.8, [1.5, 1.0, -2.2]], [3.3, [1.3, 1.6, -2.4]], [4.3, [0.4, 2.0, -2.9]], ...circle(0.4, 2.0, -2.9, 0.4, 5.3, 6, 0.8)], [[0, 'flap']], { loop: [5.3, 10.1] }),
+    // (Up over the girl's head, to the right of the words, not in front of them.)
+    titli: titli('Clever', [[0, [0, 0.92, -1.5]], [2, [1.2, 1.05, -2.3]], [2.8, [1.25, 1.0, -2.35]], [3.3, [1.3, 1.6, -2.5]], [4.3, [1.6, 1.95, -2.7]], ...circle(1.6, 1.95, -2.7, 0.3, 5.3, 6, 0.8)], [[0, 'flap']], { loop: [5.3, 10.1] }),
   },
   {
     key: 'Wings', word: 'WINGS', hindi: 'पंख', ink: '#ff6fb5', side: '#a3245f', line: LINE.three, act: 'look', look: [MARIGOLD.x, MARIGOLD.z],
-    // She settles on the marigold in front and slowly opens and shuts her wings.
-    titli: titli('Wings', [[0, [0.4, 2.0, -2.9]], [2.2, [0.1, 1.15, -2.2]], [2.8, MARIGOLD.top, { stop: true, yaw: 125 }], sitOn(MARIGOLD.top, 12, 125)], [[0, 'flap'], [2.7, 'slow', 0.4]], { bob: { high: 0, every: 1 } }),
+    // She comes close and hangs in front of the child, her back to them, slowly opening and shutting her wings so their
+    // colours are seen whole; then she settles on the marigold. (Sitting on the marigold for the whole step she was a
+    // small orange thing on an orange flower, edge on: the wings the line is about could not be seen.)
+    titli: titli('Wings', [
+      [0, [1.6, 1.95, -2.7]], [1.8, WINGS_SHOW, { stop: true, yaw: 0, pitch: 50 }], [5.3, WINGS_SHOW, { stop: true, yaw: 0, pitch: 50 }],
+      [6.5, MARIGOLD.top, { stop: true, yaw: 125 }], sitOn(MARIGOLD.top, 12, 125),
+    ], [[0, 'flap'], [1.8, 'slow', 0.4], [5.3, 'flap', 0.2], [6.5, 'slow', 0.4]], { bob: { high: 0.02, every: 1 } }),
   },
   {
     key: 'Pretty', word: 'PRETTY', hindi: 'प्यारे', ink: '#c48bff', side: '#6b3fa0', line: LINE.four, act: 'clap', look: [MARIGOLD.x, MARIGOLD.z],
@@ -137,12 +146,13 @@ const STEPS = [
       hi: 'अब सब मिलकर बोलो! तितली रानी, तितली रानी, बड़ी सयानी, बड़ी सयानी। रंग-बिरंगे पंख तुम्हारे, लगते सबको प्यारे-प्यारे। फूल-फूल पर तुम मँडराती, मीठा-मीठा रस पी जाती।',
       en: 'Now let\'s say it all together! Titli rani, titli rani, badi sayaani, badi sayaani. Rang birange pankh tumhaare, lagte sabko pyaare pyaare. Phool phool par tum mandraati, meetha meetha ras pee jaati.',
     },
-    titli: titli('Together', [[0, SUNFLOWER.top], [1.6, [0.6, 1.4, -2.4]], ...circle(0, 1.4, -2.6, 0.7, 2.6, 8, 0.9)], [[0, 'flap']], { loop: [2.6, 9.8] }),
+    titli: titli('Together', [[0, SUNFLOWER.top], [1.6, [0.6, 1.2, -2.4]], ...circle(0, 1.12, -2.4, 0.7, 2.6, 8, 0.9)], [[0, 'flap']], { loop: [2.6, 9.8] }),
   },
   {
-    key: 'Bye', word: 'BYE', hindi: 'टाटा', ink: '#ffd23f', side: '#b88a00', captionText: 'टाटा, तितली रानी!', act: 'wave', look: [-2, -4],
+    key: 'Bye', word: 'BYE', hindi: 'टाटा', ink: '#ffd23f', side: '#b88a00', captionText: 'टाटा, तितली रानी!', act: 'wave', look: [-1.35, -2.5],
     say: { hi: 'शाबाश बच्चो! टाटा, तितली रानी!', en: 'Well done, kids! Bye-bye, butterfly queen!' },
-    titli: titli('Bye', [[0, [0, 1.4, -2.6]], [2, [-0.8, 1.9, -3.4]], [4.5, [-2.5, 3, -6]], [8, [-5, 4.5, -11]]], [[0, 'flap']]),
+    // She does not fly off and leave the valley empty while the voice is still speaking: she goes round over the hibiscus, close by, to the end.
+    titli: titli('Bye', [[0, [0, 1.12, -2.4]], [2, [-0.9, 1.35, -2.3]], ...circle(-1.35, 1.45, -2.5, 0.45, 3, 8, 0.9)], [[0, 'flap']], { loop: [3, 10.2] }),
   },
 ];
 
@@ -169,7 +179,7 @@ const stage = {
   ground: { color: 'dryleaves_color.jpg', normal: 'dryleaves_normal.jpg', rough: 'dryleaves_rough.jpg', ao: 'dryleaves_ao.jpg', repeat: 30 },
   sun: { position: '-9 12 4', color: '#fff4e0', intensity: 2.5, _comment: 'High on the child\'s left: short dark shadows to the right.' },
   light: { sky: '#e4ecf4', ground: '#8a7050', intensity: 0.26 },
-  fog: { color: '#dfe6ec', near: 40, far: 160 },
+  fog: { color: '#dfe6ec', near: 70, far: 320 },  // thin haze: thicker, it washed the brown hills out to grey paper
   shadows: true,
   shadow: { extent: 10, mapSize: 3072, centre: '0 0 -2.6', contactLift: 0.02 },
   start: { position: '0 1.1 0', facing: 0 },
@@ -179,8 +189,10 @@ const stage = {
     { model: 'realsunflower', position: at(SUNFLOWER.x, 0, SUNFLOWER.z), rotation: '0 200 0', contact: false },
     { model: 'realgenda', position: at(MARIGOLD.x, 0, MARIGOLD.z), scale: '2 2 2', contact: false },
     // The beds round about.
-    { build: 'planted', position: '0 0 0', contact: false, castShadow: false, params: { model: 'realmarigold', spots: `${bed(-6, -2.6, -7, -3.5, 1.3, 1.2, 1)}, ${bed(2.8, 6.5, -7, -3.8, 1.3, 1.2, 2)}` } },
-    { build: 'planted', position: '0 0 0', contact: false, castShadow: false, params: { model: 'realdaisies', spots: `${bed(-5.5, -2.4, -2.6, 1.5, 0.9, 1.4, 3)}, ${bed(3.2, 6, -3, 1.5, 0.9, 1.4, 4)}` } },
+    { build: 'planted', position: '0 0 0', contact: false, castShadow: false, params: { model: 'realmarigold', spots: `${bed(-6, -2.7, -7.4, -3.6, 1.05, 2, 1)}, ${bed(2.9, 6.5, -7.4, -4, 1.05, 2, 2)}` } },
+    { build: 'planted', position: '0 0 0', contact: false, castShadow: false, params: { model: 'realdaisies', spots: `${bed(-5.5, -2.5, -2.7, 1.5, 0.7, 2, 3)}, ${bed(3.2, 6, -3, 1.5, 0.7, 2, 4)}` } },
+    // A wide bed of purple flowers straight ahead, behind the three big ones: the middle of the view was bare ground.
+    { build: 'planted', position: '0 0 0', contact: false, castShadow: false, params: { model: 'realpurpleflower', spots: bed(-2.1, 2.3, -8.6, -4.6, 0.95, 2.5, 5) } },
     { build: 'planted', position: '0 0 0', contact: false, castShadow: false, params: { model: 'realsunflower', spots: '-3.6 -7.8 0.9 30, -2.4 -8.4 1 80, 3.4 -8.2 0.95 140, 4.8 -7.6 1 10' } },
     { model: 'realfence', position: '-4 0 -9.5', rotation: '0 0 0', contact: false },
     { model: 'realfence', position: '-1.1 0 -9.5', rotation: '0 0 0', contact: false },
@@ -191,7 +203,7 @@ const stage = {
     { model: 'realrocks', position: '-2.3 0 -1.5', rotation: '0 60 0', scale: '1.8 1.8 1.8', contact: false },
     // The hills, pines and the snow mountains.
     { build: 'treeline', position: '0 0 0', contact: false, castShadow: false, params: { model: 'realfirfar', count: 10, inner: 22, outer: 50, arc: 360, facing: 0, height: 9, seed: 17 } },
-    { build: 'hills', params: { radius: 90, count: 14, height: 18, width: 40, color: '#6b5940', haze: '#cfd8df', seed: 41 }, position: '0 0 0', castShadow: false, contact: false },
+    { build: 'hills', params: { radius: 90, count: 14, height: 18, width: 40, color: '#7a5f3e', haze: '#b9a98f', seed: 41 }, position: '0 0 0', castShadow: false, contact: false },
     { model: 'realpeak', position: '-30 0 -150', rotation: '0 10 0', castShadow: false, contact: false },
   ],
 };

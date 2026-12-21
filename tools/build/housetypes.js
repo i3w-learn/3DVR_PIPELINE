@@ -50,11 +50,11 @@ const font = await loadFont();
 const tables = await loadTables();
 
 /** Where a name hangs as a rule: close in front of the child and high, so the house further off is seen whole under it. */
-const PLAN = { word: { x: 0, y: 3.45, z: -7, most: 0.62, widest: 5.2 }, hindi: { y: 2.8, height: 0.5 } };
+const PLAN = { word: { x: 0, y: 3.85, z: -7, most: 0.62, widest: 5.2 }, hindi: { y: 3.2, height: 0.5 } };
 
 const COLOURS = {
   houses: '#b4531c', hut: '#8a5a12', pucca: '#c2410c', flats: '#7a3fb0', boat: '#0f6e8c',
-  igloo: '#1d4ed8', tent: '#b91c1c', stilt: '#15803d', tree: '#166534',
+  igloo: '#1d4ed8', tent: '#b91c1c', stilt: '#0f766e', tree: '#c2410c',
 };
 
 /* ----------------------------------------------------------- helpers -- */
@@ -91,7 +91,7 @@ const STAGE_FILE = {
     'a mud house and a tiled house to the sides, hay, a hand pump and a rope cot. The other seven places of the lesson are NOT here: they are lesson things, ' +
     '600 m apart along +x, each shown only on its own step. WRITTEN BY tools/build/housetypes.js: change the place there, not here.',
   sky: { hdri: 'field.jpg', intensity: 0.42, turn: -116 },
-  ground: { color: 'earth_color.jpg', normal: 'earth_normal.jpg', rough: 'earth_rough.jpg', ao: 'earth_ao.jpg', repeat: 40 },
+  ground: { color: 'drymud_color.jpg', normal: 'drymud_normal.jpg', rough: 'drymud_rough.jpg', ao: 'drymud_ao.jpg', repeat: 40 },
   sun: { position: '-12 9 6', color: '#fff1dc', intensity: 2.3, _comment: 'Low on the child\'s left and a little behind, so every house throws a long shadow to the right.' },
   light: { sky: '#dde7ee', ground: '#8a7458', intensity: 0.2 },
   fog: { color: '#dfe5ea', near: 60, far: 220 },
@@ -99,7 +99,7 @@ const STAGE_FILE = {
   shadow: { extent: 30, mapSize: 3072, centre: '0 0 -12', contactLift: 0.03, _comment: 'Wide enough for a block of flats 30 m off; it follows the child from place to place.' },
   start: { position: '0 1.25 0.2', facing: 0 },
   props: [
-    { build: 'dunes', position: '0 0 0', castShadow: false, contact: false, params: { radius: 150, inner: 24, height: 5, texture: 'earth', repeat: 46, tint: '#c0804c', segments: 110, seed: 11, matte: true } },
+    { build: 'dunes', position: '0 0 0', castShadow: false, contact: false, params: { radius: 150, inner: 24, height: 5, texture: 'drymud', repeat: 120, tint: '#f1f4fb', segments: 110, seed: 11, matte: true } },
     prop('realmudhouse', -12.5, -17, 25, 1),
     prop('realoldhouse', 13.5, -19, -30, 0.9),
     prop('realmudwall', -6.2, -9.5, 90, 1),
@@ -128,8 +128,8 @@ const hens = [
 
 const t = P(1);
 const TOWN = [
-  hills('townGround', t, { inner: 30, height: 2.5, texture: 'plaster', tint: '#c9bca6', seed: 4 }),
-  build('townLane', 'path', t(0, 0.01, -20), { length: 60, width: 9, kerb: 0.1, surface: 'paving', repeat: 26, kerbColor: '#b9b2a4' }),
+  hills('townGround', t, { inner: 30, height: 2.5, texture: 'plaster', tint: '#a2937c', seed: 4 }),
+  build('townLane', 'path', t(0, 0.01, -20), { length: 60, width: 9, kerb: 0.1, surface: 'paving', repeat: 26, kerbColor: '#8f887b', tint: '#9c968c' }),
   put('townLeft1', 'realverandahouse', t(-11.5, 0, -12), { yaw: 90 }),
   put('townLeft2', 'realbrickshop', t(-11.5, 0, -23), { yaw: 90 }),
   put('townRight1', 'realoldhouse', t(12, 0, -12), { yaw: -90, tall: 6.2 }),
@@ -140,12 +140,12 @@ const TOWN = [
   put('townFarR', 'realflatsnine', t(28, 0, -46), { yaw: 90, ...far }),
   put('townScooter', 'realscooter', t(3.4, 0, -8.2), { yaw: 70 }),
   put('townCycle', 'realbicycle', t(-3.2, 0, -8.6), { yaw: -80 }),
-  put('townLight1', 'realroadlight', t(-4.6, 0, -6), { ...far, castShadow: true }),
+  put('townLight1', 'realroadlight', t(-4.6, 0, -17), { ...far, castShadow: true }),
   put('townLight2', 'realroadlight', t(4.6, 0, -22), { yaw: 180, ...far, castShadow: true }),
   put('townPot1', 'realpottedplant', t(-2.4, 0, -10.8), { tall: 0.9 }),
   put('townPot2', 'realpottedplant', t(2.6, 0, -10.8), { tall: 0.9 }),
 ];
-const PUCCA = put('pucca', 'realshophouse', t(0, 0, -15), { tall: 6, yaw: 0 });
+const PUCCA = put('pucca', 'realshophouse', t(0, 0, -14), { tall: 6, yaw: 0 });
 
 /* ---------------------------------------------------------- 2: a city -- */
 
@@ -208,8 +208,8 @@ const duck = (id, p, x, z, dx, late) => ({
   }),
 });
 const LAKE = [
-  hills('lakeGround', l, { inner: 10, height: 4, texture: 'earth', tint: '#b8804f', seed: 21, arc: 200, facing: 180 }),
-  build('lakeWater', 'waterbody', l(0, 0.03, -40), { shape: 'river', length: 260, width: 66, color: '#2d6f7e', flow: 0.03, mud: '#8a7a5c', swell: 0.04 }),
+  hills('lakeGround', l, { inner: 10, height: 4, texture: 'sand', tint: '#d9ccb4', seed: 21, arc: 200, facing: 180 }),
+  build('lakeWater', 'waterbody', l(0, 0.03, -40), { shape: 'river', length: 260, width: 66, color: '#2d6f7e', flow: 0.03, mud: '#aeaa9e', swell: 0.04 }),
   put('lakeJetty', 'realjetty', l(7.5, -0.6, -4), { yaw: 25, contact: false }),
   ...[[-150, -90, 20], [0, -150, 0], [150, -90, -20]].map(([x, z, turn], i) =>
     ({ id: `lakeRange${i + 1}`, model: 'realrange', ...far, position: at(...l(x, -0.5, z)), rotation: `0 ${90 + turn} 0`, scale: '0.3 0.9 0.3' })),
@@ -263,7 +263,7 @@ const TENT = put('tent', 'realtent', d(0.2, 0, -11), { tall: 2.8, yaw: 0 });
 
 const n = P(6);
 const STILTPLACE = [
-  hills('stiltGround', n, { inner: 40, height: 9, texture: 'earth', tint: '#b27a4a', seed: 31 }),
+  hills('stiltGround', n, { inner: 40, height: 9, texture: 'earth', tint: '#cdbbe0', seed: 31 }),
   build('stiltWater', 'waterbody', n(0, 0.03, -16), { shape: 'pond', radius: 9, stretch: 1.9, color: '#3d6b5e', mud: '#6d5a3e', rim: 1.6, trees: 0 }),
   ...[[-26, -28], [-9, -36], [12, -35], [27, -26], [-34, -4], [33, -2], [-24, 26], [22, 28]].map(([x, z], i) =>
     put(`stiltFar${i + 1}`, 'realjungletreefar', n(x, 0, z), { tall: 14, yaw: i * 53, ...far })),
@@ -282,7 +282,7 @@ const STILT = put('stilt', 'realstilthouse', n(0.4, 0, -16), { tall: 6.5, yaw: 0
 
 const f = P(7);
 const FOREST = [
-  hills('forestGround', f, { inner: 40, height: 6, texture: 'earth', tint: '#a06a40', seed: 17 }),
+  hills('forestGround', f, { inner: 40, height: 6, texture: 'dryleaves', tint: '#bdd6f5', seed: 17 }),
   ...[[-24, -28], [-8, -36], [10, -35], [26, -24], [-30, 2], [31, 4], [-20, 24], [19, 26], [0, 34]].map(([x, z], i) =>
     put(`forestFar${i + 1}`, 'realjungletreefar', f(x, 0, z), { tall: 15, yaw: i * 47, ...far })),
   put('forestTree1', 'realjungletree', f(-12, 0, -14), { tall: 13, yaw: 40 }),
@@ -311,6 +311,7 @@ const STEPS = [
   },
   {
     key: 'Pucca', word: 'PUCCA HOUSE', hindi: 'पक्का घर', color: COLOURS.pucca, place: 1, things: [...TOWN, PUCCA],
+    sign: { y: 1.1 },
     say: { en: 'This is a pucca house. It is made of bricks and cement. It is strong.', hi: 'यह पक्का घर है। यह ईंट और सीमेंट से बना है। यह मज़बूत है।' },
   },
   {
@@ -332,7 +333,7 @@ const STEPS = [
   },
   {
     key: 'Stilt', word: 'STILT HOUSE', hindi: 'खंभों पर घर', color: COLOURS.stilt, place: 6, things: [...STILTPLACE, STILT],
-    sign: { y: 0.6 },
+    sign: { y: 1.0 },
     say: { en: 'This is a stilt house. It stands on tall poles, so the water stays below it.', hi: 'यह खंभों पर बना घर है। यह ऊँचे खंभों पर खड़ा है, ताकि पानी नीचे ही रहे।' },
   },
   {

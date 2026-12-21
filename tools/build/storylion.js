@@ -64,7 +64,8 @@ const props = [
   { model: need('realbigjungletree'), position: '-2.6 0 -6.5', rotation: '0 30 0', contact: false },
 
   // Bare dry-season trees, grey, on both sides and behind.
-  { build: 'oldbough', params: { limbs: bareTree(4.2, -5.5), tint: '#cdbba2', seed: 3 }, position: '0 0 0', contact: false },
+  // (The one on the right stands well out to the side: nearer the middle its trunk crossed the story's word.)
+  { build: 'oldbough', params: { limbs: bareTree(7.6, -5.2), tint: '#cdbba2', seed: 3 }, position: '0 0 0', contact: false },
   { build: 'oldbough', params: { limbs: bareTree(-6.5, -1.5, 1.2), tint: '#cdbba2', seed: 8 }, position: '0 0 0', contact: false },
   { build: 'oldbough', params: { limbs: bareTree(6.5, 3.5, 1.1), tint: '#cdbba2', seed: 12 }, position: '0 0 0', contact: false },
   { build: 'oldbough', params: { limbs: bareTree(-4.5, 6.5, 1.1), tint: '#cdbba2', seed: 5 }, position: '0 0 0', contact: false },
@@ -73,15 +74,15 @@ const props = [
   { model: need('realcliff'), position: '6 0 -9', rotation: '0 -30 0', scale: '1.3 1 1.3', contact: false },
   { model: need('realcliff'), position: '-9 0 -7', rotation: '0 50 0', contact: false },
   { model: need('realcliff'), position: '9 0 2', rotation: '0 -100 0', scale: '1.2 0.8 1.2', contact: false },
-  { model: need('realboulder'), position: '2.4 0 -3.2', rotation: '0 20 0', contact: false },
+  { model: need('realboulder'), position: '3.3 0 -5.4', rotation: '0 20 0', contact: false },
   { model: need('realboulder'), position: '-3.2 0 1.8', rotation: '0 100 0', scale: '1.4 1.2 1.4', contact: false },
 
   // A fallen log on the right, where the mouse has its hole.
-  { model: need('realtrunklog'), position: '1.9 0 -1.6', rotation: '0 70 0', scale: '0.9 0.9 0.9', contact: false },
+  { model: need('realtrunklog'), position: '2.5 0 -3.5', rotation: '0 70 0', scale: '0.9 0.9 0.9', contact: false },
 
   // More forest further off.
   { model: need('realjungletreefar'), position: '-12 0 -14', rotation: '0 10 0', contact: false },
-  { model: need('realjungletreefar'), position: '3 0 -17', rotation: '0 80 0', contact: false },
+  { model: need('realjungletreefar'), position: '11 0 -19', rotation: '0 80 0', contact: false },
   { model: need('realjungletreefar'), position: '14 0 -8', rotation: '0 150 0', contact: false },
   { model: need('realjungletreefar'), position: '-14 0 6', rotation: '0 200 0', contact: false },
   { model: need('realjungletreefar'), position: '8 0 13', rotation: '0 260 0', contact: false },
@@ -112,7 +113,7 @@ const stage = {
   light: { sky: '#e1eaf0', ground: '#a98a62', intensity: 0.32 },
   fog: { color: '#e4d9c4', near: 35, far: 140 },
   shadows: true,
-  shadow: { extent: 11, mapSize: 3072, centre: '0 0 -2.5', contactLift: 0.02, _comment: 'Tight round the lion and the log, so their shadows are sharp.' },
+  shadow: { extent: 11, mapSize: 3072, centre: '0 0 -4.2', contactLift: 0.02, _comment: 'Tight round the lion and the log, so their shadows are sharp.' },
   start: { position: '0 1.25 0.2', facing: 0 },
   props,
 };
@@ -120,10 +121,10 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /* ------------------------------------------------------ the lesson -- */
 
-/** Where a beat's word hangs: up behind the lion and right of the big tree, clear of the animals. */
+/** Where a beat's word hangs: up over the lion, in the open sky right of the big tree, clear of the animals and of every trunk, near enough to read. */
 const WHERE = {
-  word: { x: 0.9, y: 2.55, z: -4.9, most: 0.55, widest: 3.4 },
-  hindi: { y: 1.97, height: 0.36 },
+  word: { x: 1.6, y: 2.52, z: -4.6, most: 0.55, widest: 2.8 },
+  hindi: { y: 2.06, height: 0.36 },
 };
 
 /**
@@ -136,7 +137,13 @@ const SINK = -0.55;
 const LY = -42;
 const DIR = [Math.sin(LY * Math.PI / 180), Math.cos(LY * Math.PI / 180)];
 const SIDE = [DIR[1], -DIR[0]]; // his right flank, towards the child
-const LION = [0.05, SINK, -2.8];
+/**
+ * How far off the story is acted. At under three metres the lion lay at the
+ * child's feet: on a flat screen he was half behind the teacher's bar, and the
+ * mouse was never seen at all. At four and a half he is in the middle of the picture.
+ */
+const FAR = -1.7;
+const LION = [0.05, SINK, round(-2.8 + FAR)];
 const along = (from, f = 0, s = 0, y = from[1]) => [round(from[0] + DIR[0] * f + SIDE[0] * s), round(y), round(from[2] + DIR[1] * f + SIDE[1] * s)];
 const LIONMOVES = {
   sleep: { clip: 'Unreal Take', from: 0.05, to: 0.05 },
@@ -144,9 +151,9 @@ const LIONMOVES = {
   snarl: { clip: 'Unreal Take', speed: 1.3 },
 };
 
-/** The mouse: three times life, so it reads from the child's seat. Home is a hole by the fallen log. */
-const MK = 3;
-const HOME = [1.3, 0, -2.05];
+/** The mouse: between three and four times life, so it reads from the child's seat. Home is a hole by the fallen log. */
+const MK = 3.6;
+const HOME = [1.75, 0, round(-2.05 + FAR)];
 const BACK = 0.42; // the top of the lying lion's back
 const MOUSEMOVES = {
   run: { clip: 'SandMouseALL_Run', speed: 1.1 },
@@ -330,7 +337,7 @@ const mouse6 = mouse('mouse6', [
   { t: 0, at: HELD, yaw: 40, stop: true },
   { t: 5.3, at: HELD, yaw: 40, stop: true },
   { t: 5.8, at: along(HELD, 0.1, 0.55, 0) },
-  { t: 6.6, at: [0.4, 0, -1.6] },
+  { t: 6.6, at: [0.6, 0, round(-1.6 + FAR)] },
   { t: 7.4, at: HOME },
   { t: 7.7, at: HOME, yaw: -100, stop: true },
   { t: 8.1, at: HOME, yaw: -100, size: 0.001, stop: true },
@@ -366,7 +373,7 @@ const mouse9 = mouse('mouse9', [
   { t: 0.8, at: HOME, yaw: -100, size: 0.001, stop: true },
   { t: 1.2, at: HOME, yaw: -100, size: 1, stop: true },
   { t: 3.0, at: HOME, yaw: -120, stop: true },
-  { t: 3.8, at: [0.5, 0, -1.6] },
+  { t: 3.8, at: [0.7, 0, round(-1.6 + FAR)] },
   { t: 4.8, at: AT_HOLE },
   { t: 5.1, at: AT_HOLE, yaw: FACE, stop: true },
 ], [{ t: 0, move: 'fidget' }, { t: 3.0, move: 'run', fade: 0.15 }, { t: 5.1, move: 'fidget', fade: 0.2 }]);
@@ -392,7 +399,7 @@ const lion11 = lion('lion11', [
   { t: 4.6, at: STAND, yaw: -35, stop: true },
 ], [{ t: 0, move: 'look' }, { t: 3.0, move: 'snarl', fade: 0.3 }, { t: 5.0, move: 'look', fade: 0.4 }]);
 const net11 = net('net11', { had: BITES.length, slack: 1.0 });
-const ASIDE = [0.5, 0, -1.45];
+const ASIDE = [0.5, 0, round(-1.45 + FAR)];
 const mouse11 = mouse('mouse11', [
   { t: 0, at: AT_HOLE, yaw: FACE, stop: true },
   { t: 0.3, at: AT_HOLE, yaw: FACE, stop: true },

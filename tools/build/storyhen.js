@@ -57,31 +57,38 @@ const face = (from, to) => round(Math.atan2(to[0] - from[0], to[2] - from[2]) / 
 
 /* ------------------------------------------------------- the place -- */
 
+/**
+ * How far off the whole yard's work is set. It was first laid out from 2.3 m:
+ * on a flat screen the chakki and the eating animals were then half behind the
+ * teacher's bar whenever a line ran to two rows. This moves it all off together.
+ */
+const OFF = -0.6;
 /** The hen's plot, left; the chakki, right and near; the chulha, right and back. */
-const PLOT = { x: -1.2, z: -3.1, width: 1.3, depth: 1.0, rows: 4 };
+const PLOT = { x: -1.2, z: round(-3.1 + OFF), width: 1.3, depth: 1.0, rows: 4 };
 const rowZ = (r) => round(PLOT.z + PLOT.depth / 2 - ((r + 0.5) / PLOT.rows) * PLOT.depth);
 /** Where the channel comes into the plot, through a gap in its left side, dammed by a clod. */
 const GATE = [round(PLOT.x - PLOT.width / 2 - 0.05), 0, PLOT.z];
-const CHAKKI = { x: 1.45, z: -2.6 };
-const CHULHA = { x: 1.75, z: -3.8 };
-const BAKED = { x: 1.3, z: -3.5 };
+const CHAKKI = { x: 1.45, z: round(-2.6 + OFF) };
+const CHULHA = { x: 1.75, z: round(-3.8 + OFF) };
+const BAKED = { x: 1.3, z: round(-3.5 + OFF) };
 /** The spilt grains she finds, in front of the plot. */
-const GRAINS = { x: -0.2, z: -2.35 };
+const GRAINS = { x: -0.2, z: round(-2.35 + OFF) };
 /** The three lazy friends, in the shade by the cot at the back. */
-const LAZY = { cat: [-0.25, 0, -4.25], dog: [0.35, 0, -4.5], duck: [0.9, 0, -4.25] };
+const LAZY = { cat: [-0.25, 0, round(-4.25 + OFF)], dog: [0.35, 0, round(-4.5 + OFF)], duck: [0.9, 0, round(-4.25 + OFF)] };
 /** Where they all eat at the end: the plate in the middle, the hen behind it. */
-const PLATE = [0.4, 0, -3.05];
-const FEAST = { hen: [0.4, 0, -3.5], cat: [-0.1, 0, -2.95], dog: [1.02, 0, -3.4], duck: [0.72, 0, -2.55] };
+const PLATE = [0.4, 0, round(-3.05 + OFF)];
+const FEAST = { hen: [0.4, 0, round(-3.5 + OFF)], cat: [-0.1, 0, round(-2.95 + OFF)], dog: [1.02, 0, round(-3.4 + OFF)], duck: [0.72, 0, round(-2.55 + OFF)] };
 
 const props = [
   // The cot in the shade, behind the friends, and the tree over it.
-  { model: need('realcharpai'), position: '0.35 0 -5.15', rotation: '0 4 0', contact: false },
-  { model: need('realneem'), position: '3.4 0 -6.5', rotation: '0 35 0', scale: '0.85 0.85 0.85', contact: false },
+  // (The tree stands well to the right: nearer the middle its trunk and leaves crossed the story's word.)
+  { model: need('realcharpai'), position: at(0.35, 0, round(-5.15 + OFF)), rotation: '0 4 0', contact: false },
+  { model: need('realneem'), position: '4.9 0 -6.3', rotation: '0 35 0', scale: '0.85 0.85 0.85', contact: false },
   // Hay bales and a water pot about the yard.
-  { model: need('realhaybale'), position: '-2.6 0 -4.6', rotation: '0 70 0', contact: false },
-  { model: need('realhaybale'), position: '-3.4 0 -4.2', rotation: '0 100 0', contact: false },
-  { model: need('realhaybale'), position: '2.9 0 -2.2', rotation: '0 15 0', contact: false },
-  { model: need('realmatka'), position: '2.3 0 -3.5', rotation: '0 0 0', contact: false },
+  { model: need('realhaybale'), position: '-2.6 0 -5.2', rotation: '0 70 0', contact: false },
+  { model: need('realhaybale'), position: '-3.4 0 -4.8', rotation: '0 100 0', contact: false },
+  { model: need('realhaybale'), position: '3.0 0 -2.9', rotation: '0 15 0', contact: false },
+  { model: need('realmatka'), position: '2.3 0 -4.1', rotation: '0 0 0', contact: false },
 
   // The big field beyond the bund: wheat, gold, to the horizon.
   { build: 'wheatfield', params: { width: 44, depth: 16, gap: 0.5, height: 0.95, seed: 6 }, position: '0 0 -14.6', contact: false, castShadow: false,
@@ -117,7 +124,7 @@ const stage = {
   light: { sky: '#e6edf2', ground: '#b89470', intensity: 0.32 },
   fog: { color: '#eadfc8', near: 35, far: 140 },
   shadows: true,
-  shadow: { extent: 12, mapSize: 3072, centre: '0.2 0 -3.4', contactLift: 0.02, _comment: 'Tight round the yard, so the hen and the jobs throw sharp shadows.' },
+  shadow: { extent: 12, mapSize: 3072, centre: '0.2 0 -4', contactLift: 0.02, _comment: 'Tight round the yard, so the hen and the jobs throw sharp shadows.' },
   start: { position: '0 1.25 0.3', facing: 0 },
   props,
 };
@@ -126,8 +133,8 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 /* ------------------------------------------------------ the lesson -- */
 
 const WHERE = {
-  word: { x: 0.2, y: 2.6, z: -5.8, most: 0.6, widest: 4.0 },
-  hindi: { y: 1.95, height: 0.42 },
+  word: { x: -0.5, y: 2.6, z: -5.8, most: 0.6, widest: 4.0 },
+  hindi: { y: 1.86, height: 0.54 },
 };
 
 /** The animals, their sizes in metres tall, and the pieces of their own animation they use. */
@@ -352,7 +359,7 @@ put(...resting);
 const restIds = ids(resting);
 
 /* 1. Hello: the hen pecking about the yard, the three friends resting in the shade. */
-const HEN0 = [0.35, 0, -2.2];
+const HEN0 = [0.35, 0, round(-2.2 + OFF)];
 const hen1 = actor('hen', 'hen1', [still(HEN0, -30)], [{ t: 0, move: 'peck' }]);
 step(BEATS.hello.say, LENGTH.hello, { show: [...word(BEATS.hello), ...put(hen1), ...restIds, plotBare.id, ...yardEarly] });
 

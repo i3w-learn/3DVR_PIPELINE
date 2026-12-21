@@ -49,8 +49,8 @@ const LINE = {
   four: 'And Jill came tumbling after.',
 };
 
-/** Where the words hang: high over the front of the hill, above the children's heads all the way up. */
-const ROW = { x: HILL.x - 0.2, word: { y: 4.25, z: -5.2 }, caption: { y: 3.74, z: -5.15 }, hindi: { y: 3.37, z: -5.1 } };
+/** Where the words hang: in the open sky left of the hilltop, so the well, the tree and the children up there are never behind a word. */
+const ROW = { x: HILL.x - 3.0, word: { y: 3.45, z: -4.2 }, caption: { y: 2.97, z: -4.15 }, hindi: { y: 2.52, z: -4.1 } }; // hindi a little lower: at 2.6 its card touched the line above it
 
 const STEPS_OF_LESSON = [
   {
@@ -125,7 +125,7 @@ const stage = {
   fog: { color: '#e6dac6', near: 45, far: 170 },
   shadows: true,
   shadow: { extent: 13, mapSize: 3072, centre: `${HILL.x} 0 -6`, contactLift: 0.02, _comment: 'Round the hill from its foot to the well, so every shadow on it is sharp.' },
-  start: { position: '0 1.25 0.2', facing: 0 },
+  start: { position: '0 1.25 1.0', facing: 0, _comment: 'Where the teacher\'s laptop looks from: a step back, so the children at the foot of the hill are seen down to their feet. The child in the headset stands where they always do.' },
   props: [
     // The hill, its steps and its well (one ground with the flat land).
     { build: 'jackhill', contact: false, castShadow: false, position: '0 0 0', params: { texture: 'drymud', repeat: 34 } },
@@ -179,7 +179,7 @@ const { steps, add: step } = stepsFor(LESSON, tables, old);
 
 const objects = [];
 const ids = (things) => things.map((thing) => thing.id);
-const row = (id, text, ink, side) => keyWord(font, id, text, ink, { x: ROW.x, y: ROW.word.y, z: ROW.word.z, most: 0.55, widest: 4.2, side });
+const row = (id, text, ink, side) => keyWord(font, id, text, ink, { x: ROW.x, y: ROW.word.y, z: ROW.word.z, most: 0.55, widest: 3.3, side });
 
 const title = [
   ...row('wordTitle', 'JACK AND JILL', '#c0532d', '#5e2412'),
@@ -189,7 +189,7 @@ const title = [
 objects.push(...title);
 
 const verse = [LINE.one, LINE.two, LINE.three, LINE.four].map((text, i) =>
-  caption(`captionVerse${i + 1}`, text, ROW.x, 4.45 - i * 0.37, -5.15, 0.26));
+  caption(`captionVerse${i + 1}`, text, ROW.x, 3.62 - i * 0.34, -4.15, 0.22));
 objects.push(...verse);
 
 const bye = [

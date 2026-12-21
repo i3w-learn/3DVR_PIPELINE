@@ -1,6 +1,6 @@
 {
   "id": "streamride",
-  "_comment": "A stream through a village in the tropics: brown earth banks, palms and bamboo, reeds at the edge of the water, village houses set back. The child sits in a small rowing boat (the river lesson's boat) and the land slides past (travel.js `ride`). The boat and the oars ride with the child (`aboard`). The sun is high and to the left so the trees throw clear shadows across the banks and the water. Made for \"Row, Row, Row Your Boat\" (tools/build/rhymerowboat.js).",
+  "_comment": "A stream through a village in the tropics: red-brown earth banks, palms, bamboo and banana plants, dark mango trees and village houses set back, wooded hills all round. The child sits in a small rowing boat (the river lesson's boat) and the land slides past (travel.js `ride`). The boat and the oars ride with the child (`aboard`). The sun is high and to the left so the trees throw clear shadows across the banks and the water. Made for \"Row, Row, Row Your Boat\" (tools/build/rhymerowboat.js).",
   "sky": {
     "hdri": "cloudy.jpg",
     "intensity": 1,
@@ -67,6 +67,36 @@
       "scale": "1.4 1.4 1.4"
     },
     {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "-29.2 0.004 -30",
+      "_comment": "The bank: red-brown earth, not a yellow lawn.",
+      "params": {
+        "length": 150,
+        "width": 48,
+        "kerb": 0,
+        "surface": "earth",
+        "tint": "#9c6b4b",
+        "repeat": 30
+      }
+    },
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "29.2 0.004 -30",
+      "_comment": "The bank: red-brown earth, not a yellow lawn.",
+      "params": {
+        "length": 150,
+        "width": 48,
+        "kerb": 0,
+        "surface": "earth",
+        "tint": "#9c6b4b",
+        "repeat": 30
+      }
+    },
+    {
       "build": "planted",
       "position": "0 0 0",
       "contact": false,
@@ -92,8 +122,8 @@
       "contact": false,
       "castShadow": true,
       "params": {
-        "model": "realjungletreefar",
-        "spots": "-8.12 0.64 1.07 304, -8.76 -13.27 1.00 53, -7.33 -29.97 1.24 154"
+        "model": "realbananaplant",
+        "spots": "-6.21 0.64 1.07 304, -6.34 -13.27 1.00 53, -6.04 -29.97 1.24 154"
       }
     },
     {
@@ -102,18 +132,8 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "model": "realjungletreefar",
-        "spots": "-15.78 4.49 1.15 133, 14.27 5.75 1.44 227, -14.47 -3.32 1.33 157, 13.85 -4.94 1.10 317, -13.81 -14.37 1.15 29, 16.47 -13.82 1.31 37, -15.36 -22.51 1.45 346, 15.59 -22.59 1.33 175, -12.57 -31.39 1.36 358, 16.26 -33.46 1.16 233, -17.83 -41.63 1.47 136, 16.56 -40.38 1.13 103"
-      }
-    },
-    {
-      "build": "planted",
-      "position": "0 0 0",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "model": "realreeds",
-        "spots": "-4.10 1.97 0.99 81, 4.13 1.26 0.83 199, -3.93 -6.28 1.04 337, 4.15 -6.98 0.93 306, -4.04 -11.20 0.99 0, 4.00 -12.04 0.85 291, -3.74 -20.66 1.10 221, 4.12 -17.66 1.08 354, -3.73 -27.33 0.98 142, 3.95 -25.87 0.82 22, -3.98 -33.92 0.93 261, 3.95 -33.65 0.98 134"
+        "model": "realmangotreedeep",
+        "spots": "-15.52 -4.63 1.24 133, 14.51 -11.69 1.46 227, -14.64 -22.74 1.38 157, 14.23 -32.96 1.20 317"
       }
     },
     {
@@ -124,6 +144,22 @@
       "params": {
         "model": "realmudhouse",
         "spots": "-14.00 -9.00 0.85 90, 14.50 -21.00 0.85 -90, -15.00 -33.00 0.85 90"
+      }
+    },
+    {
+      "build": "hills",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 -15",
+      "_comment": "Wooded hills all round, so the land does not run flat to the edge of the world.",
+      "params": {
+        "radius": 78,
+        "count": 18,
+        "height": 13,
+        "width": 30,
+        "color": "#3f6a3a",
+        "haze": "#9fb49a",
+        "seed": 5
       }
     }
   ]

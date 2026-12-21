@@ -124,7 +124,8 @@ const WHERE = {
 };
 
 /** The step display: two steps, the back one higher; its middle 2.6 m ahead. */
-const STAND = { z: -2.35, width: 2.6, tiers: [[0.34, 0.42], [0.68, 0.42]] };
+/** Dark polished wood: on the pale wood it had, the brown ten-rupee notes were lost, wood on wood. */
+const STAND = { z: -2.15, width: 2.9, tiers: [[0.34, 0.5], [0.72, 0.5]], wood: '#3d2716', edge: '#22140a' };
 const DEEP = STAND.tiers.reduce((sum, [, d]) => sum + d, 0);
 /** Where a thing stands on step `row` (0 front, 1 back): the middle of that step's top. */
 const onStep = (row) => {
@@ -133,7 +134,7 @@ const onStep = (row) => {
   return { y: high, z: round(front - d / 2) };
 };
 /** Five across a step. */
-const ACROSS = [-0.98, -0.49, 0, 0.49, 0.98];
+const ACROSS = [-1.12, -0.56, 0, 0.56, 1.12];
 
 const INK = { title: '#7b2fb5', twos: '#c2410c', fives: '#be185d', tens: '#1d6b45' };
 
@@ -173,15 +174,15 @@ const LENGTH = { hello: 8000, intro: 7500, count: 2600, recap: 9500, bye: 6500 }
 
 /* ------------------------------------------------------ the groups -- */
 
-/** A pair of chappals: the library's pair, made a little big so it reads from the seat, leaning back on its step to face the child. */
-const CHAPPAL = { model: need('realchappal'), size: 0.37, lean: 52 };
+/** A pair of chappals: the library's pair, made twice life size so each pair reads as two chappals from the seat, leaning back on its step to face the child. */
+const CHAPPAL = { model: need('realchappal'), size: 0.5, lean: 55 };
 const chappalScale = round(CHAPPAL.size / Math.max(library.realchappal.width, library.realchappal.depth));
 
 /** A ten-rupee note, stood up on its step and leaning back, three times its real size. */
-const NOTE = { model: need('realnote10'), scale: 3.1, lean: -22 };
+const NOTE = { model: need('realnote10'), scale: 3.8, lean: -22 };
 
 /** The handprints on the wall: two rows of five, red kumkum and yellow haldi in turn. */
-const PRINT = { size: 0.5, rows: [1.66, 1.06], across: [-1.72, -0.86, 0, 0.86, 1.72], colours: ['#c8261e', '#e0a10b'] };
+const PRINT = { size: 0.62, rows: [1.7, 0.98], across: [-1.9, -0.95, 0, 0.95, 1.9], colours: ['#c8261e', '#e0a10b'] };
 
 /** Where group `i` (0–9) goes: the first five across the front or top row, the next five behind or below. */
 function group(run, i) {
@@ -222,7 +223,7 @@ const { steps, add: step } = stepsFor(LESSON, tables, old);
 
 const stand = {
   id: 'stand', build: 'tierstand', contact: false, position: at(0, 0, STAND.z),
-  params: { width: STAND.width, tiers: STAND.tiers.map(([h, d]) => `${h} ${d}`).join(', ') },
+  params: { width: STAND.width, tiers: STAND.tiers.map(([h, d]) => `${h} ${d}`).join(', '), wood: STAND.wood, edge: STAND.edge },
 };
 objects.push(stand);
 
@@ -259,6 +260,13 @@ for (const run of RUNS) {
 const done = sign('Done', 'WELL DONE', 'शाबाश', INK.title);
 objects.push(...done);
 step(BYE, LENGTH.bye, { show: [...ids(done), stand.id] });
+
+// `stepsFor` remembers a step's fitted length by its sentence, and "Ten." and "Twenty." are said in more than one run,
+// each with its own clip. Give every step back the length its own place in the lesson had, so a rebuild changes nothing.
+steps.forEach((made, i) => {
+  const was = old?.steps?.[i];
+  if (was && was.script?.en === made.script.en && was.audio === made.audio) made.duration = was.duration;
+});
 
 /** The checker allows a place four different models; this square has more. */
 const BUDGET = {

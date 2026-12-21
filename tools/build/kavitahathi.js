@@ -50,11 +50,13 @@ const lineSay = (l) => ({ hi: l.hi, en: `${l.roman.replace(/[?!]$/, '')} — ${l
 
 /** The road, and the girl's side of it. */
 const ROAD_Z = -7.6;
-const GIRL = { x: 3.5, z: -3.7, facing: -105 };
-const TABLE = { x: 2.55, z: -3.9 };
-const CHAIR = { x: -0.2, z: -5.25 };
-/** The words: a little to the left, in front. */
-const ROW = { x: -2.1, word: { y: 2.5, z: -4.6 }, caption: { y: 1.98, z: -4.5 }, hindi: { y: 1.6, z: -4.45 } };
+/** Everything on the girl's side is this far left of where it was first laid out, so she and the table are well inside the view and not at its right edge. */
+const DX = -0.8;
+const GIRL = { x: 3.5 + DX, z: -3.7, facing: -105 };
+const TABLE = { x: 2.55 + DX, z: -3.9 };
+const CHAIR = { x: -0.2 + DX, z: -5.25 };
+/** The words: a little to the left, in front, high enough to clear the elephant's howdah as he walks past; the far side of the street is left open behind them, so they stand against the sky. */
+const ROW = { x: -2.0, word: { y: 2.86, z: -4.6 }, caption: { y: 2.32, z: -4.5 }, hindi: { y: 1.9, z: -4.45 } };
 
 /* -------------------------------------------------------- the elephant -- */
 
@@ -79,18 +81,19 @@ function elephant(key, path, play = [[0, 'walk']], more = {}) {
 const dress = (key) => ({ id: `jhool${key}`, build: 'jhool', contact: false, position: '0 0 0', params: { on: `hathi${key}` } });
 
 /** Where he stands to eat, facing the table; and on the chair. */
-const EAT = { x: 1.35, z: -5.35, yaw: 55 };
-const SEAT = { x: 1.3, z: -5.4 };
+const EAT = { x: 1.35 + DX, z: -5.35, yaw: 55 };
+const SEAT = { x: 1.3 + DX, z: -5.4 };
 
 const STEPS = [
   {
     key: 'Hello', title: true, act: 'hello', look: [-6, ROAD_Z],
     say: { hi: 'नमस्ते बच्चो! आओ, एक कविता बोलें: हाथी राजा कहाँ चले।', en: 'Hello kids! Let\'s say a Hindi poem: Haathi raja kahaan chale — King Elephant, where are you going?' },
-    hathi: elephant('Hello', [[0, -17, ROAD_Z], [12, -8.5, ROAD_Z, { yaw: 90 }]]),
+    // He is already in sight down the road when the lesson opens, and walks nearer through the greeting.
+    hathi: elephant('Hello', [[0, -11.5, ROAD_Z], [11, -6, ROAD_Z, { yaw: 90 }], [16, -6, ROAD_Z, { yaw: 90 }]]),
   },
   {
     key: 'King', word: 'KING', hindi: 'हाथी राजा', ink: '#ffd23f', side: '#b88a00', line: LINE.one, act: 'look', look: [-2, ROAD_Z],
-    hathi: elephant('King', [[0, -8.5, ROAD_Z, { yaw: 90 }], [7.5, -1.2, ROAD_Z, { yaw: 90, stop: true }], [12, -1.2, ROAD_Z, { yaw: 90, stop: true }]], [[0, 'walk'], [7.3, 'stand']], { calls: 7.8 }),
+    hathi: elephant('King', [[0, -6, ROAD_Z, { yaw: 90 }], [7.5, -1.2, ROAD_Z, { yaw: 90, stop: true }], [12, -1.2, ROAD_Z, { yaw: 90, stop: true }]], [[0, 'walk'], [7.3, 'stand']], { calls: 7.8 }),
   },
   {
     key: 'Trunk', word: 'TRUNK', hindi: 'सूँड', ink: '#c9b8a0', side: '#6f5a40', line: LINE.two, act: 'clap', look: [-0.2, ROAD_Z],
@@ -100,7 +103,7 @@ const STEPS = [
   {
     key: 'Home', word: 'HOME', hindi: 'घर', ink: '#ff9e80', side: '#c4502e', line: LINE.three, act: 'usher', look: [EAT.x, EAT.z],
     // The girl calls; he turns off the road and comes to her door.
-    hathi: elephant('Home', [[0, -1.2, ROAD_Z, { yaw: 90, stop: true }], [1.2, -1.2, ROAD_Z, { yaw: 90, stop: true }], [4.5, 0.1, -6.9], [7.5, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }], [12, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }]],
+    hathi: elephant('Home', [[0, -1.2, ROAD_Z, { yaw: 90, stop: true }], [1.2, -1.2, ROAD_Z, { yaw: 90, stop: true }], [4.5, 0.1 + DX, -6.9], [7.5, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }], [12, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }]],
       [[0, 'stand'], [1.1, 'walk'], [7.3, 'stand']]),
   },
   {
@@ -113,7 +116,7 @@ const STEPS = [
     // He backs up over the chair and lets himself down on it, nose up.
     hathi: elephant('Chair', [
       [0, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }], [0.8, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }],
-      [3.2, 2.5, -6.0, { yaw: 90, stop: true }], [5.4, SEAT.x, SEAT.z, { yaw: 90, stop: true }],
+      [3.2, 2.5 + DX, -6.0, { yaw: 90, stop: true }], [5.4, SEAT.x, SEAT.z, { yaw: 90, stop: true }],
       [6.6, SEAT.x, SEAT.z, { yaw: 90, pitch: -9, y: -0.2, stop: true }], [12, SEAT.x, SEAT.z, { yaw: 90, pitch: -9, y: -0.2, stop: true }],
     ], [[0, 'stand'], [0.8, 'walk'], [5.3, 'stand']]),
     chair: 'still',
@@ -166,27 +169,29 @@ const stage = {
     { build: 'path', position: `0 0.012 ${ROAD_Z}`, rotation: '0 90 0', contact: false, castShadow: false, params: { length: 44, width: 4.4, kerb: 0.1, surface: 'asphalt', repeat: 10, lane: true } },
     // The far side of the street.
     { model: 'realshophouse', position: `-10 0 ${ROAD_Z - 7}`, rotation: '0 0 0', contact: false },
-    { model: 'realoldhouse', position: `-1.5 0 ${ROAD_Z - 7.2}`, rotation: '0 0 0', contact: false },
+    // The old house stands well back, across an open yard behind a low wall: a house right on the road here stood behind the words, and they could not be read against it.
+    { model: 'realoldhouse', position: `-2.5 0 ${ROAD_Z - 19}`, rotation: '0 0 0', contact: false },
+    { model: 'realyardwall', position: `-4.9 0 ${ROAD_Z - 4}`, rotation: '0 0 0', contact: false },
+    { model: 'realyardwall', position: `1.36 0 ${ROAD_Z - 4}`, rotation: '0 0 0', contact: false },
     { model: 'realbrickshop', position: `8 0 ${ROAD_Z - 7}`, rotation: '0 0 0', contact: false },
     { model: 'realverandahouse', position: `17 0 ${ROAD_Z - 6.5}`, rotation: '0 0 0', contact: false },
     // The girl's house on the right, and the grocery on the left.
     { model: 'realverandahouse', position: '8.6 0 -3.4', rotation: '0 -90 0', scale: '1.1 1.1 1.1', contact: false },
-    { model: 'realdooropen', position: `${GIRL.x + 0.6} 0 ${GIRL.z}`, rotation: '0 -90 0', contact: false, _comment: 'The girl\'s own front door, open behind her.' },
     { model: 'realrangoli', position: `${GIRL.x - 0.2} 0.01 ${GIRL.z + 0.3}`, rotation: '0 0 0', scale: '1.6 1 1.6', contact: false, castShadow: false },
     { model: 'realgamla', position: `${GIRL.x + 0.7} 0 ${GIRL.z - 1.2}`, contact: false },
-    { model: 'realgamla', position: `${GIRL.x + 0.7} 0 ${GIRL.z + 1.4}`, contact: false },
+    { model: 'realgamla', position: `${GIRL.x + 1.3} 0 ${GIRL.z - 2.3}`, contact: false },
     { model: 'realchowki', position: `${TABLE.x} 0 ${TABLE.z}`, rotation: '0 70 0', contact: false },
-    { model: 'realkiranashop', position: '-8.5 0 -2.5', rotation: '0 90 0', contact: false },
+    { model: 'realkiranashop', position: '-9.6 0 -3.2', rotation: '0 90 0', contact: false },
     { model: 'realroadlight', position: `4.8 0 ${ROAD_Z + 2.6}`, rotation: '0 -90 0', contact: false },
-    { model: 'realneem', position: `-5 0 ${ROAD_Z - 4.2}`, rotation: '0 30 0', scale: '0.8 0.8 0.8', contact: false, castShadow: false },
+    { model: 'realneem', position: `4.2 0 ${ROAD_Z - 9}`, rotation: '0 30 0', scale: '0.7 0.7 0.7', contact: false, castShadow: false },
     { model: 'realbicycle', position: '-4.6 0 -3.6', rotation: '0 15 0', contact: false },
     { model: 'realyardwall', position: '-6.26 0 7', rotation: '0 180 0', contact: false },
     { model: 'realyardwall', position: '0 0 7', rotation: '0 180 0', contact: false },
     { model: 'realyardwall', position: '6.26 0 7', rotation: '0 180 0', contact: false },
     { model: 'realflatsfive', position: '-4 0 22', rotation: '0 180 0', castShadow: false, contact: false },
-    { model: 'realflatsfive', position: '-6 0 -34', rotation: '0 0 0', castShadow: false, contact: false },
+    { model: 'realflatsfive', position: '30 0 -46', rotation: '0 -25 0', castShadow: false, contact: false },
     { model: 'realflatsfive', position: '24 0 -20', rotation: '0 -60 0', castShadow: false, contact: false },
-    { model: 'realflatsfive', position: '-26 0 -12', rotation: '0 70 0', castShadow: false, contact: false },
+    { model: 'realflatsfive', position: '-30 0 -3', rotation: '0 82 0', castShadow: false, contact: false },
   ],
 };
 
@@ -216,14 +221,14 @@ const girl = {
 objects.push(girl);
 
 const title = [
-  ...keyWord(font, 'wordTitle', 'ELEPHANT', '#c9b8a0', { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: '#6f5a40', widest: 3 }),
-  caption('captionTitle', 'हाथी राजा कहाँ चले', ROW.x, ROW.caption.y, ROW.caption.z, 0.3),
+  ...keyWord(font, 'wordTitle', 'ELEPHANT', '#ffb347', { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: '#a3561a', widest: 3.2 }),
+  caption('captionTitle', 'हाथी राजा कहाँ चले', ROW.x, ROW.caption.y, ROW.caption.z, 0.34),
   hindiCard('hindiTitle', 'हाथी', ROW.x, ROW.hindi.y, ROW.hindi.z),
 ];
 objects.push(...title);
 
 const verse = [[LINE.one, LINE.two], [LINE.three, LINE.four], [LINE.five, LINE.six]].map(([a, b], i) =>
-  caption(`captionVerse${i + 1}`, `${a.hi} ${b.hi}`, ROW.x, 2.45 - i * 0.36, -4.5, 0.25));
+  caption(`captionVerse${i + 1}`, `${a.hi} ${b.hi}`, ROW.x, 2.9 - i * 0.38, -4.5, 0.27));
 objects.push(...verse);
 
 for (const s of STEPS) {
@@ -253,7 +258,7 @@ for (const s of STEPS) {
   if (s.word) {
     const named = [
       ...keyWord(font, `word${s.key}`, s.word, s.ink, { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: s.side, widest: 3 }),
-      caption(`caption${s.key}`, s.captionText ?? s.line.hi, ROW.x, ROW.caption.y, ROW.caption.z),
+      caption(`caption${s.key}`, s.captionText ?? s.line.hi, ROW.x, ROW.caption.y, ROW.caption.z, 0.32),
       hindiCard(`hindi${s.key}`, s.hindi, ROW.x, ROW.hindi.y, ROW.hindi.z),
     ];
     objects.push(...named);

@@ -115,7 +115,7 @@ const STEPS = [
     },
   },
   {
-    act: 'island', word: 'ISLAND', hindi: 'द्वीप', length: 9000, spot: [ISLAND.x - 8, ISLAND.z + 6], over: 40,
+    act: 'island', word: 'ISLAND', hindi: 'द्वीप', length: 9000, spot: [ISLAND.x + 22, ISLAND.z - 14], over: 24, widest: 0.3, nameSpot: [-214, -255],
     say: {
       en: 'This is an island. It is land with water all around it. A lighthouse stands on it.',
       hi: 'यह द्वीप है। इसके चारों ओर पानी है, और बीच में ज़मीन। इस पर एक प्रकाश-स्तंभ खड़ा है।',
@@ -238,7 +238,8 @@ function pointOut(step) {
   const key = cap(step.act);
   return [
     { id: `arrow${key}`, build: 'partarrow', contact: false, castShadow: false, params: { length: Number(n3(long)), from: 90 }, position: at(x, tip, z) },
-    ...name(key, { ...step, colour: FORM_COLOURS[step.act] }, nearer([x, tip + long * 1.16 + ARROW.room * far, z])),
+    // The island is at the edge of what a flat screen shows: its name hangs a little to the right of its arrow (`nameSpot`), so all of it is in view.
+    ...name(key, { ...step, colour: FORM_COLOURS[step.act] }, nearer([step.nameSpot?.[0] ?? x, tip + long * 1.16 + ARROW.room * far, step.nameSpot?.[1] ?? z])),
   ];
 }
 

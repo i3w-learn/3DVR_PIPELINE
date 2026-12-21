@@ -1,6 +1,6 @@
 {
   "id": "railplatform",
-  "_comment": "The platform of a small-town railway station (रेलवे प्लेटफ़ॉर्म): the place the naming words lesson is taught in. The child stands on grey stone paving with a white edge and a yellow line in front; two lines of track cross the view and a goods engine stands on the far one to the right. Tin-roofed platform sheds with benches either side, lamp posts, passengers waiting; the station building behind. Over the line: a fence, the town road, a school in its compound (SCHOOL on its front) with a flag, and a children's park with trees, a slide and a bench; shops and flats beyond. The children, the ball and what they do on each step are `wordfolk` (app/src/builders/wordfolk.js). WRITTEN BY tools/build/namingwords.js: change the place there, not here.",
+  "_comment": "The platform of a small-town railway station (रेलवे प्लेटफ़ॉर्म): the place the naming words lesson is taught in. The child stands on grey stone paving with a white edge and a yellow line in front; two lines of track cross the view and a goods engine stands on the far one to the right. Tin-roofed platform sheds with benches either side, lamp posts, passengers waiting; the station building behind. Over the line: a fence, the town road, a school in its compound (SCHOOL on its front) with a flag, and a children's park on a patch of grass with trees, a big slide, swings, a see-saw and a bench; shops and flats beyond. The children, the ball and what they do on each step are `wordfolk` (app/src/builders/wordfolk.js). WRITTEN BY tools/build/namingwords.js: change the place there, not here.",
   "sky": {
     "hdri": "field.jpg",
     "intensity": 0.34,
@@ -266,16 +266,16 @@
     },
     {
       "build": "path",
-      "position": "0 0 -17",
+      "position": "-21.2 0 -17",
       "rotation": "0 90 0",
       "contact": false,
       "castShadow": false,
       "params": {
-        "length": 90,
+        "length": 49,
         "width": 6,
         "kerb": 0.12,
         "surface": "asphalt",
-        "repeat": 30
+        "repeat": 16
       }
     },
     {
@@ -314,67 +314,89 @@
       "contact": false
     },
     {
-      "model": "realfence",
-      "position": "5.9 0 -19.8",
-      "rotation": "0 0 0",
-      "scale": "1.8 0.9 1",
+      "build": "path",
+      "position": "9.9 0.012 -18.9",
+      "rotation": "0 90 0",
+      "contact": false,
       "castShadow": false,
-      "contact": false
-    },
-    {
-      "model": "realfence",
-      "position": "11.1 0 -19.8",
-      "rotation": "0 0 0",
-      "scale": "1.8 0.9 1",
-      "castShadow": false,
-      "contact": false
+      "params": {
+        "length": 13.2,
+        "width": 10.4,
+        "kerb": 0.1,
+        "surface": "grass",
+        "repeat": 7
+      }
     },
     {
       "model": "realmangotreedeep",
-      "position": "5.3 0 -27",
+      "position": "5.9 0 -21.5",
       "rotation": "0 30 0",
       "contact": false
     },
     {
       "model": "realneem",
-      "position": "12.9 0 -25.5",
+      "position": "13.3 0 -20.5",
       "rotation": "0 -20 0",
       "scale": "0.8 0.8 0.8",
       "contact": false
     },
     {
       "model": "realmangotreedeep",
-      "position": "9.5 0 -30.5",
+      "position": "9.9 0 -24.9",
       "rotation": "0 120 0",
       "castShadow": false,
       "contact": false
     },
     {
       "build": "slide",
-      "position": "7 0 -21.5",
-      "rotation": "0 70 0",
+      "position": "5.9 0 -16.8",
+      "rotation": "0 65 0",
       "params": {
-        "height": 1.7,
-        "length": 3
+        "height": 2.9,
+        "length": 4.8
+      },
+      "contact": false
+    },
+    {
+      "build": "swing",
+      "position": "10.2 0 -17.5",
+      "rotation": "0 0 0",
+      "params": {
+        "width": 4,
+        "height": 2.9,
+        "seats": 2,
+        "sway": 22,
+        "frame": "#1f6fd0",
+        "seat": "#e8452f"
+      },
+      "contact": false
+    },
+    {
+      "build": "seesaw",
+      "position": "13.7 0 -16.1",
+      "rotation": "0 15 0",
+      "params": {
+        "length": 3.2,
+        "pivotHeight": 0.6
       },
       "contact": false
     },
     {
       "model": "realparkbench",
-      "position": "11.1 0 -21",
+      "position": "13.4 0 -18.9",
       "rotation": "0 -20 0",
       "contact": false
     },
     {
       "model": "realflatsfive",
-      "position": "-22 0 -38",
-      "rotation": "0 15 0",
+      "position": "-46 0 -34",
+      "rotation": "0 50 0",
       "castShadow": false,
       "contact": false
     },
     {
       "model": "realshophouse",
-      "position": "3 0 -27",
+      "position": "3.2 0 -32.5",
       "rotation": "0 0 0",
       "contact": false
     },
@@ -386,8 +408,8 @@
     },
     {
       "model": "realflatsfive",
-      "position": "14 0 -42",
-      "rotation": "0 -10 0",
+      "position": "46 0 -36",
+      "rotation": "0 -50 0",
       "castShadow": false,
       "contact": false
     },
@@ -402,7 +424,7 @@
       "position": "0 0 0",
       "params": {
         "acts": "hello teacher doctor cow dog school park bag ball bye",
-        "plan": "{\"acts\":{\"hello\":[{\"who\":\"girl\",\"x\":-0.5,\"z\":-2.7,\"face\":8,\"do\":\"wave\"},{\"who\":\"boy\",\"x\":0.5,\"z\":-2.8,\"face\":-8,\"do\":\"wave\"}],\"teacher\":[],\"doctor\":[],\"cow\":[{\"who\":\"girl\",\"x\":-1.9,\"z\":-2.4,\"face\":40,\"do\":\"point\",\"at\":[0.2,1,-4.4],\"from\":3,\"to\":6.5}],\"dog\":[{\"who\":\"boy\",\"x\":1.3,\"z\":-2.5,\"face\":-40,\"do\":\"stand\",\"at\":[-0.2,0.3,-3.3]}],\"school\":[],\"park\":[{\"who\":\"girl2\",\"x\":7.9,\"z\":-20.6,\"face\":-10,\"do\":\"happy\",\"from\":0.5},{\"who\":\"boy2\",\"x\":9.4,\"z\":-20.9,\"face\":-25,\"do\":\"wave\"}],\"bag\":[{\"who\":\"boy\",\"x\":-1.6,\"z\":-3,\"face\":-60,\"do\":\"point\",\"at\":[-2.75,0.65,-3.9],\"hand\":-1,\"from\":1.2}],\"ball\":[{\"who\":\"boy\",\"x\":-1.3,\"z\":-3,\"face\":80,\"do\":\"kick\",\"from\":1.2}],\"bye\":[{\"who\":\"girl2\",\"x\":-1.3,\"z\":-3.2,\"face\":15,\"do\":\"wave\"},{\"who\":\"girl\",\"x\":-0.45,\"z\":-2.9,\"face\":6,\"do\":\"wave\"},{\"who\":\"boy\",\"x\":0.42,\"z\":-2.95,\"face\":-6,\"do\":\"wave\"},{\"who\":\"boy2\",\"x\":1.25,\"z\":-3.25,\"face\":-15,\"do\":\"wave\"}]},\"ball\":{\"from\":[-1.06,-2.96],\"to\":[2.4,-3.7],\"time\":2.8}}"
+        "plan": "{\"acts\":{\"hello\":[{\"who\":\"girl\",\"x\":-0.5,\"z\":-2.7,\"face\":8,\"do\":\"wave\"},{\"who\":\"boy\",\"x\":0.5,\"z\":-2.8,\"face\":-8,\"do\":\"wave\"}],\"teacher\":[],\"doctor\":[],\"cow\":[{\"who\":\"girl\",\"x\":-1.9,\"z\":-2.4,\"face\":40,\"do\":\"point\",\"at\":[0.2,1,-4.4],\"from\":3,\"to\":6.5}],\"dog\":[{\"who\":\"boy\",\"x\":1.3,\"z\":-2.5,\"face\":-40,\"do\":\"stand\",\"at\":[-0.2,0.3,-3.3]}],\"school\":[],\"park\":[{\"who\":\"girl2\",\"x\":8.6,\"z\":-15.3,\"face\":-15,\"do\":\"happy\",\"from\":0.5},{\"who\":\"boy2\",\"x\":12.1,\"z\":-15.4,\"face\":-30,\"do\":\"wave\"}],\"bag\":[{\"who\":\"boy\",\"x\":0.85,\"z\":-2.9,\"face\":-70,\"do\":\"point\",\"at\":[-0.25,0.3,-3.2],\"hand\":-1,\"from\":1.2}],\"ball\":[{\"who\":\"boy\",\"x\":-1,\"z\":-2.9,\"face\":80,\"do\":\"kick\",\"from\":1.2}],\"bye\":[{\"who\":\"girl2\",\"x\":-1.3,\"z\":-3.2,\"face\":15,\"do\":\"wave\"},{\"who\":\"girl\",\"x\":-0.45,\"z\":-2.9,\"face\":6,\"do\":\"wave\"},{\"who\":\"boy\",\"x\":0.42,\"z\":-2.95,\"face\":-6,\"do\":\"wave\"},{\"who\":\"boy2\",\"x\":1.25,\"z\":-3.25,\"face\":-15,\"do\":\"wave\"}]},\"ball\":{\"from\":[-0.76,-2.86],\"to\":[0.9,-3],\"time\":2.8}}"
       },
       "contact": false
     }

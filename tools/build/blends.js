@@ -139,10 +139,11 @@ const ACTS = ['hello', ...BLENDS.map((b) => b.act), 'bye'];
 
 const FAR = { castShadow: false, contact: false };
 const props = [
-  // Bare grey-brown earth all round: no grass.
+  // Bare sun-dried earth all round: no grass. (A light warm brown: the darker brown it was made the whole near view one heavy dark
+  // band, and the frog, the crab and the shadows were lost on it.)
   {
     build: 'path', position: at(0, 0, -2), contact: false, castShadow: false,
-    params: { length: 40, width: 40, kerb: 0, surface: 'sand', tint: '#a5927a', repeat: 30 },
+    params: { length: 40, width: 40, kerb: 0, surface: 'sand', tint: '#c9b594', repeat: 30 },
   },
   // The pond: muddy edges, reeds, lily pads.
   {
@@ -162,9 +163,8 @@ const props = [
   { model: need('realneem'), position: at(SHRINE.x + 2.6, 0, SHRINE.z - 1.6), rotation: '0 35 0', scale: '0.85 0.85 0.85', contact: false },
   { model: need('realclaypot'), position: at(SHRINE.x - 1.2, 0, SHRINE.z + 0.9), rotation: '0 40 0', contact: false },
 
-  // Off to the right, a rope cot and a buffalo; to the left behind the pond, a hand pump.
+  // Off to the right, a rope cot; to the left behind the pond, a hand pump. (A buffalo stood here too: under the neem it was a flat black shape.)
   { model: need('realcharpai'), position: at(6.2, 0, -3.4), rotation: '0 -70 0', contact: false },
-  { model: need('realbuffalo'), position: at(9.5, 0, -10.5), rotation: '0 -60 0', contact: false },
   { model: need('realhandpump'), position: at(-6.6, 0, -9.8), rotation: '0 40 0', contact: false },
 
   // The railway behind the pond, up on its earth bank.
@@ -199,7 +199,7 @@ const stage = {
   _comment:
     'A village pond by the railway line (रेल वाली पोखर): the place the blends lesson is taught in. ' +
     'The child stands on bare earth at the pond\'s near bank: the pond in front and to the left with muddy edges, reeds and lily pads; a jute mat to the right where the children keep their things; ' +
-    'a little whitewashed stone platform with an orange flag under a neem, a rope cot and a buffalo further right; a hand pump beyond the pond. Behind the pond the railway line runs across the view on its earth bank, and the village and palms beyond. Mud houses and walls behind the child. ' +
+    'a little whitewashed stone platform with an orange flag under a neem, a rope cot further right; a hand pump beyond the pond. Behind the pond the railway line runs across the view on its earth bank, and the village and palms beyond. Mud houses and walls behind the child. ' +
     'The children and what they do on each step are `wordfolk` (app/src/builders/wordfolk.js). ' +
     'WRITTEN BY tools/build/blends.js: change the place there, not here.',
   sky: { hdri: 'field.jpg', intensity: 0.34, turn: -116 },
@@ -391,7 +391,7 @@ const BUDGET = {
   triangles: 280000,
   drawCalls: 330,
   why:
-    'A village pond by a railway line is known by its things: the pond with reeds, the line with a train on it, a shrine under a neem, a mat, a cot, a buffalo, mud houses and palms. ' +
+    'A village pond by a railway line is known by its things: the pond with reeds, the line with a train on it, a shrine under a neem, a mat, a cot, mud houses and palms. ' +
     'The checker adds up every step\'s things at once (the frog, the crab, the snake, the train and the things on the mat are never on screen together), and twice for the sun\'s shadows. ' +
     'The train is the heaviest step: an engine and two coaches, about 45,000 triangles, far off and in no shadow. Measured in the browser a step draws 60,000 to 100,000 triangles. ' +
     'The draw calls are counted the same way, for every step\'s letters at once (each letter of each word is its own solid piece, so that the first two can slide); a step shows one word.',

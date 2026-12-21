@@ -72,8 +72,9 @@ const FOLK = {
   ],
   cat: [{ who: 'girl', x: -0.2, z: -2.7, face: -55, do: 'point', at: [LEDGE.x, LEDGE.high + 0.2, LEDGE.z], hand: -1, from: 2.6 }],
   rules: [
-    { who: 'girl', x: -1.3, z: -3.1, face: 10, do: 'stand' },
-    { who: 'boy', x: 1.3, z: -3.1, face: -10, do: 'stand' },
+    // The girl stands clear of the ledge, so the cat on it is seen beside her and not behind her head.
+    { who: 'girl', x: -0.6, z: -3.0, face: 10, do: 'stand' },
+    { who: 'boy', x: 1.1, z: -3.1, face: -10, do: 'stand' },
   ],
   bird: [{ who: 'girl', x: 0.4, z: -2.7, face: 40, do: 'point', at: [2.3, 1.3, -4.6], hand: 1, from: 2.2 }],
   runs: [
@@ -89,8 +90,9 @@ const FOLK = {
     { who: 'girl', x: 1.6, z: -3.3, face: -80, do: 'clap', from: 3.6 },
   ],
   camel: [
-    { who: 'girl', x: -0.6, z: -2.6, face: 0, do: 'stand', at: [0, 1.4, -8.5] },
-    { who: 'boy', x: 0.6, z: -2.7, face: 0, do: 'stand', at: [0, 1.4, -8.5] },
+    // Well apart, so the camel is seen walking past between them.
+    { who: 'girl', x: -1.7, z: -2.6, face: 0, do: 'stand', at: [0, 1.4, -7.2] },
+    { who: 'boy', x: 1.7, z: -2.7, face: 0, do: 'stand', at: [0, 1.4, -7.2] },
   ],
   bye: [
     { who: 'girl', x: -0.55, z: -2.8, face: 8, do: 'wave' },
@@ -170,17 +172,23 @@ const props = [
   { model: need('realcharpai'), position: at(-6.0, 0, -3.2), rotation: '0 70 0', contact: false },
 
   // Sandstone houses all round the square, two and three floors, with balconies.
-  house(-7, -15, 0, 3, 9),
-  house(3, -15.5, 0, 2, 8),
-  house(12, -14, -15, 3, 8),
+  // The two in front stand apart, with a street running away between them to a low house and the fort:
+  // the sentence hangs over that gap, against the sky, where its letters can be read (over a wall of the same brown they could not).
+  house(-13.5, -16.5, 12, 2, 9),
+  house(1.5, -25, 0, 1, 11),
+  house(14, -16, -15, 2, 8),
   house(-15, -6, 80, 2, 10),
   house(15, -3, -90, 2, 10),
-  house(-14, 6, 100, 3, 9),
+  // Two floors, not three: a taller house here laid its shadow over the ground at the child's feet.
+  house(-14, 6, 100, 2, 9),
   house(13.5, 7, -100, 2, 9),
   house(-5, 13, 180, 2, 10),
   house(6, 13, 180, 3, 9),
   // The fort's walls up on the hill beyond, for a desert town's skyline.
   { build: 'wall', position: at(0, 0, -34), params: { length: 60, height: 7, thickness: 1.2, pillarEvery: 8, gate: 0, wall: '#c89a55', trim: '#a87b3c' }, ...FAR },
+
+  // Strings of little flags from house to house, high over the street: the colour in a square that is otherwise all one stone.
+  { build: 'flagline', position: at(0, 0, 0), ...FAR, params: { poles: false, height: 7, sag: 0.03, lines: '-9.5 -11.5, 10.5 -11.5' } },
 
   // The sun, high and hot, over the square to the front left.
   { build: 'sundisc', position: at(...SUN), params: { radius: 2.2, color: '#ffe066', rays: 12 }, ...FAR },
@@ -336,12 +344,12 @@ const WITH = {
     calls: 6.4,
   }, { sound: 'parrot.mp3' })],
   // The camel walks slowly across the square, left to right, behind the children.
-  camel: () => [actor('camel', 'realcamel', 2.6, {
+  camel: () => [actor('camel', 'realcamel', 3.0, {
     path: [
-      { t: 0, at: [-8.5, 0, -8.6], yaw: 90 },
-      { t: 2.2, at: [-6.6, 0, -8.6], yaw: 90 },
-      { t: 14, at: [6.6, 0, -8.6], yaw: 90 },
-      { t: 40, at: [30, 0, -8.6], yaw: 90 },
+      { t: 0, at: [-8.5, 0, -7.2], yaw: 90 },
+      { t: 2.2, at: [-6.6, 0, -7.2], yaw: 90 },
+      { t: 14, at: [6.6, 0, -7.2], yaw: 90 },
+      { t: 40, at: [30, 0, -7.2], yaw: 90 },
     ],
     moves: { walk: { clip: 'Armature|WalkCycle', speed: 0.9 } },
     play: [{ t: 0, move: 'walk' }],

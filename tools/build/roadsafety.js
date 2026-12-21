@@ -32,7 +32,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { CROSSING, LANES, LIGHT, PATHS, ROAD, VEHICLES, waitAt } from '../../app/src/builders/road-plan.js';
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
+import { letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
 import { lakeroad } from '../lib/lakeroad.js';
 import { LIBRARY_FILE, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
@@ -137,54 +137,54 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
  * hangs. `spot` is the middle of the word's letters at their feet; the
  * Hindi card is under them. `tall` is how tall the letters are.
  */
-const BESIDE_LIGHT = { x: 3.5, y: 3.25, z: LIGHT.z - 0.3, tall: 0.68 };
+const BESIDE_LIGHT = { x: 4.3, y: 3.25, z: LIGHT.z - 0.3, tall: 0.68 };
 const OVER_CROSSING = { x: CROSSING.x, y: 2.75, z: ROAD.z - 0.4, tall: 0.5 };
-const TITLE = { x: 4.4, y: 3.5, z: LIGHT.z - 0.6, tall: 0.72 };
+const TITLE = { x: 5.1, y: 3.5, z: LIGHT.z - 0.6, tall: 0.72 };
 const scooterAt = waitAt('near', [VEHICLES.scooter.long]);
 
 const STEPS = [
   {
-    word: 'ROAD SAFETY', hindi: 'सड़क सुरक्षा', color: '#1565c0', spot: TITLE, length: 8000,
+    word: 'ROAD SAFETY', hindi: 'सड़क सुरक्षा', color: '#5cc8ff', spot: TITLE, length: 8000,
     say: { en: 'Hello kids! Today we will learn how to stay safe on the road.', hi: 'नमस्ते बच्चो! आज हम सीखेंगे कि सड़क पर सुरक्षित कैसे रहें।' },
   },
   {
-    word: 'TRAFFIC LIGHT', hindi: 'ट्रैफ़िक लाइट', color: '#37474f', spot: BESIDE_LIGHT, length: 9500,
+    word: 'TRAFFIC LIGHT', hindi: 'ट्रैफ़िक लाइट', color: '#ffffff', spot: BESIDE_LIGHT, length: 9500,
     say: { en: 'This is a traffic light. It has three lights: red, yellow and green.', hi: 'यह ट्रैफ़िक लाइट है। इसमें तीन बत्तियाँ हैं: लाल, पीली और हरी।' },
   },
   {
-    word: 'STOP', hindi: 'रुको', color: '#d32f2f', spot: BESIDE_LIGHT, length: 8000,
+    word: 'STOP', hindi: 'रुको', color: '#ff4336', spot: BESIDE_LIGHT, length: 8000,
     say: { en: 'Red light means stop. All the cars stop.', hi: 'लाल बत्ती का मतलब है — रुको। सारी गाड़ियाँ रुक जाती हैं।' },
   },
   {
-    word: 'GET READY', hindi: 'तैयार', color: '#e09a00', spot: BESIDE_LIGHT, length: 6500,
+    word: 'GET READY', hindi: 'तैयार', color: '#ffd21f', spot: BESIDE_LIGHT, length: 6500,
     say: { en: 'Yellow light means get ready.', hi: 'पीली बत्ती का मतलब है — तैयार हो जाओ।' },
   },
   {
-    word: 'GO', hindi: 'चलो', color: '#2e7d32', spot: BESIDE_LIGHT, length: 8000,
+    word: 'GO', hindi: 'चलो', color: '#3ddc61', spot: BESIDE_LIGHT, length: 8000,
     say: { en: 'Green light means go. Now the cars can go.', hi: 'हरी बत्ती का मतलब है — चलो। अब गाड़ियाँ चल सकती हैं।' },
   },
   {
-    word: 'ZEBRA CROSSING', hindi: 'ज़ेबरा क्रॉसिंग', color: '#263238', spot: OVER_CROSSING, length: 9000,
+    word: 'ZEBRA CROSSING', hindi: 'ज़ेबरा क्रॉसिंग', color: '#ffffff', spot: OVER_CROSSING, length: 9000,
     say: { en: 'This is a zebra crossing. We cross the road only at the zebra crossing.', hi: 'यह ज़ेबरा क्रॉसिंग है। हम सड़क हमेशा ज़ेबरा क्रॉसिंग से ही पार करते हैं।' },
   },
   {
-    word: 'LOOK', hindi: 'देखो', color: '#6a1b9a', spot: OVER_CROSSING, length: 8000,
+    word: 'LOOK', hindi: 'देखो', color: '#d9a3ff', spot: OVER_CROSSING, length: 8000,
     say: { en: 'Before we cross, we look right, look left, and look right again.', hi: 'पार करने से पहले हम दाएँ देखते हैं, बाएँ देखते हैं, और फिर से दाएँ देखते हैं।' },
   },
   {
-    word: 'HOLD HANDS', hindi: 'हाथ पकड़ो', color: '#c2185b', spot: { ...OVER_CROSSING, y: 3.1 }, length: 12500,
+    word: 'HOLD HANDS', hindi: 'हाथ पकड़ो', color: '#ff7ab0', spot: { ...OVER_CROSSING, y: 3.1 }, length: 12500,
     say: { en: "We hold a grown-up's hand and walk across. We never run on the road.", hi: 'हम बड़ों का हाथ पकड़कर सड़क पार करते हैं। सड़क पर कभी दौड़ते नहीं।' },
   },
   {
-    word: 'FOOTPATH', hindi: 'फ़ुटपाथ', color: '#6d4c41', spot: { x: 3.6, y: 2.6, z: PATHS.far - 0.2, tall: 0.6 }, length: 9000,
+    word: 'FOOTPATH', hindi: 'फ़ुटपाथ', color: '#ffc27a', spot: { x: 3.6, y: 2.6, z: PATHS.far - 0.2, tall: 0.6 }, length: 9000,
     say: { en: 'We walk on the footpath, not on the road.', hi: 'हम फ़ुटपाथ पर चलते हैं, सड़क पर नहीं।' },
   },
   {
-    word: 'HELMET', hindi: 'हेलमेट', color: '#c8202a', spot: { x: scooterAt + 2.4, y: 1.75, z: LANES.near.z - 0.4, tall: 0.5 }, length: 8500,
+    word: 'HELMET', hindi: 'हेलमेट', color: '#ff5a4f', spot: { x: scooterAt + 2.4, y: 1.75, z: LANES.near.z - 0.4, tall: 0.5 }, length: 8500,
     say: { en: 'On a scooter or a bike, we always wear a helmet.', hi: 'स्कूटर या बाइक पर हम हमेशा हेलमेट पहनते हैं।' },
   },
   {
-    word: 'BE SAFE', hindi: 'सुरक्षित रहो', color: '#1565c0', spot: TITLE, length: 9000,
+    word: 'BE SAFE', hindi: 'सुरक्षित रहो', color: '#5cc8ff', spot: TITLE, length: 9000,
     say: { en: 'Stop, look, and then cross. Be safe on the road, kids!', hi: 'रुको, देखो, फिर पार करो। सड़क पर सुरक्षित रहो, बच्चो!' },
   },
 ];
@@ -218,8 +218,22 @@ const { steps, add: step } = stepsFor(LESSON, tables, old);
 STEPS.forEach(({ word, hindi, color, spot, length, say }, i) => {
   const key = `${word.split(' ').map((w) => w[0] + w.slice(1).toLowerCase()).join('')}${i + 1}`;
   const cardTall = Math.round(spot.tall * 0.82 * 100) / 100;
+  // A dark board behind the letters, as a road sign has: the names hang against shop fronts, flats and
+  // passing buses, and without it not one of them could be read. On it the letters are bright, the
+  // traffic light's own red, yellow and green among them.
+  const GAP = 0.5;
+  const words = word.split(' ');
+  const wide = (words.reduce((sum, text) => sum + 1 / letterHeight(font, text, Infinity, 1), 0) + GAP * (words.length - 1)) * spot.tall;
+  const board = {
+    id: `board${key}`, build: 'solidshape', contact: false, castShadow: false,
+    params: { kind: 'cube', size: 1, color: '#1f2a33' },
+    position: at(spot.x, spot.y - spot.tall * 0.28, spot.z - 0.14),
+    scale: at(wide + spot.tall * 0.9, spot.tall * 1.56, 0.06),
+  };
   const made = [
-    ...letters(`word${key}`, word, color, spot.tall, spot.x, spot.y, spot.z),
+    board,
+    // Fixed to the board: a word that sways swings its ends in behind the board's face.
+    ...letters(`word${key}`, word, color, spot.tall, spot.x, spot.y, spot.z).map((one) => ({ ...one, params: { ...one.params, float: false } })),
     card(`hindi${key}`, hindi, cardTall, spot.x, spot.y - cardTall - spot.tall * 0.25, spot.z),
   ];
   objects.push(...made);

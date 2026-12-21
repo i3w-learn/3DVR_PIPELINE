@@ -44,13 +44,14 @@ const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 const need = (model) => { if (!library[model]) throw new Error(`${model} is not in the library`); return model; };
 
 const INK = { title: '#6a2c91', an: '#e8590c', a: '#1c64c4' };
-const { bench: BENCH, mat: MAT, table: TABLE } = PLACE;
+const { mat: MAT, table: TABLE } = PLACE;
 const SPOT = { middle: { x: 0, z: -4.7 } };
 const KITE = [3.2, 6.6, -12];
-/** Where the owl lands: on the bench's back rail, at its right-hand end (the bench is turned 25°). */
-const PERCH = [BENCH.x + 0.57, BENCH.back + 0.02, BENCH.z - 0.54];
 const UMBRELLA = { x: -1.55, z: -2.75 };
 const ON_TABLE = [TABLE.x, TABLE.top, TABLE.z - 0.1];
+/** Where the dog stops and barks: out in the open, to the left of the table and in front of it (behind the chairs it was half hidden). */
+const DOG = [-1.35, 0, -2.45];
+const DOG_STOPS = [DOG[0], 0.3, DOG[2]];
 
 /* ------------------------------------------------------ who does what -- */
 
@@ -69,8 +70,8 @@ const FOLK = {
   egg: pointAt('girl', -0.95, -2.4, 70, [ON_TABLE[0], ON_TABLE[1] + 0.1, ON_TABLE[2]]),
   cat: pointAt('boy', 0.7, -2.4, 120, [MAT.x, 0.2, MAT.z]),
   umbrella: [{ who: 'girl', x: UMBRELLA.x + 0.15, z: UMBRELLA.z + 0.25, face: 10, do: 'happy', from: 1.4 }],
-  dog: [{ who: 'boy', x: 0.9, z: -2.4, face: -60, do: 'stand', at: [-1.2, 0.3, -3.3] }],
-  owl: pointAt('girl', -0.9, -2.3, -110, [PERCH[0], PERCH[1] + 0.3, PERCH[2]], 3.6),
+  dog: [{ who: 'boy', x: 0.9, z: -2.4, face: -60, do: 'stand', at: DOG_STOPS }],
+  owl: pointAt('girl', -0.95, -2.4, 70, [ON_TABLE[0], ON_TABLE[1] + 0.35, ON_TABLE[2]], 3.6),
   kite: pointAt('boy', 0.7, -2.6, 165, KITE, 1.4),
   bye: [
     { who: 'girl2', x: -1.6, z: -2.4, face: 20, do: 'wave' },
@@ -134,11 +135,22 @@ const ACTS = STEPS.map((step) => step.act);
 /* ------------------------------------------------------- the place -- */
 
 const folk = { acts: ACTS.join(' '), plan: JSON.stringify({ acts: FOLK }) };
-const props = kitabmelaProps(need, folk, { table: true });
+/**
+ * The words hang in the middle of the view, so the middle is kept clear for them: the school is one floor (with two, the word sat on
+ * its windows and blue trim and could not be read), and the flags hang along the compound wall, under the cards, not across the word.
+ */
+const clearSky = (prop) => {
+  if (prop.build === 'building') return { ...prop, params: { ...prop.params, floors: 1 } };
+  if (prop.build === 'flagline') return { ...prop, params: { ...prop.params, lines: '-7 -11.1, 7 -11.1', height: 2.9 } };
+  // The white flats, once hidden by the school's top floor, go round to the right, out from behind the word.
+  if (prop.model === 'realflatsfive') return { ...prop, position: '42 0 -20', rotation: '0 -60 0' };
+  return prop;
+};
+const props = kitabmelaProps(need, folk, { table: true }).map(clearSky);
 const stage = kitabmelaStage(
   STAGE, props,
   'The book fair in a town school\'s courtyard (किताब मेला), as in the sight words lesson, with a low table set out in front of the child: the place the "A and An" lesson is taught in. ' +
-  'Ahead a line of flags, the compound wall with its gate and BOOK FAIR banners, and the school behind it; book stalls, racks and a table of books left and right, a bench, a jute mat, trees and the town over the walls. ' +
+  'Ahead the compound wall with its gate, BOOK FAIR banners and a line of flags, and the low school behind it; book stalls, racks and a table of books left and right, a bench, a jute mat, trees and the town over the walls. ' +
   'The children and what they do on each step are `wordfolk` (app/src/builders/wordfolk.js). ' +
   'WRITTEN BY tools/build/aan.js (the place itself is tools/lib/kitabmela.js): change it there, not here.',
 );
@@ -162,9 +174,9 @@ const onTable = (id, model, size, more = {}) => ({
 });
 
 const WITH = {
-  apple: () => [onTable('apple', 'realapple', 3.4)],
-  ball: () => [onTable('ball', 'realredball', 1.3)],
-  egg: () => [onTable('egg', 'realegg', 4.2)],
+  apple: () => [onTable('apple', 'realapple', 4.2)],
+  ball: () => [onTable('ball', 'realredball', 1.5)],
+  egg: () => [onTable('egg', 'realegg', 5.2)],
   cat: () => [{
     id: 'cat', model: need('realcat'), position: at(MAT.x, 0.02, MAT.z), rotation: '0 -40 0', scale: '1.5 1.5 1.5',
     clip: 'Take 001', clipSpeed: 0.8, arrive: 'fade', sound: 'cat.mp3', contact: false,
@@ -176,17 +188,18 @@ const WITH = {
   dog: () => [actor('dog', 'realdog', 1.0, {
     path: [
       { t: 0, at: [-4.8, 0, -5.2] },
-      { t: 3.4, at: [-1.5, 0, -3.5] },
-      { t: 4.0, at: [-1.2, 0, -3.3], yaw: 70, stop: true },
-      { t: 30, at: [-1.2, 0, -3.3], yaw: 70, stop: true },
+      { t: 3.4, at: [DOG[0] - 0.4, 0, DOG[2] - 0.3] },
+      { t: 4.0, at: DOG, yaw: 70, stop: true },
+      { t: 30, at: DOG, yaw: 70, stop: true },
     ],
     moves: { walk: { clip: 'Animation', speed: 1.3 }, stand: { clip: 'Animation', from: 0, to: 0 } },
     play: [{ t: 0, move: 'walk' }, { t: 3.8, move: 'stand', fade: 0.3 }],
     calls: 5.2,
   }, { sound: 'dog.mp3' })],
-  // The owl flies in from the right and lands on the bench's back.
+  // The owl flies in from the right and lands on the table in front of the child. (On the bench's back it was a small dark shape
+  // against the dark book stall, with the girl standing in front of it.)
   owl: () => [{
-    id: 'owl', model: need('realowl'), position: at(...PERCH), rotation: '0 20 0', scale: '1.4 1.4 1.4', contact: false,
+    id: 'owl', model: need('realowl'), position: at(...ON_TABLE), rotation: '0 0 0', scale: '1.4 1.4 1.4', contact: false,
     arrive: { how: 'fly', side: 1, from: 7, duration: 3.2 }, sound: 'owl.mp3',
   }],
   kite: () => [{
@@ -227,7 +240,7 @@ const lesson = {
   notes:
     '"A and An", at the book fair in a school courtyard (app/stages/kitabmelaan.json), with a low table set out in front of the child. "Hello kids!": a girl and a boy wave. ' +
     'The rule once (AN before a word that begins with A, E, I, O or U), then eight things taking turns: AN apple, A ball, AN egg (each pops up on the table, turning), A cat (lying on the mat), ' +
-    'AN umbrella (pops up open beside the table; the girl jumps under it), A dog (walks up and barks), AN owl (flies in to the bench), A kite (rocking high in the sky). ' +
+    'AN umbrella (pops up open beside the table; the girl jumps under it), A dog (walks up and barks), AN owl (flies in to the table), A kite (rocking high in the sky). ' +
     'Over each thing: A or AN in solid letters (AN orange, A blue), the words on a white card, the Hindi on a yellow card. The hi/mr/or voices say the English words, the meaning and the rule. ' +
     `What the children do on each step is \`wordfolk\` in app/stages/${STAGE}.json (app/src/builders/wordfolk.js). Words, layout and the place come from tools/build/aan.js and tools/lib/kitabmela.js: change them there.`,
   budget: BUDGET,

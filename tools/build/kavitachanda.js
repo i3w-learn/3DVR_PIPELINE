@@ -59,7 +59,9 @@ const TABLE = { x: 0, y: 0.45, z: -2.55 };
 /** Munna's side of the table: where his cup stands. */
 const CUP = { x: 0.36, y: TABLE.y, z: -2.5 };
 /** Where the words hang: above the two of them, below the moon. */
-const ROW = { word: { y: 2.45, z: -4.9 }, caption: { y: 1.95, z: -4.8 }, hindi: { y: 1.6, z: -4.75 } };
+const ROW = { word: { y: 2.72, z: -4.9 }, caption: { y: 2.16, z: -4.8 }, hindi: { y: 1.72, z: -4.75 } };
+/** The house stands this far back, so that its roof ends below the key word: the solid letters are read against the night sky, under the moon. */
+const HOUSE = -14.6;
 
 const plate = (id, more = {}, position = at(-0.12, TABLE.y, TABLE.z - 0.02), perform) => {
   const o = { id, build: 'snackplate', contact: false, position, params: { kind: 'pua', ...more } };
@@ -160,23 +162,25 @@ const stage = {
   shadow: { extent: 14, mapSize: 3072, centre: '0 0 -3', contactLift: 0.02 },
   start: { position: '0 1.25 0.2', facing: 0 },
   props: [
-    { build: 'path', contact: false, castShadow: false, position: '0 0 -2.5', params: { length: 13, width: 12, kerb: 0, surface: 'plaster', tint: '#c99c70', repeat: 10 }, _comment: 'The courtyard floor: mud plaster, swept.' },
-    { model: 'realverandahouse', position: '0 0 -11.2', rotation: '0 0 0', _comment: 'The house, its veranda facing the courtyard.' },
+    { build: 'path', contact: false, castShadow: false, position: '0 0 -4.2', params: { length: 16.4, width: 12, kerb: 0, surface: 'plaster', tint: '#c99c70', repeat: 12 }, _comment: 'The courtyard floor: mud plaster, swept.' },
+    { model: 'realverandahouse', position: `0 0 ${HOUSE}`, rotation: '0 0 0', _comment: 'The house, its veranda facing the courtyard.' },
+    { model: 'realmudwall', position: '-6.2 0 -11.4', rotation: '0 90 0', scale: '1 0.75 1' },
+    { model: 'realmudwall', position: '6.2 0 -11.4', rotation: '0 -90 0', scale: '1 0.75 1' },
     { model: 'realmudwall', position: '-6.2 0 -6', rotation: '0 90 0', scale: '1 0.75 1' },
     { model: 'realmudwall', position: '-6.2 0 0.2', rotation: '0 90 0', scale: '1 0.75 1' },
     { model: 'realmudwall', position: '6.2 0 -6', rotation: '0 -90 0', scale: '1 0.75 1' },
     { model: 'realmudwall', position: '6.2 0 0.2', rotation: '0 -90 0', scale: '1 0.75 1' },
     { model: 'realmudwall', position: '-3.1 0 3.6', rotation: '0 180 0', scale: '1 0.75 1' },
     { model: 'realmudwall', position: '3.1 0 3.6', rotation: '0 180 0', scale: '1 0.75 1' },
-    { model: 'realmudwall', position: '-5.2 0 -9.6', rotation: '0 0 0', scale: '0.75 0.75 1', _comment: 'The walls either side of the house, so the courtyard is closed.' },
-    { model: 'realmudwall', position: '5.2 0 -9.6', rotation: '0 0 0', scale: '0.75 0.75 1' },
-    { model: 'realneem', position: '-8.5 0 -7.5', rotation: '0 40 0', scale: '0.9 0.9 0.9', castShadow: false },
+    { model: 'realmudwall', position: `-5.2 0 ${HOUSE + 1.6}`, rotation: '0 0 0', scale: '0.75 0.75 1', _comment: 'The walls either side of the house, so the courtyard is closed.' },
+    { model: 'realmudwall', position: `5.2 0 ${HOUSE + 1.6}`, rotation: '0 0 0', scale: '0.75 0.75 1' },
+    { model: 'realneem', position: '-9 0 -9.5', rotation: '0 40 0', scale: '0.9 0.9 0.9', castShadow: false },
     { model: 'realcharpai', position: '3.9 0 -2.6', rotation: '0 75 0', scale: '1.3 1.3 1.3' },
     { model: 'realmatka', position: '-4.6 0 -5.2', rotation: '0 20 0' },
     { model: 'realmatka', position: '-4.0 0 -5.5', rotation: '0 70 0', scale: '0.85 0.85 0.85' },
     { model: 'realmatka', position: '-5.0 0 -4.6', rotation: '0 140 0', scale: '0.75 0.75 0.75' },
-    { model: 'reallantern', position: '-2.6 0 -7.4', rotation: '0 0 0', scale: '1.1 1.1 1.1' },
-    { build: 'cardlamp', contact: false, castShadow: false, position: '-2.6 0.6 -7.1', params: { intensity: 4, reach: 4 } },
+    { model: 'reallantern', position: `-2.6 0 ${HOUSE + 3.8}`, rotation: '0 0 0', scale: '1.1 1.1 1.1' },
+    { build: 'cardlamp', contact: false, castShadow: false, position: `-2.6 0.6 ${HOUSE + 4.1}`, params: { intensity: 4, reach: 4 } },
     { model: 'realrug', position: `${MAT.x} 0.01 ${MAT.z}`, rotation: '0 90 0', scale: '1.2 1 1.2', castShadow: false, _comment: 'The mat the mother and Munna sit on.' },
     { model: 'realchowki', position: `${TABLE.x} 0 ${TABLE.z}`, rotation: '0 0 0', _comment: 'The low wooden table in front of them, where the food and the cups go.' },
     { build: 'cardlamp', contact: false, castShadow: false, position: '0 1.2 -1.8', params: { intensity: 3, reach: 2.6 }, _comment: 'A warm light on the two of them, as from the lantern.' },
@@ -207,8 +211,8 @@ const ids = (things) => things.map((thing) => thing.id);
 
 const lamps = [-1.3, 1.3].map((x, i) => ({
   id: `cardLamp${i + 1}`, build: 'cardlamp', contact: false, castShadow: false,
-  params: { intensity: 3.2, reach: 1.7 },
-  position: at(x, 2.0, -4.1),
+  params: { intensity: 4.4, reach: 2.4 },
+  position: at(x, 2.25, -4.1),
 }));
 objects.push(...lamps);
 
@@ -221,13 +225,13 @@ objects.push(people);
 
 const title = [
   ...keyWord(font, 'wordTitle', 'MOON', '#fff1b8', { y: ROW.word.y, z: ROW.word.z, side: '#c9a640' }),
-  caption('captionTitle', 'चंदा मामा दूर के', 0, ROW.caption.y, ROW.caption.z, 0.3),
+  caption('captionTitle', 'चंदा मामा दूर के', 0, ROW.caption.y, ROW.caption.z, 0.34),
   hindiCard('hindiTitle', 'चंदा मामा', 0, ROW.hindi.y, ROW.hindi.z),
 ];
 objects.push(...title);
 
 const pairs = [[LINE.one, LINE.two], [LINE.three, LINE.four], [LINE.five, LINE.six], [LINE.seven, LINE.eight], [LINE.nine, LINE.ten]];
-const verse = pairs.map(([a, b], i) => caption(`captionVerse${i + 1}`, `${a.hi} ${b.hi}`, 0, 2.75 - i * 0.34, -4.8, 0.25));
+const verse = pairs.map(([a, b], i) => caption(`captionVerse${i + 1}`, `${a.hi} ${b.hi}`, 0, 3.1 - i * 0.37, -4.8, 0.27));
 objects.push(...verse);
 
 for (const s of STEPS) {
@@ -249,7 +253,7 @@ for (const s of STEPS) {
   if (s.word) {
     const named = [
       ...keyWord(font, `word${s.key}`, s.word, s.ink, { y: ROW.word.y, z: ROW.word.z, side: s.side, widest: 3.6 }),
-      caption(`caption${s.key}`, s.captionText ?? s.line.hi, 0, ROW.caption.y, ROW.caption.z),
+      caption(`caption${s.key}`, s.captionText ?? s.line.hi, 0, ROW.caption.y, ROW.caption.z, 0.32),
       hindiCard(`hindi${s.key}`, s.hindi, 0, ROW.hindi.y, ROW.hindi.z),
     ];
     objects.push(...named);

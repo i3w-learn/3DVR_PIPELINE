@@ -51,7 +51,7 @@ const font = await loadFont();
 const tables = await loadTables();
 
 /** The name hangs high and close: above the monument further off, never over it. */
-const PLAN = { word: { x: 0, y: 6.6, z: -8, most: 0.75, widest: 6.4 }, hindi: { y: 5.85, height: 0.55 } };
+const PLAN = { word: { x: 0, y: 6.85, z: -8, most: 0.7, widest: 6.2 }, hindi: { y: 6.12, height: 0.52 } };
 
 const COLOURS = { hello: '#b4531c', taj: '#1d4ed8', qutub: '#b91c1c', gate: '#7a3fb0', char: '#0f766e', gateway: '#c2410c' };
 
@@ -85,8 +85,12 @@ const life = (id, p, walkers, flock, more = {}) =>
 
 const t = P(0);
 /** Trees in a row down one side of the water: far, light, no shadows beyond the near ones. */
-const row = (side) => [-22, -36, -50, -64, -78].map((z, i) => ({
-  model: 'realmangotreefar', position: at(side * 17, 0, z), rotation: `0 ${i * 67} 0`, scale: '1.1 1.25 1.1', ...(i > 1 ? far : { contact: false }),
+const row = (side) => [-20, -32, -44, -56].map((z, i) => ({
+  model: 'realmangotreefar', position: at(side * 17, 0, z), rotation: `0 ${i * 67} 0`, scale: '0.95 1.05 0.95', ...(i > 1 ? far : { contact: false }),
+}));
+/** A second, taller row behind the first, and trees beyond the tomb: they close the sides, so the garden is not a bare plain to the horizon. */
+const grove = (side) => [[36, -10], [40, -34], [37, -58], [44, -80], [58, -24], [60, -62], [72, -104], [78, -140], [44, 16]].map(([x, z], i) => ({
+  model: 'realjungletreefar', position: at(side * x, 0, z), rotation: `0 ${i * 83 + (side > 0 ? 40 : 0)} 0`, scale: '1.05 1.1 1.05', ...far,
 }));
 
 const STAGE_FILE = {
@@ -107,18 +111,23 @@ const STAGE_FILE = {
     { build: 'dunes', position: '0 0 0', castShadow: false, contact: false, params: { radius: 340, inner: 200, height: 6, texture: 'plaster', repeat: 90, tint: '#c9b291', segments: 64, seed: 3, matte: true } },
     // A pale stone forecourt; the water channel down the middle, with a stone edge, and the red walks either side.
     { build: 'path', position: '0 0.006 -60', castShadow: false, contact: false, params: { length: 120, width: 64, kerb: 0, surface: 'paving', repeat: 34, tint: '#efe6d8' } },
-    { build: 'waterbody', position: '0 0.03 -56', rotation: '0 90 0', castShadow: false, contact: false, params: { shape: 'river', length: 84, width: 5, color: '#3d7383', flow: 0.01, mud: '#cfc6b8', trees: 0 } },
-    { build: 'path', position: '-5.6 0.012 -56', castShadow: false, contact: false, params: { length: 84, width: 5.4, kerb: 0.14, surface: 'paving', repeat: 40, tint: '#c98a6c', kerbColor: '#ece6da' } },
-    { build: 'path', position: '5.6 0.012 -56', castShadow: false, contact: false, params: { length: 84, width: 5.4, kerb: 0.14, surface: 'paving', repeat: 40, tint: '#c98a6c', kerbColor: '#ece6da' } },
+    { build: 'waterbody', position: '0 0.03 -37', rotation: '0 90 0', castShadow: false, contact: false, params: { shape: 'river', length: 52, width: 5, color: '#3d7383', flow: 0.01, mud: '#cfc6b8', trees: 0 } },
+    { build: 'path', position: '-5.6 0.012 -37', castShadow: false, contact: false, params: { length: 52, width: 5.4, kerb: 0.14, surface: 'paving', repeat: 25, tint: '#c98a6c', kerbColor: '#ece6da' } },
+    { build: 'path', position: '5.6 0.012 -37', castShadow: false, contact: false, params: { length: 52, width: 5.4, kerb: 0.14, surface: 'paving', repeat: 25, tint: '#c98a6c', kerbColor: '#ece6da' } },
     ...row(-1),
     ...row(1),
+    ...grove(-1),
+    ...grove(1),
     { model: 'realparkbench', position: '-9.2 0 -12', rotation: '0 90 0', scale: '1 1 1' },
     { model: 'realparkbench', position: '9.2 0 -16', rotation: '0 -90 0', scale: '1 1 1' },
   ],
 };
 
-const TAJ = put('taj', 'realtajmahalb', t(0, 0, -150), { tall: 73, ...far });
-const TAJLIFE = life('tajLife', t, [[-4.5, -6, -5, -40, 'woman'], [5.2, -30, 5.5, -8, 'woman'], [-6.2, -14, -6.5, -46, 'girl'], [6.4, -9, 6.2, -36, 'boy']], [0, 34, -120], { wide: 30, size: 4 });
+const TAJ = put('taj', 'realtajmahalb', t(0, 0, -123), { tall: 73, ...far });
+const TAJLIFE = life('tajLife', t, [[-4.5, -6, -5, -40, 'woman'], [5.2, -30, 5.5, -8, 'woman'], [-6.2, -14, -6.5, -46, 'girl'], [6.4, -9, 6.2, -36, 'boy']], [0, 30, -90], { wide: 30, size: 4 });
+
+/** Tall trees standing well back all round a place (`[x, z]` each), so no side of it is a bare plain. */
+const trees = (id, p, spots, tall = 14) => spots.map(([x, z], i) => put(`${id}Far${i + 1}`, 'realjungletreefar', p(x, 0, z), { tall: tall + (i % 3) * 1.5, yaw: i * 71, ...far }));
 
 /* ------------------------------------------------- 1: Qutub Minar -- */
 
@@ -128,11 +137,12 @@ const QUTUBPLACE = [
   build('qutubCourt', 'path', q(0, 0.012, -50), { length: 110, width: 60, kerb: 0.2, surface: 'paving', repeat: 30, tint: '#d9b49a', kerbColor: '#b2644a' }),
   ...[[-26, -40], [24, -46], [-30, -78], [30, -84], [-16, -110], [18, -112]].map(([x, z], i) =>
     put(`qutubTree${i + 1}`, 'realmangotreefar', q(x, 0, z), { tall: 9, yaw: i * 61, ...(i > 1 ? far : { contact: false }) })),
+  ...trees('qutub', q, [[-44, -20], [-52, -56], [-46, -96], [-30, -130], [44, -24], [54, -60], [46, -100], [28, -134], [-40, 12], [42, 16]]),
   put('qutubBench1', 'realparkbench', q(-4, 0, -10), { yaw: 90 }),
   put('qutubBench2', 'realparkbench', q(4.2, 0, -13), { yaw: -90 }),
   life('qutubLife', q, [[-3, -7, -6, -40, 'woman'], [4, -32, 3, -9, 'boy'], [-8, -20, 6, -24, 'woman']], [0, 48, -90], { wide: 18, size: 4 }),
 ];
-const QUTUB = put('qutub', 'realqutubminar', q(0, 0, -95), { tall: 73, ...far });
+const QUTUB = put('qutub', 'realqutubminar', q(0, 0, -88), { tall: 73, ...far });
 
 /* --------------------------------------------------- 2: India Gate -- */
 
@@ -140,16 +150,17 @@ const g = P(2);
 const GATEPLACE = [
   rim('gateGround', g, { inner: 150, height: 3, texture: 'plaster', tint: '#bfae95', seed: 13 }),
   build('gateAvenue', 'path', g(0, 0.012, -45), { length: 100, width: 22, kerb: 0.12, surface: 'paving', repeat: 34, tint: '#c47a5a', kerbColor: '#e6dfd2' }),
-  ...[-16, -34, -52, -70].flatMap((z, i) => [
+  ...[-12, -26, -40].flatMap((z, i) => [
     put(`gateLampL${i}`, 'realroadlight', g(-12.5, 0, z), { yaw: 90, ...(i ? far : {}) }),
     put(`gateLampR${i}`, 'realroadlight', g(12.5, 0, z), { yaw: -90, ...(i ? far : {}) }),
   ]),
-  ...[[-28, -30], [28, -34], [-34, -70], [34, -74], [-40, -110], [40, -112]].map(([x, z], i) =>
+  ...[[-24, -22], [24, -26], [-28, -48], [28, -52], [-32, -80], [32, -84]].map(([x, z], i) =>
     put(`gateTree${i + 1}`, 'realmangotreefar', g(x, 0, z), { tall: 9, yaw: i * 53, ...far })),
+  ...trees('gate', g, [[-46, -10], [-52, -40], [-50, -74], [-40, -110], [46, -14], [54, -44], [50, -78], [38, -112], [-36, 14], [38, 16]]),
   put('gateCart', 'realfruitcart', g(-7.5, 0, -14), { yaw: 60 }),
-  life('gateLife', g, [[-4, -8, -6, -44, 'woman'], [5, -40, 4, -10, 'girl'], [-2, -26, 8, -22, 'boy'], [7, -12, 7, -48, 'woman']], [0, 30, -70], { wide: 20, size: 4 }),
+  life('gateLife', g, [[-4, -8, -6, -40, 'woman'], [5, -38, 4, -10, 'girl'], [-2, -26, 8, -22, 'boy'], [7, -12, 7, -42, 'woman']], [0, 30, -52], { wide: 20, size: 4 }),
 ];
-const GATE = put('indiagate', 'realindiagate', g(0, 0, -95), { tall: 42, ...far });
+const GATE = put('indiagate', 'realindiagate', g(0, 0, -77), { tall: 42, ...far });
 
 /* ---------------------------------------------------- 3: Charminar -- */
 
@@ -168,7 +179,7 @@ const CHARPLACE = [
   put('charCart', 'realfruitcart', c(5.6, 0, -11), { yaw: -70 }),
   life('charLife', c, [[-5.5, -6, -5.5, -42, 'woman'], [5.8, -38, 5.8, -16, 'woman'], [-4.8, -22, -5.4, -8, 'girl'], [6, -20, 5.6, -46, 'boy']], [0, 40, -80], { birds: 18, wide: 22, size: 4 }),
 ];
-const CHAR = put('charminar', 'realcharminar', c(0, 0, -100), { tall: 56, ...far });
+const CHAR = put('charminar', 'realcharminar', c(0, 0, -99), { tall: 56, ...far });
 
 /* --------------------------------------------- 4: Gateway of India -- */
 
@@ -176,25 +187,27 @@ const w = P(4);
 const GATEWAYPLACE = [
   rim('gatewayGround', w, { inner: 160, height: 2, texture: 'plaster', tint: '#bdb5a8', seed: 23, arc: 200, facing: 180 }),
   // The sea: beyond the arch and off to both sides.
-  build('gatewaySea', 'waterbody', w(0, 0.02, -250), { shape: 'river', length: 520, width: 280, color: '#2f6676', flow: 0.04, mud: '#6b6a5c', swell: 0.08, trees: 0 }),
-  build('gatewayFront', 'path', w(0, 0.012, -32), { length: 66, width: 70, kerb: 0.2, surface: 'paving', repeat: 26, tint: '#d8c7a8', kerbColor: '#d9d2c4' }),
-  ...[-14, -28, -42].flatMap((z, i) => [
-    put(`gatewayLampL${i}`, 'realroadlight', w(-16, 0, z), { yaw: 90, ...(i ? far : {}) }),
-    put(`gatewayLampR${i}`, 'realroadlight', w(16, 0, z), { yaw: -90, ...(i ? far : {}) }),
+  build('gatewaySea', 'waterbody', w(0, 0.02, -188), { shape: 'river', length: 520, width: 280, color: '#2f6676', flow: 0.04, mud: '#6b6a5c', swell: 0.08, trees: 0 }),
+  build('gatewayFront', 'path', w(0, 0.012, -24), { length: 50, width: 70, kerb: 0.2, surface: 'paving', repeat: 20, tint: '#d8c7a8', kerbColor: '#d9d2c4' }),
+  ...[-12, -24].flatMap((z, i) => [
+    put(`gatewayLampL${i}`, 'realroadlight', w(-26, 0, z), { yaw: 90, ...(i ? far : {}) }),
+    put(`gatewayLampR${i}`, 'realroadlight', w(26, 0, z), { yaw: -90, ...(i ? far : {}) }),
   ]),
-  put('gatewayPalm1', 'realpalm', w(-22, 0, -10), { tall: 9 }),
-  put('gatewayPalm2', 'realpalm', w(23, 0, -16), { tall: 10, yaw: 120 }),
+  put('gatewayPalm1', 'realpalm', w(-30, 0, -8), { tall: 9 }),
+  put('gatewayPalm3', 'realpalm', w(-33, 0, -30), { tall: 10, yaw: 60 }),
+  put('gatewayPalm4', 'realpalm', w(34, 0, -32), { tall: 9, yaw: 200 }),
+  put('gatewayPalm2', 'realpalm', w(31, 0, -12), { tall: 10, yaw: 120 }),
   // Boats at anchor in the harbour, and one going out.
-  put('gatewayBoat1', 'realship', w(-46, 0, -100), { long: 14, yaw: 70, ...far }),
-  put('gatewayBoat2', 'realship', w(40, 0, -120), { long: 16, yaw: -60, ...far }),
+  put('gatewayBoat1', 'realship', w(-46, 0, -84), { long: 16, yaw: 70, ...far }),
+  put('gatewayBoat2', 'realship', w(44, 0, -96), { long: 18, yaw: -60, ...far }),
   {
-    ...put('gatewayBoat3', 'realsailboat', w(-70, 0, -150), { tall: 8, yaw: 90, ...far }),
-    perform: tidy({ loop: [0, 60], path: [{ t: 0, at: w(-70, 0, -150), yaw: 90 }, { t: 60, at: w(80, 0, -150), yaw: 90 }] }),
+    ...put('gatewayBoat3', 'realsailboat', w(-70, 0, -70), { tall: 9, yaw: 90, ...far }),
+    perform: tidy({ loop: [0, 60], path: [{ t: 0, at: w(-70, 0, -70), yaw: 90 }, { t: 60, at: w(80, 0, -70), yaw: 90 }] }),
   },
   put('gatewayBench', 'realparkbench', w(-4.2, 0, -9), { yaw: 90 }),
-  life('gatewayLife', w, [[-4, -7, -6, -36, 'woman'], [5, -32, 4, -8, 'boy'], [-9, -20, 9, -18, 'woman'], [7, -10, 8, -38, 'girl']], [0, 18, -50], { birds: 20, wide: 18, size: 3 }),
+  life('gatewayLife', w, [[-4, -7, -6, -24, 'woman'], [5, -22, 4, -8, 'boy'], [-9, -18, 9, -16, 'woman'], [7, -10, 8, -25, 'girl']], [0, 18, -36], { birds: 20, wide: 18, size: 3 }),
 ];
-const GATEWAY = put('gatewayindia', 'realgatewayindia', w(0, 0, -60), { tall: 26, ...far });
+const GATEWAY = put('gatewayindia', 'realgatewayindia', w(0, 0, -47), { tall: 26, ...far });
 
 /* ------------------------------------------------------------ the steps -- */
 
@@ -212,7 +225,7 @@ const STEPS = [
   },
   {
     key: 'Qutub', word: 'QUTUB MINAR', hindi: 'क़ुतुब मीनार', color: COLOURS.qutub, place: 1, things: [...QUTUBPLACE, QUTUB],
-    sign: { x: -4.2 },
+    sign: { x: -4.8 },
     say: { en: 'This is the Qutub Minar, in Delhi. It is a very, very tall tower. Look up, up, up!', hi: 'यह क़ुतुब मीनार है, दिल्ली में। यह बहुत, बहुत ऊँची मीनार है। ऊपर देखो, ऊपर, ऊपर!' },
   },
   {

@@ -38,6 +38,16 @@ const LESSON = 'gk-ukg-means-of-communication';
 const STAGE = 'mohallagali';
 const plan = commPlan();
 const { postbox, charpai, radio, tv } = plan;
+// The names hang higher than comm-plan.js has them, against the sky over the roofs and not against the
+// houses at the lane's end, where dark letters could not be read; and the long title may run wider.
+for (const one of Object.values(plan.signs)) {
+  const far = one.word.z < -5;
+  const up = far ? 0.95 : 0.6;
+  one.word = { ...one.word, y: one.word.y + up, ...(far ? { most: 0.5, widest: 3.0 } : {}) };
+  one.hindi = { ...one.hindi, y: one.hindi.y + up };
+}
+plan.signs.tv = { ...plan.signs.tv, stand: { x: 1.2 } }; // clear of the phone booth's roof
+plan.signs.title = { ...plan.signs.middle, word: { ...plan.signs.middle.word, widest: 3.0 } };
 const deg = (r) => Math.round((r * 180) / Math.PI * 10) / 10;
 
 /**
@@ -46,7 +56,7 @@ const deg = (r) => Math.round((r * 180) / Math.PI * 10) / 10;
  */
 const STEPS = [
   {
-    act: 'hello', where: 'middle', word: 'COMMUNICATION', hindi: 'संचार के साधन', colour: COMM_COLOURS.title, length: 8000,
+    act: 'hello', where: 'title', word: 'COMMUNICATION', hindi: 'संचार के साधन', colour: COMM_COLOURS.title, length: 8000,
     say: { en: 'Hello kids! Today we will learn how we send news and talk to each other. These are the means of communication.', hi: 'नमस्ते बच्चो! आज हम सीखेंगे कि हम एक-दूसरे तक बात और खबर कैसे पहुँचाते हैं। इन्हें संचार के साधन कहते हैं।' },
   },
   {
@@ -82,7 +92,7 @@ const STEPS = [
     say: { en: 'And the easiest way of all: we talk to each other, face to face!', hi: 'और सबसे आसान तरीका: हम आमने-सामने एक-दूसरे से बात करते हैं!' },
   },
   {
-    act: 'bye', where: 'middle', word: 'COMMUNICATION', hindi: 'संचार के साधन', colour: COMM_COLOURS.title, length: 11000,
+    act: 'bye', where: 'title', word: 'COMMUNICATION', hindi: 'संचार के साधन', colour: COMM_COLOURS.title, length: 11000,
     say: { en: 'Letter, telephone, mobile, radio, television, newspaper and computer. These are the means of communication!', hi: 'पत्र, टेलीफ़ोन, मोबाइल, रेडियो, टेलीविज़न, अख़बार और कंप्यूटर। ये हैं संचार के साधन!' },
   },
 ];
@@ -110,10 +120,12 @@ const props = [
   { model: 'realoldtv', position: at(tv.x, tv.cabinet, tv.z), rotation: `0 ${deg(tv.turn)} 0`, contact: false },
 
   // The houses down both sides of the lane, their fronts to it.
-  house('realoldhouse', -8.0, -3.2, 90),
+  // The two nearest are the bright ones (red brick on the shaded side, blue plaster in the sun): the grey stone
+  // house and the dark verandah house stood here first, and their walls were two dark slabs down the sides of every picture.
+  house('realbrickshop', -8.6, -3.4, 90),
   house('realverandahouse', -8.6, -14.4, 90),
-  house('realverandahouse', 8.6, -2.6, -90),
-  house('realshophouse', 8.3, -11.6, -90),
+  house('realshophouse', 8.3, -3.0, -90),
+  house('realoldhouse', 9.0, -12.6, -90),
   // The far end, where the lane turns: a shop across it.
   house('realbrickshop', -1.2, -23.5, 0),
   house('realoldhouse', 9.0, -22.5, 0),
@@ -172,12 +184,31 @@ const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) =>
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 const objects = [];
+/**
+ * The radio, the newspaper, the television and the computer are at the back of the lane, five to six steps
+ * from where the lesson starts: from there each was a small thing far off, though it is what the voice is
+ * naming. For those four steps the child is walked two steps up the lane, to stand in front of the thing.
+ * Every other step is taught from the start.
+ */
+const WALK = {
+  radio: '-1.5 0 -2', newspaper: '-1.5 0 -2',
+  television: '1.3 0 -1.9',
+  computer: '0.2 0 -1.8',
+};
 for (const each of STEPS) {
   const key = each.act[0].toUpperCase() + each.act.slice(1);
   const things = sign[each.where](key, each.word, each.hindi, each.colour);
   objects.push(...things);
-  step(each.say, each.length, { show: things.map((thing) => thing.id) });
+  step(each.say, each.length, { show: things.map((thing) => thing.id), ...(WALK[each.act] ? { stand: WALK[each.act] } : {}) });
 }
+// The voice waits for the walk (about two seconds), so a walked-to step must last its clip AND its walk.
+// These two were fitted to the clip alone and would have cut the Odia line short; the others have room.
+const AT_LEAST = { television: 11000, computer: 10500 };
+STEPS.forEach((each, i) => { if (AT_LEAST[each.act]) steps[i].duration = Math.max(steps[i].duration, AT_LEAST[each.act]); });
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

@@ -48,33 +48,40 @@ const INK = {
 
 /* Where things are. The child stands on the zoo walk; the yards are behind a railing ahead. */
 const RAIL = -5.4;
-const ELEPHANT = { x: -5.6, z: -9.6 };
-const GIRAFFE = { x: 5.6, z: -11.0 };
+// The two animals come right up to the railing, either side of the words: a BIG elephant and a TALL giraffe have to fill the view.
+// (They stood 11 and 12 metres off, behind the trees, the cards and the children, and looked small.)
+const ELEPHANT = { x: -3.1, z: -7.1 };
+const GIRAFFE = { x: 3.5, z: -7.8 };
 const TABLE = { x: 2.0, z: -2.6, top: 0.8 }; // the kiosk's counter table
 const BENCH = { x: -2.3, z: -3.4, seat: 0.45 };
 const STONE = { x: 1.05, z: -3.4, top: 0.6 };
 /** Where the child is walked to for the things on the counter, and for the pillow. */
 const NEAR_TABLE = '1.3 0 -0.7';
-const NEAR_BENCH = '-1.3 0 -0.6';
+const NEAR_BENCH = '-2.2 0 -0.7';
 
 const SPOT = {
   middle: { x: 0, z: -4.7 },
+  title: { x: 0, z: -4.7, widest: 3.4 },
   table: { x: 2.0, z: -4.3, widest: 2.0 },
   bench: { x: -2.1, z: -4.6, widest: 2.0 },
-  elephant: { x: 0.4, z: -5.2 },
-  giraffe: { x: -1.0, z: -5.0 },
+  elephant: { x: 1.4, z: -5.0 },
+  giraffe: { x: -0.9, z: -5.0 },
 };
 
 /* ------------------------------------------------------ who does what -- */
+
+/** Where the mouse stops and sniffs: out on the pale paving, well in front of the child (nearer, it was under the child's chin). */
+const MOUSE = [-0.35, -3.3];
 
 const FOLK = {
   hello: [
     { who: 'girl', x: -0.5, z: -2.7, face: 8, do: 'wave' },
     { who: 'boy', x: 0.5, z: -2.8, face: -8, do: 'wave' },
   ],
-  big: [{ who: 'girl', x: -1.4, z: -3.3, face: 170, do: 'point', at: [ELEPHANT.x, 2.0, ELEPHANT.z], from: 3.5, to: 7.5 }],
-  small: [{ who: 'boy', x: 1.0, z: -2.7, face: -60, do: 'stand', at: [0.2, 0.0, -2.4] }],
-  tall: [{ who: 'boy', x: 1.6, z: -3.5, face: 160, do: 'point', at: [GIRAFFE.x, 4.0, GIRAFFE.z], from: 2.5, to: 6.5 }],
+  // Each child stands on the far side of the words from the animal, pointing across at it: never between the child and the animal.
+  big: [{ who: 'girl', x: 0.7, z: -3.1, face: -140, do: 'point', at: [ELEPHANT.x, 2.0, ELEPHANT.z], hand: -1, from: 3.5, to: 7.5 }],
+  small: [{ who: 'boy', x: 0.2, z: -4.3, face: -10, do: 'stand', at: [MOUSE[0], 0.0, MOUSE[1]] }],
+  tall: [{ who: 'boy', x: -0.6, z: -3.1, face: 140, do: 'point', at: [GIRAFFE.x, 4.0, GIRAFFE.z], from: 2.5, to: 6.5 }],
   red: [], hot: [], cold: [],
   soft: [{ who: 'girl', x: -1.75, z: -2.85, face: -125, do: 'pat', from: 1.2 }],
   hard: [{ who: 'boy', x: 0.5, z: -3.05, face: 118, do: 'knock', at: [STONE.x - 0.05, STONE.top + 0.03, STONE.z], from: 1.4 }],
@@ -92,7 +99,7 @@ const PILLOW = { x: BENCH.x, y: BENCH.seat, z: BENCH.z + 0.05, turn: 0 };
 
 const STEPS = [
   {
-    act: 'hello', where: 'middle', word: 'DESCRIBING WORDS', hindi: 'विशेषण', ink: INK.title, length: 9000,
+    act: 'hello', where: 'title', word: 'DESCRIBING WORDS', hindi: 'विशेषण', ink: INK.title, length: 9000,
     say: { en: 'Hello kids! Describing words tell us how something looks or feels. Let\'s look!', hi: 'नमस्ते बच्चो! विशेषण शब्द बताते हैं कि कोई चीज़ कैसी दिखती है या कैसी लगती है। चलो देखें!' },
   },
   {
@@ -132,7 +139,7 @@ const STEPS = [
     say: { en: 'The girl is happy. Happy!', hi: 'लड़की खुश है। खुश!' },
   },
   {
-    act: 'bye', where: 'middle', word: 'DESCRIBING WORDS', hindi: 'विशेषण', ink: INK.title, length: 12000,
+    act: 'bye', where: 'title', word: 'DESCRIBING WORDS', hindi: 'विशेषण', ink: INK.title, length: 12000,
     say: {
       en: 'Big, small, tall, red, hot, cold, soft, hard, happy. These are describing words!',
       hi: 'बड़ा, छोटा, लंबा, लाल, गरम, ठंडा, नरम, कठोर, खुश। ये विशेषण शब्द हैं!',
@@ -154,13 +161,13 @@ const props = [
   ...[-14.5, -8.7, -2.9, 2.9, 8.7, 14.5].map((x) => ({ model: need('realfence'), position: at(x, 0, RAIL - 0.15), rotation: '0 0 0', scale: '2 1 1', contact: false })),
   // The elephant's yard: bare earth, a few rocks and a big tree for shade.
   { model: need('realrocks'), position: at(-9.5, 0, -9.0), rotation: '0 30 0', scale: '2 2 2', contact: false },
-  { model: need('realboulder'), position: at(-2.6, 0, -9.4), rotation: '0 70 0', scale: '1.6 1.6 1.6', contact: false },
+  { model: need('realboulder'), position: at(-6.8, 0, -7.2), rotation: '0 70 0', scale: '1.6 1.6 1.6', contact: false },
   { model: need('realmangotreedeep'), position: at(-11.5, 0, -16), rotation: '0 40 0', contact: false },
   // The low wall between the two yards.
   { model: need('realyardwall'), position: at(0, 0, -12.5), rotation: '0 90 0', scale: '1 0.55 1', contact: false },
   { model: 'realyardwall', position: at(0, 0, -18.7), rotation: '0 90 0', scale: '1 0.55 1', contact: false },
   // The giraffe's yard: a tall neem it browses from, rocks.
-  { model: need('realneem'), position: at(GIRAFFE.x + 2.6, 0, GIRAFFE.z - 2.2), rotation: '0 -30 0', contact: false },
+  { model: need('realneem'), position: at(GIRAFFE.x + 5.4, 0, GIRAFFE.z - 5.2), rotation: '0 -30 0', contact: false },
   { model: 'realrocks', position: at(9.5, 0, -8.0), rotation: '0 -40 0', scale: '1.6 1.6 1.6', contact: false },
   // The zoo's outer wall behind the yards, and trees beyond it.
   ...[-18.9, -12.6, -6.3, 0, 6.3, 12.6, 18.9].map((x) => ({ model: 'realyardwall', position: at(x, 0, -22), rotation: '0 0 0', contact: false })),
@@ -176,7 +183,10 @@ const props = [
   { model: need('realwoodtable'), position: at(TABLE.x, 0, TABLE.z), rotation: '0 0 0', scale: '0.7 1 0.8', contact: false },
   { model: need('realparkbench'), position: at(BENCH.x, 0, BENCH.z), rotation: '0 0 0', contact: false },
   { model: 'realboulder', position: at(STONE.x, 0, STONE.z), rotation: '0 20 0', contact: false },
-  { model: need('realroadlight'), position: at(-4.6, 0, -4.6), scale: '0.65 0.65 0.65', contact: false },
+  { model: need('realroadlight'), position: at(-6.4, 0, -4.6), scale: '0.65 0.65 0.65', contact: false },
+  // The name boards on the railing, as a zoo has them.
+  { build: 'glyph', position: at(-1.25, 0.62, RAIL - 0.02), contact: false, castShadow: false, params: { char: 'ELEPHANT', height: 0.3, card: '#2f6b3a', ink: '#fff6d8' } },
+  { build: 'glyph', position: at(0.5, 0.62, RAIL - 0.02), contact: false, castShadow: false, params: { char: 'GIRAFFE', height: 0.3, card: '#2f6b3a', ink: '#fff6d8' } },
   { model: need('realpottedplant'), position: at(6.8, 0, -2.6), contact: false },
   // Behind the child: the zoo's gate house and more trees along the walk.
   {
@@ -242,17 +252,19 @@ const WITH = {
     calls: 6.4,
   }, { sound: 'elephant.mp3' })],
   // A mouse darts out from beside the stone, across the walk in little runs, and stops to sniff.
-  mouse: () => [actor('mouse', 'mouse', 0.24, {
+  // (Side on to the child when it stops: seen from behind, a mouse is a dot.)
+  mouse: () => [actor('mouse', 'realfieldmouse', 0.7, {
     path: [
-      { t: 0, at: [-2.6, 0, -2.2] },
-      { t: 1.0, at: [-1.6, 0, -2.35], stop: true },
-      { t: 1.6, at: [-1.6, 0, -2.35], stop: true },
-      { t: 2.6, at: [-0.4, 0, -2.25], stop: true },
-      { t: 3.3, at: [-0.4, 0, -2.25], stop: true },
-      { t: 4.1, at: [0.25, 0, -2.4], yaw: 120, stop: true },
-      { t: 30, at: [0.25, 0, -2.4], yaw: 120, stop: true },
+      { t: 0, at: [STONE.x - 0.55, 0, STONE.z - 0.1] },
+      { t: 0.9, at: [0.15, 0, -3.6], stop: true },
+      { t: 1.6, at: [0.15, 0, -3.6], stop: true },
+      { t: 2.5, at: [-1.0, 0, -3.5], stop: true },
+      { t: 3.2, at: [-1.0, 0, -3.5], stop: true },
+      { t: 4.0, at: [MOUSE[0], 0, MOUSE[1]], yaw: 90, stop: true },
+      { t: 30, at: [MOUSE[0], 0, MOUSE[1]], yaw: 90, stop: true },
     ],
-    bob: { high: 0.006, every: 0.25 },
+    moves: { idle: { clip: 'SandMouseALL_Idle2' }, run: { clip: 'SandMouseALL_Run', speed: 1 } },
+    play: [{ t: 0, move: 'run' }, { t: 0.9, move: 'idle', fade: 0.15 }, { t: 1.6, move: 'run', fade: 0.15 }, { t: 2.5, move: 'idle', fade: 0.15 }, { t: 3.2, move: 'run', fade: 0.15 }, { t: 4.0, move: 'idle', fade: 0.2 }],
   })],
   giraffe: () => [{
     id: 'giraffe', model: need('realgiraffe'), position: at(GIRAFFE.x, 0, GIRAFFE.z), rotation: '0 -75 0', clip: 'Take 01', clipSpeed: 0.7, arrive: 'fade', contact: false,

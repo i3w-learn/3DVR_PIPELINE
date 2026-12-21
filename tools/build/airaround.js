@@ -180,6 +180,8 @@ const BUDGET = {
 
 const font = await loadFont();
 const tables = await loadTables();
+// KITE and BALLOON hang in the open sky right of the wind sock: where air-plan.js has them, on the left, the sock flew across their letters.
+plan.signs.left = { ...plan.signs.left, stand: { x: 0.15 } };
 const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, one)]));
 
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
@@ -193,6 +195,10 @@ for (const each of STEPS) {
   if (each.act === 'sailboat') show.push(boat.id);
   step(each.say, each.length, { show });
 }
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

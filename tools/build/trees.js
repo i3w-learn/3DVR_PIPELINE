@@ -107,7 +107,8 @@ function backRow(side, order, from = 8, to = -76) {
 
 const props = [
   // The lane: packed earth, browner and more trodden than the ground beside it, worn by feet and cart wheels.
-  { build: 'path', contact: false, castShadow: false, position: '0 0 -32', params: { length: 92, width: 18.8, kerb: 0, surface: 'earth', repeat: 30, tint: '#c7a47e' } },
+  { build: 'path', contact: false, castShadow: false, position: '0 0 -32', params: { length: 92, width: 18.8, kerb: 0, surface: 'drymud', repeat: 70, tint: '#f1f4fb' } },
+  // (Pale dry mud, a village lane's own floor: the earth it was first came out mustard orange in the sun, and a tree's shadow hardly showed on it.)
   // The six trees of the lesson, each in its place in the lane.
   ...Object.keys(TREES).map(tree),
   // The village down both sides, and the roofs of the row behind.
@@ -166,11 +167,17 @@ const round = (v) => Number(v.toFixed(3));
  * A name hangs in the air in front of the child at each stop, a little up,
  * between them and the tree: over the boy's head, under the crown.
  */
-const WHERE = { word: { x: 0, y: 2.55, z: -3.3, most: 0.56, widest: 3.2 }, hindi: { y: 2.02, height: 0.42 } };
+const WHERE = { word: { x: 0, y: 2.45, z: -4.2, most: 0.44, widest: 2.5 }, hindi: { y: 1.89, height: 0.4 } };
+/**
+ * How far to the side of the child each tree's name hangs, in metres: on the side away from the tree, beside
+ * its crown and not across it. (The names were first hung straight ahead and big, and each covered the very
+ * tree it named.)
+ */
+const ASIDE = { mango: 2.3, neem: -2.3, banyan: 1.3, coconut: -2.3, banana: 3.5, peepal: -2.4 }; // banana: at 1.9 its yellow name hung across the peepal down the lane and could not be read
 const sign = signs(font, WHERE);
 const nameAt = (act, key, word, hindi, color) => {
   const [x, z] = STOPS[act].stand;
-  return sign(key, word, hindi, color, { x: x + (STOPS[act].nameAside ?? 0), z });
+  return sign(key, word, hindi, color, { x: x + (ASIDE[act] ?? 0), z });
 };
 
 const STEPS = [
@@ -258,6 +265,10 @@ const BUDGET = {
     'A village lane is known by its trees and its houses: six trees (each a different kind, which is the lesson), four kinds of house with mud walls between them, a gate, a cot, a buffalo and hay. ' +
     'The peepal\'s nest and its two parrots add 10,000 for the last three steps. Seen from any one stop only a few of them are near; the checker adds every one, and twice over for the sun shadows. The lane is long (80 m) and closed on every side by houses, so there are many cheap ones (a few hundred triangles each) and so many draw calls; the thatched house, the dearest, is used only along the front rows.',
 };
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

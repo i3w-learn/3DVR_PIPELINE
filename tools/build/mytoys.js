@@ -202,7 +202,9 @@ const stage = {
   fog: { color: '#dcd8cf', near: 40, far: 150 },
   shadows: true,
   shadow: { extent: 7, mapSize: 3072, centre: '0 0 -2.6', contactLift: 0.015, _comment: 'A small box round the floor of the shop, so the shadow of a small toy is sharp.' },
-  start: { position: '0 1.2 0.2', facing: 0 },
+  // On a flat screen the eye is a seated child's (0.95 m) and a step further back than it was: from 1.2 m up and
+  // 2.7 m away, a toy on the floor sat at the very bottom of the picture, half under the teacher's bar.
+  start: { position: '0 0.95 0.9', facing: 0 },
   props,
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
@@ -405,6 +407,10 @@ const BUDGET = {
     'The checker adds up every toy of every step as if all were shown at once, and the shop twice over for its sun shadows. Measured in the browser (renderer.info, shadow pass included): about 172,000 triangles on a one-toy step and 230,000 on the last step, which shows all ten. ' +
     'Draw calls: each kind of shelf toy is one call, so fourteen kinds of toy and the shelves are fifteen calls for some ninety toys.',
 };
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

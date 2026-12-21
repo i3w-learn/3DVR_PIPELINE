@@ -122,7 +122,7 @@ const props = [
   house('realneem', -7.2, -5.2, 40, 0.75),
   house('realroadlight', 6.8, -4.6, -90),
   house('realbicyclelight', -2.9, -6.4, 20),
-  house('realmatka', -2.5, -2.0, 0),
+  house('realmatka', -3.7, -4.3, 0),
   house('realpottedplant', 3.6, -4.9, 0),
 ];
 
@@ -160,7 +160,16 @@ const BUDGET = {
 
 const font = await loadFont();
 const tables = await loadTables();
-const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, one)]));
+/**
+ * The names over the grocer's counter (BALANCE, WEIGH) hang higher than the plan has them: where the plan puts them they
+ * stood right across the grocer's own signboard behind, two sets of words on top of each other. Up here they are against the sky.
+ */
+const SIGN_UP = { counter: 0.45 };
+const lifted = (where, one) => {
+  const up = SIGN_UP[where] ?? 0;
+  return { ...one, word: { ...one.word, y: one.word.y + up }, hindi: { ...one.hindi, y: one.hindi.y + up } };
+};
+const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, lifted(where, one))]));
 
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
 const { steps, add: step } = stepsFor(LESSON, tables, old);

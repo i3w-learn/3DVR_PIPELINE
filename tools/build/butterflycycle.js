@@ -154,8 +154,10 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /** Where a name hangs: above and behind the plant, clear of its flowers from the child's eyes. */
 const WHERE = {
-  word: { x: -0.2, y: 2.55, z: -2.7, most: 0.42, widest: 3.2 },
-  hindi: { y: 2.1, height: 0.34 },
+  // Smaller than it was first (0.42 tall): this near and this high, the big letters hung over the plant like a roof.
+  // A little to the left of the plant's stem: straight over it, the milkweed's purple flower head stood in front of the Hindi card.
+  word: { x: -0.55, y: 2.5, z: -2.7, most: 0.32, widest: 2.5 },
+  hindi: { y: 2.08, height: 0.3 },
 };
 
 /** Ink for the names. None is yellow: the card under them is. */
@@ -418,6 +420,10 @@ const BUDGET = {
     'A plant nursery is its rows of potted plants of many kinds (four kinds of pot plant, marigolds, sunflowers, clay pots), the shade houses, the brick walls, a water tank, a shed, a wheelbarrow, a potting table, a bucket and a watering can, and the town over the walls. ' +
     'The plant and everything on it are drawn in code (a few thousand triangles); one butterfly is shown at a time.',
 };
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

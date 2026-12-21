@@ -97,8 +97,8 @@ const model = (id, x, y, z, turn = 0, scale = 1, more = {}) => ({
 const { room } = plan;
 const props = [
   { build: 'teethlife', position: '0 0 0', params: { acts: ACTS.join(' ') }, contact: false },
-  // A clock on the back wall, over the chair; a plant in the corner; two chairs to wait on along the right wall.
-  model('realclock', 0.0, 2.45, room.back + 0.04, 0, 1.2, { castShadow: false }),
+  // A plant in the corner; two chairs to wait on along the right wall.
+  // (A clock hung on the back wall once: it sat behind the names, and looked like a letter fallen out of them.)
   model('realpottedplant', room.right - 0.55, 0, room.back + 0.6, 30, 1.1),
   model('realplasticchair', room.right - 0.4, 0, -0.2, -90),
   model('realplasticchair', room.right - 0.4, 0, 0.55, -90),
@@ -112,13 +112,16 @@ const stage = {
     'The room, the chair, the model, the tooth, the girl and the dentist and all they do are `teethlife` (app/src/builders/teethlife.js); `acts` is what happens, in step order. Where everything stands is `teethPlan` in app/src/builders/teeth-plan.js. ' +
     'The walls throw no shadow: the sun comes in from the open side behind the child, so the chair, the counters and the people each throw a dark one on the floor. ' +
     'WRITTEN BY tools/build/ourteeth.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.4, _comment: 'Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark.' },
+  sky: { hdri: 'cloudy.jpg', intensity: 0.3, _comment: 'Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark.' },
   ground: { color: 'paving_color.jpg', normal: 'paving_normal.jpg', rough: 'paving_rough.jpg', ao: 'paving_ao.jpg', repeat: 40 },
   sun: {
     position: '5 8 7', color: '#fff2de', intensity: 2.2,
     _comment: 'High, behind the child and to their right: every chair, counter and person throws a clear dark shadow forward and to the left on the pale tiles.',
   },
-  light: { sky: '#eef4f2', ground: '#cfc6b6', intensity: 0.45 },
+  light: {
+    sky: '#93a9bd', ground: '#ffffff', intensity: 0.5,
+    _comment: 'The soft light from above is dim and cool, so a shadow on the white tiles is dark and clear; the soft light from below is white and strong, so the ceiling, which the sun never reaches, is white and not a grey lid.',
+  },
   fog: { color: '#dfe7e6', near: 40, far: 160 },
   shadows: true,
   shadow: { extent: 6, mapSize: 2048, centre: '0 0 -2.6', contactLift: 0.02 },
@@ -164,7 +167,8 @@ const BUDGET = {
 
 const font = await loadFont();
 const tables = await loadTables();
-const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, one)]));
+// The names a little bigger than teeth-plan.js has them: across the room they were hard to read.
+const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, { ...one, word: { ...one.word, most: 0.46, widest: 2.7 }, hindi: { ...one.hindi, y: one.hindi.y - 0.04, height: 0.38 } })]));
 
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
 const { steps, add: step } = stepsFor(LESSON, tables, old);
@@ -178,6 +182,10 @@ for (const each of STEPS) {
   if (each.act === 'fruit') show.push(...fruit.map((one) => one.id));
   step(each.say, each.length, { show });
 }
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

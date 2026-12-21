@@ -51,21 +51,27 @@ const SHORE = -8.5; // where the sand meets the water
 const MAT = { x: 0.7, z: -2.7 };
 const LOG = { x: -0.9, z: -2.9 }; // the middle of the log lying on the sand
 const LOG_R = 0.21; // the log's radius: its top is twice this
-const BOAT = { x: 0.6, z: -9.7 };
-const TREE = { x: -3.7, z: -7.6 };
-const HOUSE = { x: -6.6, z: -4.6 };
-const TRUCK = { x: 5.4, z: -6.6 };
+const BOAT = { x: 0.2, z: -9.7 };
+/*
+ * The house stands ahead on the left, the truck ahead on the right under the mango tree, and the middle is left open: water and sky.
+ * (The house used to stand so far round to the left that the mouse ran out of sight to reach it, and the words hung over its tiled
+ * roof, the tree and the palms, where they could not be read.)
+ */
+const HOUSE = { x: -5.4, z: -7.8 };
+const DOOR = [HOUSE.x + 1.1, HOUSE.z + 1.4]; // on the sand in front of the house's door
+const TREE = { x: 7.3, z: -10.6 };
+const TRUCK = { x: 6.2, z: -7.6 };
 
-/** Where each pair's words hang. */
+/** Every pair's words hang in the middle, over the water, against the sky. The title has nothing under it but its Hindi, so it is let grow wider. */
 const SPOT = {
   middle: { x: 0, z: -4.6 },
-  boat: { x: BOAT.x + 1.0, z: BOAT.z + 2.4, base: 2.6, k: 1.3 },
-  tree: { x: TREE.x + 0.9, z: TREE.z + 3.2, base: 2.2, k: 1.0 },
-  house: { x: HOUSE.x + 4.0, z: HOUSE.z + 0.2, base: 2.3, k: 1.0, turn: 20 },
-  truck: { x: TRUCK.x - 2.2, z: TRUCK.z + 2.2, base: 2.5, k: 1.0, turn: -18 },
+  title: { x: 0, z: -4.6, widest: 3.3 },
 };
 
 /* ------------------------------------------------------ who does what -- */
+
+/** Where the duck stops: on the sand in front of the truck. */
+const DUCK_STOPS = [2.5, -4.0];
 
 const FOLK = {
   hello: [
@@ -74,13 +80,14 @@ const FOLK = {
   ],
   catmat: [{ who: 'girl', x: -0.55, z: -2.2, face: 70, do: 'point', at: [MAT.x, 0.2, MAT.z], from: 3.0 }],
   froglog: [{ who: 'boy', x: 0.55, z: -2.3, face: -70, do: 'point', at: [LOG.x, 0.5, LOG.z], hand: -1, from: 3.0 }],
+  // The two stand apart, to either side: side by side in the middle they hid the boat they were looking at.
   goatboat: [
-    { who: 'girl', x: -0.4, z: -2.6, face: 175, do: 'point', at: [BOAT.x, 1.0, BOAT.z], from: 1.0 },
-    { who: 'boy', x: 0.5, z: -2.7, face: 180, do: 'stand', at: [BOAT.x, 0.8, BOAT.z] },
+    { who: 'girl', x: -1.7, z: -2.7, face: 165, do: 'point', at: [BOAT.x, 1.0, BOAT.z], from: 1.0 },
+    { who: 'boy', x: 1.7, z: -2.8, face: -165, do: 'stand', at: [BOAT.x, 0.8, BOAT.z] },
   ],
-  beetree: [{ who: 'boy', x: -0.6, z: -2.9, face: 170, do: 'point', at: [TREE.x, 2.4, TREE.z], from: 1.0 }],
-  mousehouse: [{ who: 'girl', x: -1.1, z: -2.1, face: -120, do: 'point', at: [HOUSE.x + 2.0, 0.6, HOUSE.z + 0.6], hand: -1, from: 2.0 }],
-  ducktruck: [{ who: 'boy', x: 0.8, z: -2.6, face: -150, do: 'point', at: [3.4, 0.3, -3.8], hand: -1, from: 2.0 }],
+  beetree: [{ who: 'boy', x: -0.5, z: -2.7, face: 130, do: 'point', at: [TREE.x, 3.2, TREE.z], from: 1.0 }],
+  mousehouse: [{ who: 'girl', x: 0.6, z: -2.5, face: -110, do: 'point', at: [DOOR[0], 0.3, DOOR[1]], hand: -1, from: 2.0 }],
+  ducktruck: [{ who: 'boy', x: -0.2, z: -2.5, face: 120, do: 'point', at: [DUCK_STOPS[0], 0.3, DUCK_STOPS[1]], from: 2.0 }],
   bye: [
     { who: 'girl', x: -0.5, z: -2.5, face: 8, do: 'wave' },
     { who: 'boy', x: 0.5, z: -2.6, face: -8, do: 'wave' },
@@ -91,7 +98,7 @@ const FOLK = {
 
 const STEPS = [
   {
-    act: 'hello', where: 'middle', title: 'RHYMING WORDS', hindi: 'तुकांत शब्द', length: 10000,
+    act: 'hello', where: 'title', title: 'RHYMING WORDS', hindi: 'तुकांत शब्द', length: 10000,
     say: {
       en: 'Hello kids! Rhyming words sound the same at the end. Listen: cat, mat! Let\'s look!',
       hi: 'नमस्ते बच्चो! तुकांत शब्दों का आख़िरी हिस्सा एक जैसा सुनाई देता है। सुनो: कैट, मैट! चलो देखें!',
@@ -108,27 +115,27 @@ const STEPS = [
     say: { en: 'A frog on a log. Frog, log! Frog and log rhyme.', hi: 'फ्रॉग यानी मेंढक, लॉग यानी लकड़ी का लट्ठा। फ्रॉग, लॉग! फ्रॉग और लॉग की तुक मिलती है।' },
   },
   {
-    act: 'goatboat', where: 'boat', ink: '#d6336c', with: 'goatboat', length: 9500,
+    act: 'goatboat', where: 'middle', ink: '#d6336c', with: 'goatboat', length: 9500,
     pair: [{ word: 'GOAT', cut: 1, hindi: 'बकरी' }, { word: 'BOAT', cut: 1, hindi: 'नाव' }],
     say: { en: 'A goat in a boat. Goat, boat! Goat and boat rhyme.', hi: 'गोट यानी बकरी, बोट यानी नाव। गोट, बोट! गोट और बोट की तुक मिलती है।' },
   },
   {
-    act: 'beetree', where: 'tree', ink: '#7a5a00', with: 'beetree', length: 9500,
+    act: 'beetree', where: 'middle', ink: '#7a5a00', with: 'beetree', length: 9500,
     pair: [{ word: 'BEE', cut: 1, hindi: 'मधुमक्खी' }, { word: 'TREE', cut: 2, hindi: 'पेड़' }],
     say: { en: 'A bee in a tree. Bee, tree! Bee and tree rhyme.', hi: 'बी यानी मधुमक्खी, ट्री यानी पेड़। बी, ट्री! बी और ट्री की तुक मिलती है।' },
   },
   {
-    act: 'mousehouse', where: 'house', ink: '#5f3dc4', with: 'mousehouse', length: 9500,
+    act: 'mousehouse', where: 'middle', ink: '#5f3dc4', with: 'mousehouse', length: 9500,
     pair: [{ word: 'MOUSE', cut: 1, hindi: 'चूहा' }, { word: 'HOUSE', cut: 1, hindi: 'घर' }],
     say: { en: 'A mouse in a house. Mouse, house! Mouse and house rhyme.', hi: 'माउस यानी चूहा, हाउस यानी घर। माउस, हाउस! माउस और हाउस की तुक मिलती है।' },
   },
   {
-    act: 'ducktruck', where: 'truck', ink: '#0b7285', with: 'ducktruck', length: 9500,
+    act: 'ducktruck', where: 'middle', ink: '#0b7285', with: 'ducktruck', length: 9500,
     pair: [{ word: 'DUCK', cut: 1, hindi: 'बत्तख' }, { word: 'TRUCK', cut: 2, hindi: 'ट्रक' }],
     say: { en: 'A duck and a truck. Duck, truck! Duck and truck rhyme.', hi: 'डक यानी बत्तख, ट्रक यानी ट्रक। डक, ट्रक! डक और ट्रक की तुक मिलती है।' },
   },
   {
-    act: 'bye', where: 'middle', title: 'RHYMING WORDS', hindi: 'तुकांत शब्द', length: 13000,
+    act: 'bye', where: 'title', title: 'RHYMING WORDS', hindi: 'तुकांत शब्द', length: 13000,
     say: {
       en: 'Cat, mat. Frog, log. Goat, boat. Bee, tree. Mouse, house. Duck, truck. Well done, kids!',
       hi: 'कैट, मैट। फ्रॉग, लॉग। गोट, बोट। बी, ट्री। माउस, हाउस। डक, ट्रक। शाबाश बच्चो!',
@@ -152,13 +159,13 @@ const props = [
   { model: 'realthatchhouse', position: at(12, 0, SHORE - 47), rotation: '0 -15 0', ...FAR },
   { model: need('realhouseboat'), position: at(16, 0, SHORE - 20), rotation: '0 -8 0', ...FAR },
   // Palms on our own bank, left and right.
-  { model: 'realpalms', position: at(-11, 0, -8), rotation: '0 30 0' },
-  { model: 'realpalmfar', position: at(12, 0, -9), rotation: '0 -40 0' },
+  { model: 'realpalms', position: at(-12.5, 0, -5), rotation: '0 30 0' },
+  { model: 'realpalmfar', position: at(13, 0, -5), rotation: '0 -40 0' },
   { model: 'realpalmfar', position: at(-14, 0, 2), rotation: '0 80 0' },
   { model: 'realpalms', position: at(14, 0, 4), rotation: '0 -110 0' },
   // The mud house the mouse runs into, the mango tree the bee buzzes round, the truck on the track.
-  { model: need('realmudhouse'), position: at(HOUSE.x - 2.2, 0, HOUSE.z - 1.6), rotation: '0 58 0', scale: '0.8 0.8 0.8', contact: false },
-  { model: need('realmangotree'), position: at(TREE.x, 0, TREE.z), rotation: '0 20 0', scale: '0.55 0.55 0.55', contact: false },
+  { model: need('realmudhouse'), position: at(HOUSE.x - 2.2, 0, HOUSE.z - 1.6), rotation: '0 42 0', scale: '0.8 0.8 0.8', contact: false },
+  { model: need('realmangotree'), position: at(TREE.x, 0, TREE.z), rotation: '0 20 0', scale: '0.75 0.75 0.75', contact: false },
   { model: need('truck'), position: at(TRUCK.x, 0, TRUCK.z), rotation: '0 -150 0', scale: '0.75 0.75 0.75', contact: false },
   // A rope cot and clay pots by the house; a thatched house behind the child.
   { model: need('realcharpai'), position: at(-4.2, 0, 1.2), rotation: '0 70 0', contact: false },
@@ -176,7 +183,7 @@ const stage = {
   _comment:
     'The sandy bank of a backwater (कायल का किनारा): the place the rhyming words lesson is taught in. ' +
     'The child stands on pale sand; eight metres ahead the sand meets wide still water, with coconut palms and thatched houses along the far shore and a houseboat on it. ' +
-    'On our bank: a mud house to the left (the mouse runs into it), a mango tree ahead on the left (the bee buzzes round it), a truck parked ahead on the right, a mat and a log on the sand in front, a rope cot and pots, palms. ' +
+    'On our bank: a mud house ahead on the left (the mouse runs to its door), a truck parked ahead on the right under a mango tree (the bee flies out of the tree and back), a mat and a log on the sand in front, a rope cot and pots, palms. The middle is open water and sky: the words hang there. ' +
     'The children and what they do on each step are `wordfolk` (app/src/builders/wordfolk.js). ' +
     'WRITTEN BY tools/build/rhymingwords.js: change the place there, not here.',
   sky: { hdri: 'beach.jpg', intensity: 0.8 },
@@ -277,47 +284,51 @@ const WITH = {
   // The boat drifts slowly along near the bank with the goat standing in it; both rock on the water.
   goatboat: () => [
     actor('boat', 'realboat', 4.2, {
-      path: [{ t: 0, at: [BOAT.x - 1.2, 0, BOAT.z], yaw: 90 }, { t: 30, at: [BOAT.x + 2.4, 0, BOAT.z], yaw: 90 }],
+      path: [{ t: 0, at: [BOAT.x - 1.2, 0, BOAT.z], yaw: 90 }, { t: 30, at: [BOAT.x + 1.8, 0, BOAT.z], yaw: 90 }],
       bob: { high: 0.05, every: 2.6 },
     }),
     actor('goat', 'realgoat', 1.1, {
-      path: [{ t: 0, at: [BOAT.x - 1.2, 0.32, BOAT.z], yaw: 70 }, { t: 30, at: [BOAT.x + 2.4, 0.32, BOAT.z], yaw: 70 }],
+      path: [{ t: 0, at: [BOAT.x - 1.2, 0.32, BOAT.z], yaw: 70 }, { t: 30, at: [BOAT.x + 1.8, 0.32, BOAT.z], yaw: 70 }],
       bob: { high: 0.05, every: 2.6 },
       moves: { stand: { clip: 'Armature|idle', speed: 1 } },
       play: [{ t: 0, move: 'stand' }],
       calls: 6.2,
     }, { sound: 'goat.mp3' }),
   ],
-  // The bee goes round and round the mango tree's low branches.
+  // The bee flies a long loop: out of the mango tree, down past the child (near enough to see it is a bee), and back up into the tree.
   beetree: () => {
-    const R = 0.9, Y = 1.9, LAP = 4.0;
+    const LAP = 7.0, N = 14;
+    const near = [1.7, 1.45, -3.3], far = [TREE.x - 0.9, 3.3, TREE.z + 1.6];
+    const mid = near.map((v, i) => (v + far[i]) / 2), half = near.map((v, i) => (v - far[i]) / 2);
+    const long = Math.hypot(half[0], half[2]);
+    const side = [-half[2] / long, 0, half[0] / long]; // across the loop
     const path = [];
-    for (let i = 0; i <= 32; i += 1) {
-      const a = (i / 8) * Math.PI * 2;
-      path.push({ t: (i / 8) * LAP, at: [TREE.x + R * Math.sin(a), Y + 0.25 * Math.sin(a * 2), TREE.z + 2.0 + R * Math.cos(a)] });
+    for (let i = 0; i <= N; i += 1) {
+      const a = (i / N) * Math.PI * 2;
+      path.push({ t: (i / N) * LAP, at: mid.map((v, j) => Math.round((v + half[j] * Math.cos(a) + side[j] * 0.8 * Math.sin(a)) * 100) / 100) });
     }
-    return [actor('bee', 'realbee', 0.5, { path, moves: { fly: { clip: 'Fly', speed: 1 } }, play: [{ t: 0, move: 'fly' }], bank: 0.4, loop: [0, LAP * 4], calls: 6.0 }, { sound: 'bee.mp3' })];
+    return [actor('bee', 'realbee', 0.5, { path, moves: { fly: { clip: 'Fly', speed: 1 } }, play: [{ t: 0, move: 'fly' }], bank: 0.4, loop: [0, LAP], calls: 6.0 }, { sound: 'bee.mp3' })];
   },
   // The mouse runs from the cot across the sand to the house and in at its door.
   mousehouse: () => [actor('mouse', 'realfieldmouse', 0.55, {
     path: [
-      { t: 0, at: [-1.6, 0, -2.0], yaw: -100, stop: true },
-      { t: 2.0, at: [-1.6, 0, -2.0], yaw: -100, stop: true },
-      { t: 4.4, at: [HOUSE.x + 1.3, 0, HOUSE.z + 0.9] },
-      { t: 5.0, at: [HOUSE.x + 0.8, 0, HOUSE.z + 0.6], size: 1 },
-      { t: 5.4, at: [HOUSE.x + 0.6, 0, HOUSE.z + 0.5], size: 0, stop: true },
-      { t: 30, at: [HOUSE.x + 0.6, 0, HOUSE.z + 0.5], size: 0, stop: true },
+      { t: 0, at: [-0.9, 0, -2.4], yaw: -100, stop: true },
+      { t: 2.0, at: [-0.9, 0, -2.4], yaw: -100, stop: true },
+      { t: 5.2, at: [DOOR[0] + 0.3, 0, DOOR[1] + 0.2] },
+      // It stops in the doorway and stays in sight there: it used to shrink away to nothing at the door.
+      { t: 5.6, at: [DOOR[0], 0, DOOR[1]], yaw: 140, stop: true },
+      { t: 30, at: [DOOR[0], 0, DOOR[1]], yaw: 140, stop: true },
     ],
     moves: { idle: { clip: 'SandMouseALL_Idle2' }, run: { clip: 'SandMouseALL_Run', speed: 1 } },
-    play: [{ t: 0, move: 'idle' }, { t: 2.0, move: 'run', fade: 0.2 }],
+    play: [{ t: 0, move: 'idle' }, { t: 2.0, move: 'run', fade: 0.2 }, { t: 5.5, move: 'idle', fade: 0.3 }],
   })],
   // The duck waddles across in front of the parked truck.
   ducktruck: () => [actor('duck', 'realduck', 0.6, {
     path: [
-      { t: 0, at: [2.0, 0, -2.6] },
-      { t: 5.5, at: [3.5, 0, -3.9] },
-      { t: 6.2, at: [3.6, 0, -4.0], yaw: -30, stop: true },
-      { t: 30, at: [3.6, 0, -4.0], yaw: -30, stop: true },
+      { t: 0, at: [1.0, 0, -2.5] },
+      { t: 5.5, at: [DUCK_STOPS[0] - 0.1, 0, DUCK_STOPS[1] + 0.1] },
+      { t: 6.2, at: [DUCK_STOPS[0], 0, DUCK_STOPS[1]], yaw: -30, stop: true },
+      { t: 30, at: [DUCK_STOPS[0], 0, DUCK_STOPS[1]], yaw: -30, stop: true },
     ],
     moves: { walk: { clip: 'walk', speed: 1 }, stand: { clip: 'walk', from: 0, to: 0 } },
     play: [{ t: 0, move: 'walk' }, { t: 6.0, move: 'stand', fade: 0.3 }],

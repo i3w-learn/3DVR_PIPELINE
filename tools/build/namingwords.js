@@ -12,7 +12,7 @@
  * as its thing does something: a teacher and a doctor waiting on the
  * platform, a cow wandering along it (as cows do), a dog trotting up and
  * barking, the school bus pulling up at the school across the line, the
- * children's park beside it, a schoolbag put down on the bench, and a ball a
+ * children's park beside it, a schoolbag put down on the platform, and a ball a
  * boy kicks across the platform.
  *
  * The children, the ball and what they do are `wordfolk`
@@ -51,15 +51,21 @@ const EDGE = -5.0; // the platform's edge
 const NEAR_LINE = -7.0, FAR_LINE = -10.8; // the two lines of track
 const ROAD = -17.0; // the town road over the line, in front of the school
 const SCHOOL = { x: -6.5, z: -25.5 };
-const PARK = { x: 8.5, z: -21.5 };
-const BENCH = { x: -3.0, z: -3.9 }; // a platform bench, its seat 0.45 up
-const SEAT = 0.45;
+const PARK = { x: 9.5, z: -16.3 }; // right behind the railway fence: the town road ends at its edge
+const BENCH = { x: -3.0, z: -3.9 }; // a platform bench
+/** The bag stands on the pale stone in front of the child: on the brown bench it was brown on brown, behind the boy. */
+const BAG = { x: -0.25, z: -3.2 };
 
-/** Where each name hangs: near the child, or big over the school and the park across the line. */
+/**
+ * Where each name hangs: near the child, in the middle, or (for the two places) near the child but in line with the school and the park
+ * across the line, over their roofs and trees and turned to face the child. Hung out over the places themselves, 18 m off, the signs
+ * were too small to read. The title has no sentence under it, so it is let grow wider.
+ */
 const SPOT = {
   middle: { x: 0, z: -4.7 },
-  school: { x: -5.2, z: -18.6, base: 4.6, k: 2.4, widest: 2.6 },
-  park: { x: 7.0, z: -17.0, base: 4.0, k: 2.2, widest: 2.6, turn: -14 },
+  title: { x: 0, z: -4.7, widest: 3.3 },
+  school: { x: -1.75, z: -5.75, base: 2.3, k: 1.25, turn: 9 },
+  park: { x: 2.2, z: -5.5, base: 2.3, k: 1.25, turn: -12 },
 };
 
 /* ------------------------------------------------------ who does what -- */
@@ -75,11 +81,11 @@ const FOLK = {
   school: [],
   // Two children playing in the park over the line: one jumping for joy, one waving.
   park: [
-    { who: 'girl2', x: PARK.x - 0.6, z: PARK.z + 0.9, face: -10, do: 'happy', from: 0.5 },
-    { who: 'boy2', x: PARK.x + 0.9, z: PARK.z + 0.6, face: -25, do: 'wave' },
+    { who: 'girl2', x: PARK.x - 0.9, z: PARK.z + 1.0, face: -15, do: 'happy', from: 0.5 },
+    { who: 'boy2', x: PARK.x + 2.6, z: PARK.z + 0.9, face: -30, do: 'wave' },
   ],
-  bag: [{ who: 'boy', x: -1.6, z: -3.0, face: -60, do: 'point', at: [BENCH.x + 0.25, SEAT + 0.2, BENCH.z], hand: -1, from: 1.2 }],
-  ball: [{ who: 'boy', x: -1.3, z: -3.0, face: 80, do: 'kick', from: 1.2 }],
+  bag: [{ who: 'boy', x: 0.85, z: -2.9, face: -70, do: 'point', at: [BAG.x, 0.3, BAG.z], hand: -1, from: 1.2 }],
+  ball: [{ who: 'boy', x: -1.0, z: -2.9, face: 80, do: 'kick', from: 1.2 }],
   bye: [
     { who: 'girl2', x: -1.3, z: -3.2, face: 15, do: 'wave' },
     { who: 'girl', x: -0.45, z: -2.9, face: 6, do: 'wave' },
@@ -87,13 +93,14 @@ const FOLK = {
     { who: 'boy2', x: 1.25, z: -3.25, face: -15, do: 'wave' },
   ],
 };
-const BALL = { from: [-1.06, -2.96], to: [2.4, -3.7], time: 2.8 };
+// The ball stops near the child, in the middle: far off to the right it was a red dot.
+const BALL = { from: [-0.76, -2.86], to: [0.9, -3.0], time: 2.8 };
 
 /* ------------------------------------------------------------ the steps -- */
 
 const STEPS = [
   {
-    act: 'hello', where: 'middle', word: 'NAMING WORDS', hindi: 'संज्ञा', ink: INK.title, length: 9000,
+    act: 'hello', where: 'title', word: 'NAMING WORDS', hindi: 'संज्ञा', ink: INK.title, length: 9000,
     say: { en: 'Hello kids! Naming words are names of people, animals, places and things. Let\'s look!', hi: 'नमस्ते बच्चो! संज्ञा शब्द लोगों, जानवरों, जगहों और चीज़ों के नाम होते हैं। चलो देखें!' },
   },
   {
@@ -129,7 +136,7 @@ const STEPS = [
     say: { en: 'The ball is a thing. Ball!', hi: 'गेंद एक चीज़ है। गेंद!' },
   },
   {
-    act: 'bye', where: 'middle', word: 'NAMING WORDS', hindi: 'संज्ञा', ink: INK.title, length: 12000,
+    act: 'bye', where: 'title', word: 'NAMING WORDS', hindi: 'संज्ञा', ink: INK.title, length: 12000,
     say: {
       en: 'Teacher, doctor, cow, dog, school, park, bag, ball. These are naming words!',
       hi: 'शिक्षिका, डॉक्टर, गाय, कुत्ता, विद्यालय, पार्क, बस्ता, गेंद। ये संज्ञा शब्द हैं!',
@@ -184,9 +191,10 @@ const props = [
 
   // Over the line: a fence, the town road, the school in its compound and the children's park beside it.
   ...[-15, -9, -3, 3, 9, 15].map((x) => ({ model: need('realfence'), position: at(x, 0, -13.2), rotation: '0 0 0', scale: '2 1 1', ...FAR })),
+  // The road comes in from the left, past the school gate, and ends at the park.
   {
-    build: 'path', position: at(0, 0, ROAD), rotation: '0 90 0', contact: false, castShadow: false,
-    params: { length: 90, width: 6, kerb: 0.12, surface: 'asphalt', repeat: 30 },
+    build: 'path', position: at(-21.2, 0, ROAD), rotation: '0 90 0', contact: false, castShadow: false,
+    params: { length: 49, width: 6, kerb: 0.12, surface: 'asphalt', repeat: 16 },
   },
   {
     build: 'building', position: at(SCHOOL.x, 0, SCHOOL.z), contact: false,
@@ -195,17 +203,26 @@ const props = [
   { build: 'wall', position: at(SCHOOL.x, 0, -20.6), params: { length: 18, height: 1.6, gate: 4, wall: '#efe3c6', trim: '#2b5d9a' }, contact: false, castShadow: false },
   { build: 'flagpole', position: at(SCHOOL.x - 4.8, 0, -21.8), contact: false },
   // The park: a low railing, trees, a slide and a see-saw, benches.
-  ...[-2.6, 2.6].map((dx) => ({ model: 'realfence', position: at(PARK.x + dx, 0, -19.8), rotation: '0 0 0', scale: '1.8 0.9 1', ...FAR })),
-  { model: need('realmangotreedeep'), position: at(PARK.x - 3.2, 0, PARK.z - 5.5), rotation: '0 30 0', contact: false },
-  { model: need('realneem'), position: at(PARK.x + 4.4, 0, PARK.z - 4.0), rotation: '0 -20 0', scale: '0.8 0.8 0.8', contact: false },
-  { model: 'realmangotreedeep', position: at(PARK.x + 1.0, 0, PARK.z - 9.0), rotation: '0 120 0', ...FAR },
-  { build: 'slide', position: at(PARK.x - 1.5, 0, PARK.z), rotation: '0 70 0', params: { height: 1.7, length: 3.0 }, contact: false },
-  { model: need('realparkbench'), position: at(PARK.x + 2.6, 0, PARK.z + 0.5), rotation: '0 -20 0', contact: false },
+  // (A patch of grass right behind the railway fence, and a big slide, swings and a see-saw in bright paint at the front of it: across
+  // two lines of track a park has to be near, big and bright to be seen at all. Before, it was one small slide on grey paving beyond
+  // the road, and nobody could tell it was a park.)
+  {
+    build: 'path', position: at(PARK.x + 0.4, 0.012, PARK.z - 2.6), rotation: '0 90 0', contact: false, castShadow: false,
+    params: { length: 13.2, width: 10.4, kerb: 0.1, surface: 'grass', repeat: 7 },
+  },
+  { model: need('realmangotreedeep'), position: at(PARK.x - 3.6, 0, PARK.z - 5.2), rotation: '0 30 0', contact: false },
+  { model: need('realneem'), position: at(PARK.x + 3.8, 0, PARK.z - 4.2), rotation: '0 -20 0', scale: '0.8 0.8 0.8', contact: false },
+  { model: 'realmangotreedeep', position: at(PARK.x + 0.4, 0, PARK.z - 8.6), rotation: '0 120 0', ...FAR },
+  { build: 'slide', position: at(PARK.x - 3.6, 0, PARK.z - 0.5), rotation: '0 65 0', params: { height: 2.9, length: 4.8 }, contact: false },
+  { build: 'swing', position: at(PARK.x + 0.7, 0, PARK.z - 1.2), rotation: '0 0 0', params: { width: 4.0, height: 2.9, seats: 2, sway: 22, frame: '#1f6fd0', seat: '#e8452f' }, contact: false },
+  { build: 'seesaw', position: at(PARK.x + 4.2, 0, PARK.z + 0.2), rotation: '0 15 0', params: { length: 3.2, pivotHeight: 0.6 }, contact: false },
+  { model: need('realparkbench'), position: at(PARK.x + 3.9, 0, PARK.z - 2.6), rotation: '0 -20 0', contact: false },
   // The town behind: houses and flats, so the view ends in a town and not in green hills.
-  { model: need('realflatsfive'), position: at(-22, 0, -38), rotation: '0 15 0', ...FAR },
-  { model: need('realshophouse'), position: at(3.0, 0, -27), rotation: '0 0 0', contact: false },
+  // (The white flats stand out at the two ends of the town, not behind the middle: a word hung in front of their windows could not be read.)
+  { model: need('realflatsfive'), position: at(-46, 0, -34), rotation: '0 50 0', ...FAR },
+  { model: need('realshophouse'), position: at(3.2, 0, -32.5), rotation: '0 0 0', contact: false },
   { model: need('realbrickshop'), position: at(20, 0, -27), rotation: '0 -10 0', contact: false },
-  { model: 'realflatsfive', position: at(14, 0, -42), rotation: '0 -10 0', ...FAR },
+  { model: 'realflatsfive', position: at(46, 0, -36), rotation: '0 -50 0', ...FAR },
   { model: 'realshophouse', position: at(-18, 0, -24), rotation: '0 20 0', contact: false },
 
   { build: 'wordfolk', position: '0 0 0', params: { acts: ACTS.join(' '), plan: JSON.stringify({ acts: FOLK, ball: BALL }) }, contact: false },
@@ -216,7 +233,7 @@ const stage = {
   _comment:
     'The platform of a small-town railway station (रेलवे प्लेटफ़ॉर्म): the place the naming words lesson is taught in. ' +
     'The child stands on grey stone paving with a white edge and a yellow line in front; two lines of track cross the view and a goods engine stands on the far one to the right. ' +
-    'Tin-roofed platform sheds with benches either side, lamp posts, passengers waiting; the station building behind. Over the line: a fence, the town road, a school in its compound (SCHOOL on its front) with a flag, and a children\'s park with trees, a slide and a bench; shops and flats beyond. ' +
+    'Tin-roofed platform sheds with benches either side, lamp posts, passengers waiting; the station building behind. Over the line: a fence, the town road, a school in its compound (SCHOOL on its front) with a flag, and a children\'s park on a patch of grass with trees, a big slide, swings, a see-saw and a bench; shops and flats beyond. ' +
     'The children, the ball and what they do on each step are `wordfolk` (app/src/builders/wordfolk.js). ' +
     'WRITTEN BY tools/build/namingwords.js: change the place there, not here.',
   sky: { hdri: 'field.jpg', intensity: 0.34, turn: -116 },
@@ -289,7 +306,7 @@ const WITH = {
     ],
   })],
   bag: () => [{
-    id: 'bag', model: need('schoolbag'), position: at(BENCH.x + 0.25, SEAT, BENCH.z + 0.05), rotation: '0 -15 0', scale: '1.3 1.3 1.3', arrive: 'pop', contact: false,
+    id: 'bag', model: need('schoolbag'), position: at(BAG.x, 0, BAG.z), rotation: '0 -15 0', scale: '1.5 1.5 1.5', arrive: 'pop', contact: false,
   }],
 };
 
@@ -320,7 +337,7 @@ const lesson = {
   notes:
     'Naming words, on the platform of a small-town railway station (app/stages/railplatform.json). "Hello kids!": a girl and a boy wave. ' +
     'Then each name as its thing is there and doing something: a teacher waiting on the platform; a doctor; a cow wandering along the platform, stopping and mooing (the girl points); a dog trotting up to the boy and barking; ' +
-    'the yellow school bus pulling up at the school across the line; the children\'s park beside it, two children playing in it; a schoolbag on the bench (the boy points); a ball the boy kicks across the platform; and all four children wave goodbye. ' +
+    'the yellow school bus pulling up at the school across the line; the children\'s park beside it, two children playing in it; a schoolbag standing on the platform (the boy points); a ball the boy kicks across the platform; and all four children wave goodbye. ' +
     'Each name hangs over its scene: the word in solid letters (people blue, animals green, places orange, things pink), a sentence on a white card ("The cow is an animal."), its Hindi on a yellow card. ' +
     `What the children do on each step is \`wordfolk\` in app/stages/${STAGE}.json (app/src/builders/wordfolk.js). Words, layout and the place all come from tools/build/namingwords.js: change them there.`,
   budget: BUDGET,

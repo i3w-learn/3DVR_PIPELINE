@@ -51,14 +51,18 @@ const LIGHT = { x: 15, z: -36 }; // the lighthouse on its rock
 const BENCH = { x: 1.25, z: -3.1 };
 const SEAT = 0.45;
 
-/** Where each word hangs: near the child, or big and far out over the far thing. */
+/**
+ * Where each word hangs: always near the child, as big as every other word. For a far thing it hangs in line with the thing and over it
+ * (the far boat and the ships lie low on the water), or just beside it (the lighthouse). Hung far out over the far things themselves,
+ * THAT and THOSE were too small to read.
+ */
 const SPOT = {
   middle: { x: 0, z: -4.6 },
   boatnear: { x: -1.0, z: -4.9 },
-  benchnear: { x: 0.9, z: -4.8 },
-  farboat: { x: FAR_BOAT.x + 0.5, z: FAR_BOAT.z + 3, base: 4.2, k: 4.4, widest: 2.6 },
-  light: { x: LIGHT.x - 10.5, z: LIGHT.z + 6, base: 6.5, k: 4.4, widest: 2.6, turn: -8 },
-  ships: { x: 0, z: -60, base: 7.5, k: 7, widest: 2.6 },
+  benchnear: { x: 0.2, z: -4.8 },
+  farboat: { x: -0.8, z: -4.7 },
+  light: { x: -0.2, z: -4.7 },
+  ships: { x: 0, z: -4.7 },
 };
 
 /* ------------------------------------------------------ who does what -- */
@@ -75,8 +79,9 @@ const FOLK = {
   ],
   // The boy points out to sea, at the boat far away; the girl looks too.
   thatboat: [
-    { who: 'boy', x: 0.55, z: -2.6, face: 185, do: 'point', at: [FAR_BOAT.x, 1.4, FAR_BOAT.z], hand: -1, from: 0.8 },
-    { who: 'girl', x: -0.6, z: -2.5, face: 180, do: 'stand', at: [FAR_BOAT.x, 1.2, FAR_BOAT.z] },
+    // (The girl stands well to the left: where she stood, her head hid the far boat.)
+    { who: 'boy', x: 0.5, z: -2.6, face: 185, do: 'point', at: [FAR_BOAT.x, 1.4, FAR_BOAT.z], hand: -1, from: 0.8 },
+    { who: 'girl', x: -1.75, z: -2.6, face: 170, do: 'stand', at: [FAR_BOAT.x, 1.2, FAR_BOAT.z] },
   ],
   // The crab at their feet: the girl bends her hand down to it.
   thiscrab: [
@@ -89,12 +94,14 @@ const FOLK = {
   ],
   // The shells on the bench: the boy touches them.
   theseshells: [
-    { who: 'boy', x: 0.55, z: -2.45, face: 160, do: 'point', at: [BENCH.x, SEAT + 0.1, BENCH.z + 0.05], from: 0.8 },
-    { who: 'girl', x: -0.6, z: -2.6, face: 100, do: 'stand', at: [BENCH.x, SEAT, BENCH.z] },
+    // (The boy stands at the bench's right-hand end and the girl to its left: in front of it, he hid the shells.)
+    { who: 'boy', x: BENCH.x + 1.3, z: BENCH.z + 0.25, face: -100, do: 'point', at: [BENCH.x + 0.3, SEAT + 0.1, BENCH.z + 0.05], hand: -1, from: 0.8 },
+    { who: 'girl', x: -0.15, z: -2.75, face: 100, do: 'stand', at: [BENCH.x, SEAT, BENCH.z] },
   ],
   thoseships: [
-    { who: 'girl', x: -0.5, z: -2.55, face: 182, do: 'point', at: [0, 3, -110], from: 0.8 },
-    { who: 'boy', x: 0.55, z: -2.6, face: 178, do: 'stand', at: [0, 3, -110] },
+    // (One in the gap between the two ships, one out to the left: side by side, their heads hid the ships.)
+    { who: 'girl', x: -1.8, z: -2.6, face: 170, do: 'point', at: [-40, 3, -150], from: 0.8 },
+    { who: 'boy', x: 0.0, z: -2.7, face: 178, do: 'stand', at: [35, 3, -175] },
   ],
   bye: [
     { who: 'girl', x: -0.5, z: -2.6, face: 8, do: 'wave' },
@@ -247,7 +254,7 @@ const WITH = {
   // Four shells on the bench's seat.
   shells: () => [-0.45, -0.15, 0.15, 0.45].map((dx, i) => ({
     id: `shell${i + 1}`, model: need('realshell'), position: at(BENCH.x + dx, SEAT, BENCH.z + (i % 2 ? 0.08 : -0.05)),
-    rotation: `0 ${[20, -40, 70, -10][i]} 0`, scale: '1.7 1.7 1.7', arrive: 'pop', contact: false,
+    rotation: `0 ${[20, -40, 70, -10][i]} 0`, scale: '2 2 2', arrive: 'pop', contact: false,
   })),
   // Two ships out on the horizon, going slowly across.
   ships: () => [

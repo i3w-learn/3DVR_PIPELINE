@@ -43,7 +43,7 @@ const STAGE = 'desertsnow';
 const S = 600;
 
 /** Where a name hangs: the solid letters, and the Hindi card under them. */
-const PLAN = { word: { x: 0, y: 3.35, z: -7.2, most: 0.62, widest: 5.6 }, hindi: { y: 2.72, height: 0.5 } };
+const PLAN = { word: { x: 0, y: 3.35, z: -7.2, most: 0.62, widest: 5.6 }, hindi: { y: 2.55, height: 0.62 } };
 
 /** The colour of each name's letters. */
 const COLOURS = {
@@ -135,19 +135,19 @@ const fox = (id) => animal(id, 'realfox', 1.35, {
   play: [{ t: 0, move: 'trot' }, { t: 2.8, move: 'look', fade: 0.3 }, { t: 7.8, move: 'sniff', fade: 0.4 }],
 });
 
-/** The lizard dashes over the hot sand, stops dead, lifts its head, and dashes again: a lizard never walks. */
-const lizard = (id) => animal(id, 'reallizard', 1.45, {
+/** (Nearer and a little bigger than it was first: at five metres it was a twig on the sand.) The lizard dashes over the hot sand, stops dead, lifts its head, and dashes again: a lizard never walks. */
+const lizard = (id) => animal(id, 'reallizard', 1.8, {
   loop: [0, 9],
   path: [
-    { t: 0, at: [-2.6, 0, -5.6], yaw: 70, stop: true },
-    { t: 0.8, at: [-2.6, 0, -5.6], yaw: 70, stop: true },
-    { t: 1.6, at: [-0.4, 0, -4.9], yaw: 80, stop: true },
-    { t: 3.4, at: [-0.4, 0, -4.9], yaw: 80, stop: true },
-    { t: 4.2, at: [1.9, 0, -5.6], yaw: 110, stop: true },
-    { t: 5.8, at: [1.9, 0, -5.6], yaw: 200, stop: true },
-    { t: 7.3, at: [-1.0, 0, -6.4], yaw: 255, stop: true },
-    { t: 8.4, at: [-2.6, 0, -5.6], yaw: 430, stop: true },
-    { t: 9, at: [-2.6, 0, -5.6], yaw: 430, stop: true },
+    { t: 0, at: [-2.6, 0, -3.7], yaw: 70, stop: true },
+    { t: 0.8, at: [-2.6, 0, -3.7], yaw: 70, stop: true },
+    { t: 1.6, at: [-0.4, 0, -3.0], yaw: 80, stop: true },
+    { t: 3.4, at: [-0.4, 0, -3.0], yaw: 80, stop: true },
+    { t: 4.2, at: [1.9, 0, -3.7], yaw: 110, stop: true },
+    { t: 5.8, at: [1.9, 0, -3.7], yaw: 200, stop: true },
+    { t: 7.3, at: [-1.0, 0, -4.5], yaw: 255, stop: true },
+    { t: 8.4, at: [-2.6, 0, -3.7], yaw: 430, stop: true },
+    { t: 9, at: [-2.6, 0, -3.7], yaw: 430, stop: true },
   ],
   moves: { dash: { clip: 'Armature|WALK.002', speed: 2.6 }, rest: { clip: 'Armature|idle', speed: 1 } },
   play: [
@@ -158,10 +158,10 @@ const lizard = (id) => animal(id, 'reallizard', 1.45, {
 
 /** The cobra, coiled by its rock in the shade, lifts its hood and sways (flex.js `hood`, as in the snake house). */
 const cobra = (id) => ({
-  ...animal(id, 'realcobra', 1.5, { path: [{ t: 0, at: [0.3, 0, -5.2], yaw: 12, stop: true }] }),
+  ...animal(id, 'realcobra', 1.8, { path: [{ t: 0, at: [0.3, 0, -3.9], yaw: 12, stop: true }] }),
   flex: { kind: 'hood', from: 0.1, to: 0.46, at: '-0.08 0.2', amount: 0.035, period: 4.6, looks: '0 0.2, 2.2 0.3, 3.4 1, 11.5 0.85', tint: '1.7 1.5 1.25' },
 });
-const cobraRock = { id: 'snakeRock', model: 'realboulder', position: at(-0.9, 0, -5.9), rotation: '0 30 0', scale: '1.6 1.6 1.6' };
+const cobraRock = { id: 'snakeRock', model: 'realboulder', position: at(-1.0, 0, -4.7), rotation: '0 30 0', scale: '1.6 1.6 1.6' };
 
 /* -------------------------------------------------------- the snow place -- */
 
@@ -226,26 +226,28 @@ function penguin(id) {
   const edge = sp(-1.6, 0, -9.3);
   return animal(id, 'realpenguin', 1.2, {
     loop: [0, 15],
+    // It stays by the child, flapping, for the first half of its turn, and swims a short way out and back:
+    // it first dived at once and spent the step a dark speck in the far water.
     path: [
       { t: 0, at: sp(-0.4, 0, -4.8), yaw: 200 },
       { t: 1.8, at: sp(-1.0, 0, -5.6), yaw: 210, stop: true },
       { t: 2.4, at: sp(-1.0, 0, -5.6), yaw: 180, stop: true, arc: 0.12 },
-      { t: 2.9, at: sp(-1.0, 0, -5.6), yaw: 180, stop: true },
-      { t: 3.4, at: sp(-1.3, 0, -7.6), yaw: 195 },
-      { t: 4.6, at: edge, yaw: 205, stop: true, arc: 0.3 },
-      { t: 5.1, at: sp(-2.0, SWIM, -10.6), yaw: 205, pitch: 40 },
-      { t: 5.8, at: sp(-2.8, SWIM - 0.1, -12.0), yaw: 200, pitch: 4 },
-      { t: 7.0, at: sp(-5.0, SWIM, -14.0), yaw: 235 },
-      { t: 8.6, at: sp(-5.8, SWIM, -16.4), yaw: 320 },
-      { t: 10.2, at: sp(-3.0, SWIM, -16.4), yaw: 420 },
-      { t: 11.6, at: sp(-1.0, SWIM, -12.4), yaw: 520, arc: 0.4 },
-      { t: 12.6, at: sp(-0.6, 0, -9.2), yaw: 520, stop: true },
+      { t: 5.2, at: sp(-1.0, 0, -5.6), yaw: 180, stop: true },
+      { t: 6.2, at: sp(-1.3, 0, -7.6), yaw: 195 },
+      { t: 7.4, at: edge, yaw: 205, stop: true, arc: 0.3 },
+      { t: 7.9, at: sp(-2.0, SWIM, -10.6), yaw: 205, pitch: 40 },
+      { t: 8.6, at: sp(-2.8, SWIM - 0.1, -11.6), yaw: 200, pitch: 4 },
+      { t: 9.6, at: sp(-4.6, SWIM, -12.6), yaw: 235 },
+      { t: 10.6, at: sp(-5.0, SWIM, -13.6), yaw: 320 },
+      { t: 11.4, at: sp(-3.0, SWIM, -13.4), yaw: 420 },
+      { t: 12.2, at: sp(-1.0, SWIM, -11.6), yaw: 520, arc: 0.4 },
+      { t: 13.0, at: sp(-0.6, 0, -9.2), yaw: 520, stop: true },
       { t: 15, at: sp(-0.4, 0, -4.8), yaw: 560 },
     ],
     moves: { walk: { clip: 'Walk', speed: 1.25 }, stand: { clip: 'Idle', speed: 1 }, flap: { clip: 'Shake', from: 0.62, to: 1.34, speed: 2.4, back: true }, swim: { clip: 'Penguin swim', speed: 1.25 } },
     play: [
-      { t: 0, move: 'walk' }, { t: 1.8, move: 'flap', fade: 0.15 }, { t: 3.0, move: 'walk', fade: 0.2 },
-      { t: 4.7, move: 'swim', fade: 0.25 }, { t: 12.4, move: 'walk', fade: 0.3 },
+      { t: 0, move: 'walk' }, { t: 1.8, move: 'flap', fade: 0.15 }, { t: 5.3, move: 'walk', fade: 0.2 },
+      { t: 7.5, move: 'swim', fade: 0.25 }, { t: 12.8, move: 'walk', fade: 0.3 },
     ],
   });
 }
@@ -355,7 +357,7 @@ const STEPS = [
     say: { en: 'This is a snow leopard. It lives high up in the snowy mountains.', hi: 'यह हिम तेंदुआ है। यह ऊँचे बर्फ़ीले पहाड़ों में रहता है।' },
   },
   {
-    key: 'Goat', word: 'MOUNTAIN GOAT', hindi: 'पहाड़ी बकरी', color: COLOURS.goat, stand: SNOW, sign: { x: S + 1.2 },
+    key: 'Goat', word: 'MOUNTAIN GOAT', hindi: 'पहाड़ी बकरी', color: COLOURS.goat, stand: SNOW, sign: { x: S - 0.5 }, // left of the top boulder: further right, the goat stood in front of its own name
     cast: () => [goat('goat')],
     say: { en: 'This is a mountain goat. It climbs the steep rocks.', hi: 'यह पहाड़ी बकरी है। यह खड़ी चट्टानों पर चढ़ती है।' },
   },

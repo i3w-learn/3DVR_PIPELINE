@@ -58,7 +58,7 @@ const tree = (model, x, z, tall, yaw = 0) => { const s = n3(tall / library[need(
 
 const props = [
   // The path: trodden earth, paler and stonier than the ground either side.
-  { build: 'path', contact: false, castShadow: false, position: '0 0 -34', params: { length: 84, width: 7.5, kerb: 0, surface: 'drymud', repeat: 22, tint: '#a89682' } },
+  { build: 'path', contact: false, castShadow: false, position: '0 0 -34', params: { length: 84, width: 7.5, kerb: 0, surface: 'drymud', repeat: 56, tint: '#a89682' } },
   // The sparrow's wall, and a mud house behind it.
   house('realmudhouse', SPARROW_WALL.x, SPARROW_WALL.z, 0),
   // The crows' neem.
@@ -96,7 +96,7 @@ const stage = {
     'No grass and no green hills (Manas, 16 December 2026): earth, stone and rock. The sun is low on the child\'s left and a little behind, so each bird throws a clear shadow. ' +
     'WRITTEN BY tools/build/birdnests.js: change the place there, not here.',
   sky: { hdri: 'field.jpg', intensity: 0.34, turn: -116, _comment: 'Dimmed so the sun, not the sky, lights the path: that is what makes a shadow dark.' },
-  ground: { color: 'drymud_color.jpg', normal: 'drymud_normal.jpg', rough: 'drymud_rough.jpg', ao: 'drymud_ao.jpg', repeat: 60 },
+  ground: { color: 'drymud_color.jpg', normal: 'drymud_normal.jpg', rough: 'drymud_rough.jpg', ao: 'drymud_ao.jpg', repeat: 150 },
   sun: { position: '-11 12 6', color: '#fff3e0', intensity: 2.3, _comment: 'Low and to the child\'s left, a little behind.' },
   light: { sky: '#dde7ee', ground: '#a8926e', intensity: 0.28 },
   fog: { color: '#d9dcd8', near: 40, far: 130 },
@@ -427,12 +427,19 @@ const file = lessonFile(LESSON);
 const old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null);
 
 /** A name hangs in the air ahead of the child at each stop, over what they are looking at. */
-const WHERE = { word: { x: 0, y: 2.75, z: -3.3, most: 0.56, widest: 3.2 }, hindi: { y: 2.22, height: 0.42 } };
+// Further off and smaller than it first was (3.3 m away and 3.2 m wide, it filled half the view and hid the tree or the wall it named).
+const WHERE = { word: { x: 0, y: 3.2, z: -4.8, most: 0.4, widest: 2.3 }, hindi: { y: 2.76, height: 0.3 } };
+/** How much further to the side a name hangs than nest-plan.js says, now that it hangs further off. */
+const ASIDE = 1.45;
+/** At the boulder the plan hangs the name to the left, and now that names hang further off that put it behind the cliff: only its last letters showed. Here it hangs over the nest, in the open sky. */
+const OWN_ASIDE = { chicks: 0.5, bye: 0.5 };
 const sign = signs(font, WHERE);
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 for (const s of STEPS) {
   const [x, z] = STOPS[s.act].stand;
-  const name = sign(s.key, s.word, s.hindi, NEST_COLOURS[s.act === 'bye' || s.act === 'hello' ? 'title' : s.act], { x: x + (STOPS[s.act].nameAside ?? 0), z });
+  const name = sign(s.key, s.word, s.hindi, NEST_COLOURS[s.act === 'bye' || s.act === 'hello' ? 'title' : s.act], { x: x + (OWN_ASIDE[s.act] ?? (STOPS[s.act].nameAside ?? 0) * ASIDE), z });
+  // Thin letters: a name a few steps away with letters as deep as they are tall reads as a row of blocks.
+  for (const o of name) if (o.build === 'letter3d') o.params.depth = 0.1;
   for (const o of name) if (!objects.some((have) => have.id === o.id)) objects.push(o);
   const length = s.length + Math.round(w(s.act) * 1000);
   step(s.say, length, { show: [...name.map((o) => o.id), ...things[s.act].map((o) => o.id)], stand: `${round(x)} 0 ${round(z)}` });

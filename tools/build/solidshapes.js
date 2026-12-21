@@ -48,6 +48,8 @@ const TABLE = { z: -1.75, top: 0.8, halfWide: 1.77 };
 const SPOT = { cube: -1.32, cuboid: -0.66, sphere: 0, cylinder: 0.66, cone: 1.32 };
 /** Where the child stands for each step: in front of the table, opposite its shape. */
 const NEAR = -0.85;
+/** And for "Hello kids!" and the goodbye: a step back from the middle of the table, near enough that the shapes on it are not specks. */
+const FAR = -0.2;
 
 /** A bunch of three balloons on strings tied to a weight on the floor. */
 const BALLOONS = ['realredballoonlight', 'realyellowballoonlight', 'realblueballoonlight', 'realgreenballoonlight', 'realpinkballoonlight', 'realorangeballoonlight', 'realpurpleballoonlight'];
@@ -85,7 +87,7 @@ const props = [
   { model: 'realplasticchair', position: at(-0.8, 0, BACK + 0.45), rotation: '0 0 0', contact: false },
   { model: 'realplasticchair', position: at(0.8, 0, BACK + 0.45), rotation: '0 0 0', contact: false },
   { model: 'realplasticchair', position: at(1.6, 0, BACK + 0.45), rotation: '0 0 0', contact: false },
-  { _comment: 'Presents for the birthday child in the right corner.', model: 'realgiftpair', position: at(2.75, 0, -1.2), rotation: '0 -60 0', scale: '1.1 1.1 1.1', contact: false },
+  { _comment: 'Presents for the birthday child by the back wall on the right, where the whole of them is in view.', model: 'realgiftpair', position: at(2.25, 0, BACK + 0.55), rotation: '0 -25 0', scale: '1.2 1.2 1.2', contact: false },
   { _comment: 'A door at the back on the left.', model: 'realdoor', position: at(-2.7, 0, BACK + 0.06), rotation: '0 0 0', scale: '1.05 1.05 1.05', contact: false, castShadow: false },
   { model: 'realpottedpalm', position: at(2.95, 0, BACK + 0.45), rotation: '0 30 0', contact: false },
   { model: 'realclock', position: at(3.2, 1.6, BACK + 0.03), contact: false, castShadow: false },
@@ -107,7 +109,7 @@ const stage = {
   fog: { color: '#e8e0d8', near: 30, far: 100 },
   shadows: true,
   shadow: { extent: 5, mapSize: 2048, centre: '0 0.8 -1.9', contactLift: 0.01 },
-  start: { position: '0 1.1 0.6', facing: 0 },
+  start: { position: '0 1.1 0', facing: 0 },
   props,
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
@@ -193,7 +195,8 @@ const STEPS = [
   {
     act: 'hello', word: '3D SHAPES', hindi: 'ठोस आकार', colour: '#e8541c', length: 8000,
     say: { en: 'Hello kids! Today we will learn 3D shapes. We can hold them in our hands.', hi: 'नमस्ते बच्चो! आज हम ठोस आकार सीखेंगे। इन्हें हम हाथ में पकड़ सकते हैं।' },
-    show: [],
+    // The five plain shapes wait on the table, turning: an empty table was a dull first picture.
+    show: Object.values(solids).map((s) => s.id),
   },
   {
     act: 'cube', word: 'CUBE', hindi: 'घन', colour: '#e63946', length: 9000,
@@ -235,7 +238,7 @@ for (const each of STEPS) {
   const titled = each.act === 'hello' || each.act === 'bye';
   const words = (titled ? titleSign : nameOver(SPOT[each.act]))(key, each.word, each.hindi, each.colour);
   objects.push(...words);
-  const stand = titled ? at(0, 0, 0.6) : at(SPOT[each.act], 0, NEAR);
+  const stand = titled ? at(0, 0, FAR) : at(SPOT[each.act], 0, NEAR);
   step(each.say, each.length, { show: [...words.map((w) => w.id), ...each.show], stand });
 }
 

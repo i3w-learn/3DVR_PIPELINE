@@ -50,7 +50,8 @@ const STAGE = 'familyroom';
  * child, who sits 4 m from the front wall and looks at it, where the sofa is.
  */
 const ROOM = { front: -2.28, shift: { x: 0.55, y: -0.135, z: 0.9 } };
-const CHILD = { z: 1.7, eye: 1.25 };
+// A little further back than it was first (1.7): the children stand in front, and from there their feet were under the teacher's bar on a flat screen.
+const CHILD = { z: 2.1, eye: 1.25 };
 
 /** Where the sofa stands (its middle), against the front wall, and the height of its seat. */
 const SOFA_Z = ROOM.front + 0.462 + 0.05;
@@ -279,6 +280,10 @@ const BUDGET = {
     'the checker counts every one of them at once and twice over for the sun\'s shadows, but a step before the last two shows one person. ' +
     'A sitting room with a sofa, chairs and a rug is what makes it a home and not a box.',
 };
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

@@ -61,7 +61,7 @@ const NEAR_END = round(BRIDGE.z + BRIDGE.length / 2);
 const FAR_END = round(BRIDGE.z - BRIDGE.length / 2);
 
 /** The bone, lying in the open on the far bank, right of the bridge, where the child sees it. */
-const BONE_AT = [0.35, 0.03, -7.0];
+const BONE_AT = [0.35, 0.03, -6.5];
 
 const props = [
   // The stream itself, and the bridge over it.
@@ -73,29 +73,32 @@ const props = [
     _comment: 'Rough planks on two log beams, on posts in the water; a rope on the left only, so nothing stands between the child and the water on the right.' },
 
   // Reeds and stones along both banks.
-  { model: need('realreeds'), position: '-5.2 0 -2.0', rotation: '0 5 0', contact: false },
-  { model: need('realreeds'), position: '4.6 0 -2.1', rotation: '0 -8 0', contact: false },
+  // The two clumps on the near bank stand well out to the sides: a reed is a thin tall line, and one in front of the child crosses the whole story.
+  { model: need('realreeds'), position: '-7.4 0 -2.0', rotation: '0 5 0', contact: false },
+  { model: need('realreeds'), position: '7.2 0 -2.1', rotation: '0 -8 0', contact: false },
   { model: need('realreeds'), position: '3.6 0 -6.1', rotation: '0 178 0', contact: false },
   { model: need('realreeds'), position: '-6.8 0 -6.0', rotation: '0 184 0', contact: false },
-  { model: need('realboulder'), position: '2.2 0 -2.15', rotation: '0 40 0', scale: '1.3 0.8 1.2', contact: false },
+  { model: need('realboulder'), position: '3.3 0 -2.3', rotation: '0 40 0', scale: '1 0.7 1', contact: false },
   { model: need('realboulder'), position: '-3.3 0 -5.95', rotation: '0 120 0', scale: '1.1 0.7 1', contact: false },
   { model: need('realrocks'), position: '2.4 0 -6.2', rotation: '0 70 0', contact: false },
   { model: need('realrocks'), position: '-2.6 0 -1.9', rotation: '0 10 0', contact: false },
 
   // The far bank: the big shady tree the bone lies under, the village behind.
-  { model: need('realmangotree'), position: '-4.6 0 -9.2', rotation: '0 30 0', contact: false },
-  { model: need('realthatchhouse'), position: '1.8 0 -12.5', rotation: '0 10 0', contact: false },
-  { model: need('realmudhouse'), position: '9 0 -11', rotation: '0 -30 0', contact: false },
+  // The tree is the deep-green one (the lime one shouts louder than the dog). The thatch house stands behind it on the left:
+  // the middle of the far bank is left open, so the story's word hangs against hills and sky and not against a roof.
+  { model: need('realmangotreedeep'), position: '-4.6 0 -9.2', rotation: '0 30 0', contact: false },
+  { model: need('realthatchhouse'), position: '-3.2 0 -16', rotation: '0 14 0', contact: false },
+  { model: need('realmudhouse'), position: '10.5 0 -11', rotation: '0 -30 0', contact: false },
   { model: need('realmudhouse'), position: '-10.5 0 -13', rotation: '0 25 0', contact: false },
-  { model: need('realmudwall'), position: '5.4 0 -9.6', rotation: '0 -8 0', contact: false },
-  { model: need('realcharpai'), position: '3.6 0 -8.7', rotation: '0 -15 0', contact: false },
-  { model: need('realclaypot'), position: '2.7 0 -8.4', rotation: '0 0 0', contact: false },
+  { model: need('realmudwall'), position: '6.6 0 -9.4', rotation: '0 -8 0', contact: false },
+  { model: need('realcharpai'), position: '4.9 0 -8.7', rotation: '0 -15 0', contact: false },
+  { model: need('realclaypot'), position: '3.9 0 -8.3', rotation: '0 0 0', contact: false },
 
   // The near bank, behind and beside the child: more houses and a wall, so it is a village all round.
   { model: need('realthatchhouse'), position: '-8 0 5', rotation: '0 150 0', contact: false },
   { model: need('realmudhouse'), position: '6 0 9', rotation: '0 200 0', contact: false },
   { model: need('realmudwall'), position: '-1 0 7', rotation: '0 178 0', contact: false },
-  { model: need('realmangotree'), position: '9 0 1', rotation: '0 -60 0', contact: false },
+  { model: need('realmangotreedeep'), position: '9 0 1', rotation: '0 -60 0', contact: false },
 
   // Bare dry hills all round.
   { build: 'hills', params: { radius: 110, count: 18, height: 20, width: 42, color: '#8f7656', haze: '#dfd5c2', seed: 12 },
@@ -125,10 +128,10 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /* ------------------------------------------------------ the lesson -- */
 
-/** Where a beat's word hangs: up over the far bank, right of the bridge, clear of the dog. */
+/** Where a beat's word hangs: up over the stream, right of the bridge and the tree, above the dog, near enough to read. */
 const WHERE = {
-  word: { x: 1.0, y: 2.55, z: -7.2, most: 0.55, widest: 3.4 },
-  hindi: { y: 1.98, height: 0.36 },
+  word: { x: 1.1, y: 2.42, z: -4.6, most: 0.5, widest: 2.6 },
+  hindi: { y: 1.96, height: 0.34 },
 };
 
 /** The dog: a little over life, so he reads across the stream. */
@@ -279,14 +282,14 @@ const P = (t, where, more = {}) => ({ t, at: where, ...more });
 const still = (t, where, yaw, pitch = 0) => ({ t, at: where, yaw, pitch, stop: true });
 
 /* 1. Hello: the dog on the far bank, looking about; the stream and the bridge in front. */
-const HOME = [1.6, 0, -7.5];
+const HOME = [1.6, 0, -6.8];
 const dog1 = dog('dog1', [still(0, HOME, -30), still(2, HOME, 20), still(4, HOME, -30)], [{ t: 0, move: 'stand' }], { loop: [0, 4] });
 objects.push(dog1);
 step(BEATS.hello.say, LENGTH.hello, { show: [...word(BEATS.hello), dog1.id, 'boneLying'] });
 
 /* 2. Hungry: he walks along the far bank, nose down, sniffing here and there. */
-const SNIFF1 = [2.3, 0, -7.75];
-const SNIFF2 = [3.3, 0, -7.2];
+const SNIFF1 = [2.3, 0, -7.0];
+const SNIFF2 = [3.3, 0, -6.6];
 const dog2 = dog('dog2', [
   still(0, HOME, -30),
   still(0.8, HOME, 60),

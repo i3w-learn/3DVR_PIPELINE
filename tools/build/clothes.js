@@ -82,6 +82,12 @@ const prop = (model, x, z, turn = 0, size = 1, more = {}) => ({
 const NOSHADOW = { castShadow: false };
 
 const props = [
+  // The lane's stone paving, from house to house and well past them. The dark road under it was black and
+  // blotched in the sun; this is a mid grey stone, pale enough to show a shadow and dark enough to show snow.
+  {
+    build: 'path', position: '0 0 -4', contact: false, castShadow: false,
+    params: { length: 120, width: 80, kerb: 0, surface: 'paving', tint: '#a9a399', repeat: 84 },
+  },
   // The mountains all round, and the snow peaks over them (the snow camp's, further off and lower).
   { model: need('realrange'), position: '0 -0.5 -110', rotation: '0 90 0', scale: '0.32 0.9 0.32', contact: false, castShadow: false },
   { model: need('realrange'), position: '112 -0.5 4', rotation: '0 182 0', scale: '0.32 0.85 0.32', contact: false, castShadow: false },
@@ -132,7 +138,8 @@ const stage = {
   fog: { color: '#dbe4ec', near: 60, far: 220 },
   shadows: true,
   shadow: { extent: 12, mapSize: 3072, centre: '0 0 -3', contactLift: 0.015, _comment: 'A small box round the rail and the people at it, so their shadows are sharp.' },
-  start: { position: '0 1.25 0.2', facing: 0 },
+  // A step back from the rail, so its feet and a standing person's are well inside a flat screen's picture.
+  start: { position: '0 1.25 0.6', facing: 0 },
   props,
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
@@ -201,7 +208,7 @@ const cloud = sky('rainCloud', 'stormcloud', PLAN.cloud, {
   width: PLAN.cloud.width, depth: PLAN.cloud.depth, height: PLAN.cloud.height, puffs: 140, size: 13, drift: 1.5, seed: 4,
 });
 const snowfall = sky('snowFall', 'snowfall', { x: 0, y: 0, z: -3 }, { count: 520, radius: 13, ceiling: 10, speed: 0.6, size: 0.08 });
-const snowCover = sky('snowCover', 'snowsettle', { x: 0, y: 0, z: -3 }, { radius: 11, fills: 7, most: 0.9 });
+const snowCover = sky('snowCover', 'snowsettle', { x: 0, y: 0.012, z: -3 }, { radius: 11, fills: 7, most: 0.9 });
 
 const girl = thing(library, 'raincoatGirl', need('realraincoatgirl'), PLAN.raincoat, PLAN.raincoat.tall, 0, { arrive: 'pop' });
 const held = { x: PLAN.raincoat.x + PLAN.umbrella.right, y: PLAN.umbrella.up, z: PLAN.raincoat.z + PLAN.umbrella.near };
@@ -250,6 +257,10 @@ const BUDGET = {
     'The checker adds up every piece of clothing and every person as if all stood there at once; no step shows more than two of them, so what is on screen at any moment is well under this. ' +
     'The sun, cloud, rain, snow and the snow on the lane are drawn.',
 };
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

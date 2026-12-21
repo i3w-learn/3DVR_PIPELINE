@@ -51,8 +51,8 @@ const LINE = {
 
 /* ------------------------------------------------------------ the place -- */
 
-/** The room: its back wall's inside face is at z = −4.52; the open side is behind the child. */
-const ROOM = { z: -1.6, width: 7, depth: 6, height: 3.5 };
+/** The room: its back wall's inside face is at z = −3.72, near enough for the clock and the little mouse to be seen well; the open side is behind the child. */
+const ROOM = { z: -1.3, width: 7, depth: 5, height: 3.5 };
 const BACK = ROOM.z - ROOM.depth / 2 + 0.08;
 /** The clock: 2.5 m tall, against the back wall, right of the middle. */
 const CLOCK = { x: 0.85, z: BACK + 0.26, height: 2.5 };
@@ -73,7 +73,7 @@ const stage = {
   light: { sky: '#f3e6d0', ground: '#7a5a40', intensity: 0.62 },
   fog: { color: '#e6dccb', near: 30, far: 90 },
   shadows: true,
-  shadow: { extent: 7, mapSize: 2048, centre: '0 0 -2.8', contactLift: 0.02 },
+  shadow: { extent: 7, mapSize: 2048, centre: '0 0 -2.3', contactLift: 0.02 },
   start: { position: '0 1.25 0.2', facing: 0 },
   props: [
     {
@@ -86,20 +86,20 @@ const stage = {
       _comment: 'The rest of the hall behind the child, turned round, so its back wall closes the open side: the child is inside the house whichever way they look.',
       params: { width: ROOM.width, depth: 2, height: ROOM.height, windows: 0, doors: '', wall: '#e7cf9f', dado: '#7c2f28', floor: '#6e4a32', trimColor: '#4e2e1c', ceiling: '#efe3c9' },
     },
-    { _comment: 'A Persian carpet in the middle of the floor.', model: 'realrug', position: at(0, 0.012, -2.3), rotation: '0 90 0', scale: '1.9 1.9 1.9', contact: false, castShadow: false },
+    { _comment: 'A Persian carpet in the middle of the floor.', model: 'realrug', position: at(0, 0.012, -1.9), rotation: '0 90 0', scale: '1.9 1.9 1.9', contact: false, castShadow: false },
     { _comment: 'A carved wooden door in the back wall, on the left.', model: 'realdoor', position: at(-2.35, 0, BACK + 0.06), rotation: '0 0 0', scale: '1.12 1.12 1.12' },
-    { _comment: 'An old armchair in the left corner, turned to the room.', model: 'realarmchair', position: at(-2.55, 0, -2.0), rotation: '0 70 0', scale: '1.1 1.1 1.1' },
-    { _comment: 'A wooden table on the right with a brass lamp on it.', model: 'realwoodtable', position: at(2.75, 0, -2.2), rotation: '0 -90 0', scale: '0.9 0.9 0.9' },
-    { model: 'reallantern', position: at(2.75, 0.72, -2.0), rotation: '0 20 0', scale: '1 1 1' },
+    { _comment: 'An old armchair in the left corner, turned to the room.', model: 'realarmchair', position: at(-2.55, 0, -1.7), rotation: '0 70 0', scale: '1.1 1.1 1.1' },
+    { _comment: 'A wooden table on the right with a brass lamp on it.', model: 'realwoodtable', position: at(2.75, 0, -1.9), rotation: '0 -90 0', scale: '0.9 0.9 0.9' },
+    { model: 'reallantern', position: at(2.75, 0.72, -1.7), rotation: '0 20 0', scale: '1 1 1' },
     { _comment: 'A palm in a pot in the back right corner.', model: 'realpottedpalm', position: at(2.85, 0, BACK + 0.45), rotation: '0 30 0', scale: '1.1 1.1 1.1' },
-    { _comment: 'The mouse\'s hole at the foot of the back wall.', build: 'mousehole', contact: false, castShadow: false, position: at(HOLE.x, 0, HOLE.z), params: { width: 0.24 } },
+    { _comment: 'The mouse\'s hole at the foot of the back wall.', build: 'mousehole', contact: false, castShadow: false, position: at(HOLE.x, 0, HOLE.z), params: { width: 0.3 } },
   ],
 };
 
 /* ----------------------------------------------------------- the lesson -- */
 
 /** The words stand left of the clock. */
-const TEXT = { x: -1.45, word: 2.45, caption: 1.88, hindi: 1.45, z: -3.6 };
+const TEXT = { x: -1.3, word: 2.3, caption: 1.8, hindi: 1.4, z: BACK + 0.75 };
 
 const clock = (id, minute0, minute1, more = {}) => ({
   id, build: 'grandclock', contact: false,
@@ -111,10 +111,24 @@ const clock = (id, minute0, minute1, more = {}) => ({
 const FOOT = [CLOCK.x - 0.45, 0, CLOCK.z + 0.42];
 const CORNER_X = CLOCK.x - 0.27 * K;
 const FRONT_Z = CLOCK.z + 0.25 * K;
-const TOP = [CLOCK.x - 0.22 * K, 2.385 * K + 0.01, CLOCK.z + 0.06];
+/** On top of the arched crown, in front of its brass ball: on the top of the arch, not inside it (the arch is a half barrel 0.31 across at 2.38). */
+const TOP = [CLOCK.x - 0.16, (2.38 + 0.31) * K + 0.005, CLOCK.z + 0.18 * K];
+/** Up there it sits side-on to the child, so its whole body is seen and not just its nose. */
+const PERCH = 78;
 const DOOR = [HOLE.x, 0, HOLE.z + 0.06];
-const OUT = [HOLE.x + 0.25, 0, HOLE.z + 0.45];
-const MOUSE_SIZE = 3;
+const OUT = [HOLE.x + 0.25, 0, HOLE.z + 0.6];
+const MOUSE_SIZE = 3.6;
+/**
+ * How the mouse is turned (`yaw`): this model's nose points to the child at 0, to the right at 90, to the wall at 180.
+ * Its middle is the middle of its body, which is 0.43 m long either way at this size (the tail is half of that).
+ */
+/** Its head out of the hole, its face to the child. */
+const PEEP = [HOLE.x, 0, HOLE.z + 0.22];
+/** At the foot of the clock, side-on to the child, looking up at it. */
+const LOOKS = 100;
+/** Up the corner of the clock: its middle from just over the floor to just under the top of the hood. */
+const LOW = 0.45;
+const HIGH = 2.2 * K;
 
 const mouse = (id, path, more = {}) => ({
   id, model: 'mouse', contact: false,
@@ -133,79 +147,79 @@ const STEPS = [
     clock: [55, 55],
     // Out of the hole, a sniff to the left and the right, and sit.
     mouse: [
-      { t: 0, at: DOOR, yaw: 180, stop: true },
-      { t: 1.2, at: DOOR, yaw: 180, stop: true },
-      { t: 2.2, at: OUT, yaw: 150, stop: true },
-      { t: 3.0, at: OUT, yaw: 110, stop: true },
-      { t: 3.8, at: OUT, yaw: 200, stop: true },
-      { t: 4.6, at: OUT, yaw: 160, stop: true },
+      { t: 0, at: DOOR, yaw: 0, stop: true },
+      { t: 1.2, at: DOOR, yaw: 0, stop: true },
+      { t: 2.2, at: OUT, yaw: -30, stop: true },
+      { t: 3.0, at: OUT, yaw: -70, stop: true },
+      { t: 3.8, at: OUT, yaw: 20, stop: true },
+      { t: 4.6, at: OUT, yaw: -20, stop: true },
     ],
   },
   {
-    key: 'Clock', word: 'CLOCK', hindi: 'घड़ी', ink: '#e0a050', side: '#8a5420', line: LINE.one,
+    key: 'Clock', word: 'CLOCK', hindi: 'घड़ी', ink: '#7b2fbe', side: '#451a6e', line: LINE.one,
     say: rhymeSay(LINE.one, 'टिक टिक करती घड़ी,'),
     clock: [55, 55, { swing: 13 }],
     // Across the floor to the foot of the clock, and look up at it.
     mouse: [
-      { t: 0, at: OUT, yaw: 160, stop: true },
+      { t: 0, at: OUT, yaw: -20, stop: true },
       { t: 0.5, at: OUT, yaw: heading(OUT, FOOT), stop: true },
       { t: 1.9, at: FOOT, stop: true },
-      { t: 2.4, at: FOOT, yaw: 160, pitch: -25, stop: true },
-      { t: 5, at: FOOT, yaw: 160, pitch: -25, stop: true },
+      { t: 2.4, at: FOOT, yaw: LOOKS, pitch: -25, stop: true },
+      { t: 5, at: FOOT, yaw: LOOKS, pitch: -25, stop: true },
     ],
   },
   {
-    key: 'Up', word: 'UP', hindi: 'ऊपर', ink: '#7fd07a', side: '#2f7a2e', line: LINE.two,
+    key: 'Up', word: 'UP', hindi: 'ऊपर', ink: '#0f8a32', side: '#07501c', line: LINE.two,
     say: rhymeSay(LINE.two, 'चूहा घड़ी पर ऊपर चढ़ा।'),
     clock: [55, 55],
     // To the front corner, then straight up it, nose to the sky, and onto the top.
     mouse: [
-      { t: 0, at: FOOT, yaw: 160, stop: true },
+      { t: 0, at: FOOT, yaw: LOOKS, stop: true },
       { t: 0.5, at: FOOT, yaw: 90, stop: true },
-      { t: 1.0, at: [CORNER_X, 0.02, FRONT_Z + 0.06], yaw: 180, pitch: -85, stop: true },
-      { t: 3.2, at: [CORNER_X, 2.3 * K, FRONT_Z + 0.06], yaw: 180, pitch: -85 },
-      { t: 3.6, at: TOP, yaw: 180, stop: true },
-      { t: 4.2, at: TOP, yaw: 160, stop: true },
+      { t: 1.0, at: [CORNER_X, LOW, FRONT_Z + 0.06], yaw: 180, pitch: -85, stop: true },
+      { t: 3.2, at: [CORNER_X, HIGH, FRONT_Z + 0.06], yaw: 180, pitch: -85, stop: true },
+      { t: 3.8, at: TOP, yaw: PERCH, stop: true },
+      { t: 4.4, at: TOP, yaw: PERCH, stop: true },
     ],
   },
   {
-    key: 'One', word: 'ONE', hindi: 'एक बजा', ink: '#ffd23f', side: '#c98a00', line: LINE.three,
+    key: 'One', word: 'ONE', hindi: 'एक बजा', ink: '#cf1414', side: '#7a0c0c', line: LINE.three,
     say: rhymeSay(LINE.three, 'घड़ी ने एक बजाया,'),
     // The long hand comes up to twelve; at 2.4 s, DONG.
     clock: [55, 60, { wait: 0.3, over: 1.6, strike: 2.4 }],
     mouse: [
-      { t: 0, at: TOP, yaw: 160, stop: true },
-      { t: 2.45, at: TOP, yaw: 160, stop: true },
-      { t: 2.65, at: [TOP[0], TOP[1] + 0.22, TOP[2]], yaw: 175, stop: true },
-      { t: 2.9, at: TOP, yaw: 190, stop: true },
-      { t: 4, at: TOP, yaw: 170, stop: true },
+      { t: 0, at: TOP, yaw: PERCH, stop: true },
+      { t: 2.45, at: TOP, yaw: PERCH, stop: true },
+      { t: 2.65, at: [TOP[0], TOP[1] + 0.22, TOP[2]], yaw: PERCH, stop: true },
+      { t: 2.9, at: TOP, yaw: PERCH, stop: true },
+      { t: 4, at: TOP, yaw: PERCH, stop: true },
     ],
     chime: 2.4,
   },
   {
-    key: 'Down', word: 'DOWN', hindi: 'नीचे', ink: '#8fb8ff', side: '#3c64b0', line: LINE.four,
+    key: 'Down', word: 'DOWN', hindi: 'नीचे', ink: '#1557d6', side: '#0b2f7a', line: LINE.four,
     say: rhymeSay(LINE.four, 'चूहा नीचे भागा,'),
     clock: [60, 60],
     // Down the corner, head first, and off across the floor.
     mouse: [
-      { t: 0, at: TOP, yaw: 170, stop: true },
-      { t: 0.4, at: [CORNER_X, 2.3 * K, FRONT_Z + 0.06], yaw: 0, pitch: 85, stop: true },
-      { t: 2.0, at: [CORNER_X, 0.06, FRONT_Z + 0.06], yaw: 0, pitch: 85 },
-      { t: 2.3, at: [CORNER_X - 0.25, 0, FRONT_Z + 0.25], yaw: heading([CORNER_X, 0, FRONT_Z], OUT) },
-      { t: 3.2, at: OUT, stop: true },
-      { t: 3.8, at: OUT, yaw: 170, stop: true },
+      { t: 0, at: TOP, yaw: PERCH, stop: true },
+      { t: 0.5, at: [CORNER_X, HIGH, FRONT_Z + 0.06], yaw: 0, pitch: 85, stop: true },
+      { t: 2.0, at: [CORNER_X, LOW, FRONT_Z + 0.06], yaw: 0, pitch: 85, stop: true },
+      { t: 2.4, at: [CORNER_X - 0.25, 0, FRONT_Z + 0.3], yaw: heading([CORNER_X, 0, FRONT_Z], OUT), stop: true },
+      { t: 3.3, at: OUT, stop: true },
+      { t: 3.9, at: OUT, yaw: -10, stop: true },
     ],
   },
   {
-    key: 'Mouse', word: 'MOUSE', hindi: 'चूहा', ink: '#c9b29a', side: '#6e5a48', line: LINE.five,
+    key: 'Mouse', word: 'MOUSE', hindi: 'चूहा', ink: '#d6156f', side: '#7d0c41', line: LINE.five,
     say: rhymeSay(LINE.five, 'टिक टिक करती घड़ी।'),
     clock: [60, 60],
     // Home: into the hole, the tail last.
     mouse: [
-      { t: 0, at: OUT, yaw: 170, stop: true },
-      { t: 0.8, at: OUT, yaw: 0, stop: true },
-      { t: 2.0, at: DOOR, yaw: 0 },
-      { t: 2.8, at: [HOLE.x, 0, HOLE.z - 0.4], yaw: 0, stop: true },
+      { t: 0, at: OUT, yaw: -10, stop: true },
+      { t: 0.8, at: OUT, yaw: heading(OUT, DOOR), stop: true },
+      { t: 2.0, at: DOOR, yaw: 180 },
+      { t: 2.8, at: [HOLE.x, 0, HOLE.z - 0.5], yaw: 180, stop: true },
     ],
   },
   {
@@ -217,10 +231,10 @@ const STEPS = [
     clock: [60, 60, { swing: 11 }],
     // Peeping out of the hole while they say it.
     mouse: [
-      { t: 0, at: [HOLE.x, 0, HOLE.z - 0.2], yaw: 180, stop: true },
-      { t: 1.5, at: DOOR, yaw: 180, stop: true },
-      { t: 6, at: DOOR, yaw: 150, stop: true },
-      { t: 9, at: DOOR, yaw: 210, stop: true },
+      { t: 0, at: [HOLE.x, 0, HOLE.z - 0.2], yaw: 0, stop: true },
+      { t: 1.5, at: PEEP, yaw: 0, stop: true },
+      { t: 6, at: PEEP, yaw: -30, stop: true },
+      { t: 9, at: PEEP, yaw: 30, stop: true },
     ],
   },
   {
@@ -228,12 +242,12 @@ const STEPS = [
     say: { en: 'Well done, kids! Tick tock, bye bye!', hi: 'शाबाश बच्चो! टिक टिक, टाटा!' },
     clock: [60, 60],
     mouse: [
-      { t: 0, at: DOOR, yaw: 180, stop: true },
-      { t: 1.0, at: OUT, yaw: 160, stop: true },
-      { t: 2.0, at: [OUT[0], 0.05, OUT[2]], yaw: 180, pitch: -20, stop: true },
-      { t: 2.4, at: OUT, yaw: 180, stop: true },
-      { t: 2.8, at: [OUT[0], 0.05, OUT[2]], yaw: 180, pitch: -20, stop: true },
-      { t: 3.2, at: OUT, yaw: 180, stop: true },
+      { t: 0, at: PEEP, yaw: 0, stop: true },
+      { t: 1.0, at: OUT, yaw: -20, stop: true },
+      { t: 2.0, at: [OUT[0], 0.05, OUT[2]], yaw: 0, pitch: -20, stop: true },
+      { t: 2.4, at: OUT, yaw: 0, stop: true },
+      { t: 2.8, at: [OUT[0], 0.05, OUT[2]], yaw: 0, pitch: -20, stop: true },
+      { t: 3.2, at: OUT, yaw: 0, stop: true },
     ],
   },
 ];
@@ -264,17 +278,17 @@ const lamps = [{
 objects.push(...lamps);
 
 const title = [
-  ...keyWord(font, 'wordTitle', 'HICKORY DICKORY', '#e0a050', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.4, widest: 2.7, side: '#8a5420' }),
-  caption('captionTitle', 'Hickory Dickory Dock', TEXT.x, TEXT.caption, TEXT.z, 0.24),
+  ...keyWord(font, 'wordTitle', 'HICKORY DICKORY', '#1557d6', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.36, widest: 2.3, side: '#0b2f7a' }),
+  caption('captionTitle', 'Hickory Dickory Dock', TEXT.x, TEXT.caption, TEXT.z, 0.21),
   hindiCard('hindiTitle', 'घड़ी और चूहा', TEXT.x, TEXT.hindi, TEXT.z),
 ];
 objects.push(...title);
 
-const verse = Object.values(LINE).map((text, i) => caption(`captionVerse${i + 1}`, text, TEXT.x, 2.55 - i * 0.34, TEXT.z, 0.22));
+const verse = Object.values(LINE).map((text, i) => caption(`captionVerse${i + 1}`, text, TEXT.x, 2.4 - i * 0.3, TEXT.z, 0.19));
 objects.push(...verse);
 
 const bye = [
-  ...keyWord(font, 'wordBye', 'TICK TOCK', '#e0a050', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.45, widest: 2.6, side: '#8a5420' }),
+  ...keyWord(font, 'wordBye', 'TICK TOCK', '#7b2fbe', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.4, widest: 2.2, side: '#451a6e' }),
   hindiCard('hindiBye', 'टिक टिक', TEXT.x, TEXT.caption, TEXT.z),
 ];
 objects.push(...bye);
@@ -293,8 +307,8 @@ for (const s of STEPS) {
   if (s.bye) shown.push(...bye);
   if (s.word) {
     const named = [
-      ...keyWord(font, `word${s.key}`, s.word, s.ink, { x: TEXT.x, y: TEXT.word, z: TEXT.z, side: s.side, widest: 2.6 }),
-      caption(`caption${s.key}`, s.line, TEXT.x, TEXT.caption, TEXT.z, 0.22),
+      ...keyWord(font, `word${s.key}`, s.word, s.ink, { x: TEXT.x, y: TEXT.word, z: TEXT.z, side: s.side, most: 0.45, widest: 2.2 }),
+      caption(`caption${s.key}`, s.line, TEXT.x, TEXT.caption, TEXT.z, 0.19),
       hindiCard(`hindi${s.key}`, s.hindi, TEXT.x, TEXT.hindi, TEXT.z),
     ];
     objects.push(...named);

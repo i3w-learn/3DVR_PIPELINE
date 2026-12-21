@@ -233,15 +233,18 @@ const frogSplash = {
 
 const signsOf = Object.fromEntries(Object.entries(WORD).map(([key, [word, hindi]]) => {
   const color = {
-    sunny: INK.sun, cap: INK.red, clothes: INK.city, clouds: INK.cloud, rain: INK.rain,
+    sunny: INK.sun, cap: INK.red, clothes: INK.city, clouds: '#5b21b6', rain: INK.rain, // clouds: a strong violet, the slate ink was lost against the grey sky
     umbrella: INK.red, raincoat: INK.earth, boat: INK.rain, frog: INK.leaf, rainbow: INK.city,
   }[key];
   const more = key === 'sunny' ? { side: INK.sunEdge } : {};
   return [key, sign(key[0].toUpperCase() + key.slice(1), word, hindi, color, more)];
 }));
 
+// The lesson's own name, for "Hello kids!": the yard stood empty and nameless on the first step.
+const title = sign('Title', 'SUNNY AND RAINY', 'धूप और बारिश', INK.city, { widest: 4.6, x: -1.5 }); // left of the washing line, which stands in front of the names' right end
+
 const objects = [
-  ...Object.values(signsOf).flat(),
+  ...title, ...Object.values(signsOf).flat(),
   sun, grey, cloud, rain, ...puddles, bow,
   boy, cap, umbrella, girl, boat, boatWake, frog, frogSplash,
 ];
@@ -249,7 +252,7 @@ const { steps, add: step } = stepsFor(LESSON, tables, old);
 const wet = [grey.id, cloud.id, rain.id, ...ids(puddles)];
 
 // "Hello kids!": the courtyard on a bright morning.
-step(SAY.hello, LENGTH.hello, { show: [] });
+step(SAY.hello, LENGTH.hello, { show: [...ids(title), sun.id, boy.id] });
 // "Look, the sun is shining. It is a sunny day!"
 step(SAY.sunny, LENGTH.step, { show: [...ids(signsOf.sunny), sun.id] });
 // "On a sunny day, we wear a cap."
@@ -272,6 +275,10 @@ step(SAY.frog, LENGTH.frog, { show: [...ids(signsOf.frog), ...wet, frog.id, frog
 step(SAY.rainbow, LENGTH.rainbow, { show: [...ids(signsOf.rainbow), sun.id, bow.id, ...ids(puddles)] });
 // "A sunny day and a rainy day. Both are fun!"
 step(SAY.last, LENGTH.last, { show: [sun.id, bow.id, ...ids(puddles), boy.id, cap.id, girl.id] });
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

@@ -57,8 +57,8 @@ const STEPS = [
     key: 'Hello', title: true, act: 'hello',
     say: { hi: 'नमस्ते बच्चो! आओ, एक कविता बोलें: आलू कचालू।', en: 'Hello kids! Let\'s say a Hindi poem: Aloo kachaloo — Little Potato!' },
   },
-  { key: 'Potato', word: 'POTATO', hindi: 'आलू', ink: '#d9a45a', side: '#8a5a20', line: LINE.one, act: 'search' },
-  { key: 'Sleep', word: 'SLEEP', hindi: 'सो रहे थे', ink: '#8fb8ff', side: '#2f5fa8', line: LINE.two, act: 'sleep' },
+  { key: 'Potato', word: 'POTATO', hindi: 'आलू', ink: '#c9772a', side: '#6e3d10', line: LINE.one, act: 'search' },
+  { key: 'Sleep', word: 'SLEEP', hindi: 'सो रहे थे', ink: '#3f7fe8', side: '#1b3f8a', line: LINE.two, act: 'sleep' },
   { key: 'Kick', word: 'KICK', hindi: 'लात', ink: '#b06bd6', side: '#5a2470', line: LINE.three, act: 'kick' },
   { key: 'Love', word: 'LOVE', hindi: 'प्यार', ink: '#ff6f91', side: '#b02a50', line: LINE.four, act: 'love' },
   {
@@ -69,7 +69,7 @@ const STEPS = [
     },
   },
   {
-    key: 'Bye', word: 'BYE', hindi: 'टाटा', ink: '#ffd23f', side: '#b88a00', captionText: 'टाटा, आलू कचालू!', act: 'bye',
+    key: 'Bye', word: 'BYE', hindi: 'टाटा', ink: '#f2a900', side: '#8a5a00', captionText: 'टाटा, आलू कचालू!', act: 'bye',
     say: { hi: 'शाबाश बच्चो! टाटा, आलू कचालू!', en: 'Well done, kids! Bye-bye, Little Potato!' },
   },
 ];
@@ -93,7 +93,7 @@ const stage = {
   shadow: { extent: 12, mapSize: 3072, centre: '0 0 -3', contactLift: 0.02 },
   start: { position: '0 1.1 0', facing: 0 },
   props: [
-    { build: 'mandished', position: '0 0 -2.5', contact: false, params: { width: 16, depth: 11, height: 4.4, bays: 4 } },
+    { build: 'mandished', position: '0 0 -2.5', contact: false, params: { width: 16, depth: 11, height: 6.4, bays: 4 } },  // a high roof: its ribbed tin ends above the key word, which is read against the open sky beyond
     // The heaps, on both sides and behind the crate.
     heap('potato', -2.6, -4.2, 1.5, 1), heap('onion', -4.4, -3.4, 1.3, 2), heap('tomato', 2.8, -4.6, 1.2, 3),
     heap('brinjal', 4.4, -3.2, 1.2, 4), heap('potato', -1.3, -6.2, 1.4, 6),
@@ -141,25 +141,33 @@ const family = {
 };
 objects.push(family);
 
+// Two small lamps in front of the cards: under the roof the cards are in shade and came out grey.
+const lamps = [-0.95, 0.95].map((x, i) => ({
+  id: `cardLamp${i + 1}`, build: 'cardlamp', contact: false, castShadow: false,
+  params: { intensity: 3, reach: 2.4 },
+  position: at(x, 2.3, -2.85),
+}));
+objects.push(...lamps);
+
 const title = [
-  ...keyWord(font, 'wordTitle', 'POTATO', '#d9a45a', { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: '#8a5a20', widest: 3 }),
-  caption('captionTitle', 'आलू कचालू', ROW.x, ROW.caption.y, ROW.caption.z, 0.3),
+  ...keyWord(font, 'wordTitle', 'POTATO', '#c9772a', { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: '#6e3d10', widest: 3 }),
+  caption('captionTitle', 'आलू कचालू', ROW.x, ROW.caption.y, ROW.caption.z, 0.34),
   hindiCard('hindiTitle', 'आलू', ROW.x, ROW.hindi.y, ROW.hindi.z),
 ];
 objects.push(...title);
 
 const verse = [LINE.one, LINE.two, LINE.three, LINE.four].map((l, i) =>
-  caption(`captionVerse${i + 1}`, l.hi, ROW.x, 2.75 - i * 0.32, -3.6, 0.22));
+  caption(`captionVerse${i + 1}`, l.hi, ROW.x, 2.95 - i * 0.36, -3.6, 0.26));
 objects.push(...verse);
 
 for (const s of STEPS) {
-  const shown = [family];
+  const shown = [family, ...lamps];
   if (s.title) shown.push(...title);
   if (s.together) shown.push(...verse);
   if (s.word) {
     const named = [
       ...keyWord(font, `word${s.key}`, s.word, s.ink, { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: s.side, widest: 3 }),
-      caption(`caption${s.key}`, s.captionText ?? s.line.hi, ROW.x, ROW.caption.y, ROW.caption.z),
+      caption(`caption${s.key}`, s.captionText ?? s.line.hi, ROW.x, ROW.caption.y, ROW.caption.z, 0.3),
       hindiCard(`hindi${s.key}`, s.hindi, ROW.x, ROW.hindi.y, ROW.hindi.z),
     ];
     objects.push(...named);

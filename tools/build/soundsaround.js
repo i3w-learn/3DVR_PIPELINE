@@ -161,12 +161,14 @@ const source = (id, file, where, calls) => ({
 
 /** The car: parked in the street (the listen step), or driving up from the right and stopping (the name step). */
 const CAR_YAW = -90;
+const CAR_BIG = 1.22;
 const car = (id, drives) => {
   const { stop, from } = plan.car;
   const path = drives
     ? [{ t: 0, at: [from.x, 0, from.z], yaw: CAR_YAW }, { t: 0.6, at: [from.x, 0, from.z], yaw: CAR_YAW }, { t: 3.9, at: [stop.x, 0, stop.z], yaw: CAR_YAW, stop: true }]
     : [{ t: 0, at: [stop.x, 0, stop.z], yaw: CAR_YAW, stop: true }];
-  return { id, model: 'realcar', position: at(stop.x, 0, stop.z), rotation: `0 ${CAR_YAW} 0`, contact: false, perform: { path } };
+  // A fifth bigger than life: the street is beyond the waist-high front wall, and at its own size only the roof of the car showed over it.
+  return { id, model: 'realcar', position: at(stop.x, 0, stop.z), rotation: `0 ${CAR_YAW} 0`, scale: at(CAR_BIG, CAR_BIG, CAR_BIG), contact: false, perform: { path } };
 };
 
 /** The train, running right to left along the line: an engine and a coach, placed second by second from `trainNose` so the rings follow it. */
@@ -210,6 +212,13 @@ SOUNDS.forEach(({ id, file, long, word, hindi, colour }, i) => {
   step(NAME[id], Math.round((CALL.name + long + 1.4) * 1000), { show: keep(named) });
 });
 step(BYE, 11000, { show: keep(title) });
+
+// `stepsFor` remembers a step's fitted length by its sentence, and the two "Listen!" sentences are each said five times,
+// over sounds of different lengths. Give every step back the length its own place in the lesson had, so a rebuild changes nothing.
+steps.forEach((made, i) => {
+  const was = old?.steps?.[i];
+  if (was && was.script?.en === made.script.en && was.audio === made.audio) made.duration = was.duration;
+});
 
 const BUDGET = {
   distinctProps: 10,

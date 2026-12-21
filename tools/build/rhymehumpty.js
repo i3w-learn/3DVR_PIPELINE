@@ -71,7 +71,7 @@ const stage = {
   fog: { color: '#e9dcc4', near: 35, far: 120 },
   shadows: true,
   shadow: { extent: 11, mapSize: 2048, centre: '0 0 -3.5', contactLift: 0.02 },
-  start: { position: '0 1.25 0.2', facing: 0 },
+  start: { position: '0 1.25 0.8', facing: 0, _comment: 'Where the teacher\'s laptop looks from: a step back, so Humpty on the sand and the men\'s feet are clear of the bar at the foot of the screen. The child in the headset stands where they always do.' },
   props: [
     {
       build: 'fortwall', contact: false, position: at(0, 0, WALL.z),
@@ -94,7 +94,7 @@ const stage = {
 /* ----------------------------------------------------------- the lesson -- */
 
 /** The words stand right of Humpty, in front of the wall. */
-const TEXT = { x: 2.35, word: 2.55, caption: 1.98, hindi: 1.55, z: -3.4 };
+const TEXT = { x: 2.35, word: 2.66, caption: 1.98, hindi: 1.55, z: -3.4 };
 
 const humpty = (id, act, where, more = {}) => ({
   id, build: 'humpty', contact: false,
@@ -160,32 +160,32 @@ const STEPS = [
     humpty: ['wave', SEAT],
   },
   {
-    key: 'Wall', word: 'WALL', hindi: 'दीवार', ink: '#ffb07a', side: '#a4512a', line: LINE.one,
+    key: 'Wall', word: 'WALL', hindi: 'दीवार', ink: '#1557d6', side: '#0b2f7a', line: LINE.one,
     say: say(LINE.one, 'हम्प्टी डम्प्टी दीवार पर बैठा,'),
     humpty: ['sit', SEAT],
   },
   {
-    key: 'Fall', word: 'FALL', hindi: 'गिरना', ink: '#ff8a8a', side: '#a33a3a', line: LINE.two,
+    key: 'Fall', word: 'FALL', hindi: 'गिरना', ink: '#cf1414', side: '#7a0c0c', line: LINE.two,
     say: say(LINE.two, 'हम्प्टी डम्प्टी धड़ाम से गिरा।'),
     humpty: ['fall', SEAT, { wait: 1.2 }],
   },
   {
-    key: 'Horses', word: 'HORSES', hindi: 'घोड़े', ink: '#e8c07a', side: '#8a6020', line: LINE.horses,
+    key: 'Horses', word: 'HORSES', hindi: 'घोड़े', ink: '#7b2fbe', side: '#451a6e', line: LINE.horses,
     say: sayKings(LINE.horses, 'राजा के सारे घोड़े'),
     humpty: ['down', DOWN], horses: 'arrive', extra: 2600,
   },
   {
-    key: 'Men', word: 'MEN', hindi: 'सिपाही', ink: '#9fc4ff', side: '#3f65a8', line: LINE.men,
+    key: 'Men', word: 'MEN', hindi: 'सिपाही', ink: '#0f8a32', side: '#07501c', line: LINE.men,
     say: sayKings(LINE.men, 'और राजा के सारे सिपाही'),
     humpty: ['down', DOWN], horses: 'stand', men: ['stand', true], extra: 2600,
   },
   {
-    key: 'Together', word: 'TOGETHER', hindi: 'जोड़ना', ink: '#ffd23f', side: '#c98a00', line: LINE.four,
+    key: 'Together', word: 'TOGETHER', hindi: 'जोड़ना', ink: '#d6156f', side: '#7d0c41', line: LINE.four,
     say: sayKings(LINE.four, 'हम्प्टी को फिर से जोड़ न पाए।'),
     humpty: ['try', DOWN], horses: 'stand', men: ['try'], extra: 2400,
   },
   {
-    key: 'Hug', word: 'HUG', hindi: 'गले लगाना', ink: '#ff8fb3', side: '#b0406a', line: 'Friends gave him a hug!',
+    key: 'Hug', word: 'HUG', hindi: 'गले लगाना', ink: '#00838a', side: '#004f53', line: 'Friends gave him a hug!',
     say: { en: LINE.kind, hi: 'पर उसके दोस्तों ने उसे प्यार से गले लगाया, पट्टी बाँधी, और हम्प्टी फिर मुस्कुराया!' },
     humpty: ['mended', DOWN, { wait: 1.5 }], horses: 'stand', men: ['hug', false, HUG_AT], extra: 1500,
   },
@@ -222,7 +222,7 @@ const objects = [];
 const ids = (things) => things.map((thing) => thing.id);
 
 const title = [
-  ...keyWord(font, 'wordTitle', 'HUMPTY DUMPTY', '#ffb07a', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.4, widest: 2.9, side: '#a4512a' }),
+  ...keyWord(font, 'wordTitle', 'HUMPTY DUMPTY', '#1557d6', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.4, widest: 2.9, side: '#0b2f7a' }),
   caption('captionTitle', 'Humpty Dumpty', TEXT.x, TEXT.caption, TEXT.z, 0.24),
   hindiCard('hindiTitle', 'हम्प्टी डम्प्टी', TEXT.x, TEXT.hindi, TEXT.z),
 ];
@@ -232,7 +232,7 @@ const verse = [LINE.one, LINE.two, `${LINE.horses}`, `${LINE.men},`, LINE.four].
 objects.push(...verse);
 
 const bye = [
-  ...keyWord(font, 'wordBye', 'BYE BYE', '#ffb07a', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.45, widest: 2.6, side: '#a4512a' }),
+  ...keyWord(font, 'wordBye', 'BYE BYE', '#1557d6', { x: TEXT.x, y: TEXT.word, z: TEXT.z, most: 0.45, widest: 2.6, side: '#0b2f7a' }),
   hindiCard('hindiBye', 'टाटा', TEXT.x, TEXT.caption, TEXT.z),
 ];
 objects.push(...bye);

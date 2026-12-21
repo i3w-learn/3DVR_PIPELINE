@@ -546,8 +546,8 @@ AFRAME.registerComponent('formswater', {
 
 /**
  * The bastion: a round stone tower on the top of the rock, the child on its
- * roof. Its front edge is a step and a half ahead of the child, with an iron
- * railing along it the child looks through and over; behind, a battlement of
+ * roof. Its front edge is a step and a half ahead of the child, with a low iron
+ * railing along it the child looks over; behind, a battlement of
  * stone. The tower's wall drops to the rock below, which is what the child
  * sees when they look down over the railing.
  */
@@ -592,6 +592,9 @@ AFRAME.registerComponent('formsbastion', {
     group.add(rim);
 
     // The railing along the front: dark iron posts and two rails, on the part of the edge ahead of the child.
+    // It is LOW (knee high to a child): the plain, the river and the lake lie 5 to 12 degrees under the
+    // horizon, and a rail at waist height drew a black bar right across them, on a screen and in a headset.
+    const RAIL = { top: 0.42, mid: 0.21 };
     const iron = new THREE.MeshStandardMaterial({ color: '#2b2b2e', roughness: 0.55, metalness: 0.6 });
     const from = -Math.PI * 0.64, to = Math.PI * 0.64; // angles round the roof's middle, 0 straight ahead
     const edge = (a, r = radius - 0.12) => new THREE.Vector3(Math.sin(a) * r, 0, back - Math.cos(a) * r);
@@ -600,14 +603,14 @@ AFRAME.registerComponent('formsbastion', {
     for (let i = 0; i <= posts; i += 1) {
       const p = edge(from + ((to - from) * i) / posts);
       const post = new THREE.Mesh(postShape, iron);
-      post.scale.y = 0.98;
-      post.position.set(p.x, 0.49, p.z);
+      post.scale.y = RAIL.top;
+      post.position.set(p.x, RAIL.top / 2, p.z);
       post.castShadow = true;
       group.add(post);
     }
-    for (const y of [0.5, 0.95]) {
+    for (const y of [RAIL.mid, RAIL.top]) {
       const curve = new THREE.CatmullRomCurve3(Array.from({ length: 25 }, (_, i) => edge(from + ((to - from) * i) / 24).setY(y)));
-      const rail = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, y > 0.9 ? 0.03 : 0.018, 8, false), iron);
+      const rail = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, y === RAIL.top ? 0.028 : 0.018, 8, false), iron);
       rail.castShadow = true;
       group.add(rail);
     }

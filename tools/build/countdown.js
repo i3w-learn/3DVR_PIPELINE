@@ -214,7 +214,8 @@ const fire = {
 objects.push(rocket, rocketGo, fire);
 
 // "Hello kids!": the title, and the rocket waiting on its pad.
-const title = sign(HELLO.key, HELLO.word, HELLO.hindi, TITLE_INK, { most: 0.62, widest: 3.6 });
+// Up against the sky, in orange: at the numbers' height and in blue it hung across the blue-striped office and the flagpole, and was hard to read.
+const title = sign(HELLO.key, HELLO.word, HELLO.hindi, '#e8590c', { most: 0.62, widest: 3.6, y: 0.95, x: 0.5 });
 objects.push(...title);
 step(HELLO.say, LENGTH.hello, { show: [...ids(title), rocket.id] });
 
@@ -244,8 +245,8 @@ step(GONE.say, LENGTH.gone, { show: ids(zeroGone) });
 
 /* ---------------------------------------------- zero, close to the child -- */
 
-/** The watchers' table on the sand, just in front of the child, for the basket and its mangoes. */
-const TABLE = { z: -2.3, scale: [1.05, 0.95, 0.7] };
+/** The watchers' table on the sand, just in front of the child, for the basket and its mangoes. Knee high, so the child looks down into the basket and sees the mangoes in it. */
+const TABLE = { z: -2.1, scale: [1.05, 0.58, 0.7] };
 const TOP = round(library[need('realwoodtable')].height * TABLE.scale[1]);
 const table = { id: 'table', model: 'realwoodtable', position: at(0, 0, TABLE.z), scale: TABLE.scale.map(n3).join(' '), contact: false };
 
