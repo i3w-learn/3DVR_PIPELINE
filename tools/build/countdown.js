@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 /**
- * Count back from ten to zero at a rocket launch site by the sea, then learn
- * that zero means nothing.
+ * Count up to ten, then back from ten to zero, at a rocket launch site by the
+ * sea, and learn that zero means nothing.
  *
  *   node tools/build/countdown.js    rewrites app/stages/launchsite.json
  *                                    and app/lessons/math-lkg-countdown-zero.json
  *
  * The child stands on the sand of a launch site. Ahead, by the sea, a rocket
- * stands on its concrete pad beside a red steel tower. The voice counts back
- * from ten, each number coming up in solid letters as it is said, and at
- * "Zero!" fire lights under the rocket, smoke rolls out over the pad and the
- * rocket climbs into the sky until it is gone: now there are zero rockets.
+ * stands on its concrete pad beside a red steel tower. First the voice counts
+ * up, one to ten, and the ten numbers come to stand in a row on the sand as
+ * they are said. Then it counts back from ten, each number coming up big
+ * beside the rocket as it is said and going from the row, until the row is
+ * empty, and at "Zero!" fire lights under the rocket, smoke rolls out over the
+ * pad and the rocket climbs into the sky until it is gone: now there are zero
+ * rockets.
  * Then two more ways of seeing zero, close to the child: three mangoes are
  * taken out of a basket one by one until it is empty, and two birds fly from
  * their nest one by one until it is empty.
@@ -22,6 +25,15 @@
  * `perform` (app/src/behaviours/perform.js). The voice is written to the same
  * beat. If a recorded line runs slower or faster, change the beat, not the words.
  *
+ * Three of the clips were not recorded for this lesson but cut from clips that
+ * were, on 22 December 2026, when there was no voice engine to hand: the count
+ * up is the end of math-ukg-tens-ones-s02 ("…let us count them: one, two, …
+ * ten!"), and "Hello kids! The rocket is ready to fly." and "Let us count back
+ * from ten!" are the two halves of this lesson's old first line. The count up
+ * was also brought to one pace in the four languages (English and Hindi a
+ * tenth slower, Marathi and Odia a tenth faster), so that one `beat` fits all
+ * of them to about a fifth of a second. raw/audio/<lang>.json says so for each.
+ *
  * The launch itself is drawn by app/src/builders/launchsite.js: the tower,
  * the flame and the smoke. The rocket's climb is written twice to the same
  * sum (`climbed`): once here as the rocket's path, once there for the flame
@@ -31,7 +43,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
+import { SPACING, loadFont, loadTables, stepsFor } from '../lib/board.js';
 import { signs } from '../lib/nature.js';
 import { LIBRARY_FILE, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at, n3 } from '../lib/shelf.js';
@@ -130,21 +142,31 @@ const WHERE = {
   hindi: { y: 1.62, height: 0.42 },
 };
 
-/** Ink for the numbers, turn by turn. None is yellow: the card under them is. */
+/** Ink for the numbers, turn by turn from ten down. None is yellow: the card under them is. */
 const INKS = ['#d6332b', '#1c5fc0', '#2f8f3a', '#7b2fb5', '#c2185b', '#00756b', '#b4531c'];
+/** A number's own ink, the same in the row and beside the rocket. */
+const inkOf = (n) => INKS[(10 - n) % INKS.length];
 const TITLE_INK = '#1c5fc0';
 const ZERO_INK = '#d6332b';
 
 const HINDI = { 10: 'दस', 9: 'नौ', 8: 'आठ', 7: 'सात', 6: 'छह', 5: 'पाँच', 4: 'चार', 3: 'तीन', 2: 'दो', 1: 'एक', 0: 'शून्य' };
 
-/** The count, step by step: which numbers each step says, and the second each comes up. */
+/** The count up, in one breath: the second each number, one to ten, comes to stand in the row. */
+const UP = {
+  beat: [0.2, 0.7, 1.35, 1.9, 2.5, 3.15, 3.7, 4.45, 4.95, 5.35],
+  say: { en: 'One, two, three, four, five, six, seven, eight, nine, ten!', hi: 'एक, दो, तीन, चार, पाँच, छह, सात, आठ, नौ, दस!' },
+};
+/** "Let us count back from ten!": the second the ten in the row jumps. */
+const BACK = { beat: 1.0, say: { en: 'Let us count back from ten!', hi: 'चलो दस से उल्टी गिनती गिनें!' } };
+
+/** The count back, step by step: which numbers each step says, and the second each comes up. */
 const COUNT = [
   { numbers: [10, 9, 8], beat: [0.1, 0.8, 1.3], say: { en: 'Ten. Nine. Eight.', hi: 'दस। नौ। आठ।' } },
   { numbers: [7, 6, 5, 4], beat: [0.1, 0.9, 1.6, 2.1], say: { en: 'Seven. Six. Five. Four.', hi: 'सात। छह। पाँच। चार।' } },
   { numbers: [3, 2, 1], beat: [0.1, 0.85, 1.5], say: { en: 'Three. Two. One.', hi: 'तीन। दो। एक।' } },
 ];
 
-const HELLO = { key: 'Title', word: 'COUNTDOWN', hindi: 'उल्टी गिनती', say: { en: 'Hello kids! The rocket is ready to fly. Let us count back from ten!', hi: 'नमस्ते बच्चो! रॉकेट उड़ने के लिए तैयार है। चलो दस से उल्टी गिनती गिनें!' } };
+const HELLO = { key: 'Title', word: 'COUNTDOWN', hindi: 'उल्टी गिनती', say: { en: 'Hello kids! The rocket is ready to fly.', hi: 'नमस्ते बच्चो! रॉकेट उड़ने के लिए तैयार है।' } };
 const BLAST = { ignite: 0.7, lift: 1.7, say: { en: 'Zero! Blast off! Up goes the rocket!', hi: 'शून्य! रॉकेट ऊपर उड़ चला!' } };
 const GONE = { say: { en: 'Where is the rocket? It has gone up into the sky. Now there are zero rockets here. Zero means nothing.', hi: 'रॉकेट कहाँ है? वह आसमान में उड़ गया। अब यहाँ शून्य रॉकेट हैं। शून्य का मतलब है कुछ नहीं।' } };
 const MANGOES = { beat: [2.9, 3.45, 3.95], say: { en: 'Here is a basket with three mangoes. One, two, three.', hi: 'यह टोकरी है, इसमें तीन आम हैं। एक, दो, तीन।' } };
@@ -153,7 +175,7 @@ const NEST = { beat: [2.3, 3.6], say: { en: 'Two birds sit in the nest. One flie
 const BYE = { say: { en: 'Well done, kids! We counted back from ten to zero. Zero means nothing!', hi: 'शाबाश बच्चो! हमने दस से शून्य तक उल्टी गिनती गिनी। शून्य का मतलब है कुछ नहीं!' } };
 
 /** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
-const LENGTH = { hello: 7500, count: 5500, blast: 12000, gone: 10000, things: 9000, bye: 8500 };
+const LENGTH = { hello: 6000, up: 8500, back: 5500, count: 5500, blast: 12000, gone: 10000, things: 9000, bye: 8500 };
 
 const font = await loadFont();
 const tables = await loadTables();
@@ -188,6 +210,48 @@ function number(key, n, ink, from, to) {
   return made;
 }
 
+/**
+ * The row: the ten numbers standing on the sand between the child and the
+ * fence, one on the child's left to ten on the right, each as tall as a
+ * child's knee and throwing its own shadow.
+ */
+const ROW = { z: -6, apart: 0.9, tall: 0.66, thick: 0.2, ten: 0.22 };
+/** Ten is two figures wide: it stands a little further off, and the whole row a little to the left to stay in the middle. */
+const rowAt = (n) => [round((n - 5.5) * ROW.apart + (n === 10 ? ROW.ten : 0) - ROW.ten / 2), 0, ROW.z];
+
+/** One number of the row. `path` is how it moves in its step; with none it stands still. */
+function inRow(id, n, path) {
+  return {
+    id, build: 'letter3d', contact: false,
+    params: { char: String(n), height: ROW.tall, depth: ROW.thick, drop: 0, color: inkOf(n), float: false, shadow: false, spacing: SPACING },
+    position: at(...rowAt(n)),
+    ...(path ? { perform: { path } } : {}),
+  };
+}
+const rowPoint = (n) => (t, size, lift = 0) => ({ t: round(t), at: [rowAt(n)[0], lift, ROW.z], yaw: 0, size, stop: true });
+
+/** A number that comes to stand in the row at second `t` of its step: it grows out of the sand, a little too big, and settles. */
+function comesUp(n, t) {
+  const p = rowPoint(n);
+  return inRow(`up${n}`, n, [p(0, TINY), p(t, TINY), p(t + 0.16, 1.2), p(t + 0.32, 1)]);
+}
+
+/** A number standing in the row that jumps twice at second `t`: here is where the count back begins. */
+function jumps(n, t) {
+  const p = rowPoint(n);
+  return inRow(`jump${n}`, n, [p(0, 1), p(t, 1), p(t + 0.16, 1, 0.3), p(t + 0.32, 1), p(t + 0.48, 1, 0.3), p(t + 0.64, 1)]);
+}
+
+/** A number that leaves the row at second `t`, as it is counted: up it hops, and it is gone. */
+function goes(n, t) {
+  const p = rowPoint(n);
+  return inRow(`go${n}`, n, [p(0, 1), p(t, 1), p(t + 0.2, 1.1, 0.35), p(t + 0.5, TINY, 0.8)]);
+}
+
+/** The numbers still standing in the row, one to `most`. Not ten: it only ever jumps or goes, and a thing no step shows is shown by all of them. */
+const standing = Array.from({ length: 9 }, (_, i) => inRow(`row${i + 1}`, i + 1));
+const stillThere = (most) => standing.slice(0, most);
+
 /* The rocket, standing on its pad: the same model twice, once still (the count) and once that climbs (the launch). */
 const rocketScale = round(ROCKET.tall / library[need('realrocket')].height);
 const foot = [PAD.x, PAD.top, PAD.z];
@@ -219,18 +283,35 @@ const title = sign(HELLO.key, HELLO.word, HELLO.hindi, '#e8590c', { most: 0.62, 
 objects.push(...title);
 step(HELLO.say, LENGTH.hello, { show: [...ids(title), rocket.id] });
 
-// The count: each number comes up as it is said, and goes as the next one comes.
-let turn = 0;
+// The count up: each number comes up big beside the rocket as it is said, and comes to stand in the row.
+{
+  const shown = [];
+  UP.beat.forEach((t, i) => {
+    const n = i + 1;
+    const made = [...number(`Up${n}`, n, inkOf(n), t, UP.beat[i + 1]), comesUp(n, t)];
+    objects.push(...made);
+    shown.push(...ids(made));
+  });
+  step(UP.say, LENGTH.up, { show: [...shown, rocket.id] });
+}
+
+// "Let us count back from ten!": the whole row stands, and its ten jumps.
+objects.push(...standing);
+const tenJumps = jumps(10, BACK.beat);
+objects.push(tenJumps);
+step(BACK.say, LENGTH.back, { show: [...ids(stillThere(9)), tenJumps.id, rocket.id] });
+
+// The count back: each number comes up as it is said and goes as the next one comes, and it leaves the row.
 for (const part of COUNT) {
   const shown = [];
   part.numbers.forEach((n, i) => {
     const next = part.beat[i + 1];
-    const made = number(`N${n}`, n, INKS[turn % INKS.length], part.beat[i], next);
-    turn += 1;
+    const made = [...number(`N${n}`, n, inkOf(n), part.beat[i], next), goes(n, part.beat[i])];
     objects.push(...made);
     shown.push(...ids(made));
   });
-  step(part.say, LENGTH.count, { show: [...shown, rocket.id] });
+  const least = part.numbers[part.numbers.length - 1];
+  step(part.say, LENGTH.count, { show: [...ids(stillThere(least - 1)), ...shown, rocket.id] });
 }
 
 // "Zero! Blast off!": the zero comes up, fire under the rocket, smoke over the pad, and up it goes.
@@ -356,7 +437,7 @@ const BUDGET = {
   distinctProps: 12,
   why:
     'A launch site is known by its pad and red tower, launch control and the flag, the big hall, the fence the watchers stand behind, and the lighthouse, palms and dunes of the coast. ' +
-    'The checker adds every step\'s things together (the rocket twice, the mangoes twice, both crows), but a step shows only its own: the rocket alone, or the table and basket, or the stump and nest.',
+    'The checker adds every step\'s things together (the rocket twice, the mangoes twice, both crows, the row of ten numbers three times over: coming, standing and going), but a step shows only its own: the rocket and the row, or the table and basket, or the stump and nest.',
 };
 
 const lesson = {
@@ -364,8 +445,9 @@ const lesson = {
   template: 'identify',
   stage: STAGE,
   notes:
-    'Counting back from ten, and zero, at a rocket launch site by the sea. "Hello kids!" first, under COUNTDOWN, with the rocket waiting on its pad. ' +
-    'Then the count in three steps (10 9 8; 7 6 5 4; 3 2 1), each number coming up in solid letters with its Hindi card as it is said. At "Zero! Blast off!" fire lights under the rocket, smoke rolls over the pad and the rocket climbs until it is gone; ' +
+    'Counting up to ten, back from ten, and zero, at a rocket launch site by the sea. "Hello kids!" first, under COUNTDOWN, with the rocket waiting on its pad. ' +
+    'Then the count up in one step (asked for on 22 December 2026: first one to ten, then ten, nine, eight): each number comes up big with its Hindi card as it is said, and comes to stand in a row of ten on the sand. "Let us count back from ten!", and the ten in the row jumps. ' +
+    'Then the count back in three steps (10 9 8; 7 6 5 4; 3 2 1), each number coming up big as it is said and hopping out of the row, so the row is empty at one. At "Zero! Blast off!" fire lights under the rocket, smoke rolls over the pad and the rocket climbs until it is gone; ' +
     'the next step shows the empty pad: zero rockets. Then zero close by: three mangoes counted in a basket, taken out one by one as the number goes 3, 2, 1, 0; two crows in a nest fly off one after the other, 2, 1, 0. ' +
     'Covers the sheet\'s LKG Maths "Counting backwards 10 to 1" and "Concept of zero". When each number comes up and each mango and bird goes is written in tools/build/countdown.js (`beat`), to the pace of the voice: change it there.',
   budget: BUDGET,
