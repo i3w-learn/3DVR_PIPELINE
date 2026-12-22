@@ -93,19 +93,15 @@ export function startHeadset({ transport, session, elements, id = headsetId(), o
     read();
   });
 
-  // A-Frame emits `render-target-loaded` once and then renders continuously;
-  // counting ticks on the scene's own render loop is cheaper and more honest
-  // than a separate requestAnimationFrame.
+  // Count the frames the scene really draws.
+  //
+  // Not by swapping `scene.render`: A-Frame hands its own copy of `render` to
+  // the renderer's loop as the page loads, so a swap made afterwards is never
+  // called (and the `render-target-loaded` this once waited for has usually
+  // fired before this code runs). A scene component's `tock` is called after
+  // every drawn frame, in VR and out of it, and works whenever it is added.
   const fps = new FpsMeter();
-  elements.scene.addEventListener('render-target-loaded', () => {
-    const scene = elements.scene;
-    const original = scene.render?.bind(scene);
-    if (!original) return;
-    scene.render = (...args) => {
-      fps.tick();
-      return original(...args);
-    };
-  });
+  countFrames(elements.scene, fps);
 
   // Tell the app on this headset that the lesson is still on screen. If
   // the Quest closes the browser mid-lesson (the boundary, the home button),
@@ -136,6 +132,14 @@ export function startHeadset({ transport, session, elements, id = headsetId(), o
   }, HEARTBEAT_MS);
 
   return sync;
+}
+
+/** Tick the meter after every frame the scene draws. One headset per page. */
+function countFrames(scene, meter) {
+  if (!window.AFRAME.components['frame-count']) {
+    window.AFRAME.registerComponent('frame-count', { tock: () => meter.tick() });
+  }
+  scene.setAttribute('frame-count', '');
 }
 
 /**

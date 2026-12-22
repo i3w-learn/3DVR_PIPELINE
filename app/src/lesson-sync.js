@@ -33,6 +33,7 @@ const SOUND_LEAD_MS = 2500;
 const ARRIVAL_TIMEOUT_MS = 15000;
 import { loadLesson } from './core/lesson-loader.js';
 import { getTemplate } from './templates/index.js';
+import { forgetModelPictures, freeStage } from './scene/free-stage.js';
 
 /**
  * Load a clip into a channel and play it as soon as it is in.
@@ -222,7 +223,7 @@ export class LessonSync {
     stage?.emit('lesson-pause', { paused: false }, false);
     this.#held.clear();
     for (const channel of [voice, sfx]) channel?.components?.sound?.stopSound();
-    if (this.#template) this.#template.teardown(stage);
+    this.#takeDown(stage);
     this.#template = null;
     this.#loaded = null;
     // A lesson that walked the child through its land leaves the land slid
@@ -230,6 +231,23 @@ export class LessonSync {
     // lands, another lesson) is laid out round the middle.
     stage?.components?.travel?.go('0 0 0', { atOnce: true });
     this.#stoodAt = null;
+  }
+
+  /**
+   * Empty the stage, and give back the memory the lesson used.
+   *
+   * Emptying alone is not enough: see scene/free-stage.js. The counts after
+   * are what the renderer still holds, so a headset log shows whether they
+   * come back down to where the waiting room started.
+   */
+  #takeDown(stage) {
+    if (!this.#template) return;
+    const freed = freeStage(stage);
+    this.#template.teardown(stage);
+    const forgotten = forgetModelPictures();
+    const left = this.#elements.scene?.renderer?.info.memory;
+    console.log(`lesson ✓ freed: ${freed.geometries} geometries, ${freed.textures} textures, ${forgotten} unpacked pictures`);
+    if (left) console.log(`lesson · renderer holds: ${left.geometries} geometries, ${left.textures} textures`);
   }
 
   /** The fade, if this build has one. Absent is not an error — just no fade. */
@@ -240,7 +258,7 @@ export class LessonSync {
   async #buildLesson(lessonId) {
     const { stage: stageEl } = this.#elements;
 
-    if (this.#template) this.#template.teardown(stageEl);
+    this.#takeDown(stageEl);
     this.#stoodAt = null;
 
     const loaded = await loadLesson(lessonId);
