@@ -11,7 +11,10 @@
  * up, one to ten, and the ten numbers come to stand in a row on the sand as
  * they are said. Then it counts back from ten, each number coming up big
  * beside the rocket as it is said and going from the row, until the row is
- * empty, and at "Zero!" fire lights under the rocket, smoke rolls out over the
+ * empty. An arrow over the row shows which way the count is going: it points
+ * right and goes from number to number as the count goes up, turns round, and
+ * points left and goes back along the row as the count comes down. At
+ * "Zero!" fire lights under the rocket, smoke rolls out over the
  * pad and the rocket climbs into the sky until it is gone: now there are zero
  * rockets.
  * Then two more ways of seeing zero, close to the child: three mangoes are
@@ -242,15 +245,33 @@ function jumps(n, t) {
   return inRow(`jump${n}`, n, [p(0, 1), p(t, 1), p(t + 0.16, 1, 0.3), p(t + 0.32, 1), p(t + 0.48, 1, 0.3), p(t + 0.64, 1)]);
 }
 
-/** A number that leaves the row at second `t`, as it is counted: up it hops, and it is gone. */
+/** A number that leaves the row at second `t`, as it is counted: a small hop (it stays under the arrow), and it is gone. */
 function goes(n, t) {
   const p = rowPoint(n);
-  return inRow(`go${n}`, n, [p(0, 1), p(t, 1), p(t + 0.2, 1.1, 0.35), p(t + 0.5, TINY, 0.8)]);
+  return inRow(`go${n}`, n, [p(0, 1), p(t, 1), p(t + 0.18, 1.1, 0.25), p(t + 0.45, TINY, 0.45)]);
 }
 
 /** The numbers still standing in the row, one to `most`. Not ten: it only ever jumps or goes, and a thing no step shows is shown by all of them. */
 const standing = Array.from({ length: 9 }, (_, i) => inRow(`row${i + 1}`, i + 1));
 const stillThere = (most) => standing.slice(0, most);
+
+/**
+ * The arrow over the row: which way the count is going. It points to the
+ * child's right while the count goes up and to the left while it comes back,
+ * and it goes from number to number with the voice.
+ */
+const ARROW = { long: 1.5, y: 1.28, color: '#ff7a00', takes: 0.28 };
+/** Where the arrow's tip is when the arrow is over number `n`: `way` is 1 pointing right, -1 pointing left. */
+const over = (n, way) => [round(rowAt(n)[0] + (way * ARROW.long) / 2), ARROW.y, ROW.z];
+const stay = (t, where, size = 1) => ({ t: round(t), at: where, yaw: 0, size, stop: true });
+function arrow(id, way, path) {
+  return {
+    id, build: 'partarrow', contact: false, castShadow: false,
+    params: { length: ARROW.long, from: way > 0 ? 180 : 0, color: ARROW.color, nudge: 0.1 },
+    position: at(...path[0].at),
+    perform: { path },
+  };
+}
 
 /* The rocket, standing on its pad: the same model twice, once still (the count) and once that climbs (the launch). */
 const rocketScale = round(ROCKET.tall / library[need('realrocket')].height);
@@ -292,14 +313,25 @@ step(HELLO.say, LENGTH.hello, { show: [...ids(title), rocket.id] });
     objects.push(...made);
     shown.push(...ids(made));
   });
-  step(UP.say, LENGTH.up, { show: [...shown, rocket.id] });
+  // The arrow points right, and goes to each number as it comes up.
+  const path = [stay(0, over(1, 1), TINY), stay(0.15, over(1, 1))];
+  UP.beat.forEach((t, i) => { if (i > 0) path.push(stay(t, over(i, 1)), stay(t + ARROW.takes, over(i + 1, 1))); });
+  const goingUp = arrow('arrowUp', 1, path);
+  objects.push(goingUp);
+  step(UP.say, LENGTH.up, { show: [...shown, goingUp.id, rocket.id] });
 }
 
 // "Let us count back from ten!": the whole row stands, and its ten jumps.
 objects.push(...standing);
 const tenJumps = jumps(10, BACK.beat);
 objects.push(tenJumps);
-step(BACK.say, LENGTH.back, { show: [...ids(stillThere(9)), tenJumps.id, rocket.id] });
+// The arrow has turned round. It runs once along the whole row, ten to one, to show the way back, and comes to wait over the ten.
+const turned = arrow('arrowTurn', -1, [
+  stay(0, over(10, -1), TINY), stay(0.2, over(10, -1)), stay(BACK.beat + 1, over(10, -1)), stay(BACK.beat + 2.8, over(1, -1)),
+  stay(4.4, over(1, -1)), stay(4.6, over(1, -1), TINY), stay(4.7, over(10, -1), TINY), stay(4.9, over(10, -1)),
+]);
+objects.push(turned);
+step(BACK.say, LENGTH.back, { show: [...ids(stillThere(9)), tenJumps.id, turned.id, rocket.id] });
 
 // The count back: each number comes up as it is said and goes as the next one comes, and it leaves the row.
 for (const part of COUNT) {
@@ -311,7 +343,12 @@ for (const part of COUNT) {
     shown.push(...ids(made));
   });
   const least = part.numbers[part.numbers.length - 1];
-  step(part.say, LENGTH.count, { show: [...ids(stillThere(least - 1)), ...shown, rocket.id] });
+  // The arrow points left: as a number is said and goes, the arrow moves on to the one below it. After one it points at nothing.
+  const path = [stay(0, over(part.numbers[0], -1))];
+  part.numbers.forEach((n, i) => path.push(stay(part.beat[i], over(n, -1)), stay(part.beat[i] + ARROW.takes, over(n - 1, -1))));
+  const goingBack = arrow(`arrowBack${part.numbers[0]}`, -1, path);
+  objects.push(goingBack);
+  step(part.say, LENGTH.count, { show: [...ids(stillThere(least - 1)), ...shown, goingBack.id, rocket.id] });
 }
 
 // "Zero! Blast off!": the zero comes up, fire under the rocket, smoke over the pad, and up it goes.
@@ -447,7 +484,7 @@ const lesson = {
   notes:
     'Counting up to ten, back from ten, and zero, at a rocket launch site by the sea. "Hello kids!" first, under COUNTDOWN, with the rocket waiting on its pad. ' +
     'Then the count up in one step (asked for on 22 December 2026: first one to ten, then ten, nine, eight): each number comes up big with its Hindi card as it is said, and comes to stand in a row of ten on the sand. "Let us count back from ten!", and the ten in the row jumps. ' +
-    'Then the count back in three steps (10 9 8; 7 6 5 4; 3 2 1), each number coming up big as it is said and hopping out of the row, so the row is empty at one. At "Zero! Blast off!" fire lights under the rocket, smoke rolls over the pad and the rocket climbs until it is gone; ' +
+    'Then the count back in three steps (10 9 8; 7 6 5 4; 3 2 1), each number coming up big as it is said and hopping out of the row, so the row is empty at one. An orange arrow over the row shows the way the count goes: pointing right and moving one to ten on the way up, pointing left and moving ten to one on the way back. At "Zero! Blast off!" fire lights under the rocket, smoke rolls over the pad and the rocket climbs until it is gone; ' +
     'the next step shows the empty pad: zero rockets. Then zero close by: three mangoes counted in a basket, taken out one by one as the number goes 3, 2, 1, 0; two crows in a nest fly off one after the other, 2, 1, 0. ' +
     'Covers the sheet\'s LKG Maths "Counting backwards 10 to 1" and "Concept of zero". When each number comes up and each mango and bird goes is written in tools/build/countdown.js (`beat`), to the pace of the voice: change it there.',
   budget: BUDGET,
