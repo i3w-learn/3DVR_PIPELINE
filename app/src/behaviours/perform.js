@@ -36,6 +36,30 @@
  *          step that is held longer than the part lasts.
  *   exact  true: it never goes past a place it is given (see below).
  *
+ * More, for an animal that must move smoothly from step to step. A part that
+ * names none of these is played as it always was:
+ *
+ *   clock   'lesson': the part is played by the seconds of the whole lesson,
+ *           not of the step, so it does not begin again when a step does. For
+ *           a thing shown through several steps that only goes round and
+ *           round (it needs a `loop`): a deer standing and looking about, a
+ *           butterfly on its ring.
+ *   stride  on a move: how many metres of ground one turn of its clip covers.
+ *           The clip is then turned by how far the animal has gone along its
+ *           path, not by the clock: its feet keep pace with the ground at any
+ *           speed, slow down as it slows, and stand still when it stands.
+ *   walked  how many metres it had gone already when its step began: the next
+ *           step's animal begins its stride where the last one left off.
+ *   lead    on a move: how many seconds of it had gone by already when it
+ *           begins. A clip that plays round and round by the clock begins that
+ *           far in, so a hare standing through two steps does not start his
+ *           breath again at the change.
+ *   squash  at a place on the path: how tall it is drawn there (1: as it is;
+ *           0.85: squashed), growing as much wider as it gets shorter.
+ *   stretch how much taller than that it is drawn at the top of a hop (`arc`):
+ *           with `squash` at both ends of the hop, it gathers, stretches out
+ *           in the air and lands softly.
+ *
  * ## A place it passes through, and going past it
  *
  * At a place that is not a `stop` it keeps moving, and how fast it is moving
@@ -65,7 +89,7 @@
  * already coming in over the water, not waiting out of sight.
  */
 
-import { stepSeconds } from '../builders/lesson-seconds.js';
+import { lessonSeconds, stepSeconds } from '../builders/lesson-seconds.js';
 
 const DEG = Math.PI / 180;
 const clamp01 = (k) => (k < 0 ? 0 : k > 1 ? 1 : k);
@@ -185,7 +209,49 @@ export function readPath(score) {
     let held = rest;
     out[name] = track(path.map((p) => { held = p[name] ?? (name === 'size' ? held : rest); return held * scale; }));
   }
+  // Squashed and stretched: only for a path that asks. At a place that does not say, it is as it is.
+  if (path.some((p) => p.squash !== undefined)) out.squash = track(path.map((p) => p.squash ?? 1));
   return out;
+}
+
+/**
+ * How far along the ground the path has gone by each moment of it, sixty times
+ * a second: for a move with a `stride`, and for whatever else must keep pace
+ * with the animal's feet. A hop's height is not ground covered. `pivot` counts
+ * a turn on the spot as walking too: that many metres for each radian turned
+ * (the distance from the middle of the animal to its feet), so that one
+ * turning where it stands steps round and does not swivel.
+ */
+export function readWalk(read, pivot = 0) {
+  const from = read.times[0], to = read.times[read.times.length - 1];
+  const n = Math.max(1, Math.ceil((to - from) * 60));
+  const far = new Float64Array(n + 1);
+  let px = 0, pz = 0, pyaw = 0;
+  for (let k = 0; k <= n; k += 1) {
+    const [i, u, long] = piece(read.times, from + ((to - from) * k) / n);
+    const x = valueAt(read.x, i, u, long), z = valueAt(read.z, i, u, long), yaw = valueAt(read.yaw, i, u, long);
+    if (k) far[k] = far[k - 1] + Math.hypot(x - px, z - pz) + Math.abs(yaw - pyaw) * pivot;
+    px = x; pz = z; pyaw = yaw;
+  }
+  return { from, to, far, loop: read.loop };
+}
+
+/** Metres gone by second `t` of the path. */
+function farAt({ from, to, far }, t) {
+  const last = far.length - 1;
+  if (t <= from || to <= from) return 0;
+  if (t >= to) return far[last];
+  const k = ((t - from) / (to - from)) * last, i = Math.floor(k);
+  return far[i] + (far[i + 1] - far[i]) * (k - i);
+}
+
+/** Metres gone by second `step` of the step: round a loop it goes on adding up, lap after lap. */
+export function walkedAt(walk, step) {
+  const { loop } = walk;
+  if (!loop || step <= loop[1]) return farAt(walk, Math.max(0, step));
+  const long = loop[1] - loop[0], lap = farAt(walk, loop[1]) - farAt(walk, loop[0]);
+  const laps = Math.floor((step - loop[0]) / long);
+  return farAt(walk, loop[0] + ((step - loop[0]) % long)) + laps * lap;
 }
 
 /** Second `t` of the step as a second of the part: past the end of its loop it is back in the loop. */
@@ -213,6 +279,9 @@ AFRAME.registerComponent('perform', {
     this.euler = new THREE.Euler(0, 0, 0, 'YXZ');
     this.whole = this.el.object3D.scale.clone();
     this.actions = null;
+    /** For a move with a `stride`: how far the path goes (made when such a move is bound), and how far it has gone now. */
+    this.walk = null;
+    this.far = 0;
     /** Whether it has called yet since its step began. */
     this.called = false;
 
@@ -245,7 +314,9 @@ AFRAME.registerComponent('perform', {
       const action = this.mixer.clipAction(clip.clone());
       action.play();
       action.setEffectiveWeight(0);
-      this.actions[name] = { action, from: move.from ?? 0, to: move.to ?? clip.duration, speed: move.speed ?? 1, once: Boolean(move.once), back: Boolean(move.back) };
+      this.actions[name] = { action, from: move.from ?? 0, to: move.to ?? clip.duration, speed: move.speed ?? 1, once: Boolean(move.once), back: Boolean(move.back), stride: move.stride ?? 0, lead: move.lead ?? 0 };
+      // A move that keeps pace with the ground needs to know how far the path has gone.
+      if (move.stride && !this.walk) this.walk = readWalk(this.read);
     }
   },
 
@@ -263,8 +334,14 @@ AFRAME.registerComponent('perform', {
     const move = this.actions[name];
     if (!move) return;
     const long = move.to - move.from;
-    const gone = Math.max(0, since) * move.speed;
-    const at = long <= 0 ? 0 : move.once ? Math.min(gone, long) : move.back ? long - Math.abs((gone % (long * 2)) - long) : gone % long;
+    let at;
+    if (move.stride && long > 0) {
+      // By the ground: so much of the clip for so many metres, whatever the clock says.
+      at = (((this.far / move.stride) % 1) + 1) % 1 * long;
+    } else {
+      const gone = (Math.max(0, since) + move.lead) * move.speed;
+      at = long <= 0 ? 0 : move.once ? Math.min(gone, long) : move.back ? long - Math.abs((gone % (long * 2)) - long) : gone % long;
+    }
     move.action.time = move.from + at;
     move.action.enabled = weight > 0;
     move.action.setEffectiveWeight(weight);
@@ -274,7 +351,7 @@ AFRAME.registerComponent('perform', {
     const o = this.el.object3D;
     if (!o.visible) return;
     const { score, read } = this;
-    const step = stepSeconds();
+    const step = score.clock === 'lesson' ? lessonSeconds() : stepSeconds();
     const t = partSecond(score.loop, step);
 
     if (score.calls !== undefined) this.call(step);
@@ -296,9 +373,14 @@ AFRAME.registerComponent('perform', {
     o.rotation.copy(this.euler.set(pitch, yaw, roll, 'YXZ'));
     const size = Math.max(0.0001, valueAt(read.size, i, u, long));
     o.scale.copy(this.whole).multiplyScalar(size);
+    if (read.squash) {
+      const tall = Math.max(0.2, valueAt(read.squash, i, u, long) + (read.arcs[i] ? (score.stretch ?? 0) * 4 * u * (1 - u) : 0)), wide = 1 / Math.sqrt(tall);
+      o.scale.set(o.scale.x * wide, o.scale.y * tall, o.scale.z * wide);
+    }
 
     // What its own body is doing.
     if (!this.actions) return;
+    if (this.walk) this.far = (score.walked ?? 0) + walkedAt(this.walk, step);
     const { play } = score;
     let now = 0;
     while (now + 1 < play.length && play[now + 1].t <= t) now += 1;

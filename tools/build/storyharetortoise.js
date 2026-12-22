@@ -450,22 +450,31 @@ const LOG_D = [-2.3, -6.45, 2.4, 0.3, -6];
 
 /**
  * The forest animals who watch: at the start, and at the finish. `at` is where each stands (beyond the far edge of
- * the path, none behind another as the child sees them), then how big, and how high it hops when it cheers.
+ * the path, none behind another as the child sees them), `k` how big, `hop` how high it springs when it cheers.
+ * `idle` is its own standing clip, played all the time (the deer and the pigeon have none: a quiet stretch of
+ * another clip of theirs, there and back).
+ * `turn` is how far a model's own front is off; `hops` is a little bird that cannot keep still.
  */
+const IDLE = {
+  bear: { clip: 'Stand_Idle_01' },
+  fox: { clip: 'A3_Stand_Idle_01' },
+  deer: { clip: 'Stand_Eating_01', from: 8.7, to: 10.6, back: true, speed: 0.8 },
+  pigeon: { clip: 'Animation', from: 4.7, to: 7, back: true },
+};
 const CROWD = {
   A: [
-    { id: 'fox', model: 'realfox', at: [-3.3, -5.75], k: 2.0, hop: 0.26, idle: 'A3_Stand_Idle_01' },
-    { id: 'deer', model: 'realdeer', at: [5.1, -6.3], k: 1.0, hop: 0.16, hold: 'WalkSlow' },
-    { id: 'owl', model: 'realowl', at: [LOG_A[0] - 0.5, LOG_A[1]], k: 1.5, hop: 0.12, lift: 0.5 },
-    { id: 'sparrow', model: 'realsparrow', at: [LOG_A[0] + 0.7, LOG_A[1]], k: 3, hop: 0.2, lift: 0.5, idle: 'SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Look' },
+    { id: 'fox', model: 'realfox', at: [-3.3, -5.75], k: 2.0, hop: 0.26, idle: IDLE.fox },
+    { id: 'deer', model: 'realdeer', at: [5.1, -6.3], k: 1.0, hop: 0.14, idle: IDLE.deer },
+    { id: 'owl', model: 'realowl', at: [LOG_A[0] - 0.5, LOG_A[1]], k: 1.5, hop: 0.1, lift: 0.5, owl: true },
+    { id: 'sparrow', model: 'realsparrow2', at: [LOG_A[0] + 0.7, LOG_A[1]], k: 2.5, hop: 0.2, lift: 0.5, turn: -90, hops: [0.34, 0] },
   ],
   D: [
-    { id: 'bear', model: 'realbear', at: [0.1, -6.9], k: 1.05, hop: 0.14, idle: 'Stand_Idle_01' },
-    { id: 'fox', model: 'realfox', at: [1.8, -5.7], k: 2.0, hop: 0.28, idle: 'A3_Stand_Idle_01' },
-    { id: 'deer', model: 'realdeer', at: [5.4, -6.1], k: 1.0, hop: 0.16, hold: 'WalkSlow' },
-    { id: 'pigeon', model: 'realpigeon', at: [LOG_D[0] - 0.5, LOG_D[1]], k: 1.7, hop: 0.16, lift: 0.5, idle: 'SKM_Pigeon|SKM_Pigeon|Pigeon_Look' },
-    { id: 'sparrowA', model: 'realsparrow', at: [LOG_D[0] + 0.7, LOG_D[1]], k: 3, hop: 0.22, lift: 0.5, idle: 'SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Look' },
-    { id: 'sparrowB', model: 'realsparrow', at: [2.7, -4.3], k: 3, hop: 0.24, idle: 'SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Look' },
+    { id: 'bear', model: 'realbear', at: [0.1, -6.9], k: 1.05, hop: 0.1, idle: IDLE.bear },
+    { id: 'fox', model: 'realfox', at: [1.8, -5.7], k: 2.0, hop: 0.28, idle: IDLE.fox },
+    { id: 'deer', model: 'realdeer', at: [5.4, -6.1], k: 1.0, hop: 0.14, idle: IDLE.deer },
+    { id: 'pigeon', model: 'realpigeon2', at: [LOG_D[0] - 0.5, LOG_D[1]], k: 1.6, hop: 0.14, lift: 0.5, idle: IDLE.pigeon },
+    { id: 'sparrowA', model: 'realsparrow2', at: [LOG_D[0] + 0.7, LOG_D[1]], k: 2.5, hop: 0.2, lift: 0.5, turn: -90, hops: [0.34, 0] },
+    { id: 'sparrowB', model: 'realsparrow2', at: [2.7, -4.3], k: 2.5, hop: 0.22, turn: -90, hops: [0.3, 0.16] },
   ],
 };
 const crowdOpen = (list) => list.map((one) => [one.at[0], one.at[1], 0.9]);
@@ -662,64 +671,233 @@ const word = (beat, where) => {
 
 /* ------------------------------------------------------ the animals -- */
 
-/**
- * How the hare sleeps: curled up as a hare does, not stretched out. His sitting pose, held; sunk until his belly is on
- * the ground and his legs are folded away under him; his head nodded forward; and leaning back a little against the tree.
- * His face is to the child, so that they see his eyes shut.
+/*
+ * HOW THEY MOVE (Manas, 22 December 2026: "you should be working on the motion part .. it should be smooth").
+ * Nothing here turns on the spot like a statue, starts or stops at once, or begins again at a step's change:
+ *
+ *  - The tortoise's model has no walk of its own, and no bones. He is given legs that step by how far he has gone
+ *    along his path (builders/racefarm.js `plodding`): his feet stay where they are put down, at any pace. Where the
+ *    story has him look at something he turns his head, not his whole body; where he does turn, he steps round.
+ *  - The hare runs with his run clip turned by the ground he covers (perform.js `stride`), on a line that bends
+ *    wide and is slowed for its bends, gathering speed and losing it. He gets about by his own lolloping walk, one
+ *    hop of the clip to one hop along the ground. Where he stands he hops with a squash and a stretch. And he is
+ *    posed by his bones (racefarm.js `acting`): up on his hind legs to boast, crouched for the start, stretched out
+ *    in a yawn, folded down on his belly to sleep, head hung at the end.
+ *  - Each step has its own hare and tortoise (a part plays from the first second of its step), so each begins
+ *    exactly as the one before ended: where it stood, the pose it was in, how far through its stride and its breath.
+ *  - The animals who watch are alive all the time: each plays its own standing clip, begun at a different moment;
+ *    the little birds hop about on the log; the owl turns its head; and when they cheer they spring and land softly.
  */
-const LIE_Y = -0.4;
-const LIE_ROLL = -8;
-const LIE_PITCH = 16;
+
+// perform.js' own sums, to measure the parts written here: how far a tortoise walks in a step, so that the next
+// step's tortoise begins in stride. (It is written for the page: these two stand in for the page.)
+globalThis.document ??= { querySelector: () => null };
+globalThis.AFRAME ??= { registerComponent() {} };
+const { readPath, readWalk, walkedAt } = await import('../../app/src/behaviours/perform.js');
+
+/** The second of the lesson at which each step begins, were every step to run its time. */
+const BEGINS = {};
+Object.keys(HAD).reduce((sum, name) => { BEGINS[name] = round(sum); return sum + HAD[name]; }, 0);
+const smoothed = (k) => { const c = clamp01(k); return c * c * (3 - 2 * c); };
+const mix = (a, b, k) => a.map((v, i) => round(v + (b[i] - v) * k));
+
+/* ---- the tortoise ---- */
+
+/** The tortoise: a little over a metre long and half a metre high: big enough to see every scale of from three metres. */
+const TORT_BIG = 1.65;
+/** One whole turn of his four legs carries him this far; and turning on the spot counts as this many metres a radian. */
+const T_STRIDE = 0.26;
+const T_PIVOT = 0.42;
+/** How far he has walked in the scene so far, and where his head was turned when the last step ended: the next step's tortoise begins there. */
+let tortGone = 0;
+let tortLook = [0, 0];
+/**
+ * The tortoise of one step. `way` is where he is; `looks` where his head turns ([second, to his left, up, over how
+ * many seconds]); `rise` how tall he stands ([second, share, over]). `fresh`: a new scene, nothing carried over.
+ */
+function tortoise(id, name, way, { looks = [], rise = [], nod = 0.5, fresh = false } = {}) {
+  if (fresh) { tortGone = 0; tortLook = [0, 0]; }
+  const part = { path: way.map((p) => ({ ...p, t: round(p.t) })), exact: true };
+  const rowsOf = (list) => list.map((row) => row.map(round).join(' ')).join(', ');
+  const body = { id, model: need('realtortoise'), position: at(...way[0].at), scale: at(TORT_BIG, TORT_BIG, TORT_BIG), contact: false, perform: part };
+  const legs = {
+    id: `${id}Walk`, build: 'plodding', contact: false, castShadow: false, position: at(...way[0].at),
+    params: {
+      of: id, stride: T_STRIDE, pivot: T_PIVOT, walked: round(tortGone), lead: BEGINS[name], nod,
+      looks: rowsOf([[-1, ...tortLook, 0.01], ...looks]), ...(rise.length ? { rise: rowsOf(rise) } : {}),
+    },
+  };
+  tortGone += walkedAt(readWalk(readPath(part), T_PIVOT), HAD[name]);
+  if (looks.length) tortLook = looks[looks.length - 1].slice(1, 3);
+  return [body, legs];
+}
+
+/* ---- the hare ---- */
 
 /** The hare: about 1.35 m to the tips of his ears and 1.15 m long: a picture-book hare. */
-const HARE = {
-  k: 3.4,
-  moves: {
-    idle: { clip: 'Armature|Idle  ' },
-    run: { clip: 'Armature|run ', speed: 1.7 },
-    walk: { clip: 'Armature|walk', speed: 1.1 },
-    nap: { clip: 'Armature|Idle  ', from: 0, to: 0 },
-  },
+const HARE_BIG = 3.4;
+/**
+ * How far his own clips carry him, at this size (measured off his feet, .work/motion): one turn of the run clip is
+ * two bounds; one turn of the walk clip is one lolloping hop.
+ */
+const RUN_STRIDE = 5.93;
+const HOP_LONG = 1.33;
+/** One lolloping hop takes this long (his walk clip, a little under three times as fast as it was made). */
+const BEAT = 0.68;
+const HARE_MOVES = {
+  idle: { clip: 'Armature|Idle  ' },
+  run: { clip: 'Armature|run ', stride: RUN_STRIDE },
+  lollop: { clip: 'Armature|walk', speed: round(1.9167 / BEAT) },
+  nap: { clip: 'Armature|Idle  ', from: 0, to: 0 },
 };
-
-/** The tortoise: a little over a metre long and half a metre high: big enough to see every scale of from three metres. His walk is the model's own (`Object_0`). */
-const TORT = {
-  k: 1.65,
-  moves: {
-    walk: { clip: 'Object_0', speed: 1.3 },
-    amble: { clip: 'Object_0', speed: 0.8 },
-    still: { clip: 'Object_0', from: 0.05, to: 0.05 },
-  },
-};
-
-function animal(kind, model, id, way, play, more = {}) {
-  const k = kind.k;
-  const used = Object.fromEntries(Object.entries(kind.moves).filter(([name]) => play.some((p) => p.move === name)));
-  return {
-    id, model, position: at(...way[0].at), scale: at(k, k, k), contact: false,
-    perform: { moves: used, play, path: way.map((p) => ({ ...p, t: round(p.t) })), ...more },
+/** Where in the run clip a dash begins: his hind feet under him, about to push. */
+const RUN_FROM = 0.27 * RUN_STRIDE;
+/** How far into his sitting clip he was when the last step ended, and the pose and the look he was left in. */
+let hareIdle = 0;
+let harePose = { pose: 'sit' };
+let hareLook = [0, 0];
+/**
+ * The hare of one step. `way` and `play` are his part (perform.js); `poses` and `looks` are his body's acting
+ * (racefarm.js `acting`): { t, pose, over, head, ears } and { t, yaw, pitch, over }. `fresh`: a new scene.
+ */
+function hare(id, name, way, play, { poses = [], looks = [], fresh = false, more = {} } = {}) {
+  if (fresh) { hareIdle = 0; harePose = { pose: 'sit' }; hareLook = [0, 0]; }
+  const moves = Object.fromEntries(Object.entries(HARE_MOVES).filter(([move]) => play.some((p) => p.move === move)).map(([move, how]) => [move, { ...how }]));
+  if (moves.idle) moves.idle.lead = round(hareIdle);
+  const body = {
+    id, model: need('realhare'), position: at(...way[0].at), scale: at(HARE_BIG, HARE_BIG, HARE_BIG), contact: false,
+    perform: { moves, play: play.map((p) => ({ ...p, t: round(p.t) })), path: way.map((p) => ({ ...p, t: round(p.t) })), exact: true, stretch: 0.24, walked: round(RUN_FROM), ...more },
   };
+  const score = {
+    lead: BEGINS[name],
+    poses: [{ t: -1, ...harePose, over: 0.01 }, ...poses.map((p) => ({ ...p, t: round(p.t) }))],
+    looks: [{ t: -1, yaw: hareLook[0], pitch: hareLook[1], over: 0.01 }, ...looks.map((p) => ({ ...p, t: round(p.t) }))],
+  };
+  const act = { id: `${id}Act`, build: 'acting', contact: false, castShadow: false, position: at(...way[0].at), params: { of: id, score: JSON.stringify(score) } };
+  // What the next step's hare begins from.
+  const last = play[play.length - 1];
+  hareIdle = last.move === 'idle' ? (hareIdle + HAD[name] - last.t) % 1.9583 : 0;
+  if (poses.length) { const { pose, still } = poses[poses.length - 1]; harePose = { pose, ...(still ? { still } : {}) }; }
+  if (looks.length) { const end = looks[looks.length - 1]; hareLook = [end.yaw ?? 0, end.pitch ?? 0]; }
+  return [body, act];
 }
-const hare = (id, way, play, more) => animal(HARE, need('realhare'), id, way, play, more);
-const tortoise = (id, way, play, more) => animal(TORT, need('realtortoise'), id, way, play, more);
 
 /** Standing at a place, looking one way, at second `t`. */
 const still = (t, where, yaw, more = {}) => ({ t, at: where, yaw, stop: true, ...more });
 
 /**
- * Going along a scene's path from `s0` to `s1` between seconds `t0` and `t1`, in a lane: a place every metre or so,
- * the runner looking the way it goes. The first and the last are places it stops at, unless told it is passing through.
+ * A hop: he gathers himself (squashed down), springs, lands softly and comes up again. From `from` facing `yaw`, to
+ * `to` facing `yawTo` (left out: where he stands): a turn is made in the air, never on the ground. It takes
+ * `air` + 0.35 seconds; the last place it gives is him standing again.
  */
-function along(sc, s0, s1, t0, t1, side, { every = 1, stopFirst = true, stopLast = true, ease = 0 } = {}) {
+const HOP_TAKES = 0.35;
+const hop = (t, from, yaw, { to = from, yawTo = yaw, high = 0.24, air = 0.36, more = {} } = {}) => [
+  { t, at: from, yaw, stop: true, ...more },
+  { t: t + 0.13, at: from, yaw, stop: true, squash: 0.86, arc: high, ...more },
+  { t: t + 0.13 + air, at: to, yaw: yawTo, stop: true, squash: 0.85, ...more },
+  { t: t + air + HOP_TAKES, at: to, yaw: yawTo, stop: true, ...more },
+];
+/** Several hops one after another (the place one ends at is the place the next begins: given once). */
+const joined = (...parts) => parts.flat().filter((p, i, all) => !i || p.t > all[i - 1].t + 0.001);
+
+/**
+ * How far through one hop of his walk clip he has gone forward, at each share of the clip (read off his hind feet,
+ * which are on the ground for most of it): he reaches out with his forepaws, his hind legs push him forward, he waits
+ * while they are brought up under him, and settles. A path laid to these keeps his feet from sliding.
+ */
+const GAIT = [[0, 0], [0.146, 0.05], [0.29, 0.15], [0.375, 0.28], [0.46, 0.41], [0.52, 0.54], [0.56, 0.62], [0.605, 0.74], [0.81, 0.74], [0.9, 0.87], [1, 1]];
+/**
+ * Lolloping from one place to another in `n` hops from second `t`, turning from `yaw` to `yawTo` as he goes (left
+ * out: looking the way he goes). Gives the places and the moves; `end` is the second he is sitting again.
+ */
+function lollop(t, from, to, { n = 1, yaw = towards(from, to), yawTo = yaw, more = {} } = {}) {
+  // (A hop much longer or shorter than his own, and his feet slide.)
+  if (Math.abs(far(from, to) / n / HOP_LONG - 1) > 0.1) console.warn(`a lollop of ${(far(from, to) / n).toFixed(2)} m a hop: his own is ${HOP_LONG} m`);
+  const way = [];
+  for (let h = 0; h < n; h += 1) {
+    for (const [share, gone] of GAIT) {
+      if (h && !share) continue;
+      const k = (h + gone) / n;
+      const ends = (h === 0 && share === 0) || (h === n - 1 && share === 1);
+      way.push({ t: t + (h + share) * BEAT, at: mix(from, to, k), yaw: round(yaw + (yawTo - yaw) * smoothed(((h + share) / n - 0.12) / 0.76)), ...(ends ? { stop: true } : {}), ...more });
+    }
+  }
+  const end = t + n * BEAT;
+  return { way, end, play: [{ t, move: 'lollop', fade: 0.12 }, { t: end - 0.04, move: 'idle', fade: 0.22 }] };
+}
+
+/**
+ * Running along a line of places ([x, z] in a scene) between seconds `t0` and `t1`: the line is rounded, he gathers
+ * speed from rest and loses it to stop (`from`/`to`: false if he is already going, or does not stop), and he goes
+ * slower round a bend the tighter it is. A place about every tenth of a second, looking the way he goes.
+ */
+function run(sc, places, t0, t1, { from = true, to = true, push = 34, grip = 15, first = {}, last = {} } = {}) {
+  // The line, as places a quarter of a metre apart.
+  const fine = through(places, 10);
+  const line = [fine[0]];
+  let carry = 0;
+  for (let i = 1; i < fine.length; i += 1) {
+    let [ax, az] = fine[i - 1];
+    const [bx, bz] = fine[i];
+    let long = Math.hypot(bx - ax, bz - az);
+    while (carry + long >= 0.25) {
+      const k = (0.25 - carry) / long;
+      ax += (bx - ax) * k; az += (bz - az) * k;
+      line.push([ax, az]);
+      long = Math.hypot(bx - ax, bz - az);
+      carry = 0;
+    }
+    carry += long;
+  }
+  line.push(fine[fine.length - 1]);
+  const n = line.length;
+  const gap = line.map((p, i) => (i ? Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]) : 0));
+  // How sharply it bends at each place (radians a metre), evened out over a metre.
+  const way = line.map((p, i) => { const a = line[Math.max(0, i - 1)], b = line[Math.min(n - 1, i + 1)]; return Math.atan2(b[0] - a[0], b[1] - a[1]); });
+  const bend = line.map((_, i) => {
+    const a = Math.max(0, i - 2), b = Math.min(n - 1, i + 2);
+    let turn = 0, long = 0;
+    for (let k = a + 1; k <= b; k += 1) { turn += Math.abs(Math.atan2(Math.sin(way[k] - way[k - 1]), Math.cos(way[k] - way[k - 1]))); long += gap[k]; }
+    return long ? turn / long : 0;
+  });
+  // As fast as `top`, as the bends allow, and as he can gather and lose: and `top` is whatever makes the time come out.
+  const timeAt = (top) => {
+    const v = bend.map((b) => Math.min(top, Math.sqrt(grip / Math.max(b, 1e-6))));
+    if (from) v[0] = 0;
+    if (to) v[n - 1] = 0;
+    for (let i = 1; i < n; i += 1) v[i] = Math.min(v[i], Math.sqrt(v[i - 1] ** 2 + 2 * push * gap[i]));
+    for (let i = n - 2; i >= 0; i -= 1) v[i] = Math.min(v[i], Math.sqrt(v[i + 1] ** 2 + 2 * push * gap[i + 1]));
+    const when = [0];
+    for (let i = 1; i < n; i += 1) when.push(when[i - 1] + gap[i] / Math.max(0.05, (v[i] + v[i - 1]) / 2));
+    return when;
+  };
+  let low = 0.5, high = 60;
+  for (let k = 0; k < 40; k += 1) { const mid = (low + high) / 2; if (timeAt(mid)[n - 1] > t1 - t0) low = mid; else high = mid; }
+  const when = timeAt(high);
+  const fit = (t1 - t0) / when[n - 1];
+  const out = [];
+  for (let i = 0; i < n; i += 1) {
+    const t = t0 + when[i] * fit;
+    const ends = i === 0 || i === n - 1;
+    if (!ends && (t - out[out.length - 1].t < 0.1 || t1 - t < 0.07)) continue;
+    out.push({ t, at: sc.land(line[i]), ...(i === 0 ? { ...(from ? { stop: true } : {}), ...first } : {}), ...(i === n - 1 ? { ...(to ? { stop: true } : {}), ...last } : {}) });
+  }
+  return out;
+}
+
+/**
+ * Going along a scene's path from `s0` to `s1` between seconds `t0` and `t1`, in a lane, at one pace: a place every
+ * so often, the walker looking the way it goes. The first and the last are places it stops at (it gathers its pace
+ * and loses it), unless told it is passing through.
+ */
+function along(sc, s0, s1, t0, t1, side, { every = 1, stopFirst = true, stopLast = true } = {}) {
   const n = Math.max(2, Math.ceil(Math.abs(s1 - s0) / every));
   const out = [];
   for (let i = 0; i <= n; i += 1) {
     const k = i / n;
-    // `ease` holds it back at the start: a runner takes a moment to get going.
-    const when = ease ? k ** (1 / (1 + ease)) : k;
     const s = s0 + (s1 - s0) * k;
     const stop = (i === 0 && stopFirst) || (i === n && stopLast);
-    out.push({ t: t0 + (t1 - t0) * when, at: sc.on(s, side), ...(stop ? { yaw: sc.heading(s) + (s1 < s0 ? 180 : 0), stop: true } : {}) });
+    out.push({ t: t0 + (t1 - t0) * k, at: sc.on(s, side), ...(stop ? { yaw: sc.heading(s) + (s1 < s0 ? 180 : 0), stop: true } : {}) });
   }
   return out;
 }
@@ -729,60 +907,144 @@ function along(sc, s0, s1, t0, t1, side, { every = 1, stopFirst = true, stopLast
  * and goes out walking. Should the step be held past its time he walks on a few metres more, and only then stands.
  */
 const ON = 6;
-const plod = (id, sc, s0, long, pace = PACE) => tortoise(id, [
-  ...along(sc, s0, s0 + pace * (long + ON), 0, long + ON, TLANE, { every: 0.45, stopFirst: false }),
-], [{ t: 0, move: pace === PACE ? 'walk' : 'amble' }, { t: long + ON, move: 'still', fade: 0.5 }]);
+const plod = (id, name, sc, s0, pace, { was, ...how } = {}) => tortoise(id, name, [
+  ...(was ? cutTo(was, sc, s0, pace) : []),
+  ...along(sc, s0, s0 + pace * (HAD[name] + ON), 0, HAD[name] + ON, TLANE, { every: 0.45, stopFirst: false }).slice(was ? 1 : 0),
+], how);
+
+/**
+ * A cut from one scene to the next goes dark over the first third of a second of the new step, and the child is moved
+ * at the darkest moment. But a step's things are shown from its first moment: the last step's tortoise would be gone
+ * while the picture was still fading. So the new step's tortoise begins where the last one was, still walking, and
+ * is in his new place by the time it is dark. `was` is [where he was at a second after the step's change, and the way
+ * he was heading]; then he is on scene `sc`'s path from `s0` at `pace`.
+ */
+const DARK = CUT / 2;
+const cutTo = ([whereAt, heading], sc, s0, pace) => [
+  { t: 0, at: whereAt(0), yaw: heading },
+  { t: DARK - 0.03, at: whereAt(DARK - 0.03), yaw: heading },
+  { t: DARK - 0.02, at: whereAt(DARK - 0.02), yaw: heading, stop: true },
+  { t: DARK + 0.01, at: sc.on(s0 + pace * (DARK + 0.01), TLANE), yaw: sc.heading(s0), stop: true },
+  { t: DARK + 0.03, at: sc.on(s0 + pace * (DARK + 0.03), TLANE), yaw: sc.heading(s0) },
+];
 
 /** Dust kicked up along a dash from `from` (the first `n` strides of it, from second `t`), and where he pulls up, if he does. */
 const dust = (id, sc, runs) => ({
   id, build: 'dustpuffs', contact: false, castShadow: false, position: '0 0 0',
-  params: { size: 0.66, life: 1.1, puffs: runs.flatMap(({ from, t, n = 5, gap = 0.6, side = HLANE, back = false }) => Array.from({ length: n }, (_, i) => {
+  params: { size: 0.66, life: 1.1, puffs: runs.flatMap(({ from, t, n = 5, gap = 0.6, side = HLANE, back = false, every = 0.07 }) => Array.from({ length: n }, (_, i) => {
     const [x, , z] = sc.on(from + (back ? -1 : 1) * i * gap, side);
-    return `${round(t + i * 0.07)} ${x} ${z}`;
+    return `${round(t + i * every)} ${x} ${z}`;
   })).join(', ') },
 });
 
-/** A butterfly (as in tools/build/kavitatitli.js): fluttering round and round a place, for as long as the step is up. */
+/**
+ * A butterfly (as in tools/build/kavitatitli.js): fluttering round and round a place, by the lesson's clock, so that
+ * it does not jump back to where it began when a step changes. Its wings beat a whole number of times to a round,
+ * so they do not catch at the end of one.
+ */
 const flutter = (id, sc, [cx, cy, cz], r, every = 1.0, turnFrom = 0) => {
   const way = [];
-  const n = 8;
+  const n = 8, round1 = n * every;
   for (let i = 0; i <= n; i += 1) {
     const a = turnFrom + (i / n) * Math.PI * 2;
     way.push({ t: round(i * every), at: [round(sc.ox + cx + r * Math.sin(a)), round(cy + 0.16 * Math.sin(a * 2)), round(cz + r * 0.6 * Math.cos(a))] });
   }
+  const beats = Math.round((round1 * 1.4) / 2.4583);
   return {
     id, model: need('realbutterfly2'), contact: false, castShadow: false, position: at(...way[0].at), scale: '3.2 3.2 3.2',
-    perform: { moves: { flap: { clip: 'metarig|2', speed: 1.4 } }, play: [{ t: 0, move: 'flap' }], path: way, loop: [0, round(n * every)], bob: { high: 0.03, every: 0.5 } },
+    perform: { clock: 'lesson', moves: { flap: { clip: 'metarig|2', speed: round((beats * 2.4583) / round1) } }, play: [{ t: 0, move: 'flap' }], path: way, loop: [0, round(round1)], bob: { high: 0.03, every: 0.5 } },
   };
 };
 
-/** One of the crowd. `cheer` is the second it starts hopping (null: it stands and watches); `on` keeps it hopping to the end of the step. */
-function watcher(sc, one, tag, n, lookAt, cheer = null, on = false) {
-  const where = sc.land(one.at, one.lift ?? 0);
-  const yaw = towards(where, lookAt);
-  const way = [still(0, where, yaw)];
-  const more = {};
-  if (cheer !== null) {
-    const first = round(cheer + (n % 4) * 0.16);
-    const beat = 0.58;
-    const hops = on ? 4 : 5;
-    for (let i = 0; i < hops; i += 1) way.push(still(first + i * beat, where, yaw + (i % 2 ? 8 : -8), { arc: one.hop }));
-    way.push(still(first + hops * beat, where, yaw - 8));
-    if (on) more.loop = [first, round(first + hops * beat)];
-    else way.push(still(first + hops * beat + 0.6, where, yaw));
-  }
-  const moves = one.idle ? { idle: { clip: one.idle } } : one.hold ? { idle: { clip: one.hold, from: 0, to: 0 } } : null;
-  return {
-    id: `${one.id}${tag}`, model: need(one.model), position: at(...where), rotation: `0 ${yaw} 0`, scale: at(one.k, one.k, one.k), contact: false,
+/* ---- the animals who watch ---- */
+
+/**
+ * The owl has no bones: its head is turned by bending its skin (behaviours/flex.js, as in tools/build/birds.js). That
+ * keeps time by the step, so its head is back to the front before the shortest step it is in is over.
+ */
+const OWL_LOOKS = '0 0, 1.3 38, 3.5 -32, 5.6 24, 7.6 0';
+
+/**
+ * A little bird cannot keep still: a hop out along the log (or the ground), a look round, a hop back, every FIDGET
+ * seconds of the lesson. (No hop is in the air at a step's change: see where the steps begin.)
+ */
+const FIDGET = 6.5;
+const FIDGET_HOP = { high: 0.09, air: 0.24 };
+function fidget(sc, one, face) {
+  const turn = one.turn ?? 0;
+  const home = sc.land(one.at, one.lift ?? 0);
+  const out = sc.land([one.at[0] + one.hops[0], one.at[1] + one.hops[1]], one.lift ?? 0);
+  // [second of the round, from, to, looking, then looking]
+  const hops = [[0.75, home, out, face - 14, face + 22], [2.75, out, out, face + 22, face - 30], [4.3, out, home, face - 30, face + 10], [5.75, home, home, face + 10, face - 14]]
+    .map(([t, a, b, y0, y1]) => ({ t, from: a, to: b, yaw: y0 + turn, yawTo: y1 + turn }));
+  /** One round's places, begun at second `t0`. */
+  const lap = (t0) => hops.flatMap((h) => hop(t0 + h.t, h.from, h.yaw, { to: h.to, yawTo: h.yawTo, ...FIDGET_HOP }));
+  /** Where it is standing at a second of the lesson (between hops). */
+  const restAt = (second) => {
+    const t = ((second % FIDGET) + FIDGET) % FIDGET;
+    const done = hops.filter((h) => h.t <= t).pop();
+    return done ? { at: done.to, yaw: done.yawTo } : { at: home, yaw: hops[0].yaw };
+  };
+  return { lap, restAt };
+}
+
+/**
+ * One of the crowd. Left without a step's `name` it stands and watches, by the lesson's clock: its own standing clip
+ * going round, a little bird hopping to and fro; it is shown through several steps and does not begin again at any.
+ * With a step's name it is that step's: `cheer` is the second it starts springing, `on` keeps it springing until just
+ * before the step's end. It begins where the watching one had got to, and ends where the next will be.
+ */
+function watcher(sc, one, tag, n, lookAt, { name = null, cheer = null, on = false } = {}) {
+  const home = sc.land(one.at, one.lift ?? 0);
+  const turn = one.turn ?? 0;
+  const face = towards(home, lookAt);
+  const bird = one.hops ? fidget(sc, one, face) : null;
+  // Each animal's standing clip is begun at its own moment.
+  const moves = one.idle ? { idle: { ...one.idle, lead: round(n * 1.37 + (name ? BEGINS[name] : 0)) } } : null;
+  const made = (path, more) => ({
+    id: `${one.id}${tag}`, model: need(one.model), position: at(...home), rotation: `0 ${round(face + turn)} 0`, scale: at(one.k, one.k, one.k), contact: false,
     // A bird on a log throws no shadow worth drawing twice for.
     ...(one.lift ? { castShadow: false } : {}),
-    perform: {
-      ...(moves ? { moves, play: [{ t: 0, move: 'idle' }] } : {}),
-      path: way.map((p) => ({ ...p, t: round(p.t) })), ...more,
-    },
-  };
+    ...(one.owl ? { flex: { kind: 'head', from: 0.28, to: 0.35, at: '-0.052 0.067', looks: OWL_LOOKS, every: 0 } } : {}),
+    perform: { ...more, ...(moves ? { moves, play: [{ t: 0, move: 'idle' }] } : {}), path: path.map((p) => ({ ...p, t: round(p.t), yaw: round(p.yaw) })), exact: true, stretch: 0.2 },
+  });
+  const stands = { at: home, yaw: face + turn };
+  if (!name) {
+    if (!bird) return made([still(0, home, face + turn), still(1, home, face + turn)], { clock: 'lesson' });
+    const begins = bird.restAt(0);
+    return made(joined([still(0, begins.at, begins.yaw)], bird.lap(0), [still(FIDGET, begins.at, begins.yaw)]), { clock: 'lesson', loop: [0, FIDGET] });
+  }
+  const from = BEGINS[name], long = HAD[name];
+  const first = cheer + (n % 4) * 0.16;
+  const beat = 0.62;
+  const hops = on ? Math.floor((long - 1.1 - first) / beat) : 5;
+  const way = [];
+  // Until the cheering: as the watching one was. (A bird's hops, those that are over before it.)
+  const begun = bird ? bird.restAt(from) : stands;
+  way.push(still(0, begun.at, begun.yaw));
+  if (bird) {
+    const lapFrom = Math.floor(from / FIDGET) * FIDGET - from;
+    const early = [...bird.lap(lapFrom), ...bird.lap(lapFrom + FIDGET)];
+    for (let i = 0; i + 3 < early.length; i += 4) if (early[i].t > 0 && early[i + 3].t < first - 0.15) way.push(...early.slice(i, i + 4));
+  }
+  const spot = way[way.length - 1];
+  let yaw = spot.yaw;
+  let t = first;
+  for (let i = 0; i < hops; i += 1) {
+    const to = spot.yaw + (i % 2 ? 7 : -7);
+    way.push(...hop(t, spot.at, yaw, { yawTo: to, high: one.hop, air: beat - HOP_TAKES - 0.02 }));
+    yaw = to; t += beat;
+  }
+  // And a last small hop to where the watching one of the next step stands.
+  const ends = bird ? bird.restAt(from + long) : stands;
+  way.push(...hop(t + 0.06, spot.at, yaw, { to: ends.at, yawTo: ends.yaw, high: one.hop * 0.6, air: 0.26 }));
+  way.push(still(Math.max(long, t + 1.2), ends.at, ends.yaw));
+  return made(joined(way), {});
 }
-const crowd = (sc, list, tag, lookAt, cheer, on) => list.map((one, n) => watcher(sc, one, tag, n, lookAt, cheer, on));
+const crowd = (sc, list, tag, lookAt, how) => list.map((one, n) => watcher(sc, one, tag, n, lookAt, how));
+
+/** Put a step's things among the lesson's objects (each once) and give back their ids. */
+const cast = (...things) => { const list = things.flat(); for (const one of list) if (!objects.includes(one)) objects.push(one); return ids(list); };
 
 /* ---- scene A: the start line ---- */
 
@@ -797,143 +1059,163 @@ const T_AT = A.on(THOME, TLANE);
 /** Half turned to the child: the tortoise from the way the race goes, the hare from the way back, so each is turned to the other as well. */
 const HFACE = A.heading(H_PRE_S) - 128;
 const TFACE = A.heading(T_PRE_S) - 55;
-/** The hare with his chest out and his nose in the air. */
-const PROUD = { pitch: 13 };
 /** The animals at the start look at the two on the line. */
 const LOOK_A = A.on(0, 0.3);
+/** The butterflies of the start, and of the old tree and the finish: [id, the middle of its ring, how wide, seconds an eighth of a round, where it begins]. */
+const FLIES_A = [['titliA1', [-3.9, 1.0, -6.4], 0.9, 1.1, 0], ['titliA2', [5.4, 1.3, -7.4], 1.1, 1.3, 2]];
+const fliesA = FLIES_A.map(([id, ...how]) => flutter(id, A, ...how));
+/** They stand and watch through the first three steps (one set, by the lesson's clock), and spring at "go". */
+const watchingA = [...crowd(A, CROWD.A, 'Start', LOOK_A), ...fliesA];
+const goA = [...crowd(A, CROWD.A, 'Go', LOOK_A, { name: 'race', cheer: GO + 0.2 }), ...fliesA];
 
 /*
  * 1. Hello, and the title: the two of them by the start line under the bunting, the path winding away into the forest
- * behind them. The hare stands tall and gives a hop of hello; the tortoise looks up at him, and at the child.
+ * behind them. The hare gives a hop of hello, then sits up tall on his hind legs, pleased with himself; the tortoise
+ * looks up at him, and at the child.
  */
-const hare1 = hare('hare1', [
-  still(0, H_PRE, HFACE), still(0.7, H_PRE, HFACE, { arc: 0.24 }), still(1.15, H_PRE, HFACE),
-  still(3.2, H_PRE, HFACE), still(4.0, H_PRE, HFACE, PROUD), still(6.0, H_PRE, HFACE, PROUD), still(7.0, H_PRE, HFACE),
-], [{ t: 0, move: 'idle' }]);
-const tort1 = tortoise('tort1', [still(0, T_PRE, TFACE), still(3, T_PRE, TFACE + 24), still(6, T_PRE, TFACE)], [{ t: 0, move: 'still' }], { loop: [0, 6] });
-objects.push(hare1, tort1);
-step(BEATS.hello.say, LENGTH.hello, { show: [...word(BEATS.hello, 'A'), hare1.id, tort1.id], stand: spot(A.stand) });
+const hare1 = hare('hare1', 'hello', joined(
+  [still(0, H_PRE, HFACE)], hop(0.6, H_PRE, HFACE, { high: 0.26 }), [still(HAD.hello, H_PRE, HFACE)],
+), [{ t: 0, move: 'idle' }], {
+  fresh: true,
+  poses: [{ t: 3.2, pose: 'tall', over: 0.7, ears: 0.15 }, { t: 6.1, pose: 'sit', over: 0.8, head: 0.1 }],
+  looks: [{ t: 1.6, yaw: -22, pitch: 4, over: 0.6 }, { t: 3.4, yaw: 8, pitch: 10, over: 0.6 }, { t: 6.4, yaw: -15, pitch: 0, over: 0.8 }],
+});
+const tort1 = tortoise('tort1', 'hello', [still(0, T_PRE, TFACE), still(HAD.hello, T_PRE, TFACE)], {
+  fresh: true, looks: [[0.4, 42, 12, 1.1], [3.6, -24, 6, 1.3], [6.3, 40, 12, 1.3]],
+});
+step(BEATS.hello.say, LENGTH.hello, { show: [...word(BEATS.hello, 'A'), ...cast(hare1, tort1, watchingA)], stand: spot(A.stand) });
 
 /*
- * 2. Fast. "Once there was a hare": he stands tall, chest out. "He could run very fast": he is off in a puff of dust,
- * over the line, away up the path and round its first bend, and back. "He laughed at the tortoise. You are so slow!":
- * he stops in front of the tortoise, nose in the air, and hops with laughing. The tortoise stays where he is, in
- * front of the child, and turns his head to watch him go and come.
+ * 2. Fast. "Once there was a hare": he sits up tall, chest out. "He could run very fast": he hops round to face up
+ * the path, crouches, and is off in a puff of dust: up the path, round in a wide turn where it bends, and back.
+ * "He laughed at the tortoise. You are so slow!": he pulls up in front of the tortoise, sits up tall with his nose in
+ * the air, and hops with laughing. The tortoise stays where he is, in front of the child, and his head follows the
+ * hare away and back.
  */
-const OUT = 10.5;
-const LAUGH_S = H_PRE_S;
+const DASH = 2.3;
+const BACK = 5.62;
 const LAUGH_AT = H_PRE;
 const LAUGH_YAW = towards(LAUGH_AT, T_PRE) + 30;
-const DASH = 2.3;
-const hare2 = hare('hare2', [
-  still(0, H_PRE, HFACE, PROUD), still(0.6, H_PRE, HFACE, { ...PROUD, arc: 0.22 }), still(1.05, H_PRE, HFACE, PROUD),
-  still(1.9, H_PRE, A.heading(H_PRE_S), { pitch: -8 }),
-  ...along(A, H_PRE_S, OUT, DASH, 3.75, -0.1, { every: 1.5, ease: 0.5, stopFirst: false, stopLast: false }).slice(1),
-  // Round on the far side of the path, and back the way he came.
-  { t: 3.9, at: A.on(OUT + 0.8, -0.6) },
-  { t: 4.05, at: A.on(OUT, -1.1) },
-  ...along(A, OUT - 1.2, LAUGH_S + 1.6, 4.25, 5.3, -1.0, { every: 1.5, stopFirst: false, stopLast: false }),
-  still(5.7, LAUGH_AT, LAUGH_YAW, { pitch: 10 }),
-  still(6.0, LAUGH_AT, LAUGH_YAW, { ...PROUD, arc: 0.28 }), still(6.4, LAUGH_AT, LAUGH_YAW, { ...PROUD, arc: 0.28 }),
-  still(6.8, LAUGH_AT, LAUGH_YAW, { ...PROUD, arc: 0.28 }), still(7.2, LAUGH_AT, LAUGH_YAW, { ...PROUD, arc: 0.22 }), still(7.6, LAUGH_AT, LAUGH_YAW, PROUD),
-], [{ t: 0, move: 'idle' }, { t: DASH - 0.1, move: 'run', fade: 0.15 }, { t: 5.55, move: 'idle', fade: 0.25 }], { bank: 0.12 });
-const tort2 = tortoise('tort2', [
-  still(0, T_PRE, TFACE), still(DASH, T_PRE, TFACE), still(DASH + 0.9, T_PRE, A.heading(T_PRE_S) - 25), still(4.4, T_PRE, A.heading(T_PRE_S) - 25),
-  still(5.6, T_PRE, TFACE + 24), still(8.2, T_PRE, TFACE + 24), still(9.4, T_PRE, TFACE),
-], [{ t: 0, move: 'still' }]);
-const dust2 = dust('dust2', A, [{ from: H_PRE_S, t: DASH, side: -0.1, n: 6 }, { from: LAUGH_S + 0.3, t: 5.4, n: 3, gap: 0.3, side: -0.4 }]);
-objects.push(hare2, tort2, dust2);
-step(BEATS.fast.say, LENGTH.fast, { show: [...word(BEATS.fast, 'A'), hare2.id, tort2.id, dust2.id], stand: spot(A.stand) });
+/** How far up the path he turns, and how wide. */
+const TURN_S = 7.4;
+const TURN_WIDE = 0.9;
+const lap = [
+  A.beside(H_PRE_S, 0.15), A.beside(H_PRE_S + 1.5, -0.45), A.beside(H_PRE_S + 3.4, -TURN_WIDE), A.beside(TURN_S - 1.2, -TURN_WIDE),
+  ...[0, 30, 60, 90, 120, 150, 180].map((a) => A.beside(TURN_S + TURN_WIDE * Math.sin(a * DEG), -TURN_WIDE * Math.cos(a * DEG))),
+  A.beside(TURN_S - 1.2, TURN_WIDE), A.beside(H_PRE_S + 3.2, 0.75), A.beside(H_PRE_S + 1.4, 0.35), A.beside(H_PRE_S, 0.15),
+];
+const laughs = [6.05, 6.67, 7.29];
+const hare2 = hare('hare2', 'fast', joined(
+  [still(0, H_PRE, HFACE)],
+  // Round to face up the path, in one hop.
+  hop(1.2, H_PRE, HFACE, { yawTo: A.heading(H_PRE_S), high: 0.3, air: 0.4 }),
+  run(A, lap, DASH, BACK, { last: { yaw: LAUGH_YAW } }),
+  ...laughs.map((t, i) => hop(t, LAUGH_AT, LAUGH_YAW, { high: i === 2 ? 0.18 : 0.26, air: 0.27 })),
+  [still(HAD.fast, LAUGH_AT, LAUGH_YAW)],
+), [{ t: 0, move: 'idle' }, { t: DASH - 0.05, move: 'run', fade: 0.14 }, { t: BACK - 0.12, move: 'idle', fade: 0.3 }], {
+  poses: [
+    { t: 0.1, pose: 'tall', over: 0.6, ears: 0.1 }, { t: 1.05, pose: 'sit', over: 0.3 }, { t: 1.8, pose: 'crouch', over: 0.4 }, { t: DASH - 0.05, pose: 'sit', over: 0.2 },
+    { t: BACK + 0.1, pose: 'tall', over: 0.4, ears: 0.1 }, { t: 8.3, pose: 'sit', over: 0.9, head: 0.1 },
+  ],
+  looks: [{ t: 0.2, yaw: 5, pitch: 12, over: 0.5 }, { t: 1.1, yaw: 0, pitch: 0, over: 0.3 }, { t: BACK + 0.2, yaw: 10, pitch: 14, over: 0.4 }, { t: 8.4, yaw: 14, pitch: -4, over: 0.9 }],
+  more: { bank: 0.14 },
+});
+const tort2 = tortoise('tort2', 'fast', [still(0, T_PRE, TFACE), still(HAD.fast, T_PRE, TFACE)], {
+  looks: [[DASH + 0.1, 62, 8, 0.8], [3.9, 70, 6, 0.6], [4.9, 55, 8, 0.6], [BACK, 40, 14, 0.6], [8.6, 30, -6, 1.4]],
+});
+const dust2 = dust('dust2', A, [{ from: H_PRE_S, t: DASH + 0.05, side: -0.1, n: 5, gap: 0.5, every: 0.09 }, { from: H_PRE_S + 1.3, t: BACK - 0.45, n: 4, gap: 0.3, side: 0.3, back: true, every: 0.1 }]);
+step(BEATS.fast.say, LENGTH.fast, { show: [...word(BEATS.fast, 'A'), ...cast(hare2, tort2, dust2, watchingA)], stand: spot(A.stand) });
 
 /*
  * 3. Slow. "The tortoise walked slowly, step by step": he plods up to the start line, right in front of the child; the
- * hare hops out of his way and watches. "He said, let us have a race!": he stops at the line and looks up at the hare,
- * who hops with the fun of it, and round behind the line beside him; the two of them face down the path, ready.
+ * hare sits and watches him come, and cannot keep still. "He said, let us have a race!": he stops at the line and looks
+ * up at the hare, who hops with the fun of it, lollops back behind the line beside him, and hops round; the two of
+ * them face down the path, ready.
  */
-const WATCH3_S = 1.5;
-const WATCH3 = A.on(WATCH3_S, HLANE);
-const tort3 = tortoise('tort3', [
-  still(0, T_PRE, TFACE),
-  still(0.6, T_PRE, A.heading(T_PRE_S)),
-  ...along(A, T_PRE_S, THOME, 0.7, 0.7 + (THOME - T_PRE_S) / PACE, TLANE, { every: 0.45, stopFirst: false }).slice(1),
-  still(5.8, T_AT, towards(T_AT, WATCH3) + 28),
-  still(7.0, T_AT, towards(T_AT, WATCH3) + 28),
-  still(8.0, T_AT, A.heading(THOME)),
-], [{ t: 0, move: 'still' }, { t: 0.6, move: 'walk', fade: 0.3 }, { t: 0.7 + (THOME - T_PRE_S) / PACE, move: 'still', fade: 0.4 }]);
-const hare3 = hare('hare3', [
-  // Out of the tortoise's way, in two hops, to the far side of the path just past the line: and watches him come.
-  still(0, LAUGH_AT, LAUGH_YAW, PROUD), still(0.5, LAUGH_AT, LAUGH_YAW, { arc: 0.3 }),
-  still(1.0, WATCH3, towards(WATCH3, T_PRE) + 25),
-  still(4.4, WATCH3, towards(WATCH3, T_AT) + 25),
-  still(5.4, WATCH3, towards(WATCH3, T_AT) + 25, { arc: 0.24 }), still(5.8, WATCH3, towards(WATCH3, T_AT) + 25),
-  // "A race!": round and back behind the line, beside him.
-  still(6.3, WATCH3, towards(WATCH3, H_AT), { arc: 0.32 }),
-  { t: 6.8, at: A.on((WATCH3_S + HHOME) / 2, HLANE - 0.2), arc: 0.3 },
-  still(7.3, H_AT, A.heading(HHOME) - 170),
-  still(7.9, H_AT, A.heading(HHOME)),
-], [{ t: 0, move: 'idle' }]);
-objects.push(tort3, hare3);
-step(BEATS.slow.say, LENGTH.slow, { show: [...word(BEATS.slow, 'A'), tort3.id, hare3.id], stand: spot(A.stand) });
+const T_WALKS = 0.5;
+const T_THERE = T_WALKS + (THOME - T_PRE_S) / PACE + 0.5;
+const tort3 = tortoise('tort3', 'slow', [
+  // (He turns to the path as he sets off, and comes to rest at the line: a walk gathers its pace and loses it.)
+  ...along(A, T_PRE_S, THOME, T_WALKS, T_THERE, TLANE, { every: 0.45 }).map((p, i) => (i ? p : { ...p, t: 0, yaw: TFACE })),
+  still(HAD.slow, T_AT, A.heading(THOME)),
+], { looks: [[0.3, 10, 2, 0.9], [T_THERE - 0.3, 40, 14, 0.9], [7.7, 16, 6, 1.0]] });
+/** Back behind the line: two of his hops from where he sat (it is just that far), a little short of his place, and round. */
+const BACK_AT = A.on(HHOME + 0.05, HLANE);
+const BACK_WAY = towards(LAUGH_AT, BACK_AT);
+/** Facing down the path at the line: written the same way round as he turns to it. */
+const H_YAW4 = A.heading(HHOME) - 360;
+const HALF_WAY = (BACK_WAY + H_YAW4) / 2;
+const toLine = lollop(6.15, LAUGH_AT, BACK_AT, { n: 2, yaw: BACK_WAY });
+const hare3 = hare('hare3', 'slow', joined(
+  [still(0, LAUGH_AT, LAUGH_YAW)],
+  // A hop on the spot: come on, come on.
+  hop(2.9, LAUGH_AT, LAUGH_YAW, { high: 0.2, air: 0.3 }),
+  // A race! He springs round to the line.
+  hop(5.15, LAUGH_AT, LAUGH_YAW, { yawTo: BACK_WAY, high: 0.28 }),
+  toLine.way,
+  // Round to face down the path, in two hops.
+  hop(toLine.end + 0.06, BACK_AT, BACK_WAY, { yawTo: HALF_WAY, high: 0.24, air: 0.36 }),
+  hop(toLine.end + 0.06 + 0.36 + HOP_TAKES, BACK_AT, HALF_WAY, { to: H_AT, yawTo: H_YAW4, high: 0.24, air: 0.36 }),
+  [still(HAD.slow, H_AT, H_YAW4)],
+), [{ t: 0, move: 'idle' }, ...toLine.play], {
+  // His head follows the tortoise up to the line.
+  looks: [{ t: 0.6, yaw: -30, pitch: -6, over: 0.8 }, { t: 3.6, yaw: -12, pitch: -8, over: 1.2 }, { t: 5.1, yaw: 0, pitch: 0, over: 0.3 }, { t: 8.6, yaw: 22, pitch: -4, over: 0.7 }],
+});
+step(BEATS.slow.say, LENGTH.slow, { show: [...word(BEATS.slow, 'A'), ...cast(tort3, hare3, watchingA)], stand: spot(A.stand) });
 
 /*
  * 4. Race. "Ready, steady": side by side at the line, the hare crouched. "Go!": the hare is off in a cloud of dust, up
- * the path, round the bend and away through the forest, smaller and smaller, and out of sight. The tortoise sets off
- * over the line, step by step, right in front of the child. The animals hop as they go.
+ * the path, round the bends and away through the forest, smaller and smaller, and out of sight. The tortoise sets off
+ * over the line, step by step, right in front of the child. The animals spring as they go.
  */
 const S_GONE = 47;
 const AWAY = 4.7;
-const hare4 = hare('hare4', [
-  still(0, H_AT, A.heading(HHOME)), still(1.1, H_AT, A.heading(HHOME), { pitch: -10 }), still(GO, H_AT, A.heading(HHOME), { pitch: -10 }),
-  ...along(A, HHOME, S_GONE, GO, GO + AWAY, HLANE, { every: 2, ease: 0.4, stopFirst: false, stopLast: false }).slice(1).map((p) => ({ ...p, size: 1 })),
-  // Gone round the last bend: he is not there to be seen standing in the distance.
-  { t: GO + AWAY + 0.05, at: A.on(S_GONE + 0.5, HLANE), size: TINY, stop: true },
-], [{ t: 0, move: 'idle' }, { t: GO - 0.1, move: 'run', fade: 0.1 }]);
-const tort4 = tortoise('tort4', [
+const away4 = run(A, Array.from({ length: 26 }, (_, i) => A.beside(HHOME + ((S_GONE - HHOME) * i) / 25, HLANE)), GO, GO + AWAY, { to: false, first: { yaw: H_YAW4 } });
+const hare4 = hare('hare4', 'race', [
+  still(0, H_AT, H_YAW4),
+  // Far up the path he is lost among the trees: he dwindles over his last moments in sight, and is gone.
+  ...away4.map((p) => ({ ...p, size: round(1 - 0.98 * smoothed((p.t - (GO + AWAY - 0.7)) / 0.7)) })),
+], [{ t: 0, move: 'idle' }, { t: GO - 0.04, move: 'run', fade: 0.14 }], {
+  poses: [{ t: 0.5, pose: 'crouch', over: 0.7, ears: 0.1 }, { t: GO - 0.05, pose: 'sit', over: 0.25 }],
+  looks: [{ t: 0.4, yaw: 0, pitch: 2, over: 0.5 }],
+});
+const tort4 = tortoise('tort4', 'race', [
   still(0, T_AT, A.heading(THOME)),
-  ...along(A, THOME, THOME + PACE * (HAD.race - GO + ON), GO, HAD.race + ON, TLANE, { every: 0.45 }),
-], [{ t: 0, move: 'still' }, { t: GO, move: 'walk', fade: 0.3 }, { t: HAD.race + ON, move: 'still', fade: 0.5 }]);
-const dust4 = dust('dust4', A, [{ from: HHOME, t: GO, n: 9, gap: 0.7 }]);
-objects.push(hare4, tort4, dust4);
-step(BEATS.race.say, LENGTH.race, { show: [...word(BEATS.race, 'A'), hare4.id, tort4.id, dust4.id], stand: spot(A.stand) });
-
-// The animals at the start: watching for three steps, and hopping at "go!".
-{
-  const watching = crowd(A, CROWD.A, 'StartWatch', LOOK_A, null);
-  const going = crowd(A, CROWD.A, 'StartGo', LOOK_A, GO + 0.2, false);
-  const flies = [flutter('titliA1', A, [-3.9, 1.0, -6.4], 0.9, 1.1), flutter('titliA2', A, [5.4, 1.3, -7.4], 1.1, 1.3, 2)];
-  objects.push(...watching, ...going, ...flies);
-  steps.slice(0, 3).forEach((s) => s.show.push(...ids(watching), ...ids(flies)));
-  steps[3].show.push(...ids(going), ...ids(flies));
-}
+  ...along(A, THOME, THOME + PACE * (HAD.race - GO + ON), GO, HAD.race + ON, TLANE, { every: 0.45, stopLast: false }),
+], { looks: [[0.5, 0, 3, 0.8], [GO + 0.5, 6, 0, 1.2]] });
+const dust4 = dust('dust4', A, [{ from: HHOME, t: GO + 0.05, n: 9, gap: 0.8, every: 0.06 }]);
+step(BEATS.race.say, LENGTH.race, { show: [...word(BEATS.race, 'A'), ...cast(hare4, tort4, dust4, goA)], stand: spot(A.stand) });
 
 /* ---- scene C: the old tree ---- */
 
-/** Where the hare lies: between the two great roots of the old tree at the far edge of the path, stretched along it, side-on to the child. `feet` is standing there, `bed` lying. */
+/** Where the hare lies: between the two great roots of the old tree at the far edge of the path, along it, side-on to the child. */
 const bedOf = (sc, nap) => ({
   feet: sc.land(nap.bed, 0),
-  bed: sc.land(nap.bed, LIE_Y + 0.06),
   yaw: nap.yaw,
   /** Over his head as he sleeps. */
-  zzz: sc.land([nap.bed[0] + nap.right[0] * 0.75, nap.bed[1] + nap.right[1] * 0.75], 0.75),
+  zzz: sc.land([nap.bed[0] + nap.right[0] * 0.6, nap.bed[1] + nap.right[1] * 0.6], 0.7),
 });
 const BED_C = bedOf(C, NAP_C);
 const BED_D = bedOf(D, NAP_D);
-/** (Curled up he is small, and five metres off: he is drawn a little bigger asleep, which nobody sees happen.) */
-const LIE_BIG = 1.25;
-const LIE = { roll: LIE_ROLL, pitch: LIE_PITCH, size: LIE_BIG };
+/** Asleep he leans a little against the root behind him; and, flat on the ground five metres off, he is drawn a little bigger, so that the child still sees him well. */
+const LIE = { roll: -6, size: 1.15 };
 /**
  * The hare asleep (builders/racefarm.js `napping`): the eyes of `sleeper` shut, his chest rising and falling, and
  * "Z z z" floating up from his head, from second `from` of the step (left out: from its start) to second `to` (left
  * out: to its end). `lean` is how far the letters drift to the child's right as they rise.
  */
-const nap = (id, sleeper, where, { from, to, lean }) => ({
+const nap = (id, sleeper, where, { from, to, lean, lead = 0, letters = false }) => ({
   id, build: 'napping', contact: false, castShadow: false,
-  params: { of: sleeper, ...(from === undefined ? {} : { from: round(from) }), ...(to === undefined ? {} : { to: round(to) }), size: 0.9, rise: 1.35, lean, every: 3.4 },
+  // `lead`: how long he had slept when the step began (his breath and the letters go on from there). `letters`: the letters only.
+  params: { of: sleeper, ...(from === undefined ? {} : { from: round(from) }), ...(to === undefined ? {} : { to: round(to) }), size: 0.9, rise: 1.35, lean, every: 3.4, ...(lead ? { lead: round(lead) } : {}), ...(letters ? { letters: true } : {}) },
   position: at(...where.zzz),
 });
-const asleep = (id, where) => hare(id, [
-  still(0, where.bed, where.yaw, LIE), still(1.7, where.bed, where.yaw, { ...LIE, size: LIE_BIG * 1.03 }), still(3.4, where.bed, where.yaw, LIE),
-], [{ t: 0, move: 'nap' }], { loop: [0, 3.4] });
+/** Asleep for a whole step: lying as he lay down, quite still but for his breath. */
+const asleep = (id, name, where, { was, ...how } = {}) => hare(id, name, [
+  // (After a cut he is where he lay in the scene before until it is dark: see `cutTo`.)
+  ...(was ? [still(0, was.feet, was.yaw, LIE), still(DARK - 0.02, was.feet, was.yaw, LIE), still(DARK + 0.01, where.feet, where.yaw, LIE)] : [still(0, where.feet, where.yaw, LIE)]),
+  still(HAD[name], where.feet, where.yaw, LIE),
+], [{ t: 0, move: 'nap' }], { poses: [{ t: -1, pose: 'lie', over: 0.01, still: true }], ...how });
 
 /**
  * The tortoise by the old tree: level with the sleeping hare five seconds into the step that says he walked on
@@ -945,46 +1227,58 @@ const S5 = S6 - PACE_C * HAD.sleep;
 
 /*
  * 5. Sleep. The view cuts to the old tree. The hare is there already, on the path in front of it; the tortoise is
- * plodding in from the left. "The tortoise was far behind": the hare looks back at him and hops with laughing.
- * "I have time for a nap, said the hare": he turns to the child, and stretches, and yawns. "He lay down by the track
- * and fell asleep": he hops in between the roots, flops down, his eyes shut, and Z z z rises. The tortoise keeps coming.
+ * plodding in from the left. "The tortoise was far behind": the hare looks back at him, up on his hind legs, and hops
+ * with laughing. "I have time for a nap, said the hare": he hops round to the child, and stretches out in a long yawn.
+ * "He lay down by the track and fell asleep": he lollops in between the roots and settles: his chest goes down, his
+ * forelegs fold out in front of him, his head sinks onto them, his ears go back, his eyes shut, and Z z z rises.
+ * The tortoise keeps coming.
  */
-const H_WAIT_S = -0.7;
-const H_WAIT = C.on(H_WAIT_S, HLANE);
+/** He waits one of his own hops short of his bed, along the path from it: so that one hop takes him in. */
+const BED_WAY = 88;
+const H_WAIT = C.land([NAP_C.bed[0] - HOP_LONG * Math.sin(BED_WAY * DEG), NAP_C.bed[1] - HOP_LONG * Math.cos(BED_WAY * DEG)], 0);
 const T5_SEEN = C.on(S5 + PACE_C * 1.5, TLANE);
-const DOWN = CUT + 5.9;
-const hare5 = hare('hare5', [
-  still(0, H_WAIT, towards(H_WAIT, T5_SEEN)),
-  still(CUT + 0.9, H_WAIT, towards(H_WAIT, T5_SEEN), { ...PROUD, arc: 0.24 }), still(CUT + 1.3, H_WAIT, towards(H_WAIT, T5_SEEN), { ...PROUD, arc: 0.2 }),
-  still(CUT + 1.7, H_WAIT, towards(H_WAIT, T5_SEEN), PROUD),
-  still(CUT + 2.5, H_WAIT, towards(H_WAIT, C.eyes) + 30),
-  still(CUT + 3.2, H_WAIT, towards(H_WAIT, C.eyes) + 30, { pitch: 17 }),
-  still(CUT + 4.2, H_WAIT, towards(H_WAIT, C.eyes) + 30, { pitch: 17 }),
-  still(CUT + 4.6, H_WAIT, towards(H_WAIT, BED_C.feet), { arc: 0.5 }),
-  still(CUT + 5.15, BED_C.feet, BED_C.yaw),
-  still(DOWN, BED_C.feet, BED_C.yaw),
-  still(DOWN + 0.8, BED_C.bed, BED_C.yaw, LIE),
-], [{ t: 0, move: 'idle' }, { t: DOWN + 0.2, move: 'nap', fade: 0.6 }]);
-// His eyes shut as his head goes down; the letters begin a moment after.
-const z5 = nap('sleepZ5', 'hare5', BED_C, { from: DOWN + 0.65, lean: 1.15 });
-const tort5 = plod('tort5', C, S5, HAD.sleep, PACE_C);
-objects.push(hare5, tort5, z5);
-step(BEATS.sleep.say, LENGTH.sleep, { show: [...word(BEATS.sleep, 'C'), hare5.id, tort5.id, z5.id], stand: spot(C.stand) });
+const BACK_YAW = towards(H_WAIT, T5_SEEN);
+/** For his yawn he is side-on, his head to the child's right: the way he will hop to his bed, and lie. */
+const YAWN_YAW = BED_WAY - 6;
+const HALF_YAW = BACK_YAW + (((YAWN_YAW - BACK_YAW + 540) % 360) - 180) / 2;
+const toBed = lollop(CUT + 4.45, H_WAIT, BED_C.feet, { yaw: YAWN_YAW, yawTo: BED_C.yaw });
+const DOWN = toBed.end + 0.25;
+const SETTLE = 1.5;
+const hare5 = hare('hare5', 'sleep', joined(
+  [still(0, H_WAIT, BACK_YAW)],
+  hop(CUT + 0.85, H_WAIT, BACK_YAW, { high: 0.24 }),
+  // Round to the child, in two hops.
+  hop(CUT + 1.75, H_WAIT, BACK_YAW, { yawTo: HALF_YAW, high: 0.24 }), hop(CUT + 2.5, H_WAIT, HALF_YAW, { yawTo: YAWN_YAW, high: 0.24 }),
+  toBed.way,
+  [still(DOWN + 0.5, BED_C.feet, BED_C.yaw), still(DOWN + SETTLE + 0.4, BED_C.feet, BED_C.yaw, LIE), still(HAD.sleep, BED_C.feet, BED_C.yaw, LIE)],
+), [{ t: 0, move: 'idle' }, ...toBed.play.slice(0, 1), { t: toBed.end - 0.04, move: 'idle', fade: 0.22 }, { t: DOWN + 0.6, move: 'nap', fade: 0.9 }], {
+  fresh: true,
+  poses: [
+    { t: 0.1, pose: 'tall', over: 0.5, ears: 0.1 }, { t: CUT + 1.6, pose: 'sit', over: 0.3 },
+    { t: CUT + 3.25, pose: 'stretch', over: 0.5, head: 0.1 }, { t: CUT + 4.08, pose: 'sit', over: 0.38 },
+    // Down: his body first, his head a moment after, and his ears last.
+    { t: DOWN, pose: 'lie', over: SETTLE, head: 0.45, ears: 0.8, still: true },
+  ],
+  looks: [{ t: 0.1, yaw: 0, pitch: 10, over: 0.4 }, { t: CUT + 1.6, yaw: 0, pitch: 0, over: 0.3 }, { t: DOWN + 0.3, yaw: -8, pitch: -6, over: 1.2 }],
+});
+// His eyes shut as his head comes to rest; the letters begin a moment after.
+const z5 = nap('sleepZ5', 'hare5', BED_C, { from: DOWN + SETTLE + 0.25, lean: 1.15 });
+// (Through the cut he is still at the start, walking on from where step 4 left him.)
+const tort5 = plod('tort5', 'sleep', C, S5, PACE_C, {
+  was: [(t) => A.on(THOME + PACE * (HAD.race - GO + t), TLANE), A.heading(THOME + PACE * (HAD.race - GO))],
+  looks: [[CUT + 0.6, 18, 6, 1.2], [9, 4, 2, 1.5]],
+});
+const FLIES_C = [['titliC1', [NAP_C.bed[0] + 1.5, 0.95, NAP_C.bed[1] + 0.2], 0.55, 1.2, 0], ['titliC2', [-3.4, 1.2, -6.6], 1.0, 1.2, 3]];
+const fliesC = FLIES_C.map(([id, ...how]) => flutter(id, C, ...how));
+// (The animals of the start are still there while that scene fades.)
+step(BEATS.sleep.say, LENGTH.sleep, { show: [...word(BEATS.sleep, 'C'), ...cast(hare5, tort5, z5, fliesC, watchingA)], stand: spot(C.stand) });
 
-/* 6. Steady: the hare asleep between the roots; the tortoise walks on, right in front of the child, past him. */
-const hare6 = asleep('hare6', BED_C);
-const z6 = nap('sleepZ6', 'hare6', BED_C, { lean: 1.15 });
-const tort6 = plod('tort6', C, S6, HAD.steady, PACE_C);
-objects.push(hare6, z6, tort6);
-step(BEATS.steady.say, LENGTH.steady, { show: [...word(BEATS.steady, 'C'), hare6.id, z6.id, tort6.id], stand: spot(C.stand) });
-
-{
-  // Butterflies by the old tree: one keeps coming back to the sleeper's nose.
-  const flies = [flutter('titliC1', C, [NAP_C.bed[0] + 1.5, 0.95, NAP_C.bed[1] + 0.2], 0.55, 1.2), flutter('titliC2', C, [-3.4, 1.2, -6.6], 1.0, 1.2, 3)];
-  objects.push(...flies);
-  steps[4].show.push(flies[1].id);
-  steps[5].show.push(...ids(flies));
-}
+/* 6. Steady: the hare asleep between the roots; the tortoise walks on, right in front of the child, past him, with a look at him as he goes by. */
+const hare6 = asleep('hare6', 'steady', BED_C);
+const z6 = nap('sleepZ6', 'hare6', BED_C, { lean: 1.15, lead: HAD.sleep });
+const tort6 = plod('tort6', 'steady', C, S6, PACE_C, { looks: [[3.6, 48, 4, 1.3], [6.6, 0, 2, 1.6]] });
+// Butterflies by the old tree: one keeps coming back to the sleeper's nose.
+step(BEATS.steady.say, LENGTH.steady, { show: [...word(BEATS.steady, 'C'), ...cast(hare6, z6, tort6, fliesC)], stand: spot(C.stand) });
 
 /* ---- scene D: the finish line ---- */
 
@@ -997,10 +1291,11 @@ const H_END = D.on(H_END_S, HLANE);
 const H_END_YAW = towards(H_END, D.eyes) + 35;
 const LOOK_D = [D.eyes[0] + 0.9, 0, D.eyes[2] - 1.6];
 
-/** Paper thrown up over the winner from second `from` of a step. */
-const paper = (id, from) => {
+/** Paper thrown up over the winner from second `from` of a step: the last of it is thrown in time to have come down when the step ends. */
+const PAPER_AIR = 2.8;
+const paper = (id, from, name) => {
   const [x, , z] = D.on(0.7, 0);
-  return { id, build: 'confetti', contact: false, castShadow: false, position: at(x, 0, z), params: { from: round(from), count: 240, wide: 3.6, deep: 2.0, high: 2.8, size: 0.09 } };
+  return { id, build: 'confetti', contact: false, castShadow: false, position: at(x, 0, z), params: { from: round(from), to: round(HAD[name] - PAPER_AIR - 0.25), air: PAPER_AIR, count: 240, wide: 3.6, deep: 2.0, high: 2.8, size: 0.09 } };
 };
 
 /**
@@ -1014,94 +1309,108 @@ const tape = (id, cut) => {
   return { id, build: 'finishtape', contact: false, position: at(x, 0, z), rotation: `0 ${D.heading(0)} 0`, params: { wide: TAPE.near - TAPE.far, high: 0.36, ...(cut === undefined ? {} : { cut: round(cut) }) } };
 };
 const tapeDown = tape('tapeDown', -5);
-const watchingD = crowd(D, CROWD.D, 'Watch', LOOK_D, null);
-objects.push(...watchingD, tapeDown);
-const WATCH = ids(watchingD);
+const FLY_D = ['titliD1', [3.4, 1.25, -6.6], 1.0, 1.2, 1];
+const flyD = flutter(FLY_D[0], D, ...FLY_D.slice(1));
+/** One set of watchers stands through step 8 and again through step 10 (their clips, and the birds' hopping, come round whole in between). */
+const watchingD = crowd(D, CROWD.D, 'Watch', LOOK_D);
 
 /*
  * 7. Finish. The view cuts to the finish line; the hare is still asleep under the old tree, a little way back up the
  * path, in the same picture. "On and on he walked": the tortoise comes on, right in front of the child. "And he reached
- * the finish line!": he walks through the ribbon; the animals hop and cheer, and paper flies. He turns to the child.
+ * the finish line!": he walks through the ribbon; the animals spring and cheer, and paper flies. He slows, stops just
+ * over the line, and steps round to the child.
  */
 const OVER_AFTER = 3.9;
 const OVER = CUT + OVER_AFTER;
 const S7 = -NOSE - PACE * OVER;
-const T_STOPS = round((T_END_S - S7) / PACE);
-const hare7 = asleep('hare7', BED_D);
+/** He goes on at his pace until he is a step past the line, and loses it over the last half metre. */
+const T_SLOWS = (T_END_S - 0.5 - S7) / PACE;
+const T_STOPS = T_SLOWS + (0.5 / PACE) * 1.2;
+const hare7 = asleep('hare7', 'finish', BED_D, { was: BED_C });
 // From the finish the word hangs to the right of him: the letters drift left.
-const z7 = nap('sleepZ7', 'hare7', BED_D, { lean: -0.9 });
-const tort7 = tortoise('tort7', [
-  ...along(D, S7, T_END_S, 0, T_STOPS, TLANE, { every: 0.45, stopFirst: false }),
-  still(T_STOPS + 1.1, T_END, T_END_YAW),
-], [{ t: 0, move: 'walk' }, { t: T_STOPS - 0.2, move: 'still', fade: 0.5 }]);
-const cheer7 = crowd(D, CROWD.D, 'Cheer7', LOOK_D, OVER - 0.1, false);
-const paper7 = paper('paper7', OVER);
+const z7 = nap('sleepZ7', 'hare7', BED_D, { lean: -0.9, lead: HAD.sleep + HAD.steady });
+// (And the letters over where he lay by the first tree, until that scene has faded.)
+const z7was = nap('sleepZ7was', 'hare7', BED_C, { lean: 1.15, lead: HAD.sleep + HAD.steady, to: DARK, letters: true });
+const tort7 = tortoise('tort7', 'finish', [
+  // (Through the cut he is still by the old tree of the scene before, walking on.)
+  ...cutTo([(t) => C.on(S6 + PACE_C * (HAD.steady + t), TLANE), C.heading(S6 + PACE_C * HAD.steady)], D, S7, PACE),
+  ...along(D, S7, T_END_S - 0.5, 0, T_SLOWS, TLANE, { every: 0.45, stopFirst: false, stopLast: false }).slice(1),
+  // (Turning to the child as he slows, and stepping round the rest of the way.)
+  { t: T_STOPS, at: T_END, yaw: D.heading(T_END_S) - 30, stop: true },
+  still(HAD.finish - 0.05, T_END, T_END_YAW),
+], { looks: [[CUT + 0.4, 8, 4, 1.2], [OVER + 0.6, -20, 10, 1.0], [T_STOPS, 0, 8, 1.2]] });
+const cheer7 = crowd(D, CROWD.D, 'Cheer7', LOOK_D, { name: 'finish', cheer: OVER - 0.1 });
+const paper7 = paper('paper7', OVER, 'finish');
 const tape7 = tape('tape7', OVER);
-objects.push(hare7, z7, tort7, ...cheer7, paper7, tape7);
-step(BEATS.finish.say, LENGTH.finish, { show: [...word(BEATS.finish, 'D'), hare7.id, z7.id, tort7.id, ...ids(cheer7), paper7.id, tape7.id], stand: spot(D.stand) });
+step(BEATS.finish.say, LENGTH.finish, { show: [...word(BEATS.finish, 'D'), ...cast(hare7, z7, z7was, tort7, cheer7, paper7, tape7, flyD, fliesC)], stand: spot(D.stand) });
 
 /*
  * 8. Wake up. Still at the finish: the tortoise stands over the line, turned to the child. "The hare woke up": the
- * Z z z stop, he rolls up and jumps to his feet, and looks back up the path for the tortoise. "He ran as fast as he
- * could": he sees him at the finish, and is off down the path. "But it was too late!": he pulls up short of the line,
- * and his head goes down.
+ * Z z z stop, his eyes open, an ear comes up, then his head; he sits up, and looks back up the path for the tortoise,
+ * and then the other way: there he is, at the finish! He starts up on his hind legs. "He ran as fast as he could":
+ * he crouches and is off down the path. "But it was too late!": he pulls up short of the line, and his head goes down.
  */
 const UP = 0.45;
-const RUN = 2.25;
-const hare8 = hare('hare8', [
-  still(0, BED_D.bed, BED_D.yaw, LIE), still(UP, BED_D.bed, BED_D.yaw, LIE),
-  still(UP + 0.45, BED_D.feet, BED_D.yaw, { arc: 0.3, size: 1 }),
-  still(UP + 0.85, BED_D.feet, BED_D.yaw - 150),
-  still(UP + 1.35, BED_D.feet, BED_D.yaw - 150),
-  still(UP + 1.6, BED_D.feet, towards(BED_D.feet, T_END), { arc: 0.25 }),
-  still(RUN - 0.25, BED_D.feet, towards(BED_D.feet, T_END), { arc: 0.45 }),
-  { t: RUN + 0.2, at: D.on(S_BED_D + 1.0, HLANE) },
-  ...along(D, S_BED_D + 1.0, H_END_S, RUN + 0.2, RUN + 1.3, HLANE, { every: 0.9, stopFirst: false }).slice(1),
-  still(RUN + 1.6, H_END, D.heading(H_END_S), { pitch: 9 }),
-  still(RUN + 2.9, H_END, D.heading(H_END_S) - 20, { pitch: -14 }),
-], [{ t: 0, move: 'nap' }, { t: UP + 0.2, move: 'idle', fade: 0.2 }, { t: RUN - 0.05, move: 'run', fade: 0.1 }, { t: RUN + 1.25, move: 'idle', fade: 0.3 }]);
-// His eyes open a moment before he is up.
-const z8 = nap('sleepZ8', 'hare8', BED_D, { to: UP - 0.1, lean: -0.9 });
-const tort8 = tortoise('tort8', [
-  still(0, T_END, T_END_YAW), still(RUN + 0.6, T_END, T_END_YAW), still(RUN + 1.8, T_END, towards(T_END, H_END) + 35), still(RUN + 5, T_END, T_END_YAW),
-], [{ t: 0, move: 'still' }]);
-const dust8 = dust('dust8', D, [{ from: S_BED_D + 0.7, t: RUN + 0.1, n: 5 }, { from: H_END_S - 0.2, t: RUN + 1.25, n: 4, gap: 0.3, back: true }]);
-objects.push(hare8, tort8, z8, dust8);
-step(BEATS.wake.say, LENGTH.wake, { show: [...word(BEATS.wake, 'D'), hare8.id, tort8.id, z8.id, dust8.id, ...WATCH, tapeDown.id], stand: spot(D.stand) });
+const RUN = 2.3;
+const ARRIVES = RUN + 1.35;
+/** The way he runs off, written the same way round as he lay: his start of fright is a hop in the air that turns him to it. */
+const RUN_WAY = towards(BED_D.feet, D.land(D.beside(S_BED_D + 1.1, -1.0), 0));
+const RUN_YAW = RUN_WAY + 360 * Math.round((BED_D.yaw - RUN_WAY) / 360);
+const dash8 = run(D, [NAP_D.bed, D.beside(S_BED_D + 1.1, -1.0), D.beside(S_BED_D + 2.4, HLANE), D.beside(H_END_S, HLANE)], RUN, ARRIVES, { first: { yaw: RUN_YAW }, last: { yaw: D.heading(H_END_S) - 12 + RUN_YAW - RUN_WAY } });
+const hare8 = hare('hare8', 'wake', [
+  // (His own size again as he gets up: a size, once given, is kept by the places after it.)
+  still(0, BED_D.feet, BED_D.yaw, LIE), still(UP, BED_D.feet, BED_D.yaw, LIE), still(UP + 0.7, BED_D.feet, BED_D.yaw, { size: 1 }),
+  ...hop(1.42, BED_D.feet, BED_D.yaw, { yawTo: RUN_YAW, high: 0.22, air: 0.3 }),
+  ...dash8,
+  still(HAD.wake, H_END, D.heading(H_END_S) - 12 + RUN_YAW - RUN_WAY),
+], [{ t: 0, move: 'nap' }, { t: UP, move: 'idle', fade: 0.5 }, { t: RUN - 0.04, move: 'run', fade: 0.14 }, { t: ARRIVES - 0.12, move: 'idle', fade: 0.3 }], {
+  // His ears are up before his body is.
+  poses: [
+    { t: UP, pose: 'sit', over: 0.6, head: -0.05, ears: -0.25 },
+    { t: 1.4, pose: 'tall', over: 0.22 }, { t: 1.92, pose: 'crouch', over: 0.3 }, { t: RUN - 0.05, pose: 'sit', over: 0.2 },
+    { t: ARRIVES + 0.35, pose: 'droop', over: 1.1, ears: 0.25 },
+  ],
+  looks: [{ t: UP + 0.4, yaw: 46, pitch: 6, over: 0.3 }, { t: 1.02, yaw: -58, pitch: 6, over: 0.28 }, { t: 1.95, yaw: -25, pitch: 2, over: 0.25 }, { t: RUN - 0.05, yaw: 0, pitch: 0, over: 0.3 }, { t: ARRIVES + 0.4, yaw: 0, pitch: -6, over: 1.0 }],
+});
+// His eyes open a moment before he stirs.
+const z8 = nap('sleepZ8', 'hare8', BED_D, { to: UP - 0.1, lean: -0.9, lead: HAD.sleep + HAD.steady + HAD.finish });
+const tort8 = tortoise('tort8', 'wake', [still(0, T_END, T_END_YAW), still(HAD.wake, T_END, T_END_YAW)], {
+  looks: [[0.3, 0, 8, 0.8], [RUN + 0.5, -62, 4, 0.9], [RUN + 4, 0, 8, 1.4]],
+});
+const dust8 = dust('dust8', D, [{ from: S_BED_D + 0.5, t: RUN + 0.08, n: 4, gap: 0.5, side: -1.0, every: 0.09 }, { from: H_END_S - 0.3, t: ARRIVES - 0.4, n: 4, gap: 0.3, back: true, every: 0.09 }]);
+step(BEATS.wake.say, LENGTH.wake, { show: [...word(BEATS.wake, 'D'), ...cast(hare8, tort8, z8, dust8, watchingD, tapeDown, flyD)], stand: spot(D.stand) });
 
 /*
- * 9. Win. "The tortoise won the race!": he is over the line, turned to the child, and bobs with joy. The hare stands
- * short of it, his head down. "All the animals cheered for him": they hop and hop, and paper flies.
+ * 9. Win. "The tortoise won the race!": he is over the line, turned to the child, and pushes up tall on his legs
+ * with joy, twice, his head high. The hare stands short of it, his head hung; he lollops round to the child.
+ * "All the animals cheered for him": they spring and spring, and paper flies.
  */
 const CHEER = 2.0;
-const tort9 = tortoise('tort9', [
-  still(0, T_END, T_END_YAW), still(0.4, T_END, T_END_YAW, { arc: 0.08 }), still(0.9, T_END, T_END_YAW - 20, { arc: 0.08 }),
-  still(1.4, T_END, T_END_YAW), still(4.4, T_END, T_END_YAW - 24), still(7.4, T_END, T_END_YAW),
-], [{ t: 0, move: 'still' }], { loop: [1.4, 7.4] });
-const hare9 = hare('hare9', [
-  still(0, H_END, D.heading(H_END_S) - 20, { pitch: -14 }), still(1.6, H_END, D.heading(H_END_S) - 20, { pitch: -14 }),
-  still(2.8, H_END, H_END_YAW, { pitch: -16 }),
-], [{ t: 0, move: 'idle' }]);
-const cheer9 = crowd(D, CROWD.D, 'Cheer9', LOOK_D, CHEER, true);
-const paper9 = paper('paper9', CHEER);
-objects.push(tort9, hare9, ...cheer9, paper9);
-step(BEATS.win.say, LENGTH.win, { show: [...word(BEATS.win, 'D'), tort9.id, hare9.id, ...ids(cheer9), paper9.id, tapeDown.id], stand: spot(D.stand) });
+const tort9 = tortoise('tort9', 'win', [still(0, T_END, T_END_YAW), still(HAD.win, T_END, T_END_YAW)], {
+  rise: [[0.25, 1, 0.4], [0.8, 0.2, 0.35], [1.25, 1, 0.35], [1.8, 0, 0.6], [CHEER + 1.2, 0.8, 0.5], [CHEER + 2.0, 0, 0.7], [6.2, 0.7, 0.5], [7.0, 0, 0.8]],
+  looks: [[0.2, 0, 16, 0.5], [CHEER + 0.4, 46, 12, 0.9], [CHEER + 2.6, -30, 10, 1.1], [6.4, 0, 12, 1.0]],
+});
+/** He shuffles round to the child in one small, low hop: there is no spring in him. */
+const H_LAST = D.on(H_END_S + 0.12, HLANE + 0.1);
+const H_CAME = D.heading(H_END_S) - 12;
+const hare9 = hare('hare9', 'win', joined(
+  [still(0, H_END, H_CAME)],
+  hop(2.2, H_END, H_CAME, { to: H_LAST, yawTo: H_END_YAW, high: 0.1, air: 0.3 }),
+  [still(HAD.win, H_LAST, H_END_YAW)],
+), [{ t: 0, move: 'idle' }], { looks: [{ t: 3.6, yaw: -18, pitch: -8, over: 1.2 }] });
+const cheer9 = crowd(D, CROWD.D, 'Cheer9', LOOK_D, { name: 'win', cheer: CHEER, on: true });
+const paper9 = paper('paper9', CHEER, 'win');
+step(BEATS.win.say, LENGTH.win, { show: [...word(BEATS.win, 'D'), ...cast(tort9, hare9, cheer9, paper9, tapeDown, flyD)], stand: spot(D.stand) });
 
-/* 10. The moral: the two of them at the finish, turned to the child. "Do not show off": the hare hangs his head, and lifts it again. */
-const tort10 = tortoise('tort10', [still(0, T_END, T_END_YAW), still(3, T_END, T_END_YAW - 20), still(6, T_END, T_END_YAW)], [{ t: 0, move: 'still' }], { loop: [0, 6] });
-const hare10 = hare('hare10', [
-  still(0, H_END, H_END_YAW), still(2.6, H_END, H_END_YAW), still(3.4, H_END, H_END_YAW, { pitch: -18 }),
-  still(4.6, H_END, H_END_YAW, { pitch: -18 }), still(5.6, H_END, H_END_YAW),
-], [{ t: 0, move: 'idle' }]);
-objects.push(tort10, hare10);
-step(BEATS.moral.say, LENGTH.moral, { show: [...word(BEATS.moral, 'D'), tort10.id, hare10.id, ...WATCH, tapeDown.id], stand: spot(D.stand) });
-
-{
-  // A butterfly at the finish, over the flowers beyond the line.
-  const fly = flutter('titliD1', D, [3.4, 1.25, -6.6], 1.0, 1.2, 1);
-  objects.push(fly);
-  steps.slice(6).forEach((s) => s.show.push(fly.id));
-}
+/* 10. The moral: the two of them at the finish, turned to the child. "Do not show off": the hare's head is hung; "and never stop trying": he lifts it again, and his ears come up. */
+const tort10 = tortoise('tort10', 'moral', [still(0, T_END, T_END_YAW), still(HAD.moral, T_END, T_END_YAW)], {
+  looks: [[0.4, 0, 10, 0.9], [3.2, -40, 6, 1.2], [5.6, 0, 10, 1.2], [8.2, 10, 12, 1.2]],
+});
+const hare10 = hare('hare10', 'moral', [still(0, H_LAST, H_END_YAW), still(HAD.moral, H_LAST, H_END_YAW)], [{ t: 0, move: 'idle' }], {
+  poses: [{ t: 5.0, pose: 'sit', over: 1.1, head: 0.1, ears: 0.35 }],
+  looks: [{ t: 5.2, yaw: 30, pitch: 4, over: 1.0 }, { t: 7.4, yaw: 0, pitch: 4, over: 1.0 }],
+});
+step(BEATS.moral.say, LENGTH.moral, { show: [...word(BEATS.moral, 'D'), ...cast(tort10, hare10, watchingD, tapeDown, flyD)], stand: spot(D.stand) });
 
 const lesson = {
   id: LESSON,
@@ -1117,12 +1426,14 @@ const lesson = {
     'A step that opens with a cut begins its acting when the dark has lifted, as the voice does. No step is shorter than it was. The finish line is where the tortoise\'s nose is as the voice says he reached it. ' +
     'Covers the sheet\'s LKG English "Story: The Hare and the Tortoise" and Hindi "कहानी: खरगोश और कछुआ" (the Hindi narration tells it in Hindi). The place (app/stages/daudpath.json) and this lesson are both written by tools/build/storyharetortoise.js: change them there.',
   budget: {
-    triangles: 660000,
+    triangles: 760000,
     drawCalls: 150,
     distinctProps: 8,
     why:
       'The checker adds up every object the lesson names, but the lesson never shows them all at once. One hare and one tortoise are on screen at a time; each step has its own copy of each (a part replays from its first second, so every step that moves them differently needs its own), which is ten of each in the sum, counted twice over for the sun shadow: that alone is about 425,000 of the triangles and 20 of the draws. ' +
-      'The forest animals are likewise several sets (watching, hopping at "go", cheering once, cheering on) of which one is shown. And the forest is three scenes of which one is drawn: each hides itself, and its flowers, when the child is not in it (app/src/builders/raceforest.js). ' +
+      'The forest animals are likewise several sets (watching, hopping at "go", cheering once, cheering on) of which one is shown. ' +
+      'The little birds among them are models with their wings folded (a perched bird with its wings held out looked frozen): finer models, about 96,000 more in this sum over all the sets, ' +
+      'and about 27,000 more truly on screen at the finish, where the most is drawn at once: about 122,000 for all the animals and their shadows. And the forest is three scenes of which one is drawn: each hides itself, and its flowers, when the child is not in it (app/src/builders/raceforest.js). ' +
       'A scene\'s trees, bushes, ferns, far wood, ground and path are grown in code and are a dozen draws in all; its flowers are three small models each drawn in many places with one instruction.',
   },
   objects,
@@ -1133,11 +1444,11 @@ console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
 console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
 {
   // THE FIRST RULE, checked: how far the tortoise is from the child's eyes through each step, and how far off the middle of their view.
-  const parts = [tort1, tort2, tort3, tort4, tort5, tort6, tort7, tort8, tort9, tort10];
+  const parts = [tort1, tort2, tort3, tort4, tort5, tort6, tort7, tort8, tort9, tort10].map(([body]) => body);
   const scenes = [A, A, A, A, C, C, D, D, D, D];
   const said = parts.map((part, n) => {
     const long = steps[n].duration / 1000;
-    const seen = part.perform.path.filter((p) => p.t <= long + 0.01).map((p) => {
+    const seen = part.perform.path.filter((p) => p.t <= long + 0.01 && (p.t > CUT / 2 || Math.abs(p.at[0] - scenes[n].eyes[0]) < 50)).map((p) => {
       const dx = p.at[0] - scenes[n].eyes[0], dz = p.at[2] - scenes[n].eyes[2];
       return [Math.hypot(dx, dz), Math.atan2(dx, -dz) / DEG];
     });
