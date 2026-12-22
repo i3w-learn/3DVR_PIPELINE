@@ -121,7 +121,7 @@ const SIMPLE_ON_PURPOSE = new Set([
   'snowsettle', 'clothesfolk',
   // The save-water courtyard: its walls, tap, kitchen platform and bins, and the water, the girl and her mother that move in it.
   'savewaterlife',
-  'twinklestar', 'starnight', 'littleworld',
+  'twinklestar', 'starnight', 'littleworld', 'cloudride',
   // The countdown lesson: the launch pad and its steel tower, and the fire and smoke of the launch, which follow the lesson's clock.
   'launchtower', 'rocketfire',
   // The count-and-match lesson: a saucer for each cup. The free tea sets are cups alone, and a dinner plate made small reads as a plate.

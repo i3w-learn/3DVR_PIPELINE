@@ -13,9 +13,14 @@
  *                 sparkling diamond, with the same face (`gem`).
  *   littleworld   the Earth, small, turning slowly, with its clouds: "up above
  *                 the world so high" is the star high over it.
- *   starnight     what makes the night soft: a big friendly sleeping moon, low
- *                 moonlit clouds that drift, and small gold stars that glow in
- *                 time with the song.
+ *   starnight     what makes the night soft: a big friendly sleeping moon,
+ *                 small gold stars that glow in time with the song, and, seen
+ *                 from the roof the lesson starts on, low moonlit clouds.
+ *
+ * The child hears the rhyme up in the night sky, riding a cloud, with the star
+ * flying beside them (skyride.js is the ride: the roof they rise from and the
+ * sea of clouds they fly over). The star asks the ride how the air is going
+ * past (`skyRide`): its sparkles stream away behind it on that wind.
  *
  * ## One step, one star
  *
@@ -24,6 +29,10 @@
  * was, but a step that is played again (or skipped back to) starts its own
  * part from its own beginning. Its time is the step's clock
  * (lesson-seconds.js): the same on every headset, and Pause holds it still.
+ *
+ * What it does all the time (floating, twinkling, blinking, the sparkles
+ * behind it) is NOT on the step's clock but on the ride's, which never starts
+ * again: so none of it jumps when a step changes.
  *
  * ## Singing in time
  *
@@ -43,8 +52,9 @@
  * warm in the dark, and costs a phone nothing.
  */
 
-import { lessonSeconds, stepNumber, stepSeconds } from './lesson-seconds.js';
+import { stepNumber, stepSeconds } from './lesson-seconds.js';
 import { seeded } from './random.js';
+import { skyRide } from './skyride.js';
 
 const TAU = Math.PI * 2;
 const DEG = Math.PI / 180;
@@ -399,8 +409,10 @@ function blinking(s) {
 /** How long the turn into a diamond (or back) takes, in seconds. */
 const TURN = 0.9;
 /** A trail spark lives this long. */
-const SPARK_LIFE = 1.5;
-const SPARKS = 56;
+const SPARK_LIFE = 1.8;
+const SPARKS = 64;
+/** The sparkles go back on the wind a little faster than the clouds do: a longer tail. */
+const STREAM = 1.25;
 
 AFRAME.registerComponent('twinklestar', {
   schema: {
@@ -539,6 +551,7 @@ AFRAME.registerComponent('twinklestar', {
     this.here = { x: 0, y: 0, z: 0, size: 1 };
     this.there = { x: 0, y: 0, z: 0, size: 1 };
     this.eye = new THREE.Vector3();
+    this.gemGlow = 0;
     this.gold = new THREE.Color('#ffd98a');
     this.ice = new THREE.Color('#cfeaff');
   },
@@ -577,6 +590,10 @@ AFRAME.registerComponent('twinklestar', {
     const d = this.data;
     const s = stepSeconds();
     const v = this.songSeconds(s);
+    // The ride: `f` is its clock, which never starts again (for all that the star does all the time), and
+    // `fly` how far up in the sky the child is (0 on the roof, 1 flying).
+    const ride = skyRide();
+    const f = ride.time, fly = ride.sky;
 
     // Where it is, and how big.
     const here = this.placeAt(s, this.here);
@@ -624,22 +641,27 @@ AFRAME.registerComponent('twinklestar', {
     }
 
     // The twinkle: two slow waves and one quick one, so it never looks like a pulse; and the song's own flares.
-    const tw = d.twinkle * (0.5 * Math.sin(s * 2.1) + 0.3 * Math.sin(s * 5.3 + 1.3) + 0.2 * Math.sin(s * 11.7 + 0.4));
+    const tw = d.twinkle * (0.5 * Math.sin(f * 2.1) + 0.3 * Math.sin(f * 5.3 + 1.3) + 0.2 * Math.sin(f * 11.7 + 0.4));
     const bright = flare * (0.55 + 0.45 * shine) + 0.6 * shine + flash;
     const awake = 1 - asleep;
 
-    // It rides the music: side to side once a bar, up and down twice; and floats a little always.
+    // It rides the music: side to side once a bar, up and down twice; and floats a little always. Flying
+    // beside the child it rides the air too: up and down, a little on and back, leaning into the way it goes.
     const sway = Math.sin(bar) * music;
+    const air = fly * (1 - 0.5 * asleep);
     this.root.position.set(
-      here.x + size * 0.07 * sway,
-      here.y + size * (lift + 0.035 * Math.sin(bar * 2) * music + 0.018 * Math.sin(s * 1.1) + 0.02 * yawn),
-      here.z,
+      here.x + size * (0.07 * sway + 0.022 * air * Math.sin(f * 0.83 + 0.7)),
+      here.y + size * (lift + 0.035 * Math.sin(bar * 2) * music + 0.018 * Math.sin(f * 1.1) + 0.045 * air * Math.sin(f * 1.45) + 0.02 * yawn),
+      here.z + size * 0.03 * air * Math.sin(f * 0.61 + 2),
     );
-    this.swing.rotation.set(-0.22 * yawn + 0.05 * asleep, 0, lean - 0.1 * sway + 0.03 * Math.sin(s * 0.8) + 0.14 * asleep * Math.sin(s * 0.9));
+    this.swing.rotation.set(
+      -0.22 * yawn + 0.05 * asleep, 0,
+      lean - 0.1 * sway + 0.03 * Math.sin(f * 0.8) + air * (-0.05 + 0.035 * Math.sin(f * 1.45 + 1.1)) + 0.14 * asleep * Math.sin(s * 0.9),
+    );
     const puff = 1 + 0.03 * tw * awake + 0.04 * flare;
     this.swing.scale.set(size * puff * (1 - stretch * 0.6), size * puff * (1 + stretch + 0.05 * yawn), size * puff);
     // It turns a little from side to side; the diamond more and quicker, so that its cut faces catch the light in turn.
-    this.turner.rotation.y = spin + (isGem ? 0.24 * Math.sin(s * 2.1) : 0.16 * Math.sin(s * 0.7) * awake);
+    this.turner.rotation.y = spin + (isGem ? 0.24 * Math.sin(s * 2.1) : 0.16 * Math.sin(f * 0.7) * awake);
 
     this.body.visible = !isGem;
     this.diamond.visible = isGem;
@@ -649,7 +671,7 @@ AFRAME.registerComponent('twinklestar', {
     this.face.scale.setScalar(isGem ? 0.9 : 1.16);
 
     // The face. Eyes: open, blinking, one shut in a wink, both shut in a yawn or in sleep.
-    const blink = blinking(s);
+    const blink = blinking(f);
     const shut = Math.max(asleep, yawn > 0.25 ? 1 : 0);
     this.eyes.forEach(({ eye, lid }, i) => {
       const winking = i === 1 && wink > 0.5;
@@ -686,12 +708,12 @@ AFRAME.registerComponent('twinklestar', {
 
     for (const glint of this.glints) {
       const { at, beat, phase, size: g } = glint.userData;
-      const on = Math.max(0, Math.sin(s * beat + phase));
+      const on = Math.max(0, Math.sin(f * beat + phase));
       const much = isGem ? 1 : 0;
       glint.position.copy(at).multiplyScalar(size * (1 - 0.22 * much));
       glint.scale.setScalar(size * g * (0.4 + 1.2 * on) * (1 + 0.9 * much + 0.9 * Math.min(1, bright)));
       glint.material.opacity = (0.25 + 0.75 * on) * Math.min(1, d.twinkle + much + bright) * (1 - 0.7 * asleep);
-      glint.material.rotation = s * 0.6 + phase;
+      glint.material.rotation = f * 0.6 + phase;
     }
 
     // The little stars of the line being sung: each lights as its note begins, and all go out after the line.
@@ -710,32 +732,33 @@ AFRAME.registerComponent('twinklestar', {
       note.material.rotation = 0.25 * Math.sin(v * 2 + i);
     });
 
-    // The trail: each spark is born where the star was, if it was flying then, and falls and fades.
+    // The trail: a spark is left wherever the star goes THROUGH THE AIR, and the air takes it. Flying beside the
+    // child, the air goes back past them both (`ride.wind`), so the sparks stream away behind the star all the
+    // time; rising, they are left below it; on the roof, where the air is still, only when the star itself flies.
+    // The sparks keep the ride's clock, so the stream is not cut when a step changes; a spark from before this
+    // step was left where the star then was, which is where this step's path begins.
+    const { wind } = ride;
     const place = this.trail.geometry.getAttribute('position'), tint = this.trail.geometry.getAttribute('color');
     for (let i = 0; i < SPARKS; i += 1) {
       const spark = this.sparks[i];
-      const first = (i / SPARKS) * SPARK_LIFE;
-      const age = s < first ? -1 : (s - first) % SPARK_LIFE;
-      let lit = 0;
-      if (age >= 0) {
-        const born = s - age;
-        const was = this.placeAt(born, this.there);
-        const x = was.x, y = was.y, z = was.z, big = was.size;
-        const next = this.placeAt(born + 0.06, this.there);
-        const speed = Math.hypot(next.x - x, next.y - y, next.z - z) / 0.06;
-        lit = clamp01((speed - 0.25) / 0.9) * (1 - age / SPARK_LIFE) ** 1.2 * (0.55 + 0.45 * Math.sin(age * 15 + spark.wink));
-        place.setXYZ(
-          i,
-          x + spark.off.x * big * 0.5 + spark.fly.x * age * 0.5,
-          y + spark.off.y * big * 0.5 - 0.25 * age - 0.3 * age * age + spark.fly.y * age,
-          z - 0.2 * big + spark.off.z * 0.3,
-        );
-      }
-      tint.setXYZ(i, lit * 1.25, lit, lit * 0.4);
+      const age = (((f - (i / SPARKS) * SPARK_LIFE) % SPARK_LIFE) + SPARK_LIFE) % SPARK_LIFE;
+      const born = s - age;
+      const was = this.placeAt(born, this.there);
+      const x = was.x, y = was.y, z = was.z, big = was.size;
+      const next = this.placeAt(born + 0.06, this.there);
+      const speed = Math.hypot((next.x - x) / 0.06 - wind.x, (next.y - y) / 0.06 - wind.y, (next.z - z) / 0.06 - wind.z);
+      const lit = clamp01((speed - 0.25) / 0.9) * (1 - age / SPARK_LIFE) ** 1.5 * (0.5 + 0.5 * Math.sin(age * 15 + spark.wink)) * (1 - 0.5 * asleep);
+      place.setXYZ(
+        i,
+        x + spark.off.x * big * 0.42 + (spark.fly.x * 0.4 + wind.x * STREAM) * age,
+        y + spark.off.y * big * 0.42 - 0.1 * age - 0.12 * age * age + (spark.fly.y * 0.6 + wind.y) * age,
+        z - 0.2 * big + spark.off.z * 0.3 + (spark.fly.z * 0.3 + wind.z * STREAM) * age,
+      );
+      tint.setXYZ(i, lit, lit * 0.76, lit * 0.3);
     }
     place.needsUpdate = true;
     tint.needsUpdate = true;
-    this.trail.material.size = 0.26 + 0.12 * size;
+    this.trail.material.size = 0.2 + 0.1 * size;
 
     // Asleep: "Z z z" floats up from it, one after another.
     this.zeds.forEach((z, i) => {
@@ -749,6 +772,12 @@ AFRAME.registerComponent('twinklestar', {
 
     this.light.color.copy(isGem ? this.ice : this.gold);
     this.light.intensity = (1.2 + 0.5 * tw + 0.8 * Math.min(1, bright)) * Math.min(1.4, size) * (1 - 0.5 * asleep);
+
+    // And it tells the ride where it is and how bright: the clouds near it go gold (pale blue by the diamond).
+    this.gemGlow += ((isGem ? 1 : 0) - this.gemGlow) * 0.08;
+    ride.star.copy(this.root.position);
+    ride.glow = (0.8 + 0.2 * tw + 0.5 * Math.min(1, bright)) * (1 - 0.45 * asleep);
+    ride.gem = this.gemGlow;
   },
 
   remove() {
@@ -899,8 +928,11 @@ const moonPicture = once(() => paint(512, 512, (ctx, size) => {
 
 /**
  * The soft night round the star. One of these is shown through the whole
- * lesson. Nothing in it is ever in front of the words: the clouds lie low,
- * behind the village; the little stars keep clear of the middle of the sky.
+ * lesson. Nothing in it is ever in front of the words: the little stars keep
+ * clear of the star and of the words. Its low clouds are the ones seen from
+ * the roof, behind the village: they sink as the child rises, and are gone in
+ * the layer of cloud on the way up. Above it the clouds are the ride's
+ * (skyride.js).
  */
 AFRAME.registerComponent('starnight', {
   schema: {
@@ -913,9 +945,14 @@ AFRAME.registerComponent('starnight', {
     /** How fast the clouds drift, in degrees a second. */
     drift: { type: 'number', default: 0.2 },
     stars: { type: 'number', default: 16 },
-    /** Where the big star sings (degrees up and round): the little stars keep away from it. */
+    /** Where the big star sings (degrees up and round): the little stars keep this many degrees away from it. */
     clearUp: { type: 'number', default: 30 },
     clearRound: { type: 'number', default: -5 },
+    clear: { type: 'number', default: 20 },
+    /** Where the words hang: below `wordsUp` degrees up, from `wordsFrom` to `wordsTo` degrees round. No little star there. */
+    wordsUp: { type: 'number', default: 20 },
+    wordsFrom: { type: 'number', default: -27 },
+    wordsTo: { type: 'number', default: 27 },
     /** When the music plays in each step, and how strongly the little stars glow to it: { "2": [from, to, much], … }. */
     music: { type: 'string', default: '' },
   },
@@ -952,7 +989,7 @@ AFRAME.registerComponent('starnight', {
       const up = 15 + random() * 40, round = -78 + random() * 156;
       direction(up, round, at);
       // Not behind the big star, the moon or the words, and not on top of one another.
-      if (at.angleTo(keepOff) < 20 * DEG || at.angleTo(moonAt) < 9 * DEG || (up < 20 && Math.abs(round) < 27)) continue;
+      if (at.angleTo(keepOff) < d.clear * DEG || at.angleTo(moonAt) < 9 * DEG || (up < d.wordsUp && round > d.wordsFrom && round < d.wordsTo)) continue;
       if (this.stars.some((other) => other.position.angleTo(at) < 11 * DEG)) continue;
       const star = sprite(littleStarPicture());
       star.position.copy(at).multiplyScalar(60);
@@ -962,26 +999,35 @@ AFRAME.registerComponent('starnight', {
       i += 1;
     }
 
-    group.traverse((o) => { o.userData.castShadow = false; o.castShadow = false; o.frustumCulled = false; });
+    // All of it is drawn straight after the sky and before the layer of cloud the child rises through (the ride's
+    // mist, skyride.js), which so goes over the moon and these stars as it should.
+    group.traverse((o) => { o.userData.castShadow = false; o.castShadow = false; o.frustumCulled = false; if (!o.isGroup) o.renderOrder = -7.5; });
     this.el.setObject3D('mesh', group);
   },
 
   tick() {
     if (!showing(this.el)) return;
     const d = this.data;
-    const t = lessonSeconds(), s = stepSeconds();
+    const s = stepSeconds();
+    // The ride's clock never starts again: what drifts and glows by it does not jump when a step changes.
+    const ride = skyRide();
+    const t = ride.time;
 
     this.moon.material.rotation = 0.05 * Math.sin(t * 0.35);
 
+    // The low clouds are seen from the roof. They sink as the child rises, and are gone by the time the mist is thick.
+    const low = 1 - smooth((ride.high - 2.5) / 3);
     for (const cloud of this.clouds) {
+      cloud.visible = low > 0.004;
+      if (!cloud.visible) continue;
       const c = cloud.userData;
       const round = ((((c.round + t * d.drift) + 130) % 260) + 260) % 260 - 130;
       const far = c.far, wide = 2 * far * Math.tan((c.wide / 2) * DEG);
       direction(0, round, cloud.position).multiplyScalar(far);
-      // It sits low, behind the village, its top eight to eleven degrees up: over the roof's wall for a seated child, under the key word.
-      cloud.position.y = far * Math.tan(c.up * DEG) + wide * 0.04;
+      // It sits low, behind the village, its top eight to eleven degrees up: over the roof's wall for a seated child.
+      cloud.position.y = far * Math.tan(c.up * DEG) + wide * 0.04 - ride.high * 2;
       cloud.scale.set(wide, wide * 0.42, 1);
-      cloud.material.opacity = c.see * smooth((130 - Math.abs(round)) / 14);
+      cloud.material.opacity = c.see * smooth((130 - Math.abs(round)) / 14) * low;
     }
 
     // The little stars: with the music, half of them glow on one slow beat and half on the next; without it, each at its own.

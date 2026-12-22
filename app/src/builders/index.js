@@ -126,6 +126,7 @@ import './safetylife.js';
 import './clothesfolk.js';
 import './savewaterlife.js';
 import './sunmoonearth.js';
+import './skyride.js';
 import './rhymestar.js';
 import './rhymeplay.js';
 import './baabaa.js';

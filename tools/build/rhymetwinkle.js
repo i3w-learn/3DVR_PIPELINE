@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Lay out the rhyme "Twinkle Twinkle Little Star" on a village roof at night.
+ * Lay out the rhyme "Twinkle Twinkle Little Star", up in the night sky on a cloud.
  *
  *   node tools/build/rhymetwinkle.js     writes app/lessons/eng-nur-rhyme-twinkle.json
  *
@@ -18,21 +18,35 @@
  *     meaning in their own words after the line. Every English word in those
  *     lines must be in tools/lib/tts/spoken-data.js.
  *
- * Here: the child sits on their rope cot on the flat mud roof of a village
- * house (app/stages/gaonchhat.json). The night sky is full of stars
- * (`skytime`, held at night), with a big sleepy moon, low moonlit clouds and
- * small gold stars that glow in time with the song (`starnight`).
+ * Here: THE CHILD FLIES WITH THE STAR. The lesson begins on the flat mud roof
+ * of a village house at night. While the greeting is said the star flies down
+ * to the child, a soft cloud slides in under them, and they float gently up on
+ * it: the roof and the village sink away, they pass through a thin layer of
+ * cloud, and come out into the open night sky over a sea of moonlit clouds.
+ * There they ride their cloud for the rest of the lesson, the cloud sea
+ * drifting slowly by under them, the star flying alongside. All of that (the
+ * roof, the rise, the cloud sea) is the land's: app/stages/badalsair.json,
+ * built by `cloudride` (app/src/builders/skyride.js), where the speeds are.
+ * The rise is all in step 1; on any later step the child is simply up there.
+ * The night sky is full of stars (`skytime`, held at night), with a big sleepy
+ * moon and small gold stars that glow in time with the song (`starnight`).
  *
  * THE STAR SINGS THE RHYME TO THE CHILDREN. It is a character (`twinklestar`,
  * app/src/builders/rhymestar.js): plump, glowing gold, with big shiny eyes
- * that blink, a smile and rosy cheeks. It flies in from far off with a trail
- * of sparkles and waves hello; sings "twinkle, twinkle, little star" big and
- * close, flaring on every note; comes closer and tilts its head ("how I
- * wonder what you are"); rises high over a little turning Earth ("up above
- * the world so high"); spins round and is a sparkling diamond with the same
- * face ("like a diamond in the sky"); sings the first two lines again while
- * the whole sky twinkles; sings the whole rhyme with each line's picture
- * coming back in turn; then yawns, shuts its eyes and drifts off to sleep.
+ * that blink, a smile and rosy cheeks. It flies down from far off with a trail
+ * of sparkles and waves hello as they rise; then it flies beside the child,
+ * at their own height, its sparkles streaming away behind it: it sings
+ * "twinkle, twinkle, little star" big and close, flaring on every note; comes
+ * closer and tilts its head ("how I wonder what you are"); rises high over a
+ * little turning Earth, far down among the clouds ("up above the world so
+ * high"); spins round and is a sparkling diamond with the same face ("like a
+ * diamond in the sky"); sings the first two lines again while the whole sky
+ * twinkles; sings the whole rhyme with each line's picture coming back in
+ * turn; then yawns, shuts its eyes and drifts off to sleep.
+ *
+ * THE PICTURE sits in the middle of the view, at the child's own height: the
+ * star on the left, the words beside it on the right (key word, the line, the
+ * Hindi word), all on clear dark sky over the cloud tops, the moon above them.
  *
  * THE LINES ARE SUNG, NOT SPOKEN: a real sung recording with its own music,
  * cut into the clips by tools/build/twinkleclips.py. That tool measures when
@@ -57,7 +71,7 @@ import { ROOT, lessonFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 const LESSON = 'eng-nur-rhyme-twinkle';
-const STAGE = 'gaonchhat';
+const STAGE = 'badalsair';
 
 const LINE = {
   one: 'Twinkle, twinkle, little star,',
@@ -66,30 +80,34 @@ const LINE = {
   four: 'Like a diamond in the sky.',
 };
 
-/** Where things hang, in front of the child, over the middle of the roof (the wall is at z = −7). */
+/**
+ * Where the words hang, in front of the child and a little to the right (the star flies on the left): each row's
+ * foot. With no roof under them they hang at the child's own height (a seated child's eyes are at about 1.2 m):
+ * the Hindi card at eye level, the key word a little above. The cloud sea is far below and fades into the night
+ * well before the horizon, so all of it is on dark sky.
+ */
+const WORDS_X = 1.25;
 const ROW = {
-  // Lifted (21 Dec 2026) so the cards sit on the night sky, clear of the village roofs behind.
-  word: { y: 2.75, z: -5.4 },
-  caption: { y: 2.12, z: -5.3 },
-  hindi: { y: 1.66, z: -5.25 },
+  word: { y: 2.39, z: -5.4 },
+  caption: { y: 1.76, z: -5.3 },
+  hindi: { y: 1.3, z: -5.25 },
 };
 
 /**
- * Where the star is, as [x, y, z, metres across]. It fills the clear sky over
- * the words: big, a little left of the middle (the moon is on the right), never
- * behind the words and never over them.
- *   FAR    far off, high on the left: where it comes from, across the sky, so that its trail shows.
+ * Where the star is, as [x, y, z, metres across]. It flies beside the child, on their left, at their own height,
+ * big: never behind the words and never over them (the caption card's left end is at about x = −1.25).
+ *   FAR    far off, high on the left: where it flies down from, so that its trail shows.
  *   ASLEEP where it has drifted to, asleep, when the lesson ends: up and away, still plain to see.
- *   SING   where it sings: about a fifth of the height of the view.
- *   NEAR   closer still, for "how I wonder what you are": about a quarter.
- *   HIGH   high over the little world, on the left.
+ *   SING   where it sings: a little over a quarter of the height of the view.
+ *   NEAR   closer still, for "how I wonder what you are": nearly a third.
+ *   HIGH   high over the little world, which is far down among the clouds.
  */
-const FAR = [-7, 9.5, -17, 0.9];
-const ASLEEP = [0.3, 7.4, -10.5, 1.6];
-const SING = [-0.45, 4.22, -5.0, 2.0];
-const NEAR = [-0.45, 3.95, -4.3, 1.85];
-const WORLD = { x: -2.9, y: 2.75, z: -6.0, radius: 0.55 };
-const HIGH = [-2.45, 4.8, -5.6, 1.9];
+const FAR = [-9, 9.5, -19, 0.9];
+const ASLEEP = [-3.2, 4.2, -7.5, 1.6];
+const SING = [-2.2, 2.2, -4.3, 2.0];
+const NEAR = [-2.2, 2.1, -3.5, 1.9];
+const WORLD = { x: -2.65, y: -0.35, z: -6.4, radius: 0.6 };
+const HIGH = [-2.55, 3.55, -5.4, 1.9];
 /** The star's halo is drawn behind this z, which is behind the words: it never washes over them. */
 const BEHIND_WORDS = -5.8;
 
@@ -204,7 +222,8 @@ const STEPS = [
       en: 'Hello kids! Let\'s say a rhyme: Twinkle Twinkle Little Star.',
       hi: 'नमस्ते बच्चो! आओ, एक कविता बोलें: Twinkle Twinkle Little Star.',
     },
-    // It flies in from far off, twirls as it arrives, waves hello with a wink, and hops when the rhyme is named.
+    // It flies down from far off to the child on the roof, twirls as it arrives, and waves hello with a wink as
+    // they float up together (the rise is the land's: cloudride, from second 1.7 to 9.8); it hops when the rhyme is named.
     star: {
       path: [[0, FAR], [3.2, SING]],
       acts: [{ t: 2.5, do: 'twirl', for: 1 }, { t: 3.9, do: 'wave', for: 2.6 }, { t: 4.7, do: 'wink', for: 0.7 }, { t: 8.4, do: 'hop', for: 1.6, much: 0.1 }],
@@ -228,7 +247,7 @@ const STEPS = [
   {
     key: 'World', word: 'WORLD', hindi: 'दुनिया', ink: '#7fd0ff', side: '#2a6f9a', line: LINE.three, world: { wait: 0.2 },
     say: rhymeSay(LINE.three, 'दुनिया से ऊपर, इतने ऊँचे,'),
-    // It rises high over the little turning world.
+    // It rises high over the little turning world, far down among the clouds.
     star: { path: [[0.05, NEAR], [2.3, HIGH]], sung: SUNG.world, acts: [{ t: SUNG.world.to + 0.6, do: 'hop', for: 1.2, n: 1, much: 0.1 }] },
     stars: 0.5,
   },
@@ -302,14 +321,6 @@ const STEPS = [
   },
 ];
 
-const BUDGET = {
-  distinctProps: 9,
-  triangles: 120000,
-  why:
-    'A village roof is made of many small things: the mud wall, two rope cots, clay pots, a lantern, and the village\'s mud and thatched houses and palms over the wall. ' +
-    'The singing star and its face, its diamond, the little Earth, the moon, the clouds and the night sky are drawn in code.',
-};
-
 const font = await loadFont();
 const tables = await loadTables();
 const { steps, add: step } = stepsFor(LESSON, tables, old);
@@ -322,39 +333,38 @@ const ids = (things) => things.map((thing) => thing.id);
  */
 const word = (...how) => keyWord(...how).map((letters) => ({ ...letters, params: { ...letters.params, drop: 0.5 } }));
 
-// Two small lamps just in front of the cards, reaching about a metre and a half: at night the moon alone leaves them grey.
-const lamps = [-1.3, 1.3].map((x, i) => ({
-  id: `cardLamp${i + 1}`, build: 'cardlamp', contact: false, castShadow: false,
-  params: { intensity: 3.2, reach: 1.7 },
-  position: at(x, 2.2, -4.55),
-}));
-objects.push(...lamps);
+// (The two small lamps that light the cards are the land's: `lamps` of cloudride in app/stages/badalsair.json.
+// If the words move, move them too.)
 
 // The title: TWINKLE TWINKLE, gold and pale; the whole name on its card; its Hindi under it.
 const title = [
-  ...word(font, 'wordTitle', 'TWINKLE TWINKLE', '#ffd23f', { y: ROW.word.y, z: ROW.word.z, most: 0.5, widest: 4.6, side: '#c98a00' }),
-  caption('captionTitle', 'Twinkle Twinkle Little Star', 0, ROW.caption.y, ROW.caption.z, 0.28),
-  hindiCard('hindiTitle', 'टिमटिम तारा', 0, ROW.hindi.y, ROW.hindi.z),
+  ...word(font, 'wordTitle', 'TWINKLE TWINKLE', '#ffd23f', { x: WORDS_X, y: ROW.word.y, z: ROW.word.z, most: 0.5, widest: 4.6, side: '#c98a00' }),
+  caption('captionTitle', 'Twinkle Twinkle Little Star', WORDS_X, ROW.caption.y, ROW.caption.z, 0.28),
+  hindiCard('hindiTitle', 'टिमटिम तारा', WORDS_X, ROW.hindi.y, ROW.hindi.z),
 ];
 objects.push(...title);
 
-// The whole rhyme, a card a line, for saying it together.
+// The whole rhyme, a card a line, for saying it together: the last line's foot where the Hindi card's is.
 const verse = [LINE.one, LINE.two, LINE.three, LINE.four].map((text, i) =>
-  caption(`captionVerse${i + 1}`, text, 0, 3.0 - i * 0.42, -5.3, 0.3));
+  caption(`captionVerse${i + 1}`, text, WORDS_X, ROW.hindi.y + (3 - i) * 0.42, ROW.caption.z, 0.3));
 objects.push(...verse);
 
 // Good night.
 const bye = [
-  ...word(font, 'wordBye', 'GOOD NIGHT', '#c9b8ff', { y: ROW.word.y, z: ROW.word.z, most: 0.5, widest: 4.2, side: '#6a5ab8' }),
-  hindiCard('hindiBye', 'शुभ रात्रि', 0, ROW.caption.y, ROW.caption.z),
+  ...word(font, 'wordBye', 'GOOD NIGHT', '#c9b8ff', { x: WORDS_X, y: ROW.word.y, z: ROW.word.z, most: 0.5, widest: 4.2, side: '#6a5ab8' }),
+  hindiCard('hindiBye', 'शुभ रात्रि', WORDS_X, ROW.caption.y, ROW.caption.z),
 ];
 objects.push(...bye);
 
-// The soft night, all through: the big sleepy moon, low clouds that drift, and little gold stars that glow in
-// time with each step's music ({ step number: [from, to, how strongly] }).
+// The soft night, all through: the big sleepy moon, and little gold stars that glow in time with each step's
+// music ({ step number: [from, to, how strongly] }). The little stars keep clear of where the star flies (its
+// places above, seen from the child's seat: about 16 degrees up and 24 to the left) and of the words.
 const softNight = {
   id: 'softNight', build: 'starnight', contact: false, castShadow: false,
   params: {
+    moon: 9,
+    clearUp: 16, clearRound: -24, clear: 22,
+    wordsUp: 25, wordsFrom: -17, wordsTo: 37,
     music: JSON.stringify(Object.fromEntries(STEPS.flatMap((s, i) => (s.star.sung
       ? [[i + 1, [round(s.star.musicFrom ?? Math.max(0, s.star.sung.from - 0.3)), s.star.sung.to, s.glow ?? 0.7]]]
       : [])))),
@@ -368,21 +378,21 @@ STEPS.forEach((s, i) => {
   const sky = night(`sky${s.key}`, s.stars);
   const theStar = star(`star${s.key}`, i + 1, s.star);
   objects.push(sky, theStar);
-  shown.push(sky, softNight, theStar, ...lamps);
+  shown.push(sky, softNight, theStar);
 
   if (s.title) shown.push(...title);
   if (s.together) shown.push(...verse);
   if (s.bye) shown.push(...bye);
 
   if (s.word) {
-    const named = [
-      ...word(font, `word${s.key}`, s.word, s.ink, { y: ROW.word.y, z: ROW.word.z, side: s.side }),
-      hindiCard(`hindi${s.key}`, s.hindi, 0, ROW.hindi.y, ROW.hindi.z, 0.42),
-    ];
     const lines = s.lines ?? [s.line];
-    // One line: on the caption row. Two lines: the second just under it, the Hindi card lower.
-    lines.forEach((text, i) => named.push(caption(`caption${s.key}${i ? i + 1 : ''}`, text, 0, ROW.caption.y - i * 0.36, ROW.caption.z, 0.3)));
-    if (lines.length > 1) named.find((o) => o.id === `hindi${s.key}`).position = at(0, ROW.hindi.y - 0.36, ROW.hindi.z);
+    // One line: on the caption row. Two lines: the key word and the first line a row higher, to make room.
+    const more = (lines.length - 1) * 0.36;
+    const named = [
+      ...word(font, `word${s.key}`, s.word, s.ink, { x: WORDS_X, y: ROW.word.y + more, z: ROW.word.z, side: s.side }),
+      hindiCard(`hindi${s.key}`, s.hindi, WORDS_X, ROW.hindi.y, ROW.hindi.z, 0.42),
+    ];
+    lines.forEach((text, i) => named.push(caption(`caption${s.key}${i ? i + 1 : ''}`, text, WORDS_X, ROW.caption.y + more - i * 0.36, ROW.caption.z, 0.3)));
     objects.push(...named);
     shown.push(...named);
   }
@@ -406,15 +416,16 @@ const lesson = {
   template: 'identify',
   stage: STAGE,
   notes:
-    'The rhyme "Twinkle Twinkle Little Star", a line a step, on the flat mud roof of a village house at night, the child on their rope cot under a sky full of stars, a big sleepy moon and low clouds. ' +
-    'THE STAR SINGS IT: a plump gold star with a friendly face (eyes that blink, a mouth that opens on every sung word, rosy cheeks). It flies in with a trail of sparkles and waves hello, ' +
-    'sings and twinkles big and close (STAR), comes closer and tilts its head (WONDER), rises high over a little turning Earth (WORLD), spins into a sparkling diamond with the same face (DIAMOND), ' +
+    'The rhyme "Twinkle Twinkle Little Star", a line a step, UP IN THE NIGHT SKY: the child rides a soft cloud over a sea of moonlit clouds that drifts slowly by, the star flying beside them, a big sleepy moon above. ' +
+    'It starts on the flat mud roof of a village house: during the greeting the star flies down, a cloud slides in under the child and they float gently up through a thin layer of cloud (all in step 1; on any later step they are simply up there). ' +
+    'The roof, the rise and the cloud sea are the land\'s (app/stages/badalsair.json, built by cloudride in app/src/builders/skyride.js). ' +
+    'THE STAR SINGS IT: a plump gold star with a friendly face (eyes that blink, a mouth that opens on every sung word, rosy cheeks). It flies down with a trail of sparkles and waves hello, ' +
+    'sings and twinkles big and close (STAR), comes closer and tilts its head (WONDER), rises high over a little turning Earth far down among the clouds (WORLD), spins into a sparkling diamond with the same face (DIAMOND), ' +
     'sings again while the whole sky twinkles (SKY); then the whole song with each line\'s picture in turn, and it yawns and drifts off to sleep (good night). ' +
-    'Each line: key word in solid letters, the line on a caption card, the word in Hindi. ' +
+    'Each line: key word in solid letters, the line on a caption card, the word in Hindi, beside the star at the child\'s own height. ' +
     'The lines are a real sung recording with its own music, cut into the clips by tools/build/twinkleclips.py, which also writes when each word is sung (tools/build/twinkle-times.json): the star\'s mouth follows that file. ' +
     'So the lesson has no music of its own. In Hindi, Marathi and Odia the meaning is spoken after the sung line. ' +
     'Words, layout and the star\'s part come from tools/build/rhymetwinkle.js (the rhyme pattern is described there and in tools/lib/rhyme.js): change them there.',
-  budget: BUDGET,
   // The lines are SUNG: a real recording with its own music, cut into the clips by
   // tools/build/twinkleclips.py. So no music loop under it — two tunes at once would clash.
   objects,
