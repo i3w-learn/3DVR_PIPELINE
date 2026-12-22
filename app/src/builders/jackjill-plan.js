@@ -124,13 +124,6 @@ export const PATH = way([
 ]);
 export const PATH_WIDE = 1.25;
 
-/** How far along the path a place on it is (the nearest of its pieces). */
-function alongPath(x, z) {
-  let best = 0, least = Infinity;
-  PATH.pts.forEach((p, i) => { const d = Math.hypot(p.x - x, p.z - z); if (d < least) { least = d; best = i; } });
-  return PATH.at[best];
-}
-
 /**
  * Where the two children stand. Jill is on the child's left and Jack on the
  * right all the way through, so they never have to cross.
@@ -147,14 +140,25 @@ export const SPOTS = {
   jillNear: { x: -1, z: -7.55 },
 };
 
-/** The ways they walk up: side by side on the path, Jill on its left and Jack on its right, and each to their place at the well. */
-const SET_OFF = alongPath(0, SPOTS.jackFoot.z);
-const CROWN = alongPath(-0.75, -8.8);
+/**
+ * The ways they walk up: side by side on the path, Jill on its left and Jack
+ * on its right, half a metre from its middle, and each round to their place
+ * at the well. Each is one smooth line of its own. (A line drawn half a metre
+ * inside the path's last tight bend doubles back on itself, and a child on it
+ * spins round for a moment: so these are set out by hand, beside the path's
+ * own points.)
+ */
 export const CLIMB = {
-  jack: lane(PATH, SET_OFF, CROWN + 0.75, 0.5, [SPOTS.jackWell.x, SPOTS.jackWell.z]),
-  jill: lane(PATH, SET_OFF, CROWN + 0.35, -0.5, [SPOTS.jillWell.x, SPOTS.jillWell.z]),
-  /** How far up their ways they have got when the child, walking behind them, stops: just past the place the tumbles end. */
-  ahead: alongPath(-0.8, -7.75) - SET_OFF,
+  jack: way([
+    [SPOTS.jackFoot.x, SPOTS.jackFoot.z], [0.7, -3.7], [0.5, -4.8], [0.5, UP_Z], [0.2, -6.6], [0, -7.35],
+    [-0.42, -7.95], [-0.38, -8.45], [0.1, -8.88], [SPOTS.jackWell.x, SPOTS.jackWell.z],
+  ]),
+  jill: way([
+    [SPOTS.jillFoot.x, SPOTS.jillFoot.z], [-0.28, -3.7], [-0.5, -4.8], [-0.5, UP_Z], [-0.8, -6.6], [-1, -7.35],
+    [-1.5, -8.15], [-1.3, -8.85], [-0.85, -9.25], [SPOTS.jillWell.x, SPOTS.jillWell.z],
+  ]),
+  /** How far up their ways they have got when the child, walking behind them, stops: a step and a half ahead of the child. */
+  ahead: 5.1,
 };
 
 /** Where each trips, on the path at the edge of the top; and the tumbles, down the path to the child's feet. */
@@ -182,16 +186,20 @@ export const PAIL_REST = { x: 1.05, z: -7.65 };
 export const BEATS = {
   /** They wave from the start; Jack holds the pail up between `show`; Jill gives a hop at `hop`. */
   hello: { show: [0.4, 0.62], hop: 0.68 },
-  /** They reach the well at `arrive`. (They set off as the step begins and are `CLIMB.ahead` up the path when the child stops walking.) */
+  /** They reach the well by `arrive`. (They turn and set off as the step begins and are `CLIMB.ahead` up the path when the child stops walking.) */
   up: { arrive: 0.55 },
-  /** The pail is on the hook by `hook`, at the bottom by `down`, starts up at `dip` (full), is up by `top`; they cheer from `cheer`. */
-  fetch: { hook: 0.1, down: 0.36, dip: 0.44, top: 0.74, cheer: 0.8 },
-  /** Jack has the pail off the hook by `take`, trips at `trip`, is sitting at the child's feet by `land`, and holds his head from `hold`. */
-  fell: { take: 0.05, trip: 0.16, land: 0.52, hold: 0.58 },
+  /**
+   * The pail is on the hook by `hook`, at the bottom by `down`, starts up at `dip` (full), is up by `top`; Jack has
+   * it off the hook and in his hand by `off`, and they cheer from `cheer`. (He takes it off here, not at the start
+   * of the next line: there he has a second and a half to walk to the edge and trip on the word "fell".)
+   */
+  fetch: { hook: 0.1, down: 0.36, dip: 0.44, top: 0.74, off: 0.82, cheer: 0.85 },
+  /** Jack walks to the edge with the pail, trips at `trip`, is sitting at the child's feet by `land`, and holds his head from `hold`. */
+  fell: { trip: 0.16, land: 0.52, hold: 0.58 },
   /** Jill runs to the edge, trips at `trip` and is sitting beside Jack by `land`; his stars are gone by `stars`. */
   tumble: { trip: 0.1, land: 0.5, stars: 0.42 },
   /** Up between `up`, dusting themselves off between `dust`, jumping between `jump`, laughing from `laugh`, waving from `wave`. */
-  fine: { up: [0.02, 0.14], dust: [0.15, 0.27], jump: [0.29, 0.47], laugh: 0.47, wave: 0.74 },
+  fine: { up: [0.02, 0.16], dust: [0.17, 0.28], jump: [0.29, 0.47], laugh: 0.47, wave: 0.74 },
   /** They clap along, and wave from `wave`. */
   together: { wave: 0.82 },
   bye: { hop: 0.45 },
