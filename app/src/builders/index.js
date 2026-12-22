@@ -82,6 +82,7 @@ import './space.js';
 import './sports.js';
 import './sprouting.js';
 import './street.js';
+import './streetlife.js';
 import './studio.js';
 import './sums.js';
 import './terrain.js';

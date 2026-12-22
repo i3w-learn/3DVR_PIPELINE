@@ -189,6 +189,24 @@ async function standardise(id) {
   // style does not. Both are settled here, once, rather than per lesson.
   const materials = normaliseMaterials(document, sidecar);
 
+  // A copy made to be seen across a road (`colourOnly` in the sidecar) keeps
+  // the picture of each part's colour and nothing else. The pictures of how
+  // rough, how metal and how dented a part is are as big again, each one, in
+  // the download and in the headset's memory, and from there they show as
+  // nothing. With them gone a part is as rough and as metal as one number
+  // says: painted metal. `prune` below then drops the pictures themselves.
+  if (sidecar.colourOnly) {
+    for (const material of document.getRoot().listMaterials()) {
+      if (material.getMetallicRoughnessTexture()) {
+        material.setRoughnessFactor(0.6);
+        material.setMetallicFactor(Math.min(material.getMetallicFactor(), 0.15));
+      }
+      material.setMetallicRoughnessTexture(null);
+      material.setNormalTexture(null);
+      material.setOcclusionTexture(null);
+    }
+  }
+
   // A fire engine arrives as 122 separate meshes — every ladder rung its own
   // object — and each one is a draw call the headset pays for every frame. A
   // model that does not move has no use for that structure: collapse the node
@@ -214,7 +232,8 @@ async function standardise(id) {
       encoder: sharp,
       targetFormat: 'webp',
       quality: 84,
-      resize: [MAX_TEXTURE_EDGE, MAX_TEXTURE_EDGE],
+      // A sidecar may ask for smaller pictures (`textureEdge`), never for bigger.
+      resize: [Math.min(MAX_TEXTURE_EDGE, sidecar.textureEdge ?? MAX_TEXTURE_EDGE), Math.min(MAX_TEXTURE_EDGE, sidecar.textureEdge ?? MAX_TEXTURE_EDGE)],
       resizeFilter: 'lanczos3',
     }),
     // Geometry compression. Needs the decoder vendored in app/lib at runtime.

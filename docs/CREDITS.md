@@ -108,6 +108,7 @@ Their authors must be credited wherever this application is distributed.
 - **realapplehalf** — Sketchfab — "Sliced apple" by ¡Jacques
 - **realapplewhole** — Sketchfab — "Sliced apple" by ¡Jacques
 - **realauto** — Sketchfab — "Autorikshaw - Indian Tuk Tuk" by bhagathartworks
+- **realautolight** — Sketchfab — "Autorikshaw - Indian Tuk Tuk" by bhagathartworks
 - **realbadminton** — Sketchfab — "badminton racket" by timmy
 - **realballoon** — Sketchfab — "Circus Hot Air Balloon" by Jeffrey
 - **realbamboo** — Sketchfab — "bamboo" by evolveduk
@@ -169,6 +170,7 @@ Their authors must be credited wherever this application is distributed.
 - **realcapsicumlight** — Sketchfab — "Green bell pepper" by Lassi Kaukonen
 - **realcar** — Sketchfab — "Milano '95 - Low poly model" by Daniel Zhabotinsky
 - **realcarddiamond** — Sketchfab — "Playing-Cards Symbols" by AnshiNoWara
+- **realcarlight** — Sketchfab — "Milano '95 - Low poly model" by Daniel Zhabotinsky
 - **realcarrom** — Sketchfab — "Carrom board" by Cybertron B-127
 - **realcarrot** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
 - **realcarrot2** — Sketchfab — "Carrot" by SuperMopsek

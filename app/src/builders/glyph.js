@@ -96,6 +96,14 @@ AFRAME.registerComponent('glyph', {
      * which is how words are met out of doors anyway.
      */
     post: { type: 'number', default: 0 },
+
+    /**
+     * How many dots tall the picture of a shaped word is (a Hindi word with
+     * a matra: see `canvasGlyph`). 512 is for a card on a table, read from
+     * a metre off. A word across a street is a fraction of that on the
+     * headset's screen, and 256 is a quarter of the memory.
+     */
+    sharp: { type: 'int', default: 512 },
   },
 
   init() {
@@ -141,7 +149,7 @@ AFRAME.registerComponent('glyph', {
     // off is two metres tall, and one millimetre of clearance at that range is
     // less than the depth buffer can tell apart — the word sank into the card.
     const front = bare ? 0 : Math.max(0.009, 0.008 + height * 0.015);
-    const glyph = this.render(char, height, ink);
+    const glyph = this.render(char, height, ink, this.data.sharp);
 
     glyph.setAttribute('position', flat ? `0 ${lift + front} 0` : `0 ${lift} ${front}`);
     glyph.setAttribute('rotation', face);
@@ -154,11 +162,11 @@ AFRAME.registerComponent('glyph', {
   },
 
   /** MSDF where it is correct, canvas where it is not. */
-  render(char, height, ink) {
+  render(char, height, ink, sharp) {
     const script = DEVANAGARI.test(char) ? 'devanagari' : 'latin';
 
     return needsShaping(char)
-      ? canvasGlyph(char, height, ink, script)
+      ? canvasGlyph(char, height, ink, script, sharp)
       : msdfGlyph(char, height, ink, script);
   },
 
@@ -272,9 +280,9 @@ function msdfGlyph(char, height, ink, script) {
  * loaded explicitly rather than trusted to be present, because a Quest browser
  * has no Devanagari face installed and would otherwise draw boxes.
  */
-function canvasGlyph(char, height, ink, script) {
+function canvasGlyph(char, height, ink, script, sharp = 512) {
   const el = document.createElement('a-entity');
-  const RESOLUTION = 512;
+  const RESOLUTION = sharp;
 
   // As wide as the word. This path was first written for a two-letter
   // syllable and drew everything into a square, so a whole word — the name

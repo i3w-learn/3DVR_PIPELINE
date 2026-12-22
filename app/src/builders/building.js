@@ -54,6 +54,21 @@ AFRAME.registerComponent('building', {
     inside: { type: 'color', default: '#e7ded0' },
     dado: { type: 'color', default: '#7a9aa8' },
     floorColor: { type: 'color', default: '#a08a72' },
+
+    /**
+     * The two door leaves in the entrance, which swing open as somebody comes
+     * near. A shop seen from across a road is never come near to: with this
+     * off its doorway simply stands open, and it is drawn in one piece less.
+     */
+    doors: { type: 'boolean', default: true },
+
+    /**
+     * The lamp in the entrance hall. It is a real light, and every real light
+     * in a land is worked out again for every point of everything that is
+     * drawn. Five shops in a street were five of them. Off for a building
+     * nobody walks into.
+     */
+    hallLamp: { type: 'boolean', default: true },
   },
 
   init() {
@@ -192,7 +207,7 @@ AFRAME.registerComponent('building', {
     );
 
     this.hall(hallWidth, hallDepth, depth, floorHeight);
-    this.door(doorWidth, doorHeight, faceZ);
+    if (this.data.doors) this.door(doorWidth, doorHeight, faceZ);
   },
 
   /**
@@ -264,6 +279,8 @@ AFRAME.registerComponent('building', {
     // that a corridor has a roof over it — so the hall comes out evenly grey
     // and lifeless. A short-range warm point light is what makes it read as a
     // room somebody uses.
+    if (!this.data.hallLamp) return;
+
     const lamp = document.createElement('a-entity');
     lamp.dataset.keep = '';
     lamp.setAttribute('position', `0 ${floorHeight - 0.9} ${front - hallDepth * 0.5}`);
@@ -405,6 +422,9 @@ AFRAME.registerComponent('building', {
       // Room to breathe. Cramped letters are the first thing to go illegible.
       letterSpacing: 2,
     });
+    // Letters painted on a board throw no shadow. Left to, each one drew a
+    // little square of shade on the board behind it, and was drawn twice.
+    text.addEventListener('object3dset', () => text.object3D.traverse((object) => { object.userData.castShadow = false; }));
     this.el.appendChild(text);
   },
 

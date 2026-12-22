@@ -47,6 +47,12 @@
  *   slide   metres to the side it comes in from, in place of falling
  *           (default 0; negative is the child's left): the letters of a word
  *           slide together from where they stood apart
+ *   curve   how many straight pieces each curve of the outline is cut into
+ *           (default 14), and
+ *   bevel   how many strips the rounded edge is made of (default 4). A big
+ *           letter a metre from the child needs both. A word seven metres
+ *           away does not: at `curve: 3, bevel: 0` it looks the same from
+ *           there and is a tenth of the triangles.
  */
 
 const FILE = 'lib/fonts/letters-3d.json';
@@ -88,6 +94,37 @@ function shapesFor(glyph, unitsPerEm, shift = 0) {
   // Noto's outlines are consistently wound, so holes (the inside of an A, a B,
   // an O) come out as holes rather than as second solids.
   return path.toShapes(false);
+}
+
+/**
+ * Put all the faces of a word together, and all its sides together.
+ *
+ * Extruding several letters at once leaves the triangles in letter order:
+ * the faces of the first letter, its sides, the faces of the second, its
+ * sides. The renderer draws each run with one instruction, so a word of
+ * eight letters was sixteen instructions where two will do. This sorts the
+ * triangles into one run for each material. Nothing looks any different.
+ */
+function oneRunEach(geometry) {
+  const runs = geometry.groups;
+  if (geometry.index || runs.length <= 2) return;
+  const sorted = [...runs].sort((a, b) => a.materialIndex - b.materialIndex);
+  for (const [name, attribute] of Object.entries(geometry.attributes)) {
+    const size = attribute.itemSize, moved = new attribute.array.constructor(attribute.array.length);
+    let to = 0;
+    for (const run of sorted) {
+      moved.set(attribute.array.subarray(run.start * size, (run.start + run.count) * size), to);
+      to += run.count * size;
+    }
+    geometry.setAttribute(name, new THREE.BufferAttribute(moved, size, attribute.normalized));
+  }
+  geometry.clearGroups();
+  let start = 0;
+  for (const material of new Set(sorted.map((run) => run.materialIndex))) {
+    const count = sorted.filter((run) => run.materialIndex === material).reduce((sum, run) => sum + run.count, 0);
+    geometry.addGroup(start, count, material);
+    start += count;
+  }
 }
 
 /**
@@ -156,6 +193,10 @@ AFRAME.registerComponent('letter3d', {
     wait: { type: 'number', default: 0 },
     /** Metres to the side it slides in from, in place of falling. */
     slide: { type: 'number', default: 0 },
+    /** How many straight pieces each curve of the outline is cut into. */
+    curve: { type: 'int', default: 14 },
+    /** How many strips the rounded edge is made of. */
+    bevel: { type: 'int', default: 4 },
   },
 
   async init() {
@@ -207,9 +248,10 @@ AFRAME.registerComponent('letter3d', {
       // the letter is a cut-out; this is a finger's width on a metre letter.
       bevelThickness: 0.028,
       bevelSize: 0.022,
-      bevelSegments: 4,
-      curveSegments: 14,
+      bevelSegments: this.data.bevel,
+      curveSegments: this.data.curve,
     });
+    oneRunEach(geometry);
     geometry.computeBoundingBox();
     const box = geometry.boundingBox;
     // Centred left-right and front-back, standing on its baseline, so the

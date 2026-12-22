@@ -14,6 +14,7 @@
  */
 
 import { riverCost } from '../../../app/src/builders/river-plan.js';
+import { streetCost } from '../../../app/src/builders/street-plan.js';
 
 /**
  * What a built thing costs to draw, where its builder can say.
@@ -24,9 +25,13 @@ import { riverCost } from '../../../app/src/builders/river-plan.js';
  * water and its grass are as heavy as a dozen models. A builder that knows
  * what it draws says so here, by its name: `triangles`, `calls` (drawing
  * instructions), `textures` (pictures from app/assets/textures) and, if it
- * loads a model itself, `model`.
+ * loads a model itself, `model` (or `models`, if it loads several).
  */
-const BUILT = { ...riverCost() };
+const BUILT = { ...riverCost(), ...streetCost() };
+
+/** The triangles of the models a built thing loads for itself. */
+const loadedTriangles = (library, cost) =>
+  [cost.model, ...(cost.models ?? [])].reduce((sum, id) => sum + (library.models[id]?.triangles ?? 0), 0);
 
 /** Everything in the land and the lesson that is built by a builder that says what it costs. */
 function builtThings(resolvedStage, lesson) {
@@ -277,11 +282,11 @@ export const RULES = [
       // Things built by a builder that says what it draws (the river). One
       // that loads a model of its own is that model's triangles as well.
       const built = builtThings(resolvedStage, lesson)
-        .reduce((sum, { cost }) => sum + cost.triangles + (library.models[cost.model]?.triangles ?? 0), 0);
+        .reduce((sum, { cost }) => sum + cost.triangles + loadedTriangles(library, cost), 0);
       // And drawn again for the shadow map if it throws a shadow.
       const builtCasting = resolvedStage.shadows === false ? 0 : builtThings(resolvedStage, lesson)
         .filter(({ thing }) => thing.castShadow !== false)
-        .reduce((sum, { cost }) => sum + cost.triangles + (library.models[cost.model]?.triangles ?? 0), 0);
+        .reduce((sum, { cost }) => sum + cost.triangles + loadedTriangles(library, cost), 0);
 
       const geometry = placed + forest + grass + crops + stood + built;
 
@@ -359,7 +364,7 @@ export const RULES = [
       // What the built things bring with them: a model one loads itself, the
       // model another stands in many places, and the pictures they are drawn with.
       for (const { cost } of builtThings(resolvedStage, lesson)) {
-        add(library.models[cost.model]);
+        for (const id of [cost.model, ...(cost.models ?? [])]) add(library.models[id]);
         for (const picture of cost.textures ?? []) add(library.textures[picture]);
       }
       for (const prop of resolvedStage.props ?? []) if (prop.build === 'planted') add(library.models[prop.params?.model]);

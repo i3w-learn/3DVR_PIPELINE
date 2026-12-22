@@ -307,7 +307,10 @@ owner before the affected lesson is built:
 1. **LKG-EVS Chapter 4** is titled *"Awareness Road Safety"* but its only topic
    is *"Healthy food and Unhealthy food"*. Either a road-safety topic is
    missing or the chapter is mis-titled. The plan below builds the food topic
-   and flags the chapter.
+   and flags the chapter. The road-safety topic the title promises is built
+   too, as `evs-lkg-road-safety` (footpath, traffic light, zebra crossing,
+   crossing with a grown-up), and is what the Street land opens; it is not a
+   row in the map below until the curriculum owner says where it belongs.
 2. **NUR-EVS → A Visit to the School** is already built in this repo as an
    **LKG** lesson (`gk-lkg-school-tour`). The curriculum places it in Nursery.
    Re-target it; it is a rename, not a rebuild.

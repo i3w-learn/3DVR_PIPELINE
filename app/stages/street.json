@@ -1,5 +1,6 @@
 {
   "id": "street",
+  "_comment": "One corner of a street, for the road safety lesson. The child sits on the footpath at 0 0 0 and looks across the road, which runs from left to right: a zebra crossing straight ahead, the traffic light on the far footpath to the right of it, three shops across the road and two behind. The road and the footpaths are `path`s; the kerbs and the paint are `streetworks` (app/src/builders/street.js); the light, the car, the auto, the bus, the girl and her mother are `streetlife` (app/src/builders/streetlife.js), and `acts` is what happens on each step of the lesson, in step order. Where everything stands is `streetPlan` in app/src/builders/street-plan.js. WRITTEN BY tools/build/roadsafety.js: change the place there, not here.",
   "sky": {
     "hdri": "field.jpg",
     "intensity": 0.4
@@ -12,9 +13,10 @@
     "repeat": 80
   },
   "sun": {
-    "position": "5 14 -6",
+    "position": "6 14 7",
     "color": "#fff3e0",
-    "intensity": 2.1
+    "intensity": 2.1,
+    "_comment": "High, behind the child and to the right: the shop fronts across the road, the side of every vehicle and the faces of people coming over the crossing are all in the light, and shadows fall away from the child."
   },
   "light": {
     "sky": "#dfe9ef",
@@ -23,74 +25,76 @@
   },
   "fog": {
     "color": "#d3dfe8",
-    "near": 40,
-    "far": 140
+    "near": 26,
+    "far": 95,
+    "_comment": "A town's haze: a vehicle coming up the road is seen growing out of it, and not appearing."
   },
   "shadows": true,
   "shadow": {
-    "extent": 24,
-    "mapSize": 2048,
-    "centre": "0 0 -14",
-    "_comment": "The street runs away from the child: the box is centred fourteen metres down it."
+    "extent": 16,
+    "mapSize": 1024,
+    "centre": "0 0 -5",
+    "_comment": "A box from the shops behind the child to the shops across the road, and a map a quarter the size of the one this street had: the shadows are those of buildings and of two people, and the headset was short of breath."
   },
   "start": {
-    "position": "0 1.2 3.5",
+    "position": "0 1.2 0",
     "facing": 0
   },
   "props": [
     {
-      "build": "treeline",
-      "position": "0 0 -16",
-      "rotation": "0 0 0",
+      "build": "path",
+      "position": "0 0 -5.8",
+      "rotation": "0 90 0",
       "contact": false,
       "params": {
-        "model": "realoakfar",
-        "count": 30,
-        "inner": 40,
-        "outer": 100,
-        "arc": 360,
-        "facing": 0,
-        "height": 11.5,
-        "seed": 73
-      },
-      "castShadow": false
+        "length": 112,
+        "width": 5.2,
+        "kerb": 0,
+        "surface": "asphalt",
+        "repeat": 43
+      }
     },
     {
       "build": "path",
-      "position": "0 0 -12",
+      "position": "0 0.12 0.6",
+      "rotation": "0 90 0",
+      "contact": false,
+      "params": {
+        "length": 60,
+        "width": 7.6,
+        "kerb": 0,
+        "surface": "paving",
+        "repeat": 30,
+        "tint": "#c4b8a4"
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0.12 -9.8",
+      "rotation": "0 90 0",
+      "contact": false,
+      "params": {
+        "length": 60,
+        "width": 2.8,
+        "kerb": 0,
+        "surface": "paving",
+        "repeat": 30,
+        "tint": "#c4b8a4"
+      }
+    },
+    {
+      "build": "streetworks",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "lamps": "-14.4 -8.75 1, 9 -2.85 -1"
+      }
+    },
+    {
+      "build": "building",
+      "position": "-11.3 0 -15.9",
       "rotation": "0 0 0",
-      "contact": false,
-      "params": {
-        "length": 44,
-        "width": 6.5,
-        "kerb": 0.14,
-        "surface": "asphalt",
-        "repeat": 11,
-        "kerbColor": "#b9b4a8"
-      }
-    },
-    {
-      "build": "building",
-      "position": "-9.2 0 -5",
-      "rotation": "0 90 0",
-      "contact": false,
-      "params": {
-        "floors": 2,
-        "width": 10,
-        "depth": 7,
-        "floorHeight": 2.9,
-        "windows": 4,
-        "veranda": true,
-        "sign": "KIRANA STORE",
-        "wall": "#f2e6cd",
-        "trim": "#8c3b2a",
-        "roof": "#cfc7b4"
-      }
-    },
-    {
-      "build": "building",
-      "position": "-9.2 0 -17",
-      "rotation": "0 90 0",
       "contact": false,
       "params": {
         "floors": 2,
@@ -102,13 +106,15 @@
         "sign": "CLINIC",
         "wall": "#e8eee4",
         "trim": "#2f6b52",
-        "roof": "#cfc7b4"
+        "roof": "#cfc7b4",
+        "doors": false,
+        "hallLamp": false
       }
     },
     {
       "build": "building",
-      "position": "9.2 0 -8",
-      "rotation": "0 -90 0",
+      "position": "0 0 -15.9",
+      "rotation": "0 0 0",
       "contact": false,
       "params": {
         "floors": 2,
@@ -117,16 +123,18 @@
         "floorHeight": 2.9,
         "windows": 4,
         "veranda": true,
-        "sign": "POST OFFICE",
-        "wall": "#efe3d6",
-        "trim": "#7a4a8c",
-        "roof": "#cfc7b4"
+        "sign": "KIRANA STORE",
+        "wall": "#f2e6cd",
+        "trim": "#8c3b2a",
+        "roof": "#cfc7b4",
+        "doors": false,
+        "hallLamp": false
       }
     },
     {
       "build": "building",
-      "position": "9.2 0 -21",
-      "rotation": "0 -90 0",
+      "position": "11.3 0 -15.9",
+      "rotation": "0 0 0",
       "contact": false,
       "params": {
         "floors": 2,
@@ -135,20 +143,44 @@
         "floorHeight": 2.9,
         "windows": 4,
         "veranda": true,
-        "sign": "BANK",
-        "wall": "#e9ecf0",
-        "trim": "#2f4f7a",
-        "roof": "#cfc7b4"
+        "sign": "POST OFFICE",
+        "wall": "#efe3d6",
+        "trim": "#7a4a8c",
+        "roof": "#cfc7b4",
+        "doors": false,
+        "hallLamp": false
       }
     },
     {
       "build": "building",
-      "position": "0 0 -38",
-      "rotation": "0 0 0",
+      "position": "-6.1 0 9.3",
+      "rotation": "0 180 0",
       "contact": false,
+      "castShadow": false,
       "params": {
-        "floors": 1,
-        "width": 16,
+        "floors": 2,
+        "width": 11,
+        "depth": 7,
+        "floorHeight": 2.9,
+        "windows": 4,
+        "veranda": true,
+        "sign": "BANK",
+        "wall": "#e9ecf0",
+        "trim": "#2f4f7a",
+        "roof": "#cfc7b4",
+        "doors": false,
+        "hallLamp": false
+      }
+    },
+    {
+      "build": "building",
+      "position": "6.1 0 9.3",
+      "rotation": "0 180 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "floors": 2,
+        "width": 11,
         "depth": 7,
         "floorHeight": 2.9,
         "windows": 4,
@@ -156,88 +188,104 @@
         "sign": "BUS STAND",
         "wall": "#f2ece0",
         "trim": "#8e3047",
-        "roof": "#cfc7b4"
+        "roof": "#cfc7b4",
+        "doors": false,
+        "hallLamp": false
       }
     },
     {
-      "build": "avenue",
-      "position": "0 0 -1",
+      "build": "building",
+      "position": "-22.6 0 -16.5",
       "rotation": "0 0 0",
       "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 32,
-        "offset": 4.15,
-        "spacing": 8,
-        "bare": true
+        "floors": 3,
+        "width": 12,
+        "depth": 7,
+        "floorHeight": 2.9,
+        "windows": 4,
+        "veranda": false,
+        "wall": "#e9dcc4",
+        "trim": "#7a5a3a",
+        "roof": "#c9c0ae",
+        "doors": false,
+        "hallLamp": false
+      }
+    },
+    {
+      "build": "building",
+      "position": "22.6 0 -16.5",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "floors": 1,
+        "width": 12,
+        "depth": 7,
+        "floorHeight": 2.9,
+        "windows": 4,
+        "veranda": false,
+        "wall": "#dfe6ea",
+        "trim": "#3f6a86",
+        "roof": "#c9c0ae",
+        "doors": false,
+        "hallLamp": false
+      }
+    },
+    {
+      "build": "building",
+      "position": "-18.6 0 9.9",
+      "rotation": "0 180 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "floors": 1,
+        "width": 12,
+        "depth": 7,
+        "floorHeight": 2.9,
+        "windows": 4,
+        "veranda": false,
+        "wall": "#ece4d2",
+        "trim": "#6b7a3a",
+        "roof": "#c9c0ae",
+        "doors": false,
+        "hallLamp": false
+      }
+    },
+    {
+      "build": "building",
+      "position": "18.6 0 9.9",
+      "rotation": "0 180 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "floors": 3,
+        "width": 12,
+        "depth": 7,
+        "floorHeight": 2.9,
+        "windows": 4,
+        "veranda": false,
+        "wall": "#eadfd8",
+        "trim": "#8a4a3a",
+        "roof": "#c9c0ae",
+        "doors": false,
+        "hallLamp": false
       }
     },
     {
       "model": "realpalm",
-      "position": "-4.15 0.08 -1.00",
-      "rotation": "0 23 0",
-      "scale": "0.80 0.80 0.80",
-      "contact": false
-    },
-    {
-      "model": "realpalm",
-      "position": "4.15 0.08 -5.00",
-      "rotation": "0 58 0",
-      "scale": "0.86 0.86 0.86",
-      "contact": false
-    },
-    {
-      "model": "realpalm",
-      "position": "-4.15 0.08 -9.00",
+      "position": "6.6 0.14 -10.4",
       "rotation": "0 211 0",
-      "scale": "0.82 0.82 0.82",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realpalm",
-      "position": "4.15 0.08 -13.00",
-      "rotation": "0 260 0",
-      "scale": "0.74 0.74 0.74",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realpalm",
-      "position": "-4.15 0.08 -17.00",
-      "rotation": "0 329 0",
       "scale": "0.85 0.85 0.85",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realpalm",
-      "position": "4.15 0.08 -21.00",
-      "rotation": "0 123 0",
-      "scale": "0.77 0.77 0.77",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realpalm",
-      "position": "-4.15 0.08 -25.00",
-      "rotation": "0 350 0",
-      "scale": "0.81 0.81 0.81",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realpalm",
-      "position": "4.15 0.08 -29.00",
-      "rotation": "0 167 0",
-      "scale": "0.76 0.76 0.76",
-      "contact": false,
       "castShadow": false
     },
     {
       "build": "stall",
-      "position": "-2.6 0 -10.5",
-      "rotation": "0 62 0",
+      "position": "-8.4 0.14 -10.25",
+      "rotation": "0 0 0",
       "contact": false,
+      "castShadow": false,
       "params": {
         "awning": "#c8402f",
         "goods": "#e8872b, #d9433a, #7fae3e, #f0c93a",
@@ -245,36 +293,13 @@
       }
     },
     {
-      "build": "stall",
-      "position": "2.6 0 -13.5",
-      "rotation": "0 -58 0",
+      "build": "streetlife",
+      "position": "0 0 0",
       "contact": false,
+      "castShadow": false,
       "params": {
-        "awning": "#2f7a5a",
-        "goods": "#8a4fa0, #c9d44a, #e05a3a, #f2f0e6",
-        "seed": 2
+        "acts": "hello footpath road red yellow green zebra look cross done"
       }
-    },
-    {
-      "build": "streetlamp",
-      "position": "-3.5 0 -10",
-      "rotation": "0 0 0",
-      "contact": false,
-      "params": {}
-    },
-    {
-      "build": "streetlamp",
-      "position": "3.5 0 -2",
-      "rotation": "0 180 0",
-      "contact": false,
-      "params": {}
-    },
-    {
-      "build": "streetlamp",
-      "position": "3.5 0 -22",
-      "rotation": "0 180 0",
-      "contact": false,
-      "params": {}
     }
   ]
 }

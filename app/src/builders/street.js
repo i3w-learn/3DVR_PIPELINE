@@ -13,6 +13,7 @@
  */
 
 import { seeded } from './random.js';
+import { streetPlan } from './street-plan.js';
 import { direct, hazed, place, rod, roundParts } from './terrain.js';
 
 /**
@@ -82,7 +83,24 @@ AFRAME.registerComponent('stall', {
   },
 });
 
-/** A street lamp: a post, an arm, a lantern. */
+/**
+ * A street lamp: a post, an arm, a lantern. It stands at `x 0 z`, and its
+ * arm reaches out along z, towards +z if `out` is 1 and -z if it is -1.
+ */
+function lampParts(h, post, lamp, x = 0, z = 0, out = 0) {
+  // Left to itself (`out` 0) the arm reaches along +x, as it always did.
+  const reach = (far) => (out ? [x, z + out * far] : [x + far, z]);
+  const [ax, az] = reach(0.9), [lx, lz] = reach(0.95);
+  const turned = out ? { ry: Math.PI / 2 } : {};
+  return [
+    { geometry: new THREE.CylinderGeometry(0.11, 0.15, 0.5, 8), matrix: place(x, 0.25, z), color: post },
+    rod([x, 0.5, z], [x, h, z], 0.055, post, 6),
+    rod([x, h, z], [ax, h + 0.18, az], 0.04, post, 5),
+    { geometry: new THREE.BoxGeometry(0.42, 0.13, 0.26), matrix: place(lx, h + 0.1, lz, turned), color: post },
+    { geometry: new THREE.BoxGeometry(0.34, 0.06, 0.2), matrix: place(lx, h + 0.01, lz, turned), color: lamp },
+  ];
+}
+
 AFRAME.registerComponent('streetlamp', {
   schema: {
     height: { type: 'number', default: 4.6 },
@@ -95,13 +113,82 @@ AFRAME.registerComponent('streetlamp', {
   parts() {
     const { height: h, post, lamp } = this.data;
     this.spots.push({ x: 0, z: 0, r: 0.4 });
-    return [
-      { geometry: new THREE.CylinderGeometry(0.11, 0.15, 0.5, 8), matrix: place(0, 0.25, 0), color: post },
-      rod([0, 0.5, 0], [0, h, 0], 0.055, post, 6),
-      rod([0, h, 0], [0.9, h + 0.18, 0], 0.04, post, 5),
-      { geometry: new THREE.BoxGeometry(0.42, 0.13, 0.26), matrix: place(0.95, h + 0.1, 0), color: post },
-      { geometry: new THREE.BoxGeometry(0.34, 0.06, 0.2), matrix: place(0.95, h + 0.01, 0), color: lamp },
-    ];
+    return lampParts(h, post, lamp);
+  },
+});
+
+/**
+ * What is laid on and beside the road of the road safety lesson: the kerb
+ * stones along both footpaths, the white paint (the bars of the zebra
+ * crossing, the line each lane stops at, the broken line down the middle)
+ * and two lamp posts. One mesh, however much of it there is.
+ *
+ * Where everything goes is `streetPlan` (street-plan.js), which the traffic
+ * light and the people read too. The road and the two footpaths themselves
+ * are three `path`s in the place's file; this lies on them.
+ *
+ * Near the crossing the kerb stones are painted yellow and black by turns,
+ * as they are in an Indian town: it is how a driver, and a child, sees
+ * where the road ends. At the bars there is no stone but a small slope, so
+ * that nobody steps down off a ledge to cross.
+ */
+AFRAME.registerComponent('streetworks', {
+  schema: {
+    paint: { type: 'color', default: '#eceae2' },
+    stone: { type: 'color', default: '#b9b4a8' },
+    /** Lamp posts, as "x z way" each (way: 1 if its arm reaches towards the child's side, -1 away), with commas between. */
+    lamps: { type: 'string', default: '' },
+  },
+
+  ...direct,
+
+  parts() {
+    const { paint, stone, lamps } = this.data;
+    const { walk, road, zebra } = streetPlan();
+    const parts = [];
+    const box = (w, h, d, x, y, z, color, turned) => parts.push({ geometry: new THREE.BoxGeometry(w, h, d), matrix: place(x, y, z, turned), color });
+
+    // The kerb stones, on the road's side of each footpath's edge.
+    const STONE = { wide: 0.2, high: walk.high + 0.02, long: 2, painted: 14 };
+    for (const [edge, side] of [[road.from, -1], [road.to, 1]]) {
+      const z = edge + side * (STONE.wide / 2);
+      for (const way of [-1, 1]) {
+        // Painted stones from the bars out to fourteen metres, then one plain run to the footpath's end.
+        let from = way < 0 ? zebra.left : zebra.right;
+        for (let i = 0; Math.abs(from) < STONE.painted; i += 1, from += way * STONE.long) {
+          box(STONE.long, STONE.high, STONE.wide, from + way * STONE.long / 2, STONE.high / 2, z, i % 2 ? '#2a2c30' : '#f2c230');
+        }
+        const far = walk.near.long - Math.abs(from);
+        box(far, STONE.high, STONE.wide, from + way * far / 2, STONE.high / 2, z, stone);
+      }
+      // At the bars: a slope from the road up to the footpath.
+      const run = 0.34;
+      box(zebra.right - zebra.left, 0.03, Math.hypot(run, walk.high), 0, walk.high / 2, edge + side * run / 2, stone, { rx: side * Math.atan2(walk.high, run) });
+    }
+
+    // Paint lies a little above the road, clear of it: two sheets at one height flicker.
+    const high = 0.04, thick = 0.012;
+    for (const z of zebra.bars) box(zebra.right - zebra.left, thick, zebra.bar, 0, high, z, paint);
+    // The line each lane stops at: on the right for the near lane, whose traffic comes from the right.
+    const { near, far } = road.lanes;
+    const lane = Math.abs(road.middle - road.from) - 0.25;
+    box(0.3, thick, lane, -near.way * zebra.stop, high, near.z, paint);
+    box(0.3, thick, lane, -far.way * zebra.stop, high, far.z, paint);
+    // The broken line down the middle: two metres of paint, two and a half of gap. None across the bars.
+    for (const way of [-1, 1]) {
+      for (let x = zebra.stop + 0.9; x < road.long - 2; x += 4.5) box(2, thick, 0.14, way * (x + 1), high, road.middle, paint);
+    }
+
+    // The lamp posts stand on the footpaths, so their feet are a kerb's height up.
+    for (const each of lamps.split(',').map((one) => one.trim().split(/\s+/).map(Number)).filter((one) => one.length === 3)) {
+      const [x, z, out] = each;
+      for (const part of lampParts(4.6, '#3c464d', '#fff1c4', x, z, out)) {
+        part.matrix.premultiply(new THREE.Matrix4().makeTranslation(0, walk.high, 0));
+        parts.push(part);
+      }
+    }
+
+    return parts;
   },
 });
 

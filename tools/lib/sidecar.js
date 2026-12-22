@@ -125,6 +125,11 @@ export async function readSidecar(id) {
     from: typeof data.from === 'string' ? data.from : null,
     /** Collapse a static model's many meshes into one per material. */
     join: data.join === true,
+    // Keep only the picture of each material's colour, and drop the pictures of
+    // how rough, how metal and how dented it is: for a copy seen from far off.
+    colourOnly: data.colourOnly === true,
+    // The longest edge a picture may keep, in dots, where the usual 1024 is more than the copy needs.
+    textureEdge: typeof data.textureEdge === 'number' && data.textureEdge > 0 ? data.textureEdge : null,
     inPlace: Array.isArray(data.inPlace) ? data.inPlace : null,
     // Degrees below horizontal to hang a T-posed figure's arms at; ~72 is relaxed.
     armsDown: typeof data.armsDown === 'number' ? data.armsDown : null,
