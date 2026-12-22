@@ -1,0 +1,44 @@
+{
+  "id": "badalsair",
+  "_comment": "A ride on a cloud, up in the night sky ('badal sair'). Made for 'Twinkle Twinkle Little Star'. The child starts on the flat mud roof of a village house at night; a soft cloud slides in under them and carries them gently up, through a thin layer of cloud, into the open sky over a sea of moonlit clouds, which then drifts slowly by under them. All of it (the roof and its village, the child's own cloud, the rise, the cloud sea) is built and moved by one prop, `cloudride` (app/src/builders/skyride.js): the child is never moved, the world is. There is no ground and no fog here: the roof has its own floor, and the clouds fade into the night by themselves. The night itself is the lesson's (skytime, starnight): this stage on its own is the same ride under a grey day sky. No shadows: nothing up here has anything to throw one on.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "Painted over at night by the lesson's sky."
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "At night the lesson's sky turns this light into pale moonlight from the moon's side: it lights the roof and the word cards."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#a8926e",
+    "intensity": 0.27
+  },
+  "shadows": false,
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "cloudride",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "_comment": "The ride. `speed` is how fast the cloud sea drifts by, in metres a second, and `heading` which way the child flies, in degrees to the right of straight ahead (the clouds, and the star's sparkles, go the other way: back and to the left). `deep` is how far below the child's feet the folds of the cloud sea lie. `lamps` are two small lamps just in front of the lesson's word cards, which the moon alone leaves grey: they reach about a metre and a half and light nothing else. `hover` is how many metres the lesson's cards ride up and down.",
+      "params": {
+        "speed": 1.2,
+        "heading": 40,
+        "deep": 9,
+        "lamps": "-0.15 1.56 -4.55, 2.45 1.56 -4.55",
+        "lampLight": 3.2,
+        "lampReach": 1.7,
+        "hover": 0.014
+      }
+    }
+  ]
+}

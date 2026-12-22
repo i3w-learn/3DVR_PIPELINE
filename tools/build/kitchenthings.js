@@ -237,6 +237,9 @@ const { steps, add: step } = stepsFor(LESSON, tables, old);
 for (const each of STEPS) {
   const key = each.act[0].toUpperCase() + each.act.slice(1);
   const words = sign[each.seat === 'hello' ? 'hello' : each.seat](key, each.word, each.hindi, each.colour);
+  // Thin letters. The child stands an arm's length from these names, and letters deeper than they
+  // are tall (the helper's 0.26 m, made for names twenty steps off) showed as long slabs seen from below.
+  for (const w of words) if (w.build === 'letter3d') w.params.depth = each.seat === 'hello' ? 0.07 : 0.035;
   objects.push(...words);
   const seat = SEATS[each.seat];
   step(each.say, each.length, { show: [...words.map((w) => w.id), ...MORE[each.act]], stand: at(seat.x, 0, seat.z) });

@@ -127,7 +127,7 @@ const PARROT = {
 };
 
 /** Sizes, in metres tall: a little over life, so each reads from the child's place. */
-const TALL = { dog: 0.82, cat: 0.48, rabbit: 0.6, parrot: 0.5, fish: 0.12, doctor: 1.7, carrot: 0.3 };
+const TALL = { dog: 0.82, cat: 0.56, rabbit: 0.76, parrot: 0.5, fish: 0.12, doctor: 1.7, carrot: 0.3 };
 
 /** Models whose own front is not +z: degrees to add to every way they are turned. */
 const FLIP = {};
@@ -162,18 +162,18 @@ const THINGS = {
   helloDog: animal('helloDog', 'realdog', TALL.dog, [-0.55, 0, -3.2], { moves: DOG, ...standing([-0.55, 0, -3.2], 25) }),
   dog: animal('dog', 'realdog', TALL.dog, [-2.8, 0, -5.8], { moves: DOG, calls: 4.6, ...walkTo([-2.8, 0, -5.8], [-0.2, 0, -3.3], 0.3, 3.3, 10) }, { sound: 'dog.mp3' }),
   // The cat's own clip is a cat sitting and washing, not walking: it is there, doing that, as it is named.
-  cat: thing(library, 'cat', need('realcat'), { x: 0.25, z: -3.05 }, TALL.cat, -10, { contact: false, arrive: 'fade', clip: 'Take 001', sound: 'cat.mp3' }),
+  cat: thing(library, 'cat', need('realcat'), { x: 0.2, z: -2.8 }, TALL.cat, -10, { contact: false, arrive: 'fade', clip: 'Take 001', sound: 'cat.mp3' }),
   rabbit: animal('rabbit', 'realrabbit', TALL.rabbit, [-1.9, 0, -4.8], {
     moves: RABBIT,
     play: [{ t: 0, move: 'sit' }, { t: 0.3, move: 'hop', fade: 0.2 }, { t: 2.8, move: 'sit', fade: 0.3 }, { t: 3.4, move: 'eat', fade: 0.3 }],
     path: [
       { t: 0, at: [-1.9, 0, -4.8], stop: true, yaw: 45 },
       { t: 0.3, at: [-1.9, 0, -4.8], stop: true, yaw: 45 },
-      { t: 2.8, at: [-0.15, 0, -3.25], stop: true, yaw: 45 },
-      { t: 3.4, at: [-0.15, 0, -3.25], stop: true, yaw: 60 },
+      { t: 2.8, at: [-0.15, 0, -2.9], stop: true, yaw: 45 },
+      { t: 3.4, at: [-0.15, 0, -2.9], stop: true, yaw: 60 },
     ],
   }),
-  carrot: { id: 'carrot', model: need('realcarrot2'), position: at(0.12, 0.03, -3.1), rotation: '90 0 -30', scale: at(TALL.carrot / library.realcarrot2.height, TALL.carrot / library.realcarrot2.height, TALL.carrot / library.realcarrot2.height), contact: false, arrive: 'pop' },
+  carrot: { id: 'carrot', model: need('realcarrot2'), position: at(0.14, 0.03, -2.74), rotation: '90 0 -30', scale: at(TALL.carrot / library.realcarrot2.height, TALL.carrot / library.realcarrot2.height, TALL.carrot / library.realcarrot2.height), contact: false, arrive: 'pop' },
   parrot: animal('parrot', 'realparrot', TALL.parrot, [7, 4, -10], {
     moves: PARROT, bank: 0.5, calls: 4.6,
     play: [{ t: 0, move: 'fly' }, { t: 3.2, move: 'fold', fade: 0.15 }, { t: 3.75, move: 'sit', fade: 0.2 }],
@@ -299,7 +299,8 @@ if (STEPS.map((step) => step.act).join(' ') !== ACTS.join(' ')) throw new Error(
 
 const font = await loadFont();
 const tables = await loadTables();
-const sign = signs(font, plan.sign);
+// The small ones (the cat, the rabbit and its carrot) sit a step nearer the child than the dog does, and the Hindi card is bigger than petcare-plan.js has it: all three were too small to make out.
+const sign = signs(font, { ...plan.sign, hindi: { y: 1.92, height: 0.66 } });
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 const objects = Object.values(THINGS);

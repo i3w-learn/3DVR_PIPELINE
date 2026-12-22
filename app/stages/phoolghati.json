@@ -1,0 +1,560 @@
+{
+  "id": "phoolghati",
+  "_comment": "A valley of flowers under snow mountains (फूलों की घाटी), for the poem \"तितली रानी\". The child stands on an earth trail in a meadow thick with real flowers: drifts of daisies, purple flowers and marsh marigolds, and in front a hibiscus bush, a tall sunflower and a big marigold. A broad slow stream with reeds, water lilies and a long plank footbridge runs across behind them; beyond it sunflowers and field after field of flowers in bloom to the foot of the hills, with more fields to the left, the right and behind; spring oaks; five snow peaks round the sky. The ground is a meadow gold with small yellow flowers, not green. Sun low on the left for dark shadows. No lawn and no drawn hills. WRITTEN BY tools/build/kavitatitli.js: change the place there, not here.",
+  "sky": {
+    "hdri": "beach.jpg",
+    "intensity": 0.5,
+    "turn": 30
+  },
+  "ground": {
+    "color": "earth_color.jpg",
+    "normal": "earth_normal.jpg",
+    "rough": "earth_rough.jpg",
+    "ao": "earth_ao.jpg",
+    "repeat": 34,
+    "patches": 0.5,
+    "dry": "#ffffff"
+  },
+  "sun": {
+    "position": "-9 8.5 4.5",
+    "color": "#fff1d8",
+    "intensity": 2.5,
+    "_comment": "On the child's left: dark shadows to the right."
+  },
+  "light": {
+    "sky": "#e4ecf4",
+    "ground": "#8a7050",
+    "intensity": 0.26
+  },
+  "fog": {
+    "color": "#dfe6ec",
+    "near": 90,
+    "far": 420
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 12,
+    "mapSize": 3072,
+    "centre": "0 0 -3.4",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.1 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 120,
+        "inner": 48,
+        "height": 3,
+        "texture": "earth",
+        "repeat": 34,
+        "matte": true,
+        "tint": "#d9c23a",
+        "seed": 8,
+        "segments": 48
+      }
+    },
+    {
+      "model": "realhibiscus",
+      "position": "-1.3 0 -2.6",
+      "scale": "3.2 3.2 3.2",
+      "contact": false
+    },
+    {
+      "model": "realsunflower",
+      "position": "1.2 0 -2.9",
+      "rotation": "0 200 0",
+      "contact": false
+    },
+    {
+      "model": "realgenda",
+      "position": "0.05 0 -2.1",
+      "scale": "2 2 2",
+      "contact": false
+    },
+    {
+      "build": "path",
+      "position": "0 0 0.25",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 34,
+        "width": 1.5,
+        "kerb": 0,
+        "surface": "earth",
+        "repeat": 14,
+        "tint": "#b98f68"
+      }
+    },
+    {
+      "build": "path",
+      "position": "-4.3 0 -6.6",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 13.6,
+        "width": 1.2,
+        "kerb": 0,
+        "surface": "earth",
+        "repeat": 9,
+        "tint": "#b98f68"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realdaisies",
+        "spots": "0.91 -3.76 1.74 212, -1.28 -3.56 1.70 260, -0.66 -3.50 1.41 64, -0.23 -3.56 1.60 111, 0.04 -3.40 1.59 270, 0.33 -3.58 1.61 284, 0.90 -3.49 1.60 284, 1.15 -3.58 1.66 185, 2.42 -3.35 1.23 76, -2.01 -2.94 1.73 194, -1.69 -3.08 1.55 53, -1.09 -3.08 1.70 162, -0.93 -2.91 1.70 284, -0.25 -2.97 1.18 335, 0.06 -3.00 1.60 268, 0.60 -3.00 1.46 97, 0.89 -2.93 1.54 20, 1.58 -2.93 1.63 34, 1.98 -3.05 1.55 314, -2.75 -2.69 1.25 99, -1.97 -2.54 1.19 103, -1.60 -2.75 1.38 310, -0.73 -2.49 1.26 276, -0.23 -2.58 1.37 169, 0.19 -2.63 1.58 101, 0.49 -2.64 1.20 331, 0.76 -2.60 1.31 328, 1.56 -2.60 1.19 88, 2.64 -2.78 1.43 187, -2.55 -2.16 1.39 356, -1.96 -2.26 1.41 102, -1.48 -2.13 1.39 104, -1.30 -2.19 1.23 166, -0.78 -2.14 1.34 253, -0.29 -2.11 1.34 263, 0.58 -2.35 1.66 306, 0.88 -2.30 1.25 156, 1.22 -2.30 1.23 22, -2.33 -1.94 1.42 302, -2.00 -1.84 1.66 158, -1.64 -1.65 1.19 79, -1.11 -1.84 1.23 102, -0.66 -1.93 1.19 37, -0.34 -1.84 1.25 86, -0.12 -1.64 1.44 71, 0.54 -1.85 1.28 175, 0.95 -1.72 1.31 284, 1.24 -1.84 1.70 271, 1.60 -1.77 1.25 45, 2.63 -1.69 1.53 251, -1.32 -1.38 1.24 194, -0.87 -1.42 1.53 29, -0.52 -1.24 1.56 114, -0.07 -1.35 1.73 47, 0.34 -1.44 1.63 40, -2.00 1.32 1.64 193, -2.94 1.72 1.61 351, -2.66 1.78 1.16 14, -1.78 1.86 1.14 304, -1.35 1.67 1.14 248, -0.98 1.60 1.36 15, -0.13 1.69 1.25 311, 0.46 1.82 1.30 272, -0.97 2.31 1.43 208, 4.71 -1.21 1.14 27, 5.28 -1.27 1.26 171, 5.78 -1.14 1.67 277, 6.25 -1.26 1.57 346, 6.84 -1.38 1.47 20, 5.01 -0.89 1.47 202, 6.18 -0.79 1.66 228, -8.57 -3.11 1.33 134, -7.72 -2.87 1.76 307, -7.55 -3.05 1.22 291, -6.69 -2.75 1.26 102, -6.24 -2.85 1.64 118, -5.72 -2.74 1.62 64, -8.73 -2.46 1.34 170, -8.07 -2.35 1.71 59, -7.43 -2.40 1.24 217, -6.94 -2.39 1.41 78, -5.89 -2.60 1.70 307, -5.40 -2.33 1.51 236, -8.57 -1.52 1.35 91, -7.87 -1.50 1.61 296, -7.45 -1.52 1.38 297, -6.51 -1.92 1.68 259, -6.26 -1.60 1.53 256, 7.87 -4.16 1.39 300, 7.20 -3.69 1.48 305, 8.00 -3.79 1.75 225, 8.58 -3.61 1.71 277, 6.58 -3.03 1.35 76, 7.38 -3.21 1.68 132, 7.63 -3.33 1.24 276, 8.60 -3.00 1.69 286, 9.04 -2.95 1.61 261, 6.82 -2.38 1.57 8, 7.18 -2.35 1.70 68, 8.02 -2.53 1.53 198, 8.25 -2.72 1.49 181, 8.86 -2.50 1.22 68, 7.20 -1.80 1.24 163, 7.68 -2.13 1.59 272, 6.83 1.47 1.51 9, 5.35 1.68 1.66 71, 5.84 1.97 1.64 160, 6.62 1.91 1.66 287, 6.82 2.00 1.48 109, 7.44 1.69 1.26 270, 5.93 2.40 1.40 15, 7.11 2.36 1.14 299, -7.42 2.00 1.26 153, -7.18 2.08 1.52 8, -6.55 1.93 1.64 12, -5.64 1.99 1.63 282"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realmarigold",
+        "spots": "-2.67 -4.21 1.25 27, -2.53 -3.57 1.12 70, -3.08 -2.53 0.91 36, -2.92 -1.60 1.31 130, 3.71 -3.73 1.11 228, 4.76 -4.00 1.29 178, 3.76 -3.21 0.91 45, 4.60 -3.37 1.20 45, 3.32 -2.25 1.31 342, 3.71 -2.11 1.18 337"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realpurpleflower",
+        "spots": "-2.28 -4.93 1.59 191, -1.52 -5.09 1.66 184, -1.35 -4.91 2.10 214, -0.83 -5.14 2.00 279, -0.35 -5.04 1.98 270, -0.09 -4.96 1.45 34, 0.69 -5.18 2.00 34, 0.98 -4.93 1.93 228, 1.47 -4.93 1.82 81, 2.33 -4.90 1.51 328, 2.62 -5.01 2.08 108, -1.97 -4.78 1.66 19, -1.83 -4.57 1.71 39, -1.09 -4.48 1.65 132, -0.64 -4.72 2.00 252, -0.42 -4.45 1.92 153, 0.14 -4.48 2.10 184, 0.47 -4.45 2.05 38, 1.08 -4.49 1.64 302, 1.28 -4.54 2.16 305, 1.86 -4.75 1.79 300, 2.22 -4.66 1.78 156, 2.71 -4.74 1.67 168, 3.10 -4.61 1.97 204, -1.65 -4.34 1.68 79, -0.90 -4.19 1.94 102, -0.41 -4.19 1.62 73, 0.07 -4.35 2.06 48, 0.43 -4.17 1.78 71, 1.03 -4.26 1.51 213, 1.46 -4.12 1.63 240, 2.72 -4.33 1.89 324"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realsunflower",
+        "spots": "-0.92 -13.41 1.32 80, 0.49 -13.69 1.18 187, 4.29 -13.57 1.55 323, 4.96 -13.41 1.53 30, 6.17 -13.48 1.16 305, -3.04 -12.99 1.32 88, -1.91 -12.85 1.24 64, -0.54 -13.02 1.50 191, 0.83 -13.08 1.18 134, 2.55 -13.03 1.08 245, 3.54 -13.00 1.15 45, 3.97 -13.19 1.06 252, 6.07 -12.89 1.22 165, -8.16 -13.65 1.30 177, -9.62 -13.11 1.14 117, -8.47 -12.82 1.41 260, -6.93 -13.26 1.13 300, -5.78 3.37 0.81 315, -3.09 3.31 1.12 314, -0.06 3.37 0.99 273, 0.88 3.55 0.99 278, 4.07 3.61 0.95 66"
+      }
+    },
+    {
+      "build": "grassfield",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "count": 700,
+        "inner": 5,
+        "outer": 26,
+        "height": 0.4,
+        "seed": 5,
+        "avoid": [
+          "-17 0.25 1.1",
+          "-15 0.25 1.1",
+          "-13 0.25 1.1",
+          "-11 0.25 1.1",
+          "-9 0.25 1.1",
+          "-7 0.25 1.1",
+          "-5 0.25 1.1",
+          "-3 0.25 1.1",
+          "-1 0.25 1.1",
+          "1 0.25 1.1",
+          "3 0.25 1.1",
+          "5 0.25 1.1",
+          "7 0.25 1.1",
+          "9 0.25 1.1",
+          "11 0.25 1.1",
+          "13 0.25 1.1",
+          "15 0.25 1.1",
+          "17 0.25 1.1",
+          "-4.3 -1 0.85",
+          "-4.3 -2.6 0.85",
+          "-4.3 -4.2 0.85",
+          "-4.3 -5.800000000000001 0.85",
+          "-4.3 -7.4 0.85",
+          "-4.3 -9 0.85",
+          "-4.3 -10.600000000000001 0.85",
+          "-4.3 -12.200000000000001 0.85",
+          "-4.3 -13.8 0.85",
+          "-4.3 -15.4 0.85",
+          "-4.3 -17 0.85",
+          "-4.3 -18.6 0.85",
+          "-4.3 -20.200000000000003 0.85",
+          "-26 -9 3.6",
+          "-24 -9 3.6",
+          "-22 -9 3.6",
+          "-20 -9 3.6",
+          "-18 -9 3.6",
+          "-16 -9 3.6",
+          "-14 -9 3.6",
+          "-12 -9 3.6",
+          "-10 -9 3.6",
+          "-8 -9 3.6",
+          "-6 -9 3.6",
+          "-4 -9 3.6",
+          "-2 -9 3.6",
+          "0 -9 3.6",
+          "2 -9 3.6",
+          "4 -9 3.6",
+          "6 -9 3.6",
+          "8 -9 3.6",
+          "10 -9 3.6",
+          "12 -9 3.6",
+          "14 -9 3.6",
+          "16 -9 3.6",
+          "18 -9 3.6",
+          "20 -9 3.6",
+          "22 -9 3.6",
+          "24 -9 3.6",
+          "26 -9 3.6"
+        ]
+      }
+    },
+    {
+      "build": "waterbody",
+      "castShadow": false,
+      "contact": false,
+      "position": "0 0 -9",
+      "params": {
+        "shape": "river",
+        "length": 110,
+        "width": 6.4,
+        "color": "#2f7f96",
+        "flow": 0.12,
+        "mud": "#6a5338",
+        "rim": 0.5,
+        "trees": 2
+      }
+    },
+    {
+      "build": "plankbridge",
+      "position": "-4.3 0 -9",
+      "contact": false,
+      "params": {
+        "length": 7.9,
+        "width": 1.3,
+        "height": 0.3,
+        "ramp": 0.5,
+        "seed": 3
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realcattail",
+        "spots": "2.9 -12.35 0.8 20, -1.4 -12.399999999999999 0.9 80, 8.4 -12.399999999999999 0.9 140, -9.2 -12.35 0.85 200, 6.6 -5.7 0.8 250, -7.6 -5.6499999999999995 0.85 300, -2.2 -5.7 0.75 40, 10.4 -5.6499999999999995 0.85 110"
+      }
+    },
+    {
+      "build": "planted",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "cosyflowerb",
+        "spots": "0.4 -7 0.24 30 0.08, 1.5 -8.3 0.2 200 0.08, 3.6 -7.4 0.24 100 0.08, -1.9 -7.8 0.22 300 0.08, 5.6 -9.2 0.26 20 0.08, -0.6 -10.2 0.26 150 0.08, 2.6 -10.8 0.28 260 0.08, -7.4 -8.6 0.24 70 0.08, 8.2 -7.6 0.22 330 0.08, -9.6 -10.4 0.28 10 0.08"
+      }
+    },
+    {
+      "model": "realrocks",
+      "position": "-2.6 0 -5.45",
+      "rotation": "0 40 0",
+      "scale": "1.3 1.3 1.3",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "flowerbed",
+      "position": "0 -0.35 0",
+      "scale": "3.5 3.5 3.5",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "beds": [
+          "-0.29 -5.03 11.43 1.71"
+        ],
+        "bands": [
+          "#e5383b",
+          "#fbf7ee",
+          "#9457d6",
+          "#ff8a1f",
+          "#ff6fa8"
+        ],
+        "thick": 4,
+        "soil": "#6b6a2c",
+        "kerb": "#6b6a2c",
+        "leaf": "#ffd9e6",
+        "mirror": false,
+        "seed": 3
+      }
+    },
+    {
+      "build": "flowerbed",
+      "position": "0 -0.65 0",
+      "scale": "6.5 6.5 6.5",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "beds": [
+          "0.31 -4.08 9.85 1.45"
+        ],
+        "bands": [
+          "#ff6fa8",
+          "#e5383b",
+          "#fbf7ee",
+          "#9457d6",
+          "#ff8a1f",
+          "#ff6fa8"
+        ],
+        "thick": 0,
+        "soil": "#6b6a2c",
+        "kerb": "#6b6a2c",
+        "leaf": "#ffd9e6",
+        "mirror": false,
+        "seed": 7
+      }
+    },
+    {
+      "build": "flowerbed",
+      "position": "0 -0.90 0",
+      "scale": "9 9 9",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "beds": [
+          "-0.22 -4.32 9.33 1.40"
+        ],
+        "bands": [
+          "#9457d6",
+          "#ff8a1f",
+          "#fbf7ee",
+          "#ff6fa8",
+          "#e5383b",
+          "#fbf7ee",
+          "#9457d6"
+        ],
+        "thick": 0,
+        "soil": "#6b6a2c",
+        "kerb": "#6b6a2c",
+        "leaf": "#ffd9e6",
+        "mirror": false,
+        "seed": 11
+      }
+    },
+    {
+      "build": "flowerbed",
+      "position": "0 -0.60 0",
+      "scale": "6 6 6",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "beds": [
+          "-5.00 0.88 4.00 3.25"
+        ],
+        "bands": [
+          "#e5383b",
+          "#fbf7ee",
+          "#9457d6",
+          "#ff6fa8"
+        ],
+        "thick": 0,
+        "soil": "#6b6a2c",
+        "kerb": "#6b6a2c",
+        "leaf": "#ffd9e6",
+        "mirror": false,
+        "seed": 13
+      }
+    },
+    {
+      "build": "flowerbed",
+      "position": "0 -0.60 0",
+      "scale": "6 6 6",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "beds": [
+          "5.00 0.88 4.00 3.25"
+        ],
+        "bands": [
+          "#ff6fa8",
+          "#9457d6",
+          "#fbf7ee",
+          "#ff8a1f"
+        ],
+        "thick": 0,
+        "soil": "#6b6a2c",
+        "kerb": "#6b6a2c",
+        "leaf": "#ffd9e6",
+        "mirror": false,
+        "seed": 17
+      }
+    },
+    {
+      "build": "flowerbed",
+      "position": "0 -0.60 0",
+      "scale": "6 6 6",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "beds": [
+          "0.33 3.42 9.33 2.17"
+        ],
+        "bands": [
+          "#fbf7ee",
+          "#ff6fa8",
+          "#e5383b",
+          "#9457d6",
+          "#ff8a1f"
+        ],
+        "thick": 0,
+        "soil": "#6b6a2c",
+        "kerb": "#6b6a2c",
+        "leaf": "#ffd9e6",
+        "mirror": false,
+        "seed": 19
+      }
+    },
+    {
+      "build": "flowerbed",
+      "position": "0 0 0",
+      "scale": "2 2 2",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "beds": [
+          "-6.50 -1.60 2.50 2.00",
+          "6.50 -1.60 2.50 2.00",
+          "-6.50 1.68 2.50 1.65",
+          "6.50 1.68 2.50 1.65"
+        ],
+        "bands": [
+          "#ffc300",
+          "#ff6fa8",
+          "#fbf7ee",
+          "#e5383b",
+          "#9457d6",
+          "#ff8a1f"
+        ],
+        "thick": 14,
+        "soil": "#3f4a2a",
+        "kerb": "#3f4a2a",
+        "leaf": "#3c8a3a",
+        "mirror": true,
+        "seed": 5
+      }
+    },
+    {
+      "model": "realoak",
+      "position": "-12.5 0 -13.6",
+      "rotation": "0 30 0",
+      "scale": "0.45 0.45 0.45",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realoak",
+      "position": "11.5 0 -13.8",
+      "rotation": "0 200 0",
+      "scale": "0.42 0.42 0.42",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realoak",
+      "position": "6.5 0 7.5",
+      "rotation": "0 120 0",
+      "scale": "0.4 0.4 0.4",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-7.3 0 4.1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-4.4 0 4.1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-1.5 0 4.1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "1.4 0 4.1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "4.3 0 4.1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "7.2 0 4.1",
+      "contact": false
+    },
+    {
+      "model": "realwoodbench",
+      "position": "3.2 0 1.75",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realpeak",
+      "position": "70 -3 -193",
+      "rotation": "0 -20 0",
+      "scale": "1.5 1.5 1.5",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realpeak",
+      "position": "205 -3 7",
+      "rotation": "0 -70 0",
+      "scale": "1.55 1.8 1.55",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realpeak",
+      "position": "57 -3 197",
+      "rotation": "0 -182 0",
+      "scale": "1.5 1.5 1.5",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realpeak",
+      "position": "-170 -3 115",
+      "rotation": "0 -224 0",
+      "scale": "1.55 1.8 1.55",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realpeak",
+      "position": "-162 -3 -126",
+      "rotation": "0 -332 0",
+      "scale": "1.5 1.5 1.5",
+      "castShadow": false,
+      "contact": false
+    }
+  ]
+}

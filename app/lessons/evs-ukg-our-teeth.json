@@ -1,0 +1,669 @@
+{
+  "id": "evs-ukg-our-teeth",
+  "template": "identify",
+  "stage": "dantclinic",
+  "notes": "Our teeth, in a children's tooth clinic (app/stages/dantclinic.json). \"Hello kids!\": the girl and the dentist wave, and the friendly tooth on the counter bobs. MILK TEETH: the dentist points at her big model of the teeth; they glow, a lower front tooth wobbles, falls out onto the counter, and a new one grows in its place. FRONT TEETH: the model's front teeth light up and snap shut; the girl bites her apple and the bite is gone from it. BACK TEETH: the back teeth light up and grind; she chews. BRUSH: at the basin, in front of the mirror, she brushes, with froth at her mouth. UP AND DOWN: the dentist brushes the big model with a big brush, up and down, then round and round. BRUSH also shows a real brush and paste, big, in the air by the name. RINSE: she drinks from her steel cup, swishes, and spits into the basin. SWEETS: sweets on the plate; the friendly tooth frowns, shivers and goes brown in spots, and the dentist shakes a finger. FRUIT: fruit on the plate; the spots go, it smiles, shines and hops. DENTIST: the girl in the chair under the lamp, the dentist looking in her mouth with a little mirror. SMILE: everybody waves. The name of each hangs in the air in solid letters, with its Hindi on a card under it. The child is walked to what each step is about (`stand`: the big model, the basin, the counter, the chair), so it is big and in the middle; a step with a walk is longer by the time the walk takes, and what happens on it waits for the walk, as the voice does. What happens on each step is `acts` in app/stages/dantclinic.json (\"hello milk front back brush updown rinse sweets fruit dentist bye\"); it is app/src/builders/teethlife.js. Words, layout and the place all come from tools/build/ourteeth.js: change them there.",
+  "budget": {
+    "distinctProps": 9,
+    "why": "A children's clinic is known by its things. In the lesson: the sweets (a lollipop, a heart toffee, a chocolate bar) and the fruit (an apple, a banana, a carrot), six small models shown three at a time on one plate, and a real brush and paste shown big on the BRUSH step. In the place: a plant, a rocking horse, a carpet with a children's table, two trees in the garden, and a shelf with two teddies and two ring toys. All are light (the lollipop is the heaviest at 6,900 triangles). Not in the checker's sum, because they are built and not placed: the girl (about 5,900 triangles) and the dentist (about 7,900), and the room, the cupboards, the dentist's chair with its lamp, the sofa, the door, the balloons, the big model of the teeth and the friendly tooth, together about 30,000. The whole view is about 65,000 triangles."
+  },
+  "objects": [
+    {
+      "id": "sweetLolly",
+      "model": "reallollipop",
+      "contact": false,
+      "arrive": "pop",
+      "position": "1.47 0.886 -2.1",
+      "rotation": "0 20 70",
+      "scale": "2.2 2.2 2.2"
+    },
+    {
+      "id": "sweetHeart",
+      "model": "realheartcandy",
+      "contact": false,
+      "arrive": "pop",
+      "position": "1.62 0.826 -2.17",
+      "rotation": "0 -20 0",
+      "scale": "1.6 1.6 1.6"
+    },
+    {
+      "id": "sweetBar",
+      "model": "realcandybar",
+      "contact": false,
+      "arrive": "pop",
+      "position": "1.59 0.826 -2.03",
+      "rotation": "0 30 0",
+      "scale": "2.2 2.2 2.2"
+    },
+    {
+      "id": "fruitApple",
+      "model": "realapple",
+      "contact": false,
+      "arrive": "pop",
+      "position": "1.47 0.826 -2.16",
+      "rotation": "0 0 0",
+      "scale": "2.2 2.2 2.2"
+    },
+    {
+      "id": "fruitBanana",
+      "model": "realbanana",
+      "contact": false,
+      "arrive": "pop",
+      "position": "1.61 0.826 -2.06",
+      "rotation": "0 -30 0",
+      "scale": "2.2 2.2 2.2"
+    },
+    {
+      "id": "fruitCarrot",
+      "model": "realcarrot",
+      "contact": false,
+      "arrive": "pop",
+      "position": "1.6 0.826 -2.2",
+      "rotation": "0 60 0",
+      "scale": "2.2 2.2 2.2"
+    },
+    {
+      "id": "heroBrushPaste",
+      "model": "realbrushpaste",
+      "contact": false,
+      "arrive": "pop",
+      "position": "-0.75 1.38 -2.4",
+      "rotation": "0 90 0",
+      "scale": "4.4 4.4 4.4"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TEETH",
+        "height": 0.46,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -4.4"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दाँत",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordMilkPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MILK",
+        "height": 0.4,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.491 2.55 -4.4"
+    },
+    {
+      "id": "wordMilk",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TEETH",
+        "height": 0.4,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.341 2.55 -4.4"
+    },
+    {
+      "id": "hindiMilk",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दूध के दाँत",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "1.5 2.04 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFrontPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FRONT",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.858 2.55 -4.4"
+    },
+    {
+      "id": "wordFront",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TEETH",
+        "height": 0.34,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.935 2.55 -4.4"
+    },
+    {
+      "id": "hindiFront",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आगे के दाँत",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBackPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BACK",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#7a3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.959 2.55 -4.4"
+    },
+    {
+      "id": "wordBack",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TEETH",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#7a3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.855 2.55 -4.4"
+    },
+    {
+      "id": "hindiBack",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दाढ़",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBrush",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BRUSH",
+        "height": 0.46,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.45 2.55 -4.4"
+    },
+    {
+      "id": "hindiBrush",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ब्रश",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "-1.45 2.04 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordUpdownPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UP",
+        "height": 0.31,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#0f7f86",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.07 2.55 -4.4"
+    },
+    {
+      "id": "wordUpdownPart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AND",
+        "height": 0.31,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#0f7f86",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.035 2.55 -4.4"
+    },
+    {
+      "id": "wordUpdown",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOWN",
+        "height": 0.31,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#0f7f86",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.465 2.55 -4.4"
+    },
+    {
+      "id": "hindiUpdown",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर-नीचे",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "1.5 2.04 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRinse",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RINSE",
+        "height": 0.46,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#2f6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.45 2.55 -4.4"
+    },
+    {
+      "id": "hindiRinse",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कुल्ला",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "-1.45 2.04 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSweets",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SWEETS",
+        "height": 0.45,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#c2255c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.5 2.55 -4.4"
+    },
+    {
+      "id": "hindiSweets",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मिठाई",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "1.5 2.04 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFruit",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FRUIT",
+        "height": 0.46,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.5 2.55 -4.4"
+    },
+    {
+      "id": "hindiFruit",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फल",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "1.5 2.04 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDentist",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DENTIST",
+        "height": 0.4,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#5a4a9c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -4.4"
+    },
+    {
+      "id": "hindiDentist",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दाँतों की डॉक्टर",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SMILE",
+        "height": 0.46,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -4.4"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुस्कान",
+        "height": 0.38,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.04 -4.4",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "नमस्ते बच्चो! दाँतों के क्लिनिक में आपका स्वागत है। आज हम अपने दाँतों के बारे में सीखेंगे!",
+        "en": "Hello kids! Welcome to the tooth clinic. Today we will learn about our teeth!",
+        "mr": "नमस्कार मुलांनो! दातांच्या दवाखान्यात तुमचं स्वागत आहे. आज आपण आपल्या दातांबद्दल शिकूया!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଦାନ୍ତ କ୍ଲିନିକକୁ ସ୍ୱାଗତ। ଆଜି ଆମେ ଆମ ଦାନ୍ତ ବିଷୟରେ ଶିଖିବା!"
+      },
+      "audio": "evs-ukg-our-teeth-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello"
+      ],
+      "stand": "0 0 0"
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "hi": "छोटे बच्चों के दूध के दाँत होते हैं। जब हम बड़े होते हैं, तो दूध का दाँत गिर जाता है, और उसकी जगह नया, मज़बूत दाँत आता है।",
+        "en": "Little children have milk teeth. When we grow up, a milk tooth falls out, and a new, strong tooth grows in its place.",
+        "mr": "लहान मुलांना दुधाचे दात असतात. आपण मोठे झालो की दुधाचा दात पडतो, आणि त्याच्या जागी नवा, मजबूत दात येतो.",
+        "or": "ଛୋଟ ପିଲାମାନଙ୍କର କ୍ଷୀର ଦାନ୍ତ ଥାଏ। ଆମେ ବଡ଼ ହେଲେ କ୍ଷୀର ଦାନ୍ତ ପଡ଼ିଯାଏ, ଆଉ ତା ଜାଗାରେ ନୂଆ, ମଜବୁତ ଦାନ୍ତ ଉଠେ।"
+      },
+      "audio": "evs-ukg-our-teeth-s02.mp3",
+      "show": [
+        "wordMilkPart1",
+        "wordMilk",
+        "hindiMilk"
+      ],
+      "stand": "0.5 0 -0.5"
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "हमारे आगे के दाँत तेज़ होते हैं। वे खाना काटते हैं, जैसे यह सेब!",
+        "en": "Our front teeth are sharp. They cut and bite our food, like this apple!",
+        "mr": "आपले पुढचे दात धारदार असतात. ते अन्न कापतात आणि चावतात, या सफरचंदासारखं!",
+        "or": "ଆମ ଆଗ ଦାନ୍ତ ଧାରୁଆ। ସେମାନେ ଖାଦ୍ୟ କାଟନ୍ତି ଓ କାମୁଡ଼ନ୍ତି, ଏହି ସେଓ ପରି!"
+      },
+      "audio": "evs-ukg-our-teeth-s03.mp3",
+      "show": [
+        "wordFrontPart1",
+        "wordFront",
+        "hindiFront"
+      ],
+      "stand": "0.5 0 -0.5"
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "हमारी दाढ़ें बड़ी और चपटी होती हैं। वे खाने को चबाती और पीसती हैं।",
+        "en": "Our back teeth are big and flat. They chew and grind our food.",
+        "mr": "आपल्या दाढा मोठ्या आणि सपाट असतात. त्या अन्न चावतात आणि बारीक करतात.",
+        "or": "ଆମ ପଛ ଦାନ୍ତ ବଡ଼ ଓ ଚେପ୍ଟା। ସେମାନେ ଖାଦ୍ୟକୁ ଚୋବାନ୍ତି ଓ ପେଷନ୍ତି।"
+      },
+      "audio": "evs-ukg-our-teeth-s04.mp3",
+      "show": [
+        "wordBackPart1",
+        "wordBack",
+        "hindiBack"
+      ],
+      "stand": "0.5 0 -0.5"
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "हम दिन में दो बार ब्रश करते हैं: सुबह, और रात को सोने से पहले।",
+        "en": "We brush our teeth two times a day: in the morning, and at night before we sleep.",
+        "mr": "आपण दिवसातून दोन वेळा दात घासतो: सकाळी, आणि रात्री झोपण्यापूर्वी.",
+        "or": "ଆମେ ଦିନକୁ ଦୁଇଥର ଦାନ୍ତ ଘଷୁ: ସକାଳେ, ଆଉ ରାତିରେ ଶୋଇବା ଆଗରୁ।"
+      },
+      "audio": "evs-ukg-our-teeth-s05.mp3",
+      "show": [
+        "wordBrush",
+        "hindiBrush",
+        "heroBrushPaste"
+      ],
+      "stand": "-0.8 0 -0.5"
+    },
+    {
+      "duration": 12500,
+      "script": {
+        "hi": "धीरे-धीरे ब्रश करो, ऊपर-नीचे, और गोल-गोल। हर दाँत को ब्रश करो!",
+        "en": "Brush gently, up and down, and round and round. Brush every tooth!",
+        "mr": "हळूहळू दात घासा, वर-खाली, आणि गोल-गोल. प्रत्येक दात घासा!",
+        "or": "ଧୀରେ ଧୀରେ ଦାନ୍ତ ଘଷ, ଉପର-ତଳ, ଆଉ ଗୋଲ-ଗୋଲ। ପ୍ରତ୍ୟେକ ଦାନ୍ତ ଘଷ!"
+      },
+      "audio": "evs-ukg-our-teeth-s06.mp3",
+      "show": [
+        "wordUpdownPart1",
+        "wordUpdownPart2",
+        "wordUpdown",
+        "hindiUpdown"
+      ],
+      "stand": "1 0 -0.6"
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "फिर हम साफ़ पानी से कुल्ला करते हैं, और पानी बाहर थूक देते हैं।",
+        "en": "Then we rinse our mouth with clean water, and spit it out.",
+        "mr": "मग आपण स्वच्छ पाण्याने चूळ भरतो, आणि पाणी थुंकून टाकतो.",
+        "or": "ତା ପରେ ଆମେ ସଫା ପାଣିରେ କୁଲି କରୁ, ଆଉ ପାଣି ଛେପ ପକାଇ ଦେଉ।"
+      },
+      "audio": "evs-ukg-our-teeth-s07.mp3",
+      "show": [
+        "wordRinse",
+        "hindiRinse"
+      ],
+      "stand": "-0.8 0 -0.5"
+    },
+    {
+      "duration": 11500,
+      "script": {
+        "hi": "बहुत ज़्यादा मिठाई और टॉफ़ी हमारे दाँतों को खराब करती हैं। अरे, दाँत उदास हो गया!",
+        "en": "Too many sweets and toffees hurt our teeth. Oh no, the tooth is sad!",
+        "mr": "खूप गोड आणि चॉकलेट खाल्ल्याने दात खराब होतात. अरे, दात उदास झाला!",
+        "or": "ବହୁତ ମିଠା ଓ ଟଫି ଆମ ଦାନ୍ତକୁ ଖରାପ କରେ। ଆରେ, ଦାନ୍ତ ଦୁଃଖୀ ହୋଇଗଲା!"
+      },
+      "audio": "evs-ukg-our-teeth-s08.mp3",
+      "show": [
+        "wordSweets",
+        "hindiSweets",
+        "sweetLolly",
+        "sweetHeart",
+        "sweetBar"
+      ],
+      "stand": "1.3 0 -0.7"
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "फल और सब्ज़ियाँ हमारे दाँतों को मज़बूत रखते हैं। देखो, दाँत फिर से खुश है!",
+        "en": "Fruits and vegetables keep our teeth strong. Look, the tooth is happy again!",
+        "mr": "फळं आणि भाज्या आपले दात मजबूत ठेवतात. बघा, दात पुन्हा खूश झाला!",
+        "or": "ଫଳ ଓ ପରିବା ଆମ ଦାନ୍ତକୁ ମଜବୁତ ରଖେ। ଦେଖ, ଦାନ୍ତ ପୁଣି ଖୁସି!"
+      },
+      "audio": "evs-ukg-our-teeth-s09.mp3",
+      "show": [
+        "wordFruit",
+        "hindiFruit",
+        "fruitApple",
+        "fruitBanana",
+        "fruitCarrot"
+      ],
+      "stand": "1.3 0 -0.7"
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "हम दाँत दिखाने डॉक्टर के पास जाते हैं। मुँह खोलो! तुम्हारे दाँत स्वस्थ हैं।",
+        "en": "We visit the dentist to check our teeth. Open wide! Your teeth are healthy.",
+        "mr": "दात तपासायला आपण दातांच्या डॉक्टरकडे जातो. तोंड उघडा! तुमचे दात निरोगी आहेत.",
+        "or": "ଦାନ୍ତ ଦେଖାଇବାକୁ ଆମେ ଦାନ୍ତ ଡାକ୍ତରଙ୍କ ପାଖକୁ ଯାଉ। ପାଟି ଖୋଲ! ତୁମ ଦାନ୍ତ ସୁସ୍ଥ।"
+      },
+      "audio": "evs-ukg-our-teeth-s10.mp3",
+      "show": [
+        "wordDentist",
+        "hindiDentist"
+      ],
+      "stand": "0 0 -1.5"
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "रोज़ ब्रश करो, अच्छा खाना खाओ, और मुस्कुराओ! बाय-बाय, बच्चो!",
+        "en": "Brush every day, eat good food, and smile! Bye bye, kids!",
+        "mr": "रोज दात घासा, चांगलं खा, आणि हसत राहा! बाय-बाय, मुलांनो!",
+        "or": "ପ୍ରତିଦିନ ଦାନ୍ତ ଘଷ, ଭଲ ଖାଅ, ଆଉ ହସ! ବାଏ-ବାଏ, ପିଲାମାନେ!"
+      },
+      "audio": "evs-ukg-our-teeth-s11.mp3",
+      "show": [
+        "wordBye",
+        "hindiBye"
+      ],
+      "stand": "0 0 0"
+    }
+  ]
+}

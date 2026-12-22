@@ -34,7 +34,7 @@
  * The place (`dhoopyard`) is the dusty edge of a village in May: sun-baked
  * cracked mud, a dead tree, a hand pump that gives no water, an empty bucket,
  * mud and thatch houses, and bare brown hills: no green anywhere. The pot
- * stands a step in front of the child, low and wide-mouthed, so they look
+ * stands a step in front of the child, big and wide-mouthed, so they look
  * down into it and see how low the water is, and see it come up.
  *
  * The sheet asked for: LKG English "Story: The Thirsty Crow", LKG Hindi
@@ -74,10 +74,16 @@ const limbs = LIMBS.map((limb) => limb.map((p) => p.join(' ')).join(',')).join('
 /** Where the crow sits on the long limb: the top of the bark at its third point. */
 const BOUGH = [round(-0.6 + TREE_SHIFT), 1.31, -3.3];
 
-/** The pot, a step in front of the child and a little left; the heap of pebbles on its right. */
-const POT = { x: -0.22, z: -1.0, top: 0.46 };
-const HEAP = { x: 0.52, z: -1.02 };
-const STONE = 0.055;
+/**
+ * The pot, a step in front of the child and a little left; the heap of pebbles on its right.
+ * It is drawn BIG (a storage matka, not a drinking pot) and the pebbles with it: the whole
+ * story happens in it, and at its first size it was a small thing at the bottom of the picture.
+ * `top` is the rim's height as it stands, grown.
+ */
+const GROWN = 1.4;
+const POT = { x: -0.22, z: -1.0, top: round(0.46 * GROWN) };
+const HEAP = { x: 0.72, z: -1.02 };
+const STONE = 0.1;
 
 /** The hand pump that gives no water, and its empty bucket. */
 const PUMP = { x: 2.6, z: -3.9 };
@@ -126,22 +132,26 @@ const stage = {
   fog: { color: '#e9dcc4', near: 40, far: 150 },
   shadows: true,
   shadow: { extent: 12, mapSize: 3072, centre: '0 0 -2.5', contactLift: 0.02, _comment: 'Tight round the pot, the heap and the tree, so their shadows are sharp.' },
-  start: { position: '0 1.25 0.2', facing: 0 },
+  start: {
+    position: '0 1.1 1.8', facing: 0,
+    _comment: 'Where the TEACHER\'s screen looks from (a headset child stands at the middle of the yard, a step from the pot, and looks down into it). ' +
+      'A flat screen cannot look down: from one step away the pot, the pebbles and the crow on the rim were all under the teacher\'s bar. From a step and a half further back, at a child\'s eye height, they are in the picture and big.',
+  },
   props,
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /* ------------------------------------------------------ the lesson -- */
 
-/** Where a beat's word hangs: up behind the pot and right of the tree, clear of the crow's flights. */
+/** Where a beat's word hangs: up behind the pot and right of the tree, above the crow's flights, near enough to read from the teacher's screen too. */
 const WHERE = {
-  word: { x: 0.75, y: 2.6, z: -4.8, most: 0.55, widest: 3.2 },
-  hindi: { y: 2.02, height: 0.36 },
+  word: { x: 0.75, y: 2.3, z: -2.7, most: 0.45, widest: 2.5 },
+  hindi: { y: 1.82, height: 0.3 },
 };
 
-/** The crow: about one and a half times life, so it reads on the tree and on the rim of the pot. */
+/** The crow: nearly twice life, so it reads on the tree and on the rim of the big pot. */
 const CROW = {
-  k: 1.5,
+  k: 1.8,
   moves: {
     fly: { clip: 'root|TakeOff', from: 7.44, to: 8.31, speed: 1.7 },
     flare: { clip: 'root|TakeOff', from: 10.05, to: 10.4, speed: 0.8, once: true },
@@ -149,16 +159,17 @@ const CROW = {
     caw: { clip: 'root|TakeOff', from: 4.55, to: 6.1, speed: 0.95, once: true },
   },
   /** Where its beak is, from its feet, at this size: forward and up. */
-  beak: { fwd: 0.2, up: 0.13 },
+  beak: { fwd: 0.24, up: 0.156 },
 };
 
 /** Where the crow sits on the pot: on the right of the rim, facing in. And where it stands at the heap. */
-const RIM = [round(POT.x + 0.215), round(POT.top + 0.005), POT.z];
+const RIM = [round(POT.x + 0.215 * GROWN), round(POT.top + 0.005), POT.z];
 const ATHEAP = [round(HEAP.x - 0.2), 0, HEAP.z];
 
 /** How far below the rim the water is at first, and how much each pebble lifts it. Six pebbles bring it near the top. */
 const WATER = { low: 0.32, rise: 0.045 };
-const levelAfter = (n) => round(POT.top - WATER.low + n * WATER.rise);
+// (Those two are in the pot's own metres, before it is grown; the level is where the water stands in the yard.)
+const levelAfter = (n) => round(POT.top - (WATER.low - n * WATER.rise) * GROWN);
 
 const BEATS = {
   hello: {
@@ -269,21 +280,19 @@ function trip(T, n) {
   const letGo = T + 2.25;
   const fall = 0.3;
   const water = levelAfter(n);
-  const carried = crowPath.filter((p) => p.t >= T + 0.92 && p.t <= T + 2.3);
+  // In the beak from the moment it is picked up until it is let go: wherever the beak is, never under the ground.
+  const beak = (p) => { const b = beakAt(p.at, p.yaw, p.pitch ?? 0); b[1] = Math.max(b[1], round(STONE * 0.5)); return b; };
+  const carried = crowPath.filter((p) => p.t > pick && p.t < letGo);
   const heapTop = [HEAP.x, round(STONE * 0.9), HEAP.z];
   const pebblePath = [
     { t: 0, at: heapTop, size: TINY, stop: true },
     { t: round(pick - 0.02), at: heapTop, size: TINY, stop: true },
-    ...carried.filter((p) => p.t >= pick).map((p) => ({ t: p.t, at: beakAt(p.at, p.yaw, p.pitch ?? 0), stop: true, ...(p.arc ? { arc: p.arc } : {}) })),
-  ];
-  pebblePath.splice(2, 0, { t: round(pick), at: beakAt(ATHEAP, 90, -40), stop: true });
-  pebblePath.sort((a, b) => a.t - b.t);
-  const atLetGo = beakAt(RIM, -90, -35);
-  pebblePath.push(
-    { t: letGo, at: atLetGo, stop: true },
+    { t: round(pick), at: beak({ at: ATHEAP, yaw: 90, pitch: -40 }), size: 1, stop: true }, // a size is held until the next one names it
+    ...carried.map((p) => ({ t: p.t, at: beak(p), stop: true, ...(p.arc ? { arc: p.arc } : {}) })),
+    { t: letGo, at: beak({ at: RIM, yaw: -90, pitch: -35 }), stop: true },
     { t: round(letGo + fall), at: [round(POT.x + 0.03), water, POT.z] },
     { t: round(letGo + fall + 0.05), at: [round(POT.x + 0.03), round(water - 0.04), POT.z], size: TINY, stop: true },
-  );
+  ];
   return { crowPath, pebblePath, pick, plop: round(letGo + fall) };
 }
 
@@ -291,8 +300,8 @@ function trip(T, n) {
 function pot(id, { low = WATER.low, had = 0, plops = [], sips = [] } = {}) {
   return {
     id, build: 'crowpot', contact: false,
-    params: { low: round(low), rise: WATER.rise, had, plops: plops.map(round).join(','), sips: sips.map(round).join(','), stone: STONE },
-    position: at(POT.x, 0, POT.z),
+    params: { low: round(low), rise: WATER.rise, had, plops: plops.map(round).join(','), sips: sips.map(round).join(','), stone: round(STONE / GROWN) },
+    position: at(POT.x, 0, POT.z), scale: at(GROWN, GROWN, GROWN),
   };
 }
 
@@ -327,7 +336,7 @@ objects.push(crow2);
 step(BEATS.hot.say, LENGTH.hot, { show: [...word(BEATS.hot), crow2.id, potFirst.id, heapFull.id] });
 
 /* 3. Thirsty: off the tree, out over the yard, down to the dry pump (nothing comes), on round, and back to the tree. */
-const PUMP_TOP = [PUMP.x - 0.05, 1.62, PUMP.z + 0.15];
+const PUMP_TOP = [PUMP.x, round(library[need('realhandpump')].height + 0.01), PUMP.z];
 const crow3 = crow('crow3', [
   onBough(0),
   { t: 1.0, at: BOUGH, yaw: 25, stop: true },
@@ -464,6 +473,12 @@ const lesson = {
     'In a dry village yard on a hot day: the crow sits in a dead tree, flies about looking for water (down to the dry hand pump), lands on a low clay pot a step in front of the child, leans in and cannot reach the low water, ' +
     'thinks, then carries pebbles from the heap beside the pot one by one; each plops in and the water comes up, until he can drink. He caws and flies away. Moral: never give up. ' +
     'Covers the sheet\'s LKG English "Story: The Thirsty Crow" and LKG/UKG Hindi "कहानी: प्यासा कौआ". The crow\'s trips, the pebbles and the water are all on one beat, written in the tool (`trip`).',
+  budget: {
+    distinctProps: 8,
+    why:
+      'A village edge in May is known by its houses (mud, thatch and an older one), the mud walls between them, the dry hand pump with its bucket and clay pot, and a rope cot in the sun. ' +
+      'Every one is small and light (the eight together are under 15,000 triangles); the story\'s own things, the pot, the pebbles and the water, are built from numbers.',
+  },
   objects,
   steps,
 };

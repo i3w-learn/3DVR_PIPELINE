@@ -59,13 +59,17 @@ const DEVANAGARI = /[ऀ-ॿ]/;
 
 /**
  * Marks that must be positioned relative to a letter rather than after it:
- * the dependent matras, the virama, and the nukta.
+ * the dependent matras, the virama, the nukta, and the chandrabindu (ँ).
  *
  * A string containing one of these *and* something else needs a shaper.
  * A string that is only one of them does not — that is a matra being taught
  * on its own, and drawing it alone is the point.
+ *
+ * The chandrabindu is not in the atlas: a word whose only mark is ँ (ऊँट)
+ * would otherwise have no way to be drawn. The anusvara (ं) is left out on
+ * purpose: it is in the atlas, and words like पतंग are drawn from it already.
  */
-const COMBINING = /[ऺ-ॏॕ-ॗॢॣ़]/;
+const COMBINING = /[ँऺ-ॏॕ-ॗॢॣ़]/;
 
 AFRAME.registerComponent('glyph', {
   schema: {

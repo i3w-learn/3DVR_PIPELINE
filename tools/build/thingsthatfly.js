@@ -63,10 +63,10 @@ const WORD = {
   bird: ['BIRD', 'पक्षी', INK.earth],
   butterfly: ['BUTTERFLY', 'तितली', INK.city],
   kite: ['KITE', 'पतंग', INK.red],
-  plane: ['AEROPLANE', 'हवाई जहाज़', INK.rain],
+  plane: ['AEROPLANE', 'हवाई जहाज़', '#123f9c'],
   heli: ['HELICOPTER', 'हेलीकॉप्टर', INK.leaf],
-  balloon: ['BALLOON', 'गुब्बारा', INK.sun],
-  rocket: ['ROCKET', 'रॉकेट', INK.cloud],
+  balloon: ['BALLOON', 'गुब्बारा', '#c2185b'],
+  rocket: ['ROCKET', 'रॉकेट', '#0f7f86'],
   no: ['NO', 'नहीं', INK.red],
 };
 
@@ -80,7 +80,7 @@ const LENGTH = { hello: 6500, step: 8500, plane: 10000, heli: 11000, rocket: 120
  */
 const PLAN = {
   word: { x: 0, y: 2.55, z: -8, most: 0.75, widest: 5.2 },
-  hindi: { y: 1.75, height: 0.55 },
+  hindi: { y: 1.61, height: 0.72 },
   wall: -4.7,
   /** The rocket's island, out in the sea ahead and to the left. */
   pad: { x: -30, y: 6.2, z: -92 },
@@ -108,13 +108,13 @@ function stage() {
     },
     {
       build: 'path', position: '0 0 -0.45', rotation: '0 90 0', contact: false, castShadow: false,
-      _comment: 'The promenade the child stands on: pale stone paving, so every shadow on it is dark.',
-      params: { length: 220, width: 8.5, kerb: 0, surface: 'paving', repeat: 70 },
+      _comment: 'The promenade the child stands on: warm sandstone paving. (Left its own pale grey it burnt out to white in the sun, and the whole picture was one pale wash.)',
+      params: { length: 220, width: 8.5, kerb: 0, surface: 'paving', repeat: 70, tint: '#cdb99b' },
     },
     {
       build: 'wall', position: `0 0 ${PLAN.wall}`, contact: false,
       _comment: 'The sea wall: lower than the child\'s eyes, so the sea and the whole sky show over it.',
-      params: { length: 220, height: 0.72, thickness: 0.42, pillarEvery: 3.6, gate: 0, wall: '#d9d1c0', trim: '#a29884' },
+      params: { length: 220, height: 0.72, thickness: 0.42, pillarEvery: 3.6, gate: 0, wall: '#e6d2ac', trim: '#b4583c' },
     },
     {
       build: 'path', position: '0 0 8.4', rotation: '0 90 0', contact: false, castShadow: false,
@@ -135,7 +135,8 @@ function stage() {
     prop('realsunflower', -1.75, -3.9, 160, 0.9),
     prop('realpottedplant', -1.05, -3.85, -30, 0.8),
     prop('realparkbench', -8.6, -3.7, 180, 1),
-    prop('realchaatcartlight', 5.4, -2.1, -110, 1),
+    // The snack cart stands well round to the right, out of the picture ahead: nearer, half of it was cut off by the edge of a flat screen.
+    prop('realchaatcartlight', 8.6, 0.9, -100, 1),
     prop('realsailboat', 34, -62, 70, 1.6, { contact: false }),
   );
   // The flats along the road behind, fronts to the sea.
@@ -157,13 +158,13 @@ function stage() {
       'The child stands on pale stone paving behind a low sea wall: in front the sea runs to the horizon under a whole open sky, so a bird, a kite, an aeroplane, a helicopter, a balloon and a rocket all have room to fly. ' +
       'The city\'s towers stand round the bay on the right; behind the child are palms, lamps, the sea-front road and blocks of flats. Out in the sea on the left is a flat concrete island, the rocket\'s launch pad. ' +
       'No grass and no hills: the ground is stone, the horizon is water.',
-    sky: { hdri: 'beach.jpg', intensity: 0.9 },
+    sky: { hdri: 'cloudy.jpg', intensity: 0.5, turn: 5, _comment: 'A blue sky with white clouds, for things that fly in it; dimmed, so the sun and not the sky lights the promenade. (The pale evening sky it had first washed the whole place out.)' },
     ground: { color: 'paving_color.jpg', normal: 'paving_normal.jpg', rough: 'paving_rough.jpg', ao: 'paving_ao.jpg', repeat: 90 },
     sun: {
       position: '11 8 12', color: '#fff0d6', intensity: 2.1,
       _comment: 'Where the sky image has its sun: low, behind and to the child\'s right. Shadows fall forward and to the left, out on to the open paving.',
     },
-    light: { sky: '#d6e8f4', ground: '#cfc6b3', intensity: 0.28 },
+    light: { sky: '#d6e8f4', ground: '#cfc6b3', intensity: 0.24 },
     fog: { color: '#e2e2dc', near: 90, far: 360 },
     shadows: true,
     shadow: { extent: 20, mapSize: 3072, centre: '0 0 -2', contactLift: 0.03 },
@@ -211,7 +212,7 @@ function eagle() {
 function butterfly() {
   const FLOWER = [-1.79, 1.33, -3.82];
   return {
-    id: 'butterfly', model: need('realbutterfly2'), scale: s3(3.2), contact: false,
+    id: 'butterfly', model: need('realbutterfly2'), scale: s3(4.2), contact: false,
     position: at(-0.6, 1.0, -2.4),
     perform: {
       moves: { fly: { clip: 'metarig|2', speed: 1.1 } },
@@ -351,17 +352,18 @@ function rocket() {
 
 /** The elephant: walks in along the promenade from the left, stops on the child's left, and trumpets. */
 function elephant() {
-  const k = 2.5 / library[need('realelephant')].height;
+  // A young elephant, and stopped in the middle of the view: the big one stopped hard on the left, and its back half was off the picture.
+  const k = 2.1 / library[need('realelephant')].height;
   return {
     id: 'elephant', model: 'realelephant', scale: s3(k), sound: 'elephant.mp3',
-    position: at(-11, 0, -2.75),
+    position: at(-11, 0, -3.2),
     perform: {
       moves: { walk: { clip: 'Loco_WalkSlow', speed: 1 }, stand: { clip: 'Stand_01', speed: 1 } },
       play: [{ t: 0, move: 'walk' }, { t: 6.8, move: 'stand', fade: 0.6 }],
       nose: 0, calls: 7.4,
       path: [
-        { t: 0, at: [-11, 0, -2.75] },
-        { t: 7, at: [-2.2, 0, -2.75], yaw: 90, stop: true },
+        { t: 0, at: [-11, 0, -3.2] },
+        { t: 7, at: [-0.5, 0, -3.2], yaw: 90, stop: true },
       ],
     },
   };
@@ -375,7 +377,10 @@ const file = lessonFile(LESSON);
 const old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null);
 const sign = signs(font, PLAN);
 
-const signsOf = Object.fromEntries(Object.entries(WORD).map(([key, [word, hindi, color]]) => [key, sign(key[0].toUpperCase() + key.slice(1), word, hindi, color)]));
+// "NO" hangs higher than the rest: the elephant stands under it, in front.
+const signsOf = Object.fromEntries(Object.entries(WORD).map(([key, [word, hindi, color]]) => [key, sign(key[0].toUpperCase() + key.slice(1), word, hindi, color, key === 'no' ? { y: 1.7 } : {})]));
+// The lesson's own name, for "Hello kids!": the sea-front stood empty and nameless on the first step.
+const title = sign('Title', 'THINGS THAT FLY', 'उड़ने वाली चीज़ें', '#c2185b', { widest: 6.4 });
 
 const bird = eagle();
 const fly = butterfly();
@@ -387,13 +392,13 @@ const [rocketThing, rocketGo] = rocket();
 const tusker = elephant();
 
 const objects = [
-  ...Object.values(signsOf).flat(),
+  ...title, ...Object.values(signsOf).flat(),
   bird, fly, kiteBoy, kiteThing, kiteString, plane, heli, blades, hotAir, rocketThing, rocketGo, tusker,
 ];
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 const kiteSet = [kiteBoy.id, kiteThing.id, kiteString.id];
 
-step(SAY.hello, LENGTH.hello, { show: [] });
+step(SAY.hello, LENGTH.hello, { show: ids(title) });
 step(SAY.bird, LENGTH.step, { show: [...ids(signsOf.bird), bird.id] });
 step(SAY.butterfly, LENGTH.step, { show: [...ids(signsOf.butterfly), fly.id] });
 step(SAY.kite, LENGTH.step, { show: [...ids(signsOf.kite), ...kiteSet] });

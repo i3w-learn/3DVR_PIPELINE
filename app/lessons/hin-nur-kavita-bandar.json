@@ -1,0 +1,1917 @@
+{
+  "id": "hin-nur-kavita-bandar",
+  "template": "identify",
+  "stage": "dawatshamiana",
+  "notes": "The Hindi poem \"बंदर मामा पहन पजामा\", a line a step, at a village feast under a striped shamiana. Uncle Monkey in kurta, pyjama, cap and juttis walks in (PYJAMA), goes up to the food (FEAST), turns round to show his clothes (CAP), struts and sways (PROUD), gets a rasgulla that hops into his mouth (RASGULLA), and jumps about going ooh-ooh with steam over his head (OUCH); together; bye. Key words are in English in the solid letters (the 3D letters have no Hindi vowel signs), in Hindi on the cards. Said in Hindi in every language, with the meaning in English, Marathi and Odia. Words and layout come from tools/build/kavitabandar.js: change them there.",
+  "budget": {
+    "distinctProps": 14,
+    "triangles": 240000,
+    "drawCalls": 170,
+    "why": "A village ground is a few houses, a neem, haystacks, a charpai, a table, chairs, a matka and a garland; the tent, the bowl and the clothes are drawn in code. The monkey is 5,700 triangles and only one is shown a step, but each step has its own and the checker adds all nine at once and doubles them for shadows; the girl is one real child. Measured in the browser (19 December 2026), shadows included, the busiest step draws about 149,000 triangles."
+  },
+  "objects": [
+    {
+      "id": "girlAtFeast",
+      "build": "kavitakid",
+      "contact": false,
+      "params": {
+        "acts": "hello look namaste point clap offer laugh clap wave",
+        "looks": "-3 -5; 0.2 -3.2; 1.15 -3.95; 0.2 -3.2; 0.2 -3.2; 1.15 -3.95; 1.15 -3.35; 0.5499999999999999 -3.1500000000000004; -3 -4.5",
+        "facing": -25,
+        "top": "#f2c230",
+        "bottom": "#c2264b"
+      },
+      "position": "3.85 0 -4.45"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MONKEY",
+        "height": 0.47,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#c98a4a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#6f4520"
+      },
+      "position": "-1.2 2.9 -4.6"
+    },
+    {
+      "id": "captionTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बंदर मामा पहन पजामा",
+        "height": 0.34,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 2.36 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बंदर",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बंदर मामा पहन पजामा, दावत खाने आए।",
+        "height": 0.25,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 3 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ढीला कुर्ता, टोपी, जूता, पहन बहुत इतराए।",
+        "height": 0.25,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 2.63 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रसगुल्ले की कही जो उसने, मुँह में अपने डाला,",
+        "height": 0.25,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 2.26 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उई-उई कर उछल पड़े, मुँह में पड़ गया छाला!",
+        "height": 0.25,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 1.89 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "bandarHello",
+      "model": "realbandar",
+      "contact": false,
+      "position": "-5.6 0 -4.6",
+      "scale": "1.5 1.5 1.5",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Take 001",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Take 001",
+            "from": 0.5,
+            "to": 0.5
+          },
+          "ooh": {
+            "clip": "Take 001",
+            "from": 1,
+            "to": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk",
+            "fade": 0.4
+          },
+          {
+            "t": 6.3,
+            "move": "stand",
+            "fade": 0.4
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -5.6,
+              0,
+              -4.6
+            ]
+          },
+          {
+            "t": 6.5,
+            "at": [
+              -2.4,
+              0,
+              -4.3
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 7.3,
+            "at": [
+              -2.4,
+              0,
+              -4.3
+            ],
+            "yaw": 20,
+            "stop": true
+          },
+          {
+            "t": 14,
+            "at": [
+              -2.4,
+              0,
+              -4.3
+            ],
+            "yaw": 20,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "kapdeHello",
+      "build": "bandarkapde",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "bandarHello"
+      }
+    },
+    {
+      "id": "bowlHello",
+      "build": "rasgullabowl",
+      "contact": false,
+      "position": "1.85 0.78 -4.6",
+      "params": {
+        "flyAt": -1,
+        "to": "1.42 1 -3.55",
+        "eaten": false
+      }
+    },
+    {
+      "id": "plateHello",
+      "build": "snackplate",
+      "contact": false,
+      "position": "2.45 0.78 -4.7",
+      "params": {
+        "kind": "halwapuri",
+        "steam": true
+      }
+    },
+    {
+      "id": "bandarPyjama",
+      "model": "realbandar",
+      "contact": false,
+      "position": "-2.4 0 -4.3",
+      "scale": "1.5 1.5 1.5",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Take 001",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Take 001",
+            "from": 0.5,
+            "to": 0.5
+          },
+          "ooh": {
+            "clip": "Take 001",
+            "from": 1,
+            "to": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk",
+            "fade": 0.4
+          },
+          {
+            "t": 4.3,
+            "move": "stand",
+            "fade": 0.4
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.4,
+              0,
+              -4.3
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 4.5,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "kapdePyjama",
+      "build": "bandarkapde",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "bandarPyjama"
+      }
+    },
+    {
+      "id": "bowlPyjama",
+      "build": "rasgullabowl",
+      "contact": false,
+      "position": "1.85 0.78 -4.6",
+      "params": {
+        "flyAt": -1,
+        "to": "1.42 1 -3.55",
+        "eaten": false
+      }
+    },
+    {
+      "id": "platePyjama",
+      "build": "snackplate",
+      "contact": false,
+      "position": "2.45 0.78 -4.7",
+      "params": {
+        "kind": "halwapuri",
+        "steam": true
+      }
+    },
+    {
+      "id": "wordPyjama",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PYJAMA",
+        "height": 0.53,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7fb2ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#2f5fa8"
+      },
+      "position": "-1.2 2.9 -4.6"
+    },
+    {
+      "id": "captionPyjama",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बंदर मामा पहन पजामा,",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 2.36 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiPyjama",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पजामा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "bandarFeast",
+      "model": "realbandar",
+      "contact": false,
+      "position": "0.2 0 -3.2",
+      "scale": "1.5 1.5 1.5",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Take 001",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Take 001",
+            "from": 0.5,
+            "to": 0.5
+          },
+          "ooh": {
+            "clip": "Take 001",
+            "from": 1,
+            "to": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand",
+            "fade": 0.4
+          },
+          {
+            "t": 0.5,
+            "move": "walk",
+            "fade": 0.4
+          },
+          {
+            "t": 3.5,
+            "move": "stand",
+            "fade": 0.4
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 30,
+            "stop": true
+          },
+          {
+            "t": 3.6,
+            "at": [
+              1.15,
+              0,
+              -3.95
+            ],
+            "yaw": 40,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              1.15,
+              0,
+              -3.95
+            ],
+            "yaw": 40,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "kapdeFeast",
+      "build": "bandarkapde",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "bandarFeast"
+      }
+    },
+    {
+      "id": "bowlFeast",
+      "build": "rasgullabowl",
+      "contact": false,
+      "position": "1.85 0.78 -4.6",
+      "params": {
+        "flyAt": -1,
+        "to": "1.42 1 -3.55",
+        "eaten": false
+      }
+    },
+    {
+      "id": "plateFeast",
+      "build": "snackplate",
+      "contact": false,
+      "position": "2.45 0.78 -4.7",
+      "params": {
+        "kind": "halwapuri",
+        "steam": true
+      }
+    },
+    {
+      "id": "wordFeast",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FEAST",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffb347",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b8661a"
+      },
+      "position": "-1.2 2.9 -4.6"
+    },
+    {
+      "id": "captionFeast",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दावत खाने आए।",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 2.36 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiFeast",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दावत",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "bandarCap",
+      "model": "realbandar",
+      "contact": false,
+      "position": "1.15 0 -3.95",
+      "scale": "1.5 1.5 1.5",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Take 001",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Take 001",
+            "from": 0.5,
+            "to": 0.5
+          },
+          "ooh": {
+            "clip": "Take 001",
+            "from": 1,
+            "to": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk",
+            "fade": 0.4
+          },
+          {
+            "t": 2.3,
+            "move": "stand",
+            "fade": 0.4
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.15,
+              0,
+              -3.95
+            ],
+            "yaw": 40,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.6,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 4.8,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 180
+          },
+          {
+            "t": 6,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 270
+          },
+          {
+            "t": 7.2,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 360,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 360,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "kapdeCap",
+      "build": "bandarkapde",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "bandarCap"
+      }
+    },
+    {
+      "id": "bowlCap",
+      "build": "rasgullabowl",
+      "contact": false,
+      "position": "1.85 0.78 -4.6",
+      "params": {
+        "flyAt": -1,
+        "to": "1.42 1 -3.55",
+        "eaten": false
+      }
+    },
+    {
+      "id": "plateCap",
+      "build": "snackplate",
+      "contact": false,
+      "position": "2.45 0.78 -4.7",
+      "params": {
+        "kind": "halwapuri",
+        "steam": true
+      }
+    },
+    {
+      "id": "wordCap",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CAP",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ff6b6b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a3242f"
+      },
+      "position": "-1.2 2.9 -4.6"
+    },
+    {
+      "id": "captionCap",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ढीला कुर्ता, टोपी, जूता,",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 2.36 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiCap",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टोपी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "bandarProud",
+      "model": "realbandar",
+      "contact": false,
+      "position": "0.2 0 -3.2",
+      "scale": "1.5 1.5 1.5",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Take 001",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Take 001",
+            "from": 0.5,
+            "to": 0.5
+          },
+          "ooh": {
+            "clip": "Take 001",
+            "from": 1,
+            "to": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk",
+            "fade": 0.4
+          },
+          {
+            "t": 5.8,
+            "move": "stand",
+            "fade": 0.4
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -0.7,
+              0,
+              -3.2
+            ],
+            "yaw": -90,
+            "roll": 8,
+            "pitch": -6
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -0.7,
+              0,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.18
+          },
+          {
+            "t": 3.8,
+            "at": [
+              1.1,
+              0,
+              -3.2
+            ],
+            "yaw": 90,
+            "roll": -8,
+            "pitch": -6
+          },
+          {
+            "t": 4.4,
+            "at": [
+              1.1,
+              0,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.18
+          },
+          {
+            "t": 6,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": -8
+          },
+          {
+            "t": 12,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": -8
+          }
+        ]
+      }
+    },
+    {
+      "id": "kapdeProud",
+      "build": "bandarkapde",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "bandarProud"
+      }
+    },
+    {
+      "id": "bowlProud",
+      "build": "rasgullabowl",
+      "contact": false,
+      "position": "1.85 0.78 -4.6",
+      "params": {
+        "flyAt": -1,
+        "to": "1.42 1 -3.55",
+        "eaten": false
+      }
+    },
+    {
+      "id": "plateProud",
+      "build": "snackplate",
+      "contact": false,
+      "position": "2.45 0.78 -4.7",
+      "params": {
+        "kind": "halwapuri",
+        "steam": true
+      }
+    },
+    {
+      "id": "wordProud",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PROUD",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#c48bff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#6b3fa0"
+      },
+      "position": "-1.2 2.9 -4.6"
+    },
+    {
+      "id": "captionProud",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पहन बहुत इतराए।",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 2.36 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiProud",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इतराए",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "bandarRasgulla",
+      "model": "realbandar",
+      "contact": false,
+      "position": "0.2 0 -3.2",
+      "scale": "1.5 1.5 1.5",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Take 001",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Take 001",
+            "from": 0.5,
+            "to": 0.5
+          },
+          "ooh": {
+            "clip": "Take 001",
+            "from": 1,
+            "to": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand",
+            "fade": 0.4
+          },
+          {
+            "t": 0.3,
+            "move": "walk",
+            "fade": 0.4
+          },
+          {
+            "t": 3.1,
+            "move": "stand",
+            "fade": 0.4
+          },
+          {
+            "t": 4,
+            "move": "ooh",
+            "fade": 0.2
+          },
+          {
+            "t": 5.4,
+            "move": "stand",
+            "fade": 0.4
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              0.2,
+              0,
+              -3.2
+            ],
+            "yaw": 30,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              1.15,
+              0,
+              -3.95
+            ],
+            "yaw": 40,
+            "stop": true
+          },
+          {
+            "t": 4.9,
+            "at": [
+              1.15,
+              0,
+              -3.95
+            ],
+            "yaw": 40,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              1.15,
+              0,
+              -3.95
+            ],
+            "yaw": 40,
+            "pitch": -10,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              1.15,
+              0,
+              -3.95
+            ],
+            "yaw": 40,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "kapdeRasgulla",
+      "build": "bandarkapde",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "bandarRasgulla"
+      }
+    },
+    {
+      "id": "bowlRasgulla",
+      "build": "rasgullabowl",
+      "contact": false,
+      "position": "1.85 0.78 -4.6",
+      "params": {
+        "flyAt": 4.2,
+        "to": "1.42 1 -3.55",
+        "eaten": false
+      }
+    },
+    {
+      "id": "plateRasgulla",
+      "build": "snackplate",
+      "contact": false,
+      "position": "2.45 0.78 -4.7",
+      "params": {
+        "kind": "halwapuri",
+        "steam": true
+      }
+    },
+    {
+      "id": "wordRasgulla",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RASGULLA",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#fff1c9",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b8964a"
+      },
+      "position": "-1.2 2.9 -4.6"
+    },
+    {
+      "id": "captionRasgulla",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रसगुल्ले की कही जो उसने, मुँह में अपने डाला,",
+        "height": 0.24,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 2.36 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiRasgulla",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रसगुल्ला",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "bandarOuch",
+      "model": "realbandar",
+      "contact": false,
+      "position": "1.15 0 -3.95",
+      "scale": "1.5 1.5 1.5",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Take 001",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Take 001",
+            "from": 0.5,
+            "to": 0.5
+          },
+          "ooh": {
+            "clip": "Take 001",
+            "from": 1,
+            "to": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "ooh",
+            "fade": 0.1
+          },
+          {
+            "t": 3.6,
+            "move": "walk",
+            "fade": 0.4
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.15,
+              0,
+              -3.95
+            ],
+            "yaw": 40,
+            "stop": true,
+            "arc": 0.35
+          },
+          {
+            "t": 0.6,
+            "at": [
+              1.15,
+              0,
+              -3.95
+            ],
+            "yaw": 20,
+            "stop": true,
+            "arc": 0.35
+          },
+          {
+            "t": 1.2,
+            "at": [
+              1.15,
+              0,
+              -3.6500000000000004
+            ],
+            "yaw": -20,
+            "stop": true,
+            "arc": 0.35
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0.8499999999999999,
+              0,
+              -3.45
+            ],
+            "yaw": 20,
+            "stop": true,
+            "arc": 0.35
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0.6499999999999999,
+              0,
+              -3.25
+            ],
+            "yaw": -10,
+            "stop": true,
+            "arc": 0.35
+          },
+          {
+            "t": 3,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 10,
+            "stop": true,
+            "arc": 0.3
+          },
+          {
+            "t": 3.6,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "kapdeOuch",
+      "build": "bandarkapde",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "bandarOuch"
+      }
+    },
+    {
+      "id": "bowlOuch",
+      "build": "rasgullabowl",
+      "contact": false,
+      "position": "1.85 0.78 -4.6",
+      "params": {
+        "flyAt": -1,
+        "to": "1.42 1 -3.55",
+        "eaten": true
+      }
+    },
+    {
+      "id": "plateOuch",
+      "build": "snackplate",
+      "contact": false,
+      "position": "2.45 0.78 -4.7",
+      "params": {
+        "kind": "halwapuri",
+        "steam": true
+      }
+    },
+    {
+      "id": "puffsOuch",
+      "build": "ouchpuffs",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "bandarOuch",
+        "from": 0.3,
+        "to": 7.5
+      }
+    },
+    {
+      "id": "wordOuch",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OUCH",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ff8a5c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b23a1a"
+      },
+      "position": "-1.2 2.9 -4.6"
+    },
+    {
+      "id": "captionOuch",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उई-उई कर उछल पड़े, मुँह में पड़ गया छाला!",
+        "height": 0.24,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 2.36 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiOuch",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उई उई",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "bandarTogether",
+      "model": "realbandar",
+      "contact": false,
+      "position": "0.55 0 -3.15",
+      "scale": "1.5 1.5 1.5",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Take 001",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Take 001",
+            "from": 0.5,
+            "to": 0.5
+          },
+          "ooh": {
+            "clip": "Take 001",
+            "from": 1,
+            "to": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand",
+            "fade": 0.4
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": -14,
+            "roll": -4,
+            "stop": true
+          },
+          {
+            "t": 1.3,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 14,
+            "roll": 4,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": -14,
+            "roll": -4,
+            "stop": true
+          },
+          {
+            "t": 3.9000000000000004,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 14,
+            "roll": 4,
+            "stop": true
+          },
+          {
+            "t": 5.2,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": -14,
+            "roll": -4,
+            "stop": true
+          },
+          {
+            "t": 6.5,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 14,
+            "roll": 4,
+            "stop": true
+          },
+          {
+            "t": 7.800000000000001,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": -14,
+            "roll": -4,
+            "stop": true
+          },
+          {
+            "t": 9.1,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 14,
+            "roll": 4,
+            "stop": true
+          },
+          {
+            "t": 10.4,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": -14,
+            "roll": -4,
+            "stop": true
+          },
+          {
+            "t": 11.700000000000001,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 14,
+            "roll": 4,
+            "stop": true
+          },
+          {
+            "t": 13,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": -14,
+            "roll": -4,
+            "stop": true
+          },
+          {
+            "t": 14.3,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 14,
+            "roll": 4,
+            "stop": true
+          },
+          {
+            "t": 15.600000000000001,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": -14,
+            "roll": -4,
+            "stop": true
+          },
+          {
+            "t": 16.900000000000002,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 14,
+            "roll": 4,
+            "stop": true
+          },
+          {
+            "t": 18.2,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": -14,
+            "roll": -4,
+            "stop": true
+          },
+          {
+            "t": 19.5,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 14,
+            "roll": 4,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "kapdeTogether",
+      "build": "bandarkapde",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "bandarTogether"
+      }
+    },
+    {
+      "id": "bowlTogether",
+      "build": "rasgullabowl",
+      "contact": false,
+      "position": "1.85 0.78 -4.6",
+      "params": {
+        "flyAt": -1,
+        "to": "1.42 1 -3.55",
+        "eaten": true
+      }
+    },
+    {
+      "id": "plateTogether",
+      "build": "snackplate",
+      "contact": false,
+      "position": "2.45 0.78 -4.7",
+      "params": {
+        "kind": "halwapuri",
+        "steam": true
+      }
+    },
+    {
+      "id": "bandarBye",
+      "model": "realbandar",
+      "contact": false,
+      "position": "0.55 0 -3.15",
+      "scale": "1.5 1.5 1.5",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Take 001",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Take 001",
+            "from": 0.5,
+            "to": 0.5
+          },
+          "ooh": {
+            "clip": "Take 001",
+            "from": 1,
+            "to": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand",
+            "fade": 0.4
+          },
+          {
+            "t": 7.2,
+            "move": "walk",
+            "fade": 0.4
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.25
+          },
+          {
+            "t": 3.2,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.25
+          },
+          {
+            "t": 6.5,
+            "at": [
+              0.5499999999999999,
+              0,
+              -3.1500000000000004
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 7.5,
+            "at": [
+              -0.050000000000000044,
+              0,
+              -3.0500000000000003
+            ],
+            "yaw": -90
+          },
+          {
+            "t": 17,
+            "at": [
+              -5.2,
+              0,
+              -4.5
+            ],
+            "yaw": -90
+          }
+        ]
+      }
+    },
+    {
+      "id": "kapdeBye",
+      "build": "bandarkapde",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "bandarBye"
+      }
+    },
+    {
+      "id": "bowlBye",
+      "build": "rasgullabowl",
+      "contact": false,
+      "position": "1.85 0.78 -4.6",
+      "params": {
+        "flyAt": -1,
+        "to": "1.42 1 -3.55",
+        "eaten": true
+      }
+    },
+    {
+      "id": "plateBye",
+      "build": "snackplate",
+      "contact": false,
+      "position": "2.45 0.78 -4.7",
+      "params": {
+        "kind": "halwapuri",
+        "steam": true
+      }
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffd23f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b88a00"
+      },
+      "position": "-1.2 2.9 -4.6"
+    },
+    {
+      "id": "captionBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा, बंदर मामा!",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-1.2 2.36 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.2 1.9 -4.45",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 11300,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: बंदर मामा पहन पजामा।",
+        "en": "Hello kids! Let's say a Hindi poem: Bandar mama pahan pajama — Uncle Monkey in his pyjamas!",
+        "mr": "नमस्कार मुलांनो! चला, एक हिंदी कविता म्हणूया: बंदर मामा पहन पजामा — पायजमा घातलेले माकडमामा!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ହିନ୍ଦୀ କବିତା କହିବା: बंदर मामा पहन पजामा — ପାଇଜାମା ପିନ୍ଧିଥିବା ମାଙ୍କଡ ମାମୁ!"
+      },
+      "audio": "hin-nur-kavita-bandar-s01.mp3",
+      "show": [
+        "girlAtFeast",
+        "bandarHello",
+        "kapdeHello",
+        "bowlHello",
+        "plateHello",
+        "wordTitle",
+        "captionTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 7580,
+      "script": {
+        "hi": "बंदर मामा पहन पजामा,",
+        "en": "Bandar mama pahan pajama — Uncle Monkey put on his pyjamas",
+        "mr": "बंदर मामा पहन पजामा — माकडमामांनी पायजमा घातला",
+        "or": "बंदर मामा पहन पजामा — ମାଙ୍କଡ ମାମୁ ପାଇଜାମା ପିନ୍ଧିଲେ"
+      },
+      "audio": "hin-nur-kavita-bandar-s02.mp3",
+      "show": [
+        "girlAtFeast",
+        "bandarPyjama",
+        "kapdePyjama",
+        "bowlPyjama",
+        "platePyjama",
+        "wordPyjama",
+        "captionPyjama",
+        "hindiPyjama"
+      ]
+    },
+    {
+      "duration": 6960,
+      "script": {
+        "hi": "दावत खाने आए।",
+        "en": "Daawat khaane aaye — and came to the feast.",
+        "mr": "दावत खाने आए — आणि मेजवानीला आले.",
+        "or": "दावत खाने आए — ଆଉ ଭୋଜି ଖାଇବାକୁ ଆସିଲେ।"
+      },
+      "audio": "hin-nur-kavita-bandar-s03.mp3",
+      "show": [
+        "girlAtFeast",
+        "bandarFeast",
+        "kapdeFeast",
+        "bowlFeast",
+        "plateFeast",
+        "wordFeast",
+        "captionFeast",
+        "hindiFeast"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "ढीला कुर्ता, टोपी, जूता,",
+        "en": "Dheela kurta, topi, joota — a loose kurta, a cap and shoes,",
+        "mr": "ढीला कुर्ता, टोपी, जूता — सैल कुर्ता, टोपी आणि बूट,",
+        "or": "ढीला कुर्ता, टोपी, जूता — ଢିଲା କୁର୍ତ୍ତା, ଟୋପି ଆଉ ଜୋତା,"
+      },
+      "audio": "hin-nur-kavita-bandar-s04.mp3",
+      "show": [
+        "girlAtFeast",
+        "bandarCap",
+        "kapdeCap",
+        "bowlCap",
+        "plateCap",
+        "wordCap",
+        "captionCap",
+        "hindiCap"
+      ]
+    },
+    {
+      "duration": 6960,
+      "script": {
+        "hi": "पहन बहुत इतराए।",
+        "en": "Pahan bahut itraaye — he wore them and showed off.",
+        "mr": "पहन बहुत इतराए — घालून खूप ऐटीत मिरवले.",
+        "or": "पहन बहुत इतराए — ପିନ୍ଧି ବହୁତ ଗର୍ବ କଲେ।"
+      },
+      "audio": "hin-nur-kavita-bandar-s05.mp3",
+      "show": [
+        "girlAtFeast",
+        "bandarProud",
+        "kapdeProud",
+        "bowlProud",
+        "plateProud",
+        "wordProud",
+        "captionProud",
+        "hindiProud"
+      ]
+    },
+    {
+      "duration": 10680,
+      "script": {
+        "hi": "रसगुल्ले की कही जो उसने, मुँह में अपने डाला,",
+        "en": "Rasgulle ki kahi jo usne, munh mein apne daala — he asked for a rasgulla and popped it in his mouth,",
+        "mr": "रसगुल्ले की कही जो उसने, मुँह में अपने डाला — त्यांनी रसगुल्ला मागितला आणि तोंडात टाकला,",
+        "or": "रसगुल्ले की कही जो उसने, मुँह में अपने डाला — ସେ ରସଗୋଲା ମାଗିଲେ ଆଉ ପାଟିରେ ପକାଇଲେ,"
+      },
+      "audio": "hin-nur-kavita-bandar-s06.mp3",
+      "show": [
+        "girlAtFeast",
+        "bandarRasgulla",
+        "kapdeRasgulla",
+        "bowlRasgulla",
+        "plateRasgulla",
+        "wordRasgulla",
+        "captionRasgulla",
+        "hindiRasgulla"
+      ]
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "hi": "उई-उई कर उछल पड़े, मुँह में पड़ गया छाला!",
+        "en": "Ui ui kar uchhal pade, munh mein pad gaya chhaala — it was so hot, he jumped up going ooh, ooh!",
+        "mr": "उई-उई कर उछल पड़े, मुँह में पड़ गया छाला — तो खूप गरम होता, ते उई-उई करत उड्या मारू लागले!",
+        "or": "उई-उई कर उछल पड़े, मुँह में पड़ गया छाला — ତାହା ବହୁତ ଗରମ ଥିଲା, ସେ ଉଇ-ଉଇ କରି ଡିଆଁ ମାରିଲେ!"
+      },
+      "audio": "hin-nur-kavita-bandar-s07.mp3",
+      "show": [
+        "girlAtFeast",
+        "bandarOuch",
+        "kapdeOuch",
+        "bowlOuch",
+        "plateOuch",
+        "puffsOuch",
+        "wordOuch",
+        "captionOuch",
+        "hindiOuch"
+      ]
+    },
+    {
+      "duration": 28420,
+      "script": {
+        "hi": "अब सब मिलकर बोलो! बंदर मामा पहन पजामा, दावत खाने आए। ढीला कुर्ता, टोपी, जूता, पहन बहुत इतराए। रसगुल्ले की कही जो उसने, मुँह में अपने डाला, उई-उई कर उछल पड़े, मुँह में पड़ गया छाला!",
+        "en": "Now let's say it all together! Bandar mama pahan pajama, daawat khaane aaye. Dheela kurta, topi, joota, pahan bahut itraaye. Rasgulle ki kahi jo usne, munh mein apne daala, ui ui kar uchhal pade, munh mein pad gaya chhaala!",
+        "mr": "आता सगळे मिळून म्हणूया! बंदर मामा पहन पजामा, दावत खाने आए। ढीला कुर्ता, टोपी, जूता, पहन बहुत इतराए। रसगुल्ले की कही जो उसने, मुँह में अपने डाला, उई-उई कर उछल पड़े, मुँह में पड़ गया छाला!",
+        "or": "ଏବେ ସମସ୍ତେ ମିଶି କୁହ! बंदर मामा पहन पजामा, दावत खाने आए। ढीला कुर्ता, टोपी, जूता, पहन बहुत इतराए। रसगुल्ले की कही जो उसने, मुँह में अपने डाला, उई-उई कर उछल पड़े, मुँह में पड़ गया छाला!"
+      },
+      "audio": "hin-nur-kavita-bandar-s08.mp3",
+      "show": [
+        "girlAtFeast",
+        "bandarTogether",
+        "kapdeTogether",
+        "bowlTogether",
+        "plateTogether",
+        "captionVerse1",
+        "captionVerse2",
+        "captionVerse3",
+        "captionVerse4"
+      ]
+    },
+    {
+      "duration": 17000,
+      "script": {
+        "hi": "शाबाश बच्चो! टाटा, बंदर मामा!",
+        "en": "Well done, kids! Bye-bye, Uncle Monkey!",
+        "mr": "शाबास मुलांनो! टाटा, माकडमामा!",
+        "or": "ବାଃ ପିଲାମାନେ! ଟାଟା, ମାଙ୍କଡ ମାମୁ!"
+      },
+      "audio": "hin-nur-kavita-bandar-s09.mp3",
+      "show": [
+        "girlAtFeast",
+        "bandarBye",
+        "kapdeBye",
+        "bowlBye",
+        "plateBye",
+        "wordBye",
+        "captionBye",
+        "hindiBye"
+      ]
+    }
+  ]
+}

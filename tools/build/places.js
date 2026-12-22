@@ -163,16 +163,17 @@ const props = [
   // Behind the child: where the road comes from, closed by a row of shops across it.
   house('realshophouse', -8.6, 17.6, 180), block(SHOPS[2], -1.6, 17.6, 180), house('realbrickshop', 6.6, 17.4, 180), block(SHOPS[4], 13.4, 17.6, 180),
   // Street lights down the road, on the footpaths, by turns.
-  ...[-4, -16, -28, -40, -52, -64, -76, -88].map((z, k) => house('realroadlight', (k % 2 ? 1 : -1) * (ROAD + 0.6), z, k % 2 ? -90 : 90)),
+  // Every twelve metres near the start, then every twenty-four: the whole road is in view from the start, and eight lights cost 24,000 triangles.
+  ...[-4, -16, -28, -40, -64, -88].map((z, k) => house('realroadlight', (k % 2 ? 1 : -1) * (ROAD + 0.6), z, k % 2 ? -90 : 90)),
   // The hospital's forecourt: a bench for those who wait. The doctor at the door.
   house('realwoodbench', ...outFrom('hospital', 1.6, 4.6), deg(facingOf('hospital'))),
-  { model: need('realdoctor'), position: onPlinth('hospital', 1.0, -2.4), rotation: `0 ${deg(facingOf('hospital'))} 0`, contact: false },
+  { model: need('realdoctormid'), position: onPlinth('hospital', 1.0, -2.4), rotation: `0 ${deg(facingOf('hospital'))} 0`, contact: false },
   // The policeman at the police station's gate, and the flag over its yard.
-  { model: need('realpolice'), position: at(POLICEMAN.x, 0, POLICEMAN.z), rotation: `0 ${deg(POLICEMAN.turn)} 0`, contact: false },
+  { model: need('realpolicemid'), position: at(POLICEMAN.x, 0, POLICEMAN.z), rotation: `0 ${deg(POLICEMAN.turn)} 0`, contact: false },
   { build: 'flagpole', position: ground('police', 1.6, -4.6), params: { height: 6.2, flagWidth: 1.4 }, contact: false },
   // The red post box on the footpath, and the postman by the post office door.
   { model: need('realpostbox'), position: at(POSTBOX.x, 0, POSTBOX.z), rotation: `0 ${deg(POSTBOX.turn)} 0`, contact: false },
-  { model: need('realpostman'), position: onPlinth('post', POSTMAN.out, POSTMAN.across), rotation: `0 ${deg(facingOf('post') - 0.4)} 0`, contact: false },
+  { model: need('realpostmanmid'), position: onPlinth('post', POSTMAN.out, POSTMAN.across), rotation: `0 ${deg(facingOf('post') - 0.4)} 0`, contact: false },
   // Potted plants either side of the bank's steps.
   house('realpottedplant', ...outFrom('bank', 0.8, -2.2), 0), house('realpottedplant', ...outFrom('bank', 0.8, 2.2), 0),
   // The school: its front wall along the road with the gate in it, and the flag in its yard.
@@ -183,14 +184,15 @@ const props = [
   house('realneem', ...outFrom('temple', -1.0, -7.2), 30, 0.95),
   // The park: a railing along the road with its gate, trees, benches and a slide.
   ...[[PARK.from, PARK.gate[0]], [PARK.gate[1], PARK.to]].map(([a, b]) => ({ model: need('realfence'), position: at(PARK.rail, 0, (a + b) / 2), rotation: '0 90 0', scale: `${n3((a - b) / library.realfence.width)} 0.95 1`, contact: false })),
-  house('realmangotreedeep', -17.0, -86.6, 40, 1.0), house('realneem', -20.4, -96.6, 120, 0.9), house('realmangotreedeep', -13.4, -99.6, 200, 0.8),
+  // The light copy of the mango tree: even at the park the child stands twenty metres from these.
+  house('realmangotreefar', -17.0, -86.6, 40, 1.0), house('realmangotreefar', -20.4, -96.6, 120, 0.9), house('realmangotreefar', -13.4, -99.6, 200, 0.8),
   house('realparkbench', -9.9, -85.6, 90), house('realparkbench', -20.6, -90.6, 90),
   { build: 'slide', position: at(PARK.slide.x, 0, PARK.slide.z), rotation: '0 60 0', params: { height: 1.7, length: 3.0 }, contact: false },
   // The ground of the park: trodden earth, not grass, with the road's paving round it.
   { build: 'path', contact: false, castShadow: false, position: at(-15.4, 0.004, -92.3), params: { length: 16.6, width: 14, kerb: 0.12, surface: 'earth', repeat: 5, kerbColor: '#b5aa96', tint: '#c9a982' } },
   // The far side of the railway line: a boundary wall, trees and the town's blocks, so the end of the road is closed.
   ...[-42, -29.5, -17, 17, 29.5, 42].map((x) => wall(x, LINE.z - 4.2, 0, 2.0)),
-  house('realmangotreedeep', -30, LINE.z - 9, 0, 1.1), house('realneem', -18, LINE.z - 10, 60, 1.0), house('realmangotreedeep', 22, LINE.z - 9.5, 140, 1.05), house('realneem', 34, LINE.z - 9, 200, 0.95),
+  house('realmangotreefar', -30, LINE.z - 9, 0, 1.1), house('realmangotreefar', 22, LINE.z - 9.5, 140, 1.05),
   house('realflatsfive', -22, LINE.z - 26, 0), house('realflatsnine', 14, LINE.z - 30, 0), house('realflatsfive', 44, LINE.z - 24, 0),
   // The platform's shelters, in a row along it.
   ...[-21, -8.5, 8.5, 21].map((x) => ({ model: need('realplatformshed'), position: at(x, PLATFORM.high, (PLATFORM.front + PLATFORM.back) / 2), rotation: '0 90 0', contact: false })),

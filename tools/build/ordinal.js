@@ -195,7 +195,7 @@ const ORDINALS = [
 
 /** The number in front of each stand, standing on the sand: 1 to 5. */
 const numbers = LANES.map((x, i) => ({
-  id: `standNumber${i + 1}`, build: 'letter3d', castShadow: true,
+  id: `standNumber${i + 1}`, build: 'letter3d', castShadow: false,
   params: { char: String(i + 1), height: 0.5, depth: 0.16, drop: 0, color: INKS[i], float: false, shadow: false, spacing: SPACING },
   position: at(x, 0.04, STAND.z + (STAND.deep * need('realwoodplatform').depth) / 2 + 0.25),
 }));
@@ -288,7 +288,7 @@ const prop = (p) => props.push(p);
 prop({
   build: 'dunes', position: '0 0 0', contact: false, castShadow: false,
   _comment: 'The desert all round: sand dunes rising from twenty-eight metres out, higher than anywhere else in the app, so they and not a ring of green hills close the view.',
-  params: { radius: 110, inner: 28, height: 6, texture: 'sand', repeat: 40, seed: 7 },
+  params: { radius: 110, inner: 28, height: 6, texture: 'sand', repeat: 40, seed: 7, segments: 64 },
 });
 prop({
   build: 'path', position: at(0, 0, (TRACK.from + TRACK.to) / 2), rotation: '0 0 0', contact: false, castShadow: false,
@@ -334,14 +334,12 @@ const around = [
   ['realfairstall', -4.5, 8.5, 180, 1], ['realfairstall', 4.5, 8.5, 180, 1], ['realchaatcartlight', 0, 7.5, 170, 1],
 ];
 for (const [model, x, z, yaw, s] of around) {
-  prop({ model, position: at(x, 0, z), rotation: `0 ${yaw} 0`, scale: scaled(s) });
+  // The far tents and the cart behind the child throw no shadow anyone sees, and drawing it again cost the last steps the headset's budget.
+  const quiet = model === 'realfairtent' || model === 'realchaatcartlight';
+  prop({ model, position: at(x, 0, z), rotation: `0 ${yaw} 0`, scale: scaled(s), ...(quiet ? { castShadow: false } : {}) });
 }
-// Two people watching from behind the fences, near the finish.
-prop({ model: 'realturbanman', position: at(-7.6, 0, -11.5), rotation: '0 90 0', scale: '1 1 1' });
-prop({ model: 'realsareewoman', position: at(7.7, 0, -13.2), rotation: '0 -90 0', scale: '1 1 1' });
-// Hay bales by the stands, as at any village race.
-prop({ model: 'realhaybale', position: at(-6.6, 0, -4.6), rotation: '0 15 0', scale: '1.4 1.4 1.4' });
-prop({ model: 'realhaybale', position: at(6.7, 0, -5.4), rotation: '0 -20 0', scale: '1.4 1.4 1.4' });
+// (No watchers: two people here cost 27,000 triangles and pushed the last steps over the headset's 150,000.)
+// (No hay bales by the stands: with all five names up, the last steps needed their 5,000 triangles to stay under the headset's 150,000.)
 
 const stage = {
   id: STAGE,

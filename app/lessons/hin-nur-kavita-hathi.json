@@ -1,0 +1,1946 @@
+{
+  "id": "hin-nur-kavita-hathi",
+  "template": "identify",
+  "stage": "hathigali",
+  "notes": "The Hindi poem \"हाथी राजा कहाँ चले\", a line a step, in a small town street. King Elephant in a red cloth and gold howdah walks in along the road (KING), stands swinging his head and trunk (TRUNK), comes when the girl at her door calls him (HOME), eats her puris one by one (HALWA PURI), backs up and sits on her plastic chair (CHAIR), and jumps up when it wobbles and creaks (CREAK); together; bye. Key words are in English in the solid letters (the 3D letters have no Hindi vowel signs), in Hindi on the cards. Said in Hindi in every language, with the meaning in English, Marathi and Odia. Words and layout come from tools/build/kavitahathi.js: change them there.",
+  "budget": {
+    "distinctProps": 14,
+    "triangles": 220000,
+    "drawCalls": 140,
+    "why": "A town street is many buildings (most under 2,000 triangles), a grocery, a lamp post, a neem, a bicycle, pots and a rangoli. The elephant is 4,800 triangles and only one is shown a step, but each step has its own and the checker adds all nine at once and doubles them for shadows; the girl is one real child; the dress, the howdah, the plate are drawn in code."
+  },
+  "objects": [
+    {
+      "id": "girlAtDoor",
+      "build": "hathilife",
+      "contact": false,
+      "params": {
+        "acts": "hello look clap usher offer chair laugh clap wave",
+        "looks": "-6 -7.6; -2 -7.6; -0.2 -7.6; 0.55 -5.35; 1.55 -4.35; 0.5 -5.4; -1 -5.25; 1.4 -5.4; -3 -7.6",
+        "facing": -105
+      },
+      "position": "2.7 0 -3.7"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ELEPHANT",
+        "height": 0.42,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#ffb347",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a3561a"
+      },
+      "position": "-2 2.86 -4.6"
+    },
+    {
+      "id": "captionTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथी राजा कहाँ चले",
+        "height": 0.34,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-2 2.32 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथी राजा कहाँ चले? सूँड हिला कर कहाँ चले?",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-2 2.9 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मेरे घर भी आओ ना, हलवा-पूरी खाओ ना।",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-2 2.52 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आओ बैठो कुर्सी पर, कुर्सी बोली चर-चर-चर!",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-2 2.14 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hathiHello",
+      "model": "realelephant",
+      "contact": false,
+      "position": "-11.5 0 -7.6",
+      "scale": "0.72 0.72 0.72",
+      "sound": "elephant.mp3",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Loco_WalkSlow",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Stand_01",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk",
+            "fade": 0.6
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -11.5,
+              0,
+              -7.6
+            ]
+          },
+          {
+            "t": 11,
+            "at": [
+              -6,
+              0,
+              -7.6
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 16,
+            "at": [
+              -6,
+              0,
+              -7.6
+            ],
+            "yaw": 90
+          }
+        ]
+      }
+    },
+    {
+      "id": "jhoolHello",
+      "build": "jhool",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "hathiHello"
+      }
+    },
+    {
+      "id": "plateHello",
+      "build": "snackplate",
+      "contact": false,
+      "position": "1.75 0.45 -3.9",
+      "params": {
+        "kind": "halwapuri",
+        "eatFrom": -1,
+        "eatEvery": 0.001,
+        "steam": true
+      }
+    },
+    {
+      "id": "chairHello",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "-1 0 -5.25",
+      "rotation": "0 90 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "id": "hathiKing",
+      "model": "realelephant",
+      "contact": false,
+      "position": "-6 0 -7.6",
+      "scale": "0.72 0.72 0.72",
+      "sound": "elephant.mp3",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Loco_WalkSlow",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Stand_01",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk",
+            "fade": 0.6
+          },
+          {
+            "t": 7.3,
+            "move": "stand",
+            "fade": 0.6
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -6,
+              0,
+              -7.6
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 7.5,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ],
+        "calls": 7.8
+      }
+    },
+    {
+      "id": "jhoolKing",
+      "build": "jhool",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "hathiKing"
+      }
+    },
+    {
+      "id": "plateKing",
+      "build": "snackplate",
+      "contact": false,
+      "position": "1.75 0.45 -3.9",
+      "params": {
+        "kind": "halwapuri",
+        "eatFrom": -1,
+        "eatEvery": 0.001,
+        "steam": true
+      }
+    },
+    {
+      "id": "chairKing",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "-1 0 -5.25",
+      "rotation": "0 90 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "id": "wordKing",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "KING",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffd23f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b88a00"
+      },
+      "position": "-2 2.86 -4.6"
+    },
+    {
+      "id": "captionKing",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथी राजा कहाँ चले?",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-2 2.32 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiKing",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथी राजा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "hathiTrunk",
+      "model": "realelephant",
+      "contact": false,
+      "position": "-1.2 0 -7.6",
+      "scale": "0.72 0.72 0.72",
+      "sound": "elephant.mp3",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Loco_WalkSlow",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Stand_01",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand",
+            "fade": 0.6
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 90,
+            "stop": true,
+            "roll": -3
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 108,
+            "stop": true,
+            "roll": 3
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 72,
+            "stop": true,
+            "roll": -3
+          },
+          {
+            "t": 3.3000000000000003,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 108,
+            "stop": true,
+            "roll": 3
+          },
+          {
+            "t": 4.4,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 72,
+            "stop": true,
+            "roll": -3
+          },
+          {
+            "t": 5.5,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 108,
+            "stop": true,
+            "roll": 3
+          },
+          {
+            "t": 6.6000000000000005,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 72,
+            "stop": true,
+            "roll": -3
+          },
+          {
+            "t": 7.700000000000001,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 108,
+            "stop": true,
+            "roll": 3
+          },
+          {
+            "t": 8.8,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 72,
+            "stop": true,
+            "roll": -3
+          },
+          {
+            "t": 9.9,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 108,
+            "stop": true,
+            "roll": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "jhoolTrunk",
+      "build": "jhool",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "hathiTrunk"
+      }
+    },
+    {
+      "id": "plateTrunk",
+      "build": "snackplate",
+      "contact": false,
+      "position": "1.75 0.45 -3.9",
+      "params": {
+        "kind": "halwapuri",
+        "eatFrom": -1,
+        "eatEvery": 0.001,
+        "steam": true
+      }
+    },
+    {
+      "id": "chairTrunk",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "-1 0 -5.25",
+      "rotation": "0 90 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "id": "wordTrunk",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TRUNK",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#c9b8a0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#6f5a40"
+      },
+      "position": "-2 2.86 -4.6"
+    },
+    {
+      "id": "captionTrunk",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूँड हिला कर कहाँ चले?",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-2 2.32 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTrunk",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूँड",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "hathiHome",
+      "model": "realelephant",
+      "contact": false,
+      "position": "-1.2 0 -7.6",
+      "scale": "0.72 0.72 0.72",
+      "sound": "elephant.mp3",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Loco_WalkSlow",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Stand_01",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand",
+            "fade": 0.6
+          },
+          {
+            "t": 1.1,
+            "move": "walk",
+            "fade": 0.6
+          },
+          {
+            "t": 7.3,
+            "move": "stand",
+            "fade": 0.6
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -1.2,
+              0,
+              -7.6
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 4.5,
+            "at": [
+              -0.7000000000000001,
+              0,
+              -6.9
+            ]
+          },
+          {
+            "t": 7.5,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 55,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 55,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "jhoolHome",
+      "build": "jhool",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "hathiHome"
+      }
+    },
+    {
+      "id": "plateHome",
+      "build": "snackplate",
+      "contact": false,
+      "position": "1.75 0.45 -3.9",
+      "params": {
+        "kind": "halwapuri",
+        "eatFrom": -1,
+        "eatEvery": 0.001,
+        "steam": true
+      }
+    },
+    {
+      "id": "chairHome",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "-1 0 -5.25",
+      "rotation": "0 90 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "id": "wordHome",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOME",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ff9e80",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#c4502e"
+      },
+      "position": "-2 2.86 -4.6"
+    },
+    {
+      "id": "captionHome",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मेरे घर भी आओ ना,",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-2 2.32 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiHome",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घर",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "hathiHalwa",
+      "model": "realelephant",
+      "contact": false,
+      "position": "0.55 0 -5.35",
+      "scale": "0.72 0.72 0.72",
+      "sound": "elephant.mp3",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Loco_WalkSlow",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Stand_01",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand",
+            "fade": 0.6
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 50,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 1.3,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 60,
+            "pitch": 4,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 50,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 3.9000000000000004,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 60,
+            "pitch": 4,
+            "stop": true
+          },
+          {
+            "t": 5.2,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 50,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 6.5,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 60,
+            "pitch": 4,
+            "stop": true
+          },
+          {
+            "t": 7.800000000000001,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 50,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 9.1,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 60,
+            "pitch": 4,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "jhoolHalwa",
+      "build": "jhool",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "hathiHalwa"
+      }
+    },
+    {
+      "id": "plateHalwa",
+      "build": "snackplate",
+      "contact": false,
+      "position": "1.75 0.45 -3.9",
+      "params": {
+        "kind": "halwapuri",
+        "eatFrom": 2.2,
+        "eatEvery": 1.1,
+        "steam": true
+      }
+    },
+    {
+      "id": "chairHalwa",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "-1 0 -5.25",
+      "rotation": "0 90 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "id": "wordHalwa",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HALWA",
+        "height": 0.33,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#ffb347",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b8661a"
+      },
+      "position": "-2.664 2.86 -4.6"
+    },
+    {
+      "id": "wordHalwab",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PURI",
+        "height": 0.33,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#ffb347",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b8661a"
+      },
+      "position": "-1.057 2.86 -4.6"
+    },
+    {
+      "id": "captionHalwa",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हलवा-पूरी खाओ ना।",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-2 2.32 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiHalwa",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हलवा-पूरी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "hathiChair",
+      "model": "realelephant",
+      "contact": false,
+      "position": "0.55 0 -5.35",
+      "scale": "0.72 0.72 0.72",
+      "sound": "elephant.mp3",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Loco_WalkSlow",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Stand_01",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand",
+            "fade": 0.6
+          },
+          {
+            "t": 0.8,
+            "move": "walk",
+            "fade": 0.6
+          },
+          {
+            "t": 5.3,
+            "move": "stand",
+            "fade": 0.6
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 55,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              0.55,
+              0,
+              -5.35
+            ],
+            "yaw": 55,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              1.7,
+              0,
+              -6
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              0.5,
+              0,
+              -5.4
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 6.6,
+            "at": [
+              0.5,
+              -0.2,
+              -5.4
+            ],
+            "yaw": 90,
+            "pitch": -9,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              0.5,
+              -0.2,
+              -5.4
+            ],
+            "yaw": 90,
+            "pitch": -9,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "jhoolChair",
+      "build": "jhool",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "hathiChair"
+      }
+    },
+    {
+      "id": "plateChair",
+      "build": "snackplate",
+      "contact": false,
+      "position": "1.75 0.45 -3.9",
+      "params": {
+        "kind": "halwapuri",
+        "eatFrom": 0,
+        "eatEvery": 0.001,
+        "steam": false
+      }
+    },
+    {
+      "id": "chairChair",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "-1 0 -5.25",
+      "rotation": "0 90 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "id": "wordChair",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CHAIR",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#7fd0ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#2a6f9a"
+      },
+      "position": "-2 2.86 -4.6"
+    },
+    {
+      "id": "captionChair",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आओ बैठो कुर्सी पर,",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-2 2.32 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiChair",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कुर्सी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "hathiCreak",
+      "model": "realelephant",
+      "contact": false,
+      "position": "0.5 0 -5.4",
+      "scale": "0.72 0.72 0.72",
+      "sound": "elephant.mp3",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Loco_WalkSlow",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Stand_01",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand",
+            "fade": 0.6
+          },
+          {
+            "t": 2.6,
+            "move": "walk",
+            "fade": 0.2
+          },
+          {
+            "t": 3.4,
+            "move": "stand",
+            "fade": 0.6
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.5,
+              -0.2,
+              -5.4
+            ],
+            "yaw": 90,
+            "pitch": -9,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0.5,
+              -0.22,
+              -5.4
+            ],
+            "yaw": 90,
+            "pitch": -7,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              0.5,
+              -0.18,
+              -5.4
+            ],
+            "yaw": 90,
+            "pitch": -10,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0.5,
+              -0.24,
+              -5.4
+            ],
+            "yaw": 90,
+            "pitch": -7,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              0.5,
+              -0.2,
+              -5.4
+            ],
+            "yaw": 90,
+            "pitch": -10,
+            "stop": true,
+            "arc": 0.35
+          },
+          {
+            "t": 2.8,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 95,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 95,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 120,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 120,
+            "stop": true
+          }
+        ],
+        "calls": 2.3
+      }
+    },
+    {
+      "id": "jhoolCreak",
+      "build": "jhool",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "hathiCreak"
+      }
+    },
+    {
+      "id": "plateCreak",
+      "build": "snackplate",
+      "contact": false,
+      "position": "1.75 0.45 -3.9",
+      "params": {
+        "kind": "halwapuri",
+        "eatFrom": 0,
+        "eatEvery": 0.001,
+        "steam": false
+      }
+    },
+    {
+      "id": "chairCreak",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "-1 0 -5.25",
+      "rotation": "0 90 0",
+      "scale": "1.3 1.3 1.3",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1,
+              0,
+              -5.25
+            ],
+            "yaw": 90,
+            "roll": -6,
+            "pitch": 3,
+            "stop": true
+          },
+          {
+            "t": 0.22,
+            "at": [
+              -1,
+              0,
+              -5.25
+            ],
+            "yaw": 90,
+            "roll": 6,
+            "pitch": -3,
+            "stop": true
+          },
+          {
+            "t": 0.44,
+            "at": [
+              -1,
+              0,
+              -5.25
+            ],
+            "yaw": 90,
+            "roll": -6,
+            "pitch": 3,
+            "stop": true
+          },
+          {
+            "t": 0.66,
+            "at": [
+              -1,
+              0,
+              -5.25
+            ],
+            "yaw": 90,
+            "roll": 6,
+            "pitch": -3,
+            "stop": true
+          },
+          {
+            "t": 0.88,
+            "at": [
+              -1,
+              0,
+              -5.25
+            ],
+            "yaw": 90,
+            "roll": -6,
+            "pitch": 3,
+            "stop": true
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -1,
+              0,
+              -5.25
+            ],
+            "yaw": 90,
+            "roll": 6,
+            "pitch": -3,
+            "stop": true
+          },
+          {
+            "t": 1.32,
+            "at": [
+              -1,
+              0,
+              -5.25
+            ],
+            "yaw": 90,
+            "roll": -6,
+            "pitch": 3,
+            "stop": true
+          },
+          {
+            "t": 1.54,
+            "at": [
+              -1,
+              0,
+              -5.25
+            ],
+            "yaw": 90,
+            "roll": 6,
+            "pitch": -3,
+            "stop": true
+          },
+          {
+            "t": 1.76,
+            "at": [
+              -1,
+              0,
+              -5.25
+            ],
+            "yaw": 90,
+            "roll": -6,
+            "pitch": 3,
+            "stop": true
+          },
+          {
+            "t": 1.98,
+            "at": [
+              -1,
+              0,
+              -5.25
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "pitch": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordCreak",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CREAK",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ff8a7a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b23a2a"
+      },
+      "position": "-2 2.86 -4.6"
+    },
+    {
+      "id": "captionCreak",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कुर्सी बोली चर-चर-चर!",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-2 2.32 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiCreak",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चर चर चर",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-2 1.9 -4.45",
+      "arrive": "pop"
+    },
+    {
+      "id": "hathiTogether",
+      "model": "realelephant",
+      "contact": false,
+      "position": "1.4 0 -5.8",
+      "scale": "0.72 0.72 0.72",
+      "sound": "elephant.mp3",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Loco_WalkSlow",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Stand_01",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand",
+            "fade": 0.6
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 106,
+            "stop": true
+          },
+          {
+            "t": 1.4,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 134,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 106,
+            "stop": true
+          },
+          {
+            "t": 4.199999999999999,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 134,
+            "stop": true
+          },
+          {
+            "t": 5.6,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 106,
+            "stop": true
+          },
+          {
+            "t": 7,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 134,
+            "stop": true
+          },
+          {
+            "t": 8.399999999999999,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 106,
+            "stop": true
+          },
+          {
+            "t": 9.799999999999999,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 134,
+            "stop": true
+          },
+          {
+            "t": 11.2,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 106,
+            "stop": true
+          },
+          {
+            "t": 12.6,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 134,
+            "stop": true
+          },
+          {
+            "t": 14,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 106,
+            "stop": true
+          },
+          {
+            "t": 15.399999999999999,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 134,
+            "stop": true
+          },
+          {
+            "t": 16.799999999999997,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 106,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "jhoolTogether",
+      "build": "jhool",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "hathiTogether"
+      }
+    },
+    {
+      "id": "plateTogether",
+      "build": "snackplate",
+      "contact": false,
+      "position": "1.75 0.45 -3.9",
+      "params": {
+        "kind": "halwapuri",
+        "eatFrom": 0,
+        "eatEvery": 0.001,
+        "steam": false
+      }
+    },
+    {
+      "id": "chairTogether",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "-1 0 -5.25",
+      "rotation": "0 90 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "id": "hathiBye",
+      "model": "realelephant",
+      "contact": false,
+      "position": "1.4 0 -5.8",
+      "scale": "0.72 0.72 0.72",
+      "sound": "elephant.mp3",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Loco_WalkSlow",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Stand_01",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk",
+            "fade": 0.6
+          }
+        ],
+        "nose": 0,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.4,
+              0,
+              -5.800000000000001
+            ],
+            "yaw": 120,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              0.5,
+              0,
+              -7.3999999999999995
+            ]
+          },
+          {
+            "t": 6,
+            "at": [
+              -2.5,
+              0,
+              -7.6
+            ],
+            "yaw": -90
+          },
+          {
+            "t": 11,
+            "at": [
+              -9,
+              0,
+              -7.6
+            ],
+            "yaw": -90
+          }
+        ],
+        "calls": 0.6
+      }
+    },
+    {
+      "id": "jhoolBye",
+      "build": "jhool",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "on": "hathiBye"
+      }
+    },
+    {
+      "id": "plateBye",
+      "build": "snackplate",
+      "contact": false,
+      "position": "1.75 0.45 -3.9",
+      "params": {
+        "kind": "halwapuri",
+        "eatFrom": 0,
+        "eatEvery": 0.001,
+        "steam": false
+      }
+    },
+    {
+      "id": "chairBye",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "-1 0 -5.25",
+      "rotation": "0 90 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffd23f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b88a00"
+      },
+      "position": "-2 2.86 -4.6"
+    },
+    {
+      "id": "captionBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा, हाथी राजा!",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "-2 2.32 -4.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-2 1.9 -4.45",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: हाथी राजा कहाँ चले।",
+        "en": "Hello kids! Let's say a Hindi poem: Haathi raja kahaan chale — King Elephant, where are you going?",
+        "mr": "नमस्कार मुलांनो! चला, एक हिंदी कविता म्हणूया: हाथी राजा कहाँ चले — हत्तीदादा, कुठे निघालात?",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ହିନ୍ଦୀ କବିତା କହିବା: हाथी राजा कहाँ चले — ହାତୀ ରାଜା, କୁଆଡ଼େ ଯାଉଛ?"
+      },
+      "audio": "hin-nur-kavita-hathi-s01.mp3",
+      "show": [
+        "girlAtDoor",
+        "hathiHello",
+        "jhoolHello",
+        "plateHello",
+        "chairHello",
+        "wordTitle",
+        "captionTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 7580,
+      "script": {
+        "hi": "हाथी राजा कहाँ चले?",
+        "en": "Haathi raja kahaan chale — King Elephant, where are you going?",
+        "mr": "हाथी राजा कहाँ चले? — हत्तीदादा, कुठे निघालात?",
+        "or": "हाथी राजा कहाँ चले? — ହାତୀ ରାଜା, କୁଆଡ଼େ ଯାଉଛ?"
+      },
+      "audio": "hin-nur-kavita-hathi-s02.mp3",
+      "show": [
+        "girlAtDoor",
+        "hathiKing",
+        "jhoolKing",
+        "plateKing",
+        "chairKing",
+        "wordKing",
+        "captionKing",
+        "hindiKing"
+      ]
+    },
+    {
+      "duration": 8200,
+      "script": {
+        "hi": "सूँड हिला कर कहाँ चले?",
+        "en": "Soond hila kar kahaan chale — Swinging your trunk, where are you going?",
+        "mr": "सूँड हिला कर कहाँ चले? — सोंड हलवत कुठे निघालात?",
+        "or": "सूँड हिला कर कहाँ चले? — ଶୁଣ୍ଢ ହଲାଇ କୁଆଡ଼େ ଯାଉଛ?"
+      },
+      "audio": "hin-nur-kavita-hathi-s03.mp3",
+      "show": [
+        "girlAtDoor",
+        "hathiTrunk",
+        "jhoolTrunk",
+        "plateTrunk",
+        "chairTrunk",
+        "wordTrunk",
+        "captionTrunk",
+        "hindiTrunk"
+      ]
+    },
+    {
+      "duration": 8200,
+      "script": {
+        "hi": "मेरे घर भी आओ ना,",
+        "en": "Mere ghar bhi aao na — please come to my house too,",
+        "mr": "मेरे घर भी आओ ना — माझ्या घरीपण या ना,",
+        "or": "मेरे घर भी आओ ना — ମୋ ଘରକୁ ବି ଆସ ନା,"
+      },
+      "audio": "hin-nur-kavita-hathi-s04.mp3",
+      "show": [
+        "girlAtDoor",
+        "hathiHome",
+        "jhoolHome",
+        "plateHome",
+        "chairHome",
+        "wordHome",
+        "captionHome",
+        "hindiHome"
+      ]
+    },
+    {
+      "duration": 6960,
+      "script": {
+        "hi": "हलवा-पूरी खाओ ना।",
+        "en": "Halwa poori khaao na — please have some halwa and puri.",
+        "mr": "हलवा-पूरी खाओ ना — शिरा-पुरी खा ना.",
+        "or": "हलवा-पूरी खाओ ना — ହାଲୁଆ ପୁରି ଖାଅ ନା।"
+      },
+      "audio": "hin-nur-kavita-hathi-s05.mp3",
+      "show": [
+        "girlAtDoor",
+        "hathiHalwa",
+        "jhoolHalwa",
+        "plateHalwa",
+        "chairHalwa",
+        "wordHalwa",
+        "wordHalwab",
+        "captionHalwa",
+        "hindiHalwa"
+      ]
+    },
+    {
+      "duration": 7580,
+      "script": {
+        "hi": "आओ बैठो कुर्सी पर,",
+        "en": "Aao baitho kursi par — come, sit on the chair,",
+        "mr": "आओ बैठो कुर्सी पर — या, खुर्चीवर बसा,",
+        "or": "आओ बैठो कुर्सी पर — ଆସ, ଚଉକିରେ ବସ,"
+      },
+      "audio": "hin-nur-kavita-hathi-s06.mp3",
+      "show": [
+        "girlAtDoor",
+        "hathiChair",
+        "jhoolChair",
+        "plateChair",
+        "chairChair",
+        "wordChair",
+        "captionChair",
+        "hindiChair"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "कुर्सी बोली चर-चर-चर!",
+        "en": "Kursi boli char char char — and the chair went creak, creak, creak!",
+        "mr": "कुर्सी बोली चर-चर-चर! — आणि खुर्ची कर-कर-कर वाजली!",
+        "or": "कुर्सी बोली चर-चर-चर! — ଆଉ ଚଉକି କଡ଼ କଡ଼ କଡ଼ କଲା!"
+      },
+      "audio": "hin-nur-kavita-hathi-s07.mp3",
+      "show": [
+        "girlAtDoor",
+        "hathiCreak",
+        "jhoolCreak",
+        "plateCreak",
+        "chairCreak",
+        "wordCreak",
+        "captionCreak",
+        "hindiCreak"
+      ]
+    },
+    {
+      "duration": 23460,
+      "script": {
+        "hi": "अब सब मिलकर बोलो! हाथी राजा कहाँ चले? सूँड हिला कर कहाँ चले? मेरे घर भी आओ ना, हलवा-पूरी खाओ ना। आओ बैठो कुर्सी पर, कुर्सी बोली चर-चर-चर!",
+        "en": "Now let's say it all together! Haathi raja kahaan chale? Soond hila kar kahaan chale? Mere ghar bhi aao na, halwa poori khaao na. Aao baitho kursi par, kursi boli char char char!",
+        "mr": "आता सगळे मिळून म्हणूया! हाथी राजा कहाँ चले? सूँड हिला कर कहाँ चले? मेरे घर भी आओ ना, हलवा-पूरी खाओ ना. आओ बैठो कुर्सी पर, कुर्सी बोली चर-चर-चर!",
+        "or": "ଏବେ ସମସ୍ତେ ମିଶି କୁହ! हाथी राजा कहाँ चले? सूँड हिला कर कहाँ चले? मेरे घर भी आओ ना, हलवा-पूरी खाओ ना। आओ बैठो कुर्सी पर, कुर्सी बोली चर-चर-चर!"
+      },
+      "audio": "hin-nur-kavita-hathi-s08.mp3",
+      "show": [
+        "girlAtDoor",
+        "hathiTogether",
+        "jhoolTogether",
+        "plateTogether",
+        "chairTogether",
+        "captionVerse1",
+        "captionVerse2",
+        "captionVerse3"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "शाबाश बच्चो! टाटा, हाथी राजा!",
+        "en": "Well done, kids! Bye-bye, King Elephant!",
+        "mr": "शाबास मुलांनो! टाटा, हत्तीदादा!",
+        "or": "ବାଃ ପିଲାମାନେ! ଟାଟା, ହାତୀ ରାଜା!"
+      },
+      "audio": "hin-nur-kavita-hathi-s09.mp3",
+      "show": [
+        "girlAtDoor",
+        "hathiBye",
+        "jhoolBye",
+        "plateBye",
+        "chairBye",
+        "wordBye",
+        "captionBye",
+        "hindiBye"
+      ]
+    }
+  ]
+}

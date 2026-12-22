@@ -1,0 +1,3094 @@
+{
+  "id": "gk-ukg-birds-nests",
+  "template": "identify",
+  "stage": "chattanpath",
+  "notes": "Birds and their nests, as a walk along a rocky path at the edge of a village. \"Hello kids!\" at a nest on a stone post (NESTS); then NEST (eggs appear in it), SPARROW (to a hole in a mud wall with a twig), CROW (a nest of sticks in a neem), WEAVER BIRD (long woven nests hanging over a pond), WOODPECKER (knocks a hole in a dead tree), TAILORBIRD (sews leaves into a cup), PIGEON (a nest on an old wall's ledge), EAGLE (a great nest on the cliff top), CHICKS (the mother brings food, the chicks gape) and NESTS (never break a nest). Sheet topic UKG G.K. \"Birds and their nests\". At each stop the bird does what the voice says; the nests and the things no model has are nestlife.js. Words, layout and the place come from tools/build/birdnests.js; where everything stands is app/src/builders/nest-plan.js.",
+  "budget": {
+    "triangles": 380000,
+    "drawCalls": 190,
+    "distinctProps": 16,
+    "why": "A rocky path at a village's edge is known by its rocks, its trees and its houses: a neem and a mango for the nests, a cliff and its rocks, boulders, mud walls, mud, thatched and old houses, and the pond. Each stop shows one or two birds and one nest; the checker adds every bird and nest of every stop at once and doubles them for shadows. Measured in the browser, the most any step draws is about 141,000 triangles (the start, shadows included). Not in the sum, because built and not placed: the post, the hole in the wall, the weavers' branch and four nests, the dead tree, the sewn leaves, the ledge wall and the chicks (nestlife.js, about 12,000 triangles)."
+  },
+  "objects": [
+    {
+      "id": "postNest",
+      "model": "realnest",
+      "position": "0.75 0.78 -2.2",
+      "rotation": "0 20 0",
+      "scale": "2.3 2.3 2.3",
+      "contact": false
+    },
+    {
+      "id": "helloSparrow",
+      "model": "realsparrow2",
+      "position": "0.43 1.08 -2.1",
+      "scale": "2.6 2.6 2.6",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.43,
+              1.08,
+              -2.1
+            ],
+            "yaw": -60,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              0.43,
+              1.08,
+              -2.1
+            ],
+            "yaw": -60,
+            "stop": true
+          }
+        ],
+        "calls": 5.6,
+        "nose": -90
+      },
+      "sound": "sparrow.mp3"
+    },
+    {
+      "id": "egg1",
+      "model": "realegg",
+      "position": "0.65 1 -2.15",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.65,
+              1,
+              -2.15
+            ],
+            "pitch": 80,
+            "yaw": 20,
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0.65,
+              1,
+              -2.15
+            ],
+            "pitch": 80,
+            "yaw": 20,
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 2.5500000000000003,
+            "at": [
+              0.65,
+              1,
+              -2.15
+            ],
+            "pitch": 80,
+            "yaw": 20,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "egg2",
+      "model": "realegg",
+      "position": "0.81 1 -2.1",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.81,
+              1,
+              -2.1
+            ],
+            "pitch": 80,
+            "yaw": 70,
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              0.81,
+              1,
+              -2.1
+            ],
+            "pitch": 80,
+            "yaw": 70,
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0.81,
+              1,
+              -2.1
+            ],
+            "pitch": 80,
+            "yaw": 70,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "egg3",
+      "model": "realegg",
+      "position": "0.77 1 -2.28",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.77,
+              1,
+              -2.28
+            ],
+            "pitch": 80,
+            "yaw": 130,
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.77,
+              1,
+              -2.28
+            ],
+            "pitch": 80,
+            "yaw": 130,
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 4.1499999999999995,
+            "at": [
+              0.77,
+              1,
+              -2.28
+            ],
+            "pitch": 80,
+            "yaw": 130,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparrowBird",
+      "model": "realsparrow",
+      "position": "1.8 3.4 -10.5",
+      "scale": "2.6 2.6 2.6",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "hop": {
+            "clip": "SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Jump",
+            "speed": 1.1
+          },
+          "look": {
+            "clip": "SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Look",
+            "speed": 0.9
+          },
+          "bite": {
+            "clip": "SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Bite",
+            "speed": 1.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "hop"
+          },
+          {
+            "t": 8.352,
+            "move": "look",
+            "fade": 0.3
+          },
+          {
+            "t": 10.352,
+            "move": "hop",
+            "fade": 0.2
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.8,
+              3.4,
+              -10.5
+            ],
+            "yaw": 40.033
+          },
+          {
+            "t": 3.571,
+            "at": [
+              0.9,
+              3,
+              -11.6
+            ],
+            "yaw": 40.033
+          },
+          {
+            "t": 6.952,
+            "at": [
+              -0.6,
+              2.3,
+              -12.8
+            ],
+            "yaw": 40.033
+          },
+          {
+            "t": 8.352,
+            "at": [
+              -2.35,
+              1.75,
+              -15.44
+            ],
+            "yaw": 360,
+            "stop": true
+          },
+          {
+            "t": 10.352,
+            "at": [
+              -2.35,
+              1.75,
+              -15.44
+            ],
+            "yaw": 360,
+            "stop": true
+          },
+          {
+            "t": 11.152,
+            "at": [
+              -2.35,
+              1.83,
+              -15.9
+            ],
+            "yaw": 360,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 11.252,
+            "at": [
+              -2.35,
+              1.83,
+              -15.9
+            ],
+            "yaw": 360,
+            "stop": true,
+            "size": 0.01
+          },
+          {
+            "t": 35.952,
+            "at": [
+              -2.35,
+              1.83,
+              -15.9
+            ],
+            "yaw": 360,
+            "stop": true,
+            "size": 0.01
+          }
+        ],
+        "calls": 9.152,
+        "nose": 180
+      },
+      "sound": "sparrow.mp3"
+    },
+    {
+      "id": "sparrowTwig",
+      "model": "cosystick",
+      "position": "1.8 3.4 -10.5",
+      "scale": "0.35 0.35 0.35",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.607,
+              3.6,
+              -10.73
+            ],
+            "yaw": -49.96700000000001,
+            "roll": 90
+          },
+          {
+            "t": 3.571,
+            "at": [
+              0.707,
+              3.2,
+              -11.83
+            ],
+            "yaw": -49.96700000000001,
+            "roll": 90
+          },
+          {
+            "t": 6.952,
+            "at": [
+              -0.793,
+              2.5,
+              -13.03
+            ],
+            "yaw": -49.96700000000001,
+            "roll": 90
+          },
+          {
+            "t": 8.352,
+            "at": [
+              -2.35,
+              1.95,
+              -15.74
+            ],
+            "yaw": 270,
+            "roll": 90,
+            "stop": true
+          },
+          {
+            "t": 10.352,
+            "at": [
+              -2.35,
+              1.95,
+              -15.74
+            ],
+            "yaw": 270,
+            "roll": 90,
+            "stop": true
+          },
+          {
+            "t": 11.152,
+            "at": [
+              -2.35,
+              2.03,
+              -16.2
+            ],
+            "yaw": 270,
+            "roll": 90,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 11.252,
+            "at": [
+              -2.35,
+              2.03,
+              -16.2
+            ],
+            "yaw": 270,
+            "roll": 90,
+            "stop": true,
+            "size": 0.01
+          },
+          {
+            "t": 35.952,
+            "at": [
+              -2.35,
+              2.03,
+              -16.2
+            ],
+            "yaw": 270,
+            "roll": 90,
+            "stop": true,
+            "size": 0.01
+          }
+        ]
+      }
+    },
+    {
+      "id": "crowNest",
+      "model": "realnest",
+      "position": "3.95 3.55 -23.9",
+      "rotation": "0 70 0",
+      "scale": "3.2 2.4 3.2",
+      "contact": false
+    },
+    {
+      "id": "crowBird",
+      "model": "realcrow",
+      "position": "-3.5 4.8 -14.5",
+      "scale": "2.9 2.9 2.9",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "fly": {
+            "clip": "root|TakeOff",
+            "from": 7.44,
+            "to": 8.31,
+            "speed": 1.7
+          },
+          "flare": {
+            "clip": "root|TakeOff",
+            "from": 10.05,
+            "to": 10.4,
+            "speed": 0.8,
+            "once": true
+          },
+          "look": {
+            "clip": "root|TakeOff",
+            "from": 0.2,
+            "to": 4.2,
+            "speed": 0.9
+          },
+          "caw": {
+            "clip": "root|TakeOff",
+            "from": 4.55,
+            "to": 6.1,
+            "speed": 0.95,
+            "once": true
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "fly"
+          },
+          {
+            "t": 9.173,
+            "move": "flare",
+            "fade": 0.2
+          },
+          {
+            "t": 9.673,
+            "move": "look",
+            "fade": 0.35
+          },
+          {
+            "t": 12.773,
+            "move": "caw"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.5,
+              4.8,
+              -14.5
+            ],
+            "yaw": 139.701
+          },
+          {
+            "t": 4.741,
+            "at": [
+              -1,
+              4.6,
+              -17.8
+            ],
+            "yaw": 139.701
+          },
+          {
+            "t": 8.373,
+            "at": [
+              1.9,
+              4.2,
+              -21.4
+            ],
+            "yaw": 139.701
+          },
+          {
+            "t": 9.573,
+            "at": [
+              4.2,
+              3.88,
+              -23.58
+            ],
+            "yaw": -40,
+            "pitch": -10,
+            "stop": true
+          },
+          {
+            "t": 10.173,
+            "at": [
+              4.2,
+              3.88,
+              -23.58
+            ],
+            "yaw": -40,
+            "stop": true
+          },
+          {
+            "t": 10.773,
+            "at": [
+              4.2,
+              3.88,
+              -23.58
+            ],
+            "yaw": -150,
+            "pitch": -25,
+            "stop": true
+          },
+          {
+            "t": 11.573,
+            "at": [
+              4.2,
+              3.88,
+              -23.58
+            ],
+            "yaw": -150,
+            "stop": true
+          },
+          {
+            "t": 12.373,
+            "at": [
+              4.2,
+              3.88,
+              -23.58
+            ],
+            "yaw": -20,
+            "stop": true
+          },
+          {
+            "t": 36.773,
+            "at": [
+              4.2,
+              3.88,
+              -23.58
+            ],
+            "yaw": -20,
+            "stop": true
+          }
+        ],
+        "calls": 12.873
+      },
+      "sound": "crow.mp3"
+    },
+    {
+      "id": "crowStick",
+      "model": "cosystick",
+      "position": "-3.228 5.1 -14.82",
+      "scale": "0.7 0.7 0.7",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.228,
+              5.1,
+              -14.82
+            ],
+            "yaw": 229.701,
+            "roll": 90
+          },
+          {
+            "t": 4.741,
+            "at": [
+              -0.728,
+              4.9,
+              -18.12
+            ],
+            "yaw": 229.701,
+            "roll": 90
+          },
+          {
+            "t": 8.373,
+            "at": [
+              2.172,
+              4.5,
+              -21.72
+            ],
+            "yaw": 229.701,
+            "roll": 90
+          },
+          {
+            "t": 9.573,
+            "at": [
+              3.901,
+              4.103,
+              -23.223
+            ],
+            "yaw": 50,
+            "roll": 90,
+            "stop": true
+          },
+          {
+            "t": 10.173,
+            "at": [
+              3.93,
+              4.18,
+              -23.258
+            ],
+            "yaw": 50,
+            "roll": 90,
+            "stop": true
+          },
+          {
+            "t": 10.773,
+            "at": [
+              4,
+              3.85,
+              -23.75
+            ],
+            "yaw": 30,
+            "roll": 90,
+            "stop": true
+          },
+          {
+            "t": 36.773,
+            "at": [
+              4,
+              3.85,
+              -23.75
+            ],
+            "yaw": 30,
+            "roll": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "weaverBird",
+      "model": "realsparrow",
+      "position": "2.6 3.4 -28.5",
+      "scale": "2.6 2.6 2.6",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "hop": {
+            "clip": "SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Jump",
+            "speed": 1.1
+          },
+          "look": {
+            "clip": "SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Look",
+            "speed": 0.9
+          },
+          "bite": {
+            "clip": "SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Bite",
+            "speed": 1.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "hop"
+          },
+          {
+            "t": 9.842,
+            "move": "bite",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.6,
+              3.4,
+              -28.5
+            ],
+            "yaw": 49.157
+          },
+          {
+            "t": 5.209,
+            "at": [
+              1.4,
+              3.6,
+              -29.8
+            ],
+            "yaw": 49.157
+          },
+          {
+            "t": 8.842,
+            "at": [
+              0.4,
+              3,
+              -31.1
+            ],
+            "yaw": 49.157
+          },
+          {
+            "t": 9.842,
+            "at": [
+              -1.606,
+              2.523,
+              -32.136
+            ],
+            "yaw": 360,
+            "pitch": 50,
+            "stop": true
+          },
+          {
+            "t": 37.442,
+            "at": [
+              -1.606,
+              2.523,
+              -32.136
+            ],
+            "yaw": 360,
+            "pitch": 50,
+            "stop": true
+          }
+        ],
+        "tint": [
+          1.45,
+          1.25,
+          0.45
+        ],
+        "calls": 13.842,
+        "nose": 180
+      },
+      "sound": "sparrow.mp3"
+    },
+    {
+      "id": "woodpecker",
+      "model": "realwoodpecker",
+      "position": "3.725 1.2 -39.937",
+      "scale": "3.25 3.25 3.25",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.725,
+              1.2,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 7.235,
+            "at": [
+              3.725,
+              1.2,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 7.535,
+            "at": [
+              3.725,
+              1.55,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 7.835,
+            "at": [
+              3.725,
+              1.9,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8.135,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8.235,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8.306,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 8.378,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8.449,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 8.521,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8.592,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 8.664,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8.735,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 8.806,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8.878,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 8.949,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 9.021,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 9.092,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 9.164,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 9.235,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 9.306,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 9.378,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 9.449,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 9.521,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 9.592,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 9.635,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 10.435,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 10.506,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 10.578,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 10.649,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 10.721,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 10.792,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 10.864,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 10.935,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 11.006,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 11.078,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 11.149,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 11.221,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 11.292,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 11.364,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 11.435,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 11.506,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 11.578,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 11.649,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 11.721,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 11.792,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 11.835,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 12.635,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 12.706,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 12.778,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 12.849,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 12.921,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 12.992,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 13.064,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 13.135,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 13.206,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 13.278,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 13.349,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 13.421,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 13.492,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 13.564,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 13.635,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 13.706,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 13.778,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 13.849,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 13.921,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 13.992,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 14.064,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 14.135,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 14.206,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 14.278,
+            "at": [
+              3.764,
+              1.63,
+              -39.983
+            ],
+            "yaw": 49.893,
+            "pitch": -16,
+            "stop": true
+          },
+          {
+            "t": 14.235,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 49.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 16.035,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 74.893,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 37.035,
+            "at": [
+              3.725,
+              1.63,
+              -39.937
+            ],
+            "yaw": 74.893,
+            "pitch": 0,
+            "stop": true
+          }
+        ],
+        "nose": -90
+      }
+    },
+    {
+      "id": "tailorBird",
+      "model": "realtailorbird",
+      "position": "-1.05 2.15 -47.35",
+      "scale": "3.38 3.38 3.38",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "look": {
+            "clip": "Head Turn",
+            "speed": 0.8
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.05,
+              2.15,
+              -47.35
+            ],
+            "yaw": -120,
+            "stop": true
+          },
+          {
+            "t": 6.974,
+            "at": [
+              -1.05,
+              2.15,
+              -47.35
+            ],
+            "yaw": -120,
+            "stop": true
+          },
+          {
+            "t": 7.774,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -150,
+            "arc": 0.25,
+            "stop": true
+          },
+          {
+            "t": 8.174,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -150,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8.56,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -170,
+            "pitch": -45,
+            "stop": true
+          },
+          {
+            "t": 8.945,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -150,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 9.331,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -170,
+            "pitch": -45,
+            "stop": true
+          },
+          {
+            "t": 9.717,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -150,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 10.103,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -170,
+            "pitch": -45,
+            "stop": true
+          },
+          {
+            "t": 10.488,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -150,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 10.874,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -170,
+            "pitch": -45,
+            "stop": true
+          },
+          {
+            "t": 11.26,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -150,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 11.645,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -170,
+            "pitch": -45,
+            "stop": true
+          },
+          {
+            "t": 12.031,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -150,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 12.417,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -170,
+            "pitch": -45,
+            "stop": true
+          },
+          {
+            "t": 12.803,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -150,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 13.188,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -170,
+            "pitch": -45,
+            "stop": true
+          },
+          {
+            "t": 13.874,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -150,
+            "stop": true
+          },
+          {
+            "t": 36.574,
+            "at": [
+              -1.66,
+              1.67,
+              -47.68
+            ],
+            "yaw": -150,
+            "stop": true
+          }
+        ],
+        "tint": [
+          0.9,
+          1.15,
+          0.7
+        ]
+      }
+    },
+    {
+      "id": "pigeonNest",
+      "model": "realnest",
+      "position": "4.95 2.38 -58.85",
+      "rotation": "0 10 0",
+      "scale": "1.9 1.0 1.9",
+      "contact": false
+    },
+    {
+      "id": "pigeonEgg1",
+      "model": "realegg",
+      "position": "4.89 2.48 -58.82",
+      "rotation": "80 40 0",
+      "scale": "2 2 2",
+      "contact": false
+    },
+    {
+      "id": "pigeonEgg2",
+      "model": "realegg",
+      "position": "5.02 2.48 -58.87",
+      "rotation": "80 100 0",
+      "scale": "2 2 2",
+      "contact": false
+    },
+    {
+      "id": "pigeonBird",
+      "model": "realpigeon2",
+      "position": "3.25 2.38 -58.83",
+      "scale": "2.3 2.3 2.3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Animation",
+            "speed": 1.1
+          },
+          "look": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          },
+          {
+            "t": 7.139,
+            "move": "walk",
+            "fade": 0.2
+          },
+          {
+            "t": 10.239,
+            "move": "look",
+            "fade": 0.4
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.25,
+              2.38,
+              -58.83
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 7.139,
+            "at": [
+              3.25,
+              2.38,
+              -58.83
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 10.039,
+            "at": [
+              4.9,
+              2.38,
+              -58.83
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 10.839,
+            "at": [
+              4.95,
+              2.44,
+              -58.83
+            ],
+            "yaw": 20,
+            "stop": true
+          },
+          {
+            "t": 36.639,
+            "at": [
+              4.95,
+              2.44,
+              -58.83
+            ],
+            "yaw": 20,
+            "stop": true
+          }
+        ],
+        "calls": 13.139
+      },
+      "sound": "pigeon.mp3"
+    },
+    {
+      "id": "pigeonMate",
+      "model": "realpigeon2",
+      "position": "5.55 2.38 -58.85",
+      "scale": "2.3 2.3 2.3",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Animation",
+            "speed": 1.1
+          },
+          "look": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              5.55,
+              2.38,
+              -58.85
+            ],
+            "yaw": -60,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              5.55,
+              2.38,
+              -58.85
+            ],
+            "yaw": -60,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "eagleNest",
+      "model": "realnest",
+      "position": "-2.8 5.55 -72.25",
+      "rotation": "0 0 0",
+      "scale": "6 3.6 6",
+      "contact": false
+    },
+    {
+      "id": "eagleBird",
+      "model": "realeagle",
+      "position": "12 13 -60",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "fly": {
+            "clip": "motion4",
+            "from": 0,
+            "to": 3.25,
+            "speed": 2.9
+          },
+          "soar": {
+            "clip": "motion4",
+            "from": 2.15,
+            "to": 2.4,
+            "speed": 0.12,
+            "back": true
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "soar"
+          },
+          {
+            "t": 10.868,
+            "move": "fly",
+            "fade": 0.3
+          },
+          {
+            "t": 12.868,
+            "move": "soar",
+            "fade": 0.5
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              12,
+              13,
+              -60
+            ]
+          },
+          {
+            "t": 3.934,
+            "at": [
+              8,
+              12,
+              -64
+            ]
+          },
+          {
+            "t": 8.868,
+            "at": [
+              3,
+              10.5,
+              -70
+            ]
+          },
+          {
+            "t": 10.468,
+            "at": [
+              -4,
+              8.5,
+              -71
+            ]
+          },
+          {
+            "t": 11.868,
+            "at": [
+              -2.15,
+              7,
+              -70.55
+            ]
+          },
+          {
+            "t": 12.468,
+            "at": [
+              -3.35,
+              6,
+              -71.95
+            ],
+            "yaw": 40,
+            "stop": true
+          },
+          {
+            "t": 37.868,
+            "at": [
+              -3.35,
+              6,
+              -71.95
+            ],
+            "yaw": 40,
+            "stop": true
+          }
+        ],
+        "bank": 0.5
+      }
+    },
+    {
+      "id": "eagleHigh",
+      "model": "realeagle",
+      "position": "-3.5 12 -67",
+      "scale": "2 2 2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "fly": {
+            "clip": "motion4",
+            "from": 0,
+            "to": 3.25,
+            "speed": 2.9
+          },
+          "soar": {
+            "clip": "motion4",
+            "from": 2.15,
+            "to": 2.4,
+            "speed": 0.12,
+            "back": true
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "soar"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.5,
+              12,
+              -67
+            ]
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              12.52,
+              -67.804
+            ]
+          },
+          {
+            "t": 3,
+            "at": [
+              2.562,
+              12.52,
+              -70
+            ]
+          },
+          {
+            "t": 4.5,
+            "at": [
+              3.5,
+              12,
+              -73
+            ]
+          },
+          {
+            "t": 6,
+            "at": [
+              2.562,
+              11.48,
+              -76
+            ]
+          },
+          {
+            "t": 7.5,
+            "at": [
+              0,
+              11.48,
+              -78.196
+            ]
+          },
+          {
+            "t": 9,
+            "at": [
+              -3.5,
+              12,
+              -79
+            ]
+          },
+          {
+            "t": 10.5,
+            "at": [
+              -7,
+              12.52,
+              -78.196
+            ]
+          },
+          {
+            "t": 12,
+            "at": [
+              -9.562,
+              12.52,
+              -76
+            ]
+          },
+          {
+            "t": 13.5,
+            "at": [
+              -10.5,
+              12,
+              -73
+            ]
+          },
+          {
+            "t": 15,
+            "at": [
+              -9.562,
+              11.48,
+              -70
+            ]
+          },
+          {
+            "t": 16.5,
+            "at": [
+              -7,
+              11.48,
+              -67.804
+            ]
+          },
+          {
+            "t": 18,
+            "at": [
+              -3.5,
+              12,
+              -67
+            ]
+          }
+        ],
+        "loop": [
+          0,
+          18
+        ],
+        "bank": 0.6
+      }
+    },
+    {
+      "id": "chickNest",
+      "model": "realnest",
+      "position": "4.45 1.02 -71.05",
+      "rotation": "0 50 0",
+      "scale": "2.3 2.3 2.3",
+      "contact": false
+    },
+    {
+      "id": "motherFlying",
+      "model": "realsparrow",
+      "position": "1.85 3.22 -69.85",
+      "scale": "2.6 2.6 2.6",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "hop": {
+            "clip": "SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Jump",
+            "speed": 1.1
+          },
+          "look": {
+            "clip": "SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Look",
+            "speed": 0.9
+          },
+          "bite": {
+            "clip": "SKM_Sparrow|SKM_Sparrow|SKM_Sparrow|Sparrow_Bite",
+            "speed": 1.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "look"
+          },
+          {
+            "t": 5.494,
+            "move": "hop",
+            "fade": 0.2
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.85,
+              3.22,
+              -69.85
+            ],
+            "yaw": 295.313,
+            "stop": true
+          },
+          {
+            "t": 5.494,
+            "at": [
+              1.85,
+              3.22,
+              -69.85
+            ],
+            "yaw": 295.313,
+            "stop": true
+          },
+          {
+            "t": 7.874,
+            "at": [
+              4.07,
+              1.32,
+              -70.89999999999999
+            ],
+            "yaw": 280,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 7.894,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 280,
+            "arc": 0.6,
+            "stop": true,
+            "size": 0.01
+          },
+          {
+            "t": 8.494,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 280,
+            "stop": true,
+            "size": 0.01
+          },
+          {
+            "t": 9.294,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 280,
+            "pitch": -30,
+            "stop": true,
+            "size": 0.01
+          },
+          {
+            "t": 10.094,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 280,
+            "stop": true,
+            "size": 0.01
+          },
+          {
+            "t": 10.894,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 300,
+            "pitch": -30,
+            "stop": true,
+            "size": 0.01
+          },
+          {
+            "t": 11.694,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 280,
+            "stop": true,
+            "size": 0.01
+          },
+          {
+            "t": 34.494,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 280,
+            "stop": true,
+            "size": 0.01
+          }
+        ],
+        "nose": 180
+      }
+    },
+    {
+      "id": "motherSparrow",
+      "model": "realsparrow2",
+      "position": "4.07 1.32 -70.9",
+      "scale": "2.6 2.6 2.6",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              4.07,
+              1.32,
+              -70.89999999999999
+            ],
+            "yaw": 25.313,
+            "stop": true,
+            "size": 0.01
+          },
+          {
+            "t": 5.494,
+            "at": [
+              4.07,
+              1.32,
+              -70.89999999999999
+            ],
+            "yaw": 25.313,
+            "stop": true,
+            "size": 0.01
+          },
+          {
+            "t": 7.874,
+            "at": [
+              4.07,
+              1.32,
+              -70.89999999999999
+            ],
+            "yaw": 10,
+            "stop": true,
+            "size": 0.01
+          },
+          {
+            "t": 7.894,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 10,
+            "arc": 0.6,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 8.494,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 10,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 9.294,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 10,
+            "pitch": -30,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 10.094,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 10,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 10.894,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 30,
+            "pitch": -30,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 11.694,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 10,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 34.494,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 10,
+            "stop": true,
+            "size": 1
+          }
+        ],
+        "calls": 11.894,
+        "nose": -90
+      },
+      "sound": "sparrow.mp3"
+    },
+    {
+      "id": "byeSparrow",
+      "model": "realsparrow2",
+      "position": "4.07 1.32 -70.9",
+      "scale": "2.6 2.6 2.6",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              4.07,
+              1.32,
+              -70.9
+            ],
+            "yaw": 10,
+            "stop": true
+          }
+        ],
+        "calls": 5,
+        "nose": -90
+      },
+      "sound": "sparrow.mp3"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NESTS",
+        "height": 0.4,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#8a3b12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.305 3.2 -4.8"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घोंसले",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "-1.305 2.76 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordNest",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NEST",
+        "height": 0.4,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#a0522d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.305 3.2 -4.8"
+    },
+    {
+      "id": "hindiNest",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घोंसला",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "-1.305 2.76 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSparrow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SPARROW",
+        "height": 0.29,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#7a4a1e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.95 3.2 -13.4"
+    },
+    {
+      "id": "hindiSparrow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गौरैया",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "-0.95 2.76 -13.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCrow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CROW",
+        "height": 0.4,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#26323d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.26 3.2 -22.2"
+    },
+    {
+      "id": "hindiCrow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कौआ",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.26 2.76 -22.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWeaver1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WEAVER",
+        "height": 0.22,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#c26a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.737 3.2 -32.2"
+    },
+    {
+      "id": "wordWeaver2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BIRD",
+        "height": 0.22,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#c26a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.457 3.2 -32.2"
+    },
+    {
+      "id": "hindiWeaver",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बया",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "-0.28 2.76 -32.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWoodpecker",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WOODPECKER",
+        "height": 0.2,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.97 3.2 -41.4"
+    },
+    {
+      "id": "hindiWoodpecker",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कठफोड़वा",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0.97 2.76 -41.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTailor",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TAILORBIRD",
+        "height": 0.25,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#2e7d32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.515 3.2 -49.8"
+    },
+    {
+      "id": "hindiTailor",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दर्जिन चिड़िया",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "-0.515 2.76 -49.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPigeon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PIGEON",
+        "height": 0.39,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#5c4f9e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.88 3.2 -58.2"
+    },
+    {
+      "id": "hindiPigeon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कबूतर",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "0.88 2.76 -58.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordEagle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EAGLE",
+        "height": 0.4,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#6d3b1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.01 3.2 -69.4"
+    },
+    {
+      "id": "hindiEagle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चील",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.01 2.76 -69.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordChicks",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CHICKS",
+        "height": 0.4,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#d2691e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "4.5 3.2 -72.6"
+    },
+    {
+      "id": "hindiChicks",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चूज़े",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "4.5 2.76 -72.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NESTS",
+        "height": 0.4,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#8a3b12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "4.5 3.2 -72.6"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घोंसले",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "4.5 2.76 -72.6",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो रास्ते पर चलें और देखें कि पक्षी अपना घर कहाँ बनाते हैं।",
+        "en": "Hello kids! Let us walk along the path and see where birds make their homes.",
+        "mr": "नमस्कार मुलांनो! चला वाटेने चालूया आणि पक्षी आपली घरं कुठे बांधतात ते पाहूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଚାଲ ରାସ୍ତାରେ ଚାଲିବା ଓ ଦେଖିବା ପକ୍ଷୀମାନେ ନିଜ ଘର କେଉଁଠି ତିଆରି କରନ୍ତି।"
+      },
+      "audio": "gk-ukg-birds-nests-s01.mp3",
+      "show": [
+        "wordTitle",
+        "hindiTitle",
+        "postNest",
+        "helloSparrow"
+      ],
+      "stand": "0 0 0"
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह घोंसला है। घोंसला पक्षी का घर है। पक्षी इसमें अंडे देते हैं।",
+        "en": "This is a nest. A nest is a bird's home. Birds lay their eggs in it.",
+        "mr": "हे घरटं आहे. घरटं म्हणजे पक्ष्याचं घर. पक्षी त्यात अंडी घालतात.",
+        "or": "ଏହା ଏକ ବସା। ବସା ହେଉଛି ପକ୍ଷୀର ଘର। ପକ୍ଷୀମାନେ ଏଥିରେ ଅଣ୍ଡା ଦିଅନ୍ତି।"
+      },
+      "audio": "gk-ukg-birds-nests-s02.mp3",
+      "show": [
+        "wordNest",
+        "hindiNest",
+        "postNest",
+        "helloSparrow",
+        "egg1",
+        "egg2",
+        "egg3"
+      ],
+      "stand": "0 0 0"
+    },
+    {
+      "duration": 14452,
+      "script": {
+        "hi": "गौरैया दीवार के छेद में घोंसला बनाती है। वह तिनके लाती है।",
+        "en": "The sparrow makes its nest in a hole in the wall. It brings twigs and straw.",
+        "mr": "चिमणी भिंतीतल्या भोकात घरटं बांधते. ती काड्या आणि गवत आणते.",
+        "or": "ଘରଚଟିଆ କାନ୍ଥର ଗାତରେ ବସା ବାନ୍ଧେ। ସେ କାଠି ଓ ନଡ଼ା ଆଣେ।"
+      },
+      "audio": "gk-ukg-birds-nests-s03.mp3",
+      "show": [
+        "wordSparrow",
+        "hindiSparrow",
+        "sparrowBird",
+        "sparrowTwig"
+      ],
+      "stand": "-2.4 0 -8.6"
+    },
+    {
+      "duration": 15773,
+      "script": {
+        "hi": "कौआ पेड़ पर ऊँचाई पर लकड़ियों से घोंसला बनाता है।",
+        "en": "The crow makes its nest of sticks, high up in a tree.",
+        "mr": "कावळा झाडावर उंच काटक्यांचं घरटं बांधतो.",
+        "or": "କାଉ ଗଛର ଉପରେ କାଠିରେ ବସା ବାନ୍ଧେ।"
+      },
+      "audio": "gk-ukg-birds-nests-s04.mp3",
+      "show": [
+        "wordCrow",
+        "hindiCrow",
+        "crowNest",
+        "crowBird",
+        "crowStick"
+      ],
+      "stand": "3 0 -17.4"
+    },
+    {
+      "duration": 16442,
+      "script": {
+        "hi": "बया घास से लंबा घोंसला बुनती है। यह डाल से लटकता है।",
+        "en": "The weaver bird weaves a long nest of grass. It hangs from a branch.",
+        "mr": "सुगरण गवताचं लांब घरटं विणते. ते फांदीला लटकतं.",
+        "or": "ବାୟା ଚଢ଼େଇ ଘାସରେ ଲମ୍ବା ବସା ବୁଣେ। ଏହା ଡାଳରୁ ଝୁଲେ।"
+      },
+      "audio": "gk-ukg-birds-nests-s05.mp3",
+      "show": [
+        "wordWeaver1",
+        "wordWeaver2",
+        "hindiWeaver",
+        "weaverBird"
+      ],
+      "stand": "-2.6 0 -27.4"
+    },
+    {
+      "duration": 16500,
+      "script": {
+        "hi": "कठफोड़वा पेड़ में छेद करता है। ठक, ठक, ठक! यह छेद उसका घोंसला है।",
+        "en": "The woodpecker pecks a hole in a tree. Tap, tap, tap! The hole is its nest.",
+        "mr": "सुतारपक्षी झाडाला चोचीने भोक पाडतो. टक, टक, टक! ते भोक त्याचं घरटं आहे.",
+        "or": "କାଠହଣା ଗଛରେ ଗାତ କରେ। ଠକ, ଠକ, ଠକ! ସେହି ଗାତ ତାର ବସା।"
+      },
+      "audio": "gk-ukg-birds-nests-s06.mp3",
+      "show": [
+        "wordWoodpecker",
+        "hindiWoodpecker",
+        "woodpecker"
+      ],
+      "stand": "3 0 -36.6"
+    },
+    {
+      "duration": 15574,
+      "script": {
+        "hi": "दर्जिन चिड़िया अपनी चोंच से पत्तों को सिलकर घोंसला बनाती है।",
+        "en": "The tailorbird sews leaves together with its beak, to make its nest.",
+        "mr": "शिंपी पक्षी चोचीने पानं शिवून घरटं बनवतो.",
+        "or": "ଦରଜି ଚଢ଼େଇ ଥଣ୍ଟରେ ପତ୍ର ସିଲେଇ କରି ବସା ତିଆରି କରେ।"
+      },
+      "audio": "gk-ukg-birds-nests-s07.mp3",
+      "show": [
+        "wordTailor",
+        "hindiTailor",
+        "tailorBird"
+      ],
+      "stand": "-2.4 0 -45"
+    },
+    {
+      "duration": 15639,
+      "script": {
+        "hi": "कबूतर पुरानी इमारत की मुँडेर पर घोंसला बनाता है।",
+        "en": "The pigeon makes its nest on a ledge of an old building.",
+        "mr": "कबुतर जुन्या इमारतीच्या कठड्यावर घरटं बांधतं.",
+        "or": "ପାରା ପୁରୁଣା ଘରର ପିଣ୍ଡାରେ ବସା ବାନ୍ଧେ।"
+      },
+      "audio": "gk-ukg-birds-nests-s08.mp3",
+      "show": [
+        "wordPigeon",
+        "hindiPigeon",
+        "pigeonNest",
+        "pigeonEgg1",
+        "pigeonEgg2",
+        "pigeonBird",
+        "pigeonMate"
+      ],
+      "stand": "3.2 0 -53.4"
+    },
+    {
+      "duration": 18218,
+      "script": {
+        "hi": "चील ऊँची चट्टान पर बहुत बड़ा घोंसला बनाती है।",
+        "en": "The eagle makes a very big nest, high up on a cliff.",
+        "mr": "गरुड उंच कड्यावर खूप मोठं घरटं बांधतो.",
+        "or": "ଚିଲ ଉଚ୍ଚ ପାହାଡ଼ ଉପରେ ବହୁତ ବଡ଼ ବସା ବାନ୍ଧେ।"
+      },
+      "audio": "gk-ukg-birds-nests-s09.mp3",
+      "show": [
+        "wordEagle",
+        "hindiEagle",
+        "eagleNest",
+        "eagleBird"
+      ],
+      "stand": "-1.6 0 -64.6"
+    },
+    {
+      "duration": 14494,
+      "script": {
+        "hi": "अंडों से छोटे बच्चे निकलते हैं। माँ चिड़िया उनके लिए खाना लाती है।",
+        "en": "Baby birds come out of the eggs. The mother bird brings them food.",
+        "mr": "अंड्यांतून पिल्लं बाहेर येतात. आई पक्षी त्यांच्यासाठी खाऊ आणते.",
+        "or": "ଅଣ୍ଡାରୁ ଛୁଆମାନେ ବାହାରନ୍ତି। ମା' ଚଢ଼େଇ ସେମାନଙ୍କ ପାଇଁ ଖାଇବା ଆଣେ।"
+      },
+      "audio": "gk-ukg-birds-nests-s10.mp3",
+      "show": [
+        "wordChicks",
+        "hindiChicks",
+        "eagleNest",
+        "eagleHigh",
+        "chickNest",
+        "motherFlying",
+        "motherSparrow"
+      ],
+      "stand": "4 0 -67.8"
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "पक्षी मेहनत से घोंसला बनाते हैं। कभी किसी का घोंसला मत तोड़ना!",
+        "en": "Birds work hard to make their nests. Never break a bird's nest!",
+        "mr": "पक्षी खूप मेहनतीने घरटं बांधतात. कधीही पक्ष्याचं घरटं मोडू नका!",
+        "or": "ପକ୍ଷୀମାନେ ବହୁତ ପରିଶ୍ରମ କରି ବସା ବାନ୍ଧନ୍ତି। କେବେ ବି ପକ୍ଷୀର ବସା ଭାଙ୍ଗ ନାହିଁ!"
+      },
+      "audio": "gk-ukg-birds-nests-s11.mp3",
+      "show": [
+        "wordBye",
+        "hindiBye",
+        "eagleNest",
+        "eagleHigh",
+        "chickNest",
+        "byeSparrow"
+      ],
+      "stand": "4 0 -67.8"
+    }
+  ]
+}

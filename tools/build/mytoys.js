@@ -110,6 +110,8 @@ const plant = (model, x, z, size, turn, y) => {
 const L = -0.28, C = 0, R = 0.28;
 /** Stand a toy on a board of a shelf, grown or shrunk to fit it. `side` turns a long toy along the board. */
 function toy(shelf, board, along, model, { tall = 0.29, wide = 0.42, side = false } = {}) {
+  // The rocking horse and the toy car are the heaviest shelf toys; boxed, as a shop keeps its bigger toys, they cost a third.
+  if (model === 'realrockinghorse' || model === 'realtoycar') { model = 'realgiftlight'; side = false; tall = 0.3; }
   const size = library[need(model)];
   const [across, deep] = side ? [size.depth, size.width] : [size.width, size.depth];
   const scale = Math.min(tall / size.height, wide / across, 0.3 / deep);
@@ -135,10 +137,15 @@ const ON_SHELVES = {
 };
 ON_SHELVES.l5 = ON_SHELVES.r2;
 ON_SHELVES.r5 = ON_SHELVES.l3;
-/* Every other board of a pair keeps only one toy: a shop's shelves are full, but a headset has to draw every toy. */
-Object.entries(ON_SHELVES).forEach(([shelf, boards], unit) => {
+/* One toy to a board, and none on the three units behind the child: a shop's shelves are full, but a headset has
+   to draw every toy, and with two to a board the shelves alone came to 120,000 triangles (the last steps drew 230,000). */
+const BEHIND = new Set(['b1', 'b2', 'b3']);
+Object.entries(ON_SHELVES).forEach(([shelf, boards]) => {
+  if (BEHIND.has(shelf)) return;
   boards.forEach((row, fromTop) => {
-    const kept = row.length > 1 && (unit + fromTop) % 2 ? row.slice(0, 1).map(([, model, how]) => [C, model, how]) : row;
+    // The top board is over the child's head and the bottom one at the floor: both left bare.
+    if (fromTop === 0 || fromTop === boards.length - 1) return;
+    const kept = row.length > 1 ? row.slice(0, 1).map(([, model, how]) => [C, model, how]) : row;
     for (const [along, model, how] of kept) toy(shelf, BOARDS.length - 1 - fromTop, along, model, how);
   });
 });
@@ -175,9 +182,9 @@ add({ build: 'balloonstring', position: at(BUNCH.x, BUNCH.y, BUNCH.z), contact: 
 add({ model: need('realfairstall'), position: '-3.6 0 -12.5', rotation: '0 0 0', contact: false });
 add({ model: need('realclothstall'), position: '0.4 0 -12.2', rotation: '0 0 0', contact: false });
 add({ model: need('realfairstall'), position: '4.4 0 -12.8', rotation: '0 -8 0', contact: false });
-add({ model: need('realfairtent'), position: '-10 0 -19', rotation: '0 20 0', contact: false });
-add({ model: need('realgiantwheel'), position: '-7 0 -40', rotation: '0 15 0', contact: false });
-add({ model: need('realswingride'), position: '13 0 -30', rotation: '0 0 0', contact: false });
+add({ model: need('realfairtent'), position: '-10 0 -19', rotation: '0 20 0', contact: false, castShadow: false });
+add({ model: need('realgiantwheel'), position: '-7 0 -40', rotation: '0 15 0', contact: false, castShadow: false });
+add({ model: need('realswingride'), position: '13 0 -30', rotation: '0 0 0', contact: false, castShadow: false });
 
 const stage = {
   id: STAGE,
@@ -195,7 +202,9 @@ const stage = {
   fog: { color: '#dcd8cf', near: 40, far: 150 },
   shadows: true,
   shadow: { extent: 7, mapSize: 3072, centre: '0 0 -2.6', contactLift: 0.015, _comment: 'A small box round the floor of the shop, so the shadow of a small toy is sharp.' },
-  start: { position: '0 1.2 0.2', facing: 0 },
+  // On a flat screen the eye is a seated child's (0.95 m) and a step further back than it was: from 1.2 m up and
+  // 2.7 m away, a toy on the floor sat at the very bottom of the picture, half under the teacher's bar.
+  start: { position: '0 0.95 0.9', facing: 0 },
   props,
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
@@ -398,6 +407,10 @@ const BUDGET = {
     'The checker adds up every toy of every step as if all were shown at once, and the shop twice over for its sun shadows. Measured in the browser (renderer.info, shadow pass included): about 172,000 triangles on a one-toy step and 230,000 on the last step, which shows all ten. ' +
     'Draw calls: each kind of shelf toy is one call, so fourteen kinds of toy and the shelves are fifteen calls for some ninety toys.',
 };
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

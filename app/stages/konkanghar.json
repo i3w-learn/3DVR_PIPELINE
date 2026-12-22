@@ -1,6 +1,6 @@
 {
   "id": "konkanghar",
-  "_comment": "The yard of a village house on the Konkan coast in the monsoon, for the rhyme \"Rain Rain Go Away\": red laterite earth underfoot, the lime-washed house ahead with its band of red oxide, a barred window (where little Johnny stands) and an open door under a deep roof of clay tiles (rainhouse.js), coconut palms and banana plants round it, low walls of red laterite stone closing the yard, and neighbours' houses beyond. No grass and no green lawn (Manas, 16 December 2026): red earth and stone. The rain, the grey sky, the puddles, the sun and the rainbow are the lesson's. WRITTEN BY tools/build/rhymerainrain.js: change the place there, not here.",
+  "_comment": "The yard of a village house on the Konkan coast in the monsoon, for the rhyme \"Rain Rain Go Away\": red laterite earth underfoot, the lime-washed house ahead with its band of red oxide, a verandah along its front under one long, low roof of clay tiles (little Johnny stands at its edge, kept in by the rain), the door open on the dim room behind him (rainhouse.js), coconut palms and banana plants round it, low walls of red laterite stone closing the yard, and neighbours' houses beyond. No grass and no green lawn (Manas, 16 December 2026): red earth and stone. The rain, the grey sky, the puddles, the sun and the rainbow are the lesson's. WRITTEN BY tools/build/rhymerainrain.js: change the place there, not here.",
   "sky": {
     "hdri": "cloudy.jpg",
     "intensity": 0.36,
@@ -58,25 +58,14 @@
       }
     },
     {
-      "build": "path",
-      "contact": false,
-      "castShadow": false,
-      "position": "2.2 0.004 -3.9",
-      "_comment": "A path of flat stones from the door into the yard.",
-      "params": {
-        "length": 3,
-        "width": 1.1,
-        "kerb": 0,
-        "surface": "plaster",
-        "tint": "#9d8f7c",
-        "repeat": 3
-      }
-    },
-    {
       "build": "rainhouse",
       "contact": false,
       "castShadow": true,
-      "position": "0 0 -5.4"
+      "position": "0 0 -2.45",
+      "params": {
+        "rains": 4
+      },
+      "_comment": "The eave drips while it rains (steps 1 to 4) and drips dry as the rain goes."
     },
     {
       "build": "drystone",
@@ -142,21 +131,15 @@
     },
     {
       "model": "realpalmtree",
-      "position": "-6 0 -4.2",
+      "position": "-9.6 0 -5.2",
       "rotation": "0 30 0",
       "scale": "1 1 1"
     },
     {
       "model": "realpalmtree",
-      "position": "6.3 0 -6.8",
+      "position": "9.6 0 -5.6",
       "rotation": "0 140 0",
       "scale": "1.1 1.1 1.1"
-    },
-    {
-      "model": "realpalmtree",
-      "position": "-8.6 0 3.4",
-      "rotation": "0 250 0",
-      "scale": "0.95 0.95 0.95"
     },
     {
       "model": "realpalmtree",
@@ -166,25 +149,19 @@
     },
     {
       "model": "realbananaplant",
-      "position": "-5.6 0 -6.6",
+      "position": "-6.1 0 -3.4",
       "rotation": "0 10 0",
       "scale": "1 1 1"
     },
     {
       "model": "realbananaplant",
-      "position": "5.7 0 -4.2",
+      "position": "6.2 0 -3.8",
       "rotation": "0 200 0",
       "scale": "0.9 0.9 0.9"
     },
     {
-      "model": "realbicycle",
-      "position": "-4.2 0 -4.85",
-      "rotation": "0 90 0",
-      "scale": "1 1 1"
-    },
-    {
       "model": "realbucket",
-      "position": "3.4 0 -4.7",
+      "position": "2.95 0 -2.13",
       "rotation": "0 0 0",
       "scale": "1 1 1"
     },
@@ -214,31 +191,19 @@
     },
     {
       "model": "realpalmtree",
-      "position": "-2 0 13",
-      "rotation": "0 10 0",
-      "scale": "1.1 1.1 1.1"
-    },
-    {
-      "model": "realpalmtree",
-      "position": "3 0 -14",
+      "position": "14 0 -12",
       "rotation": "0 60 0",
       "scale": "1.2 1.2 1.2"
-    },
-    {
-      "model": "realpalmtree",
-      "position": "-4.5 0 -13",
-      "rotation": "0 160 0",
-      "scale": "1.1 1.1 1.1"
     },
     {
       "build": "johnnylife",
       "contact": false,
       "position": "0 0 0",
       "params": {
-        "acts": "hello rain day play goaway sun together bye",
-        "house": "0 -5.4",
-        "yard": "0.7 -2.75",
-        "puddle": "0.1 -2.35",
+        "acts": "hello rainy someday wantsplay goaway sunout together bye",
+        "house": "0 -2.45",
+        "yard": "0.55 -2.15, 1.5 -2.1, 1.9 -1.75, 1.45 -1.5, 0.85 -1.9",
+        "puddle": "0.1 -2.08",
         "lands": 5.7
       }
     }

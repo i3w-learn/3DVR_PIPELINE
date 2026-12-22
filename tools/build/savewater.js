@@ -159,7 +159,8 @@ const stage = {
   fog: { color: '#d6dfe4', near: 40, far: 140 },
   shadows: true,
   shadow: { extent: 8, mapSize: 3072, centre: '-0.4 0 -3.4', contactLift: 0.015, _comment: 'A small box round the courtyard, so the shadows of the people and the things they hold are sharp.' },
-  start: { position: '0 1.1 0', facing: 0 },
+  // A little back from where it was first (z 0): the pots by the left wall, and whoever waters them, were half off the side of a flat screen.
+  start: { position: '0 1.1 0.7', facing: 0 },
   props,
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
@@ -176,7 +177,8 @@ const BUDGET = {
 
 const font = await loadFont();
 const tables = await loadTables();
-const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, one)]));
+// The names a little bigger than savewater-plan.js has them: across the yard they were hard to read.
+const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, { ...one, word: { ...one.word, most: 0.48, widest: 2.9 }, hindi: { ...one.hindi, y: 1.92, height: 0.4 } })]));
 
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
 const { steps, add: step } = stepsFor(LESSON, tables, old);
@@ -187,6 +189,10 @@ for (const each of STEPS) {
   objects.push(...things);
   step(each.say, each.length, { show: things.map((thing) => thing.id) });
 }
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

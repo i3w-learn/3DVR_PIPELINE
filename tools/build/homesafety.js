@@ -57,7 +57,9 @@ const FLOOR = 0.08;
  * The steps. `act` is what happens (a method of safetylife.js); `things` are
  * the lesson's own objects shown with it; `where` is where its name hangs.
  */
-const C = SAFETY_COLOURS;
+// The names hang in front of the dark wood of the television wall, where the plan's deep colours
+// (chosen for a pale wall) could not be read: here each is the same hue, made bright.
+const C = { ...SAFETY_COLOURS, title: '#ff5647', iron: '#ff8a1c', socket: '#c98bff', knife: '#57a8ff', scissors: '#2fd6c3', medicine: '#ff66a8', balcony: '#ffb040', wet: '#3fc2ff' };
 const STEPS = [
   {
     act: 'hello', where: 'middle', word: 'SAFE AT HOME', hindi: 'घर में सुरक्षा', colour: C.title, length: 7500, things: [],
@@ -137,6 +139,8 @@ const props = [
   { model: need('realofficeblock'), position: '50 -10 -14', rotation: '0 -90 0', contact: false, castShadow: false },
   { model: need('realflatsnine'), position: '30 -8 -30', rotation: '0 -60 0', contact: false, castShadow: false },
   { model: need('realhighrise'), position: '60 -10 22', scale: '0.48 0.48 0.48', contact: false, castShadow: false },
+  // A white plastered ceiling just under the room model's own, which is a dark rough slab that hung over every picture like a lid.
+  { build: 'solidshape', position: at(-1.05, room.ceiling - 0.1, (room.front + room.back) / 2), scale: `${n3(room.right + 4.2)} 0.04 ${n3(room.front - room.back + 0.1)}`, contact: false, castShadow: false, params: { kind: 'cube', size: 1, color: '#f4efe6' } },
   { build: 'safetylife', position: '0 0 0', params: { acts: ACTS.join(' ') }, contact: false },
 ];
 
@@ -200,6 +204,10 @@ const BUDGET = {
     'Each step adds one or two things: the ironing board, the low table and a knife, scissors or a bottle, or the wet-floor sign, mop and bucket. ' +
     'Not in the checker\'s sum, because they are built and not placed: the boy and his mummy (about 6,000 triangles each), the red sign, the tick, the steam and the wet shine.',
 };
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

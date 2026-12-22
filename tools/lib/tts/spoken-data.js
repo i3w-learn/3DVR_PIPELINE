@@ -70,6 +70,17 @@ const DEVANAGARI_WORDS = {
   but: 'बट', dream: 'ड्रीम', hickory: 'हिकरी', dickory: 'डिकरी', dock: 'डॉक', mouse: 'माउस', ran: 'रैन', clock: 'क्लॉक',
   struck: 'स्ट्रक', humpty: 'हम्प्टी', dumpty: 'डम्प्टी', sat: 'सैट', wall: 'वॉल', had: 'हैड', great: 'ग्रेट', fall: 'फ़ॉल',
   all: 'ऑल', kings: 'किंग्स', horses: 'हॉर्सेज़', men: 'मेन', could: 'कुड', not: 'नॉट', put: 'पुट', together: 'टुगेदर',
+  jack: 'जैक', jill: 'जिल', went: 'वेंट', hill: 'हिल', fetch: 'फ़ेच', pail: 'पेल', of: 'ऑफ़', fell: 'फ़ेल', broke: 'ब्रोक',
+  his: 'हिज़', crown: 'क्राउन', came: 'केम', tumbling: 'टम्बलिंग', after: 'आफ़्टर',
+  // Sight words and "A and An", said in English inside a Hindi or Marathi line ("I can jump. मैं कूद सकती हूँ।").
+  // The article is written "A" there, never "a", which is the phonics sound below.
+  ball: 'बॉल', red: 'रेड', mat: 'मैट', runs: 'रन्स', can: 'कैन', jump: 'जम्प', see: 'सी', clap: 'क्लैप',
+  school: 'स्कूल', my: 'माई', bag: 'बैग', bench: 'बेंच', wave: 'वेव', it: 'इट', fly: 'फ़्लाई', an: 'ऐन',
+  // Blends ("B और L मिलकर — bluh"): the two consonants said together, then the word.
+  bluh: 'ब्ल', kruh: 'क्र', fluh: 'फ़्ल', fruh: 'फ़्र', gruh: 'ग्र', pluh: 'प्ल', snuh: 'स्न', stuh: 'स्ट', truh: 'ट्र',
+  block: 'ब्लॉक', flag: 'फ़्लैग', frog: 'फ़्रॉग', grapes: 'ग्रेप्स', plate: 'प्लेट', snake: 'स्नेक', stone: 'स्टोन', train: 'ट्रेन',
+  // Simple sentences ("The cat sits. — बिल्ली बैठी है।").
+  sits: 'सिट्स', bird: 'बर्ड', hot: 'हॉट', camel: 'कैमल', walks: 'वॉक्स',
   // Names in the peacock comparison, which only a reviewer hears.
   tripo: 'ट्रिपो', meshy: 'मेशी', sketchfab: 'स्केचफ़ैब',
   // The phonics sounds: the bare consonant, which is exactly what "buh" is trying to write.
@@ -83,7 +94,10 @@ export const WORDS = {
     ...DEVANAGARI_WORDS,
     apple: 'ॲपल', cat: 'कॅट', tap: 'टॅप', parrot: 'पॅरट', banyan: 'बॅनियन',
     ambulance: 'ॲम्ब्युलन्स', ant: 'ॲंट', crab: 'क्रॅब', mango: 'मँगो', rabbit: 'रॅबिट', van: 'व्हॅन', sketchfab: 'स्केचफॅब',
+    camel: 'कॅमल', flag: 'फ्लॅग',
     ran: 'रॅन', sat: 'सॅट', had: 'हॅड',
+    jack: 'जॅक',
+    mat: 'मॅट', can: 'कॅन', clap: 'क्लॅप', bag: 'बॅग', an: 'ॲन',
   },
   or: {
     apple: 'ଆପଲ', banana: 'ବନାନା', cat: 'କ୍ୟାଟ', dog: 'ଡଗ', elephant: 'ଏଲିଫାଣ୍ଟ', fish: 'ଫିସ', goat: 'ଗୋଟ', hen: 'ହେନ',
@@ -110,6 +124,15 @@ export const WORDS = {
     but: 'ବଟ', dream: 'ଡ୍ରିମ', hickory: 'ହିକରି', dickory: 'ଡିକରି', dock: 'ଡକ', mouse: 'ମାଉସ', ran: 'ରାନ', clock: 'କ୍ଲକ',
     struck: 'ଷ୍ଟ୍ରକ', humpty: 'ହମ୍ପଟି', dumpty: 'ଡମ୍ପଟି', sat: 'ସାଟ', wall: 'ୱାଲ', had: 'ହାଡ', great: 'ଗ୍ରେଟ', fall: 'ଫଲ',
     all: 'ଅଲ', kings: 'କିଙ୍ଗସ', horses: 'ହର୍ସେସ', men: 'ମେନ', could: 'କୁଡ', not: 'ନଟ', put: 'ପୁଟ', together: 'ଟୁଗେଦର',
+    jack: 'ଜାକ', jill: 'ଜିଲ', went: 'ୱେଣ୍ଟ', hill: 'ହିଲ', fetch: 'ଫେଚ', pail: 'ପେଲ', of: 'ଅଫ', water: 'ୱାଟର', fell: 'ଫେଲ',
+    broke: 'ବ୍ରୋକ', his: 'ହିଜ', crown: 'କ୍ରାଉନ', came: 'କେମ', tumbling: 'ଟମ୍ବଲିଂ', after: 'ଆଫ୍ଟର',
+    // Sight words and "A and An".
+    ball: 'ବଲ', red: 'ରେଡ', mat: 'ମ୍ୟାଟ', runs: 'ରନ୍ସ', can: 'କ୍ୟାନ', jump: 'ଜମ୍ପ', see: 'ସି', clap: 'କ୍ଲାପ',
+    school: 'ସ୍କୁଲ', my: 'ମାଇ', bag: 'ବ୍ୟାଗ', bench: 'ବେଞ୍ଚ', wave: 'ୱେଭ', it: 'ଇଟ', fly: 'ଫ୍ଲାଇ', an: 'ଆନ',
+    // Blends and simple sentences.
+    bluh: 'ବ୍ଲ', kruh: 'କ୍ର', fluh: 'ଫ୍ଲ', fruh: 'ଫ୍ର', gruh: 'ଗ୍ର', pluh: 'ପ୍ଲ', snuh: 'ସ୍ନ', stuh: 'ଷ୍ଟ', truh: 'ଟ୍ର',
+    block: 'ବ୍ଲକ', flag: 'ଫ୍ଲାଗ', frog: 'ଫ୍ରଗ', grapes: 'ଗ୍ରେପ୍ସ', plate: 'ପ୍ଲେଟ', snake: 'ସ୍ନେକ', stone: 'ଷ୍ଟୋନ', train: 'ଟ୍ରେନ',
+    sits: 'ସିଟ୍ସ', bird: 'ବାର୍ଡ', hot: 'ହଟ', camel: 'କ୍ୟାମେଲ', walks: 'ୱାକ୍ସ',
     a: 'ଆ', buh: 'ବ', kuh: 'କ', duh: 'ଡ', eh: 'ଏ', fuh: 'ଫ', guh: 'ଗ', huh: 'ହ', ih: 'ଇ', juh: 'ଜ', luh: 'ଲ', muh: 'ମ',
     nuh: 'ନ', oh: 'ଅ', puh: 'ପ', kwuh: 'କ୍ୱ', ruh: 'ର', sss: 'ସ', tuh: 'ଟ', uh: 'ଅ', vuh: 'ଭ', wuh: 'ୱ', ks: 'କ୍ସ', yuh: 'ୟ', zuh: 'ଜ',
   },

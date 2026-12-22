@@ -38,6 +38,8 @@ async function main() {
     ...Object.entries(library.planets ?? {}).map(([id, m]) => ({ id, kind: 'planet map', ...m })),
     ...Object.entries(library.hdri ?? {}).map(([id, m]) => ({ id, kind: 'sky', ...m })),
     ...Object.entries(library.sfx ?? {}).map(([id, m]) => ({ id, kind: 'sound', ...m })),
+    // Songs sung by real people, cut into voice clips.
+    ...Object.entries(library.songs ?? {}).map(([id, m]) => ({ id, kind: 'song', ...m })),
   ];
 
   const required = assets.filter((a) => NEEDS_ATTRIBUTION.has(a.licence));

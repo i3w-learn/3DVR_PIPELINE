@@ -2,8 +2,10 @@
   "id": "seafront",
   "_comment": "A sea-front promenade in a big Indian city, for the things-that-fly lesson (tools/build/thingsthatfly.js, which writes this file). The child stands on pale stone paving behind a low sea wall: in front the sea runs to the horizon under a whole open sky, so a bird, a kite, an aeroplane, a helicopter, a balloon and a rocket all have room to fly. The city's towers stand round the bay on the right; behind the child are palms, lamps, the sea-front road and blocks of flats. Out in the sea on the left is a flat concrete island, the rocket's launch pad. No grass and no hills: the ground is stone, the horizon is water.",
   "sky": {
-    "hdri": "beach.jpg",
-    "intensity": 0.9
+    "hdri": "cloudy.jpg",
+    "intensity": 0.5,
+    "turn": 5,
+    "_comment": "A blue sky with white clouds, for things that fly in it; dimmed, so the sun and not the sky lights the promenade. (The pale evening sky it had first washed the whole place out.)"
   },
   "ground": {
     "color": "paving_color.jpg",
@@ -21,7 +23,7 @@
   "light": {
     "sky": "#d6e8f4",
     "ground": "#cfc6b3",
-    "intensity": 0.28
+    "intensity": 0.24
   },
   "fog": {
     "color": "#e2e2dc",
@@ -62,13 +64,14 @@
       "rotation": "0 90 0",
       "contact": false,
       "castShadow": false,
-      "_comment": "The promenade the child stands on: pale stone paving, so every shadow on it is dark.",
+      "_comment": "The promenade the child stands on: warm sandstone paving. (Left its own pale grey it burnt out to white in the sun, and the whole picture was one pale wash.)",
       "params": {
         "length": 220,
         "width": 8.5,
         "kerb": 0,
         "surface": "paving",
-        "repeat": 70
+        "repeat": 70,
+        "tint": "#cdb99b"
       }
     },
     {
@@ -82,8 +85,8 @@
         "thickness": 0.42,
         "pillarEvery": 3.6,
         "gate": 0,
-        "wall": "#d9d1c0",
-        "trim": "#a29884"
+        "wall": "#e6d2ac",
+        "trim": "#b4583c"
       }
     },
     {
@@ -191,8 +194,8 @@
     },
     {
       "model": "realchaatcartlight",
-      "position": "5.4 0 -2.1",
-      "rotation": "0 -110 0",
+      "position": "8.6 0 0.9",
+      "rotation": "0 -100 0",
       "scale": "1 1 1"
     },
     {

@@ -133,6 +133,7 @@ scene.addEventListener('loaded', async () => {
     ground: document.querySelector('#ground'),
     voice: document.querySelector('#voice'),
     sfx: document.querySelector('#sfx'),
+    music: document.querySelector('#music'),
   };
 
   await transport.connect();

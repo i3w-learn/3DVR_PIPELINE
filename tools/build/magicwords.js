@@ -116,7 +116,8 @@ const props = [
   { model: 'realverandahouse', position: '9 0 -4.2', rotation: '0 -90 0', scale: '1.1 1.1 1.1', contact: false },
   { model: 'realoldhouse', position: '-10.2 0 3.4', rotation: '0 90 0', contact: false },
   // Flats beyond the roofs, so the stand is closed all round by the town and not by green hills.
-  { model: 'realflatsfive', position: '-6 0 -30', rotation: '0 0 0', castShadow: false, contact: false },
+  // (None straight ahead: the names hang there, and a wall of windows behind them made them hard to read. This block stands off to the left, behind the bus.)
+  { model: 'realflatsfive', position: '-30 0 -24', rotation: '0 50 0', castShadow: false, contact: false },
   { model: 'realflatsfive', position: '22 0 -18', rotation: '0 -60 0', castShadow: false, contact: false },
   { model: 'realflatsfive', position: '-22 0 -8', rotation: '0 70 0', castShadow: false, contact: false },
   { model: 'realflatsfive', position: '2 0 20', rotation: '0 180 0', castShadow: false, contact: false },
@@ -165,7 +166,10 @@ const BUDGET = {
 
 const font = await loadFont();
 const tables = await loadTables();
-const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, one)]));
+/** The names hang a little higher than the plan has them: clear of the roof of the bus shelter, against the sky. */
+const SIGN_UP = 0.38;
+const lifted = (one) => ({ ...one, word: { ...one.word, y: one.word.y + SIGN_UP }, hindi: { ...one.hindi, y: one.hindi.y + SIGN_UP } });
+const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, lifted(one))]));
 
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
 const { steps, add: step } = stepsFor(LESSON, tables, old);

@@ -21,7 +21,7 @@
  */
 
 import { stepNumber, stepSeconds, lessonSeconds } from './lesson-seconds.js';
-import { clap, lookAt, reach, sit, strike, wave } from './people-moves.js';
+import { clap, lookAt, reach, sit, stand, strike, usher, wave } from './people-moves.js';
 import { AT, grasp } from './people-rig.js';
 import { fetchModels, person } from './schoollife.js';
 import { paintMoon } from './nightfall.js';
@@ -540,6 +540,7 @@ AFRAME.registerComponent('jhool', {
     back: { type: 'number', default: 2.72 },
     middle: { type: 'number', default: -0.35 },
     head: { type: 'vec3', default: { x: 0, y: 2.45, z: 1.62 } },
+    howdah: { type: 'boolean', default: true },
   },
 
   init() {
@@ -565,6 +566,19 @@ AFRAME.registerComponent('jhool', {
     parts.push({ geometry: new THREE.BoxGeometry(0.46, 0.06, 0.035), matrix: place(head.x, head.y + 0.08, head.z + 0.14, { rx: -0.32 }), color: '#f0c537' });
     parts.push({ geometry: new THREE.BoxGeometry(0.46, 0.06, 0.035), matrix: place(head.x, head.y - 0.78, head.z - 0.15, { rx: -0.32 }), color: '#f0c537' });
     parts.push({ geometry: new THREE.SphereGeometry(0.09, 14, 8), matrix: place(head.x, head.y - 0.3, head.z + 0.04, { sz: 0.45 }), color: '#f0c537' });
+    if (this.data.howdah) {
+      // The howdah: a wooden seat with a red cushion, a gold rail round it, four posts and a little red roof.
+      const y = back - 0.42, z = middle + 0.1;
+      parts.push({ geometry: new THREE.BoxGeometry(0.95, 0.14, 1.1), matrix: place(0, y + 0.07, z), color: '#7a4a24' });
+      parts.push({ geometry: new THREE.BoxGeometry(0.85, 0.1, 1.0), matrix: place(0, y + 0.19, z), color: '#d43a3a' });
+      for (const sx of [-1, 1]) {
+        parts.push({ geometry: new THREE.BoxGeometry(0.04, 0.04, 1.1), matrix: place(sx * 0.47, y + 0.34, z), color: '#f0c537' });
+        for (const sz of [-1, 1]) parts.push({ geometry: new THREE.CylinderGeometry(0.025, 0.025, 0.75, 6), matrix: place(sx * 0.45, y + 0.5, z + sz * 0.52), color: '#f0c537' });
+      }
+      for (const sz of [-1, 1]) parts.push({ geometry: new THREE.BoxGeometry(0.95, 0.04, 0.04), matrix: place(0, y + 0.34, z + sz * 0.55), color: '#f0c537' });
+      parts.push({ geometry: new THREE.ConeGeometry(0.78, 0.4, 4), matrix: place(0, y + 1.05, z, { ry: Math.PI / 4, sz: 1.15 }), color: '#c41f3a' });
+      parts.push({ geometry: new THREE.SphereGeometry(0.07, 10, 8), matrix: place(0, y + 1.28, z), color: '#f0c537' });
+    }
     this.mesh = solid(parts, true);
     this.attach = this.attach.bind(this);
     this.attach();
@@ -580,5 +594,73 @@ AFRAME.registerComponent('jhool', {
   remove() {
     this.left = true;
     this.mesh.parent?.remove(this.mesh);
+  },
+});
+
+/* -------------------------------------------- the girl at her door -- */
+
+/**
+ * The girl at the door of her house in the elephant poem, and what she does
+ * on each step: `acts` in step order (hello, look, clap, usher, offer, chair,
+ * laugh, wave); `looks` is where she looks on each step, "x z" on the land
+ * (the elephant, mostly), separated by `;`.
+ */
+AFRAME.registerComponent('hathilife', {
+  schema: {
+    acts: { type: 'string', default: '' },
+    looks: { type: 'string', default: '' },
+    facing: { type: 'number', default: 0 },
+  },
+
+  init() {
+    this.root = new THREE.Group();
+    this.el.setObject3D('people', this.root);
+    this.acts = this.data.acts.split(/\s+/).filter(Boolean);
+    this.looks = this.data.looks.split(';').map((s) => s.trim().split(/\s+/).map(Number));
+    fetchModels(this.el.sceneEl, ['girl']).then((models) => {
+      if (this.left) return;
+      this.girl = person(models, { kind: 'girl', height: 1.08, tone: 2, own: { top: '#f07ab0', bottom: '#6b3fa0' } }, true);
+      this.girl.mesh.rotation.y = this.data.facing * Math.PI / 180;
+      this.root.add(this.girl.mesh);
+    });
+  },
+
+  tick() {
+    if (!this.girl || !showing(this.el)) return;
+    const n = Math.max(0, stepNumber() - 1);
+    const act = this.acts[n] ?? 'wave';
+    const [lx, lz] = this.looks[n] ?? [0, 3];
+    const t = stepSeconds(), T = lessonSeconds();
+    const g = this.girl, p = g.pose, { h } = g.size;
+    const here = this.el.object3D.position, f = g.mesh.rotation.y;
+
+    stand(g, p, T, 3);
+    const dx = lx - here.x, dz = lz - here.z;
+    switch (act) {
+      case 'hello': case 'wave': wave(g, p, T, during(t, 0.5, 99)); break;
+      case 'clap': clap(g, p, T, during(t, 0.6, 99)); break;
+      case 'usher': usher(g, p, during(t, 0.4, 99)); wave(g, p, T, during(t, 1.5, 99) * 0.7, -1); break;
+      case 'offer':
+        // Both hands out in front, palms up: "have some!"
+        for (const s of [1, -1]) grasp(g, p, s, s * h * 0.09, -h * 0.17, h * 0.27, during(t, 0.4, 99), 0.5);
+        break;
+      case 'chair': usher(g, p, during(t, 0.4, 99), -1); break;
+      case 'laugh': {
+        // Hands to her cheeks, then a little hop and a clap.
+        const k = during(t, 0.3, 2.2);
+        for (const s of [1, -1]) grasp(g, p, s, s * h * 0.07, h * 0.18, h * 0.1, k, 0.9);
+        clap(g, p, T, during(t, 2.4, 99));
+        break;
+      }
+      default: break;
+    }
+    lookAt(p, dx * Math.cos(f) - dz * Math.sin(f), dx * Math.sin(f) + dz * Math.cos(f), 1.2, 1);
+    strike(g, p);
+  },
+
+  remove() {
+    this.left = true;
+    this.girl?.free();
+    this.el.removeObject3D('people');
   },
 });

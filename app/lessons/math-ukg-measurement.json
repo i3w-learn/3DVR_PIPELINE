@@ -1,0 +1,336 @@
+{
+  "id": "math-ukg-measurement",
+  "template": "identify",
+  "stage": "naapbazaar",
+  "notes": "Measurement, on the paved front of a market row (app/stages/naapbazaar.json): measuring and counting, not comparing. \"Hello kids!\": a girl, a boy and Didi wave. Then: the girl measures a low table with hand spans, one, two, three, four, five, a pink mark and a number coming up at each span; the boy walks a durrie, one, two … six, an orange footprint and a number at each step; Didi lays a metre ruler along the carpenter's plank and runs her finger from 0 to 100, and \"1 metre\" comes up; Didi puts a melon on one pan of a hanging balance, with a feather on the other, and the melon's side goes down; then she puts apples on the feather's pan one by one, one, two, three, four, until the beam is level; the girl fills a jug cup by cup, one, two, three, four, the water rising to a mark for each; and all three wave goodbye. The name of each hangs over its part of the row in solid letters, with its Hindi on a card under it. What the people do on each step is `acts` in app/stages/naapbazaar.json (\"hello span steps ruler balance weigh cups bye\"); they are app/src/builders/naaplife.js, and WHEN each count lands is `BEAT` in app/src/builders/naap-plan.js. Covers the sheet's UKG Maths \"Measurement\". Words, layout and the place come from tools/build/measurement.js: change them there.",
+  "budget": {
+    "distinctProps": 14,
+    "why": "Thirteen different models stand round the market row (the kirana, three kinds of shop and house, a yard wall, a neem, a street light, a bicycle, a pot, a plant, the jute mat and the basket) where a place is allowed four: a market row is known by its shops. The heaviest are the basket (9,500 triangles) and the neem (9,200). Not in the checker's sum, because they are built and not placed: the three people (about 6,000 triangles each), the table, plank, counter and balance (one mesh), the jug, cups and ruler, and the melon, feather and four apples (about 11,000 together)."
+  },
+  "objects": [
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MEASURE",
+        "height": 0.36,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -4.6"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नापना",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.97 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSpan",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SPAN",
+        "height": 0.34,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.3 1.95 -3.1"
+    },
+    {
+      "id": "hindiSpan",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बित्ता",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "-1.3 1.58 -3.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSteps",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STEPS",
+        "height": 0.4,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.3 -3.9"
+    },
+    {
+      "id": "hindiSteps",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कदम",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.88 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRuler",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RULER",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.4 -4.6"
+    },
+    {
+      "id": "hindiRuler",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्केल",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.95 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBalance",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BALANCE",
+        "height": 0.22,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f7f86",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.38 2.75 -2.95"
+    },
+    {
+      "id": "hindiBalance",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तराज़ू",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "2.38 2.38 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWeigh",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WEIGH",
+        "height": 0.3,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#2b8a3e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.38 2.75 -2.95"
+    },
+    {
+      "id": "hindiWeigh",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तौलना",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "2.38 2.38 -2.95",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCups",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CUPS",
+        "height": 0.34,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7048e8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.3 1.95 -3.1"
+    },
+    {
+      "id": "hindiCups",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कप",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "-1.3 1.58 -3.1",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम चीज़ें नापेंगे। यह कितना लंबा है? कितना भारी है? इसमें कितना आता है?",
+        "en": "Hello kids! Today we will measure things. How long is it? How heavy is it? How much does it hold?",
+        "mr": "नमस्कार मुलांनो! आज आपण वस्तू मोजूया. हे किती लांब आहे? किती जड आहे? यात किती मावते?",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଜିନିଷ ମାପିବା। ଏହା କେତେ ଲମ୍ବା? କେତେ ଓଜନିଆ? ଏଥିରେ କେତେ ଧରେ?"
+      },
+      "audio": "math-ukg-measurement-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello"
+      ]
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "hi": "हम अपने हाथ से नाप सकते हैं। इसे बित्ता कहते हैं। एक। दो। तीन। चार। पाँच। मेज़ पाँच बित्ते लंबी है!",
+        "en": "We can measure with our hand. This is a hand span. One. Two. Three. Four. Five. The table is five spans long!",
+        "mr": "आपण आपल्या हाताने मोजू शकतो. याला वीत म्हणतात. एक. दोन. तीन. चार. पाच. टेबल पाच वीत लांब आहे!",
+        "or": "ଆମେ ଆମ ହାତରେ ମାପି ପାରିବା। ଏହାକୁ ବିଘତ କହନ୍ତି। ଏକ। ଦୁଇ। ତିନି। ଚାରି। ପାଞ୍ଚ। ଟେବୁଲଟି ପାଞ୍ଚ ବିଘତ ଲମ୍ବା!"
+      },
+      "audio": "math-ukg-measurement-s02.mp3",
+      "show": [
+        "wordSpan",
+        "hindiSpan"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "हम अपने पैरों से भी नाप सकते हैं। एक। दो। तीन। चार। पाँच। छह। चटाई छह कदम लंबी है!",
+        "en": "We can measure with our feet too. One. Two. Three. Four. Five. Six. The mat is six steps long!",
+        "mr": "आपण आपल्या पावलांनी पण मोजू शकतो. एक. दोन. तीन. चार. पाच. सहा. चटई सहा पावले लांब आहे!",
+        "or": "ଆମେ ଆମ ପାଦରେ ମଧ୍ୟ ମାପି ପାରିବା। ଏକ। ଦୁଇ। ତିନି। ଚାରି। ପାଞ୍ଚ। ଛଅ। ଚଟେଇଟି ଛଅ ପାଦ ଲମ୍ବା!"
+      },
+      "audio": "math-ukg-measurement-s03.mp3",
+      "show": [
+        "wordSteps",
+        "hindiSteps"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "पर सबके हाथ-पैर एक जैसे नहीं होते। इसलिए हम स्केल से नापते हैं। यह तख़्ता एक मीटर लंबा है!",
+        "en": "But hands and feet are not the same for everyone. So we use a ruler. The plank is one metre long!",
+        "mr": "पण सगळ्यांचे हात-पाय सारखे नसतात. म्हणून आपण पट्टीने मोजतो. ही फळी एक मीटर लांब आहे!",
+        "or": "କିନ୍ତୁ ସମସ୍ତଙ୍କ ହାତ ଗୋଡ଼ ସମାନ ନୁହେଁ। ତେଣୁ ଆମେ ସ୍କେଲରେ ମାପୁ। ଏହି ପଟା ଏକ ମିଟର ଲମ୍ବା!"
+      },
+      "audio": "math-ukg-measurement-s04.mp3",
+      "show": [
+        "wordRuler",
+        "hindiRuler"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "यह तराज़ू है। तरबूज़ भारी है, इसलिए उसका पलड़ा नीचे जाता है। पंख हल्का है, इसलिए उसका पलड़ा ऊपर रहता है।",
+        "en": "This is a balance. The melon is heavy, so its side goes down. The feather is light, so its side goes up.",
+        "mr": "हा तराजू आहे. कलिंगड जड आहे, म्हणून त्याचे पारडे खाली जाते. पीस हलके आहे, म्हणून त्याचे पारडे वर जाते.",
+        "or": "ଏହା ଏକ ତରାଜୁ। ତରଭୁଜ ଓଜନିଆ, ତେଣୁ ତା ପଲା ତଳକୁ ଯାଏ। ପର ହାଲୁକା, ତେଣୁ ତା ପଲା ଉପରକୁ ଯାଏ।"
+      },
+      "audio": "math-ukg-measurement-s05.mp3",
+      "show": [
+        "wordBalance",
+        "hindiBalance"
+      ]
+    },
+    {
+      "duration": 15500,
+      "script": {
+        "hi": "कितने सेब तरबूज़ के बराबर तुलेंगे? एक। दो। तीन। चार। अब दोनों पलड़े बराबर हैं। तरबूज़ चार सेब के बराबर भारी है!",
+        "en": "How many apples weigh the same as the melon? One. Two. Three. Four. Now both sides are level. The melon weighs as much as four apples!",
+        "mr": "कलिंगडाइतकी किती सफरचंदे भरतील? एक. दोन. तीन. चार. आता दोन्ही पारडी बरोबर आहेत. कलिंगड चार सफरचंदांइतके जड आहे!",
+        "or": "କେତୋଟି ସେଓ ତରଭୁଜ ସହ ସମାନ ଓଜନ ହେବ? ଏକ। ଦୁଇ। ତିନି। ଚାରି। ଏବେ ଦୁଇ ପଲା ସମାନ। ତରଭୁଜଟି ଚାରୋଟି ସେଓ ସହ ସମାନ ଓଜନିଆ!"
+      },
+      "audio": "math-ukg-measurement-s06.mp3",
+      "show": [
+        "wordWeigh",
+        "hindiWeigh"
+      ]
+    },
+    {
+      "duration": 14500,
+      "script": {
+        "hi": "जग में कितना पानी आता है? चलो इसे कप से भरें। एक। दो। तीन। चार। जग में चार कप पानी आता है!",
+        "en": "How much water does the jug hold? Let us fill it cup by cup. One. Two. Three. Four. The jug holds four cups of water!",
+        "mr": "जगमध्ये किती पाणी मावते? चला, कपाने भरूया. एक. दोन. तीन. चार. जगमध्ये चार कप पाणी मावते!",
+        "or": "ଜଗରେ କେତେ ପାଣି ଧରେ? ଚାଲ କପରେ କପରେ ଭରିବା। ଏକ। ଦୁଇ। ତିନି। ଚାରି। ଜଗରେ ଚାରି କପ ପାଣି ଧରେ!"
+      },
+      "audio": "math-ukg-measurement-s07.mp3",
+      "show": [
+        "wordCups",
+        "hindiCups"
+      ]
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "hi": "बित्ता, कदम और स्केल बताते हैं कि कितना लंबा। तराज़ू बताता है कि कितना भारी। कप बताते हैं कि कितना आता है। शाबाश बच्चो!",
+        "en": "Spans, steps and a ruler tell us how long. A balance tells us how heavy. Cups tell us how much. Well done, kids!",
+        "mr": "वीत, पावले आणि पट्टी सांगतात किती लांब. तराजू सांगतो किती जड. कप सांगतात किती मावते. शाब्बास मुलांनो!",
+        "or": "ବିଘତ, ପାଦ ଓ ସ୍କେଲ କହେ କେତେ ଲମ୍ବା। ତରାଜୁ କହେ କେତେ ଓଜନିଆ। କପ କହେ କେତେ ଧରେ। ବାହାବା ପିଲାମାନେ!"
+      },
+      "audio": "math-ukg-measurement-s08.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello"
+      ]
+    }
+  ]
+}

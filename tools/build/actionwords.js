@@ -47,11 +47,23 @@ const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
  * sentence and the Hindi; `with` is what else the step shows.
  */
 /** For the two scenes under the tree the child walks a few steps nearer to them, and back again after. */
-const NEAR_TREE = '1.6 0 -1.6';
+// (Straight in front of the cot and the platform: from further left the sleeping boy and the reading girl were off at the right edge,
+// and the name, turned to face the child, looked crooked on the teacher's screen.)
+const NEAR_TREE = '2.6 0 -1.4';
+
+/**
+ * Where the names hang: as action-plan.js has them, but the title (which has no sentence under it) is let grow wider, and the name
+ * under the tree hangs straight in front of the child's new place there.
+ */
+const signs = {
+  ...plan.signs,
+  title: { ...plan.signs.middle, word: { ...plan.signs.middle.word, widest: 2.7 } },
+  tree: { ...plan.signs.tree, stand: { x: 2.9 }, turn: 0 },
+};
 
 const STEPS = [
   {
-    act: 'hello', where: 'middle', word: 'ACTION WORDS', hindi: 'क्रिया शब्द', ink: INK.title, length: 8000,
+    act: 'hello', where: 'title', word: 'ACTION WORDS', hindi: 'क्रिया शब्द', ink: INK.title, length: 8000,
     say: { en: 'Hello kids! Action words tell us what someone is doing. Let\'s look!', hi: 'नमस्ते बच्चो! क्रिया शब्द बताते हैं कि कोई क्या कर रहा है। चलो देखें!' },
   },
   {
@@ -95,7 +107,7 @@ const STEPS = [
     say: { en: 'The girl reads a book. Read!', hi: 'लड़की किताब पढ़ती है। पढ़ना!' },
   },
   {
-    act: 'bye', where: 'middle', word: 'ACTION WORDS', hindi: 'क्रिया शब्द', ink: INK.title, length: 11000,
+    act: 'bye', where: 'title', word: 'ACTION WORDS', hindi: 'क्रिया शब्द', ink: INK.title, length: 11000,
     say: {
       en: 'Run, jump, walk, clap, wave, swim, fly, eat, sleep, read. These are action words!',
       hi: 'दौड़ना, कूदना, चलना, ताली बजाना, हाथ हिलाना, तैरना, उड़ना, खाना, सोना, पढ़ना। ये क्रिया शब्द हैं!',
@@ -135,13 +147,14 @@ const props = [
   { model: 'realcharpai', position: at(cot.x, 0, cot.z), rotation: `0 ${cot.facing} 0`, contact: false },
   { model: 'realclaypot', position: at(platform.x + 1.15, platform.top, platform.z + 0.9), contact: false },
   { model: 'realclaypot', position: at(platform.x + 1.55, 0, platform.z + 1.1), rotation: '0 40 0', contact: false },
-  { model: 'realbuffalo', position: '9.2 0 -10.4', rotation: '0 -70 0', contact: false },
+  // (A buffalo stood here too: in the shade or in the sun, far off it was only a flat black shape.)
   { model: 'realhaybale', position: '8.0 0 -3.4', rotation: '0 25 0', scale: '1.4 1.4 1.4', contact: false },
   { model: 'realhandpump', position: at(pond.x + 2.2, 0, pond.z - 3.0), rotation: '0 40 0', contact: false },
 
   // The village all round: mud and thatched houses, a tiled old house, and mud walls between, so the ground is closed by the village and not by green hills.
   { model: 'realverandahouse', position: '-5.5 0 -18', rotation: '0 0 0', contact: false },
-  { model: 'realoldhouse', position: '4.2 0 -19.5', rotation: '0 0 0', contact: false },
+  // (Set well back: nearer, its tall roof stood right behind the word.)
+  { model: 'realoldhouse', position: '6.5 0 -25', rotation: '0 0 0', contact: false },
   { model: 'realthatchhouse', position: '12.5 0 -15', rotation: '0 -35 0', contact: false },
   { model: 'realmudhouse', position: '-14.5 0 -14', rotation: '0 35 0', contact: false },
   { model: 'realmudhouse', position: '-15.5 0 -2.5', rotation: '0 90 0', ...FAR },
@@ -164,7 +177,7 @@ const stage = {
   id: STAGE,
   _comment:
     'The open ground at the edge of a village (गाँव का मैदान), on bare red earth: the place the action words lesson is taught in. ' +
-    'Two white lime lines across the ground in front of the child mark the lane children race in. On the left a pond with a muddy bank, reeds and lily pads, and a hand pump beyond it; on the right an old neem tree on a round stone platform, a rope cot in front of it, and a buffalo and hay further off. Mud and thatched houses, a tiled old house and mud walls close it all round. ' +
+    'Two white lime lines across the ground in front of the child mark the lane children race in. On the left a pond with a muddy bank, reeds and lily pads, and a hand pump beyond it; on the right an old neem tree on a round stone platform, a rope cot in front of it, and hay further off. Mud and thatched houses, a tiled old house and mud walls close it all round. ' +
     'The children and what they do on each step are `actionlife` (app/src/builders/actionlife.js); `acts` is what they do, in step order. Where everything stands is `actionPlan` in app/src/builders/action-plan.js. ' +
     'WRITTEN BY tools/build/actionwords.js: change the place there, not here.',
   sky: { hdri: 'field.jpg', intensity: 0.34, turn: -116 },
@@ -193,7 +206,7 @@ const tables = await loadTables();
  * Hindi on a yellow card under it.
  */
 function sign(key, where, word, line, hindi, color) {
-  const spot = plan.signs[where];
+  const spot = signs[where];
   const wide = (text) => 1 / letterHeight(font, text, Infinity, 1);
   const GAP = 0.5;
   const words = word.split(' ');
@@ -297,7 +310,7 @@ const BUDGET = {
   distinctProps: 13,
   maxTriangles: 120000,
   why:
-    'Twelve different models stand on the village ground (the tree, the rope cot, clay pots, a buffalo, a hay bale, a hand pump, three kinds of house, an old house, mud walls, and the duck and the crow on their own steps), where a place is allowed four: ' +
+    'Eleven different models stand on the village ground (the tree, the rope cot, clay pots, a hay bale, a hand pump, three kinds of house, an old house, mud walls, and the duck and the crow on their own steps), where a place is allowed four: ' +
     'a village ground is known by its things, and with four it is an empty field. The houses are a few hundred to four thousand triangles each. ' +
     'Not in the checker\'s sum, because they are built and not placed: the children (about 6,000 triangles each; a page shows one to four of them), the stone platform, the pillow, the banana and the book.',
 };

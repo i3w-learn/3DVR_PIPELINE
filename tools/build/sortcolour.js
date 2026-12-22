@@ -88,15 +88,12 @@ const props = [
   {
     build: 'wall', position: at(0, 0, RIVER.z + RIVER.width / 2 + 0.25), contact: false,
     _comment: 'A knee-high stone edge where the landing meets the water.',
-    params: { length: 60, height: 0.32, thickness: 0.6, pillarEvery: 0, gate: 0, wall: '#b9ae99', trim: '#8f8573' },
+    params: { length: 60, height: 0.32, thickness: 0.6, pillarEvery: 4, gate: 0, wall: '#b9ae99', trim: '#8f8573' },
   },
 
-  // Washing day: two lines hung with clothes, tubs by the water, a rope cot, and the dhobi's donkey.
+  // Washing day: two lines hung with clothes, a rope cot, and the dhobi's donkey. (No other tubs or buckets: in a colour lesson a stray blue tub reads as a fifth basket.)
   { model: need('realwashline'), position: '-4.6 0 -4.2', rotation: '0 70 0', scale: '1.15 1.15 1.15', contact: false },
   { model: need('realwashline'), position: '4.8 0 -4.6', rotation: '0 -65 0', scale: '1.15 1.15 1.15', contact: false },
-  { model: need('realwashtub'), position: '-2.9 0 -5.4', scale: '1.5 1.5 1.5', contact: false },
-  { model: need('realwashtub'), position: '-2.2 0 -5.8', rotation: '0 40 0', scale: '1.3 1.3 1.3', contact: false },
-  { model: need('realbucket'), position: '2.6 0 -5.5', scale: '1.4 1.4 1.4', contact: false },
   { model: need('realcharpai'), position: '-4.2 0 2.6', rotation: '0 80 0', scale: '1.15 1.15 1.15', contact: false },
   { model: need('realdonkey'), position: '5.4 0 -1.2', rotation: '0 -110 0', contact: false },
 
@@ -113,7 +110,7 @@ const stage = {
   id: STAGE,
   _comment:
     'A dhobi ghat: the stone landing on a river bank where clothes are washed. The river runs across the whole view, with a boat on it and the town\'s houses on the far bank; ' +
-    'two wash lines hung with clothes, wash tubs and a bucket stand by the water, a rope cot and the donkey that carries the bundles behind the child, and houses close the bank on both sides and behind. ' +
+    'two wash lines hung with clothes stand by the water, a rope cot and the donkey that carries the bundles behind the child, and houses close the bank on both sides and behind. ' +
     'Paved ground, no lawn and no hills (Manas, 16 December 2026). Made for the sorting-by-colour lesson. WRITTEN BY tools/build/sortcolour.js: change the place there, not here.',
   sky: { hdri: 'field.jpg', intensity: 0.34, turn: -116, _comment: 'Dimmed so the sun, not the sky, lights the ghat: that is what makes a shadow dark.' },
   ground: { color: 'paving_color.jpg', normal: 'paving_normal.jpg', rough: 'paving_rough.jpg', ao: 'paving_ao.jpg', repeat: 70, _comment: 'The stone landing of the ghat.' },
@@ -124,7 +121,7 @@ const stage = {
   light: { sky: '#dde7ee', ground: '#a49a86', intensity: 0.27 },
   fog: { color: '#d8dfe2', near: 40, far: 130 },
   shadows: true,
-  shadow: { extent: 12, mapSize: 3072, centre: '0 0 -2.2', contactLift: 0.015, _comment: 'A small box round the durrie and the tubs, so their shadows are sharp.' },
+  shadow: { extent: 12, mapSize: 3072, centre: '0 0 -3', contactLift: 0.015, _comment: 'A small box round the durrie and the tubs, so their shadows are sharp.' },
   start: { position: '0 1.25 0.2', facing: 0 },
   props,
 };
@@ -134,22 +131,27 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /** Where a name hangs: over the tubs, against the river and the far bank. */
 const WHERE = {
-  word: { x: 0, y: 2.55, z: -3.6, most: 0.55, widest: 3.2 },
-  hindi: { y: 2.02, height: 0.36 },
+  word: { x: 0, y: 2.9, z: -5.2, most: 0.62, widest: 3.6 },
+  hindi: { y: 2.3, height: 0.42 },
 };
 
 const INK = { title: '#7b2fb5', red: '#d6332b', blue: '#1c5fc0', yellow: '#e0a800', green: '#2e8f3a' };
 const HINDI = { red: 'लाल', blue: 'नीला', yellow: 'पीला', green: 'हरा' };
 
 /** The tubs, left to right; the green one comes later. */
-const TUB = { size: 0.36, z: -2.7 };
-const TUBS = { red: -1.65, blue: -0.55, yellow: 0.55, green: 1.65 };
+const TUB = { size: 0.44, z: -4.15 };
+const TUBS = { red: -1.95, blue: -0.65, yellow: 0.65, green: 1.95 };
 const tubModel = (colour) => need(`realtub${colour}`);
 const tubScale = TUB.size / library.realtubred.height;
 const RIM = round(library.realtubred.height * tubScale);
 
-/** The durrie the heap lies on. */
-const RUG = { z: -1.5, wide: 2.0, deep: 1.05 };
+/** The plain jute mat the heap lies on: none of the four colours, so it does not read as a fifth. */
+const RUG = { z: -2.95, wide: 2.4, deep: 1.15 };
+/**
+ * The heap and the tubs stand a little further off and are a little bigger than they were: the heap lay so near the child's feet
+ * that it was under the bottom of the teacher's screen. `BIG` is how much bigger each thing is and how much wider the heap is spread (each thing's `heap` place is written for the old, smaller durrie at z -2.4).
+ */
+const BIG = 1.2;
 
 /**
  * The things, in the order they are sorted. `size` is how tall it is made
@@ -157,14 +159,14 @@ const RUG = { z: -1.5, wide: 2.0, deep: 1.05 };
  * it is turned. `side` is where it sits in its tub, left or right of middle.
  */
 const THINGS = [
-  { key: 'redshirt', colour: 'red', model: 'realtshirtred', size: 0.5, heap: [-0.7, -1.62], yaw: 10, side: -1, lie: true, word: 'shirt', say: { en: 'This is a red shirt. The red shirt goes in the red tub.', hi: 'यह लाल कमीज़ है। लाल कमीज़ लाल टब में जाती है।' } },
-  { key: 'bluebucket', colour: 'blue', model: 'realbucket', size: 0.32, heap: [0.15, -1.75], yaw: 0, side: -1, say: { en: 'This is a blue bucket. The blue bucket goes in the blue tub.', hi: 'यह नीली बाल्टी है। नीली बाल्टी नीले टब में जाती है।' } },
-  { key: 'yellowtowel', colour: 'yellow', model: 'realtowelyellow', size: 0.36, heap: [0.62, -1.3], yaw: 15, side: -1, say: { en: 'This is a yellow towel. The yellow towel goes in the yellow tub.', hi: 'यह पीला तौलिया है। पीला तौलिया पीले टब में जाता है।' } },
-  { key: 'redball', colour: 'red', model: 'realredball', size: 0.26, heap: [-0.2, -1.28], yaw: 0, side: 1, say: { en: 'This is a red ball. The red ball goes in the red tub.', hi: 'यह लाल गेंद है। लाल गेंद लाल टब में जाती है।' } },
-  { key: 'bluetowel', colour: 'blue', model: 'realtowelblue', size: 0.36, heap: [-0.62, -1.22], yaw: -20, side: 1, say: { en: 'This is a blue towel. The blue towel goes in the blue tub.', hi: 'यह नीला तौलिया है। नीला तौलिया नीले टब में जाता है।' } },
-  { key: 'yellowduck', colour: 'yellow', model: 'realrubberduck', size: 0.24, heap: [0.7, -1.72], yaw: 30, side: 1, say: { en: 'This is a yellow duck. The yellow duck goes in the yellow tub.', hi: 'यह पीली बत्तख है। पीली बत्तख पीले टब में जाती है।' } },
-  { key: 'greenshirt', colour: 'green', model: 'realtshirtgreen', size: 0.5, heap: [-0.3, -1.85], yaw: -8, side: -1, lie: true, say: { en: 'Here comes a green tub! This is a green shirt. The green shirt goes in the green tub.', hi: 'यह आया हरा टब! यह हरी कमीज़ है। हरी कमीज़ हरे टब में जाती है।' } },
-  { key: 'greenmug', colour: 'green', model: 'realmuggreen', size: 0.2, heap: [0.25, -1.3], yaw: 40, side: 1, say: { en: 'This is a green mug. The green mug goes in the green tub.', hi: 'यह हरा मग है। हरा मग हरे टब में जाता है।' } },
+  { key: 'redshirt', colour: 'red', model: 'realtshirtred', size: 0.58, heap: [-0.7, -2.52], yaw: 10, side: -1, lie: true, word: 'shirt', say: { en: 'This is a red shirt. The red shirt goes in the red tub.', hi: 'यह लाल कमीज़ है। लाल कमीज़ लाल टब में जाती है।' } },
+  { key: 'bluebucket', colour: 'blue', model: 'realbucket', size: 0.32, heap: [0.15, -2.65], yaw: 0, side: -1, say: { en: 'This is a blue bucket. The blue bucket goes in the blue tub.', hi: 'यह नीली बाल्टी है। नीली बाल्टी नीले टब में जाती है।' } },
+  { key: 'yellowtowel', colour: 'yellow', model: 'realtowelyellow', size: 0.36, heap: [0.62, -2.2], yaw: 15, side: -1, say: { en: 'This is a yellow towel. The yellow towel goes in the yellow tub.', hi: 'यह पीला तौलिया है। पीला तौलिया पीले टब में जाता है।' } },
+  { key: 'redball', colour: 'red', model: 'realredball', size: 0.26, heap: [-0.2, -2.18], yaw: 0, side: 1, say: { en: 'This is a red ball. The red ball goes in the red tub.', hi: 'यह लाल गेंद है। लाल गेंद लाल टब में जाती है।' } },
+  { key: 'bluetowel', colour: 'blue', model: 'realtowelblue', size: 0.36, heap: [-0.62, -2.12], yaw: -20, side: 1, say: { en: 'This is a blue towel. The blue towel goes in the blue tub.', hi: 'यह नीला तौलिया है। नीला तौलिया नीले टब में जाता है।' } },
+  { key: 'yellowduck', colour: 'yellow', model: 'realrubberduck', size: 0.24, heap: [0.7, -2.62], yaw: 30, side: 1, say: { en: 'This is a yellow duck. The yellow duck goes in the yellow tub.', hi: 'यह पीली बत्तख है। पीली बत्तख पीले टब में जाती है।' } },
+  { key: 'greenshirt', colour: 'green', model: 'realtshirtgreen', size: 0.58, heap: [-0.3, -2.75], yaw: -8, side: -1, lie: true, say: { en: 'Here comes a green tub! This is a green shirt. The green shirt goes in the green tub.', hi: 'यह आया हरा टब! यह हरी कमीज़ है। हरी कमीज़ हरे टब में जाती है।' } },
+  { key: 'greenmug', colour: 'green', model: 'realmuggreen', size: 0.2, heap: [0.25, -2.2], yaw: 40, side: 1, say: { en: 'This is a green mug. The green mug goes in the green tub.', hi: 'यह हरा मग है। हरा मग हरे टब में जाता है।' } },
 ];
 
 /**
@@ -186,7 +188,7 @@ const LENGTH = { hello: 8000, thing: 7500, green: 9500, bye: 10000 };
 function fit(thing) {
   const box = library[need(thing.model)];
   const longest = Math.max(box.width, box.height, box.depth);
-  const s = thing.size / longest;
+  const s = (thing.size * BIG) / longest;
   // A shirt on its hanger lies flat on the durrie, as folded washing does, and stands up in the tub.
   return { s, high: box.height * s, deep: box.depth * s };
 }
@@ -194,15 +196,16 @@ function fit(thing) {
 /** Where it lies in the heap: [x, y, z], and its pose there. */
 function heapPlace(thing) {
   const { deep } = fit(thing);
-  if (thing.lie) return { where: [thing.heap[0], round(deep / 2 + 0.01), thing.heap[1]], pose: { yaw: thing.yaw, pitch: -90, roll: 0 } };
-  return { where: [thing.heap[0], 0.012, thing.heap[1]], pose: { yaw: thing.yaw, pitch: 0, roll: 0 } };
+  const x = round(thing.heap[0] * BIG), z = round(RUG.z + (thing.heap[1] + 2.4) * BIG);
+  if (thing.lie) return { where: [x, round(deep / 2 + 0.01), z], pose: { yaw: thing.yaw, pitch: -90, roll: 0 } };
+  return { where: [x, 0.012, z], pose: { yaw: thing.yaw, pitch: 0, roll: 0 } };
 }
 
 /** Where it sits in its tub: low enough to be in it, high enough that most of it shows over the rim. */
 function tubPlace(thing) {
   const { high } = fit(thing);
-  const y = Math.max(0.05, RIM - high * 0.55);
-  return { where: [round(TUBS[thing.colour] + thing.side * 0.1), round(y), TUB.z], pose: { yaw: thing.yaw, pitch: 0, roll: 0 } };
+  const y = Math.max(0.05, RIM - high * 0.4);
+  return { where: [round(TUBS[thing.colour] + thing.side * 0.13), round(y), TUB.z], pose: { yaw: thing.yaw, pitch: 0, roll: 0 } };
 }
 
 /** A model at a place and pose, still. */
@@ -244,8 +247,8 @@ const ids = (list) => list.map((one) => one.id);
 const objects = [];
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-const rugBox = library[need('realrug')];
-const rug = { id: 'durrie', model: 'realrug', contact: false, position: at(0, 0, RUG.z), scale: at(round(RUG.wide / rugBox.width), 1, round(RUG.deep / rugBox.depth)) };
+const rugBox = library[need('realjutemat')];
+const rug = { id: 'durrie', model: 'realjutemat', contact: false, position: at(0, 0, RUG.z), scale: at(round(RUG.wide / rugBox.width), 1, round(RUG.deep / rugBox.depth)) };
 objects.push(rug);
 
 const tub = (colour) => ({ id: `tub${colour}`, model: tubModel(colour), contact: false, position: at(TUBS[colour], 0, TUB.z), scale: at(tubScale, tubScale, tubScale) });
@@ -257,7 +260,7 @@ const firstTubs = tubs.slice(0, 3).map((one) => one.id);
 const greenIn = {
   ...tub('green'), id: 'tubgreenIn',
   perform: { path: [
-    { t: 0, at: [3.6, 0, TUB.z], yaw: 0, stop: true }, { t: BEAT.tubIn[0], at: [3.6, 0, TUB.z], yaw: 0, stop: true },
+    { t: 0, at: [4.2, 0, TUB.z], yaw: 0, stop: true }, { t: BEAT.tubIn[0], at: [4.2, 0, TUB.z], yaw: 0, stop: true },
     { t: BEAT.tubIn[1], at: [TUBS.green, 0, TUB.z], yaw: 0, stop: true },
   ] },
 };
@@ -299,11 +302,11 @@ step(BYE.say, LENGTH.bye, { show: [...ids(allDone), rug.id, ...ids(tubs), ...ids
 
 /** The checker allows a place four different models; this ghat has more, and the lesson its own things. */
 const BUDGET = {
-  triangles: 240000,
-  drawCalls: 140,
+  triangles: 330000,
+  drawCalls: 170,
   distinctProps: 16,
   why:
-    'A dhobi ghat is known by what stands round it: the river with a boat, wash lines, wash tubs and a bucket, a rope cot, the donkey, and the houses of the town on the far bank and round the landing (no lawn, no hills). ' +
+    'A dhobi ghat is known by what stands round it: the river with a boat, wash lines, a rope cot, the donkey, and the houses of the town on the far bank and round the landing (no lawn, no hills). ' +
     'The lesson places every thing three times over (lying in the heap, jumping, sitting in its tub), and the checker counts them all; a step shows each thing once. ' +
     'The heaviest are the two towels (5,000 triangles each) and the two shirts (4,200 each).',
 };

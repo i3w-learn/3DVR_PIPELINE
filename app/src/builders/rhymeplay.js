@@ -153,8 +153,8 @@ AFRAME.registerComponent('grandclock', {
     box(0.06, 0.64, 0.05, 0.29, 2.0, 0.2, DARK);
     box(0.68, 0.06, 0.46, 0, 2.35, 0, TRIM);
     // The arched crown on top.
-    const crown = new THREE.CylinderGeometry(0.33, 0.33, 0.4, 24, 1, false, -Math.PI / 2, Math.PI);
-    parts.push({ geometry: crown, matrix: place(0, 2.38, 0, { rx: Math.PI / 2, rz: Math.PI / 2 }), color: WOOD, shade: [0.85, 1] });
+    const crown = new THREE.CylinderGeometry(0.31, 0.31, 0.4, 24, 1, false, Math.PI / 2, Math.PI);
+    parts.push({ geometry: crown, matrix: place(0, 2.38, 0, { rx: Math.PI / 2 }), color: WOOD, shade: [0.85, 1] });
     const wood = new THREE.MeshStandardMaterial({ map: woodTexture(), vertexColors: true, roughness: 0.45, metalness: 0.05 });
     const body = new THREE.Mesh(mergeParts(parts), wood);
     body.castShadow = true; body.receiveShadow = true;
@@ -163,7 +163,7 @@ AFRAME.registerComponent('grandclock', {
     const brass = new THREE.MeshStandardMaterial({ color: '#d4a640', roughness: 0.3, metalness: 0.85 });
     for (const x of [-0.26, 0, 0.26]) {
       const finial = new THREE.Mesh(new THREE.SphereGeometry(x ? 0.045 : 0.06, 12, 8), brass);
-      finial.position.set(x, x ? 2.42 : 2.76, 0.05);
+      finial.position.set(x, x ? 2.42 : 2.72, 0.05);
       this.root.add(finial);
     }
 
@@ -576,7 +576,7 @@ AFRAME.registerComponent('humpty', {
     const h = this.h;
     const b = this.body;
     b.position.set(0, 0, 0); b.rotation.set(0, 0, 0);
-    const swingLegs = (much) => this.legs.forEach(({ pivot, s }, i) => { pivot.rotation.x = -1.2 * much + 0.35 * much * Math.sin(t * 3 + i * Math.PI); pivot.rotation.z = 0; });
+    const swingLegs = (much) => this.legs.forEach(({ pivot, s }, i) => { pivot.rotation.x = -0.55 * much + 0.4 * much * Math.sin(t * 3 + i * Math.PI); pivot.rotation.z = 0; });
     const standLegs = () => this.legs.forEach(({ pivot }) => { pivot.rotation.x = -1.35; pivot.rotation.z = 0; });
     const arm = (i, out, forward = 0) => { const a = this.arms[i]; a.pivot.rotation.z = a.s * out; a.pivot.rotation.x = -forward; };
     const restArms = () => { arm(0, 0.5); arm(1, 0.5); };
@@ -658,8 +658,15 @@ AFRAME.registerComponent('humpty', {
 
 /* ------------------------------------------------------- the king's men -- */
 
+const COATS = ['#b3262e', '#9c1f3a', '#c0392b'];
+const TONES = [0.9, 0.8, 0.86];
+/** How far above the head bone the top of the head is, in heights. */
+const TURBAN_UP = 0.085;
+
 /**
- * The king's men, walking in and trying. `men` is a list, "model x0 z0 x1 z1"
+ * The king's men, walking in and trying. They are the school boy's model
+ * (people-model.js) grown to a man's height and dressed in the king's red.
+ * `men` is a list, "model x0 z0 x1 z1"
  * per man separated by `|`: where he comes from and where he stops. `walk`
  * is the second they set off (all together, a little apart), and `act` what
  * they do once there: stand | try (hands out to Humpty, then a shake of the
@@ -686,9 +693,16 @@ AFRAME.registerComponent('kingsmen', {
     list.forEach((man, i) => {
       loadPerson(this.el.sceneEl, man.model).then((template) => {
         if (this.left) return;
-        const figure = modelled(template, { height: this.data.height, wear: {} });
+        // The king's men in his colours: a red coat, white trousers and a red turban.
+        const figure = modelled(template, { height: this.data.height, wear: { top: COATS[i % COATS.length], bottom: '#efe6d2', skin: TONES[i % TONES.length] } });
         figure.mesh.userData.castShadow = true;
-        figure.mesh.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+        figure.mesh.frustumCulled = false;
+        const turban = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), new THREE.MeshStandardMaterial({ color: COATS[i % COATS.length], roughness: 0.8 }));
+        const head = figure.size.h;
+        turban.scale.set(head * 0.068, head * 0.05, head * 0.072);
+        turban.position.set(0, head * TURBAN_UP, -head * 0.004);
+        turban.castShadow = true;
+        figure.bones.head.add(turban);
         figure.gait = gaitOf(figure, { bounce: 0.1 });
         this.root.add(figure.mesh);
         this.figures.push({ figure, ...man, seed: i * 1.7 + 0.4, order: i, model: template });
@@ -749,10 +763,9 @@ AFRAME.registerComponent('kingsmen', {
 /* ------------------------------------------------------------- the oars -- */
 
 /**
- * Two oars, one each side of the boat, rowing: the blade goes into the water
- * behind the oarlock... in front of it, rather, as the child faces the bow:
- * the blades dip ahead, sweep back past the child as the boat is pulled on,
- * lift out, and swing forward again. `rate` strokes a second, from `from`;
+ * Two oars, one each side of the boat, rowing. The child faces the bow, so
+ * the blades dip in ahead of the child, sweep back past them as the boat is
+ * pulled on, lift out flat, and swing forward again. `rate` strokes a second, from `from`;
  * before that they rest with their blades in the air. `wide` is half the
  * distance between the oarlocks, `y` their height and `z` how far ahead of
  * the child's seat they are.
@@ -765,6 +778,10 @@ AFRAME.registerComponent('rowoars', {
     y: { type: 'number', default: 0.42 },
     z: { type: 'number', default: -0.45 },
     rowing: { type: 'boolean', default: true },
+    /** Where in a stroke the step begins (0 to 1), so a stroke goes on from one step to the next without a jump. */
+    phase: { type: 'number', default: 0 },
+    /** Whether the oars come up from rest at `from` (the first stroke), or are rowing already. */
+    ease: { type: 'boolean', default: false },
   },
 
   init() {
@@ -800,12 +817,12 @@ AFRAME.registerComponent('rowoars', {
   tick() {
     if (!showing(this.el)) return;
     const t = stepSeconds();
-    const { from, rate, rowing } = this.data;
+    const { from, rate, rowing, phase: start, ease } = this.data;
     for (const { s, sweep, dip } of this.oars) {
       let phase = 0, on = 0;
-      if (rowing && t > from) {
-        on = smooth((t - from) / 0.8);
-        phase = ((t - from) * rate) % 1;
+      if (rowing && (t > from || !ease)) {
+        on = ease ? smooth((t - from) / 0.8) : 1;
+        phase = (start + Math.max(0, t - (ease ? from : 0)) * rate) % 1;
       }
       // Pull for 60% of a stroke (blade in, sweeping back), recover for 40% (blade up, swinging forward).
       const pull = phase < 0.6;
@@ -813,8 +830,8 @@ AFRAME.registerComponent('rowoars', {
       const angle = pull ? lerp(0.55, -0.45, smooth(k)) : lerp(-0.45, 0.55, smooth(k));
       sweep.rotation.y = s * angle * on;
       // Down into the water while pulling (the blade end lower), lifted out while recovering.
-      const down = pull ? 0.3 * Math.sin(Math.PI * Math.min(1, k * 1.15)) + 0.12 : -0.05;
-      dip.rotation.z = -s * (0.32 + down * on) + (1 - on) * s * 0.25;
+      const down = pull ? 0.18 * Math.sin(Math.PI * Math.min(1, k * 1.15)) + 0.02 : 0;
+      dip.rotation.z = -s * (0.37 + down * on) + (1 - on) * s * 0.2;
       // The blade turns flat on the way back (feathering), upright in the water.
       dip.children[1].rotation.x = pull ? Math.PI / 2 : 0;
     }

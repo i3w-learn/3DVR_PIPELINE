@@ -5,8 +5,8 @@
  *   node tools/build/countmatch.js   rewrites app/stages/chaidhaba.json
  *                                    and app/lessons/math-nur-count-match.json
  *
- * The child stands on the tarred forecourt of a dhaba by the highway: the
- * brick dhaba ahead with its tea counter, rope cots and benches down the
+ * The child stands on the paved forecourt of a dhaba by the highway: the
+ * low tiled dhaba ahead with its tea counter, rope cots and benches down the
  * sides, a hand pump, a lorry and an auto parked behind, and the town's shops
  * and houses all round. Things that belong together are matched one to one
  * while the voice counts:
@@ -52,12 +52,13 @@ const TINY = 0.0001;
 /**
  * The town round the dhaba: shops and houses in a ring 15 metres out, each
  * facing the middle, so wherever the child looks the ground ends at a wall
- * and not at a field. Straight ahead the dhaba itself stands nearer.
+ * and not at a field. Straight ahead the dhaba itself stands nearer; the two
+ * houses either side of it are low ones, so the names stand against the sky.
  */
 const TOWN = [
-  ['realshophouse', 30], ['realoldhouse', 58], ['realverandahouse', 86], ['realbrickshop', 114, 16],
+  ['realmudhouse', 30], ['realoldhouse', 58], ['realverandahouse', 86], ['realbrickshop', 114, 16],
   ['realshophouse', 142], ['realoldhouse', 170], ['realverandahouse', 198], ['realbrickshop', 226, 16],
-  ['realshophouse', 254], ['realoldhouse', 282], ['realverandahouse', 308], ['realshophouse', 332],
+  ['realshophouse', 254], ['realoldhouse', 282], ['realverandahouse', 308], ['realmudhouse', 332],
 ];
 function town() {
   return TOWN.map(([model, deg, far = 15]) => {
@@ -69,13 +70,13 @@ function town() {
 }
 
 const props = [
-  // The dhaba: a brick building straight ahead, its tea counter in front of it with the pots and a bucket of water.
-  { model: need('realbrickshop'), position: '0 0 -10.5', contact: false },
+  // The dhaba: a low tiled house with a verandah straight ahead, its tea counter in front of it with the clay pots.
+  // Low and well back on purpose: its roof stays under the names, so they stand against the sky and not across a wall of windows.
+  { model: need('realverandahouse'), position: '0 0 -13', contact: false },
   { model: need('realwoodtable'), position: '-2.6 0 -6.4', scale: '1.3 1.05 0.9', contact: false },
   { model: need('realclaypot'), position: '-3.1 0.84 -6.4', scale: '1.2 1.2 1.2', contact: false },
   { model: need('realclaypot'), position: '-2.5 0.84 -6.5', rotation: '0 40 0', contact: false },
-  { model: need('realbucket'), position: '-1.9 0.84 -6.3', scale: '1.3 1.3 1.3', contact: false },
-  { model: need('realmug'), position: '-2.2 0.84 -6.1', scale: '1.6 1.6 1.6', contact: false },
+  // No mug and no bucket on the counter any more: the lesson's own cups are these blue mugs, and a spare one in the background is one cup too many in a counting lesson.
   // A cloth awning over the counter.
   { model: need('realclothstall'), position: '-2.6 0 -6.9', scale: '1.15 1.15 1.15', contact: false },
 
@@ -101,11 +102,11 @@ const props = [
 const stage = {
   id: STAGE,
   _comment:
-    'A chai dhaba by the highway, on a tarred forecourt. Straight ahead is the brick dhaba with its tea counter (clay pots, a bucket, a mug); down the left two rope cots, down the right a bench and a hand pump; ' +
+    'A chai dhaba by the highway, on a paved forecourt. Straight ahead is the low tiled dhaba with its tea counter (clay pots); down the left two rope cots, down the right a bench and a hand pump; ' +
     'behind the child a lorry and an auto parked for tea, and road lights. A ring of town shops and houses closes every side, so there is no green field and no hill (Manas, 16 December 2026). ' +
     'Made for the count-and-match lesson, which matches things one to one in the open space in front of the child. WRITTEN BY tools/build/countmatch.js: change the place there, not here.',
   sky: { hdri: 'cloudy.jpg', intensity: 0.34, turn: 70, _comment: 'Dimmed so the sun, not the sky, lights the forecourt: that is what makes a shadow dark.' },
-  ground: { color: 'asphalt_color.jpg', normal: 'asphalt_normal.jpg', rough: 'asphalt_rough.jpg', ao: 'asphalt_ao.jpg', repeat: 48, matte: true, _comment: 'Tar, as a dhaba by the road has: no grass anywhere.' },
+  ground: { color: 'paving_color.jpg', normal: 'paving_normal.jpg', rough: 'paving_rough.jpg', ao: 'paving_ao.jpg', repeat: 48, matte: true, _comment: 'Pale paving stones: no grass anywhere. (It was black tar, which made the whole place dark and hid every shadow.)' },
   sun: {
     position: '-10 11 7', color: '#fff2dc', intensity: 2.4,
     _comment: 'To the child\'s left and a little behind: every cup, chair, dog and child throws a clear dark shadow to the right and away.',
@@ -130,8 +131,8 @@ const WHERE = {
 /** Ink for the names. None is yellow: the card under them is. */
 const INK = { title: '#7b2fb5', cups: '#1c5fc0', more: '#c2185b', chairs: '#d6332b', nests: '#8a4b16', bones: '#00756b', apples: '#c62828', samosas: '#b4531c' };
 
-/** The low table the small things stand on, in front of the child. A lesson object: it is put away when the matching happens on the ground. */
-const TABLE = { z: -2.0, scale: [1.9, 0.95, 0.78] };
+/** The low table the small things stand on, in front of the child: knee high, so the child looks down on the saucers and sees the shadows on the top. A lesson object: it is put away when the matching happens on the ground. */
+const TABLE = { z: -2.3, scale: [1.9, 0.62, 0.78] };
 const TOP = round(library.realwoodtable.height * TABLE.scale[1]);
 const ROW_Z = round(TABLE.z + 0.05);
 
@@ -165,8 +166,9 @@ const table = {
 objects.push(table);
 
 /* "Hello kids!" — three cups already sit on three saucers: the first picture is a finished match. */
-const CUP = { model: 'realteacup', size: 0.26, yaw: -30 };
-const SAUCER = 0.36;
+/** A bare blue cup (`realmug`): the tea-set cup comes with a saucer of its own, which made "one cup has no saucer" untrue; and blue shows on the white saucers. */
+const CUP = { model: 'realmug', size: 0.3, yaw: -30 };
+const SAUCER = 0.46;
 const CUP_X = [-0.75, 0, 0.75];
 const saucer = (id, x, perform) => ({
   id, build: 'saucer', contact: false, params: { size: SAUCER, rim: '#2a5db0' },
@@ -192,7 +194,7 @@ const HELLO = {
 
 /* Cups and saucers: three saucers wait on the table; a cup drops onto each as it is counted. */
 {
-  const beat = [1.0, 2.9, 4.8];
+  const beat = [0.3, 2.3, 4.3]; // "one cup", "two cups", "three cups" in the English voice
   const label = sign('Cups', 'CUP SAUCER', 'कप और प्लेट', INK.cups);
   const plates = CUP_X.map((x, i) => saucer(`saucer${i + 1}`, x));
   const cups = CUP_X.map((x, i) => cup(`cup${i + 1}`, x, ON_SAUCER, drop([x, ON_SAUCER, ROW_Z], beat[i], { yaw: CUP.yaw })));
@@ -222,9 +224,9 @@ const HELLO = {
   };
   const ask = {
     id: 'askMore', build: 'glyph', contact: false, castShadow: false,
-    params: { char: '?', height: 0.3, card: '#ffffff' },
-    position: at(X4[3], round(TOP + 0.48), ROW_Z),
-    perform: { path: [{ t: 0, at: [X4[3], round(TOP + 0.48), ROW_Z], size: TINY, yaw: 0, stop: true }, { t: 3.4, at: [X4[3], round(TOP + 0.48), ROW_Z], size: TINY, yaw: 0, stop: true }, { t: 3.7, at: [X4[3], round(TOP + 0.48), ROW_Z], size: 1, yaw: 0, stop: true }] },
+    params: { char: '?', height: 0.42, card: '#fff3b0' },
+    position: at(X4[3], round(TOP + 0.6), ROW_Z),
+    perform: { path: [{ t: 0, at: [X4[3], round(TOP + 0.6), ROW_Z], size: TINY, yaw: 0, stop: true }, { t: 3.4, at: [X4[3], round(TOP + 0.6), ROW_Z], size: TINY, yaw: 0, stop: true }, { t: 3.7, at: [X4[3], round(TOP + 0.6), ROW_Z], size: 1, yaw: 0, stop: true }] },
   };
   objects.push(...label, ...plates, ...cups, lone, ask);
   step(
@@ -362,7 +364,8 @@ function countAndFind({ key, word, hindi, ink, model, size, count, cards, beat, 
       perform: drop([x, round(TOP - sink), ROW_Z], beat[i], { yaw: yaw + i * 23 }),
     };
   });
-  const CARD_Y = 1.78, CARD_Z = -2.3;
+  // The three cards hang just behind the row, at the child's eye height: well under the Hindi name card, so they do not read as one line with it.
+  const CARD_Y = 1.3, CARD_Z = -2.75;
   // It comes to stand at the end of the row, beside the last thing counted.
   const answerHome = [round(left + count * gap + 0.12), round(TOP + 0.22), ROW_Z];
   const numbers = cards.map((n, i) => {
@@ -418,7 +421,7 @@ const BUDGET = {
   drawCalls: 150,
   distinctProps: 16,
   why:
-    'A dhaba by the road is known by what stands round it: the brick dhaba and its counter with pots, a bucket and a mug, rope cots, a bench, a hand pump, a parked lorry and auto, road lights, ' +
+    'A dhaba by the road is known by what stands round it: the tiled dhaba and its counter with clay pots, rope cots, a bench, a hand pump, a parked lorry and auto, road lights, ' +
     'and town shops and houses closing every side so there is no green field. The lesson places every step\'s things at once (the checker counts them all, twice over because of the sun shadows), ' +
     'but a step shows one match: the heaviest are the three children (about 23,000 triangles together) and the three dogs (about 19,000).',
 };

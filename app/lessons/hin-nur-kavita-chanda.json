@@ -1,0 +1,1668 @@
+{
+  "id": "hin-nur-kavita-chanda",
+  "template": "identify",
+  "stage": "chandniangan",
+  "notes": "The Hindi poem \"चंदा मामा दूर के\", half a line a step, in a village courtyard on a full moon night. A mother and little Munna sit on a mat under a big kind moon. The moon rises; Munna reaches up to it (MOON); warm puas on a plate (PUA); a plate floats up and Uncle Moon eats them one by one (PLATE); a clay cup comes down to Munna (CUP); it falls and breaks (BROKE); Munna turns away, cross (UPSET); new cups (NEW CUPS); clapping (CLAP); Munna is happy again (HAPPY); milk and cream (MILK); together; good night. Key words are in English in the solid letters (the 3D letters have no Hindi vowel signs), in Hindi on the cards. Said in Hindi in every language, with the meaning in English, Marathi and Odia. Words and layout come from tools/build/kavitachanda.js: change them there.",
+  "budget": {
+    "distinctProps": 12,
+    "triangles": 200000,
+    "drawCalls": 140,
+    "why": "A courtyard is made of many small things (the house, mud walls, a neem, a cot, pots, a lantern, a mat, a low table, two village houses and a palm over the wall), and the mother and Munna are two real people (about 14,000 triangles together). The plates and cups are drawn in code and only a few are shown at a time; the checker adds every step's cups at once."
+  },
+  "objects": [
+    {
+      "id": "cardLamp1",
+      "build": "cardlamp",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "intensity": 4.4,
+        "reach": 2.4
+      },
+      "position": "-1.3 2.25 -4.1"
+    },
+    {
+      "id": "cardLamp2",
+      "build": "cardlamp",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "intensity": 4.4,
+        "reach": 2.4
+      },
+      "position": "1.3 2.25 -4.1"
+    },
+    {
+      "id": "motherMunna",
+      "build": "chandalife",
+      "contact": false,
+      "params": {
+        "acts": "hello moon pua thali cup break sulk newcups clap happy milk together bye",
+        "moon": "10.7 23.75 -37.4"
+      },
+      "position": "0 0 -3.3"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOON",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#fff1b8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#c9a640"
+      },
+      "position": "0 2.72 -4.9"
+    },
+    {
+      "id": "captionTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चंदा मामा दूर के",
+        "height": 0.34,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चंदा मामा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चंदा मामा दूर के, पुए पकाएँ बूर के।",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 3.1 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आप खाएँ थाली में, मुन्ने को दें प्याली में।",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.73 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "प्याली गई टूट, मुन्ना गया रूठ।",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.36 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लाएँगे नई प्यालियाँ, बजा-बजा के तालियाँ,",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.99 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse5",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुन्ने को मनाएँगे, हम दूध-मलाई खाएँगे।",
+        "height": 0.27,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.62 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "skyHello",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonHello",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 3.2,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "skyMoon",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonMoon",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 11.200000000000001,
+        "rise": 0,
+        "pulse": 0.06
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "wordMoon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOON",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#fff1b8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#c9a640"
+      },
+      "position": "0 2.72 -4.9"
+    },
+    {
+      "id": "captionMoon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चंदा मामा दूर के,",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiMoon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चंदा मामा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "skyPua",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonPua",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 0,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "wordPua",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PUA",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffb347",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b8661a"
+      },
+      "position": "0 2.72 -4.9"
+    },
+    {
+      "id": "captionPua",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पुए पकाएँ बूर के।",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiPua",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पुए",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "platePua",
+      "build": "snackplate",
+      "contact": false,
+      "position": "-0.12 0.45 -2.57",
+      "params": {
+        "kind": "pua"
+      }
+    },
+    {
+      "id": "skyPlate",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonPlate",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 0,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "wordPlate",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLATE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#dfe6ee",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#7f8a96"
+      },
+      "position": "0 2.72 -4.9"
+    },
+    {
+      "id": "captionPlate",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आप खाएँ थाली में,",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiPlate",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "थाली",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "plateMoon",
+      "build": "snackplate",
+      "contact": false,
+      "position": "-0.12 0.45 -2.55",
+      "params": {
+        "kind": "pua",
+        "eatFrom": 3.6,
+        "eatEvery": 0.9
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.12,
+              0.45,
+              -2.55
+            ],
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              -0.12,
+              0.45,
+              -2.55
+            ],
+            "stop": true
+          },
+          {
+            "t": 3.4,
+            "at": [
+              2.6,
+              6.4,
+              -10.5
+            ],
+            "size": 3.2,
+            "stop": true
+          },
+          {
+            "t": 9,
+            "at": [
+              2.6,
+              6.5,
+              -10.5
+            ],
+            "size": 3.2,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "skyCup",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonCup",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 0,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "wordCup",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CUP",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#e8916a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#9a4a2a"
+      },
+      "position": "0 2.72 -4.9"
+    },
+    {
+      "id": "captionCup",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुन्ने को दें प्याली में।",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiCup",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "प्याली",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "cupDown",
+      "build": "pyali",
+      "contact": false,
+      "position": "0.36 0.45 -2.5",
+      "params": {
+        "milk": true
+      },
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.6,
+              6.4,
+              -10.5
+            ],
+            "size": 3,
+            "stop": true
+          },
+          {
+            "t": 0.4,
+            "at": [
+              2.6,
+              6.4,
+              -10.5
+            ],
+            "size": 3,
+            "stop": true
+          },
+          {
+            "t": 3.6,
+            "at": [
+              0.36,
+              0.45,
+              -2.5
+            ],
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "skyBroke",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonBroke",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 0,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "wordBroke",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BROKE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ff8a7a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b23a2a"
+      },
+      "position": "0 2.72 -4.9"
+    },
+    {
+      "id": "captionBroke",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "प्याली गई टूट,",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBroke",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टूट",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "cupBreak",
+      "build": "pyali",
+      "contact": false,
+      "position": "0.42 0.45 -2.37",
+      "params": {
+        "breakAt": 1.1,
+        "drop": 0.44,
+        "milk": true
+      }
+    },
+    {
+      "id": "skyUpset",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonUpset",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 0,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "wordUpset",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UPSET",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#9fb4ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#4a5ab8"
+      },
+      "position": "0 2.72 -4.9"
+    },
+    {
+      "id": "captionUpset",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुन्ना गया रूठ।",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiUpset",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रूठ",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "cupBroken",
+      "build": "pyali",
+      "contact": false,
+      "position": "0.42 0.45 -2.37",
+      "params": {
+        "breakAt": 0,
+        "drop": 0.44
+      }
+    },
+    {
+      "id": "skyNewCups",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonNewCups",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 0,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "wordNewCups",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NEW",
+        "height": 0.49,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#ffcf7a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a86a1a"
+      },
+      "position": "-1.053 2.72 -4.9"
+    },
+    {
+      "id": "wordNewCupsb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CUPS",
+        "height": 0.49,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#ffcf7a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a86a1a"
+      },
+      "position": "0.955 2.72 -4.9"
+    },
+    {
+      "id": "captionNewCups",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लाएँगे नई प्यालियाँ,",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiNewCups",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नई प्यालियाँ",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "cupNew1",
+      "build": "pyali",
+      "contact": false,
+      "position": "-0.15 0.45 -2.49",
+      "params": {},
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.4,
+              0.75,
+              -2.8499999999999996
+            ],
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -0.4,
+              0.75,
+              -2.8499999999999996
+            ],
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              -0.4,
+              0.75,
+              -2.8499999999999996
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 1.3,
+            "at": [
+              -0.15,
+              0.45,
+              -2.4899999999999998
+            ],
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cupNew2",
+      "build": "pyali",
+      "contact": false,
+      "position": "0 0.45 -2.49",
+      "params": {},
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.4,
+              0.75,
+              -2.8499999999999996
+            ],
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -0.4,
+              0.75,
+              -2.8499999999999996
+            ],
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -0.4,
+              0.75,
+              -2.8499999999999996
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.45,
+              -2.4899999999999998
+            ],
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cupNew3",
+      "build": "pyali",
+      "contact": false,
+      "position": "0.15 0.45 -2.49",
+      "params": {},
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.4,
+              0.75,
+              -2.8499999999999996
+            ],
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 1.7,
+            "at": [
+              -0.4,
+              0.75,
+              -2.8499999999999996
+            ],
+            "size": 0.01,
+            "stop": true
+          },
+          {
+            "t": 1.7999999999999998,
+            "at": [
+              -0.4,
+              0.75,
+              -2.8499999999999996
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.15,
+              0.45,
+              -2.4899999999999998
+            ],
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "skyClap",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonClap",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 0,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "wordClap",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLAP",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffd23f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b88a00"
+      },
+      "position": "0 2.72 -4.9"
+    },
+    {
+      "id": "captionClap",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बजा-बजा के तालियाँ,",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiClap",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तालियाँ",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "cupClap1",
+      "build": "pyali",
+      "contact": false,
+      "position": "-0.15 0.45 -2.49",
+      "params": {}
+    },
+    {
+      "id": "cupClap2",
+      "build": "pyali",
+      "contact": false,
+      "position": "0 0.45 -2.49",
+      "params": {}
+    },
+    {
+      "id": "cupClap3",
+      "build": "pyali",
+      "contact": false,
+      "position": "0.15 0.45 -2.49",
+      "params": {}
+    },
+    {
+      "id": "skyHappy",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonHappy",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 0,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "wordHappy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HAPPY",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#8fe39a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#2f8f3c"
+      },
+      "position": "0 2.72 -4.9"
+    },
+    {
+      "id": "captionHappy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुन्ने को मनाएँगे,",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiHappy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मनाएँगे",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "cupHappy1",
+      "build": "pyali",
+      "contact": false,
+      "position": "-0.15 0.45 -2.49",
+      "params": {}
+    },
+    {
+      "id": "cupHappy2",
+      "build": "pyali",
+      "contact": false,
+      "position": "0 0.45 -2.49",
+      "params": {}
+    },
+    {
+      "id": "cupHappy3",
+      "build": "pyali",
+      "contact": false,
+      "position": "0.15 0.45 -2.49",
+      "params": {}
+    },
+    {
+      "id": "skyMilk",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonMilk",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 0,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "wordMilk",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MILK",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffffff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#9aa6b2"
+      },
+      "position": "0 2.72 -4.9"
+    },
+    {
+      "id": "captionMilk",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हम दूध-मलाई खाएँगे।",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiMilk",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दूध-मलाई",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    },
+    {
+      "id": "cupMilk1",
+      "build": "pyali",
+      "contact": false,
+      "position": "-0.2 0.45 -2.49",
+      "params": {
+        "milk": true
+      }
+    },
+    {
+      "id": "cupMilk2",
+      "build": "pyali",
+      "contact": false,
+      "position": "0.2 0.45 -2.49",
+      "params": {
+        "milk": true
+      }
+    },
+    {
+      "id": "plateMilk",
+      "build": "snackplate",
+      "contact": false,
+      "position": "0 0.45 -2.67",
+      "params": {
+        "kind": "pua",
+        "steam": false
+      }
+    },
+    {
+      "id": "skyTogether",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonTogether",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 0,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "plateTogether",
+      "build": "snackplate",
+      "contact": false,
+      "position": "-0.12 0.45 -2.57",
+      "params": {
+        "kind": "pua"
+      }
+    },
+    {
+      "id": "skyBye",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.5,
+        "to": 21.5,
+        "over": 1,
+        "wait": 0,
+        "stars": 0.35
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "moonBye",
+      "build": "mamamoon",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 10,
+        "rise": 0,
+        "pulse": 0.03
+      },
+      "position": "10.7 23.75 -37.4"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GOOD",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#c9b8ff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#6a5ab8"
+      },
+      "position": "-1.035 2.72 -4.9"
+    },
+    {
+      "id": "wordByeb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NIGHT",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#c9b8ff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#6a5ab8"
+      },
+      "position": "0.949 2.72 -4.9"
+    },
+    {
+      "id": "captionBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शुभ रात्रि, चंदा मामा!",
+        "height": 0.32,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.16 -4.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शुभ रात्रि",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.72 -4.75",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10800,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: चंदा मामा दूर के।",
+        "en": "Hello kids! Let's say a Hindi poem: Chanda mama door ke — Uncle Moon, far away.",
+        "mr": "नमस्कार मुलांनो! चला, एक हिंदी कविता म्हणूया: चंदा मामा दूर के — लांबचे चांदोबा मामा.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ହିନ୍ଦୀ କବିତା କହିବା: चंदा मामा दूर के — ଦୂରର ଜହ୍ନ ମାମୁ।"
+      },
+      "audio": "hin-nur-kavita-chanda-s01.mp3",
+      "show": [
+        "skyHello",
+        "moonHello",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordTitle",
+        "captionTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 7080,
+      "script": {
+        "hi": "चंदा मामा दूर के,",
+        "en": "Chanda mama door ke — Uncle Moon, so far away,",
+        "mr": "चंदा मामा दूर के — लांब आकाशातले चांदोबा मामा,",
+        "or": "चंदा मामा दूर के — ଦୂର ଆକାଶର ଜହ୍ନ ମାମୁ,"
+      },
+      "audio": "hin-nur-kavita-chanda-s02.mp3",
+      "show": [
+        "skyMoon",
+        "moonMoon",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordMoon",
+        "captionMoon",
+        "hindiMoon"
+      ]
+    },
+    {
+      "duration": 7080,
+      "script": {
+        "hi": "पुए पकाएँ बूर के।",
+        "en": "Pue pakaayen boor ke — makes sweet puas with sugar.",
+        "mr": "पुए पकाएँ बूर के — साखरेचे गोड पुए बनवतात.",
+        "or": "पुए पकाएँ बूर के — ଚିନିର ମିଠା ପିଠା ତିଆରି କରନ୍ତି।"
+      },
+      "audio": "hin-nur-kavita-chanda-s03.mp3",
+      "show": [
+        "skyPua",
+        "moonPua",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordPua",
+        "captionPua",
+        "hindiPua",
+        "platePua"
+      ]
+    },
+    {
+      "duration": 7080,
+      "script": {
+        "hi": "आप खाएँ थाली में,",
+        "en": "Aap khaayen thaali mein — he eats them from a big plate,",
+        "mr": "आप खाएँ थाली में — स्वतः ताटात खातात,",
+        "or": "आप खाएँ थाली में — ନିଜେ ଥାଳିରେ ଖାଆନ୍ତି,"
+      },
+      "audio": "hin-nur-kavita-chanda-s04.mp3",
+      "show": [
+        "skyPlate",
+        "moonPlate",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordPlate",
+        "captionPlate",
+        "hindiPlate",
+        "plateMoon"
+      ]
+    },
+    {
+      "duration": 7700,
+      "script": {
+        "hi": "मुन्ने को दें प्याली में।",
+        "en": "Munne ko den pyaali mein — and gives Munna some in a little cup.",
+        "mr": "मुन्ने को दें प्याली में — आणि मुन्नाला छोट्या वाटीत देतात.",
+        "or": "मुन्ने को दें प्याली में — ଆଉ ମୁନାକୁ ଛୋଟ କପରେ ଦିଅନ୍ତି।"
+      },
+      "audio": "hin-nur-kavita-chanda-s05.mp3",
+      "show": [
+        "skyCup",
+        "moonCup",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordCup",
+        "captionCup",
+        "hindiCup",
+        "cupDown"
+      ]
+    },
+    {
+      "duration": 6500,
+      "script": {
+        "hi": "प्याली गई टूट,",
+        "en": "Pyaali gayi toot — the little cup broke,",
+        "mr": "प्याली गई टूट — वाटी फुटली,",
+        "or": "प्याली गई टूट — କପଟି ଭାଙ୍ଗିଗଲା,"
+      },
+      "audio": "hin-nur-kavita-chanda-s06.mp3",
+      "show": [
+        "skyBroke",
+        "moonBroke",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordBroke",
+        "captionBroke",
+        "hindiBroke",
+        "cupBreak"
+      ]
+    },
+    {
+      "duration": 19500,
+      "script": {
+        "hi": "मुन्ना गया रूठ।",
+        "en": "Munna gaya rooth — and Munna got upset.",
+        "mr": "मुन्ना गया रूठ — मुन्ना रुसला.",
+        "or": "मुन्ना गया रूठ — ମୁନା ଅଭିମାନ କଲା।"
+      },
+      "audio": "hin-nur-kavita-chanda-s07.mp3",
+      "show": [
+        "skyUpset",
+        "moonUpset",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordUpset",
+        "captionUpset",
+        "hindiUpset",
+        "cupBroken"
+      ]
+    },
+    {
+      "duration": 14500,
+      "script": {
+        "hi": "लाएँगे नई प्यालियाँ,",
+        "en": "Laayenge nayi pyaaliyaan — we will bring new cups,",
+        "mr": "लाएँगे नई प्यालियाँ — आपण नव्या वाट्या आणू,",
+        "or": "लाएँगे नई प्यालियाँ — ଆମେ ନୂଆ କପ ଆଣିବା,"
+      },
+      "audio": "hin-nur-kavita-chanda-s08.mp3",
+      "show": [
+        "skyNewCups",
+        "moonNewCups",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordNewCups",
+        "wordNewCupsb",
+        "captionNewCups",
+        "hindiNewCups",
+        "cupNew1",
+        "cupNew2",
+        "cupNew3"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "बजा-बजा के तालियाँ,",
+        "en": "Baja baja ke taaliyaan — clapping our hands,",
+        "mr": "बजा-बजा के तालियाँ — टाळ्या वाजवत,",
+        "or": "बजा-बजा के तालियाँ — ତାଳି ମାରି ମାରି,"
+      },
+      "audio": "hin-nur-kavita-chanda-s09.mp3",
+      "show": [
+        "skyClap",
+        "moonClap",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordClap",
+        "captionClap",
+        "hindiClap",
+        "cupClap1",
+        "cupClap2",
+        "cupClap3"
+      ]
+    },
+    {
+      "duration": 15000,
+      "script": {
+        "hi": "मुन्ने को मनाएँगे,",
+        "en": "Munne ko manaayenge — we will cheer Munna up,",
+        "mr": "मुन्ने को मनाएँगे — मुन्नाची समजूत काढू,",
+        "or": "मुन्ने को मनाएँगे — ମୁନାକୁ ମନେଇବା,"
+      },
+      "audio": "hin-nur-kavita-chanda-s10.mp3",
+      "show": [
+        "skyHappy",
+        "moonHappy",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordHappy",
+        "captionHappy",
+        "hindiHappy",
+        "cupHappy1",
+        "cupHappy2",
+        "cupHappy3"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "हम दूध-मलाई खाएँगे।",
+        "en": "Hum doodh malaai khaayenge — and we will eat milk and cream!",
+        "mr": "हम दूध-मलाई खाएँगे — आणि आपण दूध-साय खाऊ!",
+        "or": "हम दूध-मलाई खाएँगे — ଆଉ ଆମେ ଦୁଧ ସର ଖାଇବା!"
+      },
+      "audio": "hin-nur-kavita-chanda-s11.mp3",
+      "show": [
+        "skyMilk",
+        "moonMilk",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordMilk",
+        "captionMilk",
+        "hindiMilk",
+        "cupMilk1",
+        "cupMilk2",
+        "plateMilk"
+      ]
+    },
+    {
+      "duration": 30780,
+      "script": {
+        "hi": "अब सब मिलकर बोलो! चंदा मामा दूर के, पुए पकाएँ बूर के। आप खाएँ थाली में, मुन्ने को दें प्याली में। प्याली गई टूट, मुन्ना गया रूठ। लाएँगे नई प्यालियाँ, बजा-बजा के तालियाँ, मुन्ने को मनाएँगे, हम दूध-मलाई खाएँगे।",
+        "en": "Now let's say it all together! Chanda mama door ke, pue pakaayen boor ke. Aap khaayen thaali mein, munne ko den pyaali mein. Pyaali gayi toot, Munna gaya rooth. Laayenge nayi pyaaliyaan, baja baja ke taaliyaan, munne ko manaayenge, hum doodh malaai khaayenge.",
+        "mr": "आता सगळे मिळून म्हणूया! चंदा मामा दूर के, पुए पकाएँ बूर के. आप खाएँ थाली में, मुन्ने को दें प्याली में. प्याली गई टूट, मुन्ना गया रूठ. लाएँगे नई प्यालियाँ, बजा-बजा के तालियाँ, मुन्ने को मनाएँगे, हम दूध-मलाई खाएँगे.",
+        "or": "ଏବେ ସମସ୍ତେ ମିଶି କୁହ! चंदा मामा दूर के, पुए पकाएँ बूर के। आप खाएँ थाली में, मुन्ने को दें प्याली में। प्याली गई टूट, मुन्ना गया रूठ। लाएँगे नई प्यालियाँ, बजा-बजा के तालियाँ, मुन्ने को मनाएँगे, हम दूध-मलाई खाएँगे।"
+      },
+      "audio": "hin-nur-kavita-chanda-s12.mp3",
+      "show": [
+        "skyTogether",
+        "moonTogether",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "captionVerse1",
+        "captionVerse2",
+        "captionVerse3",
+        "captionVerse4",
+        "captionVerse5",
+        "plateTogether"
+      ]
+    },
+    {
+      "duration": 8320,
+      "script": {
+        "hi": "शाबाश बच्चो! शुभ रात्रि, चंदा मामा!",
+        "en": "Well done, kids! Good night, Uncle Moon!",
+        "mr": "शाबास मुलांनो! शुभ रात्री, चांदोबा मामा!",
+        "or": "ବାଃ ପିଲାମାନେ! ଶୁଭ ରାତ୍ରି, ଜହ୍ନ ମାମୁ!"
+      },
+      "audio": "hin-nur-kavita-chanda-s13.mp3",
+      "show": [
+        "skyBye",
+        "moonBye",
+        "motherMunna",
+        "cardLamp1",
+        "cardLamp2",
+        "wordBye",
+        "wordByeb",
+        "captionBye",
+        "hindiBye"
+      ]
+    }
+  ]
+}

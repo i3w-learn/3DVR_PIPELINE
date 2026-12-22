@@ -1,0 +1,1653 @@
+{
+  "id": "hin-ukg-anusvar-chandrabindu",
+  "template": "identify",
+  "stage": "retiligaon",
+  "link": false,
+  "notes": "The Hindi nose marks, अनुस्वार (ं, the dot) and चंद्रबिंदु (ँ, the moon dot), in a desert village late in the afternoon. \"Hello kids!\" under the title; the dot alone, big, then five words with it, each with the thing doing its part: अंगूर (grapes drop onto a chowki), पतंग (a kite climbs away), बंदर (a monkey hops along the wall), शंख (a conch turns), पंखा (a hand fan waves). Then the moon dot alone and five words: चाँद (dusk falls and the moon rises), ऊँट (a camel walks in), साँप (a snake slides over the sand), बाँसुरी (a flute floats), माँ (a mother and her girl). Together; bye. The mark stands on its own card on the left, the word on a card beside it in the same colour, the English in solid letters above (the 3D letters have no Hindi signs). Words and layout come from tools/build/anusvar.js: change them there.",
+  "budget": {
+    "distinctProps": 10,
+    "triangles": 340000,
+    "drawCalls": 140,
+    "why": "A desert village is a few mud houses, a thatch house, three lengths of mud wall, a neem, prickly pears, a cot, pots, a boulder and the dunes. Each word shows one thing (a camel of 26,000 triangles at most), but the checker adds every step's thing at once and doubles them for shadows; a step shows one."
+  },
+  "objects": [
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HINDI",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#7a3000"
+      },
+      "position": "0 3.35 -5.6"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अनुस्वार और चंद्रबिंदु",
+        "height": 0.8,
+        "ink": "#22303c",
+        "card": "#fff3b0"
+      },
+      "position": "0 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "signdotBig",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अं",
+        "height": 1.9,
+        "ink": "#cf1414",
+        "card": "#fff3b0"
+      },
+      "position": "0 1.6 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "worddot",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOT",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#7a0b0b"
+      },
+      "position": "0 3.55 -5.6"
+    },
+    {
+      "id": "signdot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अं",
+        "height": 1.05,
+        "ink": "#cf1414",
+        "card": "#fff3b0"
+      },
+      "position": "-2.2 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "namedot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अनुस्वार",
+        "height": 0.5,
+        "ink": "#22303c",
+        "card": "#fff3b0"
+      },
+      "position": "0 1 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "signmoonBig",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अँ",
+        "height": 1.9,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
+      },
+      "position": "0 1.6 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordmoon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOON",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "-0.697 3.55 -5.6"
+    },
+    {
+      "id": "wordmoonb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOT",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "1.063 3.55 -5.6"
+    },
+    {
+      "id": "signmoon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अँ",
+        "height": 1.05,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
+      },
+      "position": "-2.2 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "namemoon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चंद्रबिंदु",
+        "height": 0.5,
+        "ink": "#22303c",
+        "card": "#fff3b0"
+      },
+      "position": "0 1 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordAngoor",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GRAPES",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#7a0b0b"
+      },
+      "position": "0 3.35 -5.6"
+    },
+    {
+      "id": "hindiAngoor",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंगूर",
+        "height": 1.05,
+        "ink": "#cf1414",
+        "card": "#fff3b0"
+      },
+      "position": "0.55 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "chowkiAngoor",
+      "model": "realchowki",
+      "position": "0.3 0 -3.3",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "id": "angoor",
+      "model": "realgrapes",
+      "position": "0.3 0.54 -3.3",
+      "scale": "5.5 5.5 5.5",
+      "contact": false,
+      "arrive": {
+        "how": "fall",
+        "from": 2.5
+      }
+    },
+    {
+      "id": "wordPatang",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "KITE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#7a0b0b"
+      },
+      "position": "0 3.35 -5.6"
+    },
+    {
+      "id": "hindiPatang",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पतंग",
+        "height": 1.05,
+        "ink": "#cf1414",
+        "card": "#fff3b0"
+      },
+      "position": "0.55 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "patang",
+      "model": "realpatang",
+      "position": "-0.3 0.3 -3.3",
+      "scale": "1.8 1.8 1.8",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.3,
+              0.3,
+              -3.3
+            ],
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.3,
+              0.3,
+              -3.3
+            ],
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.9,
+              1.9,
+              -4.4
+            ],
+            "yaw": 0,
+            "roll": 14
+          },
+          {
+            "t": 4,
+            "at": [
+              2.3,
+              3,
+              -5.5
+            ],
+            "yaw": 0,
+            "roll": -12
+          },
+          {
+            "t": 5.5,
+            "at": [
+              3.4,
+              3.9,
+              -6.6
+            ],
+            "yaw": 0,
+            "roll": 12
+          },
+          {
+            "t": 7,
+            "at": [
+              4.2,
+              4.5,
+              -7.4
+            ],
+            "yaw": 0,
+            "roll": -10
+          },
+          {
+            "t": 8.5,
+            "at": [
+              4.6,
+              4.7,
+              -7.8
+            ],
+            "yaw": 0,
+            "roll": 10
+          },
+          {
+            "t": 10,
+            "at": [
+              4.4,
+              4.9,
+              -8
+            ],
+            "yaw": 0,
+            "roll": -10
+          },
+          {
+            "t": 11.5,
+            "at": [
+              4.7,
+              4.7,
+              -7.9
+            ],
+            "yaw": 0,
+            "roll": 10
+          }
+        ],
+        "loop": [
+          7,
+          11.5
+        ]
+      }
+    },
+    {
+      "id": "wordBandar",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MONKEY",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#7a0b0b"
+      },
+      "position": "0 3.35 -5.6"
+    },
+    {
+      "id": "hindiBandar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बंदर",
+        "height": 1.05,
+        "ink": "#cf1414",
+        "card": "#fff3b0"
+      },
+      "position": "0.55 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "bandar",
+      "model": "realmonkey",
+      "position": "-3.2 0 -3.6",
+      "scale": "1.6 1.6 1.6",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.2,
+              0,
+              -3.6
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 0.6,
+            "at": [
+              -3.2,
+              0,
+              -3.6
+            ],
+            "yaw": 90,
+            "arc": 0.5
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -2,
+              0,
+              -3.6
+            ],
+            "yaw": 90,
+            "arc": 0.5
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -0.8,
+              0,
+              -3.6
+            ],
+            "yaw": 90,
+            "arc": 0.5
+          },
+          {
+            "t": 3,
+            "at": [
+              0.4,
+              0,
+              -3.6
+            ],
+            "yaw": 90,
+            "arc": 0.5
+          },
+          {
+            "t": 3.8,
+            "at": [
+              1.6,
+              0,
+              -3.6
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              1.6,
+              0,
+              -3.6
+            ],
+            "yaw": 20,
+            "stop": true
+          },
+          {
+            "t": 5.6,
+            "at": [
+              1.6,
+              0,
+              -3.6
+            ],
+            "yaw": 20,
+            "arc": 0.35,
+            "stop": true
+          },
+          {
+            "t": 6.2,
+            "at": [
+              1.6,
+              0,
+              -3.6
+            ],
+            "yaw": 20,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordShankh",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CONCH",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#7a0b0b"
+      },
+      "position": "0 3.35 -5.6"
+    },
+    {
+      "id": "hindiShankh",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शंख",
+        "height": 1.05,
+        "ink": "#cf1414",
+        "card": "#fff3b0"
+      },
+      "position": "0.55 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "chowkiShankh",
+      "model": "realchowki",
+      "position": "0.3 0 -3.3",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "id": "shankh",
+      "model": "realshell",
+      "position": "0.3 0.75 -3.3",
+      "scale": "5 5 5",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.75,
+              -3.3
+            ],
+            "yaw": 0,
+            "pitch": -15,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              0.3,
+              0.81,
+              -3.3
+            ],
+            "yaw": 40,
+            "pitch": -15,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0.3,
+              0.75,
+              -3.3
+            ],
+            "yaw": 80,
+            "pitch": -15,
+            "stop": true
+          },
+          {
+            "t": 3.5999999999999996,
+            "at": [
+              0.3,
+              0.81,
+              -3.3
+            ],
+            "yaw": 120,
+            "pitch": -15,
+            "stop": true
+          },
+          {
+            "t": 4.8,
+            "at": [
+              0.3,
+              0.75,
+              -3.3
+            ],
+            "yaw": 160,
+            "pitch": -15,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              0.3,
+              0.81,
+              -3.3
+            ],
+            "yaw": 200,
+            "pitch": -15,
+            "stop": true
+          },
+          {
+            "t": 7.199999999999999,
+            "at": [
+              0.3,
+              0.75,
+              -3.3
+            ],
+            "yaw": 240,
+            "pitch": -15,
+            "stop": true
+          },
+          {
+            "t": 8.4,
+            "at": [
+              0.3,
+              0.81,
+              -3.3
+            ],
+            "yaw": 280,
+            "pitch": -15,
+            "stop": true
+          },
+          {
+            "t": 9.6,
+            "at": [
+              0.3,
+              0.75,
+              -3.3
+            ],
+            "yaw": 320,
+            "pitch": -15,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordPankha",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FAN",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#7a0b0b"
+      },
+      "position": "0 3.35 -5.6"
+    },
+    {
+      "id": "hindiPankha",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पंखा",
+        "height": 1.05,
+        "ink": "#cf1414",
+        "card": "#fff3b0"
+      },
+      "position": "0.55 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "pankha",
+      "model": "realhandfan",
+      "position": "0.3 0.5 -2.7",
+      "scale": "3.4 3.4 3.4",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": -28,
+            "roll": -6,
+            "stop": true
+          },
+          {
+            "t": 0.55,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": 28,
+            "roll": 6,
+            "stop": true
+          },
+          {
+            "t": 1.1,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": -28,
+            "roll": -6,
+            "stop": true
+          },
+          {
+            "t": 1.6500000000000001,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": 28,
+            "roll": 6,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": -28,
+            "roll": -6,
+            "stop": true
+          },
+          {
+            "t": 2.75,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": 28,
+            "roll": 6,
+            "stop": true
+          },
+          {
+            "t": 3.3000000000000003,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": -28,
+            "roll": -6,
+            "stop": true
+          },
+          {
+            "t": 3.8500000000000005,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": 28,
+            "roll": 6,
+            "stop": true
+          },
+          {
+            "t": 4.4,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": -28,
+            "roll": -6,
+            "stop": true
+          },
+          {
+            "t": 4.95,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": 28,
+            "roll": 6,
+            "stop": true
+          },
+          {
+            "t": 5.5,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": -28,
+            "roll": -6,
+            "stop": true
+          },
+          {
+            "t": 6.050000000000001,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": 28,
+            "roll": 6,
+            "stop": true
+          },
+          {
+            "t": 6.6000000000000005,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": -28,
+            "roll": -6,
+            "stop": true
+          },
+          {
+            "t": 7.15,
+            "at": [
+              0.3,
+              0.5,
+              -2.7
+            ],
+            "yaw": 28,
+            "roll": 6,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordChaand",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOON",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "0 3.35 -5.6"
+    },
+    {
+      "id": "hindiChaand",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चाँद",
+        "height": 1.05,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
+      },
+      "position": "0.55 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "night",
+      "build": "nightfall",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "moon": "26 17 -60",
+        "across": 12
+      }
+    },
+    {
+      "id": "wordOont",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CAMEL",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "0 3.35 -5.6"
+    },
+    {
+      "id": "hindiOont",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊँट",
+        "height": 1.05,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
+      },
+      "position": "0.55 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "oont",
+      "model": "realcamel",
+      "position": "-9 0 -5.2",
+      "scale": "1.05 1.05 1.05",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Armature|WalkCycle",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Armature|Idle_01",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk",
+            "fade": 0.3
+          },
+          {
+            "t": 5.6,
+            "move": "stand",
+            "fade": 0.6
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -9,
+              0,
+              -5.2
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 5.8,
+            "at": [
+              0.6,
+              0,
+              -5.2
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 7.5,
+            "at": [
+              0.6,
+              0,
+              -5.2
+            ],
+            "yaw": 60,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordSaanp",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SNAKE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "0 3.35 -5.6"
+    },
+    {
+      "id": "hindiSaanp",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "साँप",
+        "height": 1.05,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
+      },
+      "position": "0.55 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "saanp",
+      "model": "realgreensnake",
+      "position": "-2.6 0 -3.2",
+      "scale": "3 3 3",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.6,
+              0.01,
+              -3.3200000000000003
+            ],
+            "yaw": 68
+          },
+          {
+            "t": 0.6,
+            "at": [
+              -2.2,
+              0.01,
+              -3.08
+            ],
+            "yaw": 112
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -1.8,
+              0.01,
+              -3.3200000000000003
+            ],
+            "yaw": 68
+          },
+          {
+            "t": 1.7999999999999998,
+            "at": [
+              -1.4,
+              0.01,
+              -3.08
+            ],
+            "yaw": 112
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -1,
+              0.01,
+              -3.3200000000000003
+            ],
+            "yaw": 68
+          },
+          {
+            "t": 3,
+            "at": [
+              -0.6000000000000001,
+              0.01,
+              -3.08
+            ],
+            "yaw": 112
+          },
+          {
+            "t": 3.5999999999999996,
+            "at": [
+              -0.19999999999999973,
+              0.01,
+              -3.3200000000000003
+            ],
+            "yaw": 68
+          },
+          {
+            "t": 4.2,
+            "at": [
+              0.20000000000000018,
+              0.01,
+              -3.08
+            ],
+            "yaw": 112
+          },
+          {
+            "t": 4.8,
+            "at": [
+              0.6000000000000001,
+              0.01,
+              -3.3200000000000003
+            ],
+            "yaw": 68
+          },
+          {
+            "t": 5.3999999999999995,
+            "at": [
+              1,
+              0.01,
+              -3.08
+            ],
+            "yaw": 112,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              1,
+              0.01,
+              -3.3200000000000003
+            ],
+            "yaw": 68,
+            "stop": true
+          },
+          {
+            "t": 6.6,
+            "at": [
+              1,
+              0.01,
+              -3.08
+            ],
+            "yaw": 112,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBaansuri",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLUTE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "0 3.35 -5.6"
+    },
+    {
+      "id": "hindiBaansuri",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाँसुरी",
+        "height": 1.05,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
+      },
+      "position": "0.55 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "baansuri",
+      "model": "realbansuri",
+      "position": "0.3 0.62 -2.3",
+      "scale": "3.2 3.2 3.2",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.62,
+              -2.3
+            ],
+            "yaw": -12,
+            "roll": 16,
+            "stop": true
+          },
+          {
+            "t": 1.1,
+            "at": [
+              0.3,
+              0.7,
+              -2.3
+            ],
+            "yaw": 12,
+            "roll": 26,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0.3,
+              0.62,
+              -2.3
+            ],
+            "yaw": -12,
+            "roll": 16,
+            "stop": true
+          },
+          {
+            "t": 3.3000000000000003,
+            "at": [
+              0.3,
+              0.7,
+              -2.3
+            ],
+            "yaw": 12,
+            "roll": 26,
+            "stop": true
+          },
+          {
+            "t": 4.4,
+            "at": [
+              0.3,
+              0.62,
+              -2.3
+            ],
+            "yaw": -12,
+            "roll": 16,
+            "stop": true
+          },
+          {
+            "t": 5.5,
+            "at": [
+              0.3,
+              0.7,
+              -2.3
+            ],
+            "yaw": 12,
+            "roll": 26,
+            "stop": true
+          },
+          {
+            "t": 6.6000000000000005,
+            "at": [
+              0.3,
+              0.62,
+              -2.3
+            ],
+            "yaw": -12,
+            "roll": 16,
+            "stop": true
+          },
+          {
+            "t": 7.700000000000001,
+            "at": [
+              0.3,
+              0.7,
+              -2.3
+            ],
+            "yaw": 12,
+            "roll": 26,
+            "stop": true
+          }
+        ]
+      },
+      "arrive": {
+        "how": "pop"
+      }
+    },
+    {
+      "id": "wordMaa",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOTHER",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "0 3.35 -5.6"
+    },
+    {
+      "id": "hindiMaa",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "माँ",
+        "height": 1.05,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
+      },
+      "position": "0.55 1.95 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "maa",
+      "model": "realwoman",
+      "position": "0.7 0 -3.7",
+      "rotation": "0 -15 0",
+      "scale": "1.05 1.05 1.05",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8,
+      "arrive": "pop"
+    },
+    {
+      "id": "beti",
+      "model": "realgirl",
+      "position": "-0.3 0 -3.5",
+      "rotation": "0 15 0",
+      "scale": "1 1 1",
+      "arrive": "pop"
+    },
+    {
+      "id": "togetherDot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अं",
+        "height": 1.05,
+        "ink": "#cf1414",
+        "card": "#fff3b0"
+      },
+      "position": "-2.7 2.3 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "togetherDotWords",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंगूर  पतंग  बंदर",
+        "height": 0.66,
+        "ink": "#cf1414",
+        "card": "#fff3b0"
+      },
+      "position": "-2.7 1.5 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "togetherMoon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अँ",
+        "height": 1.05,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
+      },
+      "position": "2.7 2.3 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "togetherMoonWords",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चाँद  ऊँट  साँप",
+        "height": 0.66,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
+      },
+      "position": "2.7 1.5 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "byeDot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अं",
+        "height": 0.9,
+        "ink": "#cf1414",
+        "card": "#fff3b0"
+      },
+      "position": "-1.1 0.75 -5.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "byeMoon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अँ",
+        "height": 0.9,
+        "ink": "#1557d6",
+        "card": "#fff3b0"
+      },
+      "position": "1.1 0.75 -5.6",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10420,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम दो निशान सीखेंगे — अनुस्वार और चंद्रबिंदु।",
+        "en": "Hello kids! Today we learn two marks in Hindi: the anusvar and the chandrabindu.",
+        "mr": "नमस्ते मुलांनो! आज आपण हिंदीतील दोन चिन्हे शिकूया — अनुस्वार आणि चंद्रबिंदू.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ହିନ୍ଦୀର ଦୁଇଟି ଚିହ୍ନ ଶିଖିବା — ଅନୁସ୍ୱାର ଓ ଚନ୍ଦ୍ରବିନ୍ଦୁ।"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s01.mp3",
+      "show": [
+        "wordTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 12080,
+      "script": {
+        "hi": "यह अनुस्वार है — अक्षर के ऊपर एक बिंदी। इसे नाक से बोलते हैं।",
+        "en": "This is the anusvar: a dot on top of a letter. We say it through the nose.",
+        "mr": "हा अनुस्वार आहे: अक्षराच्या डोक्यावर एक टिंब. तो नाकातून उच्चारतात.",
+        "or": "ଏହା ଅନୁସ୍ୱାର: ଅକ୍ଷର ଉପରେ ଗୋଟିଏ ବିନ୍ଦୁ। ଏହାକୁ ନାକରେ କୁହାଯାଏ।"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s02.mp3",
+      "show": [
+        "signdotBig",
+        "worddot",
+        "namedot"
+      ]
+    },
+    {
+      "duration": 8440,
+      "script": {
+        "hi": "अंगूर। देखो, ऊपर बिंदी है — अंगूर!",
+        "en": "Angoor means grapes. See the dot on top: Angoor!",
+        "mr": "अंगूर म्हणजे द्राक्षे. वर टिंब आहे बघा: अंगूर!",
+        "or": "ଅଙ୍ଗୁର ମାନେ ଅଙ୍ଗୁର। ଉପରେ ବିନ୍ଦୁ ଦେଖ: ଅଙ୍ଗୁର!"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s03.mp3",
+      "show": [
+        "wordAngoor",
+        "signdot",
+        "hindiAngoor",
+        "chowkiAngoor",
+        "angoor"
+      ]
+    },
+    {
+      "duration": 8440,
+      "script": {
+        "hi": "पतंग। देखो, ऊपर बिंदी है — पतंग!",
+        "en": "Patang means a kite. See the dot on top: Patang!",
+        "mr": "पतंग म्हणजे पतंग. वर टिंब आहे बघा: पतंग!",
+        "or": "ପତଙ୍ଗ ମାନେ ଗୁଡ଼ି। ଉପରେ ବିନ୍ଦୁ ଦେଖ: ପତଙ୍ଗ!"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s04.mp3",
+      "show": [
+        "wordPatang",
+        "signdot",
+        "hindiPatang",
+        "patang"
+      ]
+    },
+    {
+      "duration": 8440,
+      "script": {
+        "hi": "बंदर। देखो, ऊपर बिंदी है — बंदर!",
+        "en": "Bandar means a monkey. See the dot on top: Bandar!",
+        "mr": "बंदर म्हणजे माकड. वर टिंब आहे बघा: बंदर!",
+        "or": "ବନ୍ଦର ମାନେ ମାଙ୍କଡ଼। ଉପରେ ବିନ୍ଦୁ ଦେଖ: ବନ୍ଦର!"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s05.mp3",
+      "show": [
+        "wordBandar",
+        "signdot",
+        "hindiBandar",
+        "bandar"
+      ]
+    },
+    {
+      "duration": 8440,
+      "script": {
+        "hi": "शंख। देखो, ऊपर बिंदी है — शंख!",
+        "en": "Shankh means a conch shell. See the dot on top: Shankh!",
+        "mr": "शंख म्हणजे शंख. वर टिंब आहे बघा: शंख!",
+        "or": "ଶଙ୍ଖ ମାନେ ଶଙ୍ଖ। ଉପରେ ବିନ୍ଦୁ ଦେଖ: ଶଙ୍ଖ!"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s06.mp3",
+      "show": [
+        "wordShankh",
+        "signdot",
+        "hindiShankh",
+        "chowkiShankh",
+        "shankh"
+      ]
+    },
+    {
+      "duration": 8440,
+      "script": {
+        "hi": "पंखा। देखो, ऊपर बिंदी है — पंखा!",
+        "en": "Pankha means a fan. See the dot on top: Pankha!",
+        "mr": "पंखा म्हणजे पंखा. वर टिंब आहे बघा: पंखा!",
+        "or": "ପଙ୍ଖା ମାନେ ବିଞ୍ଚଣା। ଉପରେ ବିନ୍ଦୁ ଦେଖ: ପଙ୍ଖା!"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s07.mp3",
+      "show": [
+        "wordPankha",
+        "signdot",
+        "hindiPankha",
+        "pankha"
+      ]
+    },
+    {
+      "duration": 13320,
+      "script": {
+        "hi": "यह चंद्रबिंदु है — आधा चाँद और उसमें एक बिंदी। यह भी नाक से बोलते हैं।",
+        "en": "This is the chandrabindu: a half moon with a dot in it. We say this through the nose too.",
+        "mr": "हा चंद्रबिंदू आहे: अर्धा चंद्र आणि त्यात एक टिंब. हाही नाकातून उच्चारतात.",
+        "or": "ଏହା ଚନ୍ଦ୍ରବିନ୍ଦୁ: ଅଧା ଜହ୍ନ ଓ ତା ଭିତରେ ଗୋଟିଏ ବିନ୍ଦୁ। ଏହାକୁ ବି ନାକରେ କୁହାଯାଏ।"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s08.mp3",
+      "show": [
+        "signmoonBig",
+        "wordmoon",
+        "wordmoonb",
+        "namemoon"
+      ]
+    },
+    {
+      "duration": 8440,
+      "script": {
+        "hi": "चाँद। देखो, ऊपर चंद्रबिंदु है — चाँद!",
+        "en": "Chaand means the moon. See the moon dot on top: Chaand!",
+        "mr": "चाँद म्हणजे चंद्र. वर चंद्रबिंदू आहे बघा: चाँद!",
+        "or": "ଚାଁଦ ମାନେ ଜହ୍ନ। ଉପରେ ଚନ୍ଦ୍ରବିନ୍ଦୁ ଦେଖ: ଚାଁଦ!"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s09.mp3",
+      "show": [
+        "wordChaand",
+        "signmoon",
+        "hindiChaand",
+        "night"
+      ]
+    },
+    {
+      "duration": 8440,
+      "script": {
+        "hi": "ऊँट। देखो, ऊपर चंद्रबिंदु है — ऊँट!",
+        "en": "Oont means a camel. See the moon dot on top: Oont!",
+        "mr": "ऊँट म्हणजे उंट. वर चंद्रबिंदू आहे बघा: ऊँट!",
+        "or": "ଊଁଟ ମାନେ ଓଟ। ଉପରେ ଚନ୍ଦ୍ରବିନ୍ଦୁ ଦେଖ: ଊଁଟ!"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s10.mp3",
+      "show": [
+        "wordOont",
+        "signmoon",
+        "hindiOont",
+        "oont"
+      ]
+    },
+    {
+      "duration": 8440,
+      "script": {
+        "hi": "साँप। देखो, ऊपर चंद्रबिंदु है — साँप!",
+        "en": "Saanp means a snake. See the moon dot on top: Saanp!",
+        "mr": "साँप म्हणजे साप. वर चंद्रबिंदू आहे बघा: साँप!",
+        "or": "ସାଁପ ମାନେ ସାପ। ଉପରେ ଚନ୍ଦ୍ରବିନ୍ଦୁ ଦେଖ: ସାଁପ!"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s11.mp3",
+      "show": [
+        "wordSaanp",
+        "signmoon",
+        "hindiSaanp",
+        "saanp"
+      ]
+    },
+    {
+      "duration": 8440,
+      "script": {
+        "hi": "बाँसुरी। देखो, ऊपर चंद्रबिंदु है — बाँसुरी!",
+        "en": "Baansuri means a flute. See the moon dot on top: Baansuri!",
+        "mr": "बाँसुरी म्हणजे बासरी. वर चंद्रबिंदू आहे बघा: बाँसुरी!",
+        "or": "ବାଁସୁରୀ ମାନେ ବଂଶୀ। ଉପରେ ଚନ୍ଦ୍ରବିନ୍ଦୁ ଦେଖ: ବାଁସୁରୀ!"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s12.mp3",
+      "show": [
+        "wordBaansuri",
+        "signmoon",
+        "hindiBaansuri",
+        "baansuri"
+      ]
+    },
+    {
+      "duration": 8440,
+      "script": {
+        "hi": "माँ। देखो, ऊपर चंद्रबिंदु है — माँ!",
+        "en": "Maa means mother. See the moon dot on top: Maa!",
+        "mr": "माँ म्हणजे आई. वर चंद्रबिंदू आहे बघा: माँ!",
+        "or": "ମାଁ ମାନେ ମା। ଉପରେ ଚନ୍ଦ୍ରବିନ୍ଦୁ ଦେଖ: ମାଁ!"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s13.mp3",
+      "show": [
+        "wordMaa",
+        "signmoon",
+        "hindiMaa",
+        "maa",
+        "beti"
+      ]
+    },
+    {
+      "duration": 12540,
+      "script": {
+        "hi": "बिंदी वाले शब्द: अंगूर, पतंग, बंदर। चंद्रबिंदु वाले शब्द: चाँद, ऊँट, साँप।",
+        "en": "Words with the dot: angoor, patang, bandar. Words with the moon dot: chaand, oont, saanp.",
+        "mr": "टिंब असलेले शब्द: अंगूर, पतंग, बंदर. चंद्रबिंदू असलेले शब्द: चाँद, ऊँट, साँप.",
+        "or": "ବିନ୍ଦୁ ଥିବା ଶବ୍ଦ: ଅଙ୍ଗୁର, ପତଙ୍ଗ, ବନ୍ଦର। ଚନ୍ଦ୍ରବିନ୍ଦୁ ଥିବା ଶବ୍ଦ: ଚାଁଦ, ଊଁଟ, ସାଁପ।"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s14.mp3",
+      "show": [
+        "togetherDot",
+        "togetherDotWords",
+        "togetherMoon",
+        "togetherMoonWords"
+      ]
+    },
+    {
+      "duration": 8980,
+      "script": {
+        "hi": "शाबाश बच्चो! अब तुम बिंदी और चंद्रबिंदु पहचानते हो।",
+        "en": "Well done, kids! Now you know the dot and the moon dot.",
+        "mr": "शाब्बास मुलांनो! आता तुम्हाला टिंब आणि चंद्रबिंदू ओळखता येतात.",
+        "or": "ଶାବାସ୍ ପିଲାମାନେ! ଏବେ ତୁମେ ବିନ୍ଦୁ ଓ ଚନ୍ଦ୍ରବିନ୍ଦୁ ଚିହ୍ନି ପାରୁଛ।"
+      },
+      "audio": "hin-ukg-anusvar-chandrabindu-s15.mp3",
+      "show": [
+        "wordTitle",
+        "hindiTitle",
+        "byeDot",
+        "byeMoon"
+      ]
+    }
+  ]
+}

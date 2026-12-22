@@ -1,0 +1,245 @@
+{
+  "id": "partyhall",
+  "_comment": "A hall decked out for a child's birthday party, for the 3D shapes lesson: peach walls over a teal dado, a pale stone floor, a long wooden table across the middle, bunting from wall to wall under the ceiling, bunches of balloons on strings in the corners, party chairs along the back wall, presents in the corner. The fourth wall is open behind the child (room.js) and a second, shorter room closes it. WRITTEN BY tools/build/solidshapes.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.4,
+    "_comment": "Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "4.5 5 6.5",
+    "color": "#fff1dc",
+    "intensity": 2.3,
+    "_comment": "Low, behind the child and to the right. The walls and ceiling throw no shadow, so this is the light in the room: every shape on the table throws a clear dark shadow forward and to the left on the table top."
+  },
+  "light": {
+    "sky": "#f4ece4",
+    "ground": "#bfae98",
+    "intensity": 0.42
+  },
+  "fog": {
+    "color": "#e8e0d8",
+    "near": 30,
+    "far": 100
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 5,
+    "mapSize": 2048,
+    "centre": "0 0.8 -1.9",
+    "contactLift": 0.01
+  },
+  "start": {
+    "position": "0 1.1 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "room",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 -1.6",
+      "_comment": "The hall: peach plaster over a teal dado, a pale stone floor, two windows down each side. Its walls and ceiling throw no shadow, so the sun lights the room as if through the open side.",
+      "params": {
+        "width": 7,
+        "depth": 6,
+        "height": 3.3,
+        "windows": 2,
+        "doors": "",
+        "wall": "#f6d9c2",
+        "dado": "#2f8f8a",
+        "floor": "#c9c2b6",
+        "trimColor": "#f4f1ea",
+        "ceiling": "#fbf3ea"
+      }
+    },
+    {
+      "build": "room",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 2.4",
+      "rotation": "0 180 0",
+      "_comment": "The rest of the hall behind the child, turned round, so its back wall closes the open side.",
+      "params": {
+        "width": 7,
+        "depth": 2,
+        "height": 3.3,
+        "windows": 0,
+        "doors": "",
+        "wall": "#f6d9c2",
+        "dado": "#2f8f8a",
+        "floor": "#c9c2b6",
+        "trimColor": "#f4f1ea",
+        "ceiling": "#fbf3ea"
+      }
+    },
+    {
+      "_comment": "The long table, two tables end to end.",
+      "model": "realwoodtable",
+      "position": "-0.885 0 -1.75",
+      "contact": false
+    },
+    {
+      "model": "realwoodtable",
+      "position": "0.885 0 -1.75",
+      "contact": false
+    },
+    {
+      "_comment": "Bunting from wall to wall under the ceiling: one swag along the back wall, one over the child.",
+      "build": "flagline",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "lines": "-3.45 -4.22, 3.45 -4.22; -3.45 0.3, 3.45 0.3",
+        "height": 3.25,
+        "poles": false,
+        "every": 0.42,
+        "size": 0.26,
+        "sag": 0.09
+      }
+    },
+    {
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "position": "-2.9 0.02 -3.97",
+      "params": {
+        "ends": "-0.16 2.05 0, 0.14 2.2 0.05, 0 2.4 -0.1"
+      }
+    },
+    {
+      "model": "realredballoonlight",
+      "position": "-3.06 2.05 -3.97",
+      "rotation": "0 10 0",
+      "contact": false
+    },
+    {
+      "model": "realyellowballoonlight",
+      "position": "-2.76 2.2 -3.92",
+      "rotation": "0 50 0",
+      "contact": false
+    },
+    {
+      "model": "realblueballoonlight",
+      "position": "-2.9 2.4 -4.07",
+      "rotation": "0 90 0",
+      "contact": false
+    },
+    {
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "position": "2.9 0.02 -3.97",
+      "params": {
+        "ends": "-0.16 2.05 0, 0.14 2.2 0.05, 0 2.4 -0.1"
+      }
+    },
+    {
+      "model": "realgreenballoonlight",
+      "position": "2.74 2.05 -3.97",
+      "rotation": "0 -20 0",
+      "contact": false
+    },
+    {
+      "model": "realpinkballoonlight",
+      "position": "3.04 2.2 -3.92",
+      "rotation": "0 20 0",
+      "contact": false
+    },
+    {
+      "model": "realorangeballoonlight",
+      "position": "2.9 2.4 -4.07",
+      "rotation": "0 60 0",
+      "contact": false
+    },
+    {
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "position": "-3 0.02 -0.4",
+      "params": {
+        "ends": "-0.16 2.05 0, 0.14 2.2 0.05, 0 2.4 -0.1"
+      }
+    },
+    {
+      "model": "realorangeballoonlight",
+      "position": "-3.16 2.05 -0.4",
+      "rotation": "0 30 0",
+      "contact": false
+    },
+    {
+      "model": "realpurpleballoonlight",
+      "position": "-2.86 2.2 -0.35",
+      "rotation": "0 70 0",
+      "contact": false
+    },
+    {
+      "model": "realredballoonlight",
+      "position": "-3 2.4 -0.5",
+      "rotation": "0 110 0",
+      "contact": false
+    },
+    {
+      "_comment": "Chairs along the back wall for the party.",
+      "model": "realplasticchair",
+      "position": "-1.6 0 -4.07",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realplasticchair",
+      "position": "-0.8 0 -4.07",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realplasticchair",
+      "position": "0.8 0 -4.07",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realplasticchair",
+      "position": "1.6 0 -4.07",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "_comment": "Presents for the birthday child by the back wall on the right, where the whole of them is in view.",
+      "model": "realgiftpair",
+      "position": "2.25 0 -3.97",
+      "rotation": "0 -25 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false
+    },
+    {
+      "_comment": "A door at the back on the left.",
+      "model": "realdoor",
+      "position": "-2.7 0 -4.46",
+      "rotation": "0 0 0",
+      "scale": "1.05 1.05 1.05",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realpottedpalm",
+      "position": "2.95 0 -4.07",
+      "rotation": "0 30 0",
+      "contact": false
+    },
+    {
+      "model": "realclock",
+      "position": "3.2 1.6 -4.49",
+      "contact": false,
+      "castShadow": false
+    }
+  ]
+}

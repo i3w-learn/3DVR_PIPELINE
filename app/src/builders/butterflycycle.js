@@ -65,7 +65,7 @@ const placed = (x, y, z, rx = 0, ry = 0, rz = 0, k = 1) => new THREE.Matrix4().c
 const LEAF = { light: '#93ad84', dark: '#6b8c5f', rib: '#d8e2c4' };
 /** A monarch caterpillar's bands, head to tail, over and over. */
 const BANDS = ['#f2c200', '#141414', '#f4f1e6', '#141414'];
-const PUPA = { jade: '#3fae6a', dark: '#1d2a22', gold: '#e3b23c', shell: '#d9e6d2' };
+const PUPA = { jade: '#3fae6a', dark: '#1d2a22', gold: '#e3b23c', shell: '#d8d3b4' };
 
 /* --------------------------------------------------------------- leaf -- */
 
@@ -527,7 +527,7 @@ AFRAME.registerComponent('milkweedlife', {
         this.eat(d.bitesTo);
         const split = d.scene === 'empty' ? 1 : smooth((t - d.at) / 0.8);
         this.pupa.skin.color.set(PUPA.dark).lerp(new THREE.Color(PUPA.shell), split);
-        this.pupa.skin.opacity = lerp(0.45, 0.5, split);
+        this.pupa.skin.opacity = lerp(0.45, 0.85, split);
         this.pupa.inner.material.opacity = 1 - split;
         // The empty case shrivels a little and its bottom opens.
         this.pupa.case_.scale.set(1 - 0.12 * split, 1 - 0.1 * split, 1 - 0.2 * split);

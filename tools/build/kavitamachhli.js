@@ -51,11 +51,15 @@ const lineSay = (l) => ({ hi: l.hi, en: `${l.roman.replace(/[,.]$/, '')} — ${l
 /** The surface of the pond, over the child's head (their eyes are at 1.25 m). */
 const SURFACE = 2.75;
 /** Where the words hang: in the clear water in front, below the surface. */
-const ROW = { word: { y: 2.05, z: -5 }, caption: { y: 1.55, z: -4.9 }, hindi: { y: 1.16, z: -4.85 } };
+const ROW = { word: { y: 2.12, z: -5 }, caption: { y: 1.6, z: -4.9 }, hindi: { y: 1.2, z: -4.85 } };
+/** The fish (and the hand that comes for her) swim this much lower than first written, so she is seen under the cards and never in front of them. */
+const LOWER = 0.22;
+const low = (y) => (y < SURFACE - 0.3 ? Math.round((y - LOWER) * 100) / 100 : y);
 
 /* ------------------------------------------------------------ the fish -- */
 
-const FISH = { model: 'realgoldfish', scale: 1.7, nose: 0 };
+// Drawn big: she is the queen, and the one thing the poem is about.
+const FISH = { model: 'realgoldfish', scale: 2.4, nose: 0 };
 const swim = (speed = 1.1) => ({ swim: { clip: 'Scene', speed } });
 
 /** The queen, doing one step's part. `path` is [t, x, y, z, more]. */
@@ -64,11 +68,11 @@ function fish(id, path, { speed = 1.1, loop, play } = {}) {
     moves: { swim: { clip: 'Scene', speed }, flap: { clip: 'Scene', speed: 3.2 } },
     play: play ?? [{ t: 0, move: 'swim' }],
     bank: 0.4, climb: 0.5, nose: FISH.nose,
-    path: path.map(([t, x, y, z, more]) => ({ t, at: [x, y, z], ...more })),
+    path: path.map(([t, x, y, z, more]) => ({ t, at: [x, low(y), z], ...more })),
   };
   if (loop) perform.loop = loop;
   const [, x, y, z] = path[0];
-  return { id, model: FISH.model, position: at(x, y, z), scale: `${FISH.scale} ${FISH.scale} ${FISH.scale}`, contact: false, perform };
+  return { id, model: FISH.model, position: at(x, low(y), z), scale: `${FISH.scale} ${FISH.scale} ${FISH.scale}`, contact: false, perform };
 }
 
 /** A lazy round in front of the child, `r` metres wide, starting at angle `a0`, once every `every` seconds. */
@@ -82,14 +86,14 @@ function round(cx, cy, cz, r, every, a0 = 0, n = 8) {
 }
 
 /** Where the hand comes into the water: to the right of the words, near enough to see the fish in it. */
-const HX = 0.95, HZ = -3.1;
+const HX = 1.5, HZ = -3.1;
 
 /** The hand: where the palm is, when. Its fingers point at the child, the arm going up and away. */
 function hand(id, path) {
   return {
     id, build: 'kavitahand', contact: false, castShadow: false,
-    position: at(path[0][1], path[0][2], path[0][3]), scale: '2.6 2.6 2.6',
-    perform: { path: path.map(([t, x, y, z, more]) => ({ t, at: [x, y, z], yaw: 180, pitch: -12, stop: true, ...more })) },
+    position: at(path[0][1], low(path[0][2]), path[0][3]), scale: '2.6 2.6 2.6',
+    perform: { path: path.map(([t, x, y, z, more]) => ({ t, at: [x, low(y), z], yaw: 180, pitch: -12, stop: true, ...more })) },
   };
 }
 
@@ -165,7 +169,9 @@ const STEPS = [
   {
     key: 'Bye', word: 'BYE', hindi: 'टाटा', ink: '#ffb347', side: '#c96a12', captionText: 'टाटा, मछली रानी!',
     say: { hi: 'शाबाश बच्चो! टाटा, मछली रानी!', en: 'Well done, kids! Bye-bye, fish queen!' },
-    fish: fish('fishBye', [[0, 0, 0.95, -2.3, { yaw: 180, stop: true }], [1.5, 0, 0.97, -2.3, { yaw: 180, stop: true }], [3, 1, 1.2, -3.6], [5, 2.2, 1.4, -6.5], [7, 2.8, 1.5, -10]]),
+    // She looks at the child, then swims slow rounds close by to the end. (She used to swim off at once, and the pond was empty for most of the goodbye.)
+    fish: fish('fishBye', [[0, 0.2, 0.95, -2.12, { yaw: 180, stop: true }], [2.2, 0.2, 0.97, -2.12, { yaw: 180, stop: true }],
+      ...round(0.2, 0.95, -2.9, 1.3, 10, Math.PI / 2, 10).map(([t, ...rest]) => [t + 3.2, ...rest])], { loop: [3.2, 13.2], speed: 0.9 }),
   },
 ];
 
@@ -247,18 +253,18 @@ const ids = (things) => things.map((thing) => thing.id);
 const lamps = [-1.3, 1.3].map((x, i) => ({
   id: `cardLamp${i + 1}`, build: 'cardlamp', contact: false, castShadow: false,
   params: { intensity: 2.4, reach: 1.7 },
-  position: at(x, 1.7, -4.2),
+  position: at(x, 1.8, -4.2),
 }));
 objects.push(...lamps);
 
 const title = [
   ...keyWord(font, 'wordTitle', 'FISH', '#ffb347', { y: ROW.word.y, z: ROW.word.z, side: '#c96a12' }),
-  caption('captionTitle', 'मछली जल की रानी है', 0, ROW.caption.y, ROW.caption.z, 0.3),
+  caption('captionTitle', 'मछली जल की रानी है', 0, ROW.caption.y, ROW.caption.z, 0.34),
   hindiCard('hindiTitle', 'मछली', 0, ROW.hindi.y, ROW.hindi.z),
 ];
 objects.push(...title);
 
-const verse = [LINE.one, LINE.two, LINE.three, LINE.four].map((l, i) => caption(`captionVerse${i + 1}`, l.hi, 0, 2.2 - i * 0.36, -4.9, 0.27));
+const verse = [LINE.one, LINE.two, LINE.three, LINE.four].map((l, i) => caption(`captionVerse${i + 1}`, l.hi, 0, 2.3 - i * 0.37, -4.9, 0.28));
 objects.push(...verse);
 
 for (const s of STEPS) {
@@ -270,7 +276,7 @@ for (const s of STEPS) {
   if (s.word) {
     const named = [
       ...keyWord(font, `word${s.key}`, s.word, s.ink, { y: ROW.word.y, z: ROW.word.z, side: s.side }),
-      caption(`caption${s.key}`, s.captionText ?? s.line.hi, 0, ROW.caption.y, ROW.caption.z),
+      caption(`caption${s.key}`, s.captionText ?? s.line.hi, 0, ROW.caption.y, ROW.caption.z, 0.32),
       hindiCard(`hindi${s.key}`, s.hindi, 0, ROW.hindi.y, ROW.hindi.z),
     ];
     objects.push(...named);

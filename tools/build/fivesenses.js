@@ -60,8 +60,8 @@ const COLOURS = { title: '#c2185b', eyes: '#1565c0', ears: '#7b2fb5', nose: '#d4
 
 /** Where a name hangs: over the boy's head, and clear of the things beside him. */
 const WHERE = {
-  word: { x: 0, y: 2.62, z: -3.4, most: 0.56, widest: 3.2 },
-  hindi: { y: 2.08, height: 0.42 },
+  word: { x: 0, y: 2.62, z: -3.4, most: 0.5, widest: 3.0 },
+  hindi: { y: 2.03, height: 0.42 },
 };
 
 /**
@@ -86,6 +86,12 @@ const LENGTH = 8500;
 const wall = (x, z, turn, wide = 1) => ({ model: need('realyardwall'), position: at(x, 0, z), rotation: `0 ${turn} 0`, scale: `${n3(wide)} 1 1`, contact: false });
 const tableTop = TABLE.z;
 const props = [
+  // The yard's floor: warm sandstone paving from wall to wall. The bare pale paving under it burnt out to
+  // plain white in the sun; dyed this deep, its joints show and a shadow on it is dark.
+  {
+    build: 'path', position: '0 0 -3', contact: false, castShadow: false,
+    params: { length: 20, width: 13.4, kerb: 0, surface: 'paving', tint: '#c2ad90', repeat: 15 },
+  },
   // The house the boy lives in, straight ahead, its verandah facing the yard.
   { model: need('realverandahouse'), position: '0 0 -12.4', contact: false },
   // The yard walls: down both sides, and across the back on either side of the house, and behind the child.
@@ -243,6 +249,10 @@ const BUDGET = {
     'The checker counts the yard twice over because of its sun shadows; the five buildings of the town make up most of it. ' +
     'Each step adds one more thing: a butterfly, a sparrow, a rose, a mango or a teddy.',
 };
+
+// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
+// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
+for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
 
 const lesson = {
   id: LESSON,

@@ -1,0 +1,533 @@
+{
+  "id": "evs-ukg-air-around-us",
+  "template": "identify",
+  "stage": "namakkhet",
+  "notes": "Air around us, at salt pans by a creek on a windy coast (app/stages/namakkhet.json). Air cannot be seen, so each step shows what the wind DOES, blowing from the child's left to the right. \"Hello kids!\": a boy and a girl wave, and the clothes, the wind sock and the leaves are already blowing. WIND: still air, then a gust fills the limp wind sock and it stands out straight. KITE: the boy lets his kite go and it climbs on its string high over the salt pans, its tail streaming. PINWHEEL: the girl holds one up and the gust spins it fast. CLOTHES: the clothes on the line blow out and flap. LEAVES: a whirl of leaves off the neem tumbles across. WINDMILL: three windmills on the far shore turn faster. SAILBOAT: a sailing boat crosses the creek, left to right with the wind. BALLOON: the girl blows up a red balloon, puff by puff, bigger and bigger, then holds it up and it bobs. BREATHE: both children breathe in slowly (arms up) and out (a puff of breath from the mouth). Bye: the kite flies, the pinwheel spins and both wave. The name of each hangs in the air in solid letters, with its Hindi on a card under it. What happens on each step is `acts` in app/stages/namakkhet.json (\"hello wind kite pinwheel clothes leaves windmill sailboat balloon breathe bye\"); it is app/src/builders/airlife.js. Words, layout and the place all come from tools/build/airaround.js: change them there.",
+  "budget": {
+    "distinctProps": 9,
+    "why": "Eight different models stand round the salt pans (a neem, two kinds of hut, a palm and a far palm, a charpai and a rowing boat) where a place is allowed four: a salt pan with nothing on it is a white floor, and it is the huts, the palms and the boat that say people work here by the sea. All are light (the neem is the heaviest at 9,200 triangles). Not in the checker's sum, because they are built and not placed: the two children (about 6,000 triangles each), the pans, bunds and salt heaps, the poles, the clothes, the leaves, the windmills, the kite, the pinwheel and the balloon, together under 15,000."
+  },
+  "objects": [
+    {
+      "id": "sailboat",
+      "model": "realsailboat",
+      "contact": false,
+      "position": "-15 0 -23.5",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "perform": {
+        "bob": {
+          "high": 0.05,
+          "every": 2.2
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -15,
+              0,
+              -23.5
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 16,
+            "at": [
+              13,
+              0,
+              -25
+            ],
+            "yaw": 95
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AIR",
+        "height": 0.42,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -4.2"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हवा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.95 -4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWind",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WIND",
+        "height": 0.42,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#0f7f86",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.45 2.45 -4.2"
+    },
+    {
+      "id": "hindiWind",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बहती हवा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0.45 1.95 -4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordKite",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "KITE",
+        "height": 0.42,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.15 2.45 -4.2"
+    },
+    {
+      "id": "hindiKite",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पतंग",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0.15 1.95 -4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPinwheel",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PINWHEEL",
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.45 2.45 -4.2"
+    },
+    {
+      "id": "hindiPinwheel",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फिरकी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0.45 1.95 -4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordClothes",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOTHES",
+        "height": 0.3,
+        "depth": 0.08,
+        "drop": 3,
+        "color": "#7a3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -4.2"
+    },
+    {
+      "id": "hindiClothes",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कपड़े",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.95 -4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordLeaves",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LEAVES",
+        "height": 0.36,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -4.2"
+    },
+    {
+      "id": "hindiLeaves",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पत्ते",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.95 -4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWindmill",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WINDMILL",
+        "height": 0.26,
+        "depth": 0.07,
+        "drop": 3,
+        "color": "#5a4a9c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.55 -4.6"
+    },
+    {
+      "id": "hindiWindmill",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पवनचक्की",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.08 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSailboat",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAILBOAT",
+        "height": 0.26,
+        "depth": 0.07,
+        "drop": 3,
+        "color": "#9c3d10",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -4.2"
+    },
+    {
+      "id": "hindiSailboat",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पाल वाली नाव",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.95 -4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBalloon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BALLOON",
+        "height": 0.28,
+        "depth": 0.08,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.15 2.45 -4.2"
+    },
+    {
+      "id": "hindiBalloon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुब्बारा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0.15 1.95 -4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBreathe",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BREATHE",
+        "height": 0.39,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.2 -6.5"
+    },
+    {
+      "id": "hindiBreathe",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "साँस",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.62 -6.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AIR",
+        "height": 0.42,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -4.2"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हवा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.95 -4.2",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 11500,
+      "script": {
+        "hi": "नमस्ते बच्चो! क्या तुम्हें हवा महसूस हो रही है? आज हम अपने आसपास की हवा के बारे में सीखेंगे।",
+        "en": "Hello kids! Can you feel the breeze? Today we will learn about the air around us.",
+        "mr": "नमस्कार मुलांनो! तुम्हाला वारा जाणवतो का? आज आपण आपल्या आजूबाजूच्या हवेबद्दल शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ତୁମେ ପବନ ଅନୁଭବ କରୁଛ କି? ଆଜି ଆମେ ଆମ ଚାରିପାଖର ବାୟୁ ବିଷୟରେ ଶିଖିବା।"
+      },
+      "audio": "evs-ukg-air-around-us-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello"
+      ]
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "hi": "हवा हमें दिखती नहीं, पर हम उसे महसूस कर सकते हैं। बहती हुई हवा को पवन कहते हैं। देखो, हवा ने कपड़े की इस नली को भर दिया!",
+        "en": "We cannot see air, but we can feel it. Moving air is called wind. Look, the wind fills the wind sock!",
+        "mr": "हवा आपल्याला दिसत नाही, पण आपण ती जाणवू शकतो. वाहणाऱ्या हवेला वारा म्हणतात. बघा, वाऱ्याने ही कापडी नळी भरून गेली!",
+        "or": "ବାୟୁ ଆମକୁ ଦେଖାଯାଏ ନାହିଁ, କିନ୍ତୁ ଆମେ ତାକୁ ଅନୁଭବ କରିପାରୁ। ବହୁଥିବା ବାୟୁକୁ ପବନ କୁହାଯାଏ। ଦେଖ, ପବନ ଏହି କପଡ଼ା ନଳୀକୁ ଭରିଦେଲା!"
+      },
+      "audio": "evs-ukg-air-around-us-s02.mp3",
+      "show": [
+        "wordWind",
+        "hindiWind"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "हवा पतंग को ऊपर, ऊपर, आसमान में ऊँचा उठाती है!",
+        "en": "The wind lifts the kite up, up, high in the sky!",
+        "mr": "वारा पतंगाला वर, वर, आकाशात उंच नेतो!",
+        "or": "ପବନ ଗୁଡ଼ିକୁ ଉପରକୁ, ଉପରକୁ, ଆକାଶରେ ଉଚ୍ଚକୁ ଉଠାଏ!"
+      },
+      "audio": "evs-ukg-air-around-us-s03.mp3",
+      "show": [
+        "wordKite",
+        "hindiKite"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "हवा फिरकी को गोल-गोल घुमाती है।",
+        "en": "The wind turns the pinwheel round and round.",
+        "mr": "वारा भिरभिरं गोल गोल फिरवतो.",
+        "or": "ପବନ ଚରକିକୁ ଗୋଲ ଗୋଲ ବୁଲାଏ।"
+      },
+      "audio": "evs-ukg-air-around-us-s04.mp3",
+      "show": [
+        "wordPinwheel",
+        "hindiPinwheel"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "हवा रस्सी पर टँगे गीले कपड़ों को लहराती है और उन्हें सुखाती है।",
+        "en": "The wind flaps the wet clothes on the line, and helps them dry.",
+        "mr": "वारा दोरीवरचे ओले कपडे फडफडवतो आणि ते सुकवायला मदत करतो.",
+        "or": "ପବନ ଦଉଡ଼ିରେ ଟଙ୍ଗା ଓଦା ଲୁଗାକୁ ଫରଫର କରେ ଓ ସେଗୁଡ଼ିକୁ ଶୁଖାଇବାରେ ସାହାଯ୍ୟ କରେ।"
+      },
+      "audio": "evs-ukg-air-around-us-s05.mp3",
+      "show": [
+        "wordClothes",
+        "hindiClothes"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "सर्र! हवा पत्तों को उड़ाती है। देखो, वे उड़ते और नाचते हैं!",
+        "en": "Whoosh! The wind blows the leaves. See them fly and dance!",
+        "mr": "सूं सूं! वारा पानं उडवतो. बघा, ती उडतात आणि नाचतात!",
+        "or": "ସୁଁ ସୁଁ! ପବନ ପତ୍ରଗୁଡ଼ିକୁ ଉଡ଼ାଏ। ଦେଖ, ସେଗୁଡ଼ିକ ଉଡ଼ନ୍ତି ଓ ନାଚନ୍ତି!"
+      },
+      "audio": "evs-ukg-air-around-us-s06.mp3",
+      "show": [
+        "wordLeaves",
+        "hindiLeaves"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "दूर, तेज़ हवा बड़ी पवनचक्कियों को घुमाती है। वे हमारे लिए बिजली बनाती हैं।",
+        "en": "Far away, the strong wind turns the big windmills. They make electricity for us.",
+        "mr": "दूरवर, जोराचा वारा मोठ्या पवनचक्क्या फिरवतो. त्या आपल्यासाठी वीज तयार करतात.",
+        "or": "ଦୂରରେ, ଜୋରରେ ବହୁଥିବା ପବନ ବଡ଼ ପବନଚକିଗୁଡ଼ିକୁ ବୁଲାଏ। ସେଗୁଡ଼ିକ ଆମ ପାଇଁ ବିଜୁଳି ତିଆରି କରନ୍ତି।"
+      },
+      "audio": "evs-ukg-air-around-us-s07.mp3",
+      "show": [
+        "wordWindmill",
+        "hindiWindmill"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "हवा पाल को धकेलती है, और नाव पानी पर चलती है।",
+        "en": "The wind pushes the sail, and the boat moves on the water.",
+        "mr": "वारा शिडाला ढकलतो, आणि होडी पाण्यावर पुढे जाते.",
+        "or": "ପବନ ପାଲକୁ ଠେଲେ, ଆଉ ଡଙ୍ଗା ପାଣି ଉପରେ ଚାଲେ।"
+      },
+      "audio": "evs-ukg-air-around-us-s08.mp3",
+      "show": [
+        "wordSailboat",
+        "hindiSailboat",
+        "sailboat"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "हम गुब्बारे में हवा भरते हैं। देखो, यह बड़ा और बड़ा होता जा रहा है!",
+        "en": "We blow air into a balloon. Look, it gets bigger and bigger!",
+        "mr": "आपण फुग्यात हवा भरतो. बघा, तो मोठा मोठा होत जातो!",
+        "or": "ଆମେ ବେଲୁନରେ ପବନ ଭରୁ। ଦେଖ, ଏହା ବଡ଼ ଆଉ ବଡ଼ ହୋଇଯାଉଛି!"
+      },
+      "audio": "evs-ukg-air-around-us-s09.mp3",
+      "show": [
+        "wordBalloon",
+        "hindiBalloon"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "हम साँस में हवा अंदर लेते हैं, और बाहर छोड़ते हैं। जीने के लिए हमें हवा चाहिए!",
+        "en": "We breathe air in, and breathe air out. We need air to live!",
+        "mr": "आपण श्वासाने हवा आत घेतो, आणि बाहेर सोडतो. जगण्यासाठी आपल्याला हवा लागते!",
+        "or": "ଆମେ ନିଶ୍ୱାସରେ ବାୟୁ ଭିତରକୁ ନେଉ, ଆଉ ବାହାରକୁ ଛାଡ଼ୁ। ବଞ୍ଚିବା ପାଇଁ ଆମକୁ ବାୟୁ ଦରକାର!"
+      },
+      "audio": "evs-ukg-air-around-us-s10.mp3",
+      "show": [
+        "wordBreathe",
+        "hindiBreathe"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "हवा दिखती नहीं, पर वह हमारे चारों ओर है। हवा हर जगह है!",
+        "en": "We cannot see air, but it is all around us. Air is everywhere!",
+        "mr": "हवा दिसत नाही, पण ती आपल्या सगळीकडे आहे. हवा सगळीकडे आहे!",
+        "or": "ବାୟୁ ଦେଖାଯାଏ ନାହିଁ, କିନ୍ତୁ ଏହା ଆମ ଚାରିପାଖରେ ଅଛି। ବାୟୁ ସବୁଆଡ଼େ ଅଛି!"
+      },
+      "audio": "evs-ukg-air-around-us-s11.mp3",
+      "show": [
+        "wordBye",
+        "hindiBye"
+      ]
+    }
+  ]
+}
