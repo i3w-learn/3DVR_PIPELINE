@@ -84,10 +84,12 @@ for (const { a, b, thing } of SUMS) {
   const taken = boxes.slice(a - b);
   const things = boxes.map((box) => kit.thing(thing, box));
 
-  // "Count these first — 5."
+  // "Count these first — 5." Nothing is ringed: in number land a ring lies on
+  // the floor, so the ring round the last thing counted was a yellow hoop on
+  // the floorboards under the board, two metres below the thing it was for.
+  // Each thing is marked where it stands, by its lit box and its count.
   step(SAY.first(a), LENGTH.count, {
     show: [kit.cover, ...kit.written.first(a), ...things, ...boxes.map((box) => kit.lit(box, box, FIRST))],
-    highlight: things[a - 1],
   });
 
   // "Take 2 away.": struck out, and counted as they are.
