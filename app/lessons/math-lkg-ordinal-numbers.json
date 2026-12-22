@@ -2,133 +2,178 @@
   "id": "math-lkg-ordinal-numbers",
   "template": "identify",
   "stage": "dodmaidan",
-  "notes": "First, second, third, fourth, fifth, and first and last, at the race of a village fair in the desert. \"Hello kids!\" first, with five animals waiting at the start far down the track: horse, camel, donkey, goat and duck. On \"go\" they all run towards the child and string out. Then one step each: the one in front crosses the finish line and walks up onto its numbered stand (1 to 5, left to right, one in line with each lane) while the rest run on, and its place hangs in the air (FIRST … FIFTH) with the Hindi on a card. The duck is fifth, and last. Then the horse hops as \"first\" is said and the duck as \"last\"; and last all five names over their stands. Words, place and parts come from `node tools/build/ordinal.js`: change them there.",
+  "notes": "First, second, third, fourth, fifth, and first and last, at the race of a village fair, beside the village pond (the fifth racer is a duck). \"Hello kids!\" first, with five animals waiting on the start line to the child's right: horse, camel, donkey, goat and duck. On \"go\" they run across in front of the child, from right to left, so the child sees from the side who is in front: the horse pulls ahead and the duck drops back, each crosses the finish line in its turn and runs on to wait behind its own painted block (1st to 5th in white on the fronts, left to right; the blocks stand in a curve and each faces the child). Then one step each: the next one is named and hops up onto its block, and its place hangs in the air (FIRST … FIFTH) with the Hindi on a card. The duck is fifth, and last. Then the horse hops as \"first\" is said and the duck as \"last\"; and last all five names over their stands. Words, place and parts come from `node tools/build/ordinal.js`: change them there.",
   "budget": {
     "triangles": 640000,
     "drawCalls": 190,
     "distinctProps": 16,
-    "why": "An animal that moves in several steps is one placement per step it moves in (perform.js starts a part at second 0 of each step), so the checker adds up about thirty animal placements; no step shows more than five animals at once, and the browser draws about what one step shows. The camel is the heaviest at 26,000 triangles. The race ground is closed by dunes, tents and mud houses so that no green field shows, and the sun shadows count every animal twice."
+    "why": "An animal is one placement for each part it plays (waiting on the start line, the race, waiting behind its block, hopping up, standing on it, hopping for joy), so the checker adds up about thirty animal placements; no step shows more than five animals at once, and the browser draws about what one step shows. The camel is the heaviest at 26,000 triangles. The race ground is closed by low earth hills, a ring of mango trees, tents and mud houses, and the sun shadows count every animal twice."
   },
   "objects": [
     {
       "id": "stand1",
-      "model": "realwoodplatform",
-      "position": "-4.4 0 -5.2",
-      "rotation": "0 0 0",
-      "scale": "0.7 1 1"
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#d6332b"
+      },
+      "position": "-2.985 0 -5.461",
+      "rotation": "0 28 0",
+      "scale": "1.4 0.42 2"
     },
     {
       "id": "stand2",
-      "model": "realwoodplatform",
-      "position": "-2.2 0 -5.2",
-      "rotation": "0 0 0",
-      "scale": "0.7 1 1"
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1c6fd0"
+      },
+      "position": "-1.537 0 -6.013",
+      "rotation": "0 14 0",
+      "scale": "1.4 0.42 2"
     },
     {
       "id": "stand3",
-      "model": "realwoodplatform",
-      "position": "0 0 -5.2",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#2f8f3a"
+      },
+      "position": "0 0 -6.2",
       "rotation": "0 0 0",
-      "scale": "0.7 1 1"
+      "scale": "1.4 0.42 2"
     },
     {
       "id": "stand4",
-      "model": "realwoodplatform",
-      "position": "2.2 0 -5.2",
-      "rotation": "0 0 0",
-      "scale": "0.7 1 1"
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#7a3fb0"
+      },
+      "position": "1.537 0 -6.013",
+      "rotation": "0 -14 0",
+      "scale": "1.4 0.42 2"
     },
     {
       "id": "stand5",
-      "model": "realwoodplatform",
-      "position": "4.4 0 -5.2",
-      "rotation": "0 0 0",
-      "scale": "0.7 1 1"
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#e25a00"
+      },
+      "position": "2.985 0 -5.461",
+      "rotation": "0 -28 0",
+      "scale": "1.4 0.42 2"
     },
     {
       "id": "standNumber1",
       "build": "letter3d",
       "castShadow": false,
+      "contact": false,
       "params": {
-        "char": "1",
-        "height": 0.5,
-        "depth": 0.16,
+        "char": "1st",
+        "height": 0.3,
+        "depth": 0.07,
         "drop": 0,
-        "color": "#d6332b",
+        "color": "#ffffff",
+        "side": "#d9d9d9",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-4.4 0.04 -3.498"
+      "position": "-2.499 0.06 -4.547",
+      "rotation": "0 28 0"
     },
     {
       "id": "standNumber2",
       "build": "letter3d",
       "castShadow": false,
+      "contact": false,
       "params": {
-        "char": "2",
-        "height": 0.5,
-        "depth": 0.16,
+        "char": "2nd",
+        "height": 0.3,
+        "depth": 0.07,
         "drop": 0,
-        "color": "#1c6fd0",
+        "color": "#ffffff",
+        "side": "#d9d9d9",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-2.2 0.04 -3.498"
+      "position": "-1.287 0.06 -5.009",
+      "rotation": "0 14 0"
     },
     {
       "id": "standNumber3",
       "build": "letter3d",
       "castShadow": false,
+      "contact": false,
       "params": {
-        "char": "3",
-        "height": 0.5,
-        "depth": 0.16,
+        "char": "3rd",
+        "height": 0.3,
+        "depth": 0.07,
         "drop": 0,
-        "color": "#2f8f3a",
+        "color": "#ffffff",
+        "side": "#d9d9d9",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 0.04 -3.498"
+      "position": "0 0.06 -5.165",
+      "rotation": "0 0 0"
     },
     {
       "id": "standNumber4",
       "build": "letter3d",
       "castShadow": false,
+      "contact": false,
       "params": {
-        "char": "4",
-        "height": 0.5,
-        "depth": 0.16,
+        "char": "4th",
+        "height": 0.3,
+        "depth": 0.07,
         "drop": 0,
-        "color": "#7a3fb0",
+        "color": "#ffffff",
+        "side": "#d9d9d9",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "2.2 0.04 -3.498"
+      "position": "1.287 0.06 -5.009",
+      "rotation": "0 -14 0"
     },
     {
       "id": "standNumber5",
       "build": "letter3d",
       "castShadow": false,
+      "contact": false,
       "params": {
-        "char": "5",
-        "height": 0.5,
-        "depth": 0.16,
+        "char": "5th",
+        "height": 0.3,
+        "depth": 0.07,
         "drop": 0,
-        "color": "#e25a00",
+        "color": "#ffffff",
+        "side": "#d9d9d9",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "4.4 0.04 -3.498"
+      "position": "2.499 0.06 -4.547",
+      "rotation": "0 -28 0"
     },
     {
       "id": "horseStart",
       "model": "realhorse",
-      "position": "-4.4 0 -30",
+      "position": "-2.5 0 -12.1",
       "rotation": "0 0 0",
       "scale": "1 1 1",
       "contact": false,
@@ -138,6 +183,10 @@
             "clip": "Skeleton|Walk",
             "speed": 1.9
           },
+          "walk": {
+            "clip": "Skeleton|Walk",
+            "speed": 1.5
+          },
           "stand": {
             "clip": "Skeleton|1 Ilde",
             "speed": 1
@@ -151,28 +200,61 @@
           {
             "t": 0,
             "at": [
-              -4.4,
+              -2.5,
               0,
-              -30
+              -12.1
             ],
-            "yaw": 0,
+            "yaw": 90
+          },
+          {
+            "t": 7.18,
+            "at": [
+              13.3,
+              0,
+              -12.1
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 7.83,
+            "at": [
+              13.3,
+              0,
+              -12.1
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 8.48,
+            "at": [
+              13.3,
+              0,
+              -12.1
+            ],
+            "yaw": -90,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              -4.4,
+              13.3,
               0,
-              -30
+              -12.1
             ],
-            "yaw": 0,
+            "yaw": -90,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "stand"
+            "move": "walk"
+          },
+          {
+            "t": 8.28,
+            "move": "stand",
+            "fade": 0.4
           }
         ]
       }
@@ -180,7 +262,7 @@
     {
       "id": "camelStart",
       "model": "realcamel",
-      "position": "-2.2 0 -30",
+      "position": "0.5 0 -13",
       "rotation": "0 0 0",
       "scale": "1 1 1",
       "contact": false,
@@ -190,6 +272,10 @@
             "clip": "Armature|WalkCycle",
             "speed": 1.6
           },
+          "walk": {
+            "clip": "Armature|WalkCycle",
+            "speed": 1.5
+          },
           "stand": {
             "clip": "Armature|Idle_01",
             "speed": 1
@@ -203,28 +289,61 @@
           {
             "t": 0,
             "at": [
-              -2.2,
+              0.5,
               0,
-              -30
+              -13
             ],
-            "yaw": 180,
+            "yaw": 270
+          },
+          {
+            "t": 5.8,
+            "at": [
+              13.25,
+              0,
+              -13
+            ],
+            "yaw": 270,
+            "stop": true
+          },
+          {
+            "t": 6.45,
+            "at": [
+              13.25,
+              0,
+              -13
+            ],
+            "yaw": 180
+          },
+          {
+            "t": 7.1,
+            "at": [
+              13.25,
+              0,
+              -13
+            ],
+            "yaw": 90,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              -2.2,
+              13.25,
               0,
-              -30
+              -13
             ],
-            "yaw": 180,
+            "yaw": 90,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "stand"
+            "move": "walk"
+          },
+          {
+            "t": 6.9,
+            "move": "stand",
+            "fade": 0.4
           }
         ]
       }
@@ -232,13 +351,17 @@
     {
       "id": "donkeyStart",
       "model": "realdonkey",
-      "position": "0.31 -0.32 -30",
+      "position": "3.5 -0.32 -11.51",
       "rotation": "0 0 0",
       "scale": "1.05 1.05 1.05",
       "contact": false,
       "perform": {
         "moves": {
           "run": {
+            "clip": "H_Walk",
+            "speed": 1.7
+          },
+          "walk": {
             "clip": "H_Walk",
             "speed": 1.7
           },
@@ -255,28 +378,61 @@
           {
             "t": 0,
             "at": [
-              0.31,
+              3.5,
               -0.32,
-              -30
+              -11.51
             ],
-            "yaw": 0,
+            "yaw": 90
+          },
+          {
+            "t": 4.14,
+            "at": [
+              12.6,
+              -0.32,
+              -11.51
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 4.79,
+            "at": [
+              12.91,
+              -0.32,
+              -11.2
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 5.44,
+            "at": [
+              12.6,
+              -0.32,
+              -10.89
+            ],
+            "yaw": -90,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              0.31,
+              12.6,
               -0.32,
-              -30
+              -10.89
             ],
-            "yaw": 0,
+            "yaw": -90,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "stand"
+            "move": "walk"
+          },
+          {
+            "t": 5.24,
+            "move": "stand",
+            "fade": 0.4
           }
         ]
       }
@@ -284,7 +440,7 @@
     {
       "id": "goatStart",
       "model": "realgoat",
-      "position": "2.2 0 -30",
+      "position": "6 0 -10.3",
       "rotation": "0 0 0",
       "scale": "1.2 1.2 1.2",
       "contact": false,
@@ -293,6 +449,10 @@
           "run": {
             "clip": "Armature|walk",
             "speed": 1.6
+          },
+          "walk": {
+            "clip": "Armature|walk",
+            "speed": 1.8
           },
           "stand": {
             "clip": "Armature|idle",
@@ -307,28 +467,61 @@
           {
             "t": 0,
             "at": [
-              2.2,
+              6,
               0,
-              -30
+              -10.3
             ],
-            "yaw": 0,
+            "yaw": 90
+          },
+          {
+            "t": 3,
+            "at": [
+              12.6,
+              0,
+              -10.3
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 3.65,
+            "at": [
+              12.6,
+              0,
+              -10.3
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 4.3,
+            "at": [
+              12.6,
+              0,
+              -10.3
+            ],
+            "yaw": -90,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              2.2,
+              12.6,
               0,
-              -30
+              -10.3
             ],
-            "yaw": 0,
+            "yaw": -90,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "stand"
+            "move": "walk"
+          },
+          {
+            "t": 4.1,
+            "move": "stand",
+            "fade": 0.4
           }
         ]
       }
@@ -336,7 +529,7 @@
     {
       "id": "duckStart",
       "model": "realduck",
-      "position": "4.4 0 -30",
+      "position": "8.5 0 -9.4",
       "rotation": "0 0 0",
       "scale": "2 2 2",
       "contact": false,
@@ -345,6 +538,10 @@
           "run": {
             "clip": "walk",
             "speed": 1.8
+          },
+          "walk": {
+            "clip": "walk",
+            "speed": 2
           },
           "stand": {
             "clip": "walk",
@@ -360,28 +557,61 @@
           {
             "t": 0,
             "at": [
-              4.4,
+              8.5,
               0,
-              -30
+              -9.4
             ],
-            "yaw": 0,
+            "yaw": 90
+          },
+          {
+            "t": 1.83,
+            "at": [
+              12.535,
+              0,
+              -9.4
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.48,
+            "at": [
+              12.535,
+              0,
+              -9.4
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 3.13,
+            "at": [
+              12.535,
+              0,
+              -9.4
+            ],
+            "yaw": -90,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              4.4,
+              12.535,
               0,
-              -30
+              -9.4
             ],
-            "yaw": 0,
+            "yaw": -90,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "stand"
+            "move": "walk"
+          },
+          {
+            "t": 2.93,
+            "move": "stand",
+            "fade": 0.4
           }
         ]
       }
@@ -401,7 +631,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.55 -6.6"
+      "position": "0 3.75 -6.6"
     },
     {
       "id": "hindiRace",
@@ -413,13 +643,13 @@
         "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "0 2.92 -6.6",
+      "position": "0 3.12 -6.6",
       "arrive": "pop"
     },
     {
       "id": "horseGo",
       "model": "realhorse",
-      "position": "-4.4 0 -30",
+      "position": "13.3 0 -12.1",
       "rotation": "0 0 0",
       "scale": "1 1 1",
       "contact": false,
@@ -429,6 +659,10 @@
             "clip": "Skeleton|Walk",
             "speed": 1.9
           },
+          "walk": {
+            "clip": "Skeleton|Walk",
+            "speed": 1.5
+          },
           "stand": {
             "clip": "Skeleton|1 Ilde",
             "speed": 1
@@ -442,39 +676,68 @@
           {
             "t": 0,
             "at": [
-              -4.4,
+              13.3,
               0,
-              -30
+              -12.1
             ],
-            "yaw": 0
+            "yaw": -90,
+            "stop": true
           },
           {
             "t": 1.6,
             "at": [
-              -4.4,
+              13.3,
               0,
-              -30
+              -12.1
             ],
-            "yaw": 0
+            "yaw": -90,
+            "stop": true
           },
           {
-            "t": 10.6,
+            "t": 4,
             "at": [
-              -4.4,
+              6.9,
               0,
-              -12
+              -12.1
             ],
-            "yaw": 0,
+            "yaw": -90
+          },
+          {
+            "t": 7.08,
+            "at": [
+              -3.357,
+              0,
+              -12.1
+            ],
+            "yaw": -90
+          },
+          {
+            "t": 8.62,
+            "at": [
+              -4.957,
+              0,
+              -9.169
+            ],
+            "yaw": 28
+          },
+          {
+            "t": 9.71,
+            "at": [
+              -4.393,
+              0,
+              -8.11
+            ],
+            "yaw": 28,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              -4.4,
+              -4.393,
               0,
-              -12
+              -8.11
             ],
-            "yaw": 0,
+            "yaw": 28,
             "stop": true
           }
         ],
@@ -489,7 +752,7 @@
             "fade": 0.3
           },
           {
-            "t": 10.5,
+            "t": 9.61,
             "move": "stand",
             "fade": 0.4
           }
@@ -499,7 +762,7 @@
     {
       "id": "camelGo",
       "model": "realcamel",
-      "position": "-2.2 0 -30",
+      "position": "13.25 0 -13",
       "rotation": "0 0 0",
       "scale": "1 1 1",
       "contact": false,
@@ -508,6 +771,10 @@
           "run": {
             "clip": "Armature|WalkCycle",
             "speed": 1.6
+          },
+          "walk": {
+            "clip": "Armature|WalkCycle",
+            "speed": 1.5
           },
           "stand": {
             "clip": "Armature|Idle_01",
@@ -522,39 +789,68 @@
           {
             "t": 0,
             "at": [
-              -2.2,
+              13.25,
               0,
-              -30
+              -13
             ],
-            "yaw": 180
+            "yaw": 90,
+            "stop": true
           },
           {
             "t": 1.6,
             "at": [
-              -2.2,
+              13.25,
               0,
-              -30
+              -13
             ],
-            "yaw": 180
+            "yaw": 90,
+            "stop": true
           },
           {
-            "t": 10.6,
+            "t": 5.1,
             "at": [
-              -2.2,
+              6.85,
               0,
-              -14.5
+              -13
             ],
-            "yaw": 180,
+            "yaw": 90
+          },
+          {
+            "t": 8.51,
+            "at": [
+              -0.953,
+              0,
+              -13
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 10.75,
+            "at": [
+              -2.553,
+              0,
+              -10.088
+            ],
+            "yaw": 194
+          },
+          {
+            "t": 11.84,
+            "at": [
+              -2.263,
+              0,
+              -8.924
+            ],
+            "yaw": 194,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              -2.2,
+              -2.263,
               0,
-              -14.5
+              -8.924
             ],
-            "yaw": 180,
+            "yaw": 194,
             "stop": true
           }
         ],
@@ -569,7 +865,7 @@
             "fade": 0.3
           },
           {
-            "t": 10.5,
+            "t": 11.74,
             "move": "stand",
             "fade": 0.4
           }
@@ -579,13 +875,17 @@
     {
       "id": "donkeyGo",
       "model": "realdonkey",
-      "position": "0.31 -0.32 -30",
+      "position": "12.6 -0.32 -10.89",
       "rotation": "0 0 0",
       "scale": "1.05 1.05 1.05",
       "contact": false,
       "perform": {
         "moves": {
           "run": {
+            "clip": "H_Walk",
+            "speed": 1.7
+          },
+          "walk": {
             "clip": "H_Walk",
             "speed": 1.7
           },
@@ -602,27 +902,56 @@
           {
             "t": 0,
             "at": [
-              0.31,
+              12.6,
               -0.32,
-              -30
+              -10.89
             ],
-            "yaw": 0
+            "yaw": -90,
+            "stop": true
           },
           {
             "t": 1.6,
             "at": [
+              12.6,
+              -0.32,
+              -10.89
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 6.2,
+            "at": [
+              6.2,
+              -0.32,
+              -10.89
+            ],
+            "yaw": -90
+          },
+          {
+            "t": 8.84,
+            "at": [
+              1.6,
+              -0.32,
+              -10.89
+            ],
+            "yaw": -90
+          },
+          {
+            "t": 10.42,
+            "at": [
               0.31,
               -0.32,
-              -30
+              -10.4
             ],
             "yaw": 0
           },
           {
-            "t": 10.6,
+            "t": 11.51,
             "at": [
               0.31,
               -0.32,
-              -17
+              -9.2
             ],
             "yaw": 0,
             "stop": true
@@ -632,7 +961,7 @@
             "at": [
               0.31,
               -0.32,
-              -17
+              -9.2
             ],
             "yaw": 0,
             "stop": true
@@ -649,7 +978,7 @@
             "fade": 0.3
           },
           {
-            "t": 10.5,
+            "t": 11.41,
             "move": "stand",
             "fade": 0.4
           }
@@ -659,7 +988,7 @@
     {
       "id": "goatGo",
       "model": "realgoat",
-      "position": "2.2 0 -30",
+      "position": "12.6 0 -10.3",
       "rotation": "0 0 0",
       "scale": "1.2 1.2 1.2",
       "contact": false,
@@ -668,6 +997,10 @@
           "run": {
             "clip": "Armature|walk",
             "speed": 1.6
+          },
+          "walk": {
+            "clip": "Armature|walk",
+            "speed": 1.8
           },
           "stand": {
             "clip": "Armature|idle",
@@ -682,39 +1015,68 @@
           {
             "t": 0,
             "at": [
-              2.2,
+              12.6,
               0,
-              -30
+              -10.3
             ],
-            "yaw": 0
+            "yaw": -90,
+            "stop": true
           },
           {
             "t": 1.6,
             "at": [
-              2.2,
+              12.6,
               0,
-              -30
+              -10.3
             ],
-            "yaw": 0
+            "yaw": -90,
+            "stop": true
           },
           {
-            "t": 10.6,
+            "t": 7.3,
             "at": [
-              2.2,
+              6.2,
               0,
-              -19.5
+              -10.3
             ],
-            "yaw": 0,
+            "yaw": -90
+          },
+          {
+            "t": 8.76,
+            "at": [
+              4.153,
+              0,
+              -10.3
+            ],
+            "yaw": -90
+          },
+          {
+            "t": 10.23,
+            "at": [
+              2.553,
+              0,
+              -10.088
+            ],
+            "yaw": -14
+          },
+          {
+            "t": 11.32,
+            "at": [
+              2.263,
+              0,
+              -8.924
+            ],
+            "yaw": -14,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              2.2,
+              2.263,
               0,
-              -19.5
+              -8.924
             ],
-            "yaw": 0,
+            "yaw": -14,
             "stop": true
           }
         ],
@@ -729,7 +1091,7 @@
             "fade": 0.3
           },
           {
-            "t": 10.5,
+            "t": 11.22,
             "move": "stand",
             "fade": 0.4
           }
@@ -739,7 +1101,7 @@
     {
       "id": "duckGo",
       "model": "realduck",
-      "position": "4.4 0 -30",
+      "position": "12.535 0 -9.4",
       "rotation": "0 0 0",
       "scale": "2 2 2",
       "contact": false,
@@ -748,6 +1110,10 @@
           "run": {
             "clip": "walk",
             "speed": 1.8
+          },
+          "walk": {
+            "clip": "walk",
+            "speed": 2
           },
           "stand": {
             "clip": "walk",
@@ -763,39 +1129,59 @@
           {
             "t": 0,
             "at": [
-              4.4,
+              12.535,
               0,
-              -30
+              -9.4
             ],
-            "yaw": 0
+            "yaw": -90,
+            "stop": true
           },
           {
             "t": 1.6,
             "at": [
-              4.4,
+              12.535,
               0,
-              -30
+              -9.4
             ],
-            "yaw": 0
+            "yaw": -90,
+            "stop": true
           },
           {
-            "t": 10.6,
+            "t": 8.5,
             "at": [
-              4.4,
+              6.135,
               0,
-              -22
+              -9.4
             ],
-            "yaw": 0,
+            "yaw": -90
+          },
+          {
+            "t": 9.52,
+            "at": [
+              4.95,
+              0,
+              -9.4
+            ],
+            "yaw": -90
+          },
+          {
+            "t": 10.8,
+            "at": [
+              4.393,
+              0,
+              -8.11
+            ],
+            "yaw": -28,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              4.4,
+              4.393,
               0,
-              -22
+              -8.11
             ],
-            "yaw": 0,
+            "yaw": -28,
             "stop": true
           }
         ],
@@ -810,7 +1196,7 @@
             "fade": 0.3
           },
           {
-            "t": 10.5,
+            "t": 10.7,
             "move": "stand",
             "fade": 0.4
           }
@@ -832,7 +1218,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.55 -6.6"
+      "position": "0 3.75 -6.6"
     },
     {
       "id": "hindiGo",
@@ -844,13 +1230,13 @@
         "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "0 2.92 -6.6",
+      "position": "0 3.12 -6.6",
       "arrive": "pop"
     },
     {
-      "id": "horseFinish",
+      "id": "horseUp",
       "model": "realhorse",
-      "position": "-4.4 0 -12",
+      "position": "-4.393 0 -8.11",
       "rotation": "0 0 0",
       "scale": "1 1 1",
       "contact": false,
@@ -860,6 +1246,10 @@
             "clip": "Skeleton|Walk",
             "speed": 1.9
           },
+          "walk": {
+            "clip": "Skeleton|Walk",
+            "speed": 1.5
+          },
           "stand": {
             "clip": "Skeleton|1 Ilde",
             "speed": 1
@@ -873,52 +1263,69 @@
           {
             "t": 0,
             "at": [
-              -4.4,
+              -4.393,
               0,
-              -12
+              -8.11
             ],
-            "yaw": 0
+            "yaw": 28,
+            "stop": true
           },
           {
-            "t": 2.474,
+            "t": 0.7,
             "at": [
-              -4.4,
+              -4.393,
               0,
-              -7.052
+              -8.11
             ],
-            "yaw": 0,
-            "arc": 0.18
+            "yaw": 28,
+            "stop": true
           },
           {
-            "t": 3.4,
+            "t": 1.6,
             "at": [
-              -4.4,
-              0.3,
-              -5.2
+              -3.642,
+              0,
+              -6.697
             ],
-            "yaw": 40,
+            "yaw": 28,
+            "stop": true,
+            "arc": 0.4
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -2.985,
+              0.42,
+              -5.461
+            ],
+            "yaw": 28,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              -4.4,
-              0.3,
-              -5.2
+              -2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": 40,
+            "yaw": 28,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "run"
+            "move": "stand"
           },
           {
-            "t": 3.3,
+            "t": 0.7,
+            "move": "run",
+            "fade": 0.2
+          },
+          {
+            "t": 1.5,
             "move": "stand",
-            "fade": 0.4
+            "fade": 0.3
           }
         ],
         "calls": 4
@@ -926,9 +1333,9 @@
       "sound": "horse.mp3"
     },
     {
-      "id": "camelRun3",
+      "id": "camelWait",
       "model": "realcamel",
-      "position": "-2.2 0 -14.5",
+      "position": "-2.263 0 -8.924",
       "rotation": "0 0 0",
       "scale": "1 1 1",
       "contact": false,
@@ -938,6 +1345,10 @@
             "clip": "Armature|WalkCycle",
             "speed": 1.6
           },
+          "walk": {
+            "clip": "Armature|WalkCycle",
+            "speed": 1.5
+          },
           "stand": {
             "clip": "Armature|Idle_01",
             "speed": 1
@@ -951,56 +1362,46 @@
           {
             "t": 0,
             "at": [
-              -2.2,
+              -2.263,
               0,
-              -14.5
+              -8.924
             ],
-            "yaw": 180
-          },
-          {
-            "t": 3.2,
-            "at": [
-              -2.2,
-              0,
-              -12
-            ],
-            "yaw": 180,
+            "yaw": 194,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              -2.2,
+              -2.263,
               0,
-              -12
+              -8.924
             ],
-            "yaw": 180,
+            "yaw": 194,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "run"
-          },
-          {
-            "t": 3.1,
-            "move": "stand",
-            "fade": 0.4
+            "move": "stand"
           }
         ]
       }
     },
     {
-      "id": "donkeyRun3",
+      "id": "donkeyWait",
       "model": "realdonkey",
-      "position": "0.31 -0.32 -17",
+      "position": "0.31 -0.32 -9.2",
       "rotation": "0 0 0",
       "scale": "1.05 1.05 1.05",
       "contact": false,
       "perform": {
         "moves": {
           "run": {
+            "clip": "H_Walk",
+            "speed": 1.7
+          },
+          "walk": {
             "clip": "H_Walk",
             "speed": 1.7
           },
@@ -1019,16 +1420,7 @@
             "at": [
               0.31,
               -0.32,
-              -17
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 3.2,
-            "at": [
-              0.31,
-              -0.32,
-              -14.5
+              -9.2
             ],
             "yaw": 0,
             "stop": true
@@ -1038,7 +1430,7 @@
             "at": [
               0.31,
               -0.32,
-              -14.5
+              -9.2
             ],
             "yaw": 0,
             "stop": true
@@ -1047,20 +1439,15 @@
         "play": [
           {
             "t": 0,
-            "move": "run"
-          },
-          {
-            "t": 3.1,
-            "move": "stand",
-            "fade": 0.4
+            "move": "stand"
           }
         ]
       }
     },
     {
-      "id": "goatRun3",
+      "id": "goatWait",
       "model": "realgoat",
-      "position": "2.2 0 -19.5",
+      "position": "2.263 0 -8.924",
       "rotation": "0 0 0",
       "scale": "1.2 1.2 1.2",
       "contact": false,
@@ -1069,6 +1456,10 @@
           "run": {
             "clip": "Armature|walk",
             "speed": 1.6
+          },
+          "walk": {
+            "clip": "Armature|walk",
+            "speed": 1.8
           },
           "stand": {
             "clip": "Armature|idle",
@@ -1083,50 +1474,36 @@
           {
             "t": 0,
             "at": [
-              2.2,
+              2.263,
               0,
-              -19.5
+              -8.924
             ],
-            "yaw": 0
-          },
-          {
-            "t": 3.2,
-            "at": [
-              2.2,
-              0,
-              -17
-            ],
-            "yaw": 0,
+            "yaw": -14,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              2.2,
+              2.263,
               0,
-              -17
+              -8.924
             ],
-            "yaw": 0,
+            "yaw": -14,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "run"
-          },
-          {
-            "t": 3.1,
-            "move": "stand",
-            "fade": 0.4
+            "move": "stand"
           }
         ]
       }
     },
     {
-      "id": "duckRun3",
+      "id": "duckWait",
       "model": "realduck",
-      "position": "4.4 0 -22",
+      "position": "4.393 0 -8.11",
       "rotation": "0 0 0",
       "scale": "2 2 2",
       "contact": false,
@@ -1135,6 +1512,10 @@
           "run": {
             "clip": "walk",
             "speed": 1.8
+          },
+          "walk": {
+            "clip": "walk",
+            "speed": 2
           },
           "stand": {
             "clip": "walk",
@@ -1150,42 +1531,28 @@
           {
             "t": 0,
             "at": [
-              4.4,
+              4.393,
               0,
-              -22
+              -8.11
             ],
-            "yaw": 0
-          },
-          {
-            "t": 3.2,
-            "at": [
-              4.4,
-              0,
-              -19.5
-            ],
-            "yaw": 0,
+            "yaw": -28,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              4.4,
+              4.393,
               0,
-              -19.5
+              -8.11
             ],
-            "yaw": 0,
+            "yaw": -28,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "run"
-          },
-          {
-            "t": 3.1,
-            "move": "stand",
-            "fade": 0.4
+            "move": "stand"
           }
         ]
       }
@@ -1205,7 +1572,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.55 -6.6"
+      "position": "0 3.75 -6.6"
     },
     {
       "id": "hindiFIRST",
@@ -1217,13 +1584,13 @@
         "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "0 2.92 -6.6",
+      "position": "0 3.12 -6.6",
       "arrive": "pop"
     },
     {
       "id": "horseRest",
       "model": "realhorse",
-      "position": "-4.4 0.3 -5.2",
+      "position": "-2.985 0.42 -5.461",
       "rotation": "0 0 0",
       "scale": "1 1 1",
       "contact": false,
@@ -1232,6 +1599,10 @@
           "run": {
             "clip": "Skeleton|Walk",
             "speed": 1.9
+          },
+          "walk": {
+            "clip": "Skeleton|Walk",
+            "speed": 1.5
           },
           "stand": {
             "clip": "Skeleton|1 Ilde",
@@ -1246,21 +1617,21 @@
           {
             "t": 0,
             "at": [
-              -4.4,
-              0.3,
-              -5.2
+              -2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": 40,
+            "yaw": 28,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              -4.4,
-              0.3,
-              -5.2
+              -2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": 40,
+            "yaw": 28,
             "stop": true
           }
         ],
@@ -1273,9 +1644,9 @@
       }
     },
     {
-      "id": "camelFinish",
+      "id": "camelUp",
       "model": "realcamel",
-      "position": "-2.2 0 -12",
+      "position": "-2.263 0 -8.924",
       "rotation": "0 0 0",
       "scale": "1 1 1",
       "contact": false,
@@ -1285,6 +1656,10 @@
             "clip": "Armature|WalkCycle",
             "speed": 1.6
           },
+          "walk": {
+            "clip": "Armature|WalkCycle",
+            "speed": 1.5
+          },
           "stand": {
             "clip": "Armature|Idle_01",
             "speed": 1
@@ -1298,251 +1673,69 @@
           {
             "t": 0,
             "at": [
-              -2.2,
+              -2.263,
               0,
-              -12
+              -8.924
             ],
-            "yaw": 180
+            "yaw": 194,
+            "stop": true
           },
           {
-            "t": 2.474,
+            "t": 0.7,
             "at": [
-              -2.2,
+              -2.263,
               0,
-              -7.052
+              -8.924
             ],
-            "yaw": 180,
-            "arc": 0.18
+            "yaw": 194,
+            "stop": true
           },
           {
-            "t": 3.4,
+            "t": 1.6,
             "at": [
-              -2.2,
-              0.3,
-              -5.2
+              -1.876,
+              0,
+              -7.371
             ],
-            "yaw": 203,
+            "yaw": 194,
+            "stop": true,
+            "arc": 0.4
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -1.537,
+              0.42,
+              -6.013
+            ],
+            "yaw": 194,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              -2.2,
-              0.3,
-              -5.2
+              -1.537,
+              0.42,
+              -6.013
             ],
-            "yaw": 203,
+            "yaw": 194,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "run"
+            "move": "stand"
           },
           {
-            "t": 3.3,
+            "t": 0.7,
+            "move": "run",
+            "fade": 0.2
+          },
+          {
+            "t": 1.5,
             "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "donkeyRun4",
-      "model": "realdonkey",
-      "position": "0.31 -0.32 -14.5",
-      "rotation": "0 0 0",
-      "scale": "1.05 1.05 1.05",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "H_Walk",
-            "speed": 1.7
-          },
-          "stand": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.31,
-              -0.32,
-              -14.5
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 3.2,
-            "at": [
-              0.31,
-              -0.32,
-              -12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              0.31,
-              -0.32,
-              -12
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "run"
-          },
-          {
-            "t": 3.1,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "goatRun4",
-      "model": "realgoat",
-      "position": "2.2 0 -17",
-      "rotation": "0 0 0",
-      "scale": "1.2 1.2 1.2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|walk",
-            "speed": 1.6
-          },
-          "stand": {
-            "clip": "Armature|idle",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|idle",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              2.2,
-              0,
-              -17
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 3.2,
-            "at": [
-              2.2,
-              0,
-              -14.5
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              2.2,
-              0,
-              -14.5
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "run"
-          },
-          {
-            "t": 3.1,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "duckRun4",
-      "model": "realduck",
-      "position": "4.4 0 -19.5",
-      "rotation": "0 0 0",
-      "scale": "2 2 2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "walk",
-            "speed": 1.8
-          },
-          "stand": {
-            "clip": "walk",
-            "from": 0,
-            "to": 0
-          },
-          "hop": {
-            "clip": "walk",
-            "speed": 2
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              4.4,
-              0,
-              -19.5
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 3.2,
-            "at": [
-              4.4,
-              0,
-              -17
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              4.4,
-              0,
-              -17
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "run"
-          },
-          {
-            "t": 3.1,
-            "move": "stand",
-            "fade": 0.4
+            "fade": 0.3
           }
         ]
       }
@@ -1562,7 +1755,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.55 -6.6"
+      "position": "0 3.75 -6.6"
     },
     {
       "id": "hindiSECOND",
@@ -1574,13 +1767,13 @@
         "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "0 2.92 -6.6",
+      "position": "0 3.12 -6.6",
       "arrive": "pop"
     },
     {
       "id": "camelRest",
       "model": "realcamel",
-      "position": "-2.2 0.3 -5.2",
+      "position": "-1.537 0.42 -6.013",
       "rotation": "0 0 0",
       "scale": "1 1 1",
       "contact": false,
@@ -1589,6 +1782,10 @@
           "run": {
             "clip": "Armature|WalkCycle",
             "speed": 1.6
+          },
+          "walk": {
+            "clip": "Armature|WalkCycle",
+            "speed": 1.5
           },
           "stand": {
             "clip": "Armature|Idle_01",
@@ -1603,21 +1800,21 @@
           {
             "t": 0,
             "at": [
-              -2.2,
-              0.3,
-              -5.2
+              -1.537,
+              0.42,
+              -6.013
             ],
-            "yaw": 203,
+            "yaw": 194,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              -2.2,
-              0.3,
-              -5.2
+              -1.537,
+              0.42,
+              -6.013
             ],
-            "yaw": 203,
+            "yaw": 194,
             "stop": true
           }
         ],
@@ -1630,15 +1827,19 @@
       }
     },
     {
-      "id": "donkeyFinish",
+      "id": "donkeyUp",
       "model": "realdonkey",
-      "position": "0.31 -0.32 -12",
+      "position": "0.31 -0.32 -9.2",
       "rotation": "0 0 0",
       "scale": "1.05 1.05 1.05",
       "contact": false,
       "perform": {
         "moves": {
           "run": {
+            "clip": "H_Walk",
+            "speed": 1.7
+          },
+          "walk": {
             "clip": "H_Walk",
             "speed": 1.7
           },
@@ -1657,26 +1858,38 @@
             "at": [
               0.31,
               -0.32,
-              -12
+              -9.2
             ],
-            "yaw": 0
+            "yaw": 0,
+            "stop": true
           },
           {
-            "t": 2.474,
+            "t": 0.7,
             "at": [
               0.31,
               -0.32,
-              -7.052
+              -9.2
             ],
             "yaw": 0,
-            "arc": 0.18
+            "stop": true
           },
           {
-            "t": 3.4,
+            "t": 1.6,
             "at": [
               0.31,
-              -0.02,
-              -5.2
+              -0.32,
+              -7.6
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.4
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.31,
+              0.1,
+              -6.2
             ],
             "yaw": 0,
             "stop": true
@@ -1685,8 +1898,8 @@
             "t": 40,
             "at": [
               0.31,
-              -0.02,
-              -5.2
+              0.1,
+              -6.2
             ],
             "yaw": 0,
             "stop": true
@@ -1695,150 +1908,22 @@
         "play": [
           {
             "t": 0,
-            "move": "run"
+            "move": "stand"
           },
           {
-            "t": 3.3,
+            "t": 0.7,
+            "move": "run",
+            "fade": 0.2
+          },
+          {
+            "t": 1.5,
             "move": "stand",
-            "fade": 0.4
+            "fade": 0.3
           }
         ],
         "calls": 4
       },
       "sound": "donkey.mp3"
-    },
-    {
-      "id": "goatRun5",
-      "model": "realgoat",
-      "position": "2.2 0 -14.5",
-      "rotation": "0 0 0",
-      "scale": "1.2 1.2 1.2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|walk",
-            "speed": 1.6
-          },
-          "stand": {
-            "clip": "Armature|idle",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|idle",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              2.2,
-              0,
-              -14.5
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 3.2,
-            "at": [
-              2.2,
-              0,
-              -12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              2.2,
-              0,
-              -12
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "run"
-          },
-          {
-            "t": 3.1,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "duckRun5",
-      "model": "realduck",
-      "position": "4.4 0 -17",
-      "rotation": "0 0 0",
-      "scale": "2 2 2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "walk",
-            "speed": 1.8
-          },
-          "stand": {
-            "clip": "walk",
-            "from": 0,
-            "to": 0
-          },
-          "hop": {
-            "clip": "walk",
-            "speed": 2
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              4.4,
-              0,
-              -17
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 3.2,
-            "at": [
-              4.4,
-              0,
-              -14.5
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              4.4,
-              0,
-              -14.5
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "run"
-          },
-          {
-            "t": 3.1,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
     },
     {
       "id": "wordTHIRD",
@@ -1855,7 +1940,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.55 -6.6"
+      "position": "0 3.75 -6.6"
     },
     {
       "id": "hindiTHIRD",
@@ -1867,19 +1952,23 @@
         "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "0 2.92 -6.6",
+      "position": "0 3.12 -6.6",
       "arrive": "pop"
     },
     {
       "id": "donkeyRest",
       "model": "realdonkey",
-      "position": "0.31 -0.02 -5.2",
+      "position": "0.31 0.1 -6.2",
       "rotation": "0 0 0",
       "scale": "1.05 1.05 1.05",
       "contact": false,
       "perform": {
         "moves": {
           "run": {
+            "clip": "H_Walk",
+            "speed": 1.7
+          },
+          "walk": {
             "clip": "H_Walk",
             "speed": 1.7
           },
@@ -1897,8 +1986,8 @@
             "t": 0,
             "at": [
               0.31,
-              -0.02,
-              -5.2
+              0.1,
+              -6.2
             ],
             "yaw": 0,
             "stop": true
@@ -1907,8 +1996,8 @@
             "t": 40,
             "at": [
               0.31,
-              -0.02,
-              -5.2
+              0.1,
+              -6.2
             ],
             "yaw": 0,
             "stop": true
@@ -1923,9 +2012,9 @@
       }
     },
     {
-      "id": "goatFinish",
+      "id": "goatUp",
       "model": "realgoat",
-      "position": "2.2 0 -12",
+      "position": "2.263 0 -8.924",
       "rotation": "0 0 0",
       "scale": "1.2 1.2 1.2",
       "contact": false,
@@ -1935,6 +2024,10 @@
             "clip": "Armature|walk",
             "speed": 1.6
           },
+          "walk": {
+            "clip": "Armature|walk",
+            "speed": 1.8
+          },
           "stand": {
             "clip": "Armature|idle",
             "speed": 1
@@ -1948,124 +2041,74 @@
           {
             "t": 0,
             "at": [
-              2.2,
+              2.263,
               0,
-              -12
+              -8.924
             ],
-            "yaw": 0
+            "yaw": -14,
+            "stop": true
           },
           {
-            "t": 2.474,
+            "t": 0.7,
             "at": [
-              2.2,
+              2.263,
               0,
-              -7.052
+              -8.924
             ],
-            "yaw": 0,
-            "arc": 0.18
+            "yaw": -14,
+            "stop": true
           },
           {
-            "t": 3.4,
+            "t": 1.6,
             "at": [
-              2.2,
-              0.3,
-              -5.2
+              1.876,
+              0,
+              -7.371
             ],
-            "yaw": -23,
+            "yaw": -14,
+            "stop": true,
+            "arc": 0.4
+          },
+          {
+            "t": 2.5,
+            "at": [
+              1.537,
+              0.42,
+              -6.013
+            ],
+            "yaw": -14,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              2.2,
-              0.3,
-              -5.2
+              1.537,
+              0.42,
+              -6.013
             ],
-            "yaw": -23,
+            "yaw": -14,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "run"
+            "move": "stand"
           },
           {
-            "t": 3.3,
+            "t": 0.7,
+            "move": "run",
+            "fade": 0.2
+          },
+          {
+            "t": 1.5,
             "move": "stand",
-            "fade": 0.4
+            "fade": 0.3
           }
         ],
         "calls": 4
       },
       "sound": "goat.mp3"
-    },
-    {
-      "id": "duckRun6",
-      "model": "realduck",
-      "position": "4.4 0 -14.5",
-      "rotation": "0 0 0",
-      "scale": "2 2 2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "walk",
-            "speed": 1.8
-          },
-          "stand": {
-            "clip": "walk",
-            "from": 0,
-            "to": 0
-          },
-          "hop": {
-            "clip": "walk",
-            "speed": 2
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              4.4,
-              0,
-              -14.5
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 3.2,
-            "at": [
-              4.4,
-              0,
-              -12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              4.4,
-              0,
-              -12
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "run"
-          },
-          {
-            "t": 3.1,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
     },
     {
       "id": "wordFOURTH",
@@ -2082,7 +2125,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.55 -6.6"
+      "position": "0 3.75 -6.6"
     },
     {
       "id": "hindiFOURTH",
@@ -2094,13 +2137,13 @@
         "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "0 2.92 -6.6",
+      "position": "0 3.12 -6.6",
       "arrive": "pop"
     },
     {
       "id": "goatRest",
       "model": "realgoat",
-      "position": "2.2 0.3 -5.2",
+      "position": "1.537 0.42 -6.013",
       "rotation": "0 0 0",
       "scale": "1.2 1.2 1.2",
       "contact": false,
@@ -2109,6 +2152,10 @@
           "run": {
             "clip": "Armature|walk",
             "speed": 1.6
+          },
+          "walk": {
+            "clip": "Armature|walk",
+            "speed": 1.8
           },
           "stand": {
             "clip": "Armature|idle",
@@ -2123,21 +2170,21 @@
           {
             "t": 0,
             "at": [
-              2.2,
-              0.3,
-              -5.2
+              1.537,
+              0.42,
+              -6.013
             ],
-            "yaw": -23,
+            "yaw": -14,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              2.2,
-              0.3,
-              -5.2
+              1.537,
+              0.42,
+              -6.013
             ],
-            "yaw": -23,
+            "yaw": -14,
             "stop": true
           }
         ],
@@ -2150,9 +2197,9 @@
       }
     },
     {
-      "id": "duckFinish",
+      "id": "duckUp",
       "model": "realduck",
-      "position": "4.4 0 -12",
+      "position": "4.393 0 -8.11",
       "rotation": "0 0 0",
       "scale": "2 2 2",
       "contact": false,
@@ -2161,6 +2208,10 @@
           "run": {
             "clip": "walk",
             "speed": 1.8
+          },
+          "walk": {
+            "clip": "walk",
+            "speed": 2
           },
           "stand": {
             "clip": "walk",
@@ -2176,55 +2227,72 @@
           {
             "t": 0,
             "at": [
-              4.4,
+              4.393,
               0,
-              -12
+              -8.11
             ],
-            "yaw": 0
+            "yaw": -28,
+            "stop": true
           },
           {
-            "t": 3.347,
+            "t": 0.7,
             "at": [
-              4.4,
+              4.393,
               0,
-              -7.052
+              -8.11
             ],
-            "yaw": 0,
-            "arc": 0.18
+            "yaw": -28,
+            "stop": true
           },
           {
-            "t": 4.6,
+            "t": 1.6,
             "at": [
-              4.4,
-              0.3,
-              -5.2
+              3.642,
+              0,
+              -6.697
             ],
-            "yaw": -40,
+            "yaw": -28,
+            "stop": true,
+            "arc": 0.4
+          },
+          {
+            "t": 2.5,
+            "at": [
+              2.985,
+              0.42,
+              -5.461
+            ],
+            "yaw": -28,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              4.4,
-              0.3,
-              -5.2
+              2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": -40,
+            "yaw": -28,
             "stop": true
           }
         ],
         "play": [
           {
             "t": 0,
-            "move": "run"
+            "move": "stand"
           },
           {
-            "t": 4.5,
+            "t": 0.7,
+            "move": "run",
+            "fade": 0.2
+          },
+          {
+            "t": 1.5,
             "move": "stand",
-            "fade": 0.4
+            "fade": 0.3
           }
         ],
-        "calls": 5.199999999999999
+        "calls": 5.2
       },
       "sound": "duck.mp3"
     },
@@ -2243,7 +2311,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.55 -6.6"
+      "position": "0 3.75 -6.6"
     },
     {
       "id": "hindiFIFTH",
@@ -2255,13 +2323,13 @@
         "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "0 2.92 -6.6",
+      "position": "0 3.12 -6.6",
       "arrive": "pop"
     },
     {
       "id": "horseHop",
       "model": "realhorse",
-      "position": "-4.4 0.3 -5.2",
+      "position": "-2.985 0.42 -5.461",
       "rotation": "0 0 0",
       "scale": "1 1 1",
       "contact": false,
@@ -2270,6 +2338,10 @@
           "run": {
             "clip": "Skeleton|Walk",
             "speed": 1.9
+          },
+          "walk": {
+            "clip": "Skeleton|Walk",
+            "speed": 1.5
           },
           "stand": {
             "clip": "Skeleton|1 Ilde",
@@ -2284,42 +2356,42 @@
           {
             "t": 0,
             "at": [
-              -4.4,
-              0.3,
-              -5.2
+              -2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": 40,
+            "yaw": 28,
             "stop": true
           },
           {
             "t": 0.9,
             "at": [
-              -4.4,
-              0.3,
-              -5.2
+              -2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": 40,
+            "yaw": 28,
             "stop": true,
             "arc": 0.35
           },
           {
             "t": 1.6,
             "at": [
-              -4.4,
-              0.3,
-              -5.2
+              -2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": 40,
+            "yaw": 28,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              -4.4,
-              0.3,
-              -5.2
+              -2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": 40,
+            "yaw": 28,
             "stop": true
           }
         ],
@@ -2334,7 +2406,7 @@
     {
       "id": "duckHop",
       "model": "realduck",
-      "position": "4.4 0.3 -5.2",
+      "position": "2.985 0.42 -5.461",
       "rotation": "0 0 0",
       "scale": "2 2 2",
       "contact": false,
@@ -2343,6 +2415,10 @@
           "run": {
             "clip": "walk",
             "speed": 1.8
+          },
+          "walk": {
+            "clip": "walk",
+            "speed": 2
           },
           "stand": {
             "clip": "walk",
@@ -2358,42 +2434,42 @@
           {
             "t": 0,
             "at": [
-              4.4,
-              0.3,
-              -5.2
+              2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": -40,
+            "yaw": -28,
             "stop": true
           },
           {
             "t": 2.9,
             "at": [
-              4.4,
-              0.3,
-              -5.2
+              2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": -40,
+            "yaw": -28,
             "stop": true,
             "arc": 0.35
           },
           {
             "t": 3.6,
             "at": [
-              4.4,
-              0.3,
-              -5.2
+              2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": -40,
+            "yaw": -28,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              4.4,
-              0.3,
-              -5.2
+              2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": -40,
+            "yaw": -28,
             "stop": true
           }
         ],
@@ -2420,7 +2496,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-3.1 3.55 -6.6"
+      "position": "-2.9 3.75 -6.6"
     },
     {
       "id": "hindiBestFirst",
@@ -2432,7 +2508,7 @@
         "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "-3.1 2.92 -6.6",
+      "position": "-2.9 3.12 -6.6",
       "arrive": "pop"
     },
     {
@@ -2450,7 +2526,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "3.1 3.55 -6.6"
+      "position": "2.9 3.75 -6.6"
     },
     {
       "id": "hindiBestLast",
@@ -2462,7 +2538,7 @@
         "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "3.1 2.92 -6.6",
+      "position": "2.9 3.12 -6.6",
       "arrive": "pop"
     },
     {
@@ -2472,7 +2548,7 @@
       "castShadow": false,
       "params": {
         "char": "FIRST",
-        "height": 0.34,
+        "height": 0.3,
         "depth": 0.22,
         "drop": 3,
         "color": "#d6332b",
@@ -2480,7 +2556,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-4.4 2.78 -5.4"
+      "position": "-2.985 3 -5.461",
+      "rotation": "0 28 0"
     },
     {
       "id": "hindiAll1",
@@ -2489,11 +2566,12 @@
       "castShadow": false,
       "params": {
         "char": "पहला",
-        "height": 0.32,
+        "height": 0.3,
         "card": "#fff3b0"
       },
-      "position": "-4.4 3.28 -5.4",
-      "arrive": "pop"
+      "position": "-2.985 3.42 -5.461",
+      "arrive": "pop",
+      "rotation": "0 28 0"
     },
     {
       "id": "wordAll2",
@@ -2502,7 +2580,7 @@
       "castShadow": false,
       "params": {
         "char": "SECOND",
-        "height": 0.31,
+        "height": 0.2,
         "depth": 0.22,
         "drop": 3,
         "color": "#1c6fd0",
@@ -2510,7 +2588,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-2.2 2.78 -5.4"
+      "position": "-1.537 3 -6.013",
+      "rotation": "0 14 0"
     },
     {
       "id": "hindiAll2",
@@ -2519,11 +2598,12 @@
       "castShadow": false,
       "params": {
         "char": "दूसरा",
-        "height": 0.32,
+        "height": 0.3,
         "card": "#fff3b0"
       },
-      "position": "-2.2 3.28 -5.4",
-      "arrive": "pop"
+      "position": "-1.537 3.42 -6.013",
+      "arrive": "pop",
+      "rotation": "0 14 0"
     },
     {
       "id": "wordAll3",
@@ -2532,7 +2612,7 @@
       "castShadow": false,
       "params": {
         "char": "THIRD",
-        "height": 0.34,
+        "height": 0.27,
         "depth": 0.22,
         "drop": 3,
         "color": "#2f8f3a",
@@ -2540,7 +2620,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.78 -5.4"
+      "position": "0 3 -6.2",
+      "rotation": "0 0 0"
     },
     {
       "id": "hindiAll3",
@@ -2549,11 +2630,12 @@
       "castShadow": false,
       "params": {
         "char": "तीसरा",
-        "height": 0.32,
+        "height": 0.3,
         "card": "#fff3b0"
       },
-      "position": "0 3.28 -5.4",
-      "arrive": "pop"
+      "position": "0 3.42 -6.2",
+      "arrive": "pop",
+      "rotation": "0 0 0"
     },
     {
       "id": "wordAll4",
@@ -2562,7 +2644,7 @@
       "castShadow": false,
       "params": {
         "char": "FOURTH",
-        "height": 0.31,
+        "height": 0.2,
         "depth": 0.22,
         "drop": 3,
         "color": "#7a3fb0",
@@ -2570,7 +2652,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "2.2 2.78 -5.4"
+      "position": "1.537 3 -6.013",
+      "rotation": "0 -14 0"
     },
     {
       "id": "hindiAll4",
@@ -2579,11 +2662,12 @@
       "castShadow": false,
       "params": {
         "char": "चौथा",
-        "height": 0.32,
+        "height": 0.3,
         "card": "#fff3b0"
       },
-      "position": "2.2 3.28 -5.4",
-      "arrive": "pop"
+      "position": "1.537 3.42 -6.013",
+      "arrive": "pop",
+      "rotation": "0 -14 0"
     },
     {
       "id": "wordAll5",
@@ -2592,7 +2676,7 @@
       "castShadow": false,
       "params": {
         "char": "FIFTH",
-        "height": 0.34,
+        "height": 0.3,
         "depth": 0.22,
         "drop": 3,
         "color": "#e25a00",
@@ -2600,7 +2684,8 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "4.4 2.78 -5.4"
+      "position": "2.985 3 -5.461",
+      "rotation": "0 -28 0"
     },
     {
       "id": "hindiAll5",
@@ -2609,16 +2694,17 @@
       "castShadow": false,
       "params": {
         "char": "पाँचवाँ",
-        "height": 0.32,
+        "height": 0.3,
         "card": "#fff3b0"
       },
-      "position": "4.4 3.28 -5.4",
-      "arrive": "pop"
+      "position": "2.985 3.42 -5.461",
+      "arrive": "pop",
+      "rotation": "0 -28 0"
     },
     {
       "id": "duckRest",
       "model": "realduck",
-      "position": "4.4 0.3 -5.2",
+      "position": "2.985 0.42 -5.461",
       "rotation": "0 0 0",
       "scale": "2 2 2",
       "contact": false,
@@ -2627,6 +2713,10 @@
           "run": {
             "clip": "walk",
             "speed": 1.8
+          },
+          "walk": {
+            "clip": "walk",
+            "speed": 2
           },
           "stand": {
             "clip": "walk",
@@ -2642,21 +2732,21 @@
           {
             "t": 0,
             "at": [
-              4.4,
-              0.3,
-              -5.2
+              2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": -40,
+            "yaw": -28,
             "stop": true
           },
           {
             "t": 40,
             "at": [
-              4.4,
-              0.3,
-              -5.2
+              2.985,
+              0.42,
+              -5.461
             ],
-            "yaw": -40,
+            "yaw": -28,
             "stop": true
           }
         ],
@@ -2700,7 +2790,7 @@
       ]
     },
     {
-      "duration": 11500,
+      "duration": 13000,
       "script": {
         "hi": "एक, दो, तीन... दौड़ो! कौन पहले आएगा?",
         "en": "Ready, steady, go! Who will come first?",
@@ -2748,11 +2838,11 @@
         "standNumber3",
         "standNumber4",
         "standNumber5",
-        "horseFinish",
-        "camelRun3",
-        "donkeyRun3",
-        "goatRun3",
-        "duckRun3",
+        "horseUp",
+        "camelWait",
+        "donkeyWait",
+        "goatWait",
+        "duckWait",
         "wordFIRST",
         "hindiFIRST"
       ]
@@ -2778,10 +2868,10 @@
         "standNumber4",
         "standNumber5",
         "horseRest",
-        "camelFinish",
-        "donkeyRun4",
-        "goatRun4",
-        "duckRun4",
+        "camelUp",
+        "donkeyWait",
+        "goatWait",
+        "duckWait",
         "wordSECOND",
         "hindiSECOND"
       ]
@@ -2808,9 +2898,9 @@
         "standNumber5",
         "horseRest",
         "camelRest",
-        "donkeyFinish",
-        "goatRun5",
-        "duckRun5",
+        "donkeyUp",
+        "goatWait",
+        "duckWait",
         "wordTHIRD",
         "hindiTHIRD"
       ]
@@ -2838,8 +2928,8 @@
         "horseRest",
         "camelRest",
         "donkeyRest",
-        "goatFinish",
-        "duckRun6",
+        "goatUp",
+        "duckWait",
         "wordFOURTH",
         "hindiFOURTH"
       ]
@@ -2868,7 +2958,7 @@
         "camelRest",
         "donkeyRest",
         "goatRest",
-        "duckFinish",
+        "duckUp",
         "wordFIFTH",
         "hindiFIFTH"
       ]
