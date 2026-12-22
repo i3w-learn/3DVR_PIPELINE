@@ -10,6 +10,11 @@
  * it looks small; then the two at once. Then the same again with a ball.
  * Then the title, and a question that sends the child looking round the park.
  *
+ * There are two places on the lawn and no more: the NEAR place, close by on
+ * the left, and the FAR place, down the lawn on the right. They are the same
+ * way round as the two words of the title, and a thing never moves from one
+ * step to the next, so the child is never left looking for it.
+ *
  * The whole lesson is that nothing changes but the distance: the near thing
  * and the far thing are one model at one size. The path, the benches and the
  * fence run across behind the far one, so the eye can tell it is far off and
@@ -32,15 +37,22 @@ import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
 const LESSON = 'math-nur-near-far';
 
 /**
- * Where things stand, and how a word is written over them. A thing alone is
- * straight ahead of the child, near or far; the two together are a little to
- * either side, so that the near one does not stand in front of the far one.
+ * Where things stand, and how a word is written over them. The near thing is
+ * on the left and the far thing on the right, as NEAR and FAR are in the
+ * title over them, and a little to either side of straight ahead, so that
+ * the near one does not stand in front of the far one. A thing shown alone
+ * stands in the same place, and so is still there when the other one comes.
+ *
+ * The far place is where the plain fence is behind it: the sunflowers behind
+ * the fence stand straight ahead of the child, and a dog in front of them
+ * has flowers growing out of its back.
  */
 const park = lawnPlan();
 const plan = {
   ...park,
-  alone: { near: { x: 0, z: -3.7 }, far: { x: 0, z: -9.8 } },
-  both: { near: { x: 1.9, z: -3.8 }, far: { x: -1.7, z: -9.8 } },
+  spot: { near: { x: -1.6, z: -3.8 }, far: { x: 1.6, z: -9.8 } },
+  /** Where the child's eyes are (the park's `start`), to turn each thing the same way towards them. */
+  eye: { x: 0, z: 0.2 },
   word: {
     ...park.word,
     /** The word over the near thing: small letters, because they hang close to the child. */
@@ -77,7 +89,7 @@ const SPIN = 14;
  * and not a speck, ten metres off.
  */
 const THINGS = {
-  dog: { model: 'realdog', tall: 1.15, face: 60, clip: 'Animation', turn: ROCK },
+  dog: { model: 'realdog', tall: 1.15, face: 55, clip: 'Animation', turn: ROCK },
   ball: { model: 'realsoccerball', tall: 0.9, face: 20, turn: SPIN },
 };
 
@@ -107,26 +119,34 @@ const { thing, label, title, ids, strip } = lawnKit({ library, font, plan, words
 // Everything the lesson places.
 const heading = title('Title', TITLE);
 
-// The dog: near and alone, far and alone, and the two at once.
-const dogNear = thing('dogNear', 'dog', plan.alone.near);
-const dogFar = thing('dogFar', 'dog', plan.alone.far);
+/**
+ * A thing in one of the two places, turned so that the child sees the same
+ * side of it there as in the other place. The near place is well to the
+ * left and the far one a little to the right: two dogs turned alike on the
+ * lawn would be seen one from the front and one from the side, and would not
+ * look like the same dog.
+ */
+function stand(id, name, where) {
+  const spot = plan.spot[where];
+  const toChild = (Math.atan2(plan.eye.x - spot.x, plan.eye.z - spot.z) * 180) / Math.PI;
+  return thing(id, name, spot, { rotation: `0 ${Math.round(toChild + (THINGS[name].face ?? 0))} 0` });
+}
+
+// The dog, near and far: each is shown alone and then the two at once.
+const dogNear = stand('dogNear', 'dog', 'near');
+const dogFar = stand('dogFar', 'dog', 'far');
 const dogNearWord = label('DogNear', 'near', dogNear);
 const dogFarWord = label('DogFar', 'far', dogFar);
-const dogNearToo = thing('dogNearToo', 'dog', plan.both.near);
-const dogFarToo = thing('dogFarToo', 'dog', plan.both.far);
-const dogNearTooWord = label('DogNearToo', 'near', dogNearToo);
-const dogFarTooWord = label('DogFarToo', 'far', dogFarToo);
 
-// The ball: near first, then the far one as well.
-const ballNear = thing('ballNear', 'ball', plan.both.near);
-const ballFar = thing('ballFar', 'ball', plan.both.far);
+// The ball, in the same two places: near first, then the far one as well.
+const ballNear = stand('ballNear', 'ball', 'near');
+const ballFar = stand('ballFar', 'ball', 'far');
 const ballNearWord = label('BallNear', 'near', ballNear);
 const ballFarWord = label('BallFar', 'far', ballFar);
 
 const placed = [
   ...heading,
   dogNear, ...dogNearWord, dogFar, ...dogFarWord,
-  dogNearToo, ...dogNearTooWord, dogFarToo, ...dogFarTooWord,
   ballNear, ...ballNearWord, ballFar, ...ballFarWord,
 ];
 const objects = strip(placed);
@@ -138,7 +158,7 @@ const { steps, add: step } = stepsFor(LESSON, tables, old);
 // "Hello kids!": the title, and the same dog near and far to say what the words mean.
 step(
   { en: 'Hello kids! Today we will learn near and far.', hi: 'नमस्ते बच्चो! आज हम पास और दूर सीखेंगे।' },
-  LENGTH.hello, { show: ids([...heading, dogNearToo, dogFarToo]) },
+  LENGTH.hello, { show: ids([...heading, dogNear, dogFar]) },
 );
 
 // The dog, near.
@@ -147,7 +167,7 @@ step(
   LENGTH.one, { show: ids([dogNear, ...dogNearWord]) },
 );
 
-// The same dog, far: straight ahead where the near one stood, and small.
+// The same dog, far: down the lawn, and small.
 step(
   { en: 'Now the dog is far. It looks small.', hi: 'अब कुत्ता दूर है। वह छोटा दिखता है।' },
   LENGTH.both, { show: ids([dogFar, ...dogFarWord]) },
@@ -156,7 +176,7 @@ step(
 // The two at once, each under its word.
 step(
   { en: 'This dog is near. That dog is far.', hi: 'यह कुत्ता पास है। वह कुत्ता दूर है।' },
-  LENGTH.both, { show: ids([dogNearToo, ...dogNearTooWord, dogFarToo, ...dogFarTooWord]) },
+  LENGTH.both, { show: ids([dogNear, ...dogNearWord, dogFar, ...dogFarWord]) },
 );
 
 // Another thing: the ball, near…
@@ -174,7 +194,7 @@ step(
 // The end: the title again over the two dogs, and a question that sends the child looking round the park.
 step(
   { en: 'Near, and far. Now look around you. What is near? What is far?', hi: 'पास, और दूर। अब अपने आस-पास देखो। क्या पास है? क्या दूर है?' },
-  LENGTH.bye, { show: ids([...heading, dogNearToo, dogFarToo]) },
+  LENGTH.bye, { show: ids([...heading, dogNear, dogFar]) },
 );
 
 const lesson = {
@@ -187,6 +207,7 @@ const lesson = {
     'Near and far on the park lawn. "Hello kids!" first, under the two words. Then a dog near the child (NEAR), the same dog far down the lawn (FAR), where it looks small, and the two at once; ' +
     'then a ball near, and the same ball far; then the title again and a question that sends the child looking round the park. ' +
     'NEAR is always orange and FAR always purple. The near thing and the far thing are one model at one size: only the distance changes. ' +
+    'The near thing is always on the left and the far thing on the right, as the two words are in the title, and a thing shown alone stands where it stands when both are shown. ' +
     'The word FAR is written more than twice as large as the word NEAR and still looks a little smaller, as the far dog does. The dog and the ball are much bigger than life so that the far one can still be seen. ' +
     'Words and layout both come from tools/build/nearfar.js: change them there.',
   budget: BUDGET,
