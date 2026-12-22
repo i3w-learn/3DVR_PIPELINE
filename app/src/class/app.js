@@ -53,7 +53,7 @@ const state = {
   dismissed: new Set(), // lost-connection warnings the teacher has closed, as "id@seen"
   watching: null, // the headset whose view the lesson picture shows, or null for the teacher's own
   pointing: false, // the next tap on the lesson picture marks where the children should look
-  pointedAt: 0, // when she last did, to say so for a moment
+  pointedAt: -Infinity, // when she last did, to say so for a moment
   alone: false, // Play was tapped with no headset connected, and she has been told
   volume: SAFE_MAX,
   grade: remembered('class.grade'), // which class's lessons the library shows: nur, lkg, ukg or demo
@@ -324,7 +324,7 @@ const SCREENS = {
     update() {
       const play = state.play;
       const info = teacher()?.info();
-      const now = Date.now();
+      const now = performance.now();
       const playing = Boolean(info?.started && !info.paused && !info.over);
       if (playing) play.watched += now - play.last;
       play.last = now;
@@ -393,7 +393,7 @@ const SCREENS = {
       const point = document.getElementById('point');
       point.disabled = !info?.started || info.over;
       if (point.disabled) state.pointing = false;
-      const shown = Date.now() - state.pointedAt < 2500;
+      const shown = performance.now() - state.pointedAt < 2500;
       point.toggleAttribute('data-done', shown);
       setHtml(point, shown ? `${icon('check')}<span>${t('pointed')}</span>` : `${icon('target')}<span>${t('pointMode')}</span>`);
       const tap = document.getElementById('tap');
@@ -475,7 +475,7 @@ const SCREENS = {
         </div>
       </div>`,
     update() {
-      const left = Math.max(0, state.rest.until - Date.now());
+      const left = Math.max(0, state.rest.until - performance.now());
       document.getElementById('left').textContent = clock(left);
       document.getElementById('ring').style.setProperty('--left', left / REST_MS);
       // The clock is advice, not a lock: the teacher knows her class, and
@@ -527,17 +527,17 @@ function lessonAddress() {
 }
 
 function startPlayer() {
-  state.play = { watched: 0, last: Date.now(), warned: false, leaving: false };
+  state.play = { watched: 0, last: performance.now(), warned: false, leaving: false };
   state.watching = null;
   state.pointing = false;
-  state.pointedAt = 0;
+  state.pointedAt = -Infinity;
   state.alone = false;
   show('player');
 }
 
 function startRest(lessonMs) {
   state.rest = {
-    until: Date.now() + REST_MS,
+    until: performance.now() + REST_MS,
     lesson: lessonName(state.picked),
     minutes: Math.max(1, Math.round((state.play?.watched ?? lessonMs) / 60000)),
     headsets: state.room.readyCount,
@@ -591,7 +591,7 @@ const ACTIONS = {
     const box = target.getBoundingClientRect();
     const at = teacher()?.pointAt?.((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height);
     state.pointing = false;
-    if (at) state.pointedAt = Date.now();
+    if (at) state.pointedAt = performance.now();
   },
   pick({ lesson }) {
     state.picked = state.lessons.find((l) => l.lesson === lesson) ?? state.picked;
