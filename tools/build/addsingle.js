@@ -89,10 +89,13 @@ for (const { a, b, thing } of SUMS) {
   const second = bottom.map((box) => kit.thing(thing, box));
   const firstLit = top.map((box, i) => kit.lit(box, i + 1, FIRST));
 
-  // "Count these first — 2."
+  // "Count these first — 2." Nothing is ringed, here or in the next step: in
+  // number land a ring lies on the floor, so the ring round the last thing
+  // counted was a yellow hoop on the floorboards under the board, well below
+  // the thing it was for. Each thing is marked where it stands, by its lit box
+  // and its count.
   step(SAY.first(a), LENGTH.count, {
     show: [kit.cover, ...kit.written.first(a), ...first, ...firstLit],
-    highlight: first[a - 1],
   });
 
   // "Now count these — 3."
@@ -101,7 +104,6 @@ for (const { a, b, thing } of SUMS) {
       kit.cover, ...kit.written.first(a), ...kit.written.second('plus', b),
       ...first, ...firstLit, ...second, ...bottom.map((box, i) => kit.lit(box, i + 1, SECOND)),
     ],
-    highlight: second[b - 1],
   });
 
   // "2 and 3 together make 5.": counted straight through, the top row and then the bottom.
