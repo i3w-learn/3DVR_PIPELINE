@@ -13,7 +13,16 @@
  * stand of three shelves, where people leave their shoes before going up to
  * the temple. A cat jumps up onto the TOP shelf; a pair of chappals is put on
  * the MIDDLE shelf; a pair of shoes on the BOTTOM shelf. Each goes there as
- * the voice says it.
+ * the voice says it, and its name comes to stand beside its own shelf, with
+ * an arrow to the shelf: TOP level with the top shelf, MIDDLE with the
+ * middle one, BOTTOM with the bottom one. A name that has been said stays, so
+ * at the end the three names stand one above the other as the shelves do.
+ *
+ * (Until 22 December 2026 each name hung in the air over the whole stand, one
+ * at a time: the word BOTTOM was the highest thing in the picture, and
+ * nothing but the voice tied a name to its shelf. The stand also stood so
+ * near that its bottom shelf was at the very foot of what the child sees,
+ * and the flats across the river stood right behind the cat.)
  *
  * Part 2, BEFORE, AFTER, BETWEEN: three boats tied side by side carry the
  * numbers 4, 5 and 6 on boards at their bows. "Which number comes before 5?"
@@ -32,7 +41,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
+import { letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
 import { signs } from '../lib/nature.js';
 import { LIBRARY_FILE, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at, n3 } from '../lib/shelf.js';
@@ -49,7 +58,8 @@ const round = (v) => Number(v.toFixed(3));
 /** Where the landing meets the water, and the foot of the three flights of steps. */
 const EDGE = -6.5;
 const BACK = 2.6;
-const SIDE = 9;
+/** `SIDE` is how far to each side the landing runs before the side steps begin: far enough that from where the child sits only the open landing and the river are seen ahead. Nearer, the ends of the side steps stood in view at both edges and looked like two stepped pyramids. */
+const SIDE = 15;
 const STEPS = { steps: 10, rise: 0.3, run: 0.55 };
 const TOP_Y = STEPS.steps * STEPS.rise;
 const TOP_FROM = STEPS.steps * STEPS.run;
@@ -89,13 +99,15 @@ const props = [
   { model: need('realclaypot'), position: '6.9 0 -3.9', rotation: '0 50 0', scale: '1.3 1.3 1.3', contact: false },
   { model: need('realclaypot'), position: '6.0 0 -3.7', rotation: '0 110 0', scale: '1.1 1.1 1.1', contact: false },
   { model: need(BOATS.model), position: at(-10.5, 0, -14), rotation: '0 35 0', contact: false },
-  // The far bank, across the river in the haze: a town of old houses and flats, so the water is a river and not the sea.
-  { model: need('realflatsfive'), position: '-38 0 -82', contact: false, castShadow: false },
-  { model: need('realoldhouse'), position: '-14 0 -74', contact: false, castShadow: false },
-  { model: need('realflatsfive'), position: '8 0 -84', rotation: '0 8 0', contact: false, castShadow: false },
-  { model: need('realoldhouse'), position: '26 0 -73', rotation: '0 -10 0', contact: false, castShadow: false },
-  { model: need('realflatsfive'), position: '50 0 -86', rotation: '0 -14 0', contact: false, castShadow: false },
-  { model: need(BOATS.model), position: at(11.5, 0, -19), rotation: '0 -60 0', contact: false },
+  // The far bank, across the river and well into the haze: a town of old houses and flats, so the water is a river and not the sea.
+  // Half as far again as it first stood: there it was as bright as the things on the stand and stood right behind the cat and the numbers.
+  { model: need('realflatsfive'), position: '-57 0 -123', contact: false, castShadow: false },
+  { model: need('realoldhouse'), position: '-21 0 -111', contact: false, castShadow: false },
+  { model: need('realflatsfive'), position: '12 0 -126', rotation: '0 8 0', contact: false, castShadow: false },
+  { model: need('realoldhouse'), position: '39 0 -110', rotation: '0 -10 0', contact: false, castShadow: false },
+  { model: need('realflatsfive'), position: '75 0 -129', rotation: '0 -14 0', contact: false, castShadow: false },
+  // The second boat is out to the left too: on the right it lay behind the names beside the stand.
+  { model: need(BOATS.model), position: at(-19, 0, -21), rotation: '0 -60 0', contact: false },
 ];
 
 const stage = {
@@ -122,21 +134,30 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /** Where a name hangs: over the shoe stand, clear above the cat on its top shelf and the boats behind it. */
 const WHERE = {
-  word: { x: 0, y: 2.85, z: -3.6, most: 0.5, widest: 3.6 },
-  hindi: { y: 2.34, height: 0.36 },
+  word: { x: 0, y: 3.27, z: -3.6, most: 0.5, widest: 3.6 },
+  hindi: { y: 2.76, height: 0.36 },
 };
 
 /** Ink for the names. None is yellow: the card under them is. */
 const INK = { title: '#7b2fb5', top: '#d6332b', middle: '#1c5fc0', bottom: '#2f8f3a', numbers: '#b4531c', before: '#c2185b', after: '#00756b', between: '#6a3d9a' };
 
-/** The shoe stand, near the child and well bigger than life: at its real size the three shelves and the shoes on them were too small to tell apart from the child's seat. */
-const RACK = { z: -1.9, scale: 1.75 };
+/**
+ * The shoe stand, well bigger than life: at its real size the three shelves
+ * and the shoes on them were too small to tell apart from the child's seat.
+ * Three metres off, so the whole of it, feet and all, is in what the child
+ * sees, and a little to the left, so the three names fit beside it on the
+ * right. Its top shelf is above a seated child's eyes, its middle shelf about
+ * level with them and its bottom shelf below them.
+ */
+const RACK = { x: -0.5, z: -2.8, scale: 2.2 };
+/** How much bigger the stand is than it was first made (1.75): what lies on it is set out by the same. */
+const GROWN = RACK.scale / 1.75;
 const RH = round(library.realshoerack.height * RACK.scale);
 /** The top of each shelf's slats, as a share of the stand's height (measured from the model). */
 const SHELF = { top: round(RH * 0.985), middle: round(RH * 0.665), bottom: round(RH * 0.345) };
 
 /** How big each thing is made, as a share of its own size, to match the stand. */
-const SIZE = { cat: 1.45, chappal: RACK.scale * 1.3, shoes: RACK.scale * 1.15 };
+const SIZE = { cat: 1.8, chappal: RACK.scale * 1.3, shoes: RACK.scale * 1.15 };
 /** The chappals and shoes lie tipped up towards the child on their shelves: flat, they are seen edge on and are only a line. */
 const TIP = 32;
 
@@ -160,16 +181,16 @@ const objects = [];
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 
 /* The shoe stand and what goes on it. */
-const rack = { id: 'rack', model: need('realshoerack'), contact: false, position: at(0, 0, RACK.z), scale: s3(RACK.scale) };
+const rack = { id: 'rack', model: need('realshoerack'), contact: false, position: at(RACK.x, 0, RACK.z), scale: s3(RACK.scale) };
 
 /** Where each thing rests, waiting on the landing, and where it sits on the stand. */
 const SPOT = {
-  // The cat sits at the left end of the top shelf, so the name card over the stand is not behind its head.
-  cat: { wait: [-1.8, 0, -2.9], home: [-0.5, SHELF.top, RACK.z], yaw: 20, waitYaw: 60 },
-  chappal: { wait: [1.5, 0, -2.6], home: [0.0, SHELF.middle + 0.03, RACK.z + 0.02], yaw: 0 },
-  shoes: { wait: [2.1, 0, -3.1], home: [-0.32, SHELF.bottom + 0.03, RACK.z + 0.02], yaw: 10 },
+  // The cat sits in the middle of the top shelf (the names stand beside the stand now, not over it).
+  cat: { wait: [round(RACK.x - 2.1), 0, -3.5], home: [RACK.x, SHELF.top, RACK.z], yaw: 15, waitYaw: 60 },
+  chappal: { wait: [1.2, 0, -2.7], home: [RACK.x, SHELF.middle + 0.03, RACK.z + 0.02], yaw: 0 },
+  shoes: { wait: [1.95, 0, -3.2], home: [round(RACK.x - 0.32 * GROWN), SHELF.bottom + 0.03, RACK.z + 0.02], yaw: 10 },
 };
-const shoes2 = [0.36, SHELF.bottom + 0.03, RACK.z + 0.02];
+const shoes2 = [round(RACK.x + 0.36 * GROWN), SHELF.bottom + 0.03, RACK.z + 0.02];
 
 const thing = (id, model, where, yaw, size, more = {}) => ({
   id, model: need(model), contact: false, position: at(...where), rotation: `0 ${yaw} 0`, scale: s3(size), ...more,
@@ -219,6 +240,43 @@ const title = sign('Title', HELLO.word, HELLO.hindi, HELLO.ink);
 objects.push(rack, ...title, ...waiting);
 step(HELLO.say, 8000, { show: [rack.id, ...ids(title), ...ids(waiting)] });
 
+/* ---- The names beside the shelves. ---- */
+/**
+ * Each of the three names stands on the right of the stand, level with the
+ * shelf it names, its Hindi card under it and an arrow from it to the shelf.
+ * `tall` is how tall its letters are, `card` its Hindi card, `gap` the space
+ * between the stand and the arrow's tip, `arrow` how long the arrow is.
+ */
+const TAG = { tall: 0.2, card: 0.16, gap: 0.12, arrow: 0.42 };
+const RACK_RIGHT = round(RACK.x + (library.realshoerack.width * RACK.scale) / 2);
+const TAG_LEFT = round(RACK_RIGHT + TAG.gap + TAG.arrow + 0.14);
+/** A name's letters stand a quarter of a metre above its shelf and its card just above the shelf: the two keep together, with clear air before the name of the shelf above. */
+const tagOf = signs(font, { word: { x: TAG_LEFT, y: 0.26, z: RACK.z, most: TAG.tall, widest: 4 }, hindi: { y: 0.04, height: TAG.card } });
+/** How wide a word is, its letters `tall` high. */
+const wideAt = (word, tall) => tall / letterHeight(font, word, Infinity, 1);
+/**
+ * A name beside its shelf, `level` metres up. The three begin at the same
+ * place on the left, so they stand in a column. `kept` is the same name in a
+ * later step: it is simply there, and does not drop in again.
+ */
+function tag(key, word, hindi, ink, level, kept) {
+  const made = tagOf(kept ? `${key}Kept` : key, word, hindi, ink, { x: round(wideAt(word, TAG.tall) / 2), y: level });
+  for (const one of made) {
+    // Thin letters: at this size thick ones ran into each other and MIDDLE could not be read.
+    if (one.build === 'letter3d') Object.assign(one.params, { float: false, depth: 0.035, drop: kept ? 0 : 1.2 });
+    else if (kept) delete one.arrive;
+  }
+  const arrow = {
+    id: `arrow${key}${kept ? 'Kept' : ''}`, build: 'partarrow', contact: false, castShadow: false,
+    params: { length: TAG.arrow, from: 0, color: ink, nudge: kept ? 0 : 0.16 },
+    position: at(round(RACK_RIGHT + TAG.gap), round(level + 0.27), RACK.z),
+  };
+  return [...made, arrow];
+}
+const LEVEL = { Top: SHELF.top, Middle: SHELF.middle, Bottom: SHELF.bottom };
+/** The names already said, standing beside their shelves. */
+const said = [];
+
 /* ---- Steps 2-4: each thing goes to its shelf. ---- */
 const PARTS = [
   {
@@ -226,7 +284,7 @@ const PARTS = [
     say: { en: 'The cat jumps up. Now the cat is on the top shelf. Top!', hi: 'बिल्ली ऊपर कूदी। अब बिल्ली सबसे ऊपर वाले खाने पर है। ऊपर!' },
     mover: () => thing('catJump', 'realcat', SPOT.cat.wait, SPOT.cat.waitYaw, SIZE.cat, {
       ...CAT_CLIP,
-      perform: { path: goes(SPOT.cat.wait, SPOT.cat.home, 0.4, SPOT.cat.yaw, { via: [-1.35, 0, RACK.z + 0.3], arc: 0.7, time: 0.7 }) },
+      perform: { path: goes(SPOT.cat.wait, SPOT.cat.home, 0.4, SPOT.cat.yaw, { via: [round(RACK.x - 1.5), 0, RACK.z + 0.3], arc: 0.8, time: 0.8 }) },
     }),
     before: [], after: ['chappalWait', 'shoesWait'],
   },
@@ -249,11 +307,14 @@ const PARTS = [
 ];
 objects.push(...Object.values(resting));
 for (const part of PARTS) {
-  const label = sign(part.key, part.word, part.hindi, part.ink);
+  const label = tag(part.key, part.word, part.hindi, part.ink, LEVEL[part.key], false);
   const mover = part.mover();
   objects.push(...label, mover);
   const more = part.key === 'Bottom' ? [resting.shoes2.id] : [];
-  step(part.say, 9000, { show: [rack.id, ...ids(label), mover.id, ...part.before, ...part.after, ...more] });
+  step(part.say, 9000, { show: [rack.id, ...ids(said), ...ids(label), mover.id, ...part.before, ...part.after, ...more] });
+  const stays = tag(part.key, part.word, part.hindi, part.ink, LEVEL[part.key], true);
+  objects.push(...stays);
+  said.push(...stays);
 }
 
 /* ---- Step 5: all three again, each swelling as it is named. ---- */
@@ -262,12 +323,12 @@ const ALL = {
   beats: { cat: 0.5, chappal: 2.0, shoes: 3.7 },
 };
 {
-  const label = sign('All', HELLO.word, HELLO.hindi, HELLO.ink);
+  // The three names stand beside their shelves, and each thing swells as its shelf is named.
   const catPop = thing('catPop', 'realcat', SPOT.cat.home, SPOT.cat.yaw, SIZE.cat, { ...CAT_CLIP, perform: { path: pop(SPOT.cat.home, ALL.beats.cat, { yaw: SPOT.cat.yaw }) } });
   const chappalPop = thing('chappalPop', 'realchappal', SPOT.chappal.home, SPOT.chappal.yaw, SIZE.chappal, { perform: { path: pop(SPOT.chappal.home, ALL.beats.chappal, { big: 1.5, yaw: SPOT.chappal.yaw, pitch: TIP }) } });
   const shoesPop = thing('shoesPop', 'realshoes', SPOT.shoes.home, SPOT.shoes.yaw, SIZE.shoes, { perform: { path: pop(SPOT.shoes.home, ALL.beats.shoes, { big: 1.4, yaw: SPOT.shoes.yaw, pitch: TIP }) } });
-  objects.push(...label, catPop, chappalPop, shoesPop);
-  step(ALL.say, 10000, { show: [rack.id, ...ids(label), catPop.id, chappalPop.id, shoesPop.id, resting.shoes2.id] });
+  objects.push(catPop, chappalPop, shoesPop);
+  step(ALL.say, 10000, { show: [rack.id, ...ids(said), catPop.id, chappalPop.id, shoesPop.id, resting.shoes2.id] });
 }
 
 /* ---- Part 2: the boats with numbers. ---- */
@@ -322,12 +383,12 @@ for (const ask of ASK) {
   step(ask.say, 9000, { show: [...ids(boats), ...ids(label), answer.id, ...ids(others)] });
 }
 
-/* ---- Step 10: well done. The stand with everything on it; the boats behind without their numbers, which the stand would half hide. ---- */
+/* ---- Step 10: well done. The stand with everything on it and the three names beside it. No boats: two of the three would lie behind the stand, dark shapes among the shoes. ---- */
 {
   const say = { en: 'Well done, kids! Top, middle, bottom. Before, after, between.', hi: 'शाबाश बच्चो! ऊपर, बीच, नीचे। पहले, बाद में, बीच में।' };
   const label = sign('Bye', 'WELL DONE', 'शाबाश', INK.title);
   objects.push(...label);
-  step(say, 8500, { show: [rack.id, ...ids(label), resting.cat.id, resting.chappal.id, resting.shoes.id, resting.shoes2.id, ...ids(boats)] });
+  step(say, 8500, { show: [rack.id, ...ids(label), ...ids(said), resting.cat.id, resting.chappal.id, resting.shoes.id, resting.shoes2.id] });
 }
 
 /** The checker allows a place four different models; a ghat is known by more. */
@@ -346,7 +407,7 @@ const lesson = {
   stage: STAGE,
   notes:
     'Top, middle and bottom on a wooden shoe stand at the foot of a river ghat, then before, after and between on three boats numbered 4, 5 and 6. "Hello kids!" first. ' +
-    'A cat jumps up onto the TOP shelf; chappals go on the MIDDLE shelf; shoes on the BOTTOM shelf; then all three again, each swelling as it is named. ' +
+    'A cat jumps up onto the TOP shelf; chappals go on the MIDDLE shelf; shoes on the BOTTOM shelf; each name comes to stand beside its own shelf with an arrow to it, and stays, so the three names end one above the other as the shelves do; then all three again, each swelling as it is named. ' +
     'Then the boats: 4, 5, 6 read out, then BEFORE 5 (the 4 jumps up and stays big), AFTER 5 (the 6), BETWEEN 4 and 6 (the 5). ' +
     'Covers the sheet\'s LKG Maths "Top, middle and bottom" and "Before, after, between". When each thing moves is written in tools/build/topmiddle.js, to the pace of the voice: change it there.',
   budget: BUDGET,
