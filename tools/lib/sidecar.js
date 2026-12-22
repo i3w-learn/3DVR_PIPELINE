@@ -97,6 +97,8 @@ export async function readSidecar(id) {
     yaw: data.yaw ?? 0,
     // Degrees about X, applied before yaw: lays down what was modelled on end.
     pitch: data.pitch ?? 0,
+    // Degrees about Z, applied before pitch: straightens what was posed askew.
+    roll: data.roll ?? 0,
     // Clips a lesson will actually play. Everything else is dropped, which is
     // the difference between a 1.6 MB cow and a 0.3 MB one. null keeps all.
     keepClips: Array.isArray(data.keepClips) ? data.keepClips : null,
@@ -115,11 +117,18 @@ export async function readSidecar(id) {
     dropNodes: Array.isArray(data.dropNodes) ? data.dropNodes : null,
     // The other way round: the only meshes to keep, by exact node name.
     keepNodes: Array.isArray(data.keepNodes) ? data.keepNodes : null,
+    // Loose pieces of one mesh, chosen by where they are. See subset.js.
+    keepPieces: data.keepPieces && typeof data.keepPieces === 'object' ? data.keepPieces : null,
+    // Materials that drop their texture and take their palette colour alone.
+    plain: Array.isArray(data.plain) ? data.plain : null,
     // Another id's download to read from — sixteen fruits come out of one pack.
     from: typeof data.from === 'string' ? data.from : null,
     /** Collapse a static model's many meshes into one per material. */
     join: data.join === true,
     inPlace: Array.isArray(data.inPlace) ? data.inPlace : null,
+    // A walk baked as one morph frame per tick (the desert tortoise has 99): keep
+    // every Nth frame and drop their normals. See thinMorphs in tools/lib/clips.js.
+    morphEvery: Number.isInteger(data.morphEvery) && data.morphEvery > 1 ? data.morphEvery : null,
     // Degrees below horizontal to hang a T-posed figure's arms at; ~72 is relaxed.
     armsDown: typeof data.armsDown === 'number' ? data.armsDown : null,
     // Fraction of a tree's leaf cards to keep, for a copy only ever seen from far off.

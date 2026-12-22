@@ -1,63 +1,59 @@
 {
   "id": "evs-nur-school-visit",
-  "template": "explore",
-  "stage": "school",
+  "template": "identify",
+  "stage": "anganwadi",
   "stageOverride": {},
+  "notes": "A visit, not a quiz: the child is carried slowly from the gate, up the yard, to the door and into the classroom, and the school is alive round them (app/src/builders/schoollife.js). The four places the child stops are STOPS in app/src/builders/school-plan.js, and the step lengths here are LENGTHS there: change one and change the other. Steps 3 to 7 have no recorded voice yet; the teacher reads them aloud until they are recorded.",
+  "ride": {
+    "pace": 0.7,
+    "ease": 2.5,
+    "bob": 0
+  },
+  "budget": {
+    "distinctProps": 5,
+    "why": "A village school yard is a few kinds of thing, each used once or twice: a mango tree, the far trees of the village, and two village houses over the wall. All are light (the heaviest is the mango tree at 4,300 triangles). The school, the children, the teacher, the swing and the sparrows are drawn by builders and download nothing."
+  },
   "objects": [
     {
       "id": "school",
-      "build": "building",
-      "position": "0 0 -26",
+      "build": "anganwadi",
+      "position": "0 0 -17",
       "rotation": "0 0 0",
-      "params": {
-        "floors": 3,
-        "width": 20,
-        "depth": 10,
-        "windows": 7,
-        "veranda": true,
-        "sign": "ANGANWADI KENDRA",
-        "wall": "#efe9dc",
-        "trim": "#6b2340",
-        "roof": "#d8d2c4",
-        "glass": "#7fa8c4"
-      },
-      "audio": "school_about.mp3",
-      "script": {
-        "en": "This is our school. We come here to learn and play.",
-        "hi": "यह हमारा स्कूल है। हम यहाँ सीखने और खेलने आते हैं।",
-        "mr": "ही आपली शाळा आहे. आपण इथे शिकायला आणि खेळायला येतो.",
-        "or": "ଏହା ଆମର ବିଦ୍ୟାଳୟ। ଆମେ ଏଠାରେ ଶିଖିବାକୁ ଓ ଖେଳିବାକୁ ଆସୁ।"
+      "contact": false,
+      "name": {
+        "en": "School",
+        "hi": "स्कूल"
       }
     },
     {
-      "id": "kitchen",
-      "build": "building",
-      "position": "-15 0 -22",
-      "rotation": "0 30 0",
-      "params": {
-        "floors": 1,
-        "width": 8,
-        "depth": 7,
-        "windows": 3,
-        "veranda": false,
-        "sign": "",
-        "wall": "#e6dccb",
-        "trim": "#8a6a45",
-        "roof": "#c9c0b0",
-        "glass": "#8fb4cc"
-      },
-      "audio": "kitchen_about.mp3",
-      "script": {
-        "en": "This is the kitchen. Our hot meal is cooked here.",
-        "hi": "यह रसोई है। यहाँ हमारा गरम खाना बनता है।",
-        "mr": "हे स्वयंपाकघर आहे. इथे आपलं गरम जेवण शिजतं.",
-        "or": "ଏହା ରୋଷେଇ ଘର। ଏଠାରେ ଆମର ଗରମ ଖାଦ୍ୟ ରନ୍ଧା ହୁଏ।"
+      "id": "didi",
+      "build": "schoolteacher",
+      "position": "1.6 0 -16.1",
+      "rotation": "0 0 0",
+      "contact": false,
+      "name": {
+        "en": "Teacher",
+        "hi": "दीदी"
       }
+    },
+    {
+      "id": "board",
+      "build": "schoolboard",
+      "position": "0 0 -24.79",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "name": {
+        "en": "Blackboard",
+        "hi": "ब्लैकबोर्ड"
+      },
+      "labelAt": "0 2.55 -24.7"
     }
   ],
   "steps": [
     {
-      "duration": 30000,
+      "duration": 14000,
+      "stand": "0 0 0",
       "script": {
         "hi": "यह हमारा स्कूल है। चारों तरफ़ देखो। तुम्हें क्या-क्या दिखता है?",
         "en": "This is our school. Look all around. What can you see?",
@@ -67,7 +63,9 @@
       "audio": "evs-nur-school-visit-s01.mp3"
     },
     {
-      "duration": 30000,
+      "duration": 16000,
+      "stand": "0 0 -6.5",
+      "highlight": "school",
       "script": {
         "hi": "स्कूल की बड़ी इमारत को देखो। हम यहाँ पढ़ने और खेलने आते हैं।",
         "en": "Look at the big school building. We come here to learn and to play.",
@@ -75,6 +73,58 @@
         "or": "ସ୍କୁଲର ବଡ଼ କୋଠାକୁ ଦେଖ। ଆମେ ଏଠାକୁ ପଢ଼ିବାକୁ ଓ ଖେଳିବାକୁ ଆସୁ।"
       },
       "audio": "evs-nur-school-visit-s02.mp3"
+    },
+    {
+      "duration": 12000,
+      "stand": "0 0 -6.5",
+      "script": {
+        "en": "Our friends are playing in the yard. One is on the swing. Two are playing with a ball.",
+        "hi": "हमारे दोस्त आँगन में खेल रहे हैं। एक झूले पर है। दो गेंद से खेल रहे हैं।",
+        "mr": "आपले मित्र अंगणात खेळत आहेत. एक झोक्यावर आहे. दोघं चेंडूने खेळत आहेत.",
+        "or": "ଆମ ସାଙ୍ଗମାନେ ଅଗଣାରେ ଖେଳୁଛନ୍ତି। ଜଣେ ଦୋଳିରେ ଅଛି। ଦୁଇ ଜଣ ବଲ୍ ଖେଳୁଛନ୍ତି।"
+      }
+    },
+    {
+      "duration": 17000,
+      "stand": "0 0 -13.4",
+      "highlight": "didi",
+      "script": {
+        "en": "Look, Didi is at the door. She says: Namaste! Come in.",
+        "hi": "देखो, दीदी दरवाज़े पर हैं। वे कहती हैं: नमस्ते! अंदर आओ।",
+        "mr": "बघा, ताई दारात उभ्या आहेत. त्या म्हणतात: नमस्ते! आत या.",
+        "or": "ଦେଖ, ଦିଦି କବାଟ ପାଖରେ ଅଛନ୍ତି। ସେ କହୁଛନ୍ତି: ନମସ୍କାର! ଭିତରକୁ ଆସ।"
+      }
+    },
+    {
+      "duration": 14000,
+      "stand": "0 0 -19.3",
+      "script": {
+        "en": "This is our classroom. Our friends are sitting in a circle on the mat.",
+        "hi": "यह हमारी कक्षा है। हमारे दोस्त दरी पर गोल घेरे में बैठे हैं।",
+        "mr": "हा आपला वर्ग आहे. आपले मित्र सतरंजीवर गोल करून बसले आहेत.",
+        "or": "ଏହା ଆମ ଶ୍ରେଣୀଗୃହ। ଆମ ସାଙ୍ଗମାନେ ସତରଞ୍ଜି ଉପରେ ଗୋଲ ହୋଇ ବସିଛନ୍ତି।"
+      }
+    },
+    {
+      "duration": 12000,
+      "stand": "0 0 -19.3",
+      "highlight": "board",
+      "script": {
+        "en": "Look at the blackboard. It has letters and numbers. There are toys and books too.",
+        "hi": "ब्लैकबोर्ड को देखो। उस पर अक्षर और अंक लिखे हैं। यहाँ खिलौने और किताबें भी हैं।",
+        "mr": "फळ्याकडे बघा. त्यावर अक्षरं आणि अंक लिहिले आहेत. इथे खेळणी आणि पुस्तकंही आहेत.",
+        "or": "କଳାପଟାକୁ ଦେଖ। ସେଥିରେ ଅକ୍ଷର ଓ ସଂଖ୍ୟା ଲେଖା ଅଛି। ଏଠାରେ ଖେଳନା ଓ ବହି ମଧ୍ୟ ଅଛି।"
+      }
+    },
+    {
+      "duration": 12000,
+      "stand": "0 0 -19.3",
+      "script": {
+        "en": "We sing, we learn and we play together. We love our school!",
+        "hi": "हम साथ मिलकर गाते हैं, सीखते हैं और खेलते हैं। हमें अपना स्कूल बहुत प्यारा है!",
+        "mr": "आपण सगळे मिळून गातो, शिकतो आणि खेळतो. आपली शाळा आपल्याला खूप आवडते!",
+        "or": "ଆମେ ସବୁ ମିଶି ଗାଉ, ଶିଖୁ ଓ ଖେଳୁ। ଆମ ସ୍କୁଲକୁ ଆମେ ବହୁତ ଭଲ ପାଉ!"
+      }
     }
   ]
 }

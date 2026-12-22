@@ -1,0 +1,37 @@
+{
+  "id": "villagecity",
+  "_comment": "A wide flat plain under a bright sky, with mango trees far out to the sides, green hills a long way off all round, and nothing in the middle: the lesson builds a village on it and then a city (tools/build/villagecity.js), so the child sees the same ground first with low houses far apart and then with tall buildings close together. It is flat for seventy metres ahead, which is what lets a nine-floor building stand far enough away to be seen from foot to roof. The child sits at 0 0 0 and looks along -z.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from, and dimmed so the sun, not the sky, lights the plain: that is what makes a shadow dark."
+  },
+  "ground": { "color": "grass_color.jpg", "normal": "grass_normal.jpg", "rough": "grass_rough.jpg", "ao": "grass_ao.jpg", "repeat": 38 },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them: every house, lamp post and bus throws a long dark shadow to the right."
+  },
+  "light": { "sky": "#dde7ee", "ground": "#6b6a48", "intensity": 0.15 },
+  "fog": { "color": "#d6dfe4", "near": 48, "far": 180, "_comment": "Further off than in the other places: the towers at the end of the street are sixty metres away and must not be lost in haze." },
+  "shadows": true,
+  "shadow": {
+    "extent": 36,
+    "mapSize": 4096,
+    "centre": "0 0 -16",
+    "_comment": "A wider box than the other places have, because the things that throw shadows here are buildings: it reaches from behind the child to the far side of the five-floor block."
+  },
+  "start": { "position": "0 1.25 0.2", "facing": 0 },
+  "props": [
+    { "build": "dunes", "position": "0 0 0", "contact": false, "castShadow": false, "_comment": "Green hills, a long way off: the plain is flat for seventy metres.", "params": { "texture": "grass", "radius": 140, "inner": 72, "height": 10, "repeat": 44, "arc": 360, "facing": 0, "seed": 63, "matte": true } },
+    { "build": "treeline", "position": "0 0 0", "contact": false, "castShadow": false, "_comment": "Far trees on the hills, all round.", "params": { "model": "realmangotreefar", "count": 34, "inner": 78, "outer": 108, "arc": 360, "facing": 0, "height": 10, "seed": 23 } },
+
+    { "model": "realmangotree", "position": "-29 0 -6", "rotation": "0 40 0", "scale": "1.25 1.25 1.25", "contact": false },
+    { "model": "realmangotree", "position": "30 0 -5", "rotation": "0 250 0", "scale": "1.2 1.2 1.2", "contact": false },
+    { "model": "realmangotree", "position": "-14.5 0 8", "rotation": "0 200 0", "scale": "1.15 1.15 1.15", "contact": false },
+    { "model": "realmangotree", "position": "11 0 12", "rotation": "0 80 0", "scale": "1.15 1.15 1.15", "contact": false, "castShadow": false },
+    { "build": "treeline", "position": "0 0 0", "contact": false, "castShadow": false, "_comment": "Daisies in the grass behind the child.", "params": { "model": "realdaisies", "count": 12, "inner": 3.4, "outer": 9, "arc": 150, "facing": 180, "height": 0.5, "seed": 15 } }
+  ]
+}

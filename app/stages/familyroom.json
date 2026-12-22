@@ -1,0 +1,111 @@
+{
+  "id": "familyroom",
+  "_comment": "The family's sitting room in a town house, for the \"my family\" lesson: cream walls, a pale wooden floor, a wide window on the child's left with the sun coming in, a door on the right, a recess with a picture of mountains in the front wall; a brown classic sofa against that wall with an armchair at each end, a Persian rug, a clock and a plant. The child sits near the open fourth wall and looks at the sofa. Laid out by tools/build/myfamily.js (node tools/build/myfamily.js): change it there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "From the window side, the child's left, and a little behind them: each person throws a clear dark shadow to the right and away, and the side of them the child sees is lit."
+  },
+  "light": {
+    "sky": "#f2ebe2",
+    "ground": "#c9a27f",
+    "intensity": 0.3,
+    "_comment": "A little more soft light than outdoors: cream walls and a pale floor throw light back."
+  },
+  "fog": {
+    "color": "#e2dccf",
+    "near": 60,
+    "far": 200
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 6,
+    "mapSize": 3072,
+    "centre": "0 0 -1",
+    "contactLift": 0.02,
+    "_comment": "The box is the room and no more, so a shadow is drawn sharp."
+  },
+  "start": {
+    "position": "0 1.25 2.1",
+    "facing": 0
+  },
+  "props": [
+    {
+      "model": "realsittingroom",
+      "position": "0.55 -0.135 0.9",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The room: cream walls, a pale wooden floor, a wide window with wooden bars on the child's left, a door on the right, a recess with a picture of mountains in the front wall, a plant in a pot. Open behind the child. It throws no shadow of its own, so the sun comes in as if through the window wall and every person has a clear shadow on the floor."
+    },
+    {
+      "model": "realrug",
+      "position": "0 0.006 -1.15",
+      "rotation": "0 90 0",
+      "scale": "1.55 1 1.7",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "A Persian rug under the whole family."
+    },
+    {
+      "model": "realsofa",
+      "position": "0 0 -1.768",
+      "contact": false,
+      "_comment": "The brown sofa against the front wall, behind the grown-ups; the baby sits in the middle of it."
+    },
+    {
+      "model": "realarmchair",
+      "position": "-1.95 0 -1.95",
+      "rotation": "0 38 0",
+      "contact": false,
+      "_comment": "One armchair, at the window end of the sofa; at the other end is the room's own plant."
+    },
+    {
+      "model": "realclock",
+      "position": "-1.9 1.95 -2.25",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "-17 0 -1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "-14 0 12",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "-19 0 -14",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "2 0 21",
+      "rotation": "0 180 0",
+      "contact": false,
+      "castShadow": false
+    }
+  ]
+}

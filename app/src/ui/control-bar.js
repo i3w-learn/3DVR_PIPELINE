@@ -34,8 +34,13 @@ export class ControlBar {
     this.#root.querySelector('[data-action="pause"]').textContent = paused ? '▶ Resume' : '❚❚ Pause';
   }
 
+  setBlackout(blackedOut) {
+    this.#root.querySelector('[data-action="blackout"]').textContent = blackedOut ? 'Lights on' : 'Blackout';
+  }
+
   #render() {
     this.#root.innerHTML = `
+      <div id="headsets"></div>
       <p class="script" id="script-line"></p>
       <div class="controls">
         <span class="position" id="position"></span>
@@ -57,6 +62,7 @@ export class ControlBar {
       const button = event.target.closest('button');
       const action = button?.dataset.action;
       if (!action) return;
+      console.log(`teacher ✓ tapped: ${button.textContent.trim()}`);
 
       // Hand focus back to the page. A button that keeps it swallows the
       // space bar into a second press, and leaves the scene's own keys

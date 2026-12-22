@@ -11,7 +11,7 @@
  * their own when the file lands, and the row leaves when the lesson points at it.
  *
  * Any drawn object the files reveal that the hand list does not know yet is
- * appended to `raw/inventory.json` as "to find", so the list cannot drift.
+ * appended to `raw/inventory.json` as "to find" (or "to sort", if code builds it), so the list cannot drift.
  *
  * Run by `npm run content:inventory`, and as the last step of `content:build`.
  */
@@ -20,19 +20,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { findLessons } from '../lib/lessons.js';
+import { ORIGINAL_STAGES, SIMPLE_ON_PURPOSE, WHY_STILL_BUILT } from '../lib/object-kinds.js';
 import { DOCS_DIR, LESSONS_DIR, MODELS_DIR, RAW_DIR, STAGES_DIR } from '../lib/paths.js';
 
 const HAND = path.join(RAW_DIR, 'inventory.json');
 const OUT = path.join(DOCS_DIR, 'OBJECT-INVENTORY.md');
-
-/** The original scenes. Nothing in them is on the list. */
-const ORIGINAL_LANDS = new Set(['farmyard', 'school', 'solar', 'playground']);
-
-/**
- * Code-built parts that are meant to be simple — letters, beads, planets, a
- * flagpole. They are not stand-ins for a real thing, so they are not on the list.
- */
-const SIMPLE_BUILDS = new Set(['glyph', 'counter', 'shape', 'bar', 'stroke', 'sundisc', 'planet', 'sun', 'orrery', 'waterbody', 'path', 'cloud', 'rainbow', 'housepart', 'building', 'mat', 'tank', 'worship', 'flagpole', 'rangoli', 'diya', 'gulal', 'crescent', 'footprints', 'bodypart', 'plantpart', 'sprout', 'tub', 'cloth', 'goal', 'shuttle', 'hoop', 'balance']);
 
 const readJson = async (file) => JSON.parse(await fs.readFile(file, 'utf8'));
 const exists = (file) => fs.access(file).then(() => true, () => false);
@@ -48,7 +40,12 @@ async function sources() {
   return map;
 }
 
-const isReal = (source, id) => source.get(id) === 'Sketchfab';
+/**
+ * Nothing left to find: a Sketchfab model, one of our own or a scan (the project
+ * names every realistic model `real…`), or a piece of the Kenney kit (`kit…`),
+ * which the kit lands use on purpose for its look.
+ */
+const isSettled = (source, id) => source.get(id) === 'Sketchfab' || /^(real|kit)/.test(id);
 
 /** Walk anything JSON-shaped and hand back every `model` and `build` it names. */
 function refs(node, into = { models: [], builds: [] }) {
@@ -76,7 +73,7 @@ for (const entry of await findLessons()) {
     if (typeof object.model === 'string') {
       note(usedIn, object.model, entry.id);
     } else if (object.build === 'person') note(usedIn, `person-${object.params?.role ?? 'unknown'}`, entry.id);
-    else if (object.build && !SIMPLE_BUILDS.has(object.build)) note(usedIn, object.build, entry.id);
+    else if (object.build && !SIMPLE_ON_PURPOSE.has(object.build)) note(usedIn, object.build, entry.id);
   }
 }
 
@@ -91,13 +88,13 @@ for (const file of await fs.readdir(STAGES_DIR)) {
 
 const wanted = new Map(); // key → { kind, where }
 for (const [key, lessons] of usedIn) {
-  if (source.has(key) && isReal(source, key)) continue; // already realistic
+  if (source.has(key) && isSettled(source, key)) continue; // already realistic
   const kind = key.startsWith('person-') ? 'person' : source.has(key) ? 'object' : 'prop';
   wanted.set(key, { kind, where: [...lessons].sort() });
 }
 for (const [model, lands] of landsOf) {
-  if (isReal(source, model)) continue;
-  const outside = [...lands].filter((l) => !ORIGINAL_LANDS.has(l)).sort();
+  if (isSettled(source, model)) continue;
+  const outside = [...lands].filter((l) => !ORIGINAL_STAGES.includes(l)).sort();
   if (!outside.length) continue; // only in the original scenes — leave it
   const row = wanted.get(model) ?? { kind: 'scenery', where: [] };
   row.where = [...new Set([...row.where, ...outside.map((l) => `land: ${l}`)])];
@@ -108,9 +105,13 @@ for (const [model, lands] of landsOf) {
 
 const hand = await readJson(HAND).catch(() => ({}));
 const added = [];
-for (const key of wanted.keys()) {
+for (const [key, { kind }] of wanted) {
   if (!hand[key]) {
-    hand[key] = { from: 'sketchfab', uid: '', lead: '', status: 'to find', note: '' };
+    // A new thing built by code may be drawn on purpose. Nobody has said yet, so
+    // it is "to sort", not a model somebody has to go and find.
+    hand[key] = kind === 'prop'
+      ? { from: 'build', uid: '', lead: '', status: 'to sort', note: WHY_STILL_BUILT[key] ?? '' }
+      : { from: 'sketchfab', uid: '', lead: '', status: 'to find', note: '' };
     added.push(key);
   }
 }
@@ -124,7 +125,8 @@ async function status(key, entry, row) {
   if (entry.status === 'checked in VR') return 'checked in VR';
   const target = targetOf(key, entry);
   if (await exists(path.join(MODELS_DIR, `${target}.glb`))) return 'switch only';
-  return entry.uid ? 'lead' : entry.status === 'lead' ? 'lead' : 'to find';
+  if (entry.uid || entry.status === 'lead') return 'lead';
+  return entry.status === 'to sort' ? 'to sort' : 'to find';
 }
 
 const rows = [];
@@ -135,7 +137,7 @@ for (const [key, row] of [...wanted].sort(([a], [b]) => a.localeCompare(b))) {
 
 // ---- write ---------------------------------------------------------------------
 
-const ORDER = ['to find', 'lead', 'switch only', 'checked in VR'];
+const ORDER = ['to sort', 'to find', 'lead', 'switch only', 'checked in VR'];
 const count = (s) => rows.filter((r) => r.status === s).length;
 const byKind = (k) => rows.filter((r) => r.kind === k);
 const out = [];
@@ -145,6 +147,7 @@ say('# Object inventory — every drawn object, and how far its realistic replac
   `_Generated by \`npm run content:inventory\` on ${new Date().toISOString().slice(0, 10)}. The decisions (which Sketchfab model, generate or build, checked in VR) live in \`raw/inventory.json\` and are edited by hand. Everything else here is read from the files — do not edit this page._`, '');
 
 say('## The short version', '', '| Status | Count | Meaning |', '|---|---:|---|');
+say(`| to sort | ${count('to sort')} | built by code; somebody must say if it is drawn on purpose (add it to \`tools/lib/object-kinds.js\`) or needs a real model (set \`to find\`) |`);
 say(`| to find | ${count('to find')} | nobody has picked a model yet |`);
 say(`| lead | ${count('lead')} | a free Sketchfab model is picked (uid in the hand list), not yet downloaded |`);
 say(`| switch only | ${count('switch only')} | the realistic model is already in \`app/assets/models/\`; the lesson just has to point at it |`);
@@ -152,7 +155,7 @@ say(`| checked in VR | ${count('checked in VR')} | somebody looked at it in a he
 say(`| **Total on the list** | **${rows.length}** | ${byKind('object').length} lesson objects, ${byKind('scenery').length} land props, ${byKind('person').length} people, ${byKind('prop').length} code-drawn props |`, '');
 
 say(`Where each one comes from: ${['sketchfab', 'tripo', 'build', 'switch'].map((f) => `**${f}** ${rows.filter((r) => r.entry.from === f).length}`).join(' · ')}.`, '');
-if (added.length) say(`> Added to the hand list this run, as "to find": ${added.map((k) => `\`${k}\``).join(', ')}.`, '');
+if (added.length) say(`> Added to the hand list this run: ${added.map((k) => `\`${k}\``).join(', ')}.`, '');
 if (stale.length) say(`> In the hand list but no longer needed (done, or dropped from every lesson): ${stale.map((k) => `\`${k}\``).join(', ')}. Delete them from \`raw/inventory.json\` when convenient.`, '');
 
 const table = (list) => {

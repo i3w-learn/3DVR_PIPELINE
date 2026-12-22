@@ -1,186 +1,207 @@
 {
   "id": "eng-nur-colors-check",
   "template": "sort",
-  "stage": "tabletop",
+  "stage": "melaground",
+  "notes": "The touch game for the colours lesson, at the balloon seller's bench in the same fair. Rounds one and two float four balloons in a row over the bench, and the child touches the one whose colour is asked for. Round three stands four real things there instead (a green apple, a red apple, purple grapes, a banana), so the colour has to be found on a thing and not only on a balloon. Laid out by `npm run content:colours` (tools/build/colours.js).",
+  "budget": {
+    "triangles": 190000,
+    "distinctProps": 12,
+    "why": "The eight balloons and four real things of the three rounds are all placed, but a round shows four of them; the checker counts them all at once, and twice over because the fair has sun shadows. The fair is twelve kinds of model because a fair is many kinds of thing: a bench, a bicycle, a chaat cart, a big tent, a giant wheel and a swing ride, and the other six are the six balloons tied to the bicycle, which are one balloon in six paints. The stalls, the small tents and the houses are each one model drawn many times with one stroke."
+  },
   "objects": [
     {
-      "id": "r1red",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#d9362b",
-        "size": 0.24
+      "id": "r1Red",
+      "model": "realredballoonlight",
+      "position": "-1.08 1.115 -4.3",
+      "rotation": "0 0 0",
+      "scale": "2.29 2.29 2.29",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
       },
-      "position": "-0.570 0.520 -0.800",
-      "name": {
-        "en": "Red",
-        "hi": "लाल"
-      }
+      "ring": 0.26
     },
     {
-      "id": "r1blue",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#2f6fb8",
-        "size": 0.24
+      "id": "r1Blue",
+      "model": "realblueballoonlight",
+      "position": "-0.36 1.115 -4.3",
+      "rotation": "0 67 0",
+      "scale": "2.29 2.29 2.29",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 8,
+        "swing": 16
       },
-      "position": "-0.190 0.520 -0.800",
-      "name": {
-        "en": "Blue",
-        "hi": "नीला"
-      }
+      "ring": 0.26
     },
     {
-      "id": "r1yellow",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#f0c52e",
-        "size": 0.24
+      "id": "r1Yellow",
+      "model": "realyellowballoonlight",
+      "position": "0.36 1.115 -4.3",
+      "rotation": "0 134 0",
+      "scale": "2.29 2.29 2.29",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 16
       },
-      "position": "0.190 0.520 -0.800",
-      "name": {
-        "en": "Yellow",
-        "hi": "पीला"
-      }
+      "ring": 0.26
     },
     {
-      "id": "r1green",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#3f9a4a",
-        "size": 0.24
+      "id": "r1Green",
+      "model": "realgreenballoonlight",
+      "position": "1.08 1.115 -4.3",
+      "rotation": "0 201 0",
+      "scale": "2.29 2.29 2.29",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
       },
-      "position": "0.570 0.520 -0.800",
-      "name": {
-        "en": "Green",
-        "hi": "हरा"
-      }
+      "ring": 0.26
     },
     {
-      "id": "r2orange",
-      "build": "counter",
+      "id": "r1Strings",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#ef7d1a",
-        "size": 0.24
+        "ends": "-1.08 0.62 0, -0.36 0.62 0, 0.36 0.62 0, 1.08 0.62 0"
       },
-      "position": "-0.570 0.520 -0.800",
-      "name": {
-        "en": "Orange",
-        "hi": "नारंगी"
-      }
+      "position": "0 0.495 -4.3"
     },
     {
-      "id": "r2purple",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#7a3fa0",
-        "size": 0.24
+      "id": "r2Orange",
+      "model": "realorangeballoonlight",
+      "position": "-1.08 1.115 -4.3",
+      "rotation": "0 0 0",
+      "scale": "2.29 2.29 2.29",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
       },
-      "position": "-0.190 0.520 -0.800",
-      "name": {
-        "en": "Purple",
-        "hi": "बैंगनी"
-      }
+      "ring": 0.26
     },
     {
-      "id": "r2pink",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#ee7fa6",
-        "size": 0.24
+      "id": "r2Purple",
+      "model": "realpurpleballoonlight",
+      "position": "-0.36 1.115 -4.3",
+      "rotation": "0 67 0",
+      "scale": "2.29 2.29 2.29",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 8,
+        "swing": 16
       },
-      "position": "0.190 0.520 -0.800",
-      "name": {
-        "en": "Pink",
-        "hi": "गुलाबी"
-      }
+      "ring": 0.26
     },
     {
-      "id": "r2brown",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#7a4f2c",
-        "size": 0.24
+      "id": "r2Pink",
+      "model": "realpinkballoonlight",
+      "position": "0.36 1.115 -4.3",
+      "rotation": "0 134 0",
+      "scale": "2.29 2.29 2.29",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 16
       },
-      "position": "0.570 0.520 -0.800",
-      "name": {
-        "en": "Brown",
-        "hi": "भूरा"
-      }
+      "ring": 0.26
     },
     {
-      "id": "r3green",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#3f9a4a",
-        "size": 0.24
+      "id": "r2Brown",
+      "model": "realbrownballoonlight",
+      "position": "1.08 1.115 -4.3",
+      "rotation": "0 201 0",
+      "scale": "2.29 2.29 2.29",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
       },
-      "position": "-0.570 0.520 -0.800",
-      "name": {
-        "en": "Green",
-        "hi": "हरा"
-      }
+      "ring": 0.26
     },
     {
-      "id": "r3red",
-      "build": "counter",
+      "id": "r2Strings",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#d9362b",
-        "size": 0.24
+        "ends": "-1.08 0.62 0, -0.36 0.62 0, 0.36 0.62 0, 1.08 0.62 0"
       },
-      "position": "-0.190 0.520 -0.800",
-      "name": {
-        "en": "Red",
-        "hi": "लाल"
-      }
+      "position": "0 0.495 -4.3"
     },
     {
-      "id": "r3purple",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#7a3fa0",
-        "size": 0.24
+      "id": "r3_green",
+      "model": "realgreenapple",
+      "position": "-1.08 0.495 -4.3",
+      "scale": "8.2 8.2 8.2",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
       },
-      "position": "0.190 0.520 -0.800",
-      "name": {
-        "en": "Purple",
-        "hi": "बैंगनी"
-      }
+      "ring": 0.3
     },
     {
-      "id": "r3yellow",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#f0c52e",
-        "size": 0.24
+      "id": "r3_red",
+      "model": "realapplewhole",
+      "position": "-0.36 0.495 -4.3",
+      "scale": "8.65 8.65 8.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
       },
-      "position": "0.570 0.520 -0.800",
-      "name": {
-        "en": "Yellow",
-        "hi": "पीला"
-      }
+      "ring": 0.3
+    },
+    {
+      "id": "r3_purple",
+      "model": "realpurplegrapes",
+      "position": "0.36 0.495 -4.3",
+      "scale": "1.5 1.5 1.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "ring": 0.3
+    },
+    {
+      "id": "r3_yellow",
+      "model": "realbanana",
+      "position": "1.08 0.689 -4.3",
+      "scale": "3.15 3.15 3.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
+      },
+      "rotation": "65 0 0",
+      "contact": false,
+      "ring": 0.3
     }
   ],
   "steps": [
     {
       "show": [
-        "r1red",
-        "r1blue",
-        "r1yellow",
-        "r1green"
+        "r1Red",
+        "r1Blue",
+        "r1Yellow",
+        "r1Green",
+        "r1Strings"
       ],
-      "answer": "r1blue",
+      "answer": "r1Blue",
       "duration": 10000,
       "script": {
         "hi": "नीला वाला कौन सा है? उसे छुओ।",
@@ -192,12 +213,13 @@
     },
     {
       "show": [
-        "r2orange",
-        "r2purple",
-        "r2pink",
-        "r2brown"
+        "r2Orange",
+        "r2Purple",
+        "r2Pink",
+        "r2Brown",
+        "r2Strings"
       ],
-      "answer": "r2pink",
+      "answer": "r2Pink",
       "duration": 10000,
       "script": {
         "hi": "गुलाबी वाला कौन सा है? उसे छुओ।",
@@ -209,12 +231,12 @@
     },
     {
       "show": [
-        "r3green",
-        "r3red",
-        "r3purple",
-        "r3yellow"
+        "r3_green",
+        "r3_red",
+        "r3_purple",
+        "r3_yellow"
       ],
-      "answer": "r3yellow",
+      "answer": "r3_yellow",
       "duration": 10000,
       "script": {
         "hi": "पीला वाला कौन सा है? उसे छुओ।",

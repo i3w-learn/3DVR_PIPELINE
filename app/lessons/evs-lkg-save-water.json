@@ -1,0 +1,660 @@
+{
+  "id": "evs-lkg-save-water",
+  "template": "identify",
+  "stage": "nalchowk",
+  "notes": "Water: what we use it for, how not to waste it, and keeping home clean (sheet topics LKG EVS \"Uses of water\", UKG EVS \"Save water, save trees\", Nursery EVS \"Keeping my surroundings clean\"), in the inner courtyard of a town house (app/stages/nalchowk.json), each one somebody DOING it. \"Hello kids!\": a girl and her mother wave. Then: she fills a glass at the tap and drinks it; her mother pours water from a lota into the pot on the stove, and it steams; the girl pours mugs of water from a bucket over her head; her mother scrubs a cloth in the tub, wrings it out and shakes it; the girl waters a pot of marigolds from a can; the tap is running and the bucket spills over, and she hurries to shut it; the tap drips into the bucket, and her mother tightens it with a spanner; a green pipe gushes into the corner under a red cross, her mother shuts it off, and the girl waters the marigolds from a bucket with a mug, under a green tick; she drops a banana peel into the green dustbin and a ball of paper into the blue one; and they wave. The name of each step hangs over its scene in solid letters, with its Hindi on a card under it. What happens on each step is `acts` in app/stages/nalchowk.json (\"hello drink cook bathe wash plants close drip bucket bins save\"); it is app/src/builders/savewaterlife.js. Words, layout and the place all come from tools/build/savewater.js: change them there.",
+  "budget": {
+    "distinctProps": 14,
+    "why": "Fourteen different models stand in the courtyard (a door, an open door, a window, a wash tub, the clothes line, the water tank, an earthen pot, flower pots, marigolds, a snake plant, a banana plant and three kinds of flats over the walls) where a place is allowed four: a house is known by its doors, windows and the things kept in it, and with four it is a box. The heaviest is the clothes line at seven thousand triangles; the flats beyond the walls are a few hundred each. Not in the checker's sum, because they are built and not placed: the walls, the washing place, the kitchen platform, the bins, and the girl and her mother (about 6,000 and 8,000 triangles)."
+  },
+  "objects": [
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 0.48,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.1 2.5 -4.9"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पानी",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0.1 1.92 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDrink",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DRINK",
+        "height": 0.48,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#0b8a8a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1 2.5 -4.9"
+    },
+    {
+      "id": "hindiDrink",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पीना",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1 1.92 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCook",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COOK",
+        "height": 0.48,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#d9480f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.9 2.5 -4.9"
+    },
+    {
+      "id": "hindiCook",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खाना पकाना",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "1.9 1.92 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBathe",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BATHE",
+        "height": 0.48,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#7b2cbf",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1 2.5 -4.9"
+    },
+    {
+      "id": "hindiBathe",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नहाना",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1 1.92 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWashPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WASH",
+        "height": 0.32,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#c2255c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.047 2.5 -4.9"
+    },
+    {
+      "id": "wordWash",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOTHES",
+        "height": 0.32,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#c2255c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.876 2.5 -4.9"
+    },
+    {
+      "id": "hindiWash",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कपड़े धोना",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0.1 1.92 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPlantsPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 0.32,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#2b8a3e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.621 2.5 -4.9"
+    },
+    {
+      "id": "wordPlants",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLANTS",
+        "height": 0.32,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#2b8a3e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.678 2.5 -4.9"
+    },
+    {
+      "id": "hindiPlants",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पौधों को पानी",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.6 1.92 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordClosePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOSE",
+        "height": 0.33,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#e03131",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.095 2.5 -4.9"
+    },
+    {
+      "id": "wordClosePart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THE",
+        "height": 0.33,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#e03131",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.673 2.5 -4.9"
+    },
+    {
+      "id": "wordClose",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TAP",
+        "height": 0.33,
+        "depth": 0.09,
+        "drop": 3,
+        "color": "#e03131",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.422 2.5 -4.9"
+    },
+    {
+      "id": "hindiClose",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नल बंद करो",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1 1.92 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDripPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIX",
+        "height": 0.39,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#9c3d10",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.449 2.5 -4.9"
+    },
+    {
+      "id": "wordDripPart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THE",
+        "height": 0.39,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#9c3d10",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.263 2.5 -4.9"
+    },
+    {
+      "id": "wordDrip",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DRIP",
+        "height": 0.39,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#9c3d10",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.185 2.5 -4.9"
+    },
+    {
+      "id": "hindiDrip",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टपकता नल ठीक करो",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1 1.92 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBucketPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "USE",
+        "height": 0.35,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#1c7ed6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.962 2.5 -4.9"
+    },
+    {
+      "id": "wordBucketPart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "A",
+        "height": 0.35,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#1c7ed6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.143 2.5 -4.9"
+    },
+    {
+      "id": "wordBucket",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BUCKET",
+        "height": 0.35,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#1c7ed6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.781 2.5 -4.9"
+    },
+    {
+      "id": "hindiBucket",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाल्टी और मग",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-1.6 1.92 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBins",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DUSTBIN",
+        "height": 0.43,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#5c940d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1 2.5 -4.9"
+    },
+    {
+      "id": "hindiBins",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कूड़ेदान",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "1 1.92 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSavePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAVE",
+        "height": 0.39,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.024 2.5 -4.9"
+    },
+    {
+      "id": "wordSave",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 0.39,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.92 2.5 -4.9"
+    },
+    {
+      "id": "hindiSave",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पानी बचाओ",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0.1 1.92 -4.9",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "नमस्ते बच्चो! पानी बहुत कीमती है। चलो देखें, हम पानी का उपयोग कैसे करते हैं।",
+        "en": "Hello kids! Water is very precious. Let us see how we use it.",
+        "mr": "नमस्कार मुलांनो! पाणी खूप मौल्यवान आहे. चला पाहूया, आपण पाणी कसे वापरतो.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ପାଣି ବହୁତ ମୂଲ୍ୟବାନ। ଆସ ଦେଖିବା, ଆମେ ପାଣି କିପରି ବ୍ୟବହାର କରୁ।"
+      },
+      "audio": "evs-lkg-save-water-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "प्यास लगने पर हम पानी पीते हैं।",
+        "en": "We drink water when we are thirsty.",
+        "mr": "तहान लागल्यावर आपण पाणी पितो.",
+        "or": "ଶୋଷ ଲାଗିଲେ ଆମେ ପାଣି ପିଉ।"
+      },
+      "audio": "evs-lkg-save-water-s02.mp3",
+      "show": [
+        "wordDrink",
+        "hindiDrink"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "हम पानी से खाना पकाते हैं।",
+        "en": "We use water to cook our food.",
+        "mr": "आपण पाण्याने स्वयंपाक करतो.",
+        "or": "ଆମେ ପାଣିରେ ଖାଦ୍ୟ ରାନ୍ଧୁ।"
+      },
+      "audio": "evs-lkg-save-water-s03.mp3",
+      "show": [
+        "wordCook",
+        "hindiCook"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "हम पानी से नहाते हैं।",
+        "en": "We use water to take a bath.",
+        "mr": "आपण पाण्याने अंघोळ करतो.",
+        "or": "ଆମେ ପାଣିରେ ଗାଧୋଉ।"
+      },
+      "audio": "evs-lkg-save-water-s04.mp3",
+      "show": [
+        "wordBathe",
+        "hindiBathe"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "हम पानी से कपड़े धोते हैं।",
+        "en": "We use water to wash our clothes.",
+        "mr": "आपण पाण्याने कपडे धुतो.",
+        "or": "ଆମେ ପାଣିରେ ଲୁଗା ଧୋଉ।"
+      },
+      "audio": "evs-lkg-save-water-s05.mp3",
+      "show": [
+        "wordWashPart1",
+        "wordWash",
+        "hindiWash"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "हम पौधों को पानी देते हैं।",
+        "en": "We give water to the plants.",
+        "mr": "आपण झाडांना पाणी घालतो.",
+        "or": "ଆମେ ଗଛକୁ ପାଣି ଦେଉ।"
+      },
+      "audio": "evs-lkg-save-water-s06.mp3",
+      "show": [
+        "wordPlantsPart1",
+        "wordPlants",
+        "hindiPlants"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "नल चल रहा है और बाल्टी भर गई है। नल बंद करो!",
+        "en": "The tap is running and the bucket is full. Close the tap!",
+        "mr": "नळ चालू आहे आणि बादली भरली आहे. नळ बंद करा!",
+        "or": "କଳ ଚାଲୁ ଅଛି ଆଉ ବାଲ୍ଟି ଭରି ଯାଇଛି। କଳ ବନ୍ଦ କର!"
+      },
+      "audio": "evs-lkg-save-water-s07.mp3",
+      "show": [
+        "wordClosePart1",
+        "wordClosePart2",
+        "wordClose",
+        "hindiClose"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "टप, टप, टप! टपकता नल पानी बर्बाद करता है। उसे ठीक कराओ।",
+        "en": "Drip, drip, drip! A dripping tap wastes water. Get it fixed.",
+        "mr": "टप, टप, टप! गळक्या नळातून पाणी वाया जाते. तो दुरुस्त करून घ्या.",
+        "or": "ଟପ, ଟପ, ଟପ! ଟପୁଥିବା କଳରୁ ପାଣି ନଷ୍ଟ ହୁଏ। ତାକୁ ମରାମତି କରାଅ।"
+      },
+      "audio": "evs-lkg-save-water-s08.mp3",
+      "show": [
+        "wordDripPart1",
+        "wordDripPart2",
+        "wordDrip",
+        "hindiDrip"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "पाइप से पानी बर्बाद होता है। बाल्टी और मग से पानी डालो।",
+        "en": "A pipe wastes water. Use a bucket and a mug.",
+        "mr": "पाईपने पाणी वाया जाते. बादली आणि मग वापरा.",
+        "or": "ପାଇପରେ ପାଣି ନଷ୍ଟ ହୁଏ। ବାଲ୍ଟି ଆଉ ମଗ ବ୍ୟବହାର କର।"
+      },
+      "audio": "evs-lkg-save-water-s09.mp3",
+      "show": [
+        "wordBucketPart1",
+        "wordBucketPart2",
+        "wordBucket",
+        "hindiBucket"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "घर को साफ़ रखो। छिलके हरे कूड़ेदान में, कागज़ नीले कूड़ेदान में।",
+        "en": "Keep our home clean. Peels go in the green dustbin, paper in the blue dustbin.",
+        "mr": "घर स्वच्छ ठेवा. साली हिरव्या कचराकुंडीत, कागद निळ्या कचराकुंडीत.",
+        "or": "ଘରକୁ ସଫା ରଖ। ଚୋପା ସବୁଜ ଡଷ୍ଟବିନରେ, କାଗଜ ନୀଳ ଡଷ୍ଟବିନରେ।"
+      },
+      "audio": "evs-lkg-save-water-s10.mp3",
+      "show": [
+        "wordBins",
+        "hindiBins"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "पानी बचाओ और घर को साफ़ रखो। शाबाश बच्चो!",
+        "en": "Save water and keep our home clean. Well done, kids!",
+        "mr": "पाणी वाचवा आणि घर स्वच्छ ठेवा. शाब्बास मुलांनो!",
+        "or": "ପାଣି ବଞ୍ଚାଅ ଆଉ ଘରକୁ ସଫା ରଖ। ବାଃ ପିଲାମାନେ!"
+      },
+      "audio": "evs-lkg-save-water-s11.mp3",
+      "show": [
+        "wordSavePart1",
+        "wordSave",
+        "hindiSave"
+      ]
+    }
+  ]
+}

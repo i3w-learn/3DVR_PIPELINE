@@ -1,96 +1,431 @@
 {
   "id": "math-nur-long-short",
-  "template": "compare",
-  "stage": "tabletop",
+  "template": "identify",
+  "stage": "sizepark",
+  "next": "math-nur-thick-thin",
+  "notes": "Long and short on the park lawn. \"Hello kids!\" first, under the two words. Then a train alone (LONG), an auto alone (SHORT), and the two together; then a long bench, and a short bench beside it; then the title again and a question that sends the child looking round the park for long things and short things. LONG is always orange and SHORT always purple. Every thing stands side on to the child and the two of a pair stand the same way off, so the only difference between them is length. The benches are the park's own bench pulled out and pushed in. Words and layout both come from tools/build/longshort.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 8,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows at most two of the things. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field. The eight together are under 6 MB, and this one park serves all of the opposites lessons."
+  },
   "objects": [
     {
-      "id": "along",
-      "build": "bar",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 0.8,
-        "thickness": 0.05,
-        "color": "#e4572e"
+        "char": "LONG",
+        "height": 0.64,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.050 0.520 -0.950"
+      "position": "-1.875 4.05 -6.6"
     },
     {
-      "id": "ashort",
-      "build": "bar",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 0.3,
-        "thickness": 0.05,
-        "color": "#3d7ea6"
+        "char": "SHORT",
+        "height": 0.64,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.300 0.520 -0.730"
+      "position": "1.666 4.05 -6.6"
     },
     {
-      "id": "blong",
-      "build": "bar",
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 0.95,
-        "thickness": 0.05,
-        "color": "#6a9955"
+        "char": "लंबा और छोटा",
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0.025 0.520 -0.950"
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "bshort",
-      "build": "bar",
+      "id": "train",
+      "model": "realmetrotrain",
+      "position": "0 0 -6.6",
+      "rotation": "0 90 0",
+      "scale": "0.38 0.38 0.38",
+      "arrive": "pop",
+      "turn": {
+        "period": 14,
+        "swing": 4
+      }
+    },
+    {
+      "id": "wordTrain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "length": 0.55,
-        "thickness": 0.05,
-        "color": "#e2b93b"
+        "char": "LONG",
+        "height": 0.82,
+        "depth": 0.25,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.175 0.520 -0.730"
+      "position": "0 3.22 -6.9"
+    },
+    {
+      "id": "hindiTrain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लंबी",
+        "height": 0.74,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.3 -6.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "auto",
+      "model": "realauto",
+      "position": "0 0 -5.2",
+      "rotation": "0 90 0",
+      "scale": "0.76 0.76 0.76",
+      "arrive": "pop",
+      "turn": {
+        "period": 12,
+        "swing": 9
+      }
+    },
+    {
+      "id": "wordAuto",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHORT",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.92 -5.5"
+    },
+    {
+      "id": "hindiAuto",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोटा",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.28 -5.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "trainToo",
+      "model": "realmetrotrain",
+      "position": "-2.05 0 -7.4",
+      "rotation": "0 90 0",
+      "scale": "0.38 0.38 0.38",
+      "arrive": "pop",
+      "turn": {
+        "period": 14,
+        "swing": 4
+      }
+    },
+    {
+      "id": "wordTrainToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LONG",
+        "height": 0.82,
+        "depth": 0.25,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.05 3.22 -7.7"
+    },
+    {
+      "id": "hindiTrainToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लंबी",
+        "height": 0.74,
+        "card": "#fff3b0"
+      },
+      "position": "-2.05 2.3 -7.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "autoToo",
+      "model": "realauto",
+      "position": "4.3 0 -7.4",
+      "rotation": "0 90 0",
+      "scale": "0.76 0.76 0.76",
+      "arrive": "pop",
+      "turn": {
+        "period": 12,
+        "swing": 9
+      }
+    },
+    {
+      "id": "wordAutoToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHORT",
+        "height": 0.82,
+        "depth": 0.25,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "4.3 3.22 -7.7"
+    },
+    {
+      "id": "hindiAutoToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोटा",
+        "height": 0.74,
+        "card": "#fff3b0"
+      },
+      "position": "4.3 2.3 -7.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "longBench",
+      "model": "realparkbench",
+      "position": "-1.5 0 -5.4",
+      "rotation": "0 0 0",
+      "scale": "2.806 1.22 1.22",
+      "arrive": "pop",
+      "turn": {
+        "period": 12,
+        "swing": 9
+      }
+    },
+    {
+      "id": "wordLongBench",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LONG",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.5 2.67 -5.7"
+    },
+    {
+      "id": "hindiLongBench",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लंबी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-1.5 2.03 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "shortBench",
+      "model": "realparkbench",
+      "position": "2.9 0 -5.4",
+      "rotation": "0 0 0",
+      "scale": "0.805 1.22 1.22",
+      "arrive": "pop",
+      "turn": {
+        "period": 12,
+        "swing": 9
+      }
+    },
+    {
+      "id": "wordShortBench",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHORT",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.9 2.67 -5.7"
+    },
+    {
+      "id": "hindiShortBench",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोटी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "2.9 2.03 -5.7",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "show": [
-        "along",
-        "ashort"
-      ],
-      "highlight": "along",
       "duration": 6500,
       "script": {
-        "hi": "यह छड़ी लंबी है।",
-        "en": "This stick is long.",
-        "mr": "ही काठी लांब आहे.",
-        "or": "ଏହି ବାଡ଼ି ଲମ୍ବା।"
+        "hi": "नमस्ते बच्चो! आज हम लंबा और छोटा सीखेंगे।",
+        "en": "Hello kids! Today we will learn long and short.",
+        "mr": "नमस्ते मुलांनो! आज आपण लांब आणि आखूड शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଲମ୍ବା ଓ ଛୋଟ ଶିଖିବା।"
       },
-      "audio": "math-nur-long-short-s01.mp3"
+      "audio": "math-nur-long-short-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "trainToo",
+        "autoToo"
+      ]
     },
     {
+      "duration": 6000,
+      "script": {
+        "hi": "यह रेलगाड़ी है। रेलगाड़ी लंबी है।",
+        "en": "This is a train. The train is long.",
+        "mr": "ही रेल्वेगाडी आहे. रेल्वेगाडी लांब आहे.",
+        "or": "ଏହା ଏକ ରେଳଗାଡ଼ି। ରେଳଗାଡ଼ି ଲମ୍ବା।"
+      },
+      "audio": "math-nur-long-short-s02.mp3",
       "show": [
-        "along",
-        "ashort"
-      ],
-      "highlight": "ashort",
-      "against": "along",
+        "train",
+        "wordTrain",
+        "hindiTrain"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह ऑटो है। ऑटो छोटा है।",
+        "en": "This is an auto. The auto is short.",
+        "mr": "ही रिक्षा आहे. रिक्षा आखूड आहे.",
+        "or": "ଏହା ଏକ ଅଟୋ। ଅଟୋ ଛୋଟ।"
+      },
+      "audio": "math-nur-long-short-s03.mp3",
+      "show": [
+        "auto",
+        "wordAuto",
+        "hindiAuto"
+      ]
+    },
+    {
       "duration": 7000,
       "script": {
-        "hi": "और यह छोटी है।",
-        "en": "And this one is short.",
-        "mr": "आणि ही आखूड आहे.",
-        "or": "ଆଉ ଏହା ଛୋଟ।"
+        "hi": "रेलगाड़ी लंबी है। ऑटो छोटा है।",
+        "en": "The train is long. The auto is short.",
+        "mr": "रेल्वेगाडी लांब आहे. रिक्षा आखूड आहे.",
+        "or": "ରେଳଗାଡ଼ି ଲମ୍ବା। ଅଟୋ ଛୋଟ।"
       },
-      "audio": "math-nur-long-short-s02.mp3"
+      "audio": "math-nur-long-short-s04.mp3",
+      "show": [
+        "trainToo",
+        "wordTrainToo",
+        "hindiTrainToo",
+        "autoToo",
+        "wordAutoToo",
+        "hindiAutoToo"
+      ]
     },
     {
-      "show": [
-        "blong",
-        "bshort"
-      ],
-      "highlight": "blong",
-      "against": "bshort",
-      "duration": 7500,
+      "duration": 6000,
       "script": {
-        "hi": "इन दोनों में हरी वाली लंबी है।",
-        "en": "Of these two, the green one is longer.",
-        "mr": "या दोघांत हिरवी जास्त लांब आहे.",
-        "or": "ଏହି ଦୁଇଟି ଭିତରୁ ସବୁଜଟି ଅଧିକ ଲମ୍ବା।"
+        "hi": "यह बेंच लंबी है।",
+        "en": "This bench is long.",
+        "mr": "हा बाक लांब आहे.",
+        "or": "ଏହି ବେଞ୍ଚ ଲମ୍ବା।"
       },
-      "audio": "math-nur-long-short-s03.mp3"
+      "audio": "math-nur-long-short-s05.mp3",
+      "show": [
+        "longBench",
+        "wordLongBench",
+        "hindiLongBench"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "और यह बेंच छोटी है।",
+        "en": "And this bench is short.",
+        "mr": "आणि हा बाक आखूड आहे.",
+        "or": "ଆଉ ଏହି ବେଞ୍ଚ ଛୋଟ।"
+      },
+      "audio": "math-nur-long-short-s06.mp3",
+      "show": [
+        "longBench",
+        "wordLongBench",
+        "hindiLongBench",
+        "shortBench",
+        "wordShortBench",
+        "hindiShortBench"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "लंबा, और छोटा। अब अपने आस-पास देखो। क्या लंबा है? क्या छोटा है?",
+        "en": "Long, and short. Now look around you. What is long? What is short?",
+        "mr": "लांब, आणि आखूड. आता आजूबाजूला बघा. काय लांब आहे? काय आखूड आहे?",
+        "or": "ଲମ୍ବା, ଆଉ ଛୋଟ। ଏବେ ଚାରିପାଖକୁ ଦେଖ। କ'ଣ ଲମ୍ବା? କ'ଣ ଛୋଟ?"
+      },
+      "audio": "math-nur-long-short-s07.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "trainToo",
+        "autoToo"
+      ]
     }
   ]
 }

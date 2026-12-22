@@ -1,130 +1,696 @@
 {
   "id": "math-ukg-add-single",
   "template": "count",
-  "stage": "tabletop",
+  "stage": "numberland",
+  "next": "math-ukg-sub-single",
+  "notes": "Adding, on the counting board in number land. \"Hello kids!\" first, with ADD, a plus sign and the Hindi word on the left. Then three sums of three steps each (2 + 3 in balloons, 4 + 1 in oranges, 3 + 4 in apples). \"Count these first — 2.\" stands the first number along the top row of boxes, each box lit blue with its count, and writes a blue 2 on the left. \"Now count these — 3.\" stands the second number along the bottom row, lit purple and counted from one, and writes \"+ 3\" under the 2 in purple. \"2 and 3 together make 5.\" lights every box green and counts straight through, the top row and then the bottom, draws the line under the sum and writes \"= 5\" in green. The sum on the left is written as in a copybook, one number under the other, and grows a line as each line is said. A plain cover lies over the board's own box numbers, because the bottom row is counted from one. It runs on into taking away (math-ukg-sub-single). Words and layout both come from tools/build/addsingle.js and tools/lib/sums.js: change them there.",
   "objects": [
     {
-      "id": "a1",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
-      },
-      "position": "-0.420 0.520 -0.850"
+      "id": "cover",
+      "build": "boxcover",
+      "contact": false,
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 -6"
     },
     {
-      "id": "a2",
-      "build": "counter",
+      "id": "title1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
+        "char": "ADD",
+        "height": 0.6,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.512 0.520 -0.850"
+      "position": "-2.44 2.5 -5.75"
     },
     {
-      "id": "a3",
-      "build": "counter",
+      "id": "titleSign",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
+        "sign": "plus",
+        "size": 0.62,
+        "color": "#7b2fbe",
+        "depth": 0.16
       },
-      "position": "-0.604 0.520 -0.850"
+      "position": "-2.44 1.6 -5.7",
+      "arrive": "pop"
     },
     {
-      "id": "a4",
-      "build": "counter",
+      "id": "titleHindi",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
+        "char": "जोड़",
+        "height": 0.36,
+        "card": "#fff3b0"
       },
-      "position": "-0.696 0.520 -0.850"
+      "position": "-2.465 0.66 -5.88",
+      "arrive": "pop"
     },
     {
-      "id": "op",
-      "build": "glyph",
-      "params": {
-        "char": "+",
-        "height": 0.24,
-        "bare": true,
-        "ink": "#b4451f"
+      "id": "balloon1",
+      "model": "realredballoon",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "2.05 2.05 2.05",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.310 0.520 -0.850"
+      "ring": 0.3
     },
     {
-      "id": "b1",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+      "id": "balloon2",
+      "model": "realredballoon",
+      "position": "0.41 1.95 -5.67",
+      "scale": "2.05 2.05 2.05",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.200 0.520 -0.850"
+      "ring": 0.3
     },
     {
-      "id": "b2",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+      "id": "balloon6",
+      "model": "realredballoon",
+      "position": "-0.54 0.65 -5.67",
+      "scale": "2.05 2.05 2.05",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.108 0.520 -0.850"
+      "ring": 0.3
     },
     {
-      "id": "b3",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+      "id": "balloon7",
+      "model": "realredballoon",
+      "position": "0.41 0.65 -5.67",
+      "scale": "2.05 2.05 2.05",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.016 0.520 -0.850"
+      "ring": 0.3
     },
     {
-      "id": "b4",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.075
+      "id": "balloon8",
+      "model": "realredballoon",
+      "position": "1.36 0.65 -5.67",
+      "scale": "2.05 2.05 2.05",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "0.076 0.520 -0.850"
+      "ring": 0.3
     },
     {
-      "id": "eq",
-      "build": "glyph",
+      "id": "litFirst1n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "=",
-        "height": 0.24,
-        "bare": true,
-        "ink": "#b4451f"
+        "n": 1,
+        "color": "#1557d6"
       },
-      "position": "0.250 0.520 -0.850"
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
     },
     {
-      "id": "tally",
-      "build": "glyph",
+      "id": "litFirst2n2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "0",
-        "height": 0.2,
-        "card": "#fdf0d5"
+        "n": 2,
+        "color": "#1557d6"
       },
-      "position": "0.470 0.520 -0.850"
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "line1Ones2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "2",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 2.56 -5.7"
+    },
+    {
+      "id": "line2plus",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "plus",
+        "size": 0.36,
+        "color": "#7b2fbe",
+        "depth": 0.1
+      },
+      "position": "-2.905 2.03 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "line2Ones3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 1.7 -5.7"
+    },
+    {
+      "id": "litSecond6n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond7n2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#7b2fbe"
+      },
+      "position": "0.41 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond8n3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "rule",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "line",
+        "size": 1.5,
+        "weight": 0.03,
+        "color": "#3a3f55",
+        "depth": 0.06
+      },
+      "position": "-2.465 1.53 -5.76",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3equals",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "equals",
+        "size": 0.36,
+        "color": "#0f8a32",
+        "depth": 0.1
+      },
+      "position": "-2.905 1.03 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3Ones5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 0.7 -5.7"
+    },
+    {
+      "id": "litAnswer1n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#0f8a32"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer2n2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#0f8a32"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer6n3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#0f8a32"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer7n4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#0f8a32"
+      },
+      "position": "0.41 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer8n5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange1",
+      "model": "realorange",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "orange2",
+      "model": "realorange",
+      "position": "0.41 1.95 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "orange3",
+      "model": "realorange",
+      "position": "1.36 1.95 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "orange4",
+      "model": "realorange",
+      "position": "2.31 1.95 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "orange6",
+      "model": "realorange",
+      "position": "-0.54 0.65 -5.67",
+      "scale": "6.5 6.5 6.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.33
+    },
+    {
+      "id": "litFirst3n3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#1557d6"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litFirst4n4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#1557d6"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "line1Ones4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 2.56 -5.7"
+    },
+    {
+      "id": "line2Ones1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 1.7 -5.7"
+    },
+    {
+      "id": "litAnswer3n3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer4n4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#0f8a32"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer6n5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#0f8a32"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "apple1",
+      "model": "realapple",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.3
+    },
+    {
+      "id": "apple2",
+      "model": "realapple",
+      "position": "0.41 1.95 -5.67",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.3
+    },
+    {
+      "id": "apple3",
+      "model": "realapple",
+      "position": "1.36 1.95 -5.67",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.3
+    },
+    {
+      "id": "apple6",
+      "model": "realapple",
+      "position": "-0.54 0.65 -5.67",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.3
+    },
+    {
+      "id": "apple7",
+      "model": "realapple",
+      "position": "0.41 0.65 -5.67",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.3
+    },
+    {
+      "id": "apple8",
+      "model": "realapple",
+      "position": "1.36 0.65 -5.67",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.3
+    },
+    {
+      "id": "apple9",
+      "model": "realapple",
+      "position": "2.31 0.65 -5.67",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.3
+    },
+    {
+      "id": "line1Ones3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 2.56 -5.7"
+    },
+    {
+      "id": "line2Ones4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 1.7 -5.7"
+    },
+    {
+      "id": "litSecond9n4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#7b2fbe"
+      },
+      "position": "2.31 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3Ones7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "7",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 0.7 -5.7"
+    },
+    {
+      "id": "litAnswer6n4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#0f8a32"
+      },
+      "position": "-0.54 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer7n5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#0f8a32"
+      },
+      "position": "0.41 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer8n6",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 6,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 1.25 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer9n7",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 7,
+        "color": "#0f8a32"
+      },
+      "position": "2.31 1.25 -5.988",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम जोड़ना सीखेंगे।",
+        "en": "Hello kids! Today we will add.",
+        "mr": "नमस्ते मुलांनो! आज आपण बेरीज करायला शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ମିଶାଣ ଶିଖିବା।"
+      },
+      "audio": "math-ukg-add-single-s01.mp3",
       "show": [
-        "a1",
-        "a2",
-        "tally"
-      ],
-      "tally": 2,
-      "highlight": "a2",
+        "cover",
+        "title1",
+        "titleSign",
+        "titleHindi"
+      ]
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "पहले गिनो — 2।",
@@ -132,20 +698,18 @@
         "mr": "आधी हे मोजा — 2.",
         "or": "ପ୍ରଥମେ ଏଗୁଡ଼ିକ ଗଣ — 2।"
       },
-      "audio": "math-ukg-add-single-s01.mp3"
+      "audio": "math-ukg-add-single-s02.mp3",
+      "show": [
+        "cover",
+        "line1Ones2",
+        "balloon1",
+        "balloon2",
+        "litFirst1n1",
+        "litFirst2n2"
+      ],
+      "highlight": "balloon2"
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "op",
-        "b1",
-        "b2",
-        "b3",
-        "tally"
-      ],
-      "tally": 3,
-      "highlight": "b3",
       "duration": 6000,
       "script": {
         "hi": "अब ये गिनो — 3।",
@@ -153,20 +717,26 @@
         "mr": "आता हे मोजा — 3.",
         "or": "ଏବେ ଏଗୁଡ଼ିକ ଗଣ — 3।"
       },
-      "audio": "math-ukg-add-single-s02.mp3"
+      "audio": "math-ukg-add-single-s03.mp3",
+      "show": [
+        "cover",
+        "line1Ones2",
+        "line2plus",
+        "line2Ones3",
+        "balloon1",
+        "balloon2",
+        "litFirst1n1",
+        "litFirst2n2",
+        "balloon6",
+        "balloon7",
+        "balloon8",
+        "litSecond6n1",
+        "litSecond7n2",
+        "litSecond8n3"
+      ],
+      "highlight": "balloon8"
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "op",
-        "b1",
-        "b2",
-        "b3",
-        "eq",
-        "tally"
-      ],
-      "tally": 5,
       "duration": 7000,
       "script": {
         "hi": "2 और 3 मिलकर 5।",
@@ -174,18 +744,28 @@
         "mr": "2 आणि 3 मिळून 5.",
         "or": "2 ଆଉ 3 ମିଶି 5।"
       },
-      "audio": "math-ukg-add-single-s03.mp3"
+      "audio": "math-ukg-add-single-s04.mp3",
+      "show": [
+        "cover",
+        "line1Ones2",
+        "line2plus",
+        "line2Ones3",
+        "rule",
+        "line3equals",
+        "line3Ones5",
+        "balloon1",
+        "balloon2",
+        "balloon6",
+        "balloon7",
+        "balloon8",
+        "litAnswer1n1",
+        "litAnswer2n2",
+        "litAnswer6n3",
+        "litAnswer7n4",
+        "litAnswer8n5"
+      ]
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "a4",
-        "tally"
-      ],
-      "tally": 4,
-      "highlight": "a4",
       "duration": 6000,
       "script": {
         "hi": "पहले गिनो — 4।",
@@ -193,20 +773,22 @@
         "mr": "आधी हे मोजा — 4.",
         "or": "ପ୍ରଥମେ ଏଗୁଡ଼ିକ ଗଣ — 4।"
       },
-      "audio": "math-ukg-add-single-s04.mp3"
+      "audio": "math-ukg-add-single-s05.mp3",
+      "show": [
+        "cover",
+        "line1Ones4",
+        "orange1",
+        "orange2",
+        "orange3",
+        "orange4",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litFirst4n4"
+      ],
+      "highlight": "orange4"
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "a4",
-        "op",
-        "b1",
-        "tally"
-      ],
-      "tally": 1,
-      "highlight": "b1",
       "duration": 6000,
       "script": {
         "hi": "अब ये गिनो — 1।",
@@ -214,20 +796,26 @@
         "mr": "आता हे मोजा — 1.",
         "or": "ଏବେ ଏଗୁଡ଼ିକ ଗଣ — 1।"
       },
-      "audio": "math-ukg-add-single-s05.mp3"
+      "audio": "math-ukg-add-single-s06.mp3",
+      "show": [
+        "cover",
+        "line1Ones4",
+        "line2plus",
+        "line2Ones1",
+        "orange1",
+        "orange2",
+        "orange3",
+        "orange4",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litFirst4n4",
+        "orange6",
+        "litSecond6n1"
+      ],
+      "highlight": "orange6"
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "a4",
-        "op",
-        "b1",
-        "eq",
-        "tally"
-      ],
-      "tally": 5,
       "duration": 7000,
       "script": {
         "hi": "4 और 1 मिलकर 5।",
@@ -235,17 +823,28 @@
         "mr": "4 आणि 1 मिळून 5.",
         "or": "4 ଆଉ 1 ମିଶି 5।"
       },
-      "audio": "math-ukg-add-single-s06.mp3"
+      "audio": "math-ukg-add-single-s07.mp3",
+      "show": [
+        "cover",
+        "line1Ones4",
+        "line2plus",
+        "line2Ones1",
+        "rule",
+        "line3equals",
+        "line3Ones5",
+        "orange1",
+        "orange2",
+        "orange3",
+        "orange4",
+        "orange6",
+        "litAnswer1n1",
+        "litAnswer2n2",
+        "litAnswer3n3",
+        "litAnswer4n4",
+        "litAnswer6n5"
+      ]
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "tally"
-      ],
-      "tally": 3,
-      "highlight": "a3",
       "duration": 6000,
       "script": {
         "hi": "पहले गिनो — 3।",
@@ -253,22 +852,20 @@
         "mr": "आधी हे मोजा — 3.",
         "or": "ପ୍ରଥମେ ଏଗୁଡ଼ିକ ଗଣ — 3।"
       },
-      "audio": "math-ukg-add-single-s07.mp3"
+      "audio": "math-ukg-add-single-s08.mp3",
+      "show": [
+        "cover",
+        "line1Ones3",
+        "apple1",
+        "apple2",
+        "apple3",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3"
+      ],
+      "highlight": "apple3"
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "op",
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "tally"
-      ],
-      "tally": 4,
-      "highlight": "b4",
       "duration": 6000,
       "script": {
         "hi": "अब ये गिनो — 4।",
@@ -276,22 +873,30 @@
         "mr": "आता हे मोजा — 4.",
         "or": "ଏବେ ଏଗୁଡ଼ିକ ଗଣ — 4।"
       },
-      "audio": "math-ukg-add-single-s08.mp3"
+      "audio": "math-ukg-add-single-s09.mp3",
+      "show": [
+        "cover",
+        "line1Ones3",
+        "line2plus",
+        "line2Ones4",
+        "apple1",
+        "apple2",
+        "apple3",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "apple6",
+        "apple7",
+        "apple8",
+        "apple9",
+        "litSecond6n1",
+        "litSecond7n2",
+        "litSecond8n3",
+        "litSecond9n4"
+      ],
+      "highlight": "apple9"
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "op",
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "eq",
-        "tally"
-      ],
-      "tally": 7,
       "duration": 7000,
       "script": {
         "hi": "3 और 4 मिलकर 7।",
@@ -299,7 +904,30 @@
         "mr": "3 आणि 4 मिळून 7.",
         "or": "3 ଆଉ 4 ମିଶି 7।"
       },
-      "audio": "math-ukg-add-single-s09.mp3"
+      "audio": "math-ukg-add-single-s10.mp3",
+      "show": [
+        "cover",
+        "line1Ones3",
+        "line2plus",
+        "line2Ones4",
+        "rule",
+        "line3equals",
+        "line3Ones7",
+        "apple1",
+        "apple2",
+        "apple3",
+        "apple6",
+        "apple7",
+        "apple8",
+        "apple9",
+        "litAnswer1n1",
+        "litAnswer2n2",
+        "litAnswer3n3",
+        "litAnswer6n4",
+        "litAnswer7n5",
+        "litAnswer8n6",
+        "litAnswer9n7"
+      ]
     }
   ]
 }

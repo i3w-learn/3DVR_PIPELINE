@@ -1,0 +1,191 @@
+{
+  "id": "awaazghar",
+  "_comment": "The verandah of a house by a street (आवाज़ों वाला घर): the place the \"Sounds around me\" lesson is taught in. Pale plaster underfoot, a white-washed front wall waist high with a door in it on the right, and beyond it a street, open ground and a railway line, with houses at the two ends. On the verandah, from left to right: a little shrine with a brass bell, the open kitchen counter with a pressure cooker on the stove, a small table with a mobile phone, two posts and a beam with a clock on it, two children, and a shed with a tin roof. What moves and makes each sound is `soundlife` (app/src/builders/soundlife.js); `acts` is what happens on each step. Where everything stands is `soundPlan` in app/src/builders/sound-plan.js. WRITTEN BY tools/build/soundsaround.js: change the place there, not here.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116
+  },
+  "ground": {
+    "color": "drymud_color.jpg",
+    "normal": "drymud_normal.jpg",
+    "rough": "drymud_rough.jpg",
+    "ao": "drymud_ao.jpg",
+    "repeat": 50
+  },
+  "sun": {
+    "position": "-4.5 10.5 11",
+    "color": "#fff3e0",
+    "intensity": 2.3,
+    "_comment": "Behind the child and to the left: the verandah is in sun from side to side, and everything on it throws a clear dark shadow forward and to the right across the pale plaster."
+  },
+  "light": {
+    "sky": "#e2e9ee",
+    "ground": "#a69c8c",
+    "intensity": 0.22
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 40,
+    "far": 130
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 14,
+    "mapSize": 3072,
+    "centre": "0 0 -3",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.1 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "path",
+      "position": "0 0 -1.6",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 18,
+        "width": 7.8,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#ddd2bd",
+        "repeat": 12
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0 -8.7",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 90,
+        "width": 5.2,
+        "kerb": 0.14,
+        "surface": "asphalt",
+        "repeat": 30
+      }
+    },
+    {
+      "build": "railway",
+      "position": "0 0 -15.5",
+      "rotation": "0 90 0",
+      "params": {
+        "length": 220
+      },
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "soundlife",
+      "position": "0 0 0",
+      "params": {
+        "acts": "hello listen:doorbell name:doorbell listen:cooker name:cooker listen:phone name:phone listen:rain name:rain listen:horn name:horn listen:bell name:bell listen:clock name:clock listen:train name:train listen:knock name:knock listen:clap name:clap bye"
+      },
+      "contact": false
+    },
+    {
+      "model": "realcooker",
+      "position": "-2.05 0.9 -2.7",
+      "rotation": "0 30 0",
+      "contact": false
+    },
+    {
+      "model": "realbicyclelight",
+      "position": "4.4 0 -3.65",
+      "rotation": "0 80 0",
+      "contact": false
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-1.55 0 -4.35",
+      "rotation": "0 0 0",
+      "contact": false,
+      "scale": "0.7 0.7 0.7"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "1.55 0 -4.35",
+      "rotation": "0 0 0",
+      "contact": false,
+      "scale": "0.7 0.7 0.7"
+    },
+    {
+      "model": "realmatka",
+      "position": "-3.2 0 -1.2",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realverandahouse",
+      "position": "0 0 7.6",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realoldhouse",
+      "position": "-10.5 0 -1.5",
+      "rotation": "0 90 0",
+      "contact": false
+    },
+    {
+      "model": "realshophouse",
+      "position": "10.6 0 -1",
+      "rotation": "0 -90 0",
+      "contact": false
+    },
+    {
+      "model": "realshophouse",
+      "position": "-12.5 0 -12",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realoldhouse",
+      "position": "-21 0 -12.5",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realverandahouse",
+      "position": "13 0 -12.3",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realshophouse",
+      "position": "21.5 0 -12",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realneem",
+      "position": "-6.5 0 -12.2",
+      "rotation": "0 20 0",
+      "contact": false,
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "model": "realoldhouse",
+      "position": "-14 0 -34",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realshophouse",
+      "position": "2 0 -36",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realverandahouse",
+      "position": "18 0 -35",
+      "rotation": "0 0 0",
+      "contact": false
+    }
+  ]
+}

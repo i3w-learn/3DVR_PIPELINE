@@ -114,3 +114,53 @@ export function holdInPlace(document, bones) {
 
   return [...held];
 }
+
+/**
+ * Thin a walk baked as morph frames, one target per tick and one tick per
+ * keyframe (a 4-second walk as 99 copies of the whole body: 17 MB). Keeps
+ * every `every`th target, the keyframes where a kept one is fully on (plus a
+ * key with all targets off, which is the base pose), and lets linear blending
+ * fill the gaps. Morph normals are dropped: the base normals are close enough
+ * for a small animal and the file shrinks by half again.
+ */
+export function thinMorphs(document, every) {
+  if (!every) return 0;
+  let kept = 0;
+  const root = document.getRoot();
+  for (const mesh of root.listMeshes()) {
+    const prims = mesh.listPrimitives();
+    const count = prims[0]?.listTargets().length ?? 0;
+    if (count < every * 2) continue;
+    const keep = [];
+    for (let i = 0; i < count; i += every) keep.push(i);
+    for (const prim of prims) {
+      prim.listTargets().forEach((target, i) => {
+        if (keep.includes(i)) target.setAttribute('NORMAL', null);
+        else { prim.removeTarget(target); target.dispose(); }
+      });
+    }
+    mesh.setWeights(keep.map(() => 0));
+    // Rewrite every weights track aimed at a node holding this mesh.
+    for (const anim of root.listAnimations()) {
+      for (const channel of anim.listChannels()) {
+        if (channel.getTargetPath() !== 'weights' || channel.getTargetNode()?.getMesh() !== mesh) continue;
+        const sampler = channel.getSampler();
+        const times = sampler.getInput().getArray();
+        const rows = sampler.getOutput().getArray();
+        const newTimes = [];
+        const newRows = [];
+        for (let k = 0; k < times.length; k += 1) {
+          const row = rows.slice(k * count, (k + 1) * count);
+          const on = row.findIndex((w) => w > 0.5);
+          if (on !== -1 && !keep.includes(on)) continue;
+          newTimes.push(times[k]);
+          newRows.push(...keep.map((i) => row[i]));
+        }
+        sampler.getInput().setArray(new Float32Array(newTimes));
+        sampler.getOutput().setArray(new Float32Array(newRows));
+      }
+    }
+    kept = keep.length;
+  }
+  return kept;
+}

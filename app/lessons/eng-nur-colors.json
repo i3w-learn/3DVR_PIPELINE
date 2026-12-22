@@ -1,146 +1,2025 @@
 {
   "id": "eng-nur-colors",
   "template": "identify",
-  "stage": "tabletop",
+  "stage": "melaground",
+  "notes": "Ten colours at the balloon seller's spot in a village fair, one thing at a time. \"Hello kids!\" first, under the word COLOURS with every letter in a colour of its own, over a bunch of balloons of all ten colours. Then for each colour: one balloon of that colour on its string over the seller's bench, with the colour's name in the air in solid letters of that colour and in Hindi (\"This is red.\"), and after it three real things of that colour, one after another, each alone on the bench with its own name in front of the bench (\"This is a red apple.\"). The colour's name stays in the air all the while. Words and layout both come from `npm run content:colours` (tools/build/colours.js): change them there.",
+  "budget": {
+    "triangles": 500000,
+    "drawCalls": 120,
+    "distinctProps": 12,
+    "why": "All thirty real things and the balloons of the ten colours are placed, but a step shows one of them (the first step, a bunch of ten thin balloons); the checker counts them all at once, and twice over because the fair has sun shadows. What the browser really draws in one frame, shadows included, is about 94,000 triangles in 87 strokes at the heaviest step (the bunch) and less at every other. The fair is twelve kinds of model because a fair is many kinds of thing: a bench, a bicycle, a chaat cart, a big tent, a giant wheel and a swing ride, and the other six are the six balloons tied to the bicycle, which are one balloon in six paints. The stalls, the small tents and the houses are each one model drawn many times with one stroke."
+  },
+  "next": "eng-nur-colors-check",
   "objects": [
     {
-      "id": "red",
-      "build": "counter",
+      "id": "title1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#d9362b",
-        "size": 0.24
+        "char": "C",
+        "height": 0.73,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "wait": 0
       },
-      "position": "-0.570 0.520 -0.800",
-      "name": {
-        "en": "Red",
-        "hi": "लाल"
+      "position": "-2.253 3.1 -4.7"
+    },
+    {
+      "id": "title2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "O",
+        "height": 0.73,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "wait": 0.12
+      },
+      "position": "-1.459 3.1 -4.7"
+    },
+    {
+      "id": "title3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "L",
+        "height": 0.73,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e0a800",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "wait": 0.24
+      },
+      "position": "-0.721 3.1 -4.7"
+    },
+    {
+      "id": "title4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "O",
+        "height": 0.73,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "wait": 0.36
+      },
+      "position": "0.018 3.1 -4.7"
+    },
+    {
+      "id": "title5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "U",
+        "height": 0.73,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "wait": 0.48
+      },
+      "position": "0.862 3.1 -4.7"
+    },
+    {
+      "id": "title6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "R",
+        "height": 0.73,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "wait": 0.6
+      },
+      "position": "1.626 3.1 -4.7"
+    },
+    {
+      "id": "title7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "S",
+        "height": 0.73,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e0367f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "wait": 0.72
+      },
+      "position": "2.296 3.1 -4.7"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रंग",
+        "height": 0.5,
+        "card": "#fbf7ee"
+      },
+      "position": "0 2.38 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "bunchBlue",
+      "model": "realblueballoonlight",
+      "position": "-0.5 0.995 -4.18",
+      "rotation": "0 0 0",
+      "scale": "1.71 1.71 1.71",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
       }
     },
     {
-      "id": "blue",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#2f6fb8",
-        "size": 0.24
-      },
-      "position": "-0.190 0.520 -0.800",
-      "name": {
-        "en": "Blue",
-        "hi": "नीला"
+      "id": "bunchYellow",
+      "model": "realyellowballoonlight",
+      "position": "0 0.995 -4.18",
+      "rotation": "0 67 0",
+      "scale": "1.71 1.71 1.71",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 8,
+        "swing": 16
       }
     },
     {
-      "id": "yellow",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#f0c52e",
-        "size": 0.24
-      },
-      "position": "0.190 0.520 -0.800",
-      "name": {
-        "en": "Yellow",
-        "hi": "पीला"
+      "id": "bunchPink",
+      "model": "realpinkballoonlight",
+      "position": "0.5 0.995 -4.18",
+      "rotation": "0 134 0",
+      "scale": "1.71 1.71 1.71",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 16
       }
     },
     {
-      "id": "green",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#3f9a4a",
-        "size": 0.24
-      },
-      "position": "0.570 0.520 -0.800",
-      "name": {
-        "en": "Green",
-        "hi": "हरा"
+      "id": "bunchGreen",
+      "model": "realgreenballoonlight",
+      "position": "-0.75 1.315 -4.32",
+      "rotation": "0 201 0",
+      "scale": "1.71 1.71 1.71",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
       }
     },
     {
-      "id": "orange",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#ef7d1a",
-        "size": 0.24
-      },
-      "position": "-0.570 0.520 -0.800",
-      "name": {
-        "en": "Orange",
-        "hi": "नारंगी"
+      "id": "bunchRed",
+      "model": "realredballoonlight",
+      "position": "-0.25 1.315 -4.32",
+      "rotation": "0 268 0",
+      "scale": "1.71 1.71 1.71",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 8,
+        "swing": 16
       }
     },
     {
-      "id": "purple",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#7a3fa0",
-        "size": 0.24
-      },
-      "position": "-0.190 0.520 -0.800",
-      "name": {
-        "en": "Purple",
-        "hi": "बैंगनी"
+      "id": "bunchWhite",
+      "model": "realwhiteballoonlight",
+      "position": "0.25 1.315 -4.32",
+      "rotation": "0 335 0",
+      "scale": "1.71 1.71 1.71",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 16
       }
     },
     {
-      "id": "pink",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#ee7fa6",
-        "size": 0.24
-      },
-      "position": "0.190 0.520 -0.800",
-      "name": {
-        "en": "Pink",
-        "hi": "गुलाबी"
+      "id": "bunchPurple",
+      "model": "realpurpleballoonlight",
+      "position": "0.75 1.315 -4.32",
+      "rotation": "0 42 0",
+      "scale": "1.71 1.71 1.71",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
       }
     },
     {
-      "id": "brown",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#7a4f2c",
-        "size": 0.24
-      },
-      "position": "0.570 0.520 -0.800",
-      "name": {
-        "en": "Brown",
-        "hi": "भूरा"
+      "id": "bunchOrange",
+      "model": "realorangeballoonlight",
+      "position": "-0.5 1.635 -4.46",
+      "rotation": "0 109 0",
+      "scale": "1.71 1.71 1.71",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 8,
+        "swing": 16
       }
+    },
+    {
+      "id": "bunchBlack",
+      "model": "realblackballoonlight",
+      "position": "0 1.635 -4.46",
+      "rotation": "0 176 0",
+      "scale": "1.71 1.71 1.71",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 16
+      }
+    },
+    {
+      "id": "bunchBrown",
+      "model": "realbrownballoonlight",
+      "position": "0.5 1.635 -4.46",
+      "rotation": "0 243 0",
+      "scale": "1.71 1.71 1.71",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "bunchStrings",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "-0.5 0.5 0.12, 0 0.5 0.12, 0.5 0.5 0.12, -0.75 0.82 -0.02, -0.25 0.82 -0.02, 0.25 0.82 -0.02, 0.75 0.82 -0.02, -0.5 1.14 -0.16, 0 1.14 -0.16, 0.5 1.14 -0.16"
+      },
+      "position": "0 0.495 -4.3"
+    },
+    {
+      "id": "wordRed",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RED",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.1 -4.7"
+    },
+    {
+      "id": "hindiRed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लाल",
+        "height": 0.5,
+        "card": "#fbf7ee"
+      },
+      "position": "0 2.38 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloonRed",
+      "model": "realredballoonlight",
+      "position": "0 1.235 -4.3",
+      "rotation": "0 0 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "stringRed",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.74 0"
+      },
+      "position": "0 0.495 -4.3"
+    },
+    {
+      "id": "red_apple",
+      "model": "realapplewhole",
+      "position": "0 0.495 -4.3",
+      "scale": "16.25 16.25 16.25",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "red_appleEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Apple",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.297 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "red_appleHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सेब",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.556 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "red_strawberry",
+      "model": "realstrawberry",
+      "position": "0 0.495 -4.3",
+      "scale": "32.5 32.5 32.5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "red_strawberryEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Strawberry",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.556 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "red_strawberryHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्ट्रॉबेरी",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.988 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "red_tomato",
+      "model": "realtomato",
+      "position": "0 0.495 -4.3",
+      "scale": "14.35 14.35 14.35",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "red_tomatoEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Tomato",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.47 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "red_tomatoHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टमाटर",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.642 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBlue",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BLUE",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.1 -4.7"
+    },
+    {
+      "id": "hindiBlue",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीला",
+        "height": 0.5,
+        "card": "#fbf7ee"
+      },
+      "position": "0 2.38 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloonBlue",
+      "model": "realblueballoonlight",
+      "position": "0 1.235 -4.3",
+      "rotation": "0 0 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "stringBlue",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.74 0"
+      },
+      "position": "0 0.495 -4.3"
+    },
+    {
+      "id": "blue_bucket",
+      "model": "realbucket",
+      "position": "0 0.495 -4.3",
+      "scale": "4.3 4.3 4.3",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "blue_bucketEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Bucket",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "blue_bucketHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाल्टी",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.642 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "blue_ball",
+      "model": "realblueball",
+      "position": "0 0.495 -4.3",
+      "scale": "5.1 5.1 5.1",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "blue_ballEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Ball",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "blue_ballHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गेंद",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.47 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "blue_mug",
+      "model": "realmug",
+      "position": "0 0.495 -4.3",
+      "scale": "11.7 11.7 11.7",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "blue_mugEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Mug",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.297 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "blue_mugHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मग",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordYellow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YELLOW",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e0a800",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.1 -4.7"
+    },
+    {
+      "id": "hindiYellow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पीला",
+        "height": 0.5,
+        "card": "#fbf7ee"
+      },
+      "position": "0 2.38 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloonYellow",
+      "model": "realyellowballoonlight",
+      "position": "0 1.235 -4.3",
+      "rotation": "0 0 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "stringYellow",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.74 0"
+      },
+      "position": "0 0.495 -4.3"
+    },
+    {
+      "id": "yellow_banana",
+      "model": "realbanana",
+      "position": "0 1.043 -4.3",
+      "scale": "8.9 8.9 8.9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "rotation": "65 0 0",
+      "contact": false,
+      "turn": 12
+    },
+    {
+      "id": "yellow_bananaEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Banana",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.297 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "yellow_bananaHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "केला",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.642 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "yellow_lemon",
+      "model": "reallemon",
+      "position": "0 0.495 -4.3",
+      "scale": "14 14 14",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "yellow_lemonEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Lemon",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "yellow_lemonHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नींबू",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.556 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "yellow_mango",
+      "model": "realmango",
+      "position": "0 0.495 -4.3",
+      "scale": "12.75 12.75 12.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "yellow_mangoEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Mango",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.297 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "yellow_mangoHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आम",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.556 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGreen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GREEN",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.1 -4.7"
+    },
+    {
+      "id": "hindiGreen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हरा",
+        "height": 0.5,
+        "card": "#fbf7ee"
+      },
+      "position": "0 2.38 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloonGreen",
+      "model": "realgreenballoonlight",
+      "position": "0 1.235 -4.3",
+      "rotation": "0 0 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "stringGreen",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.74 0"
+      },
+      "position": "0 0.495 -4.3"
+    },
+    {
+      "id": "green_greenapple",
+      "model": "realgreenapple",
+      "position": "0 0.495 -4.3",
+      "scale": "15.75 15.75 15.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "green_greenappleEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Apple",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.297 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "green_greenappleHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सेब",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.556 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "green_capsicum",
+      "model": "realcapsicum",
+      "position": "0 0.495 -4.3",
+      "scale": "11.05 11.05 11.05",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "green_capsicumEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Capsicum",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.729 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "green_capsicumHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शिमला मिर्च",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.815 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "green_cabbage",
+      "model": "realcabbage",
+      "position": "0 0.495 -4.3",
+      "scale": "5 5 5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "green_cabbageEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Cabbage",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.642 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "green_cabbageHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पत्ता गोभी",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.729 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordOrange",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ORANGE",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.1 -4.7"
+    },
+    {
+      "id": "hindiOrange",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नारंगी",
+        "height": 0.5,
+        "card": "#fbf7ee"
+      },
+      "position": "0 2.38 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloonOrange",
+      "model": "realorangeballoonlight",
+      "position": "0 1.235 -4.3",
+      "rotation": "0 0 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "stringOrange",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.74 0"
+      },
+      "position": "0 0.495 -4.3"
+    },
+    {
+      "id": "orange_orangefruit",
+      "model": "realorange",
+      "position": "0 0.495 -4.3",
+      "scale": "12.5 12.5 12.5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "orange_orangefruitEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Orange",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.47 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange_orangefruitHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "संतरा",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.642 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange_carrot",
+      "model": "realcarrot",
+      "position": "0 1.087 -4.3",
+      "scale": "7.45 7.45 7.45",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "rotation": "62 0 0",
+      "contact": false,
+      "turn": 12
+    },
+    {
+      "id": "orange_carrotEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Carrot",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange_carrotHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गाजर",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.642 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange_pumpkin",
+      "model": "realpumpkin",
+      "position": "0 0.495 -4.3",
+      "scale": "5.2 5.2 5.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "orange_pumpkinEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Pumpkin",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange_pumpkinHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कद्दू",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.729 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPurple",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PURPLE",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.1 -4.7"
+    },
+    {
+      "id": "hindiPurple",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगनी",
+        "height": 0.5,
+        "card": "#fbf7ee"
+      },
+      "position": "0 2.38 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloonPurple",
+      "model": "realpurpleballoonlight",
+      "position": "0 1.235 -4.3",
+      "rotation": "0 0 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "stringPurple",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.74 0"
+      },
+      "position": "0 0.495 -4.3"
+    },
+    {
+      "id": "purple_grapes",
+      "model": "realpurplegrapes",
+      "position": "0 0.495 -4.3",
+      "scale": "4.35 4.35 4.35",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "purple_grapesEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Grapes",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.47 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "purple_grapesHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंगूर",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.642 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "purple_brinjal",
+      "model": "realeggplant",
+      "position": "0 0.495 -4.3",
+      "scale": "6.35 6.35 6.35",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "purple_brinjalEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Brinjal",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.47 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "purple_brinjalHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगन",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.729 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "purple_kite",
+      "model": "realpurplekite",
+      "position": "0 0.495 -4.3",
+      "scale": "1.6 1.6 1.6",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": {
+        "period": 9,
+        "swing": 28
+      }
+    },
+    {
+      "id": "purple_kiteEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Kite",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.47 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "purple_kiteHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पतंग",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.47 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPink",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PINK",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e0367f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.1 -4.7"
+    },
+    {
+      "id": "hindiPink",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुलाबी",
+        "height": 0.5,
+        "card": "#fbf7ee"
+      },
+      "position": "0 2.38 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloonPink",
+      "model": "realpinkballoonlight",
+      "position": "0 1.235 -4.3",
+      "rotation": "0 0 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "stringPink",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.74 0"
+      },
+      "position": "0 0.495 -4.3"
+    },
+    {
+      "id": "pink_piggybank",
+      "model": "realpiggybank",
+      "position": "0 0.495 -4.3",
+      "scale": "8.65 8.65 8.65",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": {
+        "period": 9,
+        "swing": 28
+      }
+    },
+    {
+      "id": "pink_piggybankEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Piggy bank",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.47 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "pink_piggybankHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुल्लक",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.988 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "pink_donut",
+      "model": "realpinkdonut",
+      "position": "0 1.058 -4.3",
+      "scale": "11.1 11.1 11.1",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "rotation": "70 0 0",
+      "contact": false,
+      "turn": 12
+    },
+    {
+      "id": "pink_donutEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Donut",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "pink_donutHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डोनट",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.556 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "pink_icelolly",
+      "model": "realpopsicle",
+      "position": "0 0.495 -4.3",
+      "scale": "9.25 9.25 9.25",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "pink_icelollyEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Ice cream",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.642 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "pink_icelollyHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आइसक्रीम",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.902 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBrown",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BROWN",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#6e3f1a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.1 -4.7"
+    },
+    {
+      "id": "hindiBrown",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भूरा",
+        "height": 0.5,
+        "card": "#fbf7ee"
+      },
+      "position": "0 2.38 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloonBrown",
+      "model": "realbrownballoonlight",
+      "position": "0 1.235 -4.3",
+      "rotation": "0 0 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "stringBrown",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.74 0"
+      },
+      "position": "0 0.495 -4.3"
+    },
+    {
+      "id": "brown_teddy",
+      "model": "realteddy",
+      "position": "0 0.495 -4.3",
+      "scale": "4.3 4.3 4.3",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": {
+        "period": 9,
+        "swing": 28
+      }
+    },
+    {
+      "id": "brown_teddyEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Teddy bear",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.642 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "brown_teddyHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टेडी बियर",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.988 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "brown_coconut",
+      "model": "realcoconut",
+      "position": "0 0.495 -4.3",
+      "scale": "9.25 9.25 9.25",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "brown_coconutEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Coconut",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.47 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "brown_coconutHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नारियल",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.729 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "brown_basket",
+      "model": "realbasket",
+      "position": "0 0.495 -4.3",
+      "scale": "3.8 3.8 3.8",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "brown_basketEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Basket",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "brown_basketHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टोकरी",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.642 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBlack",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BLACK",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#1b1b1f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.1 -4.7"
+    },
+    {
+      "id": "hindiBlack",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "काला",
+        "height": 0.5,
+        "card": "#fbf7ee"
+      },
+      "position": "0 2.38 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloonBlack",
+      "model": "realblackballoonlight",
+      "position": "0 1.235 -4.3",
+      "rotation": "0 0 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "stringBlack",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.74 0"
+      },
+      "position": "0 0.495 -4.3"
+    },
+    {
+      "id": "black_tyre",
+      "model": "realtyre",
+      "position": "0 0.495 -4.3",
+      "scale": "2.15 2.15 2.15",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "black_tyreEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Tyre",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "black_tyreHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टायर",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.47 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "black_cat",
+      "model": "realblackcat",
+      "position": "0 0.495 -4.3",
+      "scale": "3.85 3.85 3.85",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": {
+        "period": 9,
+        "swing": 28
+      }
+    },
+    {
+      "id": "black_catEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Cat",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "black_catHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बिल्ली",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "black_buffalo",
+      "model": "realbuffalo",
+      "position": "0 0.495 -4.3",
+      "scale": "0.55 0.55 0.55",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "rotation": "0 90 0",
+      "turn": {
+        "period": 9,
+        "swing": 28
+      }
+    },
+    {
+      "id": "black_buffaloEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Buffalo",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.383 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "black_buffaloHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भैंस",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.729 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordWhite",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WHITE",
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#f6f6f6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a9b3c4"
+      },
+      "position": "0 3.1 -4.7"
+    },
+    {
+      "id": "hindiWhite",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सफ़ेद",
+        "height": 0.5,
+        "card": "#fbf7ee"
+      },
+      "position": "0 2.38 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "balloonWhite",
+      "model": "realwhiteballoonlight",
+      "position": "0 1.235 -4.3",
+      "rotation": "0 0 0",
+      "scale": "3 3 3",
+      "contact": false,
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 16
+      }
+    },
+    {
+      "id": "stringWhite",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.74 0"
+      },
+      "position": "0 0.495 -4.3"
+    },
+    {
+      "id": "white_milk",
+      "model": "realmilkbottle",
+      "position": "0 0.495 -4.3",
+      "scale": "4.6 4.6 4.6",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "white_milkEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Milk can",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.815 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "white_milkHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दूध का डिब्बा",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.815 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "white_shuttlecock",
+      "model": "realshuttle",
+      "position": "0 0.495 -4.3",
+      "scale": "14.4 14.4 14.4",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": 12
+    },
+    {
+      "id": "white_shuttlecockEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Shuttlecock",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.556 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "white_shuttlecockHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शटलकॉक",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "1.074 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "white_snowman",
+      "model": "realsnowman",
+      "position": "0 0.495 -4.3",
+      "scale": "0.85 0.85 0.85",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.8
+      },
+      "turn": {
+        "period": 9,
+        "swing": 28
+      }
+    },
+    {
+      "id": "white_snowmanEn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Snowman",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "-0.47 0.05 -3.46",
+      "arrive": "pop"
+    },
+    {
+      "id": "white_snowmanHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्नोमैन",
+        "height": 0.32,
+        "card": "#fbf7ee"
+      },
+      "position": "0.729 0.05 -3.46",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "show": [
-        "red",
-        "blue",
-        "yellow",
-        "green"
-      ],
-      "duration": 5000,
+      "duration": 6500,
       "script": {
-        "hi": "ये रंग देखो।",
-        "en": "Look at these colours.",
-        "mr": "हे रंग बघा.",
-        "or": "ଏହି ରଙ୍ଗଗୁଡ଼ିକ ଦେଖ।"
+        "hi": "नमस्ते बच्चो! आज हम रंग सीखेंगे।",
+        "en": "Hello kids! Today we will learn colours.",
+        "mr": "नमस्ते मुलांनो! आज आपण रंग शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ରଙ୍ଗ ଶିଖିବା।"
       },
-      "audio": "eng-nur-colors-s01.mp3"
+      "audio": "eng-nur-colors-s01.mp3",
+      "show": [
+        "title1",
+        "title2",
+        "title3",
+        "title4",
+        "title5",
+        "title6",
+        "title7",
+        "hindiHello",
+        "bunchBlue",
+        "bunchYellow",
+        "bunchPink",
+        "bunchGreen",
+        "bunchRed",
+        "bunchWhite",
+        "bunchPurple",
+        "bunchOrange",
+        "bunchBlack",
+        "bunchBrown",
+        "bunchStrings"
+      ]
     },
     {
-      "highlight": "red",
-      "show": [
-        "red",
-        "blue",
-        "yellow",
-        "green"
-      ],
       "duration": 5500,
       "script": {
         "hi": "यह लाल है।",
@@ -148,16 +2027,66 @@
         "mr": "हा लाल आहे.",
         "or": "ଏହା ନାଲି।"
       },
-      "audio": "eng-nur-colors-s02.mp3"
+      "audio": "eng-nur-colors-s02.mp3",
+      "show": [
+        "wordRed",
+        "hindiRed",
+        "balloonRed",
+        "stringRed"
+      ]
     },
     {
-      "highlight": "blue",
+      "duration": 6000,
+      "script": {
+        "hi": "यह लाल सेब है।",
+        "en": "This is a red apple.",
+        "mr": "हे लाल सफरचंद आहे.",
+        "or": "ଏହା ଏକ ନାଲି ସେଓ।"
+      },
+      "audio": "eng-nur-colors-s03.mp3",
       "show": [
-        "red",
-        "blue",
-        "yellow",
-        "green"
-      ],
+        "wordRed",
+        "hindiRed",
+        "red_apple",
+        "red_appleEn",
+        "red_appleHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह लाल स्ट्रॉबेरी है।",
+        "en": "This is a red strawberry.",
+        "mr": "ही लाल स्ट्रॉबेरी आहे.",
+        "or": "ଏହା ଏକ ନାଲି ଷ୍ଟ୍ରବେରୀ।"
+      },
+      "audio": "eng-nur-colors-s04.mp3",
+      "show": [
+        "wordRed",
+        "hindiRed",
+        "red_strawberry",
+        "red_strawberryEn",
+        "red_strawberryHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह लाल टमाटर है।",
+        "en": "This is a red tomato.",
+        "mr": "हा लाल टोमॅटो आहे.",
+        "or": "ଏହା ଏକ ନାଲି ଟମାଟୋ।"
+      },
+      "audio": "eng-nur-colors-s05.mp3",
+      "show": [
+        "wordRed",
+        "hindiRed",
+        "red_tomato",
+        "red_tomatoEn",
+        "red_tomatoHi"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह नीला है।",
@@ -165,16 +2094,66 @@
         "mr": "हा निळा आहे.",
         "or": "ଏହା ନୀଳ।"
       },
-      "audio": "eng-nur-colors-s03.mp3"
+      "audio": "eng-nur-colors-s06.mp3",
+      "show": [
+        "wordBlue",
+        "hindiBlue",
+        "balloonBlue",
+        "stringBlue"
+      ]
     },
     {
-      "highlight": "yellow",
+      "duration": 6000,
+      "script": {
+        "hi": "यह नीली बाल्टी है।",
+        "en": "This is a blue bucket.",
+        "mr": "ही निळी बादली आहे.",
+        "or": "ଏହା ଏକ ନୀଳ ବାଲ୍ଟି।"
+      },
+      "audio": "eng-nur-colors-s07.mp3",
       "show": [
-        "red",
-        "blue",
-        "yellow",
-        "green"
-      ],
+        "wordBlue",
+        "hindiBlue",
+        "blue_bucket",
+        "blue_bucketEn",
+        "blue_bucketHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह नीली गेंद है।",
+        "en": "This is a blue ball.",
+        "mr": "हा निळा चेंडू आहे.",
+        "or": "ଏହା ଏକ ନୀଳ ବଲ।"
+      },
+      "audio": "eng-nur-colors-s08.mp3",
+      "show": [
+        "wordBlue",
+        "hindiBlue",
+        "blue_ball",
+        "blue_ballEn",
+        "blue_ballHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह नीला मग है।",
+        "en": "This is a blue mug.",
+        "mr": "हा निळा मग आहे.",
+        "or": "ଏହା ଏକ ନୀଳ ମଗ।"
+      },
+      "audio": "eng-nur-colors-s09.mp3",
+      "show": [
+        "wordBlue",
+        "hindiBlue",
+        "blue_mug",
+        "blue_mugEn",
+        "blue_mugHi"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह पीला है।",
@@ -182,16 +2161,66 @@
         "mr": "हा पिवळा आहे.",
         "or": "ଏହା ହଳଦିଆ।"
       },
-      "audio": "eng-nur-colors-s04.mp3"
+      "audio": "eng-nur-colors-s10.mp3",
+      "show": [
+        "wordYellow",
+        "hindiYellow",
+        "balloonYellow",
+        "stringYellow"
+      ]
     },
     {
-      "highlight": "green",
+      "duration": 6000,
+      "script": {
+        "hi": "यह पीला केला है।",
+        "en": "This is a yellow banana.",
+        "mr": "हे पिवळं केळं आहे.",
+        "or": "ଏହା ଏକ ହଳଦିଆ କଦଳୀ।"
+      },
+      "audio": "eng-nur-colors-s11.mp3",
       "show": [
-        "red",
-        "blue",
-        "yellow",
-        "green"
-      ],
+        "wordYellow",
+        "hindiYellow",
+        "yellow_banana",
+        "yellow_bananaEn",
+        "yellow_bananaHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह पीला नींबू है।",
+        "en": "This is a yellow lemon.",
+        "mr": "हे पिवळं लिंबू आहे.",
+        "or": "ଏହା ଏକ ହଳଦିଆ ଲେମ୍ବୁ।"
+      },
+      "audio": "eng-nur-colors-s12.mp3",
+      "show": [
+        "wordYellow",
+        "hindiYellow",
+        "yellow_lemon",
+        "yellow_lemonEn",
+        "yellow_lemonHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह पीला आम है।",
+        "en": "This is a yellow mango.",
+        "mr": "हा पिवळा आंबा आहे.",
+        "or": "ଏହା ଏକ ହଳଦିଆ ଆମ୍ବ।"
+      },
+      "audio": "eng-nur-colors-s13.mp3",
+      "show": [
+        "wordYellow",
+        "hindiYellow",
+        "yellow_mango",
+        "yellow_mangoEn",
+        "yellow_mangoHi"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह हरा है।",
@@ -199,32 +2228,66 @@
         "mr": "हा हिरवा आहे.",
         "or": "ଏହା ସବୁଜ।"
       },
-      "audio": "eng-nur-colors-s05.mp3"
+      "audio": "eng-nur-colors-s14.mp3",
+      "show": [
+        "wordGreen",
+        "hindiGreen",
+        "balloonGreen",
+        "stringGreen"
+      ]
     },
     {
-      "show": [
-        "orange",
-        "purple",
-        "pink",
-        "brown"
-      ],
-      "duration": 5000,
+      "duration": 6000,
       "script": {
-        "hi": "ये रंग देखो।",
-        "en": "Look at these colours.",
-        "mr": "हे रंग बघा.",
-        "or": "ଏହି ରଙ୍ଗଗୁଡ଼ିକ ଦେଖ।"
+        "hi": "यह हरा सेब है।",
+        "en": "This is a green apple.",
+        "mr": "हे हिरवं सफरचंद आहे.",
+        "or": "ଏହା ଏକ ସବୁଜ ସେଓ।"
       },
-      "audio": "eng-nur-colors-s06.mp3"
+      "audio": "eng-nur-colors-s15.mp3",
+      "show": [
+        "wordGreen",
+        "hindiGreen",
+        "green_greenapple",
+        "green_greenappleEn",
+        "green_greenappleHi"
+      ]
     },
     {
-      "highlight": "orange",
+      "duration": 6000,
+      "script": {
+        "hi": "यह हरी शिमला मिर्च है।",
+        "en": "This is a green capsicum.",
+        "mr": "ही हिरवी सिमला मिरची आहे.",
+        "or": "ଏହା ଏକ ସବୁଜ ସିମଲା ଲଙ୍କା।"
+      },
+      "audio": "eng-nur-colors-s16.mp3",
       "show": [
-        "orange",
-        "purple",
-        "pink",
-        "brown"
-      ],
+        "wordGreen",
+        "hindiGreen",
+        "green_capsicum",
+        "green_capsicumEn",
+        "green_capsicumHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह हरी पत्ता गोभी है।",
+        "en": "This is a green cabbage.",
+        "mr": "हा हिरवा कोबी आहे.",
+        "or": "ଏହା ଏକ ସବୁଜ ବନ୍ଧାକୋବି।"
+      },
+      "audio": "eng-nur-colors-s17.mp3",
+      "show": [
+        "wordGreen",
+        "hindiGreen",
+        "green_cabbage",
+        "green_cabbageEn",
+        "green_cabbageHi"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह नारंगी है।",
@@ -232,16 +2295,66 @@
         "mr": "हा केशरी आहे.",
         "or": "ଏହା କମଳା।"
       },
-      "audio": "eng-nur-colors-s07.mp3"
+      "audio": "eng-nur-colors-s18.mp3",
+      "show": [
+        "wordOrange",
+        "hindiOrange",
+        "balloonOrange",
+        "stringOrange"
+      ]
     },
     {
-      "highlight": "purple",
+      "duration": 6000,
+      "script": {
+        "hi": "यह संतरा है। इसका रंग नारंगी है।",
+        "en": "This is an orange. Its colour is orange.",
+        "mr": "हे संत्रं आहे. याचा रंग केशरी आहे.",
+        "or": "ଏହା ଏକ କମଳା। ଏହାର ରଙ୍ଗ କମଳା।"
+      },
+      "audio": "eng-nur-colors-s19.mp3",
       "show": [
-        "orange",
-        "purple",
-        "pink",
-        "brown"
-      ],
+        "wordOrange",
+        "hindiOrange",
+        "orange_orangefruit",
+        "orange_orangefruitEn",
+        "orange_orangefruitHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह नारंगी गाजर है।",
+        "en": "This is an orange carrot.",
+        "mr": "हे केशरी गाजर आहे.",
+        "or": "ଏହା ଏକ କମଳା ରଙ୍ଗର ଗାଜର।"
+      },
+      "audio": "eng-nur-colors-s20.mp3",
+      "show": [
+        "wordOrange",
+        "hindiOrange",
+        "orange_carrot",
+        "orange_carrotEn",
+        "orange_carrotHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह नारंगी कद्दू है।",
+        "en": "This is an orange pumpkin.",
+        "mr": "हा केशरी भोपळा आहे.",
+        "or": "ଏହା ଏକ କମଳା ରଙ୍ଗର କଖାରୁ।"
+      },
+      "audio": "eng-nur-colors-s21.mp3",
+      "show": [
+        "wordOrange",
+        "hindiOrange",
+        "orange_pumpkin",
+        "orange_pumpkinEn",
+        "orange_pumpkinHi"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह बैंगनी है।",
@@ -249,16 +2362,66 @@
         "mr": "हा जांभळा आहे.",
         "or": "ଏହା ବାଇଗଣୀ।"
       },
-      "audio": "eng-nur-colors-s08.mp3"
+      "audio": "eng-nur-colors-s22.mp3",
+      "show": [
+        "wordPurple",
+        "hindiPurple",
+        "balloonPurple",
+        "stringPurple"
+      ]
     },
     {
-      "highlight": "pink",
+      "duration": 6000,
+      "script": {
+        "hi": "ये बैंगनी अंगूर हैं।",
+        "en": "These are purple grapes.",
+        "mr": "ही जांभळी द्राक्षं आहेत.",
+        "or": "ଏଗୁଡ଼ିକ ବାଇଗଣୀ ଅଙ୍ଗୁର।"
+      },
+      "audio": "eng-nur-colors-s23.mp3",
       "show": [
-        "orange",
-        "purple",
-        "pink",
-        "brown"
-      ],
+        "wordPurple",
+        "hindiPurple",
+        "purple_grapes",
+        "purple_grapesEn",
+        "purple_grapesHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह बैंगनी बैंगन है।",
+        "en": "This is a purple brinjal.",
+        "mr": "हे जांभळं वांगं आहे.",
+        "or": "ଏହା ଏକ ବାଇଗଣୀ ବାଇଗଣ।"
+      },
+      "audio": "eng-nur-colors-s24.mp3",
+      "show": [
+        "wordPurple",
+        "hindiPurple",
+        "purple_brinjal",
+        "purple_brinjalEn",
+        "purple_brinjalHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह बैंगनी पतंग है।",
+        "en": "This is a purple kite.",
+        "mr": "हा जांभळा पतंग आहे.",
+        "or": "ଏହା ଏକ ବାଇଗଣୀ ଗୁଡ଼ି।"
+      },
+      "audio": "eng-nur-colors-s25.mp3",
+      "show": [
+        "wordPurple",
+        "hindiPurple",
+        "purple_kite",
+        "purple_kiteEn",
+        "purple_kiteHi"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह गुलाबी है।",
@@ -266,16 +2429,66 @@
         "mr": "हा गुलाबी आहे.",
         "or": "ଏହା ଗୋଲାପୀ।"
       },
-      "audio": "eng-nur-colors-s09.mp3"
+      "audio": "eng-nur-colors-s26.mp3",
+      "show": [
+        "wordPink",
+        "hindiPink",
+        "balloonPink",
+        "stringPink"
+      ]
     },
     {
-      "highlight": "brown",
+      "duration": 6000,
+      "script": {
+        "hi": "यह गुलाबी गुल्लक है।",
+        "en": "This is a pink piggy bank.",
+        "mr": "ही गुलाबी पिगी बँक आहे.",
+        "or": "ଏହା ଏକ ଗୋଲାପୀ ପିଗି ବ୍ୟାଙ୍କ।"
+      },
+      "audio": "eng-nur-colors-s27.mp3",
       "show": [
-        "orange",
-        "purple",
-        "pink",
-        "brown"
-      ],
+        "wordPink",
+        "hindiPink",
+        "pink_piggybank",
+        "pink_piggybankEn",
+        "pink_piggybankHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह गुलाबी डोनट है।",
+        "en": "This is a pink donut.",
+        "mr": "हा गुलाबी डोनट आहे.",
+        "or": "ଏହା ଏକ ଗୋଲାପୀ ଡୋନଟ।"
+      },
+      "audio": "eng-nur-colors-s28.mp3",
+      "show": [
+        "wordPink",
+        "hindiPink",
+        "pink_donut",
+        "pink_donutEn",
+        "pink_donutHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह गुलाबी आइसक्रीम है।",
+        "en": "This is a pink ice cream.",
+        "mr": "हे गुलाबी आइसक्रीम आहे.",
+        "or": "ଏହା ଏକ ଗୋଲାପୀ ଆଇସକ୍ରିମ।"
+      },
+      "audio": "eng-nur-colors-s29.mp3",
+      "show": [
+        "wordPink",
+        "hindiPink",
+        "pink_icelolly",
+        "pink_icelollyEn",
+        "pink_icelollyHi"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "यह भूरा है।",
@@ -283,7 +2496,198 @@
         "mr": "हा तपकिरी आहे.",
         "or": "ଏହା ବାଦାମୀ।"
       },
-      "audio": "eng-nur-colors-s10.mp3"
+      "audio": "eng-nur-colors-s30.mp3",
+      "show": [
+        "wordBrown",
+        "hindiBrown",
+        "balloonBrown",
+        "stringBrown"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह भूरा टेडी बियर है।",
+        "en": "This is a brown teddy bear.",
+        "mr": "हा तपकिरी टेडी बेअर आहे.",
+        "or": "ଏହା ଏକ ବାଦାମୀ ଟେଡି ବିୟର।"
+      },
+      "audio": "eng-nur-colors-s31.mp3",
+      "show": [
+        "wordBrown",
+        "hindiBrown",
+        "brown_teddy",
+        "brown_teddyEn",
+        "brown_teddyHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह भूरा नारियल है।",
+        "en": "This is a brown coconut.",
+        "mr": "हा तपकिरी नारळ आहे.",
+        "or": "ଏହା ଏକ ବାଦାମୀ ନଡ଼ିଆ।"
+      },
+      "audio": "eng-nur-colors-s32.mp3",
+      "show": [
+        "wordBrown",
+        "hindiBrown",
+        "brown_coconut",
+        "brown_coconutEn",
+        "brown_coconutHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह भूरी टोकरी है।",
+        "en": "This is a brown basket.",
+        "mr": "ही तपकिरी टोपली आहे.",
+        "or": "ଏହା ଏକ ବାଦାମୀ ଟୋକେଇ।"
+      },
+      "audio": "eng-nur-colors-s33.mp3",
+      "show": [
+        "wordBrown",
+        "hindiBrown",
+        "brown_basket",
+        "brown_basketEn",
+        "brown_basketHi"
+      ]
+    },
+    {
+      "duration": 5500,
+      "script": {
+        "hi": "यह काला है।",
+        "en": "This is black.",
+        "mr": "हा काळा आहे.",
+        "or": "ଏହା କଳା।"
+      },
+      "audio": "eng-nur-colors-s34.mp3",
+      "show": [
+        "wordBlack",
+        "hindiBlack",
+        "balloonBlack",
+        "stringBlack"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह काला टायर है।",
+        "en": "This is a black tyre.",
+        "mr": "हा काळा टायर आहे.",
+        "or": "ଏହା ଏକ କଳା ଟାୟାର।"
+      },
+      "audio": "eng-nur-colors-s35.mp3",
+      "show": [
+        "wordBlack",
+        "hindiBlack",
+        "black_tyre",
+        "black_tyreEn",
+        "black_tyreHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह काली बिल्ली है।",
+        "en": "This is a black cat.",
+        "mr": "ही काळी मांजर आहे.",
+        "or": "ଏହା ଏକ କଳା ବିଲେଇ।"
+      },
+      "audio": "eng-nur-colors-s36.mp3",
+      "show": [
+        "wordBlack",
+        "hindiBlack",
+        "black_cat",
+        "black_catEn",
+        "black_catHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह काली भैंस है।",
+        "en": "This is a black buffalo.",
+        "mr": "ही काळी म्हैस आहे.",
+        "or": "ଏହା ଏକ କଳା ମଇଁଷି।"
+      },
+      "audio": "eng-nur-colors-s37.mp3",
+      "show": [
+        "wordBlack",
+        "hindiBlack",
+        "black_buffalo",
+        "black_buffaloEn",
+        "black_buffaloHi"
+      ]
+    },
+    {
+      "duration": 5500,
+      "script": {
+        "hi": "यह सफ़ेद है।",
+        "en": "This is white.",
+        "mr": "हा पांढरा आहे.",
+        "or": "ଏହା ଧଳା।"
+      },
+      "audio": "eng-nur-colors-s38.mp3",
+      "show": [
+        "wordWhite",
+        "hindiWhite",
+        "balloonWhite",
+        "stringWhite"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह दूध का सफ़ेद डिब्बा है।",
+        "en": "This is a white milk can.",
+        "mr": "हा दुधाचा पांढरा डबा आहे.",
+        "or": "ଏହା ଏକ ଧଳା କ୍ଷୀର ଡବା।"
+      },
+      "audio": "eng-nur-colors-s39.mp3",
+      "show": [
+        "wordWhite",
+        "hindiWhite",
+        "white_milk",
+        "white_milkEn",
+        "white_milkHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह सफ़ेद शटलकॉक है।",
+        "en": "This is a white shuttlecock.",
+        "mr": "हे पांढरं शटलकॉक आहे.",
+        "or": "ଏହା ଏକ ଧଳା ଶଟଲକକ୍।"
+      },
+      "audio": "eng-nur-colors-s40.mp3",
+      "show": [
+        "wordWhite",
+        "hindiWhite",
+        "white_shuttlecock",
+        "white_shuttlecockEn",
+        "white_shuttlecockHi"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह सफ़ेद स्नोमैन है।",
+        "en": "This is a white snowman.",
+        "mr": "हा पांढरा स्नोमॅन आहे.",
+        "or": "ଏହା ଏକ ଧଳା ସ୍ନୋମ୍ୟାନ।"
+      },
+      "audio": "eng-nur-colors-s41.mp3",
+      "show": [
+        "wordWhite",
+        "hindiWhite",
+        "white_snowman",
+        "white_snowmanEn",
+        "white_snowmanHi"
+      ]
     }
   ]
 }

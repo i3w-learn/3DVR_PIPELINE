@@ -11,6 +11,7 @@
  */
 
 import './contact-shadow.js';
+import './foliage.js';
 import './pbr-ground.js';
 import './seat-on-ground.js';
 import './sky-environment.js';

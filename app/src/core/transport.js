@@ -11,8 +11,9 @@
  * router. Content and templates get built before the hardware arrives, and the
  * sync layer stays testable.
  *
- * `MqttTransport` implements the same four methods over mqtt.js for the
- * classroom. Swapping one for the other is one line in the role module.
+ * `ClassroomTransport` implements the same four methods over a WebSocket to
+ * the teacher's tablet for the classroom. Which one a page gets is decided
+ * once, in main.js, by whether the address names a meeting point.
  */
 
 export class Transport {
@@ -51,4 +52,11 @@ export const TOPIC = {
   status: (id) => `headset/${id}/status`,
   statusWildcard: 'headset/+/status',
   will: (id) => `headset/${id}/lwt`,
+  willWildcard: 'headset/+/lwt',
+  // Which headset the teacher is looking through: `{id}`, or `{id: null}`.
+  // Retained, so a headset that reconnects knows at once.
+  watch: 'class/watch',
+  // Where that headset is looking, a few times a second, only while watched.
+  look: (id) => `headset/${id}/look`,
+  lookWildcard: 'headset/+/look',
 };

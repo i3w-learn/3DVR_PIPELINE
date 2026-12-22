@@ -1,0 +1,1179 @@
+{
+  "id": "gk-lkg-things-that-fly",
+  "template": "identify",
+  "stage": "seafront",
+  "notes": "Things that fly, on a sea-front promenade with a whole open sky over the sea. \"Hello kids!\" first. BIRD: an eagle sweeps past close, climbs and circles. BUTTERFLY: it flutters round the flowers by the wall and settles. KITE: a boy on the promenade flies his kite over the sea. AEROPLANE: an airliner crosses the sky, climbing. HELICOPTER: it comes in over the water, hovers with its blades spinning, and goes. BALLOON: a hot air balloon rises over the sea. ROCKET: on the island out at sea it smokes, \"three, two, one\", lifts off with a flame and climbs out of sight leaving a column of smoke. NO: \"Can an elephant fly? No!\": an elephant walks along the promenade and trumpets. Last: the fliers together. Each name in solid letters and in Hindi. Words, layout and the place all come from tools/build/thingsthatfly.js: change them there.",
+  "budget": {
+    "distinctProps": 12,
+    "triangles": 215000,
+    "drawCalls": 120,
+    "why": "The sea-front is made of eleven kinds of model (lamps, palms, potted plants, a sunflower, a bench, a snack cart, a sailboat, and five kinds of building for the flats behind and the city round the bay) where a place is allowed four: a city sea-front is many small things, and a wall by the sea alone is nowhere. The buildings are light (most under 4,000 triangles) and the far ones throw no shadow. Each step adds one flier (aeroplane 14,000, rocket 15,900, boy with kite 15,600, balloon 10,000, helicopter 9,600, elephant 4,800, eagle 3,900, butterfly 3,900); the checker adds them all at once and doubles them for shadows, which no step shows together."
+  },
+  "objects": [
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THINGS",
+        "height": 0.48,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.739 2.55 -8"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THAT",
+        "height": 0.48,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.812 2.55 -8"
+    },
+    {
+      "id": "wordTitle3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLY",
+        "height": 0.48,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.551 2.55 -8"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उड़ने वाली चीज़ें",
+        "height": 0.72,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.61 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBird",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BIRD",
+        "height": 0.75,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -8"
+    },
+    {
+      "id": "hindiBird",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पक्षी",
+        "height": 0.72,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.61 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordButterfly",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BUTTERFLY",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7a3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -8"
+    },
+    {
+      "id": "hindiButterfly",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तितली",
+        "height": 0.72,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.61 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordKite",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "KITE",
+        "height": 0.75,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -8"
+    },
+    {
+      "id": "hindiKite",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पतंग",
+        "height": 0.72,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.61 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPlane",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AEROPLANE",
+        "height": 0.57,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#123f9c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -8"
+    },
+    {
+      "id": "hindiPlane",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हवाई जहाज़",
+        "height": 0.72,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.61 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHeli",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HELICOPTER",
+        "height": 0.52,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8f3a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -8"
+    },
+    {
+      "id": "hindiHeli",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हेलीकॉप्टर",
+        "height": 0.72,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.61 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBalloon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BALLOON",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -8"
+    },
+    {
+      "id": "hindiBalloon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुब्बारा",
+        "height": 0.72,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.61 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRocket",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROCKET",
+        "height": 0.75,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#0f7f86",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.55 -8"
+    },
+    {
+      "id": "hindiRocket",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रॉकेट",
+        "height": 0.72,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.61 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordNo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NO",
+        "height": 0.75,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.25 -8"
+    },
+    {
+      "id": "hindiNo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नहीं",
+        "height": 0.72,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.31 -8",
+      "arrive": "pop"
+    },
+    {
+      "id": "bird",
+      "model": "realeagle",
+      "scale": "2.1 2.1 2.1",
+      "contact": false,
+      "position": "-4.2 2.9 -6.6",
+      "perform": {
+        "moves": {
+          "fly": {
+            "clip": "motion4",
+            "from": 0,
+            "to": 3.25,
+            "speed": 2.9
+          },
+          "soar": {
+            "clip": "motion4",
+            "from": 2.15,
+            "to": 2.4,
+            "speed": 0.12,
+            "back": true
+          }
+        },
+        "loop": [
+          6.8,
+          17.8
+        ],
+        "nose": 180,
+        "bank": -0.9,
+        "climb": -0.6,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -4.2,
+              2.9,
+              -6.6
+            ]
+          },
+          {
+            "t": 1,
+            "at": [
+              -1.2,
+              2.5,
+              -5.4
+            ]
+          },
+          {
+            "t": 1.9,
+            "at": [
+              1.8,
+              3,
+              -6
+            ]
+          },
+          {
+            "t": 3,
+            "at": [
+              4.4,
+              5.2,
+              -11
+            ]
+          },
+          {
+            "t": 4.2,
+            "at": [
+              3.4,
+              7.2,
+              -13.5
+            ]
+          },
+          {
+            "t": 5.4,
+            "at": [
+              0.2,
+              8.4,
+              -11.2
+            ]
+          },
+          {
+            "t": 6.8,
+            "at": [
+              -2.7780926177492686,
+              8.5,
+              -10.79534951771922
+            ]
+          },
+          {
+            "t": 7.716666666666667,
+            "at": [
+              -5.142198618392829,
+              8.5,
+              -12.381686773400547
+            ]
+          },
+          {
+            "t": 8.633333333333333,
+            "at": [
+              -6.39640584434872,
+              8.5,
+              -14.937548136112051
+            ]
+          },
+          {
+            "t": 9.55,
+            "at": [
+              -6.20465048228078,
+              8.5,
+              -17.77809261774927
+            ]
+          },
+          {
+            "t": 10.466666666666667,
+            "at": [
+              -4.618313226599453,
+              8.5,
+              -20.14219861839283
+            ]
+          },
+          {
+            "t": 11.383333333333333,
+            "at": [
+              -2.06245186388795,
+              8.5,
+              -21.39640584434872
+            ]
+          },
+          {
+            "t": 12.3,
+            "at": [
+              0.77809261774927,
+              8.5,
+              -21.20465048228078
+            ]
+          },
+          {
+            "t": 13.216666666666667,
+            "at": [
+              3.142198618392828,
+              8.5,
+              -19.618313226599454
+            ]
+          },
+          {
+            "t": 14.133333333333333,
+            "at": [
+              4.396405844348719,
+              8.5,
+              -17.062451863887954
+            ]
+          },
+          {
+            "t": 15.05,
+            "at": [
+              4.20465048228078,
+              8.5,
+              -14.22190738225073
+            ]
+          },
+          {
+            "t": 15.966666666666669,
+            "at": [
+              2.6183132265994535,
+              8.5,
+              -11.857801381607171
+            ]
+          },
+          {
+            "t": 16.883333333333333,
+            "at": [
+              0.06245186388795543,
+              8.5,
+              -10.603594155651281
+            ]
+          },
+          {
+            "t": 17.8,
+            "at": [
+              -2.7780926177492695,
+              8.5,
+              -10.79534951771922
+            ]
+          }
+        ],
+        "play": [
+          {
+            "t": 0,
+            "move": "fly"
+          },
+          {
+            "t": 0.9,
+            "move": "soar",
+            "fade": 0.35
+          },
+          {
+            "t": 1.9,
+            "move": "fly",
+            "fade": 0.35
+          },
+          {
+            "t": 5.6,
+            "move": "soar",
+            "fade": 0.5
+          },
+          {
+            "t": 10.4,
+            "move": "fly",
+            "fade": 0.5
+          },
+          {
+            "t": 12.7,
+            "move": "soar",
+            "fade": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "butterfly",
+      "model": "realbutterfly2",
+      "scale": "4.2 4.2 4.2",
+      "contact": false,
+      "position": "-0.6 1 -2.4",
+      "perform": {
+        "moves": {
+          "fly": {
+            "clip": "metarig|2",
+            "speed": 1.1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "fly"
+          }
+        ],
+        "bob": {
+          "high": 0.06,
+          "every": 0.6
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.6,
+              1,
+              -2.4
+            ],
+            "pitch": 30
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0.2,
+              1.15,
+              -2.7
+            ],
+            "pitch": 30
+          },
+          {
+            "t": 3,
+            "at": [
+              -0.4,
+              0.95,
+              -3.4
+            ],
+            "pitch": 30
+          },
+          {
+            "t": 4.4,
+            "at": [
+              -1.2,
+              1.2,
+              -3.2
+            ],
+            "pitch": 30
+          },
+          {
+            "t": 5.6,
+            "at": [
+              -1.79,
+              1.33,
+              -3.82
+            ],
+            "yaw": 0,
+            "pitch": 70,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              -1.79,
+              1.33,
+              -3.82
+            ],
+            "yaw": 0,
+            "pitch": 70,
+            "stop": true
+          },
+          {
+            "t": 9.2,
+            "at": [
+              -2.7,
+              1.25,
+              -3
+            ],
+            "pitch": 30
+          },
+          {
+            "t": 10.6,
+            "at": [
+              -1.4,
+              0.95,
+              -2.3
+            ],
+            "pitch": 30
+          },
+          {
+            "t": 12,
+            "at": [
+              -0.6,
+              1,
+              -2.4
+            ],
+            "pitch": 30
+          }
+        ],
+        "loop": [
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "id": "kiteBoy",
+      "build": "kiteflyer",
+      "contact": true,
+      "params": {
+        "kind": "boy",
+        "height": 1.15,
+        "facing": -159.6,
+        "tone": 1
+      },
+      "position": "1.7 0 -3"
+    },
+    {
+      "id": "kite",
+      "model": "realpatang",
+      "contact": false,
+      "castShadow": false,
+      "position": "-3.5 9.5 -17",
+      "rotation": "0 10 0",
+      "scale": "3 3 3",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.5,
+              9.5,
+              -17
+            ],
+            "yaw": 10,
+            "roll": -8,
+            "pitch": -6
+          },
+          {
+            "t": 2.1,
+            "at": [
+              -1.8,
+              10.6,
+              -17.6
+            ],
+            "yaw": 12,
+            "roll": 12,
+            "pitch": -12
+          },
+          {
+            "t": 4.3,
+            "at": [
+              -4.6,
+              9.1,
+              -16.6
+            ],
+            "yaw": 8,
+            "roll": -15,
+            "pitch": -4
+          },
+          {
+            "t": 6.3,
+            "at": [
+              -2.6,
+              10.3,
+              -17.3
+            ],
+            "yaw": 11,
+            "roll": 7,
+            "pitch": -10
+          },
+          {
+            "t": 8.4,
+            "at": [
+              -3.5,
+              9.5,
+              -17
+            ],
+            "yaw": 10,
+            "roll": -8,
+            "pitch": -6
+          }
+        ],
+        "loop": [
+          0,
+          8.4
+        ]
+      }
+    },
+    {
+      "id": "kiteString",
+      "build": "kiteline",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kite": "kite",
+        "sag": 0.06
+      },
+      "position": "1.596 1 -3.281"
+    },
+    {
+      "id": "plane",
+      "model": "realairplane",
+      "contact": false,
+      "castShadow": false,
+      "scale": "2.714 2.714 2.714",
+      "position": "-170 24 -120",
+      "perform": {
+        "nose": 0,
+        "bank": 0,
+        "climb": 1,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -150,
+              24,
+              -118
+            ]
+          },
+          {
+            "t": 6,
+            "at": [
+              -30,
+              34,
+              -105
+            ]
+          },
+          {
+            "t": 12,
+            "at": [
+              90,
+              48,
+              -100
+            ]
+          },
+          {
+            "t": 16,
+            "at": [
+              170,
+              58,
+              -105
+            ]
+          }
+        ],
+        "loop": [
+          0,
+          16
+        ]
+      }
+    },
+    {
+      "id": "heli",
+      "model": "realhelicopter",
+      "contact": false,
+      "scale": "1.5 1.5 1.5",
+      "position": "60 22 -60",
+      "perform": {
+        "nose": 0,
+        "bank": 0.6,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              55,
+              20,
+              -58
+            ]
+          },
+          {
+            "t": 4.5,
+            "at": [
+              5,
+              8.5,
+              -24
+            ]
+          },
+          {
+            "t": 6,
+            "at": [
+              2.5,
+              7.6,
+              -22
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 8.6,
+            "at": [
+              1.8,
+              7.9,
+              -22
+            ],
+            "yaw": 30,
+            "stop": true
+          },
+          {
+            "t": 12,
+            "at": [
+              -40,
+              16,
+              -55
+            ]
+          },
+          {
+            "t": 15,
+            "at": [
+              -90,
+              24,
+              -80
+            ]
+          }
+        ],
+        "bob": {
+          "high": 0.25,
+          "every": 2.2
+        },
+        "loop": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "id": "heliBlades",
+      "build": "rotorblur",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "of": "heli",
+        "hub": {
+          "x": 0,
+          "y": 2.88,
+          "z": 0
+        },
+        "radius": 4.1,
+        "speed": 6,
+        "tail": {
+          "x": 0,
+          "y": 2.2,
+          "z": 0
+        },
+        "tailRadius": 0
+      }
+    },
+    {
+      "id": "balloon",
+      "model": "realballoon",
+      "contact": false,
+      "castShadow": false,
+      "scale": "1.1 1.1 1.1",
+      "position": "10 3 -46",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              10,
+              3,
+              -46
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 8,
+            "at": [
+              7,
+              13,
+              -47
+            ],
+            "yaw": 20
+          },
+          {
+            "t": 16,
+            "at": [
+              3,
+              23,
+              -49
+            ],
+            "yaw": 40
+          },
+          {
+            "t": 30,
+            "at": [
+              -5,
+              38,
+              -52
+            ],
+            "yaw": 70
+          }
+        ],
+        "bob": {
+          "high": 0.3,
+          "every": 4
+        }
+      }
+    },
+    {
+      "id": "rocket",
+      "model": "realgslv",
+      "contact": false,
+      "castShadow": false,
+      "scale": "0.93 0.93 0.93",
+      "position": "-30 6.2 -92"
+    },
+    {
+      "id": "rocketGo",
+      "build": "rocketlaunch",
+      "contact": false,
+      "castShadow": false,
+      "position": "-30 6.2 -92",
+      "params": {
+        "of": "rocket",
+        "lift": 5,
+        "pull": 8,
+        "tall": 40,
+        "puffs": 60,
+        "size": 13,
+        "life": 24
+      }
+    },
+    {
+      "id": "elephant",
+      "model": "realelephant",
+      "scale": "0.675 0.675 0.675",
+      "sound": "elephant.mp3",
+      "position": "-11 0 -3.2",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Loco_WalkSlow",
+            "speed": 1
+          },
+          "stand": {
+            "clip": "Stand_01",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk"
+          },
+          {
+            "t": 6.8,
+            "move": "stand",
+            "fade": 0.6
+          }
+        ],
+        "nose": 0,
+        "calls": 7.4,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -11,
+              0,
+              -3.2
+            ]
+          },
+          {
+            "t": 7,
+            "at": [
+              -0.5,
+              0,
+              -3.2
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम आसमान में उड़ने वाली चीज़ें देखेंगे।",
+        "en": "Hello kids! Today we will see things that fly in the sky.",
+        "mr": "नमस्कार मुलांनो! आज आपण आकाशात उडणाऱ्या गोष्टी पाहूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଆକାଶରେ ଉଡ଼ୁଥିବା ଜିନିଷ ଦେଖିବା।"
+      },
+      "audio": "gk-lkg-things-that-fly-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "wordTitle3",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह पक्षी है। पक्षी अपने पंखों से उड़ता है।",
+        "en": "This is a bird. A bird flies with its wings.",
+        "mr": "हा पक्षी आहे. पक्षी आपल्या पंखांनी उडतो.",
+        "or": "ଏହା ଏକ ପକ୍ଷୀ। ପକ୍ଷୀ ତା ଡେଣାରେ ଉଡ଼େ।"
+      },
+      "audio": "gk-lkg-things-that-fly-s02.mp3",
+      "show": [
+        "wordBird",
+        "hindiBird",
+        "bird"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह तितली है। तितली फूल-फूल पर उड़ती है।",
+        "en": "This is a butterfly. It flies from flower to flower.",
+        "mr": "हे फुलपाखरू आहे. ते फुलाफुलांवर उडते.",
+        "or": "ଏହା ପ୍ରଜାପତି। ଏହା ଫୁଲରୁ ଫୁଲକୁ ଉଡ଼େ।"
+      },
+      "audio": "gk-lkg-things-that-fly-s03.mp3",
+      "show": [
+        "wordButterfly",
+        "hindiButterfly",
+        "butterfly"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह पतंग है। हवा से पतंग ऊँची उड़ती है।",
+        "en": "This is a kite. The wind makes the kite fly high.",
+        "mr": "हा पतंग आहे. वाऱ्यामुळे पतंग उंच उडतो.",
+        "or": "ଏହା ଗୁଡ଼ି। ପବନରେ ଗୁଡ଼ି ଉଚ୍ଚକୁ ଉଡ଼େ।"
+      },
+      "audio": "gk-lkg-things-that-fly-s04.mp3",
+      "show": [
+        "wordKite",
+        "hindiKite",
+        "kiteBoy",
+        "kite",
+        "kiteString"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "यह हवाई जहाज़ है। यह लोगों को दूर-दूर ले जाता है।",
+        "en": "This is an aeroplane. It flies people far, far away.",
+        "mr": "हे विमान आहे. ते लोकांना दूर दूर घेऊन जाते.",
+        "or": "ଏହା ଉଡ଼ାଜାହାଜ। ଏହା ଲୋକଙ୍କୁ ବହୁତ ଦୂରକୁ ନେଇଯାଏ।"
+      },
+      "audio": "gk-lkg-things-that-fly-s05.mp3",
+      "show": [
+        "wordPlane",
+        "hindiPlane",
+        "plane"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "यह हेलीकॉप्टर है। इसके पंखे गोल-गोल घूमते हैं।",
+        "en": "This is a helicopter. Its blades go round and round.",
+        "mr": "हे हेलिकॉप्टर आहे. याचे पंखे गोल गोल फिरतात.",
+        "or": "ଏହା ହେଲିକପ୍ଟର। ଏହାର ପଙ୍ଖା ଗୋଲ ଗୋଲ ଘୂରେ।"
+      },
+      "audio": "gk-lkg-things-that-fly-s06.mp3",
+      "show": [
+        "wordHeli",
+        "hindiHeli",
+        "heli",
+        "heliBlades"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह गर्म हवा का गुब्बारा है। यह ऊपर, ऊपर, ऊपर जाता है!",
+        "en": "This is a hot air balloon. It goes up, up, up!",
+        "mr": "हा गरम हवेचा फुगा आहे. तो वर, वर, वर जातो!",
+        "or": "ଏହା ଗରମ ପବନର ବେଲୁନ୍। ଏହା ଉପରକୁ, ଉପରକୁ, ଉପରକୁ ଯାଏ!"
+      },
+      "audio": "gk-lkg-things-that-fly-s07.mp3",
+      "show": [
+        "wordBalloon",
+        "hindiBalloon",
+        "balloon"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "यह रॉकेट है। तीन, दो, एक, ज़ूम! यह अंतरिक्ष में जाता है।",
+        "en": "This is a rocket. Three, two, one, whoosh! It goes up into space.",
+        "mr": "हे रॉकेट आहे. तीन, दोन, एक, झूम! ते अंतराळात जाते.",
+        "or": "ଏହା ରକେଟ୍। ତିନି, ଦୁଇ, ଏକ, ଜୁମ୍! ଏହା ମହାକାଶକୁ ଯାଏ।"
+      },
+      "audio": "gk-lkg-things-that-fly-s08.mp3",
+      "show": [
+        "wordRocket",
+        "hindiRocket",
+        "rocket",
+        "rocketGo"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "क्या हाथी उड़ सकता है? नहीं! हाथी उड़ नहीं सकता। वह चलता है।",
+        "en": "Can an elephant fly? No! An elephant cannot fly. It walks.",
+        "mr": "हत्ती उडू शकतो का? नाही! हत्ती उडू शकत नाही. तो चालतो.",
+        "or": "ହାତୀ ଉଡ଼ିପାରେ କି? ନା! ହାତୀ ଉଡ଼ିପାରେ ନାହିଁ। ସେ ଚାଲେ।"
+      },
+      "audio": "gk-lkg-things-that-fly-s09.mp3",
+      "show": [
+        "wordNo",
+        "hindiNo",
+        "elephant"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "पक्षी, पतंग, हवाई जहाज़ और गुब्बारे। आसमान में कितनी चीज़ें उड़ती हैं!",
+        "en": "Birds, kites, aeroplanes and balloons. So many things fly in the sky!",
+        "mr": "पक्षी, पतंग, विमान आणि फुगे. आकाशात किती गोष्टी उडतात!",
+        "or": "ପକ୍ଷୀ, ଗୁଡ଼ି, ଉଡ଼ାଜାହାଜ ଓ ବେଲୁନ୍। ଆକାଶରେ କେତେ ଜିନିଷ ଉଡ଼େ!"
+      },
+      "audio": "gk-lkg-things-that-fly-s10.mp3",
+      "show": [
+        "bird",
+        "kiteBoy",
+        "kite",
+        "kiteString",
+        "plane",
+        "balloon"
+      ]
+    }
+  ]
+}

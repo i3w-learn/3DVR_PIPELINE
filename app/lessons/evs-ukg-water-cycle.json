@@ -1,104 +1,389 @@
 {
   "id": "evs-ukg-water-cycle",
-  "template": "sequence",
-  "stage": "water",
+  "template": "identify",
+  "stage": "pondside",
+  "notes": "The water cycle over one pond, each thing turning into the next. \"Hello kids!\" first, over a pond that stands low. Then, each with its name in solid letters and in Hindi this side of the water: the SUN on the pond, which glitters, and the first wisps off it; VAPOUR climbing, with beads of water in it; a white CLOUD growing out of the vapour; then that same cloud swollen and grey and the RAIN coming out of it, breaking on the bank and ringing the water, and the pond filling. Last, the whole round at once (sun and vapour on the left, the cloud, rain on the right, drops going round between an arrow up and an arrow down): the WATER CYCLE. `waterRound` (app/src/builders/waterround.js) draws the light, the vapour, the cloud and the ring; its `acts` (\"still sun vapour cloud rain round\") are the steps in order, so a step added here needs an act there. The rain is app/src/builders/rainfall.js; the pond and everything round it is real. Words and layout both come from tools/build/watercycle.js: change them there.",
+  "budget": {
+    "distinctProps": 10,
+    "why": "Ten models stand round the pond (mango tree, the far tree of the tree line, lotus, bulrush, boulder, rocks, duck, thatched hut, banana plant, daisies) where a place is allowed four: a pond with one tree beside it is a puddle in a lawn. All are light; the heaviest is the boulder at 4,500 triangles. Nothing the lesson itself shows is a model: the sun, the vapour, the cloud and the rain are drawn, the vapour and the cloud in three batches and each rain in two."
+  },
   "objects": [
     {
-      "id": "sun",
-      "build": "sundisc",
+      "id": "wordSun",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "radius": 2.6
+        "char": "SUN",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#f5a300",
+        "side": "#8a4b00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-17.000 17.000 -34.000"
+      "position": "0 2.3 -6.2"
     },
     {
-      "id": "vapour",
-      "build": "cloud",
+      "id": "hindiSun",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 3.2,
-        "puffs": 4,
-        "color": "#f4fafc",
-        "seed": 7
+        "char": "सूरज",
+        "height": 0.48,
+        "card": "#fff3b0"
       },
-      "position": "0.500 3.400 -11.000"
+      "position": "0 1.62 -6.2",
+      "arrive": "pop"
     },
     {
-      "id": "cloud",
-      "build": "cloud",
+      "id": "wordVapour",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 13,
-        "puffs": 8,
-        "seed": 8
+        "char": "VAPOUR",
+        "height": 0.52,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#0f9aa8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "5.000 13.000 -22.000"
+      "position": "0 2.3 -6.2"
     },
     {
-      "id": "rain",
-      "build": "cloud",
+      "id": "hindiVapour",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 13,
-        "puffs": 8,
-        "rain": true,
-        "seed": 9
+        "char": "भाप",
+        "height": 0.48,
+        "card": "#fff3b0"
       },
-      "position": "-9.000 12.000 -20.000"
+      "position": "0 1.62 -6.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordCloud",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOUD",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5d6f80",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.3 -6.2"
+    },
+    {
+      "id": "hindiCloud",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बादल",
+        "height": 0.48,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.62 -6.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RAIN",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.3 -6.2"
+    },
+    {
+      "id": "hindiRain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बारिश",
+        "height": 0.48,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.62 -6.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRound1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 0.41,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.024 2.3 -6.2"
+    },
+    {
+      "id": "wordRound2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CYCLE",
+        "height": 0.41,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c6fd0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.171 2.3 -6.2"
+    },
+    {
+      "id": "hindiRound",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जल चक्र",
+        "height": 0.48,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.62 -6.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "sunDisc",
+      "build": "sunglow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 4
+      },
+      "position": "-43.1 32.5 -51.4"
+    },
+    {
+      "id": "waterRound",
+      "build": "waterround",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "acts": "still sun vapour cloud rain round",
+        "across": 11,
+        "deep": 6.5,
+        "cloud": "0 8.3 -3",
+        "cloudSize": "6.4 2.7 2.2",
+        "sun": "-43.1 32.5 -39.9",
+        "ring": "-1 4.6 7.4 4.4"
+      },
+      "position": "0 0 -11.5"
+    },
+    {
+      "id": "greySky",
+      "build": "overcast",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "veil": 0.62,
+        "sun": 0.12,
+        "light": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "rainFall",
+      "build": "rainfall",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 23,
+        "depth": 16,
+        "height": 8.2,
+        "drops": 380,
+        "near": 380,
+        "reach": 13.5,
+        "clear": 2.4,
+        "slant": 0.04,
+        "seed": 3,
+        "after": 2.4,
+        "fills": 10,
+        "drains": 20
+      },
+      "position": "0 0 -10"
+    },
+    {
+      "id": "rainShower",
+      "build": "rainfall",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 6,
+        "depth": 6,
+        "height": 8.4,
+        "drops": 90,
+        "near": 170,
+        "reach": 17,
+        "slant": 0.02,
+        "size": 0.05,
+        "color": "#7fb8ea",
+        "opacity": 0.9,
+        "seed": 8,
+        "after": 0.3,
+        "wets": false,
+        "fills": 10,
+        "drains": 20
+      },
+      "position": "5.4 0 -12.6"
+    },
+    {
+      "id": "arrowUp",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 3,
+        "from": 270,
+        "color": "#0f9aa8",
+        "nudge": 0.18
+      },
+      "position": "-9.2 6.2 -12.5"
+    },
+    {
+      "id": "arrowDown",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 3,
+        "from": 90,
+        "color": "#1c6fd0",
+        "nudge": 0.18
+      },
+      "position": "9.4 2.6 -13.5"
     }
   ],
   "steps": [
     {
-      "at": "sun",
       "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम देखेंगे कि बारिश कहाँ से आती है।",
+        "en": "Hello kids! Today we will see where rain comes from.",
+        "mr": "नमस्ते मुलांनो! आज आपण पाहूया पाऊस कुठून येतो.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଦେଖିବା ବର୍ଷା କେଉଁଠୁ ଆସେ।"
+      },
+      "audio": "evs-ukg-water-cycle-s01.mp3",
+      "show": [
+        "waterRound"
+      ]
+    },
+    {
+      "duration": 8000,
       "script": {
         "hi": "सूरज तालाब के पानी को गरम करता है।",
         "en": "The sun warms the water in the pond.",
         "mr": "सूर्य तळ्यातलं पाणी गरम करतो.",
         "or": "ସୂର୍ଯ୍ୟ ପୋଖରୀର ପାଣିକୁ ଗରମ କରେ।"
       },
-      "audio": "evs-ukg-water-cycle-s01.mp3"
+      "audio": "evs-ukg-water-cycle-s02.mp3",
+      "show": [
+        "wordSun",
+        "hindiSun",
+        "waterRound",
+        "sunDisc"
+      ]
     },
     {
-      "at": "vapour",
-      "duration": 7500,
+      "duration": 8000,
       "script": {
         "hi": "गरम पानी भाप बनकर ऊपर उठता है।",
         "en": "The warm water turns into vapour and rises up, up into the sky.",
         "mr": "गरम पाण्याची वाफ होते आणि ती वर, वर आकाशात जाते.",
         "or": "ଗରମ ପାଣି ବାଷ୍ପ ହୋଇ ଉପରକୁ, ଉପରକୁ ଆକାଶକୁ ଉଠେ।"
       },
-      "audio": "evs-ukg-water-cycle-s02.mp3"
+      "audio": "evs-ukg-water-cycle-s03.mp3",
+      "show": [
+        "wordVapour",
+        "hindiVapour",
+        "waterRound",
+        "sunDisc"
+      ]
     },
     {
-      "at": "cloud",
-      "duration": 7500,
+      "duration": 8000,
       "script": {
         "hi": "ऊपर ठंडा होकर भाप बादल बन जाती है।",
         "en": "High up it is cold, and the vapour becomes a cloud.",
         "mr": "उंचावर थंडी असते, आणि वाफेचा ढग बनतो.",
         "or": "ଉଚ୍ଚରେ ଥଣ୍ଡା, ଆଉ ବାଷ୍ପ ମେଘ ହୋଇଯାଏ।"
       },
-      "audio": "evs-ukg-water-cycle-s03.mp3"
+      "audio": "evs-ukg-water-cycle-s04.mp3",
+      "show": [
+        "wordCloud",
+        "hindiCloud",
+        "waterRound",
+        "sunDisc"
+      ]
     },
     {
-      "at": "rain",
-      "duration": 7500,
+      "duration": 8000,
       "script": {
         "hi": "बादल भारी होता है, और बारिश होती है।",
         "en": "The cloud grows heavy and grey — and down comes the rain.",
         "mr": "ढग जड आणि करडा होतो — आणि पाऊस पडतो.",
         "or": "ମେଘ ଓଜନିଆ ଓ ଧୂସର ହୁଏ — ଆଉ ବର୍ଷା ହୁଏ।"
       },
-      "audio": "evs-ukg-water-cycle-s04.mp3"
+      "audio": "evs-ukg-water-cycle-s05.mp3",
+      "show": [
+        "wordRain",
+        "hindiRain",
+        "waterRound",
+        "greySky",
+        "rainFall"
+      ]
     },
     {
-      "at": "rain",
-      "duration": 9500,
+      "duration": 10000,
       "script": {
         "hi": "बारिश तालाब को फिर भर देती है। और यह फिर से शुरू होता है।",
         "en": "The rain fills the pond again. And then it all begins once more.",
         "mr": "पावसाने तळं पुन्हा भरतं. आणि मग हे सगळं पुन्हा सुरू होतं.",
         "or": "ବର୍ଷାରେ ପୋଖରୀ ପୁଣି ଭରିଯାଏ। ଆଉ ତାପରେ ଏସବୁ ପୁଣି ଆରମ୍ଭ ହୁଏ।"
       },
-      "audio": "evs-ukg-water-cycle-s05.mp3"
+      "audio": "evs-ukg-water-cycle-s06.mp3",
+      "show": [
+        "wordRound1",
+        "wordRound2",
+        "hindiRound",
+        "waterRound",
+        "sunDisc",
+        "rainShower",
+        "arrowUp",
+        "arrowDown"
+      ]
     }
   ]
 }

@@ -1,0 +1,211 @@
+{
+  "id": "konkanghar",
+  "_comment": "The yard of a village house on the Konkan coast in the monsoon, for the rhyme \"Rain Rain Go Away\": red laterite earth underfoot, the lime-washed house ahead with its band of red oxide, a verandah along its front under one long, low roof of clay tiles (little Johnny stands at its edge, kept in by the rain), the door open on the dim room behind him (rainhouse.js), coconut palms and banana plants round it, low walls of red laterite stone closing the yard, and neighbours' houses beyond. No grass and no green lawn (Manas, 16 December 2026): red earth and stone. The rain, the grey sky, the puddles, the sun and the rainbow are the lesson's. WRITTEN BY tools/build/rhymerainrain.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.36,
+    "turn": -30,
+    "_comment": "Dimmed so the sun, not the sky, lights the yard once the rain has gone: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "earth_color.jpg",
+    "normal": "earth_normal.jpg",
+    "rough": "earth_rough.jpg",
+    "ao": "earth_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "-11 12 7",
+    "color": "#fff1dc",
+    "intensity": 2.35,
+    "_comment": "Low and to the child's left, a little behind: the palms and the boy throw their shadows to the right and away across the red earth."
+  },
+  "light": {
+    "sky": "#e3ebf2",
+    "ground": "#b07a5e",
+    "intensity": 0.27
+  },
+  "fog": {
+    "color": "#d9e1e8",
+    "near": 50,
+    "far": 200
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 14,
+    "mapSize": 3072,
+    "centre": "0 0 -3.5",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 -3",
+      "_comment": "The yard: red laterite earth, beaten hard.",
+      "params": {
+        "length": 50,
+        "width": 40,
+        "kerb": 0,
+        "surface": "earth",
+        "tint": "#b8684a",
+        "repeat": 24
+      }
+    },
+    {
+      "build": "rainhouse",
+      "contact": false,
+      "castShadow": true,
+      "position": "0 0 -2.45",
+      "params": {
+        "rains": 4
+      },
+      "_comment": "The eave drips while it rains (steps 1 to 4) and drips dry as the rain goes."
+    },
+    {
+      "build": "drystone",
+      "contact": false,
+      "castShadow": true,
+      "position": "-4.3 0 4.2",
+      "rotation": "0 0 0",
+      "params": {
+        "length": 6,
+        "height": 1.1,
+        "thick": 0.5,
+        "color": "#94503a",
+        "seed": 21
+      }
+    },
+    {
+      "build": "drystone",
+      "contact": false,
+      "castShadow": true,
+      "position": "4.3 0 4.2",
+      "rotation": "0 0 0",
+      "params": {
+        "length": 6,
+        "height": 1.1,
+        "thick": 0.5,
+        "color": "#94503a",
+        "seed": 23
+      }
+    },
+    {
+      "build": "drystone",
+      "contact": false,
+      "castShadow": true,
+      "position": "-7.3 0 -0.6",
+      "rotation": "0 90 0",
+      "params": {
+        "length": 9.6,
+        "height": 1.1,
+        "thick": 0.5,
+        "color": "#94503a",
+        "seed": 25
+      }
+    },
+    {
+      "build": "drystone",
+      "contact": false,
+      "castShadow": true,
+      "position": "7.3 0 -0.6",
+      "rotation": "0 90 0",
+      "params": {
+        "length": 9.6,
+        "height": 1.1,
+        "thick": 0.5,
+        "color": "#94503a",
+        "seed": 27
+      }
+    },
+    {
+      "model": "realwoodgate",
+      "position": "0 0 4.2",
+      "rotation": "0 0 0",
+      "scale": "0.85 0.85 0.85"
+    },
+    {
+      "model": "realpalmtree",
+      "position": "-9.6 0 -5.2",
+      "rotation": "0 30 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realpalmtree",
+      "position": "9.6 0 -5.6",
+      "rotation": "0 140 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realpalmtree",
+      "position": "9 0 1",
+      "rotation": "0 80 0",
+      "scale": "1.05 1.05 1.05"
+    },
+    {
+      "model": "realbananaplant",
+      "position": "-6.1 0 -3.4",
+      "rotation": "0 10 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realbananaplant",
+      "position": "6.2 0 -3.8",
+      "rotation": "0 200 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "realbucket",
+      "position": "2.95 0 -2.13",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realverandahouse",
+      "position": "-12 0 -4",
+      "rotation": "0 70 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realverandahouse",
+      "position": "12.5 0 -2",
+      "rotation": "0 -75 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realverandahouse",
+      "position": "-6 0 11",
+      "rotation": "0 165 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realverandahouse",
+      "position": "7 0 11.5",
+      "rotation": "0 195 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realpalmtree",
+      "position": "14 0 -12",
+      "rotation": "0 60 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "build": "johnnylife",
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "acts": "hello rainy someday wantsplay goaway sunout together bye",
+        "house": "0 -2.45",
+        "yard": "0.55 -2.15, 1.5 -2.1, 1.9 -1.75, 1.45 -1.5, 0.85 -1.9",
+        "puddle": "0.1 -2.08",
+        "lands": 5.7
+      }
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+{
+  "id": "paradeground",
+  "_comment": "The ground of a school on the morning of Republic Day: a wide floor of pale swept earth with grass round it, the national flag flying from a tall mast in the middle, pots at the foot of the mast, little saffron, white and green pennants down both sides, a wooden dais with a microphone and loudspeakers, and rows of chairs. The national symbols are shown one at a time on the earth in front of the child, under the flag (tools/build/symbols.js, app/src/builders/india-plan.js). The flag is the place's own and is over the ground the whole lesson: its cloth hangs 25 to 35 degrees above the child's eye, and nothing the lesson shows comes that high.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from."
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: a tiger on the earth throws a clear dark shadow to the right and away, and the mast lays a long thin one across the ground."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#8a8172",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 34,
+    "far": 115
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 24,
+    "mapSize": 3072,
+    "centre": "0 0 -7",
+    "contactLift": 0.02,
+    "_comment": "The box is centred seven metres in front of the child and holds the mast, the dais, the chairs and most of the banyan. The dark patch under a thing is lifted two centimetres, on to the earth floor, which is a sheet just above the grass."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 34,
+        "height": 5,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 23,
+        "matte": true
+      }
+    },
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 -6.5",
+      "params": {
+        "length": 27,
+        "width": 23,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#dcc59a",
+        "repeat": 24
+      }
+    },
+    {
+      "build": "treeline",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "model": "realmangotreefar",
+        "count": 30,
+        "inner": 40,
+        "outer": 74,
+        "arc": 360,
+        "facing": 0,
+        "height": 9.5,
+        "seed": 12
+      }
+    },
+    {
+      "build": "grassfield",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "params": {
+        "count": 140,
+        "inner": 17,
+        "outer": 32,
+        "height": 0.32,
+        "seed": 9
+      }
+    },
+    {
+      "build": "flagpole",
+      "contact": false,
+      "position": "0 0 -10",
+      "params": {
+        "height": 8,
+        "flagWidth": 3.3,
+        "wave": 0.22
+      }
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-1.15 0 -9.4",
+      "rotation": "0 20 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "1.15 0 -9.4",
+      "rotation": "0 200 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-1.15 0 -10.9",
+      "rotation": "0 110 0",
+      "scale": "0.9 0.9 0.9",
+      "castShadow": false
+    },
+    {
+      "model": "realpottedplant",
+      "position": "1.15 0 -10.9",
+      "rotation": "0 290 0",
+      "scale": "0.9 0.9 0.9",
+      "castShadow": false
+    },
+    {
+      "build": "pennant",
+      "position": "-10.4 0 -1.5",
+      "contact": false,
+      "params": {
+        "height": 3.2,
+        "width": 1.1,
+        "color": "#ff9933"
+      }
+    },
+    {
+      "build": "pennant",
+      "position": "-10.4 0 -4.5",
+      "contact": false,
+      "params": {
+        "height": 3.2,
+        "width": 1.1,
+        "color": "#ffffff"
+      }
+    },
+    {
+      "build": "pennant",
+      "position": "-10.4 0 -7.5",
+      "contact": false,
+      "params": {
+        "height": 3.2,
+        "width": 1.1,
+        "color": "#138808"
+      }
+    },
+    {
+      "build": "pennant",
+      "position": "-10.4 0 -10.5",
+      "contact": false,
+      "params": {
+        "height": 3.2,
+        "width": 1.1,
+        "color": "#ff9933"
+      }
+    },
+    {
+      "build": "pennant",
+      "position": "10.4 0 -1.5",
+      "contact": false,
+      "params": {
+        "height": 3.2,
+        "width": 1.1,
+        "color": "#ffffff"
+      }
+    },
+    {
+      "build": "pennant",
+      "position": "10.4 0 -4.5",
+      "contact": false,
+      "params": {
+        "height": 3.2,
+        "width": 1.1,
+        "color": "#138808"
+      }
+    },
+    {
+      "build": "pennant",
+      "position": "10.4 0 -7.5",
+      "contact": false,
+      "params": {
+        "height": 3.2,
+        "width": 1.1,
+        "color": "#ff9933"
+      }
+    },
+    {
+      "build": "pennant",
+      "position": "10.4 0 -10.5",
+      "contact": false,
+      "params": {
+        "height": 3.2,
+        "width": 1.1,
+        "color": "#ffffff"
+      }
+    },
+    {
+      "build": "pennant",
+      "position": "10.4 0 -13.5",
+      "contact": false,
+      "params": {
+        "height": 3.2,
+        "width": 1.1,
+        "color": "#138808"
+      }
+    },
+    {
+      "build": "pennant",
+      "position": "10.4 0 -16.5",
+      "contact": false,
+      "params": {
+        "height": 3.2,
+        "width": 1.1,
+        "color": "#ff9933"
+      }
+    },
+    {
+      "model": "realwoodplatform",
+      "position": "7.6 0 -12.6",
+      "rotation": "0 -35 0",
+      "scale": "1.5 1 1.15"
+    },
+    {
+      "model": "realmicstand",
+      "position": "7.3 0.3 -12.2",
+      "rotation": "0 -35 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realpaspeaker",
+      "position": "4.9 0 -13.9",
+      "rotation": "0 -20 0",
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "model": "realpaspeaker",
+      "position": "10.2 0 -10.6",
+      "rotation": "0 -55 0",
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "model": "realplasticchair",
+      "position": "-8.6 0 -5.2",
+      "rotation": "0 118 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realplasticchair",
+      "position": "-7.5 0 -5.2",
+      "rotation": "0 118 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realplasticchair",
+      "position": "-8.6 0 -6.3",
+      "rotation": "0 118 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realplasticchair",
+      "position": "-7.5 0 -6.3",
+      "rotation": "0 118 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realplasticchair",
+      "position": "-8.6 0 -7.4",
+      "rotation": "0 118 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realplasticchair",
+      "position": "-7.5 0 -7.4",
+      "rotation": "0 118 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-20.3 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-17.4 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-14.5 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-11.6 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.7 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-5.8 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-2.9 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "0.0 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "2.9 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "5.8 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.7 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "11.6 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "14.5 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "17.4 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "20.3 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-14.5 0 -25",
+      "rotation": "0 40 0",
+      "scale": "1.25 1.25 1.25",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "4.5 0 -27",
+      "rotation": "0 110 0",
+      "scale": "1.3 1.3 1.3",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "17 0 -23.5",
+      "rotation": "0 200 0",
+      "scale": "1.2 1.2 1.2",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-15.5 0 -4",
+      "rotation": "0 300 0",
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "model": "realmangotree",
+      "position": "17.5 0 -9",
+      "rotation": "0 20 0",
+      "scale": "1.2 1.2 1.2",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-9.5 0 11",
+      "rotation": "0 160 0",
+      "scale": "1.1 1.1 1.1",
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "11 0 12.5",
+      "rotation": "0 70 0",
+      "scale": "1.15 1.15 1.15",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-11.6 0 10",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.7 0 10",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-5.8 0 10",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-2.9 0 10",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "0.0 0 10",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "2.9 0 10",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "5.8 0 10",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.7 0 10",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "11.6 0 10",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    }
+  ]
+}

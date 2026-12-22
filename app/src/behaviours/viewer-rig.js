@@ -49,6 +49,11 @@ AFRAME.registerComponent('viewer-rig', {
     xr?.addEventListener('sessionstart', this.onModeChange);
     xr?.addEventListener('sessionend', this.onModeChange);
 
+    // Where the viewer stands, kept apart from the rig's position because in
+    // a headset the rig is also shifted to keep the head on this spot after
+    // a turn (see faceLesson).
+    this.spot = { x: this.el.object3D.position.x, z: this.el.object3D.position.z };
+
     this.applyHeight();
   },
 
@@ -87,7 +92,56 @@ AFRAME.registerComponent('viewer-rig', {
   },
 
   applyHeight() {
-    this.el.object3D.position.y = this.immersive() ? 0 : this.data.eyeHeight;
+    const rig = this.el.object3D;
+    rig.position.y = this.immersive() ? 0 : this.data.eyeHeight;
+    // Out of the headset the world is never turned: the screen's own camera
+    // controls do the looking.
+    if (!this.immersive() && rig.rotation.y !== 0) {
+      rig.rotation.y = 0;
+      rig.position.x = this.spot.x;
+      rig.position.z = this.spot.z;
+    }
+  },
+
+  /**
+   * Turn the world so the lesson is in front of the child.
+   *
+   * A headset's "forward" is wherever it was pointing when the Quest last set
+   * its floor, not where the child is facing now. Lessons put everything ahead
+   * of the viewer, so a child sitting the other way saw grass and sky while
+   * the tablet showed the bird. On a tablet the camera always starts facing
+   * the lesson, which is why it looked fine there.
+   *
+   * So at the start of a lesson, and when the headset goes back on, the rig is
+   * turned by the opposite of the head's turn and slid so the head stays on
+   * the same spot. Only the turn about the vertical: tilting the world would
+   * make the ground slope.
+   */
+  faceLesson() {
+    if (!this.immersive()) {
+      console.log('headset · not turning the world: not in VR');
+      return;
+    }
+    const camera = this.el.sceneEl.camera;
+    if (!camera) return;
+    const THREE = AFRAME.THREE;
+    const rig = this.el.object3D;
+    // Measured in world space and brought back into the rig, because in a
+    // headset the pose lives in the renderer's XR camera, and the camera's
+    // own position and rotation may not have been written yet.
+    camera.updateMatrixWorld(true);
+    const eye = new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld);
+    const ahead = new THREE.Vector3(0, 0, -1).transformDirection(camera.matrixWorld);
+    const worldYaw = Math.atan2(-ahead.x, -ahead.z);
+    if (Math.hypot(ahead.x, ahead.z) < 0.2) return; // looking straight up or down
+    rig.updateMatrixWorld(true);
+    const head = rig.worldToLocal(eye.clone());
+    const turn = rig.rotation.y - worldYaw;
+    rig.rotation.y = turn;
+    const c = Math.cos(turn), s = Math.sin(turn);
+    rig.position.x = this.spot.x - (c * head.x + s * head.z);
+    rig.position.z = this.spot.z - (-s * head.x + c * head.z);
+    console.log(`headset ✓ turned the world ${THREE.MathUtils.radToDeg(-worldYaw).toFixed(0)}° so the lesson is in front`);
   },
 
   /**
@@ -100,6 +154,7 @@ AFRAME.registerComponent('viewer-rig', {
    * which it is talking to.
    */
   moveTo(x, y, z) {
+    this.spot = { x, z };
     this.el.object3D.position.set(
       x,
       this.immersive() ? 0 : (y ?? this.data.eyeHeight),

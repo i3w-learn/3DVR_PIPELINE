@@ -1,0 +1,2172 @@
+{
+  "id": "math-nur-count-match",
+  "template": "identify",
+  "stage": "chaidhaba",
+  "notes": "Count and match, one to one, at a roadside chai dhaba. \"Hello kids!\" first, under COUNT AND MATCH, over three cups already on their saucers. Then things that belong together are matched one by one as the voice counts: a cup drops onto each of three saucers; a fourth cup comes and has no saucer (\"one more\"); a chair is set down in front of each of three children; three sparrows hop along a low wall, each into its own nest; three dogs walk up, each to its own bone. Then count and find the number: three apples drop onto the table one by one and the card with 3 comes down beside them; then five samosas and the card with 5. Covers the sheet's Nursery Maths \"One-to-one matching\" and LKG Maths \"Count and match\". When each thing arrives is written in tools/build/countmatch.js (`beat`), to the pace of the voice: change it there. Words, layout and the place all come from that tool.",
+  "budget": {
+    "triangles": 360000,
+    "drawCalls": 150,
+    "distinctProps": 16,
+    "why": "A dhaba by the road is known by what stands round it: the tiled dhaba and its counter with clay pots, rope cots, a bench, a hand pump, a parked lorry and auto, road lights, and town shops and houses closing every side so there is no green field. The lesson places every step's things at once (the checker counts them all, twice over because of the sun shadows), but a step shows one match: the heaviest are the three children (about 23,000 triangles together) and the three dogs (about 19,000)."
+  },
+  "objects": [
+    {
+      "id": "table",
+      "model": "realwoodtable",
+      "contact": false,
+      "position": "0 0 -2.3",
+      "scale": "1.9 0.62 0.78"
+    },
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COUNT",
+        "height": 0.24,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.127 2.72 -3.6"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AND",
+        "height": 0.24,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.6"
+    },
+    {
+      "id": "wordTitle3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MATCH",
+        "height": 0.24,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.127 2.72 -3.6"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गिनो और मिलाओ",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "helloSaucer1",
+      "build": "saucer",
+      "contact": false,
+      "params": {
+        "size": 0.46,
+        "rim": "#2a5db0"
+      },
+      "position": "-0.75 0.496 -2.25"
+    },
+    {
+      "id": "helloSaucer2",
+      "build": "saucer",
+      "contact": false,
+      "params": {
+        "size": 0.46,
+        "rim": "#2a5db0"
+      },
+      "position": "0 0.496 -2.25"
+    },
+    {
+      "id": "helloSaucer3",
+      "build": "saucer",
+      "contact": false,
+      "params": {
+        "size": 0.46,
+        "rim": "#2a5db0"
+      },
+      "position": "0.75 0.496 -2.25"
+    },
+    {
+      "id": "helloCup1",
+      "model": "realmug",
+      "contact": false,
+      "position": "-0.75 0.507 -2.25",
+      "rotation": "0 -30 0",
+      "scale": "2.158 2.158 2.158"
+    },
+    {
+      "id": "helloCup2",
+      "model": "realmug",
+      "contact": false,
+      "position": "0 0.507 -2.25",
+      "rotation": "0 -30 0",
+      "scale": "2.158 2.158 2.158"
+    },
+    {
+      "id": "helloCup3",
+      "model": "realmug",
+      "contact": false,
+      "position": "0.75 0.507 -2.25",
+      "rotation": "0 -30 0",
+      "scale": "2.158 2.158 2.158"
+    },
+    {
+      "id": "wordCups1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CUP",
+        "height": 0.38,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c5fc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.203 2.72 -3.6"
+    },
+    {
+      "id": "wordCups2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAUCER",
+        "height": 0.38,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c5fc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.661 2.72 -3.6"
+    },
+    {
+      "id": "hindiCups",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कप और प्लेट",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "saucer1",
+      "build": "saucer",
+      "contact": false,
+      "params": {
+        "size": 0.46,
+        "rim": "#2a5db0"
+      },
+      "position": "-0.75 0.496 -2.25"
+    },
+    {
+      "id": "saucer2",
+      "build": "saucer",
+      "contact": false,
+      "params": {
+        "size": 0.46,
+        "rim": "#2a5db0"
+      },
+      "position": "0 0.496 -2.25"
+    },
+    {
+      "id": "saucer3",
+      "build": "saucer",
+      "contact": false,
+      "params": {
+        "size": 0.46,
+        "rim": "#2a5db0"
+      },
+      "position": "0.75 0.496 -2.25"
+    },
+    {
+      "id": "cup1",
+      "model": "realmug",
+      "contact": false,
+      "position": "-0.75 0.507 -2.25",
+      "rotation": "0 -30 0",
+      "scale": "2.158 2.158 2.158",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.75,
+              1.007,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": -30,
+            "stop": true
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -0.75,
+              1.007,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": -30,
+            "stop": true
+          },
+          {
+            "t": 0.75,
+            "at": [
+              -0.75,
+              0.507,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": -30,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cup2",
+      "model": "realmug",
+      "contact": false,
+      "position": "0 0.507 -2.25",
+      "rotation": "0 -30 0",
+      "scale": "2.158 2.158 2.158",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.007,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": -30,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0,
+              1.007,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": -30,
+            "stop": true
+          },
+          {
+            "t": 2.75,
+            "at": [
+              0,
+              0.507,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": -30,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cup3",
+      "model": "realmug",
+      "contact": false,
+      "position": "0.75 0.507 -2.25",
+      "rotation": "0 -30 0",
+      "scale": "2.158 2.158 2.158",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.75,
+              1.007,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": -30,
+            "stop": true
+          },
+          {
+            "t": 4.3,
+            "at": [
+              0.75,
+              1.007,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": -30,
+            "stop": true
+          },
+          {
+            "t": 4.75,
+            "at": [
+              0.75,
+              0.507,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": -30,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordMore1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ONE",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.056 2.72 -3.6"
+    },
+    {
+      "id": "wordMore2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MORE",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.809 2.72 -3.6"
+    },
+    {
+      "id": "hindiMore",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "एक ज़्यादा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "moreSaucer1",
+      "build": "saucer",
+      "contact": false,
+      "params": {
+        "size": 0.46,
+        "rim": "#2a5db0"
+      },
+      "position": "-1.05 0.496 -2.25"
+    },
+    {
+      "id": "moreSaucer2",
+      "build": "saucer",
+      "contact": false,
+      "params": {
+        "size": 0.46,
+        "rim": "#2a5db0"
+      },
+      "position": "-0.35 0.496 -2.25"
+    },
+    {
+      "id": "moreSaucer3",
+      "build": "saucer",
+      "contact": false,
+      "params": {
+        "size": 0.46,
+        "rim": "#2a5db0"
+      },
+      "position": "0.35 0.496 -2.25"
+    },
+    {
+      "id": "moreCup1",
+      "model": "realmug",
+      "contact": false,
+      "position": "-1.05 0.507 -2.25",
+      "rotation": "0 -30 0",
+      "scale": "2.158 2.158 2.158"
+    },
+    {
+      "id": "moreCup2",
+      "model": "realmug",
+      "contact": false,
+      "position": "-0.35 0.507 -2.25",
+      "rotation": "0 -30 0",
+      "scale": "2.158 2.158 2.158"
+    },
+    {
+      "id": "moreCup3",
+      "model": "realmug",
+      "contact": false,
+      "position": "0.35 0.507 -2.25",
+      "rotation": "0 -30 0",
+      "scale": "2.158 2.158 2.158"
+    },
+    {
+      "id": "moreCup4",
+      "model": "realmug",
+      "contact": false,
+      "position": "1.05 0.496 -2.25",
+      "rotation": "0 -30 0",
+      "scale": "2.158 2.158 2.158",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.05,
+              0.996,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": -30,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              1.05,
+              0.996,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": -30,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.05,
+            "at": [
+              1.05,
+              0.496,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": -30,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.6,
+            "at": [
+              1.05,
+              0.496,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": -30,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.85,
+            "at": [
+              1.05,
+              0.496,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": -30,
+            "roll": 7,
+            "stop": true
+          },
+          {
+            "t": 4.1,
+            "at": [
+              1.05,
+              0.496,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": -30,
+            "roll": -7,
+            "stop": true
+          },
+          {
+            "t": 4.35,
+            "at": [
+              1.05,
+              0.496,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": -30,
+            "roll": 5,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              1.05,
+              0.496,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": -30,
+            "roll": -4,
+            "stop": true
+          },
+          {
+            "t": 4.85,
+            "at": [
+              1.05,
+              0.496,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": -30,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askMore",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "?",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "1.05 1.096 -2.25",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.05,
+              1.096,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.4,
+            "at": [
+              1.05,
+              1.096,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              1.05,
+              1.096,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordChairs1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CHILD",
+        "height": 0.36,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.938 2.72 -3.6"
+    },
+    {
+      "id": "wordChairs2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CHAIR",
+        "height": 0.36,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.938 2.72 -3.6"
+    },
+    {
+      "id": "hindiChairs",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बच्चा और कुर्सी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "child1",
+      "model": "realboyfar",
+      "contact": false,
+      "position": "-1.35 0 -3.5",
+      "rotation": "0 8.1 0"
+    },
+    {
+      "id": "child2",
+      "model": "realgirlfar",
+      "contact": false,
+      "position": "0 0 -3.5",
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "child3",
+      "model": "realboy",
+      "contact": false,
+      "position": "1.35 0 -3.5",
+      "rotation": "0 -8.1 0"
+    },
+    {
+      "id": "chair1",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "-1.35 0 -2.35",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.35,
+              0.6,
+              -2.35
+            ],
+            "size": 0.0001,
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              -1.35,
+              0.6,
+              -2.35
+            ],
+            "size": 0.0001,
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -1.35,
+              0,
+              -2.35
+            ],
+            "size": 1,
+            "yaw": 180,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "chair2",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "0 0 -2.35",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.6,
+              -2.35
+            ],
+            "size": 0.0001,
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              0,
+              0.6,
+              -2.35
+            ],
+            "size": 0.0001,
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 3.4,
+            "at": [
+              0,
+              0,
+              -2.35
+            ],
+            "size": 1,
+            "yaw": 180,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "chair3",
+      "model": "realplasticchair",
+      "contact": false,
+      "position": "1.35 0 -2.35",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.35,
+              0.6,
+              -2.35
+            ],
+            "size": 0.0001,
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 4.8,
+            "at": [
+              1.35,
+              0.6,
+              -2.35
+            ],
+            "size": 0.0001,
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              1.35,
+              0,
+              -2.35
+            ],
+            "size": 1,
+            "yaw": 180,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordNests1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BIRD",
+        "height": 0.45,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8a4b16",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.935 2.72 -3.6"
+    },
+    {
+      "id": "wordNests2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NEST",
+        "height": 0.45,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8a4b16",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.935 2.72 -3.6"
+    },
+    {
+      "id": "hindiNests",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चिड़िया और घोंसला",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "nestWall",
+      "model": "realyardwall",
+      "contact": false,
+      "position": "0 0 -3",
+      "scale": "0.671 0.457 0.7"
+    },
+    {
+      "id": "nest1",
+      "model": "realnest",
+      "contact": false,
+      "position": "-1.3 1.05 -3",
+      "scale": "1.399 1.399 1.399"
+    },
+    {
+      "id": "nest2",
+      "model": "realnest",
+      "contact": false,
+      "position": "0 1.05 -3",
+      "scale": "1.399 1.399 1.399"
+    },
+    {
+      "id": "nest3",
+      "model": "realnest",
+      "contact": false,
+      "position": "1.3 1.05 -3",
+      "scale": "1.399 1.399 1.399"
+    },
+    {
+      "id": "bird1",
+      "model": "realsparrow2",
+      "contact": false,
+      "position": "1.85 1.05 -3.18",
+      "scale": "2.8 2.8 2.8",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.85,
+              1.05,
+              -3.18
+            ],
+            "yaw": 200,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              1.85,
+              1.05,
+              -3.18
+            ],
+            "yaw": 180,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.8,
+              1.05,
+              -3.12
+            ],
+            "yaw": 180,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 1.7,
+            "at": [
+              -0.25,
+              1.05,
+              -3.06
+            ],
+            "yaw": 180,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 2.05,
+            "at": [
+              -1.3,
+              1.1,
+              -3
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 2.55,
+            "at": [
+              -1.3,
+              1.1,
+              -3
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bird2",
+      "model": "realsparrow2",
+      "contact": false,
+      "position": "2.05 1.05 -2.98",
+      "scale": "2.8 2.8 2.8",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.05,
+              1.05,
+              -2.98
+            ],
+            "yaw": 200,
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              2.05,
+              1.05,
+              -2.98
+            ],
+            "yaw": 180,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 3.25,
+            "at": [
+              1.367,
+              1.05,
+              -2.987
+            ],
+            "yaw": 180,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 3.6,
+            "at": [
+              0.683,
+              1.05,
+              -2.993
+            ],
+            "yaw": 180,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 3.95,
+            "at": [
+              0,
+              1.1,
+              -3
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 4.45,
+            "at": [
+              0,
+              1.1,
+              -3
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bird3",
+      "model": "realsparrow2",
+      "contact": false,
+      "position": "1.95 1.05 -2.8",
+      "scale": "2.8 2.8 2.8",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.95,
+              1.05,
+              -2.8
+            ],
+            "yaw": 200,
+            "stop": true
+          },
+          {
+            "t": 4.8,
+            "at": [
+              1.95,
+              1.05,
+              -2.8
+            ],
+            "yaw": 180,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 5.15,
+            "at": [
+              1.733,
+              1.05,
+              -2.867
+            ],
+            "yaw": 180,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 5.5,
+            "at": [
+              1.517,
+              1.05,
+              -2.933
+            ],
+            "yaw": 180,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 5.85,
+            "at": [
+              1.3,
+              1.1,
+              -3
+            ],
+            "yaw": 180,
+            "stop": true
+          },
+          {
+            "t": 6.35,
+            "at": [
+              1.3,
+              1.1,
+              -3
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBones1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOG",
+        "height": 0.45,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#00756b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.039 2.72 -3.6"
+    },
+    {
+      "id": "wordBones2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BONE",
+        "height": 0.45,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#00756b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.851 2.72 -3.6"
+    },
+    {
+      "id": "hindiBones",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कुत्ता और हड्डी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "bone1",
+      "model": "realbone",
+      "contact": false,
+      "position": "-1.4 0 -2.5",
+      "rotation": "0 15 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "id": "bone2",
+      "model": "realbone",
+      "contact": false,
+      "position": "0 0 -2.5",
+      "rotation": "0 -5 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "id": "bone3",
+      "model": "realbone",
+      "contact": false,
+      "position": "1.4 0 -2.5",
+      "rotation": "0 -25 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "id": "dog1",
+      "model": "realdog",
+      "contact": false,
+      "position": "3.2 0 -3.5",
+      "scale": "1.05 1.05 1.05",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Animation",
+            "speed": 1.2
+          },
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          },
+          {
+            "t": 1,
+            "move": "walk",
+            "fade": 0.2
+          },
+          {
+            "t": 2.7,
+            "move": "stand",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.2,
+              0,
+              -3.5
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              3.2,
+              0,
+              -3.5
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 2.7,
+            "at": [
+              -0.95,
+              0,
+              -2.65
+            ],
+            "yaw": -90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "dog2",
+      "model": "realdog",
+      "contact": false,
+      "position": "3.9 0 -2.6",
+      "scale": "1.05 1.05 1.05",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Animation",
+            "speed": 1.2
+          },
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          },
+          {
+            "t": 3,
+            "move": "walk",
+            "fade": 0.2
+          },
+          {
+            "t": 4.7,
+            "move": "stand",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.9,
+              0,
+              -2.6
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              3.9,
+              0,
+              -2.6
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 4.7,
+            "at": [
+              0.45,
+              0,
+              -2.65
+            ],
+            "yaw": -90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "dog3",
+      "model": "realdog",
+      "contact": false,
+      "position": "4.5 0 -3.6",
+      "scale": "1.05 1.05 1.05",
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Animation",
+            "speed": 1.2
+          },
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          },
+          {
+            "t": 5,
+            "move": "walk",
+            "fade": 0.2
+          },
+          {
+            "t": 6.7,
+            "move": "stand",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              4.5,
+              0,
+              -3.6
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 5,
+            "at": [
+              4.5,
+              0,
+              -3.6
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 6.7,
+            "at": [
+              1.85,
+              0,
+              -2.65
+            ],
+            "yaw": -90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordApples",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "APPLES",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.6"
+    },
+    {
+      "id": "hindiApples",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सेब",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "Apples1",
+      "model": "realapple",
+      "contact": false,
+      "position": "-0.77 0.496 -2.25",
+      "scale": "3.25 3.25 3.25",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.77,
+              0.996,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.77,
+              0.996,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -0.77,
+              0.496,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Apples2",
+      "model": "realapple",
+      "contact": false,
+      "position": "-0.35 0.496 -2.25",
+      "scale": "3.25 3.25 3.25",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.35,
+              0.996,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 23,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              -0.35,
+              0.996,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 23,
+            "stop": true
+          },
+          {
+            "t": 2.35,
+            "at": [
+              -0.35,
+              0.496,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": 23,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Apples3",
+      "model": "realapple",
+      "contact": false,
+      "position": "0.07 0.496 -2.25",
+      "scale": "3.25 3.25 3.25",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.07,
+              0.996,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 46,
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              0.07,
+              0.996,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 46,
+            "stop": true
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0.07,
+              0.496,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": 46,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ApplesCard2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "2",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "-0.55 1.3 -2.75"
+    },
+    {
+      "id": "ApplesCard3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "0 1.3 -2.75",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.3,
+              -2.75
+            ],
+            "size": 1,
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              0,
+              1.3,
+              -2.75
+            ],
+            "size": 1,
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 5.75,
+            "at": [
+              0,
+              1.42,
+              -2.75
+            ],
+            "size": 1.25,
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 6.8,
+            "at": [
+              0.61,
+              0.716,
+              -2.25
+            ],
+            "size": 1.15,
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ApplesCard4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "0.55 1.3 -2.75"
+    },
+    {
+      "id": "wordSamosas",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAMOSAS",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.72 -3.6"
+    },
+    {
+      "id": "hindiSamosas",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "समोसे",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -3.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "Samosas1",
+      "model": "realsamosa",
+      "contact": false,
+      "position": "-1.15 0.476 -2.25",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.15,
+              0.976,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -1.15,
+              0.976,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -1.15,
+              0.476,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": 10,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Samosas2",
+      "model": "realsamosa",
+      "contact": false,
+      "position": "-0.75 0.476 -2.25",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.75,
+              0.976,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 33,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -0.75,
+              0.976,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 33,
+            "stop": true
+          },
+          {
+            "t": 2.05,
+            "at": [
+              -0.75,
+              0.476,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": 33,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Samosas3",
+      "model": "realsamosa",
+      "contact": false,
+      "position": "-0.35 0.476 -2.25",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.35,
+              0.976,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 56,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              -0.35,
+              0.976,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 56,
+            "stop": true
+          },
+          {
+            "t": 2.75,
+            "at": [
+              -0.35,
+              0.476,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": 56,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Samosas4",
+      "model": "realsamosa",
+      "contact": false,
+      "position": "0.05 0.476 -2.25",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              0.976,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 79,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              0.05,
+              0.976,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 79,
+            "stop": true
+          },
+          {
+            "t": 3.45,
+            "at": [
+              0.05,
+              0.476,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": 79,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Samosas5",
+      "model": "realsamosa",
+      "contact": false,
+      "position": "0.45 0.476 -2.25",
+      "scale": "2.6 2.6 2.6",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.45,
+              0.976,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 102,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              0.45,
+              0.976,
+              -2.25
+            ],
+            "size": 0.0001,
+            "yaw": 102,
+            "stop": true
+          },
+          {
+            "t": 4.15,
+            "at": [
+              0.45,
+              0.476,
+              -2.25
+            ],
+            "size": 1,
+            "yaw": 102,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "SamosasCard4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "-0.55 1.3 -2.75"
+    },
+    {
+      "id": "SamosasCard5",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "0 1.3 -2.75",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.3,
+              -2.75
+            ],
+            "size": 1,
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 6.2,
+            "at": [
+              0,
+              1.3,
+              -2.75
+            ],
+            "size": 1,
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 6.55,
+            "at": [
+              0,
+              1.42,
+              -2.75
+            ],
+            "size": 1.25,
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 7.6,
+            "at": [
+              0.97,
+              0.716,
+              -2.25
+            ],
+            "size": 1.15,
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "SamosasCard6",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "6",
+        "height": 0.34,
+        "card": "#ffffff"
+      },
+      "position": "0.55 1.3 -2.75"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम गिनेंगे और मिलाएँगे। हर चीज़ को उसका अपना साथी मिलेगा।",
+        "en": "Hello kids! Today we will count and match. Every thing finds its own partner.",
+        "mr": "नमस्कार मुलांनो! आज आपण मोजू आणि जुळवू. प्रत्येक वस्तूला तिचा स्वतःचा जोडीदार मिळेल.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଗଣିବା ଓ ମିଳାଇବା। ପ୍ରତ୍ୟେକ ଜିନିଷ ନିଜର ସାଥୀ ପାଇବ।"
+      },
+      "audio": "math-nur-count-match-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "wordTitle3",
+        "hindiTitle",
+        "table",
+        "helloSaucer1",
+        "helloSaucer2",
+        "helloSaucer3",
+        "helloCup1",
+        "helloCup2",
+        "helloCup3"
+      ]
+    },
+    {
+      "duration": 14000,
+      "script": {
+        "hi": "एक कप, एक प्लेट। दो कप, दो प्लेट। तीन कप, तीन प्लेट। हर कप की अपनी प्लेट है!",
+        "en": "One cup, one saucer. Two cups, two saucers. Three cups, three saucers. Every cup has its own saucer!",
+        "mr": "एक कप, एक बशी. दोन कप, दोन बश्या. तीन कप, तीन बश्या. प्रत्येक कपाला स्वतःची बशी आहे!",
+        "or": "ଗୋଟିଏ କପ୍, ଗୋଟିଏ ପ୍ଲେଟ୍। ଦୁଇଟି କପ୍, ଦୁଇଟି ପ୍ଲେଟ୍। ତିନୋଟି କପ୍, ତିନୋଟି ପ୍ଲେଟ୍। ପ୍ରତ୍ୟେକ କପ୍ର ନିଜର ପ୍ଲେଟ୍ ଅଛି!"
+      },
+      "audio": "math-nur-count-match-s02.mp3",
+      "show": [
+        "wordCups1",
+        "wordCups2",
+        "hindiCups",
+        "table",
+        "saucer1",
+        "saucer2",
+        "saucer3",
+        "cup1",
+        "cup2",
+        "cup3"
+      ]
+    },
+    {
+      "duration": 12500,
+      "script": {
+        "hi": "अब चार कप हैं, पर प्लेट सिर्फ़ तीन। अरे! एक कप की प्लेट नहीं है। एक कप ज़्यादा है।",
+        "en": "Now there are four cups, but only three saucers. Oh no! One cup has no saucer. There is one more cup.",
+        "mr": "आता चार कप आहेत, पण बश्या फक्त तीन. अरे! एका कपाला बशी नाही. एक कप जास्त आहे.",
+        "or": "ଏବେ ଚାରୋଟି କପ୍ ଅଛି, କିନ୍ତୁ ପ୍ଲେଟ୍ କେବଳ ତିନୋଟି। ଆରେ! ଗୋଟିଏ କପ୍ର ପ୍ଲେଟ୍ ନାହିଁ। ଗୋଟିଏ କପ୍ ଅଧିକ ଅଛି।"
+      },
+      "audio": "math-nur-count-match-s03.mp3",
+      "show": [
+        "wordMore1",
+        "wordMore2",
+        "hindiMore",
+        "table",
+        "moreSaucer1",
+        "moreSaucer2",
+        "moreSaucer3",
+        "moreCup1",
+        "moreCup2",
+        "moreCup3",
+        "moreCup4",
+        "askMore"
+      ]
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "hi": "एक बच्चा, एक कुर्सी। दो बच्चे, दो कुर्सियाँ। तीन बच्चे, तीन कुर्सियाँ। हर बच्चे की अपनी कुर्सी है!",
+        "en": "One child, one chair. Two children, two chairs. Three children, three chairs. Every child has a chair!",
+        "mr": "एक मूल, एक खुर्ची. दोन मुले, दोन खुर्च्या. तीन मुले, तीन खुर्च्या. प्रत्येक मुलाला खुर्ची आहे!",
+        "or": "ଗୋଟିଏ ପିଲା, ଗୋଟିଏ ଚୌକି। ଦୁଇଜଣ ପିଲା, ଦୁଇଟି ଚୌକି। ତିନିଜଣ ପିଲା, ତିନୋଟି ଚୌକି। ପ୍ରତ୍ୟେକ ପିଲାର ଚୌକି ଅଛି!"
+      },
+      "audio": "math-nur-count-match-s04.mp3",
+      "show": [
+        "wordChairs1",
+        "wordChairs2",
+        "hindiChairs",
+        "child1",
+        "child2",
+        "child3",
+        "chair1",
+        "chair2",
+        "chair3"
+      ]
+    },
+    {
+      "duration": 13500,
+      "script": {
+        "hi": "एक चिड़िया, एक घोंसला। दो चिड़िया, दो घोंसले। तीन चिड़िया, तीन घोंसले। हर चिड़िया का अपना घोंसला है!",
+        "en": "One bird, one nest. Two birds, two nests. Three birds, three nests. Every bird has its own nest!",
+        "mr": "एक पक्षी, एक घरटे. दोन पक्षी, दोन घरटी. तीन पक्षी, तीन घरटी. प्रत्येक पक्ष्याला स्वतःचे घरटे आहे!",
+        "or": "ଗୋଟିଏ ଚଢ଼େଇ, ଗୋଟିଏ ବସା। ଦୁଇଟି ଚଢ଼େଇ, ଦୁଇଟି ବସା। ତିନୋଟି ଚଢ଼େଇ, ତିନୋଟି ବସା। ପ୍ରତ୍ୟେକ ଚଢ଼େଇର ନିଜର ବସା ଅଛି!"
+      },
+      "audio": "math-nur-count-match-s05.mp3",
+      "show": [
+        "wordNests1",
+        "wordNests2",
+        "hindiNests",
+        "nestWall",
+        "nest1",
+        "nest2",
+        "nest3",
+        "bird1",
+        "bird2",
+        "bird3"
+      ]
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "hi": "एक कुत्ता, एक हड्डी। दो कुत्ते, दो हड्डियाँ। तीन कुत्ते, तीन हड्डियाँ। हर कुत्ते की अपनी हड्डी है!",
+        "en": "One dog, one bone. Two dogs, two bones. Three dogs, three bones. Every dog has its own bone!",
+        "mr": "एक कुत्रा, एक हाड. दोन कुत्रे, दोन हाडे. तीन कुत्रे, तीन हाडे. प्रत्येक कुत्र्याला स्वतःचे हाड आहे!",
+        "or": "ଗୋଟିଏ କୁକୁର, ଗୋଟିଏ ହାଡ଼। ଦୁଇଟି କୁକୁର, ଦୁଇଟି ହାଡ଼। ତିନୋଟି କୁକୁର, ତିନୋଟି ହାଡ଼। ପ୍ରତ୍ୟେକ କୁକୁରର ନିଜର ହାଡ଼ ଅଛି!"
+      },
+      "audio": "math-nur-count-match-s06.mp3",
+      "show": [
+        "wordBones1",
+        "wordBones2",
+        "hindiBones",
+        "bone1",
+        "bone2",
+        "bone3",
+        "dog1",
+        "dog2",
+        "dog3"
+      ]
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "hi": "चलो सेब गिनें। एक, दो, तीन। तीन सेब! तीन कौन-सा अंक है? यह रहा, अंक तीन!",
+        "en": "Let us count the apples. One, two, three. Three apples! Which number is three? Here it is, number three!",
+        "mr": "चला सफरचंद मोजूया. एक, दोन, तीन. तीन सफरचंद! तीन हा अंक कोणता? हा बघा, अंक तीन!",
+        "or": "ଆସ ସେଓ ଗଣିବା। ଏକ, ଦୁଇ, ତିନି। ତିନୋଟି ସେଓ! ତିନି କେଉଁ ସଂଖ୍ୟା? ଏହି ଦେଖ, ସଂଖ୍ୟା ତିନି!"
+      },
+      "audio": "math-nur-count-match-s07.mp3",
+      "show": [
+        "wordApples",
+        "hindiApples",
+        "table",
+        "Apples1",
+        "Apples2",
+        "Apples3",
+        "ApplesCard2",
+        "ApplesCard3",
+        "ApplesCard4"
+      ]
+    },
+    {
+      "duration": 12500,
+      "script": {
+        "hi": "अब समोसे गिनो। एक, दो, तीन, चार, पाँच। पाँच समोसे! पाँच कौन-सा अंक है? यह रहा, अंक पाँच!",
+        "en": "Now count the samosas. One, two, three, four, five. Five samosas! Which number is five? Here it is, number five!",
+        "mr": "आता समोसे मोजा. एक, दोन, तीन, चार, पाच. पाच समोसे! पाच हा अंक कोणता? हा बघा, अंक पाच!",
+        "or": "ଏବେ ସିଙ୍ଗଡ଼ା ଗଣ। ଏକ, ଦୁଇ, ତିନି, ଚାରି, ପାଞ୍ଚ। ପାଞ୍ଚଟି ସିଙ୍ଗଡ଼ା! ପାଞ୍ଚ କେଉଁ ସଂଖ୍ୟା? ଏହି ଦେଖ, ସଂଖ୍ୟା ପାଞ୍ଚ!"
+      },
+      "audio": "math-nur-count-match-s08.mp3",
+      "show": [
+        "wordSamosas",
+        "hindiSamosas",
+        "table",
+        "Samosas1",
+        "Samosas2",
+        "Samosas3",
+        "Samosas4",
+        "Samosas5",
+        "SamosasCard4",
+        "SamosasCard5",
+        "SamosasCard6"
+      ]
+    },
+    {
+      "duration": 13000,
+      "script": {
+        "hi": "शाबाश बच्चो! पहले गिनो, फिर एक-एक करके मिलाओ। क्या तुम अपने जूते मिला सकते हो, हर पैर के लिए एक?",
+        "en": "Well done, kids! Count them, then match them, one for one. Can you match your shoes, one for each foot?",
+        "mr": "शाब्बास मुलांनो! आधी मोजा, मग एकाला एक जुळवा. तुम्ही तुमचे बूट जुळवू शकता का, प्रत्येक पायाला एक?",
+        "or": "ବାହା ପିଲାମାନେ! ପ୍ରଥମେ ଗଣ, ତା'ପରେ ଗୋଟିକୁ ଗୋଟିଏ ମିଳାଅ। ତୁମେ ତୁମ ଜୋତା ମିଳାଇ ପାରିବ କି, ପ୍ରତ୍ୟେକ ପାଦ ପାଇଁ ଗୋଟିଏ?"
+      },
+      "audio": "math-nur-count-match-s09.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "wordTitle3",
+        "hindiTitle",
+        "table",
+        "helloSaucer1",
+        "helloSaucer2",
+        "helloSaucer3",
+        "helloCup1",
+        "helloCup2",
+        "helloCup3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "id": "gaonmaidan",
+  "_comment": "The open ground at the edge of a village (गाँव का मैदान), on bare red earth: the place the action words lesson is taught in. Two white lime lines across the ground in front of the child mark the lane children race in. On the left a pond with a muddy bank, reeds and lily pads, and a hand pump beyond it; on the right an old neem tree on a round stone platform, a rope cot in front of it, and hay further off. Mud and thatched houses, a tiled old house and mud walls close it all round. The children and what they do on each step are `actionlife` (app/src/builders/actionlife.js); `acts` is what they do, in step order. Where everything stands is `actionPlan` in app/src/builders/action-plan.js. WRITTEN BY tools/build/actionwords.js: change the place there, not here.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116
+  },
+  "ground": {
+    "color": "sand_color.jpg",
+    "normal": "sand_normal.jpg",
+    "rough": "sand_rough.jpg",
+    "ao": "sand_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff1da",
+    "intensity": 2.3,
+    "_comment": "Low and to the child's left, a little behind them: every child on the ground throws a clear dark shadow to the right and away, across the red earth."
+  },
+  "light": {
+    "sky": "#e2e9ee",
+    "ground": "#a07a5c",
+    "intensity": 0.2
+  },
+  "fog": {
+    "color": "#d8dfe2",
+    "near": 34,
+    "far": 115
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 16,
+    "mapSize": 3072,
+    "centre": "0.5 0 -4",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.1 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "path",
+      "position": "0 0 -2",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 34,
+        "width": 34,
+        "kerb": 0,
+        "surface": "sand",
+        "tint": "#d9926a",
+        "repeat": 26
+      }
+    },
+    {
+      "build": "path",
+      "position": "-0.3 0.012 -2.2",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 9.4,
+        "width": 0.08,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#ffffff",
+        "repeat": 4
+      }
+    },
+    {
+      "build": "path",
+      "position": "-0.3 0.012 -3.15",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 9.4,
+        "width": 0.08,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#ffffff",
+        "repeat": 4
+      }
+    },
+    {
+      "build": "actionlife",
+      "position": "0 0 0",
+      "params": {
+        "acts": "hello run jump walk clap wave swim fly eat sleep read bye"
+      },
+      "contact": false
+    },
+    {
+      "build": "waterbody",
+      "position": "-5.9 0 -5.6",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 2.3,
+        "stretch": 1.55,
+        "color": "#2a5a5e",
+        "mud": "#6b4a33",
+        "rim": 0.5,
+        "trees": 2
+      }
+    },
+    {
+      "build": "pondlife",
+      "position": "-5.9 0 -5.6",
+      "contact": false,
+      "params": {
+        "radius": 2.3,
+        "stretch": 1.55,
+        "reeds": 9,
+        "tufts": 0,
+        "pads": 7,
+        "flies": 0,
+        "clear": 70,
+        "seed": 11
+      }
+    },
+    {
+      "model": "realneem",
+      "position": "5 0 -6.2",
+      "rotation": "0 35 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false
+    },
+    {
+      "model": "realcharpai",
+      "position": "2.25 0 -3.75",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realclaypot",
+      "position": "5.55 0.46 -4.35",
+      "contact": false
+    },
+    {
+      "model": "realclaypot",
+      "position": "5.95 0 -4.15",
+      "rotation": "0 40 0",
+      "contact": false
+    },
+    {
+      "model": "realhaybale",
+      "position": "8.0 0 -3.4",
+      "rotation": "0 25 0",
+      "scale": "1.4 1.4 1.4",
+      "contact": false
+    },
+    {
+      "model": "realhandpump",
+      "position": "-3.7 0 -8.6",
+      "rotation": "0 40 0",
+      "contact": false
+    },
+    {
+      "model": "realverandahouse",
+      "position": "-5.5 0 -18",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realoldhouse",
+      "position": "6.5 0 -25",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "12.5 0 -15",
+      "rotation": "0 -35 0",
+      "contact": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "-14.5 0 -14",
+      "rotation": "0 35 0",
+      "contact": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "-15.5 0 -2.5",
+      "rotation": "0 90 0",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "-14.5 0 6.5",
+      "rotation": "0 110 0",
+      "contact": false
+    },
+    {
+      "model": "realoldhouse",
+      "position": "15.5 0 -4.5",
+      "rotation": "0 -90 0",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realverandahouse",
+      "position": "14.5 0 6.5",
+      "rotation": "0 -100 0",
+      "contact": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "-5 0 14",
+      "rotation": "0 180 0",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "5.5 0 13.5",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "-3.1 0 9",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "3.1 0 9",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "9.3 0 9.5",
+      "rotation": "0 170 0",
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "-9.3 0 9.5",
+      "rotation": "0 190 0",
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "-10.5 0 -16.5",
+      "rotation": "0 25 0",
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "9.8 0 -18.2",
+      "rotation": "0 -15 0",
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "-16 0 -8.5",
+      "rotation": "0 90 0",
+      "contact": false
+    },
+    {
+      "model": "realmudwall",
+      "position": "16 0 1",
+      "rotation": "0 -90 0",
+      "contact": false
+    }
+  ]
+}

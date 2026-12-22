@@ -1,0 +1,786 @@
+{
+  "id": "evs-nur-day-night",
+  "template": "identify",
+  "stage": "skyroof",
+  "notes": "One whole day over a town roof. \"Hello kids!\" in the dark before dawn; then the sun comes up on the left (MORNING), climbs (SUN), the sky is bright and blue (DAY), a boy flies his kite on the roof while the sun crosses in front of the child (PLAY), the sun goes down orange on the right (EVENING), the sky goes dark (NIGHT), the moon comes out (MOON), then the stars twinkle (STARS), and the boy is asleep on the rope cot under his quilt (SLEEP). Last, the night goes and the sun rises again. The roof's shadows swing round with the sun and fade at dusk: the land's light moves with the sky (app/src/builders/daynight.js, skytime). Words and layout come from tools/build/daynight.js: change them there.",
+  "budget": {
+    "distinctProps": 12,
+    "triangles": 190000,
+    "why": "The roof is the rooftop of \"on, under and in\" (twelve models: the parapet, the water tank, the washing line, the cot, plants, chairs, and the town's buildings over the wall), because a roof in a town is made of many small things and one wall is not a roof. Nothing the lesson itself names is heavy: the sun, the moon, the stars and the sky are drawn, and the only models it adds are the boy (11,000 triangles), shown twice (with his kite, and asleep), and the kite. The checker counts the boy twice, though he is never shown twice at once."
+  },
+  "objects": [
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DAY",
+        "height": 0.43,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#f6b81c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.962 2.45 -6.2"
+    },
+    {
+      "id": "wordTitleb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AND",
+        "height": 0.43,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#f4f1e8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.443 2.45 -6.2"
+    },
+    {
+      "id": "wordTitlec",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NIGHT",
+        "height": 0.43,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#9fb8ff",
+        "side": "#5a6fb8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.519 2.45 -6.2"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दिन और रात",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "skyHello",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 5,
+        "to": 5.45,
+        "over": 6
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "skyMorning",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 5.45,
+        "to": 7.1,
+        "over": 7,
+        "wait": 0.6
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordMorning",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MORNING",
+        "height": 0.48,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#f08a3c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.2"
+    },
+    {
+      "id": "hindiMorning",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सुबह",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "skySun",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 7.1,
+        "to": 9.4,
+        "over": 4
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordSun",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SUN",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#f6b81c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.2"
+    },
+    {
+      "id": "hindiSun",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूरज",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "skyDay",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 9.4,
+        "to": 11.2,
+        "over": 4
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordDay",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DAY",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2f8fd8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.2"
+    },
+    {
+      "id": "hindiDay",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दिन",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "skyPlay",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 11.2,
+        "to": 15.4,
+        "over": 8
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordPlay",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLAY",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#e2493b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.2"
+    },
+    {
+      "id": "hindiPlay",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खेलना",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "kiteBoy",
+      "model": "realboy",
+      "contact": true,
+      "position": "-1.35 0 -3.9",
+      "rotation": "0 25 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "kite",
+      "model": "realpatang",
+      "contact": false,
+      "castShadow": false,
+      "position": "-6.5 8.5 -15",
+      "rotation": "0 20 0",
+      "scale": "2.4 2.4 2.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -6.5,
+              8.6,
+              -15
+            ],
+            "yaw": 20,
+            "roll": -8,
+            "pitch": -6
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -5.2,
+              9.4,
+              -15.5
+            ],
+            "yaw": 22,
+            "roll": 10,
+            "pitch": -12
+          },
+          {
+            "t": 4.4,
+            "at": [
+              -7.4,
+              8.2,
+              -14.6
+            ],
+            "yaw": 18,
+            "roll": -14,
+            "pitch": -4
+          },
+          {
+            "t": 6.4,
+            "at": [
+              -6,
+              9.1,
+              -15.2
+            ],
+            "yaw": 21,
+            "roll": 6,
+            "pitch": -10
+          },
+          {
+            "t": 8.4,
+            "at": [
+              -6.5,
+              8.6,
+              -15
+            ],
+            "yaw": 20,
+            "roll": -8,
+            "pitch": -6
+          }
+        ],
+        "loop": [
+          0,
+          8.4
+        ]
+      }
+    },
+    {
+      "id": "kiteString",
+      "build": "kiteline",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kite": "kite",
+        "sag": 0.07
+      },
+      "position": "-1.11 0.98 -3.78"
+    },
+    {
+      "id": "skyEvening",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 15.4,
+        "to": 18.45,
+        "over": 8,
+        "wait": 0.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordEvening",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EVENING",
+        "height": 0.54,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#ee6a2c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.2"
+    },
+    {
+      "id": "hindiEvening",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शाम",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "skyNight",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 18.45,
+        "to": 20.6,
+        "over": 4.5
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordNight",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NIGHT",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#bcd0ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.2"
+    },
+    {
+      "id": "hindiNight",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रात",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "skyMoon",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 20.6,
+        "to": 21.4,
+        "over": 3,
+        "moon": 1
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordMoon",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MOON",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#fff2b0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.2"
+    },
+    {
+      "id": "hindiMoon",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चाँद",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "skyStars",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 21.4,
+        "to": 22.2,
+        "over": 3,
+        "stars": 1
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordStars",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STARS",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#ffe07a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.2"
+    },
+    {
+      "id": "hindiStars",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तारे",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "skySleep",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 22.2,
+        "to": 23.2,
+        "over": 3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordSleep",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SLEEP",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c9b8ff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -6.2"
+    },
+    {
+      "id": "hindiSleep",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सोना",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "sleepBoy",
+      "model": "realboy",
+      "contact": false,
+      "position": "1.5 0.625 -2.55",
+      "rotation": "-90 0 90",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "id": "sleepQuilt",
+      "build": "quilt",
+      "contact": false,
+      "params": {
+        "length": 1,
+        "width": 0.82,
+        "rise": 0.29,
+        "pillow": 0.5
+      },
+      "position": "1.2 0.565 -2.55",
+      "rotation": "0 180 0"
+    },
+    {
+      "id": "sleepZ",
+      "build": "sleepz",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 0.2,
+        "rise": 0.6,
+        "every": 3.6
+      },
+      "position": "0.45 0.965 -2.5"
+    },
+    {
+      "id": "skyAgain",
+      "build": "skytime",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "from": 23.2,
+        "to": 31,
+        "over": 9,
+        "wait": 0.4
+      },
+      "position": "0 0 0"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम दिन और रात के बारे में सीखेंगे।",
+        "en": "Hello kids! Today we will learn about day and night.",
+        "mr": "नमस्कार मुलांनो! आज आपण दिवस आणि रात्र याबद्दल शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଦିନ ଓ ରାତି ବିଷୟରେ ଶିଖିବା।"
+      },
+      "audio": "evs-nur-day-night-s01.mp3",
+      "show": [
+        "skyHello",
+        "wordTitle",
+        "wordTitleb",
+        "wordTitlec",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह सुबह है। सूरज निकलता है।",
+        "en": "This is morning. The sun comes up.",
+        "mr": "ही सकाळ आहे. सूर्य उगवतो.",
+        "or": "ଏହା ସକାଳ। ସୂର୍ଯ୍ୟ ଉଦୟ ହୁଏ।"
+      },
+      "audio": "evs-nur-day-night-s02.mp3",
+      "show": [
+        "skyMorning",
+        "wordMorning",
+        "hindiMorning"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह सूरज है। सूरज हमें रोशनी देता है।",
+        "en": "This is the sun. The sun gives us light.",
+        "mr": "हा सूर्य आहे. सूर्य आपल्याला प्रकाश देतो.",
+        "or": "ଏହା ସୂର୍ଯ୍ୟ। ସୂର୍ଯ୍ୟ ଆମକୁ ଆଲୋକ ଦିଏ।"
+      },
+      "audio": "evs-nur-day-night-s03.mp3",
+      "show": [
+        "skySun",
+        "wordSun",
+        "hindiSun"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "अब दिन है। आसमान साफ़ और नीला है।",
+        "en": "It is day. The sky is bright and blue.",
+        "mr": "आता दिवस आहे. आकाश स्वच्छ आणि निळं आहे.",
+        "or": "ଏବେ ଦିନ। ଆକାଶ ଉଜ୍ଜ୍ୱଳ ଓ ନୀଳ।"
+      },
+      "audio": "evs-nur-day-night-s04.mp3",
+      "show": [
+        "skyDay",
+        "wordDay",
+        "hindiDay"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "दिन में हम खेलते हैं।",
+        "en": "In the day, we play.",
+        "mr": "दिवसा आपण खेळतो.",
+        "or": "ଦିନରେ ଆମେ ଖେଳୁ।"
+      },
+      "audio": "evs-nur-day-night-s05.mp3",
+      "show": [
+        "skyPlay",
+        "wordPlay",
+        "hindiPlay",
+        "kiteBoy",
+        "kite",
+        "kiteString"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "यह शाम है। सूरज डूबता है।",
+        "en": "This is evening. The sun goes down.",
+        "mr": "ही संध्याकाळ आहे. सूर्य मावळतो.",
+        "or": "ଏହା ସନ୍ଧ୍ୟା। ସୂର୍ଯ୍ୟ ଅସ୍ତ ହୁଏ।"
+      },
+      "audio": "evs-nur-day-night-s06.mp3",
+      "show": [
+        "skyEvening",
+        "wordEvening",
+        "hindiEvening"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह रात है। आसमान में अँधेरा है।",
+        "en": "This is night. The sky is dark.",
+        "mr": "ही रात्र आहे. आकाशात अंधार आहे.",
+        "or": "ଏହା ରାତି। ଆକାଶ ଅନ୍ଧାର।"
+      },
+      "audio": "evs-nur-day-night-s07.mp3",
+      "show": [
+        "skyNight",
+        "wordNight",
+        "hindiNight"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "यह चाँद है। चाँद रात में चमकता है।",
+        "en": "This is the moon. The moon shines at night.",
+        "mr": "हा चंद्र आहे. चंद्र रात्री चमकतो.",
+        "or": "ଏହା ଜହ୍ନ। ଜହ୍ନ ରାତିରେ ଚମକେ।"
+      },
+      "audio": "evs-nur-day-night-s08.mp3",
+      "show": [
+        "skyMoon",
+        "wordMoon",
+        "hindiMoon"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "ये तारे हैं। तारे टिमटिमाते हैं।",
+        "en": "These are the stars. The stars twinkle.",
+        "mr": "हे तारे आहेत. तारे लुकलुकतात.",
+        "or": "ଏଗୁଡ଼ିକ ତାରା। ତାରାମାନେ ଝିଲିମିଲି କରନ୍ତି।"
+      },
+      "audio": "evs-nur-day-night-s09.mp3",
+      "show": [
+        "skyStars",
+        "wordStars",
+        "hindiStars"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "रात में हम सोते हैं।",
+        "en": "At night, we sleep.",
+        "mr": "रात्री आपण झोपतो.",
+        "or": "ରାତିରେ ଆମେ ଶୋଉ।"
+      },
+      "audio": "evs-nur-day-night-s10.mp3",
+      "show": [
+        "skySleep",
+        "wordSleep",
+        "hindiSleep",
+        "sleepBoy",
+        "sleepQuilt",
+        "sleepZ"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "रात जाती है, और फिर से सुबह आती है!",
+        "en": "Night goes, and the morning comes again!",
+        "mr": "रात्र जाते, आणि पुन्हा सकाळ होते!",
+        "or": "ରାତି ଯାଏ, ଆଉ ପୁଣି ସକାଳ ହୁଏ!"
+      },
+      "audio": "evs-nur-day-night-s11.mp3",
+      "show": [
+        "skyAgain",
+        "wordTitle",
+        "wordTitleb",
+        "wordTitlec",
+        "hindiTitle"
+      ]
+    }
+  ]
+}

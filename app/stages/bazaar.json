@@ -1,0 +1,183 @@
+{
+  "id": "bazaar",
+  "_comment": "The place of the market lesson (evs-lkg-market): two shops side by side in a village market, each with its own table in front of it. To the child's left the fruit shop: a market stall, the fruit seller's cart beside it, and the fruit shop's table. To the right the vegetable shop: the same stall, a rack of picked vegetables beside it, and the vegetable shop's table. A lane runs back between the two, with a palm at the end of it. It is the fruit market (fruitmarket.json) laid out afresh, with the same sky, grass, hills and sun, so the two places are plainly one village: but there the child faces ONE table, and here two, because this lesson is about which shop sells what. To either side of the child stands a small shop, a table of oranges or of pumpkins under a sunshade, and behind them two more palms, so there is market every way they turn. The tables' places and sizes must match bazaarPlan() in app/src/builders/bazaar-plan.js, which is what tools/build/market.js stands the fruit and vegetables by.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "As in the fruit market: turned so the bright spot in the photographed sky is where the sun light below comes from, and dimmed so the sun, not the sky, lights the market: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's right, a little behind them, and much stronger than the sky's own light: the tables, the stalls, the cart and the palms each throw a clear shadow to the left across the grass, and the side of a fruit the child sees is lit."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#6b6a48",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d3dde4",
+    "near": 28,
+    "far": 105
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 22,
+    "mapSize": 3072,
+    "centre": "0 0 -6",
+    "_comment": "The box is centred six metres in front of the child: the two shops are in front of them."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "texture": "grass",
+        "radius": 110,
+        "inner": 20,
+        "height": 5,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 8,
+        "matte": true
+      }
+    },
+    {
+      "build": "grassfield",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "count": 240,
+        "inner": 4,
+        "outer": 30,
+        "height": 0.34,
+        "seed": 9,
+        "avoid": [
+          "-2.1 -4.2 2.2",
+          "2.1 -4.2 2.2",
+          "-3.7 -8.6 4.2",
+          "3.7 -8.6 4.2",
+          "-7.6 -6.4 3.2",
+          "5.9 -5.3 2.4",
+          "-6 1.4 2.8",
+          "6 1.4 2.8"
+        ]
+      }
+    },
+    {
+      "model": "realwoodtable",
+      "position": "-2.1 0 -4.2",
+      "rotation": "0 0 0",
+      "scale": "1.4 1.1 1.4",
+      "_comment": "The fruit shop's table: what the fruit shop sells is put on this. Its top is 0.88 m up."
+    },
+    {
+      "model": "realwoodtable",
+      "position": "2.1 0 -4.2",
+      "rotation": "0 0 0",
+      "scale": "1.4 1.1 1.4",
+      "_comment": "The vegetable shop's table."
+    },
+    {
+      "model": "realmarketstall",
+      "position": "-3.7 0 -8.6",
+      "rotation": "0 -90 0",
+      "scale": "1.2 1.2 1.2",
+      "_comment": "The fruit shop, its open front to the child."
+    },
+    {
+      "model": "realmarketstall",
+      "position": "3.7 0 -8.6",
+      "rotation": "0 -90 0",
+      "scale": "1.2 1.2 1.2",
+      "_comment": "The vegetable shop."
+    },
+    {
+      "model": "realfruitcart",
+      "position": "-7.6 0 -6.4",
+      "rotation": "0 38 0",
+      "scale": "1.2 1.2 1.2",
+      "_comment": "The fruit seller's cart, at the fruit shop's end of the row."
+    },
+    {
+      "model": "realvegrack",
+      "position": "5.9 0 -5.3",
+      "rotation": "0 -55 0",
+      "scale": "1.35 1.35 1.35",
+      "_comment": "A rack of picked vegetables, at the vegetable shop's end of the row."
+    },
+    {
+      "model": "realwoodtable",
+      "position": "-5.6 0 1.3",
+      "rotation": "0 75 0",
+      "scale": "1.6 1.1 1.4",
+      "_comment": "A small shop to the child's left: a table of oranges under a sunshade (the lesson puts the oranges on it). Its place must match bazaarPlan().sides."
+    },
+    {
+      "model": "realumbrella",
+      "position": "-6.6 0 1.6",
+      "rotation": "0 140 0",
+      "scale": "1.9 1.9 1.9"
+    },
+    {
+      "model": "realwoodtable",
+      "position": "5.6 0 1.3",
+      "rotation": "0 -75 0",
+      "scale": "1.6 1.1 1.4",
+      "_comment": "A small shop to the child's right: a table of pumpkins and onions under a sunshade."
+    },
+    {
+      "model": "realumbrella",
+      "position": "6.6 0 1.6",
+      "rotation": "0 20 0",
+      "scale": "1.9 1.9 1.9"
+    },
+    {
+      "model": "realpalmtree",
+      "position": "0.5 0 -17",
+      "rotation": "0 120 0",
+      "scale": "1.0 1.0 1.0",
+      "_comment": "At the end of the lane between the two shops. It throws no sun shadow: its shadow would fall behind the vegetable shop, and a shadow means drawing the palm twice.",
+      "castShadow": false
+    },
+    {
+      "model": "realpalmtree",
+      "position": "-10.6 0 -10.2",
+      "rotation": "0 40 0",
+      "scale": "0.95 0.95 0.95",
+      "castShadow": false,
+      "_comment": "It stands at the left edge of the ground the sun's shadows are worked out for, and the sun is to the right: its shadow would fall outside that ground and never be drawn, so it is not asked for."
+    },
+    {
+      "model": "realpalmtree",
+      "position": "-4.8 0 9.5",
+      "rotation": "0 250 0",
+      "scale": "0.9 0.9 0.9",
+      "_comment": "Behind the child, as is the next. Both throw their shadows towards the child, across the grass a child who turns round is looking at: a palm with no shadow looks pasted on the field."
+    },
+    {
+      "model": "realpalmtree",
+      "position": "6.2 0 10.5",
+      "rotation": "0 10 0",
+      "scale": "0.95 0.95 0.95"
+    }
+  ]
+}

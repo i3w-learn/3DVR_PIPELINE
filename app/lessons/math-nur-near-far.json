@@ -1,83 +1,381 @@
 {
   "id": "math-nur-near-far",
-  "template": "compare",
-  "stage": "outdoor",
+  "template": "identify",
+  "stage": "sizepark",
+  "next": "math-nur-in-out",
+  "notes": "Near and far on the park lawn. \"Hello kids!\" first, under the two words. Then a dog near the child (NEAR), the same dog far down the lawn (FAR), where it looks small, and the two at once; then a ball near, and the same ball far; then the title again and a question that sends the child looking round the park. NEAR is always orange and FAR always purple. The near thing and the far thing are one model at one size: only the distance changes. The word FAR is written more than twice as large as the word NEAR and still looks a little smaller, as the far dog does. The dog and the ball are much bigger than life so that the far one can still be seen. Words and layout both come from tools/build/nearfar.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 8,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows at most two of the eight things. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field. The eight together are under 6 MB, and this one park serves all of the opposites lessons."
+  },
   "objects": [
     {
-      "id": "near1",
-      "position": "-2.600 0.000 -5.500",
-      "model": "realmangotree",
-      "scale": "0.714 0.714 0.714",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
       "castShadow": false,
-      "ring": 1.082
+      "params": {
+        "char": "NEAR",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.248 4.05 -6.6"
     },
     {
-      "id": "far1",
-      "position": "3.400 0.000 -34.000",
-      "model": "realmangotree",
-      "scale": "0.714 0.714 0.714",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
       "castShadow": false,
-      "ring": 1.082
+      "params": {
+        "char": "FAR",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.715 4.05 -6.6"
     },
     {
-      "id": "near2",
-      "build": "counter",
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.5
+        "char": "पास और दूर",
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "1.600 0.000 -3.600"
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "far2",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.5
+      "id": "dogNear",
+      "model": "realdog",
+      "position": "0 0 -3.7",
+      "rotation": "0 60 0",
+      "scale": "1.85 1.85 1.85",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 20
       },
-      "position": "-2.400 0.000 -26.000"
+      "clip": "Animation"
+    },
+    {
+      "id": "wordDogNear",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NEAR",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.937 -4"
+    },
+    {
+      "id": "hindiDogNear",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पास",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.397 -4",
+      "arrive": "pop"
+    },
+    {
+      "id": "dogFar",
+      "model": "realdog",
+      "position": "0 0 -9.8",
+      "rotation": "0 60 0",
+      "scale": "1.85 1.85 1.85",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 20
+      },
+      "clip": "Animation"
+    },
+    {
+      "id": "wordDogFar",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FAR",
+        "height": 1.2,
+        "depth": 0.36,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.817 -10.1"
+    },
+    {
+      "id": "hindiDogFar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दूर",
+        "height": 0.95,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.647 -10.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "dogNearToo",
+      "model": "realdog",
+      "position": "1.9 0 -3.8",
+      "rotation": "0 60 0",
+      "scale": "1.85 1.85 1.85",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 20
+      },
+      "clip": "Animation"
+    },
+    {
+      "id": "wordDogNearToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NEAR",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.9 1.937 -4.1"
+    },
+    {
+      "id": "hindiDogNearToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पास",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "1.9 1.397 -4.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "dogFarToo",
+      "model": "realdog",
+      "position": "-1.7 0 -9.8",
+      "rotation": "0 60 0",
+      "scale": "1.85 1.85 1.85",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 20
+      },
+      "clip": "Animation"
+    },
+    {
+      "id": "wordDogFarToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FAR",
+        "height": 1.2,
+        "depth": 0.36,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.7 2.817 -10.1"
+    },
+    {
+      "id": "hindiDogFarToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दूर",
+        "height": 0.95,
+        "card": "#fff3b0"
+      },
+      "position": "-1.7 1.647 -10.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "ballNear",
+      "model": "realsoccerball",
+      "position": "1.9 0 -3.8",
+      "rotation": "0 20 0",
+      "scale": "4.09 4.09 4.09",
+      "arrive": "pop",
+      "turn": 14
+    },
+    {
+      "id": "wordBallNear",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NEAR",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.9 1.69 -4.1"
+    },
+    {
+      "id": "hindiBallNear",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पास",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "1.9 1.15 -4.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "ballFar",
+      "model": "realsoccerball",
+      "position": "-1.7 0 -9.8",
+      "rotation": "0 20 0",
+      "scale": "4.09 4.09 4.09",
+      "arrive": "pop",
+      "turn": 14
+    },
+    {
+      "id": "wordBallFar",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FAR",
+        "height": 1.2,
+        "depth": 0.36,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.7 2.57 -10.1"
+    },
+    {
+      "id": "hindiBallFar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दूर",
+        "height": 0.95,
+        "card": "#fff3b0"
+      },
+      "position": "-1.7 1.4 -10.1",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "show": [
-        "near1",
-        "far1"
-      ],
-      "highlight": "near1",
       "duration": 6500,
       "script": {
-        "hi": "यह पेड़ पास है।",
-        "en": "This tree is near.",
-        "mr": "हे झाड जवळ आहे.",
-        "or": "ଏହି ଗଛ ପାଖରେ ଅଛି।"
+        "hi": "नमस्ते बच्चो! आज हम पास और दूर सीखेंगे।",
+        "en": "Hello kids! Today we will learn near and far.",
+        "mr": "नमस्ते मुलांनो! आज आपण जवळ आणि दूर शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ପାଖ ଓ ଦୂର ଶିଖିବା।"
       },
-      "audio": "math-nur-near-far-s01.mp3"
+      "audio": "math-nur-near-far-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "dogNearToo",
+        "dogFarToo"
+      ]
     },
     {
-      "show": [
-        "near1",
-        "far1"
-      ],
-      "highlight": "far1",
-      "against": "near1",
-      "duration": 7500,
+      "duration": 6000,
       "script": {
-        "hi": "वही पेड़ — पर यह दूर है, इसलिए छोटा दिखता है।",
-        "en": "The same tree — but this one is far away, so it looks small.",
-        "mr": "तेच झाड — पण हे दूर आहे, म्हणून छोटं दिसतं.",
-        "or": "ସେହି ଗଛ — କିନ୍ତୁ ଏହା ଦୂରରେ ଅଛି, ତେଣୁ ଛୋଟ ଦିଶେ।"
+        "hi": "यह कुत्ता है। कुत्ता पास है।",
+        "en": "This is a dog. The dog is near.",
+        "mr": "हा कुत्रा आहे. कुत्रा जवळ आहे.",
+        "or": "ଏହା ଏକ କୁକୁର। କୁକୁର ପାଖରେ ଅଛି।"
       },
-      "audio": "math-nur-near-far-s02.mp3"
+      "audio": "math-nur-near-far-s02.mp3",
+      "show": [
+        "dogNear",
+        "wordDogNear",
+        "hindiDogNear"
+      ]
     },
     {
+      "duration": 7000,
+      "script": {
+        "hi": "अब कुत्ता दूर है। वह छोटा दिखता है।",
+        "en": "Now the dog is far. It looks small.",
+        "mr": "आता कुत्रा दूर आहे. तो छोटा दिसतो.",
+        "or": "ଏବେ କୁକୁର ଦୂରରେ ଅଛି। ସେ ଛୋଟ ଦିଶେ।"
+      },
+      "audio": "math-nur-near-far-s03.mp3",
       "show": [
-        "near2",
-        "far2"
-      ],
-      "highlight": "near2",
+        "dogFar",
+        "wordDogFar",
+        "hindiDogFar"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "यह कुत्ता पास है। वह कुत्ता दूर है।",
+        "en": "This dog is near. That dog is far.",
+        "mr": "हा कुत्रा जवळ आहे. तो कुत्रा दूर आहे.",
+        "or": "ଏହି କୁକୁର ପାଖରେ ଅଛି। ସେହି କୁକୁର ଦୂରରେ ଅଛି।"
+      },
+      "audio": "math-nur-near-far-s04.mp3",
+      "show": [
+        "dogNearToo",
+        "wordDogNearToo",
+        "hindiDogNearToo",
+        "dogFarToo",
+        "wordDogFarToo",
+        "hindiDogFarToo"
+      ]
+    },
+    {
       "duration": 6500,
       "script": {
         "hi": "यह गेंद पास है।",
@@ -85,15 +383,14 @@
         "mr": "हा चेंडू जवळ आहे.",
         "or": "ଏହି ବଲ ପାଖରେ ଅଛି।"
       },
-      "audio": "math-nur-near-far-s03.mp3"
+      "audio": "math-nur-near-far-s05.mp3",
+      "show": [
+        "ballNear",
+        "wordBallNear",
+        "hindiBallNear"
+      ]
     },
     {
-      "show": [
-        "near2",
-        "far2"
-      ],
-      "highlight": "far2",
-      "against": "near2",
       "duration": 7000,
       "script": {
         "hi": "और यह गेंद दूर है।",
@@ -101,7 +398,32 @@
         "mr": "आणि हा चेंडू दूर आहे.",
         "or": "ଆଉ ଏହି ବଲ ଦୂରରେ ଅଛି।"
       },
-      "audio": "math-nur-near-far-s04.mp3"
+      "audio": "math-nur-near-far-s06.mp3",
+      "show": [
+        "ballNear",
+        "wordBallNear",
+        "hindiBallNear",
+        "ballFar",
+        "wordBallFar",
+        "hindiBallFar"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "पास, और दूर। अब अपने आस-पास देखो। क्या पास है? क्या दूर है?",
+        "en": "Near, and far. Now look around you. What is near? What is far?",
+        "mr": "जवळ, आणि दूर. आता आजूबाजूला बघा. काय जवळ आहे? काय दूर आहे?",
+        "or": "ପାଖ, ଆଉ ଦୂର। ଏବେ ଚାରିପାଖକୁ ଦେଖ। କ'ଣ ପାଖରେ ଅଛି? କ'ଣ ଦୂରରେ ଅଛି?"
+      },
+      "audio": "math-nur-near-far-s07.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "dogNearToo",
+        "dogFarToo"
+      ]
     }
   ]
 }

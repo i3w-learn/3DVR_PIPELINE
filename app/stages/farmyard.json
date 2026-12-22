@@ -2,7 +2,9 @@
   "id": "farmyard",
   "sky": {
     "hdri": "cloudy.jpg",
-    "intensity": 1.15
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from, and dimmed so the sun, not the sky, lights the land: that is what makes a shadow dark."
   },
   "ground": {
     "color": "grass_color.jpg",
@@ -12,14 +14,15 @@
     "repeat": 38
   },
   "sun": {
-    "position": "11 13 -4",
-    "color": "#fff6ea",
-    "intensity": 1.15
+    "position": "11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's right, a little behind them, and much stronger than the sky's own light: every animal throws a clear dark shadow to the left and away, across the grass the child is looking at, and the side of it the child sees is the lit side."
   },
   "light": {
-    "sky": "#dbe6ee",
-    "ground": "#63704a",
-    "intensity": 0.35
+    "sky": "#dde7ee",
+    "ground": "#6b6a48",
+    "intensity": 0.15
   },
   "fog": {
     "color": "#d3dde4",
@@ -27,61 +30,146 @@
     "far": 115
   },
   "shadows": true,
+  "shadow": {
+    "extent": 18,
+    "mapSize": 2048,
+    "centre": "0 0 -8",
+    "contactLift": 0.02,
+    "_comment": "The box is centred eight metres in front of the child and reaches the fences on both sides and the shed. The yard is flat, so the ring that points at a thing is kept on the grass, two centimetres up, wherever the thing is: under a bee in the air, not round it."
+  },
   "props": [
     {
-      "model": "fence",
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The ground rises to low hills all round, so the land has a horizon of its own and something at every distance.",
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 30,
+        "height": 5,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 63,
+        "matte": true,
+        "segments": 104
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 -10",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realoakfar",
+        "count": 26,
+        "inner": 44,
+        "outer": 100,
+        "arc": 360,
+        "facing": 0,
+        "height": 11.5,
+        "seed": 29
+      },
+      "_comment": "Far trees on the hills all round: two kinds, so the horizon is not one tree repeated."
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 -10",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realmangotreefar",
+        "count": 16,
+        "inner": 40,
+        "outer": 82,
+        "arc": 360,
+        "facing": 0,
+        "height": 9,
+        "seed": 77
+      }
+    },
+    {
+      "build": "grassfield",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Rough grass along the fences and beyond them. Inside the yard it is grazed short, so each animal, and an egg lying on the ground, is seen whole.",
+      "params": {
+        "count": 240,
+        "inner": 6,
+        "outer": 32,
+        "height": 0.3,
+        "seed": 35,
+        "avoid": [
+          "0 -3 6",
+          "0 -9 7",
+          "0 -14 6",
+          "-9 -16 4.2",
+          "5.5 -13 1.6",
+          "-6 -8 3.5",
+          "6 -8 3.5"
+        ]
+      }
+    },
+    {
+      "model": "realfence",
       "position": "-9 0 -4",
       "rotation": "0 0 0"
     },
     {
-      "model": "fence",
+      "model": "realfence",
       "position": "-6.1 0 -4",
       "rotation": "0 0 0"
     },
     {
-      "model": "fence",
+      "model": "realfence",
       "position": "6.1 0 -4",
       "rotation": "0 0 0"
     },
     {
-      "model": "fence",
+      "model": "realfence",
       "position": "9 0 -4",
       "rotation": "0 0 0"
     },
     {
-      "model": "fence",
+      "model": "realfence",
       "position": "-10.4 0 -5.4",
       "rotation": "0 90 0"
     },
     {
-      "model": "fence",
+      "model": "realfence",
       "position": "-10.4 0 -8.3",
       "rotation": "0 90 0"
     },
     {
-      "model": "fence",
+      "model": "realfence",
       "position": "-10.4 0 -11.2",
       "rotation": "0 90 0"
     },
     {
-      "model": "fence",
+      "model": "realfence",
       "position": "10.4 0 -5.4",
       "rotation": "0 90 0"
     },
     {
-      "model": "fence",
+      "model": "realfence",
       "position": "10.4 0 -8.3",
       "rotation": "0 90 0"
     },
     {
-      "model": "fence",
+      "model": "realfence",
       "position": "10.4 0 -11.2",
       "rotation": "0 90 0"
     },
     {
-      "model": "rock",
+      "model": "realboulder",
       "position": "5.5 0 -13",
-      "rotation": "0 35 0"
+      "rotation": "0 35 0",
+      "scale": "1.6 1.6 1.6"
     },
     {
       "model": "shed",
@@ -90,17 +178,20 @@
       "castShadow": false
     },
     {
-      "model": "bigtree",
+      "model": "realoak",
       "position": "15 0 -20",
       "rotation": "0 40 0",
-      "castShadow": false
+      "castShadow": false,
+      "scale": "0.86 0.86 0.86",
+      "contact": false
     },
     {
-      "model": "bigtree",
+      "model": "realoak",
       "position": "-16 0 -24",
       "rotation": "0 205 0",
       "castShadow": false,
-      "scale": "0.92 0.92 0.92"
+      "scale": "0.78 0.78 0.78",
+      "contact": false
     }
   ]
 }

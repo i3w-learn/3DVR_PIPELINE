@@ -1,104 +1,423 @@
 {
   "id": "evs-lkg-community-helpers",
   "template": "identify",
-  "stage": "street",
+  "stage": "townsquare",
+  "notes": "The people who help us, met in the square of a small town. \"Hello kids!\" first, with all six standing in the square together. Then each alone in the middle with their name in the air over them in solid letters and in Hindi (DOCTOR, TEACHER, POLICE, FARMER, FIREFIGHTER, POSTMAN) while the voice says who they are and how they help us; the red post box stands behind the postman. At the end all six stand together and the lesson says thank you. Words and layout both come from tools/build/helpers.js: change them there.",
+  "budget": {
+    "triangles": 420000,
+    "drawCalls": 190,
+    "distinctProps": 13,
+    "why": "Each of the six people is placed twice, alone in the middle and in the row of six, but a step shows six of them at most and usually one; the checker counts all twelve at once, and twice over because the square has sun shadows. Thirteen models stand round the square (five different houses, a yard wall, mango trees near and far, a palm, a snack cart, an auto, a hand pump and potted plants) where a place is allowed four: a town square whose houses are all one house is a film set, and the child can look all the way round. The houses are a few hundred to two thousand triangles each, and the thirteen together are under 6 MB."
+  },
   "objects": [
     {
-      "id": "doctor",
-      "position": "-2.785 0.000 1.550",
-      "rotation": "0 55 0",
-      "name": {
-        "en": "Doctor",
-        "hi": "डॉक्टर"
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HELPERS",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1f7a2e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "model": "realdoctor",
-      "scale": "0.947 0.947 0.947",
-      "ring": 0.5
+      "position": "0 2.8 -3.55"
     },
     {
-      "id": "teacher",
-      "position": "-1.852 0.000 0.649",
-      "rotation": "0 33 0",
-      "name": {
-        "en": "Teacher",
-        "hi": "शिक्षिका"
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हमारे मददगार",
+        "height": 0.42,
+        "card": "#fff3b0"
       },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowDoctor",
+      "model": "realdoctor",
+      "position": "-3.287 0 -4.084",
+      "rotation": "0 37.5 0",
+      "scale": "1.05 1.05 1.05",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowTeacher",
       "model": "realteacher",
-      "scale": "0.968 0.968 0.968",
-      "ring": 0.5,
+      "position": "-2.066 0 -4.789",
+      "rotation": "0 22.5 0",
+      "scale": "1.05 1.05 1.05",
+      "arrive": "pop",
       "clip": "mixamo.com",
       "clipSpeed": 0.8
     },
     {
-      "id": "police",
-      "position": "-0.649 0.000 0.162",
-      "rotation": "0 11 0",
-      "name": {
-        "en": "Police",
-        "hi": "पुलिस"
-      },
+      "id": "rowPolice",
       "model": "realpolice",
-      "scale": "0.926 0.926 0.926",
-      "ring": 0.5
+      "position": "-0.705 0 -5.154",
+      "rotation": "0 7.5 0",
+      "scale": "1.05 1.05 1.05",
+      "arrive": "pop"
     },
     {
-      "id": "farmer",
-      "build": "person",
-      "params": {
-        "height": 1.62,
-        "role": "farmer",
-        "pose": "stand"
-      },
-      "position": "0.649 0.000 0.162",
-      "rotation": "0 -11 0",
-      "name": {
-        "en": "Farmer",
-        "hi": "किसान"
-      }
+      "id": "rowFarmer",
+      "model": "realfarmer",
+      "position": "0.705 0 -5.154",
+      "rotation": "0 -7.5 0",
+      "scale": "1.05 1.05 1.05",
+      "arrive": "pop"
     },
     {
-      "id": "firefighter",
-      "position": "1.852 0.000 0.649",
-      "rotation": "0 -33 0",
-      "name": {
-        "en": "Firefighter",
-        "hi": "दमकलकर्मी"
-      },
+      "id": "rowFirefighter",
       "model": "realfirefighter",
-      "scale": "0.915 0.915 0.915",
-      "ring": 0.5,
+      "position": "2.066 0 -4.789",
+      "rotation": "0 -22.5 0",
+      "scale": "1.05 1.05 1.05",
+      "arrive": "pop",
       "clip": "Take 001",
       "clipSpeed": 0.8
     },
     {
-      "id": "postman",
-      "build": "person",
+      "id": "rowPostman",
+      "model": "realpostman",
+      "position": "3.287 0 -4.084",
+      "rotation": "0 -37.5 0",
+      "scale": "1.05 1.05 1.05",
+      "arrive": "pop",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "wordDoctor",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "height": 1.62,
-        "role": "postman",
-        "pose": "stand"
+        "char": "DOCTOR",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "2.785 0.000 1.550",
-      "rotation": "0 -55 0",
-      "name": {
-        "en": "Postman",
-        "hi": "डाकिया"
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiDoctor",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डॉक्टर",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "doctor",
+      "model": "realdoctor",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "turn": {
+        "period": 13,
+        "swing": 16
       }
+    },
+    {
+      "id": "wordTeacher",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TEACHER",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8e24aa",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiTeacher",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शिक्षिका",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "teacher",
+      "model": "realteacher",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "wordPolice",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POLICE",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6d4c1d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiPolice",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पुलिस",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "police",
+      "model": "realpolice",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "turn": {
+        "period": 13,
+        "swing": 16
+      }
+    },
+    {
+      "id": "wordFarmer",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FARMER",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#2e7d32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiFarmer",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "किसान",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "farmer",
+      "model": "realfarmer",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "turn": {
+        "period": 13,
+        "swing": 16
+      }
+    },
+    {
+      "id": "wordFirefighter",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIREFIGHTER",
+        "height": 0.39,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiFirefighter",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दमकलकर्मी",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "firefighter",
+      "model": "realfirefighter",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "clip": "Take 001",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "wordPostman",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POSTMAN",
+        "height": 0.5,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d9541a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.8 -3.55"
+    },
+    {
+      "id": "hindiPostman",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डाकिया",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "postman",
+      "model": "realpostman",
+      "position": "0 0 -3",
+      "rotation": "0 0 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "postbox",
+      "model": "realpostbox",
+      "position": "1.25 0 -3.7",
+      "rotation": "0 -20 0",
+      "scale": "1.15 1.15 1.15",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordThanksPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THANK",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.943 2.8 -3.55"
+    },
+    {
+      "id": "wordThanks",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YOU",
+        "height": 0.52,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.498 2.8 -3.55"
+    },
+    {
+      "id": "hindiThanks",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "धन्यवाद",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.22 -3.55",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "duration": 8500,
+      "duration": 10500,
       "script": {
-        "hi": "ये हमारे मददगार हैं। ये सब हमारी मदद करते हैं।",
-        "en": "These are our community helpers. Every one of them helps us.",
-        "mr": "हे आपले मदतनीस आहेत. हे सगळे आपल्याला मदत करतात.",
-        "or": "ଏମାନେ ଆମର ସାହାଯ୍ୟକାରୀ। ଏମାନେ ସମସ୍ତେ ଆମକୁ ସାହାଯ୍ୟ କରନ୍ତି।"
+        "hi": "नमस्ते बच्चो! ये हमारे मददगार हैं। ये सब हमारी मदद करते हैं।",
+        "en": "Hello kids! These are our community helpers. Every one of them helps us.",
+        "mr": "नमस्ते मुलांनो! हे आपले मदतनीस आहेत. हे सगळे आपल्याला मदत करतात.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଏମାନେ ଆମର ସାହାଯ୍ୟକାରୀ। ଏମାନେ ସମସ୍ତେ ଆମକୁ ସାହାଯ୍ୟ କରନ୍ତି।"
       },
-      "audio": "evs-lkg-community-helpers-s01.mp3"
+      "audio": "evs-lkg-community-helpers-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello",
+        "rowDoctor",
+        "rowTeacher",
+        "rowPolice",
+        "rowFarmer",
+        "rowFirefighter",
+        "rowPostman"
+      ]
     },
     {
-      "highlight": "doctor",
       "duration": 9000,
       "script": {
         "hi": "यह डॉक्टर हैं। जब हम बीमार होते हैं, डॉक्टर हमें ठीक करते हैं।",
@@ -106,10 +425,14 @@
         "mr": "हे डॉक्टर आहेत. आपण आजारी पडलो की डॉक्टर आपल्याला बरं करतात.",
         "or": "ଏ ଜଣେ ଡାକ୍ତର। ଆମେ ଅସୁସ୍ଥ ହେଲେ ଡାକ୍ତର ଆମକୁ ଭଲ କରନ୍ତି।"
       },
-      "audio": "evs-lkg-community-helpers-s02.mp3"
+      "audio": "evs-lkg-community-helpers-s02.mp3",
+      "show": [
+        "wordDoctor",
+        "hindiDoctor",
+        "doctor"
+      ]
     },
     {
-      "highlight": "teacher",
       "duration": 8000,
       "script": {
         "hi": "यह शिक्षिका हैं। वे हमें पढ़ाती हैं।",
@@ -117,10 +440,14 @@
         "mr": "या शिक्षिका आहेत. त्या आपल्याला शिकवतात.",
         "or": "ଏ ଜଣେ ଶିକ୍ଷୟିତ୍ରୀ। ସେ ଆମକୁ ପଢ଼ାନ୍ତି।"
       },
-      "audio": "evs-lkg-community-helpers-s03.mp3"
+      "audio": "evs-lkg-community-helpers-s03.mp3",
+      "show": [
+        "wordTeacher",
+        "hindiTeacher",
+        "teacher"
+      ]
     },
     {
-      "highlight": "police",
       "duration": 8000,
       "script": {
         "hi": "यह पुलिस हैं। पुलिस हमारी रक्षा करती है।",
@@ -128,10 +455,14 @@
         "mr": "हे पोलीस आहेत. पोलीस आपलं रक्षण करतात.",
         "or": "ଏ ଜଣେ ପୋଲିସ। ପୋଲିସ ଆମକୁ ସୁରକ୍ଷା ଦିଅନ୍ତି।"
       },
-      "audio": "evs-lkg-community-helpers-s04.mp3"
+      "audio": "evs-lkg-community-helpers-s04.mp3",
+      "show": [
+        "wordPolice",
+        "hindiPolice",
+        "police"
+      ]
     },
     {
-      "highlight": "farmer",
       "duration": 8000,
       "script": {
         "hi": "यह किसान हैं। किसान हमारे लिए अनाज उगाते हैं।",
@@ -139,10 +470,14 @@
         "mr": "हे शेतकरी आहेत. शेतकरी आपल्यासाठी धान्य पिकवतात.",
         "or": "ଏ ଜଣେ ଚାଷୀ। ଚାଷୀ ଆମ ପାଇଁ ଖାଦ୍ୟ ଉପୁଜାନ୍ତି।"
       },
-      "audio": "evs-lkg-community-helpers-s05.mp3"
+      "audio": "evs-lkg-community-helpers-s05.mp3",
+      "show": [
+        "wordFarmer",
+        "hindiFarmer",
+        "farmer"
+      ]
     },
     {
-      "highlight": "firefighter",
       "duration": 8000,
       "script": {
         "hi": "यह दमकलकर्मी हैं। वे आग बुझाते हैं।",
@@ -150,10 +485,14 @@
         "mr": "हे अग्निशमन दलाचे जवान आहेत. ते आग विझवतात.",
         "or": "ଏ ଜଣେ ଅଗ୍ନିଶମ କର୍ମଚାରୀ। ସେମାନେ ନିଆଁ ଲିଭାନ୍ତି।"
       },
-      "audio": "evs-lkg-community-helpers-s06.mp3"
+      "audio": "evs-lkg-community-helpers-s06.mp3",
+      "show": [
+        "wordFirefighter",
+        "hindiFirefighter",
+        "firefighter"
+      ]
     },
     {
-      "highlight": "postman",
       "duration": 8000,
       "script": {
         "hi": "यह डाकिया हैं। डाकिया हमारी चिट्ठियाँ लाते हैं।",
@@ -161,7 +500,13 @@
         "mr": "हे पोस्टमन आहेत. पोस्टमन आपली पत्रं आणतात.",
         "or": "ଏ ଜଣେ ଡାକବାଲା। ଡାକବାଲା ଆମ ଚିଠି ଆଣନ୍ତି।"
       },
-      "audio": "evs-lkg-community-helpers-s07.mp3"
+      "audio": "evs-lkg-community-helpers-s07.mp3",
+      "show": [
+        "wordPostman",
+        "hindiPostman",
+        "postman",
+        "postbox"
+      ]
     },
     {
       "duration": 7500,
@@ -171,7 +516,18 @@
         "mr": "ते आपल्याला मदत करतात, तेव्हा आपण म्हणतो — धन्यवाद!",
         "or": "ସେମାନେ ଆମକୁ ସାହାଯ୍ୟ କଲେ, ଆମେ କହୁ — ଧନ୍ୟବାଦ!"
       },
-      "audio": "evs-lkg-community-helpers-s08.mp3"
+      "audio": "evs-lkg-community-helpers-s08.mp3",
+      "show": [
+        "wordThanksPart1",
+        "wordThanks",
+        "hindiThanks",
+        "rowDoctor",
+        "rowTeacher",
+        "rowPolice",
+        "rowFarmer",
+        "rowFirefighter",
+        "rowPostman"
+      ]
     }
   ]
 }

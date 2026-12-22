@@ -1,28 +1,414 @@
 {
   "id": "demo-sky",
-  "template": "explore",
-  "stage": "sky",
-  "objects": [],
+  "template": "identify",
+  "stage": "balloonsky",
+  "notes": "Up in a hot air balloon, over the real land of the balloon ride lesson: its river, fields and village thirty metres down and a bus going along the road. Clouds go past on both sides (cloudpast), never through the basket. On the first step a parrot lands on the edge of the basket in front of the child, opens its wings and flies off; on the second an eagle glides beside them. The child is never moved. The words and their clips are the ones the lesson has always had. Written by tools/build/sky.js: change the layout there.",
+  "budget": {
+    "triangles": 260000,
+    "drawCalls": 190,
+    "why": "The village under the balloon (seven houses, five trees), three balloons and two birds. All of it but the birds and the basket is twenty metres away or more."
+  },
+  "objects": [
+    {
+      "id": "river",
+      "build": "ribbonbelow",
+      "params": {
+        "kind": "river",
+        "points": [
+          "-96 20",
+          "-70 -45",
+          "-50 -95",
+          "-62 -150",
+          "-36 -215",
+          "-58 -300",
+          "-20 -420",
+          "-60 -600",
+          "-30 -900"
+        ],
+        "width": 15
+      },
+      "position": "0 -30 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "fields",
+      "build": "fieldsbelow",
+      "params": {
+        "width": 60,
+        "depth": 38,
+        "cols": 4,
+        "rows": 3,
+        "row": 0.9,
+        "seed": 7
+      },
+      "position": "2 -30 -92",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "house1",
+      "model": "realverandahouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "-12 -30 -122",
+      "rotation": "0 20 0",
+      "contact": false
+    },
+    {
+      "id": "house2",
+      "model": "realthatchhouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "10 -30 -119",
+      "rotation": "0 -30 0",
+      "contact": false
+    },
+    {
+      "id": "house3",
+      "model": "realoldhouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "27 -30 -134",
+      "rotation": "0 12 0",
+      "contact": false
+    },
+    {
+      "id": "house4",
+      "model": "realmudhouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "-20 -30 -143",
+      "rotation": "0 70 0",
+      "contact": false
+    },
+    {
+      "id": "house5",
+      "model": "realbrickshop",
+      "scale": "1.9 1.9 1.9",
+      "position": "3 -30 -147",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "id": "house6",
+      "model": "realthatchhouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "26 -30 -156",
+      "rotation": "0 140 0",
+      "contact": false
+    },
+    {
+      "id": "house7",
+      "model": "realmudhouse",
+      "scale": "1.9 1.9 1.9",
+      "position": "-34 -30 -128",
+      "rotation": "0 -15 0",
+      "contact": false
+    },
+    {
+      "id": "villageTree1",
+      "model": "realmangotreefar",
+      "scale": "1.714 1.714 1.714",
+      "position": "3 -30 -134",
+      "rotation": "0 0 0",
+      "contact": false
+    },
+    {
+      "id": "villageTree2",
+      "model": "realmangotreefar",
+      "scale": "1.571 1.571 1.571",
+      "position": "42 -30 -120",
+      "rotation": "0 77 0",
+      "contact": false
+    },
+    {
+      "id": "villageTree3",
+      "model": "realmangotreefar",
+      "scale": "1.714 1.714 1.714",
+      "position": "-6 -30 -163",
+      "rotation": "0 154 0",
+      "contact": false
+    },
+    {
+      "id": "villageTree4",
+      "model": "realmangotreefar",
+      "scale": "1.429 1.429 1.429",
+      "position": "44 -30 -148",
+      "rotation": "0 231 0",
+      "contact": false
+    },
+    {
+      "id": "villageTree5",
+      "model": "realmangotreefar",
+      "scale": "1.571 1.571 1.571",
+      "position": "-38 -30 -112",
+      "rotation": "0 308 0",
+      "contact": false
+    },
+    {
+      "id": "road",
+      "build": "ribbonbelow",
+      "params": {
+        "kind": "road",
+        "points": [
+          "80 30",
+          "64 -40",
+          "53 -78",
+          "52 -124",
+          "60 -170",
+          "36 -240",
+          "52 -340",
+          "20 -480",
+          "50 -650",
+          "20 -900"
+        ],
+        "width": 9
+      },
+      "position": "0 -30 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "bus",
+      "model": "realbus",
+      "position": "54.6 -30 -112",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "loop": [0, 30],
+        "path": [
+          {"t": 0, "at": [54.6, -30, -112]},
+          {"t": 5, "at": [54.9, -30, -90]},
+          {"t": 10, "at": [57.5, -30, -67]},
+          {"t": 15, "at": [65, -30, -43]},
+          {"t": 20, "at": [75, -30, -10], "stop": true},
+          {"t": 20.02, "at": [44, -30, -290], "size": 0.01, "stop": true},
+          {"t": 21, "at": [46, -30, -285], "size": 1},
+          {"t": 25, "at": [55, -30, -200]},
+          {"t": 30, "at": [54.6, -30, -112]}
+        ]
+      }
+    },
+    {
+      "id": "clouds",
+      "build": "cloudpast",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "clouds": 16,
+        "puffs": 16,
+        "speed": 2.4,
+        "seed": 5
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "balloon1",
+      "model": "realballoon",
+      "position": "-17 -7 -38",
+      "scale": "1.3 1.3 1.3",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "bob": {
+          "high": 0.35,
+          "every": 8
+        },
+        "loop": [0, 40],
+        "path": [
+          {"t": 0, "at": [-17, -7, -38], "yaw": 60, "stop": true},
+          {"t": 20, "at": [-14.5, -2, -36], "yaw": 74, "stop": true},
+          {"t": 40, "at": [-17, -7, -38], "yaw": 60, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "balloon2",
+      "model": "realballoon",
+      "position": "21 1 -62",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "bob": {
+          "high": 0.35,
+          "every": 9
+        },
+        "loop": [0, 40],
+        "path": [
+          {"t": 0, "at": [21, 1, -62], "yaw": 120, "stop": true},
+          {"t": 20, "at": [23.5, 6, -60], "yaw": 134, "stop": true},
+          {"t": 40, "at": [21, 1, -62], "yaw": 120, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "balloon3",
+      "model": "realballoon",
+      "position": "-38 6 -95",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "bob": {
+          "high": 0.35,
+          "every": 10
+        },
+        "loop": [0, 40],
+        "path": [
+          {"t": 0, "at": [-38, 6, -95], "yaw": 180, "stop": true},
+          {"t": 20, "at": [-35.5, 11, -93], "yaw": 194, "stop": true},
+          {"t": 40, "at": [-38, 6, -95], "yaw": 180, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "parrot",
+      "model": "realparrot",
+      "position": "-5.5 1.929 -6",
+      "scale": "1.15 1.15 1.15",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "calls": 8,
+        "loop": [0, 20],
+        "moves": {
+          "fly": {"clip": "Land", "from": 0.73, "to": 1.46, "speed": 2.1, "back": true},
+          "fold": {"clip": "Land", "from": 1.46, "to": 2.35, "speed": 1.5, "once": true},
+          "sit": {"clip": "Land", "from": 2.4, "to": 2.9, "speed": 0.4, "back": true},
+          "open": {"clip": "Land", "from": 0.1, "to": 1, "speed": 1, "once": true}
+        },
+        "play": [
+          {"t": 0, "move": "fly"},
+          {"t": 3.1, "move": "fold", "fade": 0.15},
+          {"t": 3.8, "move": "sit"},
+          {"t": 7.8, "move": "open", "fade": 0.25},
+          {"t": 8.9, "move": "fold", "fade": 0.3},
+          {"t": 9.6, "move": "sit"},
+          {"t": 10.4, "move": "fly", "fade": 0.2}
+        ],
+        "path": [
+          {"t": 0, "at": [-5.5, 1.929, -6], "yaw": 60},
+          {"t": 1.6, "at": [-2, 1.429, -3.2], "yaw": 52},
+          {"t": 2.8, "at": [0.04, 0.634, -1.43], "yaw": 30},
+          {"t": 3.2, "at": [0.34, 0.284, -0.93], "yaw": 12, "pitch": -12, "stop": true},
+          {"t": 3.7, "at": [0.34, 0.284, -0.93], "yaw": 4, "stop": true},
+          {"t": 5.5, "at": [0.34, 0.284, -0.93], "yaw": -24, "stop": true},
+          {"t": 7.5, "at": [0.34, 0.284, -0.93], "yaw": 20, "stop": true},
+          {"t": 10.4, "at": [0.34, 0.284, -0.93], "yaw": 110, "stop": true},
+          {"t": 12.2, "at": [3.4, 1.429, -3.4], "yaw": 118},
+          {"t": 15, "at": [9, 3.129, -10], "yaw": 170},
+          {"t": 17.6, "at": [0, 3.529, -14], "yaw": 270},
+          {"t": 20, "at": [-5.5, 1.929, -6], "yaw": 420}
+        ]
+      },
+      "sound": "parrot.mp3"
+    },
+    {
+      "id": "eagle",
+      "model": "realeagle",
+      "position": "7.5 0.2 -5",
+      "scale": "1.6 1.6 1.6",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "nose": 180,
+        "bank": -0.8,
+        "climb": -0.5,
+        "bob": {
+          "high": 0.12,
+          "every": 4.2
+        },
+        "loop": [0, 24],
+        "moves": {
+          "fly": {"clip": "motion4", "from": 0, "to": 3.25, "speed": 2.6},
+          "soar": {"clip": "motion4", "from": 2.15, "to": 2.4, "speed": 0.12, "back": true}
+        },
+        "play": [
+          {"t": 0, "move": "fly"},
+          {"t": 2.2, "move": "soar", "fade": 0.6},
+          {"t": 11, "move": "fly", "fade": 0.6},
+          {"t": 16, "move": "soar", "fade": 0.6},
+          {"t": 21, "move": "fly", "fade": 0.6}
+        ],
+        "path": [
+          {"t": 0, "at": [7.5, 0.2, -5]},
+          {"t": 2.5, "at": [5.2, 1.2, -7.2]},
+          {"t": 5.5, "at": [3.4, 1.9, -8.2]},
+          {"t": 8.5, "at": [-0.5, 2.3, -8.8]},
+          {"t": 11.5, "at": [-5, 2.8, -11]},
+          {"t": 15, "at": [-10, 4.5, -20]},
+          {"t": 18.5, "at": [0, 5, -32]},
+          {"t": 21.5, "at": [11, 2, -22]},
+          {"t": 24, "at": [7.5, 0.2, -5]}
+        ]
+      }
+    }
+  ],
   "steps": [
     {
-      "duration": 8000,
+      "duration": 14000,
       "script": {
         "hi": "हम गुब्बारे में हैं। नीचे देखो।",
         "en": "We are in the balloon. Look down — the ground is far below.",
         "mr": "आपण फुग्यात आहोत. खाली बघा — जमीन खूप खाली आहे.",
         "or": "ଆମେ ବେଲୁନରେ ଅଛୁ। ତଳକୁ ଦେଖ — ଭୂଇଁ ବହୁତ ତଳେ।"
       },
-      "audio": "demo-sky-s01.mp3"
+      "audio": "demo-sky-s01.mp3",
+      "show": [
+        "river",
+        "fields",
+        "house1",
+        "house2",
+        "house3",
+        "house4",
+        "house5",
+        "house6",
+        "house7",
+        "villageTree1",
+        "villageTree2",
+        "villageTree3",
+        "villageTree4",
+        "villageTree5",
+        "road",
+        "bus",
+        "clouds",
+        "balloon1",
+        "balloon2",
+        "balloon3",
+        "parrot"
+      ]
     },
     {
-      "duration": 8000,
+      "duration": 16000,
       "script": {
         "hi": "बादल हमारे पास से जा रहे हैं।",
         "en": "The clouds are going past us. Turn your head and look all around.",
         "mr": "ढग आपल्या जवळून जात आहेत. डोकं वळवून सगळीकडे बघा.",
         "or": "ମେଘ ଆମ ପାଖ ଦେଇ ଯାଉଛି। ମୁଣ୍ଡ ବୁଲାଇ ଚାରିଆଡ଼େ ଦେଖ।"
       },
-      "audio": "demo-sky-s02.mp3"
+      "audio": "demo-sky-s02.mp3",
+      "show": [
+        "river",
+        "fields",
+        "house1",
+        "house2",
+        "house3",
+        "house4",
+        "house5",
+        "house6",
+        "house7",
+        "villageTree1",
+        "villageTree2",
+        "villageTree3",
+        "villageTree4",
+        "villageTree5",
+        "road",
+        "bus",
+        "clouds",
+        "balloon1",
+        "balloon2",
+        "balloon3",
+        "eagle"
+      ]
     }
   ]
 }

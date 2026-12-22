@@ -3,6 +3,16 @@
   "sky": {
     "space": true
   },
+  "sun": {
+    "position": "9 11 7",
+    "color": "#fff2dd",
+    "intensity": 0.001
+  },
+  "light": {
+    "sky": "#aab4cc",
+    "ground": "#5a6074",
+    "intensity": 0.09
+  },
   "shadows": false,
   "start": {
     "position": "0 1.2 0",
@@ -15,9 +25,26 @@
       "rotation": "0 0 0",
       "contact": false,
       "params": {
+        "src": "assets/planets/milkyway.webp",
         "radius": 900,
-        "brightness": 0.32,
-        "stars": 3200
+        "brightness": 1,
+        "stars": 3200,
+        "sparkles": 22,
+        "twinkle": 0.12,
+        "coreAzimuth": 21,
+        "coreElevation": -30,
+        "bandRoll": -46
+      }
+    },
+    {
+      "build": "meteors",
+      "position": "0 0 0",
+      "rotation": "0 0 0",
+      "contact": false,
+      "params": {
+        "every": 9,
+        "late": 3,
+        "radius": 700
       }
     }
   ]

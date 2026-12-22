@@ -1,0 +1,1660 @@
+{
+  "id": "evs-ukg-types-of-houses",
+  "template": "identify",
+  "stage": "gharyatra",
+  "notes": "Types of houses, each where it really stands. \"Hello kids!\" in a village of earth; then one house a step, and between houses the view goes dark and the child is in the next place: the HUT of mud and straw in the village, a PUCCA HOUSE of brick and cement in a town lane, a block of FLATS on a city street (a car drives up it), a HOUSEBOAT rocking on a lake under mountains (a small boat rows past, ducks swim), an IGLOO in falling snow, a TENT in a desert camp with a fire burning and a camel chewing, a STILT HOUSE on poles over a pond among bamboo, and a TREE HOUSE up in a forest tree. The last step asks the child what kind of house they live in. Each place but the village is a set of lesson things 600 m off along +x, shown only on its own step. Words, layout and the stage all come from tools/build/housetypes.js: change them there.",
+  "budget": {
+    "triangles": 900000,
+    "drawCalls": 560,
+    "distinctProps": 16,
+    "why": "Eight places in one lesson, 600 m apart, one place to a step: a village (the land), a town lane, a city street, a lake, the snow, a desert camp, a pond with stilt houses and a forest. The checker adds every place together, and twice over for the sun shadows; a step shows one place and its one house. The heaviest place is the city (a block of flats of 20,700 triangles with five far buildings) and the lake (the houseboat, 13,800, a jetty and three mountain ranges). The village needs its own props (two mud houses, a tiled house, walls, hay, a pump, a cot, banana plants and three acacias): a hut alone on bare earth is not a village."
+  },
+  "objects": [
+    {
+      "id": "wordHouses",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOUSES",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.85 -7"
+    },
+    {
+      "id": "hindiHouses",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.2 -7",
+      "arrive": "pop"
+    },
+    {
+      "id": "hut",
+      "model": "realthatchhouse",
+      "position": "0 0 -13",
+      "rotation": "0 0 0",
+      "scale": "1.095 1.095 1.095"
+    },
+    {
+      "id": "hen1",
+      "model": "realhen",
+      "position": "-1.6 0 -6.2",
+      "rotation": "0 60 0",
+      "scale": "1.104 1.104 1.104",
+      "clip": "peck_idle2"
+    },
+    {
+      "id": "hen2",
+      "model": "realhen",
+      "position": "-2.5 0 -7.1",
+      "rotation": "0 200 0",
+      "scale": "1.015 1.015 1.015",
+      "clip": "peck_idle2"
+    },
+    {
+      "id": "wordHut",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HUT",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8a5a12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.85 -7"
+    },
+    {
+      "id": "hindiHut",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "झोपड़ी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.2 -7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPucca1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PUCCA",
+        "height": 0.48,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "598.629 4.95 -7"
+    },
+    {
+      "id": "wordPucca2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOUSE",
+        "height": 0.48,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "601.308 4.95 -7"
+    },
+    {
+      "id": "hindiPucca",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पक्का घर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "600 4.3 -7",
+      "arrive": "pop"
+    },
+    {
+      "id": "townGround",
+      "build": "dunes",
+      "position": "600 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 150,
+        "repeat": 46,
+        "segments": 110,
+        "matte": true,
+        "inner": 30,
+        "height": 2.5,
+        "texture": "plaster",
+        "tint": "#a2937c",
+        "seed": 4
+      }
+    },
+    {
+      "id": "townLane",
+      "build": "path",
+      "position": "600 0.01 -20",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 60,
+        "width": 9,
+        "kerb": 0.1,
+        "surface": "paving",
+        "repeat": 26,
+        "kerbColor": "#8f887b",
+        "tint": "#9c968c"
+      }
+    },
+    {
+      "id": "townLeft1",
+      "model": "realverandahouse",
+      "position": "588.5 0 -12",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "townLeft2",
+      "model": "realbrickshop",
+      "position": "588.5 0 -23",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "townRight1",
+      "model": "realoldhouse",
+      "position": "612 0 -12",
+      "rotation": "0 -90 0",
+      "scale": "0.954 0.954 0.954"
+    },
+    {
+      "id": "townRight2",
+      "model": "realbrickshop",
+      "position": "611.5 0 -24",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "townBack1",
+      "model": "realbrickshop",
+      "position": "594 0 14",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "townBack2",
+      "model": "realoldhouse",
+      "position": "607 0 15",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "townFarL",
+      "model": "realflatsfive",
+      "position": "576 0 -40",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "townFarR",
+      "model": "realflatsnine",
+      "position": "628 0 -46",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "townScooter",
+      "model": "realscooter",
+      "position": "603.4 0 -8.2",
+      "rotation": "0 70 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "townCycle",
+      "model": "realbicycle",
+      "position": "596.8 0 -8.6",
+      "rotation": "0 -80 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "townLight1",
+      "model": "realroadlight",
+      "position": "595.4 0 -17",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": true
+    },
+    {
+      "id": "townLight2",
+      "model": "realroadlight",
+      "position": "604.6 0 -22",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": true
+    },
+    {
+      "id": "townPot1",
+      "model": "realpottedplant",
+      "position": "597.6 0 -10.8",
+      "rotation": "0 0 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "id": "townPot2",
+      "model": "realpottedplant",
+      "position": "602.6 0 -10.8",
+      "rotation": "0 0 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "id": "pucca",
+      "model": "realshophouse",
+      "position": "600 0 -14",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "wordFlats",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLATS",
+        "height": 2.4,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7a3fb0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1200 13.45 -26"
+    },
+    {
+      "id": "hindiFlats",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फ़्लैट",
+        "height": 1.5,
+        "card": "#fff3b0"
+      },
+      "position": "1200 11.2 -26",
+      "arrive": "pop"
+    },
+    {
+      "id": "cityGround",
+      "build": "dunes",
+      "position": "1200 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 150,
+        "repeat": 46,
+        "segments": 110,
+        "matte": true,
+        "inner": 40,
+        "height": 2,
+        "texture": "plaster",
+        "tint": "#b9b5ad",
+        "seed": 7
+      }
+    },
+    {
+      "id": "cityStreet",
+      "build": "path",
+      "position": "1200 0.012 -30",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 80,
+        "width": 7,
+        "kerb": 0.12,
+        "surface": "asphalt",
+        "repeat": 26,
+        "kerbColor": "#c9c4b8",
+        "lane": true
+      }
+    },
+    {
+      "id": "cityLeft",
+      "model": "realflatsfive",
+      "position": "1181 0 -14",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": true
+    },
+    {
+      "id": "cityRight",
+      "model": "realflatsfive",
+      "position": "1219 0 -16",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": true
+    },
+    {
+      "id": "cityBack1",
+      "model": "realflatsnine",
+      "position": "1170 0 -60",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "cityBack2",
+      "model": "realofficeblock",
+      "position": "1218 0 -64",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "cityBack3",
+      "model": "realhighrise",
+      "position": "1196 0 -80",
+      "rotation": "0 0 0",
+      "scale": "0.533 0.533 0.533",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "cityBehind1",
+      "model": "realflatsfive",
+      "position": "1186 0 22",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "cityBehind2",
+      "model": "realflatsnine",
+      "position": "1216 0 30",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "cityLight1",
+      "model": "realroadlight",
+      "position": "1195.4 0 -9",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "cityLight2",
+      "model": "realroadlight",
+      "position": "1204.6 0 -18",
+      "rotation": "0 180 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "cityAuto",
+      "model": "realauto",
+      "position": "1201.8 0 -14",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "cityCar",
+      "model": "realcar",
+      "position": "1198.2 0 14",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "perform": {
+        "loop": [0, 10],
+        "path": [
+          {"t": 0, "at": [1198.2, 0, 14], "yaw": 180},
+          {"t": 10, "at": [1198.2, 0, -42], "yaw": 180}
+        ]
+      }
+    },
+    {
+      "id": "flats",
+      "model": "realflatsfive",
+      "position": "1200 0 -36",
+      "rotation": "0 0 0",
+      "scale": "0.806 0.806 0.806",
+      "contact": false
+    },
+    {
+      "id": "wordBoat",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOUSEBOAT",
+        "height": 0.52,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#0f6e8c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1800 3.85 -7"
+    },
+    {
+      "id": "hindiBoat",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाउसबोट",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "1800 3.2 -7",
+      "arrive": "pop"
+    },
+    {
+      "id": "lakeGround",
+      "build": "dunes",
+      "position": "1800 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 150,
+        "repeat": 46,
+        "segments": 110,
+        "matte": true,
+        "inner": 10,
+        "height": 4,
+        "texture": "sand",
+        "tint": "#d9ccb4",
+        "seed": 21,
+        "arc": 200,
+        "facing": 180
+      }
+    },
+    {
+      "id": "lakeWater",
+      "build": "waterbody",
+      "position": "1800 0.03 -40",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "river",
+        "length": 260,
+        "width": 66,
+        "color": "#2d6f7e",
+        "flow": 0.03,
+        "mud": "#aeaa9e",
+        "swell": 0.04
+      }
+    },
+    {
+      "id": "lakeJetty",
+      "model": "realjetty",
+      "position": "1807.5 -0.6 -4",
+      "rotation": "0 25 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "id": "lakeRange1",
+      "model": "realrange",
+      "contact": false,
+      "castShadow": false,
+      "position": "1650 -0.5 -90",
+      "rotation": "0 110 0",
+      "scale": "0.3 0.9 0.3"
+    },
+    {
+      "id": "lakeRange2",
+      "model": "realrange",
+      "contact": false,
+      "castShadow": false,
+      "position": "1800 -0.5 -150",
+      "rotation": "0 90 0",
+      "scale": "0.3 0.9 0.3"
+    },
+    {
+      "id": "lakeRange3",
+      "model": "realrange",
+      "contact": false,
+      "castShadow": false,
+      "position": "1950 -0.5 -90",
+      "rotation": "0 70 0",
+      "scale": "0.3 0.9 0.3"
+    },
+    {
+      "id": "lakeTree1",
+      "model": "realtree",
+      "position": "1789 0 1",
+      "rotation": "0 30 0",
+      "scale": "1.385 1.385 1.385"
+    },
+    {
+      "id": "lakeTree2",
+      "model": "realtree",
+      "position": "1812 0 3",
+      "rotation": "0 120 0",
+      "scale": "1.231 1.231 1.231"
+    },
+    {
+      "id": "lakeHouse",
+      "model": "realoldhouse",
+      "position": "1791 0 12",
+      "rotation": "0 160 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "lakeBoat",
+      "model": "realboat",
+      "position": "1786 -0.2 -9",
+      "rotation": "0 90 0",
+      "scale": "0.857 0.857 0.857",
+      "contact": false,
+      "perform": {
+        "loop": [0, 20],
+        "path": [
+          {"t": 0, "at": [1786, -0.2, -9], "yaw": 90},
+          {"t": 20, "at": [1814, -0.2, -9.5], "yaw": 90}
+        ]
+      }
+    },
+    {
+      "id": "lakeDuck1",
+      "model": "realduck",
+      "position": "1795.5 -0.08 -6.5",
+      "rotation": "0 90 0",
+      "scale": "1.493 1.493 1.493",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "loop": [0, 16],
+        "path": [
+          {"t": 0, "at": [1795.5, -0.08, -6.5], "yaw": 90},
+          {"t": 8, "at": [1798.5, -0.08, -7.1], "yaw": 90},
+          {"t": 8.8, "at": [1798.5, -0.08, -7.1], "yaw": 270},
+          {"t": 16, "at": [1795.5, -0.08, -6.5], "yaw": 270}
+        ]
+      }
+    },
+    {
+      "id": "lakeDuck2",
+      "model": "realduck",
+      "position": "1794.6 -0.08 -7.2",
+      "rotation": "0 90 0",
+      "scale": "1.493 1.493 1.493",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "loop": [0, 16],
+        "path": [
+          {"t": 0, "at": [1794.6, -0.08, -7.2], "yaw": 100},
+          {"t": 8, "at": [1797.6, -0.08, -7.8], "yaw": 100},
+          {"t": 8.8, "at": [1797.6, -0.08, -7.8], "yaw": 280},
+          {"t": 16, "at": [1794.6, -0.08, -7.2], "yaw": 280}
+        ]
+      }
+    },
+    {
+      "id": "houseboat",
+      "model": "realhouseboat",
+      "position": "1800.5 -0.35 -16",
+      "rotation": "0 0 0",
+      "scale": "1.083 1.083 1.083",
+      "contact": false,
+      "perform": {
+        "loop": [0, 6],
+        "path": [
+          {"t": 0, "at": [1800.5, -0.35, -16], "yaw": 0, "stop": true},
+          {"t": 1.5, "at": [1800.5, -0.25, -16], "yaw": 1.2, "stop": true},
+          {"t": 3, "at": [1800.5, -0.35, -16], "yaw": 0, "stop": true},
+          {"t": 4.5, "at": [1800.5, -0.27, -16], "yaw": -1.2, "stop": true},
+          {"t": 6, "at": [1800.5, -0.35, -16], "yaw": 0, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordIgloo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IGLOO",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1d4ed8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2400 3.85 -7"
+    },
+    {
+      "id": "hindiIgloo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इग्लू",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "2400 3.2 -7",
+      "arrive": "pop"
+    },
+    {
+      "id": "snowFloor",
+      "build": "snowfloor",
+      "position": "2400 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 150,
+        "lift": 0.04,
+        "sky": 0.3,
+        "color": "#cfdae6"
+      }
+    },
+    {
+      "id": "snowRange1",
+      "model": "realrange",
+      "contact": false,
+      "castShadow": false,
+      "position": "2400 -0.3 -88",
+      "rotation": "0 90 0",
+      "scale": "0.3 1 0.3"
+    },
+    {
+      "id": "snowRange2",
+      "model": "realrange",
+      "contact": false,
+      "castShadow": false,
+      "position": "2489.9 -0.3 3.1",
+      "rotation": "0 182 0",
+      "scale": "0.3 1 0.3"
+    },
+    {
+      "id": "snowRange3",
+      "model": "realrange",
+      "contact": false,
+      "castShadow": false,
+      "position": "2403 -0.3 85.9",
+      "rotation": "0 268 0",
+      "scale": "0.3 1 0.3"
+    },
+    {
+      "id": "snowRange4",
+      "model": "realrange",
+      "contact": false,
+      "castShadow": false,
+      "position": "2308.1 -0.3 3.2",
+      "rotation": "0 358 0",
+      "scale": "0.3 1 0.3"
+    },
+    {
+      "id": "snowIgloo2",
+      "model": "realigloo",
+      "position": "2391 0 -16",
+      "rotation": "0 60 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "id": "snowDrifts",
+      "build": "drifts",
+      "position": "2400 0.04 6",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "count": 20,
+        "inner": 7,
+        "outer": 32
+      }
+    },
+    {
+      "id": "snowFlakes",
+      "build": "snowfall",
+      "position": "2400 0 -6",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "count": 260,
+        "radius": 10,
+        "speed": 0.4
+      }
+    },
+    {
+      "id": "igloo",
+      "model": "realigloo",
+      "position": "2400.6 0 -10",
+      "rotation": "0 -20 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "id": "wordTent",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TENT",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b91c1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3000 3.85 -7"
+    },
+    {
+      "id": "hindiTent",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तंबू",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "3000 3.2 -7",
+      "arrive": "pop"
+    },
+    {
+      "id": "campGround",
+      "build": "dunes",
+      "position": "3000 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 150,
+        "repeat": 46,
+        "segments": 110,
+        "matte": false,
+        "inner": 16,
+        "height": 5.5,
+        "texture": "sand",
+        "tint": "#f0cf96",
+        "seed": 5
+      }
+    },
+    {
+      "id": "campTent2",
+      "model": "realtent",
+      "position": "2993.5 0 -12",
+      "rotation": "0 40 0",
+      "scale": "1.467 1.467 1.467"
+    },
+    {
+      "id": "campTent3",
+      "model": "realtent",
+      "position": "3006.8 0 -13",
+      "rotation": "0 -30 0",
+      "scale": "1.467 1.467 1.467"
+    },
+    {
+      "id": "campFire",
+      "build": "campfire",
+      "position": "2998.4 0 -6.4",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.5
+      }
+    },
+    {
+      "id": "campWood",
+      "model": "realbonfire",
+      "position": "2998.4 0 -6.4",
+      "rotation": "0 0 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "id": "campCamel",
+      "model": "realcamel",
+      "position": "3004.2 0 -8",
+      "rotation": "0 -70 0",
+      "scale": "1.097 1.097 1.097",
+      "perform": {
+        "moves": {
+          "chew": {"clip": "Armature|Idle_01", "speed": 1}
+        },
+        "play": [
+          {"t": 0, "move": "chew"}
+        ],
+        "path": [
+          {"t": 0, "at": [3004.2, 0, -8], "yaw": -70, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "campCot",
+      "model": "realcharpai",
+      "position": "2995.6 0 -7.8",
+      "rotation": "0 20 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "campBush1",
+      "model": "realpricklypear",
+      "position": "2991 0 -5",
+      "rotation": "0 0 0",
+      "scale": "0.769 0.769 0.769"
+    },
+    {
+      "id": "campBush2",
+      "model": "realpricklypear",
+      "position": "3009.5 0 -4",
+      "rotation": "0 90 0",
+      "scale": "0.846 0.846 0.846"
+    },
+    {
+      "id": "campAcacia1",
+      "model": "realneem",
+      "position": "2985 0 -20",
+      "rotation": "0 20 0",
+      "scale": "0.625 0.625 0.625"
+    },
+    {
+      "id": "campAcacia2",
+      "model": "realneem",
+      "position": "3017 0 -8",
+      "rotation": "0 140 0",
+      "scale": "0.688 0.688 0.688"
+    },
+    {
+      "id": "tent",
+      "model": "realtent",
+      "position": "3000.2 0 -11",
+      "rotation": "0 0 0",
+      "scale": "1.867 1.867 1.867"
+    },
+    {
+      "id": "wordStilt1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STILT",
+        "height": 0.53,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#0f766e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3598.486 4.85 -7"
+    },
+    {
+      "id": "wordStilt2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOUSE",
+        "height": 0.53,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#0f766e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3601.179 4.85 -7"
+    },
+    {
+      "id": "hindiStilt",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खंभों पर घर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "3600 4.2 -7",
+      "arrive": "pop"
+    },
+    {
+      "id": "stiltGround",
+      "build": "dunes",
+      "position": "3600 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 150,
+        "repeat": 46,
+        "segments": 110,
+        "matte": true,
+        "inner": 40,
+        "height": 9,
+        "texture": "earth",
+        "tint": "#cdbbe0",
+        "seed": 31
+      }
+    },
+    {
+      "id": "stiltWater",
+      "build": "waterbody",
+      "position": "3600 0.03 -16",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 9,
+        "stretch": 1.9,
+        "color": "#3d6b5e",
+        "mud": "#6d5a3e",
+        "rim": 1.6,
+        "trees": 0
+      }
+    },
+    {
+      "id": "stiltFar1",
+      "model": "realjungletreefar",
+      "position": "3574 0 -28",
+      "rotation": "0 0 0",
+      "scale": "1.077 1.077 1.077",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "stiltFar2",
+      "model": "realjungletreefar",
+      "position": "3591 0 -36",
+      "rotation": "0 53 0",
+      "scale": "1.077 1.077 1.077",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "stiltFar3",
+      "model": "realjungletreefar",
+      "position": "3612 0 -35",
+      "rotation": "0 106 0",
+      "scale": "1.077 1.077 1.077",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "stiltFar4",
+      "model": "realjungletreefar",
+      "position": "3627 0 -26",
+      "rotation": "0 159 0",
+      "scale": "1.077 1.077 1.077",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "stiltFar5",
+      "model": "realjungletreefar",
+      "position": "3566 0 -4",
+      "rotation": "0 212 0",
+      "scale": "1.077 1.077 1.077",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "stiltFar6",
+      "model": "realjungletreefar",
+      "position": "3633 0 -2",
+      "rotation": "0 265 0",
+      "scale": "1.077 1.077 1.077",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "stiltFar7",
+      "model": "realjungletreefar",
+      "position": "3576 0 26",
+      "rotation": "0 318 0",
+      "scale": "1.077 1.077 1.077",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "stiltFar8",
+      "model": "realjungletreefar",
+      "position": "3622 0 28",
+      "rotation": "0 371 0",
+      "scale": "1.077 1.077 1.077",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "stiltNear1",
+      "model": "realstilthouse",
+      "position": "3587 0 -24",
+      "rotation": "0 40 0",
+      "scale": "0.917 0.917 0.917",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "stiltBamboo1",
+      "model": "realbamboo",
+      "position": "3592.5 0 -9",
+      "rotation": "0 0 0",
+      "scale": "1.091 1.091 1.091"
+    },
+    {
+      "id": "stiltBamboo2",
+      "model": "realbamboo",
+      "position": "3608.5 0 -10",
+      "rotation": "0 90 0",
+      "scale": "1.182 1.182 1.182"
+    },
+    {
+      "id": "stiltBamboo3",
+      "model": "realbamboo",
+      "position": "3611 0 2",
+      "rotation": "0 30 0",
+      "scale": "1.091 1.091 1.091"
+    },
+    {
+      "id": "stiltBanana",
+      "model": "realbananaplant",
+      "position": "3594.5 0 -3",
+      "rotation": "0 0 0",
+      "scale": "0.944 0.944 0.944",
+      "contact": false
+    },
+    {
+      "id": "stiltPalm",
+      "model": "realpalm",
+      "position": "3586 0 -6",
+      "rotation": "0 0 0",
+      "scale": "1.125 1.125 1.125"
+    },
+    {
+      "id": "stiltDuck",
+      "model": "realduck",
+      "position": "3596.8 -0.08 -11.5",
+      "rotation": "0 90 0",
+      "scale": "1.493 1.493 1.493",
+      "contact": false,
+      "castShadow": false,
+      "perform": {
+        "loop": [0, 16],
+        "path": [
+          {"t": 0, "at": [3596.8, -0.08, -11.5], "yaw": 90},
+          {"t": 8, "at": [3601.3, -0.08, -12.1], "yaw": 90},
+          {"t": 8.8, "at": [3601.3, -0.08, -12.1], "yaw": 270},
+          {"t": 16, "at": [3596.8, -0.08, -11.5], "yaw": 270}
+        ]
+      }
+    },
+    {
+      "id": "stilt",
+      "model": "realstilthouse",
+      "position": "3600.4 0 -16",
+      "rotation": "0 0 0",
+      "scale": "1.083 1.083 1.083"
+    },
+    {
+      "id": "wordTree1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TREE",
+        "height": 0.56,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "4198.4 4.85 -7"
+    },
+    {
+      "id": "wordTree2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOUSE",
+        "height": 0.56,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2410c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "4201.126 4.85 -7"
+    },
+    {
+      "id": "hindiTree",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पेड़ घर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "4200 4.2 -7",
+      "arrive": "pop"
+    },
+    {
+      "id": "forestGround",
+      "build": "dunes",
+      "position": "4200 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 150,
+        "repeat": 46,
+        "segments": 110,
+        "matte": true,
+        "inner": 40,
+        "height": 6,
+        "texture": "dryleaves",
+        "tint": "#bdd6f5",
+        "seed": 17
+      }
+    },
+    {
+      "id": "forestFar1",
+      "model": "realjungletreefar",
+      "position": "4176 0 -28",
+      "rotation": "0 0 0",
+      "scale": "1.154 1.154 1.154",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "forestFar2",
+      "model": "realjungletreefar",
+      "position": "4192 0 -36",
+      "rotation": "0 47 0",
+      "scale": "1.154 1.154 1.154",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "forestFar3",
+      "model": "realjungletreefar",
+      "position": "4210 0 -35",
+      "rotation": "0 94 0",
+      "scale": "1.154 1.154 1.154",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "forestFar4",
+      "model": "realjungletreefar",
+      "position": "4226 0 -24",
+      "rotation": "0 141 0",
+      "scale": "1.154 1.154 1.154",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "forestFar5",
+      "model": "realjungletreefar",
+      "position": "4170 0 2",
+      "rotation": "0 188 0",
+      "scale": "1.154 1.154 1.154",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "forestFar6",
+      "model": "realjungletreefar",
+      "position": "4231 0 4",
+      "rotation": "0 235 0",
+      "scale": "1.154 1.154 1.154",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "forestFar7",
+      "model": "realjungletreefar",
+      "position": "4180 0 24",
+      "rotation": "0 282 0",
+      "scale": "1.154 1.154 1.154",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "forestFar8",
+      "model": "realjungletreefar",
+      "position": "4219 0 26",
+      "rotation": "0 329 0",
+      "scale": "1.154 1.154 1.154",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "forestFar9",
+      "model": "realjungletreefar",
+      "position": "4200 0 34",
+      "rotation": "0 376 0",
+      "scale": "1.154 1.154 1.154",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "forestTree1",
+      "model": "realjungletree",
+      "position": "4188 0 -14",
+      "rotation": "0 40 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "forestTree2",
+      "model": "realbigjungletree",
+      "position": "4213 0 -12",
+      "rotation": "0 200 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "forestTree5",
+      "model": "realbigjungletree",
+      "position": "4183 0 -3",
+      "rotation": "0 80 0",
+      "scale": "0.917 0.917 0.917"
+    },
+    {
+      "id": "forestTree6",
+      "model": "realjungletree",
+      "position": "4218 0 -1",
+      "rotation": "0 250 0",
+      "scale": "0.923 0.923 0.923"
+    },
+    {
+      "id": "forestTree3",
+      "model": "realjungletree",
+      "position": "4190 0 9",
+      "rotation": "0 120 0",
+      "scale": "0.923 0.923 0.923",
+      "castShadow": false
+    },
+    {
+      "id": "forestTree4",
+      "model": "realbigjungletree",
+      "position": "4211 0 10",
+      "rotation": "0 300 0",
+      "scale": "0.917 0.917 0.917",
+      "castShadow": false
+    },
+    {
+      "id": "forestFern1",
+      "model": "realfern",
+      "position": "4196.5 0 -7",
+      "rotation": "0 0 0",
+      "scale": "1.286 1.286 1.286"
+    },
+    {
+      "id": "forestFern2",
+      "model": "realfern",
+      "position": "4203.8 0 -7.5",
+      "rotation": "0 120 0",
+      "scale": "1.429 1.429 1.429"
+    },
+    {
+      "id": "treehouse",
+      "model": "realtreehouse",
+      "position": "4200 0 -13",
+      "rotation": "0 0 0",
+      "scale": "1.333 1.333 1.333"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOUSES",
+        "height": 0.62,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "4200 4.85 -7"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "4200 4.2 -7",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "नमस्ते बच्चो! लोग कई तरह के घरों में रहते हैं। चलो, उन्हें देखने चलें।",
+        "en": "Hello kids! People live in many kinds of houses. Let us go and see them.",
+        "mr": "नमस्कार मुलांनो! लोक अनेक प्रकारच्या घरांमध्ये राहतात. चला, ती बघायला जाऊया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଲୋକମାନେ ଅନେକ ପ୍ରକାରର ଘରେ ରହନ୍ତି। ଚାଲ, ସେଗୁଡ଼ିକୁ ଦେଖିବା।"
+      },
+      "audio": "evs-ukg-types-of-houses-s01.mp3",
+      "stand": "0 0 0",
+      "show": [
+        "wordHouses",
+        "hindiHouses",
+        "hut",
+        "hen1",
+        "hen2"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह झोपड़ी है। यह मिट्टी और घास-फूस से बनी है।",
+        "en": "This is a hut. It is made of mud and straw.",
+        "mr": "ही झोपडी आहे. ती माती आणि गवतापासून बनलेली आहे.",
+        "or": "ଏହା ଏକ କୁଡ଼ିଆ ଘର। ଏହା ମାଟି ଓ ନଡ଼ାରେ ତିଆରି।"
+      },
+      "audio": "evs-ukg-types-of-houses-s02.mp3",
+      "stand": "0 0 0",
+      "show": [
+        "wordHut",
+        "hindiHut",
+        "hut",
+        "hen1",
+        "hen2"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "यह पक्का घर है। यह ईंट और सीमेंट से बना है। यह मज़बूत है।",
+        "en": "This is a pucca house. It is made of bricks and cement. It is strong.",
+        "mr": "हे पक्कं घर आहे. ते विटा आणि सिमेंटपासून बनलेलं आहे. ते मजबूत आहे.",
+        "or": "ଏହା ଏକ ପକ୍କା ଘର। ଏହା ଇଟା ଓ ସିମେଣ୍ଟରେ ତିଆରି। ଏହା ମଜବୁତ।"
+      },
+      "audio": "evs-ukg-types-of-houses-s03.mp3",
+      "stand": "600 0 0",
+      "show": [
+        "wordPucca1",
+        "wordPucca2",
+        "hindiPucca",
+        "townGround",
+        "townLane",
+        "townLeft1",
+        "townLeft2",
+        "townRight1",
+        "townRight2",
+        "townBack1",
+        "townBack2",
+        "townFarL",
+        "townFarR",
+        "townScooter",
+        "townCycle",
+        "townLight1",
+        "townLight2",
+        "townPot1",
+        "townPot2",
+        "pucca"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "ये फ़्लैट हैं। इनमें बहुत से परिवार एक के ऊपर एक रहते हैं।",
+        "en": "These are flats. Many families live here, one above the other.",
+        "mr": "या सदनिका आहेत. इथे अनेक कुटुंबं एकावर एक राहतात.",
+        "or": "ଏଗୁଡ଼ିକ ଫ୍ଲାଟ। ଏଠାରେ ଅନେକ ପରିବାର ଗୋଟିଏ ଉପରେ ଗୋଟିଏ ରହନ୍ତି।"
+      },
+      "audio": "evs-ukg-types-of-houses-s04.mp3",
+      "stand": "1200 0 0",
+      "show": [
+        "wordFlats",
+        "hindiFlats",
+        "cityGround",
+        "cityStreet",
+        "cityLeft",
+        "cityRight",
+        "cityBack1",
+        "cityBack2",
+        "cityBack3",
+        "cityBehind1",
+        "cityBehind2",
+        "cityLight1",
+        "cityLight2",
+        "cityAuto",
+        "cityCar",
+        "flats"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "यह हाउसबोट है। यह पानी पर तैरती है, और लोग इसमें रहते हैं।",
+        "en": "This is a houseboat. It floats on the water, and people live in it.",
+        "mr": "ही हाउसबोट आहे. ती पाण्यावर तरंगते, आणि लोक तिच्यात राहतात.",
+        "or": "ଏହା ଏକ ହାଉସବୋଟ। ଏହା ପାଣି ଉପରେ ଭାସେ, ଆଉ ଲୋକମାନେ ଏଥିରେ ରହନ୍ତି।"
+      },
+      "audio": "evs-ukg-types-of-houses-s05.mp3",
+      "stand": "1800 0 0",
+      "show": [
+        "wordBoat",
+        "hindiBoat",
+        "lakeGround",
+        "lakeWater",
+        "lakeJetty",
+        "lakeRange1",
+        "lakeRange2",
+        "lakeRange3",
+        "lakeTree1",
+        "lakeTree2",
+        "lakeHouse",
+        "lakeBoat",
+        "lakeDuck1",
+        "lakeDuck2",
+        "houseboat"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह इग्लू है। यह बर्फ़ के टुकड़ों से बना है।",
+        "en": "This is an igloo. It is made of blocks of ice and snow.",
+        "mr": "हे इग्लू आहे. ते बर्फाच्या ठोकळ्यांपासून बनलेलं आहे.",
+        "or": "ଏହା ଏକ ଇଗ୍ଲୁ। ଏହା ବରଫ ଖଣ୍ଡରେ ତିଆରି।"
+      },
+      "audio": "evs-ukg-types-of-houses-s06.mp3",
+      "stand": "2400 0 0",
+      "show": [
+        "wordIgloo",
+        "hindiIgloo",
+        "snowFloor",
+        "snowRange1",
+        "snowRange2",
+        "snowRange3",
+        "snowRange4",
+        "snowIgloo2",
+        "snowDrifts",
+        "snowFlakes",
+        "igloo"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "यह तंबू है। यह कपड़े से बना है। लोग इसे एक जगह से दूसरी जगह ले जा सकते हैं।",
+        "en": "This is a tent. It is made of cloth. People can carry it from place to place.",
+        "mr": "हा तंबू आहे. तो कापडापासून बनलेला आहे. लोक तो एका ठिकाणाहून दुसऱ्या ठिकाणी नेऊ शकतात.",
+        "or": "ଏହା ଏକ ତମ୍ବୁ। ଏହା କପଡ଼ାରେ ତିଆରି। ଲୋକମାନେ ଏହାକୁ ଗୋଟିଏ ଜାଗାରୁ ଆଉ ଏକ ଜାଗାକୁ ନେଇପାରନ୍ତି।"
+      },
+      "audio": "evs-ukg-types-of-houses-s07.mp3",
+      "stand": "3000 0 0",
+      "show": [
+        "wordTent",
+        "hindiTent",
+        "campGround",
+        "campTent2",
+        "campTent3",
+        "campFire",
+        "campWood",
+        "campCamel",
+        "campCot",
+        "campBush1",
+        "campBush2",
+        "campAcacia1",
+        "campAcacia2",
+        "tent"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "यह खंभों पर बना घर है। यह ऊँचे खंभों पर खड़ा है, ताकि पानी नीचे ही रहे।",
+        "en": "This is a stilt house. It stands on tall poles, so the water stays below it.",
+        "mr": "हे खांबांवरचं घर आहे. ते उंच खांबांवर उभं आहे, म्हणून पाणी त्याच्या खालीच राहतं.",
+        "or": "ଏହା ଖୁଣ୍ଟ ଉପରେ ଥିବା ଘର। ଏହା ଉଚ୍ଚ ଖୁଣ୍ଟ ଉପରେ ଠିଆ ହୋଇଛି, ତେଣୁ ପାଣି ତଳେ ହିଁ ରହେ।"
+      },
+      "audio": "evs-ukg-types-of-houses-s08.mp3",
+      "stand": "3600 0 0",
+      "show": [
+        "wordStilt1",
+        "wordStilt2",
+        "hindiStilt",
+        "stiltGround",
+        "stiltWater",
+        "stiltFar1",
+        "stiltFar2",
+        "stiltFar3",
+        "stiltFar4",
+        "stiltFar5",
+        "stiltFar6",
+        "stiltFar7",
+        "stiltFar8",
+        "stiltNear1",
+        "stiltBamboo1",
+        "stiltBamboo2",
+        "stiltBamboo3",
+        "stiltBanana",
+        "stiltPalm",
+        "stiltDuck",
+        "stilt"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह पेड़ घर है। यह एक पेड़ पर ऊँचाई पर बना है।",
+        "en": "This is a tree house. It is built high up in a tree.",
+        "mr": "हे झाडावरचं घर आहे. ते झाडावर उंच बांधलेलं आहे.",
+        "or": "ଏହା ଗଛ ଉପରେ ଥିବା ଘର। ଏହା ଗଛ ଉପରେ ଉଚ୍ଚରେ ତିଆରି।"
+      },
+      "audio": "evs-ukg-types-of-houses-s09.mp3",
+      "stand": "4200 0 0",
+      "show": [
+        "wordTree1",
+        "wordTree2",
+        "hindiTree",
+        "forestGround",
+        "forestFar1",
+        "forestFar2",
+        "forestFar3",
+        "forestFar4",
+        "forestFar5",
+        "forestFar6",
+        "forestFar7",
+        "forestFar8",
+        "forestFar9",
+        "forestTree1",
+        "forestTree2",
+        "forestTree5",
+        "forestTree6",
+        "forestTree3",
+        "forestTree4",
+        "forestFern1",
+        "forestFern2",
+        "treehouse"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "घर कई तरह के होते हैं। तुम किस तरह के घर में रहते हो?",
+        "en": "There are many kinds of houses. What kind of house do you live in?",
+        "mr": "घरं अनेक प्रकारची असतात. तुम्ही कोणत्या प्रकारच्या घरात राहता?",
+        "or": "ଘର ଅନେକ ପ୍ରକାରର ହୁଏ। ତୁମେ କେଉଁ ପ୍ରକାରର ଘରେ ରହୁଛ?"
+      },
+      "audio": "evs-ukg-types-of-houses-s10.mp3",
+      "stand": "4200 0 0",
+      "show": [
+        "wordBye",
+        "hindiBye",
+        "forestGround",
+        "forestFar1",
+        "forestFar2",
+        "forestFar3",
+        "forestFar4",
+        "forestFar5",
+        "forestFar6",
+        "forestFar7",
+        "forestFar8",
+        "forestFar9",
+        "forestTree1",
+        "forestTree2",
+        "forestTree5",
+        "forestTree6",
+        "forestTree3",
+        "forestTree4",
+        "forestFern1",
+        "forestFern2",
+        "treehouse"
+      ]
+    }
+  ]
+}

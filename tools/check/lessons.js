@@ -16,19 +16,25 @@
  * See docs/CONTENT-CREATION-PIPELINE.md §12.6.
  */
 
+import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { promisify } from 'node:util';
 
 import { RULES } from './rules/index.js';
 import { findDuplicateIds, findLessons } from '../lib/lessons.js';
-import { AUDIO_DIR, FONTS_DIR, LESSONS_DIR, LIBRARY_FILE, relative, stageFile } from '../lib/paths.js';
+import { AUDIO_DIR, FONTS_DIR, LESSONS_DIR, LIBRARY_FILE, ROOT, relative, stageFile } from '../lib/paths.js';
+
+const run = promisify(execFile);
 
 async function main() {
   const only = argValue('--lesson');
   const library = await readJson(LIBRARY_FILE, 'Run `npm run content:library` first.');
   const languages = await listLanguages();
   const glyphs = await listGlyphs();
+  const letters = await listLetters();
   const allIds = await listLessonIds();
+  const nextOf = await listNext(allIds);
   const lessonIds = only ? [only] : allIds;
 
   if (!lessonIds.length) {
@@ -40,7 +46,7 @@ async function main() {
   const locked = [];
 
   for (const lessonId of lessonIds) {
-    const problems = await checkLesson(lessonId, { library, languages, glyphs });
+    const problems = await checkLesson(lessonId, { library, languages, glyphs, letters, nextOf });
 
     if (problems.length) {
       failed += 1;
@@ -62,6 +68,23 @@ async function main() {
     for (const line of locked) console.log(`  🔒 ${line}`);
   }
 
+  // The live site is published from a clean copy of the repository. A file
+  // the app needs that git does not hold is a file the live site does not
+  // have — and nothing on this laptop will ever show it, because here the
+  // file is on disk. The planet maps were caught by a `*.webp` ignore rule
+  // meant for screenshots, and the Solar System went live with bare planets.
+  const held = await notInGit();
+  if (held.ignored.length) {
+    console.error(`\n${held.ignored.length} file(s) in app/ are IGNORED by git, so they will never reach the live site:`);
+    for (const file of held.ignored.slice(0, 20)) console.error(`  ✗ ${file}`);
+    console.error('  Add an exception for them in .gitignore, and commit them.');
+    process.exitCode = 1;
+  }
+  if (held.untracked.length) {
+    console.log(`\n${held.untracked.length} file(s) in app/ are not committed yet — the live site will not have them until they are:`);
+    for (const file of held.untracked.slice(0, 20)) console.log(`  · ${file}`);
+  }
+
   console.log();
   if (failed) {
     console.error(`${failed} of ${lessonIds.length} lesson(s) failed.`);
@@ -69,6 +92,20 @@ async function main() {
   } else {
     console.log(`${lessonIds.length} lesson(s) passed. Frame rate is still a headset question.`);
   }
+}
+
+/** What is in app/ on this disk but not in the repository. Quiet where there is no git. */
+async function notInGit() {
+  const list = async (...flags) => {
+    try {
+      const { stdout } = await run('git', ['ls-files', '--others', '--exclude-standard', ...flags, '--', 'app'], { cwd: ROOT, maxBuffer: 1 << 24 });
+      return stdout.split('\n').filter(Boolean);
+    } catch {
+      return [];
+    }
+  };
+
+  return { ignored: await list('--ignored'), untracked: await list() };
 }
 
 /** The lesson's sign-off gate, if it has one. Unreadable lessons are rule L1's problem. */
@@ -87,7 +124,7 @@ async function gateOf(lessonId) {
  * Context building can fail on its own (unparseable JSON, missing stage kit).
  * Those are reported as rules L1 and L3 so the output has one shape.
  */
-async function checkLesson(lessonId, { library, languages, glyphs }) {
+async function checkLesson(lessonId, { library, languages, glyphs, letters, nextOf }) {
   let lesson;
   try {
     lesson = await readJson(path.join(LESSONS_DIR, lessonFiles.get(lessonId) ?? `${lessonId}.json`));
@@ -121,6 +158,8 @@ async function checkLesson(lessonId, { library, languages, glyphs }) {
     library,
     languages,
     glyphs,
+    letters,
+    nextOf,
     instances: listInstances(kit, lesson),
   };
 
@@ -187,6 +226,24 @@ async function listLessonIds() {
 }
 
 /**
+ * Which lesson each lesson hands the class on to, for every lesson on disk.
+ *
+ * A lesson with no `next` maps to null, so "is this a lesson at all" and
+ * "where does it lead" are one lookup. Unreadable lessons are rule L1's
+ * problem; here they simply lead nowhere.
+ */
+async function listNext(lessonIds) {
+  const nextOf = new Map();
+
+  for (const lessonId of lessonIds) {
+    const lesson = await readJson(path.join(LESSONS_DIR, lessonFiles.get(lessonId))).catch(() => ({}));
+    nextOf.set(lessonId, lesson.next ?? null);
+  }
+
+  return nextOf;
+}
+
+/**
  * Every character the shipped font atlases can draw.
  *
  * Read from the generated atlases rather than from the charset in
@@ -194,6 +251,12 @@ async function listLessonIds() {
  * charset that was edited but never regenerated is exactly the case that would
  * otherwise pass here and draw nothing on a headset.
  */
+/** Every letter the 3D letter can extrude — the keys of the outline file. */
+async function listLetters() {
+  const outlines = await readJson(path.join(FONTS_DIR, 'letters-3d.json')).catch(() => null);
+  return new Set(Object.keys(outlines?.glyphs ?? {}));
+}
+
 async function listGlyphs() {
   const glyphs = new Set();
 

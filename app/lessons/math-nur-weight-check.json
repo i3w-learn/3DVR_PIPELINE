@@ -1,75 +1,156 @@
 {
   "id": "math-nur-weight-check",
   "template": "sort",
-  "stage": "tabletop",
+  "stage": "sizepark",
+  "notes": "The check for light and heavy, on the same park lawn with the same four things. \"Hello kids!\" first, under the two words, with the see-saw empty. Then four rounds: two things on the see-saw, the heavy end down, and the child touches the heavier one or the lighter one. No word hangs over anything: the see-saw is the only clue. Rounds one and three are the rock and the feather (heavy end on the right), rounds two and four the watermelon and the balloon (heavy end on the left). No two things share a place, because a hidden thing can still be touched. Laid out by tools/build/weightcheck.js, which takes the things and the see-saw from tools/build/lightheavy.js.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 8,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows at most three of the eleven things. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field. The eight together are under 6 MB, and this one park serves all of the opposites lessons."
+  },
   "objects": [
     {
-      "id": "scale1",
-      "build": "balance",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "tilt": -15
+        "char": "LIGHT",
+        "height": 0.69,
+        "depth": 0.21,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.000 0.520 -0.850",
-      "scale": "1.7 1.7 1.7"
+      "position": "-1.918 4.05 -6.6"
     },
     {
-      "id": "light1",
-      "build": "counter",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#f2e9c9",
-        "size": 0.1
+        "char": "HEAVY",
+        "height": 0.69,
+        "depth": 0.21,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.460 1.065 -0.850"
+      "position": "1.843 4.05 -6.6"
     },
     {
-      "id": "heavy1",
-      "build": "counter",
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "block",
-        "color": "#7d7468",
-        "size": 0.18
+        "char": "हल्का और भारी",
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0.460 0.818 -0.850"
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "scale2",
-      "build": "balance",
-      "params": {
-        "tilt": 15
-      },
-      "position": "0.000 0.520 -0.850",
-      "scale": "1.7 1.7 1.7"
+      "id": "seesawEmpty",
+      "model": "realseesawwood",
+      "position": "0 0 -4.6",
+      "rotation": "0 0 0",
+      "scale": "1.63 1.63 1.63",
+      "arrive": "pop",
+      "contact": false
     },
     {
-      "id": "heavy2",
-      "build": "counter",
-      "params": {
-        "shape": "block",
-        "color": "#5b6f86",
-        "size": 0.19
-      },
-      "position": "-0.460 0.818 -0.850"
+      "id": "seesawA",
+      "model": "realseesawtipped",
+      "position": "0 0 -4.6",
+      "rotation": "0 0 0",
+      "scale": "1.63 1.63 1.63",
+      "arrive": "pop",
+      "contact": false
     },
     {
-      "id": "light2",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#e2b93b",
-        "size": 0.105
+      "id": "rockOnA",
+      "model": "realboulder",
+      "position": "1.958 0.101 -4.6",
+      "rotation": "0 20 0",
+      "scale": "1.67 1.67 1.67",
+      "arrive": "pop",
+      "contact": false,
+      "ring": 0.75
+    },
+    {
+      "id": "featherOnA",
+      "model": "realfeather",
+      "position": "-1.958 1.444 -4.6",
+      "rotation": "0 0 0",
+      "scale": "4.16 2.6 2.6",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 24
       },
-      "position": "0.460 1.065 -0.850"
+      "contact": false,
+      "ring": 0.4
+    },
+    {
+      "id": "seesawB",
+      "model": "realseesawtipped",
+      "position": "0 0 -4.6",
+      "rotation": "0 180 0",
+      "scale": "1.63 1.63 1.63",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "watermelonOnB",
+      "model": "realwatermelon",
+      "position": "-1.958 0.101 -4.6",
+      "rotation": "0 70 0",
+      "scale": "3.8 3.8 3.8",
+      "arrive": "pop",
+      "contact": false,
+      "ring": 0.7
+    },
+    {
+      "id": "balloonOnB",
+      "model": "realredballoon",
+      "position": "1.958 1.444 -4.6",
+      "rotation": "0 0 0",
+      "scale": "3.29 3.29 3.29",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 24
+      },
+      "contact": false,
+      "ring": 0.5
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो हल्के और भारी का खेल खेलें।",
+        "en": "Hello kids! Let us play a game with light and heavy.",
+        "mr": "नमस्ते मुलांनो! चला हलकं आणि जड यांचा खेळ खेळूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ ହାଲୁକା ଓ ଓଜନିଆର ଖେଳ ଖେଳିବା।"
+      },
+      "audio": "math-nur-weight-check-s01.mp3",
       "show": [
-        "scale1",
-        "light1",
-        "heavy1"
-      ],
-      "answer": "heavy1",
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "seesawEmpty"
+      ]
+    },
+    {
       "duration": 10000,
       "script": {
         "hi": "कौन सा भारी है? उसे छुओ।",
@@ -77,15 +158,15 @@
         "mr": "कोणता जास्त जड आहे? त्याला स्पर्श करा.",
         "or": "କେଉଁଟି ଅଧିକ ଓଜନିଆ? ତାକୁ ଛୁଅଁ।"
       },
-      "audio": "math-nur-weight-check-s01.mp3"
+      "audio": "math-nur-weight-check-s02.mp3",
+      "show": [
+        "seesawA",
+        "rockOnA",
+        "featherOnA"
+      ],
+      "answer": "rockOnA"
     },
     {
-      "show": [
-        "scale2",
-        "heavy2",
-        "light2"
-      ],
-      "answer": "light2",
       "duration": 10000,
       "script": {
         "hi": "अब कौन सा हल्का है? उसे छुओ।",
@@ -93,7 +174,45 @@
         "mr": "आता, कोणता जास्त हलका आहे? त्याला स्पर्श करा.",
         "or": "ଏବେ, କେଉଁଟି ଅଧିକ ହାଲୁକା? ତାକୁ ଛୁଅଁ।"
       },
-      "audio": "math-nur-weight-check-s02.mp3"
+      "audio": "math-nur-weight-check-s03.mp3",
+      "show": [
+        "seesawB",
+        "watermelonOnB",
+        "balloonOnB"
+      ],
+      "answer": "balloonOnB"
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "कौन सा हल्का है? उसे छुओ।",
+        "en": "Which one is lighter? Touch it.",
+        "mr": "कोणता जास्त हलका आहे? त्याला स्पर्श करा.",
+        "or": "କେଉଁଟି ଅଧିକ ହାଲୁକା? ତାକୁ ଛୁଅଁ।"
+      },
+      "audio": "math-nur-weight-check-s04.mp3",
+      "show": [
+        "seesawA",
+        "rockOnA",
+        "featherOnA"
+      ],
+      "answer": "featherOnA"
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "अब कौन सा भारी है? उसे छुओ।",
+        "en": "Now, which one is heavier? Touch it.",
+        "mr": "आता, कोणता जास्त जड आहे? त्याला स्पर्श करा.",
+        "or": "ଏବେ, କେଉଁଟି ଅଧିକ ଓଜନିଆ? ତାକୁ ଛୁଅଁ।"
+      },
+      "audio": "math-nur-weight-check-s05.mp3",
+      "show": [
+        "seesawB",
+        "watermelonOnB",
+        "balloonOnB"
+      ],
+      "answer": "watermelonOnB"
     }
   ]
 }

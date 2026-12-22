@@ -1,147 +1,366 @@
 {
   "id": "evs-lkg-animal-footprints",
-  "template": "match",
-  "stage": "outdoor",
+  "template": "identify",
+  "stage": "villageedge",
+  "notes": "Whose footprints, in a yard of pale earth at the edge of a village. \"Hello kids!\" first, over the first trail and under the title. Each trail of prints is shown alone, walking away from the child, under the word FOOTPRINTS, and after it the same trail with the animal that made it standing at its end under its own name (cow, horse, hen, elephant). The prints are drawn larger than life and the hen is twice life size, to be seen. Words and layout both come from tools/build/footprints.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 190,
+    "distinctProps": 12,
+    "why": "The checker counts everything the lesson places at once, and twice over because the yard has sun shadows; a step shows one trail and one animal. Twelve models stand in the yard (fence, thatched house, mud house, mango tree, jungle tree, bamboo, banana plant, fern, boulder, rocks, hay bale, wheelbarrow) where a place is allowed four: the edge of a village is a village on one side and a jungle on the other, and one kind of tree on bare ground is neither."
+  },
   "objects": [
     {
-      "id": "cowprints",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FOOTPRINTS",
+        "height": 0.64,
+        "depth": 0.19,
+        "drop": 3,
+        "color": "#d84315",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.95 -6.4"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पैरों के निशान",
+        "height": 0.6,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.15 -6.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "cowPrints",
       "build": "footprints",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "kind": "cow",
         "size": 0.55,
-        "count": 6,
-        "stride": 0.78,
+        "count": 5,
+        "stride": 0.74,
         "gait": 0.26
       },
-      "position": "0.000 0.000 -1.300",
-      "name": {
-        "en": "Footprints",
-        "hi": "पैरों के निशान"
-      }
+      "position": "0 0 -2.6"
+    },
+    {
+      "id": "wordCow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COW",
+        "height": 1,
+        "depth": 0.3,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.777 -7.2"
+    },
+    {
+      "id": "hindiCow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गाय",
+        "height": 0.7,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.897 -7.2",
+      "arrive": "pop"
     },
     {
       "id": "cow",
       "model": "zebu",
-      "position": "0.000 0.000 -6.200",
-      "rotation": "0 0 0",
-      "clip": "Armature|CombinedAnim|Base Layer.001",
-      "clipSpeed": 0.8,
-      "name": {
-        "en": "Cow",
-        "hi": "गाय"
-      },
-      "ring": 1.2
+      "position": "0 0 -6.9",
+      "rotation": "0 112 0",
+      "scale": "1.13 1.13 1.13",
+      "arrive": "pop",
+      "clip": "Armature|CombinedAnim|Base Layer.001"
     },
     {
-      "id": "horseprints",
+      "id": "wordHorsePrints",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FOOTPRINTS",
+        "height": 0.44,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#d84315",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -4.38"
+    },
+    {
+      "id": "hindiHorsePrints",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पैरों के निशान",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.81 -4.38",
+      "arrive": "pop"
+    },
+    {
+      "id": "horsePrints",
       "build": "footprints",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "kind": "horse",
         "size": 0.55,
-        "count": 6,
-        "stride": 0.78,
+        "count": 5,
+        "stride": 0.74,
         "gait": 0.26
       },
-      "position": "0.000 0.000 -1.300",
-      "name": {
-        "en": "Footprints",
-        "hi": "पैरों के निशान"
-      }
+      "position": "0 0 -2.6"
+    },
+    {
+      "id": "wordHorse",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HORSE",
+        "height": 1,
+        "depth": 0.3,
+        "drop": 3,
+        "color": "#6b3f1d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.038 -7.4"
+    },
+    {
+      "id": "hindiHorse",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घोड़ा",
+        "height": 0.7,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.158 -7.4",
+      "arrive": "pop"
     },
     {
       "id": "horse",
       "model": "realhorse",
-      "position": "0.000 0.000 -6.400",
-      "rotation": "0 0 0",
-      "clip": "Skeleton|6 Eat",
-      "clipSpeed": 0.7,
-      "name": {
-        "en": "Horse",
-        "hi": "घोड़ा"
-      },
-      "ring": 1.3
+      "position": "0 0 -7.1",
+      "rotation": "0 112 0",
+      "scale": "1.13 1.13 1.13",
+      "arrive": "pop",
+      "clip": "Skeleton|1 Ilde"
     },
     {
-      "id": "henprints",
+      "id": "wordHenPrints",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FOOTPRINTS",
+        "height": 0.44,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#d84315",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -3.825"
+    },
+    {
+      "id": "hindiHenPrints",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पैरों के निशान",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.81 -3.825",
+      "arrive": "pop"
+    },
+    {
+      "id": "henPrints",
       "build": "footprints",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "kind": "hen",
-        "size": 0.42,
-        "count": 5,
-        "stride": 0.5,
+        "size": 0.46,
+        "count": 6,
+        "stride": 0.45,
         "gait": 0.17
       },
-      "position": "0.000 0.000 -1.300",
-      "name": {
-        "en": "Footprints",
-        "hi": "पैरों के निशान"
-      }
+      "position": "0 0 -2.4"
+    },
+    {
+      "id": "wordHen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HEN",
+        "height": 0.66,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.901 -5.8"
+    },
+    {
+      "id": "hindiHen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुर्गी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.261 -5.8",
+      "arrive": "pop"
     },
     {
       "id": "hen",
       "model": "realhen",
-      "position": "0.000 0.000 -4.200",
-      "rotation": "0 0 0",
+      "position": "0 0 -5.5",
+      "rotation": "0 112 0",
+      "scale": "2.21 2.21 2.21",
+      "arrive": "pop",
       "clip": "peck_idle2",
-      "clipSpeed": 0.45,
-      "name": {
-        "en": "Hen",
-        "hi": "मुर्गी"
-      },
-      "ring": 0.5
+      "clipSpeed": 0.45
     },
     {
-      "id": "elephantprints",
+      "id": "wordElephantPrints",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FOOTPRINTS",
+        "height": 0.44,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#d84315",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -5.4"
+    },
+    {
+      "id": "hindiElephantPrints",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पैरों के निशान",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.81 -5.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "elephantPrints",
       "build": "footprints",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "kind": "elephant",
         "size": 0.85,
-        "count": 6,
+        "count": 5,
         "stride": 1.15,
         "gait": 0.5
       },
-      "position": "0.000 0.000 -1.300",
-      "name": {
-        "en": "Footprints",
-        "hi": "पैरों के निशान"
-      }
+      "position": "0 0 -2.8"
+    },
+    {
+      "id": "wordElephant",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ELEPHANT",
+        "height": 0.67,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#6a1b9a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.293 -9.8"
+    },
+    {
+      "id": "hindiElephant",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथी",
+        "height": 0.7,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.413 -9.8",
+      "arrive": "pop"
     },
     {
       "id": "elephant",
       "model": "realelephant",
-      "position": "0.000 0.000 -9.500",
-      "rotation": "0 0 0",
-      "clip": "Stand_01",
-      "clipSpeed": 0.75,
-      "name": {
-        "en": "Elephant",
-        "hi": "हाथी"
-      },
-      "ring": 2.4
+      "position": "0 0 -9.5",
+      "rotation": "0 112 0",
+      "scale": "1 1 1",
+      "arrive": "pop",
+      "clip": "Stand_01"
     }
   ],
   "steps": [
     {
-      "show": [
-        "cowprints"
-      ],
-      "highlight": "cowprints",
-      "duration": 8000,
+      "duration": 10500,
       "script": {
-        "hi": "ज़मीन पर ये निशान किसके पैरों के हैं?",
-        "en": "Whose footprints are these on the ground?",
-        "mr": "जमिनीवर हे कोणाच्या पावलांचे ठसे आहेत?",
-        "or": "ଭୂଇଁ ଉପରେ ଏଗୁଡ଼ିକ କାହାର ପାଦଚିହ୍ନ?"
+        "hi": "नमस्ते बच्चो! जानवर ज़मीन पर पैरों के निशान छोड़ते हैं। ये निशान किसके पैरों के हैं?",
+        "en": "Hello kids! Animals leave footprints on the ground. Whose footprints are these?",
+        "mr": "नमस्ते मुलांनो! प्राणी जमिनीवर पावलांचे ठसे उमटवतात. हे ठसे कोणाचे आहेत?",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ପଶୁମାନେ ଭୂଇଁ ଉପରେ ପାଦଚିହ୍ନ ଛାଡ଼ନ୍ତି। ଏହି ପାଦଚିହ୍ନ କାହାର?"
       },
-      "audio": "evs-lkg-animal-footprints-s01.mp3"
+      "audio": "evs-lkg-animal-footprints-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "hindiTitle",
+        "cowPrints"
+      ]
     },
     {
-      "show": [
-        "cowprints",
-        "cow"
-      ],
-      "highlight": "cow",
-      "partner": "cowprints",
       "duration": 8000,
       "script": {
         "hi": "ये गाय के पैरों के निशान हैं!",
@@ -149,13 +368,15 @@
         "mr": "हे गायीने उमटवले!",
         "or": "ଏଗୁଡ଼ିକ ଗାଈର!"
       },
-      "audio": "evs-lkg-animal-footprints-s02.mp3"
+      "audio": "evs-lkg-animal-footprints-s02.mp3",
+      "show": [
+        "wordCow",
+        "hindiCow",
+        "cowPrints",
+        "cow"
+      ]
     },
     {
-      "show": [
-        "horseprints"
-      ],
-      "highlight": "horseprints",
       "duration": 8000,
       "script": {
         "hi": "ज़मीन पर ये निशान किसके पैरों के हैं?",
@@ -163,29 +384,30 @@
         "mr": "जमिनीवर हे कोणाच्या पावलांचे ठसे आहेत?",
         "or": "ଭୂଇଁ ଉପରେ ଏଗୁଡ଼ିକ କାହାର ପାଦଚିହ୍ନ?"
       },
-      "audio": "evs-lkg-animal-footprints-s03.mp3"
+      "audio": "evs-lkg-animal-footprints-s03.mp3",
+      "show": [
+        "wordHorsePrints",
+        "hindiHorsePrints",
+        "horsePrints"
+      ]
     },
     {
-      "show": [
-        "horseprints",
-        "horse"
-      ],
-      "highlight": "horse",
-      "partner": "horseprints",
       "duration": 8000,
       "script": {
-        "hi": "ये घोड़ा के पैरों के निशान हैं!",
+        "hi": "ये घोड़े के पैरों के निशान हैं!",
         "en": "The horse made them!",
         "mr": "हे घोड्याने उमटवले!",
         "or": "ଏଗୁଡ଼ିକ ଘୋଡ଼ାର!"
       },
-      "audio": "evs-lkg-animal-footprints-s04.mp3"
+      "audio": "evs-lkg-animal-footprints-s04.mp3",
+      "show": [
+        "wordHorse",
+        "hindiHorse",
+        "horsePrints",
+        "horse"
+      ]
     },
     {
-      "show": [
-        "henprints"
-      ],
-      "highlight": "henprints",
       "duration": 8000,
       "script": {
         "hi": "ज़मीन पर ये निशान किसके पैरों के हैं?",
@@ -193,15 +415,14 @@
         "mr": "जमिनीवर हे कोणाच्या पावलांचे ठसे आहेत?",
         "or": "ଭୂଇଁ ଉପରେ ଏଗୁଡ଼ିକ କାହାର ପାଦଚିହ୍ନ?"
       },
-      "audio": "evs-lkg-animal-footprints-s05.mp3"
+      "audio": "evs-lkg-animal-footprints-s05.mp3",
+      "show": [
+        "wordHenPrints",
+        "hindiHenPrints",
+        "henPrints"
+      ]
     },
     {
-      "show": [
-        "henprints",
-        "hen"
-      ],
-      "highlight": "hen",
-      "partner": "henprints",
       "duration": 8000,
       "script": {
         "hi": "ये मुर्गी के पैरों के निशान हैं!",
@@ -209,13 +430,15 @@
         "mr": "हे कोंबडीने उमटवले!",
         "or": "ଏଗୁଡ଼ିକ କୁକୁଡ଼ାର!"
       },
-      "audio": "evs-lkg-animal-footprints-s06.mp3"
+      "audio": "evs-lkg-animal-footprints-s06.mp3",
+      "show": [
+        "wordHen",
+        "hindiHen",
+        "henPrints",
+        "hen"
+      ]
     },
     {
-      "show": [
-        "elephantprints"
-      ],
-      "highlight": "elephantprints",
       "duration": 8000,
       "script": {
         "hi": "ज़मीन पर ये निशान किसके पैरों के हैं?",
@@ -223,15 +446,14 @@
         "mr": "जमिनीवर हे कोणाच्या पावलांचे ठसे आहेत?",
         "or": "ଭୂଇଁ ଉପରେ ଏଗୁଡ଼ିକ କାହାର ପାଦଚିହ୍ନ?"
       },
-      "audio": "evs-lkg-animal-footprints-s07.mp3"
+      "audio": "evs-lkg-animal-footprints-s07.mp3",
+      "show": [
+        "wordElephantPrints",
+        "hindiElephantPrints",
+        "elephantPrints"
+      ]
     },
     {
-      "show": [
-        "elephantprints",
-        "elephant"
-      ],
-      "highlight": "elephant",
-      "partner": "elephantprints",
       "duration": 8000,
       "script": {
         "hi": "ये हाथी के पैरों के निशान हैं!",
@@ -239,7 +461,13 @@
         "mr": "हे हत्तीने उमटवले!",
         "or": "ଏଗୁଡ଼ିକ ହାତୀର!"
       },
-      "audio": "evs-lkg-animal-footprints-s08.mp3"
+      "audio": "evs-lkg-animal-footprints-s08.mp3",
+      "show": [
+        "wordElephant",
+        "hindiElephant",
+        "elephantPrints",
+        "elephant"
+      ]
     }
   ]
 }

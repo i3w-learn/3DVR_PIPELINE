@@ -1,0 +1,1717 @@
+{
+  "id": "hin-nur-kavita-titli",
+  "template": "identify",
+  "stage": "phoolghati",
+  "notes": "The Hindi poem \"तितली रानी\", a line a step, in a valley of flowers under snow mountains: drifts of real flowers round the child, a stream with a footbridge, beds of colour beyond. Titli Rani circles in front of the child (BUTTERFLY), slips out of the girl's reach (CLEVER), sits on the marigold opening and shutting her wings (WINGS), flies to the clapping girl (PRETTY), lands on the hibiscus, the sunflower and the marigold in turn, wings open to the child (FLOWER), and sips nectar on the sunflower (NECTAR); together; bye. Key words are in English in the solid letters (the 3D letters have no Hindi vowel signs), in Hindi on the cards. Said in Hindi in every language, with the meaning in English, Marathi and Odia. Words and layout come from tools/build/kavitatitli.js: change them there.",
+  "budget": {
+    "distinctProps": 14,
+    "triangles": 265000,
+    "drawCalls": 140,
+    "why": "A valley of flowers has to be full of flowers. Near the child they are real models stood many times, one draw call a kind: 116 daisies (288 triangles each), 32 purple flowers, 22 sunflowers, 10 marsh marigolds, and they throw shadows, so they are drawn twice; in front, three big flowers the butterfly lands on (the marigold is 16,400 triangles, the hibiscus 10,800); far fields of colour, a broad stream, a footbridge, three oaks, a fence, a bench and five snow peaks. The butterfly is 3,900 triangles; only one is shown a step, but the checker adds all nine at once (about 258,000). Measured in the browser (renderer.info, 21 December 2026), shadows included, a step draws 185,000 to 204,000 triangles in 74 to 91 draws. It was 144,000 on the plain tan valley this replaces. With the far fields of flowers (built, about 600 mounds in six draws) it is about 217,000 looking ahead, in 97 draws."
+  },
+  "objects": [
+    {
+      "id": "girlInValley",
+      "build": "kavitakid",
+      "contact": false,
+      "params": {
+        "acts": "hello look reach look clap point look clap wave",
+        "looks": "0 -2.6; 0 -1.6; 1.2 -2.3; 0.05 -2.1; 0.05 -2.1; -1.3 -2.6; 1.2 -2.9; 0 -2.6; -1.35 -2.5",
+        "facing": -110,
+        "top": "#ffd23f",
+        "bottom": "#2f8f6a",
+        "seed": 5
+      },
+      "position": "2.05 0 -2.35"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BUTTERFLY",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#ff9f43",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b3591a"
+      },
+      "position": "0 2.7 -4"
+    },
+    {
+      "id": "captionTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तितली रानी",
+        "height": 0.3,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तितली",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तितली रानी, तितली रानी, बड़ी सयानी, बड़ी सयानी।",
+        "height": 0.24,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.7 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रंग-बिरंगे पंख तुम्हारे, लगते सबको प्यारे-प्यारे।",
+        "height": 0.24,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.34 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फूल-फूल पर तुम मँडराती, मीठा-मीठा रस पी जाती।",
+        "height": 0.24,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.98 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "titliHello",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "-3 1.6 -4.5",
+      "scale": "3.2 3.2 3.2",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "flap",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3,
+              1.6,
+              -4.5
+            ]
+          },
+          {
+            "t": 2,
+            "at": [
+              -1.6,
+              1.4,
+              -3.2
+            ]
+          },
+          {
+            "t": 3.6,
+            "at": [
+              -0.4,
+              1.25,
+              -2.6
+            ]
+          },
+          {
+            "t": 4.6,
+            "at": [
+              -0.4,
+              1.25,
+              -2.6
+            ]
+          },
+          {
+            "t": 5.6,
+            "at": [
+              0.11961524227066311,
+              1.3539230484541327,
+              -2.42
+            ]
+          },
+          {
+            "t": 6.6,
+            "at": [
+              0.11961524227066322,
+              1.1460769515458673,
+              -2.06
+            ]
+          },
+          {
+            "t": 7.6,
+            "at": [
+              -0.39999999999999997,
+              1.25,
+              -1.8800000000000001
+            ]
+          },
+          {
+            "t": 8.6,
+            "at": [
+              -0.919615242270663,
+              1.3539230484541327,
+              -2.06
+            ]
+          },
+          {
+            "t": 9.6,
+            "at": [
+              -0.9196152422706632,
+              1.1460769515458673,
+              -2.42
+            ]
+          },
+          {
+            "t": 10.6,
+            "at": [
+              -0.4000000000000002,
+              1.25,
+              -2.6
+            ]
+          }
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 0.5
+        },
+        "loop": [
+          4.6,
+          10.6
+        ]
+      }
+    },
+    {
+      "id": "titliButterfly",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "-0.4 1.25 -2.6",
+      "scale": "3.2 3.2 3.2",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "flap",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.4,
+              1.25,
+              -2.6
+            ]
+          },
+          {
+            "t": 2,
+            "at": [
+              0,
+              0.92,
+              -1.5
+            ]
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              0.92,
+              -1.5
+            ]
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.3031088913245535,
+              1.0239230484541326,
+              -1.395
+            ]
+          },
+          {
+            "t": 4.6,
+            "at": [
+              0.30310889132455354,
+              0.8160769515458675,
+              -1.185
+            ]
+          },
+          {
+            "t": 5.4,
+            "at": [
+              4.286263797015736e-17,
+              0.92,
+              -1.08
+            ]
+          },
+          {
+            "t": 6.2,
+            "at": [
+              -0.30310889132455343,
+              1.0239230484541326,
+              -1.185
+            ]
+          },
+          {
+            "t": 7,
+            "at": [
+              -0.3031088913245535,
+              0.8160769515458675,
+              -1.395
+            ]
+          },
+          {
+            "t": 7.800000000000001,
+            "at": [
+              -8.572527594031472e-17,
+              0.9199999999999999,
+              -1.5
+            ]
+          }
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 0.5
+        },
+        "loop": [
+          3,
+          7.8
+        ]
+      }
+    },
+    {
+      "id": "wordButterfly",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BUTTERFLY",
+        "height": 0.39,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#ff9f43",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b3591a"
+      },
+      "position": "0 2.7 -4"
+    },
+    {
+      "id": "captionButterfly",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तितली रानी, तितली रानी,",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiButterfly",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तितली",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "titliClever",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "0 0.92 -1.5",
+      "scale": "3.2 3.2 3.2",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "flap",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.92,
+              -1.5
+            ]
+          },
+          {
+            "t": 2,
+            "at": [
+              1.2,
+              1.05,
+              -2.3
+            ]
+          },
+          {
+            "t": 2.8,
+            "at": [
+              1.25,
+              1,
+              -2.35
+            ]
+          },
+          {
+            "t": 3.3,
+            "at": [
+              1.3,
+              1.6,
+              -2.5
+            ]
+          },
+          {
+            "t": 4.3,
+            "at": [
+              1.6,
+              1.95,
+              -2.7
+            ]
+          },
+          {
+            "t": 5.3,
+            "at": [
+              1.6,
+              1.95,
+              -2.7
+            ]
+          },
+          {
+            "t": 6.1,
+            "at": [
+              1.8598076211353316,
+              2.0539230484541324,
+              -2.6100000000000003
+            ]
+          },
+          {
+            "t": 6.9,
+            "at": [
+              1.8598076211353316,
+              1.8460769515458673,
+              -2.43
+            ]
+          },
+          {
+            "t": 7.7,
+            "at": [
+              1.6,
+              1.95,
+              -2.3400000000000003
+            ]
+          },
+          {
+            "t": 8.5,
+            "at": [
+              1.3401923788646686,
+              2.0539230484541324,
+              -2.43
+            ]
+          },
+          {
+            "t": 9.3,
+            "at": [
+              1.3401923788646686,
+              1.8460769515458673,
+              -2.6100000000000003
+            ]
+          },
+          {
+            "t": 10.100000000000001,
+            "at": [
+              1.6,
+              1.95,
+              -2.7
+            ]
+          }
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 0.5
+        },
+        "loop": [
+          5.3,
+          10.1
+        ]
+      }
+    },
+    {
+      "id": "wordClever",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLEVER",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#7bd88f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#2f7a45"
+      },
+      "position": "0 2.7 -4"
+    },
+    {
+      "id": "captionClever",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बड़ी सयानी, बड़ी सयानी।",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiClever",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सयानी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "titliWings",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "1.6 1.95 -2.7",
+      "scale": "3.2 3.2 3.2",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "flap",
+            "fade": 0.3
+          },
+          {
+            "t": 1.8,
+            "move": "slow",
+            "fade": 0.4
+          },
+          {
+            "t": 5.3,
+            "move": "flap",
+            "fade": 0.2
+          },
+          {
+            "t": 6.5,
+            "move": "slow",
+            "fade": 0.4
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.6,
+              1.95,
+              -2.7
+            ]
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0.1,
+              1,
+              -1.35
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 50
+          },
+          {
+            "t": 5.3,
+            "at": [
+              0.1,
+              1,
+              -1.35
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 50
+          },
+          {
+            "t": 6.5,
+            "at": [
+              0.05,
+              0.79,
+              -2.05
+            ],
+            "stop": true,
+            "yaw": 125
+          },
+          {
+            "t": 12,
+            "at": [
+              0.05,
+              0.79,
+              -2.05
+            ],
+            "stop": true,
+            "yaw": 125
+          }
+        ],
+        "bob": {
+          "high": 0.02,
+          "every": 1
+        }
+      }
+    },
+    {
+      "id": "wordWings",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WINGS",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ff6fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#a3245f"
+      },
+      "position": "0 2.7 -4"
+    },
+    {
+      "id": "captionWings",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रंग-बिरंगे पंख तुम्हारे,",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiWings",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पंख",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "titliPretty",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "0.05 0.79 -2.05",
+      "scale": "3.2 3.2 3.2",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "slow",
+            "fade": 0.3
+          },
+          {
+            "t": 1.6,
+            "move": "flap",
+            "fade": 0.2
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              0.79,
+              -2.05
+            ],
+            "stop": true,
+            "yaw": 125
+          },
+          {
+            "t": 1.6,
+            "at": [
+              0.05,
+              0.79,
+              -2.05
+            ],
+            "stop": true,
+            "yaw": 125
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.5,
+              1.3,
+              -2.2
+            ]
+          },
+          {
+            "t": 3.6,
+            "at": [
+              1.2,
+              1.35,
+              -1.9
+            ]
+          },
+          {
+            "t": 4.6,
+            "at": [
+              1.2,
+              1.35,
+              -1.9
+            ]
+          },
+          {
+            "t": 5.3999999999999995,
+            "at": [
+              1.4598076211353315,
+              1.4539230484541328,
+              -1.8099999999999998
+            ]
+          },
+          {
+            "t": 6.199999999999999,
+            "at": [
+              1.4598076211353317,
+              1.2460769515458674,
+              -1.63
+            ]
+          },
+          {
+            "t": 7,
+            "at": [
+              1.2,
+              1.35,
+              -1.54
+            ]
+          },
+          {
+            "t": 7.8,
+            "at": [
+              0.9401923788646684,
+              1.4539230484541328,
+              -1.63
+            ]
+          },
+          {
+            "t": 8.6,
+            "at": [
+              0.9401923788646684,
+              1.2460769515458674,
+              -1.8099999999999998
+            ]
+          },
+          {
+            "t": 9.4,
+            "at": [
+              1.2,
+              1.35,
+              -1.9
+            ]
+          }
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 0.5
+        },
+        "loop": [
+          4.6,
+          9.4
+        ]
+      }
+    },
+    {
+      "id": "wordPretty",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PRETTY",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#c48bff",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#6b3fa0"
+      },
+      "position": "0 2.7 -4"
+    },
+    {
+      "id": "captionPretty",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लगते सबको प्यारे-प्यारे।",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiPretty",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "प्यारे",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "titliFlower",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "1.2 1.35 -1.9",
+      "scale": "3.2 3.2 3.2",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "flap",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.2,
+              1.35,
+              -1.9
+            ]
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -1.25,
+              1.18,
+              -2.55
+            ]
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.25,
+              1.02,
+              -2.55
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 40
+          },
+          {
+            "t": 3.2,
+            "at": [
+              -1.25,
+              1.02,
+              -2.55
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 40
+          },
+          {
+            "t": 4.4,
+            "at": [
+              1.16,
+              1.46,
+              -2.68
+            ]
+          },
+          {
+            "t": 5,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 40
+          },
+          {
+            "t": 6,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 40
+          },
+          {
+            "t": 7.2,
+            "at": [
+              0.05,
+              0.9500000000000001,
+              -2.05
+            ]
+          },
+          {
+            "t": 7.8,
+            "at": [
+              0.05,
+              0.79,
+              -2.05
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 40
+          },
+          {
+            "t": 8.8,
+            "at": [
+              0.05,
+              0.79,
+              -2.05
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 40
+          },
+          {
+            "t": 10.2,
+            "at": [
+              1.2,
+              1.35,
+              -1.9
+            ],
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 0.5
+        },
+        "loop": [
+          0,
+          10.2
+        ]
+      }
+    },
+    {
+      "id": "wordFlower",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FLOWER",
+        "height": 0.53,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#ffd23f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b88a00"
+      },
+      "position": "0 2.7 -4"
+    },
+    {
+      "id": "captionFlower",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फूल-फूल पर तुम मँडराती,",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiFlower",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फूल",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "titliNectar",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "1.2 1.35 -1.9",
+      "scale": "3.2 3.2 3.2",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "flap",
+            "fade": 0.3
+          },
+          {
+            "t": 2.5,
+            "move": "slow",
+            "fade": 0.4
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.2,
+              1.35,
+              -1.9
+            ]
+          },
+          {
+            "t": 1.8,
+            "at": [
+              1.16,
+              1.5,
+              -2.68
+            ]
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 40
+          },
+          {
+            "t": 3.2,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 38
+          },
+          {
+            "t": 3.9000000000000004,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 54
+          },
+          {
+            "t": 4.6,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 38
+          },
+          {
+            "t": 5.3,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 54
+          },
+          {
+            "t": 6,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 38
+          },
+          {
+            "t": 6.7,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 54
+          },
+          {
+            "t": 7.3999999999999995,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 38
+          },
+          {
+            "t": 12,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 40
+          }
+        ],
+        "bob": {
+          "high": 0,
+          "every": 1
+        }
+      }
+    },
+    {
+      "id": "wordNectar",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NECTAR",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffb347",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b8661a"
+      },
+      "position": "0 2.7 -4"
+    },
+    {
+      "id": "captionNectar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मीठा-मीठा रस पी जाती।",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiNectar",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रस",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.85",
+      "arrive": "pop"
+    },
+    {
+      "id": "titliTogether",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "1.16 1.3 -2.68",
+      "scale": "3.2 3.2 3.2",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "flap",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.16,
+              1.3,
+              -2.68
+            ],
+            "stop": true,
+            "yaw": 0,
+            "pitch": 40
+          },
+          {
+            "t": 1.6,
+            "at": [
+              0.6,
+              1.2,
+              -2.4
+            ]
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0,
+              1.12,
+              -2.4
+            ]
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.4949747468305832,
+              1.2400000000000002,
+              -2.27698484809835
+            ]
+          },
+          {
+            "t": 4.4,
+            "at": [
+              0.7,
+              1.12,
+              -1.98
+            ]
+          },
+          {
+            "t": 5.300000000000001,
+            "at": [
+              0.4949747468305833,
+              1,
+              -1.68301515190165
+            ]
+          },
+          {
+            "t": 6.2,
+            "at": [
+              8.572527594031472e-17,
+              1.12,
+              -1.56
+            ]
+          },
+          {
+            "t": 7.1,
+            "at": [
+              -0.4949747468305832,
+              1.2400000000000002,
+              -1.68301515190165
+            ]
+          },
+          {
+            "t": 8,
+            "at": [
+              -0.7,
+              1.12,
+              -1.9799999999999998
+            ]
+          },
+          {
+            "t": 8.9,
+            "at": [
+              -0.49497474683058335,
+              1,
+              -2.27698484809835
+            ]
+          },
+          {
+            "t": 9.8,
+            "at": [
+              -1.7145055188062944e-16,
+              1.12,
+              -2.4
+            ]
+          }
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 0.5
+        },
+        "loop": [
+          2.6,
+          9.8
+        ]
+      }
+    },
+    {
+      "id": "titliBye",
+      "model": "realbutterfly2",
+      "contact": false,
+      "position": "0 1.12 -2.4",
+      "scale": "3.2 3.2 3.2",
+      "perform": {
+        "moves": {
+          "flap": {
+            "clip": "metarig|2",
+            "speed": 1.4
+          },
+          "slow": {
+            "clip": "metarig|2",
+            "speed": 0.4
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "flap",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.12,
+              -2.4
+            ]
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.9,
+              1.35,
+              -2.3
+            ]
+          },
+          {
+            "t": 3,
+            "at": [
+              -1.35,
+              1.45,
+              -2.5
+            ]
+          },
+          {
+            "t": 3.9,
+            "at": [
+              -1.0318019484660537,
+              1.5699999999999998,
+              -2.420918830920368
+            ]
+          },
+          {
+            "t": 4.8,
+            "at": [
+              -0.9000000000000001,
+              1.45,
+              -2.23
+            ]
+          },
+          {
+            "t": 5.7,
+            "at": [
+              -1.0318019484660537,
+              1.33,
+              -2.039081169079632
+            ]
+          },
+          {
+            "t": 6.6,
+            "at": [
+              -1.35,
+              1.45,
+              -1.96
+            ]
+          },
+          {
+            "t": 7.5,
+            "at": [
+              -1.6681980515339465,
+              1.5699999999999998,
+              -2.039081169079632
+            ]
+          },
+          {
+            "t": 8.4,
+            "at": [
+              -1.8,
+              1.45,
+              -2.23
+            ]
+          },
+          {
+            "t": 9.3,
+            "at": [
+              -1.6681980515339465,
+              1.33,
+              -2.420918830920368
+            ]
+          },
+          {
+            "t": 10.2,
+            "at": [
+              -1.35,
+              1.45,
+              -2.5
+            ]
+          }
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 0.5
+        },
+        "loop": [
+          3,
+          10.2
+        ]
+      }
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.55,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#ffd23f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#b88a00"
+      },
+      "position": "0 2.7 -4"
+    },
+    {
+      "id": "captionBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा, तितली रानी!",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -3.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.84 -3.85",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10060,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: तितली रानी।",
+        "en": "Hello kids! Let's say a Hindi poem: Titli rani — the butterfly queen!",
+        "mr": "नमस्कार मुलांनो! चला, एक हिंदी कविता म्हणूया: तितली रानी — फुलपाखरा राणी!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ହିନ୍ଦୀ କବିତା କହିବା: तितली रानी — ପ୍ରଜାପତି ରାଣୀ!"
+      },
+      "audio": "hin-nur-kavita-titli-s01.mp3",
+      "show": [
+        "girlInValley",
+        "titliHello",
+        "wordTitle",
+        "captionTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "तितली रानी, तितली रानी,",
+        "en": "Titli rani, titli rani — Butterfly queen, butterfly queen,",
+        "mr": "तितली रानी, तितली रानी — फुलपाखरा राणी, फुलपाखरा राणी,",
+        "or": "तितली रानी, तितली रानी — ପ୍ରଜାପତି ରାଣୀ, ପ୍ରଜାପତି ରାଣୀ,"
+      },
+      "audio": "hin-nur-kavita-titli-s02.mp3",
+      "show": [
+        "girlInValley",
+        "titliButterfly",
+        "wordButterfly",
+        "captionButterfly",
+        "hindiButterfly"
+      ]
+    },
+    {
+      "duration": 7580,
+      "script": {
+        "hi": "बड़ी सयानी, बड़ी सयानी।",
+        "en": "Badi sayaani, badi sayaani — you are so clever, so clever.",
+        "mr": "बड़ी सयानी, बड़ी सयानी — तू किती हुशार, किती हुशार.",
+        "or": "बड़ी सयानी, बड़ी सयानी — ତୁମେ କେତେ ଚତୁର, କେତେ ଚତୁର।"
+      },
+      "audio": "hin-nur-kavita-titli-s03.mp3",
+      "show": [
+        "girlInValley",
+        "titliClever",
+        "wordClever",
+        "captionClever",
+        "hindiClever"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "रंग-बिरंगे पंख तुम्हारे,",
+        "en": "Rang birange pankh tumhaare — your wings are full of colours,",
+        "mr": "रंग-बिरंगे पंख तुम्हारे — तुझे पंख रंगीबेरंगी आहेत,",
+        "or": "रंग-बिरंगे पंख तुम्हारे — ତୁମ ଡେଣା ରଙ୍ଗବେରଙ୍ଗ,"
+      },
+      "audio": "hin-nur-kavita-titli-s04.mp3",
+      "show": [
+        "girlInValley",
+        "titliWings",
+        "wordWings",
+        "captionWings",
+        "hindiWings"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "लगते सबको प्यारे-प्यारे।",
+        "en": "Lagte sabko pyaare pyaare — and everyone thinks they are lovely.",
+        "mr": "लगते सबको प्यारे-प्यारे — ते सगळ्यांना खूप छान वाटतात.",
+        "or": "लगते सबको प्यारे-प्यारे — ସମସ୍ତଙ୍କୁ ବହୁତ ସୁନ୍ଦର ଲାଗେ।"
+      },
+      "audio": "hin-nur-kavita-titli-s05.mp3",
+      "show": [
+        "girlInValley",
+        "titliPretty",
+        "wordPretty",
+        "captionPretty",
+        "hindiPretty"
+      ]
+    },
+    {
+      "duration": 7580,
+      "script": {
+        "hi": "फूल-फूल पर तुम मँडराती,",
+        "en": "Phool phool par tum mandraati — you flutter from flower to flower,",
+        "mr": "फूल-फूल पर तुम मँडराती — तू फुलाफुलांवर भिरभिरतेस,",
+        "or": "फूल-फूल पर तुम मँडराती — ତୁମେ ଫୁଲରୁ ଫୁଲକୁ ଉଡ଼ିବୁଲ,"
+      },
+      "audio": "hin-nur-kavita-titli-s06.mp3",
+      "show": [
+        "girlInValley",
+        "titliFlower",
+        "wordFlower",
+        "captionFlower",
+        "hindiFlower"
+      ]
+    },
+    {
+      "duration": 16000,
+      "script": {
+        "hi": "मीठा-मीठा रस पी जाती।",
+        "en": "Meetha meetha ras pee jaati — and drink their sweet, sweet nectar.",
+        "mr": "मीठा-मीठा रस पी जाती — आणि गोड गोड मध पितेस.",
+        "or": "मीठा-मीठा रस पी जाती — ଆଉ ମିଠା ମିଠା ମହୁ ପିଅ।"
+      },
+      "audio": "hin-nur-kavita-titli-s07.mp3",
+      "show": [
+        "girlInValley",
+        "titliNectar",
+        "wordNectar",
+        "captionNectar",
+        "hindiNectar"
+      ]
+    },
+    {
+      "duration": 22220,
+      "script": {
+        "hi": "अब सब मिलकर बोलो! तितली रानी, तितली रानी, बड़ी सयानी, बड़ी सयानी। रंग-बिरंगे पंख तुम्हारे, लगते सबको प्यारे-प्यारे। फूल-फूल पर तुम मँडराती, मीठा-मीठा रस पी जाती।",
+        "en": "Now let's say it all together! Titli rani, titli rani, badi sayaani, badi sayaani. Rang birange pankh tumhaare, lagte sabko pyaare pyaare. Phool phool par tum mandraati, meetha meetha ras pee jaati.",
+        "mr": "आता सगळे मिळून म्हणूया! तितली रानी, तितली रानी, बड़ी सयानी, बड़ी सयानी। रंग-बिरंगे पंख तुम्हारे, लगते सबको प्यारे-प्यारे। फूल-फूल पर तुम मँडराती, मीठा-मीठा रस पी जाती।",
+        "or": "ଏବେ ସମସ୍ତେ ମିଶି କୁହ! तितली रानी, तितली रानी, बड़ी सयानी, बड़ी सयानी। रंग-बिरंगे पंख तुम्हारे, लगते सबको प्यारे-प्यारे। फूल-फूल पर तुम मँडराती, मीठा-मीठा रस पी जाती।"
+      },
+      "audio": "hin-nur-kavita-titli-s08.mp3",
+      "show": [
+        "girlInValley",
+        "titliTogether",
+        "captionVerse1",
+        "captionVerse2",
+        "captionVerse3"
+      ]
+    },
+    {
+      "duration": 32000,
+      "script": {
+        "hi": "शाबाश बच्चो! टाटा, तितली रानी!",
+        "en": "Well done, kids! Bye-bye, butterfly queen!",
+        "mr": "शाबास मुलांनो! टाटा, फुलपाखरा राणी!",
+        "or": "ବାଃ ପିଲାମାନେ! ଟାଟା, ପ୍ରଜାପତି ରାଣୀ!"
+      },
+      "audio": "hin-nur-kavita-titli-s09.mp3",
+      "show": [
+        "girlInValley",
+        "titliBye",
+        "wordBye",
+        "captionBye",
+        "hindiBye"
+      ]
+    }
+  ]
+}

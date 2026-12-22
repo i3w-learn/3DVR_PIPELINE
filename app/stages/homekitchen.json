@@ -1,0 +1,145 @@
+{
+  "id": "homekitchen",
+  "_comment": "An Indian home kitchen (रसोई), for the \"things in the kitchen\" lesson. A black granite platform along the back wall over wooden cupboards, white tiles with a blue band behind it, a steel sink under a barred window, a two-burner gas stove with the red cylinder in the open bay under it, a steel rack of plates, glasses and tins high on the wall, the matka on a brass ring at the end of the platform and the fridge beside it. The room is `homekitchen` (app/src/builders/homekitchen.js); `acts` is what happens in it on each step, in step order. Where everything stands is app/src/builders/kitchen-plan.js. WRITTEN BY tools/build/kitchenthings.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.55
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 30
+  },
+  "sun": {
+    "position": "-3.5 8 7.5",
+    "color": "#fff2dc",
+    "intensity": 1.9,
+    "_comment": "High, behind the child and to the left. The walls and the ceiling throw no shadow, so this is the light in the room: every pot on the platform throws a clear shadow back onto the granite and the tiles."
+  },
+  "light": {
+    "sky": "#f3efe6",
+    "ground": "#c9b89a",
+    "intensity": 0.55
+  },
+  "fog": {
+    "color": "#dfe5e8",
+    "near": 30,
+    "far": 110
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 6,
+    "mapSize": 2048,
+    "centre": "0 0.9 -1",
+    "contactLift": 0.01
+  },
+  "start": {
+    "position": "0 1.1 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "homekitchen",
+      "position": "0 0 0",
+      "params": {
+        "acts": "hello stove cooker rolling tawa thali matka glass fridge bye"
+      },
+      "contact": false
+    },
+    {
+      "model": "realmatka",
+      "position": "1.72 0.96 -1.26",
+      "rotation": "0 20 0",
+      "contact": false
+    },
+    {
+      "model": "realtap",
+      "position": "-2.35 0.89 -1.47",
+      "rotation": "0 0 0",
+      "scale": "0.8 0.8 0.8",
+      "contact": false
+    },
+    {
+      "model": "realwindow",
+      "position": "-2.35 1.22 -1.61",
+      "scale": "1.1 0.9 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realdoor",
+      "position": "1.2 0 2.76",
+      "rotation": "0 180 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realbucket",
+      "position": "-3.05 0 -0.62",
+      "rotation": "0 30 0",
+      "contact": false
+    },
+    {
+      "model": "realclock",
+      "position": "3.37 2.1 0.6",
+      "rotation": "0 -90 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "shelf",
+      "position": "-3.2 0 0.9",
+      "rotation": "0 90 0",
+      "params": {
+        "width": 1.5,
+        "height": 1.1,
+        "shelves": 3,
+        "contents": "vessels"
+      }
+    },
+    {
+      "model": "realwoodtable",
+      "position": "-1.6 0 2.05",
+      "rotation": "0 0 0",
+      "scale": "0.7 0.95 0.75",
+      "contact": false
+    },
+    {
+      "model": "realplasticchair",
+      "position": "-2.25 0 1.55",
+      "rotation": "0 160 0",
+      "contact": false
+    },
+    {
+      "model": "realplasticchair",
+      "position": "-0.95 0 1.5",
+      "rotation": "0 200 0",
+      "contact": false
+    },
+    {
+      "model": "realfruitbowl",
+      "position": "-1.6 0.76 2.05",
+      "scale": "0.45 0.45 0.45",
+      "contact": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "-6 0 -16",
+      "rotation": "0 0 0",
+      "scale": "0.7 0.7 0.7",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "14 0 -18",
+      "rotation": "0 -20 0",
+      "scale": "0.7 0.7 0.7",
+      "castShadow": false,
+      "contact": false
+    }
+  ]
+}

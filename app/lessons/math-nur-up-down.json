@@ -1,62 +1,454 @@
 {
   "id": "math-nur-up-down",
-  "template": "compare",
-  "stage": "classroom",
+  "template": "identify",
+  "stage": "sizepark",
+  "next": "math-nur-one-many",
+  "notes": "Up and down on the park lawn. \"Hello kids!\" first, under the two words. Then a kite up in the sky (UP), a ball down on the grass (DOWN), and the two together; then a pigeon up on a bird house, and a pigeon down on the lawn; then the title again, and the child is told to look up and to look down. UP is always orange and hangs high; DOWN is always purple and hangs low. A thing in the air throws its sun shadow far off on the lawn, which is how the child sees it is up. Everything is bigger than life (the pigeon three times), or it could not be seen. Words and layout both come from tools/build/updown.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 8,
+    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows at most a kite and a ball, or a bird house and two pigeons. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field. The eight together are under 6 MB, and this one park serves all the opposites lessons."
+  },
   "objects": [
     {
-      "id": "up",
-      "build": "counter",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.42
+        "char": "UP",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-3.300 1.920 -6.150"
+      "position": "-2.075 4.05 -6.6"
     },
     {
-      "id": "down",
-      "build": "counter",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#3d7ea6",
-        "size": 0.42
+        "char": "DOWN",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-2.200 0.000 -5.300"
+      "position": "0.995 4.05 -6.6"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर और नीचे",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.28 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "kiteHello",
+      "model": "realdiamondkite",
+      "position": "-2.7 1.3 -5.8",
+      "rotation": "0 15 0",
+      "scale": "2.25 2.25 2.25",
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 18
+      },
+      "contact": false
+    },
+    {
+      "id": "ballHello",
+      "model": "realsoccerball",
+      "position": "2.1 0 -4.2",
+      "rotation": "0 20 0",
+      "scale": "3.86 3.86 3.86",
+      "arrive": "pop",
+      "turn": 14
+    },
+    {
+      "id": "kite",
+      "model": "realdiamondkite",
+      "position": "0 1.8 -5.6",
+      "rotation": "0 15 0",
+      "scale": "2.25 2.25 2.25",
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 18
+      },
+      "contact": false
+    },
+    {
+      "id": "wordKite",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UP",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.52 -5.9"
+    },
+    {
+      "id": "hindiKite",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.88 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "ball",
+      "model": "realsoccerball",
+      "position": "0 0 -3.9",
+      "rotation": "0 20 0",
+      "scale": "3.86 3.86 3.86",
+      "arrive": "pop",
+      "turn": 14
+    },
+    {
+      "id": "wordBall",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOWN",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 1.769 -4.2"
+    },
+    {
+      "id": "hindiBall",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीचे",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.129 -4.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "kiteToo",
+      "model": "realdiamondkite",
+      "position": "-1.9 1.8 -5.6",
+      "rotation": "0 15 0",
+      "scale": "2.25 2.25 2.25",
+      "arrive": "pop",
+      "turn": {
+        "period": 7,
+        "swing": 18
+      },
+      "contact": false
+    },
+    {
+      "id": "wordKiteToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UP",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.9 4.52 -5.9"
+    },
+    {
+      "id": "hindiKiteToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-1.9 3.88 -5.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "ballToo",
+      "model": "realsoccerball",
+      "position": "1.7 0 -4",
+      "rotation": "0 20 0",
+      "scale": "3.86 3.86 3.86",
+      "arrive": "pop",
+      "turn": 14
+    },
+    {
+      "id": "wordBallToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOWN",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.7 1.769 -4.3"
+    },
+    {
+      "id": "hindiBallToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीचे",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "1.7 1.129 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "birdhouse",
+      "model": "realbirdtable",
+      "position": "-1.7 0 -5.2",
+      "rotation": "0 20 0",
+      "scale": "1.5 1.5 1.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "pigeonUp",
+      "model": "realpigeon2",
+      "position": "-1.7 2.4 -5.2",
+      "rotation": "0 60 0",
+      "scale": "3.33 3.33 3.33",
+      "arrive": "pop",
+      "contact": false,
+      "clip": "Animation"
+    },
+    {
+      "id": "wordPigeonUp",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UP",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.7 4.319 -5.5"
+    },
+    {
+      "id": "hindiPigeonUp",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-1.7 3.679 -5.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "pigeonDown",
+      "model": "realpigeon2",
+      "position": "1.6 0 -3.8",
+      "rotation": "0 -60 0",
+      "scale": "3.33 3.33 3.33",
+      "arrive": "pop",
+      "clip": "Animation"
+    },
+    {
+      "id": "wordPigeonDown",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOWN",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.6 1.919 -4.1"
+    },
+    {
+      "id": "hindiPigeonDown",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नीचे",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "1.6 1.279 -4.1",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "highlight": "up",
-      "duration": 7000,
+      "duration": 6500,
       "script": {
-        "hi": "लाल गेंद ऊपर है — अलमारी के ऊपर।",
-        "en": "The red ball is up — on top of the cupboard.",
-        "mr": "लाल चेंडू वर आहे — कपाटाच्या वर.",
-        "or": "ନାଲି ବଲ ଉପରେ ଅଛି — ଆଲମାରି ଉପରେ।"
+        "hi": "नमस्ते बच्चो! आज हम ऊपर और नीचे सीखेंगे।",
+        "en": "Hello kids! Today we will learn up and down.",
+        "mr": "नमस्ते मुलांनो! आज आपण वर आणि खाली शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଉପର ଓ ତଳ ଶିଖିବା।"
       },
-      "audio": "math-nur-up-down-s01.mp3"
+      "audio": "math-nur-up-down-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "kiteHello",
+        "ballHello"
+      ]
     },
     {
-      "highlight": "down",
-      "against": "up",
-      "duration": 7000,
+      "duration": 6000,
       "script": {
-        "hi": "नीली गेंद नीचे है — फ़र्श पर।",
-        "en": "The blue ball is down — on the floor.",
-        "mr": "निळा चेंडू खाली आहे — जमिनीवर.",
-        "or": "ନୀଳ ବଲ ତଳେ ଅଛି — ଚଟାଣ ଉପରେ।"
+        "hi": "पतंग ऊपर आसमान में है।",
+        "en": "The kite is up in the sky.",
+        "mr": "पतंग वर आकाशात आहे.",
+        "or": "ଗୁଡ଼ି ଉପରେ ଆକାଶରେ ଅଛି।"
       },
-      "audio": "math-nur-up-down-s02.mp3"
+      "audio": "math-nur-up-down-s02.mp3",
+      "show": [
+        "kite",
+        "wordKite",
+        "hindiKite"
+      ]
     },
     {
-      "duration": 8500,
+      "duration": 6000,
       "script": {
-        "hi": "पंखा ऊपर है। चटाई नीचे है।",
-        "en": "Look up — the fan is up. Look down — the mats are down.",
-        "mr": "वर बघा — पंखा वर आहे. खाली बघा — चटया खाली आहेत.",
-        "or": "ଉପରକୁ ଦେଖ — ପଙ୍ଖା ଉପରେ ଅଛି। ତଳକୁ ଦେଖ — ମସିଣା ତଳେ ଅଛି।"
+        "hi": "गेंद नीचे घास पर है।",
+        "en": "The ball is down on the grass.",
+        "mr": "चेंडू खाली गवतावर आहे.",
+        "or": "ବଲ ତଳେ ଘାସ ଉପରେ ଅଛି।"
       },
-      "audio": "math-nur-up-down-s03.mp3"
+      "audio": "math-nur-up-down-s03.mp3",
+      "show": [
+        "ball",
+        "wordBall",
+        "hindiBall"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "पतंग ऊपर है। गेंद नीचे है।",
+        "en": "The kite is up. The ball is down.",
+        "mr": "पतंग वर आहे. चेंडू खाली आहे.",
+        "or": "ଗୁଡ଼ି ଉପରେ ଅଛି। ବଲ ତଳେ ଅଛି।"
+      },
+      "audio": "math-nur-up-down-s04.mp3",
+      "show": [
+        "kiteToo",
+        "wordKiteToo",
+        "hindiKiteToo",
+        "ballToo",
+        "wordBallToo",
+        "hindiBallToo"
+      ]
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "यह कबूतर ऊपर है।",
+        "en": "This pigeon is up.",
+        "mr": "हे कबूतर वर आहे.",
+        "or": "ଏହି ପାରା ଉପରେ ଅଛି।"
+      },
+      "audio": "math-nur-up-down-s05.mp3",
+      "show": [
+        "birdhouse",
+        "pigeonUp",
+        "wordPigeonUp",
+        "hindiPigeonUp"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "और यह कबूतर नीचे है।",
+        "en": "And this pigeon is down.",
+        "mr": "आणि हे कबूतर खाली आहे.",
+        "or": "ଆଉ ଏହି ପାରା ତଳେ ଅଛି।"
+      },
+      "audio": "math-nur-up-down-s06.mp3",
+      "show": [
+        "birdhouse",
+        "pigeonUp",
+        "wordPigeonUp",
+        "hindiPigeonUp",
+        "pigeonDown",
+        "wordPigeonDown",
+        "hindiPigeonDown"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "ऊपर, और नीचे। अब ऊपर देखो। ऊपर क्या है? अब नीचे देखो। नीचे क्या है?",
+        "en": "Up, and down. Now look up. What is up? Now look down. What is down?",
+        "mr": "वर, आणि खाली. आता वर बघा. वर काय आहे? आता खाली बघा. खाली काय आहे?",
+        "or": "ଉପର, ଆଉ ତଳ। ଏବେ ଉପରକୁ ଦେଖ। ଉପରେ କ'ଣ ଅଛି? ଏବେ ତଳକୁ ଦେଖ। ତଳେ କ'ଣ ଅଛି?"
+      },
+      "audio": "math-nur-up-down-s07.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "kiteHello",
+        "ballHello"
+      ]
     }
   ]
 }

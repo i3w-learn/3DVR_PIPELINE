@@ -1,119 +1,723 @@
 {
   "id": "evs-lkg-market",
   "template": "identify",
-  "stage": "street",
+  "stage": "bazaar",
+  "notes": "A village market with two shops: the fruit shop to the child's left and the vegetable shop to their right, each with its own table. \"Hello kids! This is the market.\" first, with the title over the lane between them. Then the fruit shop, and apples, bananas and oranges, three of each on the fruit shop's table; then the vegetable shop, and tomatoes, brinjals and cabbages on the vegetable shop's table. Each has its name over it in solid letters and in Hindi. The other shop's table keeps its bowl of fruit or its basket of vegetables on it meanwhile, and the two small shops either side of the child keep their oranges and pumpkins. Words and layout both come from tools/build/market.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 6,
+    "why": "Three each of six fruits and vegetables, a bowl of fruit and a basket of vegetables are placed, but a step shows three things and the bowl or the basket (and the few oranges and pumpkins on the side tables); the checker counts them all at once, and twice over because the market has sun shadows. Six models stand in the market (table, stall, fruit cart, vegetable rack, sunshade, palm) where a place is allowed four: the lesson is about two shops that sell different things, so the fruit shop needs its cart and the vegetable shop its rack. The six together are under 3 MB, and four of them are the fruit market's own."
+  },
   "objects": [
     {
-      "id": "fruitstall",
-      "build": "stall",
-      "params": {
-        "awning": "#c8402f",
-        "goods": "#e8872b, #d9433a",
-        "seed": 5
-      },
-      "position": "-1.600 0.000 -2.500",
-      "name": {
-        "en": "Fruit shop",
-        "hi": "फल की दुकान"
-      },
-      "ring": 1.5
+      "id": "bowl",
+      "model": "realfruitbowl",
+      "position": "-2.1 0.88 -4.2",
+      "scale": "3.65 3.65 3.65"
     },
     {
-      "id": "vegstall",
-      "build": "stall",
-      "params": {
-        "awning": "#2f7a5a",
-        "goods": "#7fae3e, #8a4fa0",
-        "seed": 6
-      },
-      "position": "1.600 0.000 -2.500",
-      "name": {
-        "en": "Vegetable shop",
-        "hi": "सब्ज़ी की दुकान"
-      },
-      "ring": 1.5
+      "id": "basket",
+      "model": "realbasketlight",
+      "position": "2.1 0.88 -4.2",
+      "scale": "4.5 4.5 4.5"
     },
     {
-      "id": "apple",
-      "model": "realapple",
-      "position": "-2.200 0.890 -2.050",
-      "scale": "1.600 1.600 1.600",
-      "ring": 0.067,
-      "name": {
-        "en": "Apple",
-        "hi": "सेब"
-      }
-    },
-    {
-      "id": "banana",
-      "model": "realbanana",
-      "position": "-1.600 0.890 -2.050",
-      "scale": "1.600 1.600 1.600",
-      "ring": 0.182,
-      "rotation": "0 0 0",
-      "name": {
-        "en": "Banana",
-        "hi": "केला"
-      }
-    },
-    {
-      "id": "orange",
-      "model": "realorange",
-      "position": "-1.000 0.890 -2.050",
-      "scale": "1.600 1.600 1.600",
-      "ring": 0.088,
-      "name": {
-        "en": "Orange",
-        "hi": "संतरा"
-      }
-    },
-    {
-      "id": "tomato",
-      "model": "realtomato",
-      "position": "1.000 0.890 -2.050",
-      "scale": "1.600 1.600 1.600",
-      "ring": 0.068,
-      "name": {
-        "en": "Tomato",
-        "hi": "टमाटर"
-      }
-    },
-    {
-      "id": "brinjal",
-      "model": "realbrinjal",
-      "position": "1.600 0.890 -2.050",
-      "scale": "1.600 1.600 1.600",
-      "ring": 0.24,
-      "name": {
-        "en": "Brinjal",
-        "hi": "बैंगन"
-      }
-    },
-    {
-      "id": "cabbage",
+      "id": "basketCabbage",
       "model": "realcabbage",
-      "position": "2.200 0.890 -2.050",
-      "scale": "1.424 1.424 1.424",
-      "ring": 0.196,
-      "name": {
-        "en": "Cabbage",
-        "hi": "पत्तागोभी"
-      }
+      "contact": false,
+      "position": "2.14 1.465 -4.33",
+      "scale": "3.144 3.144 3.144"
+    },
+    {
+      "id": "basketPumpkin",
+      "model": "realpumpkin",
+      "contact": false,
+      "position": "1.74 1.505 -4.11",
+      "scale": "2.4 2.4 2.4"
+    },
+    {
+      "id": "basketBrinjal",
+      "model": "realbrinjal2",
+      "contact": false,
+      "position": "2.51 1.375 -4.31",
+      "scale": "4 4 4",
+      "rotation": "0 0 -22"
+    },
+    {
+      "id": "basketCarrot",
+      "model": "realcarrot2",
+      "contact": false,
+      "position": "1.78 1.395 -4.47",
+      "scale": "4.5 4.5 4.5",
+      "rotation": "0 0 24"
+    },
+    {
+      "id": "basketTomato",
+      "model": "realtomato2",
+      "contact": false,
+      "position": "2.39 1.625 -3.97",
+      "scale": "2.979 2.979 2.979"
+    },
+    {
+      "id": "basketOnion",
+      "model": "realredonion",
+      "contact": false,
+      "position": "2.03 1.595 -3.88",
+      "scale": "5.25 5.25 5.25"
+    },
+    {
+      "id": "leftStock1",
+      "model": "realorange",
+      "position": "-5.87 0.88 2.309",
+      "scale": "5.4 5.4 5.4",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "leftStock2",
+      "model": "realorange",
+      "position": "-5.735 0.88 1.804",
+      "scale": "5.4 5.4 5.4",
+      "rotation": "0 140 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "leftStock3",
+      "model": "realorange",
+      "position": "-5.6 0.88 1.3",
+      "scale": "5.4 5.4 5.4",
+      "rotation": "0 -75 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "leftStock4",
+      "model": "realorange",
+      "position": "-5.465 0.88 0.796",
+      "scale": "5.4 5.4 5.4",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "leftStock5",
+      "model": "realorange",
+      "position": "-5.33 0.88 0.291",
+      "scale": "5.4 5.4 5.4",
+      "rotation": "0 140 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "rightStock1",
+      "model": "realpumpkin",
+      "position": "5.33 0.88 0.291",
+      "scale": "2.45 2.45 2.45",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "rightStock2",
+      "model": "realredonion",
+      "position": "5.465 0.88 0.796",
+      "scale": "5 5 5",
+      "rotation": "0 140 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "rightStock3",
+      "model": "realpumpkin",
+      "position": "5.6 0.88 1.3",
+      "scale": "2.45 2.45 2.45",
+      "rotation": "0 -75 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "rightStock4",
+      "model": "realredonion",
+      "position": "5.735 0.88 1.804",
+      "scale": "5 5 5",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "rightStock5",
+      "model": "realpumpkin",
+      "position": "5.87 0.88 2.309",
+      "scale": "2.45 2.45 2.45",
+      "rotation": "0 140 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MARKET",
+        "height": 0.8,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#b5173f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.75 -5.4"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाज़ार",
+        "height": 0.58,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFruitPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FRUIT",
+        "height": 0.57,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#d9682b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-3.5 3.5 -4.6"
+    },
+    {
+      "id": "wordFruit",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHOP",
+        "height": 0.57,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#d9682b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.648 3.5 -4.6"
+    },
+    {
+      "id": "hindiFruit",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फल की दुकान",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-2.1 2.78 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordApple",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "APPLES",
+        "height": 0.62,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.1 3.5 -4.6"
+    },
+    {
+      "id": "hindiApple",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सेब",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-2.1 2.78 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "apple1",
+      "model": "realapple",
+      "position": "-2.469 0.88 -4.2",
+      "scale": "10.75 10.75 10.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.6
+      },
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "apple2",
+      "model": "realapple",
+      "position": "-1.731 0.88 -4.2",
+      "scale": "10.75 10.75 10.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.5,
+        "duration": 0.8
+      },
+      "rotation": "0 140 0"
+    },
+    {
+      "id": "apple3",
+      "model": "realapple",
+      "position": "-2.1 1.568 -4.2",
+      "scale": "10.75 10.75 10.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.9,
+        "duration": 1
+      },
+      "rotation": "0 -75 0",
+      "contact": false
+    },
+    {
+      "id": "wordBanana",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BANANAS",
+        "height": 0.56,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.1 3.5 -4.6"
+    },
+    {
+      "id": "hindiBanana",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "केले",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-2.1 2.78 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "banana1",
+      "model": "realbanana",
+      "position": "-2.598 1.21 -4.2",
+      "scale": "5.35 5.35 5.35",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.6
+      },
+      "rotation": "65 0 0",
+      "contact": false
+    },
+    {
+      "id": "banana2",
+      "model": "realbanana",
+      "position": "-1.602 1.21 -4.2",
+      "scale": "5.35 5.35 5.35",
+      "arrive": {
+        "how": "fall",
+        "from": 1.5,
+        "duration": 0.8
+      },
+      "rotation": "65 0 0",
+      "contact": false
+    },
+    {
+      "id": "banana3",
+      "model": "realbanana",
+      "position": "-2.1 1.398 -4.2",
+      "scale": "5.35 5.35 5.35",
+      "arrive": {
+        "how": "fall",
+        "from": 1.9,
+        "duration": 1
+      },
+      "rotation": "65 0 0",
+      "contact": false
+    },
+    {
+      "id": "wordOrange",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ORANGES",
+        "height": 0.56,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.1 3.5 -4.6"
+    },
+    {
+      "id": "hindiOrange",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "संतरे",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "-2.1 2.78 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange1",
+      "model": "realorange",
+      "position": "-2.52 0.88 -4.2",
+      "scale": "9.75 9.75 9.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.6
+      },
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "orange2",
+      "model": "realorange",
+      "position": "-1.68 0.88 -4.2",
+      "scale": "9.75 9.75 9.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.5,
+        "duration": 0.8
+      },
+      "rotation": "0 140 0"
+    },
+    {
+      "id": "orange3",
+      "model": "realorange",
+      "position": "-2.1 1.426 -4.2",
+      "scale": "9.75 9.75 9.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.9,
+        "duration": 1
+      },
+      "rotation": "0 -75 0",
+      "contact": false
+    },
+    {
+      "id": "wordVegPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "VEGETABLE",
+        "height": 0.4,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#2f8f1f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.097 3.5 -4.6"
+    },
+    {
+      "id": "wordVeg",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHOP",
+        "height": 0.4,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#2f8f1f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3.937 3.5 -4.6"
+    },
+    {
+      "id": "hindiVeg",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सब्ज़ी की दुकान",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "2.1 2.78 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTomato",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TOMATOES",
+        "height": 0.48,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.1 3.5 -4.6"
+    },
+    {
+      "id": "hindiTomato",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टमाटर",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "2.1 2.78 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "tomato1",
+      "model": "realtomato2",
+      "position": "1.622 0.88 -4.2",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.6
+      },
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "tomato2",
+      "model": "realtomato2",
+      "position": "2.578 0.88 -4.2",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.5,
+        "duration": 0.8
+      },
+      "rotation": "0 140 0"
+    },
+    {
+      "id": "tomato3",
+      "model": "realtomato2",
+      "position": "2.1 1.36 -4.2",
+      "scale": "7.5 7.5 7.5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.9,
+        "duration": 1
+      },
+      "rotation": "0 -75 0",
+      "contact": false
+    },
+    {
+      "id": "wordBrinjal",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BRINJALS",
+        "height": 0.56,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.1 3.5 -4.6"
+    },
+    {
+      "id": "hindiBrinjal",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंगन",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "2.1 2.78 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "brinjal1",
+      "model": "realbrinjal2",
+      "position": "1.51 0.88 -4.2",
+      "scale": "6.75 6.75 6.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.6
+      },
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "brinjal2",
+      "model": "realbrinjal2",
+      "position": "2.1 0.88 -4.2",
+      "scale": "6.75 6.75 6.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.5,
+        "duration": 0.8
+      },
+      "rotation": "0 140 0"
+    },
+    {
+      "id": "brinjal3",
+      "model": "realbrinjal2",
+      "position": "2.69 0.88 -4.2",
+      "scale": "6.75 6.75 6.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.9,
+        "duration": 1
+      },
+      "rotation": "0 -75 0"
+    },
+    {
+      "id": "wordCabbage",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CABBAGES",
+        "height": 0.48,
+        "depth": 0.1,
+        "drop": 3,
+        "color": "#5a9a1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.1 3.5 -4.6"
+    },
+    {
+      "id": "hindiCabbage",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पत्तागोभी",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "2.1 2.78 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "cabbage1",
+      "model": "realcabbage",
+      "position": "1.651 0.88 -4.2",
+      "scale": "4.15 4.15 4.15",
+      "arrive": {
+        "how": "fall",
+        "from": 1.2,
+        "duration": 0.6
+      },
+      "rotation": "0 0 0"
+    },
+    {
+      "id": "cabbage2",
+      "model": "realcabbage",
+      "position": "2.549 0.88 -4.2",
+      "scale": "4.15 4.15 4.15",
+      "arrive": {
+        "how": "fall",
+        "from": 1.5,
+        "duration": 0.8
+      },
+      "rotation": "0 140 0"
+    },
+    {
+      "id": "cabbage3",
+      "model": "realcabbage",
+      "position": "2.1 1.411 -4.2",
+      "scale": "4.15 4.15 4.15",
+      "arrive": {
+        "how": "fall",
+        "from": 1.9,
+        "duration": 1
+      },
+      "rotation": "0 -75 0",
+      "contact": false
     }
   ],
   "steps": [
     {
-      "duration": 8000,
+      "duration": 9000,
       "script": {
-        "hi": "यह बाज़ार है। यहाँ हम चीज़ें ख़रीदते हैं।",
-        "en": "This is the market. This is where we buy things.",
-        "mr": "हा बाजार आहे. इथे आपण वस्तू विकत घेतो.",
-        "or": "ଏହା ବଜାର। ଏଠି ଆମେ ଜିନିଷ କିଣୁ।"
+        "hi": "नमस्ते बच्चो! यह बाज़ार है। यहाँ हम चीज़ें ख़रीदते हैं।",
+        "en": "Hello kids! This is the market. This is where we buy things.",
+        "mr": "नमस्ते मुलांनो! हा बाजार आहे. इथे आपण वस्तू विकत घेतो.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଏହା ବଜାର। ଏଠି ଆମେ ଜିନିଷ କିଣୁ।"
       },
-      "audio": "evs-lkg-market-s01.mp3"
+      "audio": "evs-lkg-market-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello",
+        "bowl",
+        "basket",
+        "basketCabbage",
+        "basketPumpkin",
+        "basketBrinjal",
+        "basketCarrot",
+        "basketTomato",
+        "basketOnion",
+        "leftStock1",
+        "leftStock2",
+        "leftStock3",
+        "leftStock4",
+        "leftStock5",
+        "rightStock1",
+        "rightStock2",
+        "rightStock3",
+        "rightStock4",
+        "rightStock5"
+      ]
     },
     {
-      "highlight": "fruitstall",
       "duration": 7000,
       "script": {
         "hi": "यह फल की दुकान है।",
@@ -121,10 +725,32 @@
         "mr": "हे फळांचं दुकान आहे.",
         "or": "ଏହା ଫଳ ଦୋକାନ।"
       },
-      "audio": "evs-lkg-market-s02.mp3"
+      "audio": "evs-lkg-market-s02.mp3",
+      "show": [
+        "wordFruitPart1",
+        "wordFruit",
+        "hindiFruit",
+        "bowl",
+        "basket",
+        "basketCabbage",
+        "basketPumpkin",
+        "basketBrinjal",
+        "basketCarrot",
+        "basketTomato",
+        "basketOnion",
+        "leftStock1",
+        "leftStock2",
+        "leftStock3",
+        "leftStock4",
+        "leftStock5",
+        "rightStock1",
+        "rightStock2",
+        "rightStock3",
+        "rightStock4",
+        "rightStock5"
+      ]
     },
     {
-      "highlight": "apple",
       "duration": 6000,
       "script": {
         "hi": "यहाँ सेब मिलते हैं…",
@@ -132,10 +758,33 @@
         "mr": "इथे सफरचंदं मिळतात…",
         "or": "ଏଠି ସେଓ ମିଳେ…"
       },
-      "audio": "evs-lkg-market-s03.mp3"
+      "audio": "evs-lkg-market-s03.mp3",
+      "show": [
+        "wordApple",
+        "hindiApple",
+        "apple1",
+        "apple2",
+        "apple3",
+        "basket",
+        "basketCabbage",
+        "basketPumpkin",
+        "basketBrinjal",
+        "basketCarrot",
+        "basketTomato",
+        "basketOnion",
+        "leftStock1",
+        "leftStock2",
+        "leftStock3",
+        "leftStock4",
+        "leftStock5",
+        "rightStock1",
+        "rightStock2",
+        "rightStock3",
+        "rightStock4",
+        "rightStock5"
+      ]
     },
     {
-      "highlight": "banana",
       "duration": 6000,
       "script": {
         "hi": "…केले…",
@@ -143,10 +792,33 @@
         "mr": "…केळी…",
         "or": "…କଦଳୀ…"
       },
-      "audio": "evs-lkg-market-s04.mp3"
+      "audio": "evs-lkg-market-s04.mp3",
+      "show": [
+        "wordBanana",
+        "hindiBanana",
+        "banana1",
+        "banana2",
+        "banana3",
+        "basket",
+        "basketCabbage",
+        "basketPumpkin",
+        "basketBrinjal",
+        "basketCarrot",
+        "basketTomato",
+        "basketOnion",
+        "leftStock1",
+        "leftStock2",
+        "leftStock3",
+        "leftStock4",
+        "leftStock5",
+        "rightStock1",
+        "rightStock2",
+        "rightStock3",
+        "rightStock4",
+        "rightStock5"
+      ]
     },
     {
-      "highlight": "orange",
       "duration": 6000,
       "script": {
         "hi": "…और संतरे।",
@@ -154,10 +826,33 @@
         "mr": "…आणि संत्री.",
         "or": "…ଆଉ କମଳା।"
       },
-      "audio": "evs-lkg-market-s05.mp3"
+      "audio": "evs-lkg-market-s05.mp3",
+      "show": [
+        "wordOrange",
+        "hindiOrange",
+        "orange1",
+        "orange2",
+        "orange3",
+        "basket",
+        "basketCabbage",
+        "basketPumpkin",
+        "basketBrinjal",
+        "basketCarrot",
+        "basketTomato",
+        "basketOnion",
+        "leftStock1",
+        "leftStock2",
+        "leftStock3",
+        "leftStock4",
+        "leftStock5",
+        "rightStock1",
+        "rightStock2",
+        "rightStock3",
+        "rightStock4",
+        "rightStock5"
+      ]
     },
     {
-      "highlight": "vegstall",
       "duration": 7000,
       "script": {
         "hi": "यह सब्ज़ी की दुकान है।",
@@ -165,10 +860,32 @@
         "mr": "हे भाजीचं दुकान आहे.",
         "or": "ଏହା ପରିବା ଦୋକାନ।"
       },
-      "audio": "evs-lkg-market-s06.mp3"
+      "audio": "evs-lkg-market-s06.mp3",
+      "show": [
+        "wordVegPart1",
+        "wordVeg",
+        "hindiVeg",
+        "basket",
+        "basketCabbage",
+        "basketPumpkin",
+        "basketBrinjal",
+        "basketCarrot",
+        "basketTomato",
+        "basketOnion",
+        "bowl",
+        "leftStock1",
+        "leftStock2",
+        "leftStock3",
+        "leftStock4",
+        "leftStock5",
+        "rightStock1",
+        "rightStock2",
+        "rightStock3",
+        "rightStock4",
+        "rightStock5"
+      ]
     },
     {
-      "highlight": "tomato",
       "duration": 6000,
       "script": {
         "hi": "यहाँ टमाटर…",
@@ -176,10 +893,27 @@
         "mr": "इथे टोमॅटो…",
         "or": "ଏଠି ଟମାଟୋ…"
       },
-      "audio": "evs-lkg-market-s07.mp3"
+      "audio": "evs-lkg-market-s07.mp3",
+      "show": [
+        "wordTomato",
+        "hindiTomato",
+        "tomato1",
+        "tomato2",
+        "tomato3",
+        "bowl",
+        "leftStock1",
+        "leftStock2",
+        "leftStock3",
+        "leftStock4",
+        "leftStock5",
+        "rightStock1",
+        "rightStock2",
+        "rightStock3",
+        "rightStock4",
+        "rightStock5"
+      ]
     },
     {
-      "highlight": "brinjal",
       "duration": 6000,
       "script": {
         "hi": "…बैंगन…",
@@ -187,10 +921,27 @@
         "mr": "…वांगी…",
         "or": "…ବାଇଗଣ…"
       },
-      "audio": "evs-lkg-market-s08.mp3"
+      "audio": "evs-lkg-market-s08.mp3",
+      "show": [
+        "wordBrinjal",
+        "hindiBrinjal",
+        "brinjal1",
+        "brinjal2",
+        "brinjal3",
+        "bowl",
+        "leftStock1",
+        "leftStock2",
+        "leftStock3",
+        "leftStock4",
+        "leftStock5",
+        "rightStock1",
+        "rightStock2",
+        "rightStock3",
+        "rightStock4",
+        "rightStock5"
+      ]
     },
     {
-      "highlight": "cabbage",
       "duration": 6000,
       "script": {
         "hi": "…और पत्तागोभी मिलती है।",
@@ -198,7 +949,25 @@
         "mr": "…आणि कोबी मिळतो.",
         "or": "…ଆଉ ବନ୍ଧାକୋବି ମିଳେ।"
       },
-      "audio": "evs-lkg-market-s09.mp3"
+      "audio": "evs-lkg-market-s09.mp3",
+      "show": [
+        "wordCabbage",
+        "hindiCabbage",
+        "cabbage1",
+        "cabbage2",
+        "cabbage3",
+        "bowl",
+        "leftStock1",
+        "leftStock2",
+        "leftStock3",
+        "leftStock4",
+        "leftStock5",
+        "rightStock1",
+        "rightStock2",
+        "rightStock3",
+        "rightStock4",
+        "rightStock5"
+      ]
     }
   ]
 }

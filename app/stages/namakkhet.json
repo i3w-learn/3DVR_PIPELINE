@@ -1,0 +1,172 @@
+{
+  "id": "namakkhet",
+  "_comment": "Salt pans by a creek on a windy coast (नमक के खेत): the place the air-around-us lesson is taught in. The child stands on sand; in front, a grid of salt pans (some still water, some dried white) between earth bunds, with heaps of raked salt; beyond them a creek, and on its far shore palms and three windmills. Near on the left, a wind sock on a pole and a neem tree; near on the right, a washing line with clothes on it; salt workers' huts and palms round about. The wind blows from the child's left to the right, all the time: the clothes, the wind sock, the leaves and the windmills, and the children with a kite, a pinwheel and a balloon, are `airlife` (app/src/builders/airlife.js); `acts` is what happens, in step order. Where everything stands is `airPlan` in app/src/builders/air-plan.js. WRITTEN BY tools/build/airaround.js: change the place there, not here.",
+  "sky": {
+    "hdri": "beach.jpg",
+    "intensity": 0.85,
+    "turn": 0
+  },
+  "ground": {
+    "color": "sand_color.jpg",
+    "normal": "sand_normal.jpg",
+    "rough": "sand_rough.jpg",
+    "ao": "sand_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "11 8 12",
+    "color": "#fff0d6",
+    "intensity": 2.35,
+    "_comment": "Where the sky image has its sun: low, behind and to the child's right. Every child, pole, heap and cloth throws a clear dark shadow forward and to the left, across the pale sand and the white salt."
+  },
+  "light": {
+    "sky": "#d9e8f2",
+    "ground": "#d6c9ad",
+    "intensity": 0.26
+  },
+  "fog": {
+    "color": "#e4e6e2",
+    "near": 70,
+    "far": 240
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 16,
+    "mapSize": 3072,
+    "centre": "0 0 -4",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.15 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "airlife",
+      "position": "0 0 0",
+      "params": {
+        "acts": "hello wind kite pinwheel clothes leaves windmill sailboat balloon breathe bye"
+      },
+      "contact": false
+    },
+    {
+      "build": "waterbody",
+      "position": "0 0 -42",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "river",
+        "length": 300,
+        "width": 44,
+        "color": "#3f7f8c",
+        "flow": 0.05,
+        "mud": "#8a7c64",
+        "swell": 0.06
+      }
+    },
+    {
+      "model": "realneem",
+      "position": "-6.2 0 -8.6",
+      "rotation": "0 20 0",
+      "contact": false,
+      "scale": "0.813 0.813 0.813"
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "-10.5 0 -3.5",
+      "rotation": "0 80 0",
+      "contact": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "11.5 0 -2",
+      "rotation": "0 -95 0",
+      "contact": false,
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "-6.5 0 8.5",
+      "rotation": "0 170 0",
+      "contact": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "6 0 9.5",
+      "rotation": "0 185 0",
+      "contact": false,
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "model": "realpalm",
+      "position": "-8.6 0 2.8",
+      "rotation": "0 10 0",
+      "contact": false
+    },
+    {
+      "model": "realpalm",
+      "position": "9 0 -6.5",
+      "rotation": "0 60 0",
+      "contact": false,
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realpalm",
+      "position": "3.2 0 12",
+      "rotation": "0 120 0",
+      "contact": false,
+      "scale": "0.95 0.95 0.95"
+    },
+    {
+      "model": "realpalm",
+      "position": "-12.5 0 -12",
+      "rotation": "0 200 0",
+      "contact": false,
+      "scale": "1.05 1.05 1.05"
+    },
+    {
+      "model": "realcharpai",
+      "position": "7.6 0 -2.6",
+      "rotation": "0 -70 0",
+      "contact": false
+    },
+    {
+      "model": "realboat",
+      "position": "-8.5 0 -19",
+      "rotation": "0 75 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realpalmfar",
+      "position": "-40 0 -66",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realpalmfar",
+      "position": "-18 0 -68",
+      "rotation": "0 40 0",
+      "contact": false,
+      "scale": "1.1 1.1 1.1",
+      "castShadow": false
+    },
+    {
+      "model": "realpalmfar",
+      "position": "9 0 -67",
+      "rotation": "0 80 0",
+      "contact": false,
+      "scale": "0.95 0.95 0.95",
+      "castShadow": false
+    },
+    {
+      "model": "realpalmfar",
+      "position": "32 0 -65",
+      "rotation": "0 120 0",
+      "contact": false,
+      "scale": "1.05 1.05 1.05",
+      "castShadow": false
+    }
+  ]
+}

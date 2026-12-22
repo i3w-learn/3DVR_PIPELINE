@@ -34,7 +34,7 @@ import {
 } from '../lib/paths.js';
 
 async function main() {
-  const [models, textures, planets, hdri, sfx, audio] = await Promise.all([
+  const [models, textures, planets, hdri, sfx, audio, songs] = await Promise.all([
     catalogueModels(),
     catalogueFiles(TEXTURES_DIR, path.join(RAW_DIR, 'textures')),
     // Planet maps. Half a megabyte that an offline install has to carry, so
@@ -43,6 +43,7 @@ async function main() {
     catalogueFiles(HDRI_DIR, path.join(RAW_DIR, 'hdri')),
     catalogueFiles(SFX_DIR, path.join(RAW_DIR, 'sfx')),
     catalogueAudio(),
+    catalogueSongs(path.join(RAW_DIR, 'music')),
   ]);
 
   const library = {
@@ -53,6 +54,7 @@ async function main() {
     hdri,
     sfx,
     audio,
+    songs,
   };
 
   await writeAtomically(LIBRARY_FILE, JSON.stringify(library, null, 2) + '\n');
@@ -133,6 +135,21 @@ async function catalogueFiles(dir, rawDir) {
     };
   }
 
+  return sortKeys(records);
+}
+
+/**
+ * Recorded songs that are cut into voice clips (tools/build/twinkleclips.py).
+ * There is no file of their own in the app to measure — the singing is inside
+ * the clips — so the record is the sidecar alone. It is here so that the
+ * credits cannot leave the singer out.
+ */
+async function catalogueSongs(rawDir) {
+  const sidecars = await readSidecars(rawDir);
+  const records = {};
+  for (const [id, m] of Object.entries(sidecars)) {
+    records[id] = { source: m.source, licence: m.licence, url: m.url, usedIn: m.usedIn };
+  }
   return sortKeys(records);
 }
 

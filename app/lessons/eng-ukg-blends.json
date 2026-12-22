@@ -1,0 +1,1956 @@
+{
+  "id": "eng-ukg-blends",
+  "template": "identify",
+  "stage": "relpokhar",
+  "notes": "UKG English \"Blends\", at a village pond by the railway line (app/stages/relpokhar.json). \"Hello kids!\": a girl and a boy wave under BLENDS. Then nine blends, one a step: the two letters hang apart in their alphabet colours, slide together as the voice says the blend (\"B and L say bluh\"), the rest of the word comes up after them in slate, a white card says \"b + l = bl\" and a yellow card the Hindi; and the thing is there doing something: toy blocks drop onto the mat, a crab scuttles along the mud, the shrine's flag flutters, a frog hops out of the pond, grapes and a plate on the mat, a snake slides out of the reeds, the girl knocks on a big stone, a train runs along the line behind the pond and the children wave. When the letters slide is `BEAT` in tools/build/blends.js, to the pace of the voice: change it there. What the children do on each step is `wordfolk` in app/stages/relpokhar.json.",
+  "budget": {
+    "distinctProps": 16,
+    "triangles": 280000,
+    "drawCalls": 330,
+    "why": "A village pond by a railway line is known by its things: the pond with reeds, the line with a train on it, a shrine under a neem, a mat, a cot, mud houses and palms. The checker adds up every step's things at once (the frog, the crab, the snake, the train and the things on the mat are never on screen together), and twice for the sun's shadows. The train is the heaviest step: an engine and two coaches, about 45,000 triangles, far off and in no shadow. Measured in the browser a step draws 60,000 to 100,000 triangles. The draw calls are counted the same way, for every step's letters at once (each letter of each word is its own solid piece, so that the first two can slide); a step shows one word."
+  },
+  "objects": [
+    {
+      "id": "Hello_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "B",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false
+      },
+      "position": "-1.509 2.6 -4.9"
+    },
+    {
+      "id": "Hello_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "L",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false
+      },
+      "position": "-0.926 2.6 -4.9"
+    },
+    {
+      "id": "Hello_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "E",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false
+      },
+      "position": "-0.412 2.6 -4.9"
+    },
+    {
+      "id": "Hello_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "N",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false
+      },
+      "position": "0.204 2.6 -4.9"
+    },
+    {
+      "id": "Hello_4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "D",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false
+      },
+      "position": "0.928 2.6 -4.9"
+    },
+    {
+      "id": "Hello_5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "S",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false
+      },
+      "position": "1.53 2.6 -4.9"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मिश्रित ध्वनियाँ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.08 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBlock_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.012 2.6 -4.9",
+      "params": {
+        "char": "B",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.562, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [-1.562, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-1.012, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-1.012, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-1.012, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordBlock_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.542 2.6 -4.9",
+      "params": {
+        "char": "L",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.008, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [0.008, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.542, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.542, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.542, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordBlock_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.061 2.6 -4.9",
+      "params": {
+        "char": "O",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.061, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.6, "at": [-0.061, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.8, "at": [-0.061, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 2.96, "at": [-0.061, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordBlock_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.493 2.6 -4.9",
+      "params": {
+        "char": "C",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.493, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.74, "at": [0.493, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.94, "at": [0.493, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.1, "at": [0.493, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordBlock_4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.004 2.6 -4.9",
+      "params": {
+        "char": "K",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.004, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.88, "at": [1.004, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.08, "at": [1.004, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.24, "at": [1.004, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "lineBlock",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "b + l = bl",
+        "height": 0.34,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBlock",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गुटका",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "block0",
+      "build": "toyblock",
+      "contact": false,
+      "params": {
+        "size": 0.26,
+        "color": "#d6332b",
+        "letter": "O"
+      },
+      "position": "1.55 0.01 -3.1",
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.55, 0.91, -3.1], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.3, "at": [1.55, 0.91, -3.1], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.35, "at": [1.55, 0.91, -3.1], "yaw": 0, "size": 1, "stop": true},
+          {"t": 3.65, "at": [1.55, 0.01, -3.1], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "block1",
+      "build": "toyblock",
+      "contact": false,
+      "params": {
+        "size": 0.26,
+        "color": "#1e6fd9",
+        "letter": "L"
+      },
+      "position": "1.55 0.27 -3.1",
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.55, 1.17, -3.1], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.75, "at": [1.55, 1.17, -3.1], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.8, "at": [1.55, 1.17, -3.1], "yaw": 0, "size": 1, "stop": true},
+          {"t": 4.1, "at": [1.55, 0.27, -3.1], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "block2",
+      "build": "toyblock",
+      "contact": false,
+      "params": {
+        "size": 0.26,
+        "color": "#f0b419",
+        "letter": "B"
+      },
+      "position": "1.55 0.53 -3.1",
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.55, 1.4300000000000002, -3.1], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 4.2, "at": [1.55, 1.4300000000000002, -3.1], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 4.25, "at": [1.55, 1.4300000000000002, -3.1], "yaw": 0, "size": 1, "stop": true},
+          {"t": 4.55, "at": [1.55, 0.53, -3.1], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordCrab_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.735 2.6 -4.9",
+      "params": {
+        "char": "C",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.285, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [-1.285, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.735, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.735, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.735, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordCrab_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.228 2.6 -4.9",
+      "params": {
+        "char": "R",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#e25a00",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.322, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [0.322, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.228, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.228, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.228, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordCrab_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.233 2.6 -4.9",
+      "params": {
+        "char": "A",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.233, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.6, "at": [0.233, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.8, "at": [0.233, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 2.96, "at": [0.233, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordCrab_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.749 2.6 -4.9",
+      "params": {
+        "char": "B",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.749, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.74, "at": [0.749, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.94, "at": [0.749, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.1, "at": [0.749, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "lineCrab",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "c + r = cr",
+        "height": 0.34,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiCrab",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "केकड़ा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "crab",
+      "model": "realcrab",
+      "position": "-3.6 0.01 -3.75",
+      "scale": "2.058 2.058 2.058",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "dance": {"clip": "Dance", "speed": 1}
+        },
+        "play": [
+          {"t": 0, "move": "dance"}
+        ],
+        "path": [
+          {"t": 0, "at": [-3.6, 0.01, -3.75], "yaw": 10, "stop": true},
+          {"t": 3.3, "at": [-3.6, 0.01, -3.75], "yaw": 10, "stop": true},
+          {"t": 5.9, "at": [-1.4, 0.01, -3.5], "yaw": 10, "stop": true},
+          {"t": 40, "at": [-1.4, 0.01, -3.5], "yaw": 10, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordFlag_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.718 2.6 -4.9",
+      "params": {
+        "char": "F",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#d6156f",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.268, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [-1.268, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.718, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.718, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.718, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordFlag_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.304 2.6 -4.9",
+      "params": {
+        "char": "L",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.246, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [0.246, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.304, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.304, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.304, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordFlag_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.126 2.6 -4.9",
+      "params": {
+        "char": "A",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.126, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.6, "at": [0.126, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.8, "at": [0.126, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 2.96, "at": [0.126, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordFlag_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.65 2.6 -4.9",
+      "params": {
+        "char": "G",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.65, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.74, "at": [0.65, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.94, "at": [0.65, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.1, "at": [0.65, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "lineFlag",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "f + l = fl",
+        "height": 0.34,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiFlag",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "झंडा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "flag",
+      "build": "pennant",
+      "contact": false,
+      "params": {
+        "height": 3.4,
+        "width": 1.25,
+        "drop": 0.8,
+        "color": "#f07a12",
+        "wave": 0.2,
+        "speed": 1.4
+      },
+      "position": "4.6 0.45 -7.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFrog_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.802 2.6 -4.9",
+      "params": {
+        "char": "F",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#d6156f",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.352, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [-1.352, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.802, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.802, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.802, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordFrog_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.35 2.6 -4.9",
+      "params": {
+        "char": "R",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#e25a00",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.2, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [0.2, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.35, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.35, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.35, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordFrog_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.161 2.6 -4.9",
+      "params": {
+        "char": "O",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.161, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.6, "at": [0.161, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.8, "at": [0.161, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 2.96, "at": [0.161, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordFrog_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.734 2.6 -4.9",
+      "params": {
+        "char": "G",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.734, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.74, "at": [0.734, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.94, "at": [0.734, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.1, "at": [0.734, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "lineFrog",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "f + r = fr",
+        "height": 0.34,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiFrog",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मेंढक",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "frog",
+      "model": "realfrog",
+      "position": "-1.7 0.02 -5.3",
+      "scale": "1.4 1.4 1.4",
+      "contact": false,
+      "perform": {
+        "calls": 7,
+        "path": [
+          {"t": 0, "at": [-1.7, 0.02, -5.3], "yaw": 20, "stop": true},
+          {"t": 3.3, "at": [-1.7, 0.02, -5.3], "yaw": 20, "stop": true, "arc": 0.45},
+          {"t": 3.9, "at": [-1.25, 0.02, -4.55], "yaw": 25, "stop": true},
+          {"t": 4.5, "at": [-1.25, 0.02, -4.55], "yaw": 25, "stop": true, "arc": 0.45},
+          {"t": 5.1, "at": [-0.85, 0.02, -3.85], "yaw": 30, "stop": true},
+          {"t": 5.7, "at": [-0.85, 0.02, -3.85], "yaw": 30, "stop": true, "arc": 0.35},
+          {"t": 6.25, "at": [-0.55, 0.02, -3.35], "yaw": 30, "stop": true},
+          {"t": 40, "at": [-0.55, 0.02, -3.35], "yaw": 30, "stop": true}
+        ]
+      },
+      "sound": "frog.mp3"
+    },
+    {
+      "id": "wordGrapes_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.172 2.6 -4.9",
+      "params": {
+        "char": "G",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#00838a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.722, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [-1.722, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-1.172, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-1.172, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-1.172, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordGrapes_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.617 2.6 -4.9",
+      "params": {
+        "char": "R",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#e25a00",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.067, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [-0.067, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.617, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.617, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.617, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordGrapes_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.156 2.6 -4.9",
+      "params": {
+        "char": "A",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.156, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.6, "at": [-0.156, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.8, "at": [-0.156, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 2.96, "at": [-0.156, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordGrapes_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.345 2.6 -4.9",
+      "params": {
+        "char": "P",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.345, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.74, "at": [0.345, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.94, "at": [0.345, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.1, "at": [0.345, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordGrapes_4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.798 2.6 -4.9",
+      "params": {
+        "char": "E",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.798, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.88, "at": [0.798, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.08, "at": [0.798, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.24, "at": [0.798, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordGrapes_5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.222 2.6 -4.9",
+      "params": {
+        "char": "S",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.222, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.02, "at": [1.222, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.22, "at": [1.222, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.38, "at": [1.222, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "lineGrapes",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "g + r = gr",
+        "height": 0.34,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiGrapes",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंगूर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "grapes",
+      "model": "realgrapes",
+      "position": "2.05 0.01 -3.35",
+      "rotation": "0 20 0",
+      "scale": "3.2 3.2 3.2",
+      "contact": false,
+      "perform": {
+        "path": [
+          {"t": 0, "at": [2.05, 0.01, -3.35], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.3, "at": [2.05, 0.01, -3.35], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.55, "at": [2.05, 0.01, -3.35], "yaw": 0, "size": 1.1, "stop": true},
+          {"t": 3.75, "at": [2.05, 0.01, -3.35], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordPlate_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.891 2.6 -4.9",
+      "params": {
+        "char": "P",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.441, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [-1.441, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.891, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.891, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.891, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordPlate_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.438 2.6 -4.9",
+      "params": {
+        "char": "L",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.112, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [0.112, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.438, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.438, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.438, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordPlate_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.007 2.6 -4.9",
+      "params": {
+        "char": "A",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.007, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.6, "at": [-0.007, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.8, "at": [-0.007, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 2.96, "at": [-0.007, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordPlate_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.46 2.6 -4.9",
+      "params": {
+        "char": "T",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.46, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.74, "at": [0.46, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.94, "at": [0.46, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.1, "at": [0.46, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordPlate_4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.912 2.6 -4.9",
+      "params": {
+        "char": "E",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.912, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.88, "at": [0.912, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.08, "at": [0.912, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.24, "at": [0.912, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "linePlate",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "p + l = pl",
+        "height": 0.34,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiPlate",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "थाली",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "plate",
+      "model": "realplate",
+      "position": "1.7 0.03 -3.1",
+      "rotation": "-62 0 0",
+      "scale": "2.4 2.4 2.4",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSnake_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.995 2.6 -4.9",
+      "params": {
+        "char": "S",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.545, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [-1.545, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.995, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.995, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.995, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordSnake_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.489 2.6 -4.9",
+      "params": {
+        "char": "N",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#00838a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.061, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [0.061, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.489, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.489, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.489, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordSnake_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.05 2.6 -4.9",
+      "params": {
+        "char": "A",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.05, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.6, "at": [0.05, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.8, "at": [0.05, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 2.96, "at": [0.05, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordSnake_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.574 2.6 -4.9",
+      "params": {
+        "char": "K",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.574, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.74, "at": [0.574, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.94, "at": [0.574, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.1, "at": [0.574, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordSnake_4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.013 2.6 -4.9",
+      "params": {
+        "char": "E",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.013, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.88, "at": [1.013, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.08, "at": [1.013, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.24, "at": [1.013, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "lineSnake",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "s + n = sn",
+        "height": 0.34,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiSnake",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "साँप",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "snake",
+      "model": "realgreensnake",
+      "position": "-4.3 0.01 -3.9",
+      "scale": "1.889 1.889 1.889",
+      "contact": false,
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-4.3, 0.01, -3.9], "yaw": 80, "stop": true},
+          {"t": 3.3, "at": [-4.3, 0.01, -3.9], "yaw": 80, "stop": true},
+          {"t": 4.3, "at": [-3.6, 0.01, -3.6], "yaw": 60},
+          {"t": 5.3, "at": [-2.9, 0.01, -3.75], "yaw": 100},
+          {"t": 6.3, "at": [-2.2, 0.01, -3.5], "yaw": 70, "stop": true},
+          {"t": 40, "at": [-2.2, 0.01, -3.5], "yaw": 70, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordStone_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.022 2.6 -4.9",
+      "params": {
+        "char": "S",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.572, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [-1.572, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-1.022, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-1.022, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-1.022, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordStone_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.588 2.6 -4.9",
+      "params": {
+        "char": "T",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#d6156f",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.038, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [-0.038, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.588, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.588, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.588, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordStone_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.071 2.6 -4.9",
+      "params": {
+        "char": "O",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.071, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.6, "at": [-0.071, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.8, "at": [-0.071, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 2.96, "at": [-0.071, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordStone_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.518 2.6 -4.9",
+      "params": {
+        "char": "N",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.518, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.74, "at": [0.518, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.94, "at": [0.518, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.1, "at": [0.518, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordStone_4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.041 2.6 -4.9",
+      "params": {
+        "char": "E",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.041, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.88, "at": [1.041, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.08, "at": [1.041, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.24, "at": [1.041, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "lineStone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "s + t = st",
+        "height": 0.34,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiStone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पत्थर",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "stone",
+      "model": "realboulder",
+      "position": "-0.95 0 -3.55",
+      "rotation": "0 30 0",
+      "scale": "0.75 0.75 0.75",
+      "contact": false,
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTrain_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.894 2.6 -4.9",
+      "params": {
+        "char": "T",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#d6156f",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.444, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [-1.444, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.894, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.894, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.894, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordTrain_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.404 2.6 -4.9",
+      "params": {
+        "char": "R",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#e25a00",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.146, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.2, "at": [0.146, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.7, "at": [-0.404, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true},
+          {"t": 1.85, "at": [-0.404, 2.68, -4.9], "yaw": 0, "size": 1.08, "stop": true},
+          {"t": 2.05, "at": [-0.404, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordTrain_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.058 2.6 -4.9",
+      "params": {
+        "char": "A",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.058, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.6, "at": [0.058, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.8, "at": [0.058, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 2.96, "at": [0.058, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordTrain_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.449 2.6 -4.9",
+      "params": {
+        "char": "I",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.449, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.74, "at": [0.449, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.94, "at": [0.449, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.1, "at": [0.449, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "wordTrain_4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.883 2.6 -4.9",
+      "params": {
+        "char": "N",
+        "height": 0.5,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#3b4a5a",
+        "float": false,
+        "shadow": false
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.883, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.88, "at": [0.883, 2.5999999999999996, -4.9], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 3.08, "at": [0.883, 2.5999999999999996, -4.9], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 3.24, "at": [0.883, 2.5999999999999996, -4.9], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "lineTrain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "t + r = tr",
+        "height": 0.34,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "0 2.08 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTrain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रेलगाड़ी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.66 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "engine",
+      "model": "realeleloco",
+      "position": "40 1.25 -17.5",
+      "contact": false,
+      "perform": {
+        "calls": 3,
+        "path": [
+          {"t": 0, "at": [40, 1.25, -17.5], "yaw": -90, "stop": true},
+          {"t": 2.3, "at": [40, 1.25, -17.5], "yaw": -90},
+          {"t": 12.3, "at": [-22, 1.25, -17.5], "yaw": -90},
+          {"t": 40, "at": [-120, 1.25, -17.5], "yaw": -90}
+        ]
+      },
+      "sound": "trainhorn.mp3"
+    },
+    {
+      "id": "coach1",
+      "model": "reallhbcoach",
+      "position": "58.9 1.25 -17.5",
+      "contact": false,
+      "perform": {
+        "path": [
+          {"t": 0, "at": [58.9, 1.25, -17.5], "yaw": -90, "stop": true},
+          {"t": 2.3, "at": [58.9, 1.25, -17.5], "yaw": -90},
+          {"t": 12.3, "at": [-3.1, 1.25, -17.5], "yaw": -90},
+          {"t": 40, "at": [-101.1, 1.25, -17.5], "yaw": -90}
+        ]
+      }
+    },
+    {
+      "id": "coach2",
+      "model": "reallhbcoach",
+      "position": "82.7 1.25 -17.5",
+      "contact": false,
+      "perform": {
+        "path": [
+          {"t": 0, "at": [82.7, 1.25, -17.5], "yaw": -90, "stop": true},
+          {"t": 2.3, "at": [82.7, 1.25, -17.5], "yaw": -90},
+          {"t": 12.3, "at": [20.7, 1.25, -17.5], "yaw": -90},
+          {"t": 40, "at": [-77.3, 1.25, -17.5], "yaw": -90}
+        ]
+      }
+    },
+    {
+      "id": "Bye_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "B",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false
+      },
+      "position": "-1.509 2.6 -4.9"
+    },
+    {
+      "id": "Bye_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "L",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false
+      },
+      "position": "-0.926 2.6 -4.9"
+    },
+    {
+      "id": "Bye_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "E",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false
+      },
+      "position": "-0.412 2.6 -4.9"
+    },
+    {
+      "id": "Bye_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "N",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false
+      },
+      "position": "0.204 2.6 -4.9"
+    },
+    {
+      "id": "Bye_4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "D",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false
+      },
+      "position": "0.928 2.6 -4.9"
+    },
+    {
+      "id": "Bye_5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "S",
+        "height": 0.62,
+        "depth": 0.16,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false
+      },
+      "position": "1.53 2.6 -4.9"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मिश्रित ध्वनियाँ",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.08 -4.9",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "नमस्ते बच्चो! जब दो अक्षर एक साथ बोले जाते हैं, तो मिश्रित ध्वनि बनती है। चलो सुनें!",
+        "en": "Hello kids! When two letters are said together, they make a blend. Let us hear them!",
+        "mr": "नमस्कार मुलांनो! दोन अक्षरं एकत्र म्हटली की मिश्र ध्वनी तयार होतो. चला ऐकूया!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଦୁଇଟି ଅକ୍ଷର ଏକାଠି କହିଲେ ମିଶ୍ରିତ ଧ୍ୱନି ହୁଏ। ଚାଲ ଶୁଣିବା!"
+      },
+      "audio": "eng-ukg-blends-s01.mp3",
+      "show": [
+        "Hello_0",
+        "Hello_1",
+        "Hello_2",
+        "Hello_3",
+        "Hello_4",
+        "Hello_5",
+        "hindiHello"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "B और L मिलकर — bluh। bluh, block — लकड़ी का गुटका!",
+        "en": "B and L say bluh. Bluh, block. Block!",
+        "mr": "B आणि L मिळून — bluh. bluh, block — लाकडी ठोकळा!",
+        "or": "B ଓ L ମିଶି — bluh। bluh, block — କାଠ ଖଣ୍ଡ!"
+      },
+      "audio": "eng-ukg-blends-s02.mp3",
+      "show": [
+        "wordBlock_0",
+        "wordBlock_1",
+        "wordBlock_2",
+        "wordBlock_3",
+        "wordBlock_4",
+        "lineBlock",
+        "hindiBlock",
+        "block0",
+        "block1",
+        "block2"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "C और R मिलकर — kruh। kruh, crab — केकड़ा!",
+        "en": "C and R say kruh. Kruh, crab. Crab!",
+        "mr": "C आणि R मिळून — kruh. kruh, crab — खेकडा!",
+        "or": "C ଓ R ମିଶି — kruh। kruh, crab — କଙ୍କଡ଼ା!"
+      },
+      "audio": "eng-ukg-blends-s03.mp3",
+      "show": [
+        "wordCrab_0",
+        "wordCrab_1",
+        "wordCrab_2",
+        "wordCrab_3",
+        "lineCrab",
+        "hindiCrab",
+        "crab"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "F और L मिलकर — fluh। fluh, flag — झंडा!",
+        "en": "F and L say fluh. Fluh, flag. Flag!",
+        "mr": "F आणि L मिळून — fluh. fluh, flag — झेंडा!",
+        "or": "F ଓ L ମିଶି — fluh। fluh, flag — ପତାକା!"
+      },
+      "audio": "eng-ukg-blends-s04.mp3",
+      "show": [
+        "wordFlag_0",
+        "wordFlag_1",
+        "wordFlag_2",
+        "wordFlag_3",
+        "lineFlag",
+        "hindiFlag",
+        "flag"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "F और R मिलकर — fruh। fruh, frog — मेंढक!",
+        "en": "F and R say fruh. Fruh, frog. Frog!",
+        "mr": "F आणि R मिळून — fruh. fruh, frog — बेडूक!",
+        "or": "F ଓ R ମିଶି — fruh। fruh, frog — ବେଙ୍ଗ!"
+      },
+      "audio": "eng-ukg-blends-s05.mp3",
+      "show": [
+        "wordFrog_0",
+        "wordFrog_1",
+        "wordFrog_2",
+        "wordFrog_3",
+        "lineFrog",
+        "hindiFrog",
+        "frog"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "G और R मिलकर — gruh। gruh, grapes — अंगूर!",
+        "en": "G and R say gruh. Gruh, grapes. Grapes!",
+        "mr": "G आणि R मिळून — gruh. gruh, grapes — द्राक्षे!",
+        "or": "G ଓ R ମିଶି — gruh। gruh, grapes — ଅଙ୍ଗୁର!"
+      },
+      "audio": "eng-ukg-blends-s06.mp3",
+      "show": [
+        "wordGrapes_0",
+        "wordGrapes_1",
+        "wordGrapes_2",
+        "wordGrapes_3",
+        "wordGrapes_4",
+        "wordGrapes_5",
+        "lineGrapes",
+        "hindiGrapes",
+        "grapes"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "P और L मिलकर — pluh। pluh, plate — थाली!",
+        "en": "P and L say pluh. Pluh, plate. Plate!",
+        "mr": "P आणि L मिळून — pluh. pluh, plate — ताट!",
+        "or": "P ଓ L ମିଶି — pluh। pluh, plate — ଥାଳି!"
+      },
+      "audio": "eng-ukg-blends-s07.mp3",
+      "show": [
+        "wordPlate_0",
+        "wordPlate_1",
+        "wordPlate_2",
+        "wordPlate_3",
+        "wordPlate_4",
+        "linePlate",
+        "hindiPlate",
+        "plate"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "S और N मिलकर — snuh। snuh, snake — साँप!",
+        "en": "S and N say snuh. Snuh, snake. Snake!",
+        "mr": "S आणि N मिळून — snuh. snuh, snake — साप!",
+        "or": "S ଓ N ମିଶି — snuh। snuh, snake — ସାପ!"
+      },
+      "audio": "eng-ukg-blends-s08.mp3",
+      "show": [
+        "wordSnake_0",
+        "wordSnake_1",
+        "wordSnake_2",
+        "wordSnake_3",
+        "wordSnake_4",
+        "lineSnake",
+        "hindiSnake",
+        "snake"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "S और T मिलकर — stuh। stuh, stone — पत्थर!",
+        "en": "S and T say stuh. Stuh, stone. Stone!",
+        "mr": "S आणि T मिळून — stuh. stuh, stone — दगड!",
+        "or": "S ଓ T ମିଶି — stuh। stuh, stone — ପଥର!"
+      },
+      "audio": "eng-ukg-blends-s09.mp3",
+      "show": [
+        "wordStone_0",
+        "wordStone_1",
+        "wordStone_2",
+        "wordStone_3",
+        "wordStone_4",
+        "lineStone",
+        "hindiStone",
+        "stone"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "T और R मिलकर — truh। truh, train — रेलगाड़ी!",
+        "en": "T and R say truh. Truh, train. Train!",
+        "mr": "T आणि R मिळून — truh. truh, train — आगगाडी!",
+        "or": "T ଓ R ମିଶି — truh। truh, train — ରେଳଗାଡ଼ି!"
+      },
+      "audio": "eng-ukg-blends-s10.mp3",
+      "show": [
+        "wordTrain_0",
+        "wordTrain_1",
+        "wordTrain_2",
+        "wordTrain_3",
+        "wordTrain_4",
+        "lineTrain",
+        "hindiTrain",
+        "engine",
+        "coach1",
+        "coach2"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "block, crab, flag, frog, grapes, plate, snake, stone, train। शाबाश!",
+        "en": "Block, crab, flag, frog, grapes, plate, snake, stone, train. Well done!",
+        "mr": "block, crab, flag, frog, grapes, plate, snake, stone, train. शाबास!",
+        "or": "block, crab, flag, frog, grapes, plate, snake, stone, train। ବାହା!"
+      },
+      "audio": "eng-ukg-blends-s11.mp3",
+      "show": [
+        "Bye_0",
+        "Bye_1",
+        "Bye_2",
+        "Bye_3",
+        "Bye_4",
+        "Bye_5",
+        "hindiBye"
+      ]
+    }
+  ]
+}

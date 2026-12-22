@@ -34,6 +34,25 @@ const ARRIVAL_TIMEOUT_MS = 15000;
 import { loadLesson } from './core/lesson-loader.js';
 import { getTemplate } from './templates/index.js';
 
+/**
+ * Load a clip into a channel and play it as soon as it is in.
+ *
+ * Through the component, never the element's own `src`. Set that way, the
+ * component sees the new clip at once, notes that it is still loading, and
+ * plays it the moment it arrives. Set through an `<a-sound>` primitive's
+ * attribute instead, the component heard about the clip a tick later and
+ * the play order given here landed on the previous clip — every line after
+ * a lesson's first was silent.
+ */
+function play(channel, src) {
+  if (!channel?.components?.sound) return;
+  // Every sound, in the log: how a check (and a person reading the log)
+  // knows the narration played, and in which language.
+  console.log(`lesson ♪ playing: ${src}`);
+  channel.setAttribute('sound', 'src', src);
+  channel.components.sound.playSound();
+}
+
 export class LessonSync {
   #transport;
   #session;
@@ -42,7 +61,25 @@ export class LessonSync {
   #template = null;
   #onChoice = null;
   #narrationTimer = null;
+
+  /** Holds a step's voice back until the child has walked to where the step is (see `#walkTo`). */
+  #voiceTimer = null;
+
+  /**
+   * The teacher has paused. Sound that was playing is held where it is, and
+   * a line due while paused (an animal arriving, a step's voice) waits, by
+   * channel, until she carries on: nothing is said that the class misses.
+   */
+  #paused = false;
+  #volume = 1; // the teacher's volume, 0 to 1
+  #musicShare = 0.2; // the lesson music's share of it
+  #held = new Map(); // channel → clip still to play once unpaused
+
+  /** The step the child was last stood at in this lesson, or null: the first place is arrived at, not walked to. */
+  #stoodAt = null;
   #awaiting = null;
+  /** Whether the last sound was an animal's own call, which stops with its step. */
+  #calling = false;
   #loaded = null; // { lesson, stage } currently built
   #skyColour = null; // remembered so blackout can be undone
 
@@ -72,6 +109,7 @@ export class LessonSync {
     // from a choice rather than from a step. The template announces the
     // choice; playing it stays here, with the rest of the narration.
     this.#elements.stage.addEventListener('explore-chose', (event) => {
+      console.log(`lesson ✓ chose: ${event.detail.id}`);
       this.#speak(event.detail.id, event.detail.walking);
       this.#onChoice?.(event.detail);
     });
@@ -80,17 +118,37 @@ export class LessonSync {
     // as it sets off, the way a tapped animal's does. The narration stays
     // with the step.
     this.#elements.stage.addEventListener('identify-called', (event) => {
-      const object = this.#loaded?.lesson.objects.find((o) => o.id === event.detail.id);
-      const sfx = this.#elements.sfx;
-      if (!object?.sound || !sfx) return;
-      sfx.components?.sound?.stopSound();
-      sfx.setAttribute('src', `assets/sfx/${object.sound}`);
-      sfx.components?.sound?.playSound();
+      console.log(`lesson ✓ called over: ${event.detail.id}`);
+      this.#sound(event.detail.id);
+    });
+    // A thing that walked, flew or fell in makes its noise when it gets there.
+    // Only the first time: a dolphin that leaps every few seconds does not
+    // squeak every few seconds.
+    this.#elements.stage.addEventListener('arrived', (event) => {
+      if (!event.detail.first) return;
+      console.log(`lesson ✓ arrived: ${event.detail.id}`);
+      this.#sound(event.detail.id);
+    });
+    // An animal with a part to play (behaviours/perform.js) calls when its part
+    // says so: the crow caws once the voice has finished with it.
+    this.#elements.stage.addEventListener('performer-calls', (event) => {
+      console.log(`lesson ✓ calls: ${event.detail.id}`);
+      this.#calling = true;
+      this.#sound(event.detail.id);
     });
     // An animal that was called speaks on arrival, not on being picked.
     this.#elements.stage.addEventListener('wander-arrived', (event) => {
       if (event.detail.id === this.#awaiting) this.#narrate(event.detail.id);
     });
+  }
+
+  /** The object's own noise, if the lesson gave it one. */
+  #sound(id) {
+    const object = this.#loaded?.lesson.objects.find((o) => o.id === id);
+    const sfx = this.#elements.sfx;
+    if (!object?.sound || !sfx) return;
+    sfx.components?.sound?.stopSound();
+    this.#play(sfx, `assets/sfx/${object.sound}`);
   }
 
   /** Loud, not silent: a content error must reach the person who can fix it. */
@@ -115,7 +173,17 @@ export class LessonSync {
     // Session decides whether this is news. A lower sequence number is a
     // straggler that overtook a newer message; dropping it is the whole
     // protection against a scene jumping backwards.
-    if (!this.#session.apply(message)) return;
+    if (!this.#session.apply(message)) {
+      console.log(`lesson · ignored stale state ${message.seq} (already at ${this.#session.seq})`);
+      return;
+    }
+    // "The class is nowhere": the lesson finished or the teacher stopped it.
+    if (message.lesson === null) {
+      console.log('lesson ✓ stopped, back to waiting');
+      this.#clear();
+      return;
+    }
+    console.log(`lesson ✓ ${message.lesson ?? this.#session.lesson}, step ${message.step ?? this.#session.step}`);
 
     // A new lesson is a new land, and swapping one for the other in a single
     // frame is a hard cut with the child's head halfway through a turn. Go
@@ -147,6 +215,26 @@ export class LessonSync {
     this.#applyStep();
   }
 
+  /** Take the lesson away and go quiet, so the same one can be built again. */
+  #clear() {
+    const { stage, voice, sfx } = this.#elements;
+    clearTimeout(this.#narrationTimer);
+    clearTimeout(this.#voiceTimer);
+    this.#paused = false;
+    stage?.emit('lesson-pause', { paused: false }, false);
+    this.#held.clear();
+    for (const channel of [voice, sfx]) channel?.components?.sound?.stopSound();
+    this.#music(null);
+    if (this.#template) this.#template.teardown(stage);
+    this.#template = null;
+    this.#loaded = null;
+    // A lesson that walked the child through its land leaves the land slid
+    // away from the middle. Put it back: what is shown next (the menu of
+    // lands, another lesson) is laid out round the middle.
+    stage?.components?.travel?.go('0 0 0', { atOnce: true });
+    this.#stoodAt = null;
+  }
+
   /** The fade, if this build has one. Absent is not an error — just no fade. */
   #fade() {
     return document.querySelector('[view-fade]')?.components?.['view-fade'] ?? null;
@@ -156,9 +244,11 @@ export class LessonSync {
     const { stage: stageEl } = this.#elements;
 
     if (this.#template) this.#template.teardown(stageEl);
+    this.#stoodAt = null;
 
     const loaded = await loadLesson(lessonId);
     this.#template = getTemplate(loaded.lesson.template);
+    console.log(`lesson ✓ built: ${loaded.lesson.id} (${loaded.lesson.template}, ${loaded.lesson.objects.length} objects, ${loaded.lesson.steps.length} steps)`);
 
     this.#dressStage(loaded.stage);
     this.#template.build(stageEl, loaded);
@@ -169,13 +259,35 @@ export class LessonSync {
     // An object may opt out of the sun's shadow pass (`castShadow: false`), as
     // a prop can. The checker has always counted it that way; until now the
     // scene ignored it and drew the second pass regardless.
+    //
+    // And out of the dark patch (`contact: false`), also as a prop can: a kite
+    // in the air and a starfish lying flat are not standing on anything.
     const objects = new Map(loaded.lesson.objects.map((object) => [object.id, object]));
     for (const el of stageEl.children) {
       if (el.classList.contains('prop')) continue;
-      this.#groundIt(el, loaded.stage, objects.get(el.id)?.castShadow !== false);
+      const object = objects.get(el.id);
+      this.#groundIt(el, loaded.stage, object?.castShadow !== false, object?.contact !== false);
     }
 
     this.#loaded = loaded;
+    this.#music(loaded.lesson.music);
+  }
+
+  /**
+   * A lesson's own music, e.g. the music box under a lullaby: on a loop, soft,
+   * under the voice, for as long as the lesson is open. `null` stops it.
+   * `music.volume` is its share of the teacher's volume, so the voice stays on top.
+   */
+  #music(music) {
+    const channel = this.#elements.music;
+    const sound = channel?.components?.sound;
+    if (!sound) return;
+    sound.stopSound();
+    delete channel.dataset.heldMidway;
+    this.#musicShare = music?.volume ?? 0.2;
+    if (!music) return;
+    channel.setAttribute('sound', 'volume', this.#musicShare * this.#volume);
+    this.#play(channel, `assets/music/${music.src}`);
   }
 
   /**
@@ -202,7 +314,13 @@ export class LessonSync {
     // A land may have no ground. Space is the case that forced this: there is
     // nothing to stand on out there, and a 140-metre grass plane under the
     // solar system is not a small mistake.
-    ground.setAttribute('visible', Boolean(stage.ground));
+    //
+    // And a land whose ground rises all round the child (`dunes`) has that
+    // rise lying over the whole of the flat plane, a centimetre above it. The
+    // plane is then never seen, and drawing it anyway shaded every pixel of
+    // ground twice and made the two sheets flicker against each other far off.
+    const covered = (stage.props ?? []).some((prop) => prop.build === 'dunes' && (prop.params?.radius ?? 110) >= 100);
+    ground.setAttribute('visible', Boolean(stage.ground) && !covered);
 
     if (stage.ground) {
       ground.setAttribute(
@@ -214,6 +332,25 @@ export class LessonSync {
     // Fog tinted to the horizon is the cheapest distance cue there is: distant
     // trees fade into the sky instead of standing out as cut-outs. It also
     // hides the edge of the ground plane for free.
+    // How sharp the shadows are. The shadow map is one fixed-size picture
+    // stretched over a box; a land whose things all sit close in can ask for
+    // a tighter box and a bigger map, and its shadow edges stop looking like
+    // steps — which in a headset they did.
+    // How big the land wants its name cards (see `showName`): 1 if it does
+    // not say. Kept on the stage element, where the templates can read it.
+    stageEl.dataset.nameSize = stage.names?.size ?? 1;
+    // Parts of the view a name must stay out of — on the beach, the palms.
+    stageEl.dataset.nameKeepOut = JSON.stringify(stage.names?.keepOut ?? []);
+    // How high over flat ground the ring and the dark patch lie; 0 if the
+    // land does not say, and they then hang on the thing as they always did.
+    stageEl.dataset.markHeight = stage.shadow?.contactLift ?? 0;
+
+    scene.setAttribute('scene-look', {
+      shadowExtent: stage.shadow?.extent ?? 28,
+      shadowMapSize: stage.shadow?.mapSize ?? 2048,
+      shadowCentre: stage.shadow?.centre ?? '0 0 0',
+    });
+
     if (stage.fog) {
       scene.setAttribute('fog', {
         type: 'linear',
@@ -245,7 +382,12 @@ export class LessonSync {
       // which for anything rigged in Mixamo is a T-pose — arms straight out,
       // in the middle of a classroom. Naming the clip is how a stage file
       // says "and let it move".
-      if (prop.clip) el.setAttribute('animation-mixer', { clip: prop.clip, loop: 'repeat' });
+      if (prop.clip) el.setAttribute('animation-mixer', { clip: prop.clip, loop: 'repeat', timeScale: prop.clipSpeed ?? 1 });
+      // Some rigged figures stand above their own origin once their clip
+      // plays: placed at the floor's height, they hang in the air. `seat`
+      // asks for the figure to be measured as it is posed and put down on
+      // the height it was given (scene/seat-on-ground.js).
+      if (prop.clip && prop.seat) el.setAttribute('seat-on-ground', '');
 
       // A land can have life of its own — ducks on the pond, whatever the lesson
       // is about. A kit that names nothing here behaves exactly as before.
@@ -257,6 +399,12 @@ export class LessonSync {
       el.setAttribute('position', prop.position);
       el.setAttribute('rotation', prop.rotation ?? '0 0 0');
       el.setAttribute('scale', prop.scale ?? '1 1 1');
+      // The boat the child sits in: it stays with them while the land goes
+      // by, and its place is measured from their seat (behaviours/aboard.js).
+      if (prop.aboard) el.setAttribute('aboard', '');
+      // A prop the land's own life moves about (a duck, a child on the far
+      // bank) is given a name, so whatever moves it can find it.
+      if (prop.id) el.id = prop.id;
       el.classList.add('prop'); // never a highlight target
       this.#groundIt(el, stage, prop.castShadow, prop.contact);
       stageEl.appendChild(el);
@@ -301,7 +449,13 @@ export class LessonSync {
 
     // Lighter when the sun is also casting, or the two darkenings stack into a
     // hole under every animal.
-    el.setAttribute('contact-shadow', { opacity: castShadows ? 0.22 : 0.32 });
+    // A land may say how dark its patches are and how high they lie (see
+    // `shadow` in the stage kit): pale sand in full sun needs more than
+    // grass does before the eye sees anything under an apple.
+    el.setAttribute('contact-shadow', {
+      opacity: stage.shadow?.contact ?? (castShadows ? 0.22 : 0.32),
+      lift: stage.shadow?.contactLift ?? 0,
+    });
   }
 
   /**
@@ -386,10 +540,7 @@ export class LessonSync {
 
     // The sound is the answer to being called — it plays straight away, while
     // the animal is still walking.
-    if (object.sound) {
-      sfx.setAttribute('src', `assets/sfx/${object.sound}`);
-      sfx.components?.sound?.playSound();
-    }
+    if (object.sound) this.#play(sfx, `assets/sfx/${object.sound}`);
 
     this.#awaiting = objectId;
 
@@ -413,8 +564,8 @@ export class LessonSync {
     if (!object?.audio) return;
 
     const { voice } = this.#elements;
-    voice.setAttribute('src', `assets/audio/${this.#session.lang}/${object.audio}`);
-    voice.components?.sound?.playSound();
+    console.log(`lesson ♪ narrating: ${objectId} (${this.#session.lang})`);
+    this.#play(voice, `assets/audio/${this.#session.lang}/${object.audio}`);
   }
 
   #applyStep() {
@@ -423,27 +574,126 @@ export class LessonSync {
     const { stage, voice } = this.#elements;
     const stepIndex = this.#session.step;
 
+    // A call belongs to its own step. Next pressed in the middle of it, the
+    // owl does not go on hooting over the duck.
+    if (this.#calling) this.#elements.sfx?.components?.sound?.stopSound();
+    this.#calling = false;
+
     this.#template.applyStep(stage, this.#loaded, stepIndex);
 
     const step = this.#loaded.lesson.steps[stepIndex];
+
+    // A land with a life of its own keeps time with the lesson: a fish that
+    // leaps four seconds into step 2 leaps then on every headset, because
+    // every headset is told the step at the same moment. `at` is how far into
+    // the lesson this step begins, in seconds, were every step to run its
+    // full time.
+    const at = this.#loaded.lesson.steps.slice(0, stepIndex).reduce((sum, s) => sum + (s.duration ?? 0), 0) / 1000;
+    stage.emit('lesson-step', { index: stepIndex, at }, false);
+
+    // A step may be somewhere else in the land. The child is walked there
+    // first and told about it once they have arrived: a voice naming the
+    // carrots while the carrots are still twenty metres off teaches nothing.
+    const walk = this.#walkTo(stage, stepIndex);
+    clearTimeout(this.#voiceTimer);
+
     if (!step?.audio) return; // teacher is reading `script` aloud instead
 
     // Language is a folder, never part of the filename, and it comes from the
     // session rather than the lesson — which is why adding a language never
     // reopens a lesson file.
-    voice.setAttribute('src', `assets/audio/${this.#session.lang}/${step.audio}`);
-    voice.components?.sound?.playSound();
+    const say = () => this.#play(voice, `assets/audio/${this.#session.lang}/${step.audio}`);
+    if (walk > 0) this.#voiceTimer = setTimeout(say, walk);
+    else say();
+  }
+
+  /**
+   * Stand the child where this step is (`stand` in the step, in the land's
+   * own space), and say how long getting there takes, in milliseconds.
+   *
+   * A step that names no place is at the middle of the land, where every
+   * lesson has always been, so a lesson that never says `stand` never moves,
+   * and one that follows a farm walk starts from the middle again.
+   *
+   * The child WALKS only from one step to the next one, by the points that
+   * step names in `via`, and back from a step to the one before it by the
+   * same points the other way round. Any other move (three steps on, back to
+   * the start) is a skip: nobody laid a path for it, so the view goes dark
+   * and the child is there.
+   */
+  #walkTo(stage, stepIndex) {
+    if (!stage.hasAttribute('travel')) stage.setAttribute('travel', '');
+    const travel = stage.components?.travel;
+    if (!travel) return 0;
+
+    const { steps } = this.#loaded.lesson;
+    const step = steps[stepIndex];
+    const from = this.#stoodAt;
+    this.#stoodAt = stepIndex;
+
+    // A lesson that says `ride` carries the child in a boat, not on foot:
+    // slower, far gentler, and without a stop between steps (see travel.js).
+    // A ride only goes forwards. Back a step is a jump, in the dark: being
+    // drawn backwards over water is the one move the ride must never make.
+    const ride = this.#loaded.lesson.ride ?? null;
+
+    if (from === null) return travel.go(step?.stand, { atOnce: true });
+    if (stepIndex === from + 1) return travel.go(step?.stand, { via: step?.via ?? [], ride });
+    if (stepIndex === from - 1 && !ride) return travel.go(step?.stand, { via: [...(steps[from]?.via ?? [])].reverse() });
+    return travel.go(step?.stand, { jump: true });
+  }
+
+  /** `play`, unless the teacher has paused: then the clip waits for her. */
+  #play(channel, src) {
+    if (!this.#paused) return play(channel, src);
+    this.#held.set(channel, src);
+    if (!channel) return;
+    delete channel.dataset.heldMidway; // a newer clip replaces the paused one
+    // Written on the element too, so a check (or a person in the inspector)
+    // can see the line is waiting for Resume, not lost.
+    channel.dataset.held = src;
   }
 
   /** Transient actions that are not state, so they are never retained. */
-  #onCommand({ cmd }) {
-    const { scene } = this.#elements;
+  #onCommand({ cmd, level }) {
+    const { scene, voice, sfx, music } = this.#elements;
+    console.log(`lesson ✓ command: ${cmd}`);
 
     // Blackout is the "eyes on me" control, so it has to be absolute: both
     // sky colours to black, not a dark gradient the child can still read.
     if (cmd === 'blackout') scene.setAttribute('sky-environment', 'blackout', true);
     if (cmd === 'resume' && this.#skyColour) this.#paintSky(this.#skyColour);
     if (cmd === 'recentre') scene.emit('recentre');
+    if (cmd === 'pause' && !this.#paused) {
+      this.#paused = true;
+      // A land with a life of its own holds still too (see lesson-seconds.js).
+      this.#elements.stage?.emit('lesson-pause', { paused: true }, false);
+      for (const channel of [voice, sfx, music]) {
+        const sound = channel?.components?.sound;
+        if (sound?.isPlaying) {
+          sound.pauseSound();
+          channel.dataset.heldMidway = '';
+        }
+      }
+    }
+    if (cmd === 'unpause' && this.#paused) {
+      this.#paused = false;
+      this.#elements.stage?.emit('lesson-pause', { paused: false }, false);
+      for (const channel of [voice, sfx, music]) {
+        if (!channel) continue;
+        if (this.#held.has(channel)) play(channel, this.#held.get(channel));
+        else if ('heldMidway' in channel.dataset) channel.components?.sound?.playSound();
+        delete channel.dataset.heldMidway;
+      }
+      this.#held.clear();
+      for (const channel of [voice, sfx, music]) if (channel) delete channel.dataset.held;
+    }
+    if (cmd === 'volume' && typeof level === 'number') {
+      const volume = Math.max(0, Math.min(level, 1));
+      for (const channel of [voice, sfx]) channel?.setAttribute('sound', 'volume', volume);
+      this.#volume = volume;
+      music?.setAttribute('sound', 'volume', this.#musicShare * volume);
+    }
   }
 
   /**
@@ -463,6 +713,7 @@ export class LessonSync {
     this.#elements.scene.setAttribute('sky-environment', {
       src: `assets/hdri/${sky.hdri}`,
       intensity: sky.intensity ?? 1,
+      turn: sky.turn ?? 0,
       space: false,
       blackout: false,
     });

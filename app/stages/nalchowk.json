@@ -1,0 +1,218 @@
+{
+  "id": "nalchowk",
+  "_comment": "The inner courtyard of a town house (नल चौक), for the save-water lesson: a red-oxide floor, pale ochre walls with a red dado all round, open to the sky; the house two storeys high behind and on the right, one storey on the left (its roof carries the water tank), a yard wall with a wooden gate behind the child. On the left a tap on a brick post over a cement washing place, and pots of marigolds by the wall; on the right the kitchen platform with its stove; at the back a wash tub on a low stool under the clothes line; near the child on the right a green and a blue dustbin. No grass and no hills (Manas, 16 December 2026: too many lessons look out on the same green). The walls, the washing place, the platform, the bins and what happens on each step are `savewaterlife` (app/src/builders/savewaterlife.js); `acts` is what happens, in step order. Where everything stands is `waterPlan` in app/src/builders/savewater-plan.js. WRITTEN BY tools/build/savewater.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.34,
+    "turn": 20,
+    "_comment": "Dimmed so the sun, not the sky, lights the courtyard: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "-8.5 15 6.5",
+    "color": "#fff3e0",
+    "intensity": 2.3,
+    "_comment": "High and to the child's left, a little behind: over the low wall on the left, so it reaches the floor of the courtyard, and every person throws a clear dark shadow to the right and away."
+  },
+  "light": {
+    "sky": "#e6edf2",
+    "ground": "#b98a78",
+    "intensity": 0.28
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 40,
+    "far": 140
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 8,
+    "mapSize": 3072,
+    "centre": "-0.4 0 -3.4",
+    "contactLift": 0.015,
+    "_comment": "A small box round the courtyard, so the shadows of the people and the things they hold are sharp."
+  },
+  "start": {
+    "position": "0 1.1 0.7",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "path",
+      "position": "-0.4 0 -2.1",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 10,
+        "width": 8.2,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#b8664e",
+        "repeat": 9
+      }
+    },
+    {
+      "build": "savewaterlife",
+      "position": "0 0 0",
+      "params": {
+        "acts": "hello drink cook bathe wash plants close drip bucket bins save"
+      },
+      "contact": false
+    },
+    {
+      "model": "realdoor",
+      "position": "-1.2 0 -6.68",
+      "contact": false
+    },
+    {
+      "model": "realwindow",
+      "position": "1.35 1.15 -6.76",
+      "contact": false
+    },
+    {
+      "model": "realwindow",
+      "position": "-1.9 4.1 -6.76",
+      "contact": false
+    },
+    {
+      "model": "realwindow",
+      "position": "0.3 4.1 -6.76",
+      "contact": false
+    },
+    {
+      "model": "realwindow",
+      "position": "2.4 4.1 -6.76",
+      "contact": false
+    },
+    {
+      "model": "realdooropen",
+      "position": "3.28 0 -1.15",
+      "rotation": "0 -90 0",
+      "contact": false
+    },
+    {
+      "model": "realwindow",
+      "position": "3.36 4.1 -3.6",
+      "rotation": "0 -90 0",
+      "contact": false
+    },
+    {
+      "model": "realwindow",
+      "position": "3.36 4.1 -0.9",
+      "rotation": "0 -90 0",
+      "contact": false
+    },
+    {
+      "model": "realwindow",
+      "position": "-4.16 1.2 -1",
+      "rotation": "0 90 0",
+      "contact": false
+    },
+    {
+      "model": "realdoor",
+      "position": "-4.08 0 -5.3",
+      "rotation": "0 90 0",
+      "contact": false
+    },
+    {
+      "model": "realdoor",
+      "position": "0.4 0 2.48",
+      "rotation": "0 180 0",
+      "contact": false
+    },
+    {
+      "model": "realwashline",
+      "position": "0.35 0 -5.95",
+      "rotation": "0 90 0",
+      "contact": false
+    },
+    {
+      "model": "realwatertank",
+      "position": "-5.5 3.22 -4.6",
+      "contact": false
+    },
+    {
+      "model": "realwashtub",
+      "position": "0.35 0.45 -4.4",
+      "scale": "1.2 1.2 1.2",
+      "contact": false
+    },
+    {
+      "model": "realmatka",
+      "position": "3.12 0.84 -4.42",
+      "scale": "0.75 0.75 0.75",
+      "contact": false
+    },
+    {
+      "model": "realgamla",
+      "position": "-2.72 0 -2",
+      "scale": "1.3 1.3 1.3",
+      "contact": false
+    },
+    {
+      "model": "realgamla",
+      "position": "-2.72 0 -2.95",
+      "scale": "1.3 1.3 1.3",
+      "contact": false
+    },
+    {
+      "id": "waterPlantA",
+      "model": "realmarigold",
+      "position": "-2.72 0.35 -2",
+      "scale": "0.75 0.75 0.75",
+      "contact": false
+    },
+    {
+      "id": "waterPlantB",
+      "model": "realmarigold",
+      "position": "-2.72 0.35 -2.95",
+      "rotation": "0 70 0",
+      "scale": "0.7 0.7 0.7",
+      "contact": false
+    },
+    {
+      "model": "realsnakeplant",
+      "position": "-3.6 0 -4.5",
+      "contact": false
+    },
+    {
+      "model": "realbananaplant",
+      "position": "-3.4 0 -6.1",
+      "scale": "0.75 0.75 0.75",
+      "contact": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "-2 0 -26",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "16 0 -10",
+      "rotation": "0 -90 0",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realflatsfour",
+      "position": "-17 0 -6",
+      "rotation": "0 90 0",
+      "castShadow": false,
+      "contact": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "2 0 22",
+      "rotation": "0 180 0",
+      "castShadow": false,
+      "contact": false
+    }
+  ]
+}

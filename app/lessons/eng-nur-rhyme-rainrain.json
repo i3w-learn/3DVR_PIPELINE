@@ -1,0 +1,807 @@
+{
+  "id": "eng-nur-rhyme-rainrain",
+  "template": "identify",
+  "stage": "konkanghar",
+  "notes": "The rhyme \"Rain Rain Go Away\", a line a step, in the red-earth yard of a Konkan village house in the monsoon. It pours: drops land and splash, the earth darkens, the puddles fill. Little Johnny is kept in by it: he stands at the edge of the verandah, dry under the low eave, two steps from the child, the water dripping off the roof before him. He waves, looks up at the rain and holds a hand out to it (RAIN), sighs with his cheek on his hand (ANOTHER DAY), holds up his ball (PLAY), and shoos the rain away (GO AWAY), and on that line the rain goes and the sun comes out. Then he runs down into the yard with his ball and jumps into the puddle, splash, under a rainbow (SUN); then the whole rhyme together, and bye-bye. Each line: key word in solid letters, the line on a caption card, the word in Hindi. The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia. Words and layout come from tools/build/rhymerainrain.js (the rhyme pattern is described there and in tools/lib/rhyme.js): change them there.",
+  "budget": {
+    "distinctProps": 9,
+    "triangles": 150000,
+    "why": "The checker counts every step's things at once and every caster twice: about 143,000. Measured in the browser (renderer.info, shadow pass included): 96,000 to 129,000 a step. A village yard is made of many things: the house drawn in code, red stone walls drawn in code, four coconut palms, two banana plants, four neighbours' houses and a bucket. Johnny is a boy of about 6,000 triangles; the rain, the clouds, the puddles, the sun and the rainbow are drawn in code."
+  },
+  "objects": [
+    {
+      "id": "greySky",
+      "build": "overcast",
+      "contact": false,
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 0"
+    },
+    {
+      "id": "rainCloud",
+      "build": "stormcloud",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 90,
+        "depth": 18,
+        "height": 8,
+        "puffs": 140,
+        "size": 13,
+        "drift": 1.5,
+        "seed": 9
+      },
+      "position": "0 16 -26"
+    },
+    {
+      "id": "rainFall",
+      "build": "rainfall",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 30,
+        "depth": 26,
+        "height": 13,
+        "drops": 560,
+        "near": 420,
+        "reach": 6.5,
+        "clear": 1.45,
+        "seed": 7,
+        "after": 0.3,
+        "gather": 1.2,
+        "fills": 6,
+        "drains": 0,
+        "dries": 8,
+        "roofs": [
+          "box 0 2.28 -2.45 9.3 0.6",
+          "box 0 2.57 -3.1 9.3 0.7",
+          "box 0 2.91 -3.85 9.3 0.8",
+          "box 0 3.29 -4.7 9.3 0.9",
+          "box 0 3.72 -5.65 9.3 1",
+          "box 0 3.06 -7.1 9.3 1.9"
+        ]
+      },
+      "position": "0 0 -3"
+    },
+    {
+      "id": "puddle1",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.52,
+        "rainfed": 0.57,
+        "stretch": 1.5,
+        "mud": "#6a3b2c",
+        "color": "#5a4038",
+        "trees": 0
+      },
+      "position": "0.1 0 -1.98",
+      "rotation": "0 10 0"
+    },
+    {
+      "id": "puddle2",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.55,
+        "rainfed": 0.61,
+        "stretch": 1.5,
+        "mud": "#6a3b2c",
+        "color": "#5a4038",
+        "trees": 0
+      },
+      "position": "-2.7 0 -1.5",
+      "rotation": "0 -25 0"
+    },
+    {
+      "id": "puddle3",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.5,
+        "rainfed": 0.55,
+        "stretch": 1.5,
+        "mud": "#6a3b2c",
+        "color": "#5a4038",
+        "trees": 0
+      },
+      "position": "3.3 0 -1.1",
+      "rotation": "0 40 0"
+    },
+    {
+      "id": "puddleKept1",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.52,
+        "stretch": 1.5,
+        "mud": "#6a3b2c",
+        "color": "#5a4038",
+        "trees": 0
+      },
+      "position": "0.1 0 -1.98",
+      "rotation": "0 10 0"
+    },
+    {
+      "id": "puddleKept2",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.55,
+        "stretch": 1.5,
+        "mud": "#6a3b2c",
+        "color": "#5a4038",
+        "trees": 0
+      },
+      "position": "-2.7 0 -1.5",
+      "rotation": "0 -25 0"
+    },
+    {
+      "id": "puddleKept3",
+      "build": "waterbody",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "shape": "pond",
+        "radius": 0.5,
+        "stretch": 1.5,
+        "mud": "#6a3b2c",
+        "color": "#5a4038",
+        "trees": 0
+      },
+      "position": "3.3 0 -1.1",
+      "rotation": "0 40 0"
+    },
+    {
+      "id": "sunDisc",
+      "build": "sunglow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 4.2
+      },
+      "position": "-40 30 -50"
+    },
+    {
+      "id": "bow",
+      "build": "rainbowband",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "band": -1,
+        "radius": 44,
+        "width": 1.7,
+        "opacity": 0.92,
+        "sweep": 2.4
+      },
+      "position": "0 11 -58",
+      "_comment": "Lifted, so the arch stands clear over the roof and the key word is read inside it, on the sky; its feet are behind the roof and the palms."
+    },
+    {
+      "id": "johnnySplash",
+      "build": "splash",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "during": "5.7 5.7",
+        "drops": 70,
+        "size": 0.045,
+        "high": 0.6,
+        "wide": 0.7,
+        "rings": 5,
+        "across": 1.5,
+        "seed": 4
+      },
+      "position": "0.1 0.075 -2.08"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RAIN",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "-0.789 2.68 -2.75"
+    },
+    {
+      "id": "wordTitleb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RAIN",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "0.789 2.68 -2.75"
+    },
+    {
+      "id": "captionTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Rain Rain Go Away",
+        "height": 0.159,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.108 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बारिश, बारिश, जाओ",
+        "height": 0.239,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.845 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Rain, rain, go away,",
+        "height": 0.148,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.56 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Come again another day.",
+        "height": 0.148,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.37 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Little Johnny wants to play.",
+        "height": 0.148,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.18 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Rain, rain, go away!",
+        "height": 0.148,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.99 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.37,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "-0.583 2.68 -2.75"
+    },
+    {
+      "id": "wordByeb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.37,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "0.583 2.68 -2.75"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा",
+        "height": 0.239,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.014 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordRain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RAIN",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#0b2f7a"
+      },
+      "position": "0 2.68 -2.75"
+    },
+    {
+      "id": "captionRain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Rain, rain, go away,",
+        "height": 0.148,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.108 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiRain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बारिश",
+        "height": 0.239,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.845 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDay",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ANOTHER",
+        "height": 0.27,
+        "depth": 0.08,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#451a6e"
+      },
+      "position": "-0.458 2.68 -2.75"
+    },
+    {
+      "id": "wordDayb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DAY",
+        "height": 0.27,
+        "depth": 0.08,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#451a6e"
+      },
+      "position": "1.025 2.68 -2.75"
+    },
+    {
+      "id": "captionDay",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Come again another day.",
+        "height": 0.148,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.108 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiDay",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "किसी और दिन",
+        "height": 0.239,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.845 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPlay",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLAY",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#cf1414",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#7a0c0c"
+      },
+      "position": "0 2.68 -2.75"
+    },
+    {
+      "id": "captionPlay",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Little Johnny wants to play.",
+        "height": 0.148,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.108 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiPlay",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खेलना",
+        "height": 0.239,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.845 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGoAway",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GO",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#00838a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#004f53"
+      },
+      "position": "-0.96 2.68 -2.75"
+    },
+    {
+      "id": "wordGoAwayb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AWAY",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#00838a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#004f53"
+      },
+      "position": "0.534 2.68 -2.75"
+    },
+    {
+      "id": "captionGoAway",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Rain, rain, go away!",
+        "height": 0.148,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.108 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiGoAway",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चली जाओ",
+        "height": 0.239,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.845 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSun",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SUN",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#8a3600"
+      },
+      "position": "0 2.68 -2.75"
+    },
+    {
+      "id": "captionSun",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Johnny runs out to play!",
+        "height": 0.148,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.108 -2.07",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiSun",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "धूप",
+        "height": 0.239,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.845 -2.07",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: Rain Rain Go Away.",
+        "en": "Hello kids! Let's say a rhyme: Rain Rain Go Away.",
+        "mr": "नमस्कार मुलांनो! चला, एक बडबडगीत म्हणूया: Rain Rain Go Away.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ଛଡ଼ା କହିବା: Rain Rain Go Away."
+      },
+      "audio": "eng-nur-rhyme-rainrain-s01.mp3",
+      "show": [
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3",
+        "wordTitle",
+        "wordTitleb",
+        "captionTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "Rain, rain, go away, — बारिश, बारिश, चली जाओ,",
+        "en": "Rain, rain, go away,",
+        "mr": "Rain, rain, go away, — पावसा, पावसा, निघून जा,",
+        "or": "Rain, rain, go away, — ବର୍ଷା, ବର୍ଷା, ଚାଲିଯାଅ,"
+      },
+      "audio": "eng-nur-rhyme-rainrain-s02.mp3",
+      "show": [
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3",
+        "wordRain",
+        "captionRain",
+        "hindiRain"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "Come again another day. — किसी और दिन फिर आना।",
+        "en": "Come again another day.",
+        "mr": "Come again another day. — दुसऱ्या दिवशी परत ये.",
+        "or": "Come again another day. — ଆଉ ଦିନେ ପୁଣି ଆସିବ।"
+      },
+      "audio": "eng-nur-rhyme-rainrain-s03.mp3",
+      "show": [
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3",
+        "wordDay",
+        "wordDayb",
+        "captionDay",
+        "hindiDay"
+      ]
+    },
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "Little Johnny wants to play. — छोटा जॉनी खेलना चाहता है।",
+        "en": "Little Johnny wants to play.",
+        "mr": "Little Johnny wants to play. — छोट्या जॉनीला खेळायचं आहे.",
+        "or": "Little Johnny wants to play. — ଛୋଟ ଜନି ଖେଳିବାକୁ ଚାହେଁ।"
+      },
+      "audio": "eng-nur-rhyme-rainrain-s04.mp3",
+      "show": [
+        "greySky",
+        "rainCloud",
+        "rainFall",
+        "puddle1",
+        "puddle2",
+        "puddle3",
+        "wordPlay",
+        "captionPlay",
+        "hindiPlay"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "Rain, rain, go away! — बारिश, बारिश, चली जाओ!",
+        "en": "Rain, rain, go away!",
+        "mr": "Rain, rain, go away! — पावसा, पावसा, निघून जा!",
+        "or": "Rain, rain, go away! — ବର୍ଷା, ବର୍ଷା, ଚାଲିଯାଅ!"
+      },
+      "audio": "eng-nur-rhyme-rainrain-s05.mp3",
+      "show": [
+        "puddle1",
+        "puddle2",
+        "puddle3",
+        "sunDisc",
+        "wordGoAway",
+        "wordGoAwayb",
+        "captionGoAway",
+        "hindiGoAway"
+      ]
+    },
+    {
+      "duration": 13400,
+      "script": {
+        "hi": "बारिश चली गई, धूप निकल आई! अब जॉनी बाहर खेलने दौड़ता है।",
+        "en": "The rain has gone and the sun is out! Now Johnny runs out to play.",
+        "mr": "पाऊस गेला आणि ऊन आलं! आता जॉनी खेळायला बाहेर पळतो.",
+        "or": "ବର୍ଷା ଗଲା, ଖରା ଆସିଲା! ଏବେ ଜନି ଖେଳିବାକୁ ବାହାରକୁ ଦୌଡ଼େ।"
+      },
+      "audio": "eng-nur-rhyme-rainrain-s06.mp3",
+      "show": [
+        "sunDisc",
+        "bow",
+        "puddleKept1",
+        "puddleKept2",
+        "puddleKept3",
+        "johnnySplash",
+        "wordSun",
+        "captionSun",
+        "hindiSun"
+      ]
+    },
+    {
+      "duration": 19360,
+      "script": {
+        "hi": "अब सब मिलकर बोलो! Rain, rain, go away, come again another day. Little Johnny wants to play. Rain, rain, go away!",
+        "en": "Now let's say it all together! Rain, rain, go away, come again another day. Little Johnny wants to play. Rain, rain, go away!",
+        "mr": "आता सगळे मिळून म्हणूया! Rain, rain, go away, come again another day. Little Johnny wants to play. Rain, rain, go away!",
+        "or": "ଏବେ ସମସ୍ତେ ମିଶି କହିବା! Rain, rain, go away, come again another day. Little Johnny wants to play. Rain, rain, go away!"
+      },
+      "audio": "eng-nur-rhyme-rainrain-s07.mp3",
+      "show": [
+        "sunDisc",
+        "bow",
+        "puddleKept1",
+        "puddleKept2",
+        "puddleKept3",
+        "captionVerse1",
+        "captionVerse2",
+        "captionVerse3",
+        "captionVerse4"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "शाबाश बच्चो! टाटा, बारिश!",
+        "en": "Well done, kids! Bye-bye, rain!",
+        "mr": "शाब्बास मुलांनो! टाटा, पावसा!",
+        "or": "ବାଃ ପିଲାମାନେ! ଟାଟା, ବର୍ଷା!"
+      },
+      "audio": "eng-nur-rhyme-rainrain-s08.mp3",
+      "show": [
+        "sunDisc",
+        "bow",
+        "puddleKept1",
+        "puddleKept2",
+        "puddleKept3",
+        "wordBye",
+        "wordByeb",
+        "hindiBye"
+      ]
+    }
+  ]
+}

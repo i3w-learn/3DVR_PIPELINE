@@ -1,0 +1,1284 @@
+{
+  "id": "eng-ukg-simple-sentences",
+  "template": "identify",
+  "stage": "jaisalchowk",
+  "notes": "UKG English \"Simple sentences\", in a sandstone square of a desert town (app/stages/jaisalchowk.json). \"Hello kids!\": a girl and a boy wave under SENTENCES. Then six short sentences, one a step. As the voice reads each, its words come up one at a time in solid letters over the square: the capital it starts with in red, the rest in blue, a red ball for the full stop; its Hindi on a yellow card. Then it happens: the cat sits on the ledge; a parrot flies in and lands (\"I see a bird.\"); the boy runs across the square; the girl points up at the hot sun; the boy kicks the ball to the girl (\"We play ball.\"); a camel walks past. After the first sentence one step shows the rules: the capital hops as the voice says \"capital letter\", the full stop as it says \"full stop\", each with a label. When each word comes up is `BEAT` (and `RULE`) in tools/build/sentences.js, to the pace of the voice: change it there. What the children do on each step is `wordfolk` in app/stages/jaisalchowk.json.",
+  "budget": {
+    "distinctProps": 10,
+    "triangles": 200000,
+    "drawCalls": 140,
+    "why": "A town square is known by its houses: ten sandstone houses all round, built and not placed, so not in the checker's sum. The checker adds up every step's things at once (the cat, the parrot and the camel are never on screen together), and twice for the sun's shadows. Each sentence is a few solid words and a ball, a handful of draw calls a step."
+  },
+  "objects": [
+    {
+      "id": "helloWord",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SENTENCES",
+        "height": 0.433,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -5"
+    },
+    {
+      "id": "helloHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "वाक्य",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "sayCat_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.788 2.45 -5",
+      "params": {
+        "char": "T",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.788, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.1, "at": [-1.788, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.3, "at": [-1.788, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.46, "at": [-1.788, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayCat_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.236 2.45 -5",
+      "params": {
+        "char": "he",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.236, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.1, "at": [-1.236, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.3, "at": [-1.236, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.46, "at": [-1.236, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayCat_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.133 2.45 -5",
+      "params": {
+        "char": "cat",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.133, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.48, "at": [-0.133, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.68, "at": [-0.133, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.84, "at": [-0.133, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayCat_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.148 2.45 -5",
+      "params": {
+        "char": "sits",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.148, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.86, "at": [1.148, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.06, "at": [1.148, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.22, "at": [1.148, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayCat_dot",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.865 2.45 -5",
+      "params": {
+        "kind": "sphere",
+        "size": 0.176,
+        "color": "#cf1414"
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.865, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.16, "at": [1.865, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.36, "at": [1.865, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.52, "at": [1.865, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "cat",
+      "model": "realcat",
+      "position": "-1.7 0.62 -4.3",
+      "rotation": "0 30 0",
+      "scale": "1.6 1.6 1.6",
+      "arrive": "pop",
+      "clip": "Take 001",
+      "clipSpeed": 0.8,
+      "contact": false,
+      "sound": "cat.mp3"
+    },
+    {
+      "id": "sayCatHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बिल्ली बैठी है।",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "sayRules_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.788 2.45 -5",
+      "params": {
+        "char": "T",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.788, 2.45, -5], "yaw": 0, "size": 1, "stop": true},
+          {"t": 2.3, "at": [-1.788, 2.45, -5], "yaw": 0, "size": 1, "stop": true},
+          {"t": 2.5, "at": [-1.788, 2.57, -5], "yaw": 0, "size": 1.3, "stop": true},
+          {"t": 2.8, "at": [-1.788, 2.45, -5], "yaw": 0, "size": 1, "stop": true},
+          {"t": 3, "at": [-1.788, 2.57, -5], "yaw": 0, "size": 1.3, "stop": true},
+          {"t": 3.3, "at": [-1.788, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayRules_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.236 2.45 -5",
+      "params": {
+        "char": "he",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.236, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayRules_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.133 2.45 -5",
+      "params": {
+        "char": "cat",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.133, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayRules_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.148 2.45 -5",
+      "params": {
+        "char": "sits",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.148, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayRules_dot",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.865 2.45 -5",
+      "params": {
+        "kind": "sphere",
+        "size": 0.176,
+        "color": "#cf1414"
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.865, 2.45, -5], "yaw": 0, "size": 1, "stop": true},
+          {"t": 4.65, "at": [1.865, 2.45, -5], "yaw": 0, "size": 1, "stop": true},
+          {"t": 4.85, "at": [1.865, 2.57, -5], "yaw": 0, "size": 1.6, "stop": true},
+          {"t": 5.15, "at": [1.865, 2.45, -5], "yaw": 0, "size": 1, "stop": true},
+          {"t": 5.35, "at": [1.865, 2.57, -5], "yaw": 0, "size": 1.6, "stop": true},
+          {"t": 5.65, "at": [1.865, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "catRules",
+      "model": "realcat",
+      "position": "-1.7 0.62 -4.3",
+      "rotation": "0 30 0",
+      "scale": "1.6 1.6 1.6",
+      "clip": "Take 001",
+      "clipSpeed": 0.8,
+      "contact": false
+    },
+    {
+      "id": "sayRulesCapital",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Capital letter (बड़ा अक्षर)",
+        "height": 0.32,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "-1.988 2 -5",
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.988, 2, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.3, "at": [-1.988, 2, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 2.5, "at": [-1.988, 2, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 2.66, "at": [-1.988, 2, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayRulesDot",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Full stop (पूर्ण विराम)",
+        "height": 0.32,
+        "card": "#ffffff",
+        "ink": "#22303c"
+      },
+      "position": "1.965 1.58 -5",
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.965, 1.58, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 4.65, "at": [1.965, 1.58, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 4.85, "at": [1.965, 1.58, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 5.01, "at": [1.965, 1.58, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayBird_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.843 2.45 -5",
+      "params": {
+        "char": "I",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.843, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.1, "at": [-1.843, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.3, "at": [-1.843, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.46, "at": [-1.843, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayBird_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.948 2.45 -5",
+      "params": {
+        "char": "see",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.948, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.48, "at": [-0.948, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.68, "at": [-0.948, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.84, "at": [-0.948, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayBird_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 2.45 -5",
+      "params": {
+        "char": "a",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.86, "at": [0, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.06, "at": [0, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.22, "at": [0, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayBird_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.04 2.45 -5",
+      "params": {
+        "char": "bird",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.04, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.24, "at": [1.04, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.44, "at": [1.04, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.6, "at": [1.04, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayBird_dot",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.834 2.45 -5",
+      "params": {
+        "kind": "sphere",
+        "size": 0.176,
+        "color": "#cf1414"
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.834, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.54, "at": [1.834, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.74, "at": [1.834, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.9, "at": [1.834, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "parrot",
+      "model": "realparrot",
+      "position": "-5.5 4.2 -7.5",
+      "scale": "1.26 1.26 1.26",
+      "contact": false,
+      "perform": {
+        "bank": 0.4,
+        "calls": 6.4,
+        "moves": {
+          "land": {"clip": "Land", "once": true}
+        },
+        "play": [
+          {"t": 0, "move": "land"}
+        ],
+        "path": [
+          {"t": 0, "at": [-5.5, 4.2, -7.5]},
+          {"t": 2, "at": [-5.5, 4.2, -7.5]},
+          {"t": 4.4, "at": [1, 2.4, -5.6]},
+          {"t": 5.6, "at": [2.45, 0.92, -4.8], "yaw": -30, "stop": true},
+          {"t": 40, "at": [2.45, 0.92, -4.8], "yaw": -30, "stop": true}
+        ]
+      },
+      "sound": "parrot.mp3"
+    },
+    {
+      "id": "sayBirdHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुझे एक चिड़िया दिखती है।",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "sayRuns_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-2.046 2.45 -5",
+      "params": {
+        "char": "T",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-2.046, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.1, "at": [-2.046, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.3, "at": [-2.046, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.46, "at": [-2.046, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayRuns_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.494 2.45 -5",
+      "params": {
+        "char": "he",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.494, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.1, "at": [-1.494, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.3, "at": [-1.494, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.46, "at": [-1.494, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayRuns_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.292 2.45 -5",
+      "params": {
+        "char": "boy",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.292, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.48, "at": [-0.292, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.68, "at": [-0.292, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.84, "at": [-0.292, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayRuns_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.246 2.45 -5",
+      "params": {
+        "char": "runs",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.246, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.86, "at": [1.246, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.06, "at": [1.246, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.22, "at": [1.246, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayRuns_dot",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "position": "2.123 2.45 -5",
+      "params": {
+        "kind": "sphere",
+        "size": 0.176,
+        "color": "#cf1414"
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [2.123, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.16, "at": [2.123, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.36, "at": [2.123, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.52, "at": [2.123, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayRunsHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लड़का दौड़ता है।",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "saySun_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-2.209 2.45 -5",
+      "params": {
+        "char": "T",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-2.209, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.1, "at": [-2.209, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.3, "at": [-2.209, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.46, "at": [-2.209, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "saySun_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.657 2.45 -5",
+      "params": {
+        "char": "he",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.657, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.1, "at": [-1.657, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.3, "at": [-1.657, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.46, "at": [-1.657, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "saySun_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.475 2.45 -5",
+      "params": {
+        "char": "sun",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.475, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.48, "at": [-0.475, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.68, "at": [-0.475, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.84, "at": [-0.475, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "saySun_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.575 2.45 -5",
+      "params": {
+        "char": "is",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [0.575, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.86, "at": [0.575, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.06, "at": [0.575, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.22, "at": [0.575, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "saySun_4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.592 2.45 -5",
+      "params": {
+        "char": "hot",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.592, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.24, "at": [1.592, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.44, "at": [1.592, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.6, "at": [1.592, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "saySun_dot",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "position": "2.286 2.45 -5",
+      "params": {
+        "kind": "sphere",
+        "size": 0.176,
+        "color": "#cf1414"
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [2.286, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.54, "at": [2.286, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.74, "at": [2.286, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.9, "at": [2.286, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "saySunHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूरज गरम है।",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "sayBall_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.784 2.45 -5",
+      "params": {
+        "char": "W",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.784, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.1, "at": [-1.784, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.3, "at": [-1.784, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.46, "at": [-1.784, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayBall_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.321 2.45 -5",
+      "params": {
+        "char": "e",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-1.321, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.1, "at": [-1.321, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.3, "at": [-1.321, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.46, "at": [-1.321, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayBall_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.234 2.45 -5",
+      "params": {
+        "char": "play",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.234, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.48, "at": [-0.234, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.68, "at": [-0.234, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.84, "at": [-0.234, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayBall_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.245 2.45 -5",
+      "params": {
+        "char": "ball",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.245, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.86, "at": [1.245, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.06, "at": [1.245, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.22, "at": [1.245, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayBall_dot",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.975 2.45 -5",
+      "params": {
+        "kind": "sphere",
+        "size": 0.176,
+        "color": "#cf1414"
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.975, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.16, "at": [1.975, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.36, "at": [1.975, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.52, "at": [1.975, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayBallHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हम गेंद खेलते हैं।",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "sayCamel_0",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-2.596 2.45 -5",
+      "params": {
+        "char": "T",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#cf1414",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-2.596, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.1, "at": [-2.596, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.3, "at": [-2.596, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.46, "at": [-2.596, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayCamel_1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-2.044 2.45 -5",
+      "params": {
+        "char": "he",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-2.044, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.1, "at": [-2.044, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.3, "at": [-2.044, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.46, "at": [-2.044, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayCamel_2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.487 2.45 -5",
+      "params": {
+        "char": "camel",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [-0.487, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.48, "at": [-0.487, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.68, "at": [-0.487, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 0.84, "at": [-0.487, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayCamel_3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.602 2.45 -5",
+      "params": {
+        "char": "walks",
+        "height": 0.44,
+        "depth": 0.12,
+        "drop": 0,
+        "color": "#1c3f8a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.602, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 0.86, "at": [1.602, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.06, "at": [1.602, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.22, "at": [1.602, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "sayCamel_dot",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "position": "2.673 2.45 -5",
+      "params": {
+        "kind": "sphere",
+        "size": 0.176,
+        "color": "#cf1414"
+      },
+      "perform": {
+        "path": [
+          {"t": 0, "at": [2.673, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.16, "at": [2.673, 2.45, -5], "yaw": 0, "size": 0.0001, "stop": true},
+          {"t": 1.36, "at": [2.673, 2.45, -5], "yaw": 0, "size": 1.12, "stop": true},
+          {"t": 1.52, "at": [2.673, 2.45, -5], "yaw": 0, "size": 1, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "camel",
+      "model": "realcamel",
+      "position": "-8.5 0 -7.2",
+      "scale": "1.199 1.199 1.199",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {"clip": "Armature|WalkCycle", "speed": 0.9}
+        },
+        "play": [
+          {"t": 0, "move": "walk"}
+        ],
+        "path": [
+          {"t": 0, "at": [-8.5, 0, -7.2], "yaw": 90},
+          {"t": 2.2, "at": [-6.6, 0, -7.2], "yaw": 90},
+          {"t": 14, "at": [6.6, 0, -7.2], "yaw": 90},
+          {"t": 40, "at": [30, 0, -7.2], "yaw": 90}
+        ]
+      }
+    },
+    {
+      "id": "sayCamelHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊँट चलता है।",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "byeWord",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SENTENCES",
+        "height": 0.433,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.45 -5"
+    },
+    {
+      "id": "byeHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "वाक्य",
+        "height": 0.32,
+        "card": "#fff3b0"
+      },
+      "position": "0 2 -5",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "नमस्ते बच्चो! कुछ शब्द मिलकर एक पूरी बात बताते हैं — उसे वाक्य कहते हैं। चलो कुछ वाक्य पढ़ें!",
+        "en": "Hello kids! A sentence is a few words that tell us one whole thing. Let us read some!",
+        "mr": "नमस्कार मुलांनो! काही शब्द मिळून एक पूर्ण गोष्ट सांगतात — त्याला वाक्य म्हणतात. चला काही वाक्यं वाचूया!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! କିଛି ଶବ୍ଦ ମିଶି ଗୋଟିଏ ପୂରା କଥା କହନ୍ତି — ତାକୁ ବାକ୍ୟ କୁହାଯାଏ। ଚାଲ କିଛି ବାକ୍ୟ ପଢ଼ିବା!"
+      },
+      "audio": "eng-ukg-simple-sentences-s01.mp3",
+      "show": [
+        "helloWord",
+        "helloHindi"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "The cat sits. — बिल्ली बैठी है।",
+        "en": "The cat sits. Read it with me: the cat sits.",
+        "mr": "The cat sits. — मांजर बसली आहे.",
+        "or": "The cat sits. — ବିରାଡ଼ି ବସିଛି।"
+      },
+      "audio": "eng-ukg-simple-sentences-s02.mp3",
+      "show": [
+        "sayCat_0",
+        "sayCat_1",
+        "sayCat_2",
+        "sayCat_3",
+        "sayCat_dot",
+        "cat",
+        "sayCatHindi"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "देखो! वाक्य बड़े अक्षर से शुरू होता है, और पूर्ण विराम पर ख़त्म होता है।",
+        "en": "Look! A sentence begins with a capital letter, and it ends with a full stop.",
+        "mr": "बघा! वाक्य मोठ्या अक्षराने सुरू होतं, आणि पूर्णविरामाने संपतं.",
+        "or": "ଦେଖ! ବାକ୍ୟ ବଡ଼ ଅକ୍ଷରରେ ଆରମ୍ଭ ହୁଏ, ଆଉ ପୂର୍ଣ୍ଣଚ୍ଛେଦରେ ଶେଷ ହୁଏ।"
+      },
+      "audio": "eng-ukg-simple-sentences-s03.mp3",
+      "show": [
+        "sayRules_0",
+        "sayRules_1",
+        "sayRules_2",
+        "sayRules_3",
+        "sayRules_dot",
+        "catRules",
+        "sayRulesCapital",
+        "sayRulesDot"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "I see A bird. — मुझे एक चिड़िया दिखती है।",
+        "en": "I see a bird. Read it with me: I see a bird.",
+        "mr": "I see A bird. — मला एक पक्षी दिसतो.",
+        "or": "I see A bird. — ମୁଁ ଗୋଟିଏ ଚଢ଼େଇ ଦେଖୁଛି।"
+      },
+      "audio": "eng-ukg-simple-sentences-s04.mp3",
+      "show": [
+        "sayBird_0",
+        "sayBird_1",
+        "sayBird_2",
+        "sayBird_3",
+        "sayBird_dot",
+        "parrot",
+        "sayBirdHindi"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "The boy runs. — लड़का दौड़ता है।",
+        "en": "The boy runs. Read it with me: the boy runs.",
+        "mr": "The boy runs. — मुलगा धावतो.",
+        "or": "The boy runs. — ପୁଅଟି ଦୌଡ଼ୁଛି।"
+      },
+      "audio": "eng-ukg-simple-sentences-s05.mp3",
+      "show": [
+        "sayRuns_0",
+        "sayRuns_1",
+        "sayRuns_2",
+        "sayRuns_3",
+        "sayRuns_dot",
+        "sayRunsHindi"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "The sun is hot. — सूरज गरम है।",
+        "en": "The sun is hot. Read it with me: the sun is hot.",
+        "mr": "The sun is hot. — सूर्य गरम आहे.",
+        "or": "The sun is hot. — ସୂର୍ଯ୍ୟ ଗରମ।"
+      },
+      "audio": "eng-ukg-simple-sentences-s06.mp3",
+      "show": [
+        "saySun_0",
+        "saySun_1",
+        "saySun_2",
+        "saySun_3",
+        "saySun_4",
+        "saySun_dot",
+        "saySunHindi"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "We play ball. — हम गेंद खेलते हैं।",
+        "en": "We play ball. Read it with me: we play ball.",
+        "mr": "We play ball. — आम्ही चेंडू खेळतो.",
+        "or": "We play ball. — ଆମେ ବଲ ଖେଳୁ।"
+      },
+      "audio": "eng-ukg-simple-sentences-s07.mp3",
+      "show": [
+        "sayBall_0",
+        "sayBall_1",
+        "sayBall_2",
+        "sayBall_3",
+        "sayBall_dot",
+        "sayBallHindi"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "The camel walks. — ऊँट चलता है।",
+        "en": "The camel walks. Read it with me: the camel walks.",
+        "mr": "The camel walks. — उंट चालतो.",
+        "or": "The camel walks. — ଓଟ ଚାଲୁଛି।"
+      },
+      "audio": "eng-ukg-simple-sentences-s08.mp3",
+      "show": [
+        "sayCamel_0",
+        "sayCamel_1",
+        "sayCamel_2",
+        "sayCamel_3",
+        "sayCamel_dot",
+        "camel",
+        "sayCamelHindi"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "शुरू में बड़ा अक्षर, अंत में पूर्ण विराम। शाबाश बच्चो!",
+        "en": "Capital letter at the start, full stop at the end. Well done, kids!",
+        "mr": "सुरुवातीला मोठं अक्षर, शेवटी पूर्णविराम. शाबास मुलांनो!",
+        "or": "ଆରମ୍ଭରେ ବଡ଼ ଅକ୍ଷର, ଶେଷରେ ପୂର୍ଣ୍ଣଚ୍ଛେଦ। ବାହା ପିଲାମାନେ!"
+      },
+      "audio": "eng-ukg-simple-sentences-s09.mp3",
+      "show": [
+        "byeWord",
+        "byeHindi"
+      ]
+    }
+  ]
+}

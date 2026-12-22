@@ -1,0 +1,367 @@
+{
+  "id": "dodmaidan",
+  "_comment": "The race ground of a village fair in the desert, for the ordinal numbers lesson. A straight track of trodden earth runs away from the child, five lanes wide, with a chalk start line far off and a finish line eight metres in front; strings of flags hang over both. Rope fences run down both sides; mud houses and two big fair tents stand round about, and behind the child the stalls of the fair and a chaat cart; sand dunes close the view on every side, so there is no grass anywhere. The five numbered stands and the animals are the lesson's, not the stage's. WRITTEN BY tools/build/ordinal.js: change the place there, not here.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Dimmed, so the sun and not the sky lights the ground: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "sand_color.jpg",
+    "normal": "sand_normal.jpg",
+    "rough": "sand_rough.jpg",
+    "ao": "sand_ao.jpg",
+    "repeat": 44
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff0d8",
+    "intensity": 2.3,
+    "_comment": "Low and to the child's left, a little behind: every animal throws its shadow forward and to the right across the pale track."
+  },
+  "light": {
+    "sky": "#e3e8ec",
+    "ground": "#a8916c",
+    "intensity": 0.16
+  },
+  "fog": {
+    "color": "#e6dccb",
+    "near": 36,
+    "far": 120
+  },
+  "shadows": true,
+  "shadow": {
+    "contactLift": 0.02,
+    "extent": 22,
+    "mapSize": 3072,
+    "centre": "0 0 -10",
+    "_comment": "Centred down the track, reaching the stands, the fences and the far runners."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The desert all round: sand dunes rising from twenty-eight metres out, higher than anywhere else in the app, so they and not a ring of green hills close the view.",
+      "params": {
+        "radius": 110,
+        "inner": 28,
+        "height": 6,
+        "texture": "sand",
+        "repeat": 40,
+        "seed": 7,
+        "segments": 64
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0 -19.9",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The race track: earth trodden hard, running straight away from the child, past the stands, to the start and beyond.",
+      "params": {
+        "length": 32.2,
+        "width": 12.4,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#c48f63",
+        "repeat": 30
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0.006 -28.7",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The start line, chalk white across all five lanes.",
+      "params": {
+        "length": 0.28,
+        "width": 11.8,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#ffffff",
+        "repeat": 1
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0.006 -8.2",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The finish line, chalk white across all five lanes.",
+      "params": {
+        "length": 0.28,
+        "width": 11.8,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#ffffff",
+        "repeat": 1
+      }
+    },
+    {
+      "build": "path",
+      "position": "-3.3 0.005 -18.45",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 20.5,
+        "width": 0.07,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#f4efe6",
+        "repeat": 6
+      }
+    },
+    {
+      "build": "path",
+      "position": "-1.1 0.005 -18.45",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 20.5,
+        "width": 0.07,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#f4efe6",
+        "repeat": 6
+      }
+    },
+    {
+      "build": "path",
+      "position": "1.1 0.005 -18.45",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 20.5,
+        "width": 0.07,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#f4efe6",
+        "repeat": 6
+      }
+    },
+    {
+      "build": "path",
+      "position": "3.3 0.005 -18.45",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 20.5,
+        "width": 0.07,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#f4efe6",
+        "repeat": 6
+      }
+    },
+    {
+      "build": "flagline",
+      "position": "0 0 0",
+      "contact": false,
+      "_comment": "Strings of flags across the track at the finish and at the start, and one more behind the child over the stalls of the fair.",
+      "params": {
+        "lines": "-6.5 -8.2, 6.5 -8.2; -6.5 -28.7, 6.5 -28.7; -9 5, -3 5.5, 3 5.5, 9 5",
+        "height": 3.3,
+        "colors": "#d6332b, #f5a300, #1c6fd0, #2f8f3a, #e25a00, #7a3fb0",
+        "every": 0.6,
+        "size": 0.4
+      }
+    },
+    {
+      "model": "realfence",
+      "position": "-6.7 0 -34.5",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-6.7 0 -31.6",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-6.7 0 -28.7",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-6.7 0 -25.8",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-6.7 0 -22.9",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-6.7 0 -20",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-6.7 0 -17.1",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-6.7 0 -14.2",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "-6.7 0 -11.3",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "6.7 0 -34.5",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "6.7 0 -31.6",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "6.7 0 -28.7",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "6.7 0 -25.8",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "6.7 0 -22.9",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "6.7 0 -20",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "6.7 0 -17.1",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "6.7 0 -14.2",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfence",
+      "position": "6.7 0 -11.3",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realmudhouse",
+      "position": "-15.5 0 -9",
+      "rotation": "0 74 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realmudhouse",
+      "position": "16.5 0 -13",
+      "rotation": "0 -80 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realmudhouse",
+      "position": "-17 0 6",
+      "rotation": "0 120 0",
+      "scale": "1.05 1.05 1.05"
+    },
+    {
+      "model": "realmudhouse",
+      "position": "15 0 8",
+      "rotation": "0 -125 0",
+      "scale": "0.95 0.95 0.95"
+    },
+    {
+      "model": "realmudhouse",
+      "position": "2 0 17",
+      "rotation": "0 180 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfairtent",
+      "position": "-15 0 -27",
+      "rotation": "0 20 0",
+      "scale": "0.95 0.95 0.95",
+      "castShadow": false
+    },
+    {
+      "model": "realfairtent",
+      "position": "15.5 0 -31",
+      "rotation": "0 -10 0",
+      "scale": "1.05 1.05 1.05",
+      "castShadow": false
+    },
+    {
+      "model": "realclothstall",
+      "position": "-10.5 0 0.5",
+      "rotation": "0 90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfairstall",
+      "position": "10.5 0 1",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfairstall",
+      "position": "-4.5 0 8.5",
+      "rotation": "0 180 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realfairstall",
+      "position": "4.5 0 8.5",
+      "rotation": "0 180 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realchaatcartlight",
+      "position": "0 0 7.5",
+      "rotation": "0 170 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    }
+  ]
+}

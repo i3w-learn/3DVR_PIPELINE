@@ -25,6 +25,8 @@
 const position = new THREE.Vector3();
 const facing = new THREE.Quaternion();
 const inverse = new THREE.Quaternion();
+/** Lying flat, whichever way the thing it hangs on is tilted. */
+const FLAT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 
 AFRAME.registerComponent('highlight', {
   schema: {
@@ -38,7 +40,12 @@ AFRAME.registerComponent('highlight', {
     ring.setAttribute('radius', this.data.radius);
     // Thin for a small ring. The 4 cm tube is right round a cow and, round an
     // apple, is thicker than the apple's own stalk.
-    ring.setAttribute('radius-tubular', Math.min(0.04, this.data.radius * 0.09));
+    //
+    // Thinner still than it was. A-Frame doubles this number, so 9% of the
+    // radius drew a tube 18% of it: round a banana a ring 30 cm across was a
+    // puck 11 cm tall, and seen from a child's height across the sand its near
+    // wall hid the hole in the middle and the banana lying in it.
+    ring.setAttribute('radius-tubular', Math.min(0.04, this.data.radius * 0.045));
     ring.setAttribute('segments-tubular', 24);
     ring.setAttribute('rotation', '-90 0 0');
     ring.setAttribute('position', '0 0.02 0');
@@ -55,6 +62,13 @@ AFRAME.registerComponent('highlight', {
       easing: 'easeInOutSine',
     });
 
+    // Left out of a bake. A thing built from boxes (a table, a stove) folds
+    // its children into one mesh a frame after it is built (see
+    // builders/merge-boxes.js), and a thing ringed in a lesson's first step
+    // had its ring folded in with them: a still, plaster-grey-yellow hoop
+    // stuck to the table for the rest of the lesson, 6 cm into the floor.
+    ring.dataset.keep = '';
+
     this.ring = ring;
     this.el.appendChild(ring);
 
@@ -63,6 +77,11 @@ AFRAME.registerComponent('highlight', {
       (c) => typeof c.highlightAnchor === 'function'
     );
     this.anchor = host?.highlightAnchor() ?? null;
+
+    // A land whose ground is flat can say how high above it marks lie (see
+    // `shadow.contactLift` in a stage kit). The ring is then kept on that
+    // ground wherever the thing itself is: under a butterfly, not round it.
+    this.ground = Number(this.el.parentNode?.dataset?.markHeight) || 0;
 
     if (this.anchor?.radius) {
       ring.setAttribute('radius', this.anchor.radius);
@@ -86,7 +105,22 @@ AFRAME.registerComponent('highlight', {
    * and works for something that moves as well as for something that does not.
    */
   tick() {
-    if (!this.anchor?.object3D || !this.ring) return;
+    if (!this.ring) return;
+
+    if (!this.anchor?.object3D) {
+      // On the ground under the thing, and flat. Hung on the thing it went
+      // where the thing went: a hoop in the air round a butterfly, tipped
+      // over with it, and a yellow plate floating under an eagle.
+      const thing = this.el.object3D;
+      if (!this.ground || !this.ring.object3D || thing.scale.x < 1e-4) return;
+      thing.getWorldPosition(position);
+      position.y = this.ground + 0.02;
+      thing.worldToLocal(position);
+      this.ring.object3D.position.copy(position);
+      thing.getWorldQuaternion(inverse).invert();
+      this.ring.object3D.quaternion.copy(inverse).multiply(FLAT);
+      return;
+    }
 
     const world = this.anchor.object3D.getWorldPosition(position);
     this.el.object3D.worldToLocal(world);

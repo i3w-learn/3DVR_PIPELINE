@@ -1,0 +1,2884 @@
+{
+  "id": "eng-lkg-story-greedy-dog",
+  "template": "identify",
+  "stage": "naalapul",
+  "notes": "The Greedy Dog, told in the story pattern (see tools/build/storycrow.js): \"Hello kids!\" under the title, then one beat of the story a step, each with its key word in solid letters and Hindi on a card, the scene acting it, and the moral last. In a village by a stream. The first three steps are told in the yard of the dog's own house on the far bank (swept mud floor, the mud house with a rangoli at its door, tulsi, rope cot, hand pump, hens, washing), where the child stands (`stand`) with the dog, picture-book big, three steps away and in the middle of the view: he trots up wagging to say hello; his bowl is empty, he looks at the child, sniffs at the water pot and across the floor; then he smells the bone at the foot of the cot, picks it up, turns to the child with it across his jaws, hops for joy and trots off with it. His head and tail are moved by `dogact` and the bone is put in his jaws by `inmouth` (app/src/builders/storydog.js): his one clip is a walk. Then the view cuts to the stream (the two spots are some eighteen metres apart, so it is a cut, not a walk; the bridge step is 700 ms longer for it): he trots along the far bank, carries the bone onto a plank bridge, stops over the water and looks down: a dog with a bone looks back up at him from the water. He wants that bone too, barks, his own bone drops, the bone in the water comes up to meet it, splash, and both are gone; the real one is seen sinking. The other dog is still there, with no bone: it was his reflection. He walks home sad. Moral: do not be greedy. Covers the sheet's English \"Story: The Greedy Dog\" and Hindi \"कहानी: लालची कुत्ता\". The reflection is drawn through the water (`inwater`, app/src/builders/storydog.js), head to head with him rather than under the planks, where it could not be seen.",
+  "budget": {
+    "distinctProps": 17,
+    "triangles": 300000,
+    "drawCalls": 145,
+    "why": "The checker counts every step's things at once and every caster twice (about 296,000); measured in the browser (renderer.info, shadow pass included) a step by the stream draws 68,000 to 81,000 triangles in 116 to 136 draws, no more than before the yard was rebuilt, and a step in the yard 87,000 to 99,000 in 64 to 75. A village stream is known by its reeds and stones, the big tree, the mud and thatch houses and a wall. The yard where the story starts was a bare patch with a small dog in it; it is now a village yard with the dog as its star, and a yard is known by what a family keeps in it: a rope cot, the dog's bowl, a water pot, a hand pump and its bucket, two hens, a bale of hay, a rangoli at the door (six more kinds of thing than before, about 57,000 by the checker's count, the water pot and the two hens most of it). Those small things are drawn only while the child stands in the yard (`yardonly`): from the stream, eighteen metres off, they are not drawn at all, which is why the stream steps cost what they did. The bridge, the water, the dog in the water, the splash, the tulsi, the washing and the marks on the yard's floor are built from numbers."
+  },
+  "objects": [
+    {
+      "id": "dog1",
+      "model": "realdog",
+      "position": "14 0 -13.8",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Animation",
+            "speed": 1.3
+          },
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk"
+          },
+          {
+            "t": 1.8,
+            "move": "stand",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              14,
+              0,
+              -13.8
+            ],
+            "yaw": 20,
+            "stop": true
+          },
+          {
+            "t": 1.3,
+            "at": [
+              14.385,
+              0,
+              -12.871
+            ],
+            "yaw": -8,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              14.385,
+              0,
+              -12.871
+            ],
+            "yaw": -50,
+            "pitch": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "act1",
+      "build": "dogact",
+      "castShadow": false,
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "of": "dog1",
+        "nod": "0 0, 1.9 0, 2.5 -6, 4.2 -8, 4.8 -4, 6.4 -4, 7 26, 7.7 26, 8.2 -5",
+        "look": "0 0, 1.4 0, 2.2 48, 6.2 48, 7 -6, 7.7 -6, 8.3 46",
+        "cock": "0 0, 4 0, 4.5 -16, 5.8 -16, 6.3 0",
+        "wag": "0 0.8, 1.9 0.8, 2.7 1, 5.8 1, 6.6 0.55",
+        "carry": "0 10"
+      }
+    },
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GREEDY",
+        "height": 0.26,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1f2a44",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "16.808 2.42 -14.1"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOG",
+        "height": 0.26,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1f2a44",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "18.123 2.42 -14.1"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लालची कुत्ता",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "17.3 1.96 -14.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "dog2",
+      "model": "realdog",
+      "position": "14.385 0 -12.871",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          },
+          "amble": {
+            "clip": "Animation",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          },
+          {
+            "t": 3.2,
+            "move": "amble",
+            "fade": 0.25
+          },
+          {
+            "t": 4.6,
+            "move": "stand",
+            "fade": 0.3
+          },
+          {
+            "t": 5.5,
+            "move": "amble",
+            "fade": 0.25
+          },
+          {
+            "t": 8.1,
+            "move": "stand",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              14.385,
+              0,
+              -12.871
+            ],
+            "yaw": -50,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              14.385,
+              0,
+              -12.871
+            ],
+            "yaw": -50,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 3.5,
+            "at": [
+              14.385,
+              0,
+              -12.871
+            ],
+            "yaw": -92,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              13.249,
+              0,
+              -12.858
+            ],
+            "yaw": -92,
+            "stop": true
+          },
+          {
+            "t": 5.5,
+            "at": [
+              13.249,
+              0,
+              -12.858
+            ],
+            "yaw": -92,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 5.95,
+            "at": [
+              13.249,
+              0,
+              -12.858
+            ],
+            "yaw": -10,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              13.249,
+              0,
+              -12.858
+            ],
+            "yaw": 86,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 7.6,
+            "at": [
+              14.741,
+              0,
+              -13.2
+            ],
+            "yaw": 86,
+            "stop": true
+          },
+          {
+            "t": 8.1,
+            "at": [
+              14.741,
+              0,
+              -13.2
+            ],
+            "yaw": 60,
+            "pitch": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "act2",
+      "build": "dogact",
+      "castShadow": false,
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "of": "dog2",
+        "nod": "0 4, 1.1 4, 1.7 70, 2.4 70, 2.8 -4, 3.2 -4, 3.7 36, 4.6 44, 4.8 60, 5.4 60, 5.8 16, 6.4 40, 7.6 48, 8.2 62, 9.1 62, 9.7 2",
+        "look": "0 0, 2.4 0, 2.8 58, 3.2 58, 3.5 0, 8.3 0, 8.7 -22, 9.1 14, 9.5 0, 10 -42",
+        "cock": "0 0, 2.5 0, 2.8 12, 3.2 12, 3.5 0, 9.5 0, 10 -12",
+        "wag": "0 0.12, 2.4 0.12, 2.8 0.3, 3.3 0.1",
+        "carry": "0 -14",
+        "bow": "0 0, 1.2 0, 1.8 7, 2.4 7, 2.8 0, 4.6 0, 4.9 5, 5.4 5, 5.7 0, 7.7 0, 8.2 6, 9.1 6, 9.5 0",
+        "sniff": "0 0, 1.6 0, 1.8 1, 2.3 1, 2.5 0, 3.6 0, 3.9 1, 5.4 1, 5.7 0, 6.4 0, 6.7 1, 9.1 1, 9.3 0"
+      }
+    },
+    {
+      "id": "wordHungry",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HUNGRY",
+        "height": 0.39,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#b4531c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "17.3 2.42 -14.1"
+    },
+    {
+      "id": "hindiHungry",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भूखा",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "17.3 1.96 -14.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "dog3",
+      "model": "realdog",
+      "position": "14.741 0 -13.2",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Animation",
+            "speed": 1.3
+          },
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          },
+          "trot": {
+            "clip": "Animation",
+            "speed": 1.7
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          },
+          {
+            "t": 0.5,
+            "move": "walk",
+            "fade": 0.2
+          },
+          {
+            "t": 1.4,
+            "move": "stand",
+            "fade": 0.3
+          },
+          {
+            "t": 3.7,
+            "move": "walk",
+            "fade": 0.2
+          },
+          {
+            "t": 4.5,
+            "move": "stand",
+            "fade": 0.25
+          },
+          {
+            "t": 6.9,
+            "move": "trot",
+            "fade": 0.25
+          },
+          {
+            "t": 9.85,
+            "move": "stand",
+            "fade": 0.35
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              14.741,
+              0,
+              -13.2
+            ],
+            "yaw": 60,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              14.741,
+              0,
+              -13.2
+            ],
+            "yaw": 60,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 1.4,
+            "at": [
+              15.495,
+              0,
+              -12.765
+            ],
+            "yaw": 60,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              15.495,
+              0,
+              -12.765
+            ],
+            "yaw": 60,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 2.95,
+            "at": [
+              15.495,
+              0,
+              -12.765
+            ],
+            "yaw": 60,
+            "pitch": 5,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              15.495,
+              0,
+              -12.765
+            ],
+            "yaw": 60,
+            "pitch": 5,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              15.495,
+              0,
+              -12.765
+            ],
+            "yaw": 60,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 4.5,
+            "at": [
+              15.2,
+              0,
+              -12.45
+            ],
+            "yaw": 18,
+            "stop": true
+          },
+          {
+            "t": 4.7,
+            "at": [
+              15.2,
+              0,
+              -12.45
+            ],
+            "yaw": 18,
+            "stop": true,
+            "arc": 0.13
+          },
+          {
+            "t": 5.12,
+            "at": [
+              15.2,
+              0,
+              -12.45
+            ],
+            "yaw": 18,
+            "stop": true
+          },
+          {
+            "t": 5.2,
+            "at": [
+              15.2,
+              0,
+              -12.45
+            ],
+            "yaw": 18,
+            "stop": true,
+            "arc": 0.13
+          },
+          {
+            "t": 5.62,
+            "at": [
+              15.2,
+              0,
+              -12.45
+            ],
+            "yaw": 18,
+            "stop": true
+          },
+          {
+            "t": 6.9,
+            "at": [
+              15.2,
+              0,
+              -12.45
+            ],
+            "yaw": 18,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 7.5,
+            "at": [
+              15.2,
+              0,
+              -12.45
+            ],
+            "yaw": -108,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8.55,
+            "at": [
+              13.65,
+              0,
+              -13.02
+            ]
+          },
+          {
+            "t": 9.85,
+            "at": [
+              12.1,
+              0,
+              -12.25
+            ],
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "act3",
+      "build": "dogact",
+      "castShadow": false,
+      "contact": false,
+      "position": "0 0 0",
+      "params": {
+        "of": "dog3",
+        "nod": "0 2, 0.45 -16, 0.9 10, 1.4 30, 1.9 58, 2.6 58, 2.95 72, 3.15 72, 3.7 -10, 4.5 -14, 6.9 -12, 9.7 -10",
+        "look": "0 -40, 0.45 -14, 1.4 0, 5.8 0, 6.3 -30, 6.9 -30, 7.4 0",
+        "cock": "0 -10, 0.5 0, 4.5 0, 4.8 12, 5.3 -12, 5.8 10, 6.3 0",
+        "wag": "0 0, 0.4 0.5, 1.4 0.8, 2 1.1, 2.9 0.6, 3.6 1, 4.5 1.3, 6 1.3, 6.9 0.8",
+        "carry": "0 -14, 0.5 6, 3.6 12, 4.5 26",
+        "sniff": "0 0, 0.3 1, 0.8 1, 1 0, 1.6 0, 1.9 1, 2.6 1, 2.8 0",
+        "bow": "0 0, 2.6 0, 2.95 9, 3.2 9, 3.6 0"
+      }
+    },
+    {
+      "id": "bone3",
+      "build": "inmouth",
+      "contact": false,
+      "params": {
+        "model": "realbone",
+        "of": "dog3",
+        "from": 3.05,
+        "tint": "1.35 1.3 1.2"
+      },
+      "position": "16.3 0.02 -12.3",
+      "rotation": "0 -30 0",
+      "scale": "2.125 2.125 2.125"
+    },
+    {
+      "id": "boneLying",
+      "model": "realbone",
+      "position": "16.3 0.02 -12.3",
+      "scale": "2.125 2.125 2.125",
+      "contact": false,
+      "perform": {
+        "tint": [
+          1.35,
+          1.3,
+          1.2
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              16.3,
+              0.02,
+              -12.3
+            ],
+            "yaw": -30,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBone",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BONE",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8a6a2c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "17.3 2.42 -14.1"
+    },
+    {
+      "id": "hindiBone",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हड्डी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "17.3 1.96 -14.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "dog4",
+      "model": "realdog",
+      "position": "2.5 0 -6.95",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Animation",
+            "speed": 1.3
+          },
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk"
+          },
+          {
+            "t": 5.4,
+            "move": "stand",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.5,
+              0,
+              -6.95
+            ],
+            "yaw": -92,
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -1.4,
+              0,
+              -7.1
+            ],
+            "yaw": -40
+          },
+          {
+            "t": 3.6,
+            "at": [
+              -1.4,
+              0.3,
+              -6.3
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 6,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 7,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 40,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 6,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bone4",
+      "model": "realbone",
+      "position": "1.78 0.48 -6.975",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "tint": [
+          1.35,
+          1.3,
+          1.2
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.78,
+              0.48,
+              -6.975
+            ],
+            "yaw": -92,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -1.863,
+              0.48,
+              -6.548
+            ],
+            "yaw": -40,
+            "roll": 0,
+            "stop": false
+          },
+          {
+            "t": 3.6,
+            "at": [
+              -1.4,
+              0.78,
+              -5.58
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "stop": false
+          },
+          {
+            "t": 6,
+            "at": [
+              -1.18,
+              0.78,
+              -3.28
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 7,
+            "at": [
+              -0.717,
+              0.78,
+              -3.448
+            ],
+            "yaw": 40,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              -0.414,
+              0.702,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBridge",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BRIDGE",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#6b4a2b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.1 2.42 -4.6"
+    },
+    {
+      "id": "hindiBridge",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पुल",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "1.1 1.96 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "dog5",
+      "model": "realdog",
+      "position": "-1.18 0.3 -4",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 6,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 14,
+            "stop": true
+          },
+          {
+            "t": 4.5,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 14,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 4,
+            "stop": true
+          },
+          {
+            "t": 6.2,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 14,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bone5",
+      "model": "realbone",
+      "position": "-0.414 0.702 -4",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "tint": [
+          1.35,
+          1.3,
+          1.2
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.414,
+              0.702,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -0.365,
+              0.592,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.5,
+            "at": [
+              -0.365,
+              0.592,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              -0.428,
+              0.729,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 6.2,
+            "at": [
+              -0.365,
+              0.592,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "other5",
+      "build": "inwater",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "model": "realdog",
+        "opacity": 0.55,
+        "tint": "#8a9ca6",
+        "surface": 0.075,
+        "appear": 2.2
+      },
+      "position": "-1.18 -0.15 -4",
+      "scale": "1.2 -1.2 1.2",
+      "perform": {
+        "moves": {
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -6,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -14,
+            "stop": true
+          },
+          {
+            "t": 4.5,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -14,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -4,
+            "stop": true
+          },
+          {
+            "t": 6.2,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -14,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "otherBone5",
+      "build": "inwater",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "model": "realbone",
+        "opacity": 0.6,
+        "tint": "#93a8a2",
+        "wobble": 0.03,
+        "surface": 0.075,
+        "appear": 2.2
+      },
+      "position": "-0.414 -0.552 -4",
+      "scale": "1.7 -1.7 1.7",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.414,
+              -0.552,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -0.365,
+              -0.442,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.5,
+            "at": [
+              -0.365,
+              -0.442,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              -0.428,
+              -0.579,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 6.2,
+            "at": [
+              -0.365,
+              -0.442,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordWater",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 0.49,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#1c5fc0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.1 2.42 -4.6"
+    },
+    {
+      "id": "hindiWater",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पानी",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "1.1 1.96 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "dog6",
+      "model": "realdog",
+      "position": "-1.18 0.3 -4",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 14,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 22,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 22,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 72,
+            "pitch": 20,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 106,
+            "pitch": 20,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 22,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bone6",
+      "model": "realbone",
+      "position": "-0.365 0.592 -4",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "tint": [
+          1.35,
+          1.3,
+          1.2
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.365,
+              0.592,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -0.333,
+              0.475,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              -0.333,
+              0.475,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              -0.38,
+              0.505,
+              -3.74
+            ],
+            "yaw": 72,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              -0.372,
+              0.505,
+              -4.232
+            ],
+            "yaw": 106,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              -0.333,
+              0.475,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "other6",
+      "build": "inwater",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "model": "realdog",
+        "opacity": 0.55,
+        "tint": "#8a9ca6",
+        "surface": 0.075,
+        "appear": -1
+      },
+      "position": "-1.18 -0.15 -4",
+      "scale": "1.2 -1.2 1.2",
+      "perform": {
+        "moves": {
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -14,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -22,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -22,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 72,
+            "pitch": -20,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 106,
+            "pitch": -20,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -22,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "otherBone6",
+      "build": "inwater",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "model": "realbone",
+        "opacity": 0.6,
+        "tint": "#93a8a2",
+        "wobble": 0.03,
+        "surface": 0.075,
+        "appear": -1
+      },
+      "position": "-0.365 -0.442 -4",
+      "scale": "1.7 -1.7 1.7",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.365,
+              -0.442,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -0.333,
+              -0.325,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              -0.333,
+              -0.325,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              -0.38,
+              -0.355,
+              -3.74
+            ],
+            "yaw": 72,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 4.6,
+            "at": [
+              -0.372,
+              -0.355,
+              -4.232
+            ],
+            "yaw": 106,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              -0.333,
+              -0.325,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordGreedy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GREEDY",
+        "height": 0.44,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.1 2.42 -4.6"
+    },
+    {
+      "id": "hindiGreedy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लालची",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "1.1 1.96 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "dog7",
+      "model": "realdog",
+      "position": "-1.18 0.3 -4",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 22,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 18,
+            "stop": true
+          },
+          {
+            "t": 2.28,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 18,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -10,
+            "stop": true
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 12,
+            "stop": true
+          },
+          {
+            "t": 2.88,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 18,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -10,
+            "stop": true
+          },
+          {
+            "t": 3.22,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 12,
+            "stop": true
+          },
+          {
+            "t": 4.2,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 24,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 24,
+            "stop": true
+          }
+        ],
+        "calls": 2.35
+      },
+      "sound": "dog.mp3"
+    },
+    {
+      "id": "bone7",
+      "model": "realbone",
+      "position": "-0.333 0.475 -4",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "perform": {
+        "tint": [
+          1.35,
+          1.3,
+          1.2
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.333,
+              0.475,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -0.347,
+              0.534,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.28,
+            "at": [
+              -0.347,
+              0.534,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -0.554,
+              0.898,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.45,
+            "at": [
+              -0.554,
+              0.898,
+              -4
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.87,
+            "at": [
+              -0.365,
+              0.075,
+              -4
+            ],
+            "yaw": 130,
+            "roll": 30,
+            "size": 1
+          },
+          {
+            "t": 2.89,
+            "at": [
+              -0.365,
+              0.075,
+              -4
+            ],
+            "yaw": 130,
+            "roll": 30,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 2.92,
+            "at": [
+              -0.365,
+              0.075,
+              -4
+            ],
+            "yaw": 130,
+            "roll": 30,
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "other7",
+      "build": "inwater",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "model": "realdog",
+        "opacity": 0.55,
+        "tint": "#8a9ca6",
+        "surface": 0.075,
+        "appear": -1,
+        "stir": 2.87
+      },
+      "position": "-1.18 -0.15 -4",
+      "scale": "1.2 -1.2 1.2",
+      "perform": {
+        "moves": {
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -22,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -18,
+            "stop": true
+          },
+          {
+            "t": 2.28,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -18,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 10,
+            "stop": true
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 2.88,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -18,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 10,
+            "stop": true
+          },
+          {
+            "t": 3.22,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -12,
+            "stop": true
+          },
+          {
+            "t": 4.2,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -24,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -24,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "otherBone7",
+      "build": "inwater",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "model": "realbone",
+        "opacity": 0.6,
+        "tint": "#93a8a2",
+        "wobble": 0.03,
+        "surface": 0.075,
+        "appear": -1
+      },
+      "position": "-0.333 -0.325 -4",
+      "scale": "1.7 -1.7 1.7",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.333,
+              -0.325,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -0.347,
+              -0.384,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.28,
+            "at": [
+              -0.347,
+              -0.384,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -0.554,
+              -0.748,
+              -4
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.45,
+            "at": [
+              -0.554,
+              -0.748,
+              -4
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.87,
+            "at": [
+              -0.365,
+              0.075,
+              -4
+            ],
+            "yaw": 130,
+            "roll": 30,
+            "size": 1
+          },
+          {
+            "t": 2.89,
+            "at": [
+              -0.365,
+              0.075,
+              -4
+            ],
+            "yaw": 130,
+            "roll": 30,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 2.92,
+            "at": [
+              -0.365,
+              0.075,
+              -4
+            ],
+            "yaw": 130,
+            "roll": 30,
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sinking7",
+      "build": "inwater",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "model": "realbone",
+        "opacity": 0.9,
+        "tint": "#d2dacd",
+        "wobble": 0.03,
+        "surface": -999,
+        "appear": 2.87,
+        "vanish": 5.27
+      },
+      "position": "-0.365 0.045 -4",
+      "scale": "1.7 -1.7 1.7",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.365,
+              0.045,
+              -4
+            ],
+            "yaw": 130,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.86,
+            "at": [
+              -0.365,
+              0.045,
+              -4
+            ],
+            "yaw": 130,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.87,
+            "at": [
+              -0.365,
+              0.045,
+              -4
+            ],
+            "yaw": 130,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.07,
+            "at": [
+              -0.215,
+              -0.7,
+              -3.9
+            ],
+            "yaw": 190,
+            "roll": 40,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "splash7",
+      "build": "bonesplash",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "at": "2.87",
+        "size": 1,
+        "seed": 4
+      },
+      "position": "-0.365 0.075 -4"
+    },
+    {
+      "id": "wordBark",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BARK",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d6332b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.1 2.42 -4.6"
+    },
+    {
+      "id": "hindiBark",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भौंकना",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "1.1 1.96 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "dog8",
+      "model": "realdog",
+      "position": "-1.18 0.3 -4",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 24,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 24,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 66,
+            "pitch": 18,
+            "stop": true
+          },
+          {
+            "t": 5.2,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 112,
+            "pitch": 18,
+            "stop": true
+          },
+          {
+            "t": 6.2,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 22,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "other8",
+      "build": "inwater",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "model": "realdog",
+        "opacity": 0.55,
+        "tint": "#8a9ca6",
+        "surface": 0.075,
+        "appear": -1,
+        "stir": -1.2
+      },
+      "position": "-1.18 -0.15 -4",
+      "scale": "1.2 -1.2 1.2",
+      "perform": {
+        "moves": {
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -24,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -24,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 66,
+            "pitch": -18,
+            "stop": true
+          },
+          {
+            "t": 5.2,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 112,
+            "pitch": -18,
+            "stop": true
+          },
+          {
+            "t": 6.2,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -22,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rings8",
+      "build": "bonesplash",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "at": "-0.6",
+        "size": 1,
+        "seed": 4
+      },
+      "position": "-0.365 0.075 -4"
+    },
+    {
+      "id": "wordReflection",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "REFLECTION",
+        "height": 0.28,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#00756b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.1 2.42 -4.6"
+    },
+    {
+      "id": "hindiReflection",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "परछाईं",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "1.1 1.96 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "dog9",
+      "model": "realdog",
+      "position": "-1.18 0.3 -4",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "walk": {
+            "clip": "Animation",
+            "speed": 1.3
+          },
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          },
+          {
+            "t": 3.6,
+            "move": "walk",
+            "fade": 0.3
+          },
+          {
+            "t": 7.6,
+            "move": "stand",
+            "fade": 0.4
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 22,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -1.18,
+              0.3,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": 26,
+            "stop": true
+          },
+          {
+            "t": 4.2,
+            "at": [
+              -1.4,
+              0.3,
+              -4
+            ],
+            "yaw": 0,
+            "pitch": 12,
+            "stop": true
+          },
+          {
+            "t": 7.6,
+            "at": [
+              -1.4,
+              0.3,
+              -2.55
+            ],
+            "yaw": 0,
+            "pitch": 12,
+            "stop": true
+          },
+          {
+            "t": 8.6,
+            "at": [
+              -1.4,
+              0.3,
+              -2.55
+            ],
+            "yaw": 20,
+            "pitch": 13,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "other9",
+      "build": "inwater",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "model": "realdog",
+        "opacity": 0.55,
+        "tint": "#8a9ca6",
+        "surface": 0.075,
+        "appear": -1,
+        "vanish": 3.1
+      },
+      "position": "-1.18 -0.15 -4",
+      "scale": "1.2 -1.2 1.2",
+      "perform": {
+        "moves": {
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -22,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -1.18,
+              -0.15,
+              -4
+            ],
+            "yaw": 90,
+            "pitch": -26,
+            "stop": true
+          },
+          {
+            "t": 4.2,
+            "at": [
+              -1.4,
+              -0.15,
+              -4
+            ],
+            "yaw": 0,
+            "pitch": -12,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordSad",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAD",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5d6470",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.1 2.42 -4.6"
+    },
+    {
+      "id": "hindiSad",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उदास",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "1.1 1.96 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "dog10",
+      "model": "realdog",
+      "position": "-1.4 0.3 -2.55",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "perform": {
+        "moves": {
+          "stand": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.4,
+              0.3,
+              -2.55
+            ],
+            "yaw": 20,
+            "pitch": 13,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -1.4,
+              0.3,
+              -2.55
+            ],
+            "yaw": -10,
+            "pitch": 11,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              -1.4,
+              0.3,
+              -2.55
+            ],
+            "yaw": 20,
+            "pitch": 13,
+            "stop": true
+          }
+        ],
+        "loop": [
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "id": "wordMoral1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DON'T",
+        "height": 0.19,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.283 2.42 -4.6"
+    },
+    {
+      "id": "wordMoral2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BE",
+        "height": 0.19,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.994 2.42 -4.6"
+    },
+    {
+      "id": "wordMoral3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GREEDY",
+        "height": 0.19,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.811 2.42 -4.6"
+    },
+    {
+      "id": "hindiMoral",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लालच मत करो",
+        "height": 0.34,
+        "card": "#fff3b0"
+      },
+      "position": "1.1 1.96 -4.6",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कहानी सुनें। इसका नाम है लालची कुत्ता।",
+        "en": "Hello kids! Let us hear a story. It is called The Greedy Dog.",
+        "mr": "नमस्कार मुलांनो! चला, एक गोष्ट ऐकूया. तिचे नाव आहे लोभी कुत्रा.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଚାଲ, ଗୋଟିଏ ଗପ ଶୁଣିବା। ଏହାର ନାଁ ଲୋଭୀ କୁକୁର।"
+      },
+      "audio": "eng-lkg-story-greedy-dog-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "dog1",
+        "act1",
+        "boneLying"
+      ],
+      "stand": "15 0 -9.5"
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "एक कुत्ता था। उसे बहुत भूख लगी थी। वह खाना ढूँढ़ते हुए इधर-उधर घूमा।",
+        "en": "There was a dog. He was very hungry. He looked here and there for food.",
+        "mr": "एक कुत्रा होता. त्याला खूप भूक लागली होती. तो खाणं शोधत इकडे-तिकडे फिरला.",
+        "or": "ଗୋଟିଏ କୁକୁର ଥିଲା। ତାକୁ ବହୁତ ଭୋକ ଲାଗିଥିଲା। ସେ ଖାଇବା ଖୋଜି ଏଣେ-ତେଣେ ବୁଲିଲା।"
+      },
+      "audio": "eng-lkg-story-greedy-dog-s02.mp3",
+      "show": [
+        "wordHungry",
+        "hindiHungry",
+        "dog2",
+        "act2",
+        "boneLying"
+      ],
+      "stand": "15 0 -9.5"
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "आख़िर में उसे एक बड़ी हड्डी मिली! उसने उसे मुँह में उठा लिया। वह बहुत खुश हुआ।",
+        "en": "At last, he found a big bone! He picked it up in his mouth. He was very happy.",
+        "mr": "शेवटी त्याला एक मोठं हाड मिळालं! त्याने ते तोंडात उचललं. तो खूप खूश झाला.",
+        "or": "ଶେଷରେ ସେ ଗୋଟିଏ ବଡ଼ ହାଡ଼ ପାଇଲା! ସେ ତାକୁ ପାଟିରେ ଉଠାଇଲା। ସେ ବହୁତ ଖୁସି ହେଲା।"
+      },
+      "audio": "eng-lkg-story-greedy-dog-s03.mp3",
+      "show": [
+        "wordBone",
+        "hindiBone",
+        "dog3",
+        "act3",
+        "bone3"
+      ],
+      "stand": "15 0 -9.5"
+    },
+    {
+      "duration": 11700,
+      "script": {
+        "hi": "वह उसे अकेले, घर पर खाना चाहता था। इसलिए वह नदी के ऊपर एक छोटे पुल पर चल पड़ा।",
+        "en": "He wanted to eat it alone, at home. So he walked over a little bridge, across the stream.",
+        "mr": "त्याला ते घरी एकट्यानेच खायचं होतं. म्हणून तो ओढ्यावरच्या एका छोट्या पुलावरून चालू लागला.",
+        "or": "ସେ ତାକୁ ଘରେ ଏକୁଟିଆ ଖାଇବାକୁ ଚାହୁଁଥିଲା। ତେଣୁ ସେ ନାଳ ଉପରେ ଗୋଟିଏ ଛୋଟ ପୋଲ ଉପରେ ଚାଲିଲା।"
+      },
+      "audio": "eng-lkg-story-greedy-dog-s04.mp3",
+      "show": [
+        "wordBridge",
+        "hindiBridge",
+        "dog4",
+        "bone4"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "पुल पर उसने नीचे पानी में देखा। उसे एक और कुत्ता दिखा, जिसके मुँह में भी हड्डी थी!",
+        "en": "On the bridge, he looked down into the water. He saw another dog, with a bone in his mouth!",
+        "mr": "पुलावरून त्याने खाली पाण्यात पाहिलं. त्याला अजून एक कुत्रा दिसला, त्याच्याही तोंडात हाड होतं!",
+        "or": "ପୋଲ ଉପରୁ ସେ ତଳେ ପାଣିକୁ ଚାହିଁଲା। ସେ ଆଉ ଗୋଟିଏ କୁକୁର ଦେଖିଲା, ତା ପାଟିରେ ବି ହାଡ଼ ଥିଲା!"
+      },
+      "audio": "eng-lkg-story-greedy-dog-s05.mp3",
+      "show": [
+        "wordWater",
+        "hindiWater",
+        "dog5",
+        "bone5",
+        "other5",
+        "otherBone5"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "वह हड्डी और बड़ी लग रही थी! लालची कुत्ते ने सोचा, मुझे वह हड्डी भी चाहिए!",
+        "en": "That bone looked bigger! The greedy dog thought, I want that bone too!",
+        "mr": "ते हाड जास्त मोठं दिसत होतं! लोभी कुत्र्याने विचार केला, मला ते हाडही हवं!",
+        "or": "ସେ ହାଡ଼ଟି ଆହୁରି ବଡ଼ ଦେଖାଯାଉଥିଲା! ଲୋଭୀ କୁକୁର ଭାବିଲା, ମୋତେ ସେ ହାଡ଼ ବି ଦରକାର!"
+      },
+      "audio": "eng-lkg-story-greedy-dog-s06.mp3",
+      "show": [
+        "wordGreedy",
+        "hindiGreedy",
+        "dog6",
+        "bone6",
+        "other6",
+        "otherBone6"
+      ]
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "उसने भौंकने के लिए मुँह खोला। भौं! भौं! छपाक! उसकी हड्डी पानी में गिर गई!",
+        "en": "He opened his mouth to bark. Woof! Woof! Splash! His bone fell into the water!",
+        "mr": "भुंकण्यासाठी त्याने तोंड उघडलं. भो! भो! छपाक! त्याचं हाड पाण्यात पडलं!",
+        "or": "ଭୁକିବା ପାଇଁ ସେ ପାଟି ଖୋଲିଲା। ଭୋ! ଭୋ! ଛପକ! ତା ହାଡ଼ ପାଣିରେ ପଡ଼ିଗଲା!"
+      },
+      "audio": "eng-lkg-story-greedy-dog-s07.mp3",
+      "show": [
+        "wordBark",
+        "hindiBark",
+        "dog7",
+        "bone7",
+        "other7",
+        "otherBone7",
+        "sinking7",
+        "splash7"
+      ]
+    },
+    {
+      "duration": 12000,
+      "script": {
+        "hi": "हड्डी नीचे, नीचे, नीचे चली गई। वहाँ कोई और कुत्ता नहीं था। वह तो पानी में उसकी अपनी परछाईं थी!",
+        "en": "The bone went down, down, down. There was no other dog. It was only his own reflection in the water!",
+        "mr": "हाड खाली, खाली, खाली गेलं. तिथे दुसरा कुत्रा नव्हताच. ते तर पाण्यातलं त्याचंच प्रतिबिंब होतं!",
+        "or": "ହାଡ଼ ତଳକୁ, ତଳକୁ, ତଳକୁ ଚାଲିଗଲା। ସେଠାରେ ଆଉ କୌଣସି କୁକୁର ନ ଥିଲା। ତାହା ତ ପାଣିରେ ତା ନିଜର ପ୍ରତିବିମ୍ବ ଥିଲା!"
+      },
+      "audio": "eng-lkg-story-greedy-dog-s08.mp3",
+      "show": [
+        "wordReflection",
+        "hindiReflection",
+        "dog8",
+        "other8",
+        "rings8"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "अब उसके पास कोई हड्डी नहीं बची। लालची कुत्ता बहुत उदास हो गया। वह धीरे-धीरे घर चला गया।",
+        "en": "Now he had no bone at all. The greedy dog was very sad. He walked home slowly.",
+        "mr": "आता त्याच्याकडे एकही हाड उरलं नाही. लोभी कुत्रा खूप दुःखी झाला. तो हळूहळू घरी गेला.",
+        "or": "ଏବେ ତା ପାଖରେ ଗୋଟିଏ ବି ହାଡ଼ ରହିଲା ନାହିଁ। ଲୋଭୀ କୁକୁର ବହୁତ ଦୁଃଖୀ ହେଲା। ସେ ଧୀରେ ଧୀରେ ଘରକୁ ଗଲା।"
+      },
+      "audio": "eng-lkg-story-greedy-dog-s09.mp3",
+      "show": [
+        "wordSad",
+        "hindiSad",
+        "dog9",
+        "other9"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "लालच मत करो। जो तुम्हारे पास है, उसी में खुश रहो।",
+        "en": "Do not be greedy. Be happy with what you have.",
+        "mr": "लोभ करू नका. जे आपल्याकडे आहे, त्यातच आनंदी राहा.",
+        "or": "ଲୋଭ କର ନାହିଁ। ଯାହା ଅଛି, ସେଥିରେ ଖୁସି ରୁହ।"
+      },
+      "audio": "eng-lkg-story-greedy-dog-s10.mp3",
+      "show": [
+        "wordMoral1",
+        "wordMoral2",
+        "wordMoral3",
+        "hindiMoral",
+        "dog10"
+      ]
+    }
+  ]
+}

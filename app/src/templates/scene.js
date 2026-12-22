@@ -15,6 +15,8 @@
  * room and how to point at it.
  */
 
+import { posedBounds } from '../scene/posed-bounds.js';
+
 /**
  * The ring colours.
  *
@@ -50,8 +52,8 @@ export function createObject(object, { tappable = false } = {}) {
   const {
     id, model, build, params,
     position, rotation, scale,
-    clip, clipSpeed, wander, orbit, legwalk, blink, visible,
-    audio, script, ring: ringRadius, name, labelAt,
+    clip, clipSpeed, wander, orbit, hover, legwalk, blink, visible, arrive, turn,
+    audio, script, ring: ringRadius, name, labelAt, contact, aboard, afloat, perform, flex,
   } = object;
 
   const el = document.createElement('a-entity');
@@ -91,6 +93,10 @@ export function createObject(object, { tappable = false } = {}) {
   // with only a flap cycle still needs to go somewhere.
   if (orbit) el.setAttribute('orbit', orbit);
 
+  // A small flier that stays where the lesson put it, bobbing, its wings
+  // beating: a bee beside a flower. `true` is enough for the usual hover.
+  if (hover) el.setAttribute('hover', hover === true ? {} : hover);
+
   // A walk built here, for a rig whose pack has none. It needs `wander` to
   // know when the animal is moving; on its own it does nothing.
   if (legwalk) el.setAttribute('legwalk', legwalk);
@@ -100,6 +106,30 @@ export function createObject(object, { tappable = false } = {}) {
   // Only wandering animals move; a wanderer with no clip still needs its
   // walk driven, so `wander` is set whether or not there is a clip.
   if (wander && !clip) el.setAttribute('wander', wander);
+
+  // How it comes in when a step first shows it: walks up, flies in, falls,
+  // leaps out of the water. A word is enough for the default of that move.
+  if (arrive) el.setAttribute('arrive', typeof arrive === 'string' ? { how: arrive } : arrive);
+
+  // A thing shown on its own, turning slowly so all of it is seen. A number is
+  // the seconds one turn takes.
+  if (turn) el.setAttribute('turn', typeof turn === 'number' ? { period: turn } : turn);
+
+  // A part to play: it flies in and lands, walks, dives, in time with the
+  // voice (see behaviours/perform.js). It goes over as text, because A-Frame
+  // would read a score's own braces and semicolons as a style.
+  if (perform) el.setAttribute('perform', JSON.stringify(perform));
+
+  // A body with no bones, bent all the same: an owl's head, an octopus's arms.
+  if (flex) el.setAttribute('flex', flex);
+
+  // In the boat with the child, and carried across the river with them: its
+  // place is then measured from the child's seat (see behaviours/aboard.js).
+  if (aboard) el.setAttribute('aboard', '');
+
+  // On the water: the ring that points at it lies on the river and not on
+  // the river's bed (see `afloat` in builders/riverland.js).
+  if (afloat) el.setAttribute('afloat', afloat);
 
   if (visible === false) el.setAttribute('visible', 'false');
 
@@ -131,15 +161,25 @@ export function createObject(object, { tappable = false } = {}) {
   }
 
   // What makes a thing look like it is standing on the grass rather than
-  // hovering over it. Sized from its own footprint once it loads.
-  el.setAttribute('contact-shadow', '');
+  // hovering over it. Sized from its own footprint once it loads. A thing that
+  // stands on nothing — a number hung on a board, a box that lights up — says
+  // `contact: false`, as a stage prop does, or it gets a dark disc in mid-air.
+  if (contact !== false) el.setAttribute('contact-shadow', '');
 
   return el;
 }
 
 /** Place everything the lesson will ever show. Steps never add geometry. */
 export function placeAll(stage, lesson, options) {
-  for (const object of lesson.objects) stage.appendChild(createObject(object, options));
+  // Anything a step can switch on starts off. Otherwise everything is up for
+  // the frame before the first step hides it — and a thing that is meant to
+  // arrive has already been seen standing there.
+  const switchable = switchableSet(lesson);
+  for (const object of lesson.objects) {
+    const el = createObject(object, options);
+    if (switchable.has(object.id)) el.setAttribute('visible', 'false');
+    stage.appendChild(el);
+  }
 }
 
 export function clearHighlights(stage) {
@@ -248,12 +288,177 @@ AFRAME.registerComponent('name-follow', {
   },
 });
 
+/**
+ * A name card that is always square to whoever is looking.
+ *
+ * It used to be turned once, to face the middle of the stage. Over a fire
+ * engine off to the right and three metres up, that is a card seen from below
+ * and from one side, and on the teacher's screen it drew as a plank sloping
+ * uphill. Turned with the viewer's head instead — about the upright axis only,
+ * so tilting the head does not tilt the words — its edges are level wherever
+ * it is and wherever the viewer looks.
+ */
+const gaze = new THREE.Quaternion();
+const heading = new THREE.Euler();
+
+AFRAME.registerComponent('name-level', {
+  tick() {
+    const camera = this.el.sceneEl?.camera;
+    if (!camera) return;
+    camera.getWorldQuaternion(gaze);
+    heading.setFromQuaternion(gaze, 'YXZ');
+    this.el.object3D.rotation.set(0, heading.y, 0);
+  },
+});
+
+/**
+ * Where a name can go without a letter standing in front of it.
+ *
+ * Only asked where a lesson hangs big letters in the air (`letter3d`). The
+ * letters fill the sky over the things they stand for, and a card "above the
+ * thing" then goes up behind a letter: "Fire engine" lost its first four
+ * characters behind the small f, "Elephant" was wholly behind the E.
+ *
+ * Everything is worked out as the viewer sees it — a point's place across and
+ * up the view, `u` and `v`, is its offset from the eye divided by how far
+ * ahead it is — because a letter and a card are at different distances and
+ * only overlap from where the child stands.
+ *
+ * In order of preference: over the thing; over it but slid sideways clear of
+ * the letter, while it is still over some part of the thing; beside the thing,
+ * under the letters.
+ */
+const eye = new THREE.Vector3();
+const corner = new THREE.Vector3();
+const letterBox = new THREE.Box3();
+// Daylight between a card and a letter, across and up, as a fraction of the
+// distance. More of it up and down: a letter bobs twelve centimetres.
+const CLEAR = { u: 0.016, v: 0.03 };
+// How far to either side of straight ahead a moved card may reach, the same way.
+const WIDE = 0.76;
+// And how far up any card may reach: about 38 degrees.
+const HIGH = 0.78;
+
+function lettersInView(stage, except) {
+  const rects = [];
+  for (const letter of stage.querySelectorAll('[letter3d]')) {
+    if (letter === except || letter.getAttribute('visible') === false) continue;
+    const mesh = letter.components.letter3d?.mesh;
+    if (!mesh) continue;
+    letterBox.setFromObject(mesh);
+    const rect = { u1: Infinity, u2: -Infinity, v1: Infinity, v2: -Infinity };
+    for (let i = 0; i < 8; i += 1) {
+      corner.set(i & 1 ? letterBox.max.x : letterBox.min.x, i & 2 ? letterBox.max.y : letterBox.min.y, i & 4 ? letterBox.max.z : letterBox.min.z);
+      const ahead = eye.z - corner.z;
+      if (ahead <= 0.1) continue;
+      const u = (corner.x - eye.x) / ahead;
+      const v = (corner.y - eye.y) / ahead;
+      rect.u1 = Math.min(rect.u1, u); rect.u2 = Math.max(rect.u2, u);
+      rect.v1 = Math.min(rect.v1, v); rect.v2 = Math.max(rect.v2, v);
+    }
+    // A letter sways and bobs; give it room to.
+    if (rect.u1 < rect.u2) rects.push({ u1: rect.u1 - CLEAR.u, u2: rect.u2 + CLEAR.u, v1: rect.v1 - CLEAR.v, v2: rect.v2 + CLEAR.v });
+  }
+  return rects;
+}
+
+/**
+ * @param {object} block   the cards as one block: `x` its middle, `y` its foot, `z`, `width`, `height`
+ * @param {object} thing   the named thing's own box on the stage: `min`, `max`
+ * @returns {{x: number, y: number, z: number}} where the block's foot goes
+ */
+function clearOfLetters(stage, el, block, thing) {
+  const scene = stage.sceneEl;
+  if (!scene?.camera) return block;
+  scene.camera.getWorldPosition(eye);
+  const letters = lettersInView(stage, el);
+  if (!letters.length) return block;
+
+  // What else a name must not be put behind: whatever the land rules out (its
+  // trees — but a tree only hides a card that is further off than it is), and
+  // the top of the view, where a card runs off the teacher's screen.
+  const ruledOut = JSON.parse(stage.dataset.nameKeepOut || '[]')
+    .filter((area) => area.behind == null || block.z < area.behind)
+    .map((area) => ({ u1: area.u[0], u2: area.u[1], v1: area.v[0], v2: area.v[1] }));
+  letters.push(...ruledOut, { u1: -99, u2: 99, v1: HIGH, v2: 99 });
+
+  const seen = (x, y, z) => {
+    const ahead = Math.max(0.1, eye.z - z);
+    return {
+      u1: (x - block.width / 2 - eye.x) / ahead, u2: (x + block.width / 2 - eye.x) / ahead,
+      v1: (y - eye.y) / ahead, v2: (y + block.height - eye.y) / ahead,
+    };
+  };
+  const hits = (a, b) => a.u1 < b.u2 && a.u2 > b.u1 && a.v1 < b.v2 && a.v2 > b.v1;
+  const free = (x, y, z) => { const r = seen(x, y, z); return !letters.some((l) => hits(r, l)); };
+
+  // A tall thing's front is nearer than its middle, where the card hangs,
+  // and from below it stands higher in the view than its height says: the
+  // fire engine's water gun poked up through its own name. Lift the card
+  // until it clears the top of the thing as the child sees it.
+  const ahead = Math.max(0.1, eye.z - block.z);
+  const front = Math.max(0.1, eye.z - thing.max[2]);
+  if (thing.max[1] > eye.y && Math.abs(block.x - (thing.min[0] + thing.max[0]) / 2) < 0.01) {
+    block = { ...block, y: Math.max(block.y, eye.y + ((thing.max[1] - eye.y) / front + 0.015) * ahead) };
+  }
+
+  if (free(block.x, block.y, block.z)) return block;
+
+  // Not out to the edge of the view, where the land keeps its trees: a name
+  // half behind a palm trunk is no better than one half behind a letter.
+  const inView = (x) => Math.max(Math.abs(x - block.width / 2 - eye.x), Math.abs(x + block.width / 2 - eye.x)) / ahead <= WIDE;
+
+  // Slid sideways, to just past the edge of each letter in turn, nearest first.
+  const slides = letters
+    .flatMap((l) => [eye.x + (l.u2 + 0.001) * ahead + block.width / 2, eye.x + (l.u1 - 0.001) * ahead - block.width / 2])
+    .filter((x) => inView(x) && free(x, block.y, block.z))
+    .sort((a, b) => Math.abs(a - block.x) - Math.abs(b - block.x));
+
+  // Taken while a good part of the card is still over the thing it names —
+  // and never far: "Ship" slid ten metres along its ship was a name in the
+  // sky beside the letter, belonging to nothing.
+  const reach = Math.min((thing.max[0] - thing.min[0]) / 2 + block.width * 0.3, block.width * 0.6);
+  if (slides.length && Math.abs(slides[0] - block.x) <= reach) return { ...block, x: slides[0] };
+
+  // Beside the thing, its top level with the thing's top — or lower, if a
+  // letter hangs over that spot too, down to standing on the sand. The outer
+  // side first: the middle of the beach is where the next thing will arrive.
+  const gap = block.height * 0.2;
+  const outward = block.x >= eye.x ? 1 : -1;
+  for (const side of [outward, -outward]) {
+    const x = side > 0 ? thing.max[0] + gap + block.width / 2 : thing.min[0] - gap - block.width / 2;
+    if (!inView(x)) continue;
+    const r = seen(x, 0, block.z);
+    const over = letters.filter((l) => l.u1 < r.u2 && l.u2 > r.u1);
+    const ceiling = over.length ? eye.y + Math.min(...over.map((l) => l.v1)) * ahead - 0.001 : Infinity;
+    const y = Math.max(0.08, Math.min(thing.max[1], ceiling) - block.height);
+    if (free(x, y, block.z)) return { ...block, x, y };
+  }
+
+  // Over it but well to one side; and if even that is shut, where it was.
+  return slides.length ? { ...block, x: slides[0] } : block;
+}
+
 function showName(el) {
   const stage = el.parentNode;
   if (!stage || !el.dataset.name) return;
 
   const name = JSON.parse(el.dataset.name);
   const lines = [name.hi, name.en].filter(Boolean);   // bottom line first
+
+  // A thing that is still on its way in is named when it gets there. Its name
+  // over the spot it is walking towards, before it is there, is a card over
+  // empty sand — and the step that names it is the step that shows it, so the
+  // ring is set before the entrance has even begun.
+  const arrive = el.components.arrive;
+  if (arrive && (el.getAttribute('visible') === false || arrive.arriving())) {
+    el.addEventListener('arrived', () => {
+      if (!el.hasAttribute('highlight') || el.parentNode !== stage) return;
+      for (const card of stage.querySelectorAll(`.${NAME_LABEL}`)) card.remove();
+      showName(el);
+    }, { once: true });
+    return;
+  }
 
   // Top of the object as it stands now, scale and all. A model that has not
   // arrived yet has no box; a hand's height is a fair guess until it does.
@@ -272,7 +477,10 @@ function showName(el) {
       showName(el);
     }, { once: true });
   }
-  const top = Number.isFinite(peak) ? peak - stage.object3D.getWorldPosition(new THREE.Vector3()).y : base.y + 0.2;
+  // A thing that keeps leaping is named above the top of its leap, or the
+  // fish jumps into its own name every few seconds.
+  const leap = arrive?.data.how === 'leap' && arrive.again ? arrive.from : 0;
+  const top = (Number.isFinite(peak) ? peak - stage.object3D.getWorldPosition(new THREE.Vector3()).y : base.y + 0.2) + leap;
 
   // Sized by how far away it is. An 8 cm card is right over an apple at arm's
   // length and unreadable over a snowman seven metres off — it was there, and
@@ -283,12 +491,42 @@ function showName(el) {
   const at = beside ? { x: beside[0], z: beside[2] } : base;
   const foot = beside ? beside[1] : top;
 
-  const away = Math.hypot(at.x, at.z);
-  const grow = Math.max(1, away / 0.9);
+  // A land may ask for smaller names (`names.size` in its kit). Under letters
+  // three metres tall the name is the second thing to read, not the first,
+  // and at full size "Fire engine" was wider than the fire engine.
+  const size = Number(stage.dataset.nameSize) || 1;
+  // From where the child IS, which is the middle of the land unless the
+  // lesson has walked or ferried them somewhere else in it (see travel.js).
+  const seat = stage.components?.travel?.here ?? { x: 0, z: 0 };
+  const away = Math.hypot(at.x - seat.x, at.z - seat.z);
+  const grow = Math.max(1, away / 0.9) * size;
 
-  // Turned to face the child. A card over a dinosaur well off to one side was
-  // squarely facing nobody, and read as a slanted yellow plank.
-  const turn = THREE.MathUtils.radToDeg(Math.atan2(-at.x, -at.z));
+  const heights = lines.map((_, i) => (i === lines.length - 1 ? 0.085 : 0.075) * grow);
+
+  // Where the cards go: over the thing, unless a lesson's big letters are in
+  // the way (see `clearOfLetters`). A lesson that says where (`labelAt`) is
+  // taken at its word, and a card that follows a walking animal stays over it.
+  let spot = { x: at.x, y: foot + 0.05 * grow, z: at.z };
+  // A walking animal takes its name with it, and so does the boatman who is
+  // being carried across the river in the child's boat.
+  const follows = !beside && (el.hasAttribute('wander') || el.hasAttribute('aboard')) && el.id;
+  if (!beside && !follows && !waiting) {
+    // The thing itself, not the ring and the dark patch hung on it: those are
+    // wider than it is and would push the card off to one side of nothing.
+    const thing = posedBounds([el.getObject3D('mesh') ?? el.object3D], stage.object3D);
+    if (thing) {
+      // A leaper needs the room its leap takes, or its name goes beside where
+      // it rests and it jumps through the card.
+      thing.min[0] -= leap * 0.4;
+      thing.max[0] += leap * 0.4;
+      thing.max[1] += leap;
+      spot = clearOfLetters(stage, el, {
+        ...spot,
+        width: Math.max(...lines.map((text, i) => nameWidth(text, heights[i]))),
+        height: (0.095 * (lines.length - 1)) * grow + heights[heights.length - 1],
+      }, thing);
+    }
+  }
 
   lines.forEach((text, i) => {
     const english = i === lines.length - 1;
@@ -296,16 +534,23 @@ function showName(el) {
     card.classList.add(NAME_LABEL, 'prop');
     card.setAttribute('glyph', {
       char: text,
-      height: (english ? 0.085 : 0.075) * grow,
+      height: heights[i],
       // The ring's own yellow, so the name and the ring read as one gesture —
       // and because a white card over snow, or against a pale sky, vanishes.
       card: english ? '#ffe14d' : '#fff3b0',
     });
-    card.setAttribute('position', `${at.x} ${foot + (0.05 + i * 0.095) * grow} ${at.z}`);
-    card.setAttribute('rotation', `0 ${turn} 0`);
-    if (!beside && el.hasAttribute('wander') && el.id) card.setAttribute('name-follow', `#${CSS.escape(el.id)}`);
+    card.setAttribute('position', `${spot.x} ${spot.y + i * 0.095 * grow} ${spot.z}`);
+    // Square to the viewer, and kept so as they look about.
+    card.setAttribute('name-level', '');
+    if (follows) card.setAttribute('name-follow', `#${CSS.escape(el.id)}`);
     stage.appendChild(card);
   });
+}
+
+/** How wide `glyph` will make a card for these words: its own sum, kept in step with `cardWidth` there. */
+function nameWidth(text, height) {
+  const glyphs = [...text].filter((c) => !/[\u093a-\u094f\u0955-\u0957\u0962\u0963\u093c]/.test(c)).length || 1;
+  return glyphs === 1 ? height : height * (0.54 * glyphs + 0.4);
 }
 
 export function find(stage, id) {
@@ -329,7 +574,15 @@ export function applyShow(stage, lesson, step) {
 
   const showing = new Set(step?.show ?? []);
   for (const id of switchable) {
-    find(stage, id)?.setAttribute('visible', showing.has(id));
+    const el = find(stage, id);
+    if (!el) continue;
+    const show = showing.has(id);
+    const was = el.getAttribute('visible') !== false;
+    el.setAttribute('visible', show);
+    // The moment a thing first appears is the moment it arrives. Anything
+    // that has an entrance — a walk-in, a fall, a drop from the sky — starts
+    // it on this.
+    if (show && !was) el.emit('shown', { id }, false);
   }
 }
 

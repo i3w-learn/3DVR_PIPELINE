@@ -11,6 +11,7 @@
  */
 
 import './auto-open.js';
+import './hidden-controller.js';
 import './highlight.js';
 import './natural-idle.js';
 import './preview-move.js';
@@ -22,3 +23,10 @@ import './wander.js';
 import './orbit.js';
 import './legwalk.js';
 import './blink.js';
+import './arrive.js';
+import './turn.js';
+import './travel.js';
+import './aboard.js';
+import './hover.js';
+import './perform.js';
+import './flex.js';

@@ -1,0 +1,206 @@
+{
+  "id": "petyard",
+  "_comment": "The sandy yard of a house by the backwaters, for the pets lesson. The child stands on the sand; ahead the yard runs down to a calm strip of water with two country boats on it and coconut palms on the far bank; the house with its veranda on the left, a neighbour's old house on the right, the yard wall behind with thatched village houses beyond it. A dog kennel, a bird table, potted plants and four palms near enough to throw shadows. Sand and water, no green lawn and no hills (Manas, 16 December 2026). The sun is low on the child's left and behind, so every animal has a clear shadow. The girl and what she does on each step are `petcarelife` (app/src/builders/petcarelife.js); where everything stands is `petPlan` in app/src/builders/petcare-plan.js. WRITTEN BY tools/build/petscare.js: change the place there, not here.",
+  "sky": {
+    "hdri": "beach.jpg",
+    "intensity": 0.45,
+    "turn": -30,
+    "_comment": "Dimmed so the sun, not the sky, lights the yard: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "sand_color.jpg",
+    "normal": "sand_normal.jpg",
+    "rough": "sand_rough.jpg",
+    "ao": "sand_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "-10 11 6",
+    "color": "#fff2dc",
+    "intensity": 2.3,
+    "_comment": "Low on the child's left and a little behind: the animals throw clear shadows to the right and away."
+  },
+  "light": {
+    "sky": "#d9e8f0",
+    "ground": "#d8c9a2",
+    "intensity": 0.28
+  },
+  "fog": {
+    "color": "#e2e5e0",
+    "near": 50,
+    "far": 170
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 9,
+    "mapSize": 3072,
+    "centre": "0 0 -3.8",
+    "contactLift": 0.015,
+    "_comment": "A small box round the middle of the yard, so a cat's shadow is sharp."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "waterbody",
+      "position": "0 0 -24",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "shape": "river",
+        "length": 260,
+        "width": 18,
+        "color": "#3f6b5e",
+        "flow": 0.03,
+        "mud": "#8a7a58",
+        "rim": 0.3
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "castShadow": false,
+      "contact": false,
+      "params": {
+        "model": "realpalmfar",
+        "count": 16,
+        "inner": 36,
+        "outer": 52,
+        "arc": 150,
+        "facing": 0,
+        "height": 8,
+        "seed": 7
+      }
+    },
+    {
+      "model": "realboat",
+      "position": "-7.5 -0.25 -19",
+      "rotation": "0 75 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realboat",
+      "position": "9 -0.25 -21",
+      "rotation": "0 -100 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realverandahouse",
+      "position": "-9.6 0 -5",
+      "rotation": "0 90 0"
+    },
+    {
+      "model": "realoldhouse",
+      "position": "12.5 0 -3",
+      "rotation": "0 -90 0"
+    },
+    {
+      "model": "realpalm",
+      "position": "-4.6 0 -10",
+      "rotation": "0 20 0"
+    },
+    {
+      "model": "realpalm",
+      "position": "5.8 0 -11.5",
+      "rotation": "0 140 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realpalm",
+      "position": "-5.2 0 2.6",
+      "rotation": "0 250 0",
+      "scale": "0.95 0.95 0.95"
+    },
+    {
+      "model": "realpalm",
+      "position": "6.4 0 3.4",
+      "rotation": "0 80 0"
+    },
+    {
+      "model": "realyardwall",
+      "position": "-6.26 0 6",
+      "rotation": "0 180 0"
+    },
+    {
+      "model": "realyardwall",
+      "position": "0 0 6",
+      "rotation": "0 180 0"
+    },
+    {
+      "model": "realyardwall",
+      "position": "6.26 0 6",
+      "rotation": "0 180 0"
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "-6 0 13",
+      "rotation": "0 170 0"
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "6.5 0 14",
+      "rotation": "0 200 0"
+    },
+    {
+      "model": "realyardwall",
+      "position": "-7.1 0 2.9",
+      "rotation": "0 90 0"
+    },
+    {
+      "model": "realyardwall",
+      "position": "7.4 0 2.9",
+      "rotation": "0 -90 0"
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "-14 0 2",
+      "rotation": "0 100 0"
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "14 0 8",
+      "rotation": "0 -110 0"
+    },
+    {
+      "model": "realbananaplant",
+      "position": "-6.2 0 -0.6",
+      "rotation": "0 40 0",
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "model": "realkennel",
+      "position": "-2.5 0 -4.6",
+      "rotation": "0 35 0",
+      "scale": "0.85 0.85 0.85"
+    },
+    {
+      "model": "realbirdtable",
+      "position": "2.95 0 -3.05",
+      "rotation": "0 -20 0"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-4.3 0 -2.4",
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-4.5 0 -6.2",
+      "rotation": "0 70 0",
+      "scale": "0.7 0.7 0.7"
+    },
+    {
+      "build": "petcarelife",
+      "position": "0 0 0",
+      "params": {
+        "acts": "hello dog cat rabbit parrot fish food water clean walk gentle vet bye"
+      },
+      "contact": false
+    }
+  ]
+}

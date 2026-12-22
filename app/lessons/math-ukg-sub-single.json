@@ -1,103 +1,708 @@
 {
   "id": "math-ukg-sub-single",
   "template": "count",
-  "stage": "tabletop",
+  "stage": "numberland",
+  "next": "math-ukg-add-double",
+  "notes": "Taking away, on the counting board in number land. \"Hello kids!\" first, with TAKE AWAY, a minus sign and the Hindi word on the left. Then three sums of three steps each (5 - 2 in mangoes, 4 - 3 in footballs, 5 - 1 in coconuts). \"Count these first — 5.\" stands them along the top row of boxes, each box lit blue with its count, and writes a blue 5 on the left. \"Take 2 away.\" strikes the last two out with a red cross, lights their boxes purple and counts them from one, and writes \"- 2\" under the 5 in purple. \"5 take away 2 leaves 3.\" shows them gone: the three that are left are lit green and counted, the line is drawn under the sum and \"= 3\" written in green. The sum on the left is written as in a copybook, one number under the other, and grows a line as each line is said. It follows adding (math-ukg-add-single) and runs on into adding bigger numbers (math-ukg-add-double). Words and layout both come from tools/build/subsingle.js and tools/lib/sums.js: change them there.",
   "objects": [
     {
-      "id": "a1",
-      "build": "counter",
-      "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
-      },
-      "position": "-0.420 0.520 -0.850"
+      "id": "cover",
+      "build": "boxcover",
+      "contact": false,
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 -6"
     },
     {
-      "id": "a2",
-      "build": "counter",
+      "id": "title1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
+        "char": "TAKE",
+        "height": 0.46,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.512 0.520 -0.850"
+      "position": "-2.44 2.76 -5.75"
     },
     {
-      "id": "a3",
-      "build": "counter",
+      "id": "title2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
+        "char": "AWAY",
+        "height": 0.46,
+        "depth": 0.13,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.604 0.520 -0.850"
+      "position": "-2.44 2.16 -5.75"
     },
     {
-      "id": "a4",
-      "build": "counter",
+      "id": "titleSign",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
+        "sign": "minus",
+        "size": 0.62,
+        "color": "#7b2fbe",
+        "depth": 0.16
       },
-      "position": "-0.696 0.520 -0.850"
+      "position": "-2.44 1.6 -5.7",
+      "arrive": "pop"
     },
     {
-      "id": "a5",
-      "build": "counter",
+      "id": "titleHindi",
+      "build": "wordcard",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "shape": "bead",
-        "color": "#e4572e",
-        "size": 0.075
+        "char": "घटाना",
+        "height": 0.36,
+        "card": "#fff3b0"
       },
-      "position": "-0.788 0.520 -0.850"
+      "position": "-2.465 0.66 -5.88",
+      "arrive": "pop"
     },
     {
-      "id": "op",
-      "build": "glyph",
-      "params": {
-        "char": "-",
-        "height": 0.24,
-        "bare": true,
-        "ink": "#b4451f"
+      "id": "mango1",
+      "model": "realmango",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "-0.310 0.520 -0.850"
+      "ring": 0.35
     },
     {
-      "id": "eq",
-      "build": "glyph",
-      "params": {
-        "char": "=",
-        "height": 0.24,
-        "bare": true,
-        "ink": "#b4451f"
+      "id": "mango2",
+      "model": "realmango",
+      "position": "0.41 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "0.250 0.520 -0.850"
+      "ring": 0.35
     },
     {
-      "id": "tally",
-      "build": "glyph",
-      "params": {
-        "char": "0",
-        "height": 0.2,
-        "card": "#fdf0d5"
+      "id": "mango3",
+      "model": "realmango",
+      "position": "1.36 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "position": "0.470 0.520 -0.850"
+      "ring": 0.35
+    },
+    {
+      "id": "mango4",
+      "model": "realmango",
+      "position": "2.31 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.35
+    },
+    {
+      "id": "mango5",
+      "model": "realmango",
+      "position": "3.26 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.35
+    },
+    {
+      "id": "line1Ones5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 2.56 -5.7"
+    },
+    {
+      "id": "litFirst1n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litFirst2n2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litFirst3n3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#1557d6"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litFirst4n4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#1557d6"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litFirst5n5",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#1557d6"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "line2minus",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "minus",
+        "size": 0.36,
+        "color": "#7b2fbe",
+        "depth": 0.1
+      },
+      "position": "-2.905 2.03 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "line2Ones2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "2",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 1.7 -5.7"
+    },
+    {
+      "id": "litSecond4n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond5n2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#7b2fbe"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "crossmango4",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "cross",
+        "size": 0.496,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
+      },
+      "position": "2.202 2.229 -5.404",
+      "arrive": "pop"
+    },
+    {
+      "id": "crossmango5",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "cross",
+        "size": 0.497,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
+      },
+      "position": "3.117 2.232 -5.42",
+      "arrive": "pop"
+    },
+    {
+      "id": "rule",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "line",
+        "size": 1.5,
+        "weight": 0.03,
+        "color": "#3a3f55",
+        "depth": 0.06
+      },
+      "position": "-2.465 1.53 -5.76",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3equals",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "equals",
+        "size": 0.36,
+        "color": "#0f8a32",
+        "depth": 0.1
+      },
+      "position": "-2.905 1.03 -5.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3Ones3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 0.7 -5.7"
+    },
+    {
+      "id": "litAnswer1n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#0f8a32"
+      },
+      "position": "-0.54 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer2n2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#0f8a32"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litAnswer3n3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#0f8a32"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "football1",
+      "model": "realsoccerball",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.34
+    },
+    {
+      "id": "football2",
+      "model": "realsoccerball",
+      "position": "0.41 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.34
+    },
+    {
+      "id": "football3",
+      "model": "realsoccerball",
+      "position": "1.36 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.34
+    },
+    {
+      "id": "football4",
+      "model": "realsoccerball",
+      "position": "2.31 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.34
+    },
+    {
+      "id": "line1Ones4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 2.56 -5.7"
+    },
+    {
+      "id": "line2Ones3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 1.7 -5.7"
+    },
+    {
+      "id": "litSecond2n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe"
+      },
+      "position": "0.41 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond3n2",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#7b2fbe"
+      },
+      "position": "1.36 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "litSecond4n3",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#7b2fbe"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "crossfootball2",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "cross",
+        "size": 0.488,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
+      },
+      "position": "0.385 2.213 -5.32",
+      "arrive": "pop"
+    },
+    {
+      "id": "crossfootball3",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "cross",
+        "size": 0.489,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
+      },
+      "position": "1.278 2.215 -5.329",
+      "arrive": "pop"
+    },
+    {
+      "id": "crossfootball4",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "cross",
+        "size": 0.49,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
+      },
+      "position": "2.177 2.218 -5.344",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3Ones1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 0.7 -5.7"
+    },
+    {
+      "id": "coconut1",
+      "model": "realcoconut",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.27
+    },
+    {
+      "id": "coconut2",
+      "model": "realcoconut",
+      "position": "0.41 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.27
+    },
+    {
+      "id": "coconut3",
+      "model": "realcoconut",
+      "position": "1.36 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.27
+    },
+    {
+      "id": "coconut4",
+      "model": "realcoconut",
+      "position": "2.31 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.27
+    },
+    {
+      "id": "coconut5",
+      "model": "realcoconut",
+      "position": "3.26 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.27
+    },
+    {
+      "id": "line2Ones1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 1.7 -5.7"
+    },
+    {
+      "id": "litSecond5n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "crosscoconut5",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "cross",
+        "size": 0.492,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
+      },
+      "position": "3.084 2.222 -5.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3Ones4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 0.7 -5.7"
+    },
+    {
+      "id": "litAnswer4n4",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#0f8a32"
+      },
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम घटाना सीखेंगे।",
+        "en": "Hello kids! Today we will take away.",
+        "mr": "नमस्ते मुलांनो! आज आपण वजाबाकी करायला शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଫେଡ଼ାଣ ଶିଖିବା।"
+      },
+      "audio": "math-ukg-sub-single-s01.mp3",
       "show": [
-        "a1",
-        "a2",
-        "a3",
-        "a4",
-        "a5",
-        "tally"
-      ],
-      "tally": 5,
-      "highlight": "a5",
+        "cover",
+        "title1",
+        "title2",
+        "titleSign",
+        "titleHindi"
+      ]
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "पहले गिनो — 5।",
@@ -105,17 +710,24 @@
         "mr": "आधी हे मोजा — 5.",
         "or": "ପ୍ରଥମେ ଏଗୁଡ଼ିକ ଗଣ — 5।"
       },
-      "audio": "math-ukg-sub-single-s01.mp3"
+      "audio": "math-ukg-sub-single-s02.mp3",
+      "show": [
+        "cover",
+        "line1Ones5",
+        "mango1",
+        "mango2",
+        "mango3",
+        "mango4",
+        "mango5",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litFirst4n4",
+        "litFirst5n5"
+      ],
+      "highlight": "mango5"
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "op",
-        "tally"
-      ],
-      "tally": 3,
       "duration": 7000,
       "script": {
         "hi": "2 हटा दो।",
@@ -123,18 +735,27 @@
         "mr": "2 काढून घ्या.",
         "or": "2ଟି କାଢ଼ି ନିଅ।"
       },
-      "audio": "math-ukg-sub-single-s02.mp3"
+      "audio": "math-ukg-sub-single-s03.mp3",
+      "show": [
+        "cover",
+        "line1Ones5",
+        "line2minus",
+        "line2Ones2",
+        "mango1",
+        "mango2",
+        "mango3",
+        "mango4",
+        "mango5",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litSecond4n1",
+        "litSecond5n2",
+        "crossmango4",
+        "crossmango5"
+      ]
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "op",
-        "eq",
-        "tally"
-      ],
-      "tally": 3,
       "duration": 7000,
       "script": {
         "hi": "5 में से 2 गए, बचे 3।",
@@ -142,18 +763,24 @@
         "mr": "5 मधून 2 काढले, उरले 3.",
         "or": "5ରୁ 2 କାଢ଼ିଲେ, ରହିଲା 3।"
       },
-      "audio": "math-ukg-sub-single-s03.mp3"
+      "audio": "math-ukg-sub-single-s04.mp3",
+      "show": [
+        "cover",
+        "line1Ones5",
+        "line2minus",
+        "line2Ones2",
+        "rule",
+        "line3equals",
+        "line3Ones3",
+        "mango1",
+        "mango2",
+        "mango3",
+        "litAnswer1n1",
+        "litAnswer2n2",
+        "litAnswer3n3"
+      ]
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "a4",
-        "tally"
-      ],
-      "tally": 4,
-      "highlight": "a4",
       "duration": 6000,
       "script": {
         "hi": "पहले गिनो — 4।",
@@ -161,15 +788,22 @@
         "mr": "आधी हे मोजा — 4.",
         "or": "ପ୍ରଥମେ ଏଗୁଡ଼ିକ ଗଣ — 4।"
       },
-      "audio": "math-ukg-sub-single-s04.mp3"
+      "audio": "math-ukg-sub-single-s05.mp3",
+      "show": [
+        "cover",
+        "line1Ones4",
+        "football1",
+        "football2",
+        "football3",
+        "football4",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litFirst4n4"
+      ],
+      "highlight": "football4"
     },
     {
-      "show": [
-        "a1",
-        "op",
-        "tally"
-      ],
-      "tally": 1,
       "duration": 7000,
       "script": {
         "hi": "3 हटा दो।",
@@ -177,16 +811,26 @@
         "mr": "3 काढून घ्या.",
         "or": "3ଟି କାଢ଼ି ନିଅ।"
       },
-      "audio": "math-ukg-sub-single-s05.mp3"
+      "audio": "math-ukg-sub-single-s06.mp3",
+      "show": [
+        "cover",
+        "line1Ones4",
+        "line2minus",
+        "line2Ones3",
+        "football1",
+        "football2",
+        "football3",
+        "football4",
+        "litFirst1n1",
+        "litSecond2n1",
+        "litSecond3n2",
+        "litSecond4n3",
+        "crossfootball2",
+        "crossfootball3",
+        "crossfootball4"
+      ]
     },
     {
-      "show": [
-        "a1",
-        "op",
-        "eq",
-        "tally"
-      ],
-      "tally": 1,
       "duration": 7000,
       "script": {
         "hi": "4 में से 3 गए, बचे 1।",
@@ -194,19 +838,20 @@
         "mr": "4 मधून 3 काढले, उरला 1.",
         "or": "4ରୁ 3 କାଢ଼ିଲେ, ରହିଲା 1।"
       },
-      "audio": "math-ukg-sub-single-s06.mp3"
+      "audio": "math-ukg-sub-single-s07.mp3",
+      "show": [
+        "cover",
+        "line1Ones4",
+        "line2minus",
+        "line2Ones3",
+        "rule",
+        "line3equals",
+        "line3Ones1",
+        "football1",
+        "litAnswer1n1"
+      ]
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "a4",
-        "a5",
-        "tally"
-      ],
-      "tally": 5,
-      "highlight": "a5",
       "duration": 6000,
       "script": {
         "hi": "पहले गिनो — 5।",
@@ -214,18 +859,24 @@
         "mr": "आधी हे मोजा — 5.",
         "or": "ପ୍ରଥମେ ଏଗୁଡ଼ିକ ଗଣ — 5।"
       },
-      "audio": "math-ukg-sub-single-s07.mp3"
+      "audio": "math-ukg-sub-single-s08.mp3",
+      "show": [
+        "cover",
+        "line1Ones5",
+        "coconut1",
+        "coconut2",
+        "coconut3",
+        "coconut4",
+        "coconut5",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litFirst4n4",
+        "litFirst5n5"
+      ],
+      "highlight": "coconut5"
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "a4",
-        "op",
-        "tally"
-      ],
-      "tally": 4,
       "duration": 7000,
       "script": {
         "hi": "1 हटा दो।",
@@ -233,19 +884,26 @@
         "mr": "1 काढून घ्या.",
         "or": "1ଟି କାଢ଼ି ନିଅ।"
       },
-      "audio": "math-ukg-sub-single-s08.mp3"
+      "audio": "math-ukg-sub-single-s09.mp3",
+      "show": [
+        "cover",
+        "line1Ones5",
+        "line2minus",
+        "line2Ones1",
+        "coconut1",
+        "coconut2",
+        "coconut3",
+        "coconut4",
+        "coconut5",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litFirst4n4",
+        "litSecond5n1",
+        "crosscoconut5"
+      ]
     },
     {
-      "show": [
-        "a1",
-        "a2",
-        "a3",
-        "a4",
-        "op",
-        "eq",
-        "tally"
-      ],
-      "tally": 4,
       "duration": 7000,
       "script": {
         "hi": "5 में से 1 गए, बचे 4।",
@@ -253,7 +911,24 @@
         "mr": "5 मधून 1 काढला, उरले 4.",
         "or": "5ରୁ 1 କାଢ଼ିଲେ, ରହିଲା 4।"
       },
-      "audio": "math-ukg-sub-single-s09.mp3"
+      "audio": "math-ukg-sub-single-s10.mp3",
+      "show": [
+        "cover",
+        "line1Ones5",
+        "line2minus",
+        "line2Ones1",
+        "rule",
+        "line3equals",
+        "line3Ones4",
+        "coconut1",
+        "coconut2",
+        "coconut3",
+        "coconut4",
+        "litAnswer1n1",
+        "litAnswer2n2",
+        "litAnswer3n3",
+        "litAnswer4n4"
+      ]
     }
   ]
 }

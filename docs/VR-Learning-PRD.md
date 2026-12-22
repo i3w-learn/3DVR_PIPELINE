@@ -623,6 +623,32 @@ object after hearing its name. Where audio has not been recorded yet and the
 teacher is reading `script` aloud, `duration` is a starting estimate that the
 educator review in Phase 2 is expected to correct.
 
+**A step may be somewhere else in the land (`stand`).** Most lessons keep the
+child in one spot and bring the things to them. A lesson can instead build the
+whole place and walk the child through it: a step says where the child stands
+for it, `"stand": "x y z"` in the land's own space, and optionally the points
+to walk by on the way, `"via": ["x y z", …]`, so the walk goes round things and
+not through them. The first such lesson is the farm walk,
+`hin-lkg-khet-upar-niche` on the `cosyfarm` land, both written by
+`tools/build/khet.js`.
+
+How the walk behaves (`app/src/behaviours/travel.js`):
+
+- The LAND slides; the child's head is never pushed about. To the eye it is
+  the same thing, and it never fights the headset.
+- Never a turn, and a steady walking pace (1.7 m a second) with a short ease
+  in and out. Turning the view, and speeding up and slowing down, are what
+  make a seated child feel ill; steady sliding is the gentlest way to move.
+- Next walks to the next step by its `via`; Back walks back the same way. Any
+  other move (three steps on, back to the start) fades to dark and the child
+  is simply there: nobody laid a path for it.
+- The step's voice waits until the child has arrived, so `duration` must cover
+  the walk as well as the clip (about five seconds for a six-metre walk).
+- A lesson that never says `stand` never moves. Nothing changes for it.
+
+Not yet measured on a real headset: whether a five-second glide is
+comfortable for a four-year-old, and whether the farm draws fast enough.
+
 ### 7.3 Asset sources — all free, all CC0
 
 | Need | Source | Licence |

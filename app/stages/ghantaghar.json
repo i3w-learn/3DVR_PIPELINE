@@ -1,0 +1,264 @@
+{
+  "id": "ghantaghar",
+  "_comment": "The clock-tower square (घंटा घर चौक) of an old Indian town, made for telling the time (tools/build/clocktime.js). The child stands on the paved square; straight ahead, eleven metres off, stands the sandstone clock tower with its big clock face towards them (the tower itself is the lesson's `clock` object, app/src/builders/clocktower.js, because its hands follow the lesson). All round the square, and close, are the town's own buildings: an old stone house and a brick shop behind the tower, blocks of flats and shops on the left and right and behind the child, so there is no grass and no green hill anywhere in view. Street lamps, benches, a snack cart and an auto stand round the edges. The middle of the square is left open, pale and plain, for the thing each step names and its shadow.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "Dimmed so the sun, not the sky, lights the square: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 46
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.25,
+    "_comment": "Low and to the child's left, a little behind them: the clock face is lit full on, and every thing in the middle of the square throws a clear dark shadow to the right and away, across the pale floor."
+  },
+  "light": {
+    "sky": "#e6edf2",
+    "ground": "#b3a999",
+    "intensity": 0.24
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 45,
+    "far": 170
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 24,
+    "mapSize": 3072,
+    "centre": "0 0 -6",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "path",
+      "position": "0 0 -6",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The middle of the square: plain pale stone flags from the child to the foot of the tower. A plain pale floor is what shows a shadow best.",
+      "params": {
+        "length": 20,
+        "width": 16,
+        "kerb": 0.12,
+        "surface": "plaster",
+        "tint": "#ddd5c6",
+        "repeat": 18,
+        "kerbColor": "#a99a82"
+      }
+    },
+    {
+      "model": "realoldhouse",
+      "position": "-8.5 0 -21",
+      "rotation": "0 180 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "_comment": "Behind the tower on the left: an old two-storey house of stone and lime."
+    },
+    {
+      "model": "realbrickshop",
+      "position": "8.5 0 -21",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "Behind the tower on the right: a brick shop. The road out of town runs between the two, hidden by the tower."
+    },
+    {
+      "model": "realshophouse",
+      "position": "-16 0 -12.5",
+      "rotation": "0 90 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "_comment": "The left side of the square, from far to near: a blue shop, then a long block of flats."
+    },
+    {
+      "model": "realflatsfive",
+      "position": "-20 0 0.5",
+      "rotation": "0 90 0",
+      "scale": "0.7 0.7 0.7",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realverandahouse",
+      "position": "15.5 0 -11",
+      "rotation": "0 -90 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false,
+      "_comment": "The right side, from far to near: an old plastered house with a veranda, then flats."
+    },
+    {
+      "model": "realflatsfive",
+      "position": "20 0 2.5",
+      "rotation": "0 -90 0",
+      "scale": "0.7 0.7 0.7",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realoldhouse",
+      "position": "-8 0 15",
+      "rotation": "0 0 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "_comment": "Behind the child: an old house, a blue shop and a brick shop, so the square is closed on every side."
+    },
+    {
+      "model": "realshophouse",
+      "position": "2 0 15.5",
+      "rotation": "0 180 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "model": "realbrickshop",
+      "position": "10.5 0 15",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realbrickshop",
+      "position": "-15.5 0 -21.5",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "_comment": "The corners are filled too: no open gap shows the empty land beyond."
+    },
+    {
+      "model": "realverandahouse",
+      "position": "-15.5 0 11",
+      "rotation": "0 90 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false
+    },
+    {
+      "model": "realoldhouse",
+      "position": "16 0 11.5",
+      "rotation": "0 -90 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "model": "realbrickshop",
+      "position": "16 0 -21.5",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "-34 0 -40",
+      "rotation": "0 30 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Taller blocks of the town far off, over the roofs, all round."
+    },
+    {
+      "model": "realflatsnine",
+      "position": "-46 0 12",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "40 0 -24",
+      "rotation": "0 -60 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "4 0 46",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "38 0 34",
+      "rotation": "0 -135 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realofficeblock",
+      "position": "30 0 -58",
+      "rotation": "0 0 0",
+      "scale": "0.7 0.7 0.7",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The town beyond, far off on the right."
+    },
+    {
+      "model": "realroadlight",
+      "position": "-7.2 0 -6",
+      "rotation": "0 90 0",
+      "scale": "0.8 0.8 0.8",
+      "_comment": "Street lamps at the edge of the open middle."
+    },
+    {
+      "model": "realroadlight",
+      "position": "7.2 0 -6",
+      "rotation": "0 -90 0",
+      "scale": "0.8 0.8 0.8"
+    },
+    {
+      "model": "realparkbench",
+      "position": "-6.2 0 -2.2",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "_comment": "Benches for the people who wait in the square."
+    },
+    {
+      "model": "realparkbench",
+      "position": "6.2 0 -2.2",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realchaatcart",
+      "position": "-9.5 0 -13",
+      "rotation": "0 40 0",
+      "scale": "1 1 1",
+      "_comment": "A snack seller's cart near the blue shop."
+    },
+    {
+      "model": "realauto",
+      "position": "10.5 0 -13.5",
+      "rotation": "0 -60 0",
+      "scale": "1 1 1",
+      "_comment": "An auto waiting by the brick shop."
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-3.6 0 -8.6",
+      "rotation": "0 0 0",
+      "scale": "0.9 0.9 0.9",
+      "_comment": "Potted palms on either side of the tower's steps."
+    },
+    {
+      "model": "realpottedplant",
+      "position": "3.6 0 -8.6",
+      "rotation": "0 40 0",
+      "scale": "0.9 0.9 0.9"
+    }
+  ]
+}

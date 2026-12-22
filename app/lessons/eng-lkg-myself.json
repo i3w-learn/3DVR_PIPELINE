@@ -1,79 +1,269 @@
 {
   "id": "eng-lkg-myself",
   "template": "identify",
-  "stage": "home",
+  "stage": "homeyard",
+  "notes": "Meena and her family, in the yard in front of their own house. \"Hello kids! My name is Meena…\" first, Meena alone under her name. Then one person at a time, alone in the middle of the yard, with who they are in the air over the roof in solid letters and in Hindi: her mother, her father, her brother Raju. Then all four together in front of the house, under MY HOME (Meena stays where she stood and her family stand round her), and last Meena alone again, asking the child their own name and age. Meena and Raju are figures of children downloaded for this lesson (Raju's arms were put down by tools/build/raju.js); everyone is taller than life, all by the same amount (1.3 times), so that Meena is not tiny. Steps 2 to 6 say what the lesson has always said, so their clips are the old ones; step 1 is the old line with \"Hello kids!\". Words and layout both come from tools/build/myself.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 160,
+    "distinctProps": 10,
+    "why": "Meena's mother, father and brother are each placed twice, once alone in the middle of the yard and once in the family standing together, but a step shows one person or the one family; the checker counts them all at once, and twice over because the yard has sun shadows. Ten models stand in the yard (the house, a neighbour's house, fence, mango tree, far mango tree, banana plant, hand pump, bucket, washing line, potted plant, marigold) where a place is allowed four: a yard is its house, its fence and what stands and grows in it, and with four it is a house on an empty floor. All of them together are under 3.8 MB."
+  },
   "objects": [
     {
-      "id": "me",
-      "build": "person",
+      "id": "wordMeena",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "height": 1.05,
-        "role": "girl",
-        "pose": "wave"
+        "char": "MEENA",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0.100 0.000 -1.900",
-      "rotation": "0 -3 0",
-      "name": {
-        "en": "Me",
-        "hi": "मैं"
+      "position": "0 4.28 -5"
+    },
+    {
+      "id": "hindiMeena",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मीना",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.55 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "meena",
+      "model": "realgirl",
+      "position": "0 0 -2.5",
+      "scale": "1.3 1.3 1.3",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 12
       }
     },
     {
-      "id": "brother",
-      "build": "person",
+      "id": "wordMother",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "height": 1.18,
-        "role": "child",
-        "pose": "stand"
+        "char": "MOTHER",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-0.950 0.000 -2.300",
-      "rotation": "0 22 0",
-      "name": {
-        "en": "Brother",
-        "hi": "भाई"
-      }
+      "position": "0 4.28 -5"
+    },
+    {
+      "id": "hindiMother",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "माँ",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.55 -5",
+      "arrive": "pop"
     },
     {
       "id": "mother",
-      "position": "-1.700 0.000 -3.100",
-      "rotation": "0 29 0",
-      "name": {
-        "en": "Mother",
-        "hi": "माँ"
-      },
       "model": "realwoman",
-      "scale": "0.957 0.957 0.957",
-      "ring": 0.5
+      "position": "0 0 -2.5",
+      "scale": "1.299 1.299 1.299",
+      "arrive": "pop",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "wordFather",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FATHER",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.28 -5"
+    },
+    {
+      "id": "hindiFather",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पिता",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.55 -5",
+      "arrive": "pop"
     },
     {
       "id": "father",
-      "position": "0.850 0.000 -3.000",
-      "rotation": "0 -16 0",
-      "name": {
-        "en": "Father",
-        "hi": "पिता"
-      },
       "model": "realman",
-      "scale": "0.988 0.988 0.988",
-      "ring": 0.5,
+      "position": "0 0 -2.5",
+      "scale": "1.299 1.299 1.299",
+      "arrive": "pop",
       "clip": "mixamo.com",
       "clipSpeed": 0.8
+    },
+    {
+      "id": "wordBrother",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BROTHER",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.28 -5"
+    },
+    {
+      "id": "hindiBrother",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भाई",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.55 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "brother",
+      "model": "realboy",
+      "position": "0 0 -2.5",
+      "scale": "1.3 1.3 1.3",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 12
+      }
+    },
+    {
+      "id": "wordHomePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MY",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.816 4.28 -5"
+    },
+    {
+      "id": "wordHome",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOME",
+        "height": 0.72,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#7b2fb5",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.963 4.28 -5"
+    },
+    {
+      "id": "hindiHome",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मेरा घर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.55 -5",
+      "arrive": "pop"
+    },
+    {
+      "id": "fatherToo",
+      "model": "realman",
+      "position": "-1.85 0 -3.25",
+      "scale": "1.299 1.299 1.299",
+      "arrive": "pop",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "motherToo",
+      "model": "realwoman",
+      "position": "-0.9 0 -3.4",
+      "scale": "1.299 1.299 1.299",
+      "arrive": "pop",
+      "clip": "mixamo.com",
+      "clipSpeed": 0.8
+    },
+    {
+      "id": "brotherToo",
+      "model": "realboy",
+      "position": "1 0 -2.95",
+      "scale": "1.3 1.3 1.3",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 12
+      }
     }
   ],
   "steps": [
     {
-      "highlight": "me",
       "duration": 9500,
       "script": {
-        "hi": "नमस्ते! मेरा नाम मीना है। मैं चार साल की हूँ। मैं एक लड़की हूँ।",
-        "en": "Hello! My name is Meena. I am four years old. I am a girl.",
-        "mr": "नमस्कार! माझं नाव मीना. मी चार वर्षांची आहे. मी मुलगी आहे.",
-        "or": "ନମସ୍କାର! ମୋ ନାଁ ମୀନା। ମୋତେ ଚାରି ବର୍ଷ। ମୁଁ ଜଣେ ଝିଅ।"
+        "hi": "नमस्ते बच्चो! मेरा नाम मीना है। मैं चार साल की हूँ। मैं एक लड़की हूँ।",
+        "en": "Hello kids! My name is Meena. I am four years old. I am a girl.",
+        "mr": "नमस्ते मुलांनो! माझं नाव मीना. मी चार वर्षांची आहे. मी मुलगी आहे.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ମୋ ନାଁ ମୀନା। ମୋତେ ଚାରି ବର୍ଷ। ମୁଁ ଜଣେ ଝିଅ।"
       },
-      "audio": "eng-lkg-myself-s01.mp3"
+      "audio": "eng-lkg-myself-s01.mp3",
+      "show": [
+        "wordMeena",
+        "hindiMeena",
+        "meena"
+      ]
     },
     {
-      "highlight": "mother",
       "duration": 8000,
       "script": {
         "hi": "यह मेरी माँ हैं।",
@@ -81,10 +271,14 @@
         "mr": "ही माझी आई आहे.",
         "or": "ଏ ମୋ ମାଆ।"
       },
-      "audio": "eng-lkg-myself-s02.mp3"
+      "audio": "eng-lkg-myself-s02.mp3",
+      "show": [
+        "wordMother",
+        "hindiMother",
+        "mother"
+      ]
     },
     {
-      "highlight": "father",
       "duration": 8000,
       "script": {
         "hi": "यह मेरे पिता हैं।",
@@ -92,10 +286,14 @@
         "mr": "हे माझे बाबा आहेत.",
         "or": "ଏ ମୋ ବାପା।"
       },
-      "audio": "eng-lkg-myself-s03.mp3"
+      "audio": "eng-lkg-myself-s03.mp3",
+      "show": [
+        "wordFather",
+        "hindiFather",
+        "father"
+      ]
     },
     {
-      "highlight": "brother",
       "duration": 8000,
       "script": {
         "hi": "यह मेरा भाई राजू है।",
@@ -103,7 +301,12 @@
         "mr": "हा माझा भाऊ राजू आहे.",
         "or": "ଏ ମୋ ଭାଇ ରାଜୁ।"
       },
-      "audio": "eng-lkg-myself-s04.mp3"
+      "audio": "eng-lkg-myself-s04.mp3",
+      "show": [
+        "wordBrother",
+        "hindiBrother",
+        "brother"
+      ]
     },
     {
       "duration": 9000,
@@ -113,10 +316,18 @@
         "mr": "हे माझं घर आहे. मी माझ्या कुटुंबासोबत इथे राहते.",
         "or": "ଏହା ମୋ ଘର। ମୁଁ ମୋ ପରିବାର ସହ ଏଠାରେ ରହେ।"
       },
-      "audio": "eng-lkg-myself-s05.mp3"
+      "audio": "eng-lkg-myself-s05.mp3",
+      "show": [
+        "wordHomePart1",
+        "wordHome",
+        "hindiHome",
+        "meena",
+        "fatherToo",
+        "motherToo",
+        "brotherToo"
+      ]
     },
     {
-      "highlight": "me",
       "duration": 10000,
       "script": {
         "hi": "अब तुम बताओ — तुम्हारा नाम क्या है? तुम कितने साल के हो?",
@@ -124,7 +335,12 @@
         "mr": "आता तुम्ही सांगा — तुमचं नाव काय? तुम्ही किती वर्षांचे आहात?",
         "or": "ଏବେ ତୁମେ କୁହ — ତୁମ ନାଁ କଣ? ତୁମକୁ କେତେ ବର୍ଷ?"
       },
-      "audio": "eng-lkg-myself-s06.mp3"
+      "audio": "eng-lkg-myself-s06.mp3",
+      "show": [
+        "wordMeena",
+        "hindiMeena",
+        "meena"
+      ]
     }
   ]
 }

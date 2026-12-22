@@ -2,7 +2,9 @@
   "id": "playground",
   "sky": {
     "hdri": "cloudy.jpg",
-    "intensity": 1.15
+    "intensity": 0.34,
+    "turn": 5,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from, and dimmed so the sun, not the sky, lights the land: that is what makes a shadow dark."
   },
   "ground": {
     "color": "grass_color.jpg",
@@ -13,14 +15,15 @@
     "stripes": 3
   },
   "sun": {
-    "position": "9 14 6",
-    "color": "#fff6ea",
-    "intensity": 1.15
+    "position": "11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's right, a little behind them, and much stronger than the sky's own light: the swing, the slide and the see-saw each throw a clear shadow on the grass."
   },
   "light": {
-    "sky": "#dbe6ee",
-    "ground": "#63704a",
-    "intensity": 0.35
+    "sky": "#dde7ee",
+    "ground": "#6b6a48",
+    "intensity": 0.15
   },
   "fog": {
     "color": "#d3dde4",
@@ -28,7 +31,52 @@
     "far": 120
   },
   "shadows": true,
+  "shadow": {
+    "extent": 22,
+    "mapSize": 2048,
+    "centre": "-3 0 -7",
+    "_comment": "The box reaches the school on the left and the wall at the back."
+  },
+  "start": {
+    "position": "3 1.2 6",
+    "facing": 6
+  },
   "props": [
+    {
+      "build": "treeline",
+      "position": "0 0 -10",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "Far trees beyond the wall, all round: two kinds, so the horizon is not empty and not one tree repeated.",
+      "params": {
+        "model": "realoakfar",
+        "count": 26,
+        "inner": 46,
+        "outer": 100,
+        "arc": 360,
+        "facing": 0,
+        "height": 11.5,
+        "seed": 47
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 -10",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realmangotreefar",
+        "count": 14,
+        "inner": 42,
+        "outer": 84,
+        "arc": 360,
+        "facing": 0,
+        "height": 9,
+        "seed": 15
+      }
+    },
     {
       "build": "building",
       "position": "-16 0 -2",
@@ -70,17 +118,20 @@
       }
     },
     {
-      "model": "bigtree",
+      "model": "realoak",
       "position": "-12 0 -14",
       "rotation": "0 40 0",
-      "castShadow": true
+      "castShadow": true,
+      "scale": "0.86 0.86 0.86",
+      "_comment": "An oak in leaf, a tenth of the triangles of the bare, dark tree that stood here."
     },
     {
-      "model": "bigtree",
+      "model": "realoak",
       "position": "11 0 -13",
       "rotation": "0 210 0",
-      "scale": "0.9 0.9 0.9",
-      "castShadow": false
+      "scale": "0.78 0.78 0.78",
+      "castShadow": false,
+      "_comment": "An oak in leaf, a tenth of the triangles of the bare, dark tree that stood here."
     },
     {
       "model": "shrub",
@@ -108,9 +159,5 @@
         "facing": -35
       }
     }
-  ],
-  "start": {
-    "position": "3 1.2 6",
-    "facing": 6
-  }
+  ]
 }

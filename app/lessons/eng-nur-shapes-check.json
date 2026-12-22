@@ -1,186 +1,178 @@
 {
   "id": "eng-nur-shapes-check",
   "template": "sort",
-  "stage": "tabletop",
+  "stage": "playroom",
+  "notes": "The touch game for the shapes lesson, at the play table in the same playroom. Rounds one and two stand four solid pieces in a row on the table, each in the colour it had in the lesson. Round three stands real things there instead, so the shape has to be found in a thing and no colour gives it away. Laid out by `npm run content:shapes` (tools/build/shapes.js).",
+  "budget": {
+    "triangles": 420000,
+    "drawCalls": 200,
+    "distinctProps": 40,
+    "why": "The eight pieces and four real things of the three rounds are all placed, but a round shows four of them; the checker counts them all at once, and twice over because the room has sun shadows. The playroom is about forty kinds of model because a room full of toys is many kinds of thing: the room, a carpet, a table, a shelf unit, and thirty-odd toys on the shelves and the floor. Each kind is fetched once; the shelf unit and every small toy on a shelf are drawn in all their places with one stroke a kind."
+  },
+  "next": "eng-nur-find-shapes",
   "objects": [
     {
-      "id": "r1circle",
-      "build": "shape",
+      "id": "r1Circle",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "circle",
-        "size": 0.28,
-        "color": "#d9362b"
+        "size": 0.54,
+        "color": "#d42a20",
+        "stand": true
       },
-      "position": "-0.600 0.520 -0.800",
-      "name": {
-        "en": "Circle",
-        "hi": "गोला"
-      }
+      "position": "-1.08 0.515 -3",
+      "arrive": "pop"
     },
     {
-      "id": "r1square",
-      "build": "shape",
+      "id": "r1Square",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "square",
-        "size": 0.28,
-        "color": "#2f6fb8"
+        "size": 0.54,
+        "color": "#1557d6",
+        "stand": true
       },
-      "position": "-0.200 0.520 -0.800",
-      "name": {
-        "en": "Square",
-        "hi": "वर्ग"
-      }
+      "position": "-0.36 0.515 -3",
+      "arrive": "pop"
     },
     {
-      "id": "r1triangle",
-      "build": "shape",
+      "id": "r1Triangle",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "triangle",
-        "size": 0.28,
-        "color": "#f0c52e"
+        "size": 0.54,
+        "color": "#0f8a32",
+        "stand": true
       },
-      "position": "0.200 0.520 -0.800",
-      "name": {
-        "en": "Triangle",
-        "hi": "त्रिभुज"
-      }
+      "position": "0.36 0.515 -3",
+      "arrive": "pop"
     },
     {
-      "id": "r1star",
-      "build": "shape",
+      "id": "r1Star",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "star",
-        "size": 0.28,
-        "color": "#7a3fa0"
+        "size": 0.54,
+        "color": "#e0a800",
+        "stand": true
       },
-      "position": "0.600 0.520 -0.800",
-      "name": {
-        "en": "Star",
-        "hi": "तारा"
-      }
+      "position": "1.08 0.515 -3",
+      "arrive": "pop"
     },
     {
-      "id": "r2oval",
-      "build": "shape",
+      "id": "r2Oval",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "oval",
-        "size": 0.28,
-        "color": "#ef7d1a"
+        "size": 0.54,
+        "color": "#7b2fbe",
+        "stand": true
       },
-      "position": "-0.600 0.520 -0.800",
-      "name": {
-        "en": "Oval",
-        "hi": "अंडाकार"
-      }
+      "position": "-1.08 0.515 -3",
+      "arrive": "pop"
     },
     {
-      "id": "r2rectangle",
-      "build": "shape",
-      "params": {
-        "kind": "rectangle",
-        "size": 0.28,
-        "color": "#3f9a4a"
-      },
-      "position": "-0.200 0.520 -0.800",
-      "name": {
-        "en": "Rectangle",
-        "hi": "आयत"
-      }
-    },
-    {
-      "id": "r2diamond",
-      "build": "shape",
+      "id": "r2Diamond",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "diamond",
-        "size": 0.28,
-        "color": "#ee7fa6"
+        "size": 0.54,
+        "color": "#00838a",
+        "stand": true
       },
-      "position": "0.200 0.520 -0.800",
-      "name": {
-        "en": "Diamond",
-        "hi": "हीरा"
-      }
+      "position": "-0.36 0.515 -3",
+      "arrive": "pop"
     },
     {
-      "id": "r2circle",
-      "build": "shape",
+      "id": "r2Rectangle",
+      "build": "shapepiece",
+      "contact": false,
+      "params": {
+        "kind": "rectangle",
+        "size": 0.54,
+        "color": "#e25a00",
+        "stand": true
+      },
+      "position": "0.36 0.515 -3",
+      "arrive": "pop"
+    },
+    {
+      "id": "r2Circle",
+      "build": "shapepiece",
+      "contact": false,
       "params": {
         "kind": "circle",
-        "size": 0.28,
-        "color": "#d9362b"
+        "size": 0.54,
+        "color": "#d42a20",
+        "stand": true
       },
-      "position": "0.600 0.520 -0.800",
-      "name": {
-        "en": "Circle",
-        "hi": "गोला"
-      }
+      "position": "1.08 0.515 -3",
+      "arrive": "pop"
     },
     {
-      "id": "r3star",
-      "build": "shape",
-      "params": {
-        "kind": "star",
-        "size": 0.28,
-        "color": "#7a3fa0"
+      "id": "r3_star",
+      "model": "realstar",
+      "position": "-1.08 0.515 -3",
+      "scale": "2.85 2.85 2.85",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
       },
-      "position": "-0.600 0.520 -0.800",
-      "name": {
-        "en": "Star",
-        "hi": "तारा"
-      }
+      "ring": 0.3
     },
     {
-      "id": "r3square",
-      "build": "shape",
-      "params": {
-        "kind": "square",
-        "size": 0.28,
-        "color": "#2f6fb8"
+      "id": "r3_square",
+      "model": "realcarrom",
+      "position": "-0.36 0.515 -3",
+      "scale": "0.8 0.8 0.8",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
       },
-      "position": "-0.200 0.520 -0.800",
-      "name": {
-        "en": "Square",
-        "hi": "वर्ग"
-      }
+      "ring": 0.3
     },
     {
-      "id": "r3oval",
-      "build": "shape",
-      "params": {
-        "kind": "oval",
-        "size": 0.28,
-        "color": "#ef7d1a"
+      "id": "r3_oval",
+      "model": "realegg",
+      "position": "0.36 0.515 -3",
+      "scale": "11.65 11.65 11.65",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
       },
-      "position": "0.200 0.520 -0.800",
-      "name": {
-        "en": "Oval",
-        "hi": "अंडाकार"
-      }
+      "ring": 0.3
     },
     {
-      "id": "r3triangle",
-      "build": "shape",
-      "params": {
-        "kind": "triangle",
-        "size": 0.28,
-        "color": "#f0c52e"
+      "id": "r3_triangle",
+      "model": "realpizzaslice",
+      "position": "1.08 0.515 -3",
+      "scale": "3.15 3.15 3.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.6,
+        "duration": 0.7
       },
-      "position": "0.600 0.520 -0.800",
-      "name": {
-        "en": "Triangle",
-        "hi": "त्रिभुज"
-      }
+      "ring": 0.3
     }
   ],
   "steps": [
     {
       "show": [
-        "r1circle",
-        "r1square",
-        "r1triangle",
-        "r1star"
+        "r1Circle",
+        "r1Square",
+        "r1Triangle",
+        "r1Star"
       ],
-      "answer": "r1triangle",
+      "answer": "r1Triangle",
       "duration": 10000,
       "script": {
         "hi": "त्रिभुज कौन सा है? उसे छुओ।",
@@ -192,12 +184,12 @@
     },
     {
       "show": [
-        "r2oval",
-        "r2rectangle",
-        "r2diamond",
-        "r2circle"
+        "r2Oval",
+        "r2Diamond",
+        "r2Rectangle",
+        "r2Circle"
       ],
-      "answer": "r2circle",
+      "answer": "r2Circle",
       "duration": 10000,
       "script": {
         "hi": "गोला कौन सा है? उसे छुओ।",
@@ -209,12 +201,12 @@
     },
     {
       "show": [
-        "r3star",
-        "r3square",
-        "r3oval",
-        "r3triangle"
+        "r3_star",
+        "r3_square",
+        "r3_oval",
+        "r3_triangle"
       ],
-      "answer": "r3star",
+      "answer": "r3_star",
       "duration": 10000,
       "script": {
         "hi": "तारा कौन सा है? उसे छुओ।",

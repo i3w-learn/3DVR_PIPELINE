@@ -1,0 +1,343 @@
+{
+  "id": "societyyard",
+  "_comment": "The courtyard of a housing society in an Indian town, where the children of the flats play: the sunny-day and rainy-day lesson is taught here. The child stands on the cement of a small yard with things all round, as such a yard has. On the RIGHT, the side the sun shines on, is the front of the block of flats itself: its door under a canopy, a footpath along its foot with a bicycle, pots, chairs and a water tank. Ahead is the boundary wall with the gate in it (one leaf open: the lane and a shop are seen through it), a bed of flowers and pots along its foot and a seesaw; the sky over the wall is left open for the names and the rainbow. In the far left corner a big tree stands in a round brick seat, with a bench by it; the tap with its bucket is on the left wall. The washing hangs on its line on the right, near, in the sun. A hopscotch is chalked on the cement. No grass and no hill anywhere: the ground is cement and the horizon is roofs. The sun comes in from the left over the low wall, so every person, pot and puddle throws a clear dark shadow. WRITTEN BY tools/build/sunnyrainy.js: change the place there, not here.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.36,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is on the child's left, where the sun light below comes from."
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 60
+  },
+  "sun": {
+    "position": "-11.8 11.7 7",
+    "color": "#fff3e0",
+    "intensity": 2.3,
+    "_comment": "Low on the child's left and a little behind: shadows fall to the right and away, on to the open cement."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#8a8172",
+    "intensity": 0.26
+  },
+  "fog": {
+    "color": "#d9dfe3",
+    "near": 45,
+    "far": 150
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 15,
+    "mapSize": 3072,
+    "centre": "0.5 0 -3.5",
+    "contactLift": 0.02
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.65 0 -2.65",
+      "_comment": "The yard: cement slabs from wall to flats, dyed a warm grey. Left its own pale colour it burnt out to plain white in the sun, with no joint or shadow to be seen on it.",
+      "params": {
+        "length": 16.5,
+        "width": 17.1,
+        "kerb": 0,
+        "surface": "paving",
+        "tint": "#bdb5a8",
+        "repeat": 11
+      }
+    },
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.65 0 -9.65",
+      "rotation": "0 90 0",
+      "_comment": "A band of red-oxide floor along the foot of the wall ahead, as old yards have.",
+      "params": {
+        "length": 16.5,
+        "width": 1.5,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#b9705a",
+        "repeat": 12
+      }
+    },
+    {
+      "build": "path",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 -14.8",
+      "rotation": "0 90 0",
+      "_comment": "The lane outside the gate.",
+      "params": {
+        "length": 80,
+        "width": 6.6,
+        "kerb": 0.12,
+        "surface": "asphalt",
+        "repeat": 26,
+        "lane": true
+      }
+    },
+    {
+      "build": "yardmarks",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "_comment": "Drawn on the cement: the joints between the slabs, and the children's hopscotch.",
+      "params": {
+        "slabs": "-7.3 -8.9 7.2 5",
+        "every": 1.6,
+        "joint": "#7b7468",
+        "hopscotch": "-3.3 -1.7 15"
+      }
+    },
+    {
+      "build": "yardworks",
+      "contact": false,
+      "castShadow": true,
+      "position": "0 0 0",
+      "_comment": "Built of brick and iron (societyyard.js): the gate with its lamps, the round seat round the tree, the door of the flats under its canopy, the footpath along the flats, the tap on its post.",
+      "params": {
+        "gate": "1.5 4.5 -10.6",
+        "seat": "-6.2 -7.5 1.05 0.42",
+        "door": "8.84 -1.6 -90",
+        "footpath": "7.2 -10.3 8.85 5 0.1",
+        "tap": "-7.2 -2.2 90"
+      }
+    },
+    {
+      "model": "realyardwall",
+      "position": "-5.402 0 -10.6",
+      "rotation": "0 0 0",
+      "scale": "0.702 1 1",
+      "_comment": "The boundary wall ahead, either side of the gate: the sky and the roofs beyond show over it."
+    },
+    {
+      "model": "realyardwall",
+      "position": "-1.007 0 -10.6",
+      "rotation": "0 0 0",
+      "scale": "0.702 1 1"
+    },
+    {
+      "model": "realyardwall",
+      "position": "6.905 0 -10.6",
+      "rotation": "0 0 0",
+      "scale": "0.669 1 1"
+    },
+    {
+      "build": "planted",
+      "contact": false,
+      "position": "0 0 0",
+      "_comment": "And down the left side (the side the sun comes from: it shades only a strip of the yard) and behind the child: the wall closes the yard all round, so no ground is seen running off to the sky.",
+      "params": {
+        "model": "realyardwall",
+        "spots": "-7.6 -7.47 1 90, -7.6 -1.21 1 90, -7.6 5.05 1 90, -4.47 5.3 1 180, 1.79 5.3 1 180, 8.05 5.3 1 180"
+      }
+    },
+    {
+      "_comment": "On the right, the sunny side: the block of flats the children live in. Its own front wall is the side of the yard.",
+      "model": "realflatsfive",
+      "position": "15.36 0 -3",
+      "rotation": "0 -90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "_comment": "Across the lane, ahead on the right: the next block.",
+      "model": "realflatsfive",
+      "position": "27 0 -34",
+      "rotation": "0 -30 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "_comment": "Behind the child, over the wall: another block.",
+      "model": "realflatsfive",
+      "position": "-2 0 16",
+      "rotation": "0 180 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "_comment": "Beyond the left wall: low houses, so the sun comes in over them.",
+      "model": "realverandahouse",
+      "position": "-13.6 0 -1.5",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realoldhouse",
+      "position": "-15.2 0 -12",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "_comment": "Across the lane, seen through the gate: the corner shop.",
+      "model": "realkiranashop",
+      "position": "5.6 0 -19.6",
+      "rotation": "0 -8 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "_comment": "Far off: a tall block, so the edge of the world is a town.",
+      "model": "realflatsnine",
+      "position": "-46 0 -58",
+      "rotation": "0 25 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "_comment": "A big old tree in the far left corner: its shade falls across the corner and on to the wall, away from the names.",
+      "model": "realoakfull",
+      "position": "-6.2 0.3 -7.5",
+      "rotation": "0 40 0",
+      "scale": "0.6 0.6 0.6",
+      "contact": false
+    },
+    {
+      "_comment": "A bench in the shade of the tree, against the wall.",
+      "model": "realwoodbench",
+      "position": "-3.5 0 -9.75",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "_comment": "The washing, hung out in the sun on the right: near, and turned so the clothes face the child.",
+      "model": "realwashline",
+      "position": "4 0 -4.8",
+      "rotation": "0 50 0",
+      "scale": "1.4 1.4 1.4"
+    },
+    {
+      "build": "flowerbed",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0 0",
+      "_comment": "A bed of marigolds and vinca at the foot of the wall ahead.",
+      "params": {
+        "beds": [
+          "-0.85 -9.85 2.7 0.75"
+        ],
+        "bands": [
+          "#ff9a1f",
+          "#f24e8a",
+          "#ffd21f",
+          "#fbfaf2"
+        ],
+        "thick": 18,
+        "soil": "#5a4030",
+        "kerb": "#b9452e",
+        "seed": 5
+      }
+    },
+    {
+      "_comment": "The children's seesaw, on the left in front of the tree, and a ball left beside it.",
+      "model": "realseesawwood",
+      "position": "-4.2 0 -5.9",
+      "rotation": "0 22 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realredball",
+      "position": "-2.7 0 -6.7",
+      "rotation": "0 0 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "_comment": "A bicycle left by the flats' door, plastic chairs and potted plants along their front, the black water tank.",
+      "model": "realbicyclelight",
+      "position": "7.9 0.1 -6.6",
+      "rotation": "0 -8 0",
+      "scale": "1 1 1"
+    },
+    {
+      "build": "planted",
+      "contact": false,
+      "position": "0 0 0",
+      "_comment": "Two plastic chairs in the corner by the gate.",
+      "params": {
+        "model": "realplasticchair",
+        "spots": "6.7 -9.6 1 -25, 5.8 -9.75 1 20"
+      }
+    },
+    {
+      "model": "realwatertank",
+      "position": "8.1 0.1 2.3",
+      "rotation": "0 0 0",
+      "scale": "1 1 1"
+    },
+    {
+      "_comment": "A bucket under the tap, and pots along the left wall.",
+      "model": "realbucket",
+      "position": "-6.58 0.05 -2.2",
+      "rotation": "0 0 0",
+      "scale": "1.3 1.3 1.3",
+      "contact": false
+    },
+    {
+      "build": "planted",
+      "contact": false,
+      "position": "0 0 0",
+      "_comment": "Palms in white pots: either side of the gate, either side of the flats' door, and by the tap.",
+      "params": {
+        "model": "realpottedpalm",
+        "spots": "0.75 -9.8 1.15 20, 5.25 -9.8 1.15 200, 6.8 -3.5 1 130, 6.8 0.3 1 10, -6.15 -0.3 1.1 0"
+      }
+    },
+    {
+      "build": "planted",
+      "contact": false,
+      "position": "0 0 0",
+      "_comment": "Leafy plants in clay pots, along the flats and the left wall.",
+      "params": {
+        "model": "realpottedplant",
+        "spots": "8.15 -4.4 0.95 0 0.1, 8.15 -8.6 1 60 0.1, 8.2 -5.5 0.8 140 0.1, 8.2 3.4 0.9 100 0.1, -6.05 -4.6 1.1 70, -6.05 2.4 0.95 200, -2 3.8 1 40"
+      }
+    },
+    {
+      "build": "hedges",
+      "contact": false,
+      "position": "0 0 0",
+      "_comment": "A clipped hedge along the foot of the left wall (with a gap at the tap) and of the wall behind the child: those two walls face away from the sun, and bare they were two long dull sheets.",
+      "params": {
+        "runs": [
+          "-6.98 -6 -6.98 -3.3",
+          "-6.98 -1.1 -6.98 4.68",
+          "-6.98 4.68 0.6 4.68",
+          "6.4 4.68 7 4.68"
+        ],
+        "height": 0.95,
+        "thick": 0.62
+      }
+    },
+    {
+      "_comment": "Behind the child: a car parked along the wall.",
+      "model": "realcar",
+      "position": "3.5 0 3.75",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "castShadow": false
+    }
+  ]
+}

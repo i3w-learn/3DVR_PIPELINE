@@ -1,0 +1,520 @@
+{
+  "id": "gk-lkg-places-around-us",
+  "template": "identify",
+  "stage": "stationroad",
+  "notes": "Places around us, as a walk down Station Road, the main road of a small town, one place at a time: \"Hello kids!\" at one end under PLACES, then HOSPITAL, POLICE STATION, POST OFFICE, BANK, SCHOOL, TEMPLE, PARK and RAILWAY STATION, and the places named again at the end. At each stop the child stands on the other half of the road from the place, so it is seen from the front, its name in solid letters in the air with its Hindi on a card, and something happens there as the voice says what the place is for (placeslife.js): an ambulance comes, a girl waves to the policeman, posts a letter, a woman goes into the bank, children go in at the school gate, the girl joins her hands at the temple and swings in the park, and a train comes in. Covers the sheet's LKG GK \"Places around us\". Words, layout and the place all come from tools/build/places.js; where everything stands is app/src/builders/places-plan.js.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 210,
+    "distinctProps": 30,
+    "why": "A town road is known by its buildings and what stands in front of them: eight places of the lesson, each with its own people and things (a doctor, a policeman, a postman, a post box, a flag, benches, a slide, a temple), six kinds of shop and house down both sides, blocks of flats behind, street lights, and at the far end a platform with its shelters, a railway line and a train of an engine and two coaches (45,000 of the total, shown only in the last two steps). From any one stop only a few places are near; the checker adds every one, and twice over for the sun shadows. The road is long (110 m) and closed on every side, so there are many cheap houses (a few hundred to two thousand triangles each) and so many draw calls."
+  },
+  "objects": [
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLACES",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#8a3b12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.6 -3.4"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हमारे आसपास की जगहें",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.08 -3.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHospital",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOSPITAL",
+        "height": 0.39,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#c62828",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.8 2.6 -14.4"
+    },
+    {
+      "id": "hindiHospital",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अस्पताल",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "2.8 2.08 -14.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPolice1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POLICE",
+        "height": 0.23,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#283593",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-3.618 2.6 -26.4"
+    },
+    {
+      "id": "wordPolice2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STATION",
+        "height": 0.23,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#283593",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.109 2.6 -26.4"
+    },
+    {
+      "id": "hindiPolice",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पुलिस थाना",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-2.8 2.08 -26.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPost1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POST",
+        "height": 0.31,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d84315",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.914 2.6 -38.4"
+    },
+    {
+      "id": "wordPost2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OFFICE",
+        "height": 0.31,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#d84315",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3.466 2.6 -38.4"
+    },
+    {
+      "id": "hindiPost",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डाकघर",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "2.8 2.08 -38.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBank",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BANK",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#00695c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.8 2.6 -50.4"
+    },
+    {
+      "id": "hindiBank",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बैंक",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-2.8 2.08 -50.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSchool",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SCHOOL",
+        "height": 0.48,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#6a1b9a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3 2.6 -62.4"
+    },
+    {
+      "id": "hindiSchool",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्कूल",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "3 2.08 -62.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTemple",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TEMPLE",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#e65100",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-3 2.6 -74.4"
+    },
+    {
+      "id": "hindiTemple",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मंदिर",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "-3 2.08 -74.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPark",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PARK",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#2e7d32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.4 2.6 -84.4"
+    },
+    {
+      "id": "hindiPark",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पार्क",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "1.4 2.08 -84.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordStation1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RAILWAY",
+        "height": 0.21,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#4e342e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.653 2.6 -97"
+    },
+    {
+      "id": "wordStation2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STATION",
+        "height": 0.21,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#4e342e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.147 2.6 -97"
+    },
+    {
+      "id": "hindiStation",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रेलवे स्टेशन",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "1.4 2.08 -97",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLACES",
+        "height": 0.5,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#ad1457",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1 2.6 -97"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हमारे आसपास की जगहें",
+        "height": 0.4,
+        "card": "#fff3b0"
+      },
+      "position": "1 2.08 -97",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो सड़क पर चलें और अपने आसपास की जगहें देखें।",
+        "en": "Hello kids! Let us walk down the road and see the places around us.",
+        "mr": "नमस्कार मुलांनो! चला रस्त्यावरून चालूया आणि आपल्या आजूबाजूची ठिकाणं पाहूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଚାଲ ରାସ୍ତାରେ ଚାଲିବା ଓ ଆମ ଆଖପାଖର ସ୍ଥାନଗୁଡ଼ିକ ଦେଖିବା।"
+      },
+      "audio": "gk-lkg-places-around-us-s01.mp3",
+      "show": [
+        "wordTitle",
+        "hindiTitle"
+      ],
+      "stand": "0 0 0"
+    },
+    {
+      "duration": 17299,
+      "script": {
+        "hi": "यह अस्पताल है। यहाँ डॉक्टर बीमार लोगों को ठीक करते हैं। देखो, एम्बुलेंस आ रही है!",
+        "en": "This is a hospital. Doctors make sick people well here. Here comes an ambulance!",
+        "mr": "हे रुग्णालय आहे. इथे डॉक्टर आजारी लोकांना बरं करतात. बघा, रुग्णवाहिका येत आहे!",
+        "or": "ଏହା ଡାକ୍ତରଖାନା। ଏଠାରେ ଡାକ୍ତର ରୋଗୀମାନଙ୍କୁ ଭଲ କରନ୍ତି। ଦେଖ, ଆମ୍ବୁଲାନ୍ସ ଆସୁଛି!"
+      },
+      "audio": "gk-lkg-places-around-us-s02.mp3",
+      "show": [
+        "wordHospital",
+        "hindiHospital"
+      ],
+      "stand": "2.2 0 -11"
+    },
+    {
+      "duration": 16718,
+      "script": {
+        "hi": "यह पुलिस थाना है। पुलिस हमारी रक्षा करती है।",
+        "en": "This is a police station. The police keep us safe.",
+        "mr": "हे पोलीस ठाणे आहे. पोलीस आपलं रक्षण करतात.",
+        "or": "ଏହା ଥାନା। ପୋଲିସ ଆମକୁ ସୁରକ୍ଷିତ ରଖେ।"
+      },
+      "audio": "gk-lkg-places-around-us-s03.mp3",
+      "show": [
+        "wordPolice1",
+        "wordPolice2",
+        "hindiPolice"
+      ],
+      "stand": "-2.2 0 -23"
+    },
+    {
+      "duration": 16718,
+      "script": {
+        "hi": "यह डाकघर है। हम यहाँ अपनी चिट्ठियाँ डालते हैं।",
+        "en": "This is a post office. We post our letters here.",
+        "mr": "हे पोस्ट ऑफिस आहे. आपण इथे आपली पत्रं टाकतो.",
+        "or": "ଏହା ଡାକଘର। ଆମେ ଏଠାରେ ଆମ ଚିଠି ପକାଉ।"
+      },
+      "audio": "gk-lkg-places-around-us-s04.mp3",
+      "show": [
+        "wordPost1",
+        "wordPost2",
+        "hindiPost"
+      ],
+      "stand": "2.2 0 -35"
+    },
+    {
+      "duration": 16718,
+      "script": {
+        "hi": "यह बैंक है। हम अपने पैसे बैंक में सुरक्षित रखते हैं।",
+        "en": "This is a bank. We keep our money safe in a bank.",
+        "mr": "ही बँक आहे. आपण आपले पैसे बँकेत सुरक्षित ठेवतो.",
+        "or": "ଏହା ବ୍ୟାଙ୍କ। ଆମେ ଆମ ଟଙ୍କା ବ୍ୟାଙ୍କରେ ସୁରକ୍ଷିତ ରଖୁ।"
+      },
+      "audio": "gk-lkg-places-around-us-s05.mp3",
+      "show": [
+        "wordBank",
+        "hindiBank"
+      ],
+      "stand": "-2.2 0 -47"
+    },
+    {
+      "duration": 16718,
+      "script": {
+        "hi": "यह स्कूल है। बच्चे स्कूल में पढ़ने और खेलने जाते हैं।",
+        "en": "This is a school. Children go to school to learn and play.",
+        "mr": "ही शाळा आहे. मुलं शाळेत शिकायला आणि खेळायला जातात.",
+        "or": "ଏହା ସ୍କୁଲ। ପିଲାମାନେ ସ୍କୁଲକୁ ପଢ଼ିବା ଓ ଖେଳିବା ପାଇଁ ଯାଆନ୍ତି।"
+      },
+      "audio": "gk-lkg-places-around-us-s06.mp3",
+      "show": [
+        "wordSchool",
+        "hindiSchool"
+      ],
+      "stand": "2.2 0 -59"
+    },
+    {
+      "duration": 16718,
+      "script": {
+        "hi": "यह मंदिर है। लोग मंदिर में पूजा करने जाते हैं।",
+        "en": "This is a temple. People go to a temple to pray.",
+        "mr": "हे मंदिर आहे. लोक मंदिरात प्रार्थना करायला जातात.",
+        "or": "ଏହା ମନ୍ଦିର। ଲୋକମାନେ ମନ୍ଦିରକୁ ପୂଜା କରିବା ପାଇଁ ଯାଆନ୍ତି।"
+      },
+      "audio": "gk-lkg-places-around-us-s07.mp3",
+      "show": [
+        "wordTemple",
+        "hindiTemple"
+      ],
+      "stand": "-2.2 0 -71"
+    },
+    {
+      "duration": 15725,
+      "script": {
+        "hi": "यह पार्क है। हम पार्क में झूला झूलते हैं और फिसलपट्टी पर खेलते हैं।",
+        "en": "This is a park. We play on the swing and the slide in the park.",
+        "mr": "हे उद्यान आहे. आपण उद्यानात झोका आणि घसरगुंडीवर खेळतो.",
+        "or": "ଏହା ପାର୍କ। ଆମେ ପାର୍କରେ ଦୋଳି ଓ ଖସଡ଼ାରେ ଖେଳୁ।"
+      },
+      "audio": "gk-lkg-places-around-us-s08.mp3",
+      "show": [
+        "wordPark",
+        "hindiPark"
+      ],
+      "stand": "2.6 0 -81"
+    },
+    {
+      "duration": 19171,
+      "script": {
+        "hi": "यह रेलवे स्टेशन है। हम यहाँ से रेलगाड़ी में बैठते हैं। देखो, रेलगाड़ी आ गई!",
+        "en": "This is a railway station. We get on a train here. Here comes the train!",
+        "mr": "हे रेल्वे स्टेशन आहे. आपण इथून रेल्वेत बसतो. बघा, रेल्वे आली!",
+        "or": "ଏହା ରେଳ ଷ୍ଟେସନ। ଆମେ ଏଠାରୁ ଟ୍ରେନରେ ଚଢ଼ୁ। ଦେଖ, ଟ୍ରେନ ଆସିଗଲା!"
+      },
+      "audio": "gk-lkg-places-around-us-s09.mp3",
+      "show": [
+        "wordStation1",
+        "wordStation2",
+        "hindiStation"
+      ],
+      "stand": "1 0 -93.6"
+    },
+    {
+      "duration": 12500,
+      "script": {
+        "hi": "अस्पताल, पुलिस थाना, डाकघर, बैंक, स्कूल, मंदिर, पार्क और रेलवे स्टेशन। ये हैं हमारे आसपास की जगहें!",
+        "en": "Hospital, police station, post office, bank, school, temple, park and railway station. These are the places around us!",
+        "mr": "रुग्णालय, पोलीस ठाणे, पोस्ट ऑफिस, बँक, शाळा, मंदिर, उद्यान आणि रेल्वे स्टेशन. ही आहेत आपल्या आजूबाजूची ठिकाणं!",
+        "or": "ଡାକ୍ତରଖାନା, ଥାନା, ଡାକଘର, ବ୍ୟାଙ୍କ, ସ୍କୁଲ, ମନ୍ଦିର, ପାର୍କ ଓ ରେଳ ଷ୍ଟେସନ। ଏଗୁଡ଼ିକ ଆମ ଆଖପାଖର ସ୍ଥାନ!"
+      },
+      "audio": "gk-lkg-places-around-us-s10.mp3",
+      "show": [
+        "wordBye",
+        "hindiBye"
+      ],
+      "stand": "1 0 -93.6"
+    }
+  ]
+}

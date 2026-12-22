@@ -1,0 +1,762 @@
+{
+  "id": "evs-lkg-road-safety",
+  "template": "identify",
+  "stage": "roadcrossing",
+  "notes": "Road safety at a town crossing (sheet topics: LKG road safety, UKG traffic rules). \"Hello kids!\" over a busy street. Then the traffic light, its lamps lit one after another; red, and the cars come in and stop at the white line; yellow, and they wait; green, and they pull away. Then the zebra crossing, with a mother and her daughter at the kerb: they look right, left and right again (India keeps left, so the near traffic comes from the right), and cross hand in hand while the cars wait at red. They walk on along the far footpath while the traffic goes by; then a woman on a scooter rides in and stops in front of the child in her red helmet; last, the scooter rides off and the two of them wave. Each step has its word in solid letters in the air, with its Hindi on a card under it. What moves is app/src/builders/road-plan.js, played by roadlife.js; the words and the place come from tools/build/roadsafety.js: change them there.",
+  "budget": {
+    "triangles": 290000,
+    "drawCalls": 150,
+    "distinctProps": 13,
+    "why": "Thirteen different models stand in the street (four kinds of building, two of tall flats behind, an office block, a tower, street lights, a bus shelter, a snack cart, a post box, a plant) where a place is allowed four: a town street is known by its shops, and with fewer the child looks down a gap at fields. All but one building are under 2,000 triangles. Not in the checker's sum, because roadlife.js fetches them itself: at most four vehicles on the road at once (car 9,000, auto 8,100, bus 3,400, school bus, scooter 29,000 triangles), the mother and the girl and the woman on the scooter (about 6,000 each), and the light, which is a few hundred."
+  },
+  "objects": [
+    {
+      "id": "boardRoadSafety1",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1f2a33"
+      },
+      "position": "5.1 3.298 -9.69",
+      "scale": "7.928 1.123 0.06"
+    },
+    {
+      "id": "wordRoadSafety1Part1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROAD",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5cc8ff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3.025 3.5 -9.55"
+    },
+    {
+      "id": "wordRoadSafety1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAFETY",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5cc8ff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "6.845 3.5 -9.55"
+    },
+    {
+      "id": "hindiRoadSafety1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सड़क सुरक्षा",
+        "height": 0.59,
+        "card": "#fff3b0"
+      },
+      "position": "5.1 2.73 -9.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "boardTrafficLight2",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1f2a33"
+      },
+      "position": "4.3 3.06 -9.39",
+      "scale": "8.293 1.061 0.06"
+    },
+    {
+      "id": "wordTrafficLight2Part1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TRAFFIC",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#ffffff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.585 3.25 -9.25"
+    },
+    {
+      "id": "wordTrafficLight2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LIGHT",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#ffffff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "6.595 3.25 -9.25"
+    },
+    {
+      "id": "hindiTrafficLight2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ट्रैफ़िक लाइट",
+        "height": 0.56,
+        "card": "#fff3b0"
+      },
+      "position": "4.3 2.52 -9.25",
+      "arrive": "pop"
+    },
+    {
+      "id": "boardStop3",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1f2a33"
+      },
+      "position": "4.3 3.06 -9.39",
+      "scale": "3.227 1.061 0.06"
+    },
+    {
+      "id": "wordStop3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STOP",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#ff4336",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "4.3 3.25 -9.25"
+    },
+    {
+      "id": "hindiStop3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रुको",
+        "height": 0.56,
+        "card": "#fff3b0"
+      },
+      "position": "4.3 2.52 -9.25",
+      "arrive": "pop"
+    },
+    {
+      "id": "boardGetReady4",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1f2a33"
+      },
+      "position": "4.3 3.06 -9.39",
+      "scale": "6.079 1.061 0.06"
+    },
+    {
+      "id": "wordGetReady4Part1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GET",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#ffd21f",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.511 3.25 -9.25"
+    },
+    {
+      "id": "wordGetReady4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "READY",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#ffd21f",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "5.414 3.25 -9.25"
+    },
+    {
+      "id": "hindiGetReady4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तैयार",
+        "height": 0.56,
+        "card": "#fff3b0"
+      },
+      "position": "4.3 2.52 -9.25",
+      "arrive": "pop"
+    },
+    {
+      "id": "boardGo5",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1f2a33"
+      },
+      "position": "4.3 3.06 -9.39",
+      "scale": "2.123 1.061 0.06"
+    },
+    {
+      "id": "wordGo5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GO",
+        "height": 0.68,
+        "depth": 0.2,
+        "drop": 3,
+        "color": "#3ddc61",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "4.3 3.25 -9.25"
+    },
+    {
+      "id": "hindiGo5",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चलो",
+        "height": 0.56,
+        "card": "#fff3b0"
+      },
+      "position": "4.3 2.52 -9.25",
+      "arrive": "pop"
+    },
+    {
+      "id": "boardZebraCrossing6",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1f2a33"
+      },
+      "position": "-2.6 2.61 -5.44",
+      "scale": "6.927 0.78 0.06"
+    },
+    {
+      "id": "wordZebraCrossing6Part1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ZEBRA",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#ffffff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-4.648 2.75 -5.3"
+    },
+    {
+      "id": "wordZebraCrossing6",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CROSSING",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#ffffff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.285 2.75 -5.3"
+    },
+    {
+      "id": "hindiZebraCrossing6",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ज़ेबरा क्रॉसिंग",
+        "height": 0.41,
+        "card": "#fff3b0"
+      },
+      "position": "-2.6 2.215 -5.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "boardLook7",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1f2a33"
+      },
+      "position": "-2.6 2.61 -5.44",
+      "scale": "2.533 0.78 0.06"
+    },
+    {
+      "id": "wordLook7",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LOOK",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#d9a3ff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.6 2.75 -5.3"
+    },
+    {
+      "id": "hindiLook7",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "देखो",
+        "height": 0.41,
+        "card": "#fff3b0"
+      },
+      "position": "-2.6 2.215 -5.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "boardHoldHands8",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1f2a33"
+      },
+      "position": "-2.6 2.96 -5.44",
+      "scale": "5.505 0.78 0.06"
+    },
+    {
+      "id": "wordHoldHands8Part1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HOLD",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#ff7ab0",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-4.041 3.1 -5.3"
+    },
+    {
+      "id": "wordHoldHands8",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HANDS",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#ff7ab0",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.388 3.1 -5.3"
+    },
+    {
+      "id": "hindiHoldHands8",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथ पकड़ो",
+        "height": 0.41,
+        "card": "#fff3b0"
+      },
+      "position": "-2.6 2.565 -5.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "boardFootpath9",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1f2a33"
+      },
+      "position": "3.6 2.432 -10.24",
+      "scale": "5.54 0.936 0.06"
+    },
+    {
+      "id": "wordFootpath9",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FOOTPATH",
+        "height": 0.6,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#ffc27a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3.6 2.6 -10.1"
+    },
+    {
+      "id": "hindiFootpath9",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "फ़ुटपाथ",
+        "height": 0.49,
+        "card": "#fff3b0"
+      },
+      "position": "3.6 1.96 -10.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "boardHelmet10",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1f2a33"
+      },
+      "position": "3.03 1.61 -3.69",
+      "scale": "3.391 0.78 0.06"
+    },
+    {
+      "id": "wordHelmet10",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HELMET",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#ff5a4f",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3.03 1.75 -3.55"
+    },
+    {
+      "id": "hindiHelmet10",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हेलमेट",
+        "height": 0.41,
+        "card": "#fff3b0"
+      },
+      "position": "3.03 1.215 -3.55",
+      "arrive": "pop"
+    },
+    {
+      "id": "boardBeSafe11",
+      "build": "solidshape",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#1f2a33"
+      },
+      "position": "5.1 3.298 -9.69",
+      "scale": "4.889 1.123 0.06"
+    },
+    {
+      "id": "wordBeSafe11Part1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BE",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5cc8ff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "3.634 3.5 -9.55"
+    },
+    {
+      "id": "wordBeSafe11",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SAFE",
+        "height": 0.72,
+        "depth": 0.22,
+        "drop": 3,
+        "color": "#5cc8ff",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "5.935 3.5 -9.55"
+    },
+    {
+      "id": "hindiBeSafe11",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सुरक्षित रहो",
+        "height": 0.59,
+        "card": "#fff3b0"
+      },
+      "position": "5.1 2.73 -9.55",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम सीखेंगे कि सड़क पर सुरक्षित कैसे रहें।",
+        "en": "Hello kids! Today we will learn how to stay safe on the road.",
+        "mr": "नमस्कार मुलांनो! आज आपण रस्त्यावर सुरक्षित कसे राहायचे ते शिकू या.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଶିଖିବା ରାସ୍ତାରେ କିପରି ସୁରକ୍ଷିତ ରହିବା।"
+      },
+      "audio": "evs-lkg-road-safety-s01.mp3",
+      "show": [
+        "boardRoadSafety1",
+        "wordRoadSafety1Part1",
+        "wordRoadSafety1",
+        "hindiRoadSafety1"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "यह ट्रैफ़िक लाइट है। इसमें तीन बत्तियाँ हैं: लाल, पीली और हरी।",
+        "en": "This is a traffic light. It has three lights: red, yellow and green.",
+        "mr": "हा ट्रॅफिक सिग्नल आहे. यात तीन दिवे आहेत: लाल, पिवळा आणि हिरवा.",
+        "or": "ଏହା ଟ୍ରାଫିକ୍ ଲାଇଟ୍। ଏଥିରେ ତିନୋଟି ଆଲୁଅ ଅଛି: ନାଲି, ହଳଦିଆ ଓ ସବୁଜ।"
+      },
+      "audio": "evs-lkg-road-safety-s02.mp3",
+      "show": [
+        "boardTrafficLight2",
+        "wordTrafficLight2Part1",
+        "wordTrafficLight2",
+        "hindiTrafficLight2"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "लाल बत्ती का मतलब है — रुको। सारी गाड़ियाँ रुक जाती हैं।",
+        "en": "Red light means stop. All the cars stop.",
+        "mr": "लाल दिवा म्हणजे थांबा. सगळ्या गाड्या थांबतात.",
+        "or": "ନାଲି ଆଲୁଅର ଅର୍ଥ ଅଟକ। ସବୁ ଗାଡ଼ି ଅଟକିଯାଏ।"
+      },
+      "audio": "evs-lkg-road-safety-s03.mp3",
+      "show": [
+        "boardStop3",
+        "wordStop3",
+        "hindiStop3"
+      ]
+    },
+    {
+      "duration": 6500,
+      "script": {
+        "hi": "पीली बत्ती का मतलब है — तैयार हो जाओ।",
+        "en": "Yellow light means get ready.",
+        "mr": "पिवळा दिवा म्हणजे तयार व्हा.",
+        "or": "ହଳଦିଆ ଆଲୁଅର ଅର୍ଥ ପ୍ରସ୍ତୁତ ହୁଅ।"
+      },
+      "audio": "evs-lkg-road-safety-s04.mp3",
+      "show": [
+        "boardGetReady4",
+        "wordGetReady4Part1",
+        "wordGetReady4",
+        "hindiGetReady4"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "हरी बत्ती का मतलब है — चलो। अब गाड़ियाँ चल सकती हैं।",
+        "en": "Green light means go. Now the cars can go.",
+        "mr": "हिरवा दिवा म्हणजे चला. आता गाड्या जाऊ शकतात.",
+        "or": "ସବୁଜ ଆଲୁଅର ଅର୍ଥ ଚାଲ। ଏବେ ଗାଡ଼ି ଯାଇପାରିବ।"
+      },
+      "audio": "evs-lkg-road-safety-s05.mp3",
+      "show": [
+        "boardGo5",
+        "wordGo5",
+        "hindiGo5"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह ज़ेबरा क्रॉसिंग है। हम सड़क हमेशा ज़ेबरा क्रॉसिंग से ही पार करते हैं।",
+        "en": "This is a zebra crossing. We cross the road only at the zebra crossing.",
+        "mr": "हे झेब्रा क्रॉसिंग आहे. आपण रस्ता फक्त झेब्रा क्रॉसिंगवरूनच ओलांडतो.",
+        "or": "ଏହା ଜେବ୍ରା କ୍ରସିଂ। ଆମେ ରାସ୍ତା କେବଳ ଜେବ୍ରା କ୍ରସିଂରେ ହିଁ ପାର ହେଉ।"
+      },
+      "audio": "evs-lkg-road-safety-s06.mp3",
+      "show": [
+        "boardZebraCrossing6",
+        "wordZebraCrossing6Part1",
+        "wordZebraCrossing6",
+        "hindiZebraCrossing6"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "पार करने से पहले हम दाएँ देखते हैं, बाएँ देखते हैं, और फिर से दाएँ देखते हैं।",
+        "en": "Before we cross, we look right, look left, and look right again.",
+        "mr": "रस्ता ओलांडण्याआधी आपण उजवीकडे बघतो, डावीकडे बघतो, आणि पुन्हा उजवीकडे बघतो.",
+        "or": "ପାର ହେବା ଆଗରୁ ଆମେ ଡାହାଣକୁ ଦେଖୁ, ବାମକୁ ଦେଖୁ, ଆଉ ପୁଣି ଡାହାଣକୁ ଦେଖୁ।"
+      },
+      "audio": "evs-lkg-road-safety-s07.mp3",
+      "show": [
+        "boardLook7",
+        "wordLook7",
+        "hindiLook7"
+      ]
+    },
+    {
+      "duration": 12500,
+      "script": {
+        "hi": "हम बड़ों का हाथ पकड़कर सड़क पार करते हैं। सड़क पर कभी दौड़ते नहीं।",
+        "en": "We hold a grown-up's hand and walk across. We never run on the road.",
+        "mr": "आपण मोठ्यांचा हात धरून रस्ता ओलांडतो. रस्त्यावर कधीच धावत नाही.",
+        "or": "ଆମେ ବଡ଼ଙ୍କ ହାତ ଧରି ରାସ୍ତା ପାର ହେଉ। ରାସ୍ତାରେ କେବେ ଦୌଡ଼ୁନାହିଁ।"
+      },
+      "audio": "evs-lkg-road-safety-s08.mp3",
+      "show": [
+        "boardHoldHands8",
+        "wordHoldHands8Part1",
+        "wordHoldHands8",
+        "hindiHoldHands8"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "हम फ़ुटपाथ पर चलते हैं, सड़क पर नहीं।",
+        "en": "We walk on the footpath, not on the road.",
+        "mr": "आपण फूटपाथवरून चालतो, रस्त्यावरून नाही.",
+        "or": "ଆମେ ଫୁଟପାଥରେ ଚାଲୁ, ରାସ୍ତାରେ ନୁହେଁ।"
+      },
+      "audio": "evs-lkg-road-safety-s09.mp3",
+      "show": [
+        "boardFootpath9",
+        "wordFootpath9",
+        "hindiFootpath9"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "स्कूटर या बाइक पर हम हमेशा हेलमेट पहनते हैं।",
+        "en": "On a scooter or a bike, we always wear a helmet.",
+        "mr": "स्कूटर किंवा बाईकवर आपण नेहमी हेल्मेट घालतो.",
+        "or": "ସ୍କୁଟର କିମ୍ବା ବାଇକରେ ଆମେ ସବୁବେଳେ ହେଲମେଟ ପିନ୍ଧୁ।"
+      },
+      "audio": "evs-lkg-road-safety-s10.mp3",
+      "show": [
+        "boardHelmet10",
+        "wordHelmet10",
+        "hindiHelmet10"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "रुको, देखो, फिर पार करो। सड़क पर सुरक्षित रहो, बच्चो!",
+        "en": "Stop, look, and then cross. Be safe on the road, kids!",
+        "mr": "थांबा, बघा, मग ओलांडा. रस्त्यावर सुरक्षित राहा, मुलांनो!",
+        "or": "ଅଟକ, ଦେଖ, ତା'ପରେ ପାର ହୁଅ। ରାସ୍ତାରେ ସୁରକ୍ଷିତ ରୁହ, ପିଲାମାନେ!"
+      },
+      "audio": "evs-lkg-road-safety-s11.mp3",
+      "show": [
+        "boardBeSafe11",
+        "wordBeSafe11Part1",
+        "wordBeSafe11",
+        "hindiBeSafe11"
+      ]
+    }
+  ]
+}

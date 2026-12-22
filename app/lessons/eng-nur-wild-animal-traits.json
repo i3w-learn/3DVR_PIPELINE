@@ -1,122 +1,350 @@
 {
   "id": "eng-nur-wild-animal-traits",
   "template": "identify",
-  "stage": "forest",
+  "stage": "jungle",
+  "notes": "What is special about six wild animals, in the jungle clearing the wild animals are named in. \"Hello kids!\" first, with three of the animals together. Then each animal alone in the middle of the clearing, turned so its special part shows, with the name of that part in the air over it in solid letters and in Hindi (NECK, TRUNK, STRIPES, MANE, HORN, TAIL) while the voice says what is special. Words and layout both come from `npm run content:traits` (tools/build/animaltraits.js): change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 6,
+    "why": "All six animals and the three of the greeting are placed, but a step shows one of them; the checker counts them all at once, and twice over because the clearing has sun shadows. Six models stand in the clearing (jungle tree, banana plant, bamboo, fern, boulder, flat rocks) where a place is allowed four: a jungle that is one kind of tree on bare ground is a park."
+  },
   "objects": [
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SPECIAL",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1f7a2e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कुछ ख़ास",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "herdGiraffe",
+      "model": "realgiraffe",
+      "position": "-2.7 0 -6.4",
+      "rotation": "0 60 0",
+      "scale": "0.56 0.56 0.56",
+      "arrive": "pop",
+      "clip": "Take 01"
+    },
+    {
+      "id": "herdZebra",
+      "model": "realzebra",
+      "position": "2.7 0 -6",
+      "rotation": "0 -60 0",
+      "scale": "0.94 0.94 0.94",
+      "arrive": "pop",
+      "clip": "Idle01"
+    },
+    {
+      "id": "herdLion",
+      "model": "reallion",
+      "position": "0.1 0 -3.9",
+      "rotation": "0 40 0",
+      "scale": "0.88 0.88 0.88",
+      "arrive": "pop",
+      "clip": "Unreal Take"
+    },
+    {
+      "id": "wordGiraffe",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NECK",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c08a12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiGiraffe",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गर्दन",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
     {
       "id": "giraffe",
       "model": "realgiraffe",
-      "position": "-5.600 0.000 -10.500",
-      "rotation": "0 98 0",
-      "ring": 2.452,
-      "name": {
-        "en": "Long neck",
-        "hi": "लंबी गर्दन"
-      },
+      "position": "0 0 -4.8",
+      "rotation": "0 70 0",
+      "scale": "0.56 0.56 0.56",
+      "arrive": "pop",
       "clip": "Take 01",
-      "clipSpeed": 0.7
+      "turn": {
+        "period": 11,
+        "swing": 22
+      }
+    },
+    {
+      "id": "wordElephant",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TRUNK",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiElephant",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सूँड़",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
     },
     {
       "id": "elephant",
       "model": "realelephant",
-      "position": "5.600 0.000 -10.000",
-      "rotation": "0 -89 0",
-      "ring": 2.353,
-      "name": {
-        "en": "Trunk",
-        "hi": "सूँड़"
-      },
-      "scale": "0.899 0.899 0.899",
+      "position": "0 0 -4.8",
+      "rotation": "0 40 0",
+      "scale": "0.8 0.8 0.8",
+      "arrive": "pop",
       "clip": "Stand_01",
-      "clipSpeed": 0.75,
-      "wander": {
-        "walk": "Loco_WalkSlow",
-        "idle": "Stand_01",
-        "radius": 2.2,
-        "speed": 0.32,
-        "pause": 9000,
-        "turnSpeed": 40,
-        "stopDistance": 4.5,
-        "stayFor": 12000
+      "turn": {
+        "period": 11,
+        "swing": 22
       }
+    },
+    {
+      "id": "wordZebra",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "STRIPES",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#2b2b2b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiZebra",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "धारियाँ",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
     },
     {
       "id": "zebra",
       "model": "realzebra",
-      "position": "-3.400 0.000 -5.600",
-      "rotation": "0 101 0",
-      "ring": 1.47,
-      "name": {
-        "en": "Stripes",
-        "hi": "धारियाँ"
+      "position": "0 0 -4.8",
+      "rotation": "0 75 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "clip": "Idle01",
+      "turn": {
+        "period": 11,
+        "swing": 22
+      }
+    },
+    {
+      "id": "wordLion",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MANE",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c9820a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "clip": "Eating",
-      "clipSpeed": 0.8
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiLion",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अयाल",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
     },
     {
       "id": "lion",
       "model": "reallion",
-      "position": "0.000 0.000 -4.600",
-      "rotation": "0 25 0",
-      "ring": 1.284,
-      "name": {
-        "en": "Mane",
-        "hi": "अयाल"
-      },
-      "scale": "0.861 0.861 0.861",
+      "position": "0 0 -4.8",
+      "rotation": "0 20 0",
+      "scale": "1.17 1.17 1.17",
+      "arrive": "pop",
       "clip": "Unreal Take",
-      "clipSpeed": 0.8
+      "turn": {
+        "period": 11,
+        "swing": 22
+      }
+    },
+    {
+      "id": "wordRhino",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HORN",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#00838f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiRhino",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सींग",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
     },
     {
       "id": "rhino",
       "model": "realrhino",
-      "position": "3.600 0.000 -6.200",
-      "rotation": "0 -95 0",
-      "ring": 2.357,
-      "name": {
-        "en": "Horn",
-        "hi": "सींग"
-      },
+      "position": "0 0 -4.8",
+      "rotation": "0 60 0",
+      "scale": "0.84 0.84 0.84",
+      "arrive": "pop",
       "clip": "Animation",
-      "clipSpeed": 0.7,
-      "wander": {
-        "walk": "Animation",
-        "idle": "Animation",
-        "radius": 2.4,
-        "speed": 0.4,
-        "pause": 700,
-        "stopDistance": 4.5,
-        "stayFor": 12000
+      "turn": {
+        "period": 11,
+        "swing": 22
       }
     },
     {
-      "id": "kangaroo",
-      "model": "realkangaroo",
-      "position": "-0.600 0.000 -8.600",
-      "rotation": "0 59 0",
-      "ring": 0.796,
-      "name": {
-        "en": "Pouch",
-        "hi": "थैली"
+      "id": "wordFox",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TAIL",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d9541a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "scale": "0.863 0.863 0.863",
-      "clip": "Animation",
-      "clipSpeed": 0.8
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiFox",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पूँछ",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "fox",
+      "model": "realfox",
+      "position": "0 0 -4.8",
+      "rotation": "0 115 0",
+      "scale": "3.19 3.19 3.19",
+      "arrive": "pop",
+      "clip": "A3_Stand_Idle_01",
+      "turn": {
+        "period": 11,
+        "swing": 22
+      }
     }
   ],
   "steps": [
     {
-      "duration": 8500,
+      "duration": 9500,
       "script": {
-        "hi": "हर जंगली जानवर में कुछ ख़ास होता है। चलो देखें।",
-        "en": "Every wild animal has something special. Let us look.",
-        "mr": "प्रत्येक जंगली प्राण्यात काहीतरी खास असतं. चला बघूया.",
-        "or": "ପ୍ରତ୍ୟେକ ବଣୁଆ ପଶୁଙ୍କର କିଛି ନା କିଛି ଖାସ କଥା ଥାଏ। ଆସ ଦେଖିବା।"
+        "hi": "नमस्ते बच्चो! हर जंगली जानवर में कुछ ख़ास होता है। चलो देखें।",
+        "en": "Hello kids! Every wild animal has something special. Let us look.",
+        "mr": "नमस्ते मुलांनो! प्रत्येक जंगली प्राण्यात काहीतरी खास असतं. चला बघूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ପ୍ରତ୍ୟେକ ବଣୁଆ ପଶୁଙ୍କର କିଛି ନା କିଛି ଖାସ କଥା ଥାଏ। ଆସ ଦେଖିବା।"
       },
-      "audio": "eng-nur-wild-animal-traits-s01.mp3"
+      "audio": "eng-nur-wild-animal-traits-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello",
+        "herdGiraffe",
+        "herdZebra",
+        "herdLion"
+      ]
     },
     {
-      "highlight": "giraffe",
       "duration": 8500,
       "script": {
         "hi": "जिराफ़ की गर्दन बहुत लंबी है। वह ऊँचे पेड़ों के पत्ते खाता है।",
@@ -124,32 +352,44 @@
         "mr": "जिराफाची मान खूप लांब असते. तो उंच झाडांची पानं खातो.",
         "or": "ଜିରାଫର ବେକ ବହୁତ ଲମ୍ବା। ସେ ଉଚ୍ଚ ଗଛର ପତ୍ର ଖାଏ।"
       },
-      "audio": "eng-nur-wild-animal-traits-s02.mp3"
+      "audio": "eng-nur-wild-animal-traits-s02.mp3",
+      "show": [
+        "wordGiraffe",
+        "hindiGiraffe",
+        "giraffe"
+      ]
     },
     {
-      "highlight": "elephant",
-      "duration": 8000,
+      "duration": 8500,
       "script": {
         "hi": "हाथी की लंबी सूँड़ है। सूँड़ से वह पानी पीता है।",
         "en": "The elephant has a long trunk. It drinks water with its trunk.",
         "mr": "हत्तीला लांब सोंड असते. सोंडेने तो पाणी पितो.",
         "or": "ହାତୀର ଲମ୍ବା ଶୁଣ୍ଢ ଥାଏ। ଶୁଣ୍ଢରେ ସେ ପାଣି ପିଏ।"
       },
-      "audio": "eng-nur-wild-animal-traits-s03.mp3"
+      "audio": "eng-nur-wild-animal-traits-s03.mp3",
+      "show": [
+        "wordElephant",
+        "hindiElephant",
+        "elephant"
+      ]
     },
     {
-      "highlight": "zebra",
-      "duration": 8000,
+      "duration": 8500,
       "script": {
         "hi": "ज़ेबरा के शरीर पर काली-सफ़ेद धारियाँ हैं।",
         "en": "The zebra has black and white stripes.",
         "mr": "झेब्र्याच्या अंगावर काळे-पांढरे पट्टे असतात.",
         "or": "ଜେବ୍ରାର ଦେହରେ କଳା ଧଳା ପଟା ଥାଏ।"
       },
-      "audio": "eng-nur-wild-animal-traits-s04.mp3"
+      "audio": "eng-nur-wild-animal-traits-s04.mp3",
+      "show": [
+        "wordZebra",
+        "hindiZebra",
+        "zebra"
+      ]
     },
     {
-      "highlight": "lion",
       "duration": 8500,
       "script": {
         "hi": "शेर की गर्दन पर घने बाल हैं। इसे अयाल कहते हैं।",
@@ -157,29 +397,42 @@
         "mr": "सिंहाच्या मानेभोवती दाट केस असतात. त्याला आयाळ म्हणतात.",
         "or": "ସିଂହର ବେକ ଚାରିପଟେ ଘନ କେଶ ଥାଏ। ତାକୁ କେଶର କୁହାଯାଏ।"
       },
-      "audio": "eng-nur-wild-animal-traits-s05.mp3"
+      "audio": "eng-nur-wild-animal-traits-s05.mp3",
+      "show": [
+        "wordLion",
+        "hindiLion",
+        "lion"
+      ]
     },
     {
-      "highlight": "rhino",
-      "duration": 8000,
+      "duration": 8500,
       "script": {
         "hi": "गैंडे की नाक पर सींग है।",
         "en": "The rhinoceros has a horn on its nose.",
         "mr": "गेंड्याच्या नाकावर शिंग असतं.",
         "or": "ଗଣ୍ଡାର ନାକ ଉପରେ ଶିଙ୍ଗ ଥାଏ।"
       },
-      "audio": "eng-nur-wild-animal-traits-s06.mp3"
+      "audio": "eng-nur-wild-animal-traits-s06.mp3",
+      "show": [
+        "wordRhino",
+        "hindiRhino",
+        "rhino"
+      ]
     },
     {
-      "highlight": "kangaroo",
-      "duration": 8000,
+      "duration": 8500,
       "script": {
-        "hi": "कंगारू अपने बच्चे को पेट की थैली में रखता है।",
-        "en": "The kangaroo carries its baby in a pouch.",
-        "mr": "कांगारू आपल्या पिल्लाला पोटाच्या पिशवीत ठेवतो.",
-        "or": "କଙ୍ଗାରୁ ନିଜ ଛୁଆକୁ ପେଟର ଥଳିରେ ରଖେ।"
+        "hi": "लोमड़ी की पूँछ झबरी होती है।",
+        "en": "The fox has a bushy tail.",
+        "mr": "कोल्ह्याची शेपटी झुपकेदार असते.",
+        "or": "କୋକିଶିଆଳିର ଲାଞ୍ଜ ଘଞ୍ଚ ଲୋମରେ ଭରା।"
       },
-      "audio": "eng-nur-wild-animal-traits-s07.mp3"
+      "audio": "eng-nur-wild-animal-traits-s07.mp3",
+      "show": [
+        "wordFox",
+        "hindiFox",
+        "fox"
+      ]
     }
   ]
 }

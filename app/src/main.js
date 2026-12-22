@@ -12,15 +12,28 @@ import './behaviours/index.js';
 import './builders/index.js';
 import './scene/index.js';
 
+import { ClassroomTransport } from './core/classroom-transport.js';
 import { LocalTransport } from './core/local-transport.js';
+import { logToApp } from './core/log-to-app.js';
 import { Session } from './core/session.js';
+import { PRESSED_BY_WOLVIC, holdEnterVrUntilReady } from './core/straight-into-vr.js';
+import { wakeAudioOnFirstTouch } from './core/wake-audio.js';
 import { startHeadset } from './roles/headset.js';
 import { startTeacher } from './roles/teacher.js';
-
-/** Swapped for MqttTransport when a broker is in the room. Nothing else changes. */
-const transport = new LocalTransport();
+import { lookCloser } from './ui/look-closer.js';
 
 const params = new URLSearchParams(location.search);
+
+// First, so that nothing below is missed: the app that opened this page
+// wants the console, because on a headset there is no other way to see it.
+if (params.get('log') === 'app') logToApp();
+
+// `?classroom=ws://…` is the meeting point on the teacher's tablet. The apps
+// put it in the address they open; a laptop never has it, and the whole thing
+// runs inside one page instead. Nothing else changes between the two.
+const transport = params.has('classroom')
+  ? new ClassroomTransport(params.get('classroom'))
+  : new LocalTransport();
 
 // A bare address is a person, not a headset. Send them to the list of lands
 // and let them pick one. A headset that must wait for a teacher's tablet says
@@ -36,8 +49,26 @@ const lang = params.get('lang') ?? 'en';
 
 document.body.dataset.role = role;
 document.body.dataset.lang = lang;
+// The teacher app (class.html) shows this page inside its own screen, with
+// its own buttons around it. `framed` hides ours.
+if (params.has('framed')) {
+  document.body.dataset.framed = '';
+  // A phone or tablet steers the picture by how it is held: tilt it and the
+  // view tilts. The teacher's tablet lies on a table, so its picture would
+  // show the floor, or lie on its side. In the app the picture is steered
+  // by a finger only.
+  document.querySelector('a-camera')?.setAttribute('look-controls', 'magicWindowTrackingEnabled', false);
+}
 
 const scene = document.querySelector('a-scene');
+
+// Browsers keep the sound engine asleep until the person touches the page,
+// and nothing else wakes it. Without this the narrator is never heard.
+wakeAudioOnFirstTouch(scene);
+
+// The headset app opens this page in Wolvic, which presses "enter VR" for
+// the child, and presses it too soon. See straight-into-vr.js.
+if (params.has(PRESSED_BY_WOLVIC)) holdEnterVrUntilReady(scene);
 
 /**
  * One cursor per role, and only one.
@@ -59,13 +90,21 @@ document.querySelector(unusedCursor)?.remove();
 scene.addEventListener('lesson-error', (event) => {
   document.querySelector('#error').textContent = event.detail.message;
 });
+// And stops saying so when one has been built: a headset refused a locked lesson
+// is not still complaining of it in the lesson the teacher opens instead.
+document.querySelector('#stage')?.addEventListener('lesson-step', () => {
+  document.querySelector('#error').textContent = '';
+});
 
 scene.addEventListener('loaded', async () => {
   // Sharper in the headset. By default WebXR renders at the device's
   // "recommended" size, which on a Quest is below the panel's pixels, and the
-  // upscale reads as a blurry, pixelated picture. 1.2x costs GPU time and
-  // buys clarity; it has to be set before a session starts, so here, once.
-  scene.renderer?.xr?.setFramebufferScaleFactor?.(1.2);
+  // upscale reads as a blurry, pixelated picture. 1.2x was not enough — Manas
+  // could still see the pixels, and it put him off. 1.5x is roughly the
+  // panel's own resolution on a Quest 2 and costs about twice the GPU time
+  // of the default; the scenes are small enough to afford it. It has to be
+  // set before a session starts, so here, once.
+  scene.renderer?.xr?.setFramebufferScaleFactor?.(1.5);
 
   // Walking is a review tool, not a feature of the lesson. The headset never
   // gets it — see preview-move for why that line matters.
@@ -94,22 +133,37 @@ scene.addEventListener('loaded', async () => {
     ground: document.querySelector('#ground'),
     voice: document.querySelector('#voice'),
     sfx: document.querySelector('#sfx'),
+    music: document.querySelector('#music'),
   };
 
   await transport.connect();
-  const session = new Session({ lang });
+
+  // A headset ignores any state whose number is not higher than the last it
+  // acted on. So a teacher's page that restarts must not count from one again,
+  // or every headset in the room would ignore her until she caught up with
+  // where she had been. Counting on from the clock guarantees a fresh start
+  // is always higher than any earlier one. Headsets start at zero: their
+  // number is whatever they are told.
+  const session = new Session({ lang, seq: role === 'teacher' ? Date.now() : 0 });
 
   try {
     if (role === 'teacher') {
-      await startTeacher({
+      // Kept on the window so the teacher app, which frames this page, can
+      // press Play, Pause and Stop on it. See src/class/app.js.
+      window.teacher = await startTeacher({
         transport,
         session,
         elements,
         controlsRoot: document.querySelector('#controls'),
         lessonId,
+        hold: params.has('hold'),
       });
+
+      // `&look=apple,pear` draws close-ups of those objects over the page:
+      // the reviewer's check that a new model is the right size and way up.
+      if (params.has('look')) await lookCloser(scene, params.get('look'));
     } else {
-      startHeadset({ transport, session, elements });
+      startHeadset({ transport, session, elements, id: params.get('id') ?? undefined, onHead: params.has('worn') });
     }
   } catch (error) {
     // A content error must be loud. Silently showing an empty field is how a

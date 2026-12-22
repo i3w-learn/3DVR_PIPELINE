@@ -1,0 +1,482 @@
+{
+  "id": "eng-nur-magic-words",
+  "template": "identify",
+  "stage": "busadda",
+  "notes": "The magic words and good manners, at the bus stand of a small town by a sweet stall (app/stages/busadda.json), each one somebody DOING it. \"Hello kids!\": a girl and a boy wave. Then: the boy walks up and they wave hello to each other; the girl joins her hands and bows to the shopkeeper, who does the same; at the counter she holds out her hands and asks for a sweet, please; the shopkeeper hands a lollipop across, and she takes it and bows: thank you; a running boy bumps into her, she rocks back, and he joins his hands and bows: sorry; he comes from the bus shelter into two children chatting in his way, asks them to excuse him, they step aside and he walks through; four children stand in a line at the door of the bus, and one at a time the first climbs in and the rest move up; and all five wave goodbye. The name of each manner hangs over its scene in solid letters, with its Hindi on a card under it. What the people do on each step is `acts` in app/stages/busadda.json (\"hello hi namaste please thanks sorry excuse turn bye\"); they are app/src/builders/mannerslife.js. Words, layout and the place all come from tools/build/magicwords.js: change them there.",
+  "budget": {
+    "distinctProps": 16,
+    "why": "Fifteen different models stand at the bus stand (the counter, its umbrella, a pot, lollipops and a sweet on it, the bus, the shelter, two kinds of house, flats, a yard wall, a street light, an auto, a bicycle and a post box) where a place is allowed four: a bus stand is known by its things, and with four it is an empty yard. The heaviest is the bicycle, at fourteen thousand triangles; the flats beyond the roofs are a few hundred each. Not in the checker's sum, because they are built and not placed: the five people (about 6,000 triangles each; a page shows two to five of them) and the lollipop in the hand."
+  },
+  "objects": [
+    {
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MAGIC",
+        "height": 0.27,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.968 2.8 -4.6"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WORDS",
+        "height": 0.27,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.592 2.8 -4.6"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जादुई शब्द",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.15 2.3 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHi",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HELLO",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.15 2.8 -4.6"
+    },
+    {
+      "id": "hindiHi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हैलो",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.15 2.3 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordNamaste",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NAMASTE",
+        "height": 0.32,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.15 2.8 -4.6"
+    },
+    {
+      "id": "hindiNamaste",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नमस्ते",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.15 2.3 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPlease",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLEASE",
+        "height": 0.41,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.7 2.8 -4.6"
+    },
+    {
+      "id": "hindiPlease",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कृपया",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.7 2.3 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordThanksPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THANK",
+        "height": 0.33,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.102 2.8 -4.6"
+    },
+    {
+      "id": "wordThanks",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YOU",
+        "height": 0.33,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.651 2.8 -4.6"
+    },
+    {
+      "id": "hindiThanks",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "धन्यवाद",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0.7 2.3 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordSorry",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SORRY",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1c64c4",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.15 2.8 -4.6"
+    },
+    {
+      "id": "hindiSorry",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "माफ़ कीजिए",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.15 2.3 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordExcusePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EXCUSE",
+        "height": 0.36,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#9c3d10",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.631 2.8 -4.6"
+    },
+    {
+      "id": "wordExcuse",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ME",
+        "height": 0.36,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#9c3d10",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.94 2.8 -4.6"
+    },
+    {
+      "id": "hindiExcuse",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ज़रा रास्ता दीजिए",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.15 2.3 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordTurn",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WAIT",
+        "height": 0.42,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#0f7f86",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.3 2.8 -4.6"
+    },
+    {
+      "id": "hindiTurn",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अपनी बारी",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-1.3 2.3 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordByePart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MAGIC",
+        "height": 0.27,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.968 2.8 -4.6"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WORDS",
+        "height": 0.27,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6a2c91",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.592 2.8 -4.6"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जादुई शब्द",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "-0.15 2.3 -4.6",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम जादुई शब्द सीखेंगे।",
+        "en": "Hello kids! Today we will learn the magic words.",
+        "mr": "नमस्कार मुलांनो! आज आपण जादूचे शब्द शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଯାଦୁ ଶବ୍ଦ ଶିଖିବା।"
+      },
+      "audio": "eng-nur-magic-words-s01.mp3",
+      "show": [
+        "wordHelloPart1",
+        "wordHello",
+        "hindiHello"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "जब हम किसी दोस्त से मिलते हैं, तो हाथ हिलाकर हैलो कहते हैं!",
+        "en": "When we meet a friend, we wave and say hello!",
+        "mr": "मित्र भेटला की आपण हात हलवून हॅलो म्हणतो!",
+        "or": "ସାଙ୍ଗକୁ ଭେଟିଲେ ଆମେ ହାତ ହଲାଇ ହେଲୋ କହୁ!"
+      },
+      "audio": "eng-nur-magic-words-s02.mp3",
+      "show": [
+        "wordHi",
+        "hindiHi"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "जब हम किसी बड़े से मिलते हैं, तो हाथ जोड़कर नमस्ते कहते हैं।",
+        "en": "When we meet an elder, we join our hands and say namaste.",
+        "mr": "मोठ्या माणसांना भेटल्यावर आपण हात जोडून नमस्ते म्हणतो.",
+        "or": "ବଡ଼ମାନଙ୍କୁ ଭେଟିଲେ ଆମେ ହାତ ଯୋଡ଼ି ନମସ୍କାର କହୁ।"
+      },
+      "audio": "eng-nur-magic-words-s03.mp3",
+      "show": [
+        "wordNamaste",
+        "hindiNamaste"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "जब हमें कुछ चाहिए, तो हम कृपया कहते हैं। कृपया एक टॉफ़ी दीजिए!",
+        "en": "When we ask for something, we say please. One sweet, please!",
+        "mr": "काही हवं असेल तर आपण कृपया म्हणतो. कृपया एक गोळी द्या!",
+        "or": "କିଛି ଦରକାର ହେଲେ ଆମେ ଦୟାକରି କହୁ। ଦୟାକରି ଗୋଟିଏ ଚକଲେଟ ଦିଅନ୍ତୁ!"
+      },
+      "audio": "eng-nur-magic-words-s04.mp3",
+      "show": [
+        "wordPlease",
+        "hindiPlease"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "जब कोई हमें कुछ देता है, तो हम धन्यवाद कहते हैं।",
+        "en": "When someone gives us something, we say thank you.",
+        "mr": "कोणी आपल्याला काही दिलं की आपण धन्यवाद म्हणतो.",
+        "or": "କେହି ଆମକୁ କିଛି ଦେଲେ ଆମେ ଧନ୍ୟବାଦ କହୁ।"
+      },
+      "audio": "eng-nur-magic-words-s05.mp3",
+      "show": [
+        "wordThanksPart1",
+        "wordThanks",
+        "hindiThanks"
+      ]
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "अरे! जब गलती से किसी को धक्का लग जाए, तो हम कहते हैं — माफ़ कीजिए।",
+        "en": "Oops! When we bump into someone by mistake, we say sorry.",
+        "mr": "अरेरे! चुकून कोणाला धक्का लागला, तर आपण सॉरी म्हणतो.",
+        "or": "ଓହୋ! ଭୁଲରେ କାହାକୁ ଧକ୍କା ଲାଗିଗଲେ ଆମେ ସରି କହୁ।"
+      },
+      "audio": "eng-nur-magic-words-s06.mp3",
+      "show": [
+        "wordSorry",
+        "hindiSorry"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "जब हमें आगे जाना हो, तो हम कहते हैं — ज़रा रास्ता दीजिए।",
+        "en": "When we want to pass, we say excuse me.",
+        "mr": "पुढे जायचं असेल तर आपण म्हणतो — जरा वाट द्या.",
+        "or": "ଆଗକୁ ଯିବାକୁ ହେଲେ ଆମେ କହୁ — ଟିକେ ବାଟ ଦିଅନ୍ତୁ।"
+      },
+      "audio": "eng-nur-magic-words-s07.mp3",
+      "show": [
+        "wordExcusePart1",
+        "wordExcuse",
+        "hindiExcuse"
+      ]
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "हम लाइन में खड़े होकर अपनी बारी का इंतज़ार करते हैं।",
+        "en": "We stand in a line and wait for our turn.",
+        "mr": "आपण रांगेत उभं राहून आपल्या पाळीची वाट पाहतो.",
+        "or": "ଆମେ ଧାଡ଼ିରେ ଠିଆ ହୋଇ ନିଜ ପାଳି ପାଇଁ ଅପେକ୍ଷା କରୁ।"
+      },
+      "audio": "eng-nur-magic-words-s08.mp3",
+      "show": [
+        "wordTurn",
+        "hindiTurn"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "हैलो, नमस्ते, कृपया, धन्यवाद, माफ़ कीजिए। जादुई शब्द सबको खुश कर देते हैं!",
+        "en": "Hello, namaste, please, thank you, sorry. Magic words make everyone happy!",
+        "mr": "हॅलो, नमस्ते, कृपया, धन्यवाद, सॉरी. जादूचे शब्द सगळ्यांना आनंदी करतात!",
+        "or": "ହେଲୋ, ନମସ୍କାର, ଦୟାକରି, ଧନ୍ୟବାଦ, ସରି। ଯାଦୁ ଶବ୍ଦ ସମସ୍ତଙ୍କୁ ଖୁସି କରେ!"
+      },
+      "audio": "eng-nur-magic-words-s09.mp3",
+      "show": [
+        "wordByePart1",
+        "wordBye",
+        "hindiBye"
+      ]
+    }
+  ]
+}

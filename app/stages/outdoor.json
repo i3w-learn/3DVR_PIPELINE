@@ -1,91 +1,219 @@
 {
   "id": "outdoor",
+  "_comment": "The open ground at the edge of a village, in the hour when the animals come home: dry gold grass, a pond, an old spreading tree, two huts, hay, and the sun low on the left. Made for the three farm animals (evs-lkg-farm-animals). WRITTEN BY tools/build/openground.js: change the place there, not here.",
   "sky": {
-    "hdri": "cloudy.jpg",
-    "intensity": 1.15
+    "hdri": "field.jpg",
+    "intensity": 0.36,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from."
   },
   "ground": {
     "color": "grass_color.jpg",
     "normal": "grass_normal.jpg",
     "rough": "grass_rough.jpg",
     "ao": "grass_ao.jpg",
-    "repeat": 38
+    "repeat": 40
   },
   "sun": {
-    "position": "11 13 -4",
-    "color": "#fff6ea",
-    "intensity": 1.15
+    "position": "-13.5 7.6 5.5",
+    "color": "#ffc985",
+    "intensity": 2.5,
+    "_comment": "Low, gold and to the child's left: long shadows to the right."
   },
   "light": {
-    "sky": "#dbe6ee",
-    "ground": "#63704a",
-    "intensity": 0.35
+    "sky": "#f6dcb8",
+    "ground": "#8a6a3c",
+    "intensity": 0.22
   },
   "fog": {
-    "color": "#d3dde4",
-    "near": 30,
-    "far": 115
+    "color": "#ecd5ae",
+    "near": 22,
+    "far": 105
   },
   "shadows": true,
+  "shadow": {
+    "extent": 17,
+    "mapSize": 3072,
+    "centre": "0 0 -6"
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
   "props": [
     {
-      "build": "treeline",
-      "position": "0 0 -10",
-      "rotation": "0 0 0",
+      "build": "dunes",
+      "position": "0 0 0",
       "contact": false,
+      "castShadow": false,
+      "_comment": "Dry summer grass, and low hills of it all round.",
       "params": {
-        "model": "realoakfar",
-        "count": 40,
-        "inner": 48,
-        "outer": 105,
+        "texture": "grass",
+        "radius": 120,
+        "inner": 30,
+        "height": 7,
+        "repeat": 40,
         "arc": 360,
         "facing": 0,
-        "height": 11.5,
-        "seed": 83
-      },
+        "seed": 12,
+        "matte": true,
+        "segments": 120,
+        "tint": "#fff0bd"
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realmangotreefar",
+        "count": 20,
+        "inner": 40,
+        "outer": 78,
+        "arc": 360,
+        "facing": 0,
+        "height": 9.5,
+        "seed": 8
+      }
+    },
+    {
+      "build": "waterbody",
+      "position": "-2.3 0 -8.6",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The pond the elephant drinks from.",
+      "params": {
+        "shape": "pond",
+        "radius": 2.3,
+        "stretch": 1.55,
+        "color": "#3d5f55",
+        "rim": 0.75,
+        "trees": 5
+      }
+    },
+    {
+      "build": "pondlife",
+      "position": "-2.3 0 -8.6",
+      "contact": false,
+      "params": {
+        "radius": 2.3,
+        "stretch": 1.55,
+        "reeds": 12,
+        "tufts": 30,
+        "pads": 8,
+        "flies": 2,
+        "clear": 190,
+        "seed": 9
+      }
+    },
+    {
+      "model": "realbigjungletree",
+      "position": "-9.5 0 -13",
+      "rotation": "0 40 0",
+      "scale": "1.05 1.05 1.05",
+      "contact": false,
+      "_comment": "The old tree of the village green."
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "10.5 0 -15",
+      "rotation": "0 -32 0",
+      "scale": "1.05 1.05 1.05",
+      "contact": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "17 0 -18",
+      "rotation": "0 -60 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
       "castShadow": false
     },
     {
-      "model": "rock",
-      "position": "4.5 0 -8",
-      "rotation": "0 35 0"
-    },
-    {
-      "model": "rock",
-      "position": "-5 0 -9.5",
-      "rotation": "0 250 0",
-      "scale": "0.7 0.7 0.7"
-    },
-    {
-      "model": "fence",
-      "position": "-4.2 0 -7",
-      "rotation": "0 90 0"
-    },
-    {
-      "model": "fence",
-      "position": "-4.2 0 -9.9",
-      "rotation": "0 90 0"
-    },
-    {
-      "model": "fence",
-      "position": "-4.2 0 -12.8",
-      "rotation": "0 90 0"
-    },
-    {
-      "model": "realoak",
-      "position": "13 0 -19",
-      "rotation": "0 156 0",
-      "scale": "0.86 0.86 0.86",
-      "castShadow": false,
-      "contact": false
-    },
-    {
-      "model": "realoak",
-      "position": "-16 0 -23",
+      "model": "realhaybale",
+      "position": "4.7 0 -4.5",
       "rotation": "0 28 0",
-      "scale": "0.78 0.78 0.78",
-      "castShadow": false,
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realhaybale",
+      "position": "5.45 0 -5.3",
+      "rotation": "0 -14 0",
+      "scale": "1.5 1.5 1.5"
+    },
+    {
+      "model": "realhaybale",
+      "position": "5.05 0.66 -4.9",
+      "rotation": "0 64 0",
+      "scale": "1.4 1.4 1.4",
       "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.6 0 -9.6",
+      "rotation": "0 -30 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "11.4 0 -11.2",
+      "rotation": "0 -30 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-6.4 0 -6.2",
+      "rotation": "0 24 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "model": "realclaypot",
+      "position": "3.95 0 -4.0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "model": "realboulder",
+      "position": "-5.2 -0.1 -10.4",
+      "rotation": "0 30 0",
+      "scale": "1.6 1.2 1.5"
+    },
+    {
+      "model": "realmangotree",
+      "position": "-12 0 5",
+      "rotation": "0 130 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "11 0 7",
+      "rotation": "0 60 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "grassfield",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "count": 190,
+        "inner": 2.6,
+        "outer": 26,
+        "height": 0.34,
+        "seed": 21,
+        "avoid": [
+          "-0.4 -4.6 2.6",
+          "2.6 -6 2.2",
+          "-2.3 -8.6 4",
+          "5 -4.9 1.4",
+          "1.5 -7.8 2.4"
+        ]
+      }
     }
   ]
 }

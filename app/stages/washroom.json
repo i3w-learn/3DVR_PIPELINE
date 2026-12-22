@@ -1,0 +1,446 @@
+{
+  "id": "washroom",
+  "_comment": "The place of the good habits lesson: the wash yard of a village home, open to the sky. The child sits in a cemented yard. A low wooden platform stands in front of them, and the thing being named stands on it. Round about: on the right the wash corner, a cemented pad with a hand pump, a bucket, a mug and a washbasin; on the left washing on a line between two poles; plants in pots; the thatched house at the far end; and behind the child a bench by the fence with sunflowers over it, so every way the child turns there is home. Beyond the fence the ground is grass, with a neighbour's house, mango trees and banana plants, and it rolls up into green hills. The platform's place and size must match yardPlan() in app/src/builders/habit-plan.js, which is what tools/build/goodhabits.js stands the thing by.",
+  "sky": {
+    "hdri": "field.jpg",
+    "intensity": 0.34,
+    "turn": -116,
+    "_comment": "Turned so the bright spot in the photographed sky is where the sun light below comes from, and dimmed so the sun, not the sky, lights the yard: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 38
+  },
+  "sun": {
+    "position": "-11.8 10.5 7",
+    "color": "#fff3e0",
+    "intensity": 2.2,
+    "_comment": "Low and to the child's left, a little behind them, and much stronger than the sky's own light: the platform, the thing on it, the pump, the washing and the plants each throw a clear shadow to the right across the pale floor, and the side of the thing that the child sees is the lit side. Nothing tall stands between the sun and the platform: the trees on the sun's side are far enough off that their shadows stop short of it."
+  },
+  "light": {
+    "sky": "#dde7ee",
+    "ground": "#8a8676",
+    "intensity": 0.15
+  },
+  "fog": {
+    "color": "#d6dfe4",
+    "near": 32,
+    "far": 112
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 22,
+    "mapSize": 3072,
+    "centre": "0 0 -5",
+    "_comment": "The box is centred five metres in front of the child: it takes in the house at the far end and the bench behind."
+  },
+  "start": {
+    "position": "0 1.25 0.2",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dunes",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "texture": "grass",
+        "radius": 115,
+        "inner": 27,
+        "height": 5,
+        "repeat": 38,
+        "arc": 360,
+        "facing": 0,
+        "seed": 14,
+        "matte": true
+      }
+    },
+    {
+      "build": "treeline",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "model": "realmangotreefar",
+        "count": 20,
+        "inner": 42,
+        "outer": 74,
+        "arc": 360,
+        "facing": 0,
+        "height": 9,
+        "seed": 23
+      }
+    },
+    {
+      "build": "path",
+      "position": "0 0 -3.5",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The yard floor: a cemented, whitewashed yard seventeen metres wide and nineteen deep, pale, so that every shadow on it is plain to see. (Sand was tried first: its ripples made the yard a beach.)",
+      "params": {
+        "length": 19,
+        "width": 17,
+        "kerb": 0.12,
+        "surface": "plaster",
+        "tint": "#efe7d8",
+        "repeat": 17
+      }
+    },
+    {
+      "build": "path",
+      "position": "4.15 0.012 -7.4",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "The wash corner: a cemented pad with a kerb round the hand pump and the basin, as a village pump has. It comes forward to just right of the platform, so the shadow of the thing on the platform runs off the wood onto pale cement, where it is darkest.",
+      "params": {
+        "length": 5.8,
+        "width": 5.4,
+        "kerb": 0.1,
+        "surface": "paving",
+        "repeat": 2
+      }
+    },
+    {
+      "build": "grassfield",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "count": 120,
+        "inner": 16.5,
+        "outer": 30,
+        "height": 0.34,
+        "seed": 17,
+        "avoid": [
+          "-9.4 -14.2 5.2",
+          "15.5 -15.5 5",
+          "13.8 -7.2 1.5",
+          "10.5 -25 1.5",
+          "-13 -24 1.5",
+          "-14.5 -5.5 1.5",
+          "9.5 12.5 1.5",
+          "-13.5 7.5 1.5",
+          "-11.5 -2.5 1.5"
+        ]
+      }
+    },
+    {
+      "model": "realwoodplatform",
+      "position": "0 0 -4.3",
+      "rotation": "0 0 0",
+      "scale": "0.88 0.85 0.55",
+      "_comment": "The stand: the thing being named is put on this low wooden platform. Its top is 0.255 m up, far under the child's eye, so the child looks down on it and sees the thing's shadow lying on the wood and running off it onto the floor."
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "-9.4 0 -14.2",
+      "rotation": "0 20 0",
+      "scale": "1.15 1.15 1.15"
+    },
+    {
+      "model": "realthatchhouse",
+      "position": "15.5 0 -15.5",
+      "rotation": "0 -52 0",
+      "scale": "1.05 1.05 1.05",
+      "_comment": "A neighbour's house, beyond the fence on the right."
+    },
+    {
+      "model": "realwashbasin",
+      "position": "2.9 0 -8.7",
+      "rotation": "0 -14 0",
+      "scale": "1.35 1.35 1.35"
+    },
+    {
+      "model": "realhandpump",
+      "position": "5.0 0 -8.1",
+      "rotation": "0 0 0",
+      "scale": "1.25 1.25 1.25"
+    },
+    {
+      "model": "realbucket",
+      "position": "4.25 0 -7.35",
+      "rotation": "0 0 0",
+      "scale": "1.8 1.8 1.8"
+    },
+    {
+      "model": "realmug",
+      "position": "3.55 0 -6.95",
+      "rotation": "0 40 0",
+      "scale": "1.8 1.8 1.8"
+    },
+    {
+      "model": "realwashline",
+      "position": "-5.2 0 -2.2",
+      "rotation": "0 0 0",
+      "scale": "1.3 1.12 1.6"
+    },
+    {
+      "model": "realpottedpalm",
+      "position": "-2.4 0 -3.3",
+      "rotation": "0 30 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "2.6 0 -3.1",
+      "rotation": "0 0 0",
+      "scale": "0.9 0.9 0.9"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-6.2 0 -10.6",
+      "rotation": "0 70 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realpottedpalm",
+      "position": "-12.4 0 -10.2",
+      "rotation": "0 200 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realwoodbench",
+      "position": "0.6 0 5.0",
+      "rotation": "0 180 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-1.6 0 5.2",
+      "rotation": "0 120 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realpottedpalm",
+      "position": "2.8 0 5.2",
+      "rotation": "0 80 0",
+      "scale": "1 1 1"
+    },
+    {
+      "model": "realmangotree",
+      "position": "9.5 0 12.5",
+      "rotation": "0 60 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-14.5 0 -5.5",
+      "rotation": "0 200 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false
+    },
+    {
+      "model": "realbananaplant",
+      "position": "11.2 0 -4.5",
+      "rotation": "0 20 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realbananaplant",
+      "position": "10.8 0 -11.5",
+      "rotation": "0 140 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-7.25 0 6.15",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-4.35 0 6.15",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-1.45 0 6.15",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "1.45 0 6.15",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "4.35 0 6.15",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "7.25 0 6.15",
+      "rotation": "0 0 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.65 0 -11.45",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.65 0 -8.55",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.65 0 -5.65",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.65 0 -2.75",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.65 0 0.15",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "8.65 0 3.05",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realsunflower",
+      "position": "-6.6 0 6.9",
+      "rotation": "0 155 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realsunflower",
+      "position": "-5.3 0 6.9",
+      "rotation": "0 192 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realsunflower",
+      "position": "4.9 0 6.9",
+      "rotation": "0 179 0",
+      "scale": "1.3 1.3 1.3"
+    },
+    {
+      "model": "realsunflower",
+      "position": "6.2 0 6.9",
+      "rotation": "0 166 0",
+      "scale": "1.1 1.1 1.1"
+    },
+    {
+      "model": "realmangotree",
+      "position": "13.8 0 -7.2",
+      "rotation": "0 110 0",
+      "scale": "1.05 1.05 1.05",
+      "contact": false
+    },
+    {
+      "model": "realmangotreefar",
+      "position": "10.5 0 -25",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realmangotreefar",
+      "position": "-13 0 -24",
+      "rotation": "0 250 0",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.65 0 -8.55",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.65 0 -5.65",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.65 0 -2.75",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.65 0 0.15",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realfence",
+      "position": "-8.65 0 3.05",
+      "rotation": "0 90 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realmangotree",
+      "position": "-13.5 0 7.5",
+      "rotation": "0 300 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false
+    },
+    {
+      "model": "realbananaplant",
+      "position": "-11.5 0 -2.5",
+      "rotation": "0 250 0",
+      "scale": "1 1 1",
+      "contact": false
+    },
+    {
+      "model": "realsunflower",
+      "position": "-9.4 0 -6.4",
+      "rotation": "0 80 0",
+      "scale": "1.2 1.2 1.2"
+    },
+    {
+      "model": "realsunflower",
+      "position": "-9.5 0 1.9",
+      "rotation": "0 70 0",
+      "scale": "1.3 1.3 1.3"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "id": "safehome",
+  "_comment": "The living room of a town flat a few floors up, for the home safety lesson. Grey-wood floor, the wall with the television and its cabinet ahead, the kitchen behind a glass-block wall on the left with a short plastered wall in front of it (a switchboard low down), the front door behind the child, and on the right the balcony with a low wall, a plastic chair and pots, and the town's other buildings beyond, stood below the floor so only their upper floors show. No grass and no hills (Manas, 16 December 2026). The room throws no shadow of its own, so the sun comes in low from the balcony side and every person has a clear shadow across the floor. The people and what they do on each step are `safetylife` (app/src/builders/safetylife.js); where everything stands is `safetyPlan` in app/src/builders/safety-plan.js. WRITTEN BY tools/build/homesafety.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.42,
+    "turn": 5,
+    "_comment": "Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark."
+  },
+  "ground": {
+    "color": "paving_color.jpg",
+    "normal": "paving_normal.jpg",
+    "rough": "paving_rough.jpg",
+    "ao": "paving_ao.jpg",
+    "repeat": 40
+  },
+  "sun": {
+    "position": "10 8 2",
+    "color": "#fff3e0",
+    "intensity": 2.3,
+    "_comment": "Low, from the balcony on the child's right and a little behind: the people's fronts are lit and their shadows fall left across the floor."
+  },
+  "light": {
+    "sky": "#f4ede4",
+    "ground": "#c9a27f",
+    "intensity": 0.42,
+    "_comment": "More soft light than outdoors: a room throws light back off its walls."
+  },
+  "fog": {
+    "color": "#e4e2dc",
+    "near": 45,
+    "far": 160
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 6,
+    "mapSize": 3072,
+    "centre": "0.4 0 -2.4",
+    "contactLift": 0.02,
+    "_comment": "The box is the room and no more, so a shadow is drawn sharp."
+  },
+  "start": {
+    "position": "0 1.23 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "model": "realflatroom",
+      "position": "-2.6 0 -1.6",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "wall",
+      "position": "0.85 0 1.75",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 6.2,
+        "height": 2.9299999999999997,
+        "thickness": 0.15,
+        "pillarEvery": 99,
+        "gate": 0,
+        "wall": "#ebe3d4",
+        "trim": "#ebe3d4"
+      }
+    },
+    {
+      "model": "realdoor",
+      "position": "-1.05 0.08 1.65",
+      "rotation": "0 180 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realclock",
+      "position": "0.55 2 1.65",
+      "rotation": "0 180 0",
+      "scale": "1.3 1.3 1.3",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "wall",
+      "position": "-1.95 0 -2.85",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 1.7,
+        "height": 2.88,
+        "thickness": 0.14,
+        "pillarEvery": 99,
+        "gate": 0,
+        "wall": "#efe7d8",
+        "trim": "#efe7d8"
+      }
+    },
+    {
+      "model": "realswitchboard",
+      "position": "-1.87 0.37 -2.7",
+      "rotation": "0 90 0",
+      "scale": "1.8 1.8 1.8",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "path",
+      "position": "2.95 0.075 -1.525",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 6.39,
+        "width": 1.9000000000000004,
+        "kerb": 0,
+        "surface": "plaster",
+        "tint": "#cfc6b6",
+        "repeat": 6
+      }
+    },
+    {
+      "build": "wall",
+      "position": "3.85 0 -1.525",
+      "rotation": "0 90 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 6.39,
+        "height": 1.15,
+        "thickness": 0.16,
+        "pillarEvery": 99,
+        "gate": 0,
+        "wall": "#efe6d6",
+        "trim": "#8a5a36"
+      }
+    },
+    {
+      "build": "wall",
+      "position": "2.95 0 -4.77",
+      "rotation": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 2.0000000000000004,
+        "height": 2.9299999999999997,
+        "thickness": 0.15,
+        "pillarEvery": 99,
+        "gate": 0,
+        "wall": "#ebe3d4",
+        "trim": "#ebe3d4"
+      }
+    },
+    {
+      "model": "realplasticchair",
+      "position": "3.15 0.08 -2.9",
+      "rotation": "0 -70 0",
+      "contact": false
+    },
+    {
+      "model": "realpottedplant",
+      "position": "3.35 0.08 -4.25",
+      "scale": "0.75 0.75 0.75",
+      "contact": false
+    },
+    {
+      "model": "realpottedplant",
+      "position": "3.35 0.08 0.9",
+      "rotation": "0 90 0",
+      "scale": "0.7 0.7 0.7",
+      "contact": false
+    },
+    {
+      "model": "realflatsfour",
+      "position": "18 -8 -8",
+      "rotation": "0 -80 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsfive",
+      "position": "22 -9 10",
+      "rotation": "0 -100 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realofficeblock",
+      "position": "50 -10 -14",
+      "rotation": "0 -90 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realflatsnine",
+      "position": "30 -8 -30",
+      "rotation": "0 -60 0",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realhighrise",
+      "position": "60 -10 22",
+      "scale": "0.48 0.48 0.48",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "build": "solidshape",
+      "position": "-1.05 2.78 -1.525",
+      "scale": "6.2 0.04 6.49",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#f4efe6"
+      }
+    },
+    {
+      "build": "safetylife",
+      "position": "0 0 0",
+      "params": {
+        "acts": "hello iron socket knife scissors medicine balcony wet bye"
+      },
+      "contact": false
+    }
+  ]
+}

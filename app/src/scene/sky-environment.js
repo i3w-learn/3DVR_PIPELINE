@@ -27,6 +27,15 @@ AFRAME.registerComponent('sky-environment', {
     src: { type: 'string' },
     /** Lighting strength, separate from how bright the backdrop looks. */
     intensity: { type: 'number', default: 1 },
+    /**
+     * Turn the sky about the upright, in degrees.
+     *
+     * The picture has its sun somewhere, and the land's sun light throws its
+     * shadows from wherever the kit puts it. If the two disagree a child who
+     * looks round sees the sun on one side and shadows falling towards it.
+     * A land that moves its sun turns the sky by the same angle.
+     */
+    turn: { type: 'number', default: 0 },
     /** Turn the sky to solid black without discarding it — the teacher's "eyes on me". */
     blackout: { type: 'boolean', default: false },
 
@@ -61,6 +70,12 @@ AFRAME.registerComponent('sky-environment', {
 
     const scene = this.el.object3D;
 
+    // The backdrop and the light it gives turn together, or the bright side of
+    // every object stops agreeing with the bright side of the sky.
+    const turn = THREE.MathUtils.degToRad(this.data.turn);
+    scene.backgroundRotation.set(0, turn, 0);
+    scene.environmentRotation.set(0, turn, 0);
+
     if (this.data.space) {
       this.dispose();
       scene.background = new THREE.Color(0x000000);
@@ -91,7 +106,42 @@ AFRAME.registerComponent('sky-environment', {
 
       scene.background = this.texture;
       this.buildEnvironment();
+      this.readHorizon();
     });
+  },
+
+  /**
+   * The colour of the sky where it meets the land, read off the picture.
+   *
+   * The ground pales into this colour on its way out to the horizon (see
+   * `pbr-ground`). It used to pale into the colour the kit gives for its
+   * haze, which is a guess at the same thing, and wherever the guess was a
+   * shade lighter than the photograph the land ended in a white line.
+   *
+   * The picture is drawn very small and the band either side of its middle
+   * row — the horizon, in a picture of the whole sphere — is averaged. Once,
+   * when the sky arrives.
+   */
+  readHorizon() {
+    const image = this.texture?.image;
+    if (!image) return;
+
+    const WIDTH = 64, HEIGHT = 32;
+    const canvas = document.createElement('canvas');
+    canvas.width = WIDTH;
+    canvas.height = HEIGHT;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    context.drawImage(image, 0, 0, WIDTH, HEIGHT);
+
+    const band = context.getImageData(0, HEIGHT / 2 - 1, WIDTH, 2).data;
+    let r = 0, g = 0, b = 0;
+    for (let i = 0; i < band.length; i += 4) { r += band[i]; g += band[i + 1]; b += band[i + 2]; }
+    const texels = band.length / 4;
+
+    // As the screen shows it: the backdrop is drawn as it is, without the
+    // tone curve the lit things go through, and so is haze.
+    this.el.object3D.userData.horizon = new THREE.Color().setRGB(r / texels / 255, g / texels / 255, b / texels / 255, THREE.SRGBColorSpace);
+    this.el.emit('sky-horizon', null, false);
   },
 
   buildEnvironment() {
@@ -115,6 +165,7 @@ AFRAME.registerComponent('sky-environment', {
 
     scene.environment = null;
     scene.background = null;
+    delete scene.userData.horizon;
   },
 
   remove() {

@@ -1,252 +1,980 @@
 {
   "id": "eng-ukg-phonics",
-  "template": "identify",
-  "stage": "tabletop",
+  "template": "match",
+  "stage": "beach",
+  "link": false,
+  "notes": "What each of the twenty-six letters says, on the letter beach. \"Hello kids!\" first, under the title. Then six groups (A–D, E–H, I–L, M–P, Q–U, V–Z): the group's capitals drop into a row one after another (\"Now look at these letters.\"), and then each letter stands alone in the sky, capital and small side by side in its alphabet colour, while its sound is said (\"A says “a”. Say it with me.\"). Letters only: nothing arrives on the sand, so there is one thing to look at when a sound is said. Every old sentence is kept word for word; only the hello is new. Words and layout both come from tools/build/phonics.js: change them there.",
+  "budget": {
+    "triangles": 285000,
+    "drawCalls": 150,
+    "why": "Every letter is placed three times over (in its row, and big as a capital and as a small letter), but a step shows one row or one pair; the checker counts all seventy-eight at once. The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset."
+  },
   "objects": [
     {
-      "id": "p1",
+      "id": "title1",
+      "build": "letter3d",
+      "params": {
+        "char": "LETTER",
+        "height": 1.02,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "spacing": 0.07
+      },
+      "position": "0 4.448 -6.8"
+    },
+    {
+      "id": "title2",
+      "build": "letter3d",
+      "params": {
+        "char": "SOUNDS",
+        "height": 1.02,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "spacing": 0.07
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "titleHindi",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अक्षरों की ध्वनियाँ",
+        "height": 0.9,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowA",
+      "build": "letter3d",
       "params": {
         "char": "A",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "wait": 0
       },
-      "position": "-0.460 0.520 -0.850"
+      "position": "-2.59 3.4 -6.8"
     },
     {
-      "id": "p2",
-      "build": "glyph",
+      "id": "rowB",
+      "build": "letter3d",
       "params": {
         "char": "B",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "wait": 0.5
       },
-      "position": "-0.230 0.520 -0.850"
+      "position": "-0.79 3.4 -6.8"
     },
     {
-      "id": "p3",
-      "build": "glyph",
+      "id": "rowC",
+      "build": "letter3d",
       "params": {
         "char": "C",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#0f8a32",
+        "wait": 1
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "0.9 3.4 -6.8"
     },
     {
-      "id": "p4",
-      "build": "glyph",
+      "id": "rowD",
+      "build": "letter3d",
       "params": {
         "char": "D",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#e25a00",
+        "wait": 1.5
       },
-      "position": "0.230 0.520 -0.850"
+      "position": "2.67 3.4 -6.8"
     },
     {
-      "id": "p5",
-      "build": "glyph",
+      "id": "letterA",
+      "build": "letter3d",
+      "params": {
+        "char": "A",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
+      },
+      "position": "-1.36 3 -6.8"
+    },
+    {
+      "id": "smallA",
+      "build": "letter3d",
+      "params": {
+        "char": "a",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414",
+        "wait": 0.4
+      },
+      "position": "1.79 3 -6.8"
+    },
+    {
+      "id": "letterB",
+      "build": "letter3d",
+      "params": {
+        "char": "B",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6"
+      },
+      "position": "-1.45 3 -6.8"
+    },
+    {
+      "id": "smallB",
+      "build": "letter3d",
+      "params": {
+        "char": "b",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6",
+        "wait": 0.4
+      },
+      "position": "1.5 3 -6.8"
+    },
+    {
+      "id": "letterC",
+      "build": "letter3d",
+      "params": {
+        "char": "C",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32"
+      },
+      "position": "-1.27 3 -6.8"
+    },
+    {
+      "id": "smallC",
+      "build": "letter3d",
+      "params": {
+        "char": "c",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32",
+        "wait": 0.4
+      },
+      "position": "1.58 3 -6.8"
+    },
+    {
+      "id": "letterD",
+      "build": "letter3d",
+      "params": {
+        "char": "D",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00"
+      },
+      "position": "-1.45 3 -6.8"
+    },
+    {
+      "id": "smallD",
+      "build": "letter3d",
+      "params": {
+        "char": "d",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00",
+        "wait": 0.4
+      },
+      "position": "1.65 3 -6.8"
+    },
+    {
+      "id": "rowE",
+      "build": "letter3d",
       "params": {
         "char": "E",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#7b2fbe",
+        "wait": 0
       },
-      "position": "0.460 0.520 -0.850"
+      "position": "-2.51 3.4 -6.8"
     },
     {
-      "id": "p6",
-      "build": "glyph",
+      "id": "rowF",
+      "build": "letter3d",
       "params": {
         "char": "F",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#d6156f",
+        "wait": 0.5
       },
-      "position": "-0.460 0.520 -0.850"
+      "position": "-1.11 3.4 -6.8"
     },
     {
-      "id": "p7",
-      "build": "glyph",
+      "id": "rowG",
+      "build": "letter3d",
       "params": {
         "char": "G",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#00838a",
+        "wait": 1
       },
-      "position": "-0.230 0.520 -0.850"
+      "position": "0.52 3.4 -6.8"
     },
     {
-      "id": "p8",
-      "build": "glyph",
+      "id": "rowH",
+      "build": "letter3d",
       "params": {
         "char": "H",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "wait": 1.5
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "2.33 3.4 -6.8"
     },
     {
-      "id": "p9",
-      "build": "glyph",
+      "id": "letterE",
+      "build": "letter3d",
+      "params": {
+        "char": "E",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe"
+      },
+      "position": "-1.41 3 -6.8"
+    },
+    {
+      "id": "smallE",
+      "build": "letter3d",
+      "params": {
+        "char": "e",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe",
+        "wait": 0.4
+      },
+      "position": "1.29 3 -6.8"
+    },
+    {
+      "id": "letterF",
+      "build": "letter3d",
+      "params": {
+        "char": "F",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#d6156f"
+      },
+      "position": "-1.23 3 -6.8"
+    },
+    {
+      "id": "smallF",
+      "build": "letter3d",
+      "params": {
+        "char": "f",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#d6156f",
+        "wait": 0.4
+      },
+      "position": "1.29 3 -6.8"
+    },
+    {
+      "id": "letterG",
+      "build": "letter3d",
+      "params": {
+        "char": "G",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#00838a"
+      },
+      "position": "-1.45 3 -6.8"
+    },
+    {
+      "id": "smallG",
+      "build": "letter3d",
+      "params": {
+        "char": "g",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#00838a",
+        "wait": 0.4
+      },
+      "position": "1.7 3 -6.8"
+    },
+    {
+      "id": "letterH",
+      "build": "letter3d",
+      "params": {
+        "char": "H",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
+      },
+      "position": "-1.4 3 -6.8"
+    },
+    {
+      "id": "smallH",
+      "build": "letter3d",
+      "params": {
+        "char": "h",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414",
+        "wait": 0.4
+      },
+      "position": "1.6 3 -6.8"
+    },
+    {
+      "id": "rowI",
+      "build": "letter3d",
       "params": {
         "char": "I",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "wait": 0
       },
-      "position": "0.230 0.520 -0.850"
+      "position": "-2.08 3.4 -6.8"
     },
     {
-      "id": "p10",
-      "build": "glyph",
+      "id": "rowJ",
+      "build": "letter3d",
       "params": {
         "char": "J",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#0f8a32",
+        "wait": 0.5
       },
-      "position": "0.460 0.520 -0.850"
+      "position": "-1.02 3.4 -6.8"
     },
     {
-      "id": "p11",
-      "build": "glyph",
+      "id": "rowK",
+      "build": "letter3d",
       "params": {
         "char": "K",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#e25a00",
+        "wait": 1
       },
-      "position": "-0.460 0.520 -0.850"
+      "position": "0.36 3.4 -6.8"
     },
     {
-      "id": "p12",
-      "build": "glyph",
+      "id": "rowL",
+      "build": "letter3d",
       "params": {
         "char": "L",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#7b2fbe",
+        "wait": 1.5
       },
-      "position": "-0.230 0.520 -0.850"
+      "position": "1.91 3.4 -6.8"
     },
     {
-      "id": "p13",
-      "build": "glyph",
+      "id": "letterI",
+      "build": "letter3d",
+      "params": {
+        "char": "I",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6"
+      },
+      "position": "-0.67 3 -6.8"
+    },
+    {
+      "id": "smallI",
+      "build": "letter3d",
+      "params": {
+        "char": "i",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6",
+        "wait": 0.4
+      },
+      "position": "0.99 3 -6.8"
+    },
+    {
+      "id": "letterJ",
+      "build": "letter3d",
+      "params": {
+        "char": "J",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32"
+      },
+      "position": "-0.95 3 -6.8"
+    },
+    {
+      "id": "smallJ",
+      "build": "letter3d",
+      "params": {
+        "char": "j",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32",
+        "wait": 0.4
+      },
+      "position": "1 3 -6.8"
+    },
+    {
+      "id": "letterK",
+      "build": "letter3d",
+      "params": {
+        "char": "K",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00"
+      },
+      "position": "-1.37 3 -6.8"
+    },
+    {
+      "id": "smallK",
+      "build": "letter3d",
+      "params": {
+        "char": "k",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00",
+        "wait": 0.4
+      },
+      "position": "1.55 3 -6.8"
+    },
+    {
+      "id": "letterL",
+      "build": "letter3d",
+      "params": {
+        "char": "L",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe"
+      },
+      "position": "-0.63 3 -6.8"
+    },
+    {
+      "id": "smallL",
+      "build": "letter3d",
+      "params": {
+        "char": "l",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe",
+        "wait": 0.4
+      },
+      "position": "1.29 3 -6.8"
+    },
+    {
+      "id": "rowM",
+      "build": "letter3d",
       "params": {
         "char": "M",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#d6156f",
+        "wait": 0
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "-2.68 3.4 -6.8"
     },
     {
-      "id": "p14",
-      "build": "glyph",
+      "id": "rowN",
+      "build": "letter3d",
       "params": {
         "char": "N",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#00838a",
+        "wait": 0.5
       },
-      "position": "0.230 0.520 -0.850"
+      "position": "-0.7 3.4 -6.8"
     },
     {
-      "id": "p15",
-      "build": "glyph",
+      "id": "rowO",
+      "build": "letter3d",
       "params": {
         "char": "O",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "wait": 1
       },
-      "position": "0.460 0.520 -0.850"
+      "position": "1.2 3.4 -6.8"
     },
     {
-      "id": "p16",
-      "build": "glyph",
+      "id": "rowP",
+      "build": "letter3d",
       "params": {
         "char": "P",
-        "height": 0.19
+        "height": 1.7,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "wait": 1.5
       },
-      "position": "-0.460 0.520 -0.850"
+      "position": "2.98 3.4 -6.8"
     },
     {
-      "id": "p17",
-      "build": "glyph",
+      "id": "letterM",
+      "build": "letter3d",
+      "params": {
+        "char": "M",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#d6156f"
+      },
+      "position": "-2.07 3 -6.8"
+    },
+    {
+      "id": "smallM",
+      "build": "letter3d",
+      "params": {
+        "char": "m",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#d6156f",
+        "wait": 0.4
+      },
+      "position": "1.95 3 -6.8"
+    },
+    {
+      "id": "letterN",
+      "build": "letter3d",
+      "params": {
+        "char": "N",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#00838a"
+      },
+      "position": "-1.4 3 -6.8"
+    },
+    {
+      "id": "smallN",
+      "build": "letter3d",
+      "params": {
+        "char": "n",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#00838a",
+        "wait": 0.4
+      },
+      "position": "1.64 3 -6.8"
+    },
+    {
+      "id": "letterO",
+      "build": "letter3d",
+      "params": {
+        "char": "O",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
+      },
+      "position": "-1.49 3 -6.8"
+    },
+    {
+      "id": "smallO",
+      "build": "letter3d",
+      "params": {
+        "char": "o",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414",
+        "wait": 0.4
+      },
+      "position": "1.83 3 -6.8"
+    },
+    {
+      "id": "letterP",
+      "build": "letter3d",
+      "params": {
+        "char": "P",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6"
+      },
+      "position": "-1.45 3 -6.8"
+    },
+    {
+      "id": "smallP",
+      "build": "letter3d",
+      "params": {
+        "char": "p",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6",
+        "wait": 0.4
+      },
+      "position": "1.41 3 -6.8"
+    },
+    {
+      "id": "rowQ",
+      "build": "letter3d",
       "params": {
         "char": "Q",
-        "height": 0.19
+        "height": 1.53,
+        "depth": 0.21,
+        "color": "#0f8a32",
+        "wait": 0
       },
-      "position": "-0.230 0.520 -0.850"
+      "position": "-3.09 3.4 -6.8"
     },
     {
-      "id": "p18",
-      "build": "glyph",
+      "id": "rowR",
+      "build": "letter3d",
       "params": {
         "char": "R",
-        "height": 0.19
+        "height": 1.53,
+        "depth": 0.21,
+        "color": "#e25a00",
+        "wait": 0.5
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "-1.39 3.4 -6.8"
     },
     {
-      "id": "p19",
-      "build": "glyph",
+      "id": "rowS",
+      "build": "letter3d",
       "params": {
         "char": "S",
-        "height": 0.19
+        "height": 1.53,
+        "depth": 0.21,
+        "color": "#7b2fbe",
+        "wait": 1
       },
-      "position": "0.230 0.520 -0.850"
+      "position": "0.09 3.4 -6.8"
     },
     {
-      "id": "p20",
-      "build": "glyph",
+      "id": "rowT",
+      "build": "letter3d",
       "params": {
         "char": "T",
-        "height": 0.19
+        "height": 1.53,
+        "depth": 0.21,
+        "color": "#d6156f",
+        "wait": 1.5
       },
-      "position": "0.460 0.520 -0.850"
+      "position": "1.6 3.4 -6.8"
     },
     {
-      "id": "p21",
-      "build": "glyph",
+      "id": "rowU",
+      "build": "letter3d",
       "params": {
         "char": "U",
-        "height": 0.19
+        "height": 1.53,
+        "depth": 0.21,
+        "color": "#00838a",
+        "wait": 2
       },
-      "position": "-0.460 0.520 -0.850"
+      "position": "3.21 3.4 -6.8"
     },
     {
-      "id": "p22",
-      "build": "glyph",
+      "id": "letterQ",
+      "build": "letter3d",
+      "params": {
+        "char": "Q",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32"
+      },
+      "position": "-1.45 3 -6.8"
+    },
+    {
+      "id": "smallQ",
+      "build": "letter3d",
+      "params": {
+        "char": "q",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32",
+        "wait": 0.4
+      },
+      "position": "1.83 3 -6.8"
+    },
+    {
+      "id": "letterR",
+      "build": "letter3d",
+      "params": {
+        "char": "R",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00"
+      },
+      "position": "-1.11 3 -6.8"
+    },
+    {
+      "id": "smallR",
+      "build": "letter3d",
+      "params": {
+        "char": "r",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00",
+        "wait": 0.4
+      },
+      "position": "1.52 3 -6.8"
+    },
+    {
+      "id": "letterS",
+      "build": "letter3d",
+      "params": {
+        "char": "S",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe"
+      },
+      "position": "-1.25 3 -6.8"
+    },
+    {
+      "id": "smallS",
+      "build": "letter3d",
+      "params": {
+        "char": "s",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe",
+        "wait": 0.4
+      },
+      "position": "1.4 3 -6.8"
+    },
+    {
+      "id": "letterT",
+      "build": "letter3d",
+      "params": {
+        "char": "T",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#d6156f"
+      },
+      "position": "-1.13 3 -6.8"
+    },
+    {
+      "id": "smallT",
+      "build": "letter3d",
+      "params": {
+        "char": "t",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#d6156f",
+        "wait": 0.4
+      },
+      "position": "1.57 3 -6.8"
+    },
+    {
+      "id": "letterU",
+      "build": "letter3d",
+      "params": {
+        "char": "U",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#00838a"
+      },
+      "position": "-1.4 3 -6.8"
+    },
+    {
+      "id": "smallU",
+      "build": "letter3d",
+      "params": {
+        "char": "u",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#00838a",
+        "wait": 0.4
+      },
+      "position": "1.61 3 -6.8"
+    },
+    {
+      "id": "rowV",
+      "build": "letter3d",
       "params": {
         "char": "V",
-        "height": 0.19
+        "height": 1.31,
+        "depth": 0.18,
+        "color": "#cf1414",
+        "wait": 0
       },
-      "position": "-0.230 0.520 -0.850"
+      "position": "-3.23 3.4 -6.8"
     },
     {
-      "id": "p23",
-      "build": "glyph",
+      "id": "rowW",
+      "build": "letter3d",
       "params": {
         "char": "W",
-        "height": 0.19
+        "height": 1.31,
+        "depth": 0.18,
+        "color": "#1557d6",
+        "wait": 0.5
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "-1.4 3.4 -6.8"
     },
     {
-      "id": "p24",
-      "build": "glyph",
+      "id": "rowX",
+      "build": "letter3d",
       "params": {
         "char": "X",
-        "height": 0.19
+        "height": 1.31,
+        "depth": 0.18,
+        "color": "#0f8a32",
+        "wait": 1
       },
-      "position": "0.230 0.520 -0.850"
+      "position": "0.41 3.4 -6.8"
     },
     {
-      "id": "p25",
-      "build": "glyph",
+      "id": "rowY",
+      "build": "letter3d",
       "params": {
         "char": "Y",
-        "height": 0.19
+        "height": 1.31,
+        "depth": 0.18,
+        "color": "#e25a00",
+        "wait": 1.5
       },
-      "position": "0.460 0.520 -0.850"
+      "position": "1.91 3.4 -6.8"
     },
     {
-      "id": "p26",
-      "build": "glyph",
+      "id": "rowZ",
+      "build": "letter3d",
       "params": {
         "char": "Z",
-        "height": 0.19
+        "height": 1.31,
+        "depth": 0.18,
+        "color": "#7b2fbe",
+        "wait": 2
       },
-      "position": "0.000 0.520 -0.850"
+      "position": "3.33 3.4 -6.8"
+    },
+    {
+      "id": "letterV",
+      "build": "letter3d",
+      "params": {
+        "char": "V",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414"
+      },
+      "position": "-1.52 3 -6.8"
+    },
+    {
+      "id": "smallV",
+      "build": "letter3d",
+      "params": {
+        "char": "v",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#cf1414",
+        "wait": 0.4
+      },
+      "position": "1.71 3 -6.8"
+    },
+    {
+      "id": "letterW",
+      "build": "letter3d",
+      "params": {
+        "char": "W",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6"
+      },
+      "position": "-2.06 3 -6.8"
+    },
+    {
+      "id": "smallW",
+      "build": "letter3d",
+      "params": {
+        "char": "w",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#1557d6",
+        "wait": 0.4
+      },
+      "position": "2.35 3 -6.8"
+    },
+    {
+      "id": "letterX",
+      "build": "letter3d",
+      "params": {
+        "char": "X",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32"
+      },
+      "position": "-1.49 3 -6.8"
+    },
+    {
+      "id": "smallX",
+      "build": "letter3d",
+      "params": {
+        "char": "x",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#0f8a32",
+        "wait": 0.4
+      },
+      "position": "1.66 3 -6.8"
+    },
+    {
+      "id": "letterY",
+      "build": "letter3d",
+      "params": {
+        "char": "Y",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00"
+      },
+      "position": "-1.52 3 -6.8"
+    },
+    {
+      "id": "smallY",
+      "build": "letter3d",
+      "params": {
+        "char": "y",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#e25a00",
+        "wait": 0.4
+      },
+      "position": "1.64 3 -6.8"
+    },
+    {
+      "id": "letterZ",
+      "build": "letter3d",
+      "params": {
+        "char": "Z",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe"
+      },
+      "position": "-1.27 3 -6.8"
+    },
+    {
+      "id": "smallZ",
+      "build": "letter3d",
+      "params": {
+        "char": "z",
+        "height": 3,
+        "depth": 0.4,
+        "color": "#7b2fbe",
+        "wait": 0.4
+      },
+      "position": "1.49 3 -6.8"
     }
   ],
   "steps": [
     {
+      "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो, अक्षरों की ध्वनियाँ सीखें।",
+        "en": "Hello kids! Let us learn the sounds of the letters.",
+        "mr": "नमस्ते मुलांनो! चला, अक्षरांचे आवाज शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଅକ୍ଷରଗୁଡ଼ିକର ଧ୍ୱନି ଶିଖିବା।"
+      },
+      "audio": "eng-ukg-phonics-s01.mp3",
       "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5"
-      ],
+        "title1",
+        "title2",
+        "titleHindi"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "अब ये अक्षर देखो।",
@@ -254,17 +982,15 @@
         "mr": "आता ही अक्षरं बघा.",
         "or": "ଏବେ ଏହି ଅକ୍ଷରଗୁଡ଼ିକ ଦେଖ।"
       },
-      "audio": "eng-ukg-phonics-s01.mp3"
+      "audio": "eng-ukg-phonics-s02.mp3",
+      "show": [
+        "rowA",
+        "rowB",
+        "rowC",
+        "rowD"
+      ]
     },
     {
-      "highlight": "p1",
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5"
-      ],
       "duration": 6000,
       "script": {
         "hi": "A की ध्वनि — a।",
@@ -272,17 +998,14 @@
         "mr": "A चा आवाज — a. माझ्यासोबत म्हणा.",
         "or": "A ର ଧ୍ୱନି — a। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s02.mp3"
+      "audio": "eng-ukg-phonics-s03.mp3",
+      "show": [
+        "letterA",
+        "smallA"
+      ],
+      "highlight": "letterA"
     },
     {
-      "highlight": "p2",
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5"
-      ],
       "duration": 6000,
       "script": {
         "hi": "B की ध्वनि — buh।",
@@ -290,17 +1013,14 @@
         "mr": "B चा आवाज — buh. माझ्यासोबत म्हणा.",
         "or": "B ର ଧ୍ୱନି — buh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s03.mp3"
+      "audio": "eng-ukg-phonics-s04.mp3",
+      "show": [
+        "letterB",
+        "smallB"
+      ],
+      "highlight": "letterB"
     },
     {
-      "highlight": "p3",
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5"
-      ],
       "duration": 6000,
       "script": {
         "hi": "C की ध्वनि — kuh।",
@@ -308,17 +1028,14 @@
         "mr": "C चा आवाज — kuh. माझ्यासोबत म्हणा.",
         "or": "C ର ଧ୍ୱନି — kuh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s04.mp3"
+      "audio": "eng-ukg-phonics-s05.mp3",
+      "show": [
+        "letterC",
+        "smallC"
+      ],
+      "highlight": "letterC"
     },
     {
-      "highlight": "p4",
-      "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5"
-      ],
       "duration": 6000,
       "script": {
         "hi": "D की ध्वनि — duh।",
@@ -326,17 +1043,30 @@
         "mr": "D चा आवाज — duh. माझ्यासोबत म्हणा.",
         "or": "D ର ଧ୍ୱନି — duh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s05.mp3"
+      "audio": "eng-ukg-phonics-s06.mp3",
+      "show": [
+        "letterD",
+        "smallD"
+      ],
+      "highlight": "letterD"
     },
     {
-      "highlight": "p5",
+      "duration": 5500,
+      "script": {
+        "hi": "अब ये अक्षर देखो।",
+        "en": "Now look at these letters.",
+        "mr": "आता ही अक्षरं बघा.",
+        "or": "ଏବେ ଏହି ଅକ୍ଷରଗୁଡ଼ିକ ଦେଖ।"
+      },
+      "audio": "eng-ukg-phonics-s07.mp3",
       "show": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5"
-      ],
+        "rowE",
+        "rowF",
+        "rowG",
+        "rowH"
+      ]
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "E की ध्वनि — eh।",
@@ -344,34 +1074,14 @@
         "mr": "E चा आवाज — eh. माझ्यासोबत म्हणा.",
         "or": "E ର ଧ୍ୱନି — eh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s06.mp3"
+      "audio": "eng-ukg-phonics-s08.mp3",
+      "show": [
+        "letterE",
+        "smallE"
+      ],
+      "highlight": "letterE"
     },
     {
-      "show": [
-        "p6",
-        "p7",
-        "p8",
-        "p9",
-        "p10"
-      ],
-      "duration": 5500,
-      "script": {
-        "hi": "अब ये अक्षर देखो।",
-        "en": "Now look at these letters.",
-        "mr": "आता ही अक्षरं बघा.",
-        "or": "ଏବେ ଏହି ଅକ୍ଷରଗୁଡ଼ିକ ଦେଖ।"
-      },
-      "audio": "eng-ukg-phonics-s07.mp3"
-    },
-    {
-      "highlight": "p6",
-      "show": [
-        "p6",
-        "p7",
-        "p8",
-        "p9",
-        "p10"
-      ],
       "duration": 6500,
       "script": {
         "hi": "F की ध्वनि — fuh।",
@@ -379,17 +1089,14 @@
         "mr": "F चा आवाज — fuh. माझ्यासोबत म्हणा.",
         "or": "F ର ଧ୍ୱନି — fuh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s08.mp3"
+      "audio": "eng-ukg-phonics-s09.mp3",
+      "show": [
+        "letterF",
+        "smallF"
+      ],
+      "highlight": "letterF"
     },
     {
-      "highlight": "p7",
-      "show": [
-        "p6",
-        "p7",
-        "p8",
-        "p9",
-        "p10"
-      ],
       "duration": 6000,
       "script": {
         "hi": "G की ध्वनि — guh।",
@@ -397,17 +1104,14 @@
         "mr": "G चा आवाज — guh. माझ्यासोबत म्हणा.",
         "or": "G ର ଧ୍ୱନି — guh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s09.mp3"
+      "audio": "eng-ukg-phonics-s10.mp3",
+      "show": [
+        "letterG",
+        "smallG"
+      ],
+      "highlight": "letterG"
     },
     {
-      "highlight": "p8",
-      "show": [
-        "p6",
-        "p7",
-        "p8",
-        "p9",
-        "p10"
-      ],
       "duration": 6000,
       "script": {
         "hi": "H की ध्वनि — huh।",
@@ -415,17 +1119,30 @@
         "mr": "H चा आवाज — huh. माझ्यासोबत म्हणा.",
         "or": "H ର ଧ୍ୱନି — huh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s10.mp3"
+      "audio": "eng-ukg-phonics-s11.mp3",
+      "show": [
+        "letterH",
+        "smallH"
+      ],
+      "highlight": "letterH"
     },
     {
-      "highlight": "p9",
+      "duration": 5500,
+      "script": {
+        "hi": "अब ये अक्षर देखो।",
+        "en": "Now look at these letters.",
+        "mr": "आता ही अक्षरं बघा.",
+        "or": "ଏବେ ଏହି ଅକ୍ଷରଗୁଡ଼ିକ ଦେଖ।"
+      },
+      "audio": "eng-ukg-phonics-s12.mp3",
       "show": [
-        "p6",
-        "p7",
-        "p8",
-        "p9",
-        "p10"
-      ],
+        "rowI",
+        "rowJ",
+        "rowK",
+        "rowL"
+      ]
+    },
+    {
       "duration": 6500,
       "script": {
         "hi": "I की ध्वनि — ih।",
@@ -433,17 +1150,14 @@
         "mr": "I चा आवाज — ih. माझ्यासोबत म्हणा.",
         "or": "I ର ଧ୍ୱନି — ih। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s11.mp3"
+      "audio": "eng-ukg-phonics-s13.mp3",
+      "show": [
+        "letterI",
+        "smallI"
+      ],
+      "highlight": "letterI"
     },
     {
-      "highlight": "p10",
-      "show": [
-        "p6",
-        "p7",
-        "p8",
-        "p9",
-        "p10"
-      ],
       "duration": 6500,
       "script": {
         "hi": "J की ध्वनि — juh।",
@@ -451,34 +1165,14 @@
         "mr": "J चा आवाज — juh. माझ्यासोबत म्हणा.",
         "or": "J ର ଧ୍ୱନି — juh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s12.mp3"
+      "audio": "eng-ukg-phonics-s14.mp3",
+      "show": [
+        "letterJ",
+        "smallJ"
+      ],
+      "highlight": "letterJ"
     },
     {
-      "show": [
-        "p11",
-        "p12",
-        "p13",
-        "p14",
-        "p15"
-      ],
-      "duration": 5500,
-      "script": {
-        "hi": "अब ये अक्षर देखो।",
-        "en": "Now look at these letters.",
-        "mr": "आता ही अक्षरं बघा.",
-        "or": "ଏବେ ଏହି ଅକ୍ଷରଗୁଡ଼ିକ ଦେଖ।"
-      },
-      "audio": "eng-ukg-phonics-s13.mp3"
-    },
-    {
-      "highlight": "p11",
-      "show": [
-        "p11",
-        "p12",
-        "p13",
-        "p14",
-        "p15"
-      ],
       "duration": 6000,
       "script": {
         "hi": "K की ध्वनि — kuh।",
@@ -486,17 +1180,14 @@
         "mr": "K चा आवाज — kuh. माझ्यासोबत म्हणा.",
         "or": "K ର ଧ୍ୱନି — kuh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s14.mp3"
+      "audio": "eng-ukg-phonics-s15.mp3",
+      "show": [
+        "letterK",
+        "smallK"
+      ],
+      "highlight": "letterK"
     },
     {
-      "highlight": "p12",
-      "show": [
-        "p11",
-        "p12",
-        "p13",
-        "p14",
-        "p15"
-      ],
       "duration": 6000,
       "script": {
         "hi": "L की ध्वनि — luh।",
@@ -504,17 +1195,30 @@
         "mr": "L चा आवाज — luh. माझ्यासोबत म्हणा.",
         "or": "L ର ଧ୍ୱନି — luh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s15.mp3"
+      "audio": "eng-ukg-phonics-s16.mp3",
+      "show": [
+        "letterL",
+        "smallL"
+      ],
+      "highlight": "letterL"
     },
     {
-      "highlight": "p13",
+      "duration": 5500,
+      "script": {
+        "hi": "अब ये अक्षर देखो।",
+        "en": "Now look at these letters.",
+        "mr": "आता ही अक्षरं बघा.",
+        "or": "ଏବେ ଏହି ଅକ୍ଷରଗୁଡ଼ିକ ଦେଖ।"
+      },
+      "audio": "eng-ukg-phonics-s17.mp3",
       "show": [
-        "p11",
-        "p12",
-        "p13",
-        "p14",
-        "p15"
-      ],
+        "rowM",
+        "rowN",
+        "rowO",
+        "rowP"
+      ]
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "M की ध्वनि — muh।",
@@ -522,17 +1226,14 @@
         "mr": "M चा आवाज — muh. माझ्यासोबत म्हणा.",
         "or": "M ର ଧ୍ୱନି — muh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s16.mp3"
+      "audio": "eng-ukg-phonics-s18.mp3",
+      "show": [
+        "letterM",
+        "smallM"
+      ],
+      "highlight": "letterM"
     },
     {
-      "highlight": "p14",
-      "show": [
-        "p11",
-        "p12",
-        "p13",
-        "p14",
-        "p15"
-      ],
       "duration": 6000,
       "script": {
         "hi": "N की ध्वनि — nuh।",
@@ -540,17 +1241,14 @@
         "mr": "N चा आवाज — nuh. माझ्यासोबत म्हणा.",
         "or": "N ର ଧ୍ୱନି — nuh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s17.mp3"
+      "audio": "eng-ukg-phonics-s19.mp3",
+      "show": [
+        "letterN",
+        "smallN"
+      ],
+      "highlight": "letterN"
     },
     {
-      "highlight": "p15",
-      "show": [
-        "p11",
-        "p12",
-        "p13",
-        "p14",
-        "p15"
-      ],
       "duration": 6000,
       "script": {
         "hi": "O की ध्वनि — oh।",
@@ -558,34 +1256,14 @@
         "mr": "O चा आवाज — oh. माझ्यासोबत म्हणा.",
         "or": "O ର ଧ୍ୱନି — oh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s18.mp3"
+      "audio": "eng-ukg-phonics-s20.mp3",
+      "show": [
+        "letterO",
+        "smallO"
+      ],
+      "highlight": "letterO"
     },
     {
-      "show": [
-        "p16",
-        "p17",
-        "p18",
-        "p19",
-        "p20"
-      ],
-      "duration": 5500,
-      "script": {
-        "hi": "अब ये अक्षर देखो।",
-        "en": "Now look at these letters.",
-        "mr": "आता ही अक्षरं बघा.",
-        "or": "ଏବେ ଏହି ଅକ୍ଷରଗୁଡ଼ିକ ଦେଖ।"
-      },
-      "audio": "eng-ukg-phonics-s19.mp3"
-    },
-    {
-      "highlight": "p16",
-      "show": [
-        "p16",
-        "p17",
-        "p18",
-        "p19",
-        "p20"
-      ],
       "duration": 6000,
       "script": {
         "hi": "P की ध्वनि — puh।",
@@ -593,17 +1271,31 @@
         "mr": "P चा आवाज — puh. माझ्यासोबत म्हणा.",
         "or": "P ର ଧ୍ୱନି — puh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s20.mp3"
+      "audio": "eng-ukg-phonics-s21.mp3",
+      "show": [
+        "letterP",
+        "smallP"
+      ],
+      "highlight": "letterP"
     },
     {
-      "highlight": "p17",
+      "duration": 5500,
+      "script": {
+        "hi": "अब ये अक्षर देखो।",
+        "en": "Now look at these letters.",
+        "mr": "आता ही अक्षरं बघा.",
+        "or": "ଏବେ ଏହି ଅକ୍ଷରଗୁଡ଼ିକ ଦେଖ।"
+      },
+      "audio": "eng-ukg-phonics-s22.mp3",
       "show": [
-        "p16",
-        "p17",
-        "p18",
-        "p19",
-        "p20"
-      ],
+        "rowQ",
+        "rowR",
+        "rowS",
+        "rowT",
+        "rowU"
+      ]
+    },
+    {
       "duration": 6000,
       "script": {
         "hi": "Q की ध्वनि — kwuh।",
@@ -611,17 +1303,14 @@
         "mr": "Q चा आवाज — kwuh. माझ्यासोबत म्हणा.",
         "or": "Q ର ଧ୍ୱନି — kwuh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s21.mp3"
+      "audio": "eng-ukg-phonics-s23.mp3",
+      "show": [
+        "letterQ",
+        "smallQ"
+      ],
+      "highlight": "letterQ"
     },
     {
-      "highlight": "p18",
-      "show": [
-        "p16",
-        "p17",
-        "p18",
-        "p19",
-        "p20"
-      ],
       "duration": 6500,
       "script": {
         "hi": "R की ध्वनि — ruh।",
@@ -629,17 +1318,14 @@
         "mr": "R चा आवाज — ruh. माझ्यासोबत म्हणा.",
         "or": "R ର ଧ୍ୱନି — ruh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s22.mp3"
+      "audio": "eng-ukg-phonics-s24.mp3",
+      "show": [
+        "letterR",
+        "smallR"
+      ],
+      "highlight": "letterR"
     },
     {
-      "highlight": "p19",
-      "show": [
-        "p16",
-        "p17",
-        "p18",
-        "p19",
-        "p20"
-      ],
       "duration": 6000,
       "script": {
         "hi": "S की ध्वनि — sss।",
@@ -647,17 +1333,14 @@
         "mr": "S चा आवाज — sss. माझ्यासोबत म्हणा.",
         "or": "S ର ଧ୍ୱନି — sss। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s23.mp3"
+      "audio": "eng-ukg-phonics-s25.mp3",
+      "show": [
+        "letterS",
+        "smallS"
+      ],
+      "highlight": "letterS"
     },
     {
-      "highlight": "p20",
-      "show": [
-        "p16",
-        "p17",
-        "p18",
-        "p19",
-        "p20"
-      ],
       "duration": 6000,
       "script": {
         "hi": "T की ध्वनि — tuh।",
@@ -665,34 +1348,14 @@
         "mr": "T चा आवाज — tuh. माझ्यासोबत म्हणा.",
         "or": "T ର ଧ୍ୱନି — tuh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s24.mp3"
+      "audio": "eng-ukg-phonics-s26.mp3",
+      "show": [
+        "letterT",
+        "smallT"
+      ],
+      "highlight": "letterT"
     },
     {
-      "show": [
-        "p21",
-        "p22",
-        "p23",
-        "p24",
-        "p25"
-      ],
-      "duration": 5500,
-      "script": {
-        "hi": "अब ये अक्षर देखो।",
-        "en": "Now look at these letters.",
-        "mr": "आता ही अक्षरं बघा.",
-        "or": "ଏବେ ଏହି ଅକ୍ଷରଗୁଡ଼ିକ ଦେଖ।"
-      },
-      "audio": "eng-ukg-phonics-s25.mp3"
-    },
-    {
-      "highlight": "p21",
-      "show": [
-        "p21",
-        "p22",
-        "p23",
-        "p24",
-        "p25"
-      ],
       "duration": 6000,
       "script": {
         "hi": "U की ध्वनि — uh।",
@@ -700,84 +1363,14 @@
         "mr": "U चा आवाज — uh. माझ्यासोबत म्हणा.",
         "or": "U ର ଧ୍ୱନି — uh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s26.mp3"
+      "audio": "eng-ukg-phonics-s27.mp3",
+      "show": [
+        "letterU",
+        "smallU"
+      ],
+      "highlight": "letterU"
     },
     {
-      "highlight": "p22",
-      "show": [
-        "p21",
-        "p22",
-        "p23",
-        "p24",
-        "p25"
-      ],
-      "duration": 6000,
-      "script": {
-        "hi": "V की ध्वनि — vuh।",
-        "en": "V says “vuh”. Say it with me.",
-        "mr": "V चा आवाज — vuh. माझ्यासोबत म्हणा.",
-        "or": "V ର ଧ୍ୱନି — vuh। ମୋ ସହ କୁହ।"
-      },
-      "audio": "eng-ukg-phonics-s27.mp3"
-    },
-    {
-      "highlight": "p23",
-      "show": [
-        "p21",
-        "p22",
-        "p23",
-        "p24",
-        "p25"
-      ],
-      "duration": 6500,
-      "script": {
-        "hi": "W की ध्वनि — wuh।",
-        "en": "W says “wuh”. Say it with me.",
-        "mr": "W चा आवाज — wuh. माझ्यासोबत म्हणा.",
-        "or": "W ର ଧ୍ୱନି — wuh। ମୋ ସହ କୁହ।"
-      },
-      "audio": "eng-ukg-phonics-s28.mp3"
-    },
-    {
-      "highlight": "p24",
-      "show": [
-        "p21",
-        "p22",
-        "p23",
-        "p24",
-        "p25"
-      ],
-      "duration": 6000,
-      "script": {
-        "hi": "X की ध्वनि — ks।",
-        "en": "X says “ks”. Say it with me.",
-        "mr": "X चा आवाज — ks. माझ्यासोबत म्हणा.",
-        "or": "X ର ଧ୍ୱନି — ks। ମୋ ସହ କୁହ।"
-      },
-      "audio": "eng-ukg-phonics-s29.mp3"
-    },
-    {
-      "highlight": "p25",
-      "show": [
-        "p21",
-        "p22",
-        "p23",
-        "p24",
-        "p25"
-      ],
-      "duration": 6500,
-      "script": {
-        "hi": "Y की ध्वनि — yuh।",
-        "en": "Y says “yuh”. Say it with me.",
-        "mr": "Y चा आवाज — yuh. माझ्यासोबत म्हणा.",
-        "or": "Y ର ଧ୍ୱନି — yuh। ମୋ ସହ କୁହ।"
-      },
-      "audio": "eng-ukg-phonics-s30.mp3"
-    },
-    {
-      "show": [
-        "p26"
-      ],
       "duration": 5500,
       "script": {
         "hi": "अब ये अक्षर देखो।",
@@ -785,13 +1378,76 @@
         "mr": "आता ही अक्षरं बघा.",
         "or": "ଏବେ ଏହି ଅକ୍ଷରଗୁଡ଼ିକ ଦେଖ।"
       },
-      "audio": "eng-ukg-phonics-s31.mp3"
+      "audio": "eng-ukg-phonics-s28.mp3",
+      "show": [
+        "rowV",
+        "rowW",
+        "rowX",
+        "rowY",
+        "rowZ"
+      ]
     },
     {
-      "highlight": "p26",
+      "duration": 6000,
+      "script": {
+        "hi": "V की ध्वनि — vuh।",
+        "en": "V says “vuh”. Say it with me.",
+        "mr": "V चा आवाज — vuh. माझ्यासोबत म्हणा.",
+        "or": "V ର ଧ୍ୱନି — vuh। ମୋ ସହ କୁହ।"
+      },
+      "audio": "eng-ukg-phonics-s29.mp3",
       "show": [
-        "p26"
+        "letterV",
+        "smallV"
       ],
+      "highlight": "letterV"
+    },
+    {
+      "duration": 6500,
+      "script": {
+        "hi": "W की ध्वनि — wuh।",
+        "en": "W says “wuh”. Say it with me.",
+        "mr": "W चा आवाज — wuh. माझ्यासोबत म्हणा.",
+        "or": "W ର ଧ୍ୱନି — wuh। ମୋ ସହ କୁହ।"
+      },
+      "audio": "eng-ukg-phonics-s30.mp3",
+      "show": [
+        "letterW",
+        "smallW"
+      ],
+      "highlight": "letterW"
+    },
+    {
+      "duration": 6000,
+      "script": {
+        "hi": "X की ध्वनि — ks।",
+        "en": "X says “ks”. Say it with me.",
+        "mr": "X चा आवाज — ks. माझ्यासोबत म्हणा.",
+        "or": "X ର ଧ୍ୱନି — ks। ମୋ ସହ କୁହ।"
+      },
+      "audio": "eng-ukg-phonics-s31.mp3",
+      "show": [
+        "letterX",
+        "smallX"
+      ],
+      "highlight": "letterX"
+    },
+    {
+      "duration": 6500,
+      "script": {
+        "hi": "Y की ध्वनि — yuh।",
+        "en": "Y says “yuh”. Say it with me.",
+        "mr": "Y चा आवाज — yuh. माझ्यासोबत म्हणा.",
+        "or": "Y ର ଧ୍ୱନି — yuh। ମୋ ସହ କୁହ।"
+      },
+      "audio": "eng-ukg-phonics-s32.mp3",
+      "show": [
+        "letterY",
+        "smallY"
+      ],
+      "highlight": "letterY"
+    },
+    {
       "duration": 6500,
       "script": {
         "hi": "Z की ध्वनि — zuh।",
@@ -799,7 +1455,12 @@
         "mr": "Z चा आवाज — zuh. माझ्यासोबत म्हणा.",
         "or": "Z ର ଧ୍ୱନି — zuh। ମୋ ସହ କୁହ।"
       },
-      "audio": "eng-ukg-phonics-s32.mp3"
+      "audio": "eng-ukg-phonics-s33.mp3",
+      "show": [
+        "letterZ",
+        "smallZ"
+      ],
+      "highlight": "letterZ"
     }
   ]
 }

@@ -1,183 +1,449 @@
 {
   "id": "eng-lkg-two-letter-words",
   "template": "match",
-  "stage": "tabletop",
+  "stage": "beach",
+  "link": false,
+  "next": "eng-lkg-three-letter-words",
+  "notes": "Words of two letters on the letter beach. \"Hello kids!\" first, under the title. Then each word in two steps: its two letters drop out of the sky one after the other and stand apart (\"Look: I and N.\"), then the same two slide together into the word, with what it means in Hindi on a card under it (\"Together they spell IN\"). Each letter has the colour it has in the alphabet lessons. Runs on into the words of three letters. Words and layout both come from tools/build/words.js: change them there.",
+  "budget": {
+    "triangles": 285000,
+    "drawCalls": 150,
+    "why": "Every letter of six words is placed twice over (standing apart, and joined in the word), but a step shows the two or three letters of one word and at most one thing; the checker counts them all at once. The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset."
+  },
   "objects": [
     {
-      "id": "w1l1",
+      "id": "title1",
+      "build": "letter3d",
+      "params": {
+        "char": "TWO",
+        "height": 1.05,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "spacing": 0.07
+      },
+      "position": "0 4.491 -6.8"
+    },
+    {
+      "id": "title2",
+      "build": "letter3d",
+      "params": {
+        "char": "LETTERS",
+        "height": 1.05,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "spacing": 0.07
+      },
+      "position": "0 3 -6.8"
+    },
+    {
+      "id": "titleHindi",
       "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दो अक्षरों के शब्द",
+        "height": 0.78,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "w1l1",
+      "build": "letter3d",
       "params": {
         "char": "I",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "wait": 0
       },
-      "position": "-0.500 0.520 -0.780"
+      "position": "-1.841 3 -6.8"
     },
     {
       "id": "w1l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "N",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "wait": 0.9
       },
-      "position": "-0.220 0.520 -0.780"
+      "position": "1.302 3 -6.8"
     },
     {
-      "id": "w1",
-      "build": "glyph",
+      "id": "w1j1",
+      "build": "letter3d",
       "params": {
-        "char": "IN",
-        "height": 0.3,
-        "card": "#fdf0d5"
+        "char": "I",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": -0.7
       },
-      "position": "0.400 0.520 -0.780"
+      "position": "-1.141 3 -6.8"
+    },
+    {
+      "id": "w1j2",
+      "build": "letter3d",
+      "params": {
+        "char": "N",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": 0.7
+      },
+      "position": "0.602 3 -6.8"
+    },
+    {
+      "id": "w1means",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अंदर",
+        "height": 0.78,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "w2l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "O",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "wait": 0
       },
-      "position": "-0.500 0.520 -0.780"
+      "position": "-1.841 3 -6.8"
     },
     {
       "id": "w2l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "N",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "wait": 0.9
       },
-      "position": "-0.220 0.520 -0.780"
+      "position": "2.004 3 -6.8"
     },
     {
-      "id": "w2",
-      "build": "glyph",
+      "id": "w2j1",
+      "build": "letter3d",
       "params": {
-        "char": "ON",
-        "height": 0.3,
-        "card": "#fdf0d5"
+        "char": "O",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": -0.7
       },
-      "position": "0.400 0.520 -0.780"
+      "position": "-1.141 3 -6.8"
+    },
+    {
+      "id": "w2j2",
+      "build": "letter3d",
+      "params": {
+        "char": "N",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": 0.7
+      },
+      "position": "1.304 3 -6.8"
+    },
+    {
+      "id": "w2means",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर",
+        "height": 0.78,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "w3l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "U",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "wait": 0
       },
-      "position": "-0.500 0.520 -0.780"
+      "position": "-1.65 3 -6.8"
     },
     {
       "id": "w3l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "P",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "wait": 0.9
       },
-      "position": "-0.220 0.520 -0.780"
+      "position": "1.813 3 -6.8"
     },
     {
-      "id": "w3",
-      "build": "glyph",
+      "id": "w3j1",
+      "build": "letter3d",
       "params": {
-        "char": "UP",
-        "height": 0.3,
-        "card": "#fdf0d5"
+        "char": "U",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": -0.7
       },
-      "position": "0.400 0.520 -0.780"
+      "position": "-0.95 3 -6.8"
+    },
+    {
+      "id": "w3j2",
+      "build": "letter3d",
+      "params": {
+        "char": "P",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": 0.7
+      },
+      "position": "1.113 3 -6.8"
+    },
+    {
+      "id": "w3means",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊपर की ओर",
+        "height": 0.78,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "w4l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "G",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "wait": 0
       },
-      "position": "-0.500 0.520 -0.780"
+      "position": "-2.004 3 -6.8"
     },
     {
       "id": "w4l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "O",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "wait": 0.9
       },
-      "position": "-0.220 0.520 -0.780"
+      "position": "1.888 3 -6.8"
     },
     {
-      "id": "w4",
-      "build": "glyph",
+      "id": "w4j1",
+      "build": "letter3d",
       "params": {
-        "char": "GO",
-        "height": 0.3,
-        "card": "#fdf0d5"
+        "char": "G",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": -0.7
       },
-      "position": "0.400 0.520 -0.780"
+      "position": "-1.304 3 -6.8"
+    },
+    {
+      "id": "w4j2",
+      "build": "letter3d",
+      "params": {
+        "char": "O",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": 0.7
+      },
+      "position": "1.188 3 -6.8"
+    },
+    {
+      "id": "w4means",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जाओ",
+        "height": 0.78,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "w5l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "N",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "wait": 0
       },
-      "position": "-0.500 0.520 -0.780"
+      "position": "-2.004 3 -6.8"
     },
     {
       "id": "w5l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "O",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "wait": 0.9
       },
-      "position": "-0.220 0.520 -0.780"
+      "position": "1.841 3 -6.8"
     },
     {
-      "id": "w5",
-      "build": "glyph",
+      "id": "w5j1",
+      "build": "letter3d",
       "params": {
-        "char": "NO",
-        "height": 0.3,
-        "card": "#fdf0d5"
+        "char": "N",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": -0.7
       },
-      "position": "0.400 0.520 -0.780"
+      "position": "-1.304 3 -6.8"
+    },
+    {
+      "id": "w5j2",
+      "build": "letter3d",
+      "params": {
+        "char": "O",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": 0.7
+      },
+      "position": "1.141 3 -6.8"
+    },
+    {
+      "id": "w5means",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "नहीं",
+        "height": 0.78,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     },
     {
       "id": "w6l1",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "W",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "wait": 0
       },
-      "position": "-0.500 0.520 -0.780"
+      "position": "-1.549 3 -6.8"
     },
     {
       "id": "w6l2",
-      "build": "glyph",
+      "build": "letter3d",
       "params": {
         "char": "E",
-        "height": 0.26
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#7b2fbe",
+        "wait": 0.9
       },
-      "position": "-0.220 0.520 -0.780"
+      "position": "2.434 3 -6.8"
     },
     {
-      "id": "w6",
-      "build": "glyph",
+      "id": "w6j1",
+      "build": "letter3d",
       "params": {
-        "char": "WE",
-        "height": 0.3,
-        "card": "#fdf0d5"
+        "char": "W",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": -0.7
       },
-      "position": "0.400 0.520 -0.780"
+      "position": "-0.849 3 -6.8"
+    },
+    {
+      "id": "w6j2",
+      "build": "letter3d",
+      "params": {
+        "char": "E",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#7b2fbe",
+        "drop": 0,
+        "slide": 0.7
+      },
+      "position": "1.734 3 -6.8"
+    },
+    {
+      "id": "w6means",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हम",
+        "height": 0.78,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
+      "duration": 8000,
+      "script": {
+        "hi": "नमस्ते बच्चो! चलो, दो अक्षरों से छोटे शब्द बनाएँ।",
+        "en": "Hello kids! Let us make small words with two letters.",
+        "mr": "नमस्ते मुलांनो! चला, दोन अक्षरांपासून छोटे शब्द बनवूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଦୁଇଟି ଅକ୍ଷରରୁ ଛୋଟ ଶବ୍ଦ ତିଆରି କରିବା।"
+      },
+      "audio": "eng-lkg-two-letter-words-s01.mp3",
       "show": [
-        "w1l1",
-        "w1l2"
-      ],
+        "title1",
+        "title2",
+        "titleHindi"
+      ]
+    },
+    {
       "duration": 5500,
       "script": {
         "hi": "देखो — I और N।",
@@ -185,16 +451,13 @@
         "mr": "बघा — I आणि N.",
         "or": "ଦେଖ — I ଆଉ N।"
       },
-      "audio": "eng-lkg-two-letter-words-s01.mp3"
-    },
-    {
-      "highlight": "w1",
-      "partner": "w1l1",
+      "audio": "eng-lkg-two-letter-words-s02.mp3",
       "show": [
         "w1l1",
-        "w1l2",
-        "w1"
-      ],
+        "w1l2"
+      ]
+    },
+    {
       "duration": 6500,
       "script": {
         "hi": "मिलकर बनता है IN — अंदर।",
@@ -202,13 +465,16 @@
         "mr": "मिळून होतो IN — म्हणजे आत.",
         "or": "ମିଶି ହେଲା IN — ମାନେ ଭିତରେ।"
       },
-      "audio": "eng-lkg-two-letter-words-s02.mp3"
+      "audio": "eng-lkg-two-letter-words-s03.mp3",
+      "show": [
+        "w1j1",
+        "w1j2",
+        "w1means"
+      ],
+      "highlight": "w1j1",
+      "partner": "w1j2"
     },
     {
-      "show": [
-        "w2l1",
-        "w2l2"
-      ],
       "duration": 5500,
       "script": {
         "hi": "देखो — O और N।",
@@ -216,16 +482,13 @@
         "mr": "बघा — O आणि N.",
         "or": "ଦେଖ — O ଆଉ N।"
       },
-      "audio": "eng-lkg-two-letter-words-s03.mp3"
-    },
-    {
-      "highlight": "w2",
-      "partner": "w2l1",
+      "audio": "eng-lkg-two-letter-words-s04.mp3",
       "show": [
         "w2l1",
-        "w2l2",
-        "w2"
-      ],
+        "w2l2"
+      ]
+    },
+    {
       "duration": 6500,
       "script": {
         "hi": "मिलकर बनता है ON — ऊपर।",
@@ -233,13 +496,16 @@
         "mr": "मिळून होतो ON — म्हणजे वर.",
         "or": "ମିଶି ହେଲା ON — ମାନେ ଉପରେ।"
       },
-      "audio": "eng-lkg-two-letter-words-s04.mp3"
+      "audio": "eng-lkg-two-letter-words-s05.mp3",
+      "show": [
+        "w2j1",
+        "w2j2",
+        "w2means"
+      ],
+      "highlight": "w2j1",
+      "partner": "w2j2"
     },
     {
-      "show": [
-        "w3l1",
-        "w3l2"
-      ],
       "duration": 5500,
       "script": {
         "hi": "देखो — U और P।",
@@ -247,16 +513,13 @@
         "mr": "बघा — U आणि P.",
         "or": "ଦେଖ — U ଆଉ P।"
       },
-      "audio": "eng-lkg-two-letter-words-s05.mp3"
-    },
-    {
-      "highlight": "w3",
-      "partner": "w3l1",
+      "audio": "eng-lkg-two-letter-words-s06.mp3",
       "show": [
         "w3l1",
-        "w3l2",
-        "w3"
-      ],
+        "w3l2"
+      ]
+    },
+    {
       "duration": 6500,
       "script": {
         "hi": "मिलकर बनता है UP — ऊपर की ओर।",
@@ -264,13 +527,16 @@
         "mr": "मिळून होतो UP — म्हणजे वरती.",
         "or": "ମିଶି ହେଲା UP — ମାନେ ଉପରକୁ।"
       },
-      "audio": "eng-lkg-two-letter-words-s06.mp3"
+      "audio": "eng-lkg-two-letter-words-s07.mp3",
+      "show": [
+        "w3j1",
+        "w3j2",
+        "w3means"
+      ],
+      "highlight": "w3j1",
+      "partner": "w3j2"
     },
     {
-      "show": [
-        "w4l1",
-        "w4l2"
-      ],
       "duration": 5500,
       "script": {
         "hi": "देखो — G और O।",
@@ -278,16 +544,13 @@
         "mr": "बघा — G आणि O.",
         "or": "ଦେଖ — G ଆଉ O।"
       },
-      "audio": "eng-lkg-two-letter-words-s07.mp3"
-    },
-    {
-      "highlight": "w4",
-      "partner": "w4l1",
+      "audio": "eng-lkg-two-letter-words-s08.mp3",
       "show": [
         "w4l1",
-        "w4l2",
-        "w4"
-      ],
+        "w4l2"
+      ]
+    },
+    {
       "duration": 6500,
       "script": {
         "hi": "मिलकर बनता है GO — जाओ।",
@@ -295,13 +558,16 @@
         "mr": "मिळून होतो GO — म्हणजे जा.",
         "or": "ମିଶି ହେଲା GO — ମାନେ ଯାଅ।"
       },
-      "audio": "eng-lkg-two-letter-words-s08.mp3"
+      "audio": "eng-lkg-two-letter-words-s09.mp3",
+      "show": [
+        "w4j1",
+        "w4j2",
+        "w4means"
+      ],
+      "highlight": "w4j1",
+      "partner": "w4j2"
     },
     {
-      "show": [
-        "w5l1",
-        "w5l2"
-      ],
       "duration": 5500,
       "script": {
         "hi": "देखो — N और O।",
@@ -309,16 +575,13 @@
         "mr": "बघा — N आणि O.",
         "or": "ଦେଖ — N ଆଉ O।"
       },
-      "audio": "eng-lkg-two-letter-words-s09.mp3"
-    },
-    {
-      "highlight": "w5",
-      "partner": "w5l1",
+      "audio": "eng-lkg-two-letter-words-s10.mp3",
       "show": [
         "w5l1",
-        "w5l2",
-        "w5"
-      ],
+        "w5l2"
+      ]
+    },
+    {
       "duration": 6500,
       "script": {
         "hi": "मिलकर बनता है NO — नहीं।",
@@ -326,13 +589,16 @@
         "mr": "मिळून होतो NO — म्हणजे नाही.",
         "or": "ମିଶି ହେଲା NO — ମାନେ ନା।"
       },
-      "audio": "eng-lkg-two-letter-words-s10.mp3"
+      "audio": "eng-lkg-two-letter-words-s11.mp3",
+      "show": [
+        "w5j1",
+        "w5j2",
+        "w5means"
+      ],
+      "highlight": "w5j1",
+      "partner": "w5j2"
     },
     {
-      "show": [
-        "w6l1",
-        "w6l2"
-      ],
       "duration": 5500,
       "script": {
         "hi": "देखो — W और E।",
@@ -340,16 +606,13 @@
         "mr": "बघा — W आणि E.",
         "or": "ଦେଖ — W ଆଉ E।"
       },
-      "audio": "eng-lkg-two-letter-words-s11.mp3"
-    },
-    {
-      "highlight": "w6",
-      "partner": "w6l1",
+      "audio": "eng-lkg-two-letter-words-s12.mp3",
       "show": [
         "w6l1",
-        "w6l2",
-        "w6"
-      ],
+        "w6l2"
+      ]
+    },
+    {
       "duration": 6500,
       "script": {
         "hi": "मिलकर बनता है WE — हम।",
@@ -357,7 +620,14 @@
         "mr": "मिळून होतो WE — म्हणजे आपण.",
         "or": "ମିଶି ହେଲା WE — ମାନେ ଆମେ।"
       },
-      "audio": "eng-lkg-two-letter-words-s12.mp3"
+      "audio": "eng-lkg-two-letter-words-s13.mp3",
+      "show": [
+        "w6j1",
+        "w6j2",
+        "w6means"
+      ],
+      "highlight": "w6j1",
+      "partner": "w6j2"
     }
   ]
 }

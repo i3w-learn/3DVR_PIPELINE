@@ -1,0 +1,662 @@
+{
+  "id": "eng-nur-classroom-things",
+  "template": "identify",
+  "stage": "gaonshala",
+  "notes": "Things in my classroom, in a real school room (app/stages/gaonshala.json). One thing a step, each named over it in solid letters with its Hindi, and each shown being used. The child is walked to each thing (`stand`); a step with a walk is longer by the time the walk takes. BLACKBOARD: the teacher runs her hand along it. CHALK: she writes A, B, C. DUSTER: she wipes it clean, row by row. DESK: the boy pats his desk. BENCH: he sits down on it. BAG: his bag opens and he takes his book out. BOOK: the girl opens her book and turns a page. PENCIL: she writes a b c. ERASER: she rubs it out. CLOCK: the teacher points at it; it ticks. DUSTBIN: the girl throws a paper in. FAN: the two fans start and spin. On the chalk, duster, pencil and eraser steps a big one hangs in the air beside the name, because the real one is too small to see across a room. What happens on each step is `acts` in app/stages/gaonshala.json; it is app/src/builders/classthings.js. Words, layout and the place all come from tools/build/classthings.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 16,
+    "why": "A real room is many kinds of thing: the room itself (20,000 triangles), one kind of low wooden table used eight times as the four desks and four benches, the teacher's table and chair, two school bags, a toy shelf drawn twice with five kinds of toy on it, a plant, a carpet with a children's table, and two mango trees outside the windows. Everything in the sun is counted twice by the checker, for its shadow. The class and the teacher (about 6,000 triangles a child and 8,000 the teacher), the slate, the clock, the fans, the bin, the bag and the books are built, not placed."
+  },
+  "objects": [
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLASSROOM",
+        "height": 0.17,
+        "depth": 0.221,
+        "drop": 3,
+        "color": "#f03e3e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.749 -3.4"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कक्षा",
+        "height": 0.28900000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.307 -3.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBlackboard",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BLACKBOARD",
+        "height": 0.11,
+        "depth": 0.14300000000000002,
+        "drop": 3,
+        "color": "#f59f00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.277 -4.3"
+    },
+    {
+      "id": "hindiBlackboard",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "श्यामपट्ट",
+        "height": 0.18700000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.991 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordChalk",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CHALK",
+        "height": 0.22,
+        "depth": 0.14300000000000002,
+        "drop": 3,
+        "color": "#7048e8",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.277 -4.3"
+    },
+    {
+      "id": "hindiChalk",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चॉक",
+        "height": 0.18700000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.991 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDuster",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DUSTER",
+        "height": 0.18,
+        "depth": 0.14300000000000002,
+        "drop": 3,
+        "color": "#c2255c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.277 -4.3"
+    },
+    {
+      "id": "hindiDuster",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डस्टर",
+        "height": 0.18700000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.991 -4.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDesk",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DESK",
+        "height": 0.231,
+        "depth": 0.14300000000000002,
+        "drop": 3,
+        "color": "#f03e3e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
+    },
+    {
+      "id": "hindiDesk",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डेस्क",
+        "height": 0.18700000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "-1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBench",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BENCH",
+        "height": 0.2,
+        "depth": 0.14300000000000002,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
+    },
+    {
+      "id": "hindiBench",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बेंच",
+        "height": 0.18700000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "-1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBag",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BAG",
+        "height": 0.231,
+        "depth": 0.14300000000000002,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
+    },
+    {
+      "id": "hindiBag",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बस्ता",
+        "height": 0.18700000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "-1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBook",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BOOK",
+        "height": 0.231,
+        "depth": 0.14300000000000002,
+        "drop": 3,
+        "color": "#1971c2",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
+    },
+    {
+      "id": "hindiBook",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "किताब",
+        "height": 0.18700000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordPencil",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PENCIL",
+        "height": 0.19,
+        "depth": 0.14300000000000002,
+        "drop": 3,
+        "color": "#e67700",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
+    },
+    {
+      "id": "hindiPencil",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पेंसिल",
+        "height": 0.18700000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordEraser",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ERASER",
+        "height": 0.19,
+        "depth": 0.14300000000000002,
+        "drop": 3,
+        "color": "#d6336c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.4 1.617 -1.8",
+      "rotation": "0 -1 0"
+    },
+    {
+      "id": "hindiEraser",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "रबड़",
+        "height": 0.18700000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "1.4 1.331 -1.8",
+      "rotation": "0 -1 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordClock",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOCK",
+        "height": 0.22,
+        "depth": 0.14300000000000002,
+        "drop": 3,
+        "color": "#e8590c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.76 2.017 -4.5",
+      "rotation": "0 -3 0"
+    },
+    {
+      "id": "hindiClock",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "घड़ी",
+        "height": 0.18700000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "0.76 1.731 -4.5",
+      "rotation": "0 -3 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDustbin",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DUSTBIN",
+        "height": 0.18,
+        "depth": 0.156,
+        "drop": 3,
+        "color": "#f03e3e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "2.036 1.224 -1.332",
+      "rotation": "0 -1 0"
+    },
+    {
+      "id": "hindiDustbin",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कूड़ेदान",
+        "height": 0.20400000000000001,
+        "card": "#fff3b0"
+      },
+      "position": "2.036 0.912 -1.332",
+      "rotation": "0 -1 0",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordFan",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FAN",
+        "height": 0.294,
+        "depth": 0.182,
+        "drop": 3,
+        "color": "#f59f00",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.378 -2.5"
+    },
+    {
+      "id": "hindiFan",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पंखा",
+        "height": 0.238,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.014 -2.5",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLASSROOM",
+        "height": 0.17,
+        "depth": 0.221,
+        "drop": 3,
+        "color": "#f03e3e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.749 -3.4"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कक्षा",
+        "height": 0.28900000000000003,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.307 -3.4",
+      "arrive": "pop"
+    }
+  ],
+  "steps": [
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "नमस्ते बच्चो! यह हमारी कक्षा है। चलो इसकी चीज़ें देखें!",
+        "en": "Hello kids! This is our classroom. Let's see the things in it!",
+        "mr": "नमस्कार मुलांनो! हा आपला वर्ग आहे. चला यातल्या वस्तू पाहूया!",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଏହା ଆମ ଶ୍ରେଣୀଗୃହ। ଚାଲ ଏଥିରେ ଥିବା ଜିନିଷ ଦେଖିବା!"
+      },
+      "audio": "eng-nur-classroom-things-s01.mp3",
+      "show": [
+        "wordHello",
+        "hindiHello"
+      ],
+      "stand": "0 0 0.9"
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "यह श्यामपट्ट है। टीचर इस पर लिखती हैं।",
+        "en": "This is the blackboard. The teacher writes on it.",
+        "mr": "हा फळा आहे. बाई यावर लिहितात.",
+        "or": "ଏହା କଳାପଟା। ଦିଦିମଣି ଏଥିରେ ଲେଖନ୍ତି।"
+      },
+      "audio": "eng-nur-classroom-things-s02.mp3",
+      "show": [
+        "wordBlackboard",
+        "hindiBlackboard"
+      ],
+      "stand": "0 0 -1.5"
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "यह चॉक है। टीचर चॉक से A, B, C लिखती हैं।",
+        "en": "This is chalk. The teacher writes A, B, C with the chalk.",
+        "mr": "हा खडू आहे. बाई खडूने A, B, C लिहितात.",
+        "or": "ଏହା ଚକ୍। ଦିଦିମଣି ଚକ୍ରେ A, B, C ଲେଖନ୍ତି।"
+      },
+      "audio": "eng-nur-classroom-things-s03.mp3",
+      "show": [
+        "wordChalk",
+        "hindiChalk"
+      ],
+      "stand": "0 0 -1.5"
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह डस्टर है। यह श्यामपट्ट को साफ़ करता है।",
+        "en": "This is a duster. It wipes the blackboard clean.",
+        "mr": "हे डस्टर आहे. ते फळा स्वच्छ पुसते.",
+        "or": "ଏହା ଡଷ୍ଟର। ଏହା କଳାପଟାକୁ ସଫା କରି ପୋଛେ।"
+      },
+      "audio": "eng-nur-classroom-things-s04.mp3",
+      "show": [
+        "wordDuster",
+        "hindiDuster"
+      ],
+      "stand": "0 0 -1.5"
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "यह डेस्क है। हम अपनी किताबें डेस्क पर रखते हैं।",
+        "en": "This is a desk. We keep our books on the desk.",
+        "mr": "हे बाक आहे. आपण आपली पुस्तकं बाकावर ठेवतो.",
+        "or": "ଏହା ଡେସ୍କ। ଆମେ ଆମ ବହି ଡେସ୍କ ଉପରେ ରଖୁ।"
+      },
+      "audio": "eng-nur-classroom-things-s05.mp3",
+      "show": [
+        "wordDesk",
+        "hindiDesk"
+      ],
+      "stand": "-1.45 0 0.75"
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह बेंच है। लड़का बेंच पर बैठता है।",
+        "en": "This is a bench. The boy sits on the bench.",
+        "mr": "हे बेंच आहे. मुलगा बेंचवर बसतो.",
+        "or": "ଏହା ବେଞ୍ଚ। ପୁଅଟି ବେଞ୍ଚ ଉପରେ ବସେ।"
+      },
+      "audio": "eng-nur-classroom-things-s06.mp3",
+      "show": [
+        "wordBench",
+        "hindiBench"
+      ],
+      "stand": "-1.45 0 0.75"
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह बस्ता है। लड़का अपनी किताब निकालता है।",
+        "en": "This is a school bag. The boy takes out his book.",
+        "mr": "हे दप्तर आहे. मुलगा आपलं पुस्तक बाहेर काढतो.",
+        "or": "ଏହା ସ୍କୁଲ ବ୍ୟାଗ। ପୁଅଟି ତା ବହି ବାହାର କରେ।"
+      },
+      "audio": "eng-nur-classroom-things-s07.mp3",
+      "show": [
+        "wordBag",
+        "hindiBag"
+      ],
+      "stand": "-1.45 0 0.75"
+    },
+    {
+      "duration": 11000,
+      "script": {
+        "hi": "यह किताब है। लड़की अपनी किताब खोलती है।",
+        "en": "This is a book. The girl opens her book.",
+        "mr": "हे पुस्तक आहे. मुलगी आपलं पुस्तक उघडते.",
+        "or": "ଏହା ବହି। ଝିଅଟି ତା ବହି ଖୋଲେ।"
+      },
+      "audio": "eng-nur-classroom-things-s08.mp3",
+      "show": [
+        "wordBook",
+        "hindiBook"
+      ],
+      "stand": "1.35 0 0.5"
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह पेंसिल है। वह पेंसिल से लिखती है।",
+        "en": "This is a pencil. She writes with her pencil.",
+        "mr": "ही पेन्सिल आहे. ती पेन्सिलने लिहिते.",
+        "or": "ଏହା ପେନସିଲ। ସେ ପେନସିଲରେ ଲେଖେ।"
+      },
+      "audio": "eng-nur-classroom-things-s09.mp3",
+      "show": [
+        "wordPencil",
+        "hindiPencil"
+      ],
+      "stand": "1.35 0 0.5"
+    },
+    {
+      "duration": 8500,
+      "script": {
+        "hi": "यह रबड़ है। यह पेंसिल के निशान मिटाता है।",
+        "en": "This is an eraser. It rubs out the pencil marks.",
+        "mr": "हे खोडरबर आहे. ते पेन्सिलच्या खुणा पुसते.",
+        "or": "ଏହା ରବର। ଏହା ପେନସିଲ ଦାଗ ଲିଭାଏ।"
+      },
+      "audio": "eng-nur-classroom-things-s10.mp3",
+      "show": [
+        "wordEraser",
+        "hindiEraser"
+      ],
+      "stand": "1.35 0 0.5"
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "यह घड़ी है। टिक, टिक! यह हमें समय बताती है।",
+        "en": "This is a clock. Tick, tock! It tells us the time.",
+        "mr": "हे घड्याळ आहे. टिक, टिक! ते आपल्याला वेळ सांगतं.",
+        "or": "ଏହା ଘଣ୍ଟା। ଟିକ୍, ଟିକ୍! ଏହା ଆମକୁ ସମୟ କହେ।"
+      },
+      "audio": "eng-nur-classroom-things-s11.mp3",
+      "show": [
+        "wordClock",
+        "hindiClock"
+      ],
+      "stand": "0.6 0 -1.5"
+    },
+    {
+      "duration": 11500,
+      "script": {
+        "hi": "यह कूड़ेदान है। लड़की कागज़ कूड़ेदान में डालती है।",
+        "en": "This is a dustbin. The girl throws paper in the dustbin.",
+        "mr": "ही कचराकुंडी आहे. मुलगी कागद कचराकुंडीत टाकते.",
+        "or": "ଏହା ଡଷ୍ଟବିନ। ଝିଅଟି କାଗଜ ଡଷ୍ଟବିନରେ ପକାଏ।"
+      },
+      "audio": "eng-nur-classroom-things-s12.mp3",
+      "show": [
+        "wordDustbin",
+        "hindiDustbin"
+      ],
+      "stand": "2 0 0.75"
+    },
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "यह पंखा है। सर्र! पंखा गोल-गोल घूमता है।",
+        "en": "This is a fan. Whirr! The fan goes round and round.",
+        "mr": "हा पंखा आहे. भिर्र! पंखा गोल गोल फिरतो.",
+        "or": "ଏହା ପଙ୍ଖା। ସରସର! ପଙ୍ଖା ଗୋଲ ଗୋଲ ବୁଲେ।"
+      },
+      "audio": "eng-nur-classroom-things-s13.mp3",
+      "show": [
+        "wordFan",
+        "hindiFan"
+      ],
+      "stand": "0 0 0.9"
+    },
+    {
+      "duration": 15000,
+      "script": {
+        "hi": "श्यामपट्ट, चॉक, डस्टर, डेस्क, बेंच, बस्ता, किताब, पेंसिल, रबड़, घड़ी, कूड़ेदान और पंखा। बाय-बाय, बच्चो!",
+        "en": "Blackboard, chalk, duster, desk, bench, bag, book, pencil, eraser, clock, dustbin and fan. Bye bye, kids!",
+        "mr": "फळा, खडू, डस्टर, बाक, बेंच, दप्तर, पुस्तक, पेन्सिल, खोडरबर, घड्याळ, कचराकुंडी आणि पंखा. बाय बाय, मुलांनो!",
+        "or": "କଳାପଟା, ଚକ୍, ଡଷ୍ଟର, ଡେସ୍କ, ବେଞ୍ଚ, ବ୍ୟାଗ, ବହି, ପେନସିଲ, ରବର, ଘଣ୍ଟା, ଡଷ୍ଟବିନ ଆଉ ପଙ୍ଖା। ବାଏ ବାଏ, ପିଲାମାନେ!"
+      },
+      "audio": "eng-nur-classroom-things-s14.mp3",
+      "show": [
+        "wordBye",
+        "hindiBye"
+      ],
+      "stand": "0 0 0.9"
+    }
+  ]
+}

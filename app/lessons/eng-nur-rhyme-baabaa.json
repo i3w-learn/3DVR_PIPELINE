@@ -1,0 +1,915 @@
+{
+  "id": "eng-nur-rhyme-baabaa",
+  "template": "identify",
+  "stage": "bhedbada",
+  "notes": "The rhyme \"Baa Baa Black Sheep\", a line a step, at the dry-stone wall of a sheep pen in a hill village. The black sheep walks up to the wall and baas (SHEEP); three bags of wool pop up beside it (THREE BAGS); one is lifted over the wall to the master (MASTER), one to the dame (DAME), and one all the way down the lane to the little boy, who holds out his hands for it (LITTLE BOY); then the whole rhyme together, and bye-bye. Each line: key word in solid letters, the line on a caption card, the word in Hindi. The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia. Words and layout come from tools/build/rhymebaabaa.js (the rhyme pattern is described there and in tools/lib/rhyme.js): change them there.",
+  "budget": {
+    "distinctProps": 12,
+    "triangles": 210000,
+    "why": "The checker counts every step's things at once and every caster twice: about 207,000. Measured in the browser (renderer.info, shadow pass included): 133,000 to 149,000 a step. A village pen is made of many small things: dry-stone walls drawn in code, five sheep, hay, a gate, seven village houses, firs and mountains. The master and the dame are two figures of about 12,000 and 15,000 triangles; the bags and the little boy are drawn in code."
+  },
+  "objects": [
+    {
+      "id": "master",
+      "model": "realturbanman",
+      "position": "-2.05 0 -2.5",
+      "rotation": "0 35 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "dame",
+      "model": "realsareewoman",
+      "position": "1.9 0 -2.6",
+      "rotation": "0 -32 0",
+      "scale": "1 1 1"
+    },
+    {
+      "id": "wordTitle",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BAA",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#3b3b46",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#15151c"
+      },
+      "position": "-0.848 2.72 -4.7"
+    },
+    {
+      "id": "wordTitleb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BAA",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#3b3b46",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#15151c"
+      },
+      "position": "0.848 2.72 -4.7"
+    },
+    {
+      "id": "captionTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Baa Baa Black Sheep",
+        "height": 0.26,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -4.65",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बा बा काली भेड़",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.8 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Baa, baa, black sheep, have you any wool?",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 3 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Yes sir, yes sir, three bags full!",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.66 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "One for the master, one for the dame,",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.32 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "captionVerse4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "And one for the little boy who lives down the lane.",
+        "height": 0.21,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 1.98 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordBye",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#3b3b46",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#15151c"
+      },
+      "position": "-0.788 2.72 -4.7"
+    },
+    {
+      "id": "wordByeb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BYE",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#3b3b46",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#15151c"
+      },
+      "position": "0.788 2.72 -4.7"
+    },
+    {
+      "id": "hindiBye",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "टाटा",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.2 -4.65",
+      "arrive": "pop"
+    },
+    {
+      "id": "sheepHello",
+      "model": "realblacksheep",
+      "contact": false,
+      "castShadow": true,
+      "position": "-0.4 0 -7.2",
+      "scale": "1.4 1.4 1.4",
+      "sound": "sheep.mp3",
+      "perform": {
+        "moves": {
+          "amble": {
+            "clip": "Animation",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "amble"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.4,
+              0,
+              -7.2
+            ],
+            "yaw": 50,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sheepSheep",
+      "model": "realblacksheep",
+      "contact": false,
+      "castShadow": true,
+      "position": "-0.4 0 -7.2",
+      "scale": "1.4 1.4 1.4",
+      "sound": "sheep.mp3",
+      "perform": {
+        "calls": 4.2,
+        "moves": {
+          "amble": {
+            "clip": "Animation",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "amble"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.4,
+              0,
+              -7.2
+            ],
+            "yaw": 50
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -0.4,
+              0,
+              -7.2
+            ],
+            "yaw": 5
+          },
+          {
+            "t": 3.2,
+            "at": [
+              0,
+              0,
+              -3.7
+            ],
+            "yaw": 0
+          },
+          {
+            "t": 3.7,
+            "at": [
+              0,
+              0,
+              -3.3
+            ],
+            "yaw": 28,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordSheep",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHEEP",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#3b3b46",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#15151c"
+      },
+      "position": "0 2.72 -4.7"
+    },
+    {
+      "id": "captionSheep",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Baa, baa, black sheep, have you any wool?",
+        "height": 0.19,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -4.65",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiSheep",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भेड़",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.8 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "sheepBags",
+      "model": "realblacksheep",
+      "contact": false,
+      "castShadow": true,
+      "position": "0 0 -3.3",
+      "scale": "1.4 1.4 1.4",
+      "sound": "sheep.mp3",
+      "perform": {
+        "moves": {
+          "amble": {
+            "clip": "Animation",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "amble"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0,
+              -3.3
+            ],
+            "yaw": 28,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBags",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THREE",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#b5752a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#6b4214"
+      },
+      "position": "-0.846 2.72 -4.7"
+    },
+    {
+      "id": "wordBagsb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BAGS",
+        "height": 0.38,
+        "depth": 0.11,
+        "drop": 3,
+        "color": "#b5752a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#6b4214"
+      },
+      "position": "0.99 2.72 -4.7"
+    },
+    {
+      "id": "captionBags",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "Yes sir, yes sir, three bags full!",
+        "height": 0.24,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -4.65",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBags",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तीन थैले",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.8 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "sheepMaster",
+      "model": "realblacksheep",
+      "contact": false,
+      "castShadow": true,
+      "position": "0 0 -3.3",
+      "scale": "1.4 1.4 1.4",
+      "sound": "sheep.mp3",
+      "perform": {
+        "moves": {
+          "amble": {
+            "clip": "Animation",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "amble"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0,
+              -3.3
+            ],
+            "yaw": 28,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordMaster",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MASTER",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#c0392b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#6e1a12"
+      },
+      "position": "0 2.72 -4.7"
+    },
+    {
+      "id": "captionMaster",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "One for the master,",
+        "height": 0.24,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -4.65",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiMaster",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मालिक",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.8 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "sheepDame",
+      "model": "realblacksheep",
+      "contact": false,
+      "castShadow": true,
+      "position": "0 0 -3.3",
+      "scale": "1.4 1.4 1.4",
+      "sound": "sheep.mp3",
+      "perform": {
+        "moves": {
+          "amble": {
+            "clip": "Animation",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "amble"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0,
+              -3.3
+            ],
+            "yaw": 28,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordDame",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DAME",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#d6457c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#7a1d44"
+      },
+      "position": "0 2.72 -4.7"
+    },
+    {
+      "id": "captionDame",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "One for the dame,",
+        "height": 0.24,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -4.65",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiDame",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मालकिन",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.8 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "sheepBoy",
+      "model": "realblacksheep",
+      "contact": false,
+      "castShadow": true,
+      "position": "0 0 -3.3",
+      "scale": "1.4 1.4 1.4",
+      "sound": "sheep.mp3",
+      "perform": {
+        "moves": {
+          "amble": {
+            "clip": "Animation",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "amble"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0,
+              -3.3
+            ],
+            "yaw": 28,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordBoy",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LITTLE",
+        "height": 0.41,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#2b6cc4",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#12366e"
+      },
+      "position": "-0.713 2.72 -4.7"
+    },
+    {
+      "id": "wordBoyb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BOY",
+        "height": 0.41,
+        "depth": 0.12,
+        "drop": 3,
+        "color": "#2b6cc4",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "side": "#12366e"
+      },
+      "position": "1.117 2.72 -4.7"
+    },
+    {
+      "id": "captionBoy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "And one for the little boy who lives down the lane.",
+        "height": 0.19,
+        "card": "#fdf8ea",
+        "ink": "#1f2a44"
+      },
+      "position": "0 2.2 -4.65",
+      "arrive": "pop"
+    },
+    {
+      "id": "hindiBoy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "छोटा लड़का",
+        "height": 0.36,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.8 -4.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "sheepTogether",
+      "model": "realblacksheep",
+      "contact": false,
+      "castShadow": true,
+      "position": "0 0 -3.3",
+      "scale": "1.4 1.4 1.4",
+      "sound": "sheep.mp3",
+      "perform": {
+        "moves": {
+          "amble": {
+            "clip": "Animation",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "amble"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0,
+              -3.3
+            ],
+            "yaw": 28,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sheepBye",
+      "model": "realblacksheep",
+      "contact": false,
+      "castShadow": true,
+      "position": "0 0 -3.3",
+      "scale": "1.4 1.4 1.4",
+      "sound": "sheep.mp3",
+      "perform": {
+        "calls": 3.2,
+        "moves": {
+          "amble": {
+            "clip": "Animation",
+            "speed": 1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "amble"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0,
+              -3.3
+            ],
+            "yaw": 28,
+            "stop": true
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: Baa Baa Black Sheep.",
+        "en": "Hello kids! Let's say a rhyme: Baa Baa Black Sheep.",
+        "mr": "नमस्कार मुलांनो! चला, एक बडबडगीत म्हणूया: Baa Baa Black Sheep.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆସ, ଗୋଟିଏ ଛଡ଼ା କହିବା: Baa Baa Black Sheep."
+      },
+      "audio": "eng-nur-rhyme-baabaa-s01.mp3",
+      "show": [
+        "master",
+        "dame",
+        "sheepHello",
+        "wordTitle",
+        "wordTitleb",
+        "captionTitle",
+        "hindiTitle"
+      ]
+    },
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "Baa, baa, black sheep, have you any wool? — बा बा काली भेड़, क्या तुम्हारे पास ऊन है?",
+        "en": "Baa, baa, black sheep, have you any wool?",
+        "mr": "Baa, baa, black sheep, have you any wool? — बा बा काळ्या मेंढी, तुझ्याकडे लोकर आहे का?",
+        "or": "Baa, baa, black sheep, have you any wool? — ବା ବା କଳା ମେଣ୍ଢା, ତୁମ ପାଖରେ ଲୋମ ଅଛି କି?"
+      },
+      "audio": "eng-nur-rhyme-baabaa-s02.mp3",
+      "show": [
+        "master",
+        "dame",
+        "sheepSheep",
+        "wordSheep",
+        "captionSheep",
+        "hindiSheep"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "Yes sir, yes sir, three bags full! — हाँ जी, हाँ जी, तीन थैले भरे!",
+        "en": "Yes sir, yes sir, three bags full!",
+        "mr": "Yes sir, yes sir, three bags full! — हो साहेब, हो साहेब, तीन पोती भरून!",
+        "or": "Yes sir, yes sir, three bags full! — ହଁ ସାର୍, ହଁ ସାର୍, ତିନି ଥଳି ଭର୍ତ୍ତି!"
+      },
+      "audio": "eng-nur-rhyme-baabaa-s03.mp3",
+      "show": [
+        "master",
+        "dame",
+        "sheepBags",
+        "wordBags",
+        "wordBagsb",
+        "captionBags",
+        "hindiBags"
+      ]
+    },
+    {
+      "duration": 6500,
+      "script": {
+        "hi": "One for the master, — एक मालिक के लिए,",
+        "en": "One for the master,",
+        "mr": "One for the master, — एक मालकासाठी,",
+        "or": "One for the master, — ଗୋଟିଏ ମାଲିକଙ୍କ ପାଇଁ,"
+      },
+      "audio": "eng-nur-rhyme-baabaa-s04.mp3",
+      "show": [
+        "master",
+        "dame",
+        "sheepMaster",
+        "wordMaster",
+        "captionMaster",
+        "hindiMaster"
+      ]
+    },
+    {
+      "duration": 6500,
+      "script": {
+        "hi": "One for the dame, — एक मालकिन के लिए,",
+        "en": "One for the dame,",
+        "mr": "One for the dame, — एक मालकिणीसाठी,",
+        "or": "One for the dame, — ଗୋଟିଏ ମାଲିକାଣୀଙ୍କ ପାଇଁ,"
+      },
+      "audio": "eng-nur-rhyme-baabaa-s05.mp3",
+      "show": [
+        "master",
+        "dame",
+        "sheepDame",
+        "wordDame",
+        "captionDame",
+        "hindiDame"
+      ]
+    },
+    {
+      "duration": 12020,
+      "script": {
+        "hi": "And one for the little boy who lives down the lane. — और एक उस छोटे लड़के के लिए, जो गली में रहता है।",
+        "en": "And one for the little boy who lives down the lane.",
+        "mr": "And one for the little boy who lives down the lane. — आणि एक गल्लीत राहणाऱ्या छोट्या मुलासाठी.",
+        "or": "And one for the little boy who lives down the lane. — ଆଉ ଗୋଟିଏ ଗଳିରେ ରହୁଥିବା ଛୋଟ ପିଲାଟି ପାଇଁ।"
+      },
+      "audio": "eng-nur-rhyme-baabaa-s06.mp3",
+      "show": [
+        "master",
+        "dame",
+        "sheepBoy",
+        "wordBoy",
+        "wordBoyb",
+        "captionBoy",
+        "hindiBoy"
+      ]
+    },
+    {
+      "duration": 29900,
+      "script": {
+        "hi": "अब सब मिलकर बोलो! Baa, baa, black sheep, have you any wool? Yes sir, yes sir, three bags full! One for the master, one for the dame, and one for the little boy who lives down the lane.",
+        "en": "Now let's say it all together! Baa, baa, black sheep, have you any wool? Yes sir, yes sir, three bags full! One for the master, one for the dame, and one for the little boy who lives down the lane.",
+        "mr": "आता सगळे मिळून म्हणूया! Baa, baa, black sheep, have you any wool? Yes sir, yes sir, three bags full! One for the master, one for the dame, and one for the little boy who lives down the lane.",
+        "or": "ଏବେ ସମସ୍ତେ ମିଶି କହିବା! Baa, baa, black sheep, have you any wool? Yes sir, yes sir, three bags full! One for the master, one for the dame, and one for the little boy who lives down the lane."
+      },
+      "audio": "eng-nur-rhyme-baabaa-s07.mp3",
+      "show": [
+        "master",
+        "dame",
+        "sheepTogether",
+        "captionVerse1",
+        "captionVerse2",
+        "captionVerse3",
+        "captionVerse4"
+      ]
+    },
+    {
+      "duration": 15000,
+      "script": {
+        "hi": "शाबाश बच्चो! टाटा, काली भेड़!",
+        "en": "Well done, kids! Bye-bye, black sheep!",
+        "mr": "शाब्बास मुलांनो! टाटा, काळ्या मेंढी!",
+        "or": "ବାଃ ପିଲାମାନେ! ଟାଟା, କଳା ମେଣ୍ଢା!"
+      },
+      "audio": "eng-nur-rhyme-baabaa-s08.mp3",
+      "show": [
+        "master",
+        "dame",
+        "sheepBye",
+        "wordBye",
+        "wordByeb",
+        "hindiBye"
+      ]
+    }
+  ]
+}

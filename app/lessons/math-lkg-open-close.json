@@ -1,89 +1,294 @@
 {
   "id": "math-lkg-open-close",
-  "template": "compare",
-  "stage": "outdoor",
+  "template": "identify",
+  "stage": "festivalyard",
+  "next": "math-lkg-opposites",
+  "notes": "Open and closed in the courtyard of a house. The lesson builds a wall across the courtyard with a gap in the middle, and a real wooden gate stands in the gap. \"Hello kids!\" first, under the two words. Then the gate closed (CLOSED) and the same gate open (OPEN: the yard beyond is seen through it); then a door closed and the same door open, in a gap of its own width. Then the title again and a question that sends the child looking round. OPEN is always green and CLOSED always red. The open gate and the open door are the closed ones with their leaves swung back (tools/build/swingopen.js). The sentences that name the things are the old ones, word for word. Words and layout both come from tools/build/openclose.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 12,
+    "why": "The checker counts everything the lesson places at once, and twice over because the courtyard has sun shadows; a step shows one gate or one door and two lengths of wall. The courtyard itself is seven models (wall, house, door, garland, two trees, a pot) where a place is allowed four, as it is for the festivals lesson; the gate, the open gate and the open door make ten, and all three are small."
+  },
   "objects": [
     {
-      "id": "gateshut",
-      "build": "gate",
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 4,
-        "height": 1.9,
-        "open": 0,
-        "auto": false
+        "char": "OPEN",
+        "height": 0.56,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#12a03c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "-3.400 0.000 -8.000"
+      "position": "-1.922 4.25 -5.2"
     },
     {
-      "id": "gateopen",
-      "build": "gate",
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 4,
-        "height": 1.9,
-        "open": 90,
-        "auto": false
+        "char": "CLOSED",
+        "height": 0.56,
+        "depth": 0.17,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "3.400 0.000 -8.000"
+      "position": "1.442 4.25 -5.2"
     },
     {
-      "id": "doorshut",
-      "build": "door",
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 1.7,
-        "height": 2.2,
-        "open": 0
+        "char": "खुला और बंद",
+        "height": 0.5,
+        "card": "#fff3b0"
       },
-      "position": "-3.000 0.000 -7.000"
+      "position": "0 3.55 -5.2",
+      "arrive": "pop"
     },
     {
-      "id": "dooropen",
-      "build": "door",
+      "id": "gateWallLeft",
+      "model": "realyardwall",
+      "position": "-5.198 0 -5.2",
+      "scale": "-1.215 1.174 1"
+    },
+    {
+      "id": "gateWallRight",
+      "model": "realyardwall",
+      "position": "5.198 0 -5.2",
+      "scale": "1.215 1.174 1"
+    },
+    {
+      "id": "doorWallLeft",
+      "model": "realyardwall",
+      "position": "-4.812 0 -5.2",
+      "scale": "-1.338 1.174 1"
+    },
+    {
+      "id": "doorWallRight",
+      "model": "realyardwall",
+      "position": "4.812 0 -5.2",
+      "scale": "1.338 1.174 1"
+    },
+    {
+      "id": "gateClosed",
+      "model": "realwoodgate",
+      "position": "0 0 -5.2",
+      "rotation": "0 90 0",
+      "scale": "1.23 1.23 1.23",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGateClosed",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "width": 1.7,
-        "height": 2.2,
-        "open": 1
+        "char": "CLOSED",
+        "height": 0.61,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "3.000 0.000 -7.000"
+      "position": "0 4.019 -5.2"
+    },
+    {
+      "id": "hindiGateClosed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बंद",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.399 -5.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "gateOpen",
+      "model": "realwoodgateopen",
+      "position": "0 0 -5.2",
+      "rotation": "0 90 0",
+      "scale": "1.23 1.23 1.23",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordGateOpen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OPEN",
+        "height": 0.61,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#12a03c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 4.019 -5.2"
+    },
+    {
+      "id": "hindiGateOpen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खुला",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.399 -5.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "doorClosed",
+      "model": "realdoor",
+      "position": "0 0 -5.2",
+      "rotation": "0 0 0",
+      "scale": "1.27 1.27 1.27",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDoorClosed",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CLOSED",
+        "height": 0.61,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.77 -5.2"
+    },
+    {
+      "id": "hindiDoorClosed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बंद",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.15 -5.2",
+      "arrive": "pop"
+    },
+    {
+      "id": "doorOpen",
+      "model": "realdooropen",
+      "position": "0 0 -5.2",
+      "rotation": "0 0 0",
+      "scale": "1.27 1.27 1.27",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordDoorOpen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "OPEN",
+        "height": 0.61,
+        "depth": 0.18,
+        "drop": 3,
+        "color": "#12a03c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.77 -5.2"
+    },
+    {
+      "id": "hindiDoorOpen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "खुला",
+        "height": 0.5,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.15 -5.2",
+      "arrive": "pop"
     }
   ],
   "steps": [
     {
-      "show": [
-        "gateshut",
-        "gateopen"
-      ],
-      "highlight": "gateshut",
       "duration": 7000,
+      "script": {
+        "hi": "नमस्ते बच्चो! आज हम खुला और बंद सीखेंगे।",
+        "en": "Hello kids! Today we will learn open and closed.",
+        "mr": "नमस्ते मुलांनो! आज आपण उघडं आणि बंद शिकूया.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଖୋଲା ଓ ବନ୍ଦ ଶିଖିବା।"
+      },
+      "audio": "math-lkg-open-close-s01.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "gateWallLeft",
+        "gateWallRight",
+        "gateClosed"
+      ]
+    },
+    {
+      "duration": 8000,
       "script": {
         "hi": "यह फाटक बंद है। कोई अंदर नहीं जा सकता।",
         "en": "This gate is closed. Nobody can walk through.",
         "mr": "हे फाटक बंद आहे. कोणीही आत जाऊ शकत नाही.",
         "or": "ଏହି ଫାଟକ ବନ୍ଦ। କେହି ଯାଇପାରିବେ ନାହିଁ।"
       },
-      "audio": "math-lkg-open-close-s01.mp3"
+      "audio": "math-lkg-open-close-s02.mp3",
+      "show": [
+        "gateWallLeft",
+        "gateWallRight",
+        "gateClosed",
+        "wordGateClosed",
+        "hindiGateClosed"
+      ]
     },
     {
-      "show": [
-        "gateshut",
-        "gateopen"
-      ],
-      "highlight": "gateopen",
-      "against": "gateshut",
-      "duration": 7000,
+      "duration": 8000,
       "script": {
         "hi": "यह फाटक खुला है। अब रास्ता साफ़ है।",
         "en": "This gate is open. Now the way is clear.",
         "mr": "हे फाटक उघडं आहे. आता रस्ता मोकळा आहे.",
         "or": "ଏହି ଫାଟକ ଖୋଲା। ଏବେ ବାଟ ଖୋଲା ଅଛି।"
       },
-      "audio": "math-lkg-open-close-s02.mp3"
+      "audio": "math-lkg-open-close-s03.mp3",
+      "show": [
+        "gateWallLeft",
+        "gateWallRight",
+        "gateOpen",
+        "wordGateOpen",
+        "hindiGateOpen"
+      ]
     },
     {
-      "show": [
-        "doorshut",
-        "dooropen"
-      ],
-      "highlight": "doorshut",
       "duration": 7000,
       "script": {
         "hi": "यह दरवाज़ा बंद है।",
@@ -91,15 +296,16 @@
         "mr": "हा दरवाजा बंद आहे.",
         "or": "ଏହି କବାଟ ବନ୍ଦ।"
       },
-      "audio": "math-lkg-open-close-s03.mp3"
+      "audio": "math-lkg-open-close-s04.mp3",
+      "show": [
+        "doorWallLeft",
+        "doorWallRight",
+        "doorClosed",
+        "wordDoorClosed",
+        "hindiDoorClosed"
+      ]
     },
     {
-      "show": [
-        "doorshut",
-        "dooropen"
-      ],
-      "highlight": "dooropen",
-      "against": "doorshut",
       "duration": 7000,
       "script": {
         "hi": "और यह दरवाज़ा खुला है।",
@@ -107,7 +313,32 @@
         "mr": "आणि हा दरवाजा उघडा आहे.",
         "or": "ଆଉ ଏହି କବାଟ ଖୋଲା।"
       },
-      "audio": "math-lkg-open-close-s04.mp3"
+      "audio": "math-lkg-open-close-s05.mp3",
+      "show": [
+        "doorWallLeft",
+        "doorWallRight",
+        "doorOpen",
+        "wordDoorOpen",
+        "hindiDoorOpen"
+      ]
+    },
+    {
+      "duration": 9500,
+      "script": {
+        "hi": "खुला, और बंद। अब अपने आस-पास देखो। क्या खुला है? क्या बंद है?",
+        "en": "Open, and closed. Now look around you. What is open? What is closed?",
+        "mr": "उघडं, आणि बंद. आता आजूबाजूला बघा. काय उघडं आहे? काय बंद आहे?",
+        "or": "ଖୋଲା, ଆଉ ବନ୍ଦ। ଏବେ ଚାରିପାଖକୁ ଦେଖ। କ'ଣ ଖୋଲା? କ'ଣ ବନ୍ଦ?"
+      },
+      "audio": "math-lkg-open-close-s06.mp3",
+      "show": [
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle",
+        "gateWallLeft",
+        "gateWallRight",
+        "gateOpen"
+      ]
     }
   ]
 }
