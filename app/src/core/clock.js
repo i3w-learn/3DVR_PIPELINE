@@ -29,7 +29,7 @@ export class Clock {
   /** How far into the current countdown we are, in milliseconds. */
   get elapsed() {
     const banked = this.#duration - this.#remaining;
-    return this.running ? banked + (Date.now() - this.#startedAt) : banked;
+    return this.running ? banked + (performance.now() - this.#startedAt) : banked;
   }
 
   /** Begin (or restart) a countdown of `duration` milliseconds. */
@@ -59,7 +59,7 @@ export class Clock {
    */
   pause() {
     if (!this.running) return;
-    this.#remaining -= Date.now() - this.#startedAt;
+    this.#remaining -= performance.now() - this.#startedAt;
     this.stop();
   }
 
@@ -74,7 +74,7 @@ export class Clock {
   }
 
   #run() {
-    this.#startedAt = Date.now();
+    this.#startedAt = performance.now();
     this.#timer = setTimeout(() => {
       this.#timer = null;
       this.#remaining = 0;

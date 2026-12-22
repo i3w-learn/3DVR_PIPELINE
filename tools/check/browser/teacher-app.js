@@ -56,6 +56,10 @@ async function profile() {
       const real = Date.now.bind(Date);
       let skipped = 0;
       Date.now = () => real() + skipped;
+      // The app times lessons and rest with performance.now (a wall-clock
+      // jump must not end a lesson), so skip that clock too.
+      const realPerf = performance.now.bind(performance);
+      performance.now = () => realPerf() + skipped;
       window.__skip = (ms) => { skipped += ms; };
     }
   });
