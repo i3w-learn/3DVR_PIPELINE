@@ -1,28 +1,31 @@
 #!/usr/bin/env node
 /**
  * Lay out the Hindi lesson on the two nose marks, अनुस्वार (ं) and
- * चंद्रबिंदु (ँ), in a desert village at evening, and write its place.
+ * चंद्रबिंदु (ँ), on one plain page, and write its place.
  *
  *   node tools/build/anusvar.js
- *     writes app/stages/retiligaon.json and app/lessons/hin-ukg-anusvar-chandrabindu.json
+ *     writes app/stages/binduman.json and app/lessons/hin-ukg-anusvar-chandrabindu.json
  *
- * Shown the way the matras lesson shows Hindi (tools/build/matra.js): the
- * solid 3D letters have no Hindi signs, so anything with a mark on it is a
- * card the browser draws (`glyph`), which joins a mark to its letter
- * correctly. The mark alone stands on its own card, in its colour, on the
- * dotted ring a primer prints it on; the word with the mark is a big card
- * beside it in the same colour; the English name is in solid letters above.
+ * The lesson was in a desert village: small cards of thin letters over a mud
+ * wall, and each word came with its mark already on it, so nothing was ever
+ * seen to change. Now the two marks are two small friends, a red bouncing dot
+ * and a golden moon with a dot in it, and every word is first shown without
+ * its mark and then gets it.
  *
- *   Hello                     the title
- *   ं  "this is the anusvar"   the dot alone, big
- *   अंगूर पतंग बंदर शंख पंखा     each: the mark, the word, the thing doing
- *                             something (the kite climbs, the monkey hops
- *                             along the wall, the fan waves)
- *   ँ  "this is the chandrabindu"
- *   चाँद ऊँट साँप बाँसुरी माँ    each: the moon comes out over a dusk sky, the
- *                             camel walks in, the snake slides over the sand
- *   together                  both marks and three words of each
- *   bye
+ *   Hello                      the child waves; the dot bounces in over its
+ *                              name, the moon floats in over its own
+ *   ं  "this is the anusvar"    अ alone; the dot hops and jumps onto it: अं;
+ *                              the child touches her nose and it glows
+ *   अंगूर पतंग बंदर शंख पंखा      the word without its mark and its thing; the
+ *                              dot hops on; word and thing hop together
+ *   ँ  "this is the chandrabindu"  the same with the moon: अँ
+ *   चाँद ऊँट साँप बाँसुरी माँ
+ *   together                   three words on shelves under each mark
+ *   bye                        both marks hop side by side; the child claps
+ *
+ * One thing draws it all: `anusvarnatak` (app/src/builders/anusvarnatak.js).
+ * WHEN each beat is said, in each language, is WHEN below, read off the
+ * recorded clips. Record a clip again and its line must be read off again.
  *
  * Said in Hindi; English, Marathi and Odia say the Hindi word and what it
  * means. Marathi and Odia come from raw/translations/, keyed by the English.
@@ -31,152 +34,57 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { keyWord, rhymeLength } from '../lib/rhyme.js';
-import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { rhymeLength } from '../lib/rhyme.js';
+import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 const LESSON = 'hin-ukg-anusvar-chandrabindu';
-const STAGE = 'retiligaon';
+const STAGE = 'binduman';
+const PLAY = 'binduPlay';
 
-/** The two marks: their colour, the sign, and how the voice names them. */
-const MARK = {
-  dot: { sign: 'ं', on: 'अं', ink: '#cf1414', side: '#7a0b0b', solid: 'DOT', name: 'अनुस्वार' },
-  moon: { sign: 'ँ', on: 'अँ', ink: '#1557d6', side: '#0b2f7a', solid: 'MOON DOT', name: 'चंद्रबिंदु' },
-};
-
-/** Where the words hang: the mark on the left, the word right of it, the English above. */
-const ROW = { z: -5.6, sign: { x: -2.2 }, word: { x: 0.55 }, feet: 1.95, card: 1.05, solid: { y: 3.35 } };
-
-/** The middle of the sand in front of the child, where a thing does its part. */
-const FRONT = { x: 0.3, z: -3.3 };
+/** The two pages (app/src/builders/anusvarnatak.js draws them): the first is also the colour behind everything. */
+const PAGE = '#d3efe2';
 
 const WORDS = [
-  {
-    mark: 'dot', key: 'Angoor', hi: 'अंगूर', roman: 'Angoor', english: 'grapes', solid: 'GRAPES',
-    // A bowl of grapes drops onto the low wooden chowki in front.
-    thing: [
-      { id: 'chowkiAngoor', model: 'realchowki', position: at(FRONT.x, 0, FRONT.z), rotation: '0 10 0', scale: '1.2 1.2 1.2' },
-      { id: 'angoor', model: 'realgrapes', position: at(FRONT.x, 0.54, FRONT.z), scale: '5.5 5.5 5.5', contact: false, arrive: { how: 'fall', from: 2.5 } },
-    ],
-  },
-  {
-    mark: 'dot', key: 'Patang', hi: 'पतंग', roman: 'Patang', english: 'a kite', solid: 'KITE',
-    // The kite lifts off the sand and climbs away to the right, swaying on the wind.
-    thing: [{
-      id: 'patang', model: 'realpatang', position: at(FRONT.x - 0.6, 0.3, FRONT.z), scale: '1.8 1.8 1.8', contact: false,
-      perform: {
-        path: [
-          { t: 0, at: [FRONT.x - 0.6, 0.3, FRONT.z], roll: 0, stop: true },
-          { t: 0.8, at: [FRONT.x - 0.6, 0.3, FRONT.z], roll: 0, stop: true },
-          { t: 2.5, at: [0.9, 1.9, -4.4], yaw: 0, roll: 14 },
-          { t: 4, at: [2.3, 3.0, -5.5], yaw: 0, roll: -12 },
-          { t: 5.5, at: [3.4, 3.9, -6.6], yaw: 0, roll: 12 },
-          { t: 7, at: [4.2, 4.5, -7.4], yaw: 0, roll: -10 },
-          { t: 8.5, at: [4.6, 4.7, -7.8], yaw: 0, roll: 10 },
-          { t: 10, at: [4.4, 4.9, -8], yaw: 0, roll: -10 },
-          { t: 11.5, at: [4.7, 4.7, -7.9], yaw: 0, roll: 10 },
-        ],
-        loop: [7, 11.5],
-      },
-    }],
-  },
-  {
-    mark: 'dot', key: 'Bandar', hi: 'बंदर', roman: 'Bandar', english: 'a monkey', solid: 'MONKEY',
-    // The monkey hops across the sand from left to right, and stops to look at the child.
-    thing: [{
-      id: 'bandar', model: 'realmonkey', position: '-3.2 0 -3.6', scale: '1.6 1.6 1.6', contact: false,
-      perform: {
-        path: [
-          { t: 0, at: [-3.2, 0, -3.6], yaw: 90, stop: true },
-          { t: 0.6, at: [-3.2, 0, -3.6], yaw: 90, arc: 0.5 },
-          { t: 1.4, at: [-2.0, 0, -3.6], yaw: 90, arc: 0.5 },
-          { t: 2.2, at: [-0.8, 0, -3.6], yaw: 90, arc: 0.5 },
-          { t: 3.0, at: [0.4, 0, -3.6], yaw: 90, arc: 0.5 },
-          { t: 3.8, at: [1.6, 0, -3.6], yaw: 90, stop: true },
-          { t: 4.6, at: [1.6, 0, -3.6], yaw: 20, stop: true },
-          { t: 5.6, at: [1.6, 0, -3.6], yaw: 20, arc: 0.35, stop: true },
-          { t: 6.2, at: [1.6, 0, -3.6], yaw: 20, stop: true },
-        ],
-      },
-    }],
-  },
-  {
-    mark: 'dot', key: 'Shankh', hi: 'शंख', roman: 'Shankh', english: 'a conch shell', solid: 'CONCH',
-    // A big conch shell rises up over the chowki and turns slowly to show its spiral.
-    thing: [
-      { id: 'chowkiShankh', model: 'realchowki', position: at(FRONT.x, 0, FRONT.z), rotation: '0 10 0', scale: '1.2 1.2 1.2' },
-      {
-        id: 'shankh', model: 'realshell', position: at(FRONT.x, 0.75, FRONT.z), scale: '5 5 5', contact: false,
-        perform: {
-          path: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ t: i * 1.2, at: [FRONT.x, 0.75 + (i % 2 ? 0.06 : 0), FRONT.z], yaw: i * 40, pitch: -15, stop: true })),
-        },
-      },
-    ],
-  },
-  {
-    mark: 'dot', key: 'Pankha', hi: 'पंखा', roman: 'Pankha', english: 'a fan', solid: 'FAN',
-    // A hand fan waves to and fro in the air, in the middle in front of the child, low enough to be seen against the sand and not the wall.
-    thing: [{
-      id: 'pankha', model: 'realhandfan', position: at(FRONT.x, 0.5, -2.7), scale: '3.4 3.4 3.4', contact: false,
-      perform: {
-        path: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => ({ t: i * 0.55, at: [FRONT.x, 0.5, -2.7], yaw: i % 2 ? 28 : -28, roll: i % 2 ? 6 : -6, stop: true })),
-      },
-    }],
-  },
-  {
-    mark: 'moon', key: 'Chaand', hi: 'चाँद', roman: 'Chaand', english: 'the moon', solid: 'MOON',
-    // Evening falls: the sky goes dusk-blue, the stars come out and the moon rises over the dunes ahead.
-    night: true,
-    thing: [],
-  },
-  {
-    mark: 'moon', key: 'Oont', hi: 'ऊँट', roman: 'Oont', english: 'a camel', solid: 'CAMEL',
-    // The camel walks in from the left across the sand and stops in front of the child.
-    thing: [{
-      id: 'oont', model: 'realcamel', position: '-9 0 -5.2', scale: '1.05 1.05 1.05', contact: false,
-      perform: {
-        moves: { walk: { clip: 'Armature|WalkCycle', speed: 1 }, stand: { clip: 'Armature|Idle_01', speed: 1 } },
-        play: [{ t: 0, move: 'walk', fade: 0.3 }, { t: 5.6, move: 'stand', fade: 0.6 }],
-        path: [
-          { t: 0, at: [-9, 0, -5.2], yaw: 90 },
-          { t: 5.8, at: [0.6, 0, -5.2], yaw: 90, stop: true },
-          { t: 7.5, at: [0.6, 0, -5.2], yaw: 60, stop: true },
-        ],
-      },
-    }],
-  },
-  {
-    mark: 'moon', key: 'Saanp', hi: 'साँप', roman: 'Saanp', english: 'a snake', solid: 'SNAKE',
-    // The snake slides over the sand from left to right, its body swinging side to side.
-    thing: [{
-      id: 'saanp', model: 'realgreensnake', position: '-2.6 0 -3.2', scale: '3 3 3', contact: false,
-      perform: {
-        path: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => ({ t: i * 0.6, at: [-2.6 + Math.min(i, 9) * 0.4, 0.01, -3.2 + (i % 2 ? 0.12 : -0.12)], yaw: 90 + (i % 2 ? 22 : -22), ...(i >= 9 ? { stop: true } : {}) })),
-      },
-    }],
-  },
-  {
-    mark: 'moon', key: 'Baansuri', hi: 'बाँसुरी', roman: 'Baansuri', english: 'a flute', solid: 'FLUTE',
-    // A bamboo flute floats up and turns gently in the air.
-    thing: [{
-      // Low, big and tilted: at eye height it was a thin line lost against the wall.
-      id: 'baansuri', model: 'realbansuri', position: at(FRONT.x, 0.62, -2.3), scale: '3.2 3.2 3.2', contact: false,
-      perform: {
-        path: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ t: i * 1.1, at: [FRONT.x, 0.62 + (i % 2 ? 0.08 : 0), -2.3], yaw: i % 2 ? 12 : -12, roll: i % 2 ? 26 : 16, stop: true })),
-      },
-      arrive: { how: 'pop' },
-    }],
-  },
-  {
-    mark: 'moon', key: 'Maa', hi: 'माँ', roman: 'Maa', english: 'mother', solid: 'MOTHER',
-    // A mother in a saree stands in front of her house and moves, with her little girl beside her.
-    thing: [
-      { id: 'maa', model: 'realwoman', position: '0.7 0 -3.7', rotation: '0 -15 0', scale: '1.05 1.05 1.05', clip: 'mixamo.com', clipSpeed: 0.8, arrive: 'pop' },
-      { id: 'beti', model: 'realgirl', position: '-0.3 0 -3.5', rotation: '0 15 0', scale: '1 1 1', arrive: 'pop' },
-    ],
-  },
+  { mark: 'dot', hi: 'अंगूर', roman: 'Angoor', english: 'grapes' },
+  { mark: 'dot', hi: 'पतंग', roman: 'Patang', english: 'a kite' },
+  { mark: 'dot', hi: 'बंदर', roman: 'Bandar', english: 'a monkey' },
+  { mark: 'dot', hi: 'शंख', roman: 'Shankh', english: 'a conch shell' },
+  { mark: 'dot', hi: 'पंखा', roman: 'Pankha', english: 'a fan' },
+  { mark: 'moon', hi: 'चाँद', roman: 'Chaand', english: 'the moon' },
+  { mark: 'moon', hi: 'ऊँट', roman: 'Oont', english: 'a camel' },
+  { mark: 'moon', hi: 'साँप', roman: 'Saanp', english: 'a snake' },
+  { mark: 'moon', hi: 'बाँसुरी', roman: 'Baansuri', english: 'a flute' },
+  { mark: 'moon', hi: 'माँ', roman: 'Maa', english: 'mother' },
 ];
+
+/**
+ * Seconds into each clip, read off its loudness.
+ *   hello    the anusvar, the chandrabindu
+ *   dot      its name, "a dot", "on top", "the nose"
+ *   moon     its name, "a half moon", "a dot in it", "the nose"
+ *   words    what it means (in Hindi, the word itself), "see", the mark is on
+ *            by ("on top"), the word again
+ *   together "words with the dot", three words, "words with the moon dot", three words
+ *   bye      "the dot", "the moon dot"
+ */
+const WHEN = {
+  hello: { en: [3.95, 5.0], hi: [3.45, 4.1], mr: [5.4, 6.6], or: [6.05, 7.05] },
+  dot: { en: [1.1, 2.0, 2.75, 4.95], hi: [0.6, 2.35, 2.95, 4.3], mr: [0.6, 1.75, 2.75, 4.85], or: [0.7, 1.7, 2.45, 4.2] },
+  moon: { en: [1.0, 2.2, 3.1, 5.0], hi: [0.6, 1.7, 3.4, 5.2], mr: [0.6, 1.9, 3.7, 5.9], or: [0.7, 1.9, 3.6, 5.75] },
+  words: {
+    en: [[1.15, 2.35, 3.2, 3.95], [1.4, 2.3, 3.1, 4.5], [1.35, 2.45, 3.35, 4.2], [1.5, 2.85, 3.6, 4.3], [1.4, 2.3, 3.1, 3.8], [1.5, 2.6, 3.6, 4.5], [1.2, 2.25, 3.25, 3.95], [1.2, 2.2, 3.2, 4.0], [1.65, 2.55, 3.5, 4.3], [1.2, 2.1, 3.1, 3.9]],
+    hi: [[0.4, 1.2, 2.2, 3.35], [0.4, 0.8, 1.65, 2.85], [0.4, 0.95, 1.8, 2.85], [0.4, 0.95, 1.75, 2.85], [0.4, 1.25, 2.2, 3.35], [0.4, 2.2, 3.15, 4.4], [0.4, 0.85, 1.85, 3.65], [0.4, 1.35, 2.45, 4.05], [0.4, 1.2, 2.5, 3.85], [0.4, 0.95, 1.9, 3.45]],
+    mr: [[1.35, 2.9, 3.6, 4.35], [1.45, 2.6, 3.35, 4.0], [1.4, 2.45, 3.0, 3.5], [1.0, 2.7, 3.35, 4.0], [0.95, 2.05, 2.8, 3.65], [1.45, 3.4, 4.3, 5.6], [1.6, 2.6, 3.8, 5.35], [1.45, 2.45, 3.2, 3.95], [1.6, 2.4, 3.3, 4.4], [1.4, 2.3, 3.0, 3.6]],
+    or: [[1.0, 1.7, 2.5, 3.5], [1.2, 2.0, 2.6, 3.2], [1.7, 2.65, 3.4, 4.25], [1.35, 2.05, 2.8, 3.55], [1.35, 2.45, 3.2, 4.1], [1.3, 2.55, 3.4, 4.5], [1.35, 1.95, 2.8, 3.5], [1.4, 2.3, 3.0, 3.75], [1.45, 2.4, 3.1, 3.85], [1.3, 2.0, 2.8, 3.8]],
+  },
+  together: {
+    en: [0.4, 1.75, 2.25, 2.8, 3.5, 5.2, 5.85, 6.4], hi: [0.3, 1.7, 2.35, 3.1, 3.8, 5.4, 6.1, 6.75],
+    mr: [0.3, 2.1, 3.0, 3.95, 4.95, 7.1, 8.0, 8.85], or: [0.3, 2.05, 2.9, 3.8, 4.5, 6.45, 7.1, 7.75],
+  },
+  bye: { en: [3.95, 4.8], hi: [2.35, 2.95], mr: [3.5, 4.2], or: [2.75, 4.1] },
+};
 
 const SAY = {
   hello: {
@@ -209,126 +117,57 @@ const SAY = {
 const stage = {
   id: STAGE,
   _comment:
-    'A village in the Thar desert (रेतीला गाँव) late in the afternoon, for the Hindi lesson on अनुस्वार and चंद्रबिंदु. The child stands on open sand; a low mud wall runs across in front, ' +
-    'mud and thatch houses stand behind it, a neem and prickly pears to the sides, and dunes all round to the horizon. No grass. The sun is low on the child\'s left and a little behind, ' +
-    'so every thing throws a long dark shadow across the sand to the right. The words hang over the wall. WRITTEN BY tools/build/anusvar.js: change the place there, not here.',
-  sky: { hdri: 'beach.jpg', intensity: 0.6, turn: 0 },
-  ground: { color: 'sand_color.jpg', normal: 'sand_normal.jpg', rough: 'sand_rough.jpg', ao: 'sand_ao.jpg', repeat: 40 },
-  sun: { position: '-12 7.5 5', color: '#ffdcae', intensity: 2.5, _comment: 'Low, warm, from the child\'s left and a little behind: long dark shadows to the right.' },
-  light: { sky: '#dfe6ee', ground: '#d9c3a0', intensity: 0.24 },
-  fog: { color: '#eadfcc', near: 50, far: 200 },
+    'One plain page of one soft colour, for the Hindi lesson on अनुस्वार and चंद्रबिंदु: nothing is in it but what the lesson stands there (a low stand before a pale round of light, the words, their things and one child). ' +
+    'The lesson itself colours the page: soft green for the words with the dot, soft blue for the words with the moon dot. WRITTEN BY tools/build/anusvar.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.42, _comment: 'Low: kept for a little shine on the shell and the grapes; a bright sky washes the colours out.' },
+  sun: { position: '-2.6 6 5', color: '#fff6e8', intensity: 1.25, _comment: 'In front and above, a little to the left: faces and letters are in the light.' },
+  light: { sky: '#fbfdff', ground: '#e3ece8', intensity: 0.62 },
   shadows: true,
-  shadow: { extent: 16, mapSize: 3072, centre: '0 0 -4.5', contactLift: 0.03 },
-  start: { position: '0 1.1 0', facing: 0 },
+  shadow: { extent: 3, mapSize: 2048, centre: '-0.2 0.6 -2.2', contact: 0 },
+  start: { position: '0 1.25 0', facing: 0 },
   props: [
-    { build: 'dunes', position: '0 0 0', castShadow: false, contact: false, params: { radius: 130, inner: 16, height: 5, texture: 'sand', repeat: 46, tint: '#efc98a', segments: 120, seed: 11, matte: false } },
-    // A mud wall behind the words, closing the yard, and the houses beyond it.
-    { model: 'realmudwall', position: '-6.26 0 -9.5', rotation: '0 0 0', contact: false },
-    { model: 'realmudwall', position: '0 0 -9.5', rotation: '0 0 0', contact: false },
-    { model: 'realmudwall', position: '6.26 0 -9.5', rotation: '0 0 0', contact: false },
-    { model: 'realmudhouse', position: '-7 0 -15', rotation: '0 15 0', contact: false },
-    { model: 'realthatchhouse', position: '3.5 0 -15', rotation: '0 -10 0', contact: false },
-    { model: 'realmudhouse', position: '12 0 -10', rotation: '0 -40 0', contact: false },
-    // Sides and behind.
-    // The neem stands by the wall on the left: its long shadow falls on the wall and behind it, not across the sand where the things are shown.
-    { model: 'realneem', position: '-8.6 0 -8.4', rotation: '0 40 0', scale: '0.8 0.8 0.8', contact: false },
-    { model: 'realpricklypear', position: '5.6 0 -2.6', contact: false },
-    { model: 'realpricklypear', position: '-5.2 0 1.5', rotation: '0 70 0', contact: false },
-    { model: 'realcharpai', position: '4.6 0 0.8', rotation: '0 80 0', contact: false },
-    { model: 'realmatka', position: '3.4 0 -5.6', contact: false },
-    { model: 'realmatka', position: '3.85 0 -5.3', scale: '0.8 0.8 0.8', contact: false },
-    { model: 'realboulder', position: '-3.4 0 4.5', scale: '1.4 1.4 1.4', contact: false },
-    { model: 'realmudhouse', position: '1 0 9', rotation: '0 180 0', contact: false },
+    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, strength: 0, floor: 0.1 } },
   ],
-};
-
-const BUDGET = {
-  distinctProps: 10,
-  triangles: 340000,
-  drawCalls: 140,
-  why:
-    'A desert village is a few mud houses, a thatch house, three lengths of mud wall, a neem, prickly pears, a cot, pots, a boulder and the dunes. Each word shows one thing (a camel of 26,000 triangles at most), ' +
-    'but the checker adds every step\'s thing at once and doubles them for shadows; a step shows one.',
 };
 
 /* ---------------------------------------------------------- the lesson -- */
 
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
-const font = await loadFont();
 const tables = await loadTables();
 const file = lessonFile(LESSON);
 const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
+const { steps, add } = stepsFor(LESSON, tables, old);
 
-const objects = [];
-const ids = (things) => things.map((thing) => thing.id);
-const card = (id, char, ink, x, { height = ROW.card, feet = ROW.feet, width } = {}) => ({
-  id, build: 'glyph', contact: false, castShadow: false,
-  params: { char, height, ink, card: '#fff3b0', ...(width ? { width } : {}) },
-  position: at(x, feet, ROW.z),
-  arrive: 'pop',
-});
-
-// Hello: the English title in solid letters and the Hindi on a card.
-const title = [
-  ...keyWord(font, 'wordTitle', 'HINDI', '#e25a00', { x: 0, y: ROW.solid.y, z: ROW.z, side: '#7a3000', widest: 3 }),
-  card('hindiTitle', 'अनुस्वार और चंद्रबिंदु', '#22303c', 0, { height: 0.8 }),
-];
-objects.push(...title);
-step(SAY.hello, rhymeLength(SAY.hello.hi, 1000), { show: ids(title) });
-
-/** The mark alone, big, with its English name in solid letters: "this is the anusvar". */
-const markSigns = {};
-for (const key of ['dot', 'moon']) {
-  const m = MARK[key];
-  // The mark on अ, the way a primer prints it (अं, अँ): alone, a mark has no letter to show it sits on top of.
-  const big = card(`sign${key}Big`, m.on, m.ink, 0, { height: 1.9, feet: 1.6 });
-  const name = keyWord(font, `word${key}`, m.solid, m.ink, { x: 0, y: ROW.solid.y + 0.2, z: ROW.z, side: m.side, widest: 3.2 });
-  const small = card(`sign${key}`, m.on, m.ink, ROW.sign.x);
-  const hindiName = card(`name${key}`, m.name, '#22303c', 0, { height: 0.5, feet: 1.0 });
-  markSigns[key] = { big, name, small, hindiName };
-  objects.push(big, ...name, small, hindiName);
-}
-
-let night = null;
-for (const mark of ['dot', 'moon']) {
-  const { big, name, hindiName } = markSigns[mark];
-  step(SAY[mark], rhymeLength(SAY[mark].hi, 800), { show: [big.id, ...ids(name), hindiName.id] });
-
-  for (const w of WORDS.filter((x) => x.mark === mark)) {
-    const m = MARK[mark];
-    const solid = keyWord(font, `word${w.key}`, w.solid, m.ink, { x: 0, y: ROW.solid.y, z: ROW.z, side: m.side, widest: 3.2 });
-    const wordCard = card(`hindi${w.key}`, w.hi, m.ink, ROW.word.x);
-    const things = w.thing.map((t) => {
-      if (t.model && !library[t.model]) throw new Error(`${t.model} is not in the library`);
-      return t;
-    });
-    objects.push(...solid, wordCard, ...things);
-    const shown = [...ids(solid), markSigns[mark].small.id, wordCard.id, ...ids(things)];
-    if (w.night) {
-      night = { id: 'night', build: 'nightfall', contact: false, castShadow: false, position: '0 0 0', params: { moon: '26 17 -60', across: 12 } };
-      objects.push(night);
-      shown.push(night.id);
-    }
-    const say = SAY.word(w);
-    step(say, rhymeLength(say.hi, 1500), { show: shown });
+const langs = ['en', 'hi', 'mr', 'or'];
+/** What each step is about and when its beats are said, in the order of the steps. */
+const beats = [];
+const step = (say, extra, when, more = {}) => {
+  add(say, rhymeLength(say.hi, extra), { show: [PLAY] });
+  const long = steps.at(-1).duration / 1000;
+  for (const lang of langs) {
+    const v = when[lang];
+    if (!v || v.some((x, i) => i && x <= v[i - 1]) || v.at(-1) > long - 1.5) throw new Error(`WHEN: "${say.en}" ${lang} should be seconds in order, inside the step`);
   }
+  beats.push({ ...more, long, at: when });
+};
+
+step(SAY.hello, 1000, WHEN.hello);
+for (const mark of ['dot', 'moon']) {
+  step(SAY[mark], 800, WHEN[mark]);
+  WORDS.forEach((w, i) => {
+    if (w.mark === mark) step(SAY.word(w), 1500, Object.fromEntries(langs.map((lang) => [lang, WHEN.words[lang][i]])), { word: w.hi });
+  });
 }
+step(SAY.together, 2500, WHEN.together);
+step(SAY.bye, 800, WHEN.bye);
 
-// Together: both marks, side by side, with three words of each under them.
-const together = [
-  card('togetherDot', MARK.dot.on, MARK.dot.ink, -2.7, { feet: 2.3 }),
-  card('togetherDotWords', 'अंगूर  पतंग  बंदर', MARK.dot.ink, -2.7, { height: 0.66, feet: 1.5 }),
-  card('togetherMoon', MARK.moon.on, MARK.moon.ink, 2.7, { feet: 2.3 }),
-  card('togetherMoonWords', 'चाँद  ऊँट  साँप', MARK.moon.ink, 2.7, { height: 0.66, feet: 1.5 }),
-];
-objects.push(...together);
-step(SAY.together, rhymeLength(SAY.together.hi, 2500), { show: ids(together) });
-
-// Bye: the title again, with both marks.
-const byeSigns = [card('byeDot', MARK.dot.on, MARK.dot.ink, -1.1, { feet: 0.75, height: 0.9 }), card('byeMoon', MARK.moon.on, MARK.moon.ink, 1.1, { feet: 0.75, height: 0.9 })];
-objects.push(...byeSigns);
-step(SAY.bye, rhymeLength(SAY.bye.hi, 800), { show: [...ids(title), ...ids(byeSigns)] });
+const plan = {
+  /** Every word that is written: with a mark, it is also known without it. */
+  words: ['अं', 'अँ', 'अनुस्वार', 'चंद्रबिंदु', ...WORDS.map((w) => w.hi)],
+  /** The two written only as names, their marks always on. */
+  names: ['अनुस्वार', 'चंद्रबिंदु'],
+  shelf: ['अंगूर', 'पतंग', 'बंदर', 'चाँद', 'ऊँट', 'साँप'],
+  steps: beats,
+};
 
 const lesson = {
   id: LESSON,
@@ -336,16 +175,14 @@ const lesson = {
   stage: STAGE,
   link: false,
   notes:
-    'The Hindi nose marks, अनुस्वार (ं, the dot) and चंद्रबिंदु (ँ, the moon dot), in a desert village late in the afternoon. "Hello kids!" under the title; the dot alone, big, then five words with it, each with the thing ' +
-    'doing its part: अंगूर (grapes drop onto a chowki), पतंग (a kite climbs away), बंदर (a monkey hops along the wall), शंख (a conch turns), पंखा (a hand fan waves). Then the moon dot alone and five words: ' +
-    'चाँद (dusk falls and the moon rises), ऊँट (a camel walks in), साँप (a snake slides over the sand), बाँसुरी (a flute floats), माँ (a mother and her girl). Together; bye. ' +
-    'The mark stands on its own card on the left, the word on a card beside it in the same colour, the English in solid letters above (the 3D letters have no Hindi signs). ' +
-    'Words and layout come from tools/build/anusvar.js: change them there.',
-  budget: BUDGET,
-  objects,
+    'The Hindi nose marks, अनुस्वार (ं) and चंद्रबिंदु (ँ), on a plain page (app/stages/binduman.json). One thing is on it, app/src/builders/anusvarnatak.js. The two marks are two small friends: a red bouncing dot and a golden moon lying on its back with a dot in it. ' +
+    'Each word has three beats that follow the voice: it stands there without its mark while its thing comes in (grapes sway, a kite climbs, a monkey scratches its head, a conch turns, a fan spins; the moon smiles, a camel chews, a snake waves its head, a flute plays, a mother hugs her boy); ' +
+    'the mark hops on in its true place; word and thing hop together and the child says it. Steps 2 and 8 put each mark on अ, and the child touches her nose, which glows as she hums. The words are shaped by the browser as whole strings and traced, so each mark is exactly where the font writes it. ' +
+    'Words and the second of every beat in every language come from tools/build/anusvar.js: change them there.',
+  objects: [{ id: PLAY, build: 'anusvarnatak', contact: false, params: { plan: JSON.stringify(plan) }, position: at(0, 0, 0) }],
   steps,
 };
 
-await fs.writeFile(path.join(ROOT, 'app', 'stages', `${STAGE}.json`), `${JSON.stringify(stage, null, 2)}\n`);
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps; app/stages/${STAGE}.json`);
+console.log(`${path.relative(ROOT, file)}: ${lesson.objects.length} object, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
