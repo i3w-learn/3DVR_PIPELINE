@@ -153,6 +153,12 @@ AFRAME.registerComponent('letter3d', {
     shadow: { type: 'boolean', default: true },
     /** Extra room between characters, as a share of the font size: for a word. */
     spacing: { type: 'number', default: 0 },
+    /** How strong the soft light behind the letter always is. 0 for none: on a pale page it is a smudge. */
+    halo: { type: 'number', default: 0.16 },
+    /** Points along each curve of a letter. Fewer for a long word, which is many letters. */
+    curves: { type: 'number', default: 14 },
+    /** Rounds of the soft edge of a letter. */
+    bevels: { type: 'number', default: 4 },
     float: { type: 'boolean', default: true },
     /** How strong the soft light behind the letter always is. 0 for none: on a pale page it is a smudge. */
     halo: { type: 'number', default: 0.16 },
