@@ -229,3 +229,4 @@ import './ghadinatak.js';
 import './sandeshnatak.js';
 import './tulnakhel.js';
 import './hundredpath.js';
+import './ginomilao.js';
