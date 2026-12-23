@@ -110,6 +110,7 @@ import './nightfall.js';
 import './daynight.js';
 import './toyshop.js';
 import './perch.js';
+import './birdtree.js';
 import './iceshore.js';
 import './undersea.js';
 import './bodychild.js';

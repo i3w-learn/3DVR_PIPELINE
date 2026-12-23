@@ -32,6 +32,12 @@
  *          an animal does not talk over the sentence about it.
  *   tint   [red, green, blue]: how much of its own colours it is drawn with (1 is
  *          as it is): a young one, paler than its mother, from the one model.
+ *   wash   { color, amount }: it is drawn part of the way to a plain colour
+ *          (`amount` 0 to 1), as a thing is on a page when it is not the one
+ *          being talked about: a bird named earlier, still in the tree, pale
+ *          against the page behind it.
+ *   plumage  a rim of light round it, a gloss on it, or a parakeet's green
+ *          coat: see plumage.js. A very large bird, close to the child.
  *   loop   [from, to]: after second `to` it goes back to second `from`, for a
  *          step that is held longer than the part lasts.
  *   exact  true: it never goes past a place it is given (see below).
@@ -90,6 +96,7 @@
  */
 
 import { lessonSeconds, stepSeconds } from '../builders/lesson-seconds.js';
+import { plumage } from './plumage.js';
 
 const DEG = Math.PI / 180;
 const clamp01 = (k) => (k < 0 ? 0 : k > 1 ? 1 : k);
@@ -303,6 +310,20 @@ AFRAME.registerComponent('perform', {
       this.tinted = new THREE.Color().setRGB(...tint, THREE.LinearSRGBColorSpace);
       model.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.color?.multiply(this.tinted); } });
     }
+    const { wash } = this.score;
+    if (wash && !this.washed) {
+      // Less of its own colour, and the page's colour added in its place, whatever light falls on it.
+      this.washed = true;
+      const amount = Math.min(1, Math.max(0, wash.amount ?? 0.4));
+      const page = new THREE.Color(wash.color ?? '#ffffff').multiplyScalar(amount);
+      const pale = (material) => {
+        const one = material.clone();
+        one.color?.multiplyScalar(1 - amount);
+        if (one.emissive) { one.emissive.copy(page); one.emissiveMap = null; one.emissiveIntensity = 1; }
+        return one;
+      };
+      model.traverse((o) => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(pale) : pale(o.material); });
+    }
     const names = Object.keys(moves);
     if (!names.length) return;
     this.mixer = new THREE.AnimationMixer(model);
@@ -351,6 +372,11 @@ AFRAME.registerComponent('perform', {
     const o = this.el.object3D;
     if (!o.visible) return;
     const { score, read } = this;
+    // Put on once the model is here and everything else has dressed it (flex.js copies the material it finds).
+    if (score.plumage && !this.plumed && this.el.getObject3D('mesh')) {
+      this.plumed = true;
+      this.el.getObject3D('mesh').traverse((m) => { if (m.isMesh) m.material = Array.isArray(m.material) ? m.material.map((one) => plumage(one, score.plumage)) : plumage(m.material, score.plumage); });
+    }
     const step = score.clock === 'lesson' ? lessonSeconds() : stepSeconds();
     const t = partSecond(score.loop, step);
 

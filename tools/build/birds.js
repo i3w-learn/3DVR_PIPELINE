@@ -1,66 +1,162 @@
 #!/usr/bin/env node
 /**
- * Lay the birds lesson out at the bird lake.
+ * Lay the birds lesson out in the birds' tree.
  *
- *   node tools/build/birds.js     rewrites app/stages/birdlake.json
+ *   node tools/build/birds.js     rewrites app/stages/birdtree.json
  *                                 and app/lessons/eng-nur-birds.json
  *
- * The lesson is a morning by a lake that birds come to: "Hello kids!", then
- * ONE bird at a time, with its name in the air over it, and the voice says
- * what it is and one thing about it. Ten birds, eleven steps.
+ * The lesson is the names of ten birds: "Hello kids!", then ONE bird at a
+ * time, and the voice says what it is and one thing about it. Eleven steps.
  *
- * ## The bird does what the voice says
+ * ## One tree on a plain page
  *
- * Every bird used to stand on the same tree stump: a duck that "swims in
- * water" on dry wood, an owl that "is awake at night" in full sun, a penguin
- * in a garden. Now each is where that bird is found, and while the voice says
- * its one sentence the bird shows it:
+ * The lesson used to be a lake with hills, clouds, reeds, boulders and a bird
+ * bath, and each bird was a small thing somewhere in it, with its name hung
+ * high in the sky. A name is learnt from one bird, big and near, with nothing
+ * else to look at. So the place is now one soft blue page and one tree on it,
+ * and the tree is the frame of the picture and not the picture: its trunk
+ * stands at the left edge, its leaves hang over the top corner, and two boughs
+ * come from it across the page, over a strip of turf with a little pond in it
+ * (app/src/builders/birdtree.js).
  *
- *   crow      flies in over the water, lands on the bare limb, and caws
- *   sparrow   hops round the rim of the bird bath, hops in and shakes itself
- *   pigeon    four of them on the ground, pecking up grain, turning and bowing
- *   parrot    flies in and lands, then opens its wings wide: the bright feathers
- *   hen       gets up off her nest, and there are the eggs
- *   owl       night falls, the moon comes up, and it looks about, its head going from side to side while the rest of it sits still
- *   duck      swims across the lake, goes tail-up to feed, swims on
- *   eagle     sweeps past close, and climbs until it is a small thing in the sky
- *   flamingo  six of them wading, dipping their heads
- *   penguin   on the ice: flaps and hops and does not fly; dives in and swims
+ * ## The story the child sees
+ *
+ * Every bird comes to the SAME place to be named: the end of the low bough,
+ * two metres in front of the child and a little under their eyes, against the
+ * plain page, with its name beside it. They are picture-book birds, far bigger
+ * than life: the one being named is about four tenths of the height of the
+ * picture (the sparrow three tenths: it is the little one), turned so that
+ * its face and its eye are seen. The birds that walk and swim come to the turf
+ * and the pond just beside the bough's end. So a child always knows where to
+ * look, and the bird of the moment is always the biggest thing in the picture.
+ *
+ * When the next bird is named, the one before has gone to a place of its own,
+ * small, on the upper bough or the far water, and sits there quietly, washed
+ * paler towards the page. So the tree fills up, one bird at a time, and at the
+ * end all ten are there together:
+ *
+ *   crow      flies in, lands and caws
+ *   sparrow   comes down, hops along the bough and fluffs itself: the little one
+ *   pigeon    comes down, struts along the bough, bows and turns about
+ *   parrot    flies in and lands, then opens its wings wide: the bright feathers.
+ *             It is the green parakeet with the red beak that every child here
+ *             calls a parrot (plumage.js gives the macaw of the library its coat)
+ *   hen       gets up off her nest on the turf, and there are three white eggs
+ *   owl       the page turns to night, the moon comes up, and it looks about
+ *   duck      swims round the pond, goes tail-up to feed, and quacks
+ *   eagle     stoops from high in the sky to the water in front of the child,
+ *             hangs there on its great wings, and climbs away to go round, far up
+ *   flamingo  wades through the pond on its long legs, head high, then feeds
+ *   penguin   comes in on a floe of ice; it flaps and hops and cannot fly
  *
  * What each bird does is a score of places and moves in seconds of its step
- * (app/src/behaviours/perform.js). The name is said in the first second and
- * a half and the one fact about it from then to the fourth second, in all four
+ * (app/src/behaviours/perform.js). The name is said in the first second and a
+ * half and the one fact about it from then to the fourth second, in all four
  * languages, so each score has the bird arriving in the first and doing its
- * fact in the second. A score's second 0 is always a good picture, because
- * that is what a step opened while the teacher has paused shows.
+ * fact in the second. At a score's second 0 the bird is already in the
+ * picture and on its way, because that is what a step opened while the
+ * teacher has paused shows.
  *
- * Where everything stands is `lakePlan` in app/src/builders/bird-plan.js.
+ * There is no peacock: no line of the voice names one, and the library has no
+ * good one.
  *
  * The lesson's words are written HERE, in English and Hindi (`say`). Marathi
  * and Odia come from raw/translations/, as they do for every lesson. A clip is
  * named after its step (eng-nur-birds-s07.mp3), so adding or moving a step
  * means recording again from that step on. The words are the ones the lesson
- * had before this layout, so their recordings still fit.
+ * has always had, so their recordings still fit.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { BIRD_COLOURS, lakePlan } from '../../app/src/builders/bird-plan.js';
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { signs } from '../lib/nature.js';
+import { BIRD_COLOURS } from '../../app/src/builders/bird-plan.js';
+import { SPACING, loadFont, loadTables, stepsFor } from '../lib/board.js';
 import { LIBRARY_FILE, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { lessonText, round, tidy } from '../lib/score.js';
 import { at, cap, n3 } from '../lib/shelf.js';
 
 const LESSON = 'eng-nur-birds';
-const STAGE = 'birdlake';
+const STAGE = 'birdtree';
 
-const plan = lakePlan();
-const { lake, bough, bath, nest, feed, ice } = plan;
 const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 const font = await loadFont();
 const tables = await loadTables();
+
+/* ---------------------------------------------------------------- the place */
+
+/** The one colour of the page, and the colour it turns for the owl's night. */
+const PAGE = '#cfe8f6';
+const NIGHT = '#223a7a';
+
+/** The top of the turf, where a bird that walks stands, and the top of the water in the pond, a step down from it. */
+const TURF = 0.42;
+const BANK = { from: -7.6, to: 6.4, front: -0.95, back: -4.6, height: TURF, pondFrom: 0, pondTo: 5.4, pondBack: 2.95, under: 0.22, beach: 0.42, pads: '0.9 -3.72 0.13, 1.75 -3.62 0.1, 3.4 -3.3 0.14, 4.3 -2.7 0.13, 3.95 -3.7 0.1' };
+const WATER = TURF - BANK.under;
+const POND = { x0: BANK.pondFrom, x1: BANK.pondTo, front: BANK.front, back: BANK.front - BANK.pondBack, bed: 0.09 };
+
+/**
+ * The tree: each limb a line of `x y z thickness`. The child sits at 0 0 0 and
+ * looks along -z. The tree is the frame of the picture and not the picture:
+ * its trunk stands well to the left, at the edge of what the child sees
+ * without turning, and its leaves hang over the top corner. Two boughs come
+ * from it across the picture. The low one ends two metres in front of the
+ * child, a little to the left of straight ahead and under the height of their
+ * eyes: a bird as tall as a child's arm is long stands on it and fills the
+ * picture. The upper one, behind and above, is where the birds already named
+ * sit.
+ */
+const LIMBS = {
+  trunk: [[-3.04, 0.3, -2.45, 0.42], [-2.98, 1.0, -2.45, 0.34], [-2.95, 1.8, -2.46, 0.29], [-2.97, 2.6, -2.48, 0.24], [-3.04, 3.3, -2.5, 0.18], [-3.14, 3.9, -2.52, 0.1], [-3.2, 4.3, -2.54, 0.05]],
+  near: [[-2.98, 0.8, -2.47, 0.2], [-2.5, 0.83, -2.42, 0.172], [-2.0, 0.83, -2.32, 0.152], [-1.6, 0.76, -2.22, 0.137], [-1.1, 0.64, -2.08, 0.125], [-0.52, 0.505, -1.95, 0.112], [-0.25, 0.52, -1.88, 0.075], [-0.05, 0.62, -1.87, 0.025]],
+  upper: [[-2.98, 2.06, -2.5, 0.17], [-2.5, 2.11, -2.49, 0.135], [-2.1, 2.15, -2.49, 0.115], [-1.6, 2.19, -2.5, 0.09], [-0.9, 2.2, -2.5, 0.07], [-0.4, 2.24, -2.5, 0.045], [-0.12, 2.35, -2.5, 0.018]],
+  top: [[-2.98, 2.9, -2.48, 0.12], [-2.5, 3.3, -2.44, 0.08], [-2.05, 3.6, -2.42, 0.03]],
+  back: [[-3.04, 3.1, -2.5, 0.11], [-3.6, 3.5, -2.56, 0.07], [-4.0, 3.85, -2.6, 0.03]],
+};
+/** The bunches of leaves, each `x y z radius`: a crown over the trunk, hanging into the top corner of the picture, a sprig at the end of each bough, and a bunch where each bough leaves the trunk (two round limbs meet in a hard line; leaves grow there, and hide it). None is where a bird sits. */
+const LEAVES = [
+  [-3.15, 4.3, -2.55, 0.85], [-2.35, 3.75, -2.42, 0.66], [-4.0, 3.95, -2.62, 0.72], [-1.85, 3.5, -2.42, 0.46], [-2.7, 3.3, -2.3, 0.5], [-3.5, 3.4, -2.3, 0.55],
+  [-0.12, 2.35, -2.5, 0.13], [-0.05, 0.62, -1.87, 0.1], [-2.58, 2.13, -2.31, 0.27], [-2.58, 0.87, -2.29, 0.25],
+];
+
+/** The top of the bark of a limb at one of its own points. */
+const onLimb = (limb, i, lift = 0) => [limb[i][0], limb[i][1] + limb[i][3] + lift, limb[i][2]];
+/** The top of a limb at any `x` along it. */
+function onAt(limb, x) {
+  let i = 0;
+  while (i < limb.length - 2 && limb[i + 1][0] < x) i += 1;
+  const a = limb[i], b = limb[i + 1], k = (x - a[0]) / (b[0] - a[0]);
+  return [x, a[1] + a[3] + (b[1] + b[3] - a[1] - a[3]) * k, a[2] + (b[2] - a[2]) * k];
+}
+const nearAt = (x) => onAt(LIMBS.near, x);
+const upperAt = (x) => onAt(LIMBS.upper, x);
+
+/** Where the child's eyes are, for whatever must be square to them. */
+const EYE = [0, 1.25, 0.2];
+/** The turn that faces the child from a place. */
+const toEye = (place) => (Math.atan2(EYE[0] - place[0], EYE[2] - place[2]) * 180) / Math.PI;
+
+/** Where a bird is named: the end of the near bough, two metres from the child. */
+const PERCH = onLimb(LIMBS.near, LIMBS.near.length - 3);
+/**
+ * Where each bird of the tree sits afterwards, in a row along the upper bough
+ * and all within a small turn of the head: its place, and which way it looks
+ * (three-quarters on, so it is a bird and not a shape; the owl's body is
+ * turned away and its head looks back at the child, as it was scanned).
+ */
+const HOME = {
+  owl: { at: upperAt(-1.72), yaw: toEye(upperAt(-1.72)) - 65 },
+  parrot: { at: upperAt(-1.36), yaw: 34 },
+  pigeon: { at: upperAt(-1.0), yaw: 42 },
+  crow: { at: upperAt(-0.64), yaw: -38 },
+  sparrow: { at: upperAt(-0.32), yaw: 32 },
+};
+/** The hen's nest on the turf in front of the bough's end, where she is named, and how many times life size it is; and the small one she keeps to afterwards. */
+const NEST = { x: -0.42, z: -1.45, grow: 2.2, floor: 0.195 };
+const NEST_HOME = { x: -1.25, z: -1.65, grow: 0.95 };
+/** Where a swimmer is named, under the name, and where the duck and the flamingo keep to afterwards, at the back of the pond. */
+const SWIM = { x: 1.1, z: -2.2 };
+const DUCK_HOME = [2.25, -3.45], FLAMINGO_HOME = [2.8, -3.85];
 
 /* ------------------------------------------------- the birds' own moves -- */
 
@@ -70,45 +166,70 @@ const tables = await loadTables();
  */
 const MOVES = {
   crow: {
-    fly: { clip: 'root|TakeOff', from: 7.44, to: 8.31, speed: 1.7 },
+    // The whole beat throws its wings as high again as the bird is long: wider than the picture has room for
+    // under a name. `fly` is the lower half of the beat, level and down and level again; `glide` holds them level.
+    fly: { clip: 'root|TakeOff', from: 7.8, to: 8.03, speed: 1.3, back: true },
+    glide: { clip: 'root|TakeOff', from: 7.97, to: 8.06, speed: 0.3, back: true },
+    beat: { clip: 'root|TakeOff', from: 7.44, to: 8.31, speed: 1.7 },
     flare: { clip: 'root|TakeOff', from: 10.05, to: 10.4, speed: 0.8, once: true },
     look: { clip: 'root|TakeOff', from: 0.2, to: 4.2, speed: 0.9 },
     caw: { clip: 'root|TakeOff', from: 4.55, to: 6.1, speed: 0.95, once: true },
+    rest: { clip: 'root|TakeOff', from: 0.2, to: 4.2, speed: 0.45 },
   },
-  pigeon: { strut: { clip: 'Animation', speed: 1.1 } },
+  pigeon: { strut: { clip: 'Animation', speed: 1.1 }, rest: { clip: 'Animation', from: 0, to: 0 } },
   parrot: {
     fly: { clip: 'Land', from: 0.73, to: 1.46, speed: 2.1, back: true },
+    // Coming in under its name: the lower half of the beat, level and half up, never over its head.
+    come: { clip: 'Land', from: 1.0, to: 1.24, speed: 1.3, back: true },
     fold: { clip: 'Land', from: 1.46, to: 2.35, speed: 1.5, once: true },
     sit: { clip: 'Land', from: 2.4, to: 2.9, speed: 0.4, back: true },
     open: { clip: 'Land', from: 0.1, to: 1.02, speed: 1, once: true },
     beat: { clip: 'Land', from: 0.88, to: 1.2, speed: 0.5, back: true },
+    rest: { clip: 'Land', from: 2.4, to: 2.9, speed: 0.25, back: true },
   },
   hen: {
     sit: { clip: 'peck_idle2', from: 7.6, to: 8.6, speed: 0.5, back: true },
     walk: { clip: 'walk01', speed: 1 },
     peck: { clip: 'peck_idle2', from: 0.6, to: 7.4, speed: 1.1 },
+    rest: { clip: 'peck_idle2', from: 7.6, to: 8.6, speed: 0.3, back: true },
   },
-  chick: { cheep: { clip: 'Take 001', speed: 1.4 } },
-  duck: { paddle: { clip: 'walk', speed: 0.7 } },
+  duck: { paddle: { clip: 'walk', speed: 0.7 }, rest: { clip: 'walk', speed: 0.3 } },
   eagle: {
     fly: { clip: 'motion4', from: 0, to: 3.25, speed: 2.9 },
-    soar: { clip: 'motion4', from: 2.15, to: 2.4, speed: 0.12, back: true },
+    // Its wings are longer than the child is tall: a whole beat near the ground puts them through the pond and over the name.
+    // One beat of the clip is 0.65 s (up at 2.00, 2.65, 3.30; down between). `soar` holds the wings in the shallow V of
+    // 2.55; `hover` goes slowly from there half way up and back, and never down.
+    soar: { clip: 'motion4', from: 2.535, to: 2.56, speed: 0.02, back: true },
+    hover: { clip: 'motion4', from: 2.52, to: 2.61, speed: 0.22, back: true },
   },
-  flamingo: { wade: { clip: 'Animation', speed: 1 } },
+  flamingo: { tall: { clip: 'Animation', from: 3.8, speed: 1 }, wade: { clip: 'Animation', speed: 1 }, rest: { clip: 'Animation', speed: 0.35 } },
   penguin: {
     walk: { clip: 'Walk', speed: 1.25 },
     stand: { clip: 'Idle', speed: 1 },
     flap: { clip: 'Shake', from: 0.62, to: 1.34, speed: 2.4, back: true },
-    swim: { clip: 'Penguin swim', speed: 1.25 },
+    preen: { clip: 'Preen', speed: 1 },
   },
 };
 
-/** The models, and how many times life size each bird is shown: near to the child, all about two and a half times life, so a sparrow is still little and a flamingo still tall. */
+/**
+ * The models, and how many times its stored size each is shown: when it is
+ * the bird being named, and afterwards in its own place. They are picture-book
+ * birds, far bigger than life: the one being named stands two metres from the
+ * child and is close to half the height of the picture (the sparrow is still
+ * the little one, a third of it). Afterwards each is about half that size and
+ * further off.
+ */
 const MODEL = {
-  crow: ['realcrow', 2.9], sparrow: ['realsparrow2', 2.8], pigeon: ['realpigeon2', 2.4], parrot: ['realparrot', 2.9],
-  hen: ['realhen', 2.2], chick: ['realchick', 2.6], owl: ['realowl', 2.4], duck: ['realduck', 2.6], eagle: ['realeagle', 2],
-  flamingo: ['realflamingo', 1.75], penguin: ['realpenguin', 2],
+  crow: ['realcrow', 4.3, 1.2], sparrow: ['realsparrow2', 5.6, 2.0], pigeon: ['realpigeon2', 3.5, 1.05], parrot: ['realparrot', 3.5, 1.0],
+  hen: ['realhen', 2.0, 0.85], owl: ['realowl', 2.55, 0.75], duck: ['realduck', 3.5, 1.3], eagle: ['realeagle', 1.9, 1.3],
+  flamingo: ['realflamingo', 1.33, 0.7], penguin: ['realpenguin', 1.9, 1.5],
 };
+/** How much smaller a bird is in its own place than when it is named. */
+const back = (kind) => MODEL[kind][2] / MODEL[kind][1];
+
+/** A bird named earlier is drawn part of the way to the page: there, and not asking to be looked at. */
+const PALE = { color: PAGE, amount: 0.14 };
+const DIM = { color: NIGHT, amount: 0.4 };
 
 /**
  * A bird with its part to play. `score` is what perform.js reads; `moves`
@@ -129,483 +250,530 @@ function bird(id, kind, score, more = {}) {
   };
 }
 
-/** A thing the land's water does because a bird is in it. */
-const water = (id, build, params, x = 0, y = 0, z = 0) => ({ id, build, contact: false, castShadow: false, params, position: at(x, y, z) });
+/** A thing that is built, stands on nothing and throws no shadow. */
+const built = (id, build, params, x = 0, y = 0, z = 0, more = {}) => ({ id, build, contact: false, castShadow: false, params, position: at(x, y, z), ...more });
 
 /* --------------------------------------------------------- their parts -- */
 
-const B = [bough.x, bough.y, bough.z];
-
-/** The crow: in from the right over the water, down on the limb as it is named; then it caws, turns about with a hop, and caws the other way. */
-function crow(id) {
-  return bird(id, 'crow', {
-    loop: [1.9, 10.9],
-    path: [
-      { t: 0, at: [2.5, 2.35, -4.9], yaw: -78, pitch: 4 },
-      { t: 0.6, at: [1.25, 1.95, -4.0], yaw: -62, pitch: -6 },
-      { t: 1.2, at: B, yaw: -48, pitch: -22, stop: true },
-      { t: 1.6, at: B, yaw: -42, stop: true },
-      { t: 1.9, at: B, yaw: -42, stop: true },
-      { t: 3.6, at: B, yaw: -30, stop: true },
-      { t: 6.4, at: B, yaw: -42, stop: true, arc: 0.12 },
-      { t: 6.75, at: [B[0] + 0.05, B[1], B[2]], yaw: 38, stop: true },
-      { t: 10.3, at: [B[0] + 0.05, B[1], B[2]], yaw: 38, stop: true, arc: 0.12 },
-      { t: 10.65, at: B, yaw: -42, stop: true },
-      { t: 10.9, at: B, yaw: -42, stop: true },
-    ],
-    play: [
-      { t: 0, move: 'fly' }, { t: 0.85, move: 'flare', fade: 0.2 }, { t: 1.25, move: 'look', fade: 0.35 },
-      { t: 4.3, move: 'caw' }, { t: 6.0, move: 'look' }, { t: 8.0, move: 'caw' }, { t: 9.6, move: 'look' },
-    ],
-    calls: 4.4,
-  }, { sound: 'crow.mp3' });
-}
+/**
+ * To the end of the near bough: in over the pond, low under the name, and up
+ * onto the bark, growing as it comes. A picture-book bird has picture-book
+ * wings, wider than the child is tall: it comes from behind the pond so that
+ * they are small while they are open, and it never crosses the name. At
+ * second 0 it is already over the water and plain to see, because that is the
+ * picture of a step opened while the teacher has paused. `t` is the second it
+ * lands.
+ */
+const flyIn = (land, { t = 1.35, yaw = -42, lift = 0 } = {}) => [
+  { t: 0, at: [1.5, 0.95 + lift, -4.6], size: 0.82 },
+  { t: t * 0.55, at: [0.5, 0.86 + lift, -3.2], pitch: -8, size: 0.92 },
+  { t, at: land, yaw, pitch: -20, size: 1, stop: true },
+];
 
 /** One hop after another along a line of points, each `long` seconds in the air and `rest` on its feet. Returns the path and the second it ends. */
 function hops(from, spots, { long = 0.22, rest = 0.16, high = 0.12 } = {}) {
-  const path = [];
+  const out = [];
   let t = from;
   spots.forEach(([x, y, z, yaw, wait], i) => {
     const last = i === spots.length - 1;
-    path.push({ t, at: [x, y, z], yaw, stop: true });
+    out.push({ t, at: [x, y, z], yaw, stop: true });
     const gone = wait ?? rest;
-    if (!last) { t += gone; path.push({ t, at: [x, y, z], yaw, stop: true, arc: high }); t += long; }
+    if (!last) { t += gone; out.push({ t, at: [x, y, z], yaw, stop: true, arc: high }); t += long; }
   });
-  return { path, end: t };
+  return { path: out, end: t };
 }
 
-/** A peck: the whole bird tips to the ground about its feet, twice, and stands up. */
-const peck = (t, place, yaw, { deep = 38, times = 2 } = {}) => {
+/** A bow: the whole bird tips forward about its feet, `times` over, and stands up. */
+const bow = (t, place, yaw, { deep = 30, times = 2, each = 0.4 } = {}) => {
   const out = [{ t, at: place, yaw, pitch: 0, stop: true }];
   for (let i = 0; i < times; i += 1) {
-    out.push({ t: t + 0.22 + i * 0.36, at: place, yaw, pitch: deep, stop: true }, { t: t + 0.4 + i * 0.36, at: place, yaw, pitch: i === times - 1 ? 0 : deep * 0.45, stop: true });
+    out.push({ t: t + each * 0.55 + i * each, at: place, yaw, pitch: deep, stop: true }, { t: t + each + i * each, at: place, yaw, pitch: i === times - 1 ? 0 : deep * 0.4, stop: true });
   }
   return out;
 };
 
-/** The sparrow: round the rim of the bath, in, a good shake with the drops flying, and out on the rim again. */
-const RIM = 0.35;
-const onRim = (degrees, y = bath.rim) => [bath.x + Math.sin((degrees * Math.PI) / 180) * RIM * 1.28, y, bath.z + Math.cos((degrees * Math.PI) / 180) * RIM * 1.28];
-const SHAKE = [3.0, 5.3];
-function sparrow(id) {
-  const wet = [bath.x, bath.water - 0.09, bath.z + 0.04];
-  const path = [
-    { t: 0, at: onRim(105), yaw: 20, stop: true },
-    { t: 0.35, at: onRim(105), yaw: 20, stop: true, arc: 0.13 },
-    { t: 0.6, at: onRim(66), yaw: -30, stop: true },
-    { t: 0.85, at: onRim(66), yaw: -30, stop: true, arc: 0.13 },
-    { t: 1.1, at: onRim(28), yaw: 30, stop: true },
-    { t: 1.9, at: onRim(28), yaw: 55, stop: true },
-    { t: 2.35, at: onRim(28), yaw: 160, stop: true, arc: 0.2 },
-    { t: 2.7, at: wet, yaw: 60, stop: true },
-    { t: 3.1, at: wet, yaw: 50, pitch: 16, stop: true },
-    { t: 3.7, at: wet, yaw: 70, pitch: -8, stop: true },
-    { t: 4.4, at: wet, yaw: 40, pitch: 18, stop: true },
-    { t: 5.2, at: wet, yaw: 62, pitch: 0, stop: true },
-    { t: 5.7, at: wet, yaw: 62, stop: true, arc: 0.22 },
-    { t: 6.05, at: onRim(28), yaw: 30, stop: true },
-    { t: 7.6, at: onRim(28), yaw: -35, stop: true },
-    { t: 8.2, at: onRim(28), yaw: -35, stop: true, arc: 0.13 },
-    { t: 8.45, at: onRim(66), yaw: 30, stop: true },
-    { t: 9.2, at: onRim(66), yaw: 30, stop: true, arc: 0.13 },
-    { t: 9.45, at: onRim(105), yaw: 20, stop: true },
-    { t: 10, at: onRim(105), yaw: 20, stop: true },
-  ];
-  return [
-    bird(id, 'sparrow', { loop: [0, 10], path, calls: 5.0 }, { sound: 'sparrow.mp3', flex: { kind: 'shake', from: 0, to: 0.08, amount: 13, period: 0.13, during: SHAKE.join(' '), every: 10 } }),
-    water(`${id}Drops`, 'splash', { during: SHAKE.join(' '), loop: '0 10', drops: 40, size: 0.026, high: 0.34, wide: 0.62, fall: 0.06, rings: 3, across: 0.85, seed: 5 }, bath.x, bath.water + 0.004, bath.z),
-  ];
-}
+/** A bird at home in the tree: one place, one quiet move, smaller, and drawn paler. */
+const atHome = (id, kind, place, yaw, wash, { move = 'rest', more = {} } = {}) => bird(id, kind, {
+  path: [{ t: 0, at: place, yaw, stop: true }],
+  ...(MOVES[kind]?.[move] ? { play: [{ t: 0, move }] } : {}),
+  wash, ...more,
+}, { grow: back(kind) });
 
-/** A second sparrow on the ground by the bath, hopping and pecking. */
-function groundSparrow(id, x, z, late) {
-  const a = hops(0, [[x, 0, z, 60], [x + 0.2, 0, z + 0.08, 60], [x + 0.4, 0, z + 0.1, 70]], { high: 0.1 });
-  const p1 = peck(a.end + 0.2, [x + 0.4, 0, z + 0.1], 70, { deep: 42 });
-  const t1 = p1.at(-1).t + 0.9;
-  const b = hops(t1, [[x + 0.4, 0, z + 0.1, -110], [x + 0.2, 0, z + 0.08, -100], [x, 0, z, -100]], { high: 0.1 });
-  const p2 = peck(b.end + 0.3, [x, 0, z], -100, { deep: 42 });
-  const end = p2.at(-1).t + 1.1;
-  const path = [...a.path, ...p1, { t: t1 - 0.5, at: [x + 0.4, 0, z + 0.1], yaw: 70, stop: true }, ...b.path, ...p2, { t: end - 0.4, at: [x, 0, z], yaw: -100, stop: true }, { t: end, at: [x, 0, z], yaw: 60, stop: true }];
-  return bird(id, 'sparrow', { loop: [0, end], path: path.map((p) => ({ ...p, t: p.t + 0 })) }, { grow: late ? 0.9 : 1 });
-}
-
-/** A pigeon on the ground: pecks, turns, walks a few steps with its head going, and pecks again. */
-function pigeon(id, [x, z], { yaw = 0, walk = [0.3, 0.1], lead = 0, grow = 1 } = {}) {
-  const from = [x, 0, z], to = [x + walk[0], 0, z + walk[1]];
-  const way = (Math.atan2(walk[0], walk[1]) * 180) / Math.PI;
-  const part = [
-    ...peck(0.2 + lead, from, yaw, { times: 3, deep: 34 }),
-    { t: 1.9 + lead, at: from, yaw, stop: true }, { t: 2.4 + lead, at: from, yaw: way, stop: true },
-    { t: 3.6 + lead, at: to, yaw: way, stop: true },
-    ...peck(3.9 + lead, to, way + 18, { times: 2, deep: 34 }),
-    { t: 5.3 + lead, at: to, yaw: way + 18, stop: true }, { t: 6 + lead, at: to, yaw: way - 180, stop: true },
-    { t: 7.2 + lead, at: from, yaw: way - 180, stop: true }, { t: 8 + lead, at: from, yaw: yaw - 360 * Math.round((yaw - way + 180) / 360), stop: true },
-  ];
-  const path = lead > 0 ? [{ t: 0, at: from, yaw, stop: true }, ...part] : [{ t: 0, at: from, yaw, stop: true }, ...part];
-  return bird(id, 'pigeon', { loop: [0, 8 + lead + 0.4], path: [...path, { ...path.at(-1), t: 8 + lead + 0.4 }], play: [{ t: 0, move: 'strut' }] }, { grow });
-}
-
-/** The pigeon that is named: it looks at the child, then struts round in a ring and bows, as a pigeon does to be seen. */
-function proudPigeon(id) {
-  const c = [feed.x, 0, feed.z];
-  const path = [
-    { t: 0, at: [c[0] - 0.25, 0, c[2] - 0.1], yaw: 62, stop: true },
-    { t: 1.1, at: [c[0] + 0.05, 0, c[2] + 0.08], yaw: 40, stop: true },
-    { t: 1.8, at: [c[0] + 0.05, 0, c[2] + 0.08], yaw: 28, stop: true },
-  ];
-  // Round on the spot in eight small turns, a bow with each.
-  for (let i = 1; i <= 8; i += 1) {
-    const t = 1.8 + i * 0.42;
-    path.push({ t: t - 0.2, at: [c[0] + 0.05 + Math.sin(i * 0.78) * 0.06, 0, c[2] + 0.08], yaw: 28 + i * 45 - 22, pitch: 12 }, { t, at: [c[0] + 0.05, 0, c[2] + 0.08], yaw: 28 + i * 45, pitch: -2 });
-  }
-  const spot = [c[0] + 0.05, 0, c[2] + 0.08];
-  path.push({ t: 5.8, at: spot, yaw: 388, stop: true }, ...peck(6.2, spot, 388, { times: 3, deep: 34 }), { t: 8.6, at: spot, yaw: 388, stop: true }, { t: 9.6, at: [c[0] - 0.25, 0, c[2] - 0.1], yaw: 422, stop: true }, { t: 10, at: [c[0] - 0.25, 0, c[2] - 0.1], yaw: 422, stop: true });
-  return bird(id, 'pigeon', { loop: [0, 10], path, play: [{ t: 0, move: 'strut' }], calls: 4.8 }, { sound: 'pigeon.mp3' });
-}
-
-/** The parrot: down on the limb, and then its wings open wide, and beat, and fold: that is the bright feathers. */
-const PARROT_UP = -0.41 * MODEL.parrot[1]; // its feet are this far over the foot of the model: its long tail hangs below the limb
-function parrot(id, call = true) {
-  const on = [B[0], B[1] + PARROT_UP, B[2]];
-  return bird(id, 'parrot', {
-    loop: [1.7, 9.2],
+/**
+ * The crow: in from the right, down on the bough as it is named; then it caws,
+ * turns about with a hop, and caws the other way. It is a black bird, and a
+ * black bird drawn this big is a black hole unless light is put on it: its own
+ * picture is drawn brighter, its feathers are given a gloss, and the sky draws
+ * a blue line round it (plumage.js).
+ */
+const CROW_LOOK = { tint: [1.45, 1.45, 1.62], plumage: { gloss: 0.42, rim: { color: '#bcd6ff', amount: 0.14, power: 3.2 } } };
+function crow(id) {
+  const on = PERCH, off = [on[0] + 0.1, on[1], on[2]];
+  return bird(id, 'crow', {
+    loop: [1.9, 10.9],
     path: [
-      { t: 0, at: [2.3, 2.2 + PARROT_UP, -4.8], yaw: -70, pitch: 10 },
-      { t: 0.6, at: [1.2, 1.85 + PARROT_UP, -3.9], yaw: -55, pitch: 0 },
-      { t: 1.15, at: on, yaw: -34, pitch: -14, stop: true },
-      { t: 1.6, at: on, yaw: -20, stop: true },
-      { t: 1.7, at: on, yaw: -20, stop: true },
-      { t: 2.1, at: on, yaw: 0, pitch: -6, stop: true },
-      { t: 4.1, at: on, yaw: 0, pitch: -6, stop: true },
-      { t: 4.7, at: on, yaw: 24, stop: true },
-      { t: 6.4, at: on, yaw: 24, stop: true },
-      { t: 7.2, at: on, yaw: -28, stop: true },
-      { t: 8.6, at: on, yaw: -28, stop: true },
-      { t: 9.2, at: on, yaw: -20, stop: true },
+      ...flyIn(on, { t: 1.3 }),
+      { t: 1.65, at: on, yaw: -40, stop: true },
+      { t: 1.9, at: on, yaw: -38, stop: true },
+      { t: 3.25, at: on, yaw: -36, stop: true },
+      { t: 3.6, at: on, yaw: 40, stop: true },
+      { t: 6.4, at: on, yaw: 36, stop: true, arc: 0.16 },
+      { t: 6.75, at: off, yaw: -44, stop: true },
+      { t: 10.3, at: off, yaw: -40, stop: true, arc: 0.16 },
+      { t: 10.65, at: on, yaw: -38, stop: true },
+      { t: 10.9, at: on, yaw: -38, stop: true },
     ],
     play: [
-      { t: 0, move: 'fly' }, { t: 1.05, move: 'fold', fade: 0.15 }, { t: 1.6, move: 'sit', fade: 0.2 },
-      { t: 1.9, move: 'open', fade: 0.2 }, { t: 2.8, move: 'beat', fade: 0.15 }, { t: 4.0, move: 'fold', fade: 0.3 }, { t: 4.7, move: 'sit', fade: 0.3 },
+      { t: 0, move: 'fly' }, { t: 0.8, move: 'glide', fade: 0.2 }, { t: 1.2, move: 'look', fade: 0.4 },
+      { t: 4.3, move: 'caw' }, { t: 6.0, move: 'look' }, { t: 8.0, move: 'caw' }, { t: 9.6, move: 'look' },
     ],
-    ...(call ? { calls: 4.9 } : {}),
-  }, call ? { sound: 'parrot.mp3' } : {});
-}
-
-/** The hen: on her nest as she is named; then up, over the rim and off to one side, and there are her eggs. */
-function hen(id) {
-  const on = [nest.x, 0.05, nest.z], rim = [nest.x - 0.42, 0.3, nest.z + 0.14], off = [nest.x - 0.95, 0, nest.z + 0.2];
-  return bird(id, 'hen', {
-    loop: [3.9, 13.9],
-    path: [
-      { t: 0, at: on, yaw: -38, stop: true },
-      { t: 1.35, at: on, yaw: -46, stop: true },
-      { t: 1.85, at: [on[0], 0.26, on[2]], yaw: -62, stop: true, arc: 0.06 },
-      { t: 2.35, at: rim, yaw: -74, arc: 0.04 },
-      { t: 3.2, at: off, yaw: -66, stop: true },
-      { t: 3.9, at: off, yaw: 34, stop: true },
-      { t: 13.9, at: off, yaw: 34, stop: true },
-    ],
-    play: [{ t: 0, move: 'sit' }, { t: 1.75, move: 'walk', fade: 0.2 }, { t: 3.75, move: 'peck', fade: 0.4 }],
-    calls: 4.6,
-  }, { sound: 'hen.mp3' });
-}
-/** The hen at home on her nest, for the hello. */
-const sittingHen = (id) => bird(id, 'hen', { path: [{ t: 0, at: [nest.x, 0.05, nest.z], yaw: -38, stop: true }], play: [{ t: 0, move: 'sit' }] });
-/** The nest and the three eggs in it: they are under her from the start, and seen when she gets up. */
-const eggs = (key) => [
-  { id: `nest${key}`, model: 'realnest', position: at(nest.x, 0, nest.z), rotation: '0 25 0', scale: at(nest.grow, nest.grow, nest.grow), contact: true },
-  ...[[-0.1, 0.07, 18, 64], [0.1, 0.09, -30, 70], [0, -0.08, 75, 60]].map(([dx, dz, turn, tip], i) => ({
-    id: `egg${key}${i + 1}`, model: 'realegg', position: at(nest.x + dx, nest.floor, nest.z + dz), rotation: `${tip} ${turn} 0`, scale: '2.3 2.3 2.3', contact: false,
-  })),
-];
-/** Her chicks, by the nest, hopping to her when she is down. */
-function chick(id, x, z, late) {
-  const to = [nest.x - 0.62 + late * 0.2, 0, nest.z + 0.5 + late * 0.06];
-  const spots = Array.from({ length: 6 }, (_, i) => [x + ((to[0] - x) * i) / 5, 0, z + ((to[2] - z) * i) / 5, -80 + i * 8]);
-  const go = hops(2.9 + late, spots, { long: 0.16, rest: 0.1, high: 0.05 });
-  return bird(id, 'chick', { path: [{ t: 0, at: [x, 0, z], yaw: -55 + late * 60, stop: true }, { t: 2.6 + late, at: [x, 0, z], yaw: -55 + late * 60, stop: true }, ...go.path, { t: go.end + 0.5, at: to, yaw: -120 + late * 90, stop: true }], play: [{ t: 0, move: 'cheep' }] });
+    calls: 4.4,
+    ...CROW_LOOK,
+  }, { sound: 'crow.mp3' });
 }
 
 /**
- * The owl: it sits quite still on the limb, and only its head goes round.
- * (The scan was made looking over its left shoulder: a head turned by -65 is
- * looking at the child.)
+ * The sparrow: down on the bough, three quick hops along it, a fluff of its
+ * feathers and a peck: a little bird, and never still.
+ *
+ * The scan looks along its own +x and not at the child, with its head turned
+ * back over its right shoulder. So its turns are counted from there
+ * (`facing`: 0 is at the child, 90 to the child's right), a bow is a `roll`,
+ * and it is kept turned a little away, where its face looks out at the child
+ * over its shoulder: seen from the front its face is hidden.
  */
-function owl(id) {
-  return bird(id, 'owl', {
-    path: [{ t: 0, at: [B[0], B[1] - 0.13, B[2]], yaw: 20, stop: true }],
-    bob: { high: 0.004, every: 3.4 },
-    calls: 4.9,
-  }, { sound: 'owl.mp3', flex: { kind: 'head', from: 0.28, to: 0.35, at: '-0.052 0.067', tint: '1.35 1.35 1.4', looks: '0 -65, 1.5 -108, 2.5 -15, 3.7 -65, 5.2 -100, 6.2 -25, 7.6 -65', every: 9 } });
+const FLUFF = [2.9, 3.7];
+const facing = (turn) => turn - 90;
+function sparrow(id) {
+  const L = nearAt(-0.94), M = nearAt(-0.72), R = nearAt(-0.5);
+  const dip = (list) => list.map(({ pitch, ...p }) => ({ ...p, roll: -(pitch ?? 0) }));
+  const along = (from) => hops(from, [[...L, facing(102)], [...M, facing(106)], [...R, facing(120), 0.3]], { high: 0.2 });
+  const first = along(1.3);
+  const t1 = first.end;
+  const there = hops(6.2, [[...R, facing(128)], [...M, facing(118)], [...L, facing(110), 0.5]], { high: 0.2 });
+  const again = along(there.end + 1.0);
+  const end = again.end + 0.4;
+  const path = [
+    ...flyIn(L, { t: 1.1, yaw: facing(102) }).map((p) => ({ ...p, pitch: 0 })),
+    ...first.path,
+    { t: t1 + 0.35, at: R, yaw: facing(125), stop: true },
+    { t: FLUFF[0], at: R, yaw: facing(125), stop: true },
+    { t: FLUFF[1], at: R, yaw: facing(125), stop: true },
+    ...dip(bow(4.0, R, facing(125), { deep: 30, times: 1, each: 0.36 })),
+    { t: 5.6, at: R, yaw: facing(128), stop: true },
+    ...there.path,
+    ...dip(bow(there.end + 0.15, L, facing(110), { deep: 30, times: 2, each: 0.34 })),
+    ...again.path,
+    { t: end, at: R, yaw: facing(125), stop: true },
+  ];
+  return bird(id, 'sparrow', { nose: -90, loop: [round(t1 + 0.35), round(end)], path, calls: 4.6 }, {
+    sound: 'sparrow.mp3',
+    flex: { kind: 'shake', from: 0, to: 0.08, amount: 13, period: 0.13, during: FLUFF.join(' '), every: round(end - t1 - 0.35) },
+  });
 }
 
-/** The duck: on the lake, across in front of the child, tail up to feed, and round again. */
-const AFLOAT = lake.level - 0.1 * MODEL.duck[1];
+/**
+ * The pigeon: comes down on the bough, struts to its end with its head going
+ * and bows to the child; then along the bough and back again, a bow at each
+ * end. It is always seen from the side or three-quarters on, where a pigeon is
+ * a round grey bird: straight on it is a thin shape, so it only turns through
+ * that.
+ */
+function pigeon(id) {
+  const a = nearAt(-0.3), on = PERCH, far = nearAt(-0.72);
+  const path = [
+    ...flyIn(a, { t: 1.15, yaw: -72 }).map((p, i) => (i === 2 ? { ...p, pitch: 0 } : { ...p, pitch: 8 })),
+    { t: 1.8, at: on, yaw: -76, stop: true },
+    { t: 2.15, at: on, yaw: 38, stop: true },
+    ...bow(2.4, on, 38, { deep: 22, times: 3, each: 0.5 }),
+    { t: 4.3, at: on, yaw: 38, stop: true },
+    { t: 4.6, at: on, yaw: -74, stop: true },
+    { t: 5.9, at: far, yaw: -76, stop: true },
+    // At the far end it turns back to the child before it bows: bowing the other way put its head too far to the left.
+    { t: 6.2, at: far, yaw: 38, stop: true },
+    ...bow(6.3, far, 38, { deep: 22, times: 2, each: 0.5 }),
+    { t: 7.5, at: far, yaw: 38, stop: true },
+    { t: 7.8, at: far, yaw: 76, stop: true },
+    { t: 9.1, at: on, yaw: 76, stop: true },
+    { t: 9.4, at: on, yaw: 38, stop: true },
+    ...bow(9.5, on, 38, { deep: 22, times: 2, each: 0.5 }),
+    { t: 10.6, at: on, yaw: 38, stop: true },
+  ];
+  return bird(id, 'pigeon', {
+    loop: [4.3, 10.6], path,
+    play: [{ t: 0, move: 'rest' }, { t: 1.1, move: 'strut', fade: 0.15 }],
+    calls: 4.6,
+  }, { sound: 'pigeon.mp3' });
+}
+
+/** The parrot: down on the bough, and then its wings open wide, and beat, and fold: that is the bright feathers. */
+/** The coat of the green parakeet every child here calls a parrot, on a model photographed blue and gold: where its upper beak and its face are, in the model's own space (plumage.js). */
+const PARROT_LOOK = { plumage: { green: { beak: [0.142, 0.268, 0, 0.034], head: [0.095, 0.29, 0, 0.075] } } };
+const PARROT_UP = -0.41 * MODEL.parrot[1]; // its feet are this far over the foot of the model: its long tail hangs below the bough
+const parrotOn = (place, grow = 1) => [place[0], place[1] + PARROT_UP * grow, place[2]];
+function parrot(id) {
+  const on = parrotOn(PERCH);
+  return bird(id, 'parrot', {
+    loop: [1.7, 9.2],
+    path: [
+      // A quarter of a metre higher on the way in, because its tail is long and the pond is under it; and smaller, so that its wings stay under the name.
+      ...flyIn(on, { t: 1.2, yaw: -34, lift: PARROT_UP }).map((p, i) => (i < 2 ? { ...p, at: [p.at[0], p.at[1] + 0.25, p.at[2]], size: round(p.size * 0.85) } : p)),
+      { t: 1.6, at: on, yaw: -28, stop: true },
+      { t: 1.7, at: on, yaw: -28, stop: true },
+      { t: 2.1, at: on, yaw: 36, pitch: -6, stop: true },
+      { t: 4.1, at: on, yaw: 36, pitch: -6, stop: true },
+      { t: 4.7, at: on, yaw: 34, stop: true },
+      { t: 6.4, at: on, yaw: 34, stop: true },
+      { t: 7.2, at: on, yaw: -30, stop: true },
+      { t: 8.6, at: on, yaw: -30, stop: true },
+      { t: 9.2, at: on, yaw: -28, stop: true },
+    ],
+    play: [
+      { t: 0, move: 'come' }, { t: 1.1, move: 'fold', fade: 0.15 }, { t: 1.6, move: 'sit', fade: 0.2 },
+      { t: 1.9, move: 'open', fade: 0.2 }, { t: 2.8, move: 'beat', fade: 0.15 }, { t: 4.0, move: 'fold', fade: 0.3 }, { t: 4.7, move: 'sit', fade: 0.3 },
+    ],
+    calls: 4.9,
+    ...PARROT_LOOK,
+  }, { sound: 'parrot.mp3' });
+}
+
+/**
+ * The hen: on her nest as she is named, big and close; then up she gets with a
+ * hop onto the rim at the side away from the name, and there are her three
+ * eggs. She stays bent over them, looking: standing up straight she would be
+ * taller than the picture.
+ */
+const HEN_ON = [NEST.x, TURF + 0.08, NEST.z];
+function hen(id) {
+  const k = NEST.grow / 3.25;
+  const on = HEN_ON, up = [NEST.x - 0.12, TURF + 0.38 * k, NEST.z - 0.02], rim = [NEST.x - 0.56 * k, TURF + 0.31 * k, NEST.z - 0.12];
+  return bird(id, 'hen', {
+    loop: [3.9, 13.9],
+    path: [
+      { t: 0, at: on, yaw: 30, stop: true },
+      { t: 1.35, at: on, yaw: 24, stop: true },
+      // She steps off sideways, still turned to the child: side on, her neck reaches into the leaves at the foot of the bough.
+      { t: 1.85, at: up, yaw: 36, stop: true, arc: 0.08 },
+      { t: 2.5, at: rim, yaw: 44, stop: true },
+      { t: 3.2, at: rim, yaw: 48, stop: true },
+      { t: 3.9, at: rim, yaw: 48, stop: true },
+      { t: 13.9, at: rim, yaw: 48, stop: true },
+    ],
+    play: [{ t: 0, move: 'sit' }, { t: 1.5, move: 'peck', fade: 0.45 }],
+    calls: 4.6,
+  }, { sound: 'hen.mp3' });
+}
+/** The nest and the three eggs in it: they are under her from the start, and seen when she gets up. */
+const nest = () => [
+  { id: 'nest', model: 'realnest', position: at(NEST.x, TURF - 0.01, NEST.z), rotation: '0 25 0', scale: at(NEST.grow, NEST.grow, NEST.grow), contact: false },
+  built('eggs', 'birdeggs', { size: 0.195, glow: 0.3 }, NEST.x + 0.02, TURF + NEST.floor, NEST.z + 0.05),
+];
+/** Afterwards: a small hen sitting on a small nest of her own, on the turf under the bough. */
+const henHome = (id, wash) => {
+  const k = NEST_HOME.grow;
+  return [
+    atHome(id, 'hen', [NEST_HOME.x, TURF + 0.035, NEST_HOME.z], 32, wash, { move: 'sit' }),
+    { id: `${id}Nest`, model: 'realnest', position: at(NEST_HOME.x, TURF - 0.01, NEST_HOME.z), rotation: '0 25 0', scale: at(k, k, k), contact: false, perform: tidy({ path: [{ t: 0, at: [NEST_HOME.x, TURF - 0.01, NEST_HOME.z], yaw: 25, stop: true }], wash }) },
+  ];
+};
+
+/**
+ * The owl: it comes down without a sound, sits quite still on the bough, and
+ * only its head goes round. The scan was made looking back over its shoulder,
+ * so it sits half turned away and its face looks over its shoulder at the
+ * child, as owls do. Its head turns a little either way from there and no
+ * more: the skin has no bones, and a wide turn drags the shoulder round too.
+ */
+/** The scan stands on a block of wood: the owl's feet are this far over the foot of the model, and the block under them is not drawn (plumage.js `cut`, in the scan's own space). */
+const OWL_CUT = { cut: [0.0482, 0.8749, 0.4818, -0.0786] };
+const OWL_UP = -0.076 * MODEL.owl[1];
+const owlOn = (place, grow = 1) => [place[0], place[1] + OWL_UP * grow, place[2]];
+function owl(id) {
+  const on = owlOn(PERCH);
+  return bird(id, 'owl', {
+    path: [
+      ...flyIn(on, { t: 1.15, yaw: -40 }).map((p, i) => (i === 2 ? { ...p, pitch: 0 } : { ...p, pitch: 12 })),
+      { t: 1.6, at: on, yaw: -40, stop: true },
+    ],
+    bob: { high: 0.006, every: 3.4 },
+    calls: 4.9,
+    // The moon is behind it, up and to the right: a line of its light along that side of the owl.
+    plumage: { ...OWL_CUT, rim: { color: '#eaf2ff', amount: 1.5, power: 1.7, from: [0.75, 0.66] } },
+  }, { sound: 'owl.mp3', flex: { kind: 'head', from: 0.28, to: 0.35, at: '-0.052 0.067', tint: '1.3 1.32 1.42', looks: '0 -12, 1.7 -12, 2.6 24, 3.5 -30, 4.5 -12, 6.0 28, 7.0 -28, 8.2 -12', every: 9 } });
+}
+
+/** The duck: round the pond in front of the child, tail up to feed, and round again. */
+const AFLOAT = WATER - 0.1 * MODEL.duck[1];
 const DUCK_UP = [5.1, 7.0];
-function duck(id, call = true) {
-  const y = AFLOAT;
+function duck(id) {
+  const y = AFLOAT, x = SWIM.x - 0.4, mid = [x + 0.05, y, SWIM.z], dip = [x + 0.1, AFLOAT + 0.124 * MODEL.duck[1], SWIM.z];
   return bird(id, 'duck', {
     loop: [0, 13.2],
-    bank: 0.35,
-    bob: { high: 0.012, every: 1.5 },
+    bank: 0.3,
+    bob: { high: 0.016, every: 1.5 },
     path: [
-      { t: 0, at: [0.1, y, -5.9] },
-      { t: 1.4, at: [0.95, y, -5.15] },
-      { t: 2.8, at: [1.95, y, -5.0] },
-      { t: 4.1, at: [2.6, y, -5.7], },
-      { t: 4.9, at: [2.15, y, -6.3], yaw: 250, stop: true },
-      { t: 5.35, at: [2.05, lake.level + 0.06, -6.35], yaw: 250, pitch: 82, stop: true },
-      { t: 5.75, at: [2.05, lake.level + 0.09, -6.35], yaw: 243, pitch: 74, stop: true },
-      { t: 6.15, at: [2.05, lake.level + 0.05, -6.35], yaw: 257, pitch: 84, stop: true },
-      { t: 6.55, at: [2.05, lake.level + 0.09, -6.35], yaw: 250, pitch: 76, stop: true },
-      { t: 7.0, at: [2.0, y, -6.36], yaw: 250, stop: true },
-      { t: 8.2, at: [1.1, y, -6.9], yaw: 246 },
-      { t: 10.2, at: [-0.5, y, -7.4], yaw: 280 },
-      { t: 11.9, at: [-0.8, y, -6.7], yaw: 395 },
-      { t: 13.2, at: [0.1, y, -5.9] },
+      { t: 0, at: [x + 0.9, y, SWIM.z - 0.2], yaw: -84 },
+      { t: 1.3, at: [x + 0.35, y, SWIM.z - 0.1], yaw: -72 },
+      { t: 2.3, at: [x + 0.05, y, SWIM.z + 0.04], yaw: -35 },
+      { t: 3.6, at: [x, y, SWIM.z + 0.1], yaw: 40 },
+      { t: 4.8, at: mid, yaw: 62, stop: true },
+      { t: 5.35, at: dip, yaw: 62, pitch: 80, stop: true },
+      { t: 5.75, at: [dip[0], dip[1] + 0.04, dip[2]], yaw: 56, pitch: 72, stop: true },
+      { t: 6.15, at: dip, yaw: 68, pitch: 82, stop: true },
+      { t: 6.55, at: [dip[0], dip[1] + 0.04, dip[2]], yaw: 62, pitch: 74, stop: true },
+      { t: 7.0, at: mid, yaw: 56, stop: true },
+      { t: 8.6, at: [x + 0.5, y, SWIM.z - 0.02], yaw: 84 },
+      { t: 10.0, at: [x + 0.9, y, SWIM.z - 0.3], yaw: 30 },
+      { t: 11.4, at: [x + 1.0, y, SWIM.z - 0.5], yaw: -50 },
+      { t: 13.2, at: [x + 0.9, y, SWIM.z - 0.2], yaw: -84 },
     ],
     play: [{ t: 0, move: 'paddle' }],
-    ...(call ? { calls: 7.1 } : {}),
-  }, call ? { sound: 'duck.mp3' } : {});
+    calls: 7.1,
+  }, { sound: 'duck.mp3' });
 }
-const duckWater = (id) => [
-  water(`${id}Wake`, 'wake', { of: id, level: lake.level, every: 0.34, life: 3.2, from: 0.5, to: 2.5 }),
-  water(`${id}Dip`, 'splash', { during: `${DUCK_UP[0]} ${DUCK_UP[0]}`, loop: '0 13.2', drops: 26, size: 0.035, high: 0.35, wide: 0.5, rings: 4, across: 1.9, seed: 9 }, 2.05, lake.level, -6.35),
-];
+const rings = (id, of, small = 1.0, large = 3.0) => built(id, 'pondrings', { of, level: WATER, within: `${n3(POND.x0 + 0.02)} ${n3(POND.x1 - 0.02)} ${n3(POND.front - 0.02)} ${n3(POND.back + 0.02)}`, count: 4, life: 2.4, small, large });
 
-/** The eagle: past the child close enough to feel, and then up, and up, going round. */
+/**
+ * The eagle: it stoops from high on the right, down under the name to the
+ * water in front of the child, and hangs there on its great wings while it is
+ * named, as big as the child; then up it goes, and round and round high in
+ * the sky beside its name, small and far: the one bird that never lands. (The
+ * model looks backwards along its own length: a `yaw` given to it is a half
+ * turn more than the way it faces, and a `pitch` lifts its head.) Its ring is
+ * no higher than a child looks up without tipping the head back, and it goes
+ * and comes back to the right of the name, never across it.
+ */
+const SKY = { x: 10.6, y: 6.9, z: -13.8, wide: 0.4, deep: 0.35 };
+const ringAt = (ring, a) => [ring.x + Math.cos(a) * ring.wide, ring.y, ring.z + Math.sin(a) * ring.deep];
 function eagle(id) {
-  const top = { x: -1.5, y: 14.5, z: -25, r: 6.5 };
-  const ring = (a) => [top.x + Math.cos(a) * top.r, top.y, top.z + Math.sin(a) * top.r];
-  const path = [
-    { t: 0, at: [-3.6, 2.5, -6.2] },
-    { t: 1.0, at: [-0.7, 2.0, -4.6] },
-    { t: 1.9, at: [2.0, 2.6, -5.4] },
-    { t: 3.0, at: [4.4, 4.8, -10] },
-    { t: 4.2, at: [3.4, 8.2, -16.4] },
-    { t: 5.4, at: [-0.5, 11.2, -18.6] },
+  const hang = [0.3, 0.4, -2.3];
+  const STEPS = 12, LAP = 8, FROM = 4.6, start = 0, FAR = 0.82;
+  const way = [
+    { t: 0, at: ringAt(SKY, start), size: FAR },
+    { t: 0.5, at: [6.2, 2.7, -8.4], size: 0.92 },
+    { t: 0.95, at: [2.0, 0.9, -4.4], size: 1 },
+    { t: 1.3, at: hang, yaw: 150, pitch: 22, stop: true },
+    { t: 1.9, at: [hang[0], hang[1] + 0.07, hang[2]], yaw: 156, pitch: 24, stop: true },
+    { t: 2.6, at: hang, yaw: 150, pitch: 20, stop: true },
+    // Away low over the water to the right first, and only then up: a wing lifted in the turn would cross its name.
+    { t: 3.15, at: [2.7, 0.85, -3.7], size: 0.98 },
+    { t: 3.75, at: [6.6, 2.4, -7.8], size: 0.94 },
   ];
-  // Round its circle overhead, a wide slow turn to the left.
-  const STEPS = 12, LAP = 11;
-  for (let i = 0; i <= STEPS; i += 1) path.push({ t: 6.8 + (i / STEPS) * LAP, at: ring(1.9 + (i / STEPS) * Math.PI * 2) });
+  // Round its ring, high over the far end of the pond: a wide slow turn.
+  for (let i = 0; i <= STEPS; i += 1) way.push({ t: FROM + (i / STEPS) * LAP, at: ringAt(SKY, start + (i / STEPS) * Math.PI * 2), size: FAR });
   return bird(id, 'eagle', {
-    loop: [6.8, 6.8 + LAP], nose: 180, bank: -0.9, climb: -0.6, path,
+    loop: [FROM, FROM + LAP], nose: 180, bank: -0.12, climb: -0.5, path: way,
     play: [
-      { t: 0, move: 'fly' }, { t: 0.9, move: 'soar', fade: 0.35 }, { t: 1.9, move: 'fly', fade: 0.35 }, { t: 5.6, move: 'soar', fade: 0.5 },
-      { t: 10.4, move: 'fly', fade: 0.5 }, { t: 12.7, move: 'soar', fade: 0.5 },
+      { t: 0, move: 'soar' }, { t: 1.1, move: 'hover', fade: 0.25 }, { t: 3.5, move: 'fly', fade: 0.3 }, { t: 5.4, move: 'soar', fade: 0.5 }, { t: 7.6, move: 'fly', fade: 0.5 }, { t: 9.4, move: 'soar', fade: 0.5 }, { t: 11.4, move: 'fly', fade: 0.5 },
     ],
   });
 }
-
-/** Flamingos wading: each stands in the shallows and dips its head in its own time. */
-function flamingo(id, x, z, yaw, from, grow = 1) {
-  const score = { path: [{ t: 0, at: [x, lake.level - 0.2, z], yaw, stop: true }, { t: 5, at: [x, lake.level - 0.2, z], yaw: yaw + 8, stop: true }, { t: 10, at: [x, lake.level - 0.2, z], yaw, stop: true }], loop: [0, 10], play: [{ t: 0, move: 'wade' }] };
-  const made = bird(id, 'flamingo', score, { grow });
-  // Each begins somewhere else in the one movement the model has (it dips its head two seconds in).
-  made.perform.moves = { lead: { clip: 'Animation', from, to: 16, speed: 1, once: true }, wade: { clip: 'Animation', from: 0, to: 16, speed: 1 } };
-  made.perform.loop = undefined;
-  made.perform.path = [{ t: 0, at: made.perform.path[0].at, yaw, stop: true }];
-  made.perform.play = [{ t: 0, move: 'lead' }, { t: round(16 - from), move: 'wade', fade: 0.2 }];
-  return made;
+/** The eagle afterwards: still up there over the far bank, smaller and further off, going round. */
+function eagleHome(id, wash) {
+  const sky = { x: 9.3, y: 2.47, z: -13.8, wide: 0.7, deep: 0.5 };
+  const STEPS = 12, LAP = 12;
+  const way = [];
+  for (let i = 0; i <= STEPS; i += 1) way.push({ t: (i / STEPS) * LAP, at: ringAt(sky, (i / STEPS) * Math.PI * 2) });
+  return bird(id, 'eagle', { loop: [0, LAP], clock: 'lesson', nose: 180, bank: -0.7, path: way, play: [{ t: 0, move: 'soar' }], wash: { ...wash, amount: Math.max(wash.amount, 0.3) } }, { grow: back('eagle') });
 }
-const FLOCK = [['', 1.65, -5.1, -48, 14.3, 1], ['2', 3.6, -5.9, 40, 9.5, 0.94], ['3', 2.5, -7.9, 70, 12.2, 1.03], ['4', 5.3, -6.9, -80, 1.2, 1], ['5', 0.7, -9.0, 55, 4.4, 0.97], ['6', 4.3, -9.2, -30, 7.4, 1.02]];
 
-/** The penguin, on its own shore. All its places are measured from where the child is there. */
-const SEA = { x: 1.3, z: -13.4, radius: 8.5, stretch: 1.9 };
-const PEN = { dive: 6.15, out: 13.2 };
-function penguin(id) {
-  const p = (x, y, z) => [ice.x + x, y, ice.z + z];
-  const w = lake.level - 0.28;
-  return bird(id, 'penguin', {
-    loop: [0, 16.2],
+/** The flamingo: wading through the pond on its long legs, a step at a time. */
+const WADE = POND.bed;
+function flamingo(id) {
+  const x = SWIM.x - 0.7, mid = [x, WADE, SWIM.z - 0.05], by = [x + 0.24, WADE, SWIM.z + 0.08];
+  return bird(id, 'flamingo', {
+    loop: [2.4, 14.4],
     path: [
-      { t: 0, at: p(-1.25, 0, -3.55), yaw: 62 },
-      { t: 1.5, at: p(-0.1, 0, -3.1), yaw: 40, stop: true },
-      { t: 1.85, at: p(-0.1, 0, -3.1), yaw: 0, stop: true },
-      // It flaps as hard as it can, and hops, and comes down again every time.
-      { t: 2.1, at: p(-0.1, 0, -3.1), yaw: 0, stop: true, arc: 0.16 },
-      { t: 2.5, at: p(-0.1, 0, -3.1), yaw: 4, stop: true },
-      { t: 2.7, at: p(-0.1, 0, -3.1), yaw: 4, stop: true, arc: 0.2 },
-      { t: 3.15, at: p(-0.05, 0, -3.1), yaw: -4, stop: true },
-      { t: 3.3, at: p(-0.05, 0, -3.1), yaw: -4, stop: true, arc: 0.13 },
-      { t: 3.65, at: p(-0.05, 0, -3.1), yaw: 0, stop: true },
-      // Never mind. Round to the water, down to the edge, and in.
-      { t: 4.1, at: p(-0.05, 0, -3.1), yaw: 10, stop: true },
-      { t: 4.6, at: p(0.1, 0, -3.15), yaw: 145 },
-      { t: 5.6, at: p(0.75, 0.02, -4.35), yaw: 152, stop: true, arc: 0.5 },
-      { t: PEN.dive, at: p(1.35, w, -5.9), yaw: 155, pitch: 42 },
-      { t: 6.7, at: p(1.75, w - 0.12, -6.9), yaw: 150, pitch: 6 },
-      { t: 7.6, at: p(2.9, w, -7.5), yaw: 75, pitch: 0, arc: 0 },
-      { t: 8.5, at: p(3.7, w, -6.5), yaw: -10 },
-      { t: 9.4, at: p(2.9, w, -5.7), yaw: -95, arc: 0.55 },
-      { t: 10.1, at: p(1.5, w, -5.8), yaw: -95, pitch: 8 },
-      { t: 11.0, at: p(-0.1, w, -6.6), yaw: -115 },
-      { t: 12.0, at: p(-1.6, w, -6.9), yaw: -80 },
-      { t: 12.7, at: p(-2.35, w, -6.1), yaw: 0, arc: 0.55 },
-      { t: PEN.out, at: p(-2.2, 0, -4.3), yaw: 12, stop: true },
-      { t: 13.6, at: p(-2.2, 0, -4.3), yaw: 40, stop: true },
-      { t: 15.4, at: p(-1.6, 0, -3.7), yaw: 60 },
-      { t: 16.2, at: p(-1.25, 0, -3.55), yaw: 62 },
+      { t: 0, at: [x + 0.85, WADE, SWIM.z - 0.3], yaw: -76 },
+      { t: 2.4, at: mid, yaw: -32, stop: true },
+      { t: 3.2, at: mid, yaw: 32, stop: true },
+      { t: 7.4, at: mid, yaw: 38, stop: true },
+      { t: 9.4, at: by, yaw: 80, stop: true },
+      { t: 10.2, at: by, yaw: -34, stop: true },
+      { t: 12.4, at: by, yaw: -40, stop: true },
+      { t: 14.4, at: mid, yaw: -32, stop: true },
     ],
-    play: [
-      { t: 0, move: 'walk' }, { t: 1.5, move: 'stand' }, { t: 1.95, move: 'flap', fade: 0.15 }, { t: 3.7, move: 'stand' },
-      { t: 4.2, move: 'walk' }, { t: 5.6, move: 'swim', fade: 0.25 }, { t: 12.95, move: 'stand', fade: 0.3 }, { t: 13.6, move: 'walk' },
-    ],
+    play: [{ t: 0, move: 'tall' }, { t: 4.6, move: 'wade', fade: 0.6 }],
+    tint: [1, 0.8, 1.28],
   });
 }
 
-/** The shore of ice the penguin is on. It is a lesson thing and not part of the land, so it is only there on the penguin's own step. */
-function iceShore() {
-  const p = (x, y, z) => at(ice.x + x, y, ice.z + z);
-  const still = { contact: false, castShadow: false };
+/** The penguin: in on its floe of ice. It flaps as hard as it can, and hops, and comes down again every time. */
+const FLOE = { x: SWIM.x - 0.6, z: -2.0, high: 0.1 };
+const drift = (y) => [
+  { t: 0, at: [FLOE.x + 0.6, y, FLOE.z - 0.1], stop: true },
+  { t: 1.5, at: [FLOE.x, y, FLOE.z], stop: true },
+];
+function penguin(id) {
+  const y = WATER + FLOE.high - 0.01, on = [FLOE.x, y, FLOE.z];
+  const flap = (t, turn) => [
+    { t, at: on, yaw: turn, stop: true, arc: 0.1 },
+    { t: t + 0.42, at: on, yaw: turn + 4, stop: true },
+    { t: t + 0.6, at: on, yaw: turn + 4, stop: true, arc: 0.13 },
+    { t: t + 1.05, at: on, yaw: turn - 4, stop: true },
+    { t: t + 1.2, at: on, yaw: turn - 4, stop: true, arc: 0.09 },
+    { t: t + 1.55, at: on, yaw: turn, stop: true },
+  ];
+  return bird(id, 'penguin', {
+    loop: [1.9, 13.9],
+    path: [
+      ...drift(y).map((p) => ({ ...p, yaw: -50 })),
+      { t: 1.9, at: on, yaw: -26, stop: true },
+      ...flap(2.1, -26),
+      // Never mind. It looks up at the birds in the tree, and tries once more.
+      { t: 4.2, at: on, yaw: -26, stop: true },
+      { t: 5.6, at: on, yaw: -62, pitch: -14, stop: true },
+      { t: 7.4, at: on, yaw: -62, pitch: -14, stop: true },
+      { t: 8.0, at: on, yaw: 28, pitch: 0, stop: true },
+      ...flap(8.4, 28),
+      { t: 10.4, at: on, yaw: 28, stop: true },
+      { t: 13.9, at: on, yaw: -26, stop: true },
+    ],
+    play: [
+      { t: 0, move: 'stand' }, { t: 1.95, move: 'flap', fade: 0.15 }, { t: 3.75, move: 'stand' },
+      { t: 8.25, move: 'flap', fade: 0.15 }, { t: 10.0, move: 'stand' }, { t: 10.6, move: 'preen', fade: 0.4 },
+    ],
+  });
+}
+/** Its floe: a flat piece of ice on the pond, drifting in with the penguin on it. */
+const floe = (id) => ({
+  ...built(id, 'icebergs', { seed: 3, pieces: `0 0 0 1.0 ${FLOE.high} 0.78 14 f` }, FLOE.x + 0.6, WATER - 0.012, FLOE.z - 0.1),
+  perform: tidy({ path: drift(WATER - 0.012) }),
+});
+
+/** Three birds going over for the hello, under the name and behind the tree: birds are coming. */
+function passing(id, kind, lead, high, move, look = {}) {
+  const y = 1.05 + high, z = -4.7 - high;
+  return bird(id, kind, {
+    loop: [0, 7],
+    path: [
+      { t: 0, at: [6.4 + lead * 1.25, y - 0.2, z], yaw: -90 },
+      { t: 3.5, at: [0.4 + lead * 1.25, y + 0.12, z - 0.1], yaw: -90 },
+      { t: 7, at: [-5.6 + lead * 1.25, y - 0.2, z], yaw: -90 },
+    ],
+    bob: { high: 0.05, every: 1.1 + lead * 0.2 },
+    play: [{ t: 0, move }],
+    ...look,
+  }, { grow: back(kind) * 1.7 });
+}
+
+/* -------------------------------------------------------------- the names -- */
+
+/**
+ * A bird's name: solid letters, and its Hindi on a card under them. One size
+ * for every name, standing still, square to the child, with nothing but the
+ * page behind it, and its first letter always in the same place: beside the
+ * bird on the bough, and over the one in the pond.
+ */
+const NAME = { z: -2.1, word: 2.066, hindi: 1.734, tall: 0.24, card: 0.27, left: 0.263 };
+const CAP_HEIGHT = 0.714; // Noto's cap height, in em: what `letter3d` sizes its letters by
+/** How wide a word is, in metres, at a letter height. */
+const wordWide = (word, tall) => (([...word].reduce((sum, c) => sum + font.glyphs[c].advance / font.unitsPerEm, 0) + SPACING * (word.length - 1)) * tall) / CAP_HEIGHT;
+function sign(key, word, hindi, color, { centre, lift = 0, tall = NAME.tall, card = NAME.card } = {}) {
+  const x = centre ?? NAME.left + wordWide(word, tall) / 2;
   return [
-    { id: 'iceFloor', build: 'snowfloor', ...still, params: { radius: 95, lift: 0.03, sky: 0.5, color: '#f2f8fd' }, position: p(0, 0, 0) },
-    { id: 'iceSea', build: 'waterbody', ...still, params: { shape: 'pond', radius: SEA.radius, stretch: SEA.stretch, color: '#0f4e78', mud: '#e6f4fb', rim: 0.5, trees: 1.2, flow: 0.07 }, position: p(SEA.x, 0.02, SEA.z) },
-    {
-      id: 'iceBlocks', build: 'icebergs', contact: false,
-      params: {
-        seed: 3,
-        pieces: [
-          '-3.2 0 -5.3 1.7 0.95 1.3 20 b', '-4.3 0 -4.3 1.2 0.6 1.1 70 b', '-3.9 0 -5.9 1.1 1.35 1 130 b', '3.6 0 -4.6 1.4 0.65 1.1 40 b', '4.9 0 -5.2 1.9 1.25 1.4 110 b', '5.6 0 -5.6 1.2 1.7 1.1 15 b', '6.3 0 -4.3 1.1 0.5 1 10 b',
-          '-1.8 0.02 -9.8 2.6 0.2 1.9 30 f', '5.2 0.02 -10.4 3.4 0.24 2.4 80 f', '0.6 0.02 -13.8 3.2 0.2 2.2 140 f', '8.6 0.02 -8.6 2.1 0.2 1.6 10 f', '-6.8 0.02 -12 3.6 0.26 2.6 55 f',
-          '-11 0 -25 13 3.4 7 12 b', '-13.5 0 -27 6 8.2 6 50 b', '-8 0 -28 5 5.2 5 100 b', '3.5 0 -30 17 3 7 170 b', '1 0 -31 6.5 9.6 6 20 b', '6.5 0 -31 7 6.2 6 75 b', '17 0 -27 14 3 7 30 b', '20 0 -29 7 7.4 6 110 b', '-27 0 -22 12 5 8 60 b', '31 0 -20 12 4.4 8 100 b',
-          '-12.5 0 -7 4.6 2.4 3.8 25 b', '-14.5 0 -9 3.4 3.8 3 80 b', '16.5 0 -7.5 5 2.6 4 80 b', '18 0 -10 3.4 4.2 3 10 b', '-9 0 6 4 2 3.2 60 b', '10 0 8 4.6 2.4 3.6 10 b',
-        ].join(', '),
-      },
-      position: p(0, 0, 0),
-    },
-    { id: 'iceDrifts', build: 'drifts', contact: false, castShadow: false, params: { count: 22, inner: 7, outer: 34 }, position: p(0, 0.03, 14) },
-    { id: 'iceFlakes', build: 'snowfall', contact: false, castShadow: false, params: { count: 260, radius: 9, speed: 0.4 }, position: p(0, 0, -11.5) },
+    built(`word${key}`, 'letter3d', { char: word, height: tall, depth: 0.07, drop: 0.2, color, float: false, shadow: false, spacing: SPACING }, x, NAME.word + lift, NAME.z),
+    built(`hindi${key}`, 'glyph', { char: hindi, height: card, card: '#fff3b0' }, x, NAME.hindi + lift - (card - NAME.card), NAME.z, { arrive: 'pop' }),
   ];
 }
-const penguinWater = (id) => [
-  water(`${id}Splash`, 'splash', { during: `${PEN.dive - 0.02} ${PEN.dive - 0.02}`, loop: '0 16.2', drops: 110, size: 0.075, high: 1.25, wide: 1.2, rings: 5, across: 3.6, seed: 2 }, ice.x + 1.35, 0.1, ice.z - 5.9),
-  water(`${id}Leap`, 'splash', { during: '10.08 10.08', loop: '0 16.2', drops: 70, size: 0.065, high: 0.8, wide: 0.9, rings: 4, across: 2.8, seed: 7 }, ice.x + 1.5, 0.1, ice.z - 5.8),
-  water(`${id}Out`, 'splash', { during: '12.72 12.72', loop: '0 16.2', drops: 34, size: 0.04, high: 0.5, wide: 0.6, rings: 4, across: 2, seed: 8 }, ice.x - 2.35, 0.1, ice.z - 6.1),
-  water(`${id}Wake`, 'wake', { of: id, level: 0.1, every: 0.3, life: 2.8, from: 0.45, to: 2.4, during: `${PEN.dive} 12.7` }),
-];
 
 /* -------------------------------------------------------------- the steps -- */
 
 /**
- * The ten birds, in the order the lesson says them. The colour of each name
- * is in bird-plan.js. `say` is the line the voice speaks. `sign` moves the
- * name from its usual place (metres), so that it hangs over the bird it names.
+ * The ten birds, in the order the lesson says them. `cast` is the bird being
+ * named and what belongs to it on that step; `home` is the same bird on every
+ * step after, in its own place, paler (`wash` is what it is washed with: the
+ * day's page, or the night's for the owl). `say` is the line the voice speaks.
  */
 const BIRDS = [
-  { id: 'crow', word: 'CROW', hindi: 'कौआ', cast: () => [crow('crow')], say: { en: 'This is a crow. The crow is black.', hi: 'यह कौआ है। कौआ काला होता है।' } },
   {
-    id: 'sparrow', word: 'SPARROW', hindi: 'गौरैया', sign: { x: -0.75, y: -0.25 },
-    cast: () => [...sparrow('sparrow'), groundSparrow('sparrow2', -0.1, -2.75), groundSparrow('sparrow3', 0.7, -3.2, true)],
+    id: 'crow', word: 'CROW', hindi: 'कौआ', cast: () => [crow('crow')],
+    home: (id, wash) => [atHome(id, 'crow', HOME.crow.at, HOME.crow.yaw, wash, { more: { tint: [1.45, 1.45, 1.62] } })],
+    say: { en: 'This is a crow. The crow is black.', hi: 'यह कौआ है। कौआ काला होता है।' },
+  },
+  {
+    id: 'sparrow', word: 'SPARROW', hindi: 'गौरैया', cast: () => [sparrow('sparrow')],
+    home: (id, wash) => [atHome(id, 'sparrow', HOME.sparrow.at, HOME.sparrow.yaw, wash)],
     say: { en: 'This is a sparrow. It is a little bird.', hi: 'यह गौरैया है। यह छोटी चिड़िया है।' },
   },
   {
-    id: 'pigeon', word: 'PIGEON', hindi: 'कबूतर', sign: { x: 0.8, y: -0.85 },
-    cast: () => [
-      { id: 'grain', build: 'grain', contact: false, castShadow: false, params: { count: 90, width: 2.9, depth: 1.1, seed: 4 }, position: at(feed.x, 0.012, feed.z - 0.1) },
-      proudPigeon('pigeon'),
-      pigeon('pigeon2', [-0.35, -3.5], { yaw: 70, walk: [0.28, 0.16], lead: 0.3, grow: 0.95 }),
-      pigeon('pigeon3', [1.6, -3.4], { yaw: -60, walk: [-0.2, 0.22], lead: 0.9, grow: 0.97 }),
-      pigeon('pigeon4', [1.85, -2.75], { yaw: -110, walk: [0.1, -0.3], lead: 0.1, grow: 0.92 }),
-    ],
+    id: 'pigeon', word: 'PIGEON', hindi: 'कबूतर', cast: () => [pigeon('pigeon')],
+    home: (id, wash) => [atHome(id, 'pigeon', HOME.pigeon.at, HOME.pigeon.yaw, wash)],
     say: { en: 'This is a pigeon. The pigeon is grey.', hi: 'यह कबूतर है। कबूतर सलेटी रंग का होता है।' },
   },
-  { id: 'parrot', word: 'PARROT', hindi: 'तोता', cast: () => [parrot('parrot')], say: { en: 'This is a parrot. The parrot has bright feathers.', hi: 'यह तोता है। तोते के पंख रंग-बिरंगे हैं।' } },
   {
-    id: 'hen', word: 'HEN', hindi: 'मुर्गी', sign: { x: 1.5, y: -0.85 },
-    cast: () => [hen('hen'), ...eggs(''), chick('chick1', nest.x + 0.15, nest.z + 0.62, 0), chick('chick2', nest.x + 0.6, nest.z + 0.42, 0.5)],
+    id: 'parrot', word: 'PARROT', hindi: 'तोता', cast: () => [parrot('parrot')],
+    home: (id, wash) => [atHome(id, 'parrot', parrotOn(HOME.parrot.at, back('parrot')), HOME.parrot.yaw, wash, { more: PARROT_LOOK })],
+    say: { en: 'This is a parrot. The parrot has bright feathers.', hi: 'यह तोता है। तोते के पंख रंग-बिरंगे हैं।' },
+  },
+  {
+    id: 'hen', word: 'HEN', hindi: 'मुर्गी', cast: () => [hen('hen'), ...nest()],
+    home: (id, wash) => henHome(id, wash),
     say: { en: 'This is a hen. The hen lays eggs.', hi: 'यह मुर्गी है। मुर्गी अंडे देती है।' },
   },
   {
-    id: 'owl', word: 'OWL', hindi: 'उल्लू', sign: { y: 0.15 },
-    cast: () => [
-      owl('owl'),
-      { id: 'night', build: 'nightfall', contact: false, castShadow: false, params: {}, position: '0 0 0' },
-      { id: 'fireflies', build: 'fireflies', contact: false, castShadow: false, params: {}, position: at(1, 0, -5) },
-    ],
+    id: 'owl', word: 'OWL', hindi: 'उल्लू',
+    cast: () => [owl('owl'), built('night', 'nightfall', { top: '#16255e', edge: NIGHT, sun: 0.8, sky: 0.55, stars: 260, moon: { x: 10.6, y: 15.4, z: -22 }, across: 3.4, ease: 1.1 })],
+    home: (id, wash) => [atHome(id, 'owl', owlOn(HOME.owl.at, back('owl')), HOME.owl.yaw, wash, { more: { plumage: OWL_CUT } })],
     say: { en: 'This is an owl. The owl is awake at night.', hi: 'यह उल्लू है। उल्लू रात को जागता है।' },
   },
-  { id: 'duck', word: 'DUCK', hindi: 'बत्तख', sign: { x: 1.3, y: -0.9 }, cast: () => [duck('duck'), ...duckWater('duck')], say: { en: 'This is a duck. The duck swims in water.', hi: 'यह बत्तख है। बत्तख पानी में तैरती है।' } },
-  { id: 'eagle', word: 'EAGLE', hindi: 'चील', sign: { x: 3.05, y: -2.3 }, cast: () => [eagle('eagle')], say: { en: 'This is an eagle. The eagle flies very high.', hi: 'यह चील है। चील बहुत ऊँचा उड़ती है।' } },
   {
-    id: 'flamingo', word: 'FLAMINGO', hindi: 'राजहंस', sign: { x: 1.9, y: 0.1 },
-    cast: () => FLOCK.map(([n, x, z, yaw, from, grow]) => flamingo(`flamingo${n}`, x, z, yaw, from, grow)),
+    id: 'duck', word: 'DUCK', hindi: 'बत्तख', cast: () => [duck('duck'), rings('duckRings', 'duck')],
+    home: (id, wash) => [bird(id, 'duck', { path: [{ t: 0, at: [DUCK_HOME[0], WATER - 0.1 * MODEL.duck[2], DUCK_HOME[1]], yaw: -40, stop: true }], bob: { high: 0.008, every: 1.9 }, play: [{ t: 0, move: 'rest' }], wash }, { grow: back('duck') })],
+    say: { en: 'This is a duck. The duck swims in water.', hi: 'यह बत्तख है। बत्तख पानी में तैरती है।' },
+  },
+  {
+    id: 'eagle', word: 'EAGLE', hindi: 'चील', cast: () => [eagle('eagle')],
+    home: (id, wash) => [eagleHome(id, wash)],
+    say: { en: 'This is an eagle. The eagle flies very high.', hi: 'यह चील है। चील बहुत ऊँचा उड़ती है।' },
+  },
+  {
+    id: 'flamingo', word: 'FLAMINGO', hindi: 'राजहंस', cast: () => [flamingo('flamingo'), rings('flamingoRings', 'flamingo', 0.4, 1.3)],
+    home: (id, wash) => [bird(id, 'flamingo', { path: [{ t: 0, at: [FLAMINGO_HOME[0], WADE, FLAMINGO_HOME[1]], yaw: -40, stop: true }], play: [{ t: 0, move: 'rest' }], tint: [1, 0.8, 1.28], wash }, { grow: back('flamingo') })],
     say: { en: 'This is a flamingo. The flamingo is pink.', hi: 'यह राजहंस है। राजहंस गुलाबी होता है।' },
   },
   {
-    id: 'penguin', word: 'PENGUIN', hindi: 'पेंगुइन', sign: { x: ice.x + 0.3, y: -0.55, z: ice.z }, stand: at(ice.x, 0, ice.z),
-    cast: () => [penguin('penguin'), ...penguinWater('penguin'), ...iceShore()],
+    id: 'penguin', word: 'PENGUIN', hindi: 'पेंगुइन', cast: () => [penguin('penguin'), floe('floe'), rings('floeRings', 'floe', 1.0, 2.1)],
     say: { en: 'This is a penguin. The penguin cannot fly.', hi: 'यह पेंगुइन है। पेंगुइन उड़ नहीं सकता।' },
   },
 ];
 
-/** The step that says hello: the lake with everybody at home, each where the child will meet it. */
+/** The step that says hello: the tree, waiting, and birds going over. */
 const HELLO = {
   word: 'BIRDS', hindi: 'पक्षी',
-  cast: () => [
-    parrot('helloParrot', false),
-    duck('helloDuck', false), ...duckWater('helloDuck').slice(0, 1),
-    sittingHen('helloHen'), eggs('Hello')[0],
-    groundSparrow('helloSparrow', -0.2, -2.75),
-    pigeon('helloPigeon', [0.55, -3.45], { yaw: -40, walk: [-0.3, 0.1], lead: 0.2 }),
-    flamingo('helloFlamingo', 3.5, -7.2, -70, 9.5), flamingo('helloFlamingo2', 4.8, -8.4, 60, 2.6),
-  ],
+  cast: () => [passing('helloCrow', 'crow', 0, -0.15, 'beat', { tint: [1.45, 1.45, 1.62] }), passing('helloParrot', 'parrot', 1.2, -0.5, 'fly', PARROT_LOOK), passing('helloCrow2', 'crow', 2.5, -0.3, 'beat', { tint: [1.45, 1.45, 1.62] })],
   say: { en: 'Hello kids! Today we will learn the names of birds.', hi: 'नमस्ते बच्चो! आज हम पक्षियों के नाम सीखेंगे।' },
 };
 
 /**
  * How long a step stays up, in milliseconds. Each bird is named, shows what is
- * said of it, and then calls, once the voice has finished; the duck quacks as
- * it comes up from feeding, and the penguin has its swim. `content:timing`
+ * said of it, and then calls, once the voice has finished. `content:timing`
  * lengthens any its clip outlasts.
  */
 const LENGTH = { hello: 7500, bird: 9500, owl: 10500, duck: 10500, penguin: 14500 };
 
-/* -------------------------------------------------------------- the place -- */
+/* -------------------------------------------------------------- the stage -- */
 
-const limbs = plan.limbs.map((limb) => limb.map((p) => p.join(' ')).join(', ')).join(' | ');
-const far = { contact: false, castShadow: false };
+const limbs = Object.values(LIMBS).map((limb) => limb.map((p) => p.join(' ')).join(', ')).join(' | ');
+const still = { contact: false, castShadow: false };
 const props = [
-  { build: 'dunes', position: '0 0 0', ...far, _comment: 'Low hills all round the lake.', params: { texture: 'earth', radius: 125, inner: 50, height: 8, repeat: 52, arc: 360, facing: 0, seed: 27, matte: true, segments: 120 } },
-  { build: 'treeline', position: '0 0 0', ...far, _comment: 'Trees on the far shore and round behind.', params: { model: 'realmangotreefar', count: 26, inner: 54, outer: 84, arc: 360, facing: 0, height: 10, seed: 23 } },
-  { build: 'waterbody', position: at(lake.x, 0, lake.z), ...far, _comment: 'The lake: its near shore is four and a half metres ahead of the child.', params: { shape: 'pond', radius: lake.radius, stretch: lake.stretch, color: '#1f5560', rim: 2.4, trees: 4 } },
-  { build: 'pondlife', position: at(lake.x, 0, lake.z), contact: false, params: { radius: lake.radius, stretch: lake.stretch, reeds: 22, tufts: 46, pads: 16, flies: 2, clear: 96, seed: 14 } },
-  { build: 'oldbough', position: '0 0 0', contact: false, _comment: 'The dead tree the crow, the parrot and the owl come down on. Its limbs are `limbs` in bird-plan.js.', params: { limbs, seed: 5 } },
-  { model: 'realbirdbath', position: at(bath.x, 0, bath.z), rotation: '0 15 0', scale: at(bath.wide, bath.tall, bath.wide) },
-  { build: 'watertop', position: at(bath.x, bath.water, bath.z), ...far, _comment: 'The water in the bird bath.', params: { radius: 0.47, color: '#7fc4da', opacity: 0.82 } },
-  { model: 'reallotus', position: at(-3.9, lake.level + 0.01, -7.4), rotation: '0 68 0', scale: '1.5 1.5 1.5', ...far },
-  { model: 'reallotus', position: at(5.6, lake.level + 0.01, -6.4), rotation: '0 126 0', scale: '1.35 1.35 1.35', ...far },
-  { model: 'reallotus', position: at(6.8, lake.level + 0.01, -7.6), rotation: '0 20 0', scale: '1.6 1.6 1.6', ...far },
-  { model: 'reallotus', position: at(-5.3, lake.level + 0.01, -8.8), rotation: '0 200 0', scale: '1.3 1.3 1.3', ...far },
-  { model: 'realcattail', position: '-5.1 0 -5.4', rotation: '0 20 0', scale: '1.1 1.1 1.1', contact: false },
-  { model: 'realcattail', position: '-6.4 0 -6.2', rotation: '0 140 0', scale: '1 1 1', contact: false },
-  { model: 'realcattail', position: '6.9 0 -5.1', rotation: '0 80 0', scale: '1.1 1.1 1.1', contact: false },
-  { model: 'realcattail', position: '8.3 0 -5.7', rotation: '0 200 0', scale: '1 1 1', contact: false },
-  { model: 'realboulder', position: '5.1 -0.06 -4.2', rotation: '0 30 0', scale: '1.35 1 1.2' },
-  { model: 'realboulder', position: '-4.3 -0.05 -3.9', rotation: '0 200 0', scale: '1.2 1 1.1' },
-  { model: 'realrocks', position: '3.9 0 -4.1', rotation: '0 40 0', scale: '0.9 0.9 0.9', castShadow: false },
-  { model: 'realrocks', position: '-0.9 0 -4.25', rotation: '0 160 0', scale: '0.8 0.8 0.8', castShadow: false },
-  { model: 'realmangotree', position: '-12.5 0 -5', rotation: '0 40 0', scale: '1.2 1.2 1.2', contact: false },
-  { model: 'realmangotree', position: '13.5 0 -2.5', rotation: '0 250 0', scale: '1.15 1.15 1.15', contact: false },
-  { model: 'realmangotree', position: '-9 0 10', rotation: '0 130 0', scale: '1.1 1.1 1.1', ...far },
-  { model: 'realmangotree', position: '8 0 12.5', rotation: '0 80 0', scale: '1.15 1.15 1.15', ...far },
-  { build: 'grassfield', position: '0 0 0', ...far, params: { count: 130, inner: 2.6, outer: 24, height: 0.3, seed: 8, avoid: ['2.5 -21.5 17.8', '-10 -18 14.5', '15 -18 14.5', '0.5 -2.95 1.9', '1.3 -2.8 1.2', '-0.95 -2.8 1'] } },
+  { build: 'studio', position: '0 0 0', ...still, _comment: 'The page: one soft blue all round, overhead and underfoot.', params: { color: PAGE, shade: '#3d5f7a', strength: 0 } },
+  { build: 'birdbank', position: '0 0 0', contact: false, _comment: 'The strip of ground the tree grows from, cut open towards the child, with a little pond in it for the birds that swim.', params: { ...BANK } },
+  { build: 'birdtree', position: '0 0 0', contact: false, _comment: 'The tree, the frame of the picture: its trunk at the left edge, the low bough across the picture to end two metres in front of the child, the upper bough behind and above it. Where a bird sits on each is worked out with these same numbers.', params: { limbs, bark: '#ad6b3a', shade: '#6f3f20', seed: 5 } },
+  { build: 'birdleaves', position: '0 0 0', contact: false, _comment: 'A crown of leaves over the trunk, a bunch where each bough leaves it, and a sprig at the end of each bough. None is where a bird sits.', params: { clumps: LEAVES.map((one) => one.join(' ')).join(', '), seed: 7 } },
 ];
 
 const stage = {
   id: STAGE,
   _comment:
-    'A lake that birds come to, on a bright morning: the near shore is just ahead of the child, with a dead tree leaning over the water, a stone bird bath and a hen\'s nest on the bank, reeds and lotus to the sides, and low hills beyond. ' +
-    'Made for the birds lesson. Where everything stands is `lakePlan` in app/src/builders/bird-plan.js. ' +
-    'The penguin\'s shore of ice is not here: it is in the lesson, 420 m off to the right, and only there on its own step. ' +
-    'WRITTEN BY tools/build/birds.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.36, turn: -116, _comment: 'Turned so the bright spot in the photographed sky is where the sun light below comes from.' },
-  ground: { color: 'earth_color.jpg', normal: 'earth_normal.jpg', rough: 'earth_rough.jpg', ao: 'earth_ao.jpg', repeat: 42 },
-  sun: { position: '-11.8 11.7 7', color: '#fff1da', intensity: 2.2, _comment: 'Low and to the child\'s left, a little behind them, and much stronger than the sky: everything throws a clear shadow to the right.' },
-  light: { sky: '#dde7ee', ground: '#6b6a48', intensity: 0.17 },
-  fog: { color: '#d6dfe4', near: 36, far: 122 },
+    'The page the names of birds are taught on: one soft blue all round, and one tree on it. The trunk stands at the left edge on a strip of turf; a sturdy bough comes from it across the picture and towards the child, and ends two metres in front of them, a little under their eyes: that is where each bird comes to be named, as big as the picture has room for. ' +
+    'On the upper bough and the far water each bird has a small place of its own for afterwards. The strip of turf has a little pond cut into it, for the birds that swim and wade. ' +
+    'Drawn by app/src/builders/studio.js and birdtree.js. WRITTEN BY tools/build/birds.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.75 },
+  sun: { position: '-4.5 9 8', color: '#fff6e6', intensity: 2.1, _comment: 'To the child\'s left and a little behind them: the side of each bird that the child sees is in the light.' },
+  light: { sky: '#f4faff', ground: '#bcd9ee', intensity: 0.3 },
   shadows: true,
-  shadow: { extent: 15, mapSize: 3072, centre: '0.4 0 -4.5', _comment: 'A box round the near shore, where every bird is: the shadow of a wing is sharp.' },
+  shadow: { extent: 9, mapSize: 3072, centre: '-0.6 0 -2.4', contact: 0.3, contactLift: 0.012, _comment: 'Everything stands within a few metres of the child, so the shadow picture is stretched over a small box and its edges are sharp.' },
   start: { position: '0 1.25 0.2', facing: 0 },
   props,
 };
@@ -613,51 +781,61 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /* ------------------------------------------------------------- the lesson -- */
 
-/**
- * The checker adds up every model the lesson places, and twice over because
- * the place has sun shadows. This lesson places ten birds, their companions
- * and a lake full for the hello, and shows one bird's step at a time.
- */
-const BUDGET = {
-  triangles: 580000,
-  drawCalls: 190,
-  distinctProps: 12,
-  why:
-    'Every bird of every step is placed, and a step shows one of them with its companions; the checker counts them all at once, and twice over because the lake has sun shadows. ' +
-    'The most on show at once is the flamingos, six of them, about 80,000 triangles. ' +
-    'More than four models stand round the lake (bird bath, lotus, bulrush, boulder, stones, mango trees near and far): a lake shore is the things on it.',
-};
-
 const file = lessonFile(LESSON);
 const old = JSON.parse(await fs.readFile(file, 'utf8'));
-const sign = signs(font, plan);
 const objects = [];
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-function shown(name, cast, say, length, more = {}) {
-  objects.push(...name, ...cast);
-  step(say, length, { show: [...name, ...cast].map((one) => one.id), ...more });
+/** One step: the things that are its own, and the ones already in the tree. */
+function shown(own, kept, say, length) {
+  objects.push(...own);
+  step(say, length, { show: [...own.map((one) => one.id), ...kept] });
 }
 
-// "Hello kids!": the lake, and everybody on it.
-shown(sign('Hello', HELLO.word, HELLO.hindi, BIRD_COLOURS.hello), HELLO.cast(), HELLO.say, LENGTH.hello);
-// "This is a crow. The crow is black.": the one bird, doing what is said of it, and its name over it.
-for (const one of BIRDS) {
-  shown(sign(cap(one.id), one.word, one.hindi, BIRD_COLOURS[one.id], one.sign), one.cast(), one.say, LENGTH[one.id] ?? LENGTH.bird, one.stand ? { stand: one.stand } : {});
-}
+// "Hello kids!": the tree, and birds going over.
+shown([...sign('Hello', HELLO.word, HELLO.hindi, BIRD_COLOURS.hello, { tall: 0.32, card: 0.3 }), ...HELLO.cast()], [], HELLO.say, LENGTH.hello);
+
+// "This is a crow. The crow is black.": the one bird, doing what is said of it, with its name beside it; and every bird named before, in its place in the tree.
+const NIGHT_STEP = BIRDS.findIndex((one) => one.id === 'owl');
+const made = new Map();
+BIRDS.forEach((one, n) => {
+  const night = n === NIGHT_STEP;
+  const kept = [];
+  for (const before of BIRDS.slice(0, n)) {
+    const id = `${before.id}${night ? 'Night' : 'Home'}`;
+    if (!made.has(id)) { const things = before.home(id, night ? DIM : PALE); made.set(id, things.map((thing) => thing.id)); objects.push(...things); }
+    kept.push(...made.get(id));
+  }
+  shown([...sign(cap(one.id), one.word, one.hindi, BIRD_COLOURS[one.id], one.name), ...one.cast()], kept, one.say, LENGTH[one.id] ?? LENGTH.bird);
+});
+
+/**
+ * The checker adds up every model the lesson places, and twice over because
+ * the page has sun shadows: 30 placements, 160,221 triangles, 320,442 counted.
+ * Only a part of them is ever drawn together.
+ */
+const BUDGET = {
+  triangles: 325000,
+  why:
+    'Each bird is placed twice: once big, coming to the near bough to be named, and once small in its own place for every step after (and the five named before the owl a third time, dimmed for its night; the hen has her nest with her each time). ' +
+    'The checker counts all 30 placements at once, and twice over because the page has sun shadows: 320,442. ' +
+    'What is drawn together is one of each bird at most: on the last step all ten and the nest, 63,610 triangles, 127,220 with their shadows, which is inside the usual 150,000.',
+};
 
 const lesson = {
   id: old.id,
   template: 'identify',
   stage: STAGE,
   notes:
-    'Ten birds at a lake, one at a time, each where that bird is found and doing what the voice says of it. ' +
-    '"Hello kids!" first, over the lake with several of them at home. Then the crow flies in and lands and caws; the sparrow bathes in the bird bath; pigeons peck up grain; the parrot lands and opens its bright wings; ' +
-    'the hen gets up off her eggs; night falls for the owl, which looks about with only its head; the duck swims and goes tail-up; the eagle sweeps past and climbs out of reach; flamingos wade; ' +
-    'and the penguin, on its own shore of ice (the view goes dark and the child is there), flaps and hops and cannot fly, and dives in and swims. ' +
-    'Birds near the child are about two and a half times life size, all alike, so the sparrow is still the little one. ' +
+    'Ten birds, one at a time, in one tree on a plain blue page. "Hello kids!" first, over the tree with birds going over far off. ' +
+    'Then each bird comes to the SAME place to be named, the end of the near bough straight ahead of the child, with its name beside it: the crow flies in and caws; the sparrow hops along the bough and fluffs itself; ' +
+    'the pigeon struts, bows and turns about; the parrot lands and opens its bright wings; the hen gets up off her eggs on the turf below; the page turns to night for the owl, which looks about with only its head; ' +
+    'the duck swims round the pond and goes tail-up; the eagle stoops from high up to the water in front of the child, hangs there on its wings, and climbs away to go round far up beside its name; the flamingo wades, head high, then feeds; and the penguin comes in on a floe of ice, flaps and hops and cannot fly. ' +
+    'Each bird, once named, is in its own place in the tree on every step after, drawn paler (perform.js `wash`), so the tree fills and at the end all ten are there. ' +
+    'They are picture-book birds, far bigger than life: the one being named is about four tenths of the height of the picture (the sparrow, the little one, three tenths), turned so that its face is seen. ' +
+    'The parrot is the green parakeet with a red beak: the library has only a blue and gold macaw, and plumage.js gives it that coat. ' +
     'Every movement runs on the lesson\'s clock: it is the same on every headset and stops on Pause (app/src/behaviours/perform.js). ' +
-    'There is no peacock: the library has no realistic one. ' +
+    'There is no peacock: no line names one, and the library has no good one. ' +
     'Words, layout and the place all come from `node tools/build/birds.js`: change them there.',
   budget: BUDGET,
   objects,
