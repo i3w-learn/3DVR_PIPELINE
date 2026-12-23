@@ -206,3 +206,4 @@ import './rainbowplay.js';
 import './sabzistall.js';
 import './seatoys.js';
 import './vakyanatak.js';
+import './sightplay.js';
