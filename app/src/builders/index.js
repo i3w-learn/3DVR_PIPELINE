@@ -255,3 +255,4 @@ import './ekanek.js';
 import './ultakhel.js';
 import './patternplay.js';
 import './animalgifts.js';
+import './baarishnatak.js';
