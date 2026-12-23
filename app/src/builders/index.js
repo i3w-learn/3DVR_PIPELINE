@@ -232,3 +232,4 @@ import './sandeshnatak.js';
 import './tulnakhel.js';
 import './hundredpath.js';
 import './ginomilao.js';
+import './aadatplay.js';
