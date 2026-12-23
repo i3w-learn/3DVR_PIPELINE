@@ -149,6 +149,7 @@ import './societyyard.js';
 import './launchsite.js';
 import './ghat.js';
 import './petcarelife.js';
+import './petnatak.js';
 import './actionlife.js';
 import './parivarlife.js';
 import './wordfolk.js';
