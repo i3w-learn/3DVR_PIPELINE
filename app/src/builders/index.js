@@ -16,6 +16,7 @@
 import './anganwadi.js';
 import './blockstack.js';
 import './saucer.js';
+import './showcase.js';
 import './clocktower.js';
 import './balloonland.js';
 import './balloonstring.js';

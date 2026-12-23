@@ -126,6 +126,8 @@ const SIMPLE_ON_PURPOSE = new Set([
   'launchtower', 'rocketfire',
   // The count-and-match lesson: a saucer for each cup. The free tea sets are cups alone, and a dinner plate made small reads as a plate.
   'saucer',
+  // The money lesson's plain room: a wall and floor of one colour that hide the street while one coin or note is shown.
+  'showcase',
 ]);
 
 /** Why each stand-in is still a stand-in. One line, in plain words. */
