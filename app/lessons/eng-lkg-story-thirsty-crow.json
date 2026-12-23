@@ -1,75 +1,86 @@
 {
   "id": "eng-lkg-story-thirsty-crow",
   "template": "identify",
-  "stage": "dhoopyard",
-  "notes": "The Thirsty Crow, the first story told in the story pattern (see tools/build/storycrow.js): \"Hello kids!\" under the title, then one beat of the story a step, each with its key word in solid letters and Hindi on a card, the scene acting it, and the moral last. In a dry village yard on a hot day: the crow sits in a dead tree, flies about looking for water (down to the dry hand pump), lands on a low clay pot a step in front of the child, leans in and cannot reach the low water, thinks, then carries pebbles from the heap beside the pot one by one; each plops in and the water comes up, until he can drink. He caws and flies away. Moral: never give up. Covers the sheet's LKG English \"Story: The Thirsty Crow\" and LKG/UKG Hindi \"कहानी: प्यासा कौआ\". The crow's trips, the pebbles and the water are all on one beat, written in the tool (`trip`).",
-  "budget": {
-    "distinctProps": 8,
-    "why": "A village edge in May is known by its houses (mud, thatch and an older one), the mud walls between them, the dry hand pump with its bucket and clay pot, and a rope cot in the sun. Every one is small and light (the eight together are under 15,000 triangles); the story's own things, the pot, the pebbles and the water, are built from numbers."
-  },
+  "stage": "pyasakaua",
+  "notes": "The Thirsty Crow, the first story told in the story pattern (see tools/build/storycrow.js): \"Hello kids!\" under the title, then one beat of the story a step, each with its key word in solid letters and its Hindi under it, the scene acting it, and the moral last. Told as a picture book on one plain warm page, two metres in front of the child: a crow as tall as a child's arm, a patch of cracked dry ground, a sun. The crow pants in the heat, flies down to the ground on one side and the other and finds nothing, then finds a clay pot. The pot is drawn CUT IN HALF and seen from the side, so the water in it is seen: bright blue, low, with a pale line along its top. He reaches down and his beak stops far above it. He thinks, has an idea, sees the pile of pebbles, and carries them one at a time from the pile to the mouth of the pot: each falls in with a splash, sinks, and lies on the bottom where it stays in sight, and the water steps up (a row of pale dashes marks where it stood at first). Six pebbles bring it to the neck; he drinks, caws and flies away. Moral: never give up. Covers the sheet's LKG English \"Story: The Thirsty Crow\" and LKG/UKG Hindi \"कहानी: प्यासा कौआ\". The crow, the pot, the pebbles, the sun and the ground are built from numbers (app/src/builders/storycrow.js); the crow's trips, the pebbles and the water are all on one beat, written in the tool (`trip`).",
   "objects": [
     {
-      "id": "potLow",
-      "build": "crowpot",
+      "id": "rock",
+      "build": "perchrock",
       "contact": false,
       "params": {
-        "low": 0.32,
-        "rise": 0.045,
-        "had": 0,
-        "plops": "",
-        "sips": "",
-        "stone": 0.071
+        "high": 0.3,
+        "wide": 0.78
       },
-      "position": "-0.22 0 -1",
-      "scale": "1.4 1.4 1.4"
+      "position": "-0.05 0.36 -1.8"
     },
     {
-      "id": "heapFull",
-      "build": "pebbleheap",
+      "id": "sunBig",
+      "build": "hotsun",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 0.56,
+        "beat": "0.2-30"
+      },
+      "position": "1.78 2.02 -2.8"
+    },
+    {
+      "id": "sun",
+      "build": "hotsun",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 0.4
+      },
+      "position": "2.35 2.35 -2.8"
+    },
+    {
+      "id": "potLow",
+      "build": "cutpot",
+      "contact": false,
+      "params": {
+        "size": 1.1,
+        "level": 0.36,
+        "rise": 0.09,
+        "stone": 0.16
+      },
+      "position": "-0.2 0.36 -1.9"
+    },
+    {
+      "id": "pileFull",
+      "build": "pebblepile",
       "contact": false,
       "params": {
         "count": 8,
-        "gone": "",
-        "stone": 0.1
+        "stone": 0.16
       },
-      "position": "0.72 0 -1.02"
+      "position": "1.12 0.36 -1.84"
     },
     {
       "id": "crow1",
-      "model": "realcrow",
-      "position": "-1.2 1.31 -3.3",
-      "scale": "1.8 1.8 1.8",
+      "build": "kauwa",
       "contact": false,
+      "params": {
+        "size": 0.75,
+        "stone": 0.16,
+        "seed": 3,
+        "turn": "2.4:0 3:-28 3.9:-28 4.5:24 5.3:24 5.7:0",
+        "joy": "0.5-2 5.8-7"
+      },
+      "position": "-0.05 0.66 -1.8",
       "perform": {
-        "moves": {
-          "look": {
-            "clip": "root|TakeOff",
-            "from": 0.2,
-            "to": 4.2,
-            "speed": 0.9
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "look"
-          }
-        ],
         "path": [
           {
             "t": 0,
             "at": [
-              -1.2,
-              1.31,
-              -3.3
+              -0.05,
+              0.66,
+              -1.8
             ],
-            "yaw": 25,
+            "yaw": 28,
             "stop": true
           }
-        ],
-        "loop": [
-          0,
-          4
         ]
       }
     },
@@ -80,15 +91,16 @@
       "castShadow": false,
       "params": {
         "char": "THIRSTY",
-        "height": 0.22,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1f2a44",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.037,
+        "drop": 0,
+        "color": "#2a2d45",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0.2 2.3 -2.7"
+      "position": "-0.621 2.1 -2.6"
     },
     {
       "id": "wordTitle2",
@@ -97,15 +109,16 @@
       "castShadow": false,
       "params": {
         "char": "CROW",
-        "height": 0.22,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1f2a44",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.037,
+        "drop": 0,
+        "color": "#2a2d45",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "1.487 2.3 -2.7"
+      "position": "0.834 2.1 -2.6"
     },
     {
       "id": "hindiTitle",
@@ -114,83 +127,36 @@
       "castShadow": false,
       "params": {
         "char": "प्यासा कौआ",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.38,
+        "ink": "#2a2d45",
+        "bare": true
       },
-      "position": "0.75 1.82 -2.7",
-      "arrive": "pop"
+      "position": "0 1.62 -2.6"
     },
     {
       "id": "crow2",
-      "model": "realcrow",
-      "position": "-1.2 1.31 -3.3",
-      "scale": "1.8 1.8 1.8",
+      "build": "kauwa",
       "contact": false,
+      "params": {
+        "size": 0.75,
+        "stone": 0.16,
+        "seed": 3,
+        "nod": "0.9:0 1.5:-24 3.4:-24 4.1:0",
+        "pant": "0.5-30"
+      },
+      "position": "-0.05 0.66 -1.8",
       "perform": {
-        "moves": {
-          "look": {
-            "clip": "root|TakeOff",
-            "from": 0.2,
-            "to": 4.2,
-            "speed": 0.9
-          },
-          "caw": {
-            "clip": "root|TakeOff",
-            "from": 4.55,
-            "to": 6.1,
-            "speed": 0.95,
-            "once": true
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "look"
-          },
-          {
-            "t": 3.2,
-            "move": "caw"
-          },
-          {
-            "t": 4.8,
-            "move": "look"
-          }
-        ],
         "path": [
           {
             "t": 0,
             "at": [
-              -1.2,
-              1.31,
-              -3.3
+              -0.05,
+              0.66,
+              -1.8
             ],
-            "yaw": 25,
-            "stop": true
-          },
-          {
-            "t": 2.5,
-            "at": [
-              -1.2,
-              1.31,
-              -3.3
-            ],
-            "yaw": -20,
-            "stop": true
-          },
-          {
-            "t": 5,
-            "at": [
-              -1.2,
-              1.31,
-              -3.3
-            ],
-            "yaw": 25,
+            "yaw": 62,
             "stop": true
           }
-        ],
-        "loop": [
-          0,
-          5
         ]
       }
     },
@@ -201,15 +167,16 @@
       "castShadow": false,
       "params": {
         "char": "HOT",
-        "height": 0.45,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#d6332b",
-        "float": true,
+        "height": 0.3,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#e0452b",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0.75 2.3 -2.7"
+      "position": "-1.42 2.1 -2.6"
     },
     {
       "id": "hindiHot",
@@ -218,337 +185,202 @@
       "castShadow": false,
       "params": {
         "char": "गर्मी",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.38,
+        "ink": "#2a2d45",
+        "bare": true
       },
-      "position": "0.75 1.82 -2.7",
-      "arrive": "pop"
+      "position": "-1.42 1.62 -2.6"
     },
     {
       "id": "crow3",
-      "model": "realcrow",
-      "position": "-1.2 1.31 -3.3",
-      "scale": "1.8 1.8 1.8",
+      "build": "kauwa",
       "contact": false,
+      "params": {
+        "size": 0.75,
+        "stone": 0.16,
+        "seed": 3,
+        "bow": "2.55:0 2.85:0.72 3.25:0.72 3.55:0 6.4:0 6.7:0.72 7.1:0.72 7.4:0",
+        "turn": "3.6:0 3.8:32 4.02:-32 4.24:22 4.4:0 7.45:0 7.65:32 7.87:-32 8.09:22 8.25:0",
+        "flap": "1.15-2.3 4.8-6.15 8.65-9.8",
+        "pant": "-1-1 10-30"
+      },
+      "position": "-0.05 0.66 -1.8",
       "perform": {
-        "moves": {
-          "fly": {
-            "clip": "root|TakeOff",
-            "from": 7.44,
-            "to": 8.31,
-            "speed": 1.7
-          },
-          "flare": {
-            "clip": "root|TakeOff",
-            "from": 10.05,
-            "to": 10.4,
-            "speed": 0.8,
-            "once": true
-          },
-          "look": {
-            "clip": "root|TakeOff",
-            "from": 0.2,
-            "to": 4.2,
-            "speed": 0.9
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "look"
-          },
-          {
-            "t": 0.9,
-            "move": "fly",
-            "fade": 0.2
-          },
-          {
-            "t": 6.2,
-            "move": "flare",
-            "fade": 0.2
-          },
-          {
-            "t": 6.55,
-            "move": "look",
-            "fade": 0.3
-          },
-          {
-            "t": 7.7,
-            "move": "fly",
-            "fade": 0.2
-          },
-          {
-            "t": 10.9,
-            "move": "flare",
-            "fade": 0.2
-          },
-          {
-            "t": 11.3,
-            "move": "look",
-            "fade": 0.3
-          }
-        ],
         "path": [
           {
             "t": 0,
             "at": [
-              -1.2,
-              1.31,
-              -3.3
+              -0.05,
+              0.66,
+              -1.8
             ],
-            "yaw": 25,
+            "yaw": 62,
             "stop": true
           },
           {
-            "t": 1,
+            "t": 1.2,
             "at": [
-              -1.2,
-              1.31,
-              -3.3
+              -0.05,
+              0.66,
+              -1.8
             ],
-            "yaw": 25,
+            "yaw": 62,
+            "stop": true,
+            "arc": 0.3
+          },
+          {
+            "t": 2.3,
+            "at": [
+              1.05,
+              0.36,
+              -1.95
+            ],
+            "yaw": 89,
             "stop": true
           },
           {
-            "t": 1.6,
+            "t": 4.45,
             "at": [
-              -1.8,
-              2.1,
-              -4.3
-            ]
-          },
-          {
-            "t": 3,
-            "at": [
-              -1.5,
-              3.1,
-              -6.8
-            ]
-          },
-          {
-            "t": 4.6,
-            "at": [
-              1.4,
-              2.9,
-              -6
-            ]
-          },
-          {
-            "t": 5.9,
-            "at": [
-              2.6,
-              1.66,
-              -3.9
-            ]
-          },
-          {
-            "t": 6.5,
-            "at": [
-              2.6,
-              1.31,
-              -3.9
+              1.05,
+              0.36,
+              -1.95
             ],
-            "yaw": -60,
+            "yaw": 89,
             "stop": true
           },
           {
-            "t": 7.6,
+            "t": 4.75,
             "at": [
-              2.6,
-              1.31,
-              -3.9
+              1.05,
+              0.36,
+              -1.95
             ],
-            "yaw": -110,
+            "yaw": -89,
+            "stop": true,
+            "arc": 0.5
+          },
+          {
+            "t": 6.15,
+            "at": [
+              -0.95,
+              0.36,
+              -1.95
+            ],
+            "yaw": -89,
             "stop": true
           },
           {
-            "t": 8.4,
+            "t": 8.3,
             "at": [
-              3.2,
-              2.4,
-              -2.6
-            ]
-          },
-          {
-            "t": 9.6,
-            "at": [
-              0.6,
-              2.7,
-              -2.4
-            ]
-          },
-          {
-            "t": 10.6,
-            "at": [
-              -0.7,
-              1.75,
-              -3.2
-            ]
-          },
-          {
-            "t": 11.2,
-            "at": [
-              -1.2,
-              1.31,
-              -3.3
+              -0.95,
+              0.36,
+              -1.95
             ],
-            "yaw": 25,
-            "pitch": -18,
+            "yaw": -89,
             "stop": true
           },
           {
-            "t": 11.6,
+            "t": 8.6,
             "at": [
-              -1.2,
-              1.31,
-              -3.3
+              -0.95,
+              0.36,
+              -1.95
             ],
-            "yaw": 25,
+            "yaw": 89,
+            "stop": true,
+            "arc": 0.35
+          },
+          {
+            "t": 9.8,
+            "at": [
+              -0.05,
+              0.66,
+              -1.8
+            ],
+            "yaw": 62,
             "stop": true
           }
-        ],
-        "bank": 0.4
+        ]
       }
     },
     {
-      "id": "wordThirsty",
+      "id": "wordCrow",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "THIRSTY",
-        "height": 0.4,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#b4531c",
-        "float": true,
+        "char": "CROW",
+        "height": 0.3,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#2a2d45",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0.75 2.3 -2.7"
+      "position": "-1.42 2.1 -2.6"
     },
     {
-      "id": "hindiThirsty",
+      "id": "hindiCrow",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "प्यासा",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "char": "कौआ",
+        "height": 0.38,
+        "ink": "#2a2d45",
+        "bare": true
       },
-      "position": "0.75 1.82 -2.7",
-      "arrive": "pop"
+      "position": "-1.42 1.62 -2.6"
     },
     {
       "id": "crow4",
-      "model": "realcrow",
-      "position": "-1.2 1.31 -3.3",
-      "scale": "1.8 1.8 1.8",
+      "build": "kauwa",
       "contact": false,
+      "params": {
+        "size": 0.75,
+        "stone": 0.16,
+        "seed": 3,
+        "bow": "4.5:0 5:0.5 6.3:0.5 6.8:0",
+        "flap": "-1-3.9",
+        "joy": "7.1-8.4"
+      },
+      "position": "0.82 1.08 -1.97",
       "perform": {
-        "moves": {
-          "fly": {
-            "clip": "root|TakeOff",
-            "from": 7.44,
-            "to": 8.31,
-            "speed": 1.7
-          },
-          "flare": {
-            "clip": "root|TakeOff",
-            "from": 10.05,
-            "to": 10.4,
-            "speed": 0.8,
-            "once": true
-          },
-          "look": {
-            "clip": "root|TakeOff",
-            "from": 0.2,
-            "to": 4.2,
-            "speed": 0.9
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "look"
-          },
-          {
-            "t": 1.3,
-            "move": "fly",
-            "fade": 0.2
-          },
-          {
-            "t": 3.2,
-            "move": "flare",
-            "fade": 0.2
-          },
-          {
-            "t": 3.7,
-            "move": "look",
-            "fade": 0.3
-          }
-        ],
         "path": [
           {
             "t": 0,
             "at": [
-              -1.2,
-              1.31,
-              -3.3
+              0.82,
+              1.08,
+              -1.97
             ],
-            "yaw": 25,
+            "yaw": -89,
             "stop": true
           },
           {
-            "t": 1.4,
+            "t": 2.5,
             "at": [
-              -1.2,
-              1.31,
-              -3.3
+              0.64,
+              1.4,
+              -1.97
             ],
-            "yaw": 60,
-            "stop": true
-          },
-          {
-            "t": 2,
-            "at": [
-              -0.8,
-              1.7,
-              -3
-            ]
-          },
-          {
-            "t": 2.9,
-            "at": [
-              -0.4,
-              1.25,
-              -1.9
-            ]
-          },
-          {
-            "t": 3.5,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": -15,
-            "stop": true
+            "yaw": -89,
+            "stop": true,
+            "arc": 0.12
           },
           {
             "t": 3.9,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "yaw": -90,
+            "yaw": -89,
             "stop": true
           }
-        ],
-        "bank": 0.3
+        ]
       }
     },
     {
@@ -558,15 +390,16 @@
       "castShadow": false,
       "params": {
         "char": "POT",
-        "height": 0.45,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#a0461f",
-        "float": true,
+        "height": 0.3,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b5522a",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0.75 2.3 -2.7"
+      "position": "-1.42 2.1 -2.6"
     },
     {
       "id": "hindiPot",
@@ -575,130 +408,53 @@
       "castShadow": false,
       "params": {
         "char": "घड़ा",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.38,
+        "ink": "#2a2d45",
+        "bare": true
       },
-      "position": "0.75 1.82 -2.7",
-      "arrive": "pop"
+      "position": "-1.42 1.62 -2.6"
     },
     {
       "id": "crow5",
-      "model": "realcrow",
-      "position": "0.081 0.649 -1",
-      "scale": "1.8 1.8 1.8",
+      "build": "kauwa",
       "contact": false,
+      "params": {
+        "size": 0.75,
+        "stone": 0.16,
+        "seed": 3,
+        "bow": "1.6:0 2.1:1 3.4:1 3.9:0 4.9:0 5.4:1 6.7:1 7.2:0",
+        "nod": "2.1:0 2.45:18 2.75:4 3.1:18 3.4:0 5.4:0 5.75:18 6.05:4 6.4:18 6.7:0",
+        "turn": "7.4:0 7.6:32 7.82:-32 8.04:22 8.2:0",
+        "pant": "8.3-30"
+      },
+      "position": "0.179 1.46 -1.97",
       "perform": {
-        "moves": {
-          "look": {
-            "clip": "root|TakeOff",
-            "from": 0.2,
-            "to": 4.2,
-            "speed": 0.9
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "look"
-          }
-        ],
         "path": [
           {
             "t": 0,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 2.9,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": -55,
-            "stop": true
-          },
-          {
-            "t": 3.7,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": -55,
-            "stop": true
-          },
-          {
-            "t": 4.1,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 5,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 5.5,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": -58,
-            "stop": true
-          },
-          {
-            "t": 6.4,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": -58,
-            "stop": true
-          },
-          {
-            "t": 6.8,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
+            "yaw": -89,
             "stop": true
           }
         ]
       }
+    },
+    {
+      "id": "potLook",
+      "build": "cutpot",
+      "contact": false,
+      "params": {
+        "size": 1.1,
+        "level": 0.36,
+        "rise": 0.09,
+        "stone": 0.16,
+        "shine": "0.5-4.4"
+      },
+      "position": "-0.2 0.36 -1.9"
     },
     {
       "id": "wordWater",
@@ -707,15 +463,16 @@
       "castShadow": false,
       "params": {
         "char": "WATER",
-        "height": 0.45,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1c5fc0",
-        "float": true,
+        "height": 0.29,
+        "depth": 0.043,
+        "drop": 0,
+        "color": "#1976d2",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0.75 2.3 -2.7"
+      "position": "-1.42 2.1 -2.6"
     },
     {
       "id": "hindiWater",
@@ -724,124 +481,71 @@
       "castShadow": false,
       "params": {
         "char": "पानी",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.38,
+        "ink": "#2a2d45",
+        "bare": true
       },
-      "position": "0.75 1.82 -2.7",
-      "arrive": "pop"
+      "position": "-1.42 1.62 -2.6"
     },
     {
       "id": "crow6",
-      "model": "realcrow",
-      "position": "0.081 0.649 -1",
-      "scale": "1.8 1.8 1.8",
+      "build": "kauwa",
       "contact": false,
+      "params": {
+        "size": 0.75,
+        "stone": 0.16,
+        "seed": 3,
+        "nod": "0.8:0 1.4:-18 3.6:-18 4.1:0 5.5:0 5.9:24 8.2:24 8.6:0",
+        "turn": "0.8:0 1.4:40 2.2:40 2.8:-35 3.6:-35 4.1:0",
+        "joy": "8.6-9.7",
+        "idea": "4.2"
+      },
+      "position": "0.179 1.46 -1.97",
       "perform": {
-        "moves": {
-          "look": {
-            "clip": "root|TakeOff",
-            "from": 0.2,
-            "to": 4.2,
-            "speed": 0.9
-          },
-          "caw": {
-            "clip": "root|TakeOff",
-            "from": 4.55,
-            "to": 6.1,
-            "speed": 0.95,
-            "once": true
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "look"
-          },
-          {
-            "t": 5.9,
-            "move": "caw"
-          },
-          {
-            "t": 7.5,
-            "move": "look"
-          }
-        ],
         "path": [
           {
             "t": 0,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "yaw": -90,
+            "yaw": -89,
             "stop": true
           },
           {
-            "t": 1.5,
+            "t": 4.9,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "yaw": -40,
-            "stop": true
-          },
-          {
-            "t": 3,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -140,
-            "stop": true
-          },
-          {
-            "t": 4.4,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
+            "yaw": -89,
             "stop": true
           },
           {
             "t": 5.4,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "yaw": 90,
-            "stop": true,
-            "arc": 0.06
-          },
-          {
-            "t": 5.8,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": 90,
-            "pitch": -25,
-            "stop": true
-          },
-          {
-            "t": 7.5,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": 90,
-            "pitch": -25,
+            "yaw": 72,
             "stop": true
           }
         ]
       }
+    },
+    {
+      "id": "pileSeen",
+      "build": "pebblepile",
+      "contact": false,
+      "params": {
+        "count": 8,
+        "stone": 0.16,
+        "wink": "5.8 7.3"
+      },
+      "position": "1.12 0.36 -1.84"
     },
     {
       "id": "wordPebbles",
@@ -850,15 +554,16 @@
       "castShadow": false,
       "params": {
         "char": "PEBBLES",
-        "height": 0.37,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#5d6470",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#69707c",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0.75 2.3 -2.7"
+      "position": "-1.42 2.1 -2.6"
     },
     {
       "id": "hindiPebbles",
@@ -867,731 +572,222 @@
       "castShadow": false,
       "params": {
         "char": "कंकड़",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.38,
+        "ink": "#2a2d45",
+        "bare": true
       },
-      "position": "0.75 1.82 -2.7",
-      "arrive": "pop"
+      "position": "-1.42 1.62 -2.6"
     },
     {
       "id": "crow7",
-      "model": "realcrow",
-      "position": "0.081 0.649 -1",
-      "scale": "1.8 1.8 1.8",
+      "build": "kauwa",
       "contact": false,
+      "params": {
+        "size": 0.75,
+        "stone": 0.16,
+        "seed": 3,
+        "bow": "1.55:0 1.75:0.6 1.85:0.6 2.05:0 2.85:0 3.1:0.6 3.45:0.6 3.7:0 4.5:0 4.7:0.6 4.8:0.6 5:0 5.8:0 6.05:0.6 6.4:0.6 6.65:0 7.45:0 7.65:0.6 7.75:0.6 7.95:0 8.75:0 9:0.6 9.35:0.6 9.6:0",
+        "nod": "1.55:0 1.75:14 1.85:14 2.05:0 2.85:0 3.1:30 3.45:30 3.7:0 4.5:0 4.7:14 4.8:14 5:0 5.8:0 6.05:30 6.4:30 6.65:0 7.45:0 7.65:14 7.75:14 7.95:0 8.75:0 9:30 9.35:30 9.6:0",
+        "flap": "0.95-1.5 2.2-2.8 3.9-4.45 5.15-5.75 6.85-7.4 8.1-8.7",
+        "carry": "1.75-3.15 4.7-6.1 7.65-9.05"
+      },
+      "position": "0.179 1.46 -1.97",
       "perform": {
-        "moves": {
-          "look": {
-            "clip": "root|TakeOff",
-            "from": 0.2,
-            "to": 4.2,
-            "speed": 0.9
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "look"
-          }
-        ],
         "path": [
           {
-            "t": 0.6,
+            "t": 0,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "stop": true,
-            "yaw": -90
+            "yaw": 72,
+            "stop": true
           },
           {
-            "t": 0.82,
+            "t": 0.75,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "stop": true,
-            "yaw": 90,
-            "arc": 0.22
+            "yaw": 72,
+            "stop": true
           },
           {
-            "t": 1.3,
+            "t": 1,
             "at": [
-              0.52,
-              0,
-              -1.02
+              0.179,
+              1.46,
+              -1.97
             ],
+            "yaw": 89,
             "stop": true,
-            "yaw": 90
+            "arc": 0.06
           },
           {
-            "t": 1.52,
+            "t": 1.5,
             "at": [
-              0.52,
-              0,
-              -1.02
+              0.665,
+              0.36,
+              -1.84
             ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
-          },
-          {
-            "t": 1.65,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
-          },
-          {
-            "t": 1.85,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90
+            "yaw": 89,
+            "stop": true
           },
           {
             "t": 2.05,
             "at": [
-              0.52,
-              0,
-              -1.02
+              0.665,
+              0.36,
+              -1.84
             ],
-            "stop": true,
-            "yaw": -90,
-            "arc": 0.26
+            "yaw": 89,
+            "stop": true
           },
           {
-            "t": 2.55,
+            "t": 2.25,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.665,
+              0.36,
+              -1.84
             ],
+            "yaw": -89,
             "stop": true,
-            "yaw": -90
+            "arc": 0.1
           },
           {
-            "t": 2.75,
+            "t": 2.8,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
+            "yaw": -89,
+            "stop": true
           },
           {
-            "t": 2.9,
+            "t": 3.7,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
+            "yaw": -89,
+            "stop": true
           },
           {
-            "t": 3.15,
+            "t": 3.95,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
+            "yaw": 89,
             "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 3.4,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 3.62,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": 90,
-            "arc": 0.22
-          },
-          {
-            "t": 4.1,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90
-          },
-          {
-            "t": 4.32,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
+            "arc": 0.06
           },
           {
             "t": 4.45,
             "at": [
-              0.52,
-              0,
-              -1.02
+              0.665,
+              0.36,
+              -1.84
             ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
+            "yaw": 89,
+            "stop": true
           },
           {
-            "t": 4.65,
+            "t": 5,
             "at": [
-              0.52,
-              0,
-              -1.02
+              0.665,
+              0.36,
+              -1.84
             ],
-            "stop": true,
-            "yaw": 90
+            "yaw": 89,
+            "stop": true
           },
           {
-            "t": 4.85,
+            "t": 5.2,
             "at": [
-              0.52,
-              0,
-              -1.02
+              0.665,
+              0.36,
+              -1.84
             ],
+            "yaw": -89,
             "stop": true,
-            "yaw": -90,
-            "arc": 0.26
+            "arc": 0.1
           },
           {
-            "t": 5.35,
+            "t": 5.75,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "stop": true,
-            "yaw": -90
+            "yaw": -89,
+            "stop": true
           },
           {
-            "t": 5.55,
+            "t": 6.65,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
-          },
-          {
-            "t": 5.7,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
-          },
-          {
-            "t": 5.95,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 6.42,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": 90,
-            "arc": 0.22
+            "yaw": -89,
+            "stop": true
           },
           {
             "t": 6.9,
             "at": [
-              0.52,
-              0,
-              -1.02
+              0.179,
+              1.46,
+              -1.97
             ],
+            "yaw": 89,
             "stop": true,
-            "yaw": 90
+            "arc": 0.06
           },
           {
-            "t": 7.12,
+            "t": 7.4,
             "at": [
-              0.52,
-              0,
-              -1.02
+              0.665,
+              0.36,
+              -1.84
             ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
+            "yaw": 89,
+            "stop": true
           },
           {
-            "t": 7.25,
+            "t": 7.95,
             "at": [
-              0.52,
-              0,
-              -1.02
+              0.665,
+              0.36,
+              -1.84
             ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
-          },
-          {
-            "t": 7.45,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90
-          },
-          {
-            "t": 7.65,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": -90,
-            "arc": 0.26
+            "yaw": 89,
+            "stop": true
           },
           {
             "t": 8.15,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.665,
+              0.36,
+              -1.84
             ],
+            "yaw": -89,
             "stop": true,
-            "yaw": -90
+            "arc": 0.1
           },
           {
-            "t": 8.35,
+            "t": 8.7,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
-          },
-          {
-            "t": 8.5,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
-          },
-          {
-            "t": 8.75,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          }
-        ]
-      }
-    },
-    {
-      "id": "pebble71",
-      "build": "pebble",
-      "contact": false,
-      "params": {
-        "stone": 0.1,
-        "seed": 7
-      },
-      "position": "0.72 0.09 -1.02",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.72,
-              0.09,
-              -1.02
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.58,
-            "at": [
-              0.72,
-              0.09,
-              -1.02
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              0.804,
-              0.05,
-              -1.02
-            ],
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 1.65,
-            "at": [
-              0.804,
-              0.05,
-              -1.02
-            ],
-            "stop": true
-          },
-          {
-            "t": 1.85,
-            "at": [
-              0.76,
-              0.156,
-              -1.02
-            ],
-            "stop": true
-          },
-          {
-            "t": 2.05,
-            "at": [
-              0.28,
-              0.156,
-              -1.02
-            ],
-            "stop": true,
-            "arc": 0.26
-          },
-          {
-            "t": 2.55,
-            "at": [
-              -0.159,
-              0.805,
-              -1
-            ],
-            "stop": true
-          },
-          {
-            "t": 2.75,
-            "at": [
-              -0.205,
-              0.639,
-              -1
-            ],
-            "stop": true
-          },
-          {
-            "t": 2.85,
-            "at": [
-              -0.205,
-              0.639,
-              -1
-            ],
-            "stop": true
-          },
-          {
-            "t": 3.15,
-            "at": [
-              -0.19,
-              0.259,
-              -1
-            ]
-          },
-          {
-            "t": 3.2,
-            "at": [
-              -0.19,
-              0.219,
-              -1
-            ],
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "pebble72",
-      "build": "pebble",
-      "contact": false,
-      "params": {
-        "stone": 0.1,
-        "seed": 8
-      },
-      "position": "0.72 0.09 -1.02",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.72,
-              0.09,
-              -1.02
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 4.38,
-            "at": [
-              0.72,
-              0.09,
-              -1.02
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 4.4,
-            "at": [
-              0.804,
-              0.05,
-              -1.02
-            ],
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 4.45,
-            "at": [
-              0.804,
-              0.05,
-              -1.02
-            ],
-            "stop": true
-          },
-          {
-            "t": 4.65,
-            "at": [
-              0.76,
-              0.156,
-              -1.02
-            ],
-            "stop": true
-          },
-          {
-            "t": 4.85,
-            "at": [
-              0.28,
-              0.156,
-              -1.02
-            ],
-            "stop": true,
-            "arc": 0.26
-          },
-          {
-            "t": 5.35,
-            "at": [
-              -0.159,
-              0.805,
-              -1
-            ],
-            "stop": true
-          },
-          {
-            "t": 5.55,
-            "at": [
-              -0.205,
-              0.639,
-              -1
-            ],
-            "stop": true
-          },
-          {
-            "t": 5.65,
-            "at": [
-              -0.205,
-              0.639,
-              -1
-            ],
-            "stop": true
-          },
-          {
-            "t": 5.95,
-            "at": [
-              -0.19,
-              0.322,
-              -1
-            ]
-          },
-          {
-            "t": 6,
-            "at": [
-              -0.19,
-              0.282,
-              -1
-            ],
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "pebble73",
-      "build": "pebble",
-      "contact": false,
-      "params": {
-        "stone": 0.1,
-        "seed": 9
-      },
-      "position": "0.72 0.09 -1.02",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.72,
-              0.09,
-              -1.02
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 7.18,
-            "at": [
-              0.72,
-              0.09,
-              -1.02
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 7.2,
-            "at": [
-              0.804,
-              0.05,
-              -1.02
-            ],
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 7.25,
-            "at": [
-              0.804,
-              0.05,
-              -1.02
-            ],
-            "stop": true
-          },
-          {
-            "t": 7.45,
-            "at": [
-              0.76,
-              0.156,
-              -1.02
-            ],
-            "stop": true
-          },
-          {
-            "t": 7.65,
-            "at": [
-              0.28,
-              0.156,
-              -1.02
-            ],
-            "stop": true,
-            "arc": 0.26
-          },
-          {
-            "t": 8.15,
-            "at": [
-              -0.159,
-              0.805,
-              -1
-            ],
-            "stop": true
-          },
-          {
-            "t": 8.35,
-            "at": [
-              -0.205,
-              0.639,
-              -1
-            ],
-            "stop": true
-          },
-          {
-            "t": 8.45,
-            "at": [
-              -0.205,
-              0.639,
-              -1
-            ],
-            "stop": true
-          },
-          {
-            "t": 8.75,
-            "at": [
-              -0.19,
-              0.385,
-              -1
-            ]
-          },
-          {
-            "t": 8.8,
-            "at": [
-              -0.19,
-              0.345,
-              -1
-            ],
-            "size": 0.0001,
+            "yaw": -89,
             "stop": true
           }
         ]
@@ -1599,813 +795,181 @@
     },
     {
       "id": "potDrop",
-      "build": "crowpot",
+      "build": "cutpot",
       "contact": false,
       "params": {
-        "low": 0.32,
-        "rise": 0.045,
-        "had": 0,
-        "plops": "3.15,5.95,8.75",
-        "sips": "",
-        "stone": 0.071
+        "size": 1.1,
+        "level": 0.36,
+        "rise": 0.09,
+        "stone": 0.16,
+        "drops": "3.15 6.1 9.05",
+        "fromX": 0.002,
+        "fromY": 0.026,
+        "fromZ": -0.07,
+        "mark": 0.36
       },
-      "position": "-0.22 0 -1",
-      "scale": "1.4 1.4 1.4"
+      "position": "-0.2 0.36 -1.9"
     },
     {
-      "id": "heapDrop",
-      "build": "pebbleheap",
+      "id": "pileDrop",
+      "build": "pebblepile",
       "contact": false,
       "params": {
         "count": 8,
-        "gone": "1.6,4.4,7.2",
-        "stone": 0.1
+        "stone": 0.16,
+        "gone": "1.75 4.7 7.65"
       },
-      "position": "0.72 0 -1.02"
-    },
-    {
-      "id": "wordOneByOne1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ONE",
-        "height": 0.27,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#7b2fb5",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.052 2.3 -2.7"
-    },
-    {
-      "id": "wordOneByOne2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BY",
-        "height": 0.27,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#7b2fb5",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.75 2.3 -2.7"
-    },
-    {
-      "id": "wordOneByOne3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ONE",
-        "height": 0.27,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#7b2fb5",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.552 2.3 -2.7"
-    },
-    {
-      "id": "hindiOneByOne",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "एक-एक करके",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "0.75 1.82 -2.7",
-      "arrive": "pop"
+      "position": "1.12 0.36 -1.84"
     },
     {
       "id": "crow8",
-      "model": "realcrow",
-      "position": "0.081 0.649 -1",
-      "scale": "1.8 1.8 1.8",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "look": {
-            "clip": "root|TakeOff",
-            "from": 0.2,
-            "to": 4.2,
-            "speed": 0.9
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "look"
-          }
-        ],
-        "path": [
-          {
-            "t": 0.3,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 0.52,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": 90,
-            "arc": 0.22
-          },
-          {
-            "t": 1,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90
-          },
-          {
-            "t": 1.22,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
-          },
-          {
-            "t": 1.35,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
-          },
-          {
-            "t": 1.55,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90
-          },
-          {
-            "t": 1.75,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": -90,
-            "arc": 0.26
-          },
-          {
-            "t": 2.25,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 2.45,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
-          },
-          {
-            "t": 2.6,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
-          },
-          {
-            "t": 2.85,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 2.95,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 3.17,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": 90,
-            "arc": 0.22
-          },
-          {
-            "t": 3.65,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90
-          },
-          {
-            "t": 3.87,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
-          },
-          {
-            "t": 4,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
-          },
-          {
-            "t": 4.2,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90
-          },
-          {
-            "t": 4.4,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": -90,
-            "arc": 0.26
-          },
-          {
-            "t": 4.9,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 5.1,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
-          },
-          {
-            "t": 5.25,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
-          },
-          {
-            "t": 5.5,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 5.6,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 5.82,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": 90,
-            "arc": 0.22
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90
-          },
-          {
-            "t": 6.52,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
-          },
-          {
-            "t": 6.65,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90,
-            "pitch": -40
-          },
-          {
-            "t": 6.85,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": 90
-          },
-          {
-            "t": 7.05,
-            "at": [
-              0.52,
-              0,
-              -1.02
-            ],
-            "stop": true,
-            "yaw": -90,
-            "arc": 0.26
-          },
-          {
-            "t": 7.55,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          },
-          {
-            "t": 7.75,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
-          },
-          {
-            "t": 7.9,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90,
-            "pitch": -35
-          },
-          {
-            "t": 8.15,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "stop": true,
-            "yaw": -90
-          }
-        ]
-      }
-    },
-    {
-      "id": "pebble81",
-      "build": "pebble",
+      "build": "kauwa",
       "contact": false,
       "params": {
-        "stone": 0.1,
-        "seed": 10
+        "size": 0.75,
+        "stone": 0.16,
+        "seed": 3,
+        "bow": "0.2:0 0.45:0.6 0.9:0.6 1.15:0 2:0 2.2:0.6 2.3:0.6 2.5:0 3.3:0 3.55:0.6 3.9:0.6 4.15:0 4.95:0 5.15:0.6 5.25:0.6 5.45:0 6.25:0 6.5:0.6 6.85:0.6 7.1:0",
+        "nod": "0.2:0 0.45:30 0.9:30 1.15:0 2:0 2.2:14 2.3:14 2.5:0 3.3:0 3.55:30 3.9:30 4.15:0 4.95:0 5.15:14 5.25:14 5.45:0 6.25:0 6.5:30 6.85:30 7.1:0",
+        "flap": "1.4-1.95 2.65-3.25 4.35-4.9 5.6-6.2",
+        "joy": "7.9-9.2",
+        "carry": "-1-0.55 2.2-3.6 5.15-6.55"
       },
-      "position": "0.72 0.09 -1.02",
+      "position": "0.179 1.46 -1.97",
       "perform": {
         "path": [
           {
             "t": 0,
             "at": [
-              0.72,
-              0.09,
-              -1.02
+              0.179,
+              1.46,
+              -1.97
             ],
-            "size": 0.0001,
+            "yaw": -89,
             "stop": true
           },
           {
-            "t": 1.28,
+            "t": 1.2,
             "at": [
-              0.72,
-              0.09,
-              -1.02
+              0.179,
+              1.46,
+              -1.97
             ],
-            "size": 0.0001,
+            "yaw": -89,
             "stop": true
           },
           {
-            "t": 1.3,
+            "t": 1.45,
             "at": [
-              0.804,
-              0.05,
-              -1.02
+              0.179,
+              1.46,
+              -1.97
             ],
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 1.35,
-            "at": [
-              0.804,
-              0.05,
-              -1.02
-            ],
-            "stop": true
-          },
-          {
-            "t": 1.55,
-            "at": [
-              0.76,
-              0.156,
-              -1.02
-            ],
-            "stop": true
-          },
-          {
-            "t": 1.75,
-            "at": [
-              0.28,
-              0.156,
-              -1.02
-            ],
+            "yaw": 89,
             "stop": true,
-            "arc": 0.26
+            "arc": 0.06
           },
           {
-            "t": 2.25,
+            "t": 1.95,
             "at": [
-              -0.159,
-              0.805,
-              -1
+              0.665,
+              0.36,
+              -1.84
             ],
+            "yaw": 89,
             "stop": true
           },
           {
-            "t": 2.45,
+            "t": 2.5,
             "at": [
-              -0.205,
-              0.639,
-              -1
+              0.665,
+              0.36,
+              -1.84
             ],
+            "yaw": 89,
             "stop": true
           },
           {
-            "t": 2.55,
+            "t": 2.7,
             "at": [
-              -0.205,
-              0.639,
-              -1
+              0.665,
+              0.36,
+              -1.84
             ],
+            "yaw": -89,
+            "stop": true,
+            "arc": 0.1
+          },
+          {
+            "t": 3.25,
+            "at": [
+              0.179,
+              1.46,
+              -1.97
+            ],
+            "yaw": -89,
             "stop": true
           },
           {
-            "t": 2.85,
+            "t": 4.15,
             "at": [
-              -0.19,
-              0.448,
-              -1
-            ]
-          },
-          {
-            "t": 2.9,
-            "at": [
-              -0.19,
-              0.408,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "pebble82",
-      "build": "pebble",
-      "contact": false,
-      "params": {
-        "stone": 0.1,
-        "seed": 11
-      },
-      "position": "0.72 0.09 -1.02",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.72,
-              0.09,
-              -1.02
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 3.93,
-            "at": [
-              0.72,
-              0.09,
-              -1.02
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 3.95,
-            "at": [
-              0.804,
-              0.05,
-              -1.02
-            ],
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 4,
-            "at": [
-              0.804,
-              0.05,
-              -1.02
-            ],
-            "stop": true
-          },
-          {
-            "t": 4.2,
-            "at": [
-              0.76,
-              0.156,
-              -1.02
-            ],
+            "yaw": -89,
             "stop": true
           },
           {
             "t": 4.4,
             "at": [
-              0.28,
-              0.156,
-              -1.02
+              0.179,
+              1.46,
+              -1.97
             ],
+            "yaw": 89,
             "stop": true,
-            "arc": 0.26
+            "arc": 0.06
           },
           {
             "t": 4.9,
             "at": [
-              -0.159,
-              0.805,
-              -1
+              0.665,
+              0.36,
+              -1.84
             ],
+            "yaw": 89,
             "stop": true
           },
           {
-            "t": 5.1,
+            "t": 5.45,
             "at": [
-              -0.205,
-              0.639,
-              -1
+              0.665,
+              0.36,
+              -1.84
             ],
+            "yaw": 89,
             "stop": true
           },
           {
-            "t": 5.2,
+            "t": 5.65,
             "at": [
-              -0.205,
-              0.639,
-              -1
+              0.665,
+              0.36,
+              -1.84
             ],
-            "stop": true
-          },
-          {
-            "t": 5.5,
-            "at": [
-              -0.19,
-              0.511,
-              -1
-            ]
-          },
-          {
-            "t": 5.55,
-            "at": [
-              -0.19,
-              0.471,
-              -1
-            ],
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "pebble83",
-      "build": "pebble",
-      "contact": false,
-      "params": {
-        "stone": 0.1,
-        "seed": 12
-      },
-      "position": "0.72 0.09 -1.02",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.72,
-              0.09,
-              -1.02
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 6.58,
-            "at": [
-              0.72,
-              0.09,
-              -1.02
-            ],
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 6.6,
-            "at": [
-              0.804,
-              0.05,
-              -1.02
-            ],
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.65,
-            "at": [
-              0.804,
-              0.05,
-              -1.02
-            ],
-            "stop": true
-          },
-          {
-            "t": 6.85,
-            "at": [
-              0.76,
-              0.156,
-              -1.02
-            ],
-            "stop": true
-          },
-          {
-            "t": 7.05,
-            "at": [
-              0.28,
-              0.156,
-              -1.02
-            ],
+            "yaw": -89,
             "stop": true,
-            "arc": 0.26
+            "arc": 0.1
           },
           {
-            "t": 7.55,
+            "t": 6.2,
             "at": [
-              -0.159,
-              0.805,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "stop": true
-          },
-          {
-            "t": 7.75,
-            "at": [
-              -0.205,
-              0.639,
-              -1
-            ],
-            "stop": true
-          },
-          {
-            "t": 7.85,
-            "at": [
-              -0.205,
-              0.639,
-              -1
-            ],
-            "stop": true
-          },
-          {
-            "t": 8.15,
-            "at": [
-              -0.19,
-              0.574,
-              -1
-            ]
-          },
-          {
-            "t": 8.2,
-            "at": [
-              -0.19,
-              0.534,
-              -1
-            ],
-            "size": 0.0001,
+            "yaw": -89,
             "stop": true
           }
         ]
@@ -2413,29 +977,32 @@
     },
     {
       "id": "potUp",
-      "build": "crowpot",
+      "build": "cutpot",
       "contact": false,
       "params": {
-        "low": 0.185,
-        "rise": 0.045,
+        "size": 1.1,
+        "level": 0.63,
+        "rise": 0.09,
+        "stone": 0.16,
         "had": 3,
-        "plops": "2.85,5.5,8.15",
-        "sips": "",
-        "stone": 0.071
+        "drops": "0.55 3.6 6.55",
+        "fromX": 0.002,
+        "fromY": 0.026,
+        "fromZ": -0.07,
+        "mark": 0.36
       },
-      "position": "-0.22 0 -1",
-      "scale": "1.4 1.4 1.4"
+      "position": "-0.2 0.36 -1.9"
     },
     {
-      "id": "heapUp",
-      "build": "pebbleheap",
+      "id": "pileUp",
+      "build": "pebblepile",
       "contact": false,
       "params": {
-        "count": 5,
-        "gone": "1.3,3.95,6.6",
-        "stone": 0.1
+        "count": 4,
+        "stone": 0.16,
+        "gone": "2.2 5.15"
       },
-      "position": "0.72 0 -1.02"
+      "position": "1.12 0.36 -1.84"
     },
     {
       "id": "wordUp",
@@ -2444,15 +1011,16 @@
       "castShadow": false,
       "params": {
         "char": "UP",
-        "height": 0.45,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#00756b",
-        "float": true,
+        "height": 0.3,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#1976d2",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0.75 2.3 -2.7"
+      "position": "-1.42 2.1 -2.6"
     },
     {
       "id": "hindiUp",
@@ -2461,214 +1029,36 @@
       "castShadow": false,
       "params": {
         "char": "ऊपर",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.38,
+        "ink": "#2a2d45",
+        "bare": true
       },
-      "position": "0.75 1.82 -2.7",
-      "arrive": "pop"
+      "position": "-1.42 1.62 -2.6"
     },
     {
       "id": "crow9",
-      "model": "realcrow",
-      "position": "0.081 0.649 -1",
-      "scale": "1.8 1.8 1.8",
+      "build": "kauwa",
       "contact": false,
+      "params": {
+        "size": 0.75,
+        "stone": 0.16,
+        "seed": 3,
+        "bow": "2.15:0 2.6:1 3.1:1 3.45:0 4.15:0 4.6:1 5.1:1 5.45:0 6.15:0 6.6:1 7.1:1 7.45:0",
+        "nod": "2.15:0 2.6:8 3.1:8 3.45:0 3.65:-26 4:-26 4.14:0 4.15:0 4.6:8 5.1:8 5.45:0 5.65:-26 6:-26 6.14:0 6.15:0 6.6:8 7.1:8 7.45:0 7.65:-26 8:-26 8.14:0",
+        "joy": "8.3-9.4",
+        "sip": "3.6 3.82 5.6 5.82 7.6 7.82"
+      },
+      "position": "0.179 1.46 -1.97",
       "perform": {
-        "moves": {
-          "look": {
-            "clip": "root|TakeOff",
-            "from": 0.2,
-            "to": 4.2,
-            "speed": 0.9
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "look"
-          }
-        ],
         "path": [
           {
             "t": 0,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 1.9,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 2.3,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": -50,
-            "stop": true
-          },
-          {
-            "t": 2.65,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": -50,
-            "stop": true
-          },
-          {
-            "t": 3.15,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": 25,
-            "stop": true
-          },
-          {
-            "t": 3.6,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": 25,
-            "stop": true
-          },
-          {
-            "t": 3.9,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 4.3,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": -50,
-            "stop": true
-          },
-          {
-            "t": 4.65,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": -50,
-            "stop": true
-          },
-          {
-            "t": 5.15,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": 25,
-            "stop": true
-          },
-          {
-            "t": 5.6,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": 25,
-            "stop": true
-          },
-          {
-            "t": 5.9,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": -50,
-            "stop": true
-          },
-          {
-            "t": 6.65,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": -50,
-            "stop": true
-          },
-          {
-            "t": 7.15,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": 25,
-            "stop": true
-          },
-          {
-            "t": 7.6,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
-            "pitch": 25,
-            "stop": true
-          },
-          {
-            "t": 8,
-            "at": [
-              0.081,
-              0.649,
-              -1
-            ],
-            "yaw": -90,
+            "yaw": -89,
             "stop": true
           }
         ]
@@ -2676,187 +1066,126 @@
     },
     {
       "id": "potSip",
-      "build": "crowpot",
+      "build": "cutpot",
       "contact": false,
       "params": {
-        "low": 0.05,
-        "rise": 0.045,
+        "size": 1.1,
+        "level": 0.9,
+        "rise": 0.09,
+        "stone": 0.16,
         "had": 6,
-        "plops": "",
-        "sips": "2.35,4.35,6.35",
-        "stone": 0.071
+        "sips": "2.62 4.62 6.62",
+        "sipX": 0.057,
+        "mark": 0.36
       },
-      "position": "-0.22 0 -1",
-      "scale": "1.4 1.4 1.4"
+      "position": "-0.2 0.36 -1.9"
     },
     {
-      "id": "heapLeft",
-      "build": "pebbleheap",
+      "id": "pileLeft",
+      "build": "pebblepile",
       "contact": false,
       "params": {
         "count": 2,
-        "gone": "",
-        "stone": 0.1
+        "stone": 0.16
       },
-      "position": "0.72 0 -1.02"
-    },
-    {
-      "id": "wordDrink",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "DRINK",
-        "height": 0.45,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1c5fc0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.75 2.3 -2.7"
-    },
-    {
-      "id": "hindiDrink",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पीना",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "0.75 1.82 -2.7",
-      "arrive": "pop"
+      "position": "1.12 0.36 -1.84"
     },
     {
       "id": "crow10",
-      "model": "realcrow",
-      "position": "0.081 0.649 -1",
-      "scale": "1.8 1.8 1.8",
+      "build": "kauwa",
       "contact": false,
+      "params": {
+        "size": 0.75,
+        "stone": 0.16,
+        "seed": 3,
+        "flap": "3.7-30",
+        "joy": "0.5-1.85",
+        "caw": "2 2.7"
+      },
+      "position": "0.179 1.46 -1.97",
       "perform": {
-        "moves": {
-          "fly": {
-            "clip": "root|TakeOff",
-            "from": 7.44,
-            "to": 8.31,
-            "speed": 1.7
-          },
-          "look": {
-            "clip": "root|TakeOff",
-            "from": 0.2,
-            "to": 4.2,
-            "speed": 0.9
-          },
-          "caw": {
-            "clip": "root|TakeOff",
-            "from": 4.55,
-            "to": 6.1,
-            "speed": 0.95,
-            "once": true
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "look"
-          },
-          {
-            "t": 1,
-            "move": "caw"
-          },
-          {
-            "t": 3.3,
-            "move": "fly",
-            "fade": 0.15
-          }
-        ],
         "path": [
           {
             "t": 0,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "yaw": -90,
+            "yaw": -89,
             "stop": true
           },
           {
-            "t": 0.6,
+            "t": 0.5,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "yaw": -20,
+            "yaw": -35,
             "stop": true
           },
           {
-            "t": 3.4,
+            "t": 3.5,
             "at": [
-              0.081,
-              0.649,
-              -1
+              0.179,
+              1.46,
+              -1.97
             ],
-            "yaw": -20,
+            "yaw": -35,
             "stop": true
           },
           {
-            "t": 4,
+            "t": 3.75,
             "at": [
-              -0.6,
-              1.2,
-              -1.6
+              0.179,
+              1.46,
+              -1.97
+            ],
+            "yaw": 80,
+            "stop": true
+          },
+          {
+            "t": 4.65,
+            "at": [
+              0.55,
+              2.3,
+              -2.2
             ]
           },
           {
-            "t": 5.2,
+            "t": 5.6,
             "at": [
-              -2.4,
+              1.3,
+              3.5,
+              -2.9
+            ]
+          },
+          {
+            "t": 7,
+            "at": [
               2.8,
-              -4.5
-            ]
-          },
-          {
-            "t": 6.6,
-            "at": [
-              -5.5,
-              5.5,
-              -10
+              5.8,
+              -4.8
             ],
-            "size": 0.6
-          },
-          {
-            "t": 7.6,
-            "at": [
-              -8,
-              8,
-              -15
-            ],
-            "size": 0.0001,
             "stop": true
           }
-        ],
-        "bank": 0.4
+        ]
       }
     },
     {
       "id": "potFull",
-      "build": "crowpot",
+      "build": "cutpot",
       "contact": false,
       "params": {
-        "low": 0.05,
-        "rise": 0.045,
+        "size": 1.1,
+        "level": 0.9,
+        "rise": 0.09,
+        "stone": 0.16,
         "had": 6,
-        "plops": "",
-        "sips": "",
-        "stone": 0.071
+        "mark": 0.36
       },
-      "position": "-0.22 0 -1",
-      "scale": "1.4 1.4 1.4"
+      "position": "-0.2 0.36 -1.9"
     },
     {
       "id": "wordHappy",
@@ -2865,15 +1194,16 @@
       "castShadow": false,
       "params": {
         "char": "HAPPY",
-        "height": 0.45,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#2f8f3a",
-        "float": true,
+        "height": 0.3,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#e8791a",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0.75 2.3 -2.7"
+      "position": "-1.42 2.1 -2.6"
     },
     {
       "id": "hindiHappy",
@@ -2882,48 +1212,37 @@
       "castShadow": false,
       "params": {
         "char": "खुश",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.38,
+        "ink": "#2a2d45",
+        "bare": true
       },
-      "position": "0.75 1.82 -2.7",
-      "arrive": "pop"
+      "position": "-1.42 1.62 -2.6"
     },
     {
       "id": "crow11",
-      "model": "realcrow",
-      "position": "-1.2 1.31 -3.3",
-      "scale": "1.8 1.8 1.8",
+      "build": "kauwa",
       "contact": false,
+      "params": {
+        "size": 0.75,
+        "stone": 0.16,
+        "seed": 3,
+        "nod": "3.7:0 3.95:18 4.2:0 4.45:18 4.7:0",
+        "joy": "0.4-1.8 6.6-8",
+        "caw": "2.4"
+      },
+      "position": "0.82 0.36 -1.85",
       "perform": {
-        "moves": {
-          "look": {
-            "clip": "root|TakeOff",
-            "from": 0.2,
-            "to": 4.2,
-            "speed": 0.9
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "look"
-          }
-        ],
         "path": [
           {
             "t": 0,
             "at": [
-              -1.2,
-              1.31,
-              -3.3
+              0.82,
+              0.36,
+              -1.85
             ],
-            "yaw": 25,
+            "yaw": -58,
             "stop": true
           }
-        ],
-        "loop": [
-          0,
-          4
         ]
       }
     },
@@ -2934,15 +1253,16 @@
       "castShadow": false,
       "params": {
         "char": "NEVER",
-        "height": 0.22,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "height": 0.24,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#2a2d45",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0.052 2.3 -2.7"
+      "position": "-1.175 2.1 -2.6"
     },
     {
       "id": "wordMoral2",
@@ -2951,15 +1271,16 @@
       "castShadow": false,
       "params": {
         "char": "GIVE",
-        "height": 0.22,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "height": 0.24,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#2a2d45",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "1.054 2.3 -2.7"
+      "position": "-0.089 2.1 -2.6"
     },
     {
       "id": "wordMoral3",
@@ -2968,15 +1289,16 @@
       "castShadow": false,
       "params": {
         "char": "UP",
-        "height": 0.22,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "height": 0.24,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#2a2d45",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "1.752 2.3 -2.7"
+      "position": "0.666 2.1 -2.6"
     },
     {
       "id": "hindiMoral",
@@ -2985,11 +1307,11 @@
       "castShadow": false,
       "params": {
         "char": "हार मत मानो",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.38,
+        "ink": "#2a2d45",
+        "bare": true
       },
-      "position": "0.75 1.82 -2.7",
-      "arrive": "pop"
+      "position": "-0.42 1.62 -2.6"
     }
   ],
   "steps": [
@@ -3007,8 +1329,7 @@
         "wordTitle2",
         "hindiTitle",
         "crow1",
-        "potLow",
-        "heapFull"
+        "rock"
       ]
     },
     {
@@ -3024,8 +1345,8 @@
         "wordHot",
         "hindiHot",
         "crow2",
-        "potLow",
-        "heapFull"
+        "rock",
+        "sunBig"
       ]
     },
     {
@@ -3038,11 +1359,11 @@
       },
       "audio": "eng-lkg-story-thirsty-crow-s03.mp3",
       "show": [
-        "wordThirsty",
-        "hindiThirsty",
+        "wordCrow",
+        "hindiCrow",
         "crow3",
-        "potLow",
-        "heapFull"
+        "rock",
+        "sun"
       ]
     },
     {
@@ -3059,7 +1380,8 @@
         "hindiPot",
         "crow4",
         "potLow",
-        "heapFull"
+        "pileFull",
+        "sun"
       ]
     },
     {
@@ -3075,8 +1397,9 @@
         "wordWater",
         "hindiWater",
         "crow5",
-        "potLow",
-        "heapFull"
+        "potLook",
+        "pileFull",
+        "sun"
       ]
     },
     {
@@ -3093,11 +1416,12 @@
         "hindiPebbles",
         "crow6",
         "potLow",
-        "heapFull"
+        "pileSeen",
+        "sun"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 11000,
       "script": {
         "hi": "उसने एक कंकड़ उठाया और घड़े में डाल दिया। छपाक! फिर एक और, और एक और।",
         "en": "He picked up a pebble and dropped it into the pot. Plop! Then another, and another.",
@@ -3106,16 +1430,12 @@
       },
       "audio": "eng-lkg-story-thirsty-crow-s07.mp3",
       "show": [
-        "wordOneByOne1",
-        "wordOneByOne2",
-        "wordOneByOne3",
-        "hindiOneByOne",
+        "wordPebbles",
+        "hindiPebbles",
         "crow7",
-        "pebble71",
-        "pebble72",
-        "pebble73",
         "potDrop",
-        "heapDrop"
+        "pileDrop",
+        "sun"
       ]
     },
     {
@@ -3131,11 +1451,9 @@
         "wordUp",
         "hindiUp",
         "crow8",
-        "pebble81",
-        "pebble82",
-        "pebble83",
         "potUp",
-        "heapUp"
+        "pileUp",
+        "sun"
       ]
     },
     {
@@ -3148,11 +1466,12 @@
       },
       "audio": "eng-lkg-story-thirsty-crow-s09.mp3",
       "show": [
-        "wordDrink",
-        "hindiDrink",
+        "wordWater",
+        "hindiWater",
         "crow9",
         "potSip",
-        "heapLeft"
+        "pileLeft",
+        "sun"
       ]
     },
     {
@@ -3169,7 +1488,8 @@
         "hindiHappy",
         "crow10",
         "potFull",
-        "heapLeft"
+        "pileLeft",
+        "sun"
       ]
     },
     {
@@ -3188,7 +1508,8 @@
         "hindiMoral",
         "crow11",
         "potFull",
-        "heapLeft"
+        "pileLeft",
+        "sun"
       ]
     }
   ]
