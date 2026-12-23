@@ -271,3 +271,4 @@ import './teeliyan.js';
 import './titlinatak.js';
 import './taranatak.js';
 import './jalchakra.js';
+import './wildplay.js';

@@ -1,176 +1,94 @@
 #!/usr/bin/env node
 /**
- * Lay the wild animals lesson out in the jungle clearing.
+ * "Wild animals": ten soft toy animals, one at a time, on one plain page.
  *
  *   npm run content:animals     rewrites app/lessons/eng-nur-wild-animals.json
+ *                               and app/stages/wildpage.json
  *
- * The lesson is a walk into the jungle: "Hello kids!", then ONE animal in the
- * middle of the clearing, alone, in the sun, with its name in the air over
- * it, and the voice says what it is and one thing about it. Ten animals,
- * eleven steps. There is no board: the place is a real clearing
- * (app/stages/jungle.json), and the animal is the thing to look at.
+ * "Hello kids!" first, with a small child who waves and four heads that peep
+ * over the stand. Then ten animals, eleven steps: each walks in from the
+ * child's left, is named, DOES the one thing the voice says about it at the
+ * word, and walks off as the next one comes. The play is
+ * app/src/builders/wildplay.js; what is said when, in each language, and how
+ * long each step stays up are in app/src/builders/wildplay-plan.js.
  *
- * The lesson's words are written HERE, in English and Hindi (`say`), because
- * the layout and the words are one decision: a step exists for each animal
- * that is named. Marathi and Odia come from raw/translations/, as they do
- * for every lesson. A clip is named after its step
- * (eng-nur-wild-animals-s07.mp3), so adding or moving a step means recording
- * again from that step on. The first eight animals keep the order the lesson
- * always had, so the clips of the sentences that did not change stay good.
+ * It was a photo jungle with ten scanned animals that stood still, a quarter
+ * of the picture high, under slanting words. That stage (jungle) is still used
+ * by two other lessons and was not touched.
+ *
+ * The lesson's words are written HERE, in English and Hindi (`say`). Marathi
+ * and Odia come from raw/translations/, as they do for every lesson. A clip is
+ * named after its step (eng-nur-wild-animals-s07.mp3), so adding or moving a
+ * step means recording again from that step on.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { ANIMAL_COLOURS, clearingPlan } from '../../app/src/builders/animal-plan.js';
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { signs, standers } from '../lib/clearing.js';
-import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
-import { cap } from '../lib/shelf.js';
+import { CAST, LONG } from '../../app/src/builders/wildplay-plan.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { ROOT, lessonFile } from '../lib/paths.js';
 
-/**
- * The ten animals, in the order the lesson says them.
- *
- * `say` is the line the voice speaks while the animal is the one thing in the
- * clearing: its name, then one thing about it.
- *
- * `long` is how long the animal is in the clearing, nose to tail, in metres.
- * The small ones are bigger than life, or a fox could not be seen from a
- * school bench, and the giants a little smaller, or they would hide their own
- * names; but the elephant is still the biggest and the giraffe the tallest,
- * so "very big" and "very tall" are true of what the child sees when the
- * voice says them.
- *
- * `clip` is what the animal does while it stands there (the model's own
- * movement, by its name in the file). `face` turns it from facing the child
- * (0) towards side on (90): an animal is known by its side, not its nose.
- */
-const ANIMALS = [
-  {
-    id: 'lion', model: 'reallion', word: 'LION', hindi: 'शेर', long: 2.9, clip: 'Unreal Take',
-    say: { en: 'This is a lion. The lion is the king of the forest.', hi: 'यह शेर है। शेर जंगल का राजा है।' },
-  },
-  {
-    id: 'tiger', model: 'realtiger', word: 'TIGER', hindi: 'बाघ', long: 3.0, clip: 'Walk',
-    say: { en: 'This is a tiger. The tiger has stripes.', hi: 'यह बाघ है। बाघ के शरीर पर धारियाँ हैं।' },
-  },
-  {
-    id: 'elephant', model: 'realelephant', word: 'ELEPHANT', hindi: 'हाथी', long: 3.5, clip: 'Stand_01',
-    say: { en: 'This is an elephant. The elephant is very big.', hi: 'यह हाथी है। हाथी बहुत बड़ा होता है।' },
-  },
-  {
-    id: 'giraffe', model: 'realgiraffe', word: 'GIRAFFE', hindi: 'जिराफ़', long: 3.4, clip: 'Take 01',
-    say: { en: 'This is a giraffe. The giraffe is very tall.', hi: 'यह जिराफ़ है। जिराफ़ बहुत लंबा होता है।' },
-  },
-  {
-    id: 'bear', model: 'realbear', word: 'BEAR', hindi: 'भालू', long: 2.5, clip: 'Stand_Idle_01',
-    say: { en: 'This is a bear. The bear is big and strong.', hi: 'यह भालू है। भालू बड़ा और ताकतवर होता है।' },
-  },
-  {
-    id: 'zebra', model: 'realzebra', word: 'ZEBRA', hindi: 'ज़ेबरा', long: 2.8, clip: 'Idle01',
-    say: { en: 'This is a zebra. The zebra has black and white stripes.', hi: 'यह ज़ेबरा है। ज़ेबरा के शरीर पर काली और सफ़ेद धारियाँ हैं।' },
-  },
-  {
-    id: 'deer', model: 'realdeer', word: 'DEER', hindi: 'हिरण', long: 2.3, clip: 'Stand_Eating_01',
-    say: { en: 'This is a deer. The deer runs very fast.', hi: 'यह हिरण है। हिरण बहुत तेज़ भागता है।' },
-  },
-  {
-    id: 'monkey', model: 'realmonkey', word: 'MONKEY', hindi: 'बंदर', long: 1.2,
-    say: { en: 'This is a monkey. The monkey lives in the trees.', hi: 'यह बंदर है। बंदर पेड़ों पर रहता है।' },
-  },
-  {
-    id: 'fox', model: 'realfox', word: 'FOX', hindi: 'लोमड़ी', long: 2.1, clip: 'A3_Stand_Idle_01',
-    say: { en: 'This is a fox. The fox has a bushy tail.', hi: 'यह लोमड़ी है। लोमड़ी की पूँछ झबरी होती है।' },
-  },
-  {
-    id: 'rhino', model: 'realrhino', word: 'RHINO', hindi: 'गैंडा', long: 3.3, clip: 'Animation',
-    say: { en: 'This is a rhino. The rhino has a horn on its nose.', hi: 'यह गैंडा है। गैंडे की नाक पर सींग होता है।' },
-  },
-];
+const LESSON = 'eng-nur-wild-animals';
+const STAGE = 'wildpage';
+/** The page: one soft leaf green. */
+const PAGE = '#cfe9b6';
 
-/**
- * "Hello kids!": the words WILD ANIMALS, and three of the animals standing in
- * the clearing together to say what the words mean, each `right` and `near`
- * of the middle and `long` metres from nose to tail.
- */
-const HELLO = {
-  word: 'WILD ANIMALS',
-  hindi: 'जंगली जानवर',
-  herd: [
-    { id: 'Elephant', model: 'realelephant', long: 3.3, clip: 'Stand_01', right: -2.7, near: -1.5, face: 50 },
-    { id: 'Giraffe', model: 'realgiraffe', long: 2.6, clip: 'Take 01', right: 2.8, near: -1.6, face: -55 },
-    { id: 'Lion', model: 'reallion', long: 2.3, clip: 'Unreal Take', right: 0.1, near: 0.8, face: 40 },
+/** What the voice says, step by step. */
+const SAY = {
+  hello: { en: 'Hello kids! Today we will learn the names of wild animals.', hi: 'नमस्ते बच्चो! आज हम जंगली जानवरों के नाम सीखेंगे।' },
+  lion: { en: 'This is a lion. The lion is the king of the forest.', hi: 'यह शेर है। शेर जंगल का राजा है।' },
+  tiger: { en: 'This is a tiger. The tiger has stripes.', hi: 'यह बाघ है। बाघ के शरीर पर धारियाँ हैं।' },
+  elephant: { en: 'This is an elephant. The elephant is very big.', hi: 'यह हाथी है। हाथी बहुत बड़ा होता है।' },
+  giraffe: { en: 'This is a giraffe. The giraffe is very tall.', hi: 'यह जिराफ़ है। जिराफ़ बहुत लंबा होता है।' },
+  bear: { en: 'This is a bear. The bear is big and strong.', hi: 'यह भालू है। भालू बड़ा और ताकतवर होता है।' },
+  zebra: { en: 'This is a zebra. The zebra has black and white stripes.', hi: 'यह ज़ेबरा है। ज़ेबरा के शरीर पर काली और सफ़ेद धारियाँ हैं।' },
+  deer: { en: 'This is a deer. The deer runs very fast.', hi: 'यह हिरण है। हिरण बहुत तेज़ भागता है।' },
+  monkey: { en: 'This is a monkey. The monkey lives in the trees.', hi: 'यह बंदर है। बंदर पेड़ों पर रहता है।' },
+  fox: { en: 'This is a fox. The fox has a bushy tail.', hi: 'यह लोमड़ी है। लोमड़ी की पूँछ झबरी होती है।' },
+  rhino: { en: 'This is a rhino. The rhino has a horn on its nose.', hi: 'यह गैंडा है। गैंडे की नाक पर सींग होता है।' },
+};
+
+const stage = {
+  id: STAGE,
+  _comment:
+    'The page of "Wild animals": one soft leaf green all round and nothing in it. The pale round of light, the low round stand, the ten animals, the child and the words are app/src/builders/wildplay.js. ' +
+    'WRITTEN BY tools/build/wildanimals.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.32, _comment: 'Low: only a little shine on eyes, noses and the crown.' },
+  sun: { position: '-2.6 7 5', color: '#fff4e0', intensity: 1.15, _comment: 'In front, above and a little to the left: every face is in the light, and shadows fall behind on the stand.' },
+  light: { sky: '#ffffff', ground: '#dcebc4', intensity: 0.46 },
+  shadows: true,
+  shadow: { extent: 7.5, mapSize: 2048, centre: '0 0.8 -3.1', contact: 0.3, contactLift: 0.012 },
+  start: { position: '0 1.25 0', facing: 0 },
+  props: [
+    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, floor: 14, shade: '#4a7a34', strength: 0.28 } },
   ],
-  say: { en: 'Hello kids! Today we will learn the names of wild animals.', hi: 'नमस्ते बच्चो! आज हम जंगली जानवरों के नाम सीखेंगे।' },
 };
 
-/**
- * An animal does not turn on a turntable as a fruit does. It rocks slowly a
- * little way to each side of where it stands, which shows it is a solid
- * thing with a far side, and keeps its face to the child.
- */
-const ROCK = { period: 11, swing: 24 };
-
-/** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
-const LENGTH = { hello: 6500, animal: 7500 };
-
-/**
- * The checker adds up every model the lesson places, and twice over because
- * the place has sun shadows. This lesson places ten animals and a herd of
- * three more, and shows one. The clearing also needs six models where the
- * checker allows a place four: see `why`.
- */
-const BUDGET = {
-  triangles: 330000,
-  drawCalls: 150,
-  distinctProps: 6,
-  why:
-    'All ten animals and the three of the greeting are placed, but a step shows one of them; the checker counts them all at once, and twice over because the clearing has sun shadows. ' +
-    'Six models stand in the clearing (jungle tree, banana plant, bamboo, fern, boulder, flat rocks) where a place is allowed four: a jungle that is one kind of tree on bare ground is a park. ' +
-    'The six together are under 4 MB.',
-};
-
-const plan = clearingPlan();
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
-const font = await loadFont();
 const tables = await loadTables();
-
-const sign = signs(font, plan);
-const standing = standers(library, plan);
-
-const file = lessonFile('eng-nur-wild-animals');
+const file = lessonFile(LESSON);
 const old = JSON.parse(await fs.readFile(file, 'utf8'));
 
-const herd = HELLO.herd.map((animal) => standing(`herd${animal.id}`, animal, animal.right, animal.near));
-const title = sign('Hello', HELLO.word, HELLO.hindi, ANIMAL_COLOURS.hello);
-const objects = [...title, ...herd];
-const { steps, add: step } = stepsFor('eng-nur-wild-animals', tables, old);
+const objects = [{ id: 'wildplay', build: 'wildplay', contact: false, params: {}, position: '0 0 0' }];
+const show = objects.map((o) => o.id);
 
-// "Hello kids!": the title, and three animals together to say what the words mean.
-step(HELLO.say, LENGTH.hello, { show: [...title, ...herd].map((thing) => thing.id) });
-
-for (const animal of ANIMALS) {
-  const name = cap(animal.id);
-  objects.push(...sign(name, animal.word, animal.hindi, ANIMAL_COLOURS[animal.id]));
-  objects.push({ ...standing(animal.id, animal), turn: ROCK });
-
-  // "This is a lion. The lion is the king of the forest.": the one animal, and its name over it.
-  step(animal.say, LENGTH.animal, { show: [`word${name}`, `hindi${name}`, animal.id] });
-}
+const { steps, add } = stepsFor(LESSON, tables, old);
+for (const id of ['hello', ...CAST.map((one) => one.id)]) add(SAY[id], Math.round(LONG[id] * 1000), { show });
 
 const lesson = {
-  id: old.id,
+  id: LESSON,
   template: 'identify',
-  stage: 'jungle',
+  stage: STAGE,
   notes:
-    'Ten wild animals in a jungle clearing, one at a time. ' +
-    '"Hello kids!" first, with three of the animals standing together. Then each animal alone in the middle of the clearing, in the sun, with its name in the air over it in solid letters and in Hindi, ' +
-    'while the voice names it and says one thing about it ("This is a tiger. The tiger has stripes."). ' +
-    'The small animals are bigger than life so they can be seen from a bench, but the elephant is still the biggest and the giraffe the tallest. ' +
-    'Words and layout both come from `npm run content:animals` (tools/build/wildanimals.js): change them there.',
-  budget: BUDGET,
+    'Ten wild animals as a small parade on one plain leaf-green page (app/src/builders/wildplay.js): soft toy animals of one style, about half the picture high, each walking in on its own legs, named in solid letters and in Hindi beside its head, and then acting its line at the word. ' +
+    'Lion: a small gold crown comes down on his head and he roars. Tiger: his stripes light one after another. Elephant: a small child stands by his knee and he lifts his trunk to her. Giraffe: stretches up to the top leaves of a tree. Bear: stands up and lifts a log over his head. ' +
+    'Zebra: the black stripes light, then the white. Deer: runs across and back in leaps. Monkey: hangs from a branch by one hand and his tail and swings. Fox: his tail fluffs up, swishes and curls round his feet. Rhino: lowers his head and the horn gleams. ' +
+    'No animal sound is played: the roar is seen, not heard. ' +
+    'When each word is said, in each of the four languages, is in app/src/builders/wildplay-plan.js; words and page come from `npm run content:animals` (tools/build/wildanimals.js): change them there.',
   objects,
   steps,
 };
+
+await fs.writeFile(path.join(ROOT, 'app', 'stages', `${STAGE}.json`), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+console.log(`${path.relative(ROOT, file)}: ${objects.length} object, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
