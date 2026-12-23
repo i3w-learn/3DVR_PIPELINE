@@ -93,6 +93,7 @@ import './sky.js';
 import './snow.js';
 import './volcano.js';
 import './grassfield.js';
+import './growshow.js';
 import './cosyfarm.js';
 import './croprows.js';
 import './foodlife.js';
