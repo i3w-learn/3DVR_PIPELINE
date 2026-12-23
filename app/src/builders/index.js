@@ -124,6 +124,7 @@ import './nightfall.js';
 import './daynight.js';
 import './dinraat.js';
 import './toyshop.js';
+import './khilauna.js';
 import './perch.js';
 import './birdtree.js';
 import './iceshore.js';
