@@ -140,6 +140,7 @@ import './reptilehouse.js';
 import './brightclassroom.js';
 import './classlife.js';
 import './treelife.js';
+import './vrikshmela.js';
 import './placeslife.js';
 import './sairnatak.js';
 import './snowsettle.js';
