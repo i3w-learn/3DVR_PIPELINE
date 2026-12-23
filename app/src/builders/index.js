@@ -249,3 +249,4 @@ import './yearcalendar.js';
 import './smarakplay.js';
 import './ghonsla.js';
 import './ginteenaam.js';
+import './jodiplay.js';
