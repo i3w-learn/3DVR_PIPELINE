@@ -150,6 +150,7 @@ import './launchsite.js';
 import './ghat.js';
 import './petcarelife.js';
 import './actionlife.js';
+import './parivarlife.js';
 import './wordfolk.js';
 import './butterflycycle.js';
 import './kavita.js';

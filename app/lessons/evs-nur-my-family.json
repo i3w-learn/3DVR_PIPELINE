@@ -1,48 +1,154 @@
 {
   "id": "evs-nur-my-family",
   "template": "identify",
-  "stage": "familyroom",
-  "notes": "Meena (the girl of the \"myself\" lesson) shows the class her family in their sitting room. \"Hello kids! I am Meena. Come, meet my family.\" first, Meena alone under MY FAMILY. Then one person at a time, each in their own place in the room, with who they are over the sofa in solid letters and in Hindi on a card: mother, father, grandmother (दादी), grandfather (दादा), brother Raju, big sister Rani, and the baby sitting in the middle of the sofa. Then everyone together where each stood, as a family stands for a photograph, for the last two steps. Everyone is life size. The grandmother is a scan whose arms were brought down (tools/build/grandma.js); the baby was sat down (tools/build/sittingbaby.js). Steps 2, 3 and 6 are the same sentences as in eng-lkg-myself. Words and layout both come from tools/build/myfamily.js: change them there.",
-  "budget": {
-    "triangles": 330000,
-    "drawCalls": 120,
-    "distinctProps": 7,
-    "why": "Eight people (two of them with a moving skeleton) and a furnished room: the room itself, a sofa, an armchair, a rug and a clock, and two plain blocks of flats seen through the window and past the open side, so the room is in a town and not on an empty plain. Each person is placed once and kept in their place for the family picture of the last steps, so nobody is counted twice; the checker counts every one of them at once and twice over for the sun's shadows, but a step before the last two shows one person. A sitting room with a sofa, chairs and a rug is what makes it a home and not a box."
-  },
+  "stage": "parivarangan",
+  "notes": "Meena shows the class her family in the courtyard of her home, on one plain warm page: a round floor of clay tiles raised like a low stage, a low strip of the house wall with a teal door, a tulsi in its pedestal. \"Hello kids! I am Meena. Come, meet my family.\": she waves, MY FAMILY (मेरा परिवार) comes up over the door, the door opens and she steps aside. Then one person at a time comes out of the door as the voice names them and walks right up to the child; their name comes up beside their head on one white card, in English and under it, bigger, in Hindi; and each does one thing with Meena: mother (माँ) has a plate of laddoos and a hug, father (पिता) lifts her high, grandmother (दादी) pats her head and gives her a sweet, grandfather (दादा) comes with his stick and reads her a story, brother Raju (भाई) runs out bouncing a ball and throws it to her, big sister Rani (बहन) comes with her school bag and ruffles her hair; each then goes to a row at the left, a little paler. The baby (मुन्ना) is carried out by his mother, his father brings his little sofa, she sits him on it and he claps. On the last two steps they all come together round him, the grown-ups behind and the children in front, a frame closes round them and a camera flashes; a heart comes up on \"I love my family\", and Meena steps out of the picture and holds her hand out to the child. The courtyard and what the family do are `parivarlife` in the place (app/src/builders/parivarlife.js, with parivar-plan.js); the family are eight built figures in one style (parivar-folk.js); the lesson's own objects are only the names, all one size. Steps 2, 3 and 6 are the same sentences as in eng-lkg-myself. Words and layout both come from tools/build/myfamily.js: change them there.",
   "objects": [
     {
-      "id": "wordFamilyPart1",
-      "build": "letter3d",
+      "id": "edgeFamily",
+      "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "MY",
-        "height": 0.29,
-        "depth": 0.08,
-        "drop": 2,
-        "color": "#7b2fb5",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "char": " ",
+        "height": 0.848,
+        "width": 2.149,
+        "card": "#7b2fb5"
       },
-      "position": "-0.878 2.42 -1.5"
+      "position": "0 2.465 -3.914",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.465,
+              -3.914
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.7,
+            "at": [
+              0,
+              2.465,
+              -3.914
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.94,
+            "at": [
+              0,
+              2.465,
+              -3.914
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 3.1,
+            "at": [
+              0,
+              2.465,
+              -3.914
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              2.465,
+              -3.914
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordFamily",
-      "build": "letter3d",
+      "id": "cardFamily",
+      "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "FAMILY",
-        "height": 0.29,
-        "depth": 0.08,
-        "drop": 2,
-        "color": "#7b2fb5",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "char": " ",
+        "height": 0.778,
+        "width": 2.08,
+        "card": "#fffaf0"
       },
-      "position": "0.388 2.42 -1.5"
+      "position": "0 2.5 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.5,
+              -3.9
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.7,
+            "at": [
+              0,
+              2.5,
+              -3.9
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.94,
+            "at": [
+              0,
+              2.5,
+              -3.9
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 3.1,
+            "at": [
+              0,
+              2.5,
+              -3.9
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              2.5,
+              -3.9
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiFamily",
@@ -51,28 +157,371 @@
       "castShadow": false,
       "params": {
         "char": "मेरा परिवार",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.572,
+        "ink": "#7b2fb5",
+        "bare": true
       },
-      "position": "0 2.04 -1.5",
-      "arrive": "pop"
+      "position": "0 2.447 -3.876",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.447,
+              -3.876
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.94,
+            "at": [
+              0,
+              2.447,
+              -3.876
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.18,
+            "at": [
+              0,
+              2.447,
+              -3.876
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 3.34,
+            "at": [
+              0,
+              2.447,
+              -3.876
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              2.447,
+              -3.876
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordMother",
+      "id": "wordFamilyPart1",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "MOTHER",
-        "height": 0.3,
-        "depth": 0.08,
-        "drop": 2,
-        "color": "#c2185b",
-        "float": true,
+        "char": "MY",
+        "height": 0.153,
+        "depth": 0.031,
+        "drop": 0,
+        "color": "#7b2fb5",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.42 -1.5"
+      "position": "-0.463 3.053 -3.879",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.463,
+              3.053,
+              -3.879
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.82,
+            "at": [
+              -0.463,
+              3.053,
+              -3.879
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.06,
+            "at": [
+              -0.463,
+              3.053,
+              -3.879
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 3.22,
+            "at": [
+              -0.463,
+              3.053,
+              -3.879
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.463,
+              3.053,
+              -3.879
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordFamily",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FAMILY",
+        "height": 0.153,
+        "depth": 0.031,
+        "drop": 0,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.205 3.053 -3.879",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.205,
+              3.053,
+              -3.879
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.82,
+            "at": [
+              0.205,
+              3.053,
+              -3.879
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.06,
+            "at": [
+              0.205,
+              3.053,
+              -3.879
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 3.22,
+            "at": [
+              0.205,
+              3.053,
+              -3.879
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.205,
+              3.053,
+              -3.879
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "edgeMother",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.435,
+        "width": 1.102,
+        "card": "#c2185b"
+      },
+      "position": "0.853 1.513 -2.057",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.513,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0.853,
+              1.513,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0.853,
+              1.513,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0.853,
+              1.513,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.513,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardMother",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.399,
+        "width": 1.067,
+        "card": "#fffaf0"
+      },
+      "position": "0.853 1.531 -2.05",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.531,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0.853,
+              1.531,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0.853,
+              1.531,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0.853,
+              1.531,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.531,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiMother",
@@ -81,28 +530,294 @@
       "castShadow": false,
       "params": {
         "char": "माँ",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.293,
+        "ink": "#c2185b",
+        "bare": true
       },
-      "position": "0 2.04 -1.5",
-      "arrive": "pop"
+      "position": "0.853 1.504 -2.038",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.504,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0.853,
+              1.504,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.98,
+            "at": [
+              0.853,
+              1.504,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.14,
+            "at": [
+              0.853,
+              1.504,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.504,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordFather",
+      "id": "wordMother",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "FATHER",
-        "height": 0.3,
-        "depth": 0.08,
-        "drop": 2,
-        "color": "#1565c0",
-        "float": true,
+        "char": "MOTHER",
+        "height": 0.078,
+        "depth": 0.016,
+        "drop": 0,
+        "color": "#c2185b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.42 -1.5"
+      "position": "0.853 1.815 -2.039",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.815,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.62,
+            "at": [
+              0.853,
+              1.815,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.86,
+            "at": [
+              0.853,
+              1.815,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.02,
+            "at": [
+              0.853,
+              1.815,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.815,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "edgeFather",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.435,
+        "width": 1.102,
+        "card": "#1565c0"
+      },
+      "position": "0.853 1.626 -2.057",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.626,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0.853,
+              1.626,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0.853,
+              1.626,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0.853,
+              1.626,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.626,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardFather",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.399,
+        "width": 1.067,
+        "card": "#fffaf0"
+      },
+      "position": "0.853 1.644 -2.05",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.644,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0.853,
+              1.644,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0.853,
+              1.644,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0.853,
+              1.644,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.644,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiFather",
@@ -111,28 +826,294 @@
       "castShadow": false,
       "params": {
         "char": "पिता",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.293,
+        "ink": "#1565c0",
+        "bare": true
       },
-      "position": "0 2.04 -1.5",
-      "arrive": "pop"
+      "position": "0.853 1.617 -2.038",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.617,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0.853,
+              1.617,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.98,
+            "at": [
+              0.853,
+              1.617,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.14,
+            "at": [
+              0.853,
+              1.617,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.617,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordGrandmother",
+      "id": "wordFather",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "GRANDMOTHER",
-        "height": 0.19,
-        "depth": 0.05,
-        "drop": 2,
-        "color": "#00857a",
-        "float": true,
+        "char": "FATHER",
+        "height": 0.078,
+        "depth": 0.016,
+        "drop": 0,
+        "color": "#1565c0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.42 -1.5"
+      "position": "0.853 1.928 -2.039",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.928,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.62,
+            "at": [
+              0.853,
+              1.928,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.86,
+            "at": [
+              0.853,
+              1.928,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.02,
+            "at": [
+              0.853,
+              1.928,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.928,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "edgeGrandmother",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.435,
+        "width": 1.102,
+        "card": "#00857a"
+      },
+      "position": "0.853 1.393 -2.057",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.393,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0.853,
+              1.393,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.04,
+            "at": [
+              0.853,
+              1.393,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0.853,
+              1.393,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.393,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardGrandmother",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.399,
+        "width": 1.067,
+        "card": "#fffaf0"
+      },
+      "position": "0.853 1.411 -2.05",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.411,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0.853,
+              1.411,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.04,
+            "at": [
+              0.853,
+              1.411,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0.853,
+              1.411,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.411,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiGrandmother",
@@ -141,28 +1122,294 @@
       "castShadow": false,
       "params": {
         "char": "दादी",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.293,
+        "ink": "#00857a",
+        "bare": true
       },
-      "position": "0 2.04 -1.5",
-      "arrive": "pop"
+      "position": "0.853 1.384 -2.038",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.384,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.04,
+            "at": [
+              0.853,
+              1.384,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.28,
+            "at": [
+              0.853,
+              1.384,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.44,
+            "at": [
+              0.853,
+              1.384,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.384,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordGrandfather",
+      "id": "wordGrandmother",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "GRANDFATHER",
-        "height": 0.21,
-        "depth": 0.06,
-        "drop": 2,
-        "color": "#9c4a12",
-        "float": true,
+        "char": "GRANDMOTHER",
+        "height": 0.078,
+        "depth": 0.016,
+        "drop": 0,
+        "color": "#00857a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.42 -1.5"
+      "position": "0.853 1.695 -2.039",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.695,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.92,
+            "at": [
+              0.853,
+              1.695,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.16,
+            "at": [
+              0.853,
+              1.695,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.32,
+            "at": [
+              0.853,
+              1.695,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.695,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "edgeGrandfather",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.435,
+        "width": 1.102,
+        "card": "#9c4a12"
+      },
+      "position": "0.853 1.548 -2.057",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.548,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0.853,
+              1.548,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.14,
+            "at": [
+              0.853,
+              1.548,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.853,
+              1.548,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.548,
+              -2.057
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardGrandfather",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.399,
+        "width": 1.067,
+        "card": "#fffaf0"
+      },
+      "position": "0.853 1.566 -2.05",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.566,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0.853,
+              1.566,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.14,
+            "at": [
+              0.853,
+              1.566,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.853,
+              1.566,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.566,
+              -2.05
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiGrandfather",
@@ -171,28 +1418,294 @@
       "castShadow": false,
       "params": {
         "char": "दादा",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.293,
+        "ink": "#9c4a12",
+        "bare": true
       },
-      "position": "0 2.04 -1.5",
-      "arrive": "pop"
+      "position": "0.853 1.539 -2.038",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.539,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.14,
+            "at": [
+              0.853,
+              1.539,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.38,
+            "at": [
+              0.853,
+              1.539,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.54,
+            "at": [
+              0.853,
+              1.539,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.539,
+              -2.038
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordBrother",
+      "id": "wordGrandfather",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "BROTHER",
-        "height": 0.3,
-        "depth": 0.08,
-        "drop": 2,
-        "color": "#12863a",
-        "float": true,
+        "char": "GRANDFATHER",
+        "height": 0.078,
+        "depth": 0.016,
+        "drop": 0,
+        "color": "#9c4a12",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.42 -1.5"
+      "position": "0.853 1.85 -2.039",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.853,
+              1.85,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.02,
+            "at": [
+              0.853,
+              1.85,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.26,
+            "at": [
+              0.853,
+              1.85,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.42,
+            "at": [
+              0.853,
+              1.85,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.853,
+              1.85,
+              -2.039
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "edgeBrother",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.369,
+        "width": 0.937,
+        "card": "#12863a"
+      },
+      "position": "0.725 0.977 -1.756",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.725,
+              0.977,
+              -1.756
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.725,
+              0.977,
+              -1.756
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.59,
+            "at": [
+              0.725,
+              0.977,
+              -1.756
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.725,
+              0.977,
+              -1.756
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.725,
+              0.977,
+              -1.756
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardBrother",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.339,
+        "width": 0.907,
+        "card": "#fffaf0"
+      },
+      "position": "0.725 0.992 -1.75",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.725,
+              0.992,
+              -1.75
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.725,
+              0.992,
+              -1.75
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.59,
+            "at": [
+              0.725,
+              0.992,
+              -1.75
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.725,
+              0.992,
+              -1.75
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.725,
+              0.992,
+              -1.75
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiBrother",
@@ -201,28 +1714,294 @@
       "castShadow": false,
       "params": {
         "char": "भाई",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.249,
+        "ink": "#12863a",
+        "bare": true
       },
-      "position": "0 2.04 -1.5",
-      "arrive": "pop"
+      "position": "0.725 0.969 -1.739",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.725,
+              0.969,
+              -1.739
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.59,
+            "at": [
+              0.725,
+              0.969,
+              -1.739
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.83,
+            "at": [
+              0.725,
+              0.969,
+              -1.739
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.99,
+            "at": [
+              0.725,
+              0.969,
+              -1.739
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.725,
+              0.969,
+              -1.739
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordSister",
+      "id": "wordBrother",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "SISTER",
-        "height": 0.3,
-        "depth": 0.08,
-        "drop": 2,
-        "color": "#d42a20",
-        "float": true,
+        "char": "BROTHER",
+        "height": 0.066,
+        "depth": 0.016,
+        "drop": 0,
+        "color": "#12863a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.42 -1.5"
+      "position": "0.725 1.233 -1.741",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.725,
+              1.233,
+              -1.741
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.47,
+            "at": [
+              0.725,
+              1.233,
+              -1.741
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.71,
+            "at": [
+              0.725,
+              1.233,
+              -1.741
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.87,
+            "at": [
+              0.725,
+              1.233,
+              -1.741
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.725,
+              1.233,
+              -1.741
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "edgeSister",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.402,
+        "width": 1.02,
+        "card": "#d42a20"
+      },
+      "position": "0.789 1.261 -1.907",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.789,
+              1.261,
+              -1.907
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.45,
+            "at": [
+              0.789,
+              1.261,
+              -1.907
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.69,
+            "at": [
+              0.789,
+              1.261,
+              -1.907
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.85,
+            "at": [
+              0.789,
+              1.261,
+              -1.907
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.789,
+              1.261,
+              -1.907
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardSister",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.369,
+        "width": 0.987,
+        "card": "#fffaf0"
+      },
+      "position": "0.789 1.277 -1.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.789,
+              1.277,
+              -1.9
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.45,
+            "at": [
+              0.789,
+              1.277,
+              -1.9
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.69,
+            "at": [
+              0.789,
+              1.277,
+              -1.9
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.85,
+            "at": [
+              0.789,
+              1.277,
+              -1.9
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.789,
+              1.277,
+              -1.9
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiSister",
@@ -231,28 +2010,294 @@
       "castShadow": false,
       "params": {
         "char": "बहन",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.271,
+        "ink": "#d42a20",
+        "bare": true
       },
-      "position": "0 2.04 -1.5",
-      "arrive": "pop"
+      "position": "0.789 1.252 -1.888",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.789,
+              1.252,
+              -1.888
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.69,
+            "at": [
+              0.789,
+              1.252,
+              -1.888
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.93,
+            "at": [
+              0.789,
+              1.252,
+              -1.888
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.09,
+            "at": [
+              0.789,
+              1.252,
+              -1.888
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.789,
+              1.252,
+              -1.888
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordBaby",
+      "id": "wordSister",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "BABY",
-        "height": 0.3,
-        "depth": 0.08,
-        "drop": 2,
-        "color": "#5c6bc0",
-        "float": true,
+        "char": "SISTER",
+        "height": 0.072,
+        "depth": 0.016,
+        "drop": 0,
+        "color": "#d42a20",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.42 -1.5"
+      "position": "0.789 1.539 -1.89",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.789,
+              1.539,
+              -1.89
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.57,
+            "at": [
+              0.789,
+              1.539,
+              -1.89
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.81,
+            "at": [
+              0.789,
+              1.539,
+              -1.89
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.97,
+            "at": [
+              0.789,
+              1.539,
+              -1.89
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.789,
+              1.539,
+              -1.89
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "edgeBaby",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.415,
+        "width": 1.053,
+        "card": "#5c5fc4"
+      },
+      "position": "0.815 0.815 -1.967",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.815,
+              0.815,
+              -1.967
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.815,
+              0.815,
+              -1.967
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.54,
+            "at": [
+              0.815,
+              0.815,
+              -1.967
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.7,
+            "at": [
+              0.815,
+              0.815,
+              -1.967
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.815,
+              0.815,
+              -1.967
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardBaby",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.381,
+        "width": 1.019,
+        "card": "#fffaf0"
+      },
+      "position": "0.815 0.832 -1.96",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.815,
+              0.832,
+              -1.96
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.815,
+              0.832,
+              -1.96
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.54,
+            "at": [
+              0.815,
+              0.832,
+              -1.96
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.7,
+            "at": [
+              0.815,
+              0.832,
+              -1.96
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.815,
+              0.832,
+              -1.96
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiBaby",
@@ -261,98 +2306,221 @@
       "castShadow": false,
       "params": {
         "char": "मुन्ना",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.28,
+        "ink": "#5c5fc4",
+        "bare": true
       },
-      "position": "0 2.04 -1.5",
-      "arrive": "pop"
-    },
-    {
-      "id": "grandfather",
-      "model": "realturbanman",
-      "position": "-1.6 0.012 -1.05",
-      "scale": "0.988 0.988 0.988",
-      "arrive": "pop",
-      "rotation": "0 27 0",
-      "turn": {
-        "period": 11,
-        "swing": 10
+      "position": "0.815 0.806 -1.948",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.815,
+              0.806,
+              -1.948
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.54,
+            "at": [
+              0.815,
+              0.806,
+              -1.948
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.78,
+            "at": [
+              0.815,
+              0.806,
+              -1.948
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.94,
+            "at": [
+              0.815,
+              0.806,
+              -1.948
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.815,
+              0.806,
+              -1.948
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "grandmother",
-      "model": "realgrandma",
-      "position": "-0.82 0.012 -1.12",
-      "scale": "0.981 0.981 0.981",
-      "arrive": "pop",
-      "rotation": "0 14 0",
-      "turn": {
-        "period": 11,
-        "swing": 10
+      "id": "wordBaby",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BABY",
+        "height": 0.075,
+        "depth": 0.016,
+        "drop": 0,
+        "color": "#5c5fc4",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.815 1.103 -1.95",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.815,
+              1.103,
+              -1.95
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.42,
+            "at": [
+              0.815,
+              1.103,
+              -1.95
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.66,
+            "at": [
+              0.815,
+              1.103,
+              -1.95
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.82,
+            "at": [
+              0.815,
+              1.103,
+              -1.95
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.815,
+              1.103,
+              -1.95
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "mother",
-      "model": "realwoman",
-      "position": "0.82 0.012 -1.12",
-      "scale": "0.999 0.999 0.999",
-      "arrive": "pop",
-      "rotation": "0 -14 0",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8
+      "id": "edgeFamilyAll",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.848,
+        "width": 2.149,
+        "card": "#7b2fb5"
+      },
+      "position": "0 2.465 -3.914"
     },
     {
-      "id": "father",
-      "model": "realman",
-      "position": "1.62 0.012 -1.05",
-      "scale": "0.999 0.999 0.999",
-      "arrive": "pop",
-      "rotation": "0 -27 0",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8
+      "id": "cardFamilyAll",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " ",
+        "height": 0.778,
+        "width": 2.08,
+        "card": "#fffaf0"
+      },
+      "position": "0 2.5 -3.9"
     },
     {
-      "id": "sister",
-      "model": "realbigsister",
-      "position": "-1.22 0.012 -0.5",
-      "scale": "0.998 0.998 0.998",
-      "arrive": "pop",
-      "rotation": "0 25 0",
-      "turn": {
-        "period": 11,
-        "swing": 10
-      }
+      "id": "hindiFamilyAll",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मेरा परिवार",
+        "height": 0.572,
+        "ink": "#7b2fb5",
+        "bare": true
+      },
+      "position": "0 2.447 -3.876"
     },
     {
-      "id": "brother",
-      "model": "realboy",
-      "position": "-0.55 0.012 -0.42",
-      "scale": "0.949 0.949 0.949",
-      "arrive": "pop",
-      "rotation": "0 20 0",
-      "turn": {
-        "period": 11,
-        "swing": 10
-      }
+      "id": "wordFamilyAllPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MY",
+        "height": 0.153,
+        "depth": 0.031,
+        "drop": 0,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.463 3.053 -3.879"
     },
     {
-      "id": "baby",
-      "model": "realsittingbaby",
-      "position": "0 0.44 -1.688",
-      "scale": "1.002 1.002 1.002",
-      "arrive": "pop"
-    },
-    {
-      "id": "meena",
-      "model": "realgirlmid",
-      "position": "0.75 0.012 -0.45",
-      "scale": "0.971 0.971 0.971",
-      "arrive": "pop",
-      "rotation": "0 -24 0",
-      "turn": {
-        "period": 11,
-        "swing": 10
-      }
+      "id": "wordFamilyAll",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FAMILY",
+        "height": 0.153,
+        "depth": 0.031,
+        "drop": 0,
+        "color": "#7b2fb5",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.205 3.053 -3.879"
     }
   ],
   "steps": [
@@ -366,10 +2534,11 @@
       },
       "audio": "evs-nur-my-family-s01.mp3",
       "show": [
-        "wordFamilyPart1",
-        "wordFamily",
+        "edgeFamily",
+        "cardFamily",
         "hindiFamily",
-        "meena"
+        "wordFamilyPart1",
+        "wordFamily"
       ]
     },
     {
@@ -382,9 +2551,10 @@
       },
       "audio": "evs-nur-my-family-s02.mp3",
       "show": [
-        "wordMother",
+        "edgeMother",
+        "cardMother",
         "hindiMother",
-        "mother"
+        "wordMother"
       ]
     },
     {
@@ -397,9 +2567,10 @@
       },
       "audio": "evs-nur-my-family-s03.mp3",
       "show": [
-        "wordFather",
+        "edgeFather",
+        "cardFather",
         "hindiFather",
-        "father"
+        "wordFather"
       ]
     },
     {
@@ -412,9 +2583,10 @@
       },
       "audio": "evs-nur-my-family-s04.mp3",
       "show": [
-        "wordGrandmother",
+        "edgeGrandmother",
+        "cardGrandmother",
         "hindiGrandmother",
-        "grandmother"
+        "wordGrandmother"
       ]
     },
     {
@@ -427,9 +2599,10 @@
       },
       "audio": "evs-nur-my-family-s05.mp3",
       "show": [
-        "wordGrandfather",
+        "edgeGrandfather",
+        "cardGrandfather",
         "hindiGrandfather",
-        "grandfather"
+        "wordGrandfather"
       ]
     },
     {
@@ -442,9 +2615,10 @@
       },
       "audio": "evs-nur-my-family-s06.mp3",
       "show": [
-        "wordBrother",
+        "edgeBrother",
+        "cardBrother",
         "hindiBrother",
-        "brother"
+        "wordBrother"
       ]
     },
     {
@@ -457,9 +2631,10 @@
       },
       "audio": "evs-nur-my-family-s07.mp3",
       "show": [
-        "wordSister",
+        "edgeSister",
+        "cardSister",
         "hindiSister",
-        "sister"
+        "wordSister"
       ]
     },
     {
@@ -472,9 +2647,10 @@
       },
       "audio": "evs-nur-my-family-s08.mp3",
       "show": [
-        "wordBaby",
+        "edgeBaby",
+        "cardBaby",
         "hindiBaby",
-        "baby"
+        "wordBaby"
       ]
     },
     {
@@ -487,17 +2663,11 @@
       },
       "audio": "evs-nur-my-family-s09.mp3",
       "show": [
-        "wordFamilyPart1",
-        "wordFamily",
-        "hindiFamily",
-        "grandfather",
-        "grandmother",
-        "mother",
-        "father",
-        "sister",
-        "brother",
-        "baby",
-        "meena"
+        "edgeFamilyAll",
+        "cardFamilyAll",
+        "hindiFamilyAll",
+        "wordFamilyAllPart1",
+        "wordFamilyAll"
       ]
     },
     {
@@ -510,17 +2680,11 @@
       },
       "audio": "evs-nur-my-family-s10.mp3",
       "show": [
-        "wordFamilyPart1",
-        "wordFamily",
-        "hindiFamily",
-        "grandfather",
-        "grandmother",
-        "mother",
-        "father",
-        "sister",
-        "brother",
-        "baby",
-        "meena"
+        "edgeFamilyAll",
+        "cardFamilyAll",
+        "hindiFamilyAll",
+        "wordFamilyAllPart1",
+        "wordFamilyAll"
       ]
     }
   ]
