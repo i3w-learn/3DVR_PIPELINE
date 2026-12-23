@@ -46,6 +46,7 @@ import './feelingface.js';
 import './flylife.js';
 import './udaan.js';
 import './feelinglife.js';
+import './manbhav.js';
 import './mannerslife.js';
 import './home.js';
 import './india.js';
