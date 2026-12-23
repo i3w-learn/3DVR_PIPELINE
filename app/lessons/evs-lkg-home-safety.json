@@ -2,76 +2,70 @@
   "id": "evs-lkg-home-safety",
   "template": "identify",
   "stage": "safehome",
-  "notes": "Safe and unsafe at home, in the living room of a town flat with a balcony. \"Hello kids!\" first, under SAFE AT HOME, the boy and his mummy waving. Then one danger a step, each the same way: the boy goes up to it, his hand goes out, a red \"no\" sign springs up over it, he steps back and shakes his head. HOT IRON (mummy ironing, steam rising), SOCKET (the switchboard low on the wall), KNIFE, SCISSORS and MEDICINE (each on the low table; mummy comes and takes it), BALCONY (he puts a knee up to climb its wall). WET FLOOR is the safe way itself: he walks slowly round the shining wet patch, under a green tick. Last, both wave under the tick: \"Be careful, and stay safe at home!\" Covers the sheet's Nursery EVS \"Safe and unsafe things at home\" and LKG EVS \"Safety at home\". What happens on each step is `acts` (\"hello iron socket knife scissors medicine balcony wet bye\"). Words, layout and the place come from tools/build/homesafety.js: change them there.",
-  "budget": {
-    "triangles": 150000,
-    "distinctProps": 16,
-    "why": "A home is known by its things: the room itself (one model, about 29,000 triangles, with its kitchen, television wall and lamps), the door, a clock, the switchboard, the balcony's chair and pots, and the town's buildings beyond the balcony (five kinds, a few thousand each, throwing no shadow). Each step adds one or two things: the ironing board, the low table and a knife, scissors or a bottle, or the wet-floor sign, mop and bucket. Not in the checker's sum, because they are built and not placed: the boy and his mummy (about 6,000 triangles each), the red sign, the tick, the steam and the wet shine."
-  },
+  "notes": "Safe and unsafe at home, in one warm corner of a home: a cream wall with a window, a wooden floor, a boy, his mummy and his teddy in a yellow helmet. \"Hello kids!\" first, under SAFE AT HOME. Then one danger a step, and no sign ever covers it: the thing is big and in front and warns in its own way (heat, one small flash, a glint, a warm light behind it); the boy comes in with his hands behind his back and they stay there (a small child copies what is seen), he stops well short, steps back and shakes his head; the grown-up does what a grown-up does; and when it is done they smile (a smile laid over faces that cannot move). HOT IRON (mummy ironing, waves of heat), SOCKET (near the wall: a plug point and one small flash; he goes back to his teddy), KNIFE (big on a blue cloth tipped up on the low table; mummy slices a tomato with it, her head down, and lays it down), SCISSORS (mummy puts them in the pot on the high shelf), MEDICINE (a bottle and a wrapped sweet; mummy pours one small spoonful and holds it to his lips), BALCONY (the teddy wobbles on a chair by the railing, the town far below; mummy pulls the chair away; he looks out with both feet down). WET FLOOR is the safe way itself: he comes running, stops, and goes round the shining floor in tiny slow steps, arms out, eyes on the floor. Last, the teddy in his arms and mummy's hand on his head: \"Be careful, and stay safe at home!\" Covers the sheet's Nursery EVS \"Safe and unsafe things at home\" and LKG EVS \"Safety at home\". What happens on each step is `acts` (\"hello iron socket knife scissors medicine balcony wet bye\"). Words, layout and the place come from tools/build/homesafety.js: change them there.",
   "objects": [
+    {
+      "id": "teddy",
+      "model": "realteddylight",
+      "position": "0.02 0.01 -1.74",
+      "scale": "1.55 1.55 1.55",
+      "contact": false
+    },
     {
       "id": "ironboard",
       "model": "realironboard",
-      "position": "0.15 0.08 -2.55",
+      "position": "0.1 0.01 -1.78",
       "rotation": "0 0 0",
       "contact": false,
       "arrive": "pop"
     },
     {
-      "id": "table",
-      "model": "realwoodtable",
-      "position": "0.2 0.08 -2.45",
-      "scale": "0.55 0.78 0.6",
-      "contact": false
-    },
-    {
       "id": "knife",
       "model": "realkitchenknife",
-      "position": "0.2 0.7 -2.43",
-      "rotation": "0 65 0",
-      "scale": "1.6 1.6 1.6",
+      "position": "-0.02 0.82 -1.263",
+      "rotation": "0 -90 -54",
+      "scale": "3.4 3.4 3.4",
       "contact": false,
+      "castShadow": false,
       "arrive": "pop"
     },
     {
       "id": "scissors",
       "model": "realscissorpair",
-      "position": "0.2 0.7 -2.43",
-      "rotation": "0 60 0",
-      "scale": "2.2 2.2 2.2",
+      "position": "-0.02 0.82 -1.263",
+      "rotation": "0 90 54",
+      "scale": "4.4 4.4 4.4",
       "contact": false,
+      "castShadow": false,
       "arrive": "pop"
     },
     {
       "id": "syrup",
       "model": "realsyrup",
-      "position": "0.2 0.7 -2.43",
+      "position": "0.24 0.6 -1.58",
       "rotation": "0 -20 0",
-      "scale": "1.9 1.9 1.9",
+      "scale": "3.6 3.6 3.6",
       "contact": false,
       "arrive": "pop"
     },
     {
-      "id": "wetsign",
-      "model": "realwetsign",
-      "position": "-0.85 0.08 -2.7",
-      "rotation": "0 25 0",
-      "scale": "1.15 1.15 1.15",
-      "contact": false,
-      "arrive": "pop"
+      "id": "chair",
+      "model": "realplasticchair",
+      "position": "0.1 0.01 -1.84",
+      "rotation": "0 180 0",
+      "contact": false
     },
     {
       "id": "mop",
       "model": "realmop",
-      "position": "2.05 0.08 -3.35",
-      "rotation": "0 -60 -10",
+      "position": "2.1 0.01 -2.4",
       "contact": false
     },
     {
       "id": "bucket",
       "model": "realbucket",
-      "position": "1.35 0.08 -4.15",
-      "scale": "1.4 1.4 1.4",
+      "position": "1.3 0.01 -2.45",
+      "scale": "1.3 1.3 1.3",
       "contact": false
     },
     {
@@ -81,15 +75,15 @@
       "castShadow": false,
       "params": {
         "char": "SAFE",
-        "height": 0.28,
-        "depth": 0.08,
-        "drop": 3,
-        "color": "#ff5647",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.04,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.126 2.38 -3.9"
+      "position": "-0.743 2.38 -2.6"
     },
     {
       "id": "wordTitlePart2",
@@ -98,15 +92,15 @@
       "castShadow": false,
       "params": {
         "char": "AT",
-        "height": 0.28,
-        "depth": 0.08,
-        "drop": 3,
-        "color": "#ff5647",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.04,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.236 2.38 -3.9"
+      "position": "-0.012 2.38 -2.6"
     },
     {
       "id": "wordTitle",
@@ -115,15 +109,15 @@
       "castShadow": false,
       "params": {
         "char": "HOME",
-        "height": 0.28,
-        "depth": 0.08,
-        "drop": 3,
-        "color": "#ff5647",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.04,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.79 2.38 -3.9"
+      "position": "0.831 2.38 -2.6"
     },
     {
       "id": "hindiTitle",
@@ -132,10 +126,11 @@
       "castShadow": false,
       "params": {
         "char": "घर में सुरक्षा",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.3,
+        "card": "#fff3b0",
+        "width": 1.05
       },
-      "position": "-0.1 1.94 -3.9",
+      "position": "0.1 1.9 -2.6",
       "arrive": "pop"
     },
     {
@@ -145,15 +140,15 @@
       "castShadow": false,
       "params": {
         "char": "HOT",
-        "height": 0.36,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#ff8a1c",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.04,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.882 2.38 -3.9"
+      "position": "-0.465 2.38 -2.6"
     },
     {
       "id": "wordIron",
@@ -162,15 +157,15 @@
       "castShadow": false,
       "params": {
         "char": "IRON",
-        "height": 0.36,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#ff8a1c",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.04,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.552 2.38 -3.9"
+      "position": "0.571 2.38 -2.6"
     },
     {
       "id": "hindiIron",
@@ -179,10 +174,11 @@
       "castShadow": false,
       "params": {
         "char": "गरम इस्त्री",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.3,
+        "card": "#fff3b0",
+        "width": 0.99
       },
-      "position": "-0.1 1.94 -3.9",
+      "position": "0.1 1.9 -2.6",
       "arrive": "pop"
     },
     {
@@ -192,15 +188,15 @@
       "castShadow": false,
       "params": {
         "char": "SOCKET",
-        "height": 0.36,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#c98bff",
-        "float": true,
+        "height": 0.143,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.9 2.38 -3.9"
+      "position": "0.74 1.464 -1.43"
     },
     {
       "id": "hindiSocket",
@@ -209,10 +205,11 @@
       "castShadow": false,
       "params": {
         "char": "बिजली का सॉकेट",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.165,
+        "card": "#fff3b0",
+        "width": 0.67
       },
-      "position": "-0.9 1.94 -3.9",
+      "position": "0.74 1.2 -1.43",
       "arrive": "pop"
     },
     {
@@ -222,15 +219,15 @@
       "castShadow": false,
       "params": {
         "char": "KNIFE",
-        "height": 0.36,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#57a8ff",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.04,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.1 2.38 -3.9"
+      "position": "0.1 2.38 -2.6"
     },
     {
       "id": "hindiKnife",
@@ -239,10 +236,11 @@
       "castShadow": false,
       "params": {
         "char": "चाकू",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.3,
+        "card": "#fff3b0",
+        "width": 0.43
       },
-      "position": "-0.1 1.94 -3.9",
+      "position": "0.1 1.9 -2.6",
       "arrive": "pop"
     },
     {
@@ -252,15 +250,15 @@
       "castShadow": false,
       "params": {
         "char": "SCISSORS",
-        "height": 0.33,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#2fd6c3",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.04,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.1 2.38 -3.9"
+      "position": "0.1 2.38 -2.6"
     },
     {
       "id": "hindiScissors",
@@ -269,10 +267,11 @@
       "castShadow": false,
       "params": {
         "char": "कैंची",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.3,
+        "card": "#fff3b0",
+        "width": 0.43
       },
-      "position": "-0.1 1.94 -3.9",
+      "position": "0.1 1.9 -2.6",
       "arrive": "pop"
     },
     {
@@ -282,15 +281,15 @@
       "castShadow": false,
       "params": {
         "char": "MEDICINE",
-        "height": 0.31,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#ff66a8",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.04,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.1 2.38 -3.9"
+      "position": "0.1 2.38 -2.6"
     },
     {
       "id": "hindiMedicine",
@@ -299,10 +298,11 @@
       "castShadow": false,
       "params": {
         "char": "दवाई",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.3,
+        "card": "#fff3b0",
+        "width": 0.53
       },
-      "position": "-0.1 1.94 -3.9",
+      "position": "0.1 1.9 -2.6",
       "arrive": "pop"
     },
     {
@@ -312,15 +312,15 @@
       "castShadow": false,
       "params": {
         "char": "BALCONY",
-        "height": 0.33,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#ffb040",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.04,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.2 2.38 -3.6"
+      "position": "0.1 2.38 -2.6"
     },
     {
       "id": "hindiBalcony",
@@ -329,10 +329,11 @@
       "castShadow": false,
       "params": {
         "char": "बालकनी",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.3,
+        "card": "#fff3b0",
+        "width": 0.68
       },
-      "position": "1.2 1.94 -3.6",
+      "position": "0.1 1.9 -2.6",
       "arrive": "pop"
     },
     {
@@ -342,15 +343,15 @@
       "castShadow": false,
       "params": {
         "char": "WET",
-        "height": 0.36,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#3fc2ff",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.04,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.09 2.38 -3.9"
+      "position": "-0.615 2.38 -2.6"
     },
     {
       "id": "wordWet",
@@ -359,15 +360,15 @@
       "castShadow": false,
       "params": {
         "char": "FLOOR",
-        "height": 0.36,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#3fc2ff",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.04,
+        "drop": 0,
+        "color": "#cf3f2a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.552 2.38 -3.9"
+      "position": "0.571 2.38 -2.6"
     },
     {
       "id": "hindiWet",
@@ -376,10 +377,11 @@
       "castShadow": false,
       "params": {
         "char": "गीला फ़र्श",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.3,
+        "card": "#fff3b0",
+        "width": 0.84
       },
-      "position": "-0.1 1.94 -3.9",
+      "position": "0.1 1.9 -2.6",
       "arrive": "pop"
     }
   ],
@@ -397,7 +399,8 @@
         "wordTitlePart1",
         "wordTitlePart2",
         "wordTitle",
-        "hindiTitle"
+        "hindiTitle",
+        "teddy"
       ]
     },
     {
@@ -413,7 +416,8 @@
         "wordIronPart1",
         "wordIron",
         "hindiIron",
-        "ironboard"
+        "ironboard",
+        "teddy"
       ]
     },
     {
@@ -427,7 +431,8 @@
       "audio": "evs-lkg-home-safety-s03.mp3",
       "show": [
         "wordSocket",
-        "hindiSocket"
+        "hindiSocket",
+        "teddy"
       ]
     },
     {
@@ -442,8 +447,8 @@
       "show": [
         "wordKnife",
         "hindiKnife",
-        "table",
-        "knife"
+        "knife",
+        "teddy"
       ]
     },
     {
@@ -458,8 +463,8 @@
       "show": [
         "wordScissors",
         "hindiScissors",
-        "table",
-        "scissors"
+        "scissors",
+        "teddy"
       ]
     },
     {
@@ -474,8 +479,8 @@
       "show": [
         "wordMedicine",
         "hindiMedicine",
-        "table",
-        "syrup"
+        "syrup",
+        "teddy"
       ]
     },
     {
@@ -489,7 +494,9 @@
       "audio": "evs-lkg-home-safety-s07.mp3",
       "show": [
         "wordBalcony",
-        "hindiBalcony"
+        "hindiBalcony",
+        "chair",
+        "teddy"
       ]
     },
     {
@@ -505,9 +512,9 @@
         "wordWetPart1",
         "wordWet",
         "hindiWet",
-        "wetsign",
         "mop",
-        "bucket"
+        "bucket",
+        "teddy"
       ]
     },
     {
@@ -523,7 +530,8 @@
         "wordTitlePart1",
         "wordTitlePart2",
         "wordTitle",
-        "hindiTitle"
+        "hindiTitle",
+        "teddy"
       ]
     }
   ]
