@@ -1,201 +1,3125 @@
 {
   "id": "eng-lkg-days-week",
   "template": "identify",
-  "stage": "sizepark",
-  "notes": "The days of the week on the park lawn. \"Hello kids!\" first, under the title. Then one day a step: a balloon tied to a small name board (Mon, Tue …) pops up in its place in a row across the lawn, and the day's whole name hangs in the sky over the row in solid letters the colour of its balloon, with the Hindi on a card under it. A day that has been said keeps its balloon, so the row grows from left to right; at the end all seven stand under the title. The sentences are the old lesson's, word for word. Words and layout both come from tools/build/calendar.js: change them there.",
-  "budget": {
-    "triangles": 330000,
-    "drawCalls": 210,
-    "distinctProps": 8,
-    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows the row so far and one name in the sky. Every day or month has a small name board and its own big name with a Hindi card, and each of those is a draw call or two: that is what takes the count past the park's usual 150. They are words on cards, a few triangles each. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field."
-  },
+  "stage": "weekstudio",
+  "notes": "The days of the week as a toy train on a plain warm page: a sunny yellow engine with a red roof and a smiling driver, and seven coaches, each a colour of its own with its day's name in Hindi painted big on its side and one small thing on its roof (a school bag, a ball, a book, paints, a drum, a kite, a child who waves). \"Hello kids!\": the whole week stands in two rows under the title, as a toy train is put away on two shelves: the coaches pop up one by one behind the engine, and it toots. \"There are seven days\": the coaches hop one by one, then the page closes in on the first, and Monday's coach is in front of the child, life-size, with MONDAY over it. For each day after that the train rolls on by one coach: the day that was said goes calm and moves off to the left, the next comes in from the right, stops in front and swells a little, and its name comes up. At the end the page draws back to the two rows; the coaches light and hop in order, from Monday to Sunday; the engine toots and they all hop together. Nothing is ringed or pointed at: the coach that is meant is the one in front, in colour, with the others washed pale. The sentences are the old lesson's, word for word. Words, layout and timing all come from tools/build/weektrain.js: change them there.",
   "objects": [
     {
-      "id": "title1",
-      "build": "letter3d",
+      "id": "track",
+      "build": "weektrack",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "THE",
-        "height": 0.86,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#cf1414",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "length": 44
       },
-      "position": "-2.092 4 -7.3"
+      "position": "0 0.36 -2.5",
+      "scale": "1 1 1",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              0,
+              0.36,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.9,
+            "at": [
+              0,
+              0.36,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 11.3,
+            "at": [
+              0,
+              0.36,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.1,
+            "at": [
+              0,
+              0.36,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 47.05,
+            "at": [
+              0,
+              0.36,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              0,
+              0.36,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          }
+        ],
+        "calls": 50.2
+      },
+      "sound": "trainhorn.mp3"
     },
     {
-      "id": "title2",
-      "build": "letter3d",
+      "id": "shelf",
+      "build": "weektrack",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "WEEK",
-        "height": 0.86,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "length": 7.22,
+        "plank": true,
+        "thick": 0.12,
+        "stops": true
       },
-      "position": "1.529 4 -7.3"
+      "position": "0 1.28 -2.5",
+      "scale": "1 1 1",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              0,
+              1.28,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.9,
+            "at": [
+              0,
+              1.28,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 10.35,
+            "at": [
+              0,
+              1.28,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 46.3,
+            "at": [
+              0,
+              1.28,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 46.9,
+            "at": [
+              0,
+              1.28,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              0,
+              1.28,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "titleHindi",
-      "build": "glyph",
+      "id": "engine",
+      "build": "weektrain",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "हफ़्ते के सात दिन",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "page": "#ffe9cc",
+        "wash": 0.62,
+        "kind": "engine",
+        "color": "#f5b61c",
+        "cap": "#e03a2f",
+        "trim": "#e03a2f",
+        "driver": true,
+        "bright": "-60,9.9,46.1,3653",
+        "toots": "6.4,50.2"
       },
-      "position": "0 3.18 -7.15",
-      "arrive": "pop"
+      "position": "-1.326 1.311 -2.5",
+      "scale": "1 1 1",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              -1.326,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              -1.326,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.03
+          },
+          {
+            "t": 6.72,
+            "at": [
+              -1.326,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.9,
+            "at": [
+              -1.326,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 11.3,
+            "at": [
+              -1.9,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 14.65,
+            "at": [
+              -1.9,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 15.75,
+            "at": [
+              -3.74,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 19.65,
+            "at": [
+              -3.74,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 20.75,
+            "at": [
+              -5.58,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 25.15,
+            "at": [
+              -5.58,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 26.25,
+            "at": [
+              -7.42,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30.15,
+            "at": [
+              -7.42,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 31.25,
+            "at": [
+              -9.26,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 35.65,
+            "at": [
+              -9.26,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 36.75,
+            "at": [
+              -11.1,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 41.15,
+            "at": [
+              -11.1,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 42.25,
+            "at": [
+              -12.94,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.1,
+            "at": [
+              -12.94,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.4,
+            "at": [
+              -7.926,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 47.3,
+            "at": [
+              -1.326,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 50.2,
+            "at": [
+              -1.326,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.03
+          },
+          {
+            "t": 50.52,
+            "at": [
+              -1.326,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              -1.326,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          }
+        ],
+        "calls": 6.4
+      },
+      "sound": "trainhorn.mp3"
     },
     {
       "id": "mon",
-      "build": "glyph",
-      "params": {
-        "char": "Mon",
-        "height": 0.52,
-        "card": "#fdf6e6",
-        "post": 0.8
-      },
-      "position": "-4.35 0 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "monBalloon",
-      "model": "realredballoon",
+      "build": "weektrain",
       "contact": false,
-      "position": "-4.35 1.29 -5",
-      "scale": "3.57 3.57 3.57",
-      "arrive": "pop"
+      "params": {
+        "page": "#ffe9cc",
+        "wash": 0.62,
+        "kind": "coach",
+        "word": "सोमवार",
+        "fit": "सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार",
+        "color": "#d8352a",
+        "rider": "bag",
+        "fade": 0.3,
+        "bright": "-60,14.5,47.37,3653"
+      },
+      "position": "-0.411 1.311 -2.5",
+      "scale": "1 1 1",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.55,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.75,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.593,
+            "stop": true
+          },
+          {
+            "t": 0.89,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 7.75,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 8.01,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.9,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 11.3,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 11.35,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 11.71,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 14.5,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 14.65,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 14.7,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 15.75,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 19.65,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 20.75,
+            "at": [
+              -3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 25.15,
+            "at": [
+              -3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 26.25,
+            "at": [
+              -5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30.15,
+            "at": [
+              -5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 31.25,
+            "at": [
+              -7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 35.65,
+            "at": [
+              -7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 36.75,
+            "at": [
+              -9.2,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 41.15,
+            "at": [
+              -9.2,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 42.25,
+            "at": [
+              -11.04,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.1,
+            "at": [
+              -11.04,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.4,
+            "at": [
+              -7.011,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 47.3,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 47.45,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 47.71,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 50.6,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 50.9,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              -0.411,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "tue",
-      "build": "glyph",
-      "params": {
-        "char": "Tue",
-        "height": 0.52,
-        "card": "#fdf6e6",
-        "post": 0.8
-      },
-      "position": "-2.9 0 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "tueBalloon",
-      "model": "realorangeballoon",
+      "build": "weektrain",
       "contact": false,
-      "position": "-2.9 1.29 -5",
-      "scale": "3.57 3.57 3.57",
-      "arrive": "pop"
+      "params": {
+        "page": "#ffe9cc",
+        "wash": 0.62,
+        "kind": "coach",
+        "word": "मंगलवार",
+        "fit": "सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार",
+        "color": "#e8690c",
+        "rider": "ball",
+        "fade": 0.3,
+        "bright": "-60,9.9,14.5,19.5,47.67,3653"
+      },
+      "position": "0.473 1.311 -2.5",
+      "scale": "1 1 1",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.95,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.593,
+            "stop": true
+          },
+          {
+            "t": 1.29,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 8.03,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 8.29,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.9,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 11.3,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 14.65,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 15.75,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 15.8,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 16.16,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 19.5,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 19.65,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 19.7,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 20.75,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 25.15,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 26.25,
+            "at": [
+              -3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30.15,
+            "at": [
+              -3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 31.25,
+            "at": [
+              -5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 35.65,
+            "at": [
+              -5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 36.75,
+            "at": [
+              -7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 41.15,
+            "at": [
+              -7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 42.25,
+            "at": [
+              -9.2,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.1,
+            "at": [
+              -9.2,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.4,
+            "at": [
+              -6.127,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 47.3,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 47.75,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 48.01,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 50.6,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 50.9,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              0.473,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wed",
-      "build": "glyph",
-      "params": {
-        "char": "Wed",
-        "height": 0.52,
-        "card": "#fdf6e6",
-        "post": 0.8
-      },
-      "position": "-1.45 0 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "wedBalloon",
-      "model": "realgreenballoon",
+      "build": "weektrain",
       "contact": false,
-      "position": "-1.45 1.29 -5",
-      "scale": "3.57 3.57 3.57",
-      "arrive": "pop"
+      "params": {
+        "page": "#ffe9cc",
+        "wash": 0.62,
+        "kind": "coach",
+        "word": "बुधवार",
+        "fit": "सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार",
+        "color": "#1f9d55",
+        "rider": "book",
+        "fade": 0.3,
+        "bright": "-60,9.9,19.5,25,47.97,3653"
+      },
+      "position": "1.357 1.311 -2.5",
+      "scale": "1 1 1",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.35,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.55,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.593,
+            "stop": true
+          },
+          {
+            "t": 1.69,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 8.31,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 8.57,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.9,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 11.3,
+            "at": [
+              3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 14.65,
+            "at": [
+              3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 15.75,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 19.65,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 20.75,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 20.8,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 21.16,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 25,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 25.15,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 25.2,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 26.25,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30.15,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 31.25,
+            "at": [
+              -3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 35.65,
+            "at": [
+              -3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 36.75,
+            "at": [
+              -5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 41.15,
+            "at": [
+              -5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 42.25,
+            "at": [
+              -7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.1,
+            "at": [
+              -7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.4,
+            "at": [
+              -5.243,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 47.3,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 48.05,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 48.31,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 50.6,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 50.9,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              1.357,
+              1.311,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "thu",
-      "build": "glyph",
-      "params": {
-        "char": "Thu",
-        "height": 0.52,
-        "card": "#fdf6e6",
-        "post": 0.8
-      },
-      "position": "0 0 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "thuBalloon",
-      "model": "realtealballoon",
+      "build": "weektrain",
       "contact": false,
-      "position": "0 1.29 -5",
-      "scale": "3.57 3.57 3.57",
-      "arrive": "pop"
+      "params": {
+        "page": "#ffe9cc",
+        "wash": 0.62,
+        "kind": "coach",
+        "word": "गुरुवार",
+        "fit": "सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार",
+        "color": "#0c8f8f",
+        "rider": "paint",
+        "fade": 0.3,
+        "bright": "-60,9.9,25,30,48.27,3653"
+      },
+      "position": "-1.326 0.391 -2.5",
+      "scale": "1 1 1",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.95,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.593,
+            "stop": true
+          },
+          {
+            "t": 2.09,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 8.59,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 8.85,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.9,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 10.5,
+            "at": [
+              5.274,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 11.3,
+            "at": [
+              5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 14.65,
+            "at": [
+              5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 15.75,
+            "at": [
+              3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 19.65,
+            "at": [
+              3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 20.75,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 25.15,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 26.25,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 26.3,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 26.66,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 30.15,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30.2,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 31.25,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 35.65,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 36.75,
+            "at": [
+              -3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 41.15,
+            "at": [
+              -3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 42.25,
+            "at": [
+              -5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.1,
+            "at": [
+              -5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 47.05,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 48.35,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 48.61,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 50.6,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 50.9,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              -1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "fri",
-      "build": "glyph",
-      "params": {
-        "char": "Fri",
-        "height": 0.52,
-        "card": "#fdf6e6",
-        "post": 0.8
-      },
-      "position": "1.45 0 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "friBalloon",
-      "model": "realblueballoon",
+      "build": "weektrain",
       "contact": false,
-      "position": "1.45 1.29 -5",
-      "scale": "3.57 3.57 3.57",
-      "arrive": "pop"
+      "params": {
+        "page": "#ffe9cc",
+        "wash": 0.62,
+        "kind": "coach",
+        "word": "शुक्रवार",
+        "fit": "सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार",
+        "color": "#2468d8",
+        "rider": "drum",
+        "fade": 0.3,
+        "bright": "-60,9.9,30,35.5,48.57,3653"
+      },
+      "position": "-0.442 0.391 -2.5",
+      "scale": "1 1 1",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.15,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.35,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.593,
+            "stop": true
+          },
+          {
+            "t": 2.49,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 8.87,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 9.13,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.9,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 10.5,
+            "at": [
+              6.158,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 11.3,
+            "at": [
+              7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 14.65,
+            "at": [
+              7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 15.75,
+            "at": [
+              5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 19.65,
+            "at": [
+              5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 20.75,
+            "at": [
+              3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 25.15,
+            "at": [
+              3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 26.25,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30.15,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 31.25,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 31.3,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 31.66,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 35.5,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 35.65,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 35.7,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 36.75,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 41.15,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 42.25,
+            "at": [
+              -3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.1,
+            "at": [
+              -3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 47.05,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 48.65,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 48.91,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 50.6,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 50.9,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              -0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "sat",
-      "build": "glyph",
-      "params": {
-        "char": "Sat",
-        "height": 0.52,
-        "card": "#fdf6e6",
-        "post": 0.8
-      },
-      "position": "2.9 0 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "satBalloon",
-      "model": "realpurpleballoon",
+      "build": "weektrain",
       "contact": false,
-      "position": "2.9 1.29 -5",
-      "scale": "3.57 3.57 3.57",
-      "arrive": "pop"
+      "params": {
+        "page": "#ffe9cc",
+        "wash": 0.62,
+        "kind": "coach",
+        "word": "शनिवार",
+        "fit": "सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार",
+        "color": "#7b3fc4",
+        "rider": "kite",
+        "fade": 0.3,
+        "bright": "-60,9.9,35.5,41,48.87,3653"
+      },
+      "position": "0.442 0.391 -2.5",
+      "scale": "1 1 1",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.55,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.75,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.593,
+            "stop": true
+          },
+          {
+            "t": 2.89,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.15,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 9.41,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.9,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 10.5,
+            "at": [
+              7.042,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 11.3,
+            "at": [
+              9.2,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 14.65,
+            "at": [
+              9.2,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 15.75,
+            "at": [
+              7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 19.65,
+            "at": [
+              7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 20.75,
+            "at": [
+              5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 25.15,
+            "at": [
+              5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 26.25,
+            "at": [
+              3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30.15,
+            "at": [
+              3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 31.25,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 35.65,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 36.75,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 36.8,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 37.16,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 41,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 41.15,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 41.2,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 42.25,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.1,
+            "at": [
+              -1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 47.05,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 48.95,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 49.21,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 50.6,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 50.9,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              0.442,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "sun",
-      "build": "glyph",
+      "build": "weektrain",
+      "contact": false,
       "params": {
-        "char": "Sun",
-        "height": 0.52,
-        "card": "#fdf6e6",
-        "post": 0.8
+        "page": "#ffe9cc",
+        "wash": 0.62,
+        "kind": "coach",
+        "word": "रविवार",
+        "fit": "सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार",
+        "color": "#d6336c",
+        "rider": "child",
+        "fade": 0.3,
+        "flag": true,
+        "bright": "-60,9.9,41,46.1,49.17,3653"
       },
-      "position": "4.35 0 -5",
-      "arrive": "pop"
+      "position": "1.326 0.391 -2.5",
+      "scale": "1 1 1",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.95,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.15,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.593,
+            "stop": true
+          },
+          {
+            "t": 3.29,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.43,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 9.69,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 9.9,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 10.5,
+            "at": [
+              7.926,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 11.3,
+            "at": [
+              11.04,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 14.65,
+            "at": [
+              11.04,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 15.75,
+            "at": [
+              9.2,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 19.65,
+            "at": [
+              9.2,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 20.75,
+            "at": [
+              7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 25.15,
+            "at": [
+              7.36,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 26.25,
+            "at": [
+              5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30.15,
+            "at": [
+              5.52,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 31.25,
+            "at": [
+              3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 35.65,
+            "at": [
+              3.68,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 36.75,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 41.15,
+            "at": [
+              1.84,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 42.25,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 42.3,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 42.66,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 46,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 46.1,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 46.2,
+            "at": [
+              0,
+              0.42,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 47.05,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 49.25,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 49.51,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 50.6,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 50.9,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              1.326,
+              0.391,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.52,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "sunBalloon",
-      "model": "realpinkballoon",
+      "id": "glow",
+      "build": "weekglow",
       "contact": false,
-      "position": "4.35 1.29 -5",
-      "scale": "3.57 3.57 3.57",
-      "arrive": "pop"
+      "castShadow": false,
+      "params": {
+        "radius": 2,
+        "bright": "10.9,45.8"
+      },
+      "position": "0 1.34 -3.6"
     },
     {
       "id": "monName",
@@ -204,28 +3128,64 @@
       "castShadow": false,
       "params": {
         "char": "MONDAY",
-        "height": 0.86,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#cf1414",
-        "float": true,
+        "height": 0.28,
+        "depth": 0.039,
+        "drop": 0,
+        "color": "#ba2e24",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4 -7.3"
-    },
-    {
-      "id": "monHindi",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सोमवार",
-        "height": 0.62,
-        "card": "#fff3b0"
-      },
-      "position": "0 3.18 -7.15",
-      "arrive": "pop"
+      "position": "0 2.225 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.97,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.27,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.08,
+            "stop": true
+          },
+          {
+            "t": 4.43,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "tueName",
@@ -234,28 +3194,64 @@
       "castShadow": false,
       "params": {
         "char": "TUESDAY",
-        "height": 0.86,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#e25a00",
-        "float": true,
+        "height": 0.28,
+        "depth": 0.039,
+        "drop": 0,
+        "color": "#c85a0a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4 -7.3"
-    },
-    {
-      "id": "tueHindi",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मंगलवार",
-        "height": 0.62,
-        "card": "#fff3b0"
-      },
-      "position": "0 3.18 -7.15",
-      "arrive": "pop"
+      "position": "0 2.225 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.42,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.72,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.08,
+            "stop": true
+          },
+          {
+            "t": 1.88,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wedName",
@@ -264,28 +3260,64 @@
       "castShadow": false,
       "params": {
         "char": "WEDNESDAY",
-        "height": 0.67,
-        "depth": 0.19,
-        "drop": 3,
-        "color": "#0f8a32",
-        "float": true,
+        "height": 0.28,
+        "depth": 0.039,
+        "drop": 0,
+        "color": "#1b8749",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4 -7.3"
-    },
-    {
-      "id": "wedHindi",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बुधवार",
-        "height": 0.62,
-        "card": "#fff3b0"
-      },
-      "position": "0 3.18 -7.15",
-      "arrive": "pop"
+      "position": "0 2.225 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.42,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.72,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.08,
+            "stop": true
+          },
+          {
+            "t": 1.88,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "thuName",
@@ -294,28 +3326,64 @@
       "castShadow": false,
       "params": {
         "char": "THURSDAY",
-        "height": 0.78,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#00838a",
-        "float": true,
+        "height": 0.28,
+        "depth": 0.039,
+        "drop": 0,
+        "color": "#0a7b7b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4 -7.3"
-    },
-    {
-      "id": "thuHindi",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गुरुवार",
-        "height": 0.62,
-        "card": "#fff3b0"
-      },
-      "position": "0 3.18 -7.15",
-      "arrive": "pop"
+      "position": "0 2.225 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.42,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.72,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.08,
+            "stop": true
+          },
+          {
+            "t": 1.88,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "friName",
@@ -324,28 +3392,64 @@
       "castShadow": false,
       "params": {
         "char": "FRIDAY",
-        "height": 0.86,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": true,
+        "height": 0.28,
+        "depth": 0.039,
+        "drop": 0,
+        "color": "#1f59ba",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4 -7.3"
-    },
-    {
-      "id": "friHindi",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "शुक्रवार",
-        "height": 0.62,
-        "card": "#fff3b0"
-      },
-      "position": "0 3.18 -7.15",
-      "arrive": "pop"
+      "position": "0 2.225 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.42,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.72,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.08,
+            "stop": true
+          },
+          {
+            "t": 1.88,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "satName",
@@ -354,28 +3458,64 @@
       "castShadow": false,
       "params": {
         "char": "SATURDAY",
-        "height": 0.8,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#7b2fbe",
-        "float": true,
+        "height": 0.28,
+        "depth": 0.039,
+        "drop": 0,
+        "color": "#6a36a9",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4 -7.3"
-    },
-    {
-      "id": "satHindi",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "शनिवार",
-        "height": 0.62,
-        "card": "#fff3b0"
-      },
-      "position": "0 3.18 -7.15",
-      "arrive": "pop"
+      "position": "0 2.225 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.42,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.72,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.08,
+            "stop": true
+          },
+          {
+            "t": 1.88,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "sunName",
@@ -384,28 +3524,359 @@
       "castShadow": false,
       "params": {
         "char": "SUNDAY",
-        "height": 0.86,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#d6156f",
-        "float": true,
+        "height": 0.28,
+        "depth": 0.039,
+        "drop": 0,
+        "color": "#b82c5d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4 -7.3"
+      "position": "0 2.225 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.42,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.72,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1.08,
+            "stop": true
+          },
+          {
+            "t": 1.88,
+            "at": [
+              0,
+              2.225,
+              -2.5
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "sunHindi",
+      "id": "title1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THE",
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#d8352a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.562 2.53 -2.85",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              -0.562,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 7.5,
+            "at": [
+              -0.562,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              -0.562,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 46.75,
+            "at": [
+              -0.562,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 47.05,
+            "at": [
+              -0.562,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 1.08,
+            "stop": true
+          },
+          {
+            "t": 47.21,
+            "at": [
+              -0.562,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              -0.562,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "title2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WEEK",
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#2468d8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.421 2.53 -2.85",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              0.421,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 7.5,
+            "at": [
+              0.421,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              0.421,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 46.75,
+            "at": [
+              0.421,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 47.05,
+            "at": [
+              0.421,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 1.08,
+            "stop": true
+          },
+          {
+            "t": 47.21,
+            "at": [
+              0.421,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              0.421,
+              2.53,
+              -2.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "titleHindi",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "रविवार",
-        "height": 0.62,
+        "char": "हफ़्ते के सात दिन",
+        "height": 0.22,
         "card": "#fff3b0"
       },
-      "position": "0 3.18 -7.15",
-      "arrive": "pop"
+      "position": "0 2.27 -2.83",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": -60,
+            "at": [
+              0,
+              2.27,
+              -2.83
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 7.5,
+            "at": [
+              0,
+              2.27,
+              -2.83
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 8,
+            "at": [
+              0,
+              2.27,
+              -2.83
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 46.75,
+            "at": [
+              0,
+              2.27,
+              -2.83
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 47.05,
+            "at": [
+              0,
+              2.27,
+              -2.83
+            ],
+            "yaw": 0,
+            "size": 1.08,
+            "stop": true
+          },
+          {
+            "t": 47.21,
+            "at": [
+              0,
+              2.27,
+              -2.83
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3653,
+            "at": [
+              0,
+              2.27,
+              -2.83
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     }
   ],
   "steps": [
@@ -419,6 +3890,16 @@
       },
       "audio": "eng-lkg-days-week-s01.mp3",
       "show": [
+        "track",
+        "engine",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun",
+        "shelf",
         "title1",
         "title2",
         "titleHindi"
@@ -434,12 +3915,19 @@
       },
       "audio": "eng-lkg-days-week-s02.mp3",
       "show": [
+        "track",
+        "engine",
         "mon",
-        "monBalloon",
-        "monName",
-        "monHindi"
-      ],
-      "highlight": "mon"
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun",
+        "shelf",
+        "glow",
+        "monName"
+      ]
     },
     {
       "duration": 5000,
@@ -451,14 +3939,18 @@
       },
       "audio": "eng-lkg-days-week-s03.mp3",
       "show": [
+        "track",
+        "engine",
         "mon",
-        "monBalloon",
         "tue",
-        "tueBalloon",
-        "tueName",
-        "tueHindi"
-      ],
-      "highlight": "tue"
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun",
+        "glow",
+        "tueName"
+      ]
     },
     {
       "duration": 5500,
@@ -470,16 +3962,18 @@
       },
       "audio": "eng-lkg-days-week-s04.mp3",
       "show": [
+        "track",
+        "engine",
         "mon",
-        "monBalloon",
         "tue",
-        "tueBalloon",
         "wed",
-        "wedBalloon",
-        "wedName",
-        "wedHindi"
-      ],
-      "highlight": "wed"
+        "thu",
+        "fri",
+        "sat",
+        "sun",
+        "glow",
+        "wedName"
+      ]
     },
     {
       "duration": 5000,
@@ -491,18 +3985,18 @@
       },
       "audio": "eng-lkg-days-week-s05.mp3",
       "show": [
+        "track",
+        "engine",
         "mon",
-        "monBalloon",
         "tue",
-        "tueBalloon",
         "wed",
-        "wedBalloon",
         "thu",
-        "thuBalloon",
-        "thuName",
-        "thuHindi"
-      ],
-      "highlight": "thu"
+        "fri",
+        "sat",
+        "sun",
+        "glow",
+        "thuName"
+      ]
     },
     {
       "duration": 5500,
@@ -514,20 +4008,18 @@
       },
       "audio": "eng-lkg-days-week-s06.mp3",
       "show": [
+        "track",
+        "engine",
         "mon",
-        "monBalloon",
         "tue",
-        "tueBalloon",
         "wed",
-        "wedBalloon",
         "thu",
-        "thuBalloon",
         "fri",
-        "friBalloon",
-        "friName",
-        "friHindi"
-      ],
-      "highlight": "fri"
+        "sat",
+        "sun",
+        "glow",
+        "friName"
+      ]
     },
     {
       "duration": 5500,
@@ -539,22 +4031,18 @@
       },
       "audio": "eng-lkg-days-week-s07.mp3",
       "show": [
+        "track",
+        "engine",
         "mon",
-        "monBalloon",
         "tue",
-        "tueBalloon",
         "wed",
-        "wedBalloon",
         "thu",
-        "thuBalloon",
         "fri",
-        "friBalloon",
         "sat",
-        "satBalloon",
-        "satName",
-        "satHindi"
-      ],
-      "highlight": "sat"
+        "sun",
+        "glow",
+        "satName"
+      ]
     },
     {
       "duration": 5000,
@@ -566,24 +4054,18 @@
       },
       "audio": "eng-lkg-days-week-s08.mp3",
       "show": [
+        "track",
+        "engine",
         "mon",
-        "monBalloon",
         "tue",
-        "tueBalloon",
         "wed",
-        "wedBalloon",
         "thu",
-        "thuBalloon",
         "fri",
-        "friBalloon",
         "sat",
-        "satBalloon",
         "sun",
-        "sunBalloon",
-        "sunName",
-        "sunHindi"
-      ],
-      "highlight": "sun"
+        "glow",
+        "sunName"
+      ]
     },
     {
       "duration": 7000,
@@ -595,20 +4077,17 @@
       },
       "audio": "eng-lkg-days-week-s09.mp3",
       "show": [
+        "track",
+        "engine",
         "mon",
-        "monBalloon",
         "tue",
-        "tueBalloon",
         "wed",
-        "wedBalloon",
         "thu",
-        "thuBalloon",
         "fri",
-        "friBalloon",
         "sat",
-        "satBalloon",
         "sun",
-        "sunBalloon",
+        "shelf",
+        "glow",
         "title1",
         "title2",
         "titleHindi"

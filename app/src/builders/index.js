@@ -174,3 +174,4 @@ import './kriyanatak.js';
 import './blendmel.js';
 import './blockwords.js';
 import './snowsand.js';
+import './weektrain.js';

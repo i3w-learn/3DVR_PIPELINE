@@ -1,39 +1,38 @@
 #!/usr/bin/env node
 /**
- * Lay the days of the week and the months of the year out on the park lawn.
+ * Lay the months of the year out on the park lawn.
  *
- *   node tools/build/calendar.js     rewrites app/lessons/eng-lkg-days-week.json
- *                                    and app/lessons/eng-lkg-months-year.json
+ *   node tools/build/calendar.js     rewrites app/lessons/eng-lkg-months-year.json
  *
- * A day and a month are not things a child can be shown. What can be shown
- * is that there are seven of the one and twelve of the other, and that they
- * come in an order. So each lesson stands a row of real things across the
- * lawn of the park (app/stages/sizepark.json), left to right, one more with
- * every step:
- *
- *   the week   seven balloons, each tied to a name board (Mon, Tue …)
- *   the year   twelve flags on poles, each with a name board (Jan, Feb …)
+ * A month is not a thing a child can be shown. What can be shown is that
+ * there are twelve of them, and that they come in an order. So the lesson
+ * stands a row of real things across the lawn of the park
+ * (app/stages/sizepark.json), left to right, one more with every step:
+ * twelve flags on poles, each with a name board (Jan, Feb …),
  *
  * and the name being said hangs in the sky over the row in solid letters,
- * big, in the colour of its balloon or its flag, with the Hindi on a card
- * under it. A day that has been said keeps its balloon and its small board;
- * only the big name moves on. At the end the whole row stands under the
- * title: "that is the whole week".
+ * big, in the colour of its flag, with the Hindi on a card under it. A month
+ * that has been said keeps its flag and its small board; only the big name
+ * moves on. At the end the whole row stands under the title: "that is the
+ * whole year".
  *
- * The old lessons stood name cards on posts in a ring on bare ground. The
- * sentences are the ones those lessons had, word for word, so their voice
- * is kept; only "Hello kids!" is new.
+ * The days of the week were laid out here too, as a row of balloons. They
+ * are a toy train on a page of their own now: tools/build/weektrain.js.
+ *
+ * The old lesson stood name cards on posts in a ring on bare ground. The
+ * sentences are the ones that lesson had, word for word, so its voice is
+ * kept; only "Hello kids!" is new.
  *
  * The words are written HERE, in English and Hindi (`say`); Marathi and Odia
  * come from raw/translations/. A clip is named after its step
- * (eng-lkg-days-week-s03.mp3).
+ * (eng-lkg-months-year-s03.mp3).
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
+import { ROOT, lessonFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 /** The card a Hindi word is written on, the same pale yellow as everywhere; and a name board's own off-white. */
@@ -51,35 +50,6 @@ const BOARD = '#fdf6e6';
  * grey. In a straight row every shadow falls behind the row, on the grass.
  */
 const places = (count, gap, z) => Array.from({ length: count }, (_, i) => ({ x: (i - (count - 1) / 2) * gap, z }));
-
-const WEEK = {
-  id: 'eng-lkg-days-week',
-  hello: { en: 'Hello kids! Today we will learn the days of the week.', hi: 'नमस्ते बच्चो! आज हम हफ़्ते के दिनों के नाम सीखेंगे।' },
-  whole: { en: 'Monday to Sunday — that is the whole week.', hi: 'सोमवार से रविवार — पूरा हफ़्ता।' },
-  title: { words: ['THE', 'WEEK'], hindi: 'हफ़्ते के सात दिन', colors: ['#cf1414', '#1557d6'] },
-  /** The row: the room each balloon has, how far off the row stands, and the name in the sky over it. */
-  row: { gap: 1.45, z: -5.0 },
-  sky: { y: 4.0, z: -7.3, most: 0.86, widest: 6.2, card: { y: 3.18, height: 0.62 } },
-  length: { hello: 7000, first: 7000, next: 5000, whole: 7000 },
-  /**
-   * Seven balloons, a colour each, in the order of the rainbow as near as
-   * seven strong colours come to it. No yellow: the name in the sky is
-   * written in the balloon's colour, and yellow letters are lost in a sky.
-   */
-  items: [
-    { key: 'mon', short: 'Mon', name: 'MONDAY', hindi: 'सोमवार', color: '#cf1414', model: 'realredballoon', say: { en: 'There are seven days in a week. The first is Monday.', hi: 'हफ़्ते में सात दिन होते हैं। पहला दिन सोमवार।' } },
-    { key: 'tue', short: 'Tue', name: 'TUESDAY', hindi: 'मंगलवार', color: '#e25a00', model: 'realorangeballoon', say: { en: 'After Monday comes Tuesday.', hi: 'मंगलवार।' } },
-    { key: 'wed', short: 'Wed', name: 'WEDNESDAY', hindi: 'बुधवार', color: '#0f8a32', model: 'realgreenballoon', say: { en: 'After Tuesday comes Wednesday.', hi: 'बुधवार।' } },
-    { key: 'thu', short: 'Thu', name: 'THURSDAY', hindi: 'गुरुवार', color: '#00838a', model: 'realtealballoon', say: { en: 'After Wednesday comes Thursday.', hi: 'गुरुवार।' } },
-    { key: 'fri', short: 'Fri', name: 'FRIDAY', hindi: 'शुक्रवार', color: '#1557d6', model: 'realblueballoon', say: { en: 'After Thursday comes Friday.', hi: 'शुक्रवार।' } },
-    { key: 'sat', short: 'Sat', name: 'SATURDAY', hindi: 'शनिवार', color: '#7b2fbe', model: 'realpurpleballoon', say: { en: 'After Friday comes Saturday.', hi: 'शनिवार।' } },
-    { key: 'sun', short: 'Sun', name: 'SUNDAY', hindi: 'रविवार', color: '#d6156f', model: 'realpinkballoon', say: { en: 'After Saturday comes Sunday.', hi: 'रविवार।' } },
-  ],
-  notes:
-    'The days of the week on the park lawn. "Hello kids!" first, under the title. Then one day a step: a balloon tied to a small name board (Mon, Tue …) pops up in its place in a row across the lawn, ' +
-    'and the day\'s whole name hangs in the sky over the row in solid letters the colour of its balloon, with the Hindi on a card under it. A day that has been said keeps its balloon, so the row grows from left to right; ' +
-    'at the end all seven stand under the title. The sentences are the old lesson\'s, word for word. Words and layout both come from tools/build/calendar.js: change them there.',
-};
 
 const YEAR = {
   id: 'eng-lkg-months-year',
@@ -110,38 +80,10 @@ const YEAR = {
     'at the end all twelve stand under the title. The sentences are the old lesson\'s, word for word. Words and layout both come from tools/build/calendar.js: change them there.',
 };
 
-/**
- * One day of the week on the lawn: a name board on a post, and a balloon
- * tied to the top of it. The balloon is a party balloon three times the size
- * of a real one, so that seven of them can be told apart across a lawn.
- */
-const BALLOON = { tall: 1.25, post: 0.8, board: 0.52 };
-
-function day(library, item, spot) {
-  const size = library[item.model];
-  if (!size) throw new Error(`${item.model} is not in the library`);
-  const grown = Math.round((BALLOON.tall / size.height) * 100) / 100;
-  return [
-    {
-      id: item.key, build: 'glyph',
-      params: { char: item.short, height: BALLOON.board, card: BOARD, post: BALLOON.post },
-      position: at(spot.x, 0, spot.z),
-      arrive: 'pop',
-    },
-    {
-      // Its knot sits on the top edge of the board, where its string is tied.
-      id: `${item.key}Balloon`, model: item.model, contact: false,
-      position: at(spot.x, BALLOON.post + BALLOON.board - 0.03, spot.z),
-      scale: at(grown, grown, grown),
-      arrive: 'pop',
-    },
-  ];
-}
-
 /** One month of the year on the lawn: a flag on a pole, and a name board fixed to the pole at a child's height. */
 const FLAG = { height: 2.8, width: 0.92, drop: 0.7, board: 0.45, boardFoot: 0.98 };
 
-function month(_library, item, spot) {
+function month(item, spot) {
   return [
     {
       id: item.key, build: 'pennant',
@@ -173,11 +115,10 @@ const BUDGET = {
     'Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field.',
 };
 
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 const font = await loadFont();
 const tables = await loadTables();
 
-for (const [spec, one] of [[WEEK, day], [YEAR, month]]) {
+for (const [spec, one] of [[YEAR, month]]) {
   const file = lessonFile(spec.id);
   const old = JSON.parse(await fs.readFile(file, 'utf8'));
   const { steps, add: step } = stepsFor(spec.id, tables, old);
@@ -212,7 +153,7 @@ for (const [spec, one] of [[WEEK, day], [YEAR, month]]) {
 
   // The row, left to right, and each one's own name for the sky.
   const spots = places(spec.items.length, spec.row.gap, spec.row.z);
-  const row = spec.items.map((item, i) => one(library, item, spots[i]));
+  const row = spec.items.map((item, i) => one(item, spots[i]));
   const names = spec.items.map((item) => [
     letters(`${item.key}Name`, item.name, item.color, letterHeight(font, item.name, spec.sky.most, spec.sky.widest), 0, spec.sky.y),
     hindi(`${item.key}Hindi`, item.hindi),
