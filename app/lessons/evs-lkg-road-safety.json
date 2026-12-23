@@ -2,588 +2,1060 @@
   "id": "evs-lkg-road-safety",
   "template": "identify",
   "stage": "roadcrossing",
-  "notes": "Road safety at a town crossing (sheet topics: LKG road safety, UKG traffic rules). \"Hello kids!\" over a busy street. Then the traffic light, its lamps lit one after another; red, and the cars come in and stop at the white line; yellow, and they wait; green, and they pull away. Then the zebra crossing, with a mother and her daughter at the kerb: they look right, left and right again (India keeps left, so the near traffic comes from the right), and cross hand in hand while the cars wait at red. They walk on along the far footpath while the traffic goes by; then a woman on a scooter rides in and stops in front of the child in her red helmet; last, the scooter rides off and the two of them wave. Each step has its word in solid letters in the air, with its Hindi on a card under it. What moves is app/src/builders/road-plan.js, played by roadlife.js; the words and the place come from tools/build/roadsafety.js: change them there.",
-  "budget": {
-    "triangles": 290000,
-    "drawCalls": 150,
-    "distinctProps": 13,
-    "why": "Thirteen different models stand in the street (four kinds of building, two of tall flats behind, an office block, a tower, street lights, a bus shelter, a snack cart, a post box, a plant) where a place is allowed four: a town street is known by its shops, and with fewer the child looks down a gap at fields. All but one building are under 2,000 triangles. Not in the checker's sum, because roadlife.js fetches them itself: at most four vehicles on the road at once (car 9,000, auto 8,100, bus 3,400, school bus, scooter 29,000 triangles), the mother and the girl and the woman on the scooter (about 6,000 each), and the light, which is a few hundred."
-  },
+  "notes": "Road safety on a plain page (sheet topics: LKG road safety, UKG traffic rules). One small piece of a street stands in front of the child at a time, raised on a low base. \"Hello kids!\": a mother and her daughter wave from a brick footpath, a red car and a yellow taxi drive by behind them. The traffic light by itself, dark: red, yellow and green light one at a time as each is said, its name coming in level with its lamp. On the street, the light behind the lane so that nothing that drives is cut by its pole: red, and the car comes in and stops at the white line with the taxi behind it, a smiling driver in each (STOP); yellow, and the engines rev (GET READY); green, and they pull away (GO). The zebra crossing seen from the side: the two walk up to the kerb and the car stops at its line. There is no traffic light at the crossing: a red lamp shining at the class as the two walk would say stop. Close up at the kerb, face to face with the child, they look right, left and right again: heads only, as a mirror does it (their first look is to the CHILD's right, and the road is lit on that side). They join hands, a little green walking figure lights, and they walk over the bars while the car waits; they wave from the far side. They walk along the footpath with the road behind them. The mother, on a clean red scooter, lifts her helmet on with both hands, the strap clicks, she takes both grips and only then rolls away. Last, all of it in three: stop at the kerb, look, cross hand in hand; and wave. What moves is app/src/builders/road-plan.js, played by roadlife.js; the words and the page come from tools/build/roadsafety.js: change them there.",
   "objects": [
     {
-      "id": "boardRoadSafety1",
-      "build": "solidshape",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1f2a33"
-      },
-      "position": "5.1 3.298 -9.69",
-      "scale": "7.928 1.123 0.06"
-    },
-    {
-      "id": "wordRoadSafety1Part1",
+      "id": "wordRoadSafetyPart1",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "ROAD",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#5cc8ff",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#1565c0",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "3.025 3.5 -9.55"
+      "position": "-0.763 2.42 -3.4"
     },
     {
-      "id": "wordRoadSafety1",
+      "id": "wordRoadSafety",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "SAFETY",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#5cc8ff",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#1565c0",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "6.845 3.5 -9.55"
+      "position": "1.36 2.42 -3.4"
     },
     {
-      "id": "hindiRoadSafety1",
+      "id": "hindiRoadSafety",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "सड़क सुरक्षा",
-        "height": 0.59,
+        "height": 0.26,
         "card": "#fff3b0"
       },
-      "position": "5.1 2.73 -9.55",
+      "position": "0.39 2.07 -3.4",
       "arrive": "pop"
     },
     {
-      "id": "boardTrafficLight2",
-      "build": "solidshape",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1f2a33"
-      },
-      "position": "4.3 3.06 -9.39",
-      "scale": "8.293 1.061 0.06"
-    },
-    {
-      "id": "wordTrafficLight2Part1",
+      "id": "wordTrafficLightTop",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "TRAFFIC",
-        "height": 0.68,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#ffffff",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#263645",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "2.585 3.25 -9.25"
+      "position": "0.55 2.3 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.55,
+              2.3,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 2.95,
+            "at": [
+              0.55,
+              2.3,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3.25,
+            "at": [
+              0.55,
+              2.3,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     },
     {
-      "id": "wordTrafficLight2",
+      "id": "wordTrafficLight",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "LIGHT",
-        "height": 0.68,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#ffffff",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#263645",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "6.595 3.25 -9.25"
+      "position": "0.55 1.8 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.55,
+              1.8,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 2.95,
+            "at": [
+              0.55,
+              1.8,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3.25,
+            "at": [
+              0.55,
+              1.8,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     },
     {
-      "id": "hindiTrafficLight2",
+      "id": "hindiTrafficLight",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "ट्रैफ़िक लाइट",
-        "height": 0.56,
+        "height": 0.26,
         "card": "#fff3b0"
       },
-      "position": "4.3 2.52 -9.25",
-      "arrive": "pop"
+      "position": "0.55 1.45 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.55,
+              1.45,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 2.95,
+            "at": [
+              0.55,
+              1.45,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3.25,
+            "at": [
+              0.55,
+              1.45,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     },
     {
-      "id": "boardStop3",
-      "build": "solidshape",
+      "id": "nameRed",
+      "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1f2a33"
+        "char": "RED",
+        "height": 0.22,
+        "depth": 0.07,
+        "drop": 0.06,
+        "color": "#d8231c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "slide": 0.35,
+        "wait": 3.4
       },
-      "position": "4.3 3.06 -9.39",
-      "scale": "3.227 1.061 0.06"
+      "position": "-0.13 1.81 -2.2"
     },
     {
-      "id": "wordStop3",
+      "id": "nameHindiRed",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लाल",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.29 1.77 -2.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.29,
+              1.77,
+              -2.2
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.75,
+            "at": [
+              1.29,
+              1.77,
+              -2.2
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.05,
+            "at": [
+              1.29,
+              1.77,
+              -2.2
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "nameYellow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YELLOW",
+        "height": 0.22,
+        "depth": 0.07,
+        "drop": 0.06,
+        "color": "#e08a00",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "slide": 0.35,
+        "wait": 4
+      },
+      "position": "0.24 1.43 -2.2"
+    },
+    {
+      "id": "nameHindiYellow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पीली",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.29 1.39 -2.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.29,
+              1.39,
+              -2.2
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.35,
+            "at": [
+              1.29,
+              1.39,
+              -2.2
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.65,
+            "at": [
+              1.29,
+              1.39,
+              -2.2
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "nameGreen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GREEN",
+        "height": 0.22,
+        "depth": 0.07,
+        "drop": 0.06,
+        "color": "#0f9a44",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "slide": 0.35,
+        "wait": 4.7
+      },
+      "position": "0.1 1.06 -2.2"
+    },
+    {
+      "id": "nameHindiGreen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हरी",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.29 1.02 -2.2",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.29,
+              1.02,
+              -2.2
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 5.05,
+            "at": [
+              1.29,
+              1.02,
+              -2.2
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 5.35,
+            "at": [
+              1.29,
+              1.02,
+              -2.2
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "wordStop",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "STOP",
-        "height": 0.68,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#ff4336",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#d8231c",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 1.3
       },
-      "position": "4.3 3.25 -9.25"
+      "position": "0.16 2.3 -3.4"
     },
     {
-      "id": "hindiStop3",
+      "id": "hindiStop",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "रुको",
-        "height": 0.56,
+        "height": 0.26,
         "card": "#fff3b0"
       },
-      "position": "4.3 2.52 -9.25",
-      "arrive": "pop"
+      "position": "0.16 1.95 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.16,
+              1.95,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.65,
+            "at": [
+              0.16,
+              1.95,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.95,
+            "at": [
+              0.16,
+              1.95,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     },
     {
-      "id": "boardGetReady4",
-      "build": "solidshape",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1f2a33"
-      },
-      "position": "4.3 3.06 -9.39",
-      "scale": "6.079 1.061 0.06"
-    },
-    {
-      "id": "wordGetReady4Part1",
+      "id": "wordGetReadyPart1",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "GET",
-        "height": 0.68,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#ffd21f",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#e08a00",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 1.3
       },
-      "position": "2.511 3.25 -9.25"
+      "position": "-0.632 2.3 -3.4"
     },
     {
-      "id": "wordGetReady4",
+      "id": "wordGetReady",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "READY",
-        "height": 0.68,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#ffd21f",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#e08a00",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 1.3
       },
-      "position": "5.414 3.25 -9.25"
+      "position": "1.076 2.3 -3.4"
     },
     {
-      "id": "hindiGetReady4",
+      "id": "hindiGetReady",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "तैयार",
-        "height": 0.56,
+        "height": 0.26,
         "card": "#fff3b0"
       },
-      "position": "4.3 2.52 -9.25",
-      "arrive": "pop"
+      "position": "0.42 1.95 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.42,
+              1.95,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.65,
+            "at": [
+              0.42,
+              1.95,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.95,
+            "at": [
+              0.42,
+              1.95,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     },
     {
-      "id": "boardGo5",
-      "build": "solidshape",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1f2a33"
-      },
-      "position": "4.3 3.06 -9.39",
-      "scale": "2.123 1.061 0.06"
-    },
-    {
-      "id": "wordGo5",
+      "id": "wordGo",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "GO",
-        "height": 0.68,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#3ddc61",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#0f9a44",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 1.3
       },
-      "position": "4.3 3.25 -9.25"
+      "position": "0.16 2.3 -3.4"
     },
     {
-      "id": "hindiGo5",
+      "id": "hindiGo",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "चलो",
-        "height": 0.56,
+        "height": 0.26,
         "card": "#fff3b0"
       },
-      "position": "4.3 2.52 -9.25",
-      "arrive": "pop"
+      "position": "0.16 1.95 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.16,
+              1.95,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.65,
+            "at": [
+              0.16,
+              1.95,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.95,
+            "at": [
+              0.16,
+              1.95,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     },
     {
-      "id": "boardZebraCrossing6",
-      "build": "solidshape",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1f2a33"
-      },
-      "position": "-2.6 2.61 -5.44",
-      "scale": "6.927 0.78 0.06"
-    },
-    {
-      "id": "wordZebraCrossing6Part1",
+      "id": "wordZebraCrossingTop",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "ZEBRA",
-        "height": 0.5,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#ffffff",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#263645",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 0.8
       },
-      "position": "-4.648 2.75 -5.3"
+      "position": "0.82 2.5 -3.4"
     },
     {
-      "id": "wordZebraCrossing6",
+      "id": "wordZebraCrossing",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "CROSSING",
-        "height": 0.5,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#ffffff",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#263645",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 0.8
       },
-      "position": "-1.285 2.75 -5.3"
+      "position": "0.82 2 -3.4"
     },
     {
-      "id": "hindiZebraCrossing6",
+      "id": "hindiZebraCrossing",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "ज़ेबरा क्रॉसिंग",
-        "height": 0.41,
+        "height": 0.26,
         "card": "#fff3b0"
       },
-      "position": "-2.6 2.215 -5.3",
-      "arrive": "pop"
+      "position": "0.82 1.65 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.82,
+              1.65,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.82,
+              1.65,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.45,
+            "at": [
+              0.82,
+              1.65,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     },
     {
-      "id": "boardLook7",
-      "build": "solidshape",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1f2a33"
-      },
-      "position": "-2.6 2.61 -5.44",
-      "scale": "2.533 0.78 0.06"
-    },
-    {
-      "id": "wordLook7",
+      "id": "wordLook",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "LOOK",
-        "height": 0.5,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#d9a3ff",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#7b2fbe",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 1
       },
-      "position": "-2.6 2.75 -5.3"
+      "position": "-0.8 2.3 -3.4"
     },
     {
-      "id": "hindiLook7",
+      "id": "hindiLook",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "देखो",
-        "height": 0.41,
+        "height": 0.26,
         "card": "#fff3b0"
       },
-      "position": "-2.6 2.215 -5.3",
-      "arrive": "pop"
+      "position": "-0.8 1.95 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.8,
+              1.95,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -0.8,
+              1.95,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.65,
+            "at": [
+              -0.8,
+              1.95,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     },
     {
-      "id": "boardHoldHands8",
-      "build": "solidshape",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1f2a33"
-      },
-      "position": "-2.6 2.96 -5.44",
-      "scale": "5.505 0.78 0.06"
-    },
-    {
-      "id": "wordHoldHands8Part1",
+      "id": "wordHoldHandsPart1",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "HOLD",
-        "height": 0.5,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#ff7ab0",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#c2185b",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 0.9
       },
-      "position": "-4.041 3.1 -5.3"
+      "position": "-1.103 2.62 -3.4"
     },
     {
-      "id": "wordHoldHands8",
+      "id": "wordHoldHands",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "HANDS",
-        "height": 0.5,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#ff7ab0",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#c2185b",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 0.9
       },
-      "position": "-1.388 3.1 -5.3"
+      "position": "1.02 2.62 -3.4"
     },
     {
-      "id": "hindiHoldHands8",
+      "id": "hindiHoldHands",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "हाथ पकड़ो",
-        "height": 0.41,
+        "height": 0.26,
         "card": "#fff3b0"
       },
-      "position": "-2.6 2.565 -5.3",
-      "arrive": "pop"
+      "position": "0.05 2.27 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              2.27,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.25,
+            "at": [
+              0.05,
+              2.27,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.05,
+              2.27,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     },
     {
-      "id": "boardFootpath9",
-      "build": "solidshape",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1f2a33"
-      },
-      "position": "3.6 2.432 -10.24",
-      "scale": "5.54 0.936 0.06"
-    },
-    {
-      "id": "wordFootpath9",
+      "id": "wordFootpath",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "FOOTPATH",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#ffc27a",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#a8480c",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 0.9
       },
-      "position": "3.6 2.6 -10.1"
+      "position": "0 2.6 -3.4"
     },
     {
-      "id": "hindiFootpath9",
+      "id": "hindiFootpath",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "फ़ुटपाथ",
-        "height": 0.49,
+        "height": 0.26,
         "card": "#fff3b0"
       },
-      "position": "3.6 1.96 -10.1",
-      "arrive": "pop"
+      "position": "0 2.25 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.25,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.25,
+            "at": [
+              0,
+              2.25,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0,
+              2.25,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     },
     {
-      "id": "boardHelmet10",
-      "build": "solidshape",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1f2a33"
-      },
-      "position": "3.03 1.61 -3.69",
-      "scale": "3.391 0.78 0.06"
-    },
-    {
-      "id": "wordHelmet10",
+      "id": "wordHelmet",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "HELMET",
-        "height": 0.5,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#ff5a4f",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#c77700",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 2.3
       },
-      "position": "3.03 1.75 -3.55"
+      "position": "-1.2 2 -3.4"
     },
     {
-      "id": "hindiHelmet10",
+      "id": "hindiHelmet",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "हेलमेट",
-        "height": 0.41,
+        "height": 0.26,
         "card": "#fff3b0"
       },
-      "position": "3.03 1.215 -3.55",
-      "arrive": "pop"
+      "position": "-1.2 1.65 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.2,
+              1.65,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.65,
+            "at": [
+              -1.2,
+              1.65,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.95,
+            "at": [
+              -1.2,
+              1.65,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     },
     {
-      "id": "boardBeSafe11",
-      "build": "solidshape",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1f2a33"
-      },
-      "position": "5.1 3.298 -9.69",
-      "scale": "4.889 1.123 0.06"
-    },
-    {
-      "id": "wordBeSafe11Part1",
+      "id": "wordBeSafePart1",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "BE",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#5cc8ff",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#1565c0",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 2.3
       },
-      "position": "3.634 3.5 -9.55"
+      "position": "-0.764 2.62 -3.4"
     },
     {
-      "id": "wordBeSafe11",
+      "id": "wordBeSafe",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "SAFE",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#5cc8ff",
+        "height": 0.4,
+        "depth": 0.12,
+        "drop": 0.8,
+        "color": "#1565c0",
         "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "wait": 2.3
       },
-      "position": "5.935 3.5 -9.55"
+      "position": "0.514 2.62 -3.4"
     },
     {
-      "id": "hindiBeSafe11",
+      "id": "hindiBeSafe",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "सुरक्षित रहो",
-        "height": 0.59,
+        "height": 0.26,
         "card": "#fff3b0"
       },
-      "position": "5.1 2.73 -9.55",
-      "arrive": "pop"
+      "position": "0.05 2.27 -3.4",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.05,
+              2.27,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.65,
+            "at": [
+              0.05,
+              2.27,
+              -3.4
+            ],
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.95,
+            "at": [
+              0.05,
+              2.27,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "exact": true
+      }
     }
   ],
   "steps": [
@@ -597,10 +1069,9 @@
       },
       "audio": "evs-lkg-road-safety-s01.mp3",
       "show": [
-        "boardRoadSafety1",
-        "wordRoadSafety1Part1",
-        "wordRoadSafety1",
-        "hindiRoadSafety1"
+        "wordRoadSafetyPart1",
+        "wordRoadSafety",
+        "hindiRoadSafety"
       ]
     },
     {
@@ -613,10 +1084,15 @@
       },
       "audio": "evs-lkg-road-safety-s02.mp3",
       "show": [
-        "boardTrafficLight2",
-        "wordTrafficLight2Part1",
-        "wordTrafficLight2",
-        "hindiTrafficLight2"
+        "wordTrafficLightTop",
+        "wordTrafficLight",
+        "hindiTrafficLight",
+        "nameRed",
+        "nameHindiRed",
+        "nameYellow",
+        "nameHindiYellow",
+        "nameGreen",
+        "nameHindiGreen"
       ]
     },
     {
@@ -629,9 +1105,8 @@
       },
       "audio": "evs-lkg-road-safety-s03.mp3",
       "show": [
-        "boardStop3",
-        "wordStop3",
-        "hindiStop3"
+        "wordStop",
+        "hindiStop"
       ]
     },
     {
@@ -644,10 +1119,9 @@
       },
       "audio": "evs-lkg-road-safety-s04.mp3",
       "show": [
-        "boardGetReady4",
-        "wordGetReady4Part1",
-        "wordGetReady4",
-        "hindiGetReady4"
+        "wordGetReadyPart1",
+        "wordGetReady",
+        "hindiGetReady"
       ]
     },
     {
@@ -660,9 +1134,8 @@
       },
       "audio": "evs-lkg-road-safety-s05.mp3",
       "show": [
-        "boardGo5",
-        "wordGo5",
-        "hindiGo5"
+        "wordGo",
+        "hindiGo"
       ]
     },
     {
@@ -675,10 +1148,9 @@
       },
       "audio": "evs-lkg-road-safety-s06.mp3",
       "show": [
-        "boardZebraCrossing6",
-        "wordZebraCrossing6Part1",
-        "wordZebraCrossing6",
-        "hindiZebraCrossing6"
+        "wordZebraCrossingTop",
+        "wordZebraCrossing",
+        "hindiZebraCrossing"
       ]
     },
     {
@@ -691,9 +1163,8 @@
       },
       "audio": "evs-lkg-road-safety-s07.mp3",
       "show": [
-        "boardLook7",
-        "wordLook7",
-        "hindiLook7"
+        "wordLook",
+        "hindiLook"
       ]
     },
     {
@@ -706,10 +1177,9 @@
       },
       "audio": "evs-lkg-road-safety-s08.mp3",
       "show": [
-        "boardHoldHands8",
-        "wordHoldHands8Part1",
-        "wordHoldHands8",
-        "hindiHoldHands8"
+        "wordHoldHandsPart1",
+        "wordHoldHands",
+        "hindiHoldHands"
       ]
     },
     {
@@ -722,9 +1192,8 @@
       },
       "audio": "evs-lkg-road-safety-s09.mp3",
       "show": [
-        "boardFootpath9",
-        "wordFootpath9",
-        "hindiFootpath9"
+        "wordFootpath",
+        "hindiFootpath"
       ]
     },
     {
@@ -737,9 +1206,8 @@
       },
       "audio": "evs-lkg-road-safety-s10.mp3",
       "show": [
-        "boardHelmet10",
-        "wordHelmet10",
-        "hindiHelmet10"
+        "wordHelmet",
+        "hindiHelmet"
       ]
     },
     {
@@ -752,10 +1220,9 @@
       },
       "audio": "evs-lkg-road-safety-s11.mp3",
       "show": [
-        "boardBeSafe11",
-        "wordBeSafe11Part1",
-        "wordBeSafe11",
-        "hindiBeSafe11"
+        "wordBeSafePart1",
+        "wordBeSafe",
+        "hindiBeSafe"
       ]
     }
   ]
