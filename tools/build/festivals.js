@@ -1,269 +1,218 @@
 #!/usr/bin/env node
 /**
- * Lay the festivals lesson out in the festival courtyard.
+ * Lay the festivals lesson out as a little play on a plain page.
  *
- *   node tools/build/festivals.js     rewrites app/lessons/evs-nur-festivals.json
+ *   node tools/build/festivals.js     writes app/stages/utsavmanch.json and
+ *                                     app/lessons/evs-nur-festivals.json
  *
- * The lesson is a walk through the year's festivals in the courtyard of a
- * house: "Hello kids!", then ONE festival thing at a time, the real thing,
- * with its name in the air over it, while the voice says which festival it
- * belongs to. Seven things, nine steps. There is no board: the place is a
- * real courtyard (app/stages/festivalyard.json), decorated with marigolds.
+ * A year of festivals in one family: a sister and her little brother on one
+ * low stand close to the child. Every festival has its own colour of page and
+ * one small hand-made set, and what the voice says is what the two of them
+ * do (app/src/builders/utsavnatak.js):
  *
- * The lesson's words are written HERE, in English and Hindi (`say`), because
- * the layout and the words are one decision. Steps 2 to 9 say what the
- * lesson has always said, in the same order, so the clips recorded for them
- * (evs-nur-festivals-s02.mp3 …) still belong to them; only step 1, the
- * greeting, is new. Marathi and Odia come from raw/translations/, as they do
- * for every lesson.
+ *   1 hello     a cream page, strings of marigolds, petals falling; they wave
+ *   2 Diwali    an indigo night; five clay diyas lit one by one, the glow grows
+ *   3 rangoli   the same night; a rangoli draws itself, petal by petal, on a
+ *               slab of the courtyard floor tipped up to face the child
+ *   4 kites     a sky-blue page; two big kites climb on their strings and tug
+ *   5 Holi      a white page that gets coloured: gulal thrown, clouds of
+ *               colour, colour on their white kurtas and each other's cheeks
+ *   6 the tree  a pine-green page with snow; baubles, lights, then the star
+ *   7 gifts     the same page; each gives the other a wrapped box
+ *   8 Eid       a dusk page; the new moon rises over a dome and a minaret,
+ *               they point to it, then hug
+ *   9 at home?  the cream page; a diya, a kite, a plate of colours, a tree and
+ *               a moon in an arc, each lighting in turn
+ *
+ * Each step has one name over it, in solid letters with its Hindi on a card.
+ *
+ * The lesson's words are written HERE, in English and Hindi (`say`), and are
+ * what the lesson has always said, in the same order, so the clips recorded
+ * for them (evs-nur-festivals-s01.mp3 …) still belong to them. Marathi and
+ * Odia come from raw/translations/, as they do for every lesson.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { FESTIVAL_COLOURS, yardPlan } from '../../app/src/builders/festival-plan.js';
 import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
-import { at, cap, n3 } from '../lib/shelf.js';
+import { ROOT, lessonFile } from '../lib/paths.js';
+import { at } from '../lib/shelf.js';
 
-const plan = yardPlan();
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
+const LESSON = 'evs-nur-festivals';
+const STAGE = 'utsavmanch';
+
 const font = await loadFont();
 const tables = await loadTables();
-
-/** How a thing comes: it drops from a little way up, so the eye is where it lands. */
-const FALL = { how: 'fall', from: 1.6, duration: 0.8 };
+const r3 = (n) => Math.round(n * 1000) / 1000;
 
 /**
- * Nothing here spins. A flame, a tree, a kite on its string and a row of
- * bowls of powder do not turn round like a toy on a stand: each rocks a
- * little from side to side, enough to show that it is solid.
+ * The stand: its top is 0.5 m up, its middle 2.3 m in front of the child.
+ * From a child's eye at 1.25 m the feet on it are then just above the bar of
+ * words a teacher's flat screen has along its bottom, and the two ends of the
+ * widest set (the row of diyas) are 33 degrees to either side.
  */
-const ROCK = { period: 9, swing: 18 };
+const STAND = { x: 0, y: 0.5, z: -2.3, wide: 1.8, deep: 0.7 };
 
 /**
- * One model, grown so its longest side is `size` metres, with its foot at
- * `x y z`. `yaw` turns it round, `tilt` tips its top towards the child.
+ * A name: solid letters that stand still, and the Hindi on a pale card under
+ * them with a clear gap. Its foot is 1.95 m up and it is 0.42 m behind the
+ * middle of the stand, so the top of the letters is 24 degrees above the
+ * child's eyes and nothing on the stand stands in front of it. A long word is
+ * made as tall as fits in `widest`.
  */
-function thing(id, model, size, x, y, z, { yaw = 0, tilt = 0, arrive = FALL, turn = ROCK } = {}) {
-  const box = library[model];
-  if (!box) throw new Error(`${model} is not in the library`);
-  const k = Number(n3(size / Math.max(box.width, box.height, box.depth)));
-  const made = { id, model, position: at(x, y, z), scale: at(k, k, k) };
-  if (yaw || tilt) made.rotation = at(tilt, yaw, 0);
-  // A tipped thing's dark patch tips up with it and stands behind it like a grey plate; one in the air has none to stand on.
-  if (tilt || y > plan.stand.top) made.contact = false;
-  if (arrive) made.arrive = arrive;
-  if (turn) made.turn = turn;
+const NAME = { letters: 0.26, card: 0.2, gap: 0.07, foot: 1.95, z: STAND.z - 0.42, widest: 2.35 };
+const CARD = '#fffdf3';
+
+/** How wide a word is for each metre its letters are tall. */
+const wide = (text) => 1 / letterHeight(font, text, Infinity, 1);
+
+/** A part to play that only waits, then pops up: a name comes when the voice says it. */
+const popAt = (spot, t) => ({
+  exact: true,
+  path: [
+    { t: 0, at: spot, size: 0.001 },
+    { t: Math.max(0.05, t), at: spot, size: 0.001 },
+    { t: t + 0.22, at: spot, size: 1.1 },
+    { t: t + 0.4, at: spot, size: 1, stop: true },
+  ],
+});
+
+/**
+ * A name over a step: `words` in solid letters (two words stand side by side
+ * with a gap of a little over half a letter, as the solid letters have no
+ * space), the Hindi on its card under them. Centred on `x`.
+ */
+function named(key, { words, hindi, color, x = 0, widest = NAME.widest, comes = 0.4 }) {
+  const GAP = 0.6;
+  const all = words.reduce((sum, w) => sum + wide(w), 0) + GAP * (words.length - 1);
+  const height = Math.min(NAME.letters, Math.floor((widest / all) * 100) / 100);
+  const y = NAME.foot + NAME.card + NAME.gap;
+  const made = [];
+  let left = x - (all * height) / 2;
+  words.forEach((word, i) => {
+    const mid = r3(left + (wide(word) * height) / 2);
+    made.push({
+      id: `word${key}${words.length > 1 ? 'AB'[i] : ''}`, build: 'letter3d', contact: false, castShadow: false,
+      params: { char: word, height, depth: r3(height * 0.14), drop: 0, color, float: false, shadow: false, spacing: SPACING },
+      position: at(mid, y, NAME.z),
+      perform: popAt([mid, r3(y), r3(NAME.z)], comes),
+    });
+    left += (wide(word) + GAP) * height;
+  });
+  made.push({
+    id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
+    params: { char: hindi, height: NAME.card, card: CARD },
+    position: at(x, NAME.foot, NAME.z),
+    perform: popAt([r3(x), r3(NAME.foot), r3(NAME.z)], comes + 0.25),
+  });
   return made;
 }
 
-/** The chowki's own model is a small stool; it is stretched to the size the plan gives it. */
-const stool = library.realchowki;
-const CHOWKI = {
-  id: 'chowki', model: 'realchowki',
-  position: at(plan.stand.x, 0, plan.stand.z),
-  scale: at(plan.stand.wide / stool.width, plan.stand.top / stool.height, plan.stand.deep / stool.depth),
-};
-
-/** On the chowki: `x` metres right of its middle and `z` metres towards the child. */
-const onChowki = (id, model, size, x = 0, z = 0, more = {}) => thing(id, model, size, plan.stand.x + x, plan.stand.top, plan.stand.z + z, more);
-
 /**
- * A rangoli on the floor, `size` metres across, with lit diyas at its
- * corners: that is how it is left on Diwali night, and a flat pattern of
- * powder throws no shadow of its own for the eye to stand it by. `corners`
- * says which: each is [right, near], 1 or -1.
+ * The nine steps: the act the play gives it, what is said, and the name over
+ * it. A name on a dark page is in a pale colour. The tree and the moon are
+ * tall and stand to the right, so their names are over the children on the
+ * left; every other name is in the middle.
  */
-function rangoliWithDiyas(id, size, x, z, corners = [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-  const reach = size * 0.41;
-  const still = { arrive: 'pop', turn: null };
-  return [
-    // The powder is flat on the floor and has no shadow to throw.
-    { ...thing(id, 'realrangoli', size, x, plan.floor.y, z, still), castShadow: false },
-    ...corners.map(([right, near], i) =>
-      thing(`${id}Diya${i + 1}`, 'realdiyaone', size / 6, x + right * reach, plan.floor.y, z + near * reach, { ...still, yaw: 90 * i })),
-  ];
-}
-
-/**
- * The seven festival things, in the order the lesson has always said them.
- *
- * `put` is everything the step shows besides the name; `chowki` says whether
- * the chowki is brought out for it. Each thing is far bigger than life, so
- * that a diya can be seen from a school bench.
- */
-const THINGS = [
+const STEPS = [
   {
-    id: 'diya', word: ['DIYA'], hindi: 'दीया', chowki: true,
+    key: 'Hello', act: 'hello', length: 6500,
+    say: { en: 'Hello kids! Today we will learn about festivals.', hi: 'नमस्ते बच्चो! आज हम त्योहारों के बारे में सीखेंगे।' },
+    name: { words: ['FESTIVALS'], hindi: 'त्योहार', color: '#e5502a', comes: 0.5 },
+  },
+  {
+    key: 'Diwali', act: 'diwali', length: 8000,
     say: { en: 'Diwali is the festival of lights. We light diyas.', hi: 'दिवाली रोशनी का त्योहार है। हम दीये जलाते हैं।' },
-    // Three lit clay diyas.
-    put: () => [onChowki('diya', 'realdiya', 1.6, 0, 0, { yaw: 90 })],
+    name: { words: ['DIWALI'], hindi: 'दिवाली', color: '#ffc93c', comes: 0.3 },
   },
   {
-    id: 'rangoli', word: ['RANGOLI'], hindi: 'रंगोली', chowki: false,
+    key: 'Rangoli', act: 'rangoli', length: 8000,
     say: { en: 'And we make a rangoli on the floor.', hi: 'और आँगन में रंगोली बनाते हैं।' },
-    // The rangoli lies on the floor, as a rangoli does, with a lit diya at each corner: that is how it is
-    // left on Diwali night, and a flat pattern of powder throws no shadow of its own for the eye to stand it by.
-    put: () => rangoliWithDiyas('rangoli', 3, plan.floor.x, plan.floor.z),
+    name: { words: ['RANGOLI'], hindi: 'रंगोली', color: '#ff8fc0', comes: 0.9 },
   },
   {
-    id: 'kite', word: ['KITE'], hindi: 'पतंग', chowki: false,
+    key: 'Kite', act: 'kite', length: 8000,
     say: { en: 'On Makar Sankranti we fly kites.', hi: 'मकर संक्रांति पर हम पतंग उड़ाते हैं।' },
-    // In the air, tipped back the way a kite leans on the wind, its tail trailing. Its shadow is on the floor behind it.
-    put: () => [thing('kite', 'realkite', 2.7, plan.stand.x, 1.0, plan.stand.z, { tilt: 70, arrive: { how: 'fall', from: 2.4, duration: 1.1 }, turn: { period: 7, swing: 16 } })],
+    name: { words: ['KITE'], hindi: 'पतंग', color: '#e8452c', comes: 1.5 },
   },
   {
-    id: 'colours', word: ['COLOURS'], hindi: 'रंग', chowki: true,
+    key: 'Holi', act: 'holi', length: 8500,
     say: { en: 'Holi is the festival of colours. We put gulal on one another.', hi: 'होली रंगों का त्योहार है। हम एक-दूसरे को गुलाल लगाते हैं।' },
-    // Five bowls of gulal in a row.
-    put: () => [onChowki('gulal', 'realgulal', 1.78, 0, 0.1, { tilt: 18 })],
+    name: { words: ['HOLI'], hindi: 'होली', color: '#e6337f', comes: 0.3 },
   },
   {
-    id: 'tree', word: ['CHRISTMAS', 'TREE'], hindi: 'क्रिसमस ट्री', chowki: false,
+    key: 'Christmas', act: 'tree', length: 8000,
     say: { en: 'At Christmas we decorate a Christmas tree…', hi: 'क्रिसमस पर हम क्रिसमस ट्री सजाते हैं…' },
-    // The tree stands on the floor: it is the one thing here taller than a child.
-    put: () => [thing('xmastree', 'realxmastree', 2.55, plan.stand.x, 0, plan.stand.z, { turn: { period: 11, swing: 26 } })],
+    name: { words: ['CHRISTMAS'], hindi: 'क्रिसमस', color: '#ffd95a', x: -0.46, widest: 1.75, comes: 0.4 },
   },
   {
-    id: 'gifts', word: ['GIFTS'], hindi: 'उपहार', chowki: true,
+    key: 'Gift', act: 'gifts', length: 7500,
     say: { en: '…and we give each other gifts.', hi: '…और एक-दूसरे को उपहार देते हैं।' },
-    // Three wrapped boxes: a red one, and a blue and an orange one.
-    put: () => [
-      onChowki('giftRed', 'realgift', 0.98, -0.5, 0, { yaw: 20 }),
-      onChowki('giftPair', 'realgiftpair', 1.25, 0.36, 0.05, { yaw: -8 }),
-    ],
+    name: { words: ['GIFT'], hindi: 'उपहार', color: '#ff9c9c', x: -0.46, comes: 0.9 },
   },
   {
-    id: 'moon', word: ['MOON'], hindi: 'चाँद', chowki: true,
+    key: 'Eid', act: 'eid', length: 8000,
     say: { en: 'At Eid we look for the moon, and we wish everyone Eid Mubarak.', hi: 'ईद पर हम चाँद देखते हैं, और सबको गले लगाकर ईद मुबारक कहते हैं।' },
-    // The new moon of Eid, golden, with the lantern that is lit for it.
-    put: () => [
-      onChowki('crescent', 'realcrescent', 1.4, -0.32, 0, { turn: { period: 9, swing: 22 } }),
-      onChowki('lantern', 'reallantern', 0.95, 0.62, 0.05, { turn: null }),
-    ],
+    name: { words: ['EID'], hindi: 'ईद', color: '#ffe9a8', x: -0.5, comes: 0.5 },
+  },
+  {
+    key: 'Ask', act: 'ask', length: 8000,
+    say: { en: 'Which festivals do you celebrate at your home?', hi: 'तुम्हारे घर में कौन-सा त्योहार मनाते हैं?' },
   },
 ];
 
-/**
- * The step that says hello, and the step that asks the last question: the
- * lesson's title in the air, and several of the festival things together, so
- * what the child is about to be shown one by one is first seen as one
- * courtyard on a festival day.
- */
-const HELLO = {
-  word: ['FESTIVALS'], hindi: 'त्योहार',
-  say: { en: 'Hello kids! Today we will learn about festivals.', hi: 'नमस्ते बच्चो! आज हम त्योहारों के बारे में सीखेंगे।' },
-  put: () => [
-    onChowki('helloGift', 'realgift', 0.78, -0.45, -0.05, { yaw: 18, turn: null }),
-    onChowki('helloGulal', 'realgulal', 0.95, 0.38, 0.12, { turn: null }),
-    thing('helloTree', 'realxmastree', 1.9, plan.stand.x - 2.1, 0, plan.stand.z - 0.4, { turn: null }),
-    thing('helloKite', 'realkite', 1.8, plan.stand.x + 2.0, 1.55, plan.stand.z - 1.1, { tilt: 70, turn: { period: 7, swing: 16 } }),
-    ...rangoliWithDiyas('helloRangoli', 1.7, plan.stand.x + 1.75, plan.stand.z + 0.75, [[-1, 1], [1, -1]]),
+/* ----------------------------------------------------------- the place -- */
+
+const stage = {
+  id: STAGE,
+  _comment:
+    'The page the festivals are played on: one colour all round, overhead and underfoot, and nothing in it. The lesson stands one low oval stand in front of the child, with a sister and her brother on it, ' +
+    'and paints the page a new colour for every festival (an indigo night for Diwali, sky blue for the kites, white for Holi, pine green for Christmas, dusk for Eid). ' +
+    'Drawn by app/src/builders/studio.js; the play is app/src/builders/utsavnatak.js. WRITTEN BY tools/build/festivals.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.38, _comment: 'Low: it is kept for a little shine on the round heads; a bright sky washes the colours out.' },
+  sun: { position: '-4.5 7.5 6', color: '#fff4e2', intensity: 1.25, _comment: 'To the child\'s left, in front of the stand and above it: both faces are in the light, and each body throws a short shadow back and to the right across the top of the stand.' },
+  light: { sky: '#fffaf0', ground: '#f6e2c0', intensity: 0.62 },
+  shadows: true,
+  shadow: { extent: 5, mapSize: 3072, centre: '0 0 -2.4', contact: 0.3, contactLift: 0.012, _comment: 'Everything is within two metres of the stand, so the shadow picture is stretched over a small box and its edges are sharp.' },
+  start: { position: '0 1.25 0', facing: 0 },
+  props: [
+    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: '#ffedcc', shade: '#9a6a3a', strength: 0 } },
   ],
 };
-const ASK = {
-  say: { en: 'Which festivals do you celebrate at your home?', hi: 'तुम्हारे घर में कौन-सा त्योहार मनाते हैं?' },
+
+const file = lessonFile(LESSON);
+const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
+const { steps, add: step } = stepsFor(LESSON, tables, old);
+
+const play = {
+  id: 'utsavPlay', build: 'utsavnatak', contact: false,
+  params: { acts: STEPS.map((s) => s.act).join(' '), stand: STAND.y, wide: STAND.wide, deep: STAND.deep },
+  position: at(STAND.x, STAND.y, STAND.z),
 };
+const objects = [play];
 
-/** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
-const LENGTH = { hello: 6500, thing: 7500, ask: 7000 };
-
-/**
- * The checker adds up every model the lesson places, and twice over because
- * the place has sun shadows. This lesson places seven things and the group
- * that says hello, and shows one of them. The courtyard also needs nine
- * models where the checker allows a place four: see `why`.
- */
-const BUDGET = {
-  triangles: 330000,
-  drawCalls: 150,
-  distinctProps: 9,
-  why:
-    'All seven festival things and the group that says hello are placed, but a step shows one of them; the checker counts them all at once, and twice over because the courtyard has sun shadows. ' +
-    'Nine models stand in the courtyard (house, wall, marigold garland, mango tree, banana plant, potted plant, marigold, door, bench) where a place is allowed four: ' +
-    'a courtyard is its walls and what grows and stands in it, and with four it is an empty floor. The wall and the garland are made for this lesson and are 26 KB together; all nine are under 3.2 MB.',
-};
-
-/** A word in solid letters over the thing. The letters are thick and solid; they drop in from above and then bob a little, as the letters on the letter beach do. */
-function letters(id, word, height, x, color) {
-  return {
-    id, build: 'letter3d', contact: false, castShadow: false,
-    params: { char: word, height, depth: 0.24, drop: 3, color, float: true, shadow: false, spacing: SPACING },
-    position: at(x, plan.word.y, plan.word.z),
-  };
+for (const s of STEPS) {
+  const name = s.name ? named(s.key, s.name) : [];
+  objects.push(...name);
+  step(s.say, s.length, { show: [play.id, ...name.map((o) => o.id)] });
 }
-
-/**
- * A name in the air: the word in solid letters, and its Hindi on a card
- * under it. The solid letters have no space, so a name of two words is two
- * words side by side, as tall as both will fit in the width a name may take,
- * with a gap of a little over half a letter between them.
- */
-function sign(key, words, hindi, color) {
-  const card = {
-    id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-    params: { char: hindi, height: plan.hindi.height, card: '#fff3b0' },
-    position: at(plan.stand.x, plan.hindi.y, plan.hindi.z),
-    arrive: 'pop',
-  };
-  if (words.length === 1) {
-    return [letters(`word${key}`, words[0], letterHeight(font, words[0], plan.word.most, plan.word.widest), plan.stand.x, color), card];
-  }
-  // How wide a word is per metre of letter height: the inverse of the height at which it is exactly `unit` wide.
-  const unit = 100;
-  const wide = (word) => unit / letterHeight(font, word, Infinity, unit);
-  const GAP = 0.6;
-  const [first, second] = words;
-  const height = Math.min(plan.word.most, Math.floor((plan.word.widestTwo / (wide(first) + GAP + wide(second))) * 100) / 100);
-  const all = (wide(first) + GAP + wide(second)) * height;
-  return [
-    letters(`word${key}A`, first, height, plan.stand.x - all / 2 + (wide(first) * height) / 2, color),
-    letters(`word${key}B`, second, height, plan.stand.x + all / 2 - (wide(second) * height) / 2, color),
-    card,
-  ];
-}
-
-const ids = (list) => list.map((made) => made.id);
-
-const file = lessonFile('evs-nur-festivals');
-const old = JSON.parse(await fs.readFile(file, 'utf8'));
-
-const title = sign('Hello', HELLO.word, HELLO.hindi, FESTIVAL_COLOURS.hello);
-const together = HELLO.put();
-const objects = [CHOWKI, ...title, ...together];
-const { steps, add: step } = stepsFor('evs-nur-festivals', tables, old);
-
-// "Hello kids!": the title, and the festival things together on and round the chowki.
-const group = ['chowki', ...ids(title), ...ids(together)];
-step(HELLO.say, LENGTH.hello, { show: group });
-
-for (const each of THINGS) {
-  const name = sign(cap(each.id), each.word, each.hindi, FESTIVAL_COLOURS[each.id]);
-  const shown = each.put();
-  objects.push(...name, ...shown);
-
-  // "Diwali is the festival of lights. We light diyas.": the one thing, and its name over it.
-  step(each.say, LENGTH.thing, { show: [...(each.chowki ? ['chowki'] : []), ...ids(name), ...ids(shown)] });
-}
-
-// "Which festivals do you celebrate at your home?": all of them together again.
-step(ASK.say, LENGTH.ask, { show: group });
 
 const lesson = {
-  id: old.id,
+  id: LESSON,
   template: 'identify',
-  stage: 'festivalyard',
+  stage: STAGE,
   notes:
-    'Seven festival things in the courtyard of a house, one at a time. "Hello kids!" first, over a chowki with several of them together. ' +
-    'Then each alone, the real thing, with its name in the air over it in solid letters and in Hindi, while the voice says which festival it belongs to: ' +
-    'lit diyas (Diwali), a rangoli on the floor, a kite in the air (Makar Sankranti), bowls of gulal (Holi), a decorated tree and wrapped gifts (Christmas), the new moon and a lantern (Eid). ' +
-    'The last step asks which festivals the child keeps at home, over all of them together again. ' +
-    'Everything is far bigger than life so that it can be seen from a bench. Steps 2 to 9 say what the lesson has always said, so their clips are the old ones; only the greeting is new. ' +
-    'Words and layout both come from tools/build/festivals.js: change them there.',
-  budget: BUDGET,
+    'A year of festivals as a little play on a plain page (app/src/builders/utsavnatak.js): a sister and her brother on one low stand close to the child, and for every festival its own colour of page and one small hand-made set. ' +
+    'Hello under strings of marigolds; Diwali on an indigo night, five diyas lit one by one; a rangoli that draws itself petal by petal on a slab of floor tipped up to face the child; two kites climbing on a sky-blue page; ' +
+    'Holi on a white page that takes the colours, gulal on their white kurtas and on each other\'s cheeks; a Christmas tree that gets its baubles, its lights and its star on a pine-green page, and a box given each to the other; ' +
+    'the new moon of Eid rising over a dome and a minaret at dusk, and a hug; and last a diya, a kite, a plate of colours, a tree and a moon in an arc, each lighting in turn, for "which do you celebrate at home?". ' +
+    'One name over each step, in solid letters with its Hindi on a card. The words are what the lesson has always said, so the clips are the old ones. ' +
+    'Words and layout come from tools/build/festivals.js: change them there.',
   objects,
   steps,
 };
+
+await fs.writeFile(path.join(ROOT, 'app', 'stages', `${STAGE}.json`), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);

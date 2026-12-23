@@ -31,6 +31,7 @@ import './counter.js';
 import './door.js';
 import './dunes.js';
 import './festival.js';
+import './utsavnatak.js';
 import './flagpole.js';
 import './furniture.js';
 import './garden.js';
