@@ -1,0 +1,53 @@
+{
+  "id": "ghadimanch",
+  "_comment": "The clock's own little stage (घड़ी मंच): a big round clock on a wide block, on one low stand in front of the child, on a plain page whose colour is the time of day. Nothing else. `ghadinatak` (app/src/builders/ghadinatak.js) draws all of it and plays the lesson a line a step. The child is not moved. The light written here is the day's; `ghadinatak` dims it for nine o'clock at night and puts it back. WRITTEN BY tools/build/clocktime.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.42,
+    "_comment": "Kept only for its light: the page is all that is seen."
+  },
+  "sun": {
+    "position": "-2 9 8",
+    "color": "#fff3e0",
+    "intensity": 1.15
+  },
+  "light": {
+    "sky": "#fff8ee",
+    "ground": "#ffe9cc",
+    "intensity": 0.6,
+    "_comment": "Soft and warm: a side in shade is still its own colour."
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 8,
+    "mapSize": 3072,
+    "centre": "0 0 -2.5",
+    "contact": 0.26,
+    "contactLift": 0.014,
+    "_comment": "The stand and all that is on it."
+  },
+  "start": {
+    "position": "0 1.25 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "studio",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#fdeed6",
+        "radius": 45,
+        "floor": 0.1
+      },
+      "_comment": "The plain page. `ghadinatak` lays its own page of the hour's colour inside this one."
+    },
+    {
+      "build": "ghadinatak",
+      "position": "0 0 -2.5",
+      "contact": false,
+      "_comment": "The stand, the clock, the boy, and what each hour brings."
+    }
+  ]
+}

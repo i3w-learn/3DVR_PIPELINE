@@ -1,38 +1,9 @@
 {
   "id": "math-ukg-time-oclock",
   "template": "identify",
-  "stage": "ghantaghar",
-  "notes": "Telling the time, o'clock, in the clock-tower square of an old town. \"Hello kids!\" first, before the tower's big clock. Then what a clock has: its twelve numbers light up one after the other as they are counted; the short hand glows as it is named, then the long hand, which goes once all the way round. Then the rule, at three o'clock: the long hand on twelve, the short hand on three. Then a day by the clock, the hands turning round to each time as it is said: seven o'clock, wake up and brush (a toothbrush and paste on a chowki); eight, school (the school bus drives up); one, lunch (a thali); four, play (a football rolls in); nine, sleep (night falls, the clock face is lit, a teddy on a cot). Last, both hands on twelve. Each time hangs in the air in solid letters with the Hindi on a card. The hands run on the lesson's clock: the same on every headset, still on Pause. Words, layout and the clock's part come from `node tools/build/clocktime.js`: change them there.",
-  "budget": {
-    "triangles": 320000,
-    "drawCalls": 160,
-    "distinctProps": 14,
-    "why": "The square is closed on every side by the town's own buildings (flats, shops, an old house, a veranda house), with lamps, benches, a snack cart, an auto and pigeons round the edge: an open side would show the same green field every other lesson looks out on. The sun shadows count the square's things twice. The clock tower is a few hundred boxes baked into one mesh, and its face and hands are six small meshes more. The thali is the heaviest thing a step adds."
-  },
+  "stage": "ghadimanch",
+  "notes": "Telling the time, o'clock (sheet topic 165), with one big kind clock on a plain page whose colour is the time of day. The child is not moved. The clock, the boy and all he uses are drawn by `ghadinatak` (app/src/builders/ghadinatak.js), and each line is seen as it is said. The short thick hand is red and the long thin hand blue all through. Step 1, the clock pops up and its hands run round to twelve. Step 2, its twelve numbers come one by one. Step 3, the short hand lights, wags and steps from hour to hour. Step 4, the long hand lights and goes once all the way round. Step 5, the long hand goes to 12, the short hand to 3: 3 O'CLOCK. Then the clock moves to the child's left and a boy does what we do at each hour: 7, he wakes, stretches and brushes his teeth; 8, bag on, he waves and walks in at the school door; 1, he eats from a thali; 4, he plays with a ball; 9, the page is night, he yawns, gets into bed and sleeps. Step 11, both hands lie on twelve, and he and the clock cheer. The words are always on the block under the clock, the hour red like the short hand and O'CLOCK blue like the long one, with the Hindi on a card. It all runs on the lesson's clock: the same on every headset, still on Pause. The words said are kept from the lesson as it stands; the layout comes from tools/build/clocktime.js: change it there.",
   "objects": [
-    {
-      "id": "clock",
-      "build": "clocktower",
-      "castShadow": true,
-      "params": {
-        "plan": [
-          "12:00",
-          "12:00 numbers",
-          "12:00 hour",
-          "1:00 minute",
-          "3:00",
-          "7:00",
-          "8:00",
-          "1:00",
-          "4:00",
-          "9:00 night",
-          "12:00"
-        ],
-        "face": 6.6,
-        "radius": 1.55
-      },
-      "position": "0 0 -11"
-    },
     {
       "id": "step1Word1",
       "build": "letter3d",
@@ -40,15 +11,57 @@
       "castShadow": false,
       "params": {
         "char": "CLOCK",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#0b7f78",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.95 -5.6"
+      "position": "0 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.72,
+            "at": [
+              0,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step1Hindi",
@@ -57,11 +70,52 @@
       "castShadow": false,
       "params": {
         "char": "घड़ी",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.205,
+        "card": "#ffffff"
       },
-      "position": "0 2.36 -5.45",
-      "arrive": "pop"
+      "position": "0 0.306 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.7,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.92,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.1,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step2Word1",
@@ -70,15 +124,57 @@
       "castShadow": false,
       "params": {
         "char": "1",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#c0280f",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#d3121f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.251 2.95 -5.6"
+      "position": "-0.534 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.5337955182072829,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -0.5337955182072829,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.6199999999999999,
+            "at": [
+              -0.5337955182072829,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.7999999999999998,
+            "at": [
+              -0.5337955182072829,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step2Word2",
@@ -87,15 +183,57 @@
       "castShadow": false,
       "params": {
         "char": "TO",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#c0280f",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#26325f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.229 2.95 -5.6"
+      "position": "-0.099 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.09890756302521009,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -0.09890756302521009,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.6199999999999999,
+            "at": [
+              -0.09890756302521009,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.7999999999999998,
+            "at": [
+              -0.09890756302521009,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step2Word3",
@@ -104,15 +242,57 @@
       "castShadow": false,
       "params": {
         "char": "12",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#c0280f",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#1650cc",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.022 2.95 -5.6"
+      "position": "0.435 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.43488795518207285,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.4,
+            "at": [
+              0.43488795518207285,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.6199999999999999,
+            "at": [
+              0.43488795518207285,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.7999999999999998,
+            "at": [
+              0.43488795518207285,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step2Hindi",
@@ -121,11 +301,52 @@
       "castShadow": false,
       "params": {
         "char": "1 से 12",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.205,
+        "card": "#ffffff"
       },
-      "position": "0 2.36 -5.45",
-      "arrive": "pop"
+      "position": "0 0.306 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.5999999999999999,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.8199999999999998,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step3Word1",
@@ -134,15 +355,57 @@
       "castShadow": false,
       "params": {
         "char": "SHORT",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#d8340f",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#d3121f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.247 2.95 -5.6"
+      "position": "-0.54 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.5395098039215686,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -0.5395098039215686,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.9199999999999999,
+            "at": [
+              -0.5395098039215686,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -0.5395098039215686,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step3Word2",
@@ -151,15 +414,57 @@
       "castShadow": false,
       "params": {
         "char": "HAND",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#d8340f",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#d3121f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.41 2.95 -5.6"
+      "position": "0.609 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.6086834733893558,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.7,
+            "at": [
+              0.6086834733893558,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.9199999999999999,
+            "at": [
+              0.6086834733893558,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.1,
+            "at": [
+              0.6086834733893558,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step3Hindi",
@@ -168,11 +473,52 @@
       "castShadow": false,
       "params": {
         "char": "छोटी सुई",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.205,
+        "card": "#ffffff"
       },
-      "position": "0 2.36 -5.45",
-      "arrive": "pop"
+      "position": "0 0.306 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.8999999999999999,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.1199999999999999,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.2999999999999998,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step4Word1",
@@ -181,15 +527,57 @@
       "castShadow": false,
       "params": {
         "char": "LONG",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#d8340f",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#1650cc",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.247 2.95 -5.6"
+      "position": "-0.54 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.5395098039215687,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -0.5395098039215687,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.9199999999999999,
+            "at": [
+              -0.5395098039215687,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -0.5395098039215687,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step4Word2",
@@ -198,15 +586,57 @@
       "castShadow": false,
       "params": {
         "char": "HAND",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#d8340f",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#1650cc",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.247 2.95 -5.6"
+      "position": "0.528 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.5276470588235294,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.7,
+            "at": [
+              0.5276470588235294,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.9199999999999999,
+            "at": [
+              0.5276470588235294,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.1,
+            "at": [
+              0.5276470588235294,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step4Hindi",
@@ -215,11 +645,52 @@
       "castShadow": false,
       "params": {
         "char": "बड़ी सुई",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.205,
+        "card": "#ffffff"
       },
-      "position": "0 2.36 -5.45",
-      "arrive": "pop"
+      "position": "0 0.306 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.8999999999999999,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.1199999999999999,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.2999999999999998,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step5Word1",
@@ -228,15 +699,57 @@
       "castShadow": false,
       "params": {
         "char": "3",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#d3121f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.827 2.95 -5.6"
+      "position": "-0.776 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.7758403361344537,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 4.2,
+            "at": [
+              -0.7758403361344537,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 4.42,
+            "at": [
+              -0.7758403361344537,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 4.6000000000000005,
+            "at": [
+              -0.7758403361344537,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step5Word2",
@@ -245,15 +758,57 @@
       "castShadow": false,
       "params": {
         "char": "O'CLOCK",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#1650cc",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.362 2.95 -5.6"
+      "position": "0.153 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.15312324929972,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 4.2,
+            "at": [
+              0.15312324929972,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 4.42,
+            "at": [
+              0.15312324929972,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 4.6000000000000005,
+            "at": [
+              0.15312324929972,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step5Hindi",
@@ -262,11 +817,52 @@
       "castShadow": false,
       "params": {
         "char": "3 बजे",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.205,
+        "card": "#ffffff"
       },
-      "position": "0 2.36 -5.45",
-      "arrive": "pop"
+      "position": "0 0.306 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 4.4,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 4.62,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 4.800000000000001,
+            "at": [
+              0,
+              0.306,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step6Word1",
@@ -275,15 +871,57 @@
       "castShadow": false,
       "params": {
         "char": "7",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#0f8a32",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#d3121f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.827 2.95 -5.6"
+      "position": "-2.306 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.57,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step6Word2",
@@ -292,15 +930,57 @@
       "castShadow": false,
       "params": {
         "char": "O'CLOCK",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#0f8a32",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#1650cc",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.362 2.95 -5.6"
+      "position": "-1.377 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.57,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step6Hindi",
@@ -309,37 +989,52 @@
       "castShadow": false,
       "params": {
         "char": "7 बजे",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.205,
+        "card": "#ffffff"
       },
-      "position": "0 2.36 -5.45",
-      "arrive": "pop"
-    },
-    {
-      "id": "chowki",
-      "model": "realchowki",
-      "position": "0 0 -2.8",
-      "rotation": "0 0 0",
-      "scale": "1.4 1.4 1.4",
-      "arrive": "pop"
-    },
-    {
-      "id": "toothbrush",
-      "model": "realtoothbrush",
-      "contact": false,
-      "position": "-0.05 0.63 -2.66",
-      "rotation": "0 80 0",
-      "scale": "5 5 5",
-      "arrive": "pop"
-    },
-    {
-      "id": "paste",
-      "model": "realbrushpaste",
-      "contact": false,
-      "position": "0.05 0.63 -2.94",
-      "rotation": "0 96 0",
-      "scale": "4.2 4.2 4.2",
-      "arrive": "pop"
+      "position": "-1.53 0.306 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.55,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.77,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.9500000000000002,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step7Word1",
@@ -348,15 +1043,57 @@
       "castShadow": false,
       "params": {
         "char": "8",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#e25a00",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#d3121f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.827 2.95 -5.6"
+      "position": "-2.306 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.57,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step7Word2",
@@ -365,15 +1102,57 @@
       "castShadow": false,
       "params": {
         "char": "O'CLOCK",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#e25a00",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#1650cc",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.362 2.95 -5.6"
+      "position": "-1.377 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.57,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step7Hindi",
@@ -382,47 +1161,48 @@
       "castShadow": false,
       "params": {
         "char": "8 बजे",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.205,
+        "card": "#ffffff"
       },
-      "position": "0 2.36 -5.45",
-      "arrive": "pop"
-    },
-    {
-      "id": "bus",
-      "model": "realschoolbus",
-      "position": "16 0 -7.2",
-      "rotation": "0 -90 0",
-      "scale": "1 1 1",
+      "position": "-1.53 0.306 -2.33",
       "perform": {
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              16,
-              0,
-              -7.2
+              -1.53,
+              0.306,
+              -2.33
             ],
-            "yaw": -90
+            "size": 0.001
           },
           {
-            "t": 3.6,
+            "t": 1.55,
             "at": [
-              0.6,
-              0,
-              -7.2
+              -1.53,
+              0.306,
+              -2.33
             ],
-            "yaw": -90,
-            "stop": true
+            "size": 0.001
           },
           {
-            "t": 20,
+            "t": 1.77,
             "at": [
-              0.6,
-              0,
-              -7.2
+              -1.53,
+              0.306,
+              -2.33
             ],
-            "yaw": -90,
+            "size": 1.1
+          },
+          {
+            "t": 1.9500000000000002,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 1,
             "stop": true
           }
         ]
@@ -435,15 +1215,57 @@
       "castShadow": false,
       "params": {
         "char": "1",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#7b2fbe",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#d3121f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.827 2.95 -5.6"
+      "position": "-2.306 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.57,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step8Word2",
@@ -452,15 +1274,57 @@
       "castShadow": false,
       "params": {
         "char": "O'CLOCK",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#7b2fbe",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#1650cc",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.362 2.95 -5.6"
+      "position": "-1.377 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.57,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step8Hindi",
@@ -469,20 +1333,52 @@
       "castShadow": false,
       "params": {
         "char": "1 बजा",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.205,
+        "card": "#ffffff"
       },
-      "position": "0 2.36 -5.45",
-      "arrive": "pop"
-    },
-    {
-      "id": "thali",
-      "model": "realthali",
-      "contact": false,
-      "position": "0 0.63 -2.8",
-      "rotation": "0 200 0",
-      "scale": "3 3 3",
-      "arrive": "pop"
+      "position": "-1.53 0.306 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.55,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.77,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.9500000000000002,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step9Word1",
@@ -491,15 +1387,57 @@
       "castShadow": false,
       "params": {
         "char": "4",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#00838a",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#d3121f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.827 2.95 -5.6"
+      "position": "-2.306 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.57,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step9Word2",
@@ -508,15 +1446,57 @@
       "castShadow": false,
       "params": {
         "char": "O'CLOCK",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#00838a",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#1650cc",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.362 2.95 -5.6"
+      "position": "-1.377 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.57,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step9Hindi",
@@ -525,49 +1505,48 @@
       "castShadow": false,
       "params": {
         "char": "4 बजे",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.205,
+        "card": "#ffffff"
       },
-      "position": "0 2.36 -5.45",
-      "arrive": "pop"
-    },
-    {
-      "id": "ball",
-      "model": "realsoccerball",
-      "position": "4.2 0 -2.8",
-      "scale": "2.6 2.6 2.6",
+      "position": "-1.53 0.306 -2.33",
       "perform": {
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              4.2,
-              0,
-              -2.8
+              -1.53,
+              0.306,
+              -2.33
             ],
-            "yaw": 0,
-            "roll": 0
+            "size": 0.001
           },
           {
-            "t": 2.6,
+            "t": 1.55,
             "at": [
-              0.2,
-              0,
-              -2.8
+              -1.53,
+              0.306,
+              -2.33
             ],
-            "yaw": 0,
-            "roll": 1040,
-            "stop": true
+            "size": 0.001
           },
           {
-            "t": 20,
+            "t": 1.77,
             "at": [
-              0.2,
-              0,
-              -2.8
+              -1.53,
+              0.306,
+              -2.33
             ],
-            "yaw": 0,
-            "roll": 1040,
+            "size": 1.1
+          },
+          {
+            "t": 1.9500000000000002,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 1,
             "stop": true
           }
         ]
@@ -580,15 +1559,57 @@
       "castShadow": false,
       "params": {
         "char": "9",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#ffd23f",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#d3121f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.827 2.95 -5.6"
+      "position": "-2.306 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.57,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step10Word2",
@@ -597,15 +1618,57 @@
       "castShadow": false,
       "params": {
         "char": "O'CLOCK",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#ffd23f",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#1650cc",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.362 2.95 -5.6"
+      "position": "-1.377 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.35,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.57,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -1.37687675070028,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step10Hindi",
@@ -614,36 +1677,52 @@
       "castShadow": false,
       "params": {
         "char": "9 बजे",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.205,
+        "card": "#ffffff"
       },
-      "position": "0 2.36 -5.45",
-      "arrive": "pop"
-    },
-    {
-      "id": "night",
-      "build": "nightfall",
-      "contact": false,
-      "castShadow": false,
-      "params": {},
-      "position": "0 0 0"
-    },
-    {
-      "id": "cot",
-      "model": "realcharpai",
-      "position": "0 0 -3",
-      "rotation": "0 0 0",
-      "scale": "1.25 1.25 1.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "teddy",
-      "model": "realteddy",
-      "contact": false,
-      "position": "0 0.585 -3",
-      "rotation": "0 0 0",
-      "scale": "2.3 2.3 2.3",
-      "arrive": "pop"
+      "position": "-1.53 0.306 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.55,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.77,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.9500000000000002,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step11Word1",
@@ -652,15 +1731,57 @@
       "castShadow": false,
       "params": {
         "char": "12",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#cf1414",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#d3121f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.827 2.95 -5.6"
+      "position": "-2.306 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -2.3058403361344535,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step11Word2",
@@ -669,15 +1790,57 @@
       "castShadow": false,
       "params": {
         "char": "O'CLOCK",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#cf1414",
-        "float": true,
+        "height": 0.22,
+        "depth": 0.012,
+        "drop": 0,
+        "color": "#1650cc",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.591 2.95 -5.6"
+      "position": "-1.278 0.562 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.2779691876750698,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -1.2779691876750698,
+              0.562,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -1.2779691876750698,
+              0.562,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -1.2779691876750698,
+              0.562,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "step11Hindi",
@@ -686,11 +1849,52 @@
       "castShadow": false,
       "params": {
         "char": "12 बजे",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.205,
+        "card": "#ffffff"
       },
-      "position": "0 2.36 -5.45",
-      "arrive": "pop"
+      "position": "-1.53 0.306 -2.33",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8200000000000003,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3,
+            "at": [
+              -1.53,
+              0.306,
+              -2.33
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     }
   ],
   "steps": [
@@ -704,7 +1908,6 @@
       },
       "audio": "math-ukg-time-oclock-s01.mp3",
       "show": [
-        "clock",
         "step1Word1",
         "step1Hindi"
       ]
@@ -719,7 +1922,6 @@
       },
       "audio": "math-ukg-time-oclock-s02.mp3",
       "show": [
-        "clock",
         "step2Word1",
         "step2Word2",
         "step2Word3",
@@ -727,7 +1929,7 @@
       ]
     },
     {
-      "duration": 7000,
+      "duration": 9500,
       "script": {
         "hi": "यह छोटी सुई है। यह घंटा बताती है।",
         "en": "This is the short hand. It tells the hour.",
@@ -736,7 +1938,6 @@
       },
       "audio": "math-ukg-time-oclock-s03.mp3",
       "show": [
-        "clock",
         "step3Word1",
         "step3Word2",
         "step3Hindi"
@@ -752,7 +1953,6 @@
       },
       "audio": "math-ukg-time-oclock-s04.mp3",
       "show": [
-        "clock",
         "step4Word1",
         "step4Word2",
         "step4Hindi"
@@ -768,14 +1968,13 @@
       },
       "audio": "math-ukg-time-oclock-s05.mp3",
       "show": [
-        "clock",
         "step5Word1",
         "step5Word2",
         "step5Hindi"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 9500,
       "script": {
         "hi": "सात बजे हैं। उठने और दाँत साफ़ करने का समय।",
         "en": "It is seven o'clock. Time to wake up and brush our teeth.",
@@ -784,17 +1983,13 @@
       },
       "audio": "math-ukg-time-oclock-s06.mp3",
       "show": [
-        "clock",
         "step6Word1",
         "step6Word2",
-        "step6Hindi",
-        "chowki",
-        "toothbrush",
-        "paste"
+        "step6Hindi"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 8500,
       "script": {
         "hi": "आठ बजे हैं। स्कूल जाने का समय।",
         "en": "It is eight o'clock. Time to go to school.",
@@ -803,15 +1998,13 @@
       },
       "audio": "math-ukg-time-oclock-s07.mp3",
       "show": [
-        "clock",
         "step7Word1",
         "step7Word2",
-        "step7Hindi",
-        "bus"
+        "step7Hindi"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 8500,
       "script": {
         "hi": "एक बजा है। खाना खाने का समय।",
         "en": "It is one o'clock. Time to eat lunch.",
@@ -820,16 +2013,13 @@
       },
       "audio": "math-ukg-time-oclock-s08.mp3",
       "show": [
-        "clock",
         "step8Word1",
         "step8Word2",
-        "step8Hindi",
-        "chowki",
-        "thali"
+        "step8Hindi"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 8500,
       "script": {
         "hi": "चार बजे हैं। खेलने का समय।",
         "en": "It is four o'clock. Time to play.",
@@ -838,15 +2028,13 @@
       },
       "audio": "math-ukg-time-oclock-s09.mp3",
       "show": [
-        "clock",
         "step9Word1",
         "step9Word2",
-        "step9Hindi",
-        "ball"
+        "step9Hindi"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 10500,
       "script": {
         "hi": "नौ बजे हैं। सोने का समय। शुभ रात्रि!",
         "en": "It is nine o'clock. Time to sleep. Good night!",
@@ -855,13 +2043,9 @@
       },
       "audio": "math-ukg-time-oclock-s10.mp3",
       "show": [
-        "clock",
         "step10Word1",
         "step10Word2",
-        "step10Hindi",
-        "night",
-        "cot",
-        "teddy"
+        "step10Hindi"
       ]
     },
     {
@@ -874,7 +2058,6 @@
       },
       "audio": "math-ukg-time-oclock-s11.mp3",
       "show": [
-        "clock",
         "step11Word1",
         "step11Word2",
         "step11Hindi"

@@ -1,260 +1,173 @@
 #!/usr/bin/env node
 /**
- * Lay the "telling time: o'clock" lesson out in the clock-tower square.
+ * Lay the "telling time: o'clock" lesson out as one big kind clock on a plain
+ * page, and write its place.
  *
- *   node tools/build/clocktime.js     writes app/lessons/math-ukg-time-oclock.json
+ *   node tools/build/clocktime.js
+ *     writes app/stages/ghadimanch.json and app/lessons/math-ukg-time-oclock.json
  *
- * The child stands in the paved square of an old town (app/stages/ghantaghar.json)
- * in front of its sandstone clock tower. The tower's clock is the lesson
- * (app/src/builders/clocktower.js): its numbers light up one by one as they
- * are counted, the short hand and then the long hand glow as each is named,
- * and at every time the voice says, the hands really turn round to it.
+ * ## The clock is the thing taught
  *
- * "Hello kids!" first. Then what a clock has: twelve numbers, a short hand
- * and a long hand. Then the rule: the long hand on twelve is "o'clock", shown
- * at three o'clock. Then a day by the clock, one time a step, each with the
- * one thing that time is for, in the middle of the square:
+ * It was the clock of a tower eleven metres off in a town square. Now it is
+ * the biggest thing there is: a round clock on a wide block, its face nearly
+ * half the picture high, twelve clear numbers, a short thick red hand and a
+ * long thin blue one. The page behind it is one plain colour, and that colour
+ * is the time of day. All of it is drawn, and played a step a line, by
+ * `ghadinatak` (app/src/builders/ghadinatak.js):
  *
- *    7 o'clock   wake up and brush our teeth   a toothbrush and paste on a chowki
- *    8 o'clock   go to school                  the school bus drives up
- *    1 o'clock   lunch                         a thali on the chowki
- *    4 o'clock   play                          a football rolls in
- *    9 o'clock   sleep                         night falls; a teddy on a cot
+ *   1 to 5    the clock alone: hello; its twelve numbers come one by one; the
+ *             short hand steps from hour to hour; the long hand goes all the
+ *             way round; three o'clock
+ *   6 to 10   the clock moves to the child's left; the hands go to the hour,
+ *             and beside it a boy does what we do then: 7 wake up and brush,
+ *             8 school, 1 lunch, 4 play, 9 sleep
+ *   11        both hands on twelve; he and the clock cheer
  *
- * and last, both hands on twelve. Each time hangs in the air in solid letters
- * ("7 O'CLOCK") with the Hindi on a card under it ("7 बजे").
+ * ## The words
  *
- * The words are written HERE, in English and Hindi (`say`); Marathi and Odia
- * come from raw/translations/. A clip is named after its step
+ * Always in one place, on the block under the clock, in solid letters of one
+ * height, with the Hindi on a card under them. The hour is red like the short
+ * hand that shows it, and O'CLOCK is blue like the long hand that says it.
+ *
+ * What is said, and its recordings, are the lesson's own and are not changed
+ * here: they are read out of the lesson file as it stands and written back.
+ * No step is shorter than it was. A clip is named after its step
  * (math-ukg-time-oclock-s03.mp3).
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
+import { SPACING, letterHeight, loadFont } from '../lib/board.js';
+import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 const LESSON = 'math-ukg-time-oclock';
-const STAGE = 'ghantaghar';
+const STAGE = 'ghadimanch';
 
-/** Where the tower stands, and where its name for each step hangs: in front of it and under its face. */
-const TOWER = { z: -11 };
-const NAME = { y: 2.95, z: -5.6, most: 0.5, widest: 5.2, gap: 0.32 };
-const CARD = { y: 2.36, z: -5.45, height: 0.42, color: '#fff3b0' };
-/** Where the thing a step names stands: in the open middle of the square, near the child. */
-const SPOT = { x: 0, z: -2.8 };
+/** The eyes of whoever is watching on a screen, above the ground; and how far off the middle of the stand is. */
+const EYE = 1.25, AWAY = 2.5;
+/** The words on the block: the foot of the letters and of the card, how far out; where the block's middle is, alone and with the boy beside it (FACE.x in ghadinatak.js). */
+const WORD = { foot: 0.562, card: 0.306, z: 0.17, most: 0.235, widest: 2.2, gap: 0.13, hindi: 0.205, alone: 0, beside: -1.53 };
 
-/**
- * The steps, in order. `clock` is what the tower's clock does on the step
- * (see clocktower.js); `name` is the words in the air and `hindi` the card;
- * `things` are what stands in the square for it.
- */
+const RED = '#d3121f', BLUE = '#1650cc', INK = '#26325f', TEAL = '#0b7f78';
+
+/** The steps: what the voice says, the words on the block (each its own colour), when they come, and how long the step is. */
 const STEPS = [
-  {
-    clock: '12:00',
-    name: 'CLOCK', hindi: 'घड़ी', color: '#1557d6',
-    say: { en: 'Hello kids! Look at the big clock. Today we will learn to tell the time.', hi: 'नमस्ते बच्चो! इस बड़ी घड़ी को देखो। आज हम समय देखना सीखेंगे।' },
-    length: 8500,
-  },
-  {
-    clock: '12:00 numbers',
-    name: '1 TO 12', hindi: '1 से 12', color: '#c0280f',
-    say: { en: 'A clock has twelve numbers, from one to twelve.', hi: 'घड़ी में एक से बारह तक, बारह अंक होते हैं।' },
-    length: 9000,
-  },
-  {
-    clock: '12:00 hour',
-    name: 'SHORT HAND', hindi: 'छोटी सुई', color: '#d8340f',
-    say: { en: 'This is the short hand. It tells the hour.', hi: 'यह छोटी सुई है। यह घंटा बताती है।' },
-    length: 7000,
-  },
-  {
-    clock: '1:00 minute',
-    name: 'LONG HAND', hindi: 'बड़ी सुई', color: '#d8340f',
-    say: { en: 'This is the long hand. It goes all the way round.', hi: 'यह बड़ी सुई है। यह पूरा चक्कर लगाती है।' },
-    length: 8000,
-  },
-  {
-    clock: '3:00',
-    name: "3 O'CLOCK", hindi: '3 बजे', color: '#1557d6',
-    say: { en: "The long hand is on twelve. The short hand is on three. It is three o'clock.", hi: 'बड़ी सुई बारह पर है। छोटी सुई तीन पर है। तीन बजे हैं।' },
-    length: 9500,
-  },
-  {
-    clock: '7:00',
-    name: "7 O'CLOCK", hindi: '7 बजे', color: '#0f8a32',
-    say: { en: "It is seven o'clock. Time to wake up and brush our teeth.", hi: 'सात बजे हैं। उठने और दाँत साफ़ करने का समय।' },
-    things: ['chowki', 'toothbrush', 'paste'],
-    length: 8000,
-  },
-  {
-    clock: '8:00',
-    name: "8 O'CLOCK", hindi: '8 बजे', color: '#e25a00',
-    say: { en: "It is eight o'clock. Time to go to school.", hi: 'आठ बजे हैं। स्कूल जाने का समय।' },
-    things: ['bus'],
-    length: 8000,
-  },
-  {
-    clock: '1:00',
-    name: "1 O'CLOCK", hindi: '1 बजा', color: '#7b2fbe',
-    say: { en: "It is one o'clock. Time to eat lunch.", hi: 'एक बजा है। खाना खाने का समय।' },
-    things: ['chowki', 'thali'],
-    length: 8000,
-  },
-  {
-    clock: '4:00',
-    name: "4 O'CLOCK", hindi: '4 बजे', color: '#00838a',
-    say: { en: "It is four o'clock. Time to play.", hi: 'चार बजे हैं। खेलने का समय।' },
-    things: ['ball'],
-    length: 7500,
-  },
-  {
-    clock: '9:00 night',
-    name: "9 O'CLOCK", hindi: '9 बजे', color: '#ffd23f',
-    say: { en: "It is nine o'clock. Time to sleep. Good night!", hi: 'नौ बजे हैं। सोने का समय। शुभ रात्रि!' },
-    things: ['night', 'cot', 'teddy'],
-    length: 8500,
-  },
-  {
-    clock: '12:00',
-    name: "12 O'CLOCK", hindi: '12 बजे', color: '#cf1414',
-    say: { en: "Both hands are on twelve. It is twelve o'clock. Well done, kids!", hi: 'दोनों सुइयाँ बारह पर हैं। बारह बजे हैं। शाबाश बच्चो!' },
-    length: 9000,
-  },
-];
+  { words: [['CLOCK', TEAL]], hindi: 'घड़ी', when: 1.5, length: 8500, en: 'Hello kids! Look at the big clock. Today we will learn to tell the time.' },
+  { words: [['1', RED], ['TO', INK], ['12', BLUE]], hindi: '1 से 12', when: 1.4, length: 9000, en: 'A clock has twelve numbers, from one to twelve.' },
+  { words: [['SHORT', RED], ['HAND', RED]], hindi: 'छोटी सुई', when: 0.7, length: 9500, en: 'This is the short hand. It tells the hour.' },
+  { words: [['LONG', BLUE], ['HAND', BLUE]], hindi: 'बड़ी सुई', when: 0.7, length: 8000, en: 'This is the long hand. It goes all the way round.' },
+  { hour: 3, hindi: '3 बजे', when: 4.2, length: 9500, en: "The long hand is on twelve. The short hand is on three. It is three o'clock." },
+  { hour: 7, hindi: '7 बजे', when: 1.35, length: 9500, en: "It is seven o'clock. Time to wake up and brush our teeth." },
+  { hour: 8, hindi: '8 बजे', when: 1.35, length: 8500, en: "It is eight o'clock. Time to go to school." },
+  { hour: 1, hindi: '1 बजा', when: 1.35, length: 8500, en: "It is one o'clock. Time to eat lunch." },
+  { hour: 4, hindi: '4 बजे', when: 1.35, length: 8500, en: "It is four o'clock. Time to play." },
+  { hour: 9, hindi: '9 बजे', when: 1.35, length: 10500, en: "It is nine o'clock. Time to sleep. Good night!" },
+  { hour: 12, hindi: '12 बजे', when: 2.4, length: 9000, en: "Both hands are on twelve. It is twelve o'clock. Well done, kids!" },
+].map((s) => ({ ...s, words: s.words ?? [[String(s.hour), RED], ["O'CLOCK", BLUE]] }));
 
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 const font = await loadFont();
-const tables = await loadTables();
-const need = (id) => {
-  if (!library[id]) throw new Error(`${id} is not in the library`);
-  return library[id];
-};
 
-/** The chowki the small things stand on, its top a child's knee high. */
-const CHOWKI = 1.4;
-const chowkiTop = need('realchowki').height * CHOWKI;
+/* ---------------------------------------------------------------- words -- */
 
-const scale = (s) => at(s, s, s);
+/** Every word is the same height: that at which the longest line fits the block. */
+const HIGH = Math.min(...STEPS.map((s) => letterHeight(font, s.words.map(([w]) => w).join(''), WORD.most, WORD.widest - WORD.gap * (s.words.length - 1))));
+/** How wide a word is at that height. */
+const wide = (word) => (([...word].reduce((sum, c) => sum + font.glyphs[c].advance / font.unitsPerEm, 0) + SPACING * (word.length - 1)) * HIGH) / 0.714;
 
-/** The things in the square, by key. Each grown to about two and a half times life, as near the child everywhere. */
-const THINGS = {
-  chowki: {
-    id: 'chowki', model: 'realchowki', position: at(SPOT.x, 0, SPOT.z), rotation: '0 0 0', scale: scale(CHOWKI), arrive: 'pop',
-  },
-  toothbrush: {
-    id: 'toothbrush', model: 'realtoothbrush', contact: false,
-    position: at(SPOT.x - 0.05, chowkiTop, SPOT.z + 0.14), rotation: '0 80 0', scale: scale(5), arrive: 'pop',
-  },
-  paste: {
-    id: 'paste', model: 'realbrushpaste', contact: false,
-    position: at(SPOT.x + 0.05, chowkiTop, SPOT.z - 0.14), rotation: '0 96 0', scale: scale(4.2), arrive: 'pop',
-  },
-  thali: {
-    id: 'thali', model: 'realthali', contact: false,
-    position: at(SPOT.x, chowkiTop, SPOT.z), rotation: '0 200 0', scale: scale(3), arrive: 'pop',
-  },
-  // The school bus comes up the square from the right and stops behind the name, its side to the child.
-  bus: {
-    id: 'bus', model: 'realschoolbus', position: at(16, 0, -7.2), rotation: '0 -90 0', scale: scale(1),
-    perform: {
-      path: [
-        { t: 0, at: [16, 0, -7.2], yaw: -90 },
-        { t: 3.6, at: [0.6, 0, -7.2], yaw: -90, stop: true },
-        { t: 20, at: [0.6, 0, -7.2], yaw: -90, stop: true },
-      ],
-    },
-  },
-  // The football rolls in from the right and comes to rest in front of the child.
-  ball: {
-    id: 'ball', model: 'realsoccerball', position: at(4.2, 0, SPOT.z), scale: scale(2.6),
-    perform: {
-      path: [
-        { t: 0, at: [4.2, 0, SPOT.z], yaw: 0, roll: 0 },
-        { t: 2.6, at: [0.2, 0, SPOT.z], yaw: 0, roll: 1040, stop: true },
-        { t: 20, at: [0.2, 0, SPOT.z], yaw: 0, roll: 1040, stop: true },
-      ],
-    },
-  },
-  night: { id: 'night', build: 'nightfall', contact: false, castShadow: false, params: {}, position: '0 0 0' },
-  cot: { id: 'cot', model: 'realcharpai', position: at(SPOT.x, 0, SPOT.z - 0.2), rotation: '0 0 0', scale: scale(1.25), arrive: 'pop' },
-  teddy: {
-    id: 'teddy', model: 'realteddy', contact: false,
-    position: at(SPOT.x, need('realcharpai').height * 1.25 - 0.04, SPOT.z - 0.2), rotation: '0 0 0', scale: scale(2.3), arrive: 'pop',
-  },
-};
-
-/** A name in solid letters across the air in front of the tower: its words side by side, centred. */
-function name(key, text, hindi, color) {
-  const words = text.split(' ');
-  const height = letterHeight(font, words.join(''), NAME.most, NAME.widest - NAME.gap * (words.length - 1));
-  const wide = (word) => height / letterHeight(font, word, Infinity, 1);
-  const widths = words.map(wide);
-  let left = -(widths.reduce((sum, w) => sum + w, 0) + NAME.gap * (words.length - 1)) / 2;
-  const placed = words.map((word, i) => {
-    const middle = left + widths[i] / 2;
-    left += widths[i] + NAME.gap;
-    return {
-      id: `${key}Word${i + 1}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char: word, height, depth: Math.round(height * 28) / 100, drop: 3, color, float: true, shadow: false, spacing: SPACING },
-      position: at(middle, NAME.y, NAME.z),
-    };
-  });
-  placed.push({
-    id: `${key}Hindi`, build: 'glyph', contact: false, castShadow: false,
-    params: { char: hindi, height: CARD.height, card: CARD.color },
-    position: at(0, CARD.y, CARD.z),
-    arrive: 'pop',
-  });
-  return placed;
-}
-
-const clock = {
-  id: 'clock', build: 'clocktower', castShadow: true,
-  params: { plan: STEPS.map((s) => s.clock), face: 6.6, radius: 1.55 },
-  position: at(0, 0, TOWER.z),
-};
-
-const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-
-const objects = [clock];
-const used = new Set();
-STEPS.forEach((s, i) => {
-  const words = name(`step${i + 1}`, s.name, s.hindi, s.color);
-  objects.push(...words);
-  const things = (s.things ?? []).map((key) => THINGS[key]);
-  for (const thing of things) if (!used.has(thing.id)) { used.add(thing.id); objects.push(thing); }
-  step(s.say, s.length, { show: [clock.id, ...words.map((w) => w.id), ...things.map((t) => t.id)] });
+/** It is not there, then it pops up at second `when`, a little past its size and back. */
+const pops = (place, when) => ({
+  exact: true,
+  path: [
+    { t: 0, at: place, size: 0.001 },
+    { t: when, at: place, size: 0.001 },
+    { t: when + 0.22, at: place, size: 1.1 },
+    { t: when + 0.4, at: place, size: 1, stop: true },
+  ],
 });
 
-/**
- * The square is a whole town round the child: flats, shops and houses on
- * every side so no green field shows, and the tower in front.
- */
-const BUDGET = {
-  triangles: 320000,
-  drawCalls: 160,
-  distinctProps: 14,
-  why:
-    'The square is closed on every side by the town\'s own buildings (flats, shops, an old house, a veranda house), with lamps, benches, a snack cart, an auto and pigeons round the edge: an open side would show the same green field every other lesson looks out on. ' +
-    'The sun shadows count the square\'s things twice. The clock tower is a few hundred boxes baked into one mesh, and its face and hands are six small meshes more. The thali is the heaviest thing a step adds.',
+function sign(step, i) {
+  const middle = i < 5 ? WORD.alone : WORD.beside, z = WORD.z - AWAY, key = `step${i + 1}`;
+  const widths = step.words.map(([w]) => wide(w));
+  let left = middle - (widths.reduce((a, b) => a + b, 0) + WORD.gap * (widths.length - 1)) / 2;
+  const things = step.words.map(([word, color], n) => {
+    const place = [left + widths[n] / 2, WORD.foot, z];
+    left += widths[n] + WORD.gap;
+    return {
+      id: `${key}Word${n + 1}`, build: 'letter3d', contact: false, castShadow: false,
+      params: { char: word, height: HIGH, depth: 0.012, drop: 0, color, float: false, shadow: false, spacing: SPACING },
+      position: at(...place), perform: pops(place, step.when),
+    };
+  });
+  const card = [middle, WORD.card, z];
+  things.push({
+    id: `${key}Hindi`, build: 'glyph', contact: false, castShadow: false,
+    params: { char: step.hindi, height: WORD.hindi, card: '#ffffff' },
+    position: at(...card), perform: pops(card, step.when + 0.2),
+  });
+  return things;
+}
+
+/* ---------------------------------------------------------------- stage -- */
+
+const props = [
+  {
+    build: 'studio', position: at(0, 0, 0), contact: false, castShadow: false,
+    params: { color: '#fdeed6', radius: 45, floor: 0.1 },
+    _comment: 'The plain page. `ghadinatak` lays its own page of the hour\'s colour inside this one.',
+  },
+  {
+    build: 'ghadinatak', position: at(0, 0, -AWAY), contact: false,
+    _comment: 'The stand, the clock, the boy, and what each hour brings.',
+  },
+];
+const stage = {
+  id: STAGE,
+  _comment:
+    'The clock\'s own little stage (घड़ी मंच): a big round clock on a wide block, on one low stand in front of the child, on a plain page whose colour is the time of day. Nothing else. ' +
+    '`ghadinatak` (app/src/builders/ghadinatak.js) draws all of it and plays the lesson a line a step. The child is not moved. ' +
+    'The light written here is the day\'s; `ghadinatak` dims it for nine o\'clock at night and puts it back. ' +
+    'WRITTEN BY tools/build/clocktime.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.42, _comment: 'Kept only for its light: the page is all that is seen.' },
+  sun: { position: '-2 9 8', color: '#fff3e0', intensity: 1.15 },
+  light: { sky: '#fff8ee', ground: '#ffe9cc', intensity: 0.6, _comment: 'Soft and warm: a side in shade is still its own colour.' },
+  shadows: true,
+  shadow: { extent: 8, mapSize: 3072, centre: at(0, 0, -AWAY), contact: 0.26, contactLift: 0.014, _comment: 'The stand and all that is on it.' },
+  start: { position: at(0, EYE, 0), facing: 0 },
+  props,
 };
+
+/* --------------------------------------------------------------- lesson -- */
+
+const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8'));
+if (old.steps.length !== STEPS.length) throw new Error(`${LESSON} has ${old.steps.length} steps, and there are ${STEPS.length} here`);
+const objects = [];
+const steps = old.steps.map((was, i) => {
+  const s = STEPS[i];
+  if (was.script.en !== s.en) throw new Error(`${LESSON} step ${i + 1}: the lesson says "${was.script.en}", and this says "${s.en}"`);
+  const things = sign(s, i);
+  objects.push(...things);
+  return { duration: Math.max(was.duration, s.length), script: was.script, audio: was.audio, show: things.map((o) => o.id) };
+});
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    "Telling the time, o'clock, in the clock-tower square of an old town. \"Hello kids!\" first, before the tower's big clock. Then what a clock has: its twelve numbers light up one after the other as they are counted; the short hand glows as it is named, then the long hand, which goes once all the way round. " +
-    "Then the rule, at three o'clock: the long hand on twelve, the short hand on three. Then a day by the clock, the hands turning round to each time as it is said: seven o'clock, wake up and brush (a toothbrush and paste on a chowki); eight, school (the school bus drives up); one, lunch (a thali); four, play (a football rolls in); nine, sleep (night falls, the clock face is lit, a teddy on a cot). " +
-    "Last, both hands on twelve. Each time hangs in the air in solid letters with the Hindi on a card. The hands run on the lesson's clock: the same on every headset, still on Pause. Words, layout and the clock's part come from `node tools/build/clocktime.js`: change them there.",
-  budget: BUDGET,
+    "Telling the time, o'clock (sheet topic 165), with one big kind clock on a plain page whose colour is the time of day. The child is not moved. " +
+    'The clock, the boy and all he uses are drawn by `ghadinatak` (app/src/builders/ghadinatak.js), and each line is seen as it is said. The short thick hand is red and the long thin hand blue all through. ' +
+    'Step 1, the clock pops up and its hands run round to twelve. Step 2, its twelve numbers come one by one. Step 3, the short hand lights, wags and steps from hour to hour. Step 4, the long hand lights and goes once all the way round. ' +
+    "Step 5, the long hand goes to 12, the short hand to 3: 3 O'CLOCK. Then the clock moves to the child's left and a boy does what we do at each hour: 7, he wakes, stretches and brushes his teeth; 8, bag on, he waves and walks in at the school door; " +
+    '1, he eats from a thali; 4, he plays with a ball; 9, the page is night, he yawns, gets into bed and sleeps. Step 11, both hands lie on twelve, and he and the clock cheer. ' +
+    "The words are always on the block under the clock, the hour red like the short hand and O'CLOCK blue like the long one, with the Hindi on a card. " +
+    'It all runs on the lesson\'s clock: the same on every headset, still on Pause. The words said are kept from the lesson as it stands; the layout comes from tools/build/clocktime.js: change it there.',
   objects,
   steps,
 };
-await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
+await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
+console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${objects.length} objects, ${steps.length} steps: ${steps.map((s) => s.duration).join(' ')}; letters ${HIGH} m tall`);
