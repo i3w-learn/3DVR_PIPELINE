@@ -170,3 +170,4 @@ import './aanthings.js';
 import './aanplay.js';
 import './kriyanatak.js';
 import './blendmel.js';
+import './blockwords.js';

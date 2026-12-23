@@ -1,9 +1,15 @@
 #!/usr/bin/env node
 /**
- * Lay the two word lessons out on the letter beach.
+ * Lay the words of two letters out on the letter beach.
  *
  *   node tools/build/words.js     rewrites app/lessons/eng-lkg-two-letter-words.json
- *                                 and app/lessons/eng-lkg-three-letter-words.json
+ *
+ * NOTE: neither word lesson is laid out here any more, and running this
+ * writes nothing. Both are taught with letter blocks on a plain page with a
+ * stand close to the child: tools/build/twoletters.js writes the words of two
+ * letters and tools/build/threeletters.js the words of three. This file is
+ * kept as the record of how the letter beach laid a word out; to put a word
+ * lesson back on the beach, give it an entry in LESSONS below.
  *
  * The beach is where letters live (app/stages/beach.json, and the five
  * alphabet lessons eng-nur-letters-*): a letter the size of a door hangs in
@@ -13,14 +19,13 @@
  *
  * A word takes two steps, and both keep the sentence they always had:
  *
- *   "Look: C, A, T."                   the letters drop out of the sky one
- *                                      after another, apart
- *   "Together they spell CAT — a cat." the same letters slide together into
- *                                      the word, and a real cat walks up
- *                                      under it
+ *   "Look: I and N."                   the letters drop out of the sky one
+ *                                      after the other, apart
+ *   "Together they spell IN — in."     the same letters slide together into
+ *                                      the word
  *
  * A word of two letters (IN, ON, UP, GO, NO, WE) is not a thing that can walk
- * up, so its meaning comes on a card under the word instead.
+ * up, so its meaning comes on a card under the word.
  *
  * The words are written HERE, in English and Hindi (`say`); Marathi and Odia
  * come from raw/translations/. A clip is named after its step
@@ -33,7 +38,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
+import { ROOT, lessonFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 /** Noto's cap height, in em: what `letter3d` sizes its letters by. */
@@ -65,87 +70,7 @@ const THICK = 0.133;
 const BEAT = 0.9;
 
 const LESSONS = {
-  'eng-lkg-two-letter-words': {
-    next: 'eng-lkg-three-letter-words',
-    hello: { en: 'Hello kids! Let us make small words with two letters.', hi: 'नमस्ते बच्चो! चलो, दो अक्षरों से छोटे शब्द बनाएँ।' },
-    title: { words: ['TWO', 'LETTERS'], hindi: 'दो अक्षरों के शब्द' },
-    /** How tall the letters are, the clear air between two letters standing apart, and between two in a word. */
-    letters: { height: 2.5, apart: 1.7, joined: 0.3 },
-    length: { hello: 7000, look: 5500, together: 6500 },
-    words: [
-      { word: 'IN', look: { en: 'Look: I and N.', hi: 'देखो — I और N।' }, together: { en: 'Together they spell IN — in.', hi: 'मिलकर बनता है IN — अंदर।' }, means: 'अंदर' },
-      { word: 'ON', look: { en: 'Look: O and N.', hi: 'देखो — O और N।' }, together: { en: 'Together they spell ON — on.', hi: 'मिलकर बनता है ON — ऊपर।' }, means: 'ऊपर' },
-      { word: 'UP', look: { en: 'Look: U and P.', hi: 'देखो — U और P।' }, together: { en: 'Together they spell UP — up.', hi: 'मिलकर बनता है UP — ऊपर की ओर।' }, means: 'ऊपर की ओर' },
-      { word: 'GO', look: { en: 'Look: G and O.', hi: 'देखो — G और O।' }, together: { en: 'Together they spell GO — go.', hi: 'मिलकर बनता है GO — जाओ।' }, means: 'जाओ' },
-      { word: 'NO', look: { en: 'Look: N and O.', hi: 'देखो — N और O।' }, together: { en: 'Together they spell NO — no.', hi: 'मिलकर बनता है NO — नहीं।' }, means: 'नहीं' },
-      { word: 'WE', look: { en: 'Look: W and E.', hi: 'देखो — W और E।' }, together: { en: 'Together they spell WE — we.', hi: 'मिलकर बनता है WE — हम।' }, means: 'हम' },
-    ],
-    notes:
-      'Words of two letters on the letter beach. "Hello kids!" first, under the title. Then each word in two steps: its two letters drop out of the sky one after the other and stand apart ' +
-      '("Look: I and N."), then the same two slide together into the word, with what it means in Hindi on a card under it ("Together they spell IN"). ' +
-      'Each letter has the colour it has in the alphabet lessons. Runs on into the words of three letters. Words and layout both come from tools/build/words.js: change them there.',
-  },
-
-  'eng-lkg-three-letter-words': {
-    hello: { en: 'Hello kids! Let us make words with three letters.', hi: 'नमस्ते बच्चो! चलो, तीन अक्षरों से शब्द बनाएँ।' },
-    title: { words: ['THREE', 'LETTERS'], hindi: 'तीन अक्षरों के शब्द' },
-    letters: { height: 2.1, apart: 1.0, joined: 0.26 },
-    length: { hello: 7000, look: 6000, together: 8000 },
-    words: [
-      { word: 'CAT', look: { en: 'Look: C, A, T.', hi: 'देखो — C, A, T।' }, together: { en: 'Together they spell CAT — a cat.', hi: 'मिलकर बनता है CAT — बिल्ली।' }, thing: 'cat' },
-      { word: 'DOG', look: { en: 'Look: D, O, G.', hi: 'देखो — D, O, G।' }, together: { en: 'Together they spell DOG — a dog.', hi: 'मिलकर बनता है DOG — कुत्ता।' }, thing: 'dog' },
-      { word: 'SUN', look: { en: 'Look: S, U, N.', hi: 'देखो — S, U, N।' }, together: { en: 'Together they spell SUN — the sun.', hi: 'मिलकर बनता है SUN — सूरज।' }, thing: 'sun' },
-      { word: 'CUP', look: { en: 'Look: C, U, P.', hi: 'देखो — C, U, P।' }, together: { en: 'Together they spell CUP — a cup.', hi: 'मिलकर बनता है CUP — प्याला।' }, thing: 'cup' },
-      { word: 'HEN', look: { en: 'Look: H, E, N.', hi: 'देखो — H, E, N।' }, together: { en: 'Together they spell HEN — a hen.', hi: 'मिलकर बनता है HEN — मुर्गी।' }, thing: 'hen' },
-      { word: 'BUS', look: { en: 'Look: B, U, S.', hi: 'देखो — B, U, S।' }, together: { en: 'Together they spell BUS — a bus.', hi: 'मिलकर बनता है BUS — बस।' }, thing: 'bus' },
-    ],
-    notes:
-      'Words of three letters on the letter beach. "Hello kids!" first, under the title. Then each word in two steps: its three letters drop out of the sky one after another and stand apart ' +
-      '("Look: C, A, T."), then the same three slide together into the word and the real thing arrives under it, the way it would in life: the cat, the dog and the hen walk up, the cup falls onto the sand, ' +
-      'the bus drives in, and the sun comes out in the sky over the word. Each letter has the colour it has in the alphabet lessons. Words and layout both come from tools/build/words.js: change them there.',
-  },
-};
-
-/**
- * The things the three-letter words name. The cat, the dog and the hen are
- * the ones the alphabet lessons use, with the same walk. There a letter has
- * three things and they share the sand; here a word has one, so it stands
- * alone in the middle under the word, and bigger, where the child cannot
- * miss it.
- */
-const THINGS = {
-  cat: {
-    model: 'realcat', position: '0.1 0 -3.2', scale: '2.6 2.6 2.6', clip: 'Take 001', sound: 'cat.mp3',
-    arrive: { how: 'walk', side: -1, from: 7, duration: 4.5 }, ring: 0.72,
-    name: { en: 'Cat', hi: 'बिल्ली', mr: 'मांजर', or: 'ବିଲେଇ' },
-  },
-  dog: {
-    model: 'realdog', position: '0.1 0 -3.4', scale: '1.6 1.6 1.6', clip: 'Animation', sound: 'dog.mp3',
-    arrive: { how: 'walk', side: -1, from: 8, duration: 4 }, ring: 0.85,
-    name: { en: 'Dog', hi: 'कुत्ता', mr: 'कुत्रा', or: 'କୁକୁର' },
-  },
-  // The sun is not on the sand: it comes out in the sky, over the word that names it.
-  sun: {
-    build: 'sunglow', params: { radius: 1.3, rise: 2.2 }, position: '0 12.4 -15', contact: false, castShadow: false,
-    labelAt: '2.3 7.9 -9',
-    name: { en: 'Sun', hi: 'सूरज', mr: 'सूर्य', or: 'ସୂର୍ଯ୍ୟ' },
-  },
-  cup: {
-    model: 'realcup', position: '0.1 0 -3.2', rotation: '0 -35 0', scale: '8 8 8',
-    arrive: { how: 'fall', from: 4.2 }, ring: 0.72,
-    name: { en: 'Cup', hi: 'प्याला', mr: 'कप', or: 'କପ' },
-  },
-  hen: {
-    model: 'realhen', position: '0.1 0 -3.2', scale: '2.1 2.1 2.1', clip: 'walk01', sound: 'hen.mp3',
-    arrive: { how: 'walk', side: -1, from: 6, duration: 4.5, idle: 'peck_idle2' }, ring: 0.6,
-    name: { en: 'Hen', hi: 'मुर्गी', mr: 'कोंबडी', or: 'କୁକୁଡ଼ା' },
-  },
-  // A bus under the word, on the hard sand by the water: smaller than a real one, or it would hide the sea.
-  bus: {
-    model: 'realbus', position: '0.4 0 -8.2', rotation: '0 62 0', scale: '0.75 0.75 0.75',
-    arrive: { how: 'walk', side: 1, from: 12, duration: 4.5 }, ring: 2.7,
-    name: { en: 'Bus', hi: 'बस', mr: 'बस', or: 'ବସ' },
-  },
+  // None now. See the note at the top of this file.
 };
 
 /** As the alphabet lessons: the beach is the heaviest place, and a lesson places every word it will ever show. */
@@ -157,7 +82,6 @@ const BUDGET = {
     'The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset.',
 };
 
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 const font = await loadFont();
 const tables = await loadTables();
 
@@ -243,24 +167,15 @@ for (const [id, spec] of Object.entries(LESSONS)) {
 
     step(entry.look, spec.length.look, { show: ids(loose) });
 
-    if (entry.thing) {
-      // A word that names a thing: the thing arrives under it, and is the one named.
-      const what = THINGS[entry.thing];
-      if (what.model && !library[what.model]) throw new Error(`${what.model} is not in the library`);
-      const thing = { id: entry.thing, ...what };
-      objects.push(thing);
-      step(entry.together, spec.length.together, { show: ids([...word, thing]), highlight: thing.id });
-    } else {
-      // A word that names no thing: what it means, on a card under it. The two letters glow as the word is read.
-      const means = {
-        id: `${key}means`, build: 'glyph', contact: false, castShadow: false,
-        params: { char: entry.means, height: 0.78, card: CARD },
-        position: at(0, SKY.feet - 1.15, SKY.z + 0.2),
-        arrive: 'pop',
-      };
-      objects.push(means);
-      step(entry.together, spec.length.together, { show: ids([...word, means]), highlight: word[0].id, partner: word[1].id });
-    }
+    // A word of two letters names no thing: what it means, on a card under it. The two letters glow as the word is read.
+    const means = {
+      id: `${key}means`, build: 'glyph', contact: false, castShadow: false,
+      params: { char: entry.means, height: 0.78, card: CARD },
+      position: at(0, SKY.feet - 1.15, SKY.z + 0.2),
+      arrive: 'pop',
+    };
+    objects.push(means);
+    step(entry.together, spec.length.together, { show: ids([...word, means]), highlight: word[0].id, partner: word[1].id });
   });
 
   const lesson = {
