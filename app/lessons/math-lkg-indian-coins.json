@@ -1,40 +1,9 @@
 {
   "id": "math-lkg-indian-coins",
   "template": "identify",
-  "stage": "kiranalane",
-  "notes": "Indian money, in a lane of shops in front of a kirana. \"Hello kids!\" first, at the shop. Then the street is hidden behind a plain deep-green room, so there is one thing to look at. The coins: all four rise from the floor one after another and stand in the air in a row, then one at a time (₹1, ₹2, ₹5, ₹10), each rolling in, rising to the middle and turning once round. The notes: all four flutter down into a row, side by side, then one at a time (₹10, ₹20, ₹50, ₹100), each stopping upright in the middle. Coins and notes are each drawn at one size for all, so the child can compare them. Last, back at the shop, a lollipop on the counter costs five rupees; the ₹5 coin goes from the child to the counter, and the lollipop comes back. Coins, notes and the shop are drawn by tools/build/rupees.js and tools/build/kiranashop.js; words and layout come from tools/build/coins.js: change them there.",
-  "budget": {
-    "triangles": 200000,
-    "drawCalls": 140,
-    "distinctProps": 12,
-    "why": "The kirana lane needs its shop, the houses round it, the far flats, an auto, a bicycle and crates, so that every way the child looks is a town and not a field. The coins and notes are drawn in code and are a few hundred triangles each; every one is placed once per step that shows it, hidden in the others. The plain room that hides the street for the coins and notes is one wall and one floor."
-  },
+  "stage": "paisadukaan",
+  "notes": "Indian money, on one plain warm page. \"Hello kids!\" at a small hand-made shop with a smiling shopkeeper; at \"our money\" two coins and a note come up beside him. Then the shop slides away. The coins: all four roll in and stand in a row, turn like wheels at \"round\" and glint at \"metal\"; then one at a time (₹1, ₹2, ₹5, ₹10), big, each rolling in and turning once. The notes: all four flutter down into two rows of two and ripple at \"paper\"; then one at a time (₹10, ₹20, ₹50, ₹100), big, with light of its own colour behind it when the colour is named. Coins and notes are each drawn at one size for all, so the child can compare them. Last the shop comes back and a girl buys a lollipop: its price is ₹5, the ₹5 coin goes from her hand to the shopkeeper's, and the lollipop from his hand to hers. The play is `paisaplay` in the place (app/src/builders/paisaplay.js, with paisa-folk.js and paisa-plan.js); the lesson's own objects are only the English words. The coins and notes are drawn by tools/build/rupees.js; words and layout come from tools/build/coins.js: change them there.",
   "objects": [
-    {
-      "id": "shopkeeper",
-      "model": "realman",
-      "position": "0.55 0.32 -6.35",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8,
-      "contact": false
-    },
-    {
-      "id": "showcase",
-      "build": "showcase",
-      "position": "0 0 0.2",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "radius": 4.6,
-        "floor": 0.05,
-        "color": "#0a2d28",
-        "light": "#2c8c76",
-        "glow": "0 0.9 -3.6",
-        "spread": 2.8
-      }
-    },
     {
       "id": "wordHello",
       "build": "letter3d",
@@ -42,532 +11,18 @@
       "castShadow": false,
       "params": {
         "char": "MONEY",
-        "height": 0.3,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1f7a4d",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#b8420f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.56 -4.25"
-    },
-    {
-      "id": "hindiHello",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पैसे",
-        "height": 0.28,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.16 -4.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "rowcoin1",
-      "model": "realcoin1",
-      "position": "-1.575 0.75 -3",
-      "scale": "32 32 32",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.575,
-              0.05,
-              -3
-            ],
-            "yaw": 0,
-            "size": 0.45,
-            "stop": true
-          },
-          {
-            "t": 0.4,
-            "at": [
-              -1.575,
-              0.05,
-              -3
-            ],
-            "yaw": 0,
-            "size": 0.45,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              -1.575,
-              0.231,
-              -3
-            ],
-            "yaw": 120,
-            "roll": 0,
-            "size": 0.593
-          },
-          {
-            "t": 1.2,
-            "at": [
-              -1.575,
-              0.569,
-              -3
-            ],
-            "yaw": 240,
-            "roll": 0,
-            "size": 0.857
-          },
-          {
-            "t": 1.6,
-            "at": [
-              -1.575,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -1.575,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 3.7,
-            "at": [
-              -1.575,
-              0.75,
-              -3
-            ],
-            "yaw": 374,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 5.2,
-            "at": [
-              -1.575,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 6.7,
-            "at": [
-              -1.575,
-              0.75,
-              -3
-            ],
-            "yaw": 346,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 8.2,
-            "at": [
-              -1.575,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          }
-        ],
-        "loop": [
-          2.2,
-          8.2
-        ]
-      }
-    },
-    {
-      "id": "rowcoin2",
-      "model": "realcoin2",
-      "position": "-0.637 0.75 -3",
-      "scale": "32 32 32",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.637,
-              0.05,
-              -3
-            ],
-            "yaw": 0,
-            "size": 0.45,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              -0.637,
-              0.05,
-              -3
-            ],
-            "yaw": 0,
-            "size": 0.45,
-            "stop": true
-          },
-          {
-            "t": 1.4,
-            "at": [
-              -0.637,
-              0.231,
-              -3
-            ],
-            "yaw": 120,
-            "roll": 0,
-            "size": 0.593
-          },
-          {
-            "t": 1.8,
-            "at": [
-              -0.637,
-              0.569,
-              -3
-            ],
-            "yaw": 240,
-            "roll": 0,
-            "size": 0.857
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -0.637,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 2.8,
-            "at": [
-              -0.637,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 4.3,
-            "at": [
-              -0.637,
-              0.75,
-              -3
-            ],
-            "yaw": 374,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 5.8,
-            "at": [
-              -0.637,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 7.3,
-            "at": [
-              -0.637,
-              0.75,
-              -3
-            ],
-            "yaw": 346,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 8.8,
-            "at": [
-              -0.637,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          }
-        ],
-        "loop": [
-          2.8,
-          8.8
-        ]
-      }
-    },
-    {
-      "id": "rowcoin5",
-      "model": "realcoin5",
-      "position": "0.381 0.75 -3",
-      "scale": "32 32 32",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.381,
-              0.05,
-              -3
-            ],
-            "yaw": 0,
-            "size": 0.45,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              0.381,
-              0.05,
-              -3
-            ],
-            "yaw": 0,
-            "size": 0.45,
-            "stop": true
-          },
-          {
-            "t": 2,
-            "at": [
-              0.381,
-              0.231,
-              -3
-            ],
-            "yaw": 120,
-            "roll": 0,
-            "size": 0.593
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0.381,
-              0.569,
-              -3
-            ],
-            "yaw": 240,
-            "roll": 0,
-            "size": 0.857
-          },
-          {
-            "t": 2.8,
-            "at": [
-              0.381,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 3.4,
-            "at": [
-              0.381,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 4.9,
-            "at": [
-              0.381,
-              0.75,
-              -3
-            ],
-            "yaw": 374,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 6.4,
-            "at": [
-              0.381,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 7.9,
-            "at": [
-              0.381,
-              0.75,
-              -3
-            ],
-            "yaw": 346,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 9.4,
-            "at": [
-              0.381,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          }
-        ],
-        "loop": [
-          3.4,
-          9.4
-        ]
-      }
-    },
-    {
-      "id": "rowcoin10",
-      "model": "realcoin10",
-      "position": "1.463 0.75 -3",
-      "scale": "32 32 32",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.463,
-              0.05,
-              -3
-            ],
-            "yaw": 0,
-            "size": 0.45,
-            "stop": true
-          },
-          {
-            "t": 2.1999999999999997,
-            "at": [
-              1.463,
-              0.05,
-              -3
-            ],
-            "yaw": 0,
-            "size": 0.45,
-            "stop": true
-          },
-          {
-            "t": 2.6,
-            "at": [
-              1.463,
-              0.231,
-              -3
-            ],
-            "yaw": 120,
-            "roll": 0,
-            "size": 0.593
-          },
-          {
-            "t": 3,
-            "at": [
-              1.463,
-              0.569,
-              -3
-            ],
-            "yaw": 240,
-            "roll": 0,
-            "size": 0.857
-          },
-          {
-            "t": 3.4,
-            "at": [
-              1.463,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 4,
-            "at": [
-              1.463,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 5.5,
-            "at": [
-              1.463,
-              0.75,
-              -3
-            ],
-            "yaw": 374,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 7,
-            "at": [
-              1.463,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 8.5,
-            "at": [
-              1.463,
-              0.75,
-              -3
-            ],
-            "yaw": 346,
-            "roll": 0,
-            "size": 1
-          },
-          {
-            "t": 10,
-            "at": [
-              1.463,
-              0.75,
-              -3
-            ],
-            "yaw": 360,
-            "roll": 0,
-            "size": 1
-          }
-        ],
-        "loop": [
-          4,
-          10
-        ]
-      }
+      "position": "1.36 2.3 -2.2"
     },
     {
       "id": "wordCoins",
@@ -576,384 +31,18 @@
       "castShadow": false,
       "params": {
         "char": "COINS",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#eef2f6",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#b8420f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.44 -2.9"
-    },
-    {
-      "id": "hindiCoins",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सिक्के",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "0 2 -2.85",
-      "arrive": "pop"
-    },
-    {
-      "id": "coin1",
-      "model": "realcoin1",
-      "position": "0 0.64 -2.6",
-      "scale": "46 46 46",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.445,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.5,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              1.445,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 0
-          },
-          {
-            "t": 0.28,
-            "at": [
-              1.436,
-              0.092,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 35.1
-          },
-          {
-            "t": 0.36,
-            "at": [
-              1.384,
-              0.195,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 68.4
-          },
-          {
-            "t": 0.44,
-            "at": [
-              1.271,
-              0.32,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 99.9
-          },
-          {
-            "t": 0.52,
-            "at": [
-              1.102,
-              0.427,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 129.6
-          },
-          {
-            "t": 0.6,
-            "at": [
-              0.901,
-              0.492,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 157.5
-          },
-          {
-            "t": 0.68,
-            "at": [
-              0.694,
-              0.51,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 183.6
-          },
-          {
-            "t": 0.76,
-            "at": [
-              0.503,
-              0.483,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 207.9
-          },
-          {
-            "t": 0.84,
-            "at": [
-              0.343,
-              0.427,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 230.4
-          },
-          {
-            "t": 0.92,
-            "at": [
-              0.22,
-              0.355,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 251.1
-          },
-          {
-            "t": 1,
-            "at": [
-              0.131,
-              0.28,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 270
-          },
-          {
-            "t": 1.08,
-            "at": [
-              0.073,
-              0.212,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 287.1
-          },
-          {
-            "t": 1.16,
-            "at": [
-              0.037,
-              0.157,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 302.4
-          },
-          {
-            "t": 1.24,
-            "at": [
-              0.017,
-              0.115,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 315.9
-          },
-          {
-            "t": 1.32,
-            "at": [
-              0.007,
-              0.086,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 327.6
-          },
-          {
-            "t": 1.4,
-            "at": [
-              0.002,
-              0.068,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 337.5
-          },
-          {
-            "t": 1.48,
-            "at": [
-              0.001,
-              0.057,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 345.6
-          },
-          {
-            "t": 1.56,
-            "at": [
-              0,
-              0.052,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 351.9
-          },
-          {
-            "t": 1.64,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 356.4
-          },
-          {
-            "t": 1.72,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 359.1
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 360,
-            "stop": true
-          },
-          {
-            "t": 2,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 360,
-            "stop": true,
-            "size": 0.5
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0,
-              0.203,
-              -2.6
-            ],
-            "yaw": 120,
-            "roll": 360,
-            "size": 0.63
-          },
-          {
-            "t": 2.8,
-            "at": [
-              0,
-              0.487,
-              -2.6
-            ],
-            "yaw": 240,
-            "roll": 360,
-            "size": 0.87
-          },
-          {
-            "t": 3.2,
-            "at": [
-              0,
-              0.64,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 3.8,
-            "at": [
-              0,
-              0.64,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 5.3,
-            "at": [
-              0,
-              0.64,
-              -2.6
-            ],
-            "yaw": 376,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 6.8,
-            "at": [
-              0,
-              0.64,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 8.3,
-            "at": [
-              0,
-              0.64,
-              -2.6
-            ],
-            "yaw": 344,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 9.8,
-            "at": [
-              0,
-              0.64,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          }
-        ],
-        "loop": [
-          3.8,
-          9.8
-        ]
-      }
-    },
-    {
-      "id": "wordcoin1Part1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "1",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#eef2f6",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.947 2.44 -2.9"
+      "position": "0 2.3 -2.2"
     },
     {
       "id": "wordcoin1",
@@ -961,385 +50,39 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "RUPEE",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#eef2f6",
-        "float": true,
+        "char": "1",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#4a5d74",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0.235 2.44 -2.9"
+      "position": "-0.691 2.3 -2.2"
     },
     {
-      "id": "hindicoin1",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "एक रुपया",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "0 2 -2.85",
-      "arrive": "pop"
-    },
-    {
-      "id": "coin2",
-      "model": "realcoin2",
-      "position": "0 0.571 -2.6",
-      "scale": "46 46 46",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.662,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.5,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              1.662,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 0
-          },
-          {
-            "t": 0.28,
-            "at": [
-              1.652,
-              0.098,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 35.1
-          },
-          {
-            "t": 0.36,
-            "at": [
-              1.592,
-              0.217,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 68.4
-          },
-          {
-            "t": 0.44,
-            "at": [
-              1.461,
-              0.36,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 99.9
-          },
-          {
-            "t": 0.52,
-            "at": [
-              1.267,
-              0.483,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 129.6
-          },
-          {
-            "t": 0.6,
-            "at": [
-              1.036,
-              0.559,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 157.5
-          },
-          {
-            "t": 0.68,
-            "at": [
-              0.798,
-              0.578,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 183.6
-          },
-          {
-            "t": 0.76,
-            "at": [
-              0.578,
-              0.548,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 207.9
-          },
-          {
-            "t": 0.84,
-            "at": [
-              0.394,
-              0.483,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 230.4
-          },
-          {
-            "t": 0.92,
-            "at": [
-              0.252,
-              0.4,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 251.1
-          },
-          {
-            "t": 1,
-            "at": [
-              0.151,
-              0.315,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 270
-          },
-          {
-            "t": 1.08,
-            "at": [
-              0.084,
-              0.237,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 287.1
-          },
-          {
-            "t": 1.16,
-            "at": [
-              0.043,
-              0.173,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 302.4
-          },
-          {
-            "t": 1.24,
-            "at": [
-              0.02,
-              0.125,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 315.9
-          },
-          {
-            "t": 1.32,
-            "at": [
-              0.008,
-              0.091,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 327.6
-          },
-          {
-            "t": 1.4,
-            "at": [
-              0.003,
-              0.07,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 337.5
-          },
-          {
-            "t": 1.48,
-            "at": [
-              0.001,
-              0.058,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 345.6
-          },
-          {
-            "t": 1.56,
-            "at": [
-              0,
-              0.053,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 351.9
-          },
-          {
-            "t": 1.64,
-            "at": [
-              0,
-              0.051,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 356.4
-          },
-          {
-            "t": 1.72,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 359.1
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 360,
-            "stop": true
-          },
-          {
-            "t": 2,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 360,
-            "stop": true,
-            "size": 0.5
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0,
-              0.185,
-              -2.6
-            ],
-            "yaw": 120,
-            "roll": 360,
-            "size": 0.63
-          },
-          {
-            "t": 2.8,
-            "at": [
-              0,
-              0.436,
-              -2.6
-            ],
-            "yaw": 240,
-            "roll": 360,
-            "size": 0.87
-          },
-          {
-            "t": 3.2,
-            "at": [
-              0,
-              0.571,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 3.8,
-            "at": [
-              0,
-              0.571,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 5.3,
-            "at": [
-              0,
-              0.571,
-              -2.6
-            ],
-            "yaw": 376,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 6.8,
-            "at": [
-              0,
-              0.571,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 8.3,
-            "at": [
-              0,
-              0.571,
-              -2.6
-            ],
-            "yaw": 344,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 9.8,
-            "at": [
-              0,
-              0.571,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          }
-        ],
-        "loop": [
-          3.8,
-          9.8
-        ]
-      }
-    },
-    {
-      "id": "wordcoin2Part1",
+      "id": "wordcoin1Part2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "2",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#eef2f6",
-        "float": true,
+        "char": "RUPEE",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#4a5d74",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "-1.149 2.44 -2.9"
+      "position": "0.176 2.3 -2.2"
     },
     {
       "id": "wordcoin2",
@@ -1347,385 +90,39 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "RUPEES",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#eef2f6",
-        "float": true,
+        "char": "2",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#4a5d74",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0.235 2.44 -2.9"
+      "position": "-0.836 2.3 -2.2"
     },
     {
-      "id": "hindicoin2",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दो रुपये",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "0 2 -2.85",
-      "arrive": "pop"
-    },
-    {
-      "id": "coin5",
-      "model": "realcoin5",
-      "position": "0 0.525 -2.6",
-      "scale": "46 46 46",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.806,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.5,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              1.806,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 0
-          },
-          {
-            "t": 0.28,
-            "at": [
-              1.796,
-              0.102,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 35.1
-          },
-          {
-            "t": 0.36,
-            "at": [
-              1.731,
-              0.232,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 68.4
-          },
-          {
-            "t": 0.44,
-            "at": [
-              1.588,
-              0.387,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 99.9
-          },
-          {
-            "t": 0.52,
-            "at": [
-              1.378,
-              0.521,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 129.6
-          },
-          {
-            "t": 0.6,
-            "at": [
-              1.126,
-              0.603,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 157.5
-          },
-          {
-            "t": 0.68,
-            "at": [
-              0.867,
-              0.624,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 183.6
-          },
-          {
-            "t": 0.76,
-            "at": [
-              0.629,
-              0.592,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 207.9
-          },
-          {
-            "t": 0.84,
-            "at": [
-              0.429,
-              0.521,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 230.4
-          },
-          {
-            "t": 0.92,
-            "at": [
-              0.274,
-              0.431,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 251.1
-          },
-          {
-            "t": 1,
-            "at": [
-              0.164,
-              0.338,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 270
-          },
-          {
-            "t": 1.08,
-            "at": [
-              0.091,
-              0.253,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 287.1
-          },
-          {
-            "t": 1.16,
-            "at": [
-              0.046,
-              0.183,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 302.4
-          },
-          {
-            "t": 1.24,
-            "at": [
-              0.021,
-              0.131,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 315.9
-          },
-          {
-            "t": 1.32,
-            "at": [
-              0.009,
-              0.095,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 327.6
-          },
-          {
-            "t": 1.4,
-            "at": [
-              0.003,
-              0.072,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 337.5
-          },
-          {
-            "t": 1.48,
-            "at": [
-              0.001,
-              0.059,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 345.6
-          },
-          {
-            "t": 1.56,
-            "at": [
-              0,
-              0.053,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 351.9
-          },
-          {
-            "t": 1.64,
-            "at": [
-              0,
-              0.051,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 356.4
-          },
-          {
-            "t": 1.72,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 359.1
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 360,
-            "stop": true
-          },
-          {
-            "t": 2,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 360,
-            "stop": true,
-            "size": 0.5
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0,
-              0.173,
-              -2.6
-            ],
-            "yaw": 120,
-            "roll": 360,
-            "size": 0.63
-          },
-          {
-            "t": 2.8,
-            "at": [
-              0,
-              0.402,
-              -2.6
-            ],
-            "yaw": 240,
-            "roll": 360,
-            "size": 0.87
-          },
-          {
-            "t": 3.2,
-            "at": [
-              0,
-              0.525,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 3.8,
-            "at": [
-              0,
-              0.525,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 5.3,
-            "at": [
-              0,
-              0.525,
-              -2.6
-            ],
-            "yaw": 376,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 6.8,
-            "at": [
-              0,
-              0.525,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 8.3,
-            "at": [
-              0,
-              0.525,
-              -2.6
-            ],
-            "yaw": 344,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 9.8,
-            "at": [
-              0,
-              0.525,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          }
-        ],
-        "loop": [
-          3.8,
-          9.8
-        ]
-      }
-    },
-    {
-      "id": "wordcoin5Part1",
+      "id": "wordcoin2Part2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "5",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#ffd24d",
-        "float": true,
+        "char": "RUPEES",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#4a5d74",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "-1.149 2.44 -2.9"
+      "position": "0.176 2.3 -2.2"
     },
     {
       "id": "wordcoin5",
@@ -1733,385 +130,39 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "RUPEES",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#ffd24d",
-        "float": true,
+        "char": "5",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#a86400",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0.235 2.44 -2.9"
+      "position": "-0.836 2.3 -2.2"
     },
     {
-      "id": "hindicoin5",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पाँच रुपये",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "0 2 -2.85",
-      "arrive": "pop"
-    },
-    {
-      "id": "coin10",
-      "model": "realcoin10",
-      "position": "0 0.479 -2.6",
-      "scale": "46 46 46",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.951,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.5,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              1.951,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 0
-          },
-          {
-            "t": 0.28,
-            "at": [
-              1.939,
-              0.106,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 35.1
-          },
-          {
-            "t": 0.36,
-            "at": [
-              1.869,
-              0.246,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 68.4
-          },
-          {
-            "t": 0.44,
-            "at": [
-              1.715,
-              0.414,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 99.9
-          },
-          {
-            "t": 0.52,
-            "at": [
-              1.488,
-              0.558,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 129.6
-          },
-          {
-            "t": 0.6,
-            "at": [
-              1.216,
-              0.647,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 157.5
-          },
-          {
-            "t": 0.68,
-            "at": [
-              0.936,
-              0.67,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 183.6
-          },
-          {
-            "t": 0.76,
-            "at": [
-              0.679,
-              0.635,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 207.9
-          },
-          {
-            "t": 0.84,
-            "at": [
-              0.463,
-              0.558,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 230.4
-          },
-          {
-            "t": 0.92,
-            "at": [
-              0.296,
-              0.461,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 251.1
-          },
-          {
-            "t": 1,
-            "at": [
-              0.177,
-              0.361,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 270
-          },
-          {
-            "t": 1.08,
-            "at": [
-              0.098,
-              0.269,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 287.1
-          },
-          {
-            "t": 1.16,
-            "at": [
-              0.05,
-              0.194,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 302.4
-          },
-          {
-            "t": 1.24,
-            "at": [
-              0.023,
-              0.138,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 315.9
-          },
-          {
-            "t": 1.32,
-            "at": [
-              0.009,
-              0.098,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 327.6
-          },
-          {
-            "t": 1.4,
-            "at": [
-              0.003,
-              0.074,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 337.5
-          },
-          {
-            "t": 1.48,
-            "at": [
-              0.001,
-              0.06,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 345.6
-          },
-          {
-            "t": 1.56,
-            "at": [
-              0,
-              0.053,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 351.9
-          },
-          {
-            "t": 1.64,
-            "at": [
-              0,
-              0.051,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 356.4
-          },
-          {
-            "t": 1.72,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 359.1
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 360,
-            "stop": true
-          },
-          {
-            "t": 2,
-            "at": [
-              0,
-              0.05,
-              -2.6
-            ],
-            "yaw": 0,
-            "roll": 360,
-            "stop": true,
-            "size": 0.5
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0,
-              0.161,
-              -2.6
-            ],
-            "yaw": 120,
-            "roll": 360,
-            "size": 0.63
-          },
-          {
-            "t": 2.8,
-            "at": [
-              0,
-              0.368,
-              -2.6
-            ],
-            "yaw": 240,
-            "roll": 360,
-            "size": 0.87
-          },
-          {
-            "t": 3.2,
-            "at": [
-              0,
-              0.479,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 3.8,
-            "at": [
-              0,
-              0.479,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 5.3,
-            "at": [
-              0,
-              0.479,
-              -2.6
-            ],
-            "yaw": 376,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 6.8,
-            "at": [
-              0,
-              0.479,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 8.3,
-            "at": [
-              0,
-              0.479,
-              -2.6
-            ],
-            "yaw": 344,
-            "roll": 360,
-            "size": 1
-          },
-          {
-            "t": 9.8,
-            "at": [
-              0,
-              0.479,
-              -2.6
-            ],
-            "yaw": 360,
-            "roll": 360,
-            "size": 1
-          }
-        ],
-        "loop": [
-          3.8,
-          9.8
-        ]
-      }
-    },
-    {
-      "id": "wordcoin10Part1",
+      "id": "wordcoin5Part2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "10",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#ffd24d",
-        "float": true,
+        "char": "RUPEES",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#a86400",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "-1.149 2.44 -2.9"
+      "position": "0.176 2.3 -2.2"
     },
     {
       "id": "wordcoin10",
@@ -2119,537 +170,39 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "RUPEES",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#ffd24d",
-        "float": true,
+        "char": "10",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#a86400",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0.4 2.44 -2.9"
+      "position": "-0.836 2.3 -2.2"
     },
     {
-      "id": "hindicoin10",
-      "build": "glyph",
+      "id": "wordcoin10Part2",
+      "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "दस रुपये",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "char": "RUPEES",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#a86400",
+        "float": false,
+        "shadow": false,
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2 -2.85",
-      "arrive": "pop"
-    },
-    {
-      "id": "fannote10",
-      "model": "realnote10",
-      "position": "-1.571 0.9 -3",
-      "scale": "7 7 7",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.321,
-              2.4,
-              -2.65
-            ],
-            "yaw": 13.074,
-            "pitch": -70,
-            "roll": 18,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              -1.321,
-              2.4,
-              -2.65
-            ],
-            "yaw": 13.074,
-            "pitch": -70,
-            "roll": 18
-          },
-          {
-            "t": 0.933,
-            "at": [
-              -1.771,
-              1.83,
-              -2.75
-            ],
-            "yaw": 13.074,
-            "pitch": -48,
-            "roll": -16
-          },
-          {
-            "t": 1.667,
-            "at": [
-              -1.471,
-              1.305,
-              -2.9
-            ],
-            "yaw": 13.074,
-            "pitch": -30,
-            "roll": 8
-          },
-          {
-            "t": 2.4,
-            "at": [
-              -1.571,
-              0.9,
-              -3
-            ],
-            "yaw": 13.074,
-            "pitch": -4,
-            "roll": 0,
-            "stop": true
-          },
-          {
-            "t": 2.9,
-            "at": [
-              -1.571,
-              0.9,
-              -3
-            ],
-            "yaw": 13.074,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 4.5,
-            "at": [
-              -1.571,
-              0.9,
-              -3
-            ],
-            "yaw": 23.073999999999998,
-            "pitch": -4,
-            "roll": 1.5
-          },
-          {
-            "t": 6.1,
-            "at": [
-              -1.571,
-              0.9,
-              -3
-            ],
-            "yaw": 13.074,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 7.7,
-            "at": [
-              -1.571,
-              0.9,
-              -3
-            ],
-            "yaw": 3.074,
-            "pitch": -4,
-            "roll": -1.5
-          },
-          {
-            "t": 9.3,
-            "at": [
-              -1.571,
-              0.9,
-              -3
-            ],
-            "yaw": 13.074,
-            "pitch": -4,
-            "roll": 0
-          }
-        ],
-        "loop": [
-          2.9,
-          9.3
-        ]
-      }
-    },
-    {
-      "id": "fannote20",
-      "model": "realnote20",
-      "position": "-0.589 0.9 -3",
-      "scale": "7 7 7",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.839,
-              2.4,
-              -2.65
-            ],
-            "yaw": 5.215,
-            "pitch": -70,
-            "roll": 18,
-            "stop": true
-          },
-          {
-            "t": 1.1,
-            "at": [
-              -0.839,
-              2.4,
-              -2.65
-            ],
-            "yaw": 5.215,
-            "pitch": -70,
-            "roll": 18
-          },
-          {
-            "t": 1.833,
-            "at": [
-              -0.389,
-              1.83,
-              -2.75
-            ],
-            "yaw": 5.215,
-            "pitch": -48,
-            "roll": -16
-          },
-          {
-            "t": 2.567,
-            "at": [
-              -0.689,
-              1.305,
-              -2.9
-            ],
-            "yaw": 5.215,
-            "pitch": -30,
-            "roll": 8
-          },
-          {
-            "t": 3.3,
-            "at": [
-              -0.589,
-              0.9,
-              -3
-            ],
-            "yaw": 5.215,
-            "pitch": -4,
-            "roll": 0,
-            "stop": true
-          },
-          {
-            "t": 3.8,
-            "at": [
-              -0.589,
-              0.9,
-              -3
-            ],
-            "yaw": 5.215,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 5.4,
-            "at": [
-              -0.589,
-              0.9,
-              -3
-            ],
-            "yaw": 15.215,
-            "pitch": -4,
-            "roll": 1.5
-          },
-          {
-            "t": 7,
-            "at": [
-              -0.589,
-              0.9,
-              -3
-            ],
-            "yaw": 5.215,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 8.6,
-            "at": [
-              -0.589,
-              0.9,
-              -3
-            ],
-            "yaw": -4.785,
-            "pitch": -4,
-            "roll": -1.5
-          },
-          {
-            "t": 10.2,
-            "at": [
-              -0.589,
-              0.9,
-              -3
-            ],
-            "yaw": 5.215,
-            "pitch": -4,
-            "roll": 0
-          }
-        ],
-        "loop": [
-          3.8,
-          10.2
-        ]
-      }
-    },
-    {
-      "id": "fannote50",
-      "model": "realnote50",
-      "position": "0.435 0.9 -3",
-      "scale": "7 7 7",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.685,
-              2.4,
-              -2.65
-            ],
-            "yaw": -3.871,
-            "pitch": -70,
-            "roll": 18,
-            "stop": true
-          },
-          {
-            "t": 2,
-            "at": [
-              0.685,
-              2.4,
-              -2.65
-            ],
-            "yaw": -3.871,
-            "pitch": -70,
-            "roll": 18
-          },
-          {
-            "t": 2.733,
-            "at": [
-              0.235,
-              1.83,
-              -2.75
-            ],
-            "yaw": -3.871,
-            "pitch": -48,
-            "roll": -16
-          },
-          {
-            "t": 3.467,
-            "at": [
-              0.535,
-              1.305,
-              -2.9
-            ],
-            "yaw": -3.871,
-            "pitch": -30,
-            "roll": 8
-          },
-          {
-            "t": 4.2,
-            "at": [
-              0.435,
-              0.9,
-              -3
-            ],
-            "yaw": -3.871,
-            "pitch": -4,
-            "roll": 0,
-            "stop": true
-          },
-          {
-            "t": 4.7,
-            "at": [
-              0.435,
-              0.9,
-              -3
-            ],
-            "yaw": -3.871,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0.435,
-              0.9,
-              -3
-            ],
-            "yaw": 6.129,
-            "pitch": -4,
-            "roll": 1.5
-          },
-          {
-            "t": 7.9,
-            "at": [
-              0.435,
-              0.9,
-              -3
-            ],
-            "yaw": -3.871,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 9.5,
-            "at": [
-              0.435,
-              0.9,
-              -3
-            ],
-            "yaw": -13.871,
-            "pitch": -4,
-            "roll": -1.5
-          },
-          {
-            "t": 11.1,
-            "at": [
-              0.435,
-              0.9,
-              -3
-            ],
-            "yaw": -3.871,
-            "pitch": -4,
-            "roll": 0
-          }
-        ],
-        "loop": [
-          4.7,
-          11.1
-        ]
-      }
-    },
-    {
-      "id": "fannote100",
-      "model": "realnote100",
-      "position": "1.505 0.9 -3",
-      "scale": "7 7 7",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.255,
-              2.4,
-              -2.65
-            ],
-            "yaw": -12.594,
-            "pitch": -70,
-            "roll": 18,
-            "stop": true
-          },
-          {
-            "t": 2.9,
-            "at": [
-              1.255,
-              2.4,
-              -2.65
-            ],
-            "yaw": -12.594,
-            "pitch": -70,
-            "roll": 18
-          },
-          {
-            "t": 3.633,
-            "at": [
-              1.705,
-              1.83,
-              -2.75
-            ],
-            "yaw": -12.594,
-            "pitch": -48,
-            "roll": -16
-          },
-          {
-            "t": 4.367,
-            "at": [
-              1.405,
-              1.305,
-              -2.9
-            ],
-            "yaw": -12.594,
-            "pitch": -30,
-            "roll": 8
-          },
-          {
-            "t": 5.1,
-            "at": [
-              1.505,
-              0.9,
-              -3
-            ],
-            "yaw": -12.594,
-            "pitch": -4,
-            "roll": 0,
-            "stop": true
-          },
-          {
-            "t": 5.6,
-            "at": [
-              1.505,
-              0.9,
-              -3
-            ],
-            "yaw": -12.594,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 7.2,
-            "at": [
-              1.505,
-              0.9,
-              -3
-            ],
-            "yaw": -2.5939999999999994,
-            "pitch": -4,
-            "roll": 1.5
-          },
-          {
-            "t": 8.8,
-            "at": [
-              1.505,
-              0.9,
-              -3
-            ],
-            "yaw": -12.594,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 10.4,
-            "at": [
-              1.505,
-              0.9,
-              -3
-            ],
-            "yaw": -22.594,
-            "pitch": -4,
-            "roll": -1.5
-          },
-          {
-            "t": 12,
-            "at": [
-              1.505,
-              0.9,
-              -3
-            ],
-            "yaw": -12.594,
-            "pitch": -4,
-            "roll": 0
-          }
-        ],
-        "loop": [
-          5.6,
-          12
-        ]
-      }
+      "position": "0.296 2.3 -2.2"
     },
     {
       "id": "wordNotes",
@@ -2658,172 +211,18 @@
       "castShadow": false,
       "params": {
         "char": "NOTES",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#eef2f6",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#b8420f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.44 -2.9"
-    },
-    {
-      "id": "hindiNotes",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "नोट",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "0 2 -2.85",
-      "arrive": "pop"
-    },
-    {
-      "id": "note10",
-      "model": "realnote10",
-      "position": "0 0.662 -2.6",
-      "scale": "15.5 15.5 15.5",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.3,
-              2.6,
-              -2.25
-            ],
-            "yaw": 0,
-            "pitch": -70,
-            "roll": 18,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              0.3,
-              2.6,
-              -2.25
-            ],
-            "yaw": 0,
-            "pitch": -70,
-            "roll": 18
-          },
-          {
-            "t": 1,
-            "at": [
-              -0.24,
-              1.864,
-              -2.35
-            ],
-            "yaw": 0,
-            "pitch": -48,
-            "roll": -16
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0.12,
-              1.185,
-              -2.5
-            ],
-            "yaw": 0,
-            "pitch": -30,
-            "roll": 8
-          },
-          {
-            "t": 2.6,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0,
-            "stop": true
-          },
-          {
-            "t": 3.1,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 4.7,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": 10,
-            "pitch": -4,
-            "roll": 1.5
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 7.9,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": -10,
-            "pitch": -4,
-            "roll": -1.5
-          },
-          {
-            "t": 9.5,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          }
-        ],
-        "loop": [
-          3.1,
-          9.5
-        ]
-      }
-    },
-    {
-      "id": "wordnote10Part1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "10",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e9a06a",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.149 2.44 -2.9"
+      "position": "0 2.3 -2.2"
     },
     {
       "id": "wordnote10",
@@ -2831,173 +230,39 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "RUPEES",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e9a06a",
-        "float": true,
+        "char": "10",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#8a4f1f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0.4 2.44 -2.9"
+      "position": "-0.836 2.3 -2.2"
     },
     {
-      "id": "hindinote10",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दस रुपये",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "0 2 -2.85",
-      "arrive": "pop"
-    },
-    {
-      "id": "note20",
-      "model": "realnote20",
-      "position": "0 0.662 -2.6",
-      "scale": "15.5 15.5 15.5",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.3,
-              2.6,
-              -2.25
-            ],
-            "yaw": 0,
-            "pitch": -70,
-            "roll": 18,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              0.3,
-              2.6,
-              -2.25
-            ],
-            "yaw": 0,
-            "pitch": -70,
-            "roll": 18
-          },
-          {
-            "t": 1,
-            "at": [
-              -0.24,
-              1.864,
-              -2.35
-            ],
-            "yaw": 0,
-            "pitch": -48,
-            "roll": -16
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0.12,
-              1.185,
-              -2.5
-            ],
-            "yaw": 0,
-            "pitch": -30,
-            "roll": 8
-          },
-          {
-            "t": 2.6,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0,
-            "stop": true
-          },
-          {
-            "t": 3.1,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 4.7,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": 10,
-            "pitch": -4,
-            "roll": 1.5
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 7.9,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": -10,
-            "pitch": -4,
-            "roll": -1.5
-          },
-          {
-            "t": 9.5,
-            "at": [
-              0,
-              0.662,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          }
-        ],
-        "loop": [
-          3.1,
-          9.5
-        ]
-      }
-    },
-    {
-      "id": "wordnote20Part1",
+      "id": "wordnote10Part2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "20",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e4ea6e",
-        "float": true,
+        "char": "RUPEES",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#8a4f1f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "-1.149 2.44 -2.9"
+      "position": "0.296 2.3 -2.2"
     },
     {
       "id": "wordnote20",
@@ -3005,173 +270,39 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "RUPEES",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e4ea6e",
-        "float": true,
+        "char": "20",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#5d7f10",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0.4 2.44 -2.9"
+      "position": "-0.836 2.3 -2.2"
     },
     {
-      "id": "hindinote20",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बीस रुपये",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "0 2 -2.85",
-      "arrive": "pop"
-    },
-    {
-      "id": "note50",
-      "model": "realnote50",
-      "position": "0 0.639 -2.6",
-      "scale": "15.5 15.5 15.5",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.3,
-              2.6,
-              -2.25
-            ],
-            "yaw": 0,
-            "pitch": -70,
-            "roll": 18,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              0.3,
-              2.6,
-              -2.25
-            ],
-            "yaw": 0,
-            "pitch": -70,
-            "roll": 18
-          },
-          {
-            "t": 1,
-            "at": [
-              -0.24,
-              1.855,
-              -2.35
-            ],
-            "yaw": 0,
-            "pitch": -48,
-            "roll": -16
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0.12,
-              1.168,
-              -2.5
-            ],
-            "yaw": 0,
-            "pitch": -30,
-            "roll": 8
-          },
-          {
-            "t": 2.6,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0,
-            "stop": true
-          },
-          {
-            "t": 3.1,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 4.7,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": 10,
-            "pitch": -4,
-            "roll": 1.5
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 7.9,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": -10,
-            "pitch": -4,
-            "roll": -1.5
-          },
-          {
-            "t": 9.5,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          }
-        ],
-        "loop": [
-          3.1,
-          9.5
-        ]
-      }
-    },
-    {
-      "id": "wordnote50Part1",
+      "id": "wordnote20Part2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "50",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6adcf0",
-        "float": true,
+        "char": "RUPEES",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#5d7f10",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "-1.149 2.44 -2.9"
+      "position": "0.296 2.3 -2.2"
     },
     {
       "id": "wordnote50",
@@ -3179,173 +310,39 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "RUPEES",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6adcf0",
-        "float": true,
+        "char": "50",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#1273c9",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0.4 2.44 -2.9"
+      "position": "-0.836 2.3 -2.2"
     },
     {
-      "id": "hindinote50",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पचास रुपये",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "0 2 -2.85",
-      "arrive": "pop"
-    },
-    {
-      "id": "note100",
-      "model": "realnote100",
-      "position": "0 0.639 -2.6",
-      "scale": "15.5 15.5 15.5",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.3,
-              2.6,
-              -2.25
-            ],
-            "yaw": 0,
-            "pitch": -70,
-            "roll": 18,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              0.3,
-              2.6,
-              -2.25
-            ],
-            "yaw": 0,
-            "pitch": -70,
-            "roll": 18
-          },
-          {
-            "t": 1,
-            "at": [
-              -0.24,
-              1.855,
-              -2.35
-            ],
-            "yaw": 0,
-            "pitch": -48,
-            "roll": -16
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0.12,
-              1.168,
-              -2.5
-            ],
-            "yaw": 0,
-            "pitch": -30,
-            "roll": 8
-          },
-          {
-            "t": 2.6,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0,
-            "stop": true
-          },
-          {
-            "t": 3.1,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 4.7,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": 10,
-            "pitch": -4,
-            "roll": 1.5
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          },
-          {
-            "t": 7.9,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": -10,
-            "pitch": -4,
-            "roll": -1.5
-          },
-          {
-            "t": 9.5,
-            "at": [
-              0,
-              0.639,
-              -2.6
-            ],
-            "yaw": 0,
-            "pitch": -4,
-            "roll": 0
-          }
-        ],
-        "loop": [
-          3.1,
-          9.5
-        ]
-      }
-    },
-    {
-      "id": "wordnote100Part1",
+      "id": "wordnote50Part2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "100",
-        "height": 0.34,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#cfb8f7",
-        "float": true,
+        "char": "RUPEES",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#1273c9",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "-1.085 2.44 -2.9"
+      "position": "0.296 2.3 -2.2"
     },
     {
       "id": "wordnote100",
@@ -3353,37 +350,39 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "RUPEES",
-        "height": 0.34,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#cfb8f7",
-        "float": true,
+        "char": "100",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#7440b8",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0.532 2.44 -2.9"
+      "position": "-0.836 2.3 -2.2"
     },
     {
-      "id": "hindinote100",
-      "build": "glyph",
+      "id": "wordnote100Part2",
+      "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "सौ रुपये",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "char": "RUPEES",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#7440b8",
+        "float": false,
+        "shadow": false,
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2 -2.85",
-      "arrive": "pop"
-    },
-    {
-      "id": "lollipop",
-      "model": "reallollipop",
-      "position": "-0.45 1.22 -5.45",
-      "rotation": "0 0 0",
-      "scale": "6 6 6",
-      "arrive": "pop"
+      "position": "0.414 2.3 -2.2"
     },
     {
       "id": "wordLollipop",
@@ -3392,93 +391,58 @@
       "castShadow": false,
       "params": {
         "char": "LOLLIPOP",
-        "height": 0.24,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#d6336c",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#d11f4e",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.56 -4.25"
+      "position": "1.36 2.3 -2.2"
     },
     {
-      "id": "hindiLollipop",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "लॉलीपॉप पाँच रुपये",
-        "height": 0.28,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.16 -4.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "payCoin",
-      "model": "realcoin5",
-      "position": "0.32 0.85 -0.9",
-      "scale": "16 16 16",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.32,
-              0.85,
-              -0.9
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0.32,
-              0.85,
-              -0.9
-            ],
-            "yaw": 0,
-            "arc": 0.7
-          },
-          {
-            "t": 3.6,
-            "at": [
-              0.3,
-              1.22,
-              -5.4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "arc": 0
-          }
-        ]
-      }
-    },
-    {
-      "id": "lollipopWaits",
-      "model": "reallollipop",
-      "position": "-0.45 1.22 -5.45",
-      "scale": "6 6 6"
-    },
-    {
-      "id": "wordPayPart1",
+      "id": "wordPrice",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "5",
-        "height": 0.3,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#a05a00",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#a86400",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "-0.957 2.56 -4.25"
+      "position": "0.524 2.3 -2.2"
+    },
+    {
+      "id": "wordPricePart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RUPEES",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#a86400",
+        "float": false,
+        "shadow": false,
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
+      },
+      "position": "1.536 2.3 -2.2"
     },
     {
       "id": "wordPay",
@@ -3486,101 +450,39 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "RUPEES",
-        "height": 0.3,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#a05a00",
-        "float": true,
+        "char": "5",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#a86400",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0.196 2.56 -4.25"
+      "position": "0.524 2.3 -2.2"
     },
     {
-      "id": "hindiPay",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पाँच रुपये",
-        "height": 0.28,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.16 -4.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "paidCoin",
-      "model": "realcoin5",
-      "position": "0.3 1.22 -5.4",
-      "scale": "16 16 16",
-      "contact": false
-    },
-    {
-      "id": "lollipopComes",
-      "model": "reallollipop",
-      "position": "0 0.95 -1.25",
-      "scale": "3 3 3",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.45,
-              1.22,
-              -5.45
-            ],
-            "yaw": 0,
-            "size": 2,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              -0.45,
-              1.22,
-              -5.45
-            ],
-            "yaw": 0,
-            "size": 2,
-            "arc": 1
-          },
-          {
-            "t": 3.8,
-            "at": [
-              0,
-              0.95,
-              -1.25
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ],
-        "bob": {
-          "high": 0.03,
-          "every": 2.4
-        }
-      }
-    },
-    {
-      "id": "wordThanksPart1",
+      "id": "wordPayPart2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "THANK",
-        "height": 0.27,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1f7a4d",
-        "float": true,
+        "char": "RUPEES",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#a86400",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "-0.489 2.56 -4.25"
+      "position": "1.536 2.3 -2.2"
     },
     {
       "id": "wordThanks",
@@ -3588,29 +490,39 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "YOU",
-        "height": 0.27,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1f7a4d",
-        "float": true,
+        "char": "THANK",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#b8420f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0.778 2.56 -4.25"
+      "position": "0.882 2.3 -2.2"
     },
     {
-      "id": "hindiThanks",
-      "build": "glyph",
+      "id": "wordThanksPart2",
+      "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "धन्यवाद",
-        "height": 0.28,
-        "card": "#fff3b0"
+        "char": "YOU",
+        "height": 0.26,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#b8420f",
+        "float": false,
+        "shadow": false,
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.16 -4.2",
-      "arrive": "pop"
+      "position": "2.116 2.3 -2.2"
     }
   ],
   "steps": [
@@ -3624,9 +536,7 @@
       },
       "audio": "math-lkg-indian-coins-s01.mp3",
       "show": [
-        "shopkeeper",
-        "wordHello",
-        "hindiHello"
+        "wordHello"
       ]
     },
     {
@@ -3639,14 +549,7 @@
       },
       "audio": "math-lkg-indian-coins-s02.mp3",
       "show": [
-        "shopkeeper",
-        "showcase",
-        "rowcoin1",
-        "rowcoin2",
-        "rowcoin5",
-        "rowcoin10",
-        "wordCoins",
-        "hindiCoins"
+        "wordCoins"
       ]
     },
     {
@@ -3659,12 +562,8 @@
       },
       "audio": "math-lkg-indian-coins-s03.mp3",
       "show": [
-        "shopkeeper",
-        "showcase",
-        "coin1",
-        "wordcoin1Part1",
         "wordcoin1",
-        "hindicoin1"
+        "wordcoin1Part2"
       ]
     },
     {
@@ -3677,12 +576,8 @@
       },
       "audio": "math-lkg-indian-coins-s04.mp3",
       "show": [
-        "shopkeeper",
-        "showcase",
-        "coin2",
-        "wordcoin2Part1",
         "wordcoin2",
-        "hindicoin2"
+        "wordcoin2Part2"
       ]
     },
     {
@@ -3695,12 +590,8 @@
       },
       "audio": "math-lkg-indian-coins-s05.mp3",
       "show": [
-        "shopkeeper",
-        "showcase",
-        "coin5",
-        "wordcoin5Part1",
         "wordcoin5",
-        "hindicoin5"
+        "wordcoin5Part2"
       ]
     },
     {
@@ -3713,12 +604,8 @@
       },
       "audio": "math-lkg-indian-coins-s06.mp3",
       "show": [
-        "shopkeeper",
-        "showcase",
-        "coin10",
-        "wordcoin10Part1",
         "wordcoin10",
-        "hindicoin10"
+        "wordcoin10Part2"
       ]
     },
     {
@@ -3731,14 +618,7 @@
       },
       "audio": "math-lkg-indian-coins-s07.mp3",
       "show": [
-        "shopkeeper",
-        "showcase",
-        "fannote10",
-        "fannote20",
-        "fannote50",
-        "fannote100",
-        "wordNotes",
-        "hindiNotes"
+        "wordNotes"
       ]
     },
     {
@@ -3751,12 +631,8 @@
       },
       "audio": "math-lkg-indian-coins-s08.mp3",
       "show": [
-        "shopkeeper",
-        "showcase",
-        "note10",
-        "wordnote10Part1",
         "wordnote10",
-        "hindinote10"
+        "wordnote10Part2"
       ]
     },
     {
@@ -3769,12 +645,8 @@
       },
       "audio": "math-lkg-indian-coins-s09.mp3",
       "show": [
-        "shopkeeper",
-        "showcase",
-        "note20",
-        "wordnote20Part1",
         "wordnote20",
-        "hindinote20"
+        "wordnote20Part2"
       ]
     },
     {
@@ -3787,12 +659,8 @@
       },
       "audio": "math-lkg-indian-coins-s10.mp3",
       "show": [
-        "shopkeeper",
-        "showcase",
-        "note50",
-        "wordnote50Part1",
         "wordnote50",
-        "hindinote50"
+        "wordnote50Part2"
       ]
     },
     {
@@ -3805,12 +673,8 @@
       },
       "audio": "math-lkg-indian-coins-s11.mp3",
       "show": [
-        "shopkeeper",
-        "showcase",
-        "note100",
-        "wordnote100Part1",
         "wordnote100",
-        "hindinote100"
+        "wordnote100Part2"
       ]
     },
     {
@@ -3823,10 +687,9 @@
       },
       "audio": "math-lkg-indian-coins-s12.mp3",
       "show": [
-        "shopkeeper",
-        "lollipop",
         "wordLollipop",
-        "hindiLollipop"
+        "wordPrice",
+        "wordPricePart2"
       ]
     },
     {
@@ -3839,12 +702,8 @@
       },
       "audio": "math-lkg-indian-coins-s13.mp3",
       "show": [
-        "shopkeeper",
-        "payCoin",
-        "lollipopWaits",
-        "wordPayPart1",
         "wordPay",
-        "hindiPay"
+        "wordPayPart2"
       ]
     },
     {
@@ -3857,12 +716,8 @@
       },
       "audio": "math-lkg-indian-coins-s14.mp3",
       "show": [
-        "shopkeeper",
-        "paidCoin",
-        "lollipopComes",
-        "wordThanksPart1",
         "wordThanks",
-        "hindiThanks"
+        "wordThanksPart2"
       ]
     }
   ]

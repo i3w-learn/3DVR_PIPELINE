@@ -95,15 +95,18 @@ function coinDesign(coin, fill, S = 1024) {
     beads.push(`<circle cx="${c + Math.cos(a) * S * 0.455}" cy="${c + Math.sin(a) * S * 0.455}" r="${S * 0.011}" fill="${fill}"/>`);
   }
   const big = coin.value.length > 1 ? S * 0.36 : S * 0.42;
-  const rupee = S * 0.0021;
+  // The sign is small and stands clear over the number: any nearer, its long tail and the number read as one strange shape.
+  // On the ₹10 both stand inside the silver middle, so there it starts lower and the number stands a little lower too.
+  const two = coin.value.length > 1;
+  const rupee = S * 0.0014, sign = S * (two ? 0.185 : 0.127), foot = two ? S * 0.02 : 0;
   return `
     <circle cx="${c}" cy="${c}" r="${S * 0.492}" fill="none" stroke="${fill}" stroke-width="${S * 0.022}"/>
     ${beads.join('')}
     <defs><path id="edge" d="M ${c - S * 0.37} ${c} A ${S * 0.37} ${S * 0.37} 0 0 1 ${c + S * 0.37} ${c}"/></defs>
     <text font-family="${HINDI}" font-weight="700" font-size="${S * 0.075}" fill="${fill}"><textPath href="#edge" startOffset="18%" text-anchor="middle">भारत</textPath></text>
     <text font-family="${FONT}" font-weight="700" font-size="${S * 0.07}" letter-spacing="${S * 0.006}" fill="${fill}"><textPath href="#edge" startOffset="82%" text-anchor="middle">INDIA</textPath></text>
-    <g transform="translate(${c - 30 * rupee * 1.0} ${S * 0.17}) scale(${rupee})"><path d="${RUPEE}" stroke="${fill}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
-    <text x="${c}" y="${c + big * 0.3}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${big}" fill="${fill}">${coin.value}</text>
+    <g transform="translate(${c - 30 * rupee} ${sign}) scale(${rupee})"><path d="${RUPEE}" stroke="${fill}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <text x="${c}" y="${c + big * 0.3 + foot}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${big}" fill="${fill}">${coin.value}</text>
     ${grain(c, S * 0.79, S * 0.2, fill)}
     <text x="${c}" y="${S * 0.915}" text-anchor="middle" font-family="${FONT}" font-weight="700" font-size="${S * 0.045}" fill="${fill}">2019</text>`;
 }
