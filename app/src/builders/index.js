@@ -234,3 +234,4 @@ import './hundredpath.js';
 import './ginomilao.js';
 import './aadatplay.js';
 import './hareplay.js';
+import './ghadichuha.js';
