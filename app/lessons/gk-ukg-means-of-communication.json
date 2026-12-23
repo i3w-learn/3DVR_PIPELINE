@@ -1,312 +1,17 @@
 {
   "id": "gk-ukg-means-of-communication",
   "template": "identify",
-  "stage": "mohallagali",
-  "notes": "The means of communication, in a lane of an old town (app/stages/mohallagali.json), each one somebody USING it. \"Hello kids!\": a girl and a boy wave. Then: the girl walks to the red post box with a letter and drops it in; a woman at the phone booth lifts the handset to her ear and talks; a boy strolls across the lane with a mobile at his ear, talking; grandmother on the charpai turns the radio's knob and notes of music float up out of it while she sways; two children on a mat watch a cartoon on the television, and point and laugh; grandmother reads the newspaper, held open in both hands; a girl types an email on the computer and clicks send, and the letter flies off the screen and a tick comes up; two friends talk face to face, one talking while the other nods, by turns; and all five wave goodbye. The name of each hangs over its corner of the lane in solid letters, with its Hindi on a card under it. What the people do on each step is `acts` in app/stages/mohallagali.json (\"hello letter telephone mobile radio television newspaper computer talk bye\"); they are app/src/builders/commlife.js. Words, layout and the place all come from tools/build/communication.js: change them there.",
-  "budget": {
-    "distinctProps": 16,
-    "why": "Fifteen different models stand in the lane (the post box, the charpai, the radio, the television, four kinds of house, a yard wall, a street light, a neem, a bicycle, a pot and two plants) where a place is allowed four: the lesson is the things themselves, and a lane is known by its houses. The heaviest is the neem tree; the houses are one to two thousand triangles each. Not in the checker's sum, because they are built and not placed: the five people (about 6,000 triangles each; a page shows one to five of them), the phone booth, stool, cabinet, mat, table and computer (one mesh), the telephone, and what is held."
-  },
+  "stage": "sandeshmanch",
+  "notes": "The means of communication as one small play on a plain pale blue page (app/stages/sandeshmanch.json): one low stand, a child, the grandmother who lives with her, and Nani, who lives far away in a little house on a hill at the right. The child has drawn a flower for Nani, and every way of sending news carries it. Letter: she writes it, folds it, drops it in the red post box, and the postman rides up the road with it to Nani. Telephone: she lifts the receiver, Nani picks up hers, and they wave. Mobile: out of her pocket, and she talks while she walks. Radio: Grandma turns the knob, notes float out and the child dances; at \"news\" both lean in and listen. Television: a newsreader, a storybook castle, a cartoon cat. Newspaper: the sun comes up, Grandma puts on her glasses and opens the paper, the child peeps over it. Computer: the child types, the letter comes out of the screen and is on Nani's in a blink. Talking: Nani walks in, big and near; they talk face to face, hug, and she is given the drawing. Last, the seven stand in a row and each lights and hops as it is named. What happens is app/src/builders/sandeshnatak.js (with sandesh-folk.js and sandesh-things.js); the words, and when the voice says each thing in each language (WHEN), come from tools/build/communication.js: change them there.",
   "objects": [
     {
-      "id": "wordHello",
-      "build": "letter3d",
+      "id": "sandeshPlay",
+      "build": "sandeshnatak",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "COMMUNICATION",
-        "height": 0.21,
-        "depth": 0.06,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "plan": "{\"steps\":[{\"act\":\"hello\",\"word\":\"COMMUNICATION\",\"hindi\":\"संचार के साधन\",\"color\":\"#6b3fb0\",\"at\":{\"en\":{\"send\":2.8,\"means\":5.9,\"word\":6.2},\"hi\":{\"send\":4.6,\"means\":8.1,\"word\":8.6},\"mr\":{\"send\":4.5,\"means\":9.2,\"word\":9.5},\"or\":{\"send\":5,\"means\":9.3,\"word\":9.7}}},{\"act\":\"letter\",\"word\":\"LETTER\",\"hindi\":\"पत्र\",\"color\":\"#d6336c\",\"at\":{\"en\":{\"drop\":2.2,\"postman\":3.75,\"word\":1.2},\"hi\":{\"drop\":2.6,\"postman\":4.35,\"word\":0.6},\"mr\":{\"drop\":2.2,\"postman\":4.35,\"word\":0.4},\"or\":{\"drop\":2.2,\"postman\":3.75,\"word\":0.6}}},{\"act\":\"telephone\",\"word\":\"TELEPHONE\",\"hindi\":\"टेलीफ़ोन\",\"color\":\"#d2321f\",\"at\":{\"en\":{\"lift\":0.8,\"talk\":1.6,\"far\":2.5,\"hello\":3.85,\"word\":0.7},\"hi\":{\"lift\":0.6,\"talk\":2.5,\"far\":1.4,\"hello\":4.7,\"word\":0.35},\"mr\":{\"lift\":0.6,\"talk\":2.4,\"far\":1.6,\"hello\":3.95,\"word\":0.3},\"or\":{\"lift\":0.8,\"talk\":3.2,\"far\":1.8,\"hello\":5.65,\"word\":0.4}}},{\"act\":\"mobile\",\"word\":\"MOBILE\",\"hindi\":\"मोबाइल फ़ोन\",\"color\":\"#2563c9\",\"at\":{\"en\":{\"every\":1.95,\"walk\":3.35,\"word\":0.5},\"hi\":{\"every\":2.3,\"walk\":4,\"word\":0.35},\"mr\":{\"every\":2.1,\"walk\":3.75,\"word\":0.3},\"or\":{\"every\":1.9,\"walk\":3.8,\"word\":0.4}}},{\"act\":\"radio\",\"word\":\"RADIO\",\"hindi\":\"रेडियो\",\"color\":\"#d9620c\",\"at\":{\"en\":{\"on\":0.95,\"songs\":2.95,\"news\":3.75,\"word\":1.4},\"hi\":{\"on\":1.2,\"songs\":3.2,\"news\":4,\"word\":0.95},\"mr\":{\"on\":1,\"songs\":3.55,\"news\":4.6,\"word\":0.55},\"or\":{\"on\":1.5,\"songs\":3.9,\"news\":4.75,\"word\":1.25}}},{\"act\":\"television\",\"word\":\"TELEVISION\",\"hindi\":\"टेलीविज़न\",\"color\":\"#6b46c1\",\"at\":{\"en\":{\"on\":0.9,\"news\":2.95,\"stories\":4.1,\"cartoons\":4.8,\"word\":0.9},\"hi\":{\"on\":0.4,\"news\":1.4,\"stories\":2.25,\"cartoons\":3.2,\"word\":0.35},\"mr\":{\"on\":0.3,\"news\":1.4,\"stories\":2.35,\"cartoons\":3.2,\"word\":0.3},\"or\":{\"on\":0.5,\"news\":2.1,\"stories\":2.9,\"cartoons\":3.8,\"word\":0.4}}},{\"act\":\"newspaper\",\"word\":\"NEWSPAPER\",\"hindi\":\"अख़बार\",\"color\":\"#3b4a63\",\"at\":{\"en\":{\"sun\":0.45,\"glasses\":1.4,\"paper\":2.2,\"word\":3},\"hi\":{\"sun\":0.4,\"glasses\":1.2,\"paper\":1.9,\"word\":1.9},\"mr\":{\"sun\":0.6,\"glasses\":1.4,\"paper\":2.15,\"word\":2.2},\"or\":{\"sun\":1.2,\"glasses\":2.1,\"paper\":2.75,\"word\":2.8}}},{\"act\":\"computer\",\"word\":\"COMPUTER\",\"hindi\":\"कंप्यूटर\",\"color\":\"#0b8288\",\"at\":{\"en\":{\"write\":1.5,\"send\":3.2,\"reach\":4.7,\"word\":0.8},\"hi\":{\"write\":1.3,\"send\":2.4,\"reach\":4.6,\"word\":0.4},\"mr\":{\"write\":1.5,\"send\":2.1,\"reach\":3,\"word\":0.4},\"or\":{\"write\":1.6,\"send\":3.1,\"reach\":5.9,\"word\":0.4}}},{\"act\":\"talk\",\"word\":\"TALKING\",\"hindi\":\"बातचीत\",\"color\":\"#a82f94\",\"at\":{\"en\":{\"face\":3.7,\"word\":2.5},\"hi\":{\"face\":3.2,\"word\":4.9},\"mr\":{\"face\":2.95,\"word\":4.6},\"or\":{\"face\":3.1,\"word\":4.7}}},{\"act\":\"bye\",\"word\":\"COMMUNICATION\",\"hindi\":\"संचार के साधन\",\"color\":\"#6b3fb0\",\"at\":{\"en\":{\"names\":[0.45,1.05,1.7,2.5,3,3.75,4.75],\"means\":5.9,\"word\":6.1},\"hi\":{\"names\":[0.3,0.85,1.5,2.15,2.85,3.75,4.45],\"means\":5.3,\"word\":6.1},\"mr\":{\"names\":[0.2,0.9,1.8,2.7,3.7,4.65,5.9],\"means\":7,\"word\":7.5},\"or\":{\"names\":[0.3,0.85,1.75,2.7,3.55,4.5,5.7],\"means\":6.9,\"word\":7.4}}}]}"
       },
-      "position": "0 2.9 -3.9"
-    },
-    {
-      "id": "hindiHello",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "संचार के साधन",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.44 -3.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordLetter",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LETTER",
-        "height": 0.37,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#d6336c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.75 2.9 -3.9"
-    },
-    {
-      "id": "hindiLetter",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पत्र",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "-1.75 2.44 -3.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordTelephone",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TELEPHONE",
-        "height": 0.21,
-        "depth": 0.06,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.85 2.9 -3.9"
-    },
-    {
-      "id": "hindiTelephone",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "टेलीफ़ोन",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0.85 2.44 -3.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordMobile",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "MOBILE",
-        "height": 0.34,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.9 -3.9"
-    },
-    {
-      "id": "hindiMobile",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मोबाइल फ़ोन",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.44 -3.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordRadio",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RADIO",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#9c3d10",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-2 3.45 -5.9"
-    },
-    {
-      "id": "hindiRadio",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "रेडियो",
-        "height": 0.38,
-        "card": "#fff3b0"
-      },
-      "position": "-2 2.97 -5.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordTelevision",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TELEVISION",
-        "height": 0.32,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#0f7f86",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.2 3.45 -5.9"
-    },
-    {
-      "id": "hindiTelevision",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "टेलीविज़न",
-        "height": 0.38,
-        "card": "#fff3b0"
-      },
-      "position": "1.2 2.97 -5.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordNewspaper",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "NEWSPAPER",
-        "height": 0.32,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#5a4a9c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-2 3.45 -5.9"
-    },
-    {
-      "id": "hindiNewspaper",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "अख़बार",
-        "height": 0.38,
-        "card": "#fff3b0"
-      },
-      "position": "-2 2.97 -5.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordComputer",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "COMPUTER",
-        "height": 0.36,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#0f8a32",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.2 3.45 -5.9"
-    },
-    {
-      "id": "hindiComputer",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कंप्यूटर",
-        "height": 0.38,
-        "card": "#fff3b0"
-      },
-      "position": "0.2 2.97 -5.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordTalk",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TALKING",
-        "height": 0.3,
-        "depth": 0.08,
-        "drop": 3,
-        "color": "#d99a00",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.9 -3.9"
-    },
-    {
-      "id": "hindiTalk",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बातचीत",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.44 -3.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBye",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "COMMUNICATION",
-        "height": 0.21,
-        "depth": 0.06,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.9 -3.9"
-    },
-    {
-      "id": "hindiBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "संचार के साधन",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.44 -3.9",
-      "arrive": "pop"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -320,8 +25,7 @@
       },
       "audio": "gk-ukg-means-of-communication-s01.mp3",
       "show": [
-        "wordHello",
-        "hindiHello"
+        "sandeshPlay"
       ]
     },
     {
@@ -334,8 +38,7 @@
       },
       "audio": "gk-ukg-means-of-communication-s02.mp3",
       "show": [
-        "wordLetter",
-        "hindiLetter"
+        "sandeshPlay"
       ]
     },
     {
@@ -348,8 +51,7 @@
       },
       "audio": "gk-ukg-means-of-communication-s03.mp3",
       "show": [
-        "wordTelephone",
-        "hindiTelephone"
+        "sandeshPlay"
       ]
     },
     {
@@ -362,8 +64,7 @@
       },
       "audio": "gk-ukg-means-of-communication-s04.mp3",
       "show": [
-        "wordMobile",
-        "hindiMobile"
+        "sandeshPlay"
       ]
     },
     {
@@ -376,10 +77,8 @@
       },
       "audio": "gk-ukg-means-of-communication-s05.mp3",
       "show": [
-        "wordRadio",
-        "hindiRadio"
-      ],
-      "stand": "-1.5 0 -2"
+        "sandeshPlay"
+      ]
     },
     {
       "duration": 11500,
@@ -391,10 +90,8 @@
       },
       "audio": "gk-ukg-means-of-communication-s06.mp3",
       "show": [
-        "wordTelevision",
-        "hindiTelevision"
-      ],
-      "stand": "1.3 0 -1.9"
+        "sandeshPlay"
+      ]
     },
     {
       "duration": 9500,
@@ -406,10 +103,8 @@
       },
       "audio": "gk-ukg-means-of-communication-s07.mp3",
       "show": [
-        "wordNewspaper",
-        "hindiNewspaper"
-      ],
-      "stand": "-1.5 0 -2"
+        "sandeshPlay"
+      ]
     },
     {
       "duration": 10500,
@@ -421,10 +116,8 @@
       },
       "audio": "gk-ukg-means-of-communication-s08.mp3",
       "show": [
-        "wordComputer",
-        "hindiComputer"
-      ],
-      "stand": "0.2 0 -1.8"
+        "sandeshPlay"
+      ]
     },
     {
       "duration": 9500,
@@ -436,8 +129,7 @@
       },
       "audio": "gk-ukg-means-of-communication-s09.mp3",
       "show": [
-        "wordTalk",
-        "hindiTalk"
+        "sandeshPlay"
       ]
     },
     {
@@ -450,8 +142,7 @@
       },
       "audio": "gk-ukg-means-of-communication-s10.mp3",
       "show": [
-        "wordBye",
-        "hindiBye"
+        "sandeshPlay"
       ]
     }
   ]
