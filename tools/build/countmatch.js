@@ -77,7 +77,7 @@ const lesson = {
   stage: STAGE,
   notes:
     'Count and match, one for one, as a little play on a plain mint page (app/src/builders/ginomilao.js). The partner itself always goes to its partner, and the two of a pair wear one colour: ' +
-    'three cups land on three saucers; a fourth cup comes and the place under it is bare ("one more"); three children sit down on three chairs; three birds settle in three nests; three dogs each take a bone. ' +
+    'three cups land on three saucers; a fourth cup comes and it has no saucer ("one more"): the 4 stands over the four cups, the 3 in front of the three saucers; three children sit down on three chairs; three birds settle in three nests; three dogs each take a bone. ' +
     'A small number stands over each pair as it is made. Then three apples and five samosas are counted, three number cards are shown, and the right one comes forward to stand beside them. ' +
     'At the end the child claps, the cups find their saucers once more, and two shoes go on two bare feet. ' +
     'Covers the sheet\'s Nursery Maths "One-to-one matching" and LKG Maths "Count and match". ' +

@@ -24,7 +24,7 @@ import { loadOutlines } from './letter3d.js';
 import { lessonSeconds, stepNumber, stepSeconds } from './lesson-seconds.js';
 import { ACTS, SAID } from './ginomilao-plan.js';
 import { hindiWord, level, roundedRect, softDot, solidText } from './ginomilao-signs.js';
-import { NEST_SEAT, SEAT, gaze, look, makeApple, makeBare, makeBone, makeCard, makeChair, makeCup, makeNest, makeSamosa, makeSaucer, mix, quiet, shoeParts, solid } from './ginomilao-things.js';
+import { NEST_SEAT, SEAT, gaze, look, makeApple, makeBone, makeCard, makeChair, makeCup, makeNest, makeSamosa, makeSaucer, mix, quiet, shoeParts, solid } from './ginomilao-things.js';
 import { BOTTOM, HIP, LEG, armPose, makeBird, makeChild, makeDog, poseBird, poseDog, reach, restChild, stride } from './ginomilao-folk.js';
 
 const clamp01 = (k) => (k < 0 ? 0 : k > 1 ? 1 : k);
@@ -49,6 +49,8 @@ const ripple = (t, from, to, i, n) => {
 const TOP = 0.5;
 const STAND = { half: 2.15, front: -1.2, back: -3.2, round: 0.7 };
 const RISER = { top: 1.2, half: 1.3, front: -2.5, back: -3.0, round: 0.2 };
+/** The long low step the four cups stand on, so that the number of the saucers has room in front of them. */
+const STEP = { top: 0.8, half: 1.66, front: -1.8, back: -2.7, round: 0.2 };
 const ROUND = { r: 2.6, y: 1.45, z: -3.7 };
 /** The one place for words. */
 const WORD = { x: 0, y: 2.55, z: -2.9, tall: 0.29, hindi: 0.2, drop: 0.36 };
@@ -56,6 +58,8 @@ const NUMBER = '#2b3a9c', WORDS = '#d12f63';
 
 const RED = '#f0483e', YELLOW = '#ffbe1a', BLUE = '#2f86e8', GREEN = '#35b25e';
 const PAIR = [RED, YELLOW, BLUE, GREEN];
+/** The chairs: each its child's colour, but deeper, so lap and seat stay two things. */
+const SEATS = ['#b01c22', '#d98200', '#1554a8'];
 const HERO = { cloth: '#8a4fd3', frock: true, kind: 'bunches', skin: '#d99a6c', hair: '#24140f', bare: true, shoe: '#f0483e' };
 const KIDS = [
   { cloth: RED, frock: false, kind: 'short', skin: '#e2a97e', hair: '#4a2a18' },
@@ -93,11 +97,12 @@ AFRAME.registerComponent('ginomilao', {
 
     const base = solid(level({ ...STAND, high: TOP, top: '#fff1d8', side: '#f3d3ac' }), false);
     this.riser = solid(level({ ...RISER, high: RISER.top, top: '#fff8ea', side: '#fbe6c8' }), false);
+    this.step = solid(level({ ...STEP, high: STEP.top, top: '#fff8ea', side: '#fbe6c8' }), false);
     this.block = solid([
       { geometry: new THREE.CylinderGeometry(0.56, 0.58, 0.2, 48), matrix: new THREE.Matrix4().makeTranslation(0, 0.1, 0), color: '#fbdcae', shade: [0.93, 1.02] },
       { geometry: new THREE.CircleGeometry(0.55, 48).rotateX(-Math.PI / 2), matrix: new THREE.Matrix4().makeTranslation(0, 0.202, 0), color: '#fff3dc', shade: [1, 1] },
     ], false);
-    for (const m of [base, this.riser, this.block]) { quiet(m, false, true); root.add(m); }
+    for (const m of [base, this.riser, this.step, this.block]) { quiet(m, false, true); root.add(m); }
     this.round = quiet(new THREE.Mesh(new THREE.CircleGeometry(ROUND.r, 72), new THREE.MeshBasicMaterial({ color: '#f1fbf5', fog: false, toneMapped: false })));
     this.round.position.set(0, ROUND.y, ROUND.z);
     root.add(this.round);
@@ -107,7 +112,7 @@ AFRAME.registerComponent('ginomilao', {
     const each = (n, make) => Array.from({ length: n }, (_, i) => keep(make(i)));
     this.saucers = each(3, (i) => makeSaucer(PAIR[i]));
     this.cups = each(4, (i) => makeCup(PAIR[i]));
-    this.chairs = each(3, (i) => makeChair(PAIR[i]));
+    this.chairs = each(3, (i) => makeChair(SEATS[i]));
     this.kids = each(3, (i) => makeChild(KIDS[i]));
     this.hero = keep(makeChild(HERO));
     this.nests = each(3, () => makeNest());
@@ -117,8 +122,6 @@ AFRAME.registerComponent('ginomilao', {
     this.apples = each(3, () => makeApple());
     this.samosas = each(5, () => makeSamosa());
     this.shoes = each(2, () => { const group = new THREE.Group(); group.add(solid(shoeParts(HERO.shoe))); return { group }; });
-    this.bare = makeBare();
-    root.add(this.bare);
 
     this.lights = Array.from({ length: 6 }, () => {
       const l = quiet(new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot(), color: '#ffe15a', transparent: true, depthWrite: false, fog: false, toneMapped: false })));
@@ -178,8 +181,9 @@ AFRAME.registerComponent('ginomilao', {
     d.position.set(x, y, z);
     d.scale.setScalar(Math.max(0.001, s));
   },
-  word(key, size) {
+  word(key, size, y = WORD.y) {
     const s = size * this.stay;
+    this.words[key].position.y = y;
     this.words[key].visible = s > 0.01;
     this.words[key].scale.setScalar(Math.max(0.001, s));
   },
@@ -226,8 +230,7 @@ AFRAME.registerComponent('ginomilao', {
     this.kids.forEach((w, i) => restChild(w, T, i)); restChild(this.hero, T, 3);
     for (const s of this.hero.shoes) s.visible = false;
     for (const list of [this.lights, this.pools, this.stars, Object.values(this.digits), Object.values(this.words)]) for (const o of list) o.visible = false;
-    this.bare.visible = false;
-    this.riser.visible = this.block.visible = false;
+    this.riser.visible = this.step.visible = this.block.visible = false;
     // The things of one step slip away just before the next brings its own. (The three pairs of cups stay: the next step needs them.)
     this.stay = act === 'cups' || act === 'bye' ? 1 : 1 - during(t, long - 0.38, long + 1, 0.3);
 
@@ -299,9 +302,9 @@ AFRAME.registerComponent('ginomilao', {
     this.chime(t, land, sx, TOP + 0.55, z + 0.1, 0.72);
   },
 
-  /** Where the row of cups stands: `k` 0 as three pairs, 1 with room for a fourth and the number 3. */
+  /** Where the row of cups stands: `k` 0 as three pairs, 1 moved up on the long step with room for a fourth. */
   cupPlace(i, k) {
-    const three = [(i - 1) * 1.02, -1.92, 1.17], four = [[-0.9, -0.13, 0.64, 1.44][i], -2.15, 0.95];
+    const three = [(i - 1) * 1.02, -1.92, 1.17], four = [[-1.21, -0.41, 0.39, 1.22][i], -2.2, 0.95];
     return three.map((v, n) => lerp(v, four[n], k));
   },
 
@@ -325,7 +328,9 @@ AFRAME.registerComponent('ginomilao', {
   },
 
   actOneMore(t, T, [four, three, oh, none, more], long) {
-    const k = ramp(t, 0, 0.65);
+    const k = ramp(t, 0, 0.65), rise = k * smooth(this.stay), floor = lerp(TOP, STEP.top, rise);
+    this.step.visible = rise > 0.01;
+    this.step.position.y = (rise - 1) * (STEP.top - TOP + 0.01);
     const lift = during(t, three - 0.15, oh - 0.05, 0.25);
     const sad = during(t, oh, more - 0.1, 0.2), glad = ramp(t, more - 0.1, more + 0.3);
     const come = clamp01((t - Math.max(0.05, four - 0.5)) / 0.6);
@@ -334,23 +339,23 @@ AFRAME.registerComponent('ginomilao', {
       const mine = hump(t, Math.max(four + 0.12, 0.7) + i * 0.13, 0.36) * 0.1;
       if (i < 3) {
         const hop = 0.09 * hump(t, three + 0.12 + i * 0.16, 0.36);
-        this.put(this.saucers[i], x, TOP + hop, z, S);
+        this.put(this.saucers[i], x, floor + hop, z, S);
         this.saucers[i].face.group.visible = false;
-        this.put(cup, x, TOP + 0.034 * S + mine + 0.2 * lift, z, S);
+        this.put(cup, x, floor + 0.034 * S + mine + 0.13 * lift, z, S);
         // The saucers are in the light; then the three cups look at the one that has none.
         const pool = this.pools[i];
         pool.visible = lift > 0.02;
-        pool.position.set(x, TOP + 0.006, z);
+        pool.position.set(x, floor + 0.006, z);
         pool.scale.set(1.3, 1, 1.3);
         pool.material.opacity = lift;
         if (lift > 0.3) gaze(cup.face, 0, -1);
         if (sad > 0.3) gaze(cup.face, 1, 0);
         if (glad > 0.5) { gaze(cup.face, 1, 0.5); }
-        this.digit(i + 1, lerp((i - 1) * 1.02, x, k), TOP + 0.98, z, 0.38, 1 - ramp(t, 0.05, 0.3));
+        this.digit(i + 1, lerp((i - 1) * 1.02, x, k), floor + 0.98, z, 0.38, 1 - ramp(t, 0.05, 0.3));
       } else if (come > 0) {
-        const up = 0.34 * ramp(t, oh, oh + 0.35) + 0.16 * glad + 0.02 * Math.sin(T * 3) * ramp(t, oh, oh + 0.35);
+        const up = 0.24 * ramp(t, oh, oh + 0.35) + 0.1 * glad + 0.02 * Math.sin(T * 3) * ramp(t, oh, oh + 0.35);
         const hop = 0.1 * glad * Math.abs(Math.sin((t - more) * 3.4)) * during(t, more, long - 1, 0.4);
-        this.put(cup, lerp(3.4, x, smooth(come)), TOP + 0.4 * Math.sin(Math.PI * come) * (come < 1 ? 1 : 0) + mine + up + hop, z, S * (1 + 0.1 * glad));
+        this.put(cup, lerp(3.4, x, smooth(come)), floor + 0.4 * Math.sin(Math.PI * come) * (come < 1 ? 1 : 0) + mine + up + hop, z, S * (1 + 0.1 * glad));
         const side = t < none + 0.15 ? 0 : t < none + 0.75 ? -1 : t < none + 1.35 ? 1 : 0;
         if (sad > 0.3) {
           look(cup.face, 'open', 'oh');
@@ -359,16 +364,13 @@ AFRAME.registerComponent('ginomilao', {
         const turn = 0.45 * (during(t, none + 0.7, none + 1.35, 0.2) - during(t, none + 0.1, none + 0.8, 0.2));
         cup.body.rotation.set((side ? 0.05 : 0.3) * sad, turn, 0.05 * sad * Math.sin(T * 2.5));
         if (glad > 0.5) look(cup.face, (T % 3.4) < 0.12 ? 'shut' : 'open', 'laugh');
-        this.light(4, x, TOP + 0.34 + up + hop, z - 0.3, 1.7, glad);
-        for (const m of cup.body.children) m.castShadow = up < 0.02;
-        this.bare.visible = this.stay > 0.5 && come >= 1;
-        this.bare.position.set(x, TOP + 0.004, z);
-        this.bare.scale.setScalar(pop(t, Math.max(four + 0.2, oh - 0.3), 0.3) || 0.001);
+        this.light(4, x, floor + 0.34 + up + hop, z - 0.3, 1.7, glad);
       }
     }
-    this.digit(4, 0.26, TOP + 1.02, -2.15, 0.46, pop(t, four, 0.3) * (1 + 0.12 * hump(t, four + 0.35, 0.4)));
-    this.digit(3, -1.55, TOP + 0.25, -2.1, 0.46, pop(t, three, 0.3) * (1 + 0.12 * hump(t, three + 0.4, 0.4)));
-    this.word('more', pop(t, more - 0.1) * (1 + 0.06 * hump(t, more + 0.4, 0.5)));
+    // 4 over the middle of the four cups; 3 on the stand in front of the middle of the three saucers.
+    this.digit(4, 0, floor + 0.93, -2.2, 0.4, pop(t, four, 0.3) * (1 + 0.12 * hump(t, four + 0.35, 0.4)));
+    this.digit(3, -0.41 * (1.6 / 2.2), TOP + 0.155, -1.6, 0.3, pop(t, three, 0.3) * (1 + 0.12 * hump(t, three + 0.4, 0.4)));
+    this.word('more', pop(t, more - 0.1) * (1 + 0.06 * hump(t, more + 0.4, 0.5)), WORD.y + 0.24);
   },
 
   actChairs(t, T, at, long) {
@@ -457,8 +459,8 @@ AFRAME.registerComponent('ginomilao', {
   /** Count a row, then find its number among three cards. */
   actCount(t, T, at, long, row, cards) {
     const n = row.length, [all, which, here, number] = at.slice(n), five = n === 5;
-    const z0 = -1.85, z1 = -2.12, S0 = five ? 1.07 : 1.18, S1 = five ? 0.9 : 1.1;
-    const wide0 = five ? 0.65 : 0.95, wide1 = five ? 0.55 : 0.8, left = five ? -1.48 : -1.3, spot = five ? 1.34 : 1.2;
+    const z0 = -1.85, z1 = -2.12, S0 = five ? 1.07 : 1.18, S1 = five ? 1.13 : 1.1;
+    const wide0 = five ? 0.65 : 0.95, wide1 = five ? 0.665 : 0.8, left = five ? -1.75 : -1.3, spot = five ? 1.69 : 1.2;
     const k = ramp(t, which - 0.35, which + 0.25), z = lerp(z0, z1, k), S = lerp(S0, S1, k);
     const home = here + 0.62, glad = ramp(t, home, home + 0.25);
     row.forEach((o, i) => {
@@ -489,7 +491,7 @@ AFRAME.registerComponent('ginomilao', {
         const j = clamp01((t - here + 0.02) / 0.62), s = smooth(j);
         const again = ripple(t, number + 1.5, long - 1, n - 1, n);
         const hop = 0.12 * hump(t, number + 0.02, 0.45) + 0.05 * again;
-        this.put(card, lerp(bx, spot, s), lerp(TOP + rise * (RISER.top - TOP), TOP, s) + 0.32 * Math.sin(Math.PI * j) + hop, lerp(-2.7, z1 + 0.06, s), lerp(size, five ? 0.86 : 0.98, s));
+        this.put(card, lerp(bx, spot, s), lerp(TOP + rise * (RISER.top - TOP), TOP, s) + (five ? 0.62 : 0.32) * Math.sin(Math.PI * j) + hop, lerp(-2.7, z1 + 0.06, s), lerp(size, five ? 0.8 : 0.98, s));
         this.light(5, spot, TOP + 0.5, z1 - 0.15, 1.7, 0.85 * glad);
       } else this.put(card, bx, TOP + rise * (RISER.top - TOP), -2.7, size * (1 - ramp(t, here + 0.1, here + 0.45)));
       card.group.rotation.z = tilt * (t < here ? 1 : 0);
@@ -500,7 +502,7 @@ AFRAME.registerComponent('ginomilao', {
   actBye(t, T, [well, count, match, shoes, foot]) {
     const { hero } = this, z = -2.12, clear = shoes - 0.65;
     /* First the child claps, and the three cups find their saucers again. */
-    const here = this.come(hero, -1.12, z, -1, t, 0, 0.85, 1.08);
+    const here = this.come(hero, -1.12, z, -1, t, 0, 0.85, 1.25);
     for (let i = 0; i < 3; i += 1) {
       const x = -0.08 + i * 0.8, S = 0.95, out = 1 - ramp(t, clear, clear + 0.35);
       const say = count + 0.05 + i * 0.27, land = Math.max(match + 0.45 + i * 0.5, say + 0.6);
@@ -521,12 +523,12 @@ AFRAME.registerComponent('ginomilao', {
     const see = during(t, count, clear, 0.25);
     gaze(hero.face, see, -0.2 * see); hero.head.rotation.y = 0.4 * see;
 
-    /* Then the block comes up in the middle, big and near, and the two bare feet get their shoes. */
-    const go = clamp01((t - clear) / 0.75), S = lerp(1.08, 1.2, smooth(go)), zb = lerp(z, -1.72, smooth(go));
+    /* Then the block comes up in the middle, all of it in sight above the caption, and the two bare feet get their shoes. */
+    const go = clamp01((t - clear) / 0.75), S = lerp(1.25, 1.42, smooth(go)), zb = z;
     const BLOCK = 0.2, high = BLOCK * ramp(t, clear, clear + 0.4);
     if (go <= 0) return;
     this.block.visible = true;
-    this.block.position.set(0, TOP - 0.21 + high, -1.72);
+    this.block.position.set(0, TOP - 0.21 + high, zb);
     const x = lerp(-1.12, 0, smooth(go)), walk = go < 1 ? 4 * go * (1 - go) : 0;
     const base = TOP + high * ramp(go, 0.35, 0.65) + (go < 1 ? 0.06 * Math.sin(Math.PI * clamp01((go - 0.3) / 0.45)) : 0);
     const on = [foot + 1.0, foot + 0.35];
@@ -549,7 +551,7 @@ AFRAME.registerComponent('ginomilao', {
       const come = clamp01((t - shoes - 0.05 - (1 - i) * 0.2) / 0.6);
       if (come <= 0) return;
       // Beside its own foot, then onto it.
-      const j = smooth((t - on[i] + 0.4) / 0.4), away = s * 0.34;
+      const j = smooth((t - on[i] + 0.4) / 0.4), away = s * 0.4;
       const a = leg.rotation.x, fx = x + s * HIP.x * S, fy = base + (HIP.y - LEG * Math.cos(a)) * S, fz = zb - LEG * Math.sin(a) * S;
       const wx = lerp(s * 2.6, away, smooth(come)), wy = TOP + BLOCK + (come < 1 ? 0.22 * Math.abs(Math.sin(come * Math.PI * 2)) : 0);
       this.put(this.shoes[i], lerp(wx, fx, j), lerp(wy, fy, j) + 0.06 * Math.sin(Math.PI * j), lerp(zb + 0.1, fz, j), S, 0);
@@ -557,7 +559,7 @@ AFRAME.registerComponent('ginomilao', {
     });
     if (stamps > 0.2) { look(hero.face, 'happy', 'laugh'); hero.body.position.y = 0.02 * Math.abs(Math.sin((t - stamp) * 8.4)); armPose(hero, 0, 0.9 * stamps + 0.42, 0.1); armPose(hero, 1, 0.9 * stamps + 0.42, 0.1); }
     if (hi > 0) { this.wave(hero, 0, hi, T); look(hero.face, (T % 3.1) < 0.12 ? 'shut' : 'open', 'laugh'); hero.body.position.y = 0.03 * hi * Math.abs(Math.sin(T * 4)); }
-    this.chime(t, on[0] + 0.1, 0, TOP + 0.75, -1.4, 0.95);
+    this.chime(t, on[0] + 0.1, 0, TOP + 0.75, zb - 0.45, 1.25);
   },
 
   remove() { this.el.removeObject3D('mesh'); },
