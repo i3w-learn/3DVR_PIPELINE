@@ -201,3 +201,4 @@ import './sherchooha.js';
 import './flowerbed.js';
 import './rainbowplay.js';
 import './sabzistall.js';
+import './seatoys.js';
