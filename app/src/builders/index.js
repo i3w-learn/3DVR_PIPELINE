@@ -221,3 +221,4 @@ import './trainload.js';
 import './younglife.js';
 import './anusvarnatak.js';
 import './baabaaplay.js';
+import './bandarnatak.js';
