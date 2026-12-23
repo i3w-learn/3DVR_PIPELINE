@@ -1,643 +1,17 @@
 {
   "id": "math-lkg-odd-even",
-  "template": "count",
-  "stage": "numberland",
-  "notes": "Odd and even on the counting board in number land. \"Hello kids!\" first, with one to ten on tiles in the boxes, the odd numbers red and the even ones blue. Then one to ten, a number a step: the big number on the left with ODD or EVEN under it, and that many footballs in the boxes, put in two by two down the columns. A full column is a pair and is lit blue as one thing; when the number is odd the last football is alone at the top of a column, its box lit red, and it is the one ringed. A plain cover lies over the board's own box numbers, which run along the rows. Words and layout both come from tools/build/oddeven.js: change them there.",
+  "template": "identify",
+  "stage": "jodipage",
+  "notes": "Odd and even, acted by ten small toy children on a plain pale blue page (app/stages/jodipage.json, app/src/builders/jodiplay.js). Hello: all ten run in and wave, ODD and EVEN show as they are said, and they run off. Then one to ten, one new child a step, each step beginning exactly as the last one ended. The two of a pair wear one colour. When the number is odd the new child looks for a partner, finds nobody, and waves; when it is even the new child joins hands with the one who was left over, and the pairs hop one after another. The child left over is always in front at the right end; the fourth and fifth pairs are made there and then climb to a step behind. The number and the word (ODD orange, EVEN teal, with the Hindi) stand over them in one place. When each word is said in each language is in WHEN in tools/build/oddeven.js. Words and layout come from that tool: change them there.",
   "objects": [
     {
-      "id": "cover",
-      "build": "boxcover",
-      "contact": false,
-      "castShadow": false,
-      "params": {},
-      "position": "0 0 -6"
-    },
-    {
-      "id": "titleOdd",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ODD",
-        "height": 0.56,
-        "depth": 0.16,
-        "drop": 3,
-        "color": "#cf1414",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-2.44 2.26 -5.75"
-    },
-    {
-      "id": "titleEven",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "EVEN",
-        "height": 0.56,
-        "depth": 0.16,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-2.44 1.5 -5.75"
-    },
-    {
-      "id": "titleHindi",
-      "build": "wordcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "विषम और सम",
-        "height": 0.36,
-        "card": "#fff3b0"
-      },
-      "position": "-2.465 0.74 -5.88",
-      "arrive": "pop"
-    },
-    {
-      "id": "tile1",
-      "build": "numbertile",
+      "id": "jodiPlay",
+      "build": "jodiplay",
       "contact": false,
       "params": {
-        "char": "1",
-        "width": 0.8,
-        "height": 0.72,
-        "color": "#cf1414"
+        "plan": "{\"place\":{\"glow\":\"#eef8ff\",\"stand\":\"#ffedd2\",\"rim\":\"#f3c79d\",\"step\":\"#fbe6cb\"},\"odd\":{\"word\":\"ODD\",\"hindi\":\"विषम\",\"color\":\"#ee6a0c\"},\"even\":{\"word\":\"EVEN\",\"hindi\":\"सम\",\"color\":\"#0a8794\"},\"children\":[{\"cloth\":\"#e5342f\",\"frock\":true,\"kind\":\"bunches\",\"skin\":\"#cf9160\",\"hair\":\"#2a1a14\"},{\"cloth\":\"#e5342f\",\"frock\":false,\"kind\":\"short\",\"skin\":\"#e2ab7a\",\"hair\":\"#4a2c1a\"},{\"cloth\":\"#2b66e0\",\"frock\":false,\"kind\":\"curls\",\"skin\":\"#a86c42\",\"hair\":\"#2a1a14\"},{\"cloth\":\"#2b66e0\",\"frock\":true,\"kind\":\"plaits\",\"skin\":\"#cf9160\",\"hair\":\"#2a1a14\"},{\"cloth\":\"#fbc51c\",\"frock\":true,\"kind\":\"bob\",\"skin\":\"#e2ab7a\",\"hair\":\"#4a2c1a\"},{\"cloth\":\"#fbc51c\",\"frock\":false,\"kind\":\"short\",\"skin\":\"#a86c42\",\"hair\":\"#2a1a14\"},{\"cloth\":\"#35a844\",\"frock\":false,\"kind\":\"short\",\"skin\":\"#cf9160\",\"hair\":\"#2a1a14\"},{\"cloth\":\"#35a844\",\"frock\":true,\"kind\":\"bun\",\"skin\":\"#a86c42\",\"hair\":\"#2a1a14\"},{\"cloth\":\"#8b46cf\",\"frock\":true,\"kind\":\"bunches\",\"skin\":\"#e2ab7a\",\"hair\":\"#4a2c1a\"},{\"cloth\":\"#8b46cf\",\"frock\":false,\"kind\":\"curls\",\"skin\":\"#cf9160\",\"hair\":\"#2a1a14\"}],\"steps\":[{\"act\":\"hello\",\"long\":8.5,\"at\":{\"en\":[2.7,3.8,4.5],\"hi\":[3,4.85,5.33],\"mr\":[3.08,4.92,5.83],\"or\":[3.23,5.05,5.7]}},{\"act\":\"count\",\"n\":1,\"long\":5.5,\"at\":{\"en\":[0.45,1.07,1.65],\"hi\":[0.3,0.82,1.5],\"mr\":[0.2,0.88,1.68],\"or\":[0.3,1,1.88]}},{\"act\":\"count\",\"n\":2,\"long\":6,\"at\":{\"en\":[0.47,0.97,1.48],\"hi\":[0.3,0.8,1.5],\"mr\":[0.23,0.7,1.25],\"or\":[0.33,1.02,1.98]}},{\"act\":\"count\",\"n\":3,\"long\":5.5,\"at\":{\"en\":[0.5,0.97,1.4],\"hi\":[0.3,0.85,1.5],\"mr\":[0.2,1.07,1.95],\"or\":[0.3,0.9,1.85]}},{\"act\":\"count\",\"n\":4,\"long\":6,\"at\":{\"en\":[0.5,0.97,1.4],\"hi\":[0.3,0.8,1.5],\"mr\":[0.23,0.95,1.35],\"or\":[0.33,0.85,1.55]}},{\"act\":\"count\",\"n\":5,\"long\":5.5,\"at\":{\"en\":[0.47,1.07,1.5],\"hi\":[0.3,0.97,1.6],\"mr\":[0.2,0.9,1.77],\"or\":[0.33,1,2]}},{\"act\":\"count\",\"n\":6,\"long\":6,\"at\":{\"en\":[0.47,1.05,1.5],\"hi\":[0.3,0.95,1.6],\"mr\":[0.33,1.1,1.6],\"or\":[0.33,1.12,1.95]}},{\"act\":\"count\",\"n\":7,\"long\":5.5,\"at\":{\"en\":[0.42,1.02,1.45],\"hi\":[0.3,0.9,1.6],\"mr\":[0.35,0.95,1.75],\"or\":[0.35,1.15,2]}},{\"act\":\"count\",\"n\":8,\"long\":7,\"at\":{\"en\":[0.45,0.95,1.45],\"hi\":[0.3,0.88,1.6],\"mr\":[0.2,0.82,1.45],\"or\":[0.3,1.07,2.02]}},{\"act\":\"count\",\"n\":9,\"long\":5.5,\"at\":{\"en\":[0.42,0.9,1.43],\"hi\":[0.3,0.78,1.5],\"mr\":[0.2,0.9,1.7],\"or\":[0.3,1.07,1.9]}},{\"act\":\"count\",\"n\":10,\"long\":8.5,\"at\":{\"en\":[0.45,0.93,1.4],\"hi\":[0.3,1.02,1.6],\"mr\":[0.2,1.12,1.65],\"or\":[0.33,1.12,1.95]}}]}"
       },
-      "position": "-0.54 1.95 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "tile2",
-      "build": "numbertile",
-      "contact": false,
-      "params": {
-        "char": "2",
-        "width": 0.8,
-        "height": 0.72,
-        "color": "#1557d6"
-      },
-      "position": "0.41 1.95 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "tile3",
-      "build": "numbertile",
-      "contact": false,
-      "params": {
-        "char": "3",
-        "width": 0.8,
-        "height": 0.72,
-        "color": "#cf1414"
-      },
-      "position": "1.36 1.95 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "tile4",
-      "build": "numbertile",
-      "contact": false,
-      "params": {
-        "char": "4",
-        "width": 0.8,
-        "height": 0.72,
-        "color": "#1557d6"
-      },
-      "position": "2.31 1.95 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "tile5",
-      "build": "numbertile",
-      "contact": false,
-      "params": {
-        "char": "5",
-        "width": 0.8,
-        "height": 0.72,
-        "color": "#cf1414"
-      },
-      "position": "3.26 1.95 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "tile6",
-      "build": "numbertile",
-      "contact": false,
-      "params": {
-        "char": "6",
-        "width": 0.8,
-        "height": 0.72,
-        "color": "#1557d6"
-      },
-      "position": "-0.54 0.65 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "tile7",
-      "build": "numbertile",
-      "contact": false,
-      "params": {
-        "char": "7",
-        "width": 0.8,
-        "height": 0.72,
-        "color": "#cf1414"
-      },
-      "position": "0.41 0.65 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "tile8",
-      "build": "numbertile",
-      "contact": false,
-      "params": {
-        "char": "8",
-        "width": 0.8,
-        "height": 0.72,
-        "color": "#1557d6"
-      },
-      "position": "1.36 0.65 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "tile9",
-      "build": "numbertile",
-      "contact": false,
-      "params": {
-        "char": "9",
-        "width": 0.8,
-        "height": 0.72,
-        "color": "#cf1414"
-      },
-      "position": "2.31 0.65 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "tile10",
-      "build": "numbertile",
-      "contact": false,
-      "params": {
-        "char": "10",
-        "width": 0.8,
-        "height": 0.72,
-        "color": "#1557d6"
-      },
-      "position": "3.26 0.65 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordOdd",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ODD",
-        "height": 0.46,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#cf1414",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-2.44 1.26 -5.75"
-    },
-    {
-      "id": "hindiOdd",
-      "build": "wordcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "विषम",
-        "height": 0.36,
-        "card": "#fff3b0"
-      },
-      "position": "-2.465 0.74 -5.88",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordEven",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "EVEN",
-        "height": 0.46,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-2.44 1.26 -5.75"
-    },
-    {
-      "id": "hindiEven",
-      "build": "wordcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सम",
-        "height": 0.36,
-        "card": "#fff3b0"
-      },
-      "position": "-2.465 0.74 -5.88",
-      "arrive": "pop"
-    },
-    {
-      "id": "ball1",
-      "model": "realsoccerball",
-      "position": "-0.54 1.95 -5.67",
-      "scale": "2.7 2.7 2.7",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.33
-    },
-    {
-      "id": "ball2",
-      "model": "realsoccerball",
-      "position": "-0.54 0.65 -5.67",
-      "scale": "2.7 2.7 2.7",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.33
-    },
-    {
-      "id": "ball3",
-      "model": "realsoccerball",
-      "position": "0.41 1.95 -5.67",
-      "scale": "2.7 2.7 2.7",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.33
-    },
-    {
-      "id": "ball4",
-      "model": "realsoccerball",
-      "position": "0.41 0.65 -5.67",
-      "scale": "2.7 2.7 2.7",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.33
-    },
-    {
-      "id": "ball5",
-      "model": "realsoccerball",
-      "position": "1.36 1.95 -5.67",
-      "scale": "2.7 2.7 2.7",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.33
-    },
-    {
-      "id": "ball6",
-      "model": "realsoccerball",
-      "position": "1.36 0.65 -5.67",
-      "scale": "2.7 2.7 2.7",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.33
-    },
-    {
-      "id": "ball7",
-      "model": "realsoccerball",
-      "position": "2.31 1.95 -5.67",
-      "scale": "2.7 2.7 2.7",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.33
-    },
-    {
-      "id": "ball8",
-      "model": "realsoccerball",
-      "position": "2.31 0.65 -5.67",
-      "scale": "2.7 2.7 2.7",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.33
-    },
-    {
-      "id": "ball9",
-      "model": "realsoccerball",
-      "position": "3.26 1.95 -5.67",
-      "scale": "2.7 2.7 2.7",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.33
-    },
-    {
-      "id": "ball10",
-      "model": "realsoccerball",
-      "position": "3.26 0.65 -5.67",
-      "scale": "2.7 2.7 2.7",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.33
-    },
-    {
-      "id": "pair1",
-      "build": "pairlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "top": 1,
-        "color": "#1557d6"
-      },
-      "position": "-0.54 1.9 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "left1",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 1,
-        "color": "#cf1414"
-      },
-      "position": "-0.54 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "pair2",
-      "build": "pairlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "top": 3,
-        "color": "#1557d6"
-      },
-      "position": "0.41 1.9 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "left2",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 3,
-        "color": "#cf1414"
-      },
-      "position": "0.41 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "pair3",
-      "build": "pairlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "top": 5,
-        "color": "#1557d6"
-      },
-      "position": "1.36 1.9 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "left3",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 5,
-        "color": "#cf1414"
-      },
-      "position": "1.36 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "pair4",
-      "build": "pairlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "top": 7,
-        "color": "#1557d6"
-      },
-      "position": "2.31 1.9 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "left4",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 7,
-        "color": "#cf1414"
-      },
-      "position": "2.31 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "pair5",
-      "build": "pairlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "top": 9,
-        "color": "#1557d6"
-      },
-      "position": "3.26 1.9 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "left5",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 9,
-        "color": "#cf1414"
-      },
-      "position": "3.26 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "num1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "1",
-        "height": 1.05,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#cf1414",
-        "shadow": false
-      },
-      "position": "-2.4 2 -5.68"
-    },
-    {
-      "id": "num2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "2",
-        "height": 1.05,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1557d6",
-        "shadow": false
-      },
-      "position": "-2.4 2 -5.68"
-    },
-    {
-      "id": "num3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "3",
-        "height": 1.05,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#cf1414",
-        "shadow": false
-      },
-      "position": "-2.4 2 -5.68"
-    },
-    {
-      "id": "num4",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "4",
-        "height": 1.05,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1557d6",
-        "shadow": false
-      },
-      "position": "-2.4 2 -5.68"
-    },
-    {
-      "id": "num5",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "5",
-        "height": 1.05,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#cf1414",
-        "shadow": false
-      },
-      "position": "-2.4 2 -5.68"
-    },
-    {
-      "id": "num6",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "6",
-        "height": 1.05,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1557d6",
-        "shadow": false
-      },
-      "position": "-2.4 2 -5.68"
-    },
-    {
-      "id": "num7",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "7",
-        "height": 1.05,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#cf1414",
-        "shadow": false
-      },
-      "position": "-2.4 2 -5.68"
-    },
-    {
-      "id": "num8",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "8",
-        "height": 1.05,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1557d6",
-        "shadow": false
-      },
-      "position": "-2.4 2 -5.68"
-    },
-    {
-      "id": "num9",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "9",
-        "height": 1.05,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#cf1414",
-        "shadow": false
-      },
-      "position": "-2.4 2 -5.68"
-    },
-    {
-      "id": "num10",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "10",
-        "height": 1.05,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1557d6",
-        "shadow": false
-      },
-      "position": "-2.4 2 -5.68"
+      "position": "0 0.5 -2.1"
     }
   ],
   "steps": [
@@ -651,20 +25,7 @@
       },
       "audio": "math-lkg-odd-even-s01.mp3",
       "show": [
-        "cover",
-        "titleOdd",
-        "titleEven",
-        "titleHindi",
-        "tile1",
-        "tile2",
-        "tile3",
-        "tile4",
-        "tile5",
-        "tile6",
-        "tile7",
-        "tile8",
-        "tile9",
-        "tile10"
+        "jodiPlay"
       ]
     },
     {
@@ -677,14 +38,8 @@
       },
       "audio": "math-lkg-odd-even-s02.mp3",
       "show": [
-        "cover",
-        "num1",
-        "wordOdd",
-        "hindiOdd",
-        "ball1",
-        "left1"
-      ],
-      "highlight": "ball1"
+        "jodiPlay"
+      ]
     },
     {
       "duration": 6000,
@@ -696,13 +51,7 @@
       },
       "audio": "math-lkg-odd-even-s03.mp3",
       "show": [
-        "cover",
-        "num2",
-        "wordEven",
-        "hindiEven",
-        "ball1",
-        "ball2",
-        "pair1"
+        "jodiPlay"
       ]
     },
     {
@@ -715,17 +64,8 @@
       },
       "audio": "math-lkg-odd-even-s04.mp3",
       "show": [
-        "cover",
-        "num3",
-        "wordOdd",
-        "hindiOdd",
-        "ball1",
-        "ball2",
-        "ball3",
-        "pair1",
-        "left2"
-      ],
-      "highlight": "ball3"
+        "jodiPlay"
+      ]
     },
     {
       "duration": 6000,
@@ -737,16 +77,7 @@
       },
       "audio": "math-lkg-odd-even-s05.mp3",
       "show": [
-        "cover",
-        "num4",
-        "wordEven",
-        "hindiEven",
-        "ball1",
-        "ball2",
-        "ball3",
-        "ball4",
-        "pair1",
-        "pair2"
+        "jodiPlay"
       ]
     },
     {
@@ -759,20 +90,8 @@
       },
       "audio": "math-lkg-odd-even-s06.mp3",
       "show": [
-        "cover",
-        "num5",
-        "wordOdd",
-        "hindiOdd",
-        "ball1",
-        "ball2",
-        "ball3",
-        "ball4",
-        "ball5",
-        "pair1",
-        "pair2",
-        "left3"
-      ],
-      "highlight": "ball5"
+        "jodiPlay"
+      ]
     },
     {
       "duration": 6000,
@@ -784,19 +103,7 @@
       },
       "audio": "math-lkg-odd-even-s07.mp3",
       "show": [
-        "cover",
-        "num6",
-        "wordEven",
-        "hindiEven",
-        "ball1",
-        "ball2",
-        "ball3",
-        "ball4",
-        "ball5",
-        "ball6",
-        "pair1",
-        "pair2",
-        "pair3"
+        "jodiPlay"
       ]
     },
     {
@@ -809,26 +116,11 @@
       },
       "audio": "math-lkg-odd-even-s08.mp3",
       "show": [
-        "cover",
-        "num7",
-        "wordOdd",
-        "hindiOdd",
-        "ball1",
-        "ball2",
-        "ball3",
-        "ball4",
-        "ball5",
-        "ball6",
-        "ball7",
-        "pair1",
-        "pair2",
-        "pair3",
-        "left4"
-      ],
-      "highlight": "ball7"
+        "jodiPlay"
+      ]
     },
     {
-      "duration": 6000,
+      "duration": 7000,
       "script": {
         "hi": "8 — सम।",
         "en": "8 — even, every one has a pair.",
@@ -837,22 +129,7 @@
       },
       "audio": "math-lkg-odd-even-s09.mp3",
       "show": [
-        "cover",
-        "num8",
-        "wordEven",
-        "hindiEven",
-        "ball1",
-        "ball2",
-        "ball3",
-        "ball4",
-        "ball5",
-        "ball6",
-        "ball7",
-        "ball8",
-        "pair1",
-        "pair2",
-        "pair3",
-        "pair4"
+        "jodiPlay"
       ]
     },
     {
@@ -865,29 +142,11 @@
       },
       "audio": "math-lkg-odd-even-s10.mp3",
       "show": [
-        "cover",
-        "num9",
-        "wordOdd",
-        "hindiOdd",
-        "ball1",
-        "ball2",
-        "ball3",
-        "ball4",
-        "ball5",
-        "ball6",
-        "ball7",
-        "ball8",
-        "ball9",
-        "pair1",
-        "pair2",
-        "pair3",
-        "pair4",
-        "left5"
-      ],
-      "highlight": "ball9"
+        "jodiPlay"
+      ]
     },
     {
-      "duration": 6000,
+      "duration": 8500,
       "script": {
         "hi": "10 — सम।",
         "en": "10 — even, every one has a pair.",
@@ -896,25 +155,7 @@
       },
       "audio": "math-lkg-odd-even-s11.mp3",
       "show": [
-        "cover",
-        "num10",
-        "wordEven",
-        "hindiEven",
-        "ball1",
-        "ball2",
-        "ball3",
-        "ball4",
-        "ball5",
-        "ball6",
-        "ball7",
-        "ball8",
-        "ball9",
-        "ball10",
-        "pair1",
-        "pair2",
-        "pair3",
-        "pair4",
-        "pair5"
+        "jodiPlay"
       ]
     }
   ]

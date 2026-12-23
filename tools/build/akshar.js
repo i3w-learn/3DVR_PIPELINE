@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
- * Lay the three Hindi word lessons out on the letter beach.
+ * Lay the Hindi word lesson of four letters out on the letter beach.
  *
- *   node tools/build/akshar.js     rewrites app/lessons/hin-ukg-do-akshar.json,
- *                                  hin-ukg-teen-akshar.json and hin-ukg-char-akshar.json
+ *   node tools/build/akshar.js     rewrites app/lessons/hin-ukg-char-akshar.json
+ *
+ * (The words of two letters, hin-ukg-do-akshar, and of three letters,
+ * hin-ukg-teen-akshar, are no longer made here: each has a page and a show
+ * of its own, tools/build/doakshar.js and tools/build/teenakshar.js.)
  *
  * The beach is where letters live (app/stages/beach.json): a letter hangs in
  * the sky and the thing it stands for arrives on the sand. A word is the next
@@ -40,7 +43,7 @@
  *
  * The words are written HERE, in English and Hindi (`say`); Marathi and Odia
  * come from raw/translations/. A clip is named after its step
- * (hin-ukg-do-akshar-s03.mp3), so adding or moving a step means recording
+ * (hin-ukg-teen-akshar-s03.mp3), so adding or moving a step means recording
  * again from that step on, unless the sentence is one already recorded
  * (tools/build/carry-clips.js finds those).
  */
@@ -93,53 +96,10 @@ const BEHIND = 0.012;
  * a "together" step has the slide, the thing arriving and the longer sentence.
  */
 const LENGTH = {
-  'hin-ukg-do-akshar': { hello: 7000, look: 6000, together: 8000 },
-  'hin-ukg-teen-akshar': { hello: 7000, look: 6500, together: 8000 },
   'hin-ukg-char-akshar': { hello: 7000, look: 7000, together: 8500 },
 };
 
 const LESSONS = {
-  'hin-ukg-do-akshar': {
-    next: 'hin-ukg-teen-akshar',
-    hello: { en: 'Hello kids! Let us make small words with two letters.', hi: 'नमस्ते बच्चो! चलो, दो अक्षरों से छोटे शब्द बनाएँ।' },
-    title: { number: '2', hindi: 'दो अक्षर के शब्द' },
-    /** How tall the letters are, and the clear air between two standing apart. */
-    letters: { tall: 2.0, apart: 1.5 },
-    words: [
-      { word: 'नल', look: { en: 'Look: न, ल.', hi: 'देखो — न और ल।' }, together: { en: 'Together they make नल — tap.', hi: 'मिलकर बनता है — नल। नल का मतलब tap।' }, thing: 'tap' },
-      { word: 'फल', look: { en: 'Look: फ, ल.', hi: 'देखो — फ और ल।' }, together: { en: 'Together they make फल — fruit.', hi: 'मिलकर बनता है — फल। फल का मतलब fruit।' }, thing: 'fruit' },
-      { word: 'घर', look: { en: 'Look: घ, र.', hi: 'देखो — घ और र।' }, together: { en: 'Together they make घर — house.', hi: 'मिलकर बनता है — घर। घर का मतलब house।' }, thing: 'house' },
-      { word: 'जल', look: { en: 'Look: ज, ल.', hi: 'देखो — ज और ल।' }, together: { en: 'Together they make जल — water.', hi: 'मिलकर बनता है — जल। जल का मतलब water।' }, thing: 'water' },
-      { word: 'रस', look: { en: 'Look: र, स.', hi: 'देखो — र और स।' }, together: { en: 'Together they make रस — juice.', hi: 'मिलकर बनता है — रस। रस का मतलब juice।' }, thing: 'juice' },
-      { word: 'बस', look: { en: 'Look: ब, स.', hi: 'देखो — ब और स।' }, together: { en: 'Together they make बस — a bus.', hi: 'मिलकर बनता है — बस। बस का मतलब a bus।' }, thing: 'bus' },
-    ],
-    notes:
-      'Hindi words of two letters, with no matra, on the letter beach. "Hello kids!" first, under a big 2. Then each word in two steps: its two letters drop out of the sky one after the other and stand apart ' +
-      '("Look: न, ल."), then the same two slide together until their top lines join into the word, and the real thing arrives on the sand under it ("Together they make नल — tap"): ' +
-      'a tap, a bowl of fruit, a house, a tub of water, a glass of juice, a bus. फल and रस stand where कल (yesterday) and मन (the mind) used to: a child cannot be shown yesterday. ' +
-      'Runs on into the words of three letters. Words and layout both come from tools/build/akshar.js: change them there.',
-  },
-
-  'hin-ukg-teen-akshar': {
-    next: 'hin-ukg-char-akshar',
-    hello: { en: 'Hello kids! Let us make words with three letters.', hi: 'नमस्ते बच्चो! चलो, तीन अक्षरों से शब्द बनाएँ।' },
-    title: { number: '3', hindi: 'तीन अक्षर के शब्द' },
-    letters: { tall: 1.55, apart: 1.0 },
-    words: [
-      { word: 'कमल', look: { en: 'Look: क, म, ल.', hi: 'देखो — क और म और ल।' }, together: { en: 'Together they make कमल — a lotus.', hi: 'मिलकर बनता है — कमल। कमल का मतलब a lotus।' }, thing: 'lotus' },
-      { word: 'नमक', look: { en: 'Look: न, म, क.', hi: 'देखो — न और म और क।' }, together: { en: 'Together they make नमक — salt.', hi: 'मिलकर बनता है — नमक। नमक का मतलब salt।' }, thing: 'salt' },
-      { word: 'बतख', look: { en: 'Look: ब, त, ख.', hi: 'देखो — ब और त और ख।' }, together: { en: 'Together they make बतख — a duck.', hi: 'मिलकर बनता है — बतख। बतख का मतलब a duck।' }, thing: 'duck' },
-      { word: 'मगर', look: { en: 'Look: म, ग, र.', hi: 'देखो — म और ग और र।' }, together: { en: 'Together they make मगर — a crocodile.', hi: 'मिलकर बनता है — मगर। मगर का मतलब a crocodile।' }, thing: 'crocodile' },
-      { word: 'शहद', look: { en: 'Look: श, ह, द.', hi: 'देखो — श और ह और द।' }, together: { en: 'Together they make शहद — honey.', hi: 'मिलकर बनता है — शहद। शहद का मतलब honey।' }, thing: 'honey' },
-      { word: 'भवन', look: { en: 'Look: भ, व, न.', hi: 'देखो — भ और व और न।' }, together: { en: 'Together they make भवन — a building.', hi: 'मिलकर बनता है — भवन। भवन का मतलब a building।' }, thing: 'building' },
-    ],
-    notes:
-      'Hindi words of three letters, with no matra, on the letter beach. "Hello kids!" first, under a big 3. Then each word in two steps: its three letters drop out of the sky one after another and stand apart ' +
-      '("Look: क, म, ल."), then the same three slide together until their top lines join into the word, and the real thing arrives on the sand under it: a lotus, a salt pot, a duck, a crocodile, a pot of honey, a building. ' +
-      'बतख and शहद stand where सरल (easy) and चमक (a shine) used to, which cannot be shown; and मगर, the everyday word for a crocodile, where मकर was. ' +
-      'Runs on into the words of four letters. Words and layout both come from tools/build/akshar.js: change them there.',
-  },
-
   'hin-ukg-char-akshar': {
     hello: { en: 'Hello kids! Let us make words with four letters.', hi: 'नमस्ते बच्चो! चलो, चार अक्षरों से शब्द बनाएँ।' },
     title: { number: '4', hindi: 'चार अक्षर के शब्द' },
@@ -166,46 +126,6 @@ const LESSONS = {
  * or they would hide the sea and the word.
  */
 const THINGS = {
-  // A brass garden tap, lying as it would on a plumber's cloth: the spout to the child's left.
-  tap: {
-    model: 'realtap', position: '0.1 0 -3.2', scale: '4.6 4.6 4.6',
-    arrive: { how: 'fall', from: 4.2 }, ring: 0.85,
-    name: { en: 'Tap', hi: 'नल', mr: 'नळ', or: 'ପାଣି କଳ' },
-  },
-  fruit: {
-    model: 'realfruitbowl', position: '0.1 0 -3.3', scale: '2.6 2.6 2.6',
-    arrive: { how: 'fall', from: 4.2 }, ring: 0.8,
-    name: { en: 'Fruit', hi: 'फल', mr: 'फळ', or: 'ଫଳ' },
-  },
-  house: {
-    model: 'realthatchhouse', position: '0.3 0 -8.6', rotation: '0 -20 0', scale: '0.66 0.66 0.66',
-    arrive: 'pop', ring: 2.6,
-    name: { en: 'House', hi: 'घर', mr: 'घर', or: 'ଘର' },
-  },
-  // A tub with water to the brim: water has no shape of its own, so it is shown in the thing that holds it.
-  water: {
-    model: 'realwashtub', position: '0.1 0 -3.3', scale: '3 3 3',
-    arrive: 'pop', ring: 0.95,
-    name: { en: 'Water', hi: 'जल', mr: 'पाणी', or: 'ପାଣି' },
-    with: [{
-      id: 'waterTop', build: 'watertop', contact: false, castShadow: false,
-      params: { radius: 0.66, color: '#3f9fe0', opacity: 0.95 },
-      position: '0.1 0.6 -3.3',
-      arrive: 'pop',
-    }],
-  },
-  juice: {
-    model: 'realjuicefull', position: '0.1 0 -3.2', scale: '7 7 7',
-    arrive: { how: 'fall', from: 4.2 }, ring: 0.45,
-    name: { en: 'Juice', hi: 'रस', mr: 'रस', or: 'ରସ' },
-  },
-  // As in the English word lesson: on the hard sand by the water, smaller than a real one.
-  bus: {
-    model: 'realbus', position: '0.4 0 -8.2', rotation: '0 62 0', scale: '0.75 0.75 0.75',
-    arrive: { how: 'walk', side: 1, from: 12, duration: 4.5 }, ring: 2.7,
-    name: { en: 'Bus', hi: 'बस', mr: 'बस', or: 'ବସ' },
-  },
-
   lotus: {
     model: 'reallotus', position: '0.1 0 -3.3', scale: '2.7 2.7 2.7',
     arrive: 'pop', ring: 0.85,

@@ -1,433 +1,19 @@
 {
   "id": "math-lkg-opposites",
   "template": "identify",
-  "stage": "sizepark",
+  "stage": "ultapage",
   "next": "math-lkg-same-different",
-  "notes": "Four pairs of opposites on the park lawn. \"Hello kids!\" first, under the word OPPOSITES, with an elephant and a rabbit. Then one thing alone under its word, and its opposite alone under its word: an elephant (BIG) and a rabbit (SMALL), a train (LONG) and an auto (SHORT), a glass of juice (FULL) and the same glass empty (EMPTY), a cup of tea with steam rising from it (HOT) and an ice cream with cold mist rolling off it (COLD). The first word of every pair is orange and its opposite purple. The glass, the cup and the ice cream stand on a chowki, far bigger than life. The sentences that name the things are the old ones, word for word. Words and layout both come from tools/build/opposites.js: change them there.",
-  "budget": {
-    "triangles": 520000,
-    "drawCalls": 190,
-    "distinctProps": 17,
-    "why": "The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows one thing, and the greeting two. Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four, as for every opposites lesson. This lesson gathers four pairs up, so it brings eight things and a chowki where each pair's own lesson brings four: the elephant, the rabbit, the train and the auto are the ones the nursery lessons already use, and the other five are small."
-  },
+  "notes": "Four pairs of opposites as a small play on a plain page (app/stages/ultapage.json). An opposite is only seen when the two stand side by side, so the first of a pair comes alone with its word, then moves left while its opposite comes in on the right, made the same way so that only the taught difference differs: the same elephant big and a quarter as tall; the same engine with five coaches and with one, their fronts in line; the same glass filled to the brim and with nothing in it; a steaming cup and a bowl of ice. One built girl acts every word with her body. As the voice says \"the opposite of big\" the two light in turn, in the order each language says them. The first word of every pair is orange and its opposite purple; each stands on the front of the stand under its own thing, English over Hindi. At the end the four pairs stand on two shelves and each half lights and hops as it is named. When each word is said in each language is `CUES` in app/src/builders/ultakhel.js. The sentences are the old ones, word for word, so the clips are too. Words and layout come from tools/build/opposites.js: change them there.",
   "objects": [
     {
-      "id": "wordTitle1",
-      "build": "letter3d",
+      "id": "ultaPlay",
+      "build": "ultakhel",
       "contact": false,
-      "castShadow": false,
+      "position": "0 0 0",
       "params": {
-        "char": "OPPOSITES",
-        "height": 0.66,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 4.05 -6.6"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "उल्टा",
-        "height": 0.55,
-        "card": "#fff3b0"
-      },
-      "position": "0 3.28 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "elephant",
-      "model": "realelephant",
-      "position": "0 0 -6.2",
-      "rotation": "0 50 0",
-      "scale": "0.96 0.96 0.96",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 22
-      },
-      "clip": "Stand_01"
-    },
-    {
-      "id": "wordBig",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BIG",
-        "height": 0.68,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#e2470b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 3.908 -6.5"
-    },
-    {
-      "id": "hindiBig",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बड़ा",
-        "height": 0.5,
-        "card": "#fff3b0"
-      },
-      "position": "0 3.268 -6.5",
-      "arrive": "pop"
-    },
-    {
-      "id": "rabbit",
-      "model": "realrabbit",
-      "position": "0 0 -3.3",
-      "rotation": "0 55 0",
-      "scale": "3.69 3.69 3.69",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 22
-      },
-      "clip": "Rabbit|jackrabbit_idle_03"
-    },
-    {
-      "id": "wordSmall",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SMALL",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#7b2fbe",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 1.526 -3.6"
-    },
-    {
-      "id": "hindiSmall",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "छोटा",
-        "height": 0.5,
-        "card": "#fff3b0"
-      },
-      "position": "0 0.886 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "train",
-      "model": "realmetrotrain",
-      "position": "0 0 -6.6",
-      "rotation": "0 90 0",
-      "scale": "0.38 0.38 0.38",
-      "arrive": "pop",
-      "turn": {
-        "period": 14,
-        "swing": 4
+        "acts": "hello big small long short full empty hot cold bye",
+        "words": "title:OPPOSITES:उल्टे शब्द|big:BIG:बड़ा|small:SMALL:छोटा|long:LONG:लंबा|short:SHORT:छोटा|full:FULL:भरा|empty:EMPTY:ख़ाली|hot:HOT:गरम|cold:COLD:ठंडा"
       }
-    },
-    {
-      "id": "wordLong",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LONG",
-        "height": 0.68,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#e2470b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.92 -6.9"
-    },
-    {
-      "id": "hindiLong",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "लंबी",
-        "height": 0.5,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.28 -6.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "auto",
-      "model": "realauto",
-      "position": "0 0 -5.2",
-      "rotation": "0 90 0",
-      "scale": "0.76 0.76 0.76",
-      "arrive": "pop",
-      "turn": {
-        "period": 12,
-        "swing": 9
-      }
-    },
-    {
-      "id": "wordShort",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SHORT",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#7b2fbe",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.92 -5.5"
-    },
-    {
-      "id": "hindiShort",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "छोटा",
-        "height": 0.5,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.28 -5.5",
-      "arrive": "pop"
-    },
-    {
-      "id": "chowki",
-      "model": "realchowki",
-      "position": "0 0 -4",
-      "scale": "2.364 1 2.421"
-    },
-    {
-      "id": "glassFull",
-      "model": "realjuicefull",
-      "position": "0 0.45 -3.95",
-      "rotation": "0 0 0",
-      "scale": "8.57 8.57 8.57",
-      "arrive": "pop",
-      "turn": 16
-    },
-    {
-      "id": "wordFull",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FULL",
-        "height": 0.68,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#e2470b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.57 -4.25"
-    },
-    {
-      "id": "hindiFull",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "भरा",
-        "height": 0.5,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.93 -4.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "glassEmpty",
-      "model": "realjuiceempty",
-      "position": "0 0.45 -3.95",
-      "rotation": "0 0 0",
-      "scale": "8.57 8.57 8.57",
-      "arrive": "pop",
-      "turn": 16
-    },
-    {
-      "id": "wordEmpty",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "EMPTY",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#7b2fbe",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.57 -4.25"
-    },
-    {
-      "id": "hindiEmpty",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ख़ाली",
-        "height": 0.5,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.93 -4.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "tea",
-      "model": "realteacup",
-      "position": "0 0.45 -3.95",
-      "rotation": "0 0 0",
-      "scale": "12 12 12",
-      "arrive": "pop"
-    },
-    {
-      "id": "teaSteam",
-      "build": "steam",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "width": 0.66,
-        "height": 0.9,
-        "size": 0.34,
-        "puffs": 12,
-        "life": 3.4,
-        "opacity": 0.85
-      },
-      "position": "0 1.11 -3.95"
-    },
-    {
-      "id": "wordHot",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HOT",
-        "height": 0.68,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#e2470b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.795 -4.25"
-    },
-    {
-      "id": "hindiHot",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गरम",
-        "height": 0.5,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.155 -4.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "icecream",
-      "model": "realicecream",
-      "position": "0 0.45 -3.95",
-      "rotation": "0 0 0",
-      "scale": "6.36 6.36 6.36",
-      "arrive": "pop"
-    },
-    {
-      "id": "icecreamMist",
-      "build": "steam",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "width": 0.44,
-        "sink": true,
-        "color": "#9fd6ff",
-        "height": 1,
-        "size": 0.48,
-        "puffs": 18,
-        "life": 4.6,
-        "opacity": 1
-      },
-      "position": "0 1.639 -4.11"
-    },
-    {
-      "id": "wordCold",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "COLD",
-        "height": 0.68,
-        "depth": 0.2,
-        "drop": 3,
-        "color": "#7b2fbe",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.769 -4.25"
-    },
-    {
-      "id": "hindiCold",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ठंडी",
-        "height": 0.5,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.129 -4.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "elephantToo",
-      "model": "realelephant",
-      "position": "-2.5 0 -6.4",
-      "rotation": "0 50 0",
-      "scale": "0.96 0.96 0.96",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 22
-      },
-      "clip": "Stand_01"
-    },
-    {
-      "id": "rabbitToo",
-      "model": "realrabbit",
-      "position": "1.75 0 -3.4",
-      "rotation": "0 55 0",
-      "scale": "3.69 3.69 3.69",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 22
-      },
-      "clip": "Rabbit|jackrabbit_idle_03"
     }
   ],
   "steps": [
@@ -441,10 +27,7 @@
       },
       "audio": "math-lkg-opposites-s01.mp3",
       "show": [
-        "wordTitle1",
-        "hindiTitle",
-        "elephantToo",
-        "rabbitToo"
+        "ultaPlay"
       ]
     },
     {
@@ -457,9 +40,7 @@
       },
       "audio": "math-lkg-opposites-s02.mp3",
       "show": [
-        "elephant",
-        "wordBig",
-        "hindiBig"
+        "ultaPlay"
       ]
     },
     {
@@ -472,9 +53,7 @@
       },
       "audio": "math-lkg-opposites-s03.mp3",
       "show": [
-        "rabbit",
-        "wordSmall",
-        "hindiSmall"
+        "ultaPlay"
       ]
     },
     {
@@ -487,9 +66,7 @@
       },
       "audio": "math-lkg-opposites-s04.mp3",
       "show": [
-        "train",
-        "wordLong",
-        "hindiLong"
+        "ultaPlay"
       ]
     },
     {
@@ -502,9 +79,7 @@
       },
       "audio": "math-lkg-opposites-s05.mp3",
       "show": [
-        "auto",
-        "wordShort",
-        "hindiShort"
+        "ultaPlay"
       ]
     },
     {
@@ -517,10 +92,7 @@
       },
       "audio": "math-lkg-opposites-s06.mp3",
       "show": [
-        "chowki",
-        "glassFull",
-        "wordFull",
-        "hindiFull"
+        "ultaPlay"
       ]
     },
     {
@@ -533,10 +105,7 @@
       },
       "audio": "math-lkg-opposites-s07.mp3",
       "show": [
-        "chowki",
-        "glassEmpty",
-        "wordEmpty",
-        "hindiEmpty"
+        "ultaPlay"
       ]
     },
     {
@@ -549,11 +118,7 @@
       },
       "audio": "math-lkg-opposites-s08.mp3",
       "show": [
-        "chowki",
-        "tea",
-        "teaSteam",
-        "wordHot",
-        "hindiHot"
+        "ultaPlay"
       ]
     },
     {
@@ -566,11 +131,7 @@
       },
       "audio": "math-lkg-opposites-s09.mp3",
       "show": [
-        "chowki",
-        "icecream",
-        "icecreamMist",
-        "wordCold",
-        "hindiCold"
+        "ultaPlay"
       ]
     },
     {
@@ -583,10 +144,7 @@
       },
       "audio": "math-lkg-opposites-s10.mp3",
       "show": [
-        "wordTitle1",
-        "hindiTitle",
-        "elephantToo",
-        "rabbitToo"
+        "ultaPlay"
       ]
     }
   ]

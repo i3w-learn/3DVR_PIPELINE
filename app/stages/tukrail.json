@@ -1,0 +1,53 @@
+{
+  "id": "tukrail",
+  "_comment": "The page the rhyme train runs on: one pale sky colour all round, overhead and underfoot, and nothing on it but the train. In front of the child, low and close, a green bank with a toy track; on it a small engine and six open wagons, each with the two things of one rhyme and their two words. All of it is drawn by app/src/builders/rhymetrain.js from the plan below, which tools/build/rhymingwords.js writes: change it there. The photographed sky is kept only for its light.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.6,
+    "_comment": "Low: a bright sky washes the toys' colours out."
+  },
+  "sun": {
+    "position": "-4 8 7",
+    "color": "#fff4e2",
+    "intensity": 1.7,
+    "_comment": "To the child's left, in front of the train and above it: every face is in the light, and each thing throws a short soft shadow back and to the right."
+  },
+  "light": {
+    "sky": "#ffffff",
+    "ground": "#e4f1d6",
+    "intensity": 0.55
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 8,
+    "mapSize": 3072,
+    "centre": "0 0 -2.3",
+    "contact": 0.3,
+    "_comment": "The part of the train the child looks at is a few metres wide."
+  },
+  "start": {
+    "position": "0 1.25 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "studio",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#d9edfb",
+        "strength": 0
+      },
+      "_comment": "No shadows on the floor: the train stands on its bank, and a shadow on the page far behind it is a smudge."
+    },
+    {
+      "build": "rhymetrain",
+      "position": "0 0 -2.3",
+      "contact": false,
+      "params": {
+        "plan": "{\"page\":\"#d9edfb\",\"pairs\":[{\"a\":\"cat\",\"b\":\"mat\",\"cut\":[1,1],\"hi\":[\"बिल्ली\",\"चटाई\"],\"color\":\"#1463e0\"},{\"a\":\"frog\",\"b\":\"log\",\"cut\":[2,1],\"hi\":[\"मेंढक\",\"लट्ठा\"],\"color\":\"#f76707\"},{\"a\":\"goat\",\"b\":\"boat\",\"cut\":[1,1],\"hi\":[\"बकरी\",\"नाव\"],\"color\":\"#7b3fc4\"},{\"a\":\"bee\",\"b\":\"tree\",\"cut\":[1,2],\"hi\":[\"मधुमक्खी\",\"पेड़\"],\"color\":\"#e64980\"},{\"a\":\"mouse\",\"b\":\"house\",\"cut\":[1,1],\"hi\":[\"चूहा\",\"घर\"],\"color\":\"#2f9e44\"},{\"a\":\"duck\",\"b\":\"truck\",\"cut\":[1,2],\"hi\":[\"बत्तख\",\"ट्रक\"],\"color\":\"#e03131\"}],\"noise\":[1.5,1.3,1.7,2.5,0,2.8],\"title\":\"RHYMING WORDS\",\"titleHi\":\"तुकांत शब्द\",\"titleAt\":[-0.05,2.02],\"shelf\":[1.18,1.6],\"long\":[10.5,11.5,12,11.5,11.5,13,12,14.5],\"sounds\":[null,\"glow2\",\"glow3\",\"glow4\",\"glow5\",null,\"glow7\",\"glow8\"],\"cues\":{\"en\":{\"hello\":{\"listen\":4.46,\"c1\":5.36,\"c2\":5.86},\"pairs\":[[0.46,1.2,2.1,2.66,3.34,4.8],[0.45,1.1,1.94,2.44,3.22,4.5],[0.46,1,1.78,2.28,2.88,5],[0.46,1,1.78,2.38,3.1,4.4],[0.44,1.1,1.92,2.64,3.02,4.9],[0.44,1.4,2.28,3.04,3.76,6]],\"bye\":{\"on\":[[0.42,0.82],[1.58,1.98],[2.64,3.2],[3.9,4.36],[4.86,5.36],[6.02,6.56]],\"well\":7.04,\"end\":8.8}},\"hi\":{\"hello\":{\"listen\":6.04,\"c1\":6.94,\"c2\":7.58},\"pairs\":[[0.28,1.62,4.1,4.58,5.3,7],[0.3,1.96,4.78,5.42,6.12,8.2],[0.26,1.94,5.14,5.8,6.58,8.5],[0.3,2.2,4.72,5.04,5.84,7.1],[0.3,1.56,3.64,4.3,4.98,6.6],[0.3,1.5,3.32,3.82,4.54,7.8]],\"bye\":{\"on\":[[0.28,0.86],[1.46,1.95],[5.14,5.6],[5.9,6.2],[6.7,7],[7.4,7.7]],\"well\":8.58,\"end\":9.5}},\"mr\":{\"hello\":{\"listen\":5.76,\"c1\":6.66,\"c2\":7.24},\"pairs\":[[0.2,1.32,4.88,6.02,6.74,9.2],[0.3,2.36,4.98,5.72,6.8,10.1],[0.22,1.54,4.04,4.88,5.74,7.9],[0.3,2.06,3.86,4.68,5.34,8.2],[0.2,1.88,3.66,4.54,5.44,10.8],[0.2,1.7,3.3,4.04,4.76,7.7]],\"bye\":{\"on\":[[0.2,0.7],[1.6,2.05],[2.56,2.95],[3.3,3.68],[4.04,4.5],[5.06,5.5]],\"well\":6.4,\"end\":8.3}},\"or\":{\"hello\":{\"listen\":4.5,\"c1\":5.4,\"c2\":5.8},\"pairs\":[[0.32,2.04,3.9,4.76,5.38,7.7],[0.38,2.18,4.7,5.6,6.36,7.7],[0.32,1.64,3.16,3.66,4.34,6.8],[0.32,2.14,3.48,3.96,4.66,6],[0.32,1.76,3.34,4.18,5.36,6.9],[0.32,1.84,3.26,3.92,4.48,7.1]],\"bye\":{\"on\":[[0.32,0.78],[1.32,1.84],[2.68,3.32],[3.64,4.24],[5.08,5.6],[6.32,6.82]],\"well\":7.16,\"end\":7.7}}}}"
+      }
+    }
+  ]
+}

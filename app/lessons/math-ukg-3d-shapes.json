@@ -1,298 +1,135 @@
 {
   "id": "math-ukg-3d-shapes",
   "template": "identify",
-  "stage": "partyhall",
-  "notes": "The five 3D shapes at a birthday party in a hall (app/stages/partyhall.json). \"Hello kids!\" from the door end; then the child stands at the long table, opposite one shape at a time: a big dice drops onto the table and spins (cube); a long gift box pops up (cuboid); a ball bounces along the table (sphere); a toy drum (cylinder); a party hat drops onto the table (cone). Beside each real thing its plain shape stands in one bright colour and turns slowly (`solidshape`, app/src/builders/solids.js). Then all five together. Each name hangs over its place in solid letters, with its Hindi on a card under it. Words, layout and the place all come from tools/build/solidshapes.js: change them there.",
-  "budget": {
-    "distinctProps": 14,
-    "why": "Thirteen different models are in the hall (table, chairs, door, palm, clock, presents, seven colours of balloon; and on their own steps the dice, gift box, ball, drum and party hat) where a place is allowed four: a party is known by its things, and the lesson is five of them. The heaviest is the drum, at five thousand triangles; each balloon is thirteen hundred. Not in the checker's sum, because they are built and not placed: the hall, the bunting, the balloon strings and the five plain shapes."
-  },
+  "stage": "solidpage",
+  "notes": "The five 3D shapes as a little play on one plain page (app/stages/solidpage.json): a low stand, a girl, and one solid at a time. Each solid floats in alone, big and turning; its real thing comes to stand beside it, just as big and the same way up (dice, gift box, ball, drum, party hat), and a see-through copy of the solid glides over and fits round it; then what makes it that solid is shown: the six faces of the cube light and count to six; a cube is pulled long into the cuboid and the lid of the gift lifts; the ball rolls and bounces three times; the round top and the round bottom of the cylinder light and the girl beats the drum; the base and the point of the cone light and the hat goes on her head. First the five float in and she takes the cube in her hands; last all five stand in a row over their things and each hops as it is named. Drawn by app/src/builders/solidplay.js, at the seconds of each language's own clip (solidplay-plan.js). Words and page come from tools/build/solidshapes.js: change them there.",
   "objects": [
     {
-      "id": "dice",
-      "model": "realdice",
-      "position": "-1.45 0.8 -1.75",
-      "rotation": "0 20 0",
-      "scale": "4 4 4",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.33,
-              1.35,
-              -1.75
-            ],
-            "yaw": 0,
-            "pitch": 30,
-            "roll": 20
-          },
-          {
-            "t": 0.55,
-            "at": [
-              -1.3900000000000001,
-              0.8,
-              -1.75
-            ],
-            "yaw": 90,
-            "pitch": 0,
-            "roll": 0,
-            "arc": 0.12
-          },
-          {
-            "t": 1.05,
-            "at": [
-              -1.4300000000000002,
-              0.8,
-              -1.75
-            ],
-            "yaw": 160,
-            "arc": 0.04
-          },
-          {
-            "t": 1.4,
-            "at": [
-              -1.4500000000000002,
-              0.8,
-              -1.75
-            ],
-            "yaw": 200,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "diceStill",
-      "model": "realdice",
-      "position": "-1.45 0.8 -1.75",
-      "rotation": "0 200 0",
-      "scale": "4 4 4",
-      "contact": false
-    },
-    {
-      "id": "gift",
-      "model": "realgift",
-      "position": "-0.82 0.8 -1.75",
-      "rotation": "0 0 0",
-      "scale": "1.45 0.62 1",
-      "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "ball",
-      "model": "realredball",
-      "position": "-0.13 0.8 -1.75",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.49,
-              0.8,
-              -1.75
-            ],
-            "yaw": -90,
-            "arc": 0.3
-          },
-          {
-            "t": 0.7,
-            "at": [
-              0.16999999999999998,
-              0.8,
-              -1.75
-            ],
-            "yaw": -90,
-            "arc": 0.16
-          },
-          {
-            "t": 1.25,
-            "at": [
-              -0.05,
-              0.8,
-              -1.75
-            ],
-            "yaw": -90,
-            "arc": 0.06
-          },
-          {
-            "t": 1.65,
-            "at": [
-              -0.13,
-              0.8,
-              -1.75
-            ],
-            "yaw": -90,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "ballStill",
-      "model": "realredball",
-      "position": "-0.13 0.8 -1.75",
-      "contact": false
-    },
-    {
-      "id": "drum",
-      "model": "realtoydrum",
-      "position": "0.5 0.8 -1.75",
-      "rotation": "0 30 0",
-      "scale": "0.8 0.8 0.8",
-      "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "hat",
-      "model": "realpartyhat",
-      "position": "1.19 0.8 -1.75",
-      "scale": "1.1 1.1 1.1",
-      "contact": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.19,
-              1.4,
-              -1.75
-            ],
-            "yaw": 0,
-            "roll": 25
-          },
-          {
-            "t": 0.8,
-            "at": [
-              1.19,
-              0.8,
-              -1.75
-            ],
-            "yaw": 40,
-            "roll": 0,
-            "arc": 0.05
-          },
-          {
-            "t": 1.2,
-            "at": [
-              1.19,
-              0.8,
-              -1.75
-            ],
-            "yaw": 60,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hatStill",
-      "model": "realpartyhat",
-      "position": "1.19 0.8 -1.75",
-      "rotation": "0 60 0",
-      "scale": "1.1 1.1 1.1",
-      "contact": false
-    },
-    {
-      "id": "plainCube",
-      "build": "solidshape",
+      "id": "play",
+      "build": "solidplay",
       "contact": false,
       "params": {
-        "kind": "cube",
-        "color": "#e63946",
-        "size": 0.18
+        "labels": "cube,DICE,0.2,0.115; cuboid,GIFT,-0.003,0.115; cuboid,BOX,0.42,0.115; sphere,BALL,0.2,0.115; cylinder,DRUM,0.2,0.115; cone,PARTY,0.002,0.115; cone,HAT,0.503,0.115"
       },
-      "position": "-1.17 0.8 -1.75",
-      "turn": 7,
-      "arrive": "pop"
+      "position": "0 0 0"
     },
     {
-      "id": "plainCuboid",
-      "build": "solidshape",
-      "contact": false,
-      "params": {
-        "kind": "cuboid",
-        "color": "#2a7de1",
-        "size": 0.12
-      },
-      "position": "-0.51 0.8 -1.75",
-      "turn": 7,
-      "arrive": "pop"
-    },
-    {
-      "id": "plainSphere",
-      "build": "solidshape",
-      "contact": false,
-      "params": {
-        "kind": "sphere",
-        "color": "#f4b400",
-        "size": 0.2
-      },
-      "position": "0.15 0.8 -1.75",
-      "turn": 7,
-      "arrive": "pop"
-    },
-    {
-      "id": "plainCylinder",
-      "build": "solidshape",
-      "contact": false,
-      "params": {
-        "kind": "cylinder",
-        "color": "#2a9d5c",
-        "size": 0.22
-      },
-      "position": "0.81 0.8 -1.75",
-      "turn": 7,
-      "arrive": "pop"
-    },
-    {
-      "id": "plainCone",
-      "build": "solidshape",
-      "contact": false,
-      "params": {
-        "kind": "cone",
-        "color": "#8e44c9",
-        "size": 0.24
-      },
-      "position": "1.47 0.8 -1.75",
-      "turn": 7,
-      "arrive": "pop"
-    },
-    {
-      "id": "wordHelloPart1",
+      "id": "wordHelloA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "3D",
-        "height": 0.29,
-        "depth": 0.26,
-        "drop": 3,
+        "height": 0.25,
+        "depth": 0.035,
+        "drop": 0,
         "color": "#e8541c",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.925 1.85 -2.45"
+      "position": "-0.798 2.36 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.798,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.9,
+            "at": [
+              -0.798,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.12,
+            "at": [
+              -0.798,
+              2.36,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.3,
+            "at": [
+              -0.798,
+              2.36,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordHello",
+      "id": "wordHelloB",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "SHAPES",
-        "height": 0.29,
-        "depth": 0.26,
-        "drop": 3,
+        "height": 0.25,
+        "depth": 0.035,
+        "drop": 0,
         "color": "#e8541c",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.351 1.85 -2.45"
+      "position": "0.303 2.36 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.303,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0.303,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.12,
+            "at": [
+              0.303,
+              2.36,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.303,
+              2.36,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiHello",
@@ -301,11 +138,53 @@
       "castShadow": false,
       "params": {
         "char": "ठोस आकार",
-        "height": 0.16,
-        "card": "#fff3b0"
+        "height": 0.34,
+        "ink": "#3a3350",
+        "bare": true
       },
-      "position": "0 1.56 -2.45",
-      "arrive": "pop"
+      "position": "0 1.955 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.22,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordCube",
@@ -314,15 +193,57 @@
       "castShadow": false,
       "params": {
         "char": "CUBE",
-        "height": 0.22,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e63946",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#e5383b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.32 1.42 -2.05"
+      "position": "0 2.36 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.75,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.97,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiCube",
@@ -331,11 +252,53 @@
       "castShadow": false,
       "params": {
         "char": "घन",
-        "height": 0.13,
-        "card": "#fff3b0"
+        "height": 0.34,
+        "ink": "#3a3350",
+        "bare": true
       },
-      "position": "-1.32 1.2 -2.05",
-      "arrive": "pop"
+      "position": "0 2.005 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.005,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              0,
+              2.005,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              0,
+              2.005,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              0,
+              2.005,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordCuboid",
@@ -344,15 +307,57 @@
       "castShadow": false,
       "params": {
         "char": "CUBOID",
-        "height": 0.17,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#2a7de1",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#1f74e0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.66 1.42 -2.05"
+      "position": "0 2.36 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.75,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.97,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiCuboid",
@@ -361,11 +366,53 @@
       "castShadow": false,
       "params": {
         "char": "घनाभ",
-        "height": 0.13,
-        "card": "#fff3b0"
+        "height": 0.34,
+        "ink": "#3a3350",
+        "bare": true
       },
-      "position": "-0.66 1.2 -2.05",
-      "arrive": "pop"
+      "position": "0 1.955 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordSphere",
@@ -374,15 +421,57 @@
       "castShadow": false,
       "params": {
         "char": "SPHERE",
-        "height": 0.18,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e09a00",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#f59a00",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.42 -2.05"
+      "position": "0 2.36 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.75,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.97,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiSphere",
@@ -391,11 +480,53 @@
       "castShadow": false,
       "params": {
         "char": "गोला",
-        "height": 0.13,
-        "card": "#fff3b0"
+        "height": 0.34,
+        "ink": "#3a3350",
+        "bare": true
       },
-      "position": "0 1.2 -2.05",
-      "arrive": "pop"
+      "position": "0 1.955 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordCylinder",
@@ -404,15 +535,57 @@
       "castShadow": false,
       "params": {
         "char": "CYLINDER",
-        "height": 0.14,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#2a9d5c",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#189a55",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.66 1.42 -2.05"
+      "position": "0 2.36 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.75,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.97,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiCylinder",
@@ -421,11 +594,53 @@
       "castShadow": false,
       "params": {
         "char": "बेलन",
-        "height": 0.13,
-        "card": "#fff3b0"
+        "height": 0.34,
+        "ink": "#3a3350",
+        "bare": true
       },
-      "position": "0.66 1.2 -2.05",
-      "arrive": "pop"
+      "position": "0 1.955 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordCone",
@@ -434,15 +649,57 @@
       "castShadow": false,
       "params": {
         "char": "CONE",
-        "height": 0.22,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#8e44c9",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#8b3fd1",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.32 1.42 -2.05"
+      "position": "0 2.36 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.75,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.97,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0,
+              2.36,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiCone",
@@ -451,45 +708,171 @@
       "castShadow": false,
       "params": {
         "char": "शंकु",
-        "height": 0.13,
-        "card": "#fff3b0"
+        "height": 0.34,
+        "ink": "#3a3350",
+        "bare": true
       },
-      "position": "1.32 1.2 -2.05",
-      "arrive": "pop"
+      "position": "0 1.955 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordByePart1",
+      "id": "wordByeA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "3D",
-        "height": 0.29,
-        "depth": 0.26,
-        "drop": 3,
+        "height": 0.25,
+        "depth": 0.035,
+        "drop": 0,
         "color": "#e8541c",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.925 1.85 -2.45"
+      "position": "-0.798 2.36 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.798,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.1,
+            "at": [
+              -0.798,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.32,
+            "at": [
+              -0.798,
+              2.36,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -0.798,
+              2.36,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordBye",
+      "id": "wordByeB",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "SHAPES",
-        "height": 0.29,
-        "depth": 0.26,
-        "drop": 3,
+        "height": 0.25,
+        "depth": 0.035,
+        "drop": 0,
         "color": "#e8541c",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.351 1.85 -2.45"
+      "position": "0.303 2.36 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.303,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.1,
+            "at": [
+              0.303,
+              2.36,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0.303,
+              2.36,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0.303,
+              2.36,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiBye",
@@ -498,11 +881,53 @@
       "castShadow": false,
       "params": {
         "char": "ठोस आकार",
-        "height": 0.16,
-        "card": "#fff3b0"
+        "height": 0.34,
+        "ink": "#3a3350",
+        "bare": true
       },
-      "position": "0 1.56 -2.45",
-      "arrive": "pop"
+      "position": "0 1.955 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.2,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.42000000000000004,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.6000000000000001,
+            "at": [
+              0,
+              1.9549999999999998,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     }
   ],
   "steps": [
@@ -516,16 +941,11 @@
       },
       "audio": "math-ukg-3d-shapes-s01.mp3",
       "show": [
-        "wordHelloPart1",
-        "wordHello",
-        "hindiHello",
-        "plainCube",
-        "plainCuboid",
-        "plainSphere",
-        "plainCylinder",
-        "plainCone"
-      ],
-      "stand": "0 0 -0.2"
+        "play",
+        "wordHelloA",
+        "wordHelloB",
+        "hindiHello"
+      ]
     },
     {
       "duration": 10000,
@@ -537,12 +957,10 @@
       },
       "audio": "math-ukg-3d-shapes-s02.mp3",
       "show": [
+        "play",
         "wordCube",
-        "hindiCube",
-        "dice",
-        "plainCube"
-      ],
-      "stand": "-1.32 0 -0.85"
+        "hindiCube"
+      ]
     },
     {
       "duration": 10000,
@@ -554,12 +972,10 @@
       },
       "audio": "math-ukg-3d-shapes-s03.mp3",
       "show": [
+        "play",
         "wordCuboid",
-        "hindiCuboid",
-        "gift",
-        "plainCuboid"
-      ],
-      "stand": "-0.66 0 -0.85"
+        "hindiCuboid"
+      ]
     },
     {
       "duration": 10000,
@@ -571,12 +987,10 @@
       },
       "audio": "math-ukg-3d-shapes-s04.mp3",
       "show": [
+        "play",
         "wordSphere",
-        "hindiSphere",
-        "ball",
-        "plainSphere"
-      ],
-      "stand": "0 0 -0.85"
+        "hindiSphere"
+      ]
     },
     {
       "duration": 11000,
@@ -588,12 +1002,10 @@
       },
       "audio": "math-ukg-3d-shapes-s05.mp3",
       "show": [
+        "play",
         "wordCylinder",
-        "hindiCylinder",
-        "drum",
-        "plainCylinder"
-      ],
-      "stand": "0.66 0 -0.85"
+        "hindiCylinder"
+      ]
     },
     {
       "duration": 10500,
@@ -605,12 +1017,10 @@
       },
       "audio": "math-ukg-3d-shapes-s06.mp3",
       "show": [
+        "play",
         "wordCone",
-        "hindiCone",
-        "hat",
-        "plainCone"
-      ],
-      "stand": "1.32 0 -0.85"
+        "hindiCone"
+      ]
     },
     {
       "duration": 10500,
@@ -622,21 +1032,11 @@
       },
       "audio": "math-ukg-3d-shapes-s07.mp3",
       "show": [
-        "wordByePart1",
-        "wordBye",
-        "hindiBye",
-        "diceStill",
-        "gift",
-        "ballStill",
-        "drum",
-        "hatStill",
-        "plainCube",
-        "plainCuboid",
-        "plainSphere",
-        "plainCylinder",
-        "plainCone"
-      ],
-      "stand": "0 0 -0.2"
+        "play",
+        "wordByeA",
+        "wordByeB",
+        "hindiBye"
+      ]
     }
   ]
 }

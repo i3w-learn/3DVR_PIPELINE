@@ -1,490 +1,451 @@
 {
   "id": "evs-ukg-our-teeth",
   "template": "identify",
-  "stage": "dantclinic",
-  "notes": "Our teeth, in a children's tooth clinic (app/stages/dantclinic.json). \"Hello kids!\": the girl and the dentist wave, and the friendly tooth on the counter bobs. MILK TEETH: the dentist points at her big model of the teeth; they glow, a lower front tooth wobbles, falls out onto the counter, and a new one grows in its place. FRONT TEETH: the model's front teeth light up and snap shut; the girl bites her apple and the bite is gone from it. BACK TEETH: the back teeth light up and grind; she chews. BRUSH: at the basin, in front of the mirror, she brushes, with froth at her mouth. UP AND DOWN: the dentist brushes the big model with a big brush, up and down, then round and round. BRUSH also shows a real brush and paste, big, in the air by the name. RINSE: she drinks from her steel cup, swishes, and spits into the basin. SWEETS: sweets on the plate; the friendly tooth frowns, shivers and goes brown in spots, and the dentist shakes a finger. FRUIT: fruit on the plate; the spots go, it smiles, shines and hops. DENTIST: the girl in the chair under the lamp, the dentist looking in her mouth with a little mirror. SMILE: everybody waves. The name of each hangs in the air in solid letters, with its Hindi on a card under it. The child is walked to what each step is about (`stand`: the big model, the basin, the counter, the chair), so it is big and in the middle; a step with a walk is longer by the time the walk takes, and what happens on it waits for the walk, as the voice does. What happens on each step is `acts` in app/stages/dantclinic.json (\"hello milk front back brush updown rinse sweets fruit dentist bye\"); it is app/src/builders/teethlife.js. Words, layout and the place all come from tools/build/ourteeth.js: change them there.",
-  "budget": {
-    "distinctProps": 9,
-    "why": "A children's clinic is known by its things. In the lesson: the sweets (a lollipop, a heart toffee, a chocolate bar) and the fruit (an apple, a banana, a carrot), six small models shown three at a time on one plate, and a real brush and paste shown big on the BRUSH step. In the place: a plant, a rocking horse, a carpet with a children's table, two trees in the garden, and a shelf with two teddies and two ring toys. All are light (the lollipop is the heaviest at 6,900 triangles). Not in the checker's sum, because they are built and not placed: the girl (about 5,900 triangles) and the dentist (about 7,900), and the room, the cupboards, the dentist's chair with its lamp, the sofa, the door, the balloons, the big model of the teeth and the friendly tooth, together about 30,000. The whole view is about 65,000 triangles."
-  },
+  "stage": "toothstudio",
+  "notes": "Our teeth, as a little play on one plain page (app/src/builders/teethplay.js): Toothy, a big friendly tooth; a large toy smile with gums and twenty teeth; a little girl; and her dentist. TEETH: Toothy runs in and waves, the smile hops in, its teeth twinkle one after another. MILK TEETH: small milk teeth glow, one wiggles twice and pops out into Toothy's hands, and a bigger, brighter tooth rises slowly into the gap. FRONT TEETH: they light up and close on Toothy's apple, which comes away with a clean bite out of it. BACK TEETH: the smile turns, the back teeth light up and grind a piece of apple to crumbs. BRUSH: the girl brushes, a big 2, a sunny morning, then a moonlit night in her night clothes, and a yawn. UP AND DOWN: Toothy brushes the smile up and down, round and round, then every tooth, each turning bright. RINSE: a glass of water, full cheeks left and right, and out into the basin. SWEETS: they rain down and stick to Toothy, a dark spot comes, he is sad and holds his cheek. FRUIT: fruit and vegetables dance in, the sweets are pushed off, the spot goes, he flexes his arms and jumps. DENTIST: the girl opens wide, the dentist looks with a little round mirror: thumbs up. SMILE: brush, food, smile, and everybody waves. What happens goes by the seconds each word is said in each of the four languages (`WHEN` in teethplay.js, read off the clips). The words are what the lesson has always said, so the clips are the old ones. Words and layout come from tools/build/ourteeth.js: change them there.",
   "objects": [
     {
-      "id": "sweetLolly",
-      "model": "reallollipop",
+      "id": "teethPlay",
+      "build": "teethplay",
       "contact": false,
-      "arrive": "pop",
-      "position": "1.47 0.886 -2.1",
-      "rotation": "0 20 70",
-      "scale": "2.2 2.2 2.2"
+      "params": {
+        "acts": "hello milk front back brush updown rinse sweets fruit dentist bye",
+        "stand": 0.45,
+        "wide": 2.05,
+        "deep": 0.76
+      },
+      "position": "0 0.45 -2.6"
     },
     {
-      "id": "sweetHeart",
-      "model": "realheartcandy",
+      "id": "numTwo",
+      "build": "letter3d",
       "contact": false,
-      "arrive": "pop",
-      "position": "1.62 0.826 -2.17",
-      "rotation": "0 -20 0",
-      "scale": "1.6 1.6 1.6"
+      "castShadow": false,
+      "params": {
+        "char": "2",
+        "height": 0.56,
+        "depth": 0.09,
+        "drop": 0,
+        "color": "#ff5a34",
+        "float": false,
+        "shadow": false
+      },
+      "position": "0.56 0.47 -2.48"
     },
     {
-      "id": "sweetBar",
-      "model": "realcandybar",
-      "contact": false,
-      "arrive": "pop",
-      "position": "1.59 0.826 -2.03",
-      "rotation": "0 30 0",
-      "scale": "2.2 2.2 2.2"
-    },
-    {
-      "id": "fruitApple",
-      "model": "realapple",
-      "contact": false,
-      "arrive": "pop",
-      "position": "1.47 0.826 -2.16",
-      "rotation": "0 0 0",
-      "scale": "2.2 2.2 2.2"
-    },
-    {
-      "id": "fruitBanana",
-      "model": "realbanana",
-      "contact": false,
-      "arrive": "pop",
-      "position": "1.61 0.826 -2.06",
-      "rotation": "0 -30 0",
-      "scale": "2.2 2.2 2.2"
-    },
-    {
-      "id": "fruitCarrot",
-      "model": "realcarrot",
-      "contact": false,
-      "arrive": "pop",
-      "position": "1.6 0.826 -2.2",
-      "rotation": "0 60 0",
-      "scale": "2.2 2.2 2.2"
-    },
-    {
-      "id": "heroBrushPaste",
-      "model": "realbrushpaste",
-      "contact": false,
-      "arrive": "pop",
-      "position": "-0.75 1.38 -2.4",
-      "rotation": "0 90 0",
-      "scale": "4.4 4.4 4.4"
-    },
-    {
-      "id": "wordHello",
+      "id": "wordhelloA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "TEETH",
-        "height": 0.46,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.55 -4.4"
+      "position": "1.66 2.165 -2.9"
     },
     {
-      "id": "hindiHello",
+      "id": "hindihello",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "दाँत",
-        "height": 0.38,
-        "card": "#fff3b0"
+        "height": 0.23,
+        "card": "#fffaf0",
+        "ink": "#5a2a22"
       },
-      "position": "0 2.04 -4.4",
-      "arrive": "pop"
+      "position": "1.66 1.86 -2.9"
     },
     {
-      "id": "wordMilkPart1",
+      "id": "wordmilkA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "MILK",
-        "height": 0.4,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#d6336c",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.491 2.55 -4.4"
+      "position": "1.66 2.485 -2.9"
     },
     {
-      "id": "wordMilk",
+      "id": "wordmilkB",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "TEETH",
-        "height": 0.4,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#d6336c",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "2.341 2.55 -4.4"
+      "position": "1.66 2.165 -2.9"
     },
     {
-      "id": "hindiMilk",
+      "id": "hindimilk",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "दूध के दाँत",
-        "height": 0.38,
-        "card": "#fff3b0"
+        "height": 0.23,
+        "card": "#fffaf0",
+        "ink": "#5a2a22"
       },
-      "position": "1.5 2.04 -4.4",
-      "arrive": "pop"
+      "position": "1.66 1.86 -2.9"
     },
     {
-      "id": "wordFrontPart1",
+      "id": "wordfrontA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "FRONT",
-        "height": 0.34,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.858 2.55 -4.4"
+      "position": "1.66 2.485 -2.9"
     },
     {
-      "id": "wordFront",
+      "id": "wordfrontB",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "TEETH",
-        "height": 0.34,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.935 2.55 -4.4"
+      "position": "1.66 2.165 -2.9"
     },
     {
-      "id": "hindiFront",
+      "id": "hindifront",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "आगे के दाँत",
-        "height": 0.38,
-        "card": "#fff3b0"
+        "height": 0.23,
+        "card": "#fffaf0",
+        "ink": "#5a2a22"
       },
-      "position": "0 2.04 -4.4",
-      "arrive": "pop"
+      "position": "1.66 1.86 -2.9"
     },
     {
-      "id": "wordBackPart1",
+      "id": "wordbackA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "BACK",
-        "height": 0.38,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#7a3fb0",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.959 2.55 -4.4"
+      "position": "1.66 2.485 -2.9"
     },
     {
-      "id": "wordBack",
+      "id": "wordbackB",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "TEETH",
-        "height": 0.38,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#7a3fb0",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.855 2.55 -4.4"
+      "position": "1.66 2.165 -2.9"
     },
     {
-      "id": "hindiBack",
+      "id": "hindiback",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "दाढ़",
-        "height": 0.38,
-        "card": "#fff3b0"
+        "height": 0.23,
+        "card": "#fffaf0",
+        "ink": "#5a2a22"
       },
-      "position": "0 2.04 -4.4",
-      "arrive": "pop"
+      "position": "1.66 1.86 -2.9"
     },
     {
-      "id": "wordBrush",
+      "id": "wordbrushA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "BRUSH",
-        "height": 0.46,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#0f8a32",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.45 2.55 -4.4"
+      "position": "1.66 2.165 -2.9"
     },
     {
-      "id": "hindiBrush",
+      "id": "hindibrush",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "ब्रश",
-        "height": 0.38,
-        "card": "#fff3b0"
+        "height": 0.23,
+        "card": "#fffaf0",
+        "ink": "#5a2a22"
       },
-      "position": "-1.45 2.04 -4.4",
-      "arrive": "pop"
+      "position": "1.66 1.86 -2.9"
     },
     {
-      "id": "wordUpdownPart1",
+      "id": "wordupdownA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "UP",
-        "height": 0.31,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#0f7f86",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.07 2.55 -4.4"
+      "position": "1.232 2.485 -2.9"
     },
     {
-      "id": "wordUpdownPart2",
+      "id": "wordupdownB",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "AND",
-        "height": 0.31,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#0f7f86",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.035 2.55 -4.4"
+      "position": "1.948 2.485 -2.9"
     },
     {
-      "id": "wordUpdown",
+      "id": "wordupdownC",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "DOWN",
-        "height": 0.31,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#0f7f86",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "2.465 2.55 -4.4"
+      "position": "1.66 2.165 -2.9"
     },
     {
-      "id": "hindiUpdown",
+      "id": "hindiupdown",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "ऊपर-नीचे",
-        "height": 0.38,
-        "card": "#fff3b0"
+        "height": 0.23,
+        "card": "#fffaf0",
+        "ink": "#5a2a22"
       },
-      "position": "1.5 2.04 -4.4",
-      "arrive": "pop"
+      "position": "1.66 1.86 -2.9"
     },
     {
-      "id": "wordRinse",
+      "id": "wordrinseA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "RINSE",
-        "height": 0.46,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#2f6fd0",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.45 2.55 -4.4"
+      "position": "1.66 2.165 -2.9"
     },
     {
-      "id": "hindiRinse",
+      "id": "hindirinse",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "कुल्ला",
-        "height": 0.38,
-        "card": "#fff3b0"
+        "height": 0.23,
+        "card": "#fffaf0",
+        "ink": "#5a2a22"
       },
-      "position": "-1.45 2.04 -4.4",
-      "arrive": "pop"
+      "position": "1.66 1.86 -2.9"
     },
     {
-      "id": "wordSweets",
+      "id": "wordsweetsA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "SWEETS",
-        "height": 0.45,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#c2255c",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.5 2.55 -4.4"
+      "position": "1.66 2.165 -2.9"
     },
     {
-      "id": "hindiSweets",
+      "id": "hindisweets",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "मिठाई",
-        "height": 0.38,
-        "card": "#fff3b0"
+        "height": 0.23,
+        "card": "#fffaf0",
+        "ink": "#5a2a22"
       },
-      "position": "1.5 2.04 -4.4",
-      "arrive": "pop"
+      "position": "1.66 1.86 -2.9"
     },
     {
-      "id": "wordFruit",
+      "id": "wordfruitA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "FRUIT",
-        "height": 0.46,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#2f8f3a",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.5 2.55 -4.4"
+      "position": "1.66 2.165 -2.9"
     },
     {
-      "id": "hindiFruit",
+      "id": "hindifruit",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "फल",
-        "height": 0.38,
-        "card": "#fff3b0"
+        "height": 0.23,
+        "card": "#fffaf0",
+        "ink": "#5a2a22"
       },
-      "position": "1.5 2.04 -4.4",
-      "arrive": "pop"
+      "position": "1.66 1.86 -2.9"
     },
     {
-      "id": "wordDentist",
+      "id": "worddentistA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "DENTIST",
-        "height": 0.4,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#5a4a9c",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.55 -4.4"
+      "position": "1.66 2.165 -2.9"
     },
     {
-      "id": "hindiDentist",
+      "id": "hindidentist",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "दाँतों की डॉक्टर",
-        "height": 0.38,
-        "card": "#fff3b0"
+        "height": 0.23,
+        "card": "#fffaf0",
+        "ink": "#5a2a22"
       },
-      "position": "0 2.04 -4.4",
-      "arrive": "pop"
+      "position": "1.66 1.86 -2.9"
     },
     {
-      "id": "wordBye",
+      "id": "wordbyeA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "SMILE",
-        "height": 0.46,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#d6332b",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e0301e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.55 -4.4"
+      "position": "1.66 2.165 -2.9"
     },
     {
-      "id": "hindiBye",
+      "id": "hindibye",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "मुस्कान",
-        "height": 0.38,
-        "card": "#fff3b0"
+        "height": 0.23,
+        "card": "#fffaf0",
+        "ink": "#5a2a22"
       },
-      "position": "0 2.04 -4.4",
-      "arrive": "pop"
+      "position": "1.66 1.86 -2.9"
     }
   ],
   "steps": [
@@ -498,10 +459,10 @@
       },
       "audio": "evs-ukg-our-teeth-s01.mp3",
       "show": [
-        "wordHello",
-        "hindiHello"
-      ],
-      "stand": "0 0 0"
+        "teethPlay",
+        "wordhelloA",
+        "hindihello"
+      ]
     },
     {
       "duration": 13000,
@@ -513,11 +474,11 @@
       },
       "audio": "evs-ukg-our-teeth-s02.mp3",
       "show": [
-        "wordMilkPart1",
-        "wordMilk",
-        "hindiMilk"
-      ],
-      "stand": "0.5 0 -0.5"
+        "teethPlay",
+        "wordmilkA",
+        "wordmilkB",
+        "hindimilk"
+      ]
     },
     {
       "duration": 9500,
@@ -529,11 +490,11 @@
       },
       "audio": "evs-ukg-our-teeth-s03.mp3",
       "show": [
-        "wordFrontPart1",
-        "wordFront",
-        "hindiFront"
-      ],
-      "stand": "0.5 0 -0.5"
+        "teethPlay",
+        "wordfrontA",
+        "wordfrontB",
+        "hindifront"
+      ]
     },
     {
       "duration": 9000,
@@ -545,11 +506,11 @@
       },
       "audio": "evs-ukg-our-teeth-s04.mp3",
       "show": [
-        "wordBackPart1",
-        "wordBack",
-        "hindiBack"
-      ],
-      "stand": "0.5 0 -0.5"
+        "teethPlay",
+        "wordbackA",
+        "wordbackB",
+        "hindiback"
+      ]
     },
     {
       "duration": 11000,
@@ -561,11 +522,11 @@
       },
       "audio": "evs-ukg-our-teeth-s05.mp3",
       "show": [
-        "wordBrush",
-        "hindiBrush",
-        "heroBrushPaste"
-      ],
-      "stand": "-0.8 0 -0.5"
+        "teethPlay",
+        "wordbrushA",
+        "hindibrush",
+        "numTwo"
+      ]
     },
     {
       "duration": 12500,
@@ -577,12 +538,12 @@
       },
       "audio": "evs-ukg-our-teeth-s06.mp3",
       "show": [
-        "wordUpdownPart1",
-        "wordUpdownPart2",
-        "wordUpdown",
-        "hindiUpdown"
-      ],
-      "stand": "1 0 -0.6"
+        "teethPlay",
+        "wordupdownA",
+        "wordupdownB",
+        "wordupdownC",
+        "hindiupdown"
+      ]
     },
     {
       "duration": 12000,
@@ -594,10 +555,10 @@
       },
       "audio": "evs-ukg-our-teeth-s07.mp3",
       "show": [
-        "wordRinse",
-        "hindiRinse"
-      ],
-      "stand": "-0.8 0 -0.5"
+        "teethPlay",
+        "wordrinseA",
+        "hindirinse"
+      ]
     },
     {
       "duration": 11500,
@@ -609,13 +570,10 @@
       },
       "audio": "evs-ukg-our-teeth-s08.mp3",
       "show": [
-        "wordSweets",
-        "hindiSweets",
-        "sweetLolly",
-        "sweetHeart",
-        "sweetBar"
-      ],
-      "stand": "1.3 0 -0.7"
+        "teethPlay",
+        "wordsweetsA",
+        "hindisweets"
+      ]
     },
     {
       "duration": 9500,
@@ -627,13 +585,10 @@
       },
       "audio": "evs-ukg-our-teeth-s09.mp3",
       "show": [
-        "wordFruit",
-        "hindiFruit",
-        "fruitApple",
-        "fruitBanana",
-        "fruitCarrot"
-      ],
-      "stand": "1.3 0 -0.7"
+        "teethPlay",
+        "wordfruitA",
+        "hindifruit"
+      ]
     },
     {
       "duration": 12000,
@@ -645,10 +600,10 @@
       },
       "audio": "evs-ukg-our-teeth-s10.mp3",
       "show": [
-        "wordDentist",
-        "hindiDentist"
-      ],
-      "stand": "0 0 -1.5"
+        "teethPlay",
+        "worddentistA",
+        "hindidentist"
+      ]
     },
     {
       "duration": 10000,
@@ -660,10 +615,10 @@
       },
       "audio": "evs-ukg-our-teeth-s11.mp3",
       "show": [
-        "wordBye",
-        "hindiBye"
-      ],
-      "stand": "0 0 0"
+        "teethPlay",
+        "wordbyeA",
+        "hindibye"
+      ]
     }
   ]
 }

@@ -1,28 +1,29 @@
 #!/usr/bin/env node
 /**
- * Lay the Hindi matras lesson (मात्राएँ) out on the letter beach.
+ * Lay out the Hindi matras lesson (मात्राएँ): the letter wears the matra.
  *
  *   node tools/build/matra.js     rewrites app/lessons/hin-ukg-matra.json
+ *                                 and app/stages/matramanch.json
  *
- * The beach is where letters live (app/stages/beach.json), and this is the
- * third Hindi lesson there, after the vowels and the consonants
- * (tools/build/swar.js, tools/build/vyanjan.js). A matra is the sign a vowel
- * leaves on a consonant: क and the aa matra make का.
+ * A matra is the sign a vowel leaves on a consonant: क and the aa matra make
+ * का. The lesson keeps क in mind first ("This is क. Keep it in mind."). Then
+ * each of six matras takes three steps:
  *
- * The lesson keeps क in mind first ("This is क. Keep it in mind."), as it
- * always did. Then each of six matras takes three steps:
+ *   "This is the aa matra."            sign   the matra comes down from the shelf, big
+ *   "क with the aa matra makes का."     wear   it flies to क and settles where it is written
+ *   "का for काजू — a cashew."           word   the whole word, and the thing it names
  *
- *   "This is the aa matra."          क stands in the sky, and the matra
- *                                    comes beside it on a card
- *   "क with the aa matra makes का."   the two joined, on a third card
- *   "का for काजू — a cashew."         का alone, big, and a cashew falls onto
- *                                    the sand under it
+ * What is seen is drawn by app/src/builders/matraplay.js; its notes say how.
+ * Here are the words, the outlines and where they stand, and the moments.
  *
- * Why cards. The solid letters of the beach are built one outline at a time
- * (`letter3d`), and nothing in that joins a matra to its consonant: कि would
- * come out as क followed by ि, which is wrong Hindi. A `glyph` is drawn by the
- * browser, which does join them. So क is solid, as on the rest of the beach,
- * and whatever carries a matra is drawn.
+ * ## The outlines
+ *
+ * A Hindi font draws कि as two outlines: a ि whose hook is as long as क is
+ * wide, and क after it. Which outline is used in each string (`SHAPED`), and
+ * where it stands, is what the browser's own shaping of the whole string
+ * gives with this same font file: each string was drawn by the browser and
+ * laid over the outlines set as below, and the two are the same picture.
+ * Change a word and that has to be found out again.
  *
  * The words are written HERE, in English and Hindi; Marathi and Odia come
  * from raw/translations/. A clip is named after its step
@@ -33,73 +34,152 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { CARD, SKY, bigLetter, colourAt, forLine, thing, title } from '../lib/hindibeach.js';
-import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
+import opentype from 'opentype.js';
+
+import { loadTables, stepsFor } from '../lib/board.js';
+import { forLine } from '../lib/hindibeach.js';
+import { FONTS_DIR, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 const ID = 'hin-ukg-matra';
+const STAGE = 'matramanch';
+const BASE = 'क';
+
+const round = (v, places = 3) => Number(v.toFixed(places));
 
 /** How long a step lasts, in thousandths of a second, before a clip's own length is known. */
 const LENGTH = { hello: 7000, base: 6000, matra: 6000, joined: 7000, thing: 5500 };
 
-/** The consonant every matra is put on, in the colour it has in the consonants lesson (the first: red). */
-const BASE = 'क';
-const BASE_COLOUR = colourAt(0);
+/* ------------------------------------------------------------ layout -- */
 
-/** The middle of the sand, in front of the letter: where a small thing lands. */
-const MIDDLE = '0.1 0 -3';
+const EYE = 1.25;
+const PAGE = '#d6ece6';
+/** The low stand, 2.6 m from the child; `wide` and `deep` are half its width and depth. */
+const STAND = { z: -2.6, top: 0.36, wide: 1.95, deep: 0.72, colours: { top: '#b7ddd2', side: '#8cc4b6', rim: '#f7fffb', band: '#ffb347' } };
+/** One deep colour for क, one bright one for every matra, a calm one for the rest of a word. */
+const INKS = { ka: '#2a2f8f', matra: '#ff6a00', waiting: '#eda36b', rest: '#3f8f86', dots: '#8fb9ae' };
+/** Font units from a letter's foot to its top line (Noto Sans Devanagari); a letter's height is this. */
+const UNIT = 622;
 
-/**
- * The three places across the sky for "क, its matra, the two joined", and
- * how tall a card is. Three cards this size and the air between them just
- * fit between the palms.
- */
-const ACROSS = { left: -2.75, middle: -0.15, right: 2.65, card: 2.4, feet: 3.1 };
+/** How big क is, where it waits, and where a matra shows itself and gets ready to fly. */
+const LOOK = { tall: 1.4, hello: 0.8, near: 1.28, foot: STAND.top + 0.035, aside: { x: -1.12, size: 0.74 }, show: { x: 0.8 }, ready: { x: 1.5, y: 1.55 } };
+const SHELF = { y: 2.74, wide: 3.5, tall: 0.31, gap: 0.24, color: '#e9b27a', cord: '#cfa476' };
+/** The row the six come down in, over the letter's head, for "the matras". */
+const ROW = { y: 2.06, gap: 0.2, tall: 0.42 };
+const WORD = { tall: 0.56 };
+/** When a matra goes back to its shelf, in a word's step. */
+const BACK = 3.75;
 
-/** The card with the joined letter alone on it, for the step that names a thing: as tall as a solid letter. */
-const ALONE = { card: 3.3, feet: 2.9 };
+/* ------------------------------------------------------ the outlines -- */
 
-/**
- * The six matras, in the order the lesson always taught them: the name the
- * English line gives each, the sign, the two joined, and the one thing whose
- * name begins with the joined letter (का से काजू, कि से किताब …). The things
- * are the ones the English alphabet shows, at the size it shows them.
- */
+/** The font's own names for the outlines the shaper uses. `i` and `ii` are the ones whose hooks fit क. */
+const NAMES = {
+  ka: 'ka-deva', aa: 'aaMatra-deva', i: 'iMatra-deva.04', ii: 'iiMatra-deva.03', u: 'uMatra-deva', e: 'eMatra-deva', o: 'oMatra-deva',
+  ja: 'ja-deva', uu: 'uuMatra-deva', ta: 'ta-deva', ba: 'ba-deva', dda: 'dddha-deva', tta: 't_ta-deva', la: 'la-deva', Ta: 'tta-deva',
+};
+
+/** Each word as the shaper sets it: [outline, font units from the word's beginning]. The first two are क and its matra. */
+const SHAPED = {
+  काजू: [['ka', 0], ['aa', 768], ['ja', 1027], ['uu', 1769]],
+  किताब: [['ka', 259], ['i', 0], ['ta', 1027], ['aa', 1597], ['ba', 1856]],
+  कीड़ा: [['ka', 0], ['ii', 768], ['dda', 1027], ['aa', 1562]],
+  कुत्ता: [['ka', 0], ['u', 546], ['tta', 768], ['aa', 1459]],
+  केला: [['ka', 0], ['e', 548], ['la', 768], ['aa', 1446]],
+  कोट: [['ka', 0], ['o', 768], ['Ta', 1027]],
+};
+
+const font = opentype.parse((await fs.readFile(path.join(FONTS_DIR, 'NotoSansDevanagari-Regular.ttf'))).buffer);
+const byName = {};
+for (let i = 0; i < font.numGlyphs; i += 1) { const g = font.glyphs.get(i); byName[g.name] = g; }
+const glyphs = {};
+for (const [key, name] of Object.entries(NAMES)) {
+  const g = byName[name];
+  if (!g) throw new Error(`the font has no outline called ${name}`);
+  const b = g.getBoundingBox();
+  glyphs[key] = {
+    box: [b.x1, b.y1, b.x2, b.y2].map(Math.round),
+    commands: g.getPath(0, 0, font.unitsPerEm).commands.map((c) => [c.type, ...[c.x1, c.y1, c.x2, c.y2, c.x, c.y].filter((v) => v !== undefined).map((v) => round(v, 1))]),
+  };
+}
+
+/** The left, foot, right and top of some outlines set in their places. */
+const around = (set) => set.reduce(([a, b, c, d], [key, x]) => { const [x0, y0, x1, y1] = glyphs[key].box; return [Math.min(a, x + x0), Math.min(b, y0), Math.max(c, x + x1), Math.max(d, y1)]; }, [1e9, 1e9, -1e9, -1e9]);
+
+/* -------------------------------------------------------- the matras -- */
+
+/** The six, in the order the lesson always taught them. `word.top` is how high the top of the written word is. */
 const MATRAS = [
-  {
-    name: 'aa', sign: 'ा', joined: 'का', word: 'काजू', english: 'a cashew',
-    thing: { model: 'realcashew', position: MIDDLE, scale: '20 20 20', arrive: { how: 'fall', from: 4.2 }, ring: 0.4 },
-    label: { en: 'Cashew', hi: 'काजू', mr: 'काजू', or: 'କାଜୁ' },
-  },
-  {
-    // A book lies flat: tipped up to face the child.
-    name: 'i', sign: 'ि', joined: 'कि', word: 'किताब', english: 'a book',
-    // Tipped up to face the child, which swings its lower half under the sand: lifted by that much.
-    thing: { model: 'realbook', position: '0.1 0.458 -3', rotation: '70 0 0', scale: '3.4 3.4 3.4', arrive: { how: 'fall', from: 4.2 }, ring: 0.45, contact: false },
-    label: { en: 'Book', hi: 'किताब', mr: 'पुस्तक', or: 'ବହି' },
-  },
-  {
-    name: 'ee', sign: 'ी', joined: 'की', word: 'कीड़ा', english: 'an insect',
-    thing: { model: 'realladybug', position: MIDDLE, rotation: '0 30 0', scale: '10 10 10', arrive: { how: 'pop' }, ring: 0.4 },
-    label: { en: 'Insect', hi: 'कीड़ा', mr: 'किडा', or: 'ପୋକ' },
-  },
-  {
-    name: 'u', sign: 'ु', joined: 'कु', word: 'कुत्ता', english: 'a dog',
-    thing: { model: 'realdog', position: '0.1 0 -3.4', scale: '1.6 1.6 1.6', clip: 'Animation', sound: 'dog.mp3', arrive: { how: 'walk', side: -1, from: 8, duration: 4 }, ring: 0.85 },
-    label: { en: 'Dog', hi: 'कुत्ता', mr: 'कुत्रा', or: 'କୁକୁର' },
-  },
-  {
-    name: 'e', sign: 'े', joined: 'के', word: 'केला', english: 'a banana',
-    thing: { model: 'realbanana', position: MIDDLE, scale: '6 6 6', arrive: { how: 'fall', from: 4.2 }, ring: 0.5 },
-    label: { en: 'Banana', hi: 'केला', mr: 'केळं', or: 'କଦଳୀ' },
-  },
-  {
-    name: 'o', sign: 'ो', joined: 'को', word: 'कोट', english: 'a coat',
-    thing: { model: 'realcoat', position: '0.1 0 -3.4', scale: '1.2 1.2 1.2', arrive: { how: 'pop' }, ring: 0.6 },
-    label: { en: 'Coat', hi: 'कोट', mr: 'कोट', or: 'କୋଟ' },
-  },
+  { name: 'aa', sign: 'ा', joined: 'का', word: 'काजू', english: 'a cashew', thing: 'cashews', size: 0.95, front: 0.2 },
+  { name: 'i', sign: 'ि', joined: 'कि', word: 'किताब', english: 'a book', over: true, thing: 'book', size: 0.88, front: 0.1 },
+  { name: 'ee', sign: 'ी', joined: 'की', word: 'कीड़ा', english: 'an insect', thing: 'ladybird', size: 0.95, front: -0.1 },
+  // Under the letter: the letter goes up by as much as the sign hangs down.
+  { name: 'u', sign: 'ु', joined: 'कु', word: 'कुत्ता', english: 'a dog', lift: 0.45, small: 1.2, thing: 'puppy', size: 0.86, front: 0.2 },
+  { name: 'e', sign: 'े', joined: 'के', word: 'केला', english: 'a banana', over: true, small: 1.2, thing: 'banana', size: 0.84, front: 0.2 },
+  { name: 'o', sign: 'ो', joined: 'को', word: 'कोट', english: 'a coat', thing: 'coat', size: 0.9, front: 0.2 },
 ];
+const WORD_TOP = 2.56;
+
+/**
+ * When each thing is said, in seconds, measured in every clip
+ * (loudness of the clip against time). `hello`: the greeting; `matras`: the
+ * word "matras". `base`: "क", and "keep it in mind". `sign`: the matra's
+ * name. `wear`: the new syllable. `word`: the syllable, then the word.
+ */
+const TIMES = {
+  en: { hello: 0.45, matras: 1.95, base: [0.9, 1.5], sign: [1.1, 0.95, 0.9, 1.0, 1.0, 0.95], wear: [2.9, 2.3, 2.25, 2.6, 2.3, 2.25], word: [[0.45, 1.05], [0.45, 1.0], [0.5, 1.1], [0.45, 1.0], [0.45, 1.0], [0.45, 0.95]] },
+  hi: { hello: 0.3, matras: 2.1, base: [0.55, 1.4], sign: [0.6, 0.6, 0.6, 0.6, 0.6, 0.6], wear: [2.1, 1.85, 2.25, 1.75, 1.8, 1.9], word: [[0.3, 0.85], [0.25, 0.65], [0.3, 0.65], [0.3, 0.75], [0.3, 0.65], [0.25, 0.7]] },
+  mr: { hello: 0.2, matras: 2.35, base: [0.5, 1.75], sign: [0.6, 0.6, 0.6, 0.6, 0.6, 0.6], wear: [2.4, 2.2, 2.15, 2.4, 2.35, 2.25], word: [[0.2, 0.95], [0.3, 0.8], [0.3, 1.1], [0.2, 0.8], [0.2, 0.85], [0.25, 0.85]] },
+  or: { hello: 0.3, matras: 2.65, base: [0.7, 1.5], sign: [0.7, 0.75, 0.75, 0.75, 0.75, 0.8], wear: [2.55, 2.5, 2.35, 2.3, 2.7, 2.4], word: [[0.3, 0.7], [0.35, 0.85], [0.35, 0.75], [0.35, 0.95], [0.3, 0.8], [0.3, 0.8]] },
+};
+
+/** Where the middle of each of the six is in a row of them, each `tall` to a letter and as wide as it is, with the same `gap` of clear page between. */
+function inRow({ tall, gap }) {
+  const wide = MATRAS.map((m) => { const b = glyphs[SHAPED[m.word][1][0]].box; return ((b[2] - b[0]) / UNIT) * tall * (m.small ?? 1); });
+  let left = -(wide.reduce((a, b) => a + b, 0) + gap * (wide.length - 1)) / 2;
+  return wide.map((w) => { const middle = left + w / 2; left += w + gap; return round(middle); });
+}
+const slots = inRow(SHELF), row = inRow(ROW);
+const matras = MATRAS.map((m, i) => {
+  const [[, ka], [glyph, place], ...rest] = SHAPED[m.word];
+  // The syllable alone begins where the word does.
+  const syllable = around([['ka', ka], [glyph, place]]);
+  const whole = around(SHAPED[m.word]);
+  // While it shows itself the sign stands beside a round of dots as wide as this, where the letter would be.
+  const template = around([[glyph, place]]);
+  const middle = ka + (glyphs.ka.box[0] + glyphs.ka.box[2]) / 2;
+  return {
+    glyph, ka, at: place,
+    lift: m.lift ?? 0,
+    ...(m.over ? { over: true } : {}),
+    ...(m.small ? { small: m.small } : {}),
+    mid: round((syllable[0] + syllable[2]) / 2, 1),
+    show: round((Math.min(template[0], middle - 0.43 * UNIT) + Math.max(template[2], middle + 0.43 * UNIT)) / 2, 1),
+    slot: slots[i], row: row[i],
+    word: { mid: round((whole[0] + whole[2]) / 2, 1), foot: round(WORD_TOP - (whole[3] > UNIT ? 0 : 0.08) - (whole[3] / UNIT) * WORD.tall), rest: rest.map(([key, x]) => ({ glyph: key, at: x })) },
+    thing: m.thing, size: m.size, front: m.front,
+  };
+});
+
+/* --------------------------------------------------------- the place -- */
+
+const stage = {
+  id: STAGE,
+  _comment:
+    'The page the Hindi matras are taught on: one pale sea-green all round, overhead and underfoot, and nothing in it. ' +
+    'The lesson stands one low stand in front of the child and hangs one small shelf over it (app/src/builders/matraplay.js). ' +
+    'Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/matra.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.35, _comment: 'Low: it is kept only for the shine on the letters, and a bright sky washes their colour out.' },
+  sun: { position: '-4.5 7.5 6.5', color: '#fff6e8', intensity: 1.15, _comment: 'To the child\'s left, in front and above: every face is in the light, and shadows fall to the right and back on the stand.' },
+  light: { sky: '#ffffff', ground: '#cfe6de', intensity: 0.62 },
+  shadows: true,
+  shadow: { extent: 5, mapSize: 3072, centre: at(0, 0, STAND.z), contact: 0.3, contactLift: 0.012 },
+  start: { position: at(0, EYE, 0), facing: 0 },
+  props: [
+    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#3d6a60', strength: 0 } },
+  ],
+};
+
+/* -------------------------------------------------------- the lesson -- */
 
 const SAY = {
   hello: { en: 'Hello kids! Let us learn the matras.', hi: 'नमस्ते बच्चो! चलो, मात्राएँ सीखें।' },
@@ -108,88 +188,56 @@ const SAY = {
   joined: (m) => ({ en: `${BASE} with the ${m.name} matra makes ${m.joined}.`, hi: `${BASE} में ${m.sign} मात्रा लगी — ${m.joined}।` }),
 };
 
-/** As the English alphabet lessons: the beach is the heaviest place, and a lesson places everything it will ever show. */
-const BUDGET = {
-  triangles: 285000,
-  drawCalls: 120,
-  why:
-    'Six matras, each with its card, the joined letter twice (beside क, and big on its own) and the thing that arrives for it, but a step shows three cards at most, or one card and one thing; the checker counts them all at once. ' +
-    'The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset.',
+const plan = {
+  at: [0, STAND.top, STAND.z],
+  unit: UNIT,
+  stand: { wide: STAND.wide, deep: STAND.deep, ...STAND.colours },
+  disc: { radius: 2.75, y: 1.3, back: 1.1, color: '#f3fbf7' },
+  ink: INKS,
+  look: LOOK,
+  shelf: SHELF,
+  row: ROW,
+  word: WORD,
+  back: BACK,
+  times: TIMES,
+  matras,
+  glyphs,
 };
+const acts = ['hello', 'base', ...MATRAS.flatMap((_, n) => [`sign:${n}`, `wear:${n}`, `word:${n}`])].join(' ');
+const play = { id: 'matraplay', build: 'matraplay', position: '0 0 0', contact: false, params: { acts, plan: JSON.stringify(plan) } };
 
-const NOTES =
-  'The Hindi matras on the letter beach, after the vowels and the consonants. "Hello kids!" first, under the title, then क alone ("Keep it in mind."). Then each of six matras (ा ि ी ु े ो) in three steps: ' +
-  'क in the sky with the matra beside it on a card ("This is the aa matra."), the two joined on a third card ("क with the aa matra makes का."), and the joined letter alone and big with one real thing whose name begins with it arriving on the sand ' +
-  '("का for काजू"): काजू, किताब, कीड़ा, कुत्ता, केला, कोट. क is a solid letter as on the rest of the beach; whatever carries a matra is a card drawn by the browser, because only the browser joins a matra to its consonant correctly. ' +
-  'Words and layout both come from tools/build/matra.js: change them there.';
-
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
-const font = await loadFont();
 const tables = await loadTables();
-
 const file = lessonFile(ID);
 const old = JSON.parse(await fs.readFile(file, 'utf8'));
 const { steps, add: step } = stepsFor(ID, tables, old);
-const objects = [];
-const ids = (placed) => placed.map((one) => one.id);
-
-/** A card in the sky with a letter or a sign drawn on it. A card is hung by its bottom edge. */
-const card = (id, char, ink, x, { height = ACROSS.card, feet = ACROSS.feet, arrive = 'pop' } = {}) => ({
-  id, build: 'glyph', contact: false, castShadow: false,
-  params: { char, height, ink, card: CARD },
-  position: at(x, feet, SKY.z),
-  arrive,
-});
-
-// "Hello kids!": the title alone in the sky.
-const heading = title(font, ['HINDI', 'MATRAS'], 'हिंदी की मात्राएँ');
-objects.push(...heading);
-step(SAY.hello, LENGTH.hello, { show: ids(heading) });
-
-// क alone, as big as a door: the letter every matra will be put on.
-const base = bigLetter(font, 'base', BASE, BASE_COLOUR);
-objects.push(base);
-step(SAY.base, LENGTH.base, { show: [base.id], highlight: base.id });
-
-// क again, smaller and to the left: where it stands while a matra is shown beside it.
-// Its letters are as tall as the ones drawn on the cards (a card draws its letter at two thirds of its own height).
-const beside = bigLetter(font, 'beside', BASE, BASE_COLOUR, { x: ACROSS.left, height: 1.5 });
-beside.position = at(ACROSS.left, ACROSS.feet + 0.55, SKY.z);
-objects.push(beside);
-
-MATRAS.forEach((matra, n) => {
-  const key = `m${n + 1}`;
-  // Each matra has its own colour: the six after क's red.
-  const colour = colourAt(n + 1);
-
-  // The sign with a space each side of it. A sign that has no consonant to sit on is drawn by the browser on a
-  // dotted ring, the way a primer prints it: the ring is where a consonant goes, so the child sees which side of the
-  // letter the sign sits on. (Without the spaces the card draws the bare sign, and one that hangs under the line, ु,
-  // fell off its card.) The card is told its width, or it would make room for two letters.
-  const sign = card(`${key}sign`, ` ${matra.sign} `, colour, ACROSS.middle);
-  sign.params.width = ACROSS.card;
-  const joined = card(`${key}joined`, matra.joined, colour, ACROSS.right);
-  const alone = card(`${key}alone`, matra.joined, colour, 0, { height: ALONE.card, feet: ALONE.feet });
-  const what = thing(library, `${key}thing`, { ...matra.thing, name: matra.label });
-  objects.push(sign, joined, alone, what);
-
-  // No card is ringed: the ring is a disc on the ground, made for a thing on the sand, and under a card in the sky
-  // it lay across the letter. A card that has just popped in is already the newest thing to look at.
-  step(SAY.matra(matra), LENGTH.matra, { show: [beside.id, sign.id] });
-  step(SAY.joined(matra), LENGTH.joined, { show: [beside.id, sign.id, joined.id] });
-  step(forLine(matra.joined, matra.word, matra.english), LENGTH.thing, { show: [alone.id, what.id], highlight: what.id });
+const show = { show: [play.id] };
+step(SAY.hello, LENGTH.hello, show);
+step(SAY.base, LENGTH.base, show);
+for (const m of MATRAS) {
+  step(SAY.matra(m), LENGTH.matra, show);
+  step(SAY.joined(m), LENGTH.joined, show);
+  step(forLine(m.joined, m.word, m.english), LENGTH.thing, show);
+}
+// The voice is recorded: no line may change here without its clip, and no step may get shorter.
+steps.forEach((one, i) => {
+  const was = old.steps[i];
+  if (JSON.stringify(Object.entries(one.script).sort()) !== JSON.stringify(Object.entries(was.script).sort()) || one.audio !== was.audio || one.duration < was.duration) throw new Error(`step ${i + 1} is not what was recorded`);
 });
 
 const lesson = {
   id: old.id,
-  template: 'match',
-  stage: 'beach',
-  // As on the rest of the beach: no line is drawn between a thing and its letter.
-  link: false,
-  notes: NOTES,
-  budget: BUDGET,
-  objects,
+  template: 'identify',
+  stage: STAGE,
+  notes:
+    'The Hindi matras, after the vowels and the consonants: THE LETTER WEARS THE MATRA. One plain page, one low stand, one shelf over it. क is one solid letter in one deep colour from the first step to the last; the six matras (ा ि ी ु े ो) are all one bright colour and wait on the shelf, pale until each has had its turn. ' +
+    '"Hello kids!": the six come down in a row over क, hop and settle on the shelf. Then क walks up, bows and sparkles ("Keep it in mind."). Then each matra in three steps: it comes down big and shows itself beside a round of pale dots, the place of a letter ("This is the aa matra."); ' +
+    'it flies to क and settles where it is written, after, before, under or on top, and the two hop as one at the new sound ("क with the aa matra makes का."); the syllable goes up and becomes the word, the rest of it in a calm third colour, and the thing it names comes up on the stand and does one small thing ("का for काजू"): ' +
+    'a hand picks a cashew, a book opens, a ladybird crawls, a puppy wags its tail, a banana peels itself half way, a coat buttons itself. Then the matra is back on the shelf, bright: done. ' +
+    'Every syllable and word is set with the outlines and the places the browser\'s own shaping gives (see tools/build/matra.js), so the joining is the font\'s and each part can still have its own colour. ' +
+    `What each step is is \`acts\` ("${acts}"), played by app/src/builders/matraplay.js. Words, layout, times and the place all come from tools/build/matra.js: change them there.`,
+  objects: [play],
   steps,
 };
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+console.log(`${path.relative(ROOT, stageFile(STAGE))}\n${path.relative(ROOT, file)}: ${steps.length} steps, plan ${Math.round(play.params.plan.length / 1024)} KB`);

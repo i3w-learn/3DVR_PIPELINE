@@ -1,6 +1,6 @@
 {
   "id": "anganwadi",
-  "_comment": "A village anganwadi in the morning: a lane, a yard wall with a gate that opens, a paved way up the yard to a one-room school with a veranda, a flag, a mango tree, and a village beyond the wall. The school itself, the teacher and the blackboard are the lesson's own (they can be ringed and named); everybody else who is here, and the swing, the ball and the sparrows, are `schoollife` (app/src/builders/schoollife.js), laid out in app/src/builders/school-plan.js. Nothing on the way from the gate to the room is a portal: the child is carried up the yard and in at the door.",
+  "_comment": "A village anganwadi in the morning: a small yard inside a wall (the gate is just behind where the child begins), a brick-coloured paved way up it to a one-room school with a veranda, a flag, mango trees at either side, and a village beyond the wall. The yard is small on purpose: from the gate the school fills most of what the child sees. The school itself, the teacher and the blackboard are the lesson's own (so it can put their names up); everybody else who is here, and the swing, the ball and the sparrows, are `schoollife` (app/src/builders/schoollife.js), laid out in app/src/builders/school-plan.js. Nothing on the way from the gate to the room is a portal: the child is carried up the yard and in at the door.",
   "sky": {
     "hdri": "cloudy.jpg",
     "intensity": 1.15
@@ -31,32 +31,30 @@
   },
   "shadows": true,
   "shadow": {
-    "extent": 17,
+    "extent": 15,
     "mapSize": 2048,
     "centre": "0 0 -5",
-    "_comment": "A small box, so the shadows of walking legs are sharp: it reaches the wall and the swing from the gate, and the whole room from the door."
-  },
-  "names": {
-    "size": 0.6,
-    "_comment": "Names smaller than usual: the blackboard's has to fit between the board and the ceiling."
+    "_comment": "A small box, so the shadows of walking legs are sharp: it covers the yard from the gate to the veranda."
   },
   "props": [
     {
       "build": "path",
-      "position": "0 0 -3.6",
+      "position": "0 0 0.7",
       "rotation": "0 0 0",
       "castShadow": false,
       "params": {
-        "length": 23,
-        "width": 3.0,
+        "length": 15,
+        "width": 2.4,
         "kerb": 0.1,
         "surface": "paving",
-        "repeat": 9
+        "repeat": 6,
+        "tint": "#e8a57f",
+        "kerbColor": "#f0dfbb"
       }
     },
     {
       "build": "wall",
-      "position": "0 0 -4",
+      "position": "0 0 1.6",
       "rotation": "0 0 0",
       "castShadow": true,
       "params": {
@@ -69,7 +67,7 @@
     },
     {
       "build": "gate",
-      "position": "0 0 -4",
+      "position": "0 0 1.6",
       "rotation": "0 0 0",
       "castShadow": true,
       "params": {
@@ -81,7 +79,7 @@
     },
     {
       "build": "wall",
-      "position": "-13.5 0 -16.5",
+      "position": "-13.5 0 -10.9",
       "rotation": "0 90 0",
       "castShadow": false,
       "params": {
@@ -94,7 +92,7 @@
     },
     {
       "build": "wall",
-      "position": "13.5 0 -16.5",
+      "position": "13.5 0 -10.9",
       "rotation": "0 90 0",
       "castShadow": false,
       "params": {
@@ -107,12 +105,12 @@
     },
     {
       "build": "flagpole",
-      "position": "-5.6 0 -14.4",
+      "position": "-4.9 0 -6.2",
       "rotation": "0 0 0",
       "castShadow": true,
       "params": {
-        "height": 6,
-        "flagWidth": 1.5
+        "height": 4.6,
+        "flagWidth": 1.2
       }
     },
     {
@@ -127,7 +125,7 @@
     },
     {
       "model": "realmangotree",
-      "position": "8.8 0 -13.6",
+      "position": "9 0 -6.5",
       "rotation": "0 40 0",
       "scale": "1 1 1",
       "castShadow": true,
@@ -135,7 +133,7 @@
     },
     {
       "model": "realmangotree",
-      "position": "-10.5 0 1.8",
+      "position": "-9.6 0 -8.6",
       "rotation": "0 200 0",
       "scale": "1.2 1.2 1.2",
       "castShadow": false,
@@ -143,7 +141,7 @@
     },
     {
       "model": "realmangotree",
-      "position": "-7.5 0 -30",
+      "position": "-7.5 0 -22.4",
       "rotation": "0 120 0",
       "scale": "1.35 1.35 1.35",
       "castShadow": false,
@@ -151,7 +149,7 @@
     },
     {
       "model": "realmudhouse",
-      "position": "-21 0 -9",
+      "position": "-18.5 0 -15",
       "rotation": "0 64 0",
       "castShadow": false,
       "contact": false,
@@ -159,7 +157,7 @@
     },
     {
       "model": "realthatchhouse",
-      "position": "20 0 -4",
+      "position": "18 0 -16.5",
       "rotation": "0 -70 0",
       "castShadow": false,
       "contact": false

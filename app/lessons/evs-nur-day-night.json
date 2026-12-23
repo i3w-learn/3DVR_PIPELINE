@@ -1,103 +1,238 @@
 {
   "id": "evs-nur-day-night",
   "template": "identify",
-  "stage": "skyroof",
-  "notes": "One whole day over a town roof. \"Hello kids!\" in the dark before dawn; then the sun comes up on the left (MORNING), climbs (SUN), the sky is bright and blue (DAY), a boy flies his kite on the roof while the sun crosses in front of the child (PLAY), the sun goes down orange on the right (EVENING), the sky goes dark (NIGHT), the moon comes out (MOON), then the stars twinkle (STARS), and the boy is asleep on the rope cot under his quilt (SLEEP). Last, the night goes and the sun rises again. The roof's shadows swing round with the sun and fade at dusk: the land's light moves with the sky (app/src/builders/daynight.js, skytime). Words and layout come from tools/build/daynight.js: change them there.",
-  "budget": {
-    "distinctProps": 12,
-    "triangles": 190000,
-    "why": "The roof is the rooftop of \"on, under and in\" (twelve models: the parapet, the water tank, the washing line, the cot, plants, chairs, and the town's buildings over the wall), because a roof in a town is made of many small things and one wall is not a roof. Nothing the lesson itself names is heavy: the sun, the moon, the stars and the sky are drawn, and the only models it adds are the boy (11,000 triangles), shown twice (with his kite, and asleep), and the kite. The checker counts the boy twice, though he is never shown twice at once."
-  },
+  "stage": "dinraat",
+  "notes": "One whole day on a little green hill, on a sky of one soft colour that changes with the time of day (sheet topic \"Sun, moon and stars\": day sky changes to night sky). The child is not moved. The sky, the sun, the moon, the stars, the hill, the house, the cock, the birds and the two children are drawn by `dinraat` (app/src/builders/dinraat.js), and each line is seen as it is said: step 1, the sky is day on the left with the sun and night on the right with the moon, and the children wave; step 2, the sun comes up behind the hill, the cock crows, the birds fly up and the girl comes out and stretches (MORNING); step 3, the sun comes close, big and smiling, its light pours down and the flowers open (SUN); step 4, the sky is bright blue with two clouds and her friend comes with a ball (DAY); step 5, they throw the ball (PLAY); step 6, the sun goes down red behind the hill, the birds fly home to the tree, the friend goes home and she walks to her door (EVENING); step 7, the sky is deep blue and the window lights up (NIGHT); step 8, the moon comes up where the sun did, big, and shines (MOON); step 9, the stars come out one by one and twinkle, and one falls (STARS); step 10, the house comes close and its front goes down like a doll's house: she is asleep in bed and the lamp goes out (SLEEP); step 11, the moon goes down, the sky warms, the sun comes up, the cock crows and she comes out and waves (MORNING). Each step has one word, high on the right where the sun and the moon never go: solid letters with the Hindi on a card under it, in a colour that reads on that sky. The cock's crow is the `sound` of the morning's word. The words said are kept from the lesson as it stands; the layout comes from tools/build/daynight.js: change it there.",
   "objects": [
     {
-      "id": "wordTitle",
+      "id": "wordTitleDay",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "DAY",
-        "height": 0.43,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#f6b81c",
+        "height": 0.6,
+        "depth": 0.084,
+        "drop": 0,
+        "color": "#ffd83b",
+        "side": "#e08a00",
         "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "-1.962 2.45 -6.2"
+      "position": "-3.516 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.516,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -3.516,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.72,
+            "at": [
+              -3.516,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -3.516,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordTitleb",
-      "build": "letter3d",
+      "id": "hindiTitleDay",
+      "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "AND",
-        "height": 0.43,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#f4f1e8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
+        "char": "दिन",
+        "height": 0.46,
+        "card": "#fff3b0"
       },
-      "position": "-0.443 2.45 -6.2"
+      "position": "-3.534 2.757 -3.92",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.534,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.75,
+            "at": [
+              -3.534,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.97,
+            "at": [
+              -3.534,
+              2.757,
+              -3.92
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.15,
+            "at": [
+              -3.534,
+              2.757,
+              -3.92
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordTitlec",
+      "id": "wordTitleNight",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "NIGHT",
-        "height": 0.43,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#9fb8ff",
-        "side": "#5a6fb8",
+        "height": 0.6,
+        "depth": 0.084,
+        "drop": 0,
+        "color": "#cfe0ff",
+        "side": "#6f86e0",
         "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "1.519 2.45 -6.2"
+      "position": "3.32 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.8,
+            "at": [
+              3.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.02,
+            "at": [
+              3.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.2000000000000002,
+            "at": [
+              3.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "hindiTitle",
+      "id": "hindiTitleNight",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "दिन और रात",
+        "char": "रात",
         "height": 0.46,
-        "card": "#fff3b0"
+        "card": "#fff7d6"
       },
-      "position": "0 1.9 -6.1",
-      "arrive": "pop"
-    },
-    {
-      "id": "skyHello",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 5,
-        "to": 5.45,
-        "over": 6
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "skyMorning",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 5.45,
-        "to": 7.1,
-        "over": 7,
-        "wait": 0.6
-      },
-      "position": "0 0 0"
+      "position": "3.337 2.757 -3.92",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.337,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.05,
+            "at": [
+              3.337,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.27,
+            "at": [
+              3.337,
+              2.757,
+              -3.92
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.4500000000000002,
+            "at": [
+              3.337,
+              2.757,
+              -3.92
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordMorning",
@@ -106,15 +241,60 @@
       "castShadow": false,
       "params": {
         "char": "MORNING",
-        "height": 0.48,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#f08a3c",
-        "float": true,
+        "height": 0.38,
+        "depth": 0.053,
+        "drop": 0,
+        "color": "#6a3fd6",
+        "side": "#4a2aa0",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0 2.45 -6.2"
+      "position": "2.32 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.9,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.12,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.3,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      },
+      "sound": "rooster.mp3"
     },
     {
       "id": "hindiMorning",
@@ -126,20 +306,49 @@
         "height": 0.46,
         "card": "#fff3b0"
       },
-      "position": "0 1.9 -6.1",
-      "arrive": "pop"
-    },
-    {
-      "id": "skySun",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 7.1,
-        "to": 9.4,
-        "over": 4
-      },
-      "position": "0 0 0"
+      "position": "2.332 2.757 -3.92",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.15,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.3699999999999999,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5499999999999998,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordSun",
@@ -148,15 +357,59 @@
       "castShadow": false,
       "params": {
         "char": "SUN",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#f6b81c",
-        "float": true,
+        "height": 0.6,
+        "depth": 0.084,
+        "drop": 0,
+        "color": "#f2600c",
+        "side": "#b9400a",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0 2.45 -6.2"
+      "position": "2.32 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.35,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.57,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.75,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiSun",
@@ -168,20 +421,49 @@
         "height": 0.46,
         "card": "#fff3b0"
       },
-      "position": "0 1.9 -6.1",
-      "arrive": "pop"
-    },
-    {
-      "id": "skyDay",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 9.4,
-        "to": 11.2,
-        "over": 4
-      },
-      "position": "0 0 0"
+      "position": "2.332 2.757 -3.92",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.6,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.82,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordDay",
@@ -190,15 +472,59 @@
       "castShadow": false,
       "params": {
         "char": "DAY",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#2f8fd8",
-        "float": true,
+        "height": 0.6,
+        "depth": 0.084,
+        "drop": 0,
+        "color": "#ffd83b",
+        "side": "#e08a00",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0 2.45 -6.2"
+      "position": "2.32 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.35,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.57,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.75,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiDay",
@@ -210,20 +536,49 @@
         "height": 0.46,
         "card": "#fff3b0"
       },
-      "position": "0 1.9 -6.1",
-      "arrive": "pop"
-    },
-    {
-      "id": "skyPlay",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 11.2,
-        "to": 15.4,
-        "over": 8
-      },
-      "position": "0 0 0"
+      "position": "2.332 2.757 -3.92",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.6,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.82,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordPlay",
@@ -232,15 +587,59 @@
       "castShadow": false,
       "params": {
         "char": "PLAY",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#e2493b",
-        "float": true,
+        "height": 0.6,
+        "depth": 0.084,
+        "drop": 0,
+        "color": "#ffffff",
+        "side": "#2f6fc0",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0 2.45 -6.2"
+      "position": "2.32 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.35,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.57,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.75,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiPlay",
@@ -252,112 +651,49 @@
         "height": 0.46,
         "card": "#fff3b0"
       },
-      "position": "0 1.9 -6.1",
-      "arrive": "pop"
-    },
-    {
-      "id": "kiteBoy",
-      "model": "realboy",
-      "contact": true,
-      "position": "-1.35 0 -3.9",
-      "rotation": "0 25 0",
-      "scale": "1 1 1"
-    },
-    {
-      "id": "kite",
-      "model": "realpatang",
-      "contact": false,
-      "castShadow": false,
-      "position": "-6.5 8.5 -15",
-      "rotation": "0 20 0",
-      "scale": "2.4 2.4 2.4",
+      "position": "2.332 2.757 -3.92",
       "perform": {
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              -6.5,
-              8.6,
-              -15
+              2.332,
+              2.757,
+              -3.92
             ],
-            "yaw": 20,
-            "roll": -8,
-            "pitch": -6
+            "size": 0.001
           },
           {
-            "t": 2.2,
+            "t": 0.6,
             "at": [
-              -5.2,
-              9.4,
-              -15.5
+              2.332,
+              2.757,
+              -3.92
             ],
-            "yaw": 22,
-            "roll": 10,
-            "pitch": -12
+            "size": 0.001
           },
           {
-            "t": 4.4,
+            "t": 0.82,
             "at": [
-              -7.4,
-              8.2,
-              -14.6
+              2.332,
+              2.757,
+              -3.92
             ],
-            "yaw": 18,
-            "roll": -14,
-            "pitch": -4
+            "size": 1.1
           },
           {
-            "t": 6.4,
+            "t": 1,
             "at": [
-              -6,
-              9.1,
-              -15.2
+              2.332,
+              2.757,
+              -3.92
             ],
-            "yaw": 21,
-            "roll": 6,
-            "pitch": -10
-          },
-          {
-            "t": 8.4,
-            "at": [
-              -6.5,
-              8.6,
-              -15
-            ],
-            "yaw": 20,
-            "roll": -8,
-            "pitch": -6
+            "size": 1,
+            "stop": true
           }
-        ],
-        "loop": [
-          0,
-          8.4
         ]
       }
-    },
-    {
-      "id": "kiteString",
-      "build": "kiteline",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kite": "kite",
-        "sag": 0.07
-      },
-      "position": "-1.11 0.98 -3.78"
-    },
-    {
-      "id": "skyEvening",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 15.4,
-        "to": 18.45,
-        "over": 8,
-        "wait": 0.3
-      },
-      "position": "0 0 0"
     },
     {
       "id": "wordEvening",
@@ -366,15 +702,59 @@
       "castShadow": false,
       "params": {
         "char": "EVENING",
-        "height": 0.54,
-        "depth": 0.16,
-        "drop": 3,
-        "color": "#ee6a2c",
-        "float": true,
+        "height": 0.43,
+        "depth": 0.06,
+        "drop": 0,
+        "color": "#fff3c4",
+        "side": "#d9843a",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0 2.45 -6.2"
+      "position": "2.32 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.35,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.57,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.75,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiEvening",
@@ -386,20 +766,49 @@
         "height": 0.46,
         "card": "#fff3b0"
       },
-      "position": "0 1.9 -6.1",
-      "arrive": "pop"
-    },
-    {
-      "id": "skyNight",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 18.45,
-        "to": 20.6,
-        "over": 4.5
-      },
-      "position": "0 0 0"
+      "position": "2.332 2.757 -3.92",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.6,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.82,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordNight",
@@ -408,15 +817,59 @@
       "castShadow": false,
       "params": {
         "char": "NIGHT",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#bcd0ff",
-        "float": true,
+        "height": 0.6,
+        "depth": 0.084,
+        "drop": 0,
+        "color": "#cfe0ff",
+        "side": "#6f86e0",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0 2.45 -6.2"
+      "position": "2.32 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.35,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.57,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.75,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiNight",
@@ -426,23 +879,51 @@
       "params": {
         "char": "रात",
         "height": 0.46,
-        "card": "#fff3b0"
+        "card": "#fff7d6"
       },
-      "position": "0 1.9 -6.1",
-      "arrive": "pop"
-    },
-    {
-      "id": "skyMoon",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 20.6,
-        "to": 21.4,
-        "over": 3,
-        "moon": 1
-      },
-      "position": "0 0 0"
+      "position": "2.332 2.757 -3.92",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.6,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.82,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordMoon",
@@ -451,15 +932,59 @@
       "castShadow": false,
       "params": {
         "char": "MOON",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#fff2b0",
-        "float": true,
+        "height": 0.6,
+        "depth": 0.084,
+        "drop": 0,
+        "color": "#fffbe6",
+        "side": "#9aa8ee",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0 2.45 -6.2"
+      "position": "2.32 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.35,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.57,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.75,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiMoon",
@@ -469,23 +994,51 @@
       "params": {
         "char": "चाँद",
         "height": 0.46,
-        "card": "#fff3b0"
+        "card": "#fff7d6"
       },
-      "position": "0 1.9 -6.1",
-      "arrive": "pop"
-    },
-    {
-      "id": "skyStars",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 21.4,
-        "to": 22.2,
-        "over": 3,
-        "stars": 1
-      },
-      "position": "0 0 0"
+      "position": "2.332 2.757 -3.92",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.6,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.82,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordStars",
@@ -494,15 +1047,59 @@
       "castShadow": false,
       "params": {
         "char": "STARS",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#ffe07a",
-        "float": true,
+        "height": 0.6,
+        "depth": 0.084,
+        "drop": 0,
+        "color": "#fff8d8",
+        "side": "#8f9be8",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0 2.45 -6.2"
+      "position": "2.32 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.35,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.57,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.75,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiStars",
@@ -512,22 +1109,51 @@
       "params": {
         "char": "तारे",
         "height": 0.46,
-        "card": "#fff3b0"
+        "card": "#fff7d6"
       },
-      "position": "0 1.9 -6.1",
-      "arrive": "pop"
-    },
-    {
-      "id": "skySleep",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 22.2,
-        "to": 23.2,
-        "over": 3
-      },
-      "position": "0 0 0"
+      "position": "2.332 2.757 -3.92",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.6,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.82,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordSleep",
@@ -536,15 +1162,59 @@
       "castShadow": false,
       "params": {
         "char": "SLEEP",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c9b8ff",
-        "float": true,
+        "height": 0.6,
+        "depth": 0.084,
+        "drop": 0,
+        "color": "#e3d6ff",
+        "side": "#8a72d6",
+        "float": false,
         "shadow": false,
+        "halo": 0,
         "spacing": 0.07
       },
-      "position": "0 2.45 -6.2"
+      "position": "2.32 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.35,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.57,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.75,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiSleep",
@@ -554,56 +1224,166 @@
       "params": {
         "char": "सोना",
         "height": 0.46,
+        "card": "#fff7d6"
+      },
+      "position": "2.332 2.757 -3.92",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.6,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.82,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordAgain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MORNING",
+        "height": 0.38,
+        "depth": 0.053,
+        "drop": 0,
+        "color": "#6a3fd6",
+        "side": "#4a2aa0",
+        "float": false,
+        "shadow": false,
+        "halo": 0,
+        "spacing": 0.07
+      },
+      "position": "2.32 3.32 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 5,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 5.22,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 5.4,
+            "at": [
+              2.32,
+              3.32,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hindiAgain",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सुबह",
+        "height": 0.46,
         "card": "#fff3b0"
       },
-      "position": "0 1.9 -6.1",
-      "arrive": "pop"
-    },
-    {
-      "id": "sleepBoy",
-      "model": "realboy",
-      "contact": false,
-      "position": "1.5 0.625 -2.55",
-      "rotation": "-90 0 90",
-      "scale": "0.9 0.9 0.9"
-    },
-    {
-      "id": "sleepQuilt",
-      "build": "quilt",
-      "contact": false,
-      "params": {
-        "length": 1,
-        "width": 0.82,
-        "rise": 0.29,
-        "pillow": 0.5
-      },
-      "position": "1.2 0.565 -2.55",
-      "rotation": "0 180 0"
-    },
-    {
-      "id": "sleepZ",
-      "build": "sleepz",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "size": 0.2,
-        "rise": 0.6,
-        "every": 3.6
-      },
-      "position": "0.45 0.965 -2.5"
-    },
-    {
-      "id": "skyAgain",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 23.2,
-        "to": 31,
-        "over": 9,
-        "wait": 0.4
-      },
-      "position": "0 0 0"
+      "position": "2.332 2.757 -3.92",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 5.25,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 5.47,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 5.65,
+            "at": [
+              2.332,
+              2.757,
+              -3.92
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     }
   ],
   "steps": [
@@ -617,11 +1397,10 @@
       },
       "audio": "evs-nur-day-night-s01.mp3",
       "show": [
-        "skyHello",
-        "wordTitle",
-        "wordTitleb",
-        "wordTitlec",
-        "hindiTitle"
+        "wordTitleDay",
+        "hindiTitleDay",
+        "wordTitleNight",
+        "hindiTitleNight"
       ]
     },
     {
@@ -634,7 +1413,6 @@
       },
       "audio": "evs-nur-day-night-s02.mp3",
       "show": [
-        "skyMorning",
         "wordMorning",
         "hindiMorning"
       ]
@@ -649,7 +1427,6 @@
       },
       "audio": "evs-nur-day-night-s03.mp3",
       "show": [
-        "skySun",
         "wordSun",
         "hindiSun"
       ]
@@ -664,7 +1441,6 @@
       },
       "audio": "evs-nur-day-night-s04.mp3",
       "show": [
-        "skyDay",
         "wordDay",
         "hindiDay"
       ]
@@ -679,12 +1455,8 @@
       },
       "audio": "evs-nur-day-night-s05.mp3",
       "show": [
-        "skyPlay",
         "wordPlay",
-        "hindiPlay",
-        "kiteBoy",
-        "kite",
-        "kiteString"
+        "hindiPlay"
       ]
     },
     {
@@ -697,7 +1469,6 @@
       },
       "audio": "evs-nur-day-night-s06.mp3",
       "show": [
-        "skyEvening",
         "wordEvening",
         "hindiEvening"
       ]
@@ -712,7 +1483,6 @@
       },
       "audio": "evs-nur-day-night-s07.mp3",
       "show": [
-        "skyNight",
         "wordNight",
         "hindiNight"
       ]
@@ -727,7 +1497,6 @@
       },
       "audio": "evs-nur-day-night-s08.mp3",
       "show": [
-        "skyMoon",
         "wordMoon",
         "hindiMoon"
       ]
@@ -742,7 +1511,6 @@
       },
       "audio": "evs-nur-day-night-s09.mp3",
       "show": [
-        "skyStars",
         "wordStars",
         "hindiStars"
       ]
@@ -757,12 +1525,8 @@
       },
       "audio": "evs-nur-day-night-s10.mp3",
       "show": [
-        "skySleep",
         "wordSleep",
-        "hindiSleep",
-        "sleepBoy",
-        "sleepQuilt",
-        "sleepZ"
+        "hindiSleep"
       ]
     },
     {
@@ -775,11 +1539,8 @@
       },
       "audio": "evs-nur-day-night-s11.mp3",
       "show": [
-        "skyAgain",
-        "wordTitle",
-        "wordTitleb",
-        "wordTitlec",
-        "hindiTitle"
+        "wordAgain",
+        "hindiAgain"
       ]
     }
   ]

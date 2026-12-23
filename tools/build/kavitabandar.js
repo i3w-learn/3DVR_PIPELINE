@@ -1,48 +1,57 @@
 #!/usr/bin/env node
 /**
- * Lay out the Hindi poem "बंदर मामा पहन पजामा" at a village feast, and
+ * Lay out the Hindi poem "बंदर मामा पहन पजामा" as a little comic play, and
  * write its place.
  *
  *   node tools/build/kavitabandar.js
- *     writes app/stages/dawatshamiana.json and app/lessons/hin-nur-kavita-bandar.json
+ *     writes app/stages/dawatmanch.json and app/lessons/hin-nur-kavita-bandar.json
  *
- * The rhyme pattern (tools/lib/rhyme.js), as in kavitahathi.js: greeting,
- * one line of the poem a step, the key word in solid letters (in English:
- * the 3D letters have no Hindi vowel signs), the line on a caption card, the
- * word in Hindi on a small card; then the whole poem together. Said in Hindi
- * in every language; the English, Marathi and Odia clips add the meaning.
+ * The place (app/stages/dawatmanch.json): one plain page of soft rose, and in
+ * front of the child one low stand with a small feast table on it. It was a
+ * village ground with houses, a striped tent and hills
+ * (app/stages/dawatshamiana.json, no longer used), where Uncle Monkey was a
+ * small far-off figure who had all his clothes on from the first step, and
+ * the key words stood in English over a Hindi poem.
  *
- * The words of the poem are the folk version most often printed for small
- * children; books differ in the last two lines.
+ * The play (`bandarnatak`, app/src/builders/bandarnatak.js, its players in
+ * bandar-cast.js): Uncle Monkey, big and proud; a girl who serves; a rabbit
+ * and a squirrel, his friends. A step is a line of the poem, ACTED at its word:
  *
- * The place (app/stages/dawatshamiana.json): a village feast (दावत) in the
- * open, on packed earth. A shamiana of red, yellow and green stripes stands in
- * front of the child, open towards them, a red dhurrie on its floor and a
- * long table of food under it; a girl of the house stands at the table.
- * Mud and thatch houses, a neem and haystacks round the ground, brown hills
- * behind. No grass. The sun is low on the child's left, so long dark shadows
- * fall to the right.
+ *   1 hello     the friends wave; at "बंदर मामा" he peeps up from behind the
+ *               stand in just his fur, hops on and waves
+ *   2 पजामा     one leg, the other leg, up, and the cord pulled tight
+ *   3 दावत      he strides over rubbing his hands; the friends join their palms;
+ *               he sniffs, and sees the rasgullas
+ *   4 कुर्ता, टोपी, जूता   each comes through the air and lands at its word
+ *   5 इतराए     he struts to and fro, twirls, tips his cap, looks at his shoes
+ *   6 रसगुल्ला   the girl holds one out, steaming; he snatches it: in, whole
+ *   7 उई-उई     up he jumps at each, fanning; his cap flies off; the small sore
+ *               spot on his tongue at "छाला"; round the table; water, a fan,
+ *               "aah", down with a bump, and he laughs at himself
+ *   8           the whole poem again, each act at its own words, and a dance
+ *   9 टाटा      he waves; and because the step is long, one thing more: he BLOWS
+ *               on the next rasgulla, takes a small bite, shares, bows, struts off
  *
- * What happens: Uncle Monkey (realbandar), in a cream kurta, striped pyjama,
- * a red cap and red juttis (`bandarkapde`, app/src/builders/kavitatwo.js),
- * walks in (PYJAMA), goes up to the feast (FEAST), turns round to show off
- * his clothes (CAP), struts, swaying, very pleased with himself (PROUD); the
- * girl gives him a rasgulla, which hops up into his mouth (RASGULLA); it is
- * hot, and he jumps up and down going "ooh, ooh" with steam puffing over his
- * head while the girl laughs (OUCH). Funny and gentle: nobody is hurt.
+ * The line being said stands in the air, whole, in Hindi, its key word in
+ * colour (the writing is in bandarnatak.js).
+ *
+ * Said in Hindi in every language; the English, Marathi and Odia clips add
+ * the meaning. Marathi and Odia come from raw/translations/ (keyed by the
+ * English). Words and clips are as they were recorded.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { caption, hindiCard, keyWord, rhymeLength } from '../lib/rhyme.js';
+import { loadTables, stepsFor } from '../lib/board.js';
 import { ROOT, lessonFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
 
 const LESSON = 'hin-nur-kavita-bandar';
-const STAGE = 'dawatshamiana';
+const STAGE = 'dawatmanch';
+/** The page: one soft festive rose. */
+const PAGE = '#ffd3cc';
 
+/** The poem: as it is printed, and as the English voice is to say it. */
 const LINE = {
   one: { hi: 'बंदर मामा पहन पजामा,', roman: 'Bandar mama pahan pajama,', means: 'Uncle Monkey put on his pyjamas' },
   two: { hi: 'दावत खाने आए।', roman: 'Daawat khaane aaye.', means: 'and came to the feast.' },
@@ -53,110 +62,60 @@ const LINE = {
 };
 const lineSay = (l) => ({ hi: l.hi, en: `${l.roman.replace(/[,.!]$/, '')} — ${l.means}` });
 
-/** The shamiana, the table under it, and the girl behind the table. */
-// Set back and kept low (3 m), so its striped roof ends below the key word: the solid letters stand against the sky, not against stripes.
-const TENT = { x: 0.6, z: -9.9, width: 9, depth: 5.6, height: 3.0 };
-const TABLE = { x: 2.4, z: -4.75 };
-// The girl stands at the open end of the table, turned a little towards the monkey: behind the table only her skirt showed under it.
-const GIRL = { x: 3.85, z: -4.45, facing: -25 };
-const BOWL = { x: 1.85, y: 0.78, z: -4.6 };
-/** The words: a little to the left, in front; the key word clear above the tent's roof. */
-const ROW = { x: -1.2, word: { y: 2.9, z: -4.6 }, caption: { y: 2.36, z: -4.5 }, hindi: { y: 1.9, z: -4.45 } };
-
-/* --------------------------------------------------------- the monkey -- */
-
-const SIZE = 1.5;
-/** The moment of his clip (a happy dance) he stands in: one hand up, as if saying hello; and the one where he crouches with his mouth wide open. */
-const STAND = 0.5;
-/** Where he stands to show himself off, and to eat. */
-const FRONT = { x: 0.2, z: -3.2 };
-const EAT = { x: 1.15, z: -3.95, yaw: 40 };
-/** His mouth when he stands at EAT (on the land), for the rasgulla to fly to. */
-const MOUTH = { x: 1.42, y: 1.0, z: -3.55 };
-
-/** Uncle Monkey doing one step's part. `path`: [t, x, z, more]; `play`: [t, move]. */
-function bandar(key, pathPoints, play = [[0, 'walk']], more = {}) {
-  const [, x, z] = pathPoints[0];
-  return {
-    id: `bandar${key}`, model: 'realbandar', contact: false,
-    position: at(x, 0, z), scale: `${SIZE} ${SIZE} ${SIZE}`,
-    perform: {
-      moves: { walk: { clip: 'Take 001', speed: 1 }, stand: { clip: 'Take 001', from: STAND, to: STAND }, ooh: { clip: 'Take 001', from: 1, to: 1 } },
-      play: play.map(([t, move, fade]) => ({ t, move, fade: fade ?? 0.4 })),
-      nose: 0,
-      path: pathPoints.map(([t, px, pz, m]) => {
-        const { y, ...rest } = m ?? {};
-        return { t, at: [px, y ?? 0, pz], ...rest };
-      }),
-      ...more,
-    },
-  };
-}
-const kapde = (key) => ({ id: `kapde${key}`, build: 'bandarkapde', contact: false, position: '0 0 0', params: { on: `bandar${key}` } });
+/**
+ * When the words are said, in seconds from the start of the step, in each
+ * language's own clip. Read off the loudness of each clip; in the whole poem
+ * the lines were found by matching each line's own clip against it. (The
+ * English clip of the whole poem has a few garbled sounds from 11.5 to 13.7 s,
+ * between "कही" and "मुँह"; he is still asking then.)
+ */
+const TIMES = {
+  // बंदर
+  hello: { hi: [3.73], en: [3.3], mr: [4.25], or: [5.03] },
+  // बंदर, पहन, पजामा
+  one: { hi: [0.3, 1.43, 1.93], en: [0.4, 1.27, 1.7], mr: [0.25, 1.0, 1.5], or: [0.33, 1.35, 1.75] },
+  // दावत, खाने, आए
+  two: { hi: [0.2, 0.68, 1.2], en: [0.42, 0.85, 1.35], mr: [0.25, 0.72, 1.1], or: [0.33, 0.78, 1.15] },
+  // ढीला, कुर्ता, टोपी, जूता; and the three again, where the meaning names them (in Hindi there is no meaning: he shows them off in turn)
+  three: { hi: [0.3, 0.75, 1.35, 1.93, 3.1, 4.5, 5.9], en: [0.4, 0.8, 1.32, 1.85, 2.9, 4.05, 5.2], mr: [0.2, 0.93, 1.4, 2.2, 3.4, 4.25, 5.75], or: [0.33, 0.82, 1.52, 2.2, 3.3, 4.12, 5.3] },
+  // पहन, इतराए
+  four: { hi: [0.3, 1.0], en: [0.47, 1.4], mr: [0.3, 1.07], or: [0.33, 1.0] },
+  // रसगुल्ले, कही, मुँह, डाला
+  five: { hi: [0.3, 0.95, 2.75, 3.5], en: [0.42, 1.3, 2.42, 3.25], mr: [0.2, 1.35, 3.05, 4.0], or: [0.3, 1.35, 3.12, 4.3] },
+  // उई, उई, उछल, मुँह, छाला; round the table from, to; two more jumps where the meaning says "ooh, ooh"; the water comes
+  six: {
+    hi: [0.3, 0.72, 1.6, 2.95, 3.8, 5.3, 8.0, 0, 0, 8.6],
+    en: [0.47, 0.98, 1.42, 2.7, 3.9, 5.1, 7.4, 7.55, 8.2, 9.2],
+    mr: [0.2, 0.62, 1.43, 3.05, 4.1, 5.05, 7.05, 7.15, 7.95, 9.0],
+    or: [0.33, 0.82, 1.75, 3.33, 4.7, 5.85, 8.3, 8.4, 9.05, 9.75],
+  },
+  // बंदर, पहन · दावत · ढीला, कुर्ता, टोपी, जूता · पहन · रसगुल्ले, कही, डाला · उई, उई, उछल, मुँह, छाला · the last word ends
+  all: {
+    hi: [1.93, 2.6, 4.03, 5.3, 5.65, 6.38, 7.08, 7.78, 9.5, 10.1, 12.0, 12.72, 13.1, 13.72, 14.78, 15.2, 15.9],
+    en: [2.35, 3.05, 4.28, 5.72, 6.1, 6.72, 7.33, 7.83, 9.53, 10.2, 15.22, 16.05, 16.3, 16.6, 17.68, 18.5, 19.3],
+    mr: [2.1, 2.98, 4.17, 5.53, 6.05, 6.83, 7.9, 8.8, 10.97, 11.9, 14.25, 15.15, 15.62, 16.12, 17.15, 18.05, 18.4],
+    or: [2.48, 3.55, 5.22, 6.92, 7.4, 8.35, 9.05, 10.03, 12.7, 13.55, 16.4, 17.52, 18.27, 18.9, 19.75, 20.95, 22.1],
+  },
+  // शाबाश, टाटा; from when the last part is played
+  bye: { hi: [0.28, 1.45, 4.7], en: [0.45, 3.5, 5.2], mr: [0.2, 2.33, 5.0], or: [0.33, 1.5, 4.7] },
+};
 
 const STEPS = [
+  { act: 'hello', ms: 11300, say: { hi: 'नमस्ते बच्चो! आओ, एक कविता बोलें: बंदर मामा पहन पजामा।', en: 'Hello kids! Let\'s say a Hindi poem: Bandar mama pahan pajama — Uncle Monkey in his pyjamas!' } },
+  { act: 'one', ms: 7580, line: LINE.one },
+  { act: 'two', ms: 6960, line: LINE.two },
+  { act: 'three', ms: 8000, line: LINE.three },
+  { act: 'four', ms: 6960, line: LINE.four },
+  { act: 'five', ms: 10680, line: LINE.five },
+  { act: 'six', ms: 13000, line: LINE.six },
   {
-    key: 'Hello', title: true, act: 'hello', look: [-3, -5],
-    say: { hi: 'नमस्ते बच्चो! आओ, एक कविता बोलें: बंदर मामा पहन पजामा।', en: 'Hello kids! Let\'s say a Hindi poem: Bandar mama pahan pajama — Uncle Monkey in his pyjamas!' },
-    bandar: bandar('Hello', [[0, -5.6, -4.6], [6.5, -2.4, -4.3, { yaw: 90, stop: true }], [7.3, -2.4, -4.3, { yaw: 20, stop: true }], [14, -2.4, -4.3, { yaw: 20, stop: true }]], [[0, 'walk'], [6.3, 'stand']]),
-  },
-  {
-    key: 'Pyjama', word: 'PYJAMA', hindi: 'पजामा', ink: '#7fb2ff', side: '#2f5fa8', line: LINE.one, act: 'look', look: [FRONT.x, FRONT.z],
-    bandar: bandar('Pyjama', [[0, -2.4, -4.3, { yaw: 90 }], [4.5, FRONT.x, FRONT.z, { yaw: 0, stop: true }], [12, FRONT.x, FRONT.z, { yaw: 0, stop: true }]], [[0, 'walk'], [4.3, 'stand']]),
-  },
-  {
-    key: 'Feast', word: 'FEAST', hindi: 'दावत', ink: '#ffb347', side: '#b8661a', line: LINE.two, act: 'namaste', look: [EAT.x, EAT.z],
-    bandar: bandar('Feast', [[0, FRONT.x, FRONT.z, { yaw: 0, stop: true }], [0.6, FRONT.x, FRONT.z, { yaw: 30, stop: true }], [3.6, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }], [12, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }]], [[0, 'stand'], [0.5, 'walk'], [3.5, 'stand']]),
-  },
-  {
-    key: 'Cap', word: 'CAP', hindi: 'टोपी', ink: '#ff6b6b', side: '#a3242f', line: LINE.three, act: 'point', look: [FRONT.x, FRONT.z],
-    // Back to the front, and round once on the spot so every piece is seen.
-    bandar: bandar('Cap', [[0, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }], [2.4, FRONT.x, FRONT.z, { yaw: 0, stop: true }], [3.6, FRONT.x, FRONT.z, { yaw: 90, stop: true }], [4.8, FRONT.x, FRONT.z, { yaw: 180 }], [6, FRONT.x, FRONT.z, { yaw: 270 }], [7.2, FRONT.x, FRONT.z, { yaw: 360, stop: true }], [12, FRONT.x, FRONT.z, { yaw: 360, stop: true }]],
-      [[0, 'walk'], [2.3, 'stand']]),
-  },
-  {
-    key: 'Proud', word: 'PROUD', hindi: 'इतराए', ink: '#c48bff', side: '#6b3fa0', line: LINE.four, act: 'clap', look: [FRONT.x, FRONT.z],
-    // He struts left and right, chest out, swaying, with a little hop at each turn.
-    bandar: bandar('Proud', [
-      [0, FRONT.x, FRONT.z, { yaw: 0, stop: true }],
-      [1.6, FRONT.x - 0.9, FRONT.z, { yaw: -90, roll: 8, pitch: -6 }], [2.2, FRONT.x - 0.9, FRONT.z, { yaw: 0, stop: true, arc: 0.18 }],
-      [3.8, FRONT.x + 0.9, FRONT.z, { yaw: 90, roll: -8, pitch: -6 }], [4.4, FRONT.x + 0.9, FRONT.z, { yaw: 0, stop: true, arc: 0.18 }],
-      [6, FRONT.x, FRONT.z, { yaw: 0, stop: true, pitch: -8 }], [12, FRONT.x, FRONT.z, { yaw: 0, stop: true, pitch: -8 }],
-    ], [[0, 'walk'], [5.8, 'stand']]),
-  },
-  {
-    key: 'Rasgulla', word: 'RASGULLA', hindi: 'रसगुल्ला', ink: '#fff1c9', side: '#b8964a', line: LINE.five, act: 'offer', look: [EAT.x, EAT.z],
-    fly: 4.2,
-    bandar: bandar('Rasgulla', [[0, FRONT.x, FRONT.z, { yaw: 0, stop: true }], [0.4, FRONT.x, FRONT.z, { yaw: 30, stop: true }], [3.2, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }],
-      [4.9, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }], [5.3, EAT.x, EAT.z, { yaw: EAT.yaw, pitch: -10, stop: true }], [12, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true }]],
-    [[0, 'stand'], [0.3, 'walk'], [3.1, 'stand'], [4.0, 'ooh', 0.2], [5.4, 'stand']]),
-  },
-  {
-    key: 'Ouch', word: 'OUCH', hindi: 'उई उई', ink: '#ff8a5c', side: '#b23a1a', line: LINE.six, act: 'laugh', look: [EAT.x, EAT.z + 0.6],
-    eaten: true, puffs: [0.3, 7.5],
-    // He jumps up and down on the spot, then hops out from the table, fanning himself.
-    bandar: bandar('Ouch', [
-      [0, EAT.x, EAT.z, { yaw: EAT.yaw, stop: true, arc: 0.35 }], [0.6, EAT.x, EAT.z, { yaw: 20, stop: true, arc: 0.35 }],
-      [1.2, EAT.x, EAT.z + 0.3, { yaw: -20, stop: true, arc: 0.35 }], [1.8, EAT.x - 0.3, EAT.z + 0.5, { yaw: 20, stop: true, arc: 0.35 }],
-      [2.4, EAT.x - 0.5, EAT.z + 0.7, { yaw: -10, stop: true, arc: 0.35 }], [3.0, EAT.x - 0.6, EAT.z + 0.8, { yaw: 10, stop: true, arc: 0.3 }],
-      [3.6, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true }], [12, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true }],
-    ], [[0, 'ooh', 0.1], [3.6, 'walk']]),
-  },
-  {
-    key: 'Together', together: true, act: 'clap', look: [EAT.x - 0.6, EAT.z + 0.8],
+    act: 'all', ms: 28420,
     say: {
       hi: 'अब सब मिलकर बोलो! बंदर मामा पहन पजामा, दावत खाने आए। ढीला कुर्ता, टोपी, जूता, पहन बहुत इतराए। रसगुल्ले की कही जो उसने, मुँह में अपने डाला, उई-उई कर उछल पड़े, मुँह में पड़ गया छाला!',
       en: 'Now let\'s say it all together! Bandar mama pahan pajama, daawat khaane aaye. Dheela kurta, topi, joota, pahan bahut itraaye. Rasgulle ki kahi jo usne, munh mein apne daala, ui ui kar uchhal pade, munh mein pad gaya chhaala!',
     },
-    bandar: bandar('Together', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((i) => [i * 1.3, EAT.x - 0.6, EAT.z + 0.8, { yaw: i % 2 ? 14 : -14, roll: i % 2 ? 4 : -4, stop: true }]), [[0, 'stand']]),
   },
-  {
-    key: 'Bye', word: 'BYE', hindi: 'टाटा', ink: '#ffd23f', side: '#b88a00', captionText: 'टाटा, बंदर मामा!', act: 'wave', look: [-3, -4.5],
-    say: { hi: 'शाबाश बच्चो! टाटा, बंदर मामा!', en: 'Well done, kids! Bye-bye, Uncle Monkey!' },
-    bandar: // He stays and hops while the voice says goodbye, and only then walks off, slowly: the place is not left empty half-way through.
-    bandar('Bye', [[0, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true }], [1.2, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true, arc: 0.25 }], [3.2, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true, arc: 0.25 }],
-      [6.5, EAT.x - 0.6, EAT.z + 0.8, { yaw: 0, stop: true }], [7.5, EAT.x - 1.2, EAT.z + 0.9, { yaw: -90 }], [17, -5.2, -4.5, { yaw: -90 }]], [[0, 'stand'], [7.2, 'walk']]),
-  },
+  { act: 'bye', ms: 17000, say: { hi: 'शाबाश बच्चो! टाटा, बंदर मामा!', en: 'Well done, kids! Bye-bye, Uncle Monkey!' } },
 ];
 
 /* ----------------------------------------------------------- the place -- */
@@ -164,128 +123,45 @@ const STEPS = [
 const stage = {
   id: STAGE,
   _comment:
-    'A village feast (दावत) in the open, for the poem "बंदर मामा पहन पजामा". Packed earth underfoot; a shamiana of red, yellow and green stripes in front of the child, open towards them, a red dhurrie on its floor and a long table of food under it; ' +
-    'mud and thatch houses, a neem, haystacks and a charpai round the ground; brown hills behind. No grass. The sun is low on the child\'s left, so long dark shadows fall to the right. ' +
-    'WRITTEN BY tools/build/kavitabandar.js: change the place there, not here.',
-  sky: { hdri: 'field.jpg', intensity: 0.36, turn: 40 },
-  ground: { color: 'drymud_color.jpg', normal: 'drymud_normal.jpg', rough: 'drymud_rough.jpg', ao: 'drymud_ao.jpg', repeat: 30 },
-  sun: { position: '-12 10 5', color: '#fff0d8', intensity: 2.4, _comment: 'Low on the child\'s left: long dark shadows to the right.' },
-  light: { sky: '#e6ecf0', ground: '#a88c6c', intensity: 0.24 },
-  fog: { color: '#e4d9c6', near: 36, far: 130 },
+    'The page the poem "बंदर मामा पहन पजामा" is played on: one soft rose all round, overhead and underfoot, and nothing in it. The lesson puts one low stand in front of the child, with a small feast table on it, Uncle Monkey and his friends ' +
+    '(app/src/builders/bandarnatak.js). Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/kavitabandar.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.26, _comment: 'Low: it is kept for a little shine on the round bodies; a bright sky washes their colours out.' },
+  sun: { position: '-2.5 7.5 5.5', color: '#fff6e6', intensity: 0.86, _comment: 'In front and above, a little to the left: every face is in the light. The lesson\'s own paints are not toned down by the camera, so a stronger sun burns the white rasgullas out.' },
+  light: { sky: '#ffffff', ground: '#f3cfc6', intensity: 0.42 },
   shadows: true,
-  shadow: { extent: 14, mapSize: 3072, centre: '0.5 0 -5', contactLift: 0.02 },
-  start: { position: '0 1.1 0', facing: 0 },
+  shadow: { extent: 5, mapSize: 2048, centre: '0 0.8 -2.7', contact: 0 },
+  start: { position: '0 1.25 0', facing: 0 },
   props: [
-    { build: 'shamiana', position: at(TENT.x, 0, TENT.z), contact: false, params: { width: TENT.width, depth: TENT.depth, height: TENT.height } },
-    { model: 'realwoodtable', position: at(TABLE.x, 0, TABLE.z), rotation: '0 0 0', contact: false },
-    { model: 'realmatka', position: at(TABLE.x - 1.3, 0, TABLE.z - 0.9), contact: false },
-    { model: 'realplasticchair', position: at(-1.4, 0, TENT.z + 0.8), rotation: '0 20 0', contact: false },
-    { model: 'realplasticchair', position: at(-0.6, 0, TENT.z + 0.4), rotation: '0 -10 0', contact: false },
-    { model: 'realplasticchair', position: at(2.2, 0, TENT.z + 0.6), rotation: '0 -25 0', contact: false },
-    { model: 'realgarland', position: at(TENT.x, TENT.height - 0.4, TENT.z + TENT.depth / 2 + 0.02), contact: false, castShadow: false },
-    { build: 'flagline', position: '0 0 0', contact: false, castShadow: false, params: { poles: false, height: TENT.height - 0.05, size: 0.26, every: 0.4, sag: 0.12, lines: `${TENT.x - TENT.width / 2} ${TENT.z + TENT.depth / 2}, ${TENT.x + TENT.width / 2} ${TENT.z + TENT.depth / 2}` } },
-    // The village round the ground.
-    { model: 'realmudhouse', position: '-9 0 -9', rotation: '0 50 0', contact: false },
-    { model: 'realthatchhouse', position: '9.5 0 -10', rotation: '0 -40 0', contact: false },
-    { model: 'realmudhouse', position: '-11 0 2', rotation: '0 100 0', contact: false },
-    { model: 'realthatchhouse', position: '11 0 1', rotation: '0 -100 0', contact: false },
-    { model: 'realneem', position: '-6.5 0 -13', rotation: '0 30 0', scale: '0.9 0.9 0.9', contact: false },
-    { model: 'realhaybale', position: '6.5 0 -4', rotation: '0 30 0', contact: false },
-    { model: 'realhaybale', position: '7.2 0 -2.6', rotation: '0 70 0', contact: false },
-    { model: 'realcharpai', position: '-5.5 0 -3', rotation: '0 70 0', contact: false },
-    { model: 'realmudhouse', position: '0 0 12', rotation: '0 180 0', contact: false },
-    { build: 'hills', params: { radius: 95, count: 14, height: 14, width: 40, color: '#8f7350', haze: '#e4d9c6', seed: 23 }, position: '0 0 0', castShadow: false, contact: false },
-    { build: 'treeline', position: '0 0 0', contact: false, castShadow: false, params: { model: 'realmangotreefar', count: 22, inner: 30, outer: 60, arc: 360, facing: 0, height: 8.5, seed: 9 } },
+    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#7a4a3a', strength: 0, floor: 0.1 } },
   ],
 };
 
-const BUDGET = {
-  distinctProps: 14,
-  triangles: 240000,
-  drawCalls: 170,
-  why:
-    'A village ground is a few houses, a neem, haystacks, a charpai, a table, chairs, a matka and a garland; the tent, the bowl and the clothes are drawn in code. The monkey is 5,700 triangles and only one is shown a step, ' +
-    'but each step has its own and the checker adds all nine at once and doubles them for shadows; the girl is one real child. Measured in the browser (19 December 2026), shadows included, the busiest step draws about 149,000 triangles.',
-};
-
-const font = await loadFont();
 const tables = await loadTables();
 const file = lessonFile(LESSON);
 const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-const objects = [];
-const ids = (things) => things.map((thing) => thing.id);
-
-const girl = {
-  id: 'girlAtFeast', build: 'kavitakid', contact: false,
-  params: { acts: STEPS.map((s) => s.act).join(' '), looks: STEPS.map((s) => s.look.join(' ')).join('; '), facing: GIRL.facing, top: '#f2c230', bottom: '#c2264b' },
-  position: at(GIRL.x, 0, GIRL.z),
+const STAND = 0.42;
+const play = {
+  id: 'bandarPlay', build: 'bandarnatak', contact: false,
+  params: { acts: STEPS.map((s) => s.act).join(' '), times: JSON.stringify(TIMES), stand: STAND },
+  position: `0 ${STAND} 0`,
 };
-objects.push(girl);
-
-const title = [
-  ...keyWord(font, 'wordTitle', 'MONKEY', '#c98a4a', { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: '#6f4520', widest: 3 }),
-  caption('captionTitle', 'बंदर मामा पहन पजामा', ROW.x, ROW.caption.y, ROW.caption.z, 0.34),
-  hindiCard('hindiTitle', 'बंदर', ROW.x, ROW.hindi.y, ROW.hindi.z),
-];
-objects.push(...title);
-
-const verse = [[LINE.one, LINE.two], [LINE.three, LINE.four], [LINE.five], [LINE.six]].map((lines, i) =>
-  caption(`captionVerse${i + 1}`, lines.map((l) => l.hi).join(' '), ROW.x, 3.0 - i * 0.37, -4.5, 0.25));
-objects.push(...verse);
-
-for (const s of STEPS) {
-  const shown = [girl, s.bandar, kapde(s.key)];
-  objects.push(s.bandar, shown[2]);
-
-  // The katori of rasgullas on the table: one hops into his mouth on RASGULLA, and is gone after.
-  const eaten = STEPS.indexOf(s) > STEPS.findIndex((x) => x.fly);
-  const bowl = {
-    id: `bowl${s.key}`, build: 'rasgullabowl', contact: false,
-    position: at(BOWL.x, BOWL.y, BOWL.z),
-    params: { flyAt: s.fly ?? -1, to: `${MOUTH.x} ${MOUTH.y} ${MOUTH.z}`, eaten },
-  };
-  const plate = { id: `plate${s.key}`, build: 'snackplate', contact: false, position: at(BOWL.x + 0.6, BOWL.y, BOWL.z - 0.1), params: { kind: 'halwapuri', steam: true } };
-  objects.push(bowl, plate);
-  shown.push(bowl, plate);
-
-  if (s.puffs) {
-    const puffs = { id: `puffs${s.key}`, build: 'ouchpuffs', contact: false, position: '0 0 0', params: { on: `bandar${s.key}`, from: s.puffs[0], to: s.puffs[1] } };
-    objects.push(puffs);
-    shown.push(puffs);
-  }
-
-  if (s.title) shown.push(...title);
-  if (s.together) shown.push(...verse);
-  if (s.word) {
-    const named = [
-      ...keyWord(font, `word${s.key}`, s.word, s.ink, { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: s.side, widest: 3 }),
-      caption(`caption${s.key}`, s.captionText ?? s.line.hi, ROW.x, ROW.caption.y, ROW.caption.z, s.line?.hi.length > 30 ? 0.24 : 0.32),
-      hindiCard(`hindi${s.key}`, s.hindi, ROW.x, ROW.hindi.y, ROW.hindi.z),
-    ];
-    objects.push(...named);
-    shown.push(...named);
-  }
-
-  const say = s.say ?? lineSay(s.line);
-  step(say, rhymeLength(say.hi, s.together ? 3500 : 2500), { show: ids(shown) });
-}
+for (const s of STEPS) step(s.say ?? lineSay(s.line), s.ms, { show: [play.id] });
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'The Hindi poem "बंदर मामा पहन पजामा", a line a step, at a village feast under a striped shamiana. Uncle Monkey in kurta, pyjama, cap and juttis walks in (PYJAMA), goes up to the food (FEAST), ' +
-    'turns round to show his clothes (CAP), struts and sways (PROUD), gets a rasgulla that hops into his mouth (RASGULLA), and jumps about going ooh-ooh with steam over his head (OUCH); together; bye. ' +
-    'Key words are in English in the solid letters (the 3D letters have no Hindi vowel signs), in Hindi on the cards. Said in Hindi in every language, with the meaning in English, Marathi and Odia. ' +
-    'Words and layout come from tools/build/kavitabandar.js: change them there.',
-  budget: BUDGET,
-  objects,
+    'The Hindi poem "बंदर मामा पहन पजामा", a line a step, as a little comic play on one low stand on a plain rose page (app/src/builders/bandarnatak.js). Uncle Monkey, big and brown, hops into his striped pajama; strides to the feast; his loose kurta, cap and curly shoes come to him one by one at their words; ' +
+    'he shows off; he snatches a steaming rasgulla and pops it in whole; it is hot, and he jumps at each "उई" while his friends gasp, bring him water and fan him, and he laughs at himself; then the whole poem again and a dance; and at the end he blows on the next one, takes a small bite, shares, bows and struts off. ' +
+    'The line being said stands in the air in Hindi with its key word in colour. Said in Hindi in every language, with the meaning after it in English, Marathi and Odia. ' +
+    'Words, layout and times come from tools/build/kavitabandar.js: change them there.',
+  objects: [play],
   steps,
 };
 
 await fs.writeFile(path.join(ROOT, 'app', 'stages', `${STAGE}.json`), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps; app/stages/${STAGE}.json`);
+console.log(`${path.relative(ROOT, file)}: 1 object, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);

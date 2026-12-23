@@ -1,13 +1,11 @@
 {
   "id": "eng-nur-birds",
   "template": "identify",
-  "stage": "birdlake",
-  "notes": "Ten birds at a lake, one at a time, each where that bird is found and doing what the voice says of it. \"Hello kids!\" first, over the lake with several of them at home. Then the crow flies in and lands and caws; the sparrow bathes in the bird bath; pigeons peck up grain; the parrot lands and opens its bright wings; the hen gets up off her eggs; night falls for the owl, which looks about with only its head; the duck swims and goes tail-up; the eagle sweeps past and climbs out of reach; flamingos wade; and the penguin, on its own shore of ice (the view goes dark and the child is there), flaps and hops and cannot fly, and dives in and swims. Birds near the child are about two and a half times life size, all alike, so the sparrow is still the little one. Every movement runs on the lesson's clock: it is the same on every headset and stops on Pause (app/src/behaviours/perform.js). There is no peacock: the library has no realistic one. Words, layout and the place all come from `node tools/build/birds.js`: change them there.",
+  "stage": "birdtree",
+  "notes": "Ten birds, one at a time, in one tree on a plain blue page. \"Hello kids!\" first, over the tree with birds going over far off. Then each bird comes to the SAME place to be named, the end of the near bough straight ahead of the child, with its name beside it: the crow flies in and caws; the sparrow hops along the bough and fluffs itself; the pigeon struts, bows and turns about; the parrot lands and opens its bright wings; the hen gets up off her eggs on the turf below; the page turns to night for the owl, which looks about with only its head; the duck swims round the pond and goes tail-up; the eagle stoops from high up to the water in front of the child, hangs there on its wings, and climbs away to go round far up beside its name; the flamingo wades, head high, then feeds; and the penguin comes in on a floe of ice, flaps and hops and cannot fly. Each bird, once named, is in its own place in the tree on every step after, drawn paler (perform.js `wash`), so the tree fills and at the end all ten are there. They are picture-book birds, far bigger than life: the one being named is about four tenths of the height of the picture (the sparrow, the little one, three tenths), turned so that its face is seen. The parrot is the green parakeet with a red beak: the library has only a blue and gold macaw, and plumage.js gives it that coat. Every movement runs on the lesson's clock: it is the same on every headset and stops on Pause (app/src/behaviours/perform.js). There is no peacock: no line names one, and the library has no good one. Words, layout and the place all come from `node tools/build/birds.js`: change them there.",
   "budget": {
-    "triangles": 580000,
-    "drawCalls": 190,
-    "distinctProps": 12,
-    "why": "Every bird of every step is placed, and a step shows one of them with its companions; the checker counts them all at once, and twice over because the lake has sun shadows. The most on show at once is the flamingos, six of them, about 80,000 triangles. More than four models stand round the lake (bird bath, lotus, bulrush, boulder, stones, mango trees near and far): a lake shore is the things on it."
+    "triangles": 325000,
+    "why": "Each bird is placed twice: once big, coming to the near bough to be named, and once small in its own place for every step after (and the five named before the owl a third time, dimmed for its night; the hen has her nest with her each time). The checker counts all 30 placements at once, and twice over because the page has sun shadows: 320,442. What is drawn together is one of each bird at most: on the last step all ten and the nest, 63,610 triangles, 127,220 with their shadows, which is inside the usual 150,000."
   },
   "objects": [
     {
@@ -17,15 +15,15 @@
       "castShadow": false,
       "params": {
         "char": "BIRDS",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
+        "height": 0.32,
+        "depth": 0.07,
+        "drop": 0.2,
         "color": "#d9480f",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.5 -4.9"
+      "position": "0.973 2.066 -2.1"
     },
     {
       "id": "hindiHello",
@@ -34,241 +32,110 @@
       "castShadow": false,
       "params": {
         "char": "पक्षी",
-        "height": 0.5,
+        "height": 0.3,
         "card": "#fff3b0"
       },
-      "position": "0 2.82 -4.9",
+      "position": "0.973 1.704 -2.1",
       "arrive": "pop"
+    },
+    {
+      "id": "helloCrow",
+      "model": "realcrow",
+      "position": "6.4 0.7 -4.55",
+      "scale": "2.04 2.04 2.04",
+      "contact": false,
+      "perform": {
+        "bob": {
+          "high": 0.05,
+          "every": 1.1
+        },
+        "tint": [
+          1.45,
+          1.45,
+          1.62
+        ],
+        "loop": [0, 7],
+        "moves": {
+          "beat": {"clip": "root|TakeOff", "from": 7.44, "to": 8.31, "speed": 1.7}
+        },
+        "play": [
+          {"t": 0, "move": "beat"}
+        ],
+        "path": [
+          {"t": 0, "at": [6.4, 0.7, -4.55], "yaw": -90},
+          {"t": 3.5, "at": [0.4, 1.02, -4.65], "yaw": -90},
+          {"t": 7, "at": [-5.6, 0.7, -4.55], "yaw": -90}
+        ]
+      }
     },
     {
       "id": "helloParrot",
       "model": "realparrot",
-      "position": "2.3 1.011 -4.8",
-      "scale": "2.9 2.9 2.9",
+      "position": "7.9 0.35 -4.2",
+      "scale": "1.7 1.7 1.7",
       "contact": false,
       "perform": {
-        "loop": [1.7, 9.2],
-        "moves": {
-          "fly": {"clip": "Land", "from": 0.73, "to": 1.46, "speed": 2.1, "back": true},
-          "fold": {"clip": "Land", "from": 1.46, "to": 2.35, "speed": 1.5, "once": true},
-          "sit": {"clip": "Land", "from": 2.4, "to": 2.9, "speed": 0.4, "back": true},
-          "open": {"clip": "Land", "from": 0.1, "to": 1.02, "speed": 1, "once": true},
-          "beat": {"clip": "Land", "from": 0.88, "to": 1.2, "speed": 0.5, "back": true}
-        },
-        "play": [
-          {"t": 0, "move": "fly"},
-          {"t": 1.05, "move": "fold", "fade": 0.15},
-          {"t": 1.6, "move": "sit", "fade": 0.2},
-          {"t": 1.9, "move": "open", "fade": 0.2},
-          {"t": 2.8, "move": "beat", "fade": 0.15},
-          {"t": 4, "move": "fold", "fade": 0.3},
-          {"t": 4.7, "move": "sit", "fade": 0.3}
-        ],
-        "path": [
-          {"t": 0, "at": [2.3, 1.011, -4.8], "yaw": -70, "pitch": 10},
-          {"t": 0.6, "at": [1.2, 0.661, -3.9], "yaw": -55, "pitch": 0},
-          {"t": 1.15, "at": [0, 0.126, -3.2], "yaw": -34, "pitch": -14, "stop": true},
-          {"t": 1.6, "at": [0, 0.126, -3.2], "yaw": -20, "stop": true},
-          {"t": 1.7, "at": [0, 0.126, -3.2], "yaw": -20, "stop": true},
-          {"t": 2.1, "at": [0, 0.126, -3.2], "yaw": 0, "pitch": -6, "stop": true},
-          {"t": 4.1, "at": [0, 0.126, -3.2], "yaw": 0, "pitch": -6, "stop": true},
-          {"t": 4.7, "at": [0, 0.126, -3.2], "yaw": 24, "stop": true},
-          {"t": 6.4, "at": [0, 0.126, -3.2], "yaw": 24, "stop": true},
-          {"t": 7.2, "at": [0, 0.126, -3.2], "yaw": -28, "stop": true},
-          {"t": 8.6, "at": [0, 0.126, -3.2], "yaw": -28, "stop": true},
-          {"t": 9.2, "at": [0, 0.126, -3.2], "yaw": -20, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "helloDuck",
-      "model": "realduck",
-      "position": "0.1 -0.182 -5.9",
-      "scale": "2.6 2.6 2.6",
-      "contact": false,
-      "perform": {
-        "bank": 0.35,
         "bob": {
-          "high": 0.012,
-          "every": 1.5
+          "high": 0.05,
+          "every": 1.34
         },
-        "loop": [0, 13.2],
+        "plumage": {
+          "green": {
+            "beak": [
+              0.142,
+              0.268,
+              0,
+              0.034
+            ],
+            "head": [
+              0.095,
+              0.29,
+              0,
+              0.075
+            ]
+          }
+        },
+        "loop": [0, 7],
         "moves": {
-          "paddle": {"clip": "walk", "speed": 0.7}
+          "fly": {"clip": "Land", "from": 0.73, "to": 1.46, "speed": 2.1, "back": true}
         },
         "play": [
-          {"t": 0, "move": "paddle"}
+          {"t": 0, "move": "fly"}
         ],
         "path": [
-          {"t": 0, "at": [0.1, -0.182, -5.9]},
-          {"t": 1.4, "at": [0.95, -0.182, -5.15]},
-          {"t": 2.8, "at": [1.95, -0.182, -5]},
-          {"t": 4.1, "at": [2.6, -0.182, -5.7]},
-          {"t": 4.9, "at": [2.15, -0.182, -6.3], "yaw": 250, "stop": true},
-          {"t": 5.35, "at": [2.05, 0.138, -6.35], "yaw": 250, "pitch": 82, "stop": true},
-          {"t": 5.75, "at": [2.05, 0.168, -6.35], "yaw": 243, "pitch": 74, "stop": true},
-          {"t": 6.15, "at": [2.05, 0.128, -6.35], "yaw": 257, "pitch": 84, "stop": true},
-          {"t": 6.55, "at": [2.05, 0.168, -6.35], "yaw": 250, "pitch": 76, "stop": true},
-          {"t": 7, "at": [2, -0.182, -6.36], "yaw": 250, "stop": true},
-          {"t": 8.2, "at": [1.1, -0.182, -6.9], "yaw": 246},
-          {"t": 10.2, "at": [-0.5, -0.182, -7.4], "yaw": 280},
-          {"t": 11.9, "at": [-0.8, -0.182, -6.7], "yaw": 395},
-          {"t": 13.2, "at": [0.1, -0.182, -5.9]}
+          {"t": 0, "at": [7.9, 0.35, -4.2], "yaw": -90},
+          {"t": 3.5, "at": [1.9, 0.67, -4.3], "yaw": -90},
+          {"t": 7, "at": [-4.1, 0.35, -4.2], "yaw": -90}
         ]
       }
     },
     {
-      "id": "helloDuckWake",
-      "build": "wake",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "of": "helloDuck",
-        "level": 0.078,
-        "every": 0.34,
-        "life": 3.2,
-        "from": 0.5,
-        "to": 2.5
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "helloHen",
-      "model": "realhen",
-      "position": "1.45 0.05 -2.95",
-      "scale": "2.2 2.2 2.2",
+      "id": "helloCrow2",
+      "model": "realcrow",
+      "position": "9.525 0.55 -4.4",
+      "scale": "2.04 2.04 2.04",
       "contact": false,
       "perform": {
+        "bob": {
+          "high": 0.05,
+          "every": 1.6
+        },
+        "tint": [
+          1.45,
+          1.45,
+          1.62
+        ],
+        "loop": [0, 7],
         "moves": {
-          "sit": {"clip": "peck_idle2", "from": 7.6, "to": 8.6, "speed": 0.5, "back": true}
+          "beat": {"clip": "root|TakeOff", "from": 7.44, "to": 8.31, "speed": 1.7}
         },
         "play": [
-          {"t": 0, "move": "sit"}
+          {"t": 0, "move": "beat"}
         ],
         "path": [
-          {"t": 0, "at": [1.45, 0.05, -2.95], "yaw": -38, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "nestHello",
-      "model": "realnest",
-      "position": "1.45 0 -2.95",
-      "rotation": "0 25 0",
-      "scale": "2.7 2.7 2.7",
-      "contact": true
-    },
-    {
-      "id": "helloSparrow",
-      "model": "realsparrow2",
-      "position": "-0.2 0 -2.75",
-      "scale": "2.8 2.8 2.8",
-      "contact": false,
-      "perform": {
-        "loop": [0, 5.540000000000001],
-        "path": [
-          {"t": 0, "at": [-0.2, 0, -2.75], "yaw": 60, "stop": true},
-          {"t": 0.16, "at": [-0.2, 0, -2.75], "yaw": 60, "stop": true, "arc": 0.1},
-          {"t": 0.38, "at": [0, 0, -2.67], "yaw": 60, "stop": true},
-          {"t": 0.54, "at": [0, 0, -2.67], "yaw": 60, "stop": true, "arc": 0.1},
-          {"t": 0.76, "at": [0.2, 0, -2.65], "yaw": 70, "stop": true},
-          {"t": 0.96, "at": [0.2, 0, -2.65], "yaw": 70, "pitch": 0, "stop": true},
-          {"t": 1.18, "at": [0.2, 0, -2.65], "yaw": 70, "pitch": 42, "stop": true},
-          {"t": 1.36, "at": [0.2, 0, -2.65], "yaw": 70, "pitch": 18.900000000000002, "stop": true},
-          {"t": 1.54, "at": [0.2, 0, -2.65], "yaw": 70, "pitch": 42, "stop": true},
-          {"t": 1.72, "at": [0.2, 0, -2.65], "yaw": 70, "pitch": 0, "stop": true},
-          {"t": 2.12, "at": [0.2, 0, -2.65], "yaw": 70, "stop": true},
-          {"t": 2.62, "at": [0.2, 0, -2.65], "yaw": -110, "stop": true},
-          {"t": 2.78, "at": [0.2, 0, -2.65], "yaw": -110, "stop": true, "arc": 0.1},
-          {"t": 3, "at": [0, 0, -2.67], "yaw": -100, "stop": true},
-          {"t": 3.16, "at": [0, 0, -2.67], "yaw": -100, "stop": true, "arc": 0.1},
-          {"t": 3.38, "at": [-0.2, 0, -2.75], "yaw": -100, "stop": true},
-          {"t": 3.68, "at": [-0.2, 0, -2.75], "yaw": -100, "pitch": 0, "stop": true},
-          {"t": 3.9, "at": [-0.2, 0, -2.75], "yaw": -100, "pitch": 42, "stop": true},
-          {"t": 4.08, "at": [-0.2, 0, -2.75], "yaw": -100, "pitch": 18.900000000000002, "stop": true},
-          {"t": 4.26, "at": [-0.2, 0, -2.75], "yaw": -100, "pitch": 42, "stop": true},
-          {"t": 4.44, "at": [-0.2, 0, -2.75], "yaw": -100, "pitch": 0, "stop": true},
-          {"t": 5.14, "at": [-0.2, 0, -2.75], "yaw": -100, "stop": true},
-          {"t": 5.54, "at": [-0.2, 0, -2.75], "yaw": 60, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "helloPigeon",
-      "model": "realpigeon2",
-      "position": "0.55 0 -3.45",
-      "scale": "2.4 2.4 2.4",
-      "contact": false,
-      "perform": {
-        "loop": [0, 8.6],
-        "moves": {
-          "strut": {"clip": "Animation", "speed": 1.1}
-        },
-        "play": [
-          {"t": 0, "move": "strut"}
-        ],
-        "path": [
-          {"t": 0, "at": [0.55, 0, -3.45], "yaw": -40, "stop": true},
-          {"t": 0.4, "at": [0.55, 0, -3.45], "yaw": -40, "pitch": 0, "stop": true},
-          {"t": 0.62, "at": [0.55, 0, -3.45], "yaw": -40, "pitch": 34, "stop": true},
-          {"t": 0.8, "at": [0.55, 0, -3.45], "yaw": -40, "pitch": 15.3, "stop": true},
-          {"t": 0.98, "at": [0.55, 0, -3.45], "yaw": -40, "pitch": 34, "stop": true},
-          {"t": 1.16, "at": [0.55, 0, -3.45], "yaw": -40, "pitch": 15.3, "stop": true},
-          {"t": 1.34, "at": [0.55, 0, -3.45], "yaw": -40, "pitch": 34, "stop": true},
-          {"t": 1.52, "at": [0.55, 0, -3.45], "yaw": -40, "pitch": 0, "stop": true},
-          {"t": 2.1, "at": [0.55, 0, -3.45], "yaw": -40, "stop": true},
-          {"t": 2.6, "at": [0.55, 0, -3.45], "yaw": -71.56505117707799, "stop": true},
-          {"t": 3.8, "at": [0.25, 0, -3.35], "yaw": -71.56505117707799, "stop": true},
-          {"t": 4.1, "at": [0.25, 0, -3.35], "yaw": -53.56505117707799, "pitch": 0, "stop": true},
-          {"t": 4.32, "at": [0.25, 0, -3.35], "yaw": -53.56505117707799, "pitch": 34, "stop": true},
-          {"t": 4.5, "at": [0.25, 0, -3.35], "yaw": -53.56505117707799, "pitch": 15.3, "stop": true},
-          {"t": 4.68, "at": [0.25, 0, -3.35], "yaw": -53.56505117707799, "pitch": 34, "stop": true},
-          {"t": 4.86, "at": [0.25, 0, -3.35], "yaw": -53.56505117707799, "pitch": 0, "stop": true},
-          {"t": 5.5, "at": [0.25, 0, -3.35], "yaw": -53.56505117707799, "stop": true},
-          {"t": 6.2, "at": [0.25, 0, -3.35], "yaw": -251.56505117707798, "stop": true},
-          {"t": 7.4, "at": [0.55, 0, -3.45], "yaw": -251.56505117707798, "stop": true},
-          {"t": 8.2, "at": [0.55, 0, -3.45], "yaw": -400, "stop": true},
-          {"t": 8.6, "at": [0.55, 0, -3.45], "yaw": -400, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "helloFlamingo",
-      "model": "realflamingo",
-      "position": "3.5 -0.122 -7.2",
-      "scale": "1.75 1.75 1.75",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "lead": {"clip": "Animation", "from": 9.5, "to": 16, "speed": 1, "once": true},
-          "wade": {"clip": "Animation", "from": 0, "to": 16, "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "lead"},
-          {"t": 6.5, "move": "wade", "fade": 0.2}
-        ],
-        "path": [
-          {"t": 0, "at": [3.5, -0.122, -7.2], "yaw": -70, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "helloFlamingo2",
-      "model": "realflamingo",
-      "position": "4.8 -0.122 -8.4",
-      "scale": "1.75 1.75 1.75",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "lead": {"clip": "Animation", "from": 2.6, "to": 16, "speed": 1, "once": true},
-          "wade": {"clip": "Animation", "from": 0, "to": 16, "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "lead"},
-          {"t": 13.4, "move": "wade", "fade": 0.2}
-        ],
-        "path": [
-          {"t": 0, "at": [4.8, -0.122, -8.4], "yaw": 60, "stop": true}
+          {"t": 0, "at": [9.525, 0.55, -4.4], "yaw": -90},
+          {"t": 3.5, "at": [3.525, 0.87, -4.5], "yaw": -90},
+          {"t": 7, "at": [-2.475, 0.55, -4.4], "yaw": -90}
         ]
       }
     },
@@ -279,15 +146,15 @@
       "castShadow": false,
       "params": {
         "char": "CROW",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 0.2,
         "color": "#2b2b2b",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.5 -4.9"
+      "position": "0.797 2.066 -2.1"
     },
     {
       "id": "hindiCrow",
@@ -296,51 +163,92 @@
       "castShadow": false,
       "params": {
         "char": "कौआ",
-        "height": 0.5,
+        "height": 0.27,
         "card": "#fff3b0"
       },
-      "position": "0 2.82 -4.9",
+      "position": "0.797 1.734 -2.1",
       "arrive": "pop"
     },
     {
       "id": "crow",
       "model": "realcrow",
-      "position": "2.5 2.35 -4.9",
-      "scale": "2.9 2.9 2.9",
+      "position": "1.5 0.95 -4.6",
+      "scale": "4.3 4.3 4.3",
       "contact": false,
       "perform": {
         "calls": 4.4,
+        "tint": [
+          1.45,
+          1.45,
+          1.62
+        ],
+        "plumage": {
+          "gloss": 0.42,
+          "rim": {
+            "color": "#bcd6ff",
+            "amount": 0.14,
+            "power": 3.2
+          }
+        },
         "loop": [1.9, 10.9],
         "moves": {
-          "fly": {"clip": "root|TakeOff", "from": 7.44, "to": 8.31, "speed": 1.7},
-          "flare": {"clip": "root|TakeOff", "from": 10.05, "to": 10.4, "speed": 0.8, "once": true},
+          "fly": {"clip": "root|TakeOff", "from": 7.8, "to": 8.03, "speed": 1.3, "back": true},
+          "glide": {"clip": "root|TakeOff", "from": 7.97, "to": 8.06, "speed": 0.3, "back": true},
           "look": {"clip": "root|TakeOff", "from": 0.2, "to": 4.2, "speed": 0.9},
           "caw": {"clip": "root|TakeOff", "from": 4.55, "to": 6.1, "speed": 0.95, "once": true}
         },
         "play": [
           {"t": 0, "move": "fly"},
-          {"t": 0.85, "move": "flare", "fade": 0.2},
-          {"t": 1.25, "move": "look", "fade": 0.35},
+          {"t": 0.8, "move": "glide", "fade": 0.2},
+          {"t": 1.2, "move": "look", "fade": 0.4},
           {"t": 4.3, "move": "caw"},
           {"t": 6, "move": "look"},
           {"t": 8, "move": "caw"},
           {"t": 9.6, "move": "look"}
         ],
         "path": [
-          {"t": 0, "at": [2.5, 2.35, -4.9], "yaw": -78, "pitch": 4},
-          {"t": 0.6, "at": [1.25, 1.95, -4], "yaw": -62, "pitch": -6},
-          {"t": 1.2, "at": [0, 1.315, -3.2], "yaw": -48, "pitch": -22, "stop": true},
-          {"t": 1.6, "at": [0, 1.315, -3.2], "yaw": -42, "stop": true},
-          {"t": 1.9, "at": [0, 1.315, -3.2], "yaw": -42, "stop": true},
-          {"t": 3.6, "at": [0, 1.315, -3.2], "yaw": -30, "stop": true},
-          {"t": 6.4, "at": [0, 1.315, -3.2], "yaw": -42, "stop": true, "arc": 0.12},
-          {"t": 6.75, "at": [0.05, 1.315, -3.2], "yaw": 38, "stop": true},
-          {"t": 10.3, "at": [0.05, 1.315, -3.2], "yaw": 38, "stop": true, "arc": 0.12},
-          {"t": 10.65, "at": [0, 1.315, -3.2], "yaw": -42, "stop": true},
-          {"t": 10.9, "at": [0, 1.315, -3.2], "yaw": -42, "stop": true}
+          {"t": 0, "at": [1.5, 0.95, -4.6], "size": 0.82},
+          {"t": 0.715, "at": [0.5, 0.86, -3.2], "pitch": -8, "size": 0.92},
+          {"t": 1.3, "at": [-0.52, 0.617, -1.95], "yaw": -42, "pitch": -20, "size": 1, "stop": true},
+          {"t": 1.65, "at": [-0.52, 0.617, -1.95], "yaw": -40, "stop": true},
+          {"t": 1.9, "at": [-0.52, 0.617, -1.95], "yaw": -38, "stop": true},
+          {"t": 3.25, "at": [-0.52, 0.617, -1.95], "yaw": -36, "stop": true},
+          {"t": 3.6, "at": [-0.52, 0.617, -1.95], "yaw": 40, "stop": true},
+          {"t": 6.4, "at": [-0.52, 0.617, -1.95], "yaw": 36, "stop": true, "arc": 0.16},
+          {"t": 6.75, "at": [-0.42, 0.617, -1.95], "yaw": -44, "stop": true},
+          {"t": 10.3, "at": [-0.42, 0.617, -1.95], "yaw": -40, "stop": true, "arc": 0.16},
+          {"t": 10.65, "at": [-0.52, 0.617, -1.95], "yaw": -38, "stop": true},
+          {"t": 10.9, "at": [-0.52, 0.617, -1.95], "yaw": -38, "stop": true}
         ]
       },
       "sound": "crow.mp3"
+    },
+    {
+      "id": "crowHome",
+      "model": "realcrow",
+      "position": "-0.64 2.278 -2.5",
+      "scale": "1.2 1.2 1.2",
+      "contact": false,
+      "perform": {
+        "wash": {
+          "color": "#cfe8f6",
+          "amount": 0.14
+        },
+        "tint": [
+          1.45,
+          1.45,
+          1.62
+        ],
+        "moves": {
+          "rest": {"clip": "root|TakeOff", "from": 0.2, "to": 4.2, "speed": 0.45}
+        },
+        "play": [
+          {"t": 0, "move": "rest"}
+        ],
+        "path": [
+          {"t": 0, "at": [-0.64, 2.278, -2.5], "yaw": -38, "stop": true}
+        ]
+      }
     },
     {
       "id": "wordSparrow",
@@ -349,15 +257,15 @@
       "castShadow": false,
       "params": {
         "char": "SPARROW",
-        "height": 0.59,
-        "depth": 0.22,
-        "drop": 3,
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 0.2,
         "color": "#9c6426",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.75 3.25 -4.9"
+      "position": "1.132 2.066 -2.1"
     },
     {
       "id": "hindiSparrow",
@@ -366,42 +274,54 @@
       "castShadow": false,
       "params": {
         "char": "गौरैया",
-        "height": 0.5,
+        "height": 0.27,
         "card": "#fff3b0"
       },
-      "position": "-0.75 2.57 -4.9",
+      "position": "1.132 1.734 -2.1",
       "arrive": "pop"
     },
     {
       "id": "sparrow",
       "model": "realsparrow2",
-      "position": "-0.517 0.852 -2.916",
-      "scale": "2.8 2.8 2.8",
+      "position": "1.5 0.95 -4.6",
+      "scale": "5.6 5.6 5.6",
       "contact": false,
       "perform": {
-        "calls": 5,
-        "loop": [0, 10],
+        "nose": -90,
+        "calls": 4.6,
+        "loop": [2.41, 9.12],
         "path": [
-          {"t": 0, "at": [-0.517, 0.852, -2.916], "yaw": 20, "stop": true},
-          {"t": 0.35, "at": [-0.517, 0.852, -2.916], "yaw": 20, "stop": true, "arc": 0.13},
-          {"t": 0.6, "at": [-0.541, 0.852, -2.618], "yaw": -30, "stop": true},
-          {"t": 0.85, "at": [-0.541, 0.852, -2.618], "yaw": -30, "stop": true, "arc": 0.13},
-          {"t": 1.1, "at": [-0.74, 0.852, -2.404], "yaw": 30, "stop": true},
-          {"t": 1.9, "at": [-0.74, 0.852, -2.404], "yaw": 55, "stop": true},
-          {"t": 2.35, "at": [-0.74, 0.852, -2.404], "yaw": 160, "stop": true, "arc": 0.2},
-          {"t": 2.7, "at": [-0.95, 0.725, -2.76], "yaw": 60, "stop": true},
-          {"t": 3.1, "at": [-0.95, 0.725, -2.76], "yaw": 50, "pitch": 16, "stop": true},
-          {"t": 3.7, "at": [-0.95, 0.725, -2.76], "yaw": 70, "pitch": -8, "stop": true},
-          {"t": 4.4, "at": [-0.95, 0.725, -2.76], "yaw": 40, "pitch": 18, "stop": true},
-          {"t": 5.2, "at": [-0.95, 0.725, -2.76], "yaw": 62, "pitch": 0, "stop": true},
-          {"t": 5.7, "at": [-0.95, 0.725, -2.76], "yaw": 62, "stop": true, "arc": 0.22},
-          {"t": 6.05, "at": [-0.74, 0.852, -2.404], "yaw": 30, "stop": true},
-          {"t": 7.6, "at": [-0.74, 0.852, -2.404], "yaw": -35, "stop": true},
-          {"t": 8.2, "at": [-0.74, 0.852, -2.404], "yaw": -35, "stop": true, "arc": 0.13},
-          {"t": 8.45, "at": [-0.541, 0.852, -2.618], "yaw": 30, "stop": true},
-          {"t": 9.2, "at": [-0.541, 0.852, -2.618], "yaw": 30, "stop": true, "arc": 0.13},
-          {"t": 9.45, "at": [-0.517, 0.852, -2.916], "yaw": 20, "stop": true},
-          {"t": 10, "at": [-0.517, 0.852, -2.916], "yaw": 20, "stop": true}
+          {"t": 0, "at": [1.5, 0.95, -4.6], "size": 0.82, "pitch": 0},
+          {"t": 0.605, "at": [0.5, 0.86, -3.2], "pitch": 0, "size": 0.92},
+          {"t": 1.1, "at": [-0.94, 0.724, -2.044], "yaw": 12, "pitch": 0, "size": 1, "stop": true},
+          {"t": 1.3, "at": [-0.94, 0.724, -2.044], "yaw": 12, "stop": true},
+          {"t": 1.46, "at": [-0.94, 0.724, -2.044], "yaw": 12, "stop": true, "arc": 0.2},
+          {"t": 1.68, "at": [-0.72, 0.668, -1.995], "yaw": 16, "stop": true},
+          {"t": 1.84, "at": [-0.72, 0.668, -1.995], "yaw": 16, "stop": true, "arc": 0.2},
+          {"t": 2.06, "at": [-0.5, 0.615, -1.945], "yaw": 30, "stop": true},
+          {"t": 2.41, "at": [-0.5, 0.615, -1.945], "yaw": 35, "stop": true},
+          {"t": 2.9, "at": [-0.5, 0.615, -1.945], "yaw": 35, "stop": true},
+          {"t": 3.7, "at": [-0.5, 0.615, -1.945], "yaw": 35, "stop": true},
+          {"t": 4, "at": [-0.5, 0.615, -1.945], "yaw": 35, "stop": true, "roll": 0},
+          {"t": 4.198, "at": [-0.5, 0.615, -1.945], "yaw": 35, "stop": true, "roll": -30},
+          {"t": 4.36, "at": [-0.5, 0.615, -1.945], "yaw": 35, "stop": true, "roll": 0},
+          {"t": 5.6, "at": [-0.5, 0.615, -1.945], "yaw": 38, "stop": true},
+          {"t": 6.2, "at": [-0.5, 0.615, -1.945], "yaw": 38, "stop": true},
+          {"t": 6.36, "at": [-0.5, 0.615, -1.945], "yaw": 38, "stop": true, "arc": 0.2},
+          {"t": 6.58, "at": [-0.72, 0.668, -1.995], "yaw": 28, "stop": true},
+          {"t": 6.74, "at": [-0.72, 0.668, -1.995], "yaw": 28, "stop": true, "arc": 0.2},
+          {"t": 6.96, "at": [-0.94, 0.724, -2.044], "yaw": 20, "stop": true},
+          {"t": 7.11, "at": [-0.94, 0.724, -2.044], "yaw": 20, "stop": true, "roll": 0},
+          {"t": 7.297, "at": [-0.94, 0.724, -2.044], "yaw": 20, "stop": true, "roll": -30},
+          {"t": 7.45, "at": [-0.94, 0.724, -2.044], "yaw": 20, "stop": true, "roll": -12},
+          {"t": 7.637, "at": [-0.94, 0.724, -2.044], "yaw": 20, "stop": true, "roll": -30},
+          {"t": 7.79, "at": [-0.94, 0.724, -2.044], "yaw": 20, "stop": true, "roll": 0},
+          {"t": 7.96, "at": [-0.94, 0.724, -2.044], "yaw": 12, "stop": true},
+          {"t": 8.12, "at": [-0.94, 0.724, -2.044], "yaw": 12, "stop": true, "arc": 0.2},
+          {"t": 8.34, "at": [-0.72, 0.668, -1.995], "yaw": 16, "stop": true},
+          {"t": 8.5, "at": [-0.72, 0.668, -1.995], "yaw": 16, "stop": true, "arc": 0.2},
+          {"t": 8.72, "at": [-0.5, 0.615, -1.945], "yaw": 30, "stop": true},
+          {"t": 9.12, "at": [-0.5, 0.615, -1.945], "yaw": 35, "stop": true}
         ]
       },
       "sound": "sparrow.mp3",
@@ -411,96 +331,23 @@
         "to": 0.08,
         "amount": 13,
         "period": 0.13,
-        "during": "3 5.3",
-        "every": 10
+        "during": "2.9 3.7",
+        "every": 6.71
       }
     },
     {
-      "id": "sparrowDrops",
-      "build": "splash",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "during": "3 5.3",
-        "loop": "0 10",
-        "drops": 40,
-        "size": 0.026,
-        "high": 0.34,
-        "wide": 0.62,
-        "fall": 0.06,
-        "rings": 3,
-        "across": 0.85,
-        "seed": 5
-      },
-      "position": "-0.95 0.819 -2.8"
-    },
-    {
-      "id": "sparrow2",
+      "id": "sparrowHome",
       "model": "realsparrow2",
-      "position": "-0.1 0 -2.75",
-      "scale": "2.8 2.8 2.8",
+      "position": "-0.32 2.309 -2.5",
+      "scale": "2 2 2",
       "contact": false,
       "perform": {
-        "loop": [0, 5.540000000000001],
+        "wash": {
+          "color": "#cfe8f6",
+          "amount": 0.14
+        },
         "path": [
-          {"t": 0, "at": [-0.1, 0, -2.75], "yaw": 60, "stop": true},
-          {"t": 0.16, "at": [-0.1, 0, -2.75], "yaw": 60, "stop": true, "arc": 0.1},
-          {"t": 0.38, "at": [0.1, 0, -2.67], "yaw": 60, "stop": true},
-          {"t": 0.54, "at": [0.1, 0, -2.67], "yaw": 60, "stop": true, "arc": 0.1},
-          {"t": 0.76, "at": [0.3, 0, -2.65], "yaw": 70, "stop": true},
-          {"t": 0.96, "at": [0.3, 0, -2.65], "yaw": 70, "pitch": 0, "stop": true},
-          {"t": 1.18, "at": [0.3, 0, -2.65], "yaw": 70, "pitch": 42, "stop": true},
-          {"t": 1.36, "at": [0.3, 0, -2.65], "yaw": 70, "pitch": 18.900000000000002, "stop": true},
-          {"t": 1.54, "at": [0.3, 0, -2.65], "yaw": 70, "pitch": 42, "stop": true},
-          {"t": 1.72, "at": [0.3, 0, -2.65], "yaw": 70, "pitch": 0, "stop": true},
-          {"t": 2.12, "at": [0.3, 0, -2.65], "yaw": 70, "stop": true},
-          {"t": 2.62, "at": [0.3, 0, -2.65], "yaw": -110, "stop": true},
-          {"t": 2.78, "at": [0.3, 0, -2.65], "yaw": -110, "stop": true, "arc": 0.1},
-          {"t": 3, "at": [0.1, 0, -2.67], "yaw": -100, "stop": true},
-          {"t": 3.16, "at": [0.1, 0, -2.67], "yaw": -100, "stop": true, "arc": 0.1},
-          {"t": 3.38, "at": [-0.1, 0, -2.75], "yaw": -100, "stop": true},
-          {"t": 3.68, "at": [-0.1, 0, -2.75], "yaw": -100, "pitch": 0, "stop": true},
-          {"t": 3.9, "at": [-0.1, 0, -2.75], "yaw": -100, "pitch": 42, "stop": true},
-          {"t": 4.08, "at": [-0.1, 0, -2.75], "yaw": -100, "pitch": 18.900000000000002, "stop": true},
-          {"t": 4.26, "at": [-0.1, 0, -2.75], "yaw": -100, "pitch": 42, "stop": true},
-          {"t": 4.44, "at": [-0.1, 0, -2.75], "yaw": -100, "pitch": 0, "stop": true},
-          {"t": 5.14, "at": [-0.1, 0, -2.75], "yaw": -100, "stop": true},
-          {"t": 5.54, "at": [-0.1, 0, -2.75], "yaw": 60, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "sparrow3",
-      "model": "realsparrow2",
-      "position": "0.7 0 -3.2",
-      "scale": "2.52 2.52 2.52",
-      "contact": false,
-      "perform": {
-        "loop": [0, 5.540000000000001],
-        "path": [
-          {"t": 0, "at": [0.7, 0, -3.2], "yaw": 60, "stop": true},
-          {"t": 0.16, "at": [0.7, 0, -3.2], "yaw": 60, "stop": true, "arc": 0.1},
-          {"t": 0.38, "at": [0.9, 0, -3.12], "yaw": 60, "stop": true},
-          {"t": 0.54, "at": [0.9, 0, -3.12], "yaw": 60, "stop": true, "arc": 0.1},
-          {"t": 0.76, "at": [1.1, 0, -3.1], "yaw": 70, "stop": true},
-          {"t": 0.96, "at": [1.1, 0, -3.1], "yaw": 70, "pitch": 0, "stop": true},
-          {"t": 1.18, "at": [1.1, 0, -3.1], "yaw": 70, "pitch": 42, "stop": true},
-          {"t": 1.36, "at": [1.1, 0, -3.1], "yaw": 70, "pitch": 18.900000000000002, "stop": true},
-          {"t": 1.54, "at": [1.1, 0, -3.1], "yaw": 70, "pitch": 42, "stop": true},
-          {"t": 1.72, "at": [1.1, 0, -3.1], "yaw": 70, "pitch": 0, "stop": true},
-          {"t": 2.12, "at": [1.1, 0, -3.1], "yaw": 70, "stop": true},
-          {"t": 2.62, "at": [1.1, 0, -3.1], "yaw": -110, "stop": true},
-          {"t": 2.78, "at": [1.1, 0, -3.1], "yaw": -110, "stop": true, "arc": 0.1},
-          {"t": 3, "at": [0.9, 0, -3.12], "yaw": -100, "stop": true},
-          {"t": 3.16, "at": [0.9, 0, -3.12], "yaw": -100, "stop": true, "arc": 0.1},
-          {"t": 3.38, "at": [0.7, 0, -3.2], "yaw": -100, "stop": true},
-          {"t": 3.68, "at": [0.7, 0, -3.2], "yaw": -100, "pitch": 0, "stop": true},
-          {"t": 3.9, "at": [0.7, 0, -3.2], "yaw": -100, "pitch": 42, "stop": true},
-          {"t": 4.08, "at": [0.7, 0, -3.2], "yaw": -100, "pitch": 18.900000000000002, "stop": true},
-          {"t": 4.26, "at": [0.7, 0, -3.2], "yaw": -100, "pitch": 42, "stop": true},
-          {"t": 4.44, "at": [0.7, 0, -3.2], "yaw": -100, "pitch": 0, "stop": true},
-          {"t": 5.14, "at": [0.7, 0, -3.2], "yaw": -100, "stop": true},
-          {"t": 5.54, "at": [0.7, 0, -3.2], "yaw": 60, "stop": true}
+          {"t": 0, "at": [-0.32, 2.309, -2.5], "yaw": 32, "stop": true}
         ]
       }
     },
@@ -511,15 +358,15 @@
       "castShadow": false,
       "params": {
         "char": "PIGEON",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 0.2,
         "color": "#7b3fb5",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.8 2.65 -4.9"
+      "position": "0.955 2.066 -2.1"
     },
     {
       "id": "hindiPigeon",
@@ -528,189 +375,84 @@
       "castShadow": false,
       "params": {
         "char": "कबूतर",
-        "height": 0.5,
+        "height": 0.27,
         "card": "#fff3b0"
       },
-      "position": "0.8 1.97 -4.9",
+      "position": "0.955 1.734 -2.1",
       "arrive": "pop"
-    },
-    {
-      "id": "grain",
-      "build": "grain",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "count": 90,
-        "width": 2.9,
-        "depth": 1.1,
-        "seed": 4
-      },
-      "position": "0.55 0.012 -3.05"
     },
     {
       "id": "pigeon",
       "model": "realpigeon2",
-      "position": "0.3 0 -3.05",
-      "scale": "2.4 2.4 2.4",
+      "position": "1.5 0.95 -4.6",
+      "scale": "3.5 3.5 3.5",
       "contact": false,
       "perform": {
-        "calls": 4.8,
-        "loop": [0, 10],
+        "calls": 4.6,
+        "loop": [4.3, 10.6],
         "moves": {
-          "strut": {"clip": "Animation", "speed": 1.1}
+          "strut": {"clip": "Animation", "speed": 1.1},
+          "rest": {"clip": "Animation", "from": 0, "to": 0}
         },
         "play": [
-          {"t": 0, "move": "strut"}
+          {"t": 0, "move": "rest"},
+          {"t": 1.1, "move": "strut", "fade": 0.15}
         ],
         "path": [
-          {"t": 0, "at": [0.3, 0, -3.05], "yaw": 62, "stop": true},
-          {"t": 1.1, "at": [0.6, 0, -2.87], "yaw": 40, "stop": true},
-          {"t": 1.8, "at": [0.6, 0, -2.87], "yaw": 28, "stop": true},
-          {"t": 2.02, "at": [0.642, 0, -2.87], "yaw": 51, "pitch": 12},
-          {"t": 2.22, "at": [0.6, 0, -2.87], "yaw": 73, "pitch": -2},
-          {"t": 2.44, "at": [0.66, 0, -2.87], "yaw": 96, "pitch": 12},
-          {"t": 2.64, "at": [0.6, 0, -2.87], "yaw": 118, "pitch": -2},
-          {"t": 2.86, "at": [0.643, 0, -2.87], "yaw": 141, "pitch": 12},
-          {"t": 3.06, "at": [0.6, 0, -2.87], "yaw": 163, "pitch": -2},
-          {"t": 3.28, "at": [0.601, 0, -2.87], "yaw": 186, "pitch": 12},
-          {"t": 3.48, "at": [0.6, 0, -2.87], "yaw": 208, "pitch": -2},
-          {"t": 3.7, "at": [0.559, 0, -2.87], "yaw": 231, "pitch": 12},
-          {"t": 3.9, "at": [0.6, 0, -2.87], "yaw": 253, "pitch": -2},
-          {"t": 4.12, "at": [0.54, 0, -2.87], "yaw": 276, "pitch": 12},
-          {"t": 4.32, "at": [0.6, 0, -2.87], "yaw": 298, "pitch": -2},
-          {"t": 4.54, "at": [0.556, 0, -2.87], "yaw": 321, "pitch": 12},
-          {"t": 4.74, "at": [0.6, 0, -2.87], "yaw": 343, "pitch": -2},
-          {"t": 4.96, "at": [0.597, 0, -2.87], "yaw": 366, "pitch": 12},
-          {"t": 5.16, "at": [0.6, 0, -2.87], "yaw": 388, "pitch": -2},
-          {"t": 5.8, "at": [0.6, 0, -2.87], "yaw": 388, "stop": true},
-          {"t": 6.2, "at": [0.6, 0, -2.87], "yaw": 388, "pitch": 0, "stop": true},
-          {"t": 6.42, "at": [0.6, 0, -2.87], "yaw": 388, "pitch": 34, "stop": true},
-          {"t": 6.6, "at": [0.6, 0, -2.87], "yaw": 388, "pitch": 15.3, "stop": true},
-          {"t": 6.78, "at": [0.6, 0, -2.87], "yaw": 388, "pitch": 34, "stop": true},
-          {"t": 6.96, "at": [0.6, 0, -2.87], "yaw": 388, "pitch": 15.3, "stop": true},
-          {"t": 7.14, "at": [0.6, 0, -2.87], "yaw": 388, "pitch": 34, "stop": true},
-          {"t": 7.32, "at": [0.6, 0, -2.87], "yaw": 388, "pitch": 0, "stop": true},
-          {"t": 8.6, "at": [0.6, 0, -2.87], "yaw": 388, "stop": true},
-          {"t": 9.6, "at": [0.3, 0, -3.05], "yaw": 422, "stop": true},
-          {"t": 10, "at": [0.3, 0, -3.05], "yaw": 422, "stop": true}
+          {"t": 0, "at": [1.5, 0.95, -4.6], "size": 0.82, "pitch": 8},
+          {"t": 0.633, "at": [0.5, 0.86, -3.2], "pitch": 8, "size": 0.92},
+          {"t": 1.15, "at": [-0.3, 0.599, -1.893], "yaw": -72, "pitch": 0, "size": 1, "stop": true},
+          {"t": 1.8, "at": [-0.52, 0.617, -1.95], "yaw": -76, "stop": true},
+          {"t": 2.15, "at": [-0.52, 0.617, -1.95], "yaw": 38, "stop": true},
+          {"t": 2.4, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 0, "stop": true},
+          {"t": 2.675, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 22, "stop": true},
+          {"t": 2.9, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 8.8, "stop": true},
+          {"t": 3.175, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 22, "stop": true},
+          {"t": 3.4, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 8.8, "stop": true},
+          {"t": 3.675, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 22, "stop": true},
+          {"t": 3.9, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 0, "stop": true},
+          {"t": 4.3, "at": [-0.52, 0.617, -1.95], "yaw": 38, "stop": true},
+          {"t": 4.6, "at": [-0.52, 0.617, -1.95], "yaw": -74, "stop": true},
+          {"t": 5.9, "at": [-0.72, 0.668, -1.995], "yaw": -76, "stop": true},
+          {"t": 6.2, "at": [-0.72, 0.668, -1.995], "yaw": 38, "stop": true},
+          {"t": 6.3, "at": [-0.72, 0.668, -1.995], "yaw": 38, "pitch": 0, "stop": true},
+          {"t": 6.575, "at": [-0.72, 0.668, -1.995], "yaw": 38, "pitch": 22, "stop": true},
+          {"t": 6.8, "at": [-0.72, 0.668, -1.995], "yaw": 38, "pitch": 8.8, "stop": true},
+          {"t": 7.075, "at": [-0.72, 0.668, -1.995], "yaw": 38, "pitch": 22, "stop": true},
+          {"t": 7.3, "at": [-0.72, 0.668, -1.995], "yaw": 38, "pitch": 0, "stop": true},
+          {"t": 7.5, "at": [-0.72, 0.668, -1.995], "yaw": 38, "stop": true},
+          {"t": 7.8, "at": [-0.72, 0.668, -1.995], "yaw": 76, "stop": true},
+          {"t": 9.1, "at": [-0.52, 0.617, -1.95], "yaw": 76, "stop": true},
+          {"t": 9.4, "at": [-0.52, 0.617, -1.95], "yaw": 38, "stop": true},
+          {"t": 9.5, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 0, "stop": true},
+          {"t": 9.775, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 22, "stop": true},
+          {"t": 10, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 8.8, "stop": true},
+          {"t": 10.275, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 22, "stop": true},
+          {"t": 10.5, "at": [-0.52, 0.617, -1.95], "yaw": 38, "pitch": 0, "stop": true},
+          {"t": 10.6, "at": [-0.52, 0.617, -1.95], "yaw": 38, "stop": true}
         ]
       },
       "sound": "pigeon.mp3"
     },
     {
-      "id": "pigeon2",
+      "id": "pigeonHome",
       "model": "realpigeon2",
-      "position": "-0.35 0 -3.5",
-      "scale": "2.28 2.28 2.28",
+      "position": "-1 2.271 -2.5",
+      "scale": "1.05 1.05 1.05",
       "contact": false,
       "perform": {
-        "loop": [0, 8.700000000000001],
+        "wash": {
+          "color": "#cfe8f6",
+          "amount": 0.14
+        },
         "moves": {
-          "strut": {"clip": "Animation", "speed": 1.1}
+          "rest": {"clip": "Animation", "from": 0, "to": 0}
         },
         "play": [
-          {"t": 0, "move": "strut"}
+          {"t": 0, "move": "rest"}
         ],
         "path": [
-          {"t": 0, "at": [-0.35, 0, -3.5], "yaw": 70, "stop": true},
-          {"t": 0.5, "at": [-0.35, 0, -3.5], "yaw": 70, "pitch": 0, "stop": true},
-          {"t": 0.72, "at": [-0.35, 0, -3.5], "yaw": 70, "pitch": 34, "stop": true},
-          {"t": 0.9, "at": [-0.35, 0, -3.5], "yaw": 70, "pitch": 15.3, "stop": true},
-          {"t": 1.08, "at": [-0.35, 0, -3.5], "yaw": 70, "pitch": 34, "stop": true},
-          {"t": 1.26, "at": [-0.35, 0, -3.5], "yaw": 70, "pitch": 15.3, "stop": true},
-          {"t": 1.44, "at": [-0.35, 0, -3.5], "yaw": 70, "pitch": 34, "stop": true},
-          {"t": 1.62, "at": [-0.35, 0, -3.5], "yaw": 70, "pitch": 0, "stop": true},
-          {"t": 2.2, "at": [-0.35, 0, -3.5], "yaw": 70, "stop": true},
-          {"t": 2.7, "at": [-0.35, 0, -3.5], "yaw": 60.25511870305779, "stop": true},
-          {"t": 3.9, "at": [-0.07, 0, -3.34], "yaw": 60.25511870305779, "stop": true},
-          {"t": 4.2, "at": [-0.07, 0, -3.34], "yaw": 78.25511870305779, "pitch": 0, "stop": true},
-          {"t": 4.42, "at": [-0.07, 0, -3.34], "yaw": 78.25511870305779, "pitch": 34, "stop": true},
-          {"t": 4.6, "at": [-0.07, 0, -3.34], "yaw": 78.25511870305779, "pitch": 15.3, "stop": true},
-          {"t": 4.78, "at": [-0.07, 0, -3.34], "yaw": 78.25511870305779, "pitch": 34, "stop": true},
-          {"t": 4.96, "at": [-0.07, 0, -3.34], "yaw": 78.25511870305779, "pitch": 0, "stop": true},
-          {"t": 5.6, "at": [-0.07, 0, -3.34], "yaw": 78.25511870305779, "stop": true},
-          {"t": 6.3, "at": [-0.07, 0, -3.34], "yaw": -119.74488129694221, "stop": true},
-          {"t": 7.5, "at": [-0.35, 0, -3.5], "yaw": -119.74488129694221, "stop": true},
-          {"t": 8.3, "at": [-0.35, 0, -3.5], "yaw": -290, "stop": true},
-          {"t": 8.7, "at": [-0.35, 0, -3.5], "yaw": -290, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "pigeon3",
-      "model": "realpigeon2",
-      "position": "1.6 0 -3.4",
-      "scale": "2.328 2.328 2.328",
-      "contact": false,
-      "perform": {
-        "loop": [0, 9.3],
-        "moves": {
-          "strut": {"clip": "Animation", "speed": 1.1}
-        },
-        "play": [
-          {"t": 0, "move": "strut"}
-        ],
-        "path": [
-          {"t": 0, "at": [1.6, 0, -3.4], "yaw": -60, "stop": true},
-          {"t": 1.1, "at": [1.6, 0, -3.4], "yaw": -60, "pitch": 0, "stop": true},
-          {"t": 1.32, "at": [1.6, 0, -3.4], "yaw": -60, "pitch": 34, "stop": true},
-          {"t": 1.5, "at": [1.6, 0, -3.4], "yaw": -60, "pitch": 15.3, "stop": true},
-          {"t": 1.68, "at": [1.6, 0, -3.4], "yaw": -60, "pitch": 34, "stop": true},
-          {"t": 1.86, "at": [1.6, 0, -3.4], "yaw": -60, "pitch": 15.3, "stop": true},
-          {"t": 2.04, "at": [1.6, 0, -3.4], "yaw": -60, "pitch": 34, "stop": true},
-          {"t": 2.22, "at": [1.6, 0, -3.4], "yaw": -60, "pitch": 0, "stop": true},
-          {"t": 2.8, "at": [1.6, 0, -3.4], "yaw": -60, "stop": true},
-          {"t": 3.3, "at": [1.6, 0, -3.4], "yaw": -42.27368900609373, "stop": true},
-          {"t": 4.5, "at": [1.4, 0, -3.18], "yaw": -42.27368900609373, "stop": true},
-          {"t": 4.8, "at": [1.4, 0, -3.18], "yaw": -24.273689006093733, "pitch": 0, "stop": true},
-          {"t": 5.02, "at": [1.4, 0, -3.18], "yaw": -24.273689006093733, "pitch": 34, "stop": true},
-          {"t": 5.2, "at": [1.4, 0, -3.18], "yaw": -24.273689006093733, "pitch": 15.3, "stop": true},
-          {"t": 5.38, "at": [1.4, 0, -3.18], "yaw": -24.273689006093733, "pitch": 34, "stop": true},
-          {"t": 5.56, "at": [1.4, 0, -3.18], "yaw": -24.273689006093733, "pitch": 0, "stop": true},
-          {"t": 6.2, "at": [1.4, 0, -3.18], "yaw": -24.273689006093733, "stop": true},
-          {"t": 6.9, "at": [1.4, 0, -3.18], "yaw": -222.27368900609372, "stop": true},
-          {"t": 8.1, "at": [1.6, 0, -3.4], "yaw": -222.27368900609372, "stop": true},
-          {"t": 8.9, "at": [1.6, 0, -3.4], "yaw": -60, "stop": true},
-          {"t": 9.3, "at": [1.6, 0, -3.4], "yaw": -60, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "pigeon4",
-      "model": "realpigeon2",
-      "position": "1.85 0 -2.75",
-      "scale": "2.208 2.208 2.208",
-      "contact": false,
-      "perform": {
-        "loop": [0, 8.5],
-        "moves": {
-          "strut": {"clip": "Animation", "speed": 1.1}
-        },
-        "play": [
-          {"t": 0, "move": "strut"}
-        ],
-        "path": [
-          {"t": 0, "at": [1.85, 0, -2.75], "yaw": -110, "stop": true},
-          {"t": 0.3, "at": [1.85, 0, -2.75], "yaw": -110, "pitch": 0, "stop": true},
-          {"t": 0.52, "at": [1.85, 0, -2.75], "yaw": -110, "pitch": 34, "stop": true},
-          {"t": 0.7, "at": [1.85, 0, -2.75], "yaw": -110, "pitch": 15.3, "stop": true},
-          {"t": 0.88, "at": [1.85, 0, -2.75], "yaw": -110, "pitch": 34, "stop": true},
-          {"t": 1.06, "at": [1.85, 0, -2.75], "yaw": -110, "pitch": 15.3, "stop": true},
-          {"t": 1.24, "at": [1.85, 0, -2.75], "yaw": -110, "pitch": 34, "stop": true},
-          {"t": 1.42, "at": [1.85, 0, -2.75], "yaw": -110, "pitch": 0, "stop": true},
-          {"t": 2, "at": [1.85, 0, -2.75], "yaw": -110, "stop": true},
-          {"t": 2.5, "at": [1.85, 0, -2.75], "yaw": 161.56505117707798, "stop": true},
-          {"t": 3.7, "at": [1.95, 0, -3.05], "yaw": 161.56505117707798, "stop": true},
-          {"t": 4, "at": [1.95, 0, -3.05], "yaw": 179.56505117707798, "pitch": 0, "stop": true},
-          {"t": 4.22, "at": [1.95, 0, -3.05], "yaw": 179.56505117707798, "pitch": 34, "stop": true},
-          {"t": 4.4, "at": [1.95, 0, -3.05], "yaw": 179.56505117707798, "pitch": 15.3, "stop": true},
-          {"t": 4.58, "at": [1.95, 0, -3.05], "yaw": 179.56505117707798, "pitch": 34, "stop": true},
-          {"t": 4.76, "at": [1.95, 0, -3.05], "yaw": 179.56505117707798, "pitch": 0, "stop": true},
-          {"t": 5.4, "at": [1.95, 0, -3.05], "yaw": 179.56505117707798, "stop": true},
-          {"t": 6.1, "at": [1.95, 0, -3.05], "yaw": -18.434948822922024, "stop": true},
-          {"t": 7.3, "at": [1.85, 0, -2.75], "yaw": -18.434948822922024, "stop": true},
-          {"t": 8.1, "at": [1.85, 0, -2.75], "yaw": -110, "stop": true},
-          {"t": 8.5, "at": [1.85, 0, -2.75], "yaw": -110, "stop": true}
+          {"t": 0, "at": [-1, 2.271, -2.5], "yaw": 42, "stop": true}
         ]
       }
     },
@@ -721,15 +463,15 @@
       "castShadow": false,
       "params": {
         "char": "PARROT",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 0.2,
         "color": "#1456b8",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.5 -4.9"
+      "position": "0.965 2.066 -2.1"
     },
     {
       "id": "hindiParrot",
@@ -738,31 +480,47 @@
       "castShadow": false,
       "params": {
         "char": "तोता",
-        "height": 0.5,
+        "height": 0.27,
         "card": "#fff3b0"
       },
-      "position": "0 2.82 -4.9",
+      "position": "0.965 1.734 -2.1",
       "arrive": "pop"
     },
     {
       "id": "parrot",
       "model": "realparrot",
-      "position": "2.3 1.011 -4.8",
-      "scale": "2.9 2.9 2.9",
+      "position": "1.5 -0.235 -4.6",
+      "scale": "3.5 3.5 3.5",
       "contact": false,
       "perform": {
         "calls": 4.9,
+        "plumage": {
+          "green": {
+            "beak": [
+              0.142,
+              0.268,
+              0,
+              0.034
+            ],
+            "head": [
+              0.095,
+              0.29,
+              0,
+              0.075
+            ]
+          }
+        },
         "loop": [1.7, 9.2],
         "moves": {
-          "fly": {"clip": "Land", "from": 0.73, "to": 1.46, "speed": 2.1, "back": true},
+          "come": {"clip": "Land", "from": 1, "to": 1.24, "speed": 1.3, "back": true},
           "fold": {"clip": "Land", "from": 1.46, "to": 2.35, "speed": 1.5, "once": true},
           "sit": {"clip": "Land", "from": 2.4, "to": 2.9, "speed": 0.4, "back": true},
           "open": {"clip": "Land", "from": 0.1, "to": 1.02, "speed": 1, "once": true},
           "beat": {"clip": "Land", "from": 0.88, "to": 1.2, "speed": 0.5, "back": true}
         },
         "play": [
-          {"t": 0, "move": "fly"},
-          {"t": 1.05, "move": "fold", "fade": 0.15},
+          {"t": 0, "move": "come"},
+          {"t": 1.1, "move": "fold", "fade": 0.15},
           {"t": 1.6, "move": "sit", "fade": 0.2},
           {"t": 1.9, "move": "open", "fade": 0.2},
           {"t": 2.8, "move": "beat", "fade": 0.15},
@@ -770,21 +528,59 @@
           {"t": 4.7, "move": "sit", "fade": 0.3}
         ],
         "path": [
-          {"t": 0, "at": [2.3, 1.011, -4.8], "yaw": -70, "pitch": 10},
-          {"t": 0.6, "at": [1.2, 0.661, -3.9], "yaw": -55, "pitch": 0},
-          {"t": 1.15, "at": [0, 0.126, -3.2], "yaw": -34, "pitch": -14, "stop": true},
-          {"t": 1.6, "at": [0, 0.126, -3.2], "yaw": -20, "stop": true},
-          {"t": 1.7, "at": [0, 0.126, -3.2], "yaw": -20, "stop": true},
-          {"t": 2.1, "at": [0, 0.126, -3.2], "yaw": 0, "pitch": -6, "stop": true},
-          {"t": 4.1, "at": [0, 0.126, -3.2], "yaw": 0, "pitch": -6, "stop": true},
-          {"t": 4.7, "at": [0, 0.126, -3.2], "yaw": 24, "stop": true},
-          {"t": 6.4, "at": [0, 0.126, -3.2], "yaw": 24, "stop": true},
-          {"t": 7.2, "at": [0, 0.126, -3.2], "yaw": -28, "stop": true},
-          {"t": 8.6, "at": [0, 0.126, -3.2], "yaw": -28, "stop": true},
-          {"t": 9.2, "at": [0, 0.126, -3.2], "yaw": -20, "stop": true}
+          {"t": 0, "at": [1.5, -0.235, -4.6], "size": 0.697},
+          {"t": 0.66, "at": [0.5, -0.325, -3.2], "pitch": -8, "size": 0.782},
+          {"t": 1.2, "at": [-0.52, -0.818, -1.95], "yaw": -34, "pitch": -20, "size": 1, "stop": true},
+          {"t": 1.6, "at": [-0.52, -0.818, -1.95], "yaw": -28, "stop": true},
+          {"t": 1.7, "at": [-0.52, -0.818, -1.95], "yaw": -28, "stop": true},
+          {"t": 2.1, "at": [-0.52, -0.818, -1.95], "yaw": 36, "pitch": -6, "stop": true},
+          {"t": 4.1, "at": [-0.52, -0.818, -1.95], "yaw": 36, "pitch": -6, "stop": true},
+          {"t": 4.7, "at": [-0.52, -0.818, -1.95], "yaw": 34, "stop": true},
+          {"t": 6.4, "at": [-0.52, -0.818, -1.95], "yaw": 34, "stop": true},
+          {"t": 7.2, "at": [-0.52, -0.818, -1.95], "yaw": -30, "stop": true},
+          {"t": 8.6, "at": [-0.52, -0.818, -1.95], "yaw": -30, "stop": true},
+          {"t": 9.2, "at": [-0.52, -0.818, -1.95], "yaw": -28, "stop": true}
         ]
       },
       "sound": "parrot.mp3"
+    },
+    {
+      "id": "parrotHome",
+      "model": "realparrot",
+      "position": "-1.36 1.867 -2.5",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "wash": {
+          "color": "#cfe8f6",
+          "amount": 0.14
+        },
+        "plumage": {
+          "green": {
+            "beak": [
+              0.142,
+              0.268,
+              0,
+              0.034
+            ],
+            "head": [
+              0.095,
+              0.29,
+              0,
+              0.075
+            ]
+          }
+        },
+        "moves": {
+          "rest": {"clip": "Land", "from": 2.4, "to": 2.9, "speed": 0.25, "back": true}
+        },
+        "play": [
+          {"t": 0, "move": "rest"}
+        ],
+        "path": [
+          {"t": 0, "at": [-1.36, 1.867, -2.5], "yaw": 34, "stop": true}
+        ]
+      }
     },
     {
       "id": "wordHen",
@@ -793,15 +589,15 @@
       "castShadow": false,
       "params": {
         "char": "HEN",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 0.2,
         "color": "#b3261e",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.5 2.65 -4.9"
+      "position": "0.632 2.066 -2.1"
     },
     {
       "id": "hindiHen",
@@ -810,39 +606,37 @@
       "castShadow": false,
       "params": {
         "char": "मुर्गी",
-        "height": 0.5,
+        "height": 0.27,
         "card": "#fff3b0"
       },
-      "position": "1.5 1.97 -4.9",
+      "position": "0.632 1.734 -2.1",
       "arrive": "pop"
     },
     {
       "id": "hen",
       "model": "realhen",
-      "position": "1.45 0.05 -2.95",
-      "scale": "2.2 2.2 2.2",
+      "position": "-0.42 0.5 -1.45",
+      "scale": "2 2 2",
       "contact": false,
       "perform": {
         "calls": 4.6,
         "loop": [3.9, 13.9],
         "moves": {
           "sit": {"clip": "peck_idle2", "from": 7.6, "to": 8.6, "speed": 0.5, "back": true},
-          "walk": {"clip": "walk01", "speed": 1},
           "peck": {"clip": "peck_idle2", "from": 0.6, "to": 7.4, "speed": 1.1}
         },
         "play": [
           {"t": 0, "move": "sit"},
-          {"t": 1.75, "move": "walk", "fade": 0.2},
-          {"t": 3.75, "move": "peck", "fade": 0.4}
+          {"t": 1.5, "move": "peck", "fade": 0.45}
         ],
         "path": [
-          {"t": 0, "at": [1.45, 0.05, -2.95], "yaw": -38, "stop": true},
-          {"t": 1.35, "at": [1.45, 0.05, -2.95], "yaw": -46, "stop": true},
-          {"t": 1.85, "at": [1.45, 0.26, -2.95], "yaw": -62, "stop": true, "arc": 0.06},
-          {"t": 2.35, "at": [1.03, 0.3, -2.81], "yaw": -74, "arc": 0.04},
-          {"t": 3.2, "at": [0.5, 0, -2.75], "yaw": -66, "stop": true},
-          {"t": 3.9, "at": [0.5, 0, -2.75], "yaw": 34, "stop": true},
-          {"t": 13.9, "at": [0.5, 0, -2.75], "yaw": 34, "stop": true}
+          {"t": 0, "at": [-0.42, 0.5, -1.45], "yaw": 30, "stop": true},
+          {"t": 1.35, "at": [-0.42, 0.5, -1.45], "yaw": 24, "stop": true},
+          {"t": 1.85, "at": [-0.54, 0.677, -1.47], "yaw": 36, "stop": true, "arc": 0.08},
+          {"t": 2.5, "at": [-0.799, 0.63, -1.57], "yaw": 44, "stop": true},
+          {"t": 3.2, "at": [-0.799, 0.63, -1.57], "yaw": 48, "stop": true},
+          {"t": 3.9, "at": [-0.799, 0.63, -1.57], "yaw": 48, "stop": true},
+          {"t": 13.9, "at": [-0.799, 0.63, -1.57], "yaw": 48, "stop": true}
         ]
       },
       "sound": "hen.mp3"
@@ -850,94 +644,161 @@
     {
       "id": "nest",
       "model": "realnest",
-      "position": "1.45 0 -2.95",
+      "position": "-0.42 0.41 -1.45",
       "rotation": "0 25 0",
-      "scale": "2.7 2.7 2.7",
-      "contact": true
-    },
-    {
-      "id": "egg1",
-      "model": "realegg",
-      "position": "1.35 0.25 -2.88",
-      "rotation": "64 18 0",
-      "scale": "2.3 2.3 2.3",
+      "scale": "2.2 2.2 2.2",
       "contact": false
     },
     {
-      "id": "egg2",
-      "model": "realegg",
-      "position": "1.55 0.25 -2.86",
-      "rotation": "70 -30 0",
-      "scale": "2.3 2.3 2.3",
-      "contact": false
+      "id": "eggs",
+      "build": "birdeggs",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 0.195,
+        "glow": 0.3
+      },
+      "position": "-0.4 0.615 -1.4"
     },
     {
-      "id": "egg3",
-      "model": "realegg",
-      "position": "1.45 0.25 -3.03",
-      "rotation": "60 75 0",
-      "scale": "2.3 2.3 2.3",
-      "contact": false
-    },
-    {
-      "id": "chick1",
-      "model": "realchick",
-      "position": "1.6 0 -2.33",
-      "scale": "2.6 2.6 2.6",
+      "id": "crowNight",
+      "model": "realcrow",
+      "position": "-0.64 2.278 -2.5",
+      "scale": "1.2 1.2 1.2",
       "contact": false,
       "perform": {
+        "wash": {
+          "color": "#223a7a",
+          "amount": 0.4
+        },
+        "tint": [
+          1.45,
+          1.45,
+          1.62
+        ],
         "moves": {
-          "cheep": {"clip": "Take 001", "speed": 1.4}
+          "rest": {"clip": "root|TakeOff", "from": 0.2, "to": 4.2, "speed": 0.45}
         },
         "play": [
-          {"t": 0, "move": "cheep"}
+          {"t": 0, "move": "rest"}
         ],
         "path": [
-          {"t": 0, "at": [1.6, 0, -2.33], "yaw": -55, "stop": true},
-          {"t": 2.6, "at": [1.6, 0, -2.33], "yaw": -55, "stop": true},
-          {"t": 2.9, "at": [1.6, 0, -2.33], "yaw": -80, "stop": true},
-          {"t": 3, "at": [1.6, 0, -2.33], "yaw": -80, "stop": true, "arc": 0.05},
-          {"t": 3.16, "at": [1.446, 0, -2.354], "yaw": -72, "stop": true},
-          {"t": 3.26, "at": [1.446, 0, -2.354], "yaw": -72, "stop": true, "arc": 0.05},
-          {"t": 3.42, "at": [1.292, 0, -2.378], "yaw": -64, "stop": true},
-          {"t": 3.52, "at": [1.292, 0, -2.378], "yaw": -64, "stop": true, "arc": 0.05},
-          {"t": 3.68, "at": [1.138, 0, -2.402], "yaw": -56, "stop": true},
-          {"t": 3.78, "at": [1.138, 0, -2.402], "yaw": -56, "stop": true, "arc": 0.05},
-          {"t": 3.94, "at": [0.984, 0, -2.426], "yaw": -48, "stop": true},
-          {"t": 4.04, "at": [0.984, 0, -2.426], "yaw": -48, "stop": true, "arc": 0.05},
-          {"t": 4.2, "at": [0.83, 0, -2.45], "yaw": -40, "stop": true},
-          {"t": 4.7, "at": [0.83, 0, -2.45], "yaw": -120, "stop": true}
+          {"t": 0, "at": [-0.64, 2.278, -2.5], "yaw": -38, "stop": true}
         ]
       }
     },
     {
-      "id": "chick2",
-      "model": "realchick",
-      "position": "2.05 0 -2.53",
-      "scale": "2.6 2.6 2.6",
+      "id": "sparrowNight",
+      "model": "realsparrow2",
+      "position": "-0.32 2.309 -2.5",
+      "scale": "2 2 2",
       "contact": false,
       "perform": {
+        "wash": {
+          "color": "#223a7a",
+          "amount": 0.4
+        },
+        "path": [
+          {"t": 0, "at": [-0.32, 2.309, -2.5], "yaw": 32, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "pigeonNight",
+      "model": "realpigeon2",
+      "position": "-1 2.271 -2.5",
+      "scale": "1.05 1.05 1.05",
+      "contact": false,
+      "perform": {
+        "wash": {
+          "color": "#223a7a",
+          "amount": 0.4
+        },
         "moves": {
-          "cheep": {"clip": "Take 001", "speed": 1.4}
+          "rest": {"clip": "Animation", "from": 0, "to": 0}
         },
         "play": [
-          {"t": 0, "move": "cheep"}
+          {"t": 0, "move": "rest"}
         ],
         "path": [
-          {"t": 0, "at": [2.05, 0, -2.53], "yaw": -25, "stop": true},
-          {"t": 3.1, "at": [2.05, 0, -2.53], "yaw": -25, "stop": true},
-          {"t": 3.4, "at": [2.05, 0, -2.53], "yaw": -80, "stop": true},
-          {"t": 3.5, "at": [2.05, 0, -2.53], "yaw": -80, "stop": true, "arc": 0.05},
-          {"t": 3.66, "at": [1.826, 0, -2.508], "yaw": -72, "stop": true},
-          {"t": 3.76, "at": [1.826, 0, -2.508], "yaw": -72, "stop": true, "arc": 0.05},
-          {"t": 3.92, "at": [1.602, 0, -2.486], "yaw": -64, "stop": true},
-          {"t": 4.02, "at": [1.602, 0, -2.486], "yaw": -64, "stop": true, "arc": 0.05},
-          {"t": 4.18, "at": [1.378, 0, -2.464], "yaw": -56, "stop": true},
-          {"t": 4.28, "at": [1.378, 0, -2.464], "yaw": -56, "stop": true, "arc": 0.05},
-          {"t": 4.44, "at": [1.154, 0, -2.442], "yaw": -48, "stop": true},
-          {"t": 4.54, "at": [1.154, 0, -2.442], "yaw": -48, "stop": true, "arc": 0.05},
-          {"t": 4.7, "at": [0.93, 0, -2.42], "yaw": -40, "stop": true},
-          {"t": 5.2, "at": [0.93, 0, -2.42], "yaw": -75, "stop": true}
+          {"t": 0, "at": [-1, 2.271, -2.5], "yaw": 42, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "parrotNight",
+      "model": "realparrot",
+      "position": "-1.36 1.867 -2.5",
+      "scale": "1 1 1",
+      "contact": false,
+      "perform": {
+        "wash": {
+          "color": "#223a7a",
+          "amount": 0.4
+        },
+        "plumage": {
+          "green": {
+            "beak": [
+              0.142,
+              0.268,
+              0,
+              0.034
+            ],
+            "head": [
+              0.095,
+              0.29,
+              0,
+              0.075
+            ]
+          }
+        },
+        "moves": {
+          "rest": {"clip": "Land", "from": 2.4, "to": 2.9, "speed": 0.25, "back": true}
+        },
+        "play": [
+          {"t": 0, "move": "rest"}
+        ],
+        "path": [
+          {"t": 0, "at": [-1.36, 1.867, -2.5], "yaw": 34, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "henNight",
+      "model": "realhen",
+      "position": "-1.25 0.455 -1.65",
+      "scale": "0.85 0.85 0.85",
+      "contact": false,
+      "perform": {
+        "wash": {
+          "color": "#223a7a",
+          "amount": 0.4
+        },
+        "moves": {
+          "sit": {"clip": "peck_idle2", "from": 7.6, "to": 8.6, "speed": 0.5, "back": true}
+        },
+        "play": [
+          {"t": 0, "move": "sit"}
+        ],
+        "path": [
+          {"t": 0, "at": [-1.25, 0.455, -1.65], "yaw": 32, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "henNightNest",
+      "model": "realnest",
+      "position": "-1.25 0.41 -1.65",
+      "rotation": "0 25 0",
+      "scale": "0.95 0.95 0.95",
+      "contact": false,
+      "perform": {
+        "wash": {
+          "color": "#223a7a",
+          "amount": 0.4
+        },
+        "path": [
+          {"t": 0, "at": [-1.25, 0.41, -1.65], "yaw": 25, "stop": true}
         ]
       }
     },
@@ -948,15 +809,15 @@
       "castShadow": false,
       "params": {
         "char": "OWL",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 0.2,
         "color": "#ffc94d",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.65 -4.9"
+      "position": "0.662 2.066 -2.1"
     },
     {
       "id": "hindiOwl",
@@ -965,26 +826,46 @@
       "castShadow": false,
       "params": {
         "char": "उल्लू",
-        "height": 0.5,
+        "height": 0.27,
         "card": "#fff3b0"
       },
-      "position": "0 2.97 -4.9",
+      "position": "0.662 1.734 -2.1",
       "arrive": "pop"
     },
     {
       "id": "owl",
       "model": "realowl",
-      "position": "0 1.185 -3.2",
-      "scale": "2.4 2.4 2.4",
+      "position": "1.5 0.95 -4.6",
+      "scale": "2.55 2.55 2.55",
       "contact": false,
       "perform": {
         "bob": {
-          "high": 0.004,
+          "high": 0.006,
           "every": 3.4
         },
         "calls": 4.9,
+        "plumage": {
+          "cut": [
+            0.0482,
+            0.8749,
+            0.4818,
+            -0.0786
+          ],
+          "rim": {
+            "color": "#eaf2ff",
+            "amount": 1.5,
+            "power": 1.7,
+            "from": [
+              0.75,
+              0.66
+            ]
+          }
+        },
         "path": [
-          {"t": 0, "at": [0, 1.185, -3.2], "yaw": 20, "stop": true}
+          {"t": 0, "at": [1.5, 0.95, -4.6], "size": 0.82, "pitch": 12},
+          {"t": 0.633, "at": [0.5, 0.86, -3.2], "pitch": 12, "size": 0.92},
+          {"t": 1.15, "at": [-0.52, 0.423, -1.95], "yaw": -40, "pitch": 0, "size": 1, "stop": true},
+          {"t": 1.6, "at": [-0.52, 0.423, -1.95], "yaw": -40, "stop": true}
         ]
       },
       "sound": "owl.mp3",
@@ -993,8 +874,8 @@
         "from": 0.28,
         "to": 0.35,
         "at": "-0.052 0.067",
-        "tint": "1.35 1.35 1.4",
-        "looks": "0 -65, 1.5 -108, 2.5 -15, 3.7 -65, 5.2 -100, 6.2 -25, 7.6 -65",
+        "tint": "1.3 1.32 1.42",
+        "looks": "0 -12, 1.7 -12, 2.6 24, 3.5 -30, 4.5 -12, 6.0 28, 7.0 -28, 8.2 -12",
         "every": 9
       }
     },
@@ -1003,16 +884,84 @@
       "build": "nightfall",
       "contact": false,
       "castShadow": false,
-      "params": {},
+      "params": {
+        "top": "#16255e",
+        "edge": "#223a7a",
+        "sun": 0.8,
+        "sky": 0.55,
+        "stars": 260,
+        "moon": {
+          "x": 10.6,
+          "y": 15.4,
+          "z": -22
+        },
+        "across": 3.4,
+        "ease": 1.1
+      },
       "position": "0 0 0"
     },
     {
-      "id": "fireflies",
-      "build": "fireflies",
+      "id": "henHome",
+      "model": "realhen",
+      "position": "-1.25 0.455 -1.65",
+      "scale": "0.85 0.85 0.85",
       "contact": false,
-      "castShadow": false,
-      "params": {},
-      "position": "1 0 -5"
+      "perform": {
+        "wash": {
+          "color": "#cfe8f6",
+          "amount": 0.14
+        },
+        "moves": {
+          "sit": {"clip": "peck_idle2", "from": 7.6, "to": 8.6, "speed": 0.5, "back": true}
+        },
+        "play": [
+          {"t": 0, "move": "sit"}
+        ],
+        "path": [
+          {"t": 0, "at": [-1.25, 0.455, -1.65], "yaw": 32, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "henHomeNest",
+      "model": "realnest",
+      "position": "-1.25 0.41 -1.65",
+      "rotation": "0 25 0",
+      "scale": "0.95 0.95 0.95",
+      "contact": false,
+      "perform": {
+        "wash": {
+          "color": "#cfe8f6",
+          "amount": 0.14
+        },
+        "path": [
+          {"t": 0, "at": [-1.25, 0.41, -1.65], "yaw": 25, "stop": true}
+        ]
+      }
+    },
+    {
+      "id": "owlHome",
+      "model": "realowl",
+      "position": "-1.72 2.219 -2.498",
+      "scale": "0.75 0.75 0.75",
+      "contact": false,
+      "perform": {
+        "wash": {
+          "color": "#cfe8f6",
+          "amount": 0.14
+        },
+        "plumage": {
+          "cut": [
+            0.0482,
+            0.8749,
+            0.4818,
+            -0.0786
+          ]
+        },
+        "path": [
+          {"t": 0, "at": [-1.72, 2.219, -2.498], "yaw": -32.47826102559797, "stop": true}
+        ]
+      }
     },
     {
       "id": "wordDuck",
@@ -1021,15 +970,15 @@
       "castShadow": false,
       "params": {
         "char": "DUCK",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 0.2,
         "color": "#0f7a4a",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.3 2.6 -4.9"
+      "position": "0.754 2.066 -2.1"
     },
     {
       "id": "hindiDuck",
@@ -1038,22 +987,22 @@
       "castShadow": false,
       "params": {
         "char": "बत्तख",
-        "height": 0.5,
+        "height": 0.27,
         "card": "#fff3b0"
       },
-      "position": "1.3 1.92 -4.9",
+      "position": "0.754 1.734 -2.1",
       "arrive": "pop"
     },
     {
       "id": "duck",
       "model": "realduck",
-      "position": "0.1 -0.182 -5.9",
-      "scale": "2.6 2.6 2.6",
+      "position": "1.6 -0.15 -2.4",
+      "scale": "3.5 3.5 3.5",
       "contact": false,
       "perform": {
-        "bank": 0.35,
+        "bank": 0.3,
         "bob": {
-          "high": 0.012,
+          "high": 0.016,
           "every": 1.5
         },
         "calls": 7.1,
@@ -1065,56 +1014,65 @@
           {"t": 0, "move": "paddle"}
         ],
         "path": [
-          {"t": 0, "at": [0.1, -0.182, -5.9]},
-          {"t": 1.4, "at": [0.95, -0.182, -5.15]},
-          {"t": 2.8, "at": [1.95, -0.182, -5]},
-          {"t": 4.1, "at": [2.6, -0.182, -5.7]},
-          {"t": 4.9, "at": [2.15, -0.182, -6.3], "yaw": 250, "stop": true},
-          {"t": 5.35, "at": [2.05, 0.138, -6.35], "yaw": 250, "pitch": 82, "stop": true},
-          {"t": 5.75, "at": [2.05, 0.168, -6.35], "yaw": 243, "pitch": 74, "stop": true},
-          {"t": 6.15, "at": [2.05, 0.128, -6.35], "yaw": 257, "pitch": 84, "stop": true},
-          {"t": 6.55, "at": [2.05, 0.168, -6.35], "yaw": 250, "pitch": 76, "stop": true},
-          {"t": 7, "at": [2, -0.182, -6.36], "yaw": 250, "stop": true},
-          {"t": 8.2, "at": [1.1, -0.182, -6.9], "yaw": 246},
-          {"t": 10.2, "at": [-0.5, -0.182, -7.4], "yaw": 280},
-          {"t": 11.9, "at": [-0.8, -0.182, -6.7], "yaw": 395},
-          {"t": 13.2, "at": [0.1, -0.182, -5.9]}
+          {"t": 0, "at": [1.6, -0.15, -2.4], "yaw": -84},
+          {"t": 1.3, "at": [1.05, -0.15, -2.3], "yaw": -72},
+          {"t": 2.3, "at": [0.75, -0.15, -2.16], "yaw": -35},
+          {"t": 3.6, "at": [0.7, -0.15, -2.1], "yaw": 40},
+          {"t": 4.8, "at": [0.75, -0.15, -2.2], "yaw": 62, "stop": true},
+          {"t": 5.35, "at": [0.8, 0.284, -2.2], "yaw": 62, "pitch": 80, "stop": true},
+          {"t": 5.75, "at": [0.8, 0.324, -2.2], "yaw": 56, "pitch": 72, "stop": true},
+          {"t": 6.15, "at": [0.8, 0.284, -2.2], "yaw": 68, "pitch": 82, "stop": true},
+          {"t": 6.55, "at": [0.8, 0.324, -2.2], "yaw": 62, "pitch": 74, "stop": true},
+          {"t": 7, "at": [0.75, -0.15, -2.2], "yaw": 56, "stop": true},
+          {"t": 8.6, "at": [1.2, -0.15, -2.22], "yaw": 84},
+          {"t": 10, "at": [1.6, -0.15, -2.5], "yaw": 30},
+          {"t": 11.4, "at": [1.7, -0.15, -2.7], "yaw": -50},
+          {"t": 13.2, "at": [1.6, -0.15, -2.4], "yaw": -84}
         ]
       },
       "sound": "duck.mp3"
     },
     {
-      "id": "duckWake",
-      "build": "wake",
+      "id": "duckRings",
+      "build": "pondrings",
       "contact": false,
       "castShadow": false,
       "params": {
         "of": "duck",
-        "level": 0.078,
-        "every": 0.34,
-        "life": 3.2,
-        "from": 0.5,
-        "to": 2.5
+        "level": 0.19999999999999998,
+        "within": "0.02 5.38 -0.97 -3.88",
+        "count": 4,
+        "life": 2.4,
+        "small": 1,
+        "large": 3
       },
       "position": "0 0 0"
     },
     {
-      "id": "duckDip",
-      "build": "splash",
+      "id": "duckHome",
+      "model": "realduck",
+      "position": "2.25 0.07 -3.45",
+      "scale": "1.3 1.3 1.3",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "during": "5.1 5.1",
-        "loop": "0 13.2",
-        "drops": 26,
-        "size": 0.035,
-        "high": 0.35,
-        "wide": 0.5,
-        "rings": 4,
-        "across": 1.9,
-        "seed": 9
-      },
-      "position": "2.05 0.078 -6.35"
+      "perform": {
+        "bob": {
+          "high": 0.008,
+          "every": 1.9
+        },
+        "wash": {
+          "color": "#cfe8f6",
+          "amount": 0.14
+        },
+        "moves": {
+          "rest": {"clip": "walk", "speed": 0.3}
+        },
+        "play": [
+          {"t": 0, "move": "rest"}
+        ],
+        "path": [
+          {"t": 0, "at": [2.25, 0.07, -3.45], "yaw": -40, "stop": true}
+        ]
+      }
     },
     {
       "id": "wordEagle",
@@ -1123,15 +1081,15 @@
       "castShadow": false,
       "params": {
         "char": "EAGLE",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 0.2,
         "color": "#5b3a1e",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "3.05 1.2 -4.9"
+      "position": "0.815 2.066 -2.1"
     },
     {
       "id": "hindiEagle",
@@ -1140,55 +1098,97 @@
       "castShadow": false,
       "params": {
         "char": "चील",
-        "height": 0.5,
+        "height": 0.27,
         "card": "#fff3b0"
       },
-      "position": "3.05 0.52 -4.9",
+      "position": "0.815 1.734 -2.1",
       "arrive": "pop"
     },
     {
       "id": "eagle",
       "model": "realeagle",
-      "position": "-3.6 2.5 -6.2",
-      "scale": "2 2 2",
+      "position": "11 6.9 -13.8",
+      "scale": "1.9 1.9 1.9",
       "contact": false,
       "perform": {
         "nose": 180,
-        "bank": -0.9,
-        "climb": -0.6,
-        "loop": [6.8, 17.8],
+        "bank": -0.12,
+        "climb": -0.5,
+        "loop": [4.6, 12.6],
         "moves": {
           "fly": {"clip": "motion4", "from": 0, "to": 3.25, "speed": 2.9},
-          "soar": {"clip": "motion4", "from": 2.15, "to": 2.4, "speed": 0.12, "back": true}
+          "soar": {"clip": "motion4", "from": 2.535, "to": 2.56, "speed": 0.02, "back": true},
+          "hover": {"clip": "motion4", "from": 2.52, "to": 2.61, "speed": 0.22, "back": true}
         },
         "play": [
-          {"t": 0, "move": "fly"},
-          {"t": 0.9, "move": "soar", "fade": 0.35},
-          {"t": 1.9, "move": "fly", "fade": 0.35},
-          {"t": 5.6, "move": "soar", "fade": 0.5},
-          {"t": 10.4, "move": "fly", "fade": 0.5},
-          {"t": 12.7, "move": "soar", "fade": 0.5}
+          {"t": 0, "move": "soar"},
+          {"t": 1.1, "move": "hover", "fade": 0.25},
+          {"t": 3.5, "move": "fly", "fade": 0.3},
+          {"t": 5.4, "move": "soar", "fade": 0.5},
+          {"t": 7.6, "move": "fly", "fade": 0.5},
+          {"t": 9.4, "move": "soar", "fade": 0.5},
+          {"t": 11.4, "move": "fly", "fade": 0.5}
         ],
         "path": [
-          {"t": 0, "at": [-3.6, 2.5, -6.2]},
-          {"t": 1, "at": [-0.7, 2, -4.6]},
-          {"t": 1.9, "at": [2, 2.6, -5.4]},
-          {"t": 3, "at": [4.4, 4.8, -10]},
-          {"t": 4.2, "at": [3.4, 8.2, -16.4]},
-          {"t": 5.4, "at": [-0.5, 11.2, -18.6]},
-          {"t": 6.8, "at": [-3.601, 14.5, -18.849]},
-          {"t": 7.717, "at": [-6.395, 14.5, -20.724]},
-          {"t": 8.633, "at": [-7.878, 14.5, -23.744]},
-          {"t": 9.55, "at": [-7.651, 14.5, -27.101]},
-          {"t": 10.467, "at": [-5.776, 14.5, -29.895]},
-          {"t": 11.383, "at": [-2.756, 14.5, -31.378]},
-          {"t": 12.3, "at": [0.601, 14.5, -31.151]},
-          {"t": 13.217, "at": [3.395, 14.5, -29.276]},
-          {"t": 14.133, "at": [4.878, 14.5, -26.256]},
-          {"t": 15.05, "at": [4.651, 14.5, -22.899]},
-          {"t": 15.967, "at": [2.776, 14.5, -20.105]},
-          {"t": 16.883, "at": [-0.244, 14.5, -18.622]},
-          {"t": 17.8, "at": [-3.601, 14.5, -18.849]}
+          {"t": 0, "at": [11, 6.9, -13.8], "size": 0.82},
+          {"t": 0.5, "at": [6.2, 2.7, -8.4], "size": 0.92},
+          {"t": 0.95, "at": [2, 0.9, -4.4], "size": 1},
+          {"t": 1.3, "at": [0.3, 0.4, -2.3], "yaw": 150, "pitch": 22, "stop": true},
+          {"t": 1.9, "at": [0.3, 0.47, -2.3], "yaw": 156, "pitch": 24, "stop": true},
+          {"t": 2.6, "at": [0.3, 0.4, -2.3], "yaw": 150, "pitch": 20, "stop": true},
+          {"t": 3.15, "at": [2.7, 0.85, -3.7], "size": 0.98},
+          {"t": 3.75, "at": [6.6, 2.4, -7.8], "size": 0.94},
+          {"t": 4.6, "at": [11, 6.9, -13.8], "size": 0.82},
+          {"t": 5.267, "at": [10.946, 6.9, -13.625], "size": 0.82},
+          {"t": 5.933, "at": [10.8, 6.9, -13.497], "size": 0.82},
+          {"t": 6.6, "at": [10.6, 6.9, -13.45], "size": 0.82},
+          {"t": 7.267, "at": [10.4, 6.9, -13.497], "size": 0.82},
+          {"t": 7.933, "at": [10.254, 6.9, -13.625], "size": 0.82},
+          {"t": 8.6, "at": [10.2, 6.9, -13.8], "size": 0.82},
+          {"t": 9.267, "at": [10.254, 6.9, -13.975], "size": 0.82},
+          {"t": 9.933, "at": [10.4, 6.9, -14.103], "size": 0.82},
+          {"t": 10.6, "at": [10.6, 6.9, -14.15], "size": 0.82},
+          {"t": 11.267, "at": [10.8, 6.9, -14.103], "size": 0.82},
+          {"t": 11.933, "at": [10.946, 6.9, -13.975], "size": 0.82},
+          {"t": 12.6, "at": [11, 6.9, -13.8], "size": 0.82}
+        ]
+      }
+    },
+    {
+      "id": "eagleHome",
+      "model": "realeagle",
+      "position": "10 2.47 -13.8",
+      "scale": "1.3 1.3 1.3",
+      "contact": false,
+      "perform": {
+        "clock": "lesson",
+        "nose": 180,
+        "bank": -0.7,
+        "wash": {
+          "color": "#cfe8f6",
+          "amount": 0.3
+        },
+        "loop": [0, 12],
+        "moves": {
+          "soar": {"clip": "motion4", "from": 2.535, "to": 2.56, "speed": 0.02, "back": true}
+        },
+        "play": [
+          {"t": 0, "move": "soar"}
+        ],
+        "path": [
+          {"t": 0, "at": [10, 2.47, -13.8]},
+          {"t": 1, "at": [9.906, 2.47, -13.55]},
+          {"t": 2, "at": [9.65, 2.47, -13.367]},
+          {"t": 3, "at": [9.3, 2.47, -13.3]},
+          {"t": 4, "at": [8.95, 2.47, -13.367]},
+          {"t": 5, "at": [8.694, 2.47, -13.55]},
+          {"t": 6, "at": [8.6, 2.47, -13.8]},
+          {"t": 7, "at": [8.694, 2.47, -14.05]},
+          {"t": 8, "at": [8.95, 2.47, -14.233]},
+          {"t": 9, "at": [9.3, 2.47, -14.3]},
+          {"t": 10, "at": [9.65, 2.47, -14.233]},
+          {"t": 11, "at": [9.906, 2.47, -14.05]},
+          {"t": 12, "at": [10, 2.47, -13.8]}
         ]
       }
     },
@@ -1199,15 +1199,15 @@
       "castShadow": false,
       "params": {
         "char": "FLAMINGO",
-        "height": 0.55,
-        "depth": 0.22,
-        "drop": 3,
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 0.2,
         "color": "#e0457b",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.9 3.6 -4.9"
+      "position": "1.219 2.066 -2.1"
     },
     {
       "id": "hindiFlamingo",
@@ -1216,129 +1216,85 @@
       "castShadow": false,
       "params": {
         "char": "राजहंस",
-        "height": 0.5,
+        "height": 0.27,
         "card": "#fff3b0"
       },
-      "position": "1.9 2.92 -4.9",
+      "position": "1.219 1.734 -2.1",
       "arrive": "pop"
     },
     {
       "id": "flamingo",
       "model": "realflamingo",
-      "position": "1.65 -0.122 -5.1",
-      "scale": "1.75 1.75 1.75",
+      "position": "1.25 0.09 -2.5",
+      "scale": "1.33 1.33 1.33",
       "contact": false,
       "perform": {
+        "tint": [
+          1,
+          0.8,
+          1.28
+        ],
+        "loop": [2.4, 14.4],
         "moves": {
-          "lead": {"clip": "Animation", "from": 14.3, "to": 16, "speed": 1, "once": true},
-          "wade": {"clip": "Animation", "from": 0, "to": 16, "speed": 1}
+          "tall": {"clip": "Animation", "from": 3.8, "speed": 1},
+          "wade": {"clip": "Animation", "speed": 1}
         },
         "play": [
-          {"t": 0, "move": "lead"},
-          {"t": 1.7, "move": "wade", "fade": 0.2}
+          {"t": 0, "move": "tall"},
+          {"t": 4.6, "move": "wade", "fade": 0.6}
         ],
         "path": [
-          {"t": 0, "at": [1.65, -0.122, -5.1], "yaw": -48, "stop": true}
+          {"t": 0, "at": [1.25, 0.09, -2.5], "yaw": -76},
+          {"t": 2.4, "at": [0.4, 0.09, -2.25], "yaw": -32, "stop": true},
+          {"t": 3.2, "at": [0.4, 0.09, -2.25], "yaw": 32, "stop": true},
+          {"t": 7.4, "at": [0.4, 0.09, -2.25], "yaw": 38, "stop": true},
+          {"t": 9.4, "at": [0.64, 0.09, -2.12], "yaw": 80, "stop": true},
+          {"t": 10.2, "at": [0.64, 0.09, -2.12], "yaw": -34, "stop": true},
+          {"t": 12.4, "at": [0.64, 0.09, -2.12], "yaw": -40, "stop": true},
+          {"t": 14.4, "at": [0.4, 0.09, -2.25], "yaw": -32, "stop": true}
         ]
       }
     },
     {
-      "id": "flamingo2",
-      "model": "realflamingo",
-      "position": "3.6 -0.122 -5.9",
-      "scale": "1.645 1.645 1.645",
+      "id": "flamingoRings",
+      "build": "pondrings",
       "contact": false,
-      "perform": {
-        "moves": {
-          "lead": {"clip": "Animation", "from": 9.5, "to": 16, "speed": 1, "once": true},
-          "wade": {"clip": "Animation", "from": 0, "to": 16, "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "lead"},
-          {"t": 6.5, "move": "wade", "fade": 0.2}
-        ],
-        "path": [
-          {"t": 0, "at": [3.6, -0.122, -5.9], "yaw": 40, "stop": true}
-        ]
-      }
+      "castShadow": false,
+      "params": {
+        "of": "flamingo",
+        "level": 0.19999999999999998,
+        "within": "0.02 5.38 -0.97 -3.88",
+        "count": 4,
+        "life": 2.4,
+        "small": 0.4,
+        "large": 1.3
+      },
+      "position": "0 0 0"
     },
     {
-      "id": "flamingo3",
+      "id": "flamingoHome",
       "model": "realflamingo",
-      "position": "2.5 -0.122 -7.9",
-      "scale": "1.802 1.802 1.802",
+      "position": "2.8 0.09 -3.85",
+      "scale": "0.7 0.7 0.7",
       "contact": false,
       "perform": {
+        "tint": [
+          1,
+          0.8,
+          1.28
+        ],
+        "wash": {
+          "color": "#cfe8f6",
+          "amount": 0.14
+        },
         "moves": {
-          "lead": {"clip": "Animation", "from": 12.2, "to": 16, "speed": 1, "once": true},
-          "wade": {"clip": "Animation", "from": 0, "to": 16, "speed": 1}
+          "rest": {"clip": "Animation", "speed": 0.35}
         },
         "play": [
-          {"t": 0, "move": "lead"},
-          {"t": 3.8, "move": "wade", "fade": 0.2}
+          {"t": 0, "move": "rest"}
         ],
         "path": [
-          {"t": 0, "at": [2.5, -0.122, -7.9], "yaw": 70, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "flamingo4",
-      "model": "realflamingo",
-      "position": "5.3 -0.122 -6.9",
-      "scale": "1.75 1.75 1.75",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "lead": {"clip": "Animation", "from": 1.2, "to": 16, "speed": 1, "once": true},
-          "wade": {"clip": "Animation", "from": 0, "to": 16, "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "lead"},
-          {"t": 14.8, "move": "wade", "fade": 0.2}
-        ],
-        "path": [
-          {"t": 0, "at": [5.3, -0.122, -6.9], "yaw": -80, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "flamingo5",
-      "model": "realflamingo",
-      "position": "0.7 -0.122 -9",
-      "scale": "1.698 1.698 1.698",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "lead": {"clip": "Animation", "from": 4.4, "to": 16, "speed": 1, "once": true},
-          "wade": {"clip": "Animation", "from": 0, "to": 16, "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "lead"},
-          {"t": 11.6, "move": "wade", "fade": 0.2}
-        ],
-        "path": [
-          {"t": 0, "at": [0.7, -0.122, -9], "yaw": 55, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "flamingo6",
-      "model": "realflamingo",
-      "position": "4.3 -0.122 -9.2",
-      "scale": "1.785 1.785 1.785",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "lead": {"clip": "Animation", "from": 7.4, "to": 16, "speed": 1, "once": true},
-          "wade": {"clip": "Animation", "from": 0, "to": 16, "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "lead"},
-          {"t": 8.6, "move": "wade", "fade": 0.2}
-        ],
-        "path": [
-          {"t": 0, "at": [4.3, -0.122, -9.2], "yaw": -30, "stop": true}
+          {"t": 0, "at": [2.8, 0.09, -3.85], "yaw": -40, "stop": true}
         ]
       }
     },
@@ -1349,15 +1305,15 @@
       "castShadow": false,
       "params": {
         "char": "PENGUIN",
-        "height": 0.64,
-        "depth": 0.22,
-        "drop": 3,
+        "height": 0.24,
+        "depth": 0.07,
+        "drop": 0.2,
         "color": "#1f2f55",
-        "float": true,
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "420.3 2.95 -4.9"
+      "position": "1.086 2.066 -2.1"
     },
     {
       "id": "hindiPenguin",
@@ -1366,198 +1322,90 @@
       "castShadow": false,
       "params": {
         "char": "पेंगुइन",
-        "height": 0.5,
+        "height": 0.27,
         "card": "#fff3b0"
       },
-      "position": "420.3 2.27 -4.9",
+      "position": "1.086 1.734 -2.1",
       "arrive": "pop"
     },
     {
       "id": "penguin",
       "model": "realpenguin",
-      "position": "418.75 0 -3.55",
-      "scale": "2 2 2",
+      "position": "1.1 0.29 -2.1",
+      "scale": "1.9 1.9 1.9",
       "contact": false,
       "perform": {
-        "loop": [0, 16.2],
+        "loop": [1.9, 13.9],
         "moves": {
-          "walk": {"clip": "Walk", "speed": 1.25},
           "stand": {"clip": "Idle", "speed": 1},
           "flap": {"clip": "Shake", "from": 0.62, "to": 1.34, "speed": 2.4, "back": true},
-          "swim": {"clip": "Penguin swim", "speed": 1.25}
+          "preen": {"clip": "Preen", "speed": 1}
         },
         "play": [
-          {"t": 0, "move": "walk"},
-          {"t": 1.5, "move": "stand"},
+          {"t": 0, "move": "stand"},
           {"t": 1.95, "move": "flap", "fade": 0.15},
-          {"t": 3.7, "move": "stand"},
-          {"t": 4.2, "move": "walk"},
-          {"t": 5.6, "move": "swim", "fade": 0.25},
-          {"t": 12.95, "move": "stand", "fade": 0.3},
-          {"t": 13.6, "move": "walk"}
+          {"t": 3.75, "move": "stand"},
+          {"t": 8.25, "move": "flap", "fade": 0.15},
+          {"t": 10, "move": "stand"},
+          {"t": 10.6, "move": "preen", "fade": 0.4}
         ],
         "path": [
-          {"t": 0, "at": [418.75, 0, -3.55], "yaw": 62},
-          {"t": 1.5, "at": [419.9, 0, -3.1], "yaw": 40, "stop": true},
-          {"t": 1.85, "at": [419.9, 0, -3.1], "yaw": 0, "stop": true},
-          {"t": 2.1, "at": [419.9, 0, -3.1], "yaw": 0, "stop": true, "arc": 0.16},
-          {"t": 2.5, "at": [419.9, 0, -3.1], "yaw": 4, "stop": true},
-          {"t": 2.7, "at": [419.9, 0, -3.1], "yaw": 4, "stop": true, "arc": 0.2},
-          {"t": 3.15, "at": [419.95, 0, -3.1], "yaw": -4, "stop": true},
-          {"t": 3.3, "at": [419.95, 0, -3.1], "yaw": -4, "stop": true, "arc": 0.13},
-          {"t": 3.65, "at": [419.95, 0, -3.1], "yaw": 0, "stop": true},
-          {"t": 4.1, "at": [419.95, 0, -3.1], "yaw": 10, "stop": true},
-          {"t": 4.6, "at": [420.1, 0, -3.15], "yaw": 145},
-          {"t": 5.6, "at": [420.75, 0.02, -4.35], "yaw": 152, "stop": true, "arc": 0.5},
-          {"t": 6.15, "at": [421.35, -0.202, -5.9], "yaw": 155, "pitch": 42},
-          {"t": 6.7, "at": [421.75, -0.322, -6.9], "yaw": 150, "pitch": 6},
-          {"t": 7.6, "at": [422.9, -0.202, -7.5], "yaw": 75, "pitch": 0, "arc": 0},
-          {"t": 8.5, "at": [423.7, -0.202, -6.5], "yaw": -10},
-          {"t": 9.4, "at": [422.9, -0.202, -5.7], "yaw": -95, "arc": 0.55},
-          {"t": 10.1, "at": [421.5, -0.202, -5.8], "yaw": -95, "pitch": 8},
-          {"t": 11, "at": [419.9, -0.202, -6.6], "yaw": -115},
-          {"t": 12, "at": [418.4, -0.202, -6.9], "yaw": -80},
-          {"t": 12.7, "at": [417.65, -0.202, -6.1], "yaw": 0, "arc": 0.55},
-          {"t": 13.2, "at": [417.8, 0, -4.3], "yaw": 12, "stop": true},
-          {"t": 13.6, "at": [417.8, 0, -4.3], "yaw": 40, "stop": true},
-          {"t": 15.4, "at": [418.4, 0, -3.7], "yaw": 60},
-          {"t": 16.2, "at": [418.75, 0, -3.55], "yaw": 62}
+          {"t": 0, "at": [1.1, 0.29, -2.1], "stop": true, "yaw": -50},
+          {"t": 1.5, "at": [0.5, 0.29, -2], "stop": true, "yaw": -50},
+          {"t": 1.9, "at": [0.5, 0.29, -2], "yaw": -26, "stop": true},
+          {"t": 2.1, "at": [0.5, 0.29, -2], "yaw": -26, "stop": true, "arc": 0.1},
+          {"t": 2.52, "at": [0.5, 0.29, -2], "yaw": -22, "stop": true},
+          {"t": 2.7, "at": [0.5, 0.29, -2], "yaw": -22, "stop": true, "arc": 0.13},
+          {"t": 3.15, "at": [0.5, 0.29, -2], "yaw": -30, "stop": true},
+          {"t": 3.3, "at": [0.5, 0.29, -2], "yaw": -30, "stop": true, "arc": 0.09},
+          {"t": 3.65, "at": [0.5, 0.29, -2], "yaw": -26, "stop": true},
+          {"t": 4.2, "at": [0.5, 0.29, -2], "yaw": -26, "stop": true},
+          {"t": 5.6, "at": [0.5, 0.29, -2], "yaw": -62, "pitch": -14, "stop": true},
+          {"t": 7.4, "at": [0.5, 0.29, -2], "yaw": -62, "pitch": -14, "stop": true},
+          {"t": 8, "at": [0.5, 0.29, -2], "yaw": 28, "pitch": 0, "stop": true},
+          {"t": 8.4, "at": [0.5, 0.29, -2], "yaw": 28, "stop": true, "arc": 0.1},
+          {"t": 8.82, "at": [0.5, 0.29, -2], "yaw": 32, "stop": true},
+          {"t": 9, "at": [0.5, 0.29, -2], "yaw": 32, "stop": true, "arc": 0.13},
+          {"t": 9.45, "at": [0.5, 0.29, -2], "yaw": 24, "stop": true},
+          {"t": 9.6, "at": [0.5, 0.29, -2], "yaw": 24, "stop": true, "arc": 0.09},
+          {"t": 9.95, "at": [0.5, 0.29, -2], "yaw": 28, "stop": true},
+          {"t": 10.4, "at": [0.5, 0.29, -2], "yaw": 28, "stop": true},
+          {"t": 13.9, "at": [0.5, 0.29, -2], "yaw": -26, "stop": true}
         ]
       }
     },
     {
-      "id": "penguinSplash",
-      "build": "splash",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "during": "6.130000000000001 6.130000000000001",
-        "loop": "0 16.2",
-        "drops": 110,
-        "size": 0.075,
-        "high": 1.25,
-        "wide": 1.2,
-        "rings": 5,
-        "across": 3.6,
-        "seed": 2
-      },
-      "position": "421.35 0.1 -5.9"
-    },
-    {
-      "id": "penguinLeap",
-      "build": "splash",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "during": "10.08 10.08",
-        "loop": "0 16.2",
-        "drops": 70,
-        "size": 0.065,
-        "high": 0.8,
-        "wide": 0.9,
-        "rings": 4,
-        "across": 2.8,
-        "seed": 7
-      },
-      "position": "421.5 0.1 -5.8"
-    },
-    {
-      "id": "penguinOut",
-      "build": "splash",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "during": "12.72 12.72",
-        "loop": "0 16.2",
-        "drops": 34,
-        "size": 0.04,
-        "high": 0.5,
-        "wide": 0.6,
-        "rings": 4,
-        "across": 2,
-        "seed": 8
-      },
-      "position": "417.65 0.1 -6.1"
-    },
-    {
-      "id": "penguinWake",
-      "build": "wake",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "of": "penguin",
-        "level": 0.1,
-        "every": 0.3,
-        "life": 2.8,
-        "from": 0.45,
-        "to": 2.4,
-        "during": "6.15 12.7"
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "iceFloor",
-      "build": "snowfloor",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "radius": 95,
-        "lift": 0.03,
-        "sky": 0.5,
-        "color": "#f2f8fd"
-      },
-      "position": "420 0 0"
-    },
-    {
-      "id": "iceSea",
-      "build": "waterbody",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "shape": "pond",
-        "radius": 8.5,
-        "stretch": 1.9,
-        "color": "#0f4e78",
-        "mud": "#e6f4fb",
-        "rim": 0.5,
-        "trees": 1.2,
-        "flow": 0.07
-      },
-      "position": "421.3 0.02 -13.4"
-    },
-    {
-      "id": "iceBlocks",
+      "id": "floe",
       "build": "icebergs",
       "contact": false,
+      "castShadow": false,
       "params": {
         "seed": 3,
-        "pieces": "-3.2 0 -5.3 1.7 0.95 1.3 20 b, -4.3 0 -4.3 1.2 0.6 1.1 70 b, -3.9 0 -5.9 1.1 1.35 1 130 b, 3.6 0 -4.6 1.4 0.65 1.1 40 b, 4.9 0 -5.2 1.9 1.25 1.4 110 b, 5.6 0 -5.6 1.2 1.7 1.1 15 b, 6.3 0 -4.3 1.1 0.5 1 10 b, -1.8 0.02 -9.8 2.6 0.2 1.9 30 f, 5.2 0.02 -10.4 3.4 0.24 2.4 80 f, 0.6 0.02 -13.8 3.2 0.2 2.2 140 f, 8.6 0.02 -8.6 2.1 0.2 1.6 10 f, -6.8 0.02 -12 3.6 0.26 2.6 55 f, -11 0 -25 13 3.4 7 12 b, -13.5 0 -27 6 8.2 6 50 b, -8 0 -28 5 5.2 5 100 b, 3.5 0 -30 17 3 7 170 b, 1 0 -31 6.5 9.6 6 20 b, 6.5 0 -31 7 6.2 6 75 b, 17 0 -27 14 3 7 30 b, 20 0 -29 7 7.4 6 110 b, -27 0 -22 12 5 8 60 b, 31 0 -20 12 4.4 8 100 b, -12.5 0 -7 4.6 2.4 3.8 25 b, -14.5 0 -9 3.4 3.8 3 80 b, 16.5 0 -7.5 5 2.6 4 80 b, 18 0 -10 3.4 4.2 3 10 b, -9 0 6 4 2 3.2 60 b, 10 0 8 4.6 2.4 3.6 10 b"
+        "pieces": "0 0 0 1.0 0.1 0.78 14 f"
       },
-      "position": "420 0 0"
+      "position": "1.1 0.188 -2.1",
+      "perform": {
+        "path": [
+          {"t": 0, "at": [1.1, 0.188, -2.1], "stop": true},
+          {"t": 1.5, "at": [0.5, 0.188, -2], "stop": true}
+        ]
+      }
     },
     {
-      "id": "iceDrifts",
-      "build": "drifts",
+      "id": "floeRings",
+      "build": "pondrings",
       "contact": false,
       "castShadow": false,
       "params": {
-        "count": 22,
-        "inner": 7,
-        "outer": 34
+        "of": "floe",
+        "level": 0.19999999999999998,
+        "within": "0.02 5.38 -0.97 -3.88",
+        "count": 4,
+        "life": 2.4,
+        "small": 1,
+        "large": 2.1
       },
-      "position": "420 0.03 14"
-    },
-    {
-      "id": "iceFlakes",
-      "build": "snowfall",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "count": 260,
-        "radius": 9,
-        "speed": 0.4
-      },
-      "position": "420 0 -11.5"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -1573,15 +1421,9 @@
       "show": [
         "wordHello",
         "hindiHello",
+        "helloCrow",
         "helloParrot",
-        "helloDuck",
-        "helloDuckWake",
-        "helloHen",
-        "nestHello",
-        "helloSparrow",
-        "helloPigeon",
-        "helloFlamingo",
-        "helloFlamingo2"
+        "helloCrow2"
       ]
     },
     {
@@ -1612,9 +1454,7 @@
         "wordSparrow",
         "hindiSparrow",
         "sparrow",
-        "sparrowDrops",
-        "sparrow2",
-        "sparrow3"
+        "crowHome"
       ]
     },
     {
@@ -1629,11 +1469,9 @@
       "show": [
         "wordPigeon",
         "hindiPigeon",
-        "grain",
         "pigeon",
-        "pigeon2",
-        "pigeon3",
-        "pigeon4"
+        "crowHome",
+        "sparrowHome"
       ]
     },
     {
@@ -1648,7 +1486,10 @@
       "show": [
         "wordParrot",
         "hindiParrot",
-        "parrot"
+        "parrot",
+        "crowHome",
+        "sparrowHome",
+        "pigeonHome"
       ]
     },
     {
@@ -1665,11 +1506,11 @@
         "hindiHen",
         "hen",
         "nest",
-        "egg1",
-        "egg2",
-        "egg3",
-        "chick1",
-        "chick2"
+        "eggs",
+        "crowHome",
+        "sparrowHome",
+        "pigeonHome",
+        "parrotHome"
       ]
     },
     {
@@ -1686,7 +1527,12 @@
         "hindiOwl",
         "owl",
         "night",
-        "fireflies"
+        "crowNight",
+        "sparrowNight",
+        "pigeonNight",
+        "parrotNight",
+        "henNight",
+        "henNightNest"
       ]
     },
     {
@@ -1702,8 +1548,14 @@
         "wordDuck",
         "hindiDuck",
         "duck",
-        "duckWake",
-        "duckDip"
+        "duckRings",
+        "crowHome",
+        "sparrowHome",
+        "pigeonHome",
+        "parrotHome",
+        "henHome",
+        "henHomeNest",
+        "owlHome"
       ]
     },
     {
@@ -1718,7 +1570,15 @@
       "show": [
         "wordEagle",
         "hindiEagle",
-        "eagle"
+        "eagle",
+        "crowHome",
+        "sparrowHome",
+        "pigeonHome",
+        "parrotHome",
+        "henHome",
+        "henHomeNest",
+        "owlHome",
+        "duckHome"
       ]
     },
     {
@@ -1734,11 +1594,16 @@
         "wordFlamingo",
         "hindiFlamingo",
         "flamingo",
-        "flamingo2",
-        "flamingo3",
-        "flamingo4",
-        "flamingo5",
-        "flamingo6"
+        "flamingoRings",
+        "crowHome",
+        "sparrowHome",
+        "pigeonHome",
+        "parrotHome",
+        "henHome",
+        "henHomeNest",
+        "owlHome",
+        "duckHome",
+        "eagleHome"
       ]
     },
     {
@@ -1754,17 +1619,19 @@
         "wordPenguin",
         "hindiPenguin",
         "penguin",
-        "penguinSplash",
-        "penguinLeap",
-        "penguinOut",
-        "penguinWake",
-        "iceFloor",
-        "iceSea",
-        "iceBlocks",
-        "iceDrifts",
-        "iceFlakes"
-      ],
-      "stand": "420 0 0"
+        "floe",
+        "floeRings",
+        "crowHome",
+        "sparrowHome",
+        "pigeonHome",
+        "parrotHome",
+        "henHome",
+        "henHomeNest",
+        "owlHome",
+        "duckHome",
+        "eagleHome",
+        "flamingoHome"
+      ]
     }
   ]
 }

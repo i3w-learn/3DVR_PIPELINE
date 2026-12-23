@@ -1,32 +1,39 @@
 #!/usr/bin/env node
 /**
- * Lay the "safe and unsafe at home" lesson out in the living room of a town flat.
+ * Lay the "safe and unsafe at home" lesson out in one warm corner of a home.
  *
  *   node tools/build/homesafety.js     rewrites app/stages/safehome.json
  *                                      and app/lessons/evs-lkg-home-safety.json
  *
- * The child sits in the living room of a flat a few floors up: the wall with
- * the television ahead, the kitchen behind a glass-block wall on the left, and
- * on the right the balcony, with the town's other buildings beyond its wall.
- * A boy their own size and his mummy live here. "Hello kids!", then one
- * danger a step, each shown the same calm way: the boy goes up to it, his
- * hand goes out, a big red "no" sign springs up over it, and he steps back
- * and shakes his head at the child. Where a grown-up should do it, mummy
- * does: she irons, and she takes the knife, the scissors and the medicine.
+ * A cream wall three metres ahead of the child with one window in it, a
+ * wooden floor, and a boy their own size, his mummy and his teddy (in a
+ * little yellow helmet). "Hello kids!", then one danger a step. Only the
+ * furniture changes, and nothing is ever covered by a sign: the thing is
+ * big and in front and warns in its own way (heat, one small flash, a
+ * glint, a warm light behind it), the boy comes in with his hands behind
+ * his back and keeps them there, stops well short, steps back and shakes
+ * his head, and then the grown-up does what a grown-up does, and they smile:
  *
- *   HOT IRON   on the ironing board, steaming, mummy ironing
- *   SOCKET     the switchboard low on the wall; he bends to it, finger out
- *   KNIFE      on a chopping board on the low table
- *   SCISSORS   on the low table
- *   MEDICINE   a bottle of syrup on the low table
- *   BALCONY    he puts a knee up to climb the balcony wall
- *   WET FLOOR  the safe way itself: he walks slowly round it, a green tick
+ *   HOT IRON   mummy irons; waves of heat rise from the iron
+ *   SOCKET     near the wall: a plug point, one small flash; he goes back to
+ *              his teddy
+ *   KNIFE      big on a blue cloth tipped up on the low table, glinting;
+ *              mummy slices a tomato, head down, and lays the knife down
+ *   SCISSORS   on the same cloth; mummy puts them in the pot on the high shelf
+ *   MEDICINE   a bottle and a wrapped sweet; mummy holds one small spoonful
+ *              to his lips
+ *   BALCONY    the teddy wobbles on a chair by the railing, the town far
+ *              below; mummy pulls the chair away; he looks out, feet down
+ *   WET FLOOR  he comes running, stops, and goes round the shining floor in
+ *              tiny slow steps
  *
  * The sheet asked for these two topics: Nursery EVS "Safe and unsafe things at
  * home" and LKG EVS "Safety at home". The kitchen's own dangers (the stove)
  * are left to the kitchen lesson; this is the rest of the home.
  *
- * The people, the red sign, the tick, the steam and the wet shine are
+ * The people and everything hand-made (the window, the table and its blue
+ * cloth, the tomato, the shelf, the sweet and the spoon, the plug point, the
+ * railing and the town, the wet shine, the smiles and the lights) are
  * app/src/builders/safetylife.js; where everything stands is safetyPlan in
  * app/src/builders/safety-plan.js, which this reads too. The lesson's words
  * are written HERE, in English and Hindi; Marathi and Odia come from
@@ -36,7 +43,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { ACTS, SAFETY_COLOURS, safetyPlan } from '../../app/src/builders/safety-plan.js';
+import { ACTS, SAFETY_COLOUR, safetyPlan } from '../../app/src/builders/safety-plan.js';
 import { loadFont, loadTables, stepsFor } from '../lib/board.js';
 import { signs } from '../lib/clearing.js';
 import { LIBRARY_FILE, ROOT, lessonFile, stageFile } from '../lib/paths.js';
@@ -49,52 +56,49 @@ const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 const need = (id) => { if (!library[id]) throw new Error(`${id} is not in the library`); return id; };
 
 const plan = safetyPlan();
-const { room, board, pier, socket, table, stool, wet } = plan;
-/** The room's floor is a little above the ground: everything stands on it. */
-const FLOOR = 0.08;
+const { room, ironing, board, blade, bottle, balcony, wet, teddy } = plan;
+/** The room's floor is a hair above the ground. */
+const FLOOR = 0.01;
 
 /**
  * The steps. `act` is what happens (a method of safetylife.js); `things` are
  * the lesson's own objects shown with it; `where` is where its name hangs.
  */
-// The names hang in front of the dark wood of the television wall, where the plan's deep colours
-// (chosen for a pale wall) could not be read: here each is the same hue, made bright.
-const C = { ...SAFETY_COLOURS, title: '#ff5647', iron: '#ff8a1c', socket: '#c98bff', knife: '#57a8ff', scissors: '#2fd6c3', medicine: '#ff66a8', balcony: '#ffb040', wet: '#3fc2ff' };
 const STEPS = [
   {
-    act: 'hello', where: 'middle', word: 'SAFE AT HOME', hindi: 'घर में सुरक्षा', colour: C.title, length: 7500, things: [],
+    act: 'hello', where: 'wall', word: 'SAFE AT HOME', hindi: 'घर में सुरक्षा', length: 7500, things: ['teddy'],
     say: { en: 'Hello kids! Let us learn how to stay safe at home.', hi: 'नमस्ते बच्चो! चलो सीखें कि घर में सुरक्षित कैसे रहें।' },
   },
   {
-    act: 'iron', where: 'middle', word: 'HOT IRON', hindi: 'गरम इस्त्री', colour: C.iron, length: 9500, things: ['ironboard'],
+    act: 'iron', where: 'wall', word: 'HOT IRON', hindi: 'गरम इस्त्री', length: 9500, things: ['ironboard', 'teddy'],
     say: { en: 'Mummy is ironing. The iron is very hot! Never touch a hot iron.', hi: 'मम्मी कपड़े इस्त्री कर रही हैं। इस्त्री बहुत गरम है! गरम इस्त्री को कभी मत छुओ।' },
   },
   {
-    act: 'socket', where: 'left', word: 'SOCKET', hindi: 'बिजली का सॉकेट', colour: C.socket, length: 9000, things: [],
+    act: 'socket', where: 'near', word: 'SOCKET', hindi: 'बिजली का सॉकेट', length: 9000, things: ['teddy'],
     say: { en: 'This is a plug socket. Never put your fingers in a plug socket!', hi: 'यह बिजली का सॉकेट है। सॉकेट में कभी उँगली मत डालो!' },
   },
   {
-    act: 'knife', where: 'middle', word: 'KNIFE', hindi: 'चाकू', colour: C.knife, length: 9500, things: ['table', 'knife'],
+    act: 'knife', where: 'wall', word: 'KNIFE', hindi: 'चाकू', length: 9500, things: ['knife', 'teddy'],
     say: { en: 'A knife is very sharp. Knives are only for grown-ups.', hi: 'चाकू बहुत तेज़ होता है। चाकू सिर्फ़ बड़ों के लिए है।' },
   },
   {
-    act: 'scissors', where: 'middle', word: 'SCISSORS', hindi: 'कैंची', colour: C.scissors, length: 9500, things: ['table', 'scissors'],
+    act: 'scissors', where: 'wall', word: 'SCISSORS', hindi: 'कैंची', length: 9500, things: ['scissors', 'teddy'],
     say: { en: 'Scissors are sharp too. Never play with scissors.', hi: 'कैंची भी तेज़ होती है। कैंची से कभी मत खेलो।' },
   },
   {
-    act: 'medicine', where: 'middle', word: 'MEDICINE', hindi: 'दवाई', colour: C.medicine, length: 10000, things: ['table', 'syrup'],
+    act: 'medicine', where: 'wall', word: 'MEDICINE', hindi: 'दवाई', length: 10000, things: ['syrup', 'teddy'],
     say: { en: 'Medicine is not a sweet. Take medicine only from Mummy or Papa.', hi: 'दवाई टॉफ़ी नहीं है। दवाई सिर्फ़ मम्मी या पापा से ही लो।' },
   },
   {
-    act: 'balcony', where: 'right', word: 'BALCONY', hindi: 'बालकनी', colour: C.balcony, length: 9500, things: [],
+    act: 'balcony', where: 'wall', word: 'BALCONY', hindi: 'बालकनी', length: 9500, things: ['chair', 'teddy'],
     say: { en: 'Never climb on the balcony wall. You can fall down!', hi: 'बालकनी की दीवार पर कभी मत चढ़ो। तुम गिर सकते हो!' },
   },
   {
-    act: 'wet', where: 'middle', word: 'WET FLOOR', hindi: 'गीला फ़र्श', colour: C.wet, length: 10000, things: ['wetsign', 'mop', 'bucket'],
+    act: 'wet', where: 'wall', word: 'WET FLOOR', hindi: 'गीला फ़र्श', length: 10000, things: ['mop', 'bucket', 'teddy'],
     say: { en: 'The floor is wet. Walk slowly, do not run!', hi: 'फ़र्श गीला है। धीरे-धीरे चलो, दौड़ो मत!' },
   },
   {
-    act: 'bye', where: 'middle', word: 'SAFE AT HOME', hindi: 'घर में सुरक्षा', colour: C.title, length: 8000, things: [],
+    act: 'bye', where: 'wall', word: 'SAFE AT HOME', hindi: 'घर में सुरक्षा', length: 8000, things: ['teddy'],
     say: { en: 'Be careful, and stay safe at home!', hi: 'सावधान रहो, और घर में सुरक्षित रहो!' },
   },
 ];
@@ -102,88 +106,65 @@ if (STEPS.map((step) => step.act).join(' ') !== ACTS.join(' ')) throw new Error(
 
 /* ------------------------------------------------------- the place -- */
 
-const wall = (x, z, turn, long, high, colour = '#ebe3d4', trim = colour, thick = 0.15) => ({
-  build: 'wall', position: at(x, 0, z), rotation: `0 ${turn} 0`, contact: false, castShadow: false,
-  params: { length: long, height: high, thickness: thick, pillarEvery: 99, gate: 0, wall: colour, trim },
-});
-const balconyLong = room.front - room.back;
-const balconyMid = (room.front + room.back) / 2;
-const balconyX = (room.balcony.from + room.balcony.to) / 2;
+/** The page behind everything: seen only by a child in a headset who turns right round, the room being open behind them. */
+const PAGE = '#fbe6c4';
+/** The room's walls are this thick, and it is measured from its middle. */
+const WALL = 0.15;
 
 const props = [
-  // The flat's living room and kitchen ("interior (4) Living room + kitchen"),
-  // its sofa and coffee table taken out at intake to leave the floor clear.
-  // Set so the child sits in the living room, facing the television wall.
-  { model: need('realflatroom'), position: '-2.6 0 -1.6', contact: false, castShadow: false },
-  // The wall behind the child, across the whole room and the balcony's end, with the front door in it.
-  wall(0.85, room.front + 0.08, 0, 6.2, room.ceiling + 0.05),
-  { model: need('realdoor'), position: at(-1.05, FLOOR, room.front - 0.02), rotation: '0 180 0', contact: false, castShadow: false },
-  { model: need('realclock'), position: at(0.55, 2.0, room.front - 0.02), rotation: '0 180 0', scale: '1.3 1.3 1.3', contact: false, castShadow: false },
-  // The short plastered wall in front of the glass blocks, with the switchboard low on it.
-  wall(pier.x, pier.z, 90, pier.long, pier.high, '#efe7d8', '#efe7d8', pier.thick),
-  { model: need('realswitchboard'), position: at(socket.x, socket.y - 0.05, socket.z), rotation: '0 90 0', scale: `${n3(socket.scale)} ${n3(socket.scale)} ${n3(socket.scale)}`, contact: false, castShadow: false },
-  // The balcony: its floor, its low wall, and the end walls that close it on either side.
+  { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, radius: 45, floor: 18, shade: '#8a5a2a', strength: 0.36 } },
   {
-    build: 'path', position: at(balconyX, FLOOR - 0.005, balconyMid), contact: false, castShadow: false,
-    params: { length: balconyLong, width: room.balcony.to - room.balcony.from + 0.1, kerb: 0, surface: 'plaster', tint: '#cfc6b6', repeat: 6 },
+    build: 'room', position: at(0, 0, room.back - WALL / 2 + room.depth / 2), contact: false, castShadow: false,
+    params: { width: room.width, depth: room.depth, height: room.height, windows: 0, wall: room.wall, dado: room.dado, floor: room.floor, ceiling: room.ceiling },
+    _comment: 'One warm corner of a home: three cream walls, a wooden floor, open towards the child.',
   },
-  wall(stool.wall, balconyMid, 90, balconyLong, stool.wallHigh, '#efe6d6', '#8a5a36', 0.16),
-  wall(balconyX, room.back - 0.05, 0, room.balcony.to - room.balcony.from + 0.2, room.ceiling + 0.05),
-  // What is out on the balcony: the plastic chair a child might climb, and plants in pots.
-  { model: need('realplasticchair'), position: at(stool.x, FLOOR, stool.z), rotation: '0 -70 0', contact: false },
-  { model: need('realpottedplant'), position: at(3.35, FLOOR, -4.25), scale: '0.75 0.75 0.75', contact: false },
-  { model: need('realpottedplant'), position: at(3.35, FLOOR, 0.9), rotation: '0 90 0', scale: '0.7 0.7 0.7', contact: false },
-  // The town beyond the balcony, stood below the floor so only the upper floors show: the flat is high up.
-  { model: need('realflatsfour'), position: '18 -8 -8', rotation: '0 -80 0', contact: false, castShadow: false },
-  { model: need('realflatsfive'), position: '22 -9 10', rotation: '0 -100 0', contact: false, castShadow: false },
-  { model: need('realofficeblock'), position: '50 -10 -14', rotation: '0 -90 0', contact: false, castShadow: false },
-  { model: need('realflatsnine'), position: '30 -8 -30', rotation: '0 -60 0', contact: false, castShadow: false },
-  { model: need('realhighrise'), position: '60 -10 22', scale: '0.48 0.48 0.48', contact: false, castShadow: false },
-  // A white plastered ceiling just under the room model's own, which is a dark rough slab that hung over every picture like a lid.
-  { build: 'solidshape', position: at(-1.05, room.ceiling - 0.1, (room.front + room.back) / 2), scale: `${n3(room.right + 4.2)} 0.04 ${n3(room.front - room.back + 0.1)}`, contact: false, castShadow: false, params: { kind: 'cube', size: 1, color: '#f4efe6' } },
   { build: 'safetylife', position: '0 0 0', params: { acts: ACTS.join(' ') }, contact: false },
 ];
 
 const stage = {
   id: STAGE,
   _comment:
-    'The living room of a town flat a few floors up, for the home safety lesson. Grey-wood floor, the wall with the television and its cabinet ahead, the kitchen behind a glass-block wall on the left with a short plastered wall in front of it (a switchboard low down), the front door behind the child, and on the right the balcony with a low wall, a plastic chair and pots, and the town\'s other buildings beyond, stood below the floor so only their upper floors show. ' +
-    'No grass and no hills (Manas, 16 December 2026). The room throws no shadow of its own, so the sun comes in low from the balcony side and every person has a clear shadow across the floor. ' +
-    'The people and what they do on each step are `safetylife` (app/src/builders/safetylife.js); where everything stands is `safetyPlan` in app/src/builders/safety-plan.js. ' +
+    'The room the home safety lesson is taught in: a cream wall three metres ahead of the child with one window in it, a wooden floor, a warm light. ' +
+    'Nothing else stays: each step changes only the furniture (an ironing board, a low table, a balcony railing and a chair, a wet patch), and for the plug point, which is low on a wall, the child is near the wall. ' +
+    'The people, everything hand-made and what happens on each step are `safetylife` (app/src/builders/safetylife.js); where everything stands is `safetyPlan` in app/src/builders/safety-plan.js. ' +
     'WRITTEN BY tools/build/homesafety.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.42, turn: 5, _comment: 'Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark.' },
-  ground: { color: 'paving_color.jpg', normal: 'paving_normal.jpg', rough: 'paving_rough.jpg', ao: 'paving_ao.jpg', repeat: 40 },
+  sky: { hdri: 'cloudy.jpg', intensity: 0.6, _comment: 'Kept only for its light: the room hides it.' },
   sun: {
-    position: '10 8 2', color: '#fff3e0', intensity: 2.3,
-    _comment: 'Low, from the balcony on the child\'s right and a little behind: the people\'s fronts are lit and their shadows fall left across the floor.',
+    position: '-6.5 9 7.5', color: '#fff3e0', intensity: 1.35,
+    _comment: 'To the left of the child and behind them: the front of each person and thing is in the light, and its shadow falls back and to the right.',
   },
-  light: { sky: '#f4ede4', ground: '#c9a27f', intensity: 0.42, _comment: 'More soft light than outdoors: a room throws light back off its walls.' },
-  fog: { color: '#e4e2dc', near: 45, far: 160 },
+  light: { sky: '#fff6e8', ground: '#ffe6c4', intensity: 0.85, _comment: 'Soft and warm: a wall in shade is still its own colour.' },
   shadows: true,
-  shadow: { extent: 6, mapSize: 3072, centre: '0.4 0 -2.4', contactLift: 0.02, _comment: 'The box is the room and no more, so a shadow is drawn sharp.' },
-  start: { position: `0 ${n3(1.15 + FLOOR)} 0`, facing: 0 },
+  shadow: { extent: 9, mapSize: 3072, centre: '0 0 -3', contact: 0.26, contactLift: 0.014, _comment: 'From the child to the back wall of the room.' },
+  start: { position: at(0, plan.eye, 0), facing: 0, _comment: 'The eyes of whoever watches on a screen are a small child\'s own: the boy is met eye to eye.' },
   props,
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /* ------------------------------------------------------ the lesson -- */
 
-const top = table.top + FLOOR;
-const onTable = (dx, dz) => at(table.x + dx, top, table.z + dz);
+/** A real thing, grown `grow` times. */
+const grown = (grow) => at(grow, grow, grow);
+/** Laid on the board's leaning face: its long side across the view, its flat side to the child, its handle to mummy's side. */
+const onBoard = { position: at(board.face.x, board.face.y + board.out.y * 0.03, board.face.z + board.out.z * 0.03), rotation: `0 -90 ${-board.tilt}` };
+
 const THINGS = {
-  ironboard: { id: 'ironboard', model: need('realironboard'), position: at(board.x, FLOOR, board.z), rotation: `0 ${board.turn} 0`, contact: false, arrive: 'pop' },
-  table: { id: 'table', model: need('realwoodtable'), position: at(table.x, FLOOR, table.z), scale: table.scale.map(n3).join(' '), contact: false },
-  knife: { id: 'knife', model: need('realkitchenknife'), position: onTable(0, 0.02), rotation: '0 65 0', scale: '1.6 1.6 1.6', contact: false, arrive: 'pop' },
-  scissors: { id: 'scissors', model: need('realscissorpair'), position: onTable(0, 0.02), rotation: '0 60 0', scale: '2.2 2.2 2.2', contact: false, arrive: 'pop' },
-  syrup: { id: 'syrup', model: need('realsyrup'), position: onTable(0, 0.02), rotation: '0 -20 0', scale: '1.9 1.9 1.9', contact: false, arrive: 'pop' },
-  wetsign: { id: 'wetsign', model: need('realwetsign'), position: at(wet.x - 0.95, FLOOR, wet.z - 0.35), rotation: '0 25 0', scale: '1.15 1.15 1.15', contact: false, arrive: 'pop' },
-  mop: { id: 'mop', model: need('realmop'), position: at(2.05, FLOOR, -3.35), rotation: '0 -60 -10', contact: false },
-  bucket: { id: 'bucket', model: need('realbucket'), position: at(1.35, FLOOR, -4.15), scale: '1.4 1.4 1.4', contact: false },
+  // His teddy: safetylife.js stands it where each step wants it, and puts its helmet on.
+  teddy: { id: 'teddy', model: need('realteddylight'), position: at(teddy.x, FLOOR, teddy.z), scale: grown(teddy.scale), contact: false },
+  ironboard: { id: 'ironboard', model: need('realironboard'), position: at(ironing.x, FLOOR, ironing.z), rotation: `0 ${ironing.turn} 0`, contact: false, arrive: 'pop' },
+  knife: { id: 'knife', model: need('realkitchenknife'), ...onBoard, scale: grown(blade.knife.scale), contact: false, castShadow: false, arrive: 'pop' },
+  // The scissors' model has its handles the other way round from the knife's.
+  scissors: { id: 'scissors', model: need('realscissorpair'), position: onBoard.position, rotation: `0 90 ${board.tilt}`, scale: grown(blade.scissors.scale), contact: false, castShadow: false, arrive: 'pop' },
+  syrup: { id: 'syrup', model: need('realsyrup'), position: at(bottle.x, bottle.y, bottle.z), rotation: '0 -20 0', scale: grown(bottle.scale), contact: false, arrive: 'pop' },
+  // The plastic chair by the balcony's railing (the railing and the town are drawn by safetylife.js).
+  chair: { id: 'chair', model: need('realplasticchair'), position: at(balcony.chair.x, FLOOR, balcony.chair.z), rotation: `0 ${balcony.chair.turn} 0`, contact: false },
+  mop: { id: 'mop', model: need('realmop'), position: at(wet.mop.x, FLOOR, wet.mop.z), contact: false },
+  bucket: { id: 'bucket', model: need('realbucket'), position: at(wet.bucket.x, FLOOR, wet.bucket.z), scale: '1.3 1.3 1.3', contact: false },
 };
 
 const font = await loadFont();
 const tables = await loadTables();
-const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, { ...one, word: { ...one.word, y: one.word.y + FLOOR }, hindi: { ...one.hindi, y: one.hindi.y + FLOOR } })]));
+const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, one)]));
 
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
 const { steps, add: step } = stepsFor(LESSON, tables, old);
@@ -191,36 +172,44 @@ const objects = Object.values(THINGS);
 const titleKey = 'Title';
 for (const each of STEPS) {
   const key = each.act === 'hello' || each.act === 'bye' ? titleKey : each.act[0].toUpperCase() + each.act.slice(1);
-  const names = sign[each.where](key, each.word, each.hindi, each.colour);
+  const names = sign[each.where](key, each.word, each.hindi, SAFETY_COLOUR);
   for (const one of names) if (!objects.some((o) => o.id === one.id)) objects.push(one);
   step(each.say, each.length, { show: [...names.map((one) => one.id), ...each.things] });
 }
 
-const BUDGET = {
-  triangles: 150000,
-  distinctProps: 16,
-  why:
-    'A home is known by its things: the room itself (one model, about 29,000 triangles, with its kitchen, television wall and lamps), the door, a clock, the switchboard, the balcony\'s chair and pots, and the town\'s buildings beyond the balcony (five kinds, a few thousand each, throwing no shadow). ' +
-    'Each step adds one or two things: the ironing board, the low table and a knife, scissors or a bottle, or the wet-floor sign, mop and bucket. ' +
-    'Not in the checker\'s sum, because they are built and not placed: the boy and his mummy (about 6,000 triangles each), the red sign, the tick, the steam and the wet shine.',
+/**
+ * How wide a Hindi card is for each metre of its height: as wide as its words
+ * and a margin. Left to itself a card allows a full letter's width for every
+ * letter, and a short name sits lost in the middle of a long card. A letter
+ * counts one, a space and a mark that stands beside its letter (ा ि ी ॉ ो ौ)
+ * a little over half, a mark above or below nothing.
+ */
+const cardWide = (text) => {
+  let n = 0;
+  for (const c of text) n += /[\u093e\u093f\u0940\u0949\u094b\u094c]/.test(c) ? 0.55 : /[\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962\u0963]/.test(c) ? 0 : c === ' ' ? 0.6 : 1;
+  return 0.33 * n + 0.6;
 };
 
-// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
-// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
-for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
+// The names are painted wood on the wall, all alike: thin, still (a name that bobs is hard to read), and each Hindi card as wide as its own words.
+for (const o of objects) {
+  if (o.build === 'glyph') o.params.width = Math.round(o.params.height * cardWide(o.params.char) * 100) / 100;
+  if (o.build !== 'letter3d') continue;
+  o.params.depth = Math.max(0.03, Math.round(o.params.height * 16) / 100);
+  o.params.float = false;
+  o.params.drop = 0;
+}
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'Safe and unsafe at home, in the living room of a town flat with a balcony. "Hello kids!" first, under SAFE AT HOME, the boy and his mummy waving. ' +
-    'Then one danger a step, each the same way: the boy goes up to it, his hand goes out, a red "no" sign springs up over it, he steps back and shakes his head. ' +
-    'HOT IRON (mummy ironing, steam rising), SOCKET (the switchboard low on the wall), KNIFE, SCISSORS and MEDICINE (each on the low table; mummy comes and takes it), BALCONY (he puts a knee up to climb its wall). ' +
-    'WET FLOOR is the safe way itself: he walks slowly round the shining wet patch, under a green tick. Last, both wave under the tick: "Be careful, and stay safe at home!" ' +
+    'Safe and unsafe at home, in one warm corner of a home: a cream wall with a window, a wooden floor, a boy, his mummy and his teddy in a yellow helmet. "Hello kids!" first, under SAFE AT HOME. ' +
+    'Then one danger a step, and no sign ever covers it: the thing is big and in front and warns in its own way (heat, one small flash, a glint, a warm light behind it); the boy comes in with his hands behind his back and they stay there (a small child copies what is seen), he stops well short, steps back and shakes his head; the grown-up does what a grown-up does; and when it is done they smile (a smile laid over faces that cannot move). ' +
+    'HOT IRON (mummy ironing, waves of heat), SOCKET (near the wall: a plug point and one small flash; he goes back to his teddy), KNIFE (big on a blue cloth tipped up on the low table; mummy slices a tomato with it, her head down, and lays it down), SCISSORS (mummy puts them in the pot on the high shelf), MEDICINE (a bottle and a wrapped sweet; mummy pours one small spoonful and holds it to his lips), BALCONY (the teddy wobbles on a chair by the railing, the town far below; mummy pulls the chair away; he looks out with both feet down). ' +
+    'WET FLOOR is the safe way itself: he comes running, stops, and goes round the shining floor in tiny slow steps, arms out, eyes on the floor. Last, the teddy in his arms and mummy\'s hand on his head: "Be careful, and stay safe at home!" ' +
     'Covers the sheet\'s Nursery EVS "Safe and unsafe things at home" and LKG EVS "Safety at home". ' +
     `What happens on each step is \`acts\` ("${ACTS.join(' ')}"). Words, layout and the place come from tools/build/homesafety.js: change them there.`,
-  budget: BUDGET,
   objects,
   steps,
 };

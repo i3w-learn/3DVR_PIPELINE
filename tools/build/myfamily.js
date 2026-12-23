@@ -1,301 +1,285 @@
 #!/usr/bin/env node
 /**
- * Lay the "my family" lesson out in the family's sitting room.
+ * Lay the "my family" lesson out in Meena's courtyard.
  *
- *   node tools/build/myfamily.js     rewrites app/stages/familyroom.json
+ *   node tools/build/myfamily.js     rewrites app/stages/parivarangan.json
  *                                    and app/lessons/evs-nur-my-family.json
  *
- * Meena (the girl of the "myself" lesson) shows the class her family, at
- * home in their sitting room: "Hello kids! I am Meena. Come, meet my
- * family.", then ONE person at a time, each standing in their own place in
- * the room with who they are in solid letters over the sofa and in Hindi on
- * a card: her mother, her father, her grandmother, her grandfather, her
- * brother Raju, her big sister Rani, and the baby sitting on the sofa. Then
- * all of them together, where each has stood, as a family stands for a
- * photograph: the grown-ups at the back, the children and the baby in front.
+ * Meena shows the class her family, in the courtyard of her home (घर का
+ * आँगन): "Hello kids! I am Meena. Come, meet my family." She waves, the name
+ * of the lesson comes up over the door, the door opens and she steps aside.
+ * Then ONE person at a time, as the voice names them, comes out of the door
+ * and walks right up to the child, half as tall as the picture; their name
+ * comes up beside their head, in English and under it in Hindi; and each
+ * does one thing with Meena. Her mother has a plate of laddoos and a hug;
+ * her father lifts her high; her grandmother pats her head and gives her a
+ * sweet; her grandfather comes with his stick and reads her a story; her
+ * brother Raju runs out bouncing a ball and throws it to her; her big sister
+ * Rani comes from school with her bag and ruffles her hair. Each then goes
+ * to stand in a row at the left, smaller and a little paler, so the next
+ * has the front alone. The baby is carried out by his mother; his father
+ * brings his little sofa, and she sits him on it ("He is sitting on the
+ * sofa") and he claps. Then they all come together round him, the grown-ups
+ * behind and the children in front, a frame closes round them and a camera
+ * flashes: the family photograph. On "I love my family" a heart comes up
+ * beside the name of the lesson, and Meena steps out of the picture and
+ * holds her hand out to the child: "Who is in your family?"
  *
- * Each person is named in the place they stand in the family picture, so
- * the last step is the people the child has just met, in the same places,
- * all at once; and nothing moves between steps.
- *
- * The room is a real one (raw/realsittingroom, "Simple Modern Living Room"
- * by dylanheyes): its curved white sofa and its white rug are taken out and
- * its walls are a warm cream, and it is furnished here with a brown classic
- * sofa and two armchairs, a Persian rug, a clock and a plant. Its fourth
- * wall, behind the child, is open.
+ * The place is one plain warm page (app/src/builders/studio.js) with one
+ * small set on it, close to the child: a round floor of clay tiles raised
+ * like a low stage, a low strip of the house wall with a teal door under a
+ * round arch, and a tulsi in its pedestal. The set and what the family do
+ * are app/src/builders/parivarlife.js; the family themselves, all eight
+ * built by one hand, are parivar-folk.js; where everything stands, who they
+ * are and the second each thing happens at are parivar-plan.js, which this
+ * tool reads too, so a name is always beside the head it belongs to.
  *
  * The words are written HERE, in English and Hindi; Marathi and Odia come
  * from raw/translations/, as for every lesson. Steps 2, 3 and 6 say exactly
  * what the "myself" lesson says, so they are the same sentence in every
- * language.
+ * language. The voice was recorded once: what is said, and how long a step
+ * lasts, are as they were.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+import { ACTS, FOLK, NAMED, PARIVAR_COLOURS as INK, headOf, headSat, parivarPlan } from '../../app/src/builders/parivar-plan.js';
 import { letterHeight, loadFont, loadTables, SPACING, stepsFor } from '../lib/board.js';
-import { LIBRARY_FILE, ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at, n3 } from '../lib/shelf.js';
+import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
+import { at } from '../lib/shelf.js';
 
 const LESSON = 'evs-nur-my-family';
-const STAGE = 'familyroom';
+const STAGE = 'parivarangan';
 
-/* ------------------------------------------------------------- the room -- */
+const plan = parivarPlan();
+const { eye, floor, spots, times, sofa } = plan;
+const r3 = (v) => Number(v.toFixed(3));
 
-/**
- * All in the lesson's metres. The room (5.1 m across, 6.8 m deep, 2.9 m to
- * the ceiling) is moved so its floor is the ground, its side walls are
- * 2.55 m either side of the child and the inside of its front wall is
- * 2.28 m in front of the middle (`shift`); its open side is behind the
- * child, who sits 4 m from the front wall and looks at it, where the sofa is.
- */
-const ROOM = { front: -2.28, shift: { x: 0.55, y: -0.135, z: 0.9 } };
-// A little further back than it was first (1.7): the children stand in front, and from there their feet were under the teacher's bar on a flat screen.
-const CHILD = { z: 2.1, eye: 1.25 };
+/* ------------------------------------------------------------ the words -- */
 
-/** Where the sofa stands (its middle), against the front wall, and the height of its seat. */
-const SOFA_Z = ROOM.front + 0.462 + 0.05;
-const SEAT = 0.44;
-
-/**
- * Where the name hangs: in the air over the family, under the ceiling and
- * in front of the low lip of it that runs along the front wall (which hides
- * anything hung against that wall), high enough that nobody's head is in
- * front of its letters from where the child sits (the father's head, the
- * tallest, is 10° over the child's eyes; the bottom of the Hindi card 11°).
- */
-const WORD = { y: 2.42, z: -1.5, most: 0.3, widest: 2.4 };
-const HINDI = { y: 2.04, z: -1.5, height: 0.32 };
-
-/** Each name's colour: strong, none alike, none yellow (the Hindi card is yellow). */
+/** Each name's colour: strong, and none like the one before or after it. The Hindi on its card is in the same colour as the English over it. */
 const COLOURS = {
   family: '#7b2fb5',
-  meena: '#e8590c',
   mother: '#c2185b',
   father: '#1565c0',
   grandmother: '#00857a',
   grandfather: '#9c4a12',
   brother: '#12863a',
   sister: '#d42a20',
-  baby: '#5c6bc0',
+  baby: '#5c5fc4',
 };
-
-/**
- * The family, life size (the room is small, and in it they look the size
- * people are). Where each stands is their place in the family picture:
- * `x` right of the middle, `z` in the room. The baby sits in the middle of
- * the sofa; the grown-ups stand in front of the sofa, two at each end of
- * it, and the children in front of them, the same way, so that nobody
- * stands between the child and the baby.
- *
- * The mother and father breathe and shift their weight, with the movement
- * their models came with; the others cannot move of themselves, so each
- * rocks a very little from side to side, as someone standing and looking
- * about does.
- */
-const FAMILY = {
-  grandfather: { model: 'realturbanman', tall: 1.66, x: -1.6, z: -1.05 },
-  grandmother: { model: 'realgrandma', tall: 1.55, x: -0.82, z: -1.12 },
-  mother: { model: 'realwoman', tall: 1.6, x: 0.82, z: -1.12, clip: 'mixamo.com', clipSpeed: 0.8 },
-  father: { model: 'realman', tall: 1.72, x: 1.62, z: -1.05, clip: 'mixamo.com', clipSpeed: 0.8 },
-  sister: { model: 'realbigsister', tall: 1.25, x: -1.22, z: -0.5 },
-  brother: { model: 'realboy', tall: 1.12, x: -0.55, z: -0.42, face: 8 },
-  baby: { model: 'realsittingbaby', tall: 0.44, x: 0, y: SEAT, z: SOFA_Z + 0.08, still: true },
-  meena: { model: 'realgirlmid', tall: 1.02, x: 0.75, z: -0.45, face: -8 },
-};
-
-
-/* ------------------------------------------------------------ the words -- */
 
 const TITLE = { word: 'MY FAMILY', hindi: 'मेरा परिवार' };
 
-/** The steps: who is shown, the name over the sofa, what is said. */
+/** The steps: what happens (ACTS, in parivar-plan.js), the name that is hung, what is said. */
 const STEPS = [
   {
-    who: ['meena'], key: 'Family', word: TITLE.word, hindi: TITLE.hindi, colour: COLOURS.family, length: 9000,
+    key: 'Family', word: TITLE.word, hindi: TITLE.hindi, length: 9000,
     say: { en: 'Hello kids! I am Meena. Come, meet my family.', hi: 'नमस्ते बच्चो! मैं मीना हूँ। आओ, मेरे परिवार से मिलो।' },
   },
-  { who: ['mother'], key: 'Mother', word: 'MOTHER', hindi: 'माँ', length: 7000, say: { en: 'This is my mother.', hi: 'यह मेरी माँ हैं।' } },
-  { who: ['father'], key: 'Father', word: 'FATHER', hindi: 'पिता', length: 7000, say: { en: 'This is my father.', hi: 'यह मेरे पिता हैं।' } },
-  { who: ['grandmother'], key: 'Grandmother', word: 'GRANDMOTHER', hindi: 'दादी', length: 7000, say: { en: 'This is my grandmother.', hi: 'यह मेरी दादी हैं।' } },
-  { who: ['grandfather'], key: 'Grandfather', word: 'GRANDFATHER', hindi: 'दादा', length: 7000, say: { en: 'This is my grandfather.', hi: 'यह मेरे दादा हैं।' } },
-  { who: ['brother'], key: 'Brother', word: 'BROTHER', hindi: 'भाई', length: 7500, say: { en: 'This is my brother, Raju.', hi: 'यह मेरा भाई राजू है।' } },
-  { who: ['sister'], key: 'Sister', word: 'SISTER', hindi: 'बहन', length: 8000, say: { en: 'This is my big sister, Rani.', hi: 'यह मेरी बड़ी बहन रानी है।' } },
+  { key: 'Mother', word: 'MOTHER', hindi: 'माँ', length: 7000, say: { en: 'This is my mother.', hi: 'यह मेरी माँ हैं।' } },
+  { key: 'Father', word: 'FATHER', hindi: 'पिता', length: 7000, say: { en: 'This is my father.', hi: 'यह मेरे पिता हैं।' } },
+  { key: 'Grandmother', word: 'GRANDMOTHER', hindi: 'दादी', length: 7000, say: { en: 'This is my grandmother.', hi: 'यह मेरी दादी हैं।' } },
+  { key: 'Grandfather', word: 'GRANDFATHER', hindi: 'दादा', length: 7000, say: { en: 'This is my grandfather.', hi: 'यह मेरे दादा हैं।' } },
+  { key: 'Brother', word: 'BROTHER', hindi: 'भाई', length: 7500, say: { en: 'This is my brother, Raju.', hi: 'यह मेरा भाई राजू है।' } },
+  { key: 'Sister', word: 'SISTER', hindi: 'बहन', length: 8000, say: { en: 'This is my big sister, Rani.', hi: 'यह मेरी बड़ी बहन रानी है।' } },
   {
-    who: ['baby'], key: 'Baby', word: 'BABY', hindi: 'मुन्ना', length: 9000,
+    key: 'Baby', word: 'BABY', hindi: 'मुन्ना', length: 9000,
     say: { en: 'This is our baby. He is sitting on the sofa.', hi: 'यह हमारा मुन्ना है। वह सोफ़े पर बैठा है।' },
   },
   {
-    who: 'all', key: 'Family', length: 9000,
+    key: 'FamilyAll', length: 9000,
     say: { en: 'This is my family. We all live together.', hi: 'यह मेरा परिवार है। हम सब साथ रहते हैं।' },
   },
   {
-    who: 'all', key: 'Family', length: 10000,
+    key: 'FamilyAll', length: 10000,
     say: { en: 'I love my family. Who is in your family?', hi: 'मुझे अपने परिवार से बहुत प्यार है। तुम्हारे परिवार में कौन-कौन है?' },
   },
 ];
+if (STEPS.length !== ACTS.length) throw new Error('A step for every act in parivar-plan.js, and an act for every step.');
 
 /* ------------------------------------------------------------ the place -- */
 
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
-const need = (id) => { if (!library[id]) throw new Error(`${id} is not in the library`); return library[id]; };
+const font = await loadFont();
+const tables = await loadTables();
 
-const props = [
-  {
-    model: 'realsittingroom', position: at(ROOM.shift.x, ROOM.shift.y, ROOM.shift.z), contact: false, castShadow: false,
-    _comment: 'The room: cream walls, a pale wooden floor, a wide window with wooden bars on the child\'s left, a door on the right, a recess with a picture of mountains in the front wall, a plant in a pot. Open behind the child. It throws no shadow of its own, so the sun comes in as if through the window wall and every person has a clear shadow on the floor.',
-  },
-  {
-    model: 'realrug', position: at(0, 0.006, -1.15), rotation: '0 90 0', scale: '1.55 1 1.7', contact: false, castShadow: false,
-    _comment: 'A Persian rug under the whole family.',
-  },
-  {
-    model: 'realsofa', position: at(0, 0, SOFA_Z), contact: false,
-    _comment: 'The brown sofa against the front wall, behind the grown-ups; the baby sits in the middle of it.',
-  },
-  {
-    model: 'realarmchair', position: at(-1.95, 0, -1.95), rotation: '0 38 0', contact: false,
-    _comment: 'One armchair, at the window end of the sofa; at the other end is the room\'s own plant.',
-  },
-  { model: 'realclock', position: at(-1.9, 1.95, ROOM.front + 0.03), contact: false, castShadow: false },
-  // The town outside: blocks of flats (no shop: shop fronts carry names) seen through the window on the left and past the open side behind the child.
-  { model: 'realflatsfive', position: at(-17, 0, -1), rotation: '0 90 0', contact: false, castShadow: false },
-  { model: 'realflatsnine', position: at(-14, 0, 12), rotation: '0 90 0', contact: false, castShadow: false },
-  { model: 'realflatsnine', position: at(-19, 0, -14), rotation: '0 90 0', contact: false, castShadow: false },
-  { model: 'realflatsfive', position: at(2, 0, 21), rotation: '0 180 0', contact: false, castShadow: false },
-];
-for (const prop of props) need(prop.model);
+/** How wide a word is, in metres, in letters `tall` metres high. */
+const wide = (text, tall) => tall / letterHeight(font, text, Infinity, 1);
+/** How wide a Hindi word is (as app/src/builders/glyph.js makes it), in a box `tall` high. */
+const hindiWide = (text, tall) => {
+  const glyphs = [...text].filter((c) => !/[ँऺ-ॏॕ-ॗॢॣ़]/.test(c)).length || 1;
+  return glyphs === 1 ? tall : tall * (0.54 * glyphs + 0.4);
+};
+/** The space between two English words on a card, in letter heights. */
+const SPACE = 0.5;
+const across = (word, tall) => word.split(' ').reduce((sum, text) => sum + wide(text, tall), 0) + SPACE * tall * (word.split(' ').length - 1);
+
+/**
+ * ONE card for all eight names, the name of the lesson among them. Its
+ * sizes here are for a card 2.25 m away, where a grown-up being named
+ * stands; a card nearer or further is made smaller or bigger by as much, so
+ * that all eight look the same size to the child. The English letters are
+ * as tall as lets the longest word (GRANDMOTHER) on; the Hindi under them
+ * is much bigger; the card is as wide as the widest of all sixteen words.
+ */
+const AT = 2.25;
+const CARD = { letter: 0.088, hindi: 0.33, pad: 0.042, edge: 0.05, rim: 0.02 };
+CARD.wide = r3(Math.max(...STEPS.filter((each) => each.word).flatMap((each) => [across(each.word, CARD.letter) + CARD.edge * 2, hindiWide(each.hindi, CARD.hindi) * 0.86])));
+CARD.tall = r3(CARD.pad * 2 + CARD.hindi * 0.84 + CARD.letter);
+/** How far the near edge of a card is from the middle of the head it is beside: clear of the head, and of the doorway behind it. */
+CARD.gap = 0.36;
+
+/**
+ * The name of the lesson: over the door, on the plain page above the arch,
+ * so it is in the same place when Meena is alone under it on the first step
+ * and when the family stand under it for their picture on the last two.
+ * Its foot is just over the top of the picture's frame.
+ */
+const TITLE_AT = { z: -3.9, foot: 2.5 };
+TITLE_AT.k = -TITLE_AT.z / AT;
+/** The heart of the last step: beside the card, level with it. */
+const HEART = { size: 0.6, x: r3((CARD.wide / 2) * TITLE_AT.k + 0.46), y: r3(TITLE_AT.foot + (CARD.tall / 2) * TITLE_AT.k), z: TITLE_AT.z };
 
 const stage = {
   id: STAGE,
   _comment:
-    'The family\'s sitting room in a town house, for the "my family" lesson: cream walls, a pale wooden floor, a wide window on the child\'s left with the sun coming in, a door on the right, a recess with a picture of mountains in the front wall; a brown classic sofa against that wall with an armchair at each end, a Persian rug, a clock and a plant. The child sits near the open fourth wall and looks at the sofa. ' +
-    'Laid out by tools/build/myfamily.js (node tools/build/myfamily.js): change it there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.34, turn: 5, _comment: 'Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark.' },
-  ground: { color: 'paving_color.jpg', normal: 'paving_normal.jpg', rough: 'paving_rough.jpg', ao: 'paving_ao.jpg', repeat: 40 },
+    'Meena\'s courtyard (घर का आँगन), for the "my family" lesson: one plain warm page with one small set on it, close to the child. A round floor of clay tiles raised like a low stage, a low strip of the house wall along the back of it with a teal door under a round clay arch, and a tulsi in its pedestal at the right end. ' +
+    'The set, the family (built figures: app/src/builders/parivar-folk.js) and what they do on each step are `parivarlife` (app/src/builders/parivarlife.js); `acts` is what happens, in step order. Where everything stands is `parivarPlan` in app/src/builders/parivar-plan.js. ' +
+    'WRITTEN BY tools/build/myfamily.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.75, _comment: 'Kept only for its light: the page hides it.' },
   sun: {
-    position: '-11.8 11.7 7', color: '#fff3e0', intensity: 2.2,
-    _comment: 'From the window side, the child\'s left, and a little behind them: each person throws a clear dark shadow to the right and away, and the side of them the child sees is lit.',
+    position: '-5 9 8', color: '#fff4e2', intensity: 2.1,
+    _comment: 'To the left of the child and behind them: the front of everyone is in the light, and their shadows fall back and to the right.',
   },
-  light: { sky: '#f2ebe2', ground: '#c9a27f', intensity: 0.3, _comment: 'A little more soft light than outdoors: cream walls and a pale floor throw light back.' },
-  fog: { color: '#e2dccf', near: 60, far: 200 },
+  light: { sky: '#fff7ec', ground: '#ffd2a6', intensity: 0.35 },
   shadows: true,
-  shadow: { extent: 6, mapSize: 3072, centre: '0 0 -1', contactLift: 0.02, _comment: 'The box is the room and no more, so a shadow is drawn sharp.' },
-  start: { position: at(0, CHILD.eye, CHILD.z), facing: 0 },
-  props,
+  shadow: { extent: 9, mapSize: 3072, centre: '0 0 -3.1', contact: 0.3, _comment: 'The box is the courtyard and no more, so a shadow is drawn sharp.' },
+  start: { position: at(eye.x, eye.y, eye.z), facing: 0 },
+  props: [
+    {
+      build: 'studio', position: '0 0 0', contact: false, castShadow: false,
+      params: { color: INK.page, shade: '#8a4a1c', strength: 0.42 },
+      _comment: 'The page: one warm colour all round, overhead and underfoot.',
+    },
+    {
+      build: 'parivarlife', position: '0 0 0', contact: false,
+      params: { acts: ACTS.join(' '), heart: at(HEART.x, HEART.y, HEART.z), heartSize: HEART.size },
+      _comment: 'The courtyard, the family and what they do on each step.',
+    },
+  ],
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /* ----------------------------------------------------------- the lesson -- */
 
-const font = await loadFont();
-const tables = await loadTables();
+/** As good as not there: a thing that has not come yet. */
+const TINY = 0.001;
+/** Long after any step has ended. */
+const ALWAYS = 120;
 
 /**
- * A name in solid letters over the sofa, and its Hindi on a card under it.
- * The letters draw no space, so a name of two words ("MY FAMILY") is two
- * rows of letters side by side, half a letter's height apart.
+ * Not there until second `t` of each step that shows it; then it grows, a
+ * little too big, and settles.
  */
-const GAP = 0.5;
-function sign(key, word, hindi, color) {
-  const wide = (text) => 1 / letterHeight(font, text, Infinity, 1);
+function later(object, t) {
+  const here = object.position.split(' ').map(Number);
+  const place = (when, size) => ({ t: r3(when), at: here, yaw: 0, size, stop: true });
+  const from = Math.max(0.05, t);
+  return { ...object, perform: { exact: true, path: [place(0, TINY), place(from, TINY), place(from + 0.24, 1.12), place(from + 0.4, 1), place(ALWAYS, 1)] } };
+}
+
+/**
+ * A name: one white card with the English on it in solid letters and the
+ * Hindi under it, bigger, both in one colour, as the names of every other
+ * lesson are (English over Hindi). The middle of the card is at `x`,
+ * `middle` high, `z`; `k` is how much bigger than the card of 2.25 m it is
+ * made, for being further away. A card of its own, so a name reads the same
+ * over the plain page or the wall; behind it, showing all round it, an edge
+ * of the name's own colour. The letters draw no space, so a name of
+ * two words ("MY FAMILY") is two rows of letters side by side.
+ */
+function sign(key, word, hindi, color, [x, z], middle, k) {
   const words = word.split(' ');
-  const perMetre = words.reduce((sum, text) => sum + wide(text), 0) + GAP * (words.length - 1);
-  const height = Math.min(WORD.most, Math.floor((WORD.widest / perMetre) * 100) / 100);
-  let left = -(perMetre * height) / 2;
+  const height = r3(CARD.letter * k), box = r3(CARD.hindi * k), pad = CARD.pad * k;
+  const foot = r3(middle - (CARD.tall * k) / 2);
+  // The Hindi's ink is from about 0.2 of its box (a matra hung under a letter) to 0.96 of it (one over the line):
+  // it sits down into the air under it, and the English stands a clear gap over the top of it.
+  const hindiFoot = r3(foot + pad - box * 0.22);
+  const lettersFoot = r3(hindiFoot + box * 1.06);
+  let left = x - across(word, height) / 2;
   const letters = words.map((text, i) => {
-    const width = wide(text) * height;
-    const middle = left + width / 2;
-    left += width + GAP * height;
+    const width = wide(text, height);
+    const middleX = left + width / 2;
+    left += width + SPACE * height;
     return {
       id: `word${key}${i === words.length - 1 ? '' : `Part${i + 1}`}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char: text, height, depth: 0.12, drop: 2, color, float: true, shadow: false, spacing: SPACING },
-      position: at(middle, WORD.y, WORD.z),
+      params: { char: text, height, depth: r3(Math.max(0.016, height * 0.2)), drop: 0, color, float: false, shadow: false, spacing: SPACING },
+      position: at(r3(middleX), lettersFoot, r3(z + 0.012 * k)),
     };
   });
+  const rim = CARD.rim * k;
   return [
+    // Behind the card and a little bigger all round: an edge of the name's own colour, which is the colour its owner wears.
+    { id: `edge${key}`, build: 'glyph', contact: false, castShadow: false, params: { char: ' ', height: r3(CARD.tall * k + rim * 2), width: r3(CARD.wide * k + rim * 2), card: color }, position: at(r3(x), r3(foot - rim), r3(z - 0.008 * k)) },
+    { id: `card${key}`, build: 'glyph', contact: false, castShadow: false, params: { char: ' ', height: r3(CARD.tall * k), width: r3(CARD.wide * k), card: INK.card }, position: at(r3(x), foot, r3(z)) },
+    { id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false, params: { char: hindi, height: box, ink: color, bare: true }, position: at(r3(x), hindiFoot, r3(z + 0.014 * k)) },
     ...letters,
-    {
-      id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-      params: { char: hindi, height: HINDI.height, card: '#fff3b0' },
-      position: at(0, HINDI.y, HINDI.z),
-      arrive: 'pop',
-    },
   ];
 }
 
-/** One person, standing (or sitting) in their place, life size, facing the child. */
-function person(id) {
-  const who = FAMILY[id];
-  const size = need(who.model);
-  const grown = Number(n3(who.tall / size.height));
-  // Turned to face the child where they sit, and then by the person's own `face`.
-  const towards = Math.round((Math.atan2(-who.x, CHILD.z - who.z) * 180) / Math.PI) + (who.face ?? 0);
-  const object = {
-    id, model: who.model,
-    position: at(who.x, who.y ?? 0.012, who.z),
-    scale: at(grown, grown, grown),
-    arrive: 'pop',
-  };
-  if (towards) object.rotation = `0 ${towards} 0`;
-  if (who.clip) {
-    object.clip = who.clip;
-    if (who.clipSpeed) object.clipSpeed = who.clipSpeed;
-  } else if (!who.still) {
-    object.turn = { period: 11, swing: 10 };
-  }
-  return object;
+/**
+ * The name of the one at the front: BESIDE their head, on the child's right
+ * of it, level with it, and a little behind it. That side of the picture
+ * is kept for it: nobody waits there, and the doorway is not behind it.
+ */
+function nameBeside(key, word, hindi, color, [x, z], head) {
+  const k = Math.hypot(x - eye.x, z - eye.z) / AT;
+  return sign(key, word, hindi, color, [x + (CARD.gap + CARD.wide / 2) * k, z - 0.05], head, k);
 }
 
+/** A name comes up card first, then the English on it, then the Hindi: three beats, however many words the English is. */
+const rises = (one) => (/^(card|edge)/.test(one.id) ? 0 : /^word/.test(one.id) ? 0.12 : 0.24);
+
 const objects = [];
-const signs = {};
-for (const each of STEPS) {
-  if (!each.word || signs[each.key]) continue;
-  signs[each.key] = sign(each.key, each.word, each.hindi, each.colour ?? COLOURS[each.key.toLowerCase()]);
-  objects.push(...signs[each.key]);
-}
-for (const id of Object.keys(FAMILY)) objects.push(person(id));
+const shown = [];
+STEPS.forEach((each, i) => {
+  const act = ACTS[i];
+  const who = Object.keys(NAMED).find((name) => NAMED[name] === i + 1);
+  const title = () => sign(each.key, TITLE.word, TITLE.hindi, COLOURS.family, [0, TITLE_AT.z], TITLE_AT.foot + (CARD.tall / 2) * TITLE_AT.k, TITLE_AT.k);
+  let made;
+  if (act === 'hello') {
+    made = title().map((one) => later(one, times.hello.title + rises(one)));
+  } else if (act === 'family') {
+    // The same name, there from the first moment: the family comes together under it.
+    made = title();
+  } else if (act === 'love') {
+    made = null;
+  } else if (who === 'baby') {
+    made = nameBeside(each.key, each.word, each.hindi, COLOURS.baby, [spots.sofa[0], spots.sofa[1] + 0.04], floor + sofa.seat + headSat(FOLK.baby)).map((one) => later(one, times.named.baby + rises(one)));
+  } else {
+    made = nameBeside(each.key, each.word, each.hindi, COLOURS[who], spots.front[who], floor + headOf(FOLK[who])).map((one) => later(one, times.named[who] + rises(one)));
+  }
+  if (made) objects.push(...made);
+  shown.push((made ?? objects.filter((one) => /FamilyAll/.test(one.id))).map((one) => one.id));
+});
 
 const file = lessonFile(LESSON);
 const old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null);
 const { steps, add: step } = stepsFor(LESSON, tables, old);
-const everyone = Object.keys(FAMILY);
-for (const each of STEPS) {
-  const who = each.who === 'all' ? everyone : each.who;
-  step(each.say, each.length, { show: [...signs[each.key].map((made) => made.id), ...who] });
-}
-
-/**
- * Eight people and a room. Each person is placed once, so the checker counts
- * no one twice; but a room is its furniture, and it holds seven models where
- * a place is allowed four.
- */
-const BUDGET = {
-  triangles: 330000,
-  drawCalls: 120,
-  distinctProps: 7,
-  why:
-    'Eight people (two of them with a moving skeleton) and a furnished room: the room itself, a sofa, an armchair, a rug and a clock, and two plain blocks of flats seen through the window and past the open side, so the room is in a town and not on an empty plain. ' +
-    'Each person is placed once and kept in their place for the family picture of the last steps, so nobody is counted twice; ' +
-    'the checker counts every one of them at once and twice over for the sun\'s shadows, but a step before the last two shows one person. ' +
-    'A sitting room with a sofa, chairs and a rug is what makes it a home and not a box.',
-};
-
-// Thin letters: the shared helper's depth was made for big names twenty steps off; on a name this
-// small and this near, letters as deep as they are tall read as a row of slabs seen from below.
-for (const o of objects) if (o.build === 'letter3d') o.params.depth = Math.min(o.params.depth, Math.max(0.04, Math.round(o.params.height * 28) / 100));
+STEPS.forEach((each, i) => step(each.say, each.length, { show: shown[i] }));
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'Meena (the girl of the "myself" lesson) shows the class her family in their sitting room. "Hello kids! I am Meena. Come, meet my family." first, Meena alone under MY FAMILY. ' +
-    'Then one person at a time, each in their own place in the room, with who they are over the sofa in solid letters and in Hindi on a card: mother, father, grandmother (दादी), grandfather (दादा), brother Raju, big sister Rani, and the baby sitting in the middle of the sofa. ' +
-    'Then everyone together where each stood, as a family stands for a photograph, for the last two steps. Everyone is life size. ' +
-    'The grandmother is a scan whose arms were brought down (tools/build/grandma.js); the baby was sat down (tools/build/sittingbaby.js). ' +
+    'Meena shows the class her family in the courtyard of her home, on one plain warm page: a round floor of clay tiles raised like a low stage, a low strip of the house wall with a teal door, a tulsi in its pedestal. ' +
+    '"Hello kids! I am Meena. Come, meet my family.": she waves, MY FAMILY (मेरा परिवार) comes up over the door, the door opens and she steps aside. Then one person at a time comes out of the door as the voice names them and walks right up to the child; their name comes up beside their head on one white card, in English and under it, bigger, in Hindi; and each does one thing with Meena: ' +
+    'mother (माँ) has a plate of laddoos and a hug, father (पिता) lifts her high, grandmother (दादी) pats her head and gives her a sweet, grandfather (दादा) comes with his stick and reads her a story, brother Raju (भाई) runs out bouncing a ball and throws it to her, big sister Rani (बहन) comes with her school bag and ruffles her hair; each then goes to a row at the left, a little paler. The baby (मुन्ना) is carried out by his mother, his father brings his little sofa, she sits him on it and he claps. ' +
+    'On the last two steps they all come together round him, the grown-ups behind and the children in front, a frame closes round them and a camera flashes; a heart comes up on "I love my family", and Meena steps out of the picture and holds her hand out to the child. ' +
+    'The courtyard and what the family do are `parivarlife` in the place (app/src/builders/parivarlife.js, with parivar-plan.js); the family are eight built figures in one style (parivar-folk.js); the lesson\'s own objects are only the names, all one size. ' +
     'Steps 2, 3 and 6 are the same sentences as in eng-lkg-myself. Words and layout both come from tools/build/myfamily.js: change them there.',
-  budget: BUDGET,
   objects,
   steps,
 };

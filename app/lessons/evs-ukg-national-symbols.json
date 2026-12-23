@@ -1,14 +1,8 @@
 {
   "id": "evs-ukg-national-symbols",
   "template": "identify",
-  "stage": "paradeground",
-  "notes": "The national symbols, on the ground of a school on the morning of Republic Day. The national flag flies from a tall mast in the middle of the ground the whole lesson: it is the place's own (app/stages/paradeground.json). \"Hello kids!\" first, under the flag; then the flag is named (FLAG, तिरंगा); then one symbol at a time stands on the earth in front of the child with its name over it in solid letters and in Hindi: the tiger (lying down, calm), the peacock, the lotus (floating in a wooden bowl of water), the mango (on a low stool, much larger than life) and the banyan (a great tree to the left); and at the end JAI HIND under the flag. The peacock is the drawn one, as before: the three made peacocks in the library are a trial Manas has not yet chosen from. Every sentence after the greeting is the old one. Words and layout both come from tools/build/symbols.js: change them there.",
-  "budget": {
-    "triangles": 330000,
-    "drawCalls": 170,
-    "distinctProps": 9,
-    "why": "The checker counts everything the lesson places at once, and twice over because the ground has sun shadows; a step shows one thing and its name. Nine models stand round the ground (mango trees and the far trees, fence, the pots at the foot of the mast, the dais, its microphone and loudspeakers, the chairs) where a place is allowed four: a school ground on Republic Day is its mast, its dais and its chairs, and with four it is an empty field. All are small: the heaviest is a pot plant."
-  },
+  "stage": "prateekmanch",
+  "notes": "The national symbols, on a plain cream page with one low round stand, as a thing is shown on in a museum. \"Hello kids!\" first, under NATIONAL SYMBOLS (राष्ट्रीय प्रतीक), while five small symbols come up along the stand one by one. Then one symbol at a time, big and close, with its name over it in solid letters and in Hindi, each doing the one thing it is known by: the national flag goes up its pole and flies in the wind (its name stands beside the pole, never over the flag); the tiger walks a few steps along the stand, stops and roars when the voice is done; the peacock lifts his train, spreads the fan and turns to the child; the lotus opens on a little pond, one petal at a time; a cheek comes away from the ripe mango and shows the inside; and the roots that hang from the banyan grow down to the ground. At the end all of them stand in a row with the flag flying over them; at \"we stand up straight\" each draws itself up, and at \"Jai Hind!\" JAI HIND comes in beside the pole. The flag is drawn exactly: three equal bands, saffron over white over green, the navy Ashoka Chakra with 24 spokes in the middle, 3 wide to 2 high, the pole on the left. Nothing is ever higher than it or in front of it. Every sentence is the one the lesson had. Words and layout come from tools/build/symbols.js and the things from app/src/builders/prateek.js: change them there.",
   "objects": [
     {
       "id": "wordTitle1",
@@ -17,15 +11,15 @@
       "castShadow": false,
       "params": {
         "char": "NATIONAL",
-        "height": 0.76,
-        "depth": 0.23,
-        "drop": 3,
-        "color": "#1a3a9c",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.07,
+        "color": "#1f3b8f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "drop": 2.2
       },
-      "position": "0 3.12 -6.6"
+      "position": "0 2.03 -1.9"
     },
     {
       "id": "wordTitle2",
@@ -34,15 +28,15 @@
       "castShadow": false,
       "params": {
         "char": "SYMBOLS",
-        "height": 0.76,
-        "depth": 0.23,
-        "drop": 3,
-        "color": "#1a3a9c",
-        "float": true,
+        "height": 0.24,
+        "depth": 0.07,
+        "color": "#1f3b8f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "drop": 2.2
       },
-      "position": "0 2 -6.6"
+      "position": "0 1.7 -1.9"
     },
     {
       "id": "hindiTitle",
@@ -51,28 +45,363 @@
       "castShadow": false,
       "params": {
         "char": "राष्ट्रीय प्रतीक",
-        "height": 0.58,
-        "card": "#fff3b0"
+        "height": 0.17,
+        "card": "#ffe694",
+        "ink": "#3b2a1c"
       },
-      "position": "0 1.3 -6.6",
+      "position": "0 1.45 -1.9",
       "arrive": "pop"
     },
     {
-      "id": "wordFlag",
+      "id": "helloTiger",
+      "model": "realtiger",
+      "contact": false,
+      "scale": "0.3 0.3 0.3",
+      "position": "-1.06 0.56 -1.82",
+      "rotation": "0 52 0",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 52,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.4,
+            "at": [
+              -1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 52,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.72,
+            "at": [
+              -1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 52,
+            "size": 1.08
+          },
+          {
+            "t": 3.9,
+            "at": [
+              -1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 52,
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "moves": {
+          "stand": {
+            "clip": "Walk",
+            "from": 0.6,
+            "to": 0.6
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "helloPeacock",
+      "build": "mayur",
+      "contact": false,
+      "params": {
+        "turnTo": 6
+      },
+      "position": "-0.54 0.56 -1.938",
+      "scale": "0.4 0.4 0.4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.54,
+              0.56,
+              -1.938
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.15,
+            "at": [
+              -0.54,
+              0.56,
+              -1.938
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.47,
+            "at": [
+              -0.54,
+              0.56,
+              -1.938
+            ],
+            "yaw": 0,
+            "size": 1.08
+          },
+          {
+            "t": 4.65,
+            "at": [
+              -0.54,
+              0.56,
+              -1.938
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "helloLotus",
+      "build": "kamal",
+      "contact": false,
+      "params": {
+        "petal": 0.68,
+        "wide": 1,
+        "deep": 0.62
+      },
+      "position": "0 0.56 -1.98",
+      "scale": "0.32 0.32 0.32",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.56,
+              -1.98
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.9,
+            "at": [
+              0,
+              0.56,
+              -1.98
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 5.22,
+            "at": [
+              0,
+              0.56,
+              -1.98
+            ],
+            "yaw": 0,
+            "size": 1.08
+          },
+          {
+            "t": 5.4,
+            "at": [
+              0,
+              0.56,
+              -1.98
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "helloMango",
+      "build": "aam",
+      "contact": false,
+      "params": {
+        "tall": 0.72
+      },
+      "position": "0.5 0.56 -1.944",
+      "scale": "0.46 0.46 0.46",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.5,
+              0.56,
+              -1.944
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 5.65,
+            "at": [
+              0.5,
+              0.56,
+              -1.944
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 5.97,
+            "at": [
+              0.5,
+              0.56,
+              -1.944
+            ],
+            "yaw": 0,
+            "size": 1.08
+          },
+          {
+            "t": 6.15,
+            "at": [
+              0.5,
+              0.56,
+              -1.944
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "helloBanyan",
+      "build": "bargad",
+      "contact": false,
+      "params": {},
+      "position": "1.06 0.56 -1.82",
+      "scale": "0.3 0.3 0.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 6.72,
+            "at": [
+              1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 0,
+            "size": 1.08
+          },
+          {
+            "t": 6.9,
+            "at": [
+              1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "flag",
+      "build": "tiranga",
+      "contact": false,
+      "params": {
+        "pole": 1.7,
+        "wide": 1.5,
+        "step": 2,
+        "riseAt": 0.6,
+        "riseFor": 2.9,
+        "low": 0.2
+      },
+      "position": "-0.12 0.56 -2"
+    },
+    {
+      "id": "wordFlag1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NATIONAL",
+        "height": 0.13,
+        "depth": 0.04,
+        "color": "#1f3b8f",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "drop": 0,
+        "slide": -1.2
+      },
+      "position": "-0.84 1.77 -2"
+    },
+    {
+      "id": "wordFlag2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "FLAG",
-        "height": 0.95,
-        "depth": 0.29,
-        "drop": 3,
-        "color": "#1a3a9c",
-        "float": true,
+        "height": 0.27,
+        "depth": 0.08,
+        "color": "#1f3b8f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "drop": 0,
+        "slide": -1.2
       },
-      "position": "0 3.36 -9.2"
+      "position": "-0.84 1.41 -2"
     },
     {
       "id": "hindiFlag",
@@ -80,12 +409,137 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "तिरंगा",
-        "height": 0.68,
-        "card": "#fff3b0"
+        "char": "राष्ट्रीय ध्वज",
+        "height": 0.17,
+        "card": "#ffe694",
+        "ink": "#3b2a1c"
       },
-      "position": "0 2.5 -9.2",
+      "position": "-0.84 1.16 -2",
       "arrive": "pop"
+    },
+    {
+      "id": "tiger",
+      "model": "realtiger",
+      "contact": false,
+      "scale": "0.779 0.779 0.779",
+      "sound": "bigroar.mp3",
+      "position": "0.14 0.56 -1.9",
+      "rotation": "0 58 0",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "walk": {
+            "clip": "Walk",
+            "stride": 1.17
+          },
+          "stand": {
+            "clip": "Walk",
+            "from": 0.6,
+            "to": 0.6
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "walk"
+          },
+          {
+            "t": 2.9,
+            "move": "stand",
+            "fade": 0.3
+          }
+        ],
+        "walked": 1.053,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.38,
+              0.56,
+              -2.04
+            ],
+            "yaw": 84,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              0.14,
+              0.56,
+              -1.9
+            ],
+            "yaw": 58,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 4.55,
+            "at": [
+              0.14,
+              0.56,
+              -1.9
+            ],
+            "yaw": 58,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 4.9,
+            "at": [
+              0.14,
+              0.56,
+              -1.9
+            ],
+            "yaw": 58,
+            "size": 1.035,
+            "squash": 1.02
+          },
+          {
+            "t": 5.5,
+            "at": [
+              0.14,
+              0.56,
+              -1.9
+            ],
+            "yaw": 58,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 6.7,
+            "at": [
+              0.14,
+              0.56,
+              -1.9
+            ],
+            "yaw": 58,
+            "size": 1,
+            "squash": 1.012
+          },
+          {
+            "t": 7.9,
+            "at": [
+              0.14,
+              0.56,
+              -1.9
+            ],
+            "yaw": 58,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          }
+        ],
+        "loop": [
+          5.5,
+          7.9
+        ],
+        "calls": 4.6
+      }
     },
     {
       "id": "wordTiger",
@@ -94,15 +548,15 @@
       "castShadow": false,
       "params": {
         "char": "TIGER",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#c2410c",
-        "float": true,
+        "height": 0.24,
+        "depth": 0.07,
+        "color": "#e2670f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "drop": 2.2
       },
-      "position": "0 1.55 -4"
+      "position": "0 2.11 -1.9"
     },
     {
       "id": "hindiTiger",
@@ -111,24 +565,23 @@
       "castShadow": false,
       "params": {
         "char": "बाघ",
-        "height": 0.46,
-        "card": "#fff3b0"
+        "height": 0.17,
+        "card": "#ffe694",
+        "ink": "#3b2a1c"
       },
-      "position": "0 0.96 -4",
+      "position": "0 1.86 -1.9",
       "arrive": "pop"
     },
     {
-      "id": "tiger",
-      "model": "realtiger",
-      "position": "0 0 -3.7",
-      "rotation": "0 62 0",
-      "scale": "0.99 0.99 0.99",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 22
+      "id": "peacock",
+      "build": "mayur",
+      "contact": false,
+      "params": {
+        "step": 4,
+        "openAt": 0.7
       },
-      "clip": "Idle_Lie Prone"
+      "position": "0 0.56 -1.98",
+      "scale": "0.97 0.97 0.97"
     },
     {
       "id": "wordPeacock",
@@ -137,15 +590,15 @@
       "castShadow": false,
       "params": {
         "char": "PEACOCK",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#0b6fb8",
-        "float": true,
+        "height": 0.24,
+        "depth": 0.07,
+        "color": "#0b78b8",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "drop": 2.2
       },
-      "position": "0 2.18 -4"
+      "position": "0 2.11 -1.9"
     },
     {
       "id": "hindiPeacock",
@@ -154,20 +607,25 @@
       "castShadow": false,
       "params": {
         "char": "मोर",
-        "height": 0.46,
-        "card": "#fff3b0"
+        "height": 0.17,
+        "card": "#ffe694",
+        "ink": "#3b2a1c"
       },
-      "position": "0 1.59 -4",
+      "position": "0 1.86 -1.9",
       "arrive": "pop"
     },
     {
-      "id": "peacock",
-      "build": "peacock",
+      "id": "lotus",
+      "build": "kamal",
+      "contact": false,
       "params": {
-        "height": 1.35
+        "step": 5,
+        "openAt": 0.8,
+        "petal": 0.68,
+        "wide": 1,
+        "deep": 0.62
       },
-      "position": "0 0 -3.7",
-      "arrive": "pop"
+      "position": "0 0.56 -1.88"
     },
     {
       "id": "wordLotus",
@@ -176,15 +634,15 @@
       "castShadow": false,
       "params": {
         "char": "LOTUS",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "height": 0.24,
+        "depth": 0.07,
+        "color": "#dd3f7f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "drop": 2.2
       },
-      "position": "0 1.778 -4"
+      "position": "0 2.11 -1.9"
     },
     {
       "id": "hindiLotus",
@@ -193,43 +651,23 @@
       "castShadow": false,
       "params": {
         "char": "कमल",
-        "height": 0.46,
-        "card": "#fff3b0"
+        "height": 0.17,
+        "card": "#ffe694",
+        "ink": "#3b2a1c"
       },
-      "position": "0 1.188 -4",
+      "position": "0 1.86 -1.9",
       "arrive": "pop"
     },
     {
-      "id": "lotusBowl",
-      "model": "realbowl",
-      "position": "0 0 -3.7",
-      "rotation": "0 0 0",
-      "scale": "10 10 10",
-      "arrive": "pop"
-    },
-    {
-      "id": "lotusWater",
-      "build": "watertop",
+      "id": "mango",
+      "build": "aam",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "radius": 0.65,
-        "color": "#2f7fb8",
-        "opacity": 0.92
+        "step": 6,
+        "cutAt": 3.7,
+        "tall": 0.72
       },
-      "position": "0 0.56 -3.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "lotus",
-      "model": "reallotus",
-      "position": "0 0.588 -3.7",
-      "rotation": "0 0 0",
-      "scale": "2.34 2.34 2.34",
-      "arrive": "pop",
-      "turn": {
-        "period": 16
-      }
+      "position": "-0.14 0.56 -1.84"
     },
     {
       "id": "wordMango",
@@ -238,15 +676,15 @@
       "castShadow": false,
       "params": {
         "char": "MANGO",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#b8860b",
-        "float": true,
+        "height": 0.24,
+        "depth": 0.07,
+        "color": "#e88a00",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "drop": 2.2
       },
-      "position": "0 1.9 -4"
+      "position": "0 2.11 -1.9"
     },
     {
       "id": "hindiMango",
@@ -255,30 +693,23 @@
       "castShadow": false,
       "params": {
         "char": "आम",
-        "height": 0.46,
-        "card": "#fff3b0"
+        "height": 0.17,
+        "card": "#ffe694",
+        "ink": "#3b2a1c"
       },
-      "position": "0 1.31 -4",
+      "position": "0 1.86 -1.9",
       "arrive": "pop"
     },
     {
-      "id": "mangoStool",
-      "model": "realchowki",
-      "position": "0 0 -3.7",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "arrive": "pop"
-    },
-    {
-      "id": "mango",
-      "model": "realmango",
-      "position": "0 0.45 -3.7",
-      "rotation": "0 0 0",
-      "scale": "8.73 8.73 8.73",
-      "arrive": "pop",
-      "turn": {
-        "period": 16
-      }
+      "id": "banyan",
+      "build": "bargad",
+      "contact": false,
+      "params": {
+        "step": 7,
+        "growAt": 1.2
+      },
+      "position": "0 0.56 -2",
+      "scale": "0.85 0.85 0.85"
     },
     {
       "id": "wordBanyan",
@@ -287,15 +718,15 @@
       "castShadow": false,
       "params": {
         "char": "BANYAN",
-        "height": 0.95,
-        "depth": 0.29,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
+        "height": 0.24,
+        "depth": 0.07,
+        "color": "#2c8a3c",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "drop": 2.2
       },
-      "position": "-3.6 2.86 -7.4"
+      "position": "0 2.11 -1.9"
     },
     {
       "id": "hindiBanyan",
@@ -304,53 +735,436 @@
       "castShadow": false,
       "params": {
         "char": "बरगद",
-        "height": 0.68,
-        "card": "#fff3b0"
+        "height": 0.17,
+        "card": "#ffe694",
+        "ink": "#3b2a1c"
       },
-      "position": "-3.6 2 -7.4",
+      "position": "0 1.86 -1.9",
       "arrive": "pop"
     },
     {
-      "id": "banyan",
-      "model": "realbigjungletree",
-      "position": "-7.2 0 -14.5",
-      "rotation": "0 40 0",
-      "scale": "0.88 0.88 0.88",
-      "arrive": "pop"
+      "id": "allFlag",
+      "build": "tiranga",
+      "contact": false,
+      "params": {
+        "pole": 1.7,
+        "wide": 1.02
+      },
+      "position": "0.25 0.56 -2.38"
     },
     {
-      "id": "wordJaiHind1",
+      "id": "allTiger",
+      "model": "realtiger",
+      "contact": false,
+      "scale": "0.3 0.3 0.3",
+      "position": "-1.06 0.56 -1.82",
+      "rotation": "0 52 0",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 52,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              -1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 52,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 2.52,
+            "at": [
+              -1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 52,
+            "size": 1,
+            "squash": 0.94
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 52,
+            "size": 1,
+            "squash": 1.07
+          },
+          {
+            "t": 3.3,
+            "at": [
+              -1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 52,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          }
+        ],
+        "moves": {
+          "stand": {
+            "clip": "Walk",
+            "from": 0.6,
+            "to": 0.6
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "allPeacock",
+      "build": "mayur",
+      "contact": false,
+      "params": {
+        "turnTo": 6
+      },
+      "position": "-0.54 0.56 -1.938",
+      "scale": "0.4 0.4 0.4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.54,
+              0.56,
+              -1.938
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 2.37,
+            "at": [
+              -0.54,
+              0.56,
+              -1.938
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 2.59,
+            "at": [
+              -0.54,
+              0.56,
+              -1.938
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 0.94
+          },
+          {
+            "t": 2.97,
+            "at": [
+              -0.54,
+              0.56,
+              -1.938
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1.07
+          },
+          {
+            "t": 3.37,
+            "at": [
+              -0.54,
+              0.56,
+              -1.938
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "allLotus",
+      "build": "kamal",
+      "contact": false,
+      "params": {
+        "petal": 0.68,
+        "wide": 1,
+        "deep": 0.62
+      },
+      "position": "0 0.56 -1.98",
+      "scale": "0.32 0.32 0.32",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.56,
+              -1.98
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 2.44,
+            "at": [
+              0,
+              0.56,
+              -1.98
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 2.66,
+            "at": [
+              0,
+              0.56,
+              -1.98
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 0.94
+          },
+          {
+            "t": 3.04,
+            "at": [
+              0,
+              0.56,
+              -1.98
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1.07
+          },
+          {
+            "t": 3.44,
+            "at": [
+              0,
+              0.56,
+              -1.98
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "allMango",
+      "build": "aam",
+      "contact": false,
+      "params": {
+        "tall": 0.72
+      },
+      "position": "0.5 0.56 -1.944",
+      "scale": "0.46 0.46 0.46",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.5,
+              0.56,
+              -1.944
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 2.51,
+            "at": [
+              0.5,
+              0.56,
+              -1.944
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 2.73,
+            "at": [
+              0.5,
+              0.56,
+              -1.944
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 0.94
+          },
+          {
+            "t": 3.11,
+            "at": [
+              0.5,
+              0.56,
+              -1.944
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1.07
+          },
+          {
+            "t": 3.51,
+            "at": [
+              0.5,
+              0.56,
+              -1.944
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "allBanyan",
+      "build": "bargad",
+      "contact": false,
+      "params": {},
+      "position": "1.06 0.56 -1.82",
+      "scale": "0.3 0.3 0.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 2.58,
+            "at": [
+              1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 0.94
+          },
+          {
+            "t": 3.18,
+            "at": [
+              1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1.07
+          },
+          {
+            "t": 3.58,
+            "at": [
+              1.06,
+              0.56,
+              -1.82
+            ],
+            "yaw": 0,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordJaiHind",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "JAI",
-        "height": 0.8,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#1a3a9c",
-        "float": true,
+        "height": 0.19,
+        "depth": 0.06,
+        "color": "#1f3b8f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "drop": 0,
+        "slide": -1.2,
+        "wait": 3.5
       },
-      "position": "-1.81 2.75 -6.6"
+      "position": "-0.998 1.81 -2.38"
     },
     {
-      "id": "wordJaiHind2",
+      "id": "wordJaiHindb",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "HIND",
-        "height": 0.8,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#1a3a9c",
-        "float": true,
+        "height": 0.19,
+        "depth": 0.06,
+        "color": "#1f3b8f",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "drop": 0,
+        "slide": -1.2,
+        "wait": 3.5
       },
-      "position": "0.994 2.75 -6.6"
+      "position": "-0.346 1.81 -2.38"
     },
     {
       "id": "hindiJaiHind",
@@ -359,11 +1173,59 @@
       "castShadow": false,
       "params": {
         "char": "जय हिंद",
-        "height": 0.6,
-        "card": "#fff3b0"
+        "height": 0.17,
+        "card": "#ffe694",
+        "ink": "#3b2a1c"
       },
-      "position": "0 1.95 -6.6",
-      "arrive": "pop"
+      "position": "-0.575 1.56 -2.38",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.575,
+              1.56,
+              -2.38
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4,
+            "at": [
+              -0.575,
+              1.56,
+              -2.38
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.32,
+            "at": [
+              -0.575,
+              1.56,
+              -2.38
+            ],
+            "yaw": 0,
+            "size": 1.08
+          },
+          {
+            "t": 4.5,
+            "at": [
+              -0.575,
+              1.56,
+              -2.38
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     }
   ],
   "steps": [
@@ -379,7 +1241,12 @@
       "show": [
         "wordTitle1",
         "wordTitle2",
-        "hindiTitle"
+        "hindiTitle",
+        "helloTiger",
+        "helloPeacock",
+        "helloLotus",
+        "helloMango",
+        "helloBanyan"
       ]
     },
     {
@@ -392,7 +1259,9 @@
       },
       "audio": "evs-ukg-national-symbols-s02.mp3",
       "show": [
-        "wordFlag",
+        "flag",
+        "wordFlag1",
+        "wordFlag2",
         "hindiFlag"
       ]
     },
@@ -406,9 +1275,9 @@
       },
       "audio": "evs-ukg-national-symbols-s03.mp3",
       "show": [
+        "tiger",
         "wordTiger",
-        "hindiTiger",
-        "tiger"
+        "hindiTiger"
       ]
     },
     {
@@ -421,9 +1290,9 @@
       },
       "audio": "evs-ukg-national-symbols-s04.mp3",
       "show": [
+        "peacock",
         "wordPeacock",
-        "hindiPeacock",
-        "peacock"
+        "hindiPeacock"
       ]
     },
     {
@@ -436,11 +1305,9 @@
       },
       "audio": "evs-ukg-national-symbols-s05.mp3",
       "show": [
+        "lotus",
         "wordLotus",
-        "hindiLotus",
-        "lotusBowl",
-        "lotusWater",
-        "lotus"
+        "hindiLotus"
       ]
     },
     {
@@ -453,10 +1320,9 @@
       },
       "audio": "evs-ukg-national-symbols-s06.mp3",
       "show": [
+        "mango",
         "wordMango",
-        "hindiMango",
-        "mangoStool",
-        "mango"
+        "hindiMango"
       ]
     },
     {
@@ -469,9 +1335,9 @@
       },
       "audio": "evs-ukg-national-symbols-s07.mp3",
       "show": [
+        "banyan",
         "wordBanyan",
-        "hindiBanyan",
-        "banyan"
+        "hindiBanyan"
       ]
     },
     {
@@ -484,8 +1350,14 @@
       },
       "audio": "evs-ukg-national-symbols-s08.mp3",
       "show": [
-        "wordJaiHind1",
-        "wordJaiHind2",
+        "allFlag",
+        "allTiger",
+        "allPeacock",
+        "allLotus",
+        "allMango",
+        "allBanyan",
+        "wordJaiHind",
+        "wordJaiHindb",
         "hindiJaiHind"
       ]
     }

@@ -47,6 +47,9 @@
  *   slide   metres to the side it comes in from, in place of falling
  *           (default 0; negative is the child's left): the letters of a word
  *           slide together from where they stood apart
+ *   curves  pieces each curve of the outline is cut into (default 14), and
+ *   bevels  pieces the rounded edge is cut into (default 4): a small word
+ *           shows no difference with fewer, and costs a fifth
  */
 
 const FILE = 'lib/fonts/letters-3d.json';
@@ -71,7 +74,7 @@ export async function loadOutlines() {
  * side walls. A "B" flipped is still a B, which is how that got past a first
  * look. So y is negated here.
  */
-function shapesFor(glyph, unitsPerEm, shift = 0) {
+export function shapesFor(glyph, unitsPerEm, shift = 0) {
   const path = new THREE.ShapePath();
   const s = 1 / unitsPerEm;
   const x = (v) => (v + shift) * s; // `shift`: how far along the row this character stands, in font units
@@ -151,11 +154,16 @@ AFRAME.registerComponent('letter3d', {
     /** Extra room between characters, as a share of the font size: for a word. */
     spacing: { type: 'number', default: 0 },
     float: { type: 'boolean', default: true },
+    /** How strong the soft light behind the letter always is. 0 for none: on a pale page it is a smudge. */
+    halo: { type: 'number', default: 0.16 },
     drop: { type: 'number', default: 6 },
     /** Seconds it stays unseen before it comes in. */
     wait: { type: 'number', default: 0 },
     /** Metres to the side it slides in from, in place of falling. */
     slide: { type: 'number', default: 0 },
+    /** How finely the curves and the rounded edge are cut. */
+    curves: { type: 'int', default: 14 },
+    bevels: { type: 'int', default: 4 },
   },
 
   async init() {
@@ -207,8 +215,8 @@ AFRAME.registerComponent('letter3d', {
       // the letter is a cut-out; this is a finger's width on a metre letter.
       bevelThickness: 0.028,
       bevelSize: 0.022,
-      bevelSegments: 4,
-      curveSegments: 14,
+      bevelSegments: this.data.bevels,
+      curveSegments: this.data.curves,
     });
     geometry.computeBoundingBox();
     const box = geometry.boundingBox;
@@ -242,7 +250,7 @@ AFRAME.registerComponent('letter3d', {
     // letter is lit from behind like a thing in the sun, brighter when it is
     // the one being pointed at.
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: halo(), transparent: true, depthWrite: false, opacity: 0.16,
+      map: halo(), transparent: true, depthWrite: false, opacity: this.data.halo,
       // The letter's own colour, lifted halfway to white: a red letter glows
       // rose, a blue one sky. One yellow glow behind every colour was mud.
       blending: THREE.AdditiveBlending, color: new THREE.Color(this.data.color).lerp(new THREE.Color('#ffffff'), 0.35),
@@ -336,7 +344,7 @@ AFRAME.registerComponent('letter3d', {
     this.lit += (target - this.lit) * Math.min(1, seconds * 5);
     const breath = 0.5 + 0.5 * Math.sin(this.time * 2.2);
     const swell = 1 + this.lit * (0.1 + breath * 0.1);
-    this.glow.material.opacity = 0.16 + this.lit * (0.3 + breath * 0.16);
+    this.glow.material.opacity = this.data.halo + this.lit * (0.3 + breath * 0.16);
     this.glow.scale.set(this.glowBase.x * swell, this.glowBase.y * swell, 1);
     this.face.emissiveIntensity = this.lit * (0.18 + breath * 0.12);
     this.sideMat.emissiveIntensity = this.lit * 0.08;

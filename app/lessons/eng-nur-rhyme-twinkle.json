@@ -1,58 +1,140 @@
 {
   "id": "eng-nur-rhyme-twinkle",
   "template": "identify",
-  "stage": "badalsair",
-  "notes": "The rhyme \"Twinkle Twinkle Little Star\", a line a step, UP IN THE NIGHT SKY: the child rides a soft cloud over a sea of moonlit clouds that drifts slowly by, the star flying beside them, a big sleepy moon above. It starts on the flat mud roof of a village house: during the greeting the star flies down, a cloud slides in under the child and they float gently up through a thin layer of cloud (all in step 1; on any later step they are simply up there). The roof, the rise and the cloud sea are the land's (app/stages/badalsair.json, built by cloudride in app/src/builders/skyride.js). THE STAR SINGS IT: a plump gold star with a friendly face (eyes that blink, a mouth that opens on every sung word, rosy cheeks). It flies down with a trail of sparkles and waves hello, sings and twinkles big and close (STAR), comes closer and tilts its head (WONDER), rises high over a little turning Earth far down among the clouds (WORLD), spins into a sparkling diamond with the same face (DIAMOND), sings again while the whole sky twinkles (SKY); then the whole song with each line's picture in turn, and it yawns and drifts off to sleep (good night). Each line: key word in solid letters, the line on a caption card, the word in Hindi, beside the star at the child's own height. The lines are a real sung recording with its own music, cut into the clips by tools/build/twinkleclips.py, which also writes when each word is sung (tools/build/twinkle-times.json): the star's mouth follows that file. So the lesson has no music of its own. In Hindi, Marathi and Odia the meaning is spoken after the sung line. Words, layout and the star's part come from tools/build/rhymetwinkle.js (the rhyme pattern is described there and in tools/lib/rhyme.js): change them there.",
+  "stage": "taragagan",
+  "notes": "The rhyme \"Twinkle Twinkle Little Star\", a line a step, as a little play in a plain night-blue sky (app/stages/taragagan.json, app/src/builders/taranatak.js): a child in pyjamas floats on one white cloud, and one plump golden star with a kind face sings to the child. The child floats in and waves, and the star peeps from behind the title and winks; it flares on each \"twinkle\" and bows at \"little star\" (STAR); the child wonders, a hand to the chin, a thought cloud with a tiny star in it (WONDER); a small round world slides in low and the star climbs high over it (WORLD); the star turns this way and that and a cut diamond comes out of it, and they shine side by side (DIAMOND); lines 1 and 2 again; the whole song, each line written up with its key word in gold and its picture played as it is sung; and the child yawns, lies down under a blanket, the star blows a kiss, and a new moon slides in (GOOD NIGHT). The lines are a real sung recording with its own music, cut into the clips by tools/build/twinkleclips.py, which also writes when each word is sung (tools/build/twinkle-times.json): every act, and the star's mouth, go by that file. So the lesson has no music of its own. In Hindi, Marathi and Odia the meaning is spoken after the sung line. Words, layout and times come from tools/build/rhymetwinkle.js: change them there.",
   "objects": [
     {
-      "id": "wordTitle",
+      "id": "twinklePlay",
+      "build": "taranatak",
+      "contact": false,
+      "params": {
+        "parts": "[[{\"act\":\"hello\",\"from\":0,\"to\":12.5,\"words\":[[5.6,7]]}],[{\"act\":\"twinkle\",\"from\":0.36,\"to\":11.5,\"words\":[[0.36,1.76],[2.22,3.34],[3.78,5.98]]}],[{\"act\":\"wonder\",\"from\":0.24,\"to\":12,\"words\":[[0.24,1.08],[1.96,2.98],[2.98,5.9]]}],[{\"act\":\"high\",\"from\":0.06,\"to\":11.5,\"words\":[[0.06,1.58],[5.06,6.04]]}],[{\"act\":\"diamond\",\"from\":0.26,\"to\":10.5,\"words\":[[0.26,1.2],[2.02,3],[4.82,5.88]]}],[{\"act\":\"twinkle\",\"from\":0.36,\"to\":6.22,\"words\":[[0.36,1.76],[2.04,2.86],[3.58,5.82]],\"big\":true,\"sway\":true},{\"act\":\"wonder\",\"from\":6.22,\"to\":20.5,\"words\":[[6.22,7],[7.86,8.94],[8.94,12.34]],\"big\":true,\"sway\":true}],[{\"act\":\"ready\",\"from\":0,\"to\":8.18,\"written\":\"title\",\"sway\":true},{\"act\":\"twinkle\",\"from\":8.48,\"to\":14.62,\"words\":[[8.48,9.88],[10.36,11.44],[11.82,14.1]],\"big\":true,\"sway\":true,\"written\":\"twinkle\"},{\"act\":\"wonder\",\"from\":14.62,\"to\":19.7,\"words\":[[14.62,15.3],[16.2,17.56],[17.56,19.7]],\"big\":true,\"sway\":true,\"written\":\"wonder\"},{\"act\":\"high\",\"from\":19.7,\"to\":26.38,\"words\":[[19.7,21.52],[25.1,26.06]],\"big\":true,\"sway\":true,\"written\":\"high\"},{\"act\":\"diamond\",\"from\":26.38,\"to\":32.46,\"words\":[[26.38,27.64],[28.36,29.24],[31.02,32.08]],\"big\":true,\"sway\":true,\"written\":\"diamond\"},{\"act\":\"twinkle\",\"from\":32.46,\"to\":38.68,\"words\":[[32.46,33.86],[34.36,35.32],[35.96,38.08]],\"big\":true,\"sway\":true,\"written\":\"twinkle\"},{\"act\":\"wonder\",\"from\":38.68,\"to\":45.32,\"words\":[[38.68,39.48],[40.16,41.48],[41.48,44.92]],\"big\":true,\"sway\":true,\"written\":\"wonder\"},{\"act\":\"cheer\",\"from\":45.32,\"to\":51.5,\"written\":\"title\",\"sway\":true,\"big\":true}],[{\"act\":\"night\",\"from\":0,\"to\":9.5,\"words\":[[2.4,5]]}]]",
+        "notes": "{\"2\":[[0.36,1.06,0.85],[1.06,1.76,0.7],[2.22,2.78,0.85],[2.78,3.34,0.7],[3.78,4.3,0.85],[4.3,4.82,0.7],[4.82,5.98,1]],\"3\":[[0.24,1.08,0.85],[1.08,1.96,0.6],[1.96,2.47,0.85],[2.47,2.98,0.7],[2.98,4.08,0.85],[4.08,4.74,0.6],[4.74,5.9,1]],\"4\":[[0.06,1.58,0.85],[1.58,1.96,0.85],[1.96,2.34,0.7],[2.34,3.48,0.6],[3.48,4.34,0.85],[4.34,5.06,0.6],[5.06,6.04,1]],\"5\":[[0.26,1.2,0.85],[1.2,2.02,0.6],[2.02,2.51,0.85],[2.51,3,0.7],[3,4.22,0.6],[4.22,4.82,0.6],[4.82,5.88,1]],\"6\":[[0.36,1.06,0.85],[1.06,1.76,0.7],[2.04,2.45,0.85],[2.45,2.86,0.7],[3.58,4.08,0.85],[4.08,4.58,0.7],[4.58,5.82,1],[6.22,7,0.85],[7,7.86,0.6],[7.86,8.4,0.85],[8.4,8.94,0.7],[8.94,10.12,0.85],[10.12,10.72,0.6],[10.72,12.34,1]],\"7\":[[8.48,9.18,0.85],[9.18,9.88,0.7],[10.36,10.9,0.85],[10.9,11.44,0.7],[11.82,12.41,0.85],[12.41,13,0.7],[13,14.1,1],[14.62,15.3,0.85],[15.3,16.2,0.6],[16.2,16.88,0.85],[16.88,17.56,0.7],[17.56,18.36,0.85],[18.36,19,0.6],[19,19.7,1],[19.7,21.52,0.85],[21.52,22.15,0.85],[22.15,22.78,0.7],[22.78,23.52,0.6],[23.52,24.46,0.85],[24.46,25.1,0.6],[25.1,26.06,1],[26.38,27.64,0.85],[27.64,28.36,0.6],[28.36,28.8,0.85],[28.8,29.24,0.7],[29.24,30.36,0.6],[30.36,31.02,0.6],[31.02,32.08,1],[32.46,33.16,0.85],[33.16,33.86,0.7],[34.36,34.84,0.85],[34.84,35.32,0.7],[35.96,36.44,0.85],[36.44,36.92,0.7],[36.92,38.08,1],[38.68,39.48,0.85],[39.48,40.16,0.6],[40.16,40.82,0.85],[40.82,41.48,0.7],[41.48,42.46,0.85],[42.46,43.46,0.6],[43.46,44.92,1]]}",
+        "night": "#1f2f86",
+        "late": "#17225f"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordTitleA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "TWINKLE",
-        "height": 0.34,
-        "depth": 0.1,
-        "drop": 0.5,
-        "color": "#ffd23f",
+        "height": 0.26,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#ffc21a",
+        "side": "#b9780a",
         "float": false,
         "shadow": false,
-        "spacing": 0.07,
-        "side": "#c98a00"
+        "spacing": 0.07
       },
-      "position": "0.04 2.39 -5.4"
+      "position": "-1.3 2.5 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              2.5,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -1.3,
+              2.5,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.6199999999999999,
+            "at": [
+              -1.3,
+              2.5,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.7999999999999998,
+            "at": [
+              -1.3,
+              2.5,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordTitleb",
+      "id": "wordTitleB",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "TWINKLE",
-        "height": 0.34,
-        "depth": 0.1,
-        "drop": 0.5,
-        "color": "#ffd23f",
+        "height": 0.26,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#ffc21a",
+        "side": "#b9780a",
         "float": false,
         "shadow": false,
-        "spacing": 0.07,
-        "side": "#c98a00"
+        "spacing": 0.07
       },
-      "position": "2.46 2.39 -5.4"
-    },
-    {
-      "id": "captionTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Twinkle Twinkle Little Star",
-        "height": 0.28,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "1.25 1.76 -5.3",
-      "arrive": "pop"
+      "position": "-1.3 2.09 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.65,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.8699999999999999,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.05,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiTitle",
@@ -60,198 +142,53 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "टिमटिम तारा",
-        "height": 0.36,
-        "card": "#fff3b0"
+        "char": " टिमटिम तारा ",
+        "height": 0.31,
+        "card": "#fff3cf"
       },
-      "position": "1.25 1.3 -5.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse1",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Twinkle, twinkle, little star,",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "1.25 2.56 -5.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse2",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "How I wonder what you are!",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "1.25 2.14 -5.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse3",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Up above the world so high,",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "1.25 1.72 -5.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse4",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Like a diamond in the sky.",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "1.25 1.3 -5.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBye",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GOOD",
-        "height": 0.44,
-        "depth": 0.13,
-        "drop": 0.5,
-        "color": "#c9b8ff",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#6a5ab8"
-      },
-      "position": "0.051 2.39 -5.4"
-    },
-    {
-      "id": "wordByeb",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "NIGHT",
-        "height": 0.44,
-        "depth": 0.13,
-        "drop": 0.5,
-        "color": "#c9b8ff",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#6a5ab8"
-      },
-      "position": "2.349 2.39 -5.4"
-    },
-    {
-      "id": "hindiBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "शुभ रात्रि",
-        "height": 0.36,
-        "card": "#fff3b0"
-      },
-      "position": "1.25 1.76 -5.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "softNight",
-      "build": "starnight",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "moon": 9,
-        "clearUp": 16,
-        "clearRound": -24,
-        "clear": 22,
-        "wordsUp": 25,
-        "wordsFrom": -17,
-        "wordsTo": 37,
-        "music": "{\"2\":[0.06,6.32,0.7],\"3\":[0,6.14,0.7],\"4\":[0,6.36,0.7],\"5\":[0,6.28,0.7],\"6\":[0.06,12.8,1],\"7\":[4,50.3,1]}"
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "skyHello",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 21.5,
-        "to": 21.5,
-        "over": 1,
-        "wait": 0,
-        "stars": 0.4
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "starHello",
-      "build": "twinklestar",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "path": "[[0,-9,9.5,-19,0.9],[3.2,-2.2,2.2,-4.3,2]]",
-        "sing": "",
-        "musicFrom": -1,
-        "musicTo": -1,
-        "voice": "eng-nur-rhyme-twinkle-s01",
-        "acts": "[{\"t\":2.5,\"do\":\"twirl\",\"for\":1},{\"t\":3.9,\"do\":\"wave\",\"for\":2.6},{\"t\":4.7,\"do\":\"wink\",\"for\":0.7},{\"t\":8.4,\"do\":\"hop\",\"for\":1.6,\"much\":0.1}]",
-        "gem": "[]",
-        "twinkle": 0.8,
-        "haloZ": -5.8
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "skyStar",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 21.5,
-        "to": 21.5,
-        "over": 1,
-        "wait": 0,
-        "stars": 0.5
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "starStar",
-      "build": "twinklestar",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "path": "[[0,-2.2,2.2,-4.3,2]]",
-        "sing": "[[0.36,1.06,0.85,0],[1.06,1.76,0.68,0],[2.22,2.78,0.85,0],[2.78,3.34,0.68,0],[3.78,4.3,0.85,0],[4.3,4.82,0.68,0],[4.82,5.98,1,0]]",
-        "musicFrom": 0.06,
-        "musicTo": 6.32,
-        "voice": "eng-nur-rhyme-twinkle-s02",
-        "acts": "[{\"t\":0.36,\"do\":\"shine\",\"for\":5.62},{\"t\":7.22,\"do\":\"wink\",\"for\":0.7}]",
-        "gem": "[]",
-        "twinkle": 1,
-        "haloZ": -5.8
-      },
-      "position": "0 0 0"
+      "position": "-1.3 1.7 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.9,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.12,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.3,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordStar",
@@ -260,16 +197,58 @@
       "castShadow": false,
       "params": {
         "char": "STAR",
-        "height": 0.55,
-        "depth": 0.17,
-        "drop": 0.5,
-        "color": "#ffd23f",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#ffc21a",
+        "side": "#b9780a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07,
-        "side": "#c98a00"
+        "spacing": 0.07
       },
-      "position": "1.25 2.39 -5.4"
+      "position": "-1.3 2.09 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.52,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiStar",
@@ -277,58 +256,53 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "तारा",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "char": " तारा ",
+        "height": 0.31,
+        "card": "#fff3cf"
       },
-      "position": "1.25 1.3 -5.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionStar",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Twinkle, twinkle, little star,",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "1.25 1.76 -5.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "skyWonder",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 21.5,
-        "to": 21.5,
-        "over": 1,
-        "wait": 0,
-        "stars": 0.5
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "starWonder",
-      "build": "twinklestar",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "path": "[[0.2,-2.2,2.2,-4.3,2],[2.6,-2.2,2.1,-3.5,1.9]]",
-        "sing": "[[0.24,1.08,0.85,0],[1.08,1.96,0.6,0],[1.96,2.47,0.85,0],[2.47,2.98,0.68,0],[2.98,4.08,0.85,0],[4.08,4.74,0.6,0],[4.74,5.9,1,0]]",
-        "musicFrom": 0,
-        "musicTo": 6.14,
-        "voice": "eng-nur-rhyme-twinkle-s03",
-        "acts": "[{\"t\":1.96,\"do\":\"tilt\",\"for\":4.34,\"much\":0.2}]",
-        "gem": "[]",
-        "twinkle": 0.8,
-        "haloZ": -5.8
-      },
-      "position": "0 0 0"
+      "position": "-1.3 1.7 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.55,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.77,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9500000000000001,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordWonder",
@@ -337,16 +311,58 @@
       "castShadow": false,
       "params": {
         "char": "WONDER",
-        "height": 0.51,
-        "depth": 0.15,
-        "drop": 0.5,
-        "color": "#9fc4ff",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#ffc21a",
+        "side": "#b9780a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07,
-        "side": "#4a6fb8"
+        "spacing": 0.07
       },
-      "position": "1.25 2.39 -5.4"
+      "position": "-1.3 2.09 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.52,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiWonder",
@@ -354,58 +370,53 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "सोचूँ",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "char": " सोचूँ ",
+        "height": 0.31,
+        "card": "#fff3cf"
       },
-      "position": "1.25 1.3 -5.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionWonder",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "How I wonder what you are!",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "1.25 1.76 -5.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "skyWorld",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 21.5,
-        "to": 21.5,
-        "over": 1,
-        "wait": 0,
-        "stars": 0.5
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "starWorld",
-      "build": "twinklestar",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "path": "[[0.05,-2.2,2.1,-3.5,1.9],[2.3,-2.55,3.55,-5.4,1.9]]",
-        "sing": "[[0.06,1.58,0.85,0],[1.58,1.96,0.85,0],[1.96,2.34,0.68,0],[2.34,3.48,0.6,0],[3.48,4.34,0.85,0],[4.34,5.06,0.6,0],[5.06,6.04,1,0]]",
-        "musicFrom": 0,
-        "musicTo": 6.36,
-        "voice": "eng-nur-rhyme-twinkle-s04",
-        "acts": "[{\"t\":6.96,\"do\":\"hop\",\"for\":1.2,\"n\":1,\"much\":0.1}]",
-        "gem": "[]",
-        "twinkle": 0.8,
-        "haloZ": -5.8
-      },
-      "position": "0 0 0"
+      "position": "-1.3 1.7 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.55,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.77,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9500000000000001,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordWorld",
@@ -414,16 +425,58 @@
       "castShadow": false,
       "params": {
         "char": "WORLD",
-        "height": 0.55,
-        "depth": 0.17,
-        "drop": 0.5,
-        "color": "#7fd0ff",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#ffc21a",
+        "side": "#b9780a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07,
-        "side": "#2a6f9a"
+        "spacing": 0.07
       },
-      "position": "1.25 2.39 -5.4"
+      "position": "-1.3 2.09 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.52,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiWorld",
@@ -431,70 +484,53 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "दुनिया",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "char": " दुनिया ",
+        "height": 0.31,
+        "card": "#fff3cf"
       },
-      "position": "1.25 1.3 -5.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionWorld",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Up above the world so high,",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "1.25 1.76 -5.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "littleWorld",
-      "build": "littleworld",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "radius": 0.6,
-        "turn": 20,
-        "wait": 0.2
-      },
-      "position": "-2.65 -0.35 -6.4"
-    },
-    {
-      "id": "skyDiamond",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 21.5,
-        "to": 21.5,
-        "over": 1,
-        "wait": 0,
-        "stars": 0.6
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "starDiamond",
-      "build": "twinklestar",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "path": "[[0.2,-2.55,3.55,-5.4,1.9],[1.9,-2.2,2.2,-4.3,2]]",
-        "sing": "[[0.26,1.2,0.85,0],[1.2,2.02,0.6,0],[2.02,2.51,0.85,0],[2.51,3,0.68,0],[3,4.22,0.6,0],[4.22,4.82,0.6,0],[4.82,5.88,1,0]]",
-        "musicFrom": 0,
-        "musicTo": 6.28,
-        "voice": "eng-nur-rhyme-twinkle-s05",
-        "acts": "[{\"t\":2.32,\"do\":\"shine\",\"for\":6.3}]",
-        "gem": "[[1.9,9]]",
-        "twinkle": 0.8,
-        "haloZ": -5.8
-      },
-      "position": "0 0 0"
+      "position": "-1.3 1.7 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.55,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.77,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9500000000000001,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordDiamond",
@@ -503,16 +539,58 @@
       "castShadow": false,
       "params": {
         "char": "DIAMOND",
-        "height": 0.45,
-        "depth": 0.14,
-        "drop": 0.5,
-        "color": "#e8f6ff",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#ffc21a",
+        "side": "#b9780a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07,
-        "side": "#6f9fd8"
+        "spacing": 0.07
       },
-      "position": "1.25 2.39 -5.4"
+      "position": "-1.3 2.09 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.52,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiDiamond",
@@ -520,194 +598,495 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "हीरा",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "char": " हीरा ",
+        "height": 0.31,
+        "card": "#fff3cf"
       },
-      "position": "1.25 1.3 -5.25",
-      "arrive": "pop"
+      "position": "-1.3 1.7 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.55,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.77,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9500000000000001,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "captionDiamond",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Like a diamond in the sky.",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "1.25 1.76 -5.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "skySky",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 21.5,
-        "to": 21.5,
-        "over": 1,
-        "wait": 0,
-        "stars": 1
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "starSky",
-      "build": "twinklestar",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "path": "[[0,-2.2,2.2,-4.3,2]]",
-        "sing": "[[0.36,1.06,0.85,0],[1.06,1.76,0.68,0],[2.04,2.45,0.85,0],[2.45,2.86,0.68,0],[3.58,4.08,0.85,0],[4.08,4.58,0.68,0],[4.58,5.82,1,0],[6.22,7,0.85,1],[7,7.86,0.6,1],[7.86,8.4,0.85,1],[8.4,8.94,0.68,1],[8.94,10.12,0.85,1],[10.12,10.72,0.6,1],[10.72,12.34,1,1]]",
-        "musicFrom": 0.06,
-        "musicTo": 12.8,
-        "voice": "eng-nur-rhyme-twinkle-s06",
-        "acts": "[{\"t\":0.36,\"do\":\"shine\",\"for\":5.46},{\"t\":7.86,\"do\":\"tilt\",\"for\":4.88,\"much\":0.2},{\"t\":13.4,\"do\":\"hop\",\"for\":1.6,\"much\":0.1},{\"t\":15.6,\"do\":\"wink\",\"for\":0.7}]",
-        "gem": "[]",
-        "twinkle": 1,
-        "haloZ": -5.8
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "wordSky",
+      "id": "wordStarAgain",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "SKY",
-        "height": 0.55,
-        "depth": 0.17,
-        "drop": 0.5,
-        "color": "#bcd0ff",
-        "float": true,
+        "char": "STAR",
+        "height": 0.26,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#ffc21a",
+        "side": "#b9780a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07,
-        "side": "#5a6fb8"
+        "spacing": 0.07
       },
-      "position": "1.25 2.75 -5.4"
+      "position": "-1.3 2.09 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.52,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 5.92,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.17,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "hindiSky",
+      "id": "hindiStarAgain",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "आसमान",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "char": " तारा ",
+        "height": 0.31,
+        "card": "#fff3cf"
       },
-      "position": "1.25 1.3 -5.25",
-      "arrive": "pop"
+      "position": "-1.3 1.7 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.55,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.77,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9500000000000001,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 5.92,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.17,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "captionSky",
+      "id": "wordWonderAgain",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WONDER",
+        "height": 0.26,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#ffc21a",
+        "side": "#b9780a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.3 2.09 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 6.22,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 6.4399999999999995,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 6.62,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hindiWonderAgain",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "Twinkle, twinkle, little star,",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
+        "char": " सोचूँ ",
+        "height": 0.31,
+        "card": "#fff3cf"
       },
-      "position": "1.25 2.12 -5.3",
-      "arrive": "pop"
+      "position": "-1.3 1.7 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 6.47,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 6.6899999999999995,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 6.87,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "captionSky2",
+      "id": "wordByeA",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GOOD",
+        "height": 0.26,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#ffc21a",
+        "side": "#b9780a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.3 2.5 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              2.5,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.3,
+              2.5,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.4200000000000004,
+            "at": [
+              -1.3,
+              2.5,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.6,
+            "at": [
+              -1.3,
+              2.5,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordByeB",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NIGHT",
+        "height": 0.26,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#ffc21a",
+        "side": "#b9780a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.3 2.09 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.45,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6700000000000004,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.85,
+            "at": [
+              -1.3,
+              2.09,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hindiBye",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "How I wonder what you are!",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
+        "char": " शुभ रात्रि ",
+        "height": 0.31,
+        "card": "#fff3cf"
       },
-      "position": "1.25 1.76 -5.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "skyTogether",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 21.5,
-        "to": 21.5,
-        "over": 1,
-        "wait": 0,
-        "stars": 0.8
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "starTogether",
-      "build": "twinklestar",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "path": "[[0,-2.2,2.2,-4.3,2],[14.32,-2.2,2.2,-4.3,2],[16.32,-2.2,2.1,-3.5,1.9],[19.7,-2.2,2.1,-3.5,1.9],[21.9,-2.55,3.55,-5.4,1.9],[26.18,-2.55,3.55,-5.4,1.9],[27.98,-2.2,2.2,-4.3,2],[38.38,-2.2,2.2,-4.3,2],[40.38,-2.2,2.1,-3.5,1.9],[45.22,-2.2,2.1,-3.5,1.9],[47.42,-2.2,2.2,-4.3,2]]",
-        "sing": "[[8.48,9.18,0.85,0],[9.18,9.88,0.68,0],[10.36,10.9,0.85,0],[10.9,11.44,0.68,0],[11.82,12.41,0.85,0],[12.41,13,0.68,0],[13,14.1,1,0],[14.62,15.3,0.85,1],[15.3,16.2,0.6,1],[16.2,16.88,0.85,1],[16.88,17.56,0.68,1],[17.56,18.36,0.85,1],[18.36,19,0.6,1],[19,19.7,1,1],[19.7,21.52,0.85,2],[21.52,22.15,0.85,2],[22.15,22.78,0.68,2],[22.78,23.52,0.6,2],[23.52,24.46,0.85,2],[24.46,25.1,0.6,2],[25.1,26.06,1,2],[26.38,27.64,0.85,3],[27.64,28.36,0.6,3],[28.36,28.8,0.85,3],[28.8,29.24,0.68,3],[29.24,30.36,0.6,3],[30.36,31.02,0.6,3],[31.02,32.08,1,3],[32.46,33.16,0.85,4],[33.16,33.86,0.68,4],[34.36,34.84,0.85,4],[34.84,35.32,0.68,4],[35.96,36.44,0.85,4],[36.44,36.92,0.68,4],[36.92,38.08,1,4],[38.68,39.48,0.85,5],[39.48,40.16,0.6,5],[40.16,40.82,0.85,5],[40.82,41.48,0.68,5],[41.48,42.46,0.85,5],[42.46,43.46,0.6,5],[43.46,44.92,1,5]]",
-        "musicFrom": 4,
-        "musicTo": 50.3,
-        "voice": "eng-nur-rhyme-twinkle-s07",
-        "acts": "[{\"t\":0.3,\"do\":\"hop\",\"for\":1.6,\"much\":0.1},{\"t\":8.48,\"do\":\"shine\",\"for\":5.62},{\"t\":16.2,\"do\":\"tilt\",\"for\":3.9,\"much\":0.2},{\"t\":28.66,\"do\":\"shine\",\"for\":2.92},{\"t\":32.46,\"do\":\"shine\",\"for\":5.62},{\"t\":40.16,\"do\":\"tilt\",\"for\":5.16,\"much\":0.2},{\"t\":47.52,\"do\":\"wave\",\"for\":2.4},{\"t\":48.32,\"do\":\"wink\",\"for\":0.7}]",
-        "gem": "[[28.24,31.58]]",
-        "twinkle": 0.9,
-        "haloZ": -5.8
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "littleWorldAgain",
-      "build": "littleworld",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "radius": 0.6,
-        "turn": 20,
-        "wait": 19.4,
-        "until": 26.36
-      },
-      "position": "-2.65 -0.35 -6.4"
-    },
-    {
-      "id": "skyBye",
-      "build": "skytime",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "from": 21.5,
-        "to": 21.5,
-        "over": 1,
-        "wait": 0,
-        "stars": 1
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "starBye",
-      "build": "twinklestar",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "path": "[[4.4,-2.2,2.2,-4.3,2],[9.4,-3.2,4.2,-7.5,1.6]]",
-        "sing": "",
-        "musicFrom": -1,
-        "musicTo": -1,
-        "voice": "eng-nur-rhyme-twinkle-s08",
-        "acts": "[{\"t\":0.2,\"do\":\"hop\",\"for\":1.5,\"much\":0.1},{\"t\":2.3,\"do\":\"yawn\",\"for\":1.9},{\"t\":4.3,\"do\":\"sleep\"}]",
-        "gem": "[]",
-        "twinkle": 1,
-        "haloZ": -5.8
-      },
-      "position": "0 0 0"
+      "position": "-1.3 1.7 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.7,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.9200000000000004,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3.1,
+            "at": [
+              -1.3,
+              1.7,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     }
   ],
   "steps": [
@@ -721,12 +1100,9 @@
       },
       "audio": "eng-nur-rhyme-twinkle-s01.mp3",
       "show": [
-        "skyHello",
-        "softNight",
-        "starHello",
-        "wordTitle",
-        "wordTitleb",
-        "captionTitle",
+        "twinklePlay",
+        "wordTitleA",
+        "wordTitleB",
         "hindiTitle"
       ]
     },
@@ -740,12 +1116,9 @@
       },
       "audio": "eng-nur-rhyme-twinkle-s02.mp3",
       "show": [
-        "skyStar",
-        "softNight",
-        "starStar",
+        "twinklePlay",
         "wordStar",
-        "hindiStar",
-        "captionStar"
+        "hindiStar"
       ]
     },
     {
@@ -758,12 +1131,9 @@
       },
       "audio": "eng-nur-rhyme-twinkle-s03.mp3",
       "show": [
-        "skyWonder",
-        "softNight",
-        "starWonder",
+        "twinklePlay",
         "wordWonder",
-        "hindiWonder",
-        "captionWonder"
+        "hindiWonder"
       ]
     },
     {
@@ -776,13 +1146,9 @@
       },
       "audio": "eng-nur-rhyme-twinkle-s04.mp3",
       "show": [
-        "skyWorld",
-        "softNight",
-        "starWorld",
+        "twinklePlay",
         "wordWorld",
-        "hindiWorld",
-        "captionWorld",
-        "littleWorld"
+        "hindiWorld"
       ]
     },
     {
@@ -795,12 +1161,9 @@
       },
       "audio": "eng-nur-rhyme-twinkle-s05.mp3",
       "show": [
-        "skyDiamond",
-        "softNight",
-        "starDiamond",
+        "twinklePlay",
         "wordDiamond",
-        "hindiDiamond",
-        "captionDiamond"
+        "hindiDiamond"
       ]
     },
     {
@@ -813,13 +1176,11 @@
       },
       "audio": "eng-nur-rhyme-twinkle-s06.mp3",
       "show": [
-        "skySky",
-        "softNight",
-        "starSky",
-        "wordSky",
-        "hindiSky",
-        "captionSky",
-        "captionSky2"
+        "twinklePlay",
+        "wordStarAgain",
+        "hindiStarAgain",
+        "wordWonderAgain",
+        "hindiWonderAgain"
       ]
     },
     {
@@ -832,14 +1193,7 @@
       },
       "audio": "eng-nur-rhyme-twinkle-s07.mp3",
       "show": [
-        "skyTogether",
-        "softNight",
-        "starTogether",
-        "captionVerse1",
-        "captionVerse2",
-        "captionVerse3",
-        "captionVerse4",
-        "littleWorldAgain"
+        "twinklePlay"
       ]
     },
     {
@@ -852,11 +1206,9 @@
       },
       "audio": "eng-nur-rhyme-twinkle-s08.mp3",
       "show": [
-        "skyBye",
-        "softNight",
-        "starBye",
-        "wordBye",
-        "wordByeb",
+        "twinklePlay",
+        "wordByeA",
+        "wordByeB",
         "hindiBye"
       ]
     }

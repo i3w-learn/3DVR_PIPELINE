@@ -28,14 +28,21 @@
  * The builder's own middle is the doorstep, and +z is out into the yard.
  */
 
+import { lessonSeconds } from './lesson-seconds.js';
 import { builtMaterial } from './merge-boxes.js';
-import { ROOM } from './school-plan.js';
-import { direct, mergeParts, place } from './terrain.js';
+import { beat, CIRCLE, DOOR_Z, ROOM } from './school-plan.js';
+import { direct, mergeParts, place, rod } from './terrain.js';
 
 const CREAM = '#f6e7b6', BAND = '#b9573f', WOOD = '#7a5236', BLUE = '#2f7d8f', TILE = '#b4553a';
-const FLOOR = '#a9523f', CEMENT = '#cfc8ba', WHITE = '#f7f4ea';
+// The floor of the room is a light terracotta and the veranda a warm stone:
+// a dark red floor under seated children swallowed them, and grey cement was
+// the one cold thing in a warm picture.
+const FLOOR = '#e3a781', CEMENT = '#e6d6b8', WHITE = '#f7f4ea', CEILING = '#fff1cf';
 
 const box = (w, h, d, x, y, z, color, turn = {}) => ({ geometry: new THREE.BoxGeometry(w, h, d), matrix: place(x, y, z, turn), color });
+
+/** The toy and book shelf: where its middle is along the back wall, and how long it is. */
+const SHELF = { x: -2.95, long: 2.3 };
 
 /* ---------------------------------------------------------------- paint -- */
 
@@ -328,14 +335,32 @@ AFRAME.registerComponent('anganwadi', {
     wall: { type: 'color', default: CREAM },
     band: { type: 'color', default: BAND },
     roof: { type: 'color', default: TILE },
+    /** The painted name board on the front of the roof. A lesson that hangs the school's name there in letters of its own says false. */
+    board: { type: 'boolean', default: true },
   },
 
   ...direct,
 
   rebuild() {
     direct.rebuild.call(this);
-    for (const name of ['paint', 'walls', 'roof']) this.el.getObject3D(name)?.geometry.dispose();
+    for (const name of ['paint', 'walls', 'roof', 'ceiling', 'soffit']) this.el.getObject3D(name)?.geometry.dispose();
     this.el.setObject3D('paint', cards(this.cards()));
+    // The ceiling is its own mesh, and gives a little light of its own: it
+    // faces the floor, so the sky never reaches it, and a cream ceiling lit
+    // by nothing is a grey lid on the room.
+    const ceiling = new THREE.Mesh(
+      new THREE.BoxGeometry(ROOM.wide, 0.08, ROOM.deep),
+      new THREE.MeshStandardMaterial({ color: CEILING, emissive: CEILING, emissiveIntensity: 0.5, roughness: 1, metalness: 0 })
+    );
+    ceiling.position.set(0, ROOM.high + 0.04, -ROOM.deep / 2);
+    ceiling.userData.castShadow = false;
+    this.el.setObject3D('ceiling', ceiling);
+    // The same over the veranda, under the tiles: from the door the underside
+    // of a tiled roof was a dark lid across the top of the picture.
+    const soffit = new THREE.Mesh(new THREE.BoxGeometry(ROOM.wide + 0.5, 0.05, ROOM.veranda + 0.2), ceiling.material);
+    soffit.position.set(0, ROOM.high - 0.14, (ROOM.veranda + 0.2) / 2);
+    soffit.userData.castShadow = false;
+    this.el.setObject3D('soffit', soffit);
     this.el.setObject3D('walls', new THREE.Mesh(textured(this.skins.plaster, 2.6), builtMaterial()));
     this.el.setObject3D('roof', new THREE.Mesh(textured(this.skins.tiles, 1.2), tiled()));
 
@@ -349,7 +374,7 @@ AFRAME.registerComponent('anganwadi', {
 
   remove() {
     direct.remove.call(this);
-    for (const name of ['paint', 'walls', 'roof']) {
+    for (const name of ['paint', 'walls', 'roof', 'ceiling', 'soffit']) {
       this.el.getObject3D(name)?.geometry.dispose();
       this.el.removeObject3D(name);
     }
@@ -432,10 +457,9 @@ AFRAME.registerComponent('anganwadi', {
     // Floors: red oxide in the room, cement on the veranda, one low step up.
     build(wide + 0.5, floor, veranda + 0.2, 0, floor / 2, veranda / 2 + 0.1, CEMENT);
     build(wide - t, floor + 0.012, deep - t, 0, (floor + 0.012) / 2, -deep / 2, FLOOR);
-    build(wide + 0.9, floor * 0.5, 0.5, 0, floor * 0.25, veranda + 0.4, '#bdb6a8');
+    build(wide + 0.9, floor * 0.5, 0.5, 0, floor * 0.25, veranda + 0.4, '#d9c6a4');
 
-    // The ceiling, and over it a tiled roof that comes down low over the veranda.
-    build(wide, 0.08, deep, 0, high + 0.04, -deep / 2, WHITE);
+    // Over the ceiling (see `rebuild`) a tiled roof that comes down low over the veranda.
     const pitch = 0.262, ridgeZ = -deep / 2, ridgeY = high + 1.4;
     const slope = (toZ) => {
       const flat = Math.abs(toZ - ridgeZ), length = flat / Math.cos(pitch);
@@ -446,38 +470,86 @@ AFRAME.registerComponent('anganwadi', {
     slope(-deep - 0.5);
     tiles.push(box(wide + 1.0, 0.12, 0.2, 0, ridgeY + 0.02, ridgeZ, '#8f4330'));
 
-    // Posts along the edge of the veranda, white with a painted foot.
-    for (const x of [-half + 0.25, -1.9, 1.9, half - 0.25]) {
+    // Posts along the edge of the veranda, white with a painted foot. The two
+    // by the way in stand clear of it: the teacher greets beside the door,
+    // and a post nearer in stood between her name and the child.
+    for (const x of [-half + 0.25, -2.2, 2.2, half - 0.25]) {
       build(0.15, high - 0.26, 0.15, x, (high - 0.26) / 2 + floor, veranda - 0.1, WHITE);
       build(0.2, 0.5, 0.2, x, 0.25 + floor, veranda - 0.1, band);
     }
+    // Rafters under the veranda's ceiling, and the beam the posts hold up.
+    for (let x = -half; x <= half + 0.01; x += 1.1) build(0.08, 0.1, veranda + 0.1, x, high - 0.215, (veranda + 0.1) / 2, WOOD);
+    build(wide + 0.5, 0.13, 0.13, 0, high - 0.2, veranda - 0.1, WOOD);
+
+    // Marigolds in clay pots: on the grass before the veranda (well out to
+    // the sides: from the door stop a pot by the step was a blur in the
+    // corner of the picture), by the door, and at the two ends of the veranda. Each is a pot with a rim, a mound of
+    // pointed leaves, and a few round flowers in orange and yellow.
+    const greens = ['#3f8a3c', '#4f9a4a', '#2f7a36', '#5aa84f'], blooms = ['#f59b23', '#ffb81f', '#f2762b', '#ffc93a'];
+    const turn = new THREE.Euler(), turned = new THREE.Quaternion();
+    const marigolds = (x, y, z, s, seed) => {
+      parts.push({ geometry: new THREE.CylinderGeometry(0.2 * s, 0.135 * s, 0.3 * s, 12), matrix: place(x, y + 0.15 * s, z), color: '#bf6a40', shade: [0.8, 1.05] });
+      parts.push({ geometry: new THREE.CylinderGeometry(0.228 * s, 0.215 * s, 0.055 * s, 12), matrix: place(x, y + 0.3 * s, z), color: '#d07c4e' });
+      for (let i = 0; i < 18; i += 1) {
+        // How far each leaf leans out from straight up, and which way round.
+        const lean = 0.3 + 1.0 * ((i * 0.618 + seed) % 1), round = i * 2.399 + seed;
+        const long = (0.2 + 0.09 * ((i * 0.37) % 1)) * s;
+        const leaf = new THREE.SphereGeometry(0.5, 5, 3);
+        leaf.translate(0, 0.5, 0);
+        turned.setFromEuler(turn.set(lean, round, 0, 'YXZ'));
+        parts.push({ geometry: leaf, matrix: new THREE.Matrix4().compose(new THREE.Vector3(x, y + 0.31 * s, z), turned, new THREE.Vector3(0.15 * s, long, 0.05 * s)), color: greens[i % greens.length], shade: [0.72, 1.12] });
+      }
+      for (let i = 0; i < 7; i += 1) {
+        const lean = i ? 0.35 + 0.7 * ((i * 0.618) % 1) : 0, round = i * 2.399 + seed * 1.7, r = (0.25 + 0.04 * (i % 3)) * s;
+        parts.push({
+          geometry: new THREE.DodecahedronGeometry(0.066 * s, 0),
+          matrix: place(x + Math.sin(lean) * Math.sin(round) * r, y + 0.33 * s + Math.cos(lean) * r, z + Math.sin(lean) * Math.cos(round) * r, { sy: 0.74 }),
+          color: blooms[i % blooms.length], shade: [0.86, 1.1],
+        });
+      }
+    };
+    marigolds(-3.2, 0, veranda + 0.85, 1.5, 0.2);
+    marigolds(3.2, 0, veranda + 0.85, 1.5, 0.6);
+    marigolds(-1.75, floor, 0.42, 1.2, 0.4);
+    marigolds(2.7, floor, 0.42, 1.2, 0.8);
+    marigolds(-4.6, floor, veranda - 0.5, 1.35, 0.1);
+    marigolds(4.6, floor, veranda - 0.5, 1.35, 0.5);
+
     // The board the name is on, standing on the front of the roof.
-    add(3.7, 0.62, 0.06, 0, high + 0.02, veranda + 0.2, '#5a1622');
+    if (this.data.board) add(3.7, 0.62, 0.06, 0, high + 0.02, veranda + 0.2, '#5a1622');
 
     // Chappals, left at the door: everybody's, in pairs, not quite in a row.
     [['#d9487a', -2.0, 0.9, 0.2], ['#2f6fb0', -2.45, 1.05, -0.15], ['#3f9e5c', -2.9, 0.86, 0.1], ['#f2c230', -3.35, 1.0, -0.3], ['#e8642c', -2.2, 1.4, 0.4], ['#5a4636', -3.0, 1.38, 0.05]].forEach(([color, x, z, ry]) => {
       for (const s of [-1, 1]) add(0.07, 0.022, 0.17, x + s * 0.055, floor + 0.011, z, color, { ry });
     });
-    // Two plants in clay pots, either side of the way in.
-    for (const x of [-2.5, 2.5]) {
-      parts.push({ geometry: new THREE.CylinderGeometry(0.19, 0.14, 0.3, 10), matrix: place(x, floor + 0.15, veranda - 0.42), color: '#b5653e' });
-      parts.push({ geometry: new THREE.IcosahedronGeometry(0.27, 1), matrix: place(x, floor + 0.52, veranda - 0.42, { sy: 1.15 }), color: '#4f9a4a', shade: [0.75, 1.1] });
-      parts.push({ geometry: new THREE.IcosahedronGeometry(0.07, 0), matrix: place(x + 0.12, floor + 0.72, veranda - 0.3), color: '#e8473f' });
-    }
-
-    // The toy and book shelf, along the left wall.
-    const sx = -half + t + 0.2, sz = -6.05;
-    add(0.38, 1.06, 0.05, sx, 0.53 + floor, sz - 1.1, WOOD);
-    add(0.38, 1.06, 0.05, sx, 0.53 + floor, sz + 1.1, WOOD);
-    add(0.04, 1.06, 2.2, sx - 0.18, 0.53 + floor, sz, '#8d6442');
-    for (const y of [0.05, 0.4, 0.75, 1.08]) add(0.38, 0.04, 2.25, sx, y + floor, sz, WOOD);
-    // Books standing in a row, bricks in a pile, balls, and a stack of rings.
-    ['#c8323f', '#2f6fb0', '#f2c230', '#3f9e5c', '#7b5cc4', '#e8642c', '#2f7d8f'].forEach((color, i) => add(0.22, 0.26 - (i % 3) * 0.03, 0.045, sx, 0.9 + floor - (i % 3) * 0.015, sz + 0.95 - i * 0.062, color));
-    [['#e8473f', 0, 0], ['#f5d43c', 0.17, 0], ['#3f8fd6', 0.34, 0], ['#59b55a', 0.085, 0.15], ['#f28c28', 0.255, 0.15], ['#7b5cc4', 0.17, 0.3]].forEach(([color, dz, dy]) => add(0.15, 0.15, 0.15, sx + 0.02, 0.5 + floor + dy, sz - 0.95 + dz, color));
-    [['#e8473f', 0.2], ['#3f8fd6', 0.48], ['#f5d43c', 0.76]].forEach(([color, dz]) => parts.push({ geometry: new THREE.IcosahedronGeometry(0.11, 1), matrix: place(sx, 0.18 + floor, sz - 0.95 + dz), color }));
-    ['#7b5cc4', '#3f8fd6', '#59b55a', '#f5d43c', '#e8473f'].forEach((color, i) => parts.push({ geometry: new THREE.TorusGeometry(0.12 - i * 0.017, 0.028, 5, 12), matrix: place(sx, 0.46 + floor + i * 0.05, sz + 0.3, { rx: Math.PI / 2 }), color }));
-    parts.push({ geometry: new THREE.CylinderGeometry(0.13, 0.13, 0.16, 12), matrix: place(sx, 0.15 + floor, sz + 0.75), color: '#c8323f' });
-    parts.push({ geometry: new THREE.CylinderGeometry(0.135, 0.135, 0.02, 12), matrix: place(sx, 0.24 + floor, sz + 0.75), color: '#f3e3c0' });
+    // The toy and book shelf, against the back wall beside the blackboard:
+    // "there are toys and books too" is said with the child looking at the
+    // board, and along the side wall the shelf was out at the edge of what
+    // they could see, end on. Everything on it is big and plain enough to
+    // name from the door: books in two rows, bricks, balls, a stack of rings.
+    const cx = SHELF.x, sz = -deep + t + 0.2, long = SHELF.long;
+    for (const s of [-1, 1]) add(0.05, 1.1, 0.38, cx + s * long / 2, 0.55 + floor, sz, WOOD);
+    add(long, 1.1, 0.04, cx, 0.55 + floor, sz - 0.18, '#8d6442');
+    for (const y of [0.05, 0.4, 0.75, 1.1]) add(long + 0.05, 0.04, 0.38, cx, y + floor, sz, WOOD);
+    const spines = ['#c8323f', '#2f6fb0', '#f2c230', '#3f9e5c', '#7b5cc4', '#e8642c', '#2f7d8f'];
+    // Books standing in a row: along the top shelf, and again at the foot.
+    const books = (from, count, y) => {
+      for (let i = 0; i < count; i += 1) {
+        const tall = 0.28 - (i % 3) * 0.035;
+        add(0.07, tall, 0.22, cx + from + i * 0.085, y + floor + tall / 2, sz + 0.02, spines[(i * 3) % spines.length]);
+      }
+    };
+    books(-long / 2 + 0.12, 13, 0.77);
+    books(0.12, 11, 0.07);
+    // Bricks in a row on two of the shelves, balls in a row, and a stack of rings.
+    const bricks = ['#e8473f', '#f5d43c', '#3f8fd6', '#59b55a', '#f28c28'];
+    const row = (from, count, y) => {
+      for (let i = 0; i < count; i += 1) add(0.19, 0.19, 0.19, cx + from + i * 0.21, y + 0.095 + floor, sz + 0.02, bricks[(i + (y > 0.2 ? 2 : 0)) % bricks.length]);
+    };
+    row(-long / 2 + 0.2, 4, 0.07);
+    row(0.25, 4, 0.42);
+    [['#e8473f', 0], ['#3f8fd6', 0.32], ['#f5d43c', 0.64]].forEach(([color, dx]) => parts.push({ geometry: new THREE.IcosahedronGeometry(0.13, 1), matrix: place(cx - long / 2 + 0.25 + dx, 0.55 + floor, sz + 0.02), color }));
+    ['#7b5cc4', '#3f8fd6', '#59b55a', '#f5d43c', '#e8473f'].forEach((color, i) => parts.push({ geometry: new THREE.TorusGeometry(0.135 - i * 0.02, 0.03, 5, 12), matrix: place(cx + 0.6, 0.8 + floor + i * 0.055, sz + 0.02, { rx: Math.PI / 2 }), color }));
 
     // Drinking water: a clay pot on a stool in the corner, a steel glass on its lid.
     const px = half - 0.75, pz = -deep + 0.75;
@@ -486,14 +558,21 @@ AFRAME.registerComponent('anganwadi', {
     parts.push({ geometry: new THREE.CylinderGeometry(0.12, 0.12, 0.03, 12), matrix: place(px, 0.87 + floor, pz), color: '#9c5534' });
     parts.push({ geometry: new THREE.CylinderGeometry(0.045, 0.035, 0.1, 10), matrix: place(px, 0.93 + floor, pz), color: '#c9ced4' });
 
-    // Paper flags on two strings across the room, sagging in the middle.
+    // Paper flags on two strings across the room, sagging low in the middle:
+    // each string is drawn, from wall to wall, and the flags hang from it.
     const flags = ['#e8473f', '#f5d43c', '#59b55a', '#3f8fd6', '#f28c28', '#d9487a'];
-    for (const [x0, z0, x1, z1] of [[-half + t, -0.6, half - t, -deep + 0.9], [half - t, -0.6, -half + t, -deep + 0.9]]) {
-      for (let i = 1; i < 15; i += 1) {
-        const k = i / 15, sag = Math.sin(k * Math.PI) * 0.26;
+    for (const [x0, z0, x1, z1] of [[-half + t, -0.5, half - t, -deep + 0.7], [half - t, -0.5, -half + t, -deep + 0.7]]) {
+      const hung = (k) => [x0 + (x1 - x0) * k, high - 0.22 - Math.sin(k * Math.PI) * 0.62, z0 + (z1 - z0) * k];
+      const count = 17;
+      for (let i = 0; i < count; i += 1) parts.push(rod(hung(i / count), hung((i + 1) / count), 0.008, '#fbf3df', 4));
+      // No flags on the stretch by the door: seen from just inside it, that
+      // stretch goes up out of the top of what the child sees, and a flag
+      // there is half a flag.
+      for (let i = 7; i < count; i += 1) {
+        const [x, y, z] = hung(i / count);
         parts.push({
-          geometry: new THREE.ConeGeometry(0.11, 0.24, 3),
-          matrix: place(x0 + (x1 - x0) * k, high - 0.2 - sag, z0 + (z1 - z0) * k, { rz: Math.PI, ry: Math.atan2(x1 - x0, z1 - z0) + Math.PI / 2, sz: 0.08 }),
+          geometry: new THREE.ConeGeometry(0.15, 0.3, 3),
+          matrix: place(x, y - 0.15, z, { rz: Math.PI, ry: Math.atan2(x1 - x0, z1 - z0) + Math.PI / 2, sz: 0.08 }),
           color: flags[i % flags.length],
         });
       }
@@ -506,27 +585,58 @@ AFRAME.registerComponent('anganwadi', {
     const { wide, deep, high, veranda, floor } = ROOM;
     const half = wide / 2;
     return [
-      ['sign', 3.56, 0.52, place(0, high + 0.02, veranda + 0.235)],
-      ['mural', 3.84, 2.0, place(3.35, 1.78, 0.012)],
+      ...(this.data.board ? [['sign', 3.56, 0.52, place(0, high + 0.02, veranda + 0.235)]] : []),
+      // The painting keeps to the far end of the front wall, past the post:
+      // the teacher greets beside the door, and her name wants a plain wall
+      // behind it, not the painting's own writing; and from the way up the
+      // yard no post stands across the painting.
+      ['mural', 2.0, 1.04, place(4.42, 1.78, 0.012)],
       ['welcome', 1.5, 0.45, place(0, 2.68, 0.012)],
-      ['rangoli', 1.5, 1.5, place(0, 0.012, veranda + 1.6, { rx: -Math.PI / 2 })],
-      ['mat', 4.0, 4.0, place(0, floor + 0.024, -5.3, { rx: -Math.PI / 2 })],
-      ['vowels', 0.86, 1.13, place(-3.3, 1.5, -deep + 0.212)],
-      ['numbers', 0.86, 1.13, place(4.3, 1.5, -deep + 0.212)],
-      ['shapes', 0.86, 1.13, place(-half + 0.212, 1.82, -6.05, { ry: Math.PI / 2 })],
+      ['rangoli', 1.5, 1.5, place(0, 0.012, veranda + 1.45, { rx: -Math.PI / 2 })],
+      // The mat lies under the horseshoe the class sits in (school-plan.js).
+      ['mat', 4.3, 3.5, place(CIRCLE.x, floor + 0.024, CIRCLE.z - DOOR_Z - 0.3, { rx: -Math.PI / 2 })],
+      // The shapes and the letters hang side by side over the shelf, on the
+      // wall the class faces: on a side wall a chart is seen from its edge.
+      ['shapes', 0.86, 1.13, place(SHELF.x - 0.5, 1.86, -deep + 0.212)],
+      ['vowels', 0.86, 1.13, place(SHELF.x + 0.5, 1.86, -deep + 0.212)],
+      ['numbers', 0.86, 1.13, place(4.7, 1.5, -deep + 0.212)],
     ];
   },
 });
 
 /**
- * The blackboard, as its own thing so a lesson can ring it and name it:
- * a wooden frame, a ledge for the chalk, and the day's writing.
+ * The blackboard, as its own thing so a lesson can name it: a wooden frame,
+ * a ledge for the chalk, and the day's writing.
+ *
+ * It is pointed at with light, not with a hoop: for as long as step `glows`
+ * of the lesson lasts (counted from 1; 0 is never) a soft warm light stands
+ * round the frame and breathes. A ring in front of a board cut its corners
+ * off and lay across the writing.
  */
+let halo = null;
+function haloMaterial() {
+  if (!halo) {
+    const size = 256, canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const c = canvas.getContext('2d');
+    // A blurred block of light: what shows round the board is its soft edge.
+    c.shadowColor = '#ffffff';
+    c.shadowBlur = 34;
+    c.fillStyle = '#ffffff';
+    for (let pass = 0; pass < 3; pass += 1) c.fillRect(52, 52, size - 104, size - 104);
+    halo = new THREE.CanvasTexture(canvas);
+    halo.colorSpace = THREE.SRGBColorSpace;
+  }
+  return new THREE.MeshBasicMaterial({ map: halo, color: '#ffd45e', transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+}
+
 AFRAME.registerComponent('schoolboard', {
   schema: {
     width: { type: 'number', default: 2.6 },
     /** How high the foot of the board is. Low: the class is three years old. */
     sill: { type: 'number', default: 0.62 },
+    /** The step of the lesson (from 1) during which a soft light stands round the board. */
+    glows: { type: 'int', default: 0 },
   },
 
   ...direct,
@@ -545,12 +655,37 @@ AFRAME.registerComponent('schoolboard', {
       this.el.object3D.add(this.middle);
     }
     this.middle.position.set(0, sill + tall / 2, 0.12);
+
+    if (this.data.glows > 0 && !this.glow) {
+      this.glow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), haloMaterial());
+      this.glow.userData.castShadow = false;
+      this.glow.userData.receiveShadow = false;
+      this.glow.visible = false;
+      this.el.setObject3D('glow', this.glow);
+    }
+    // The picture's bright block is 0.59 of its width: so the block is a little bigger than the frame.
+    this.glow?.scale.set((width + 0.3) / 0.59, (tall + 0.3) / 0.59, 1);
+    this.glow?.position.set(0, sill + tall / 2, 0.006);
   },
 
   remove() {
     direct.remove.call(this);
     this.el.getObject3D('paint')?.geometry.dispose();
     this.el.removeObject3D('paint');
+    if (this.glow) {
+      this.glow.geometry.dispose();
+      this.glow.material.dispose();
+      this.el.removeObject3D('glow');
+      this.glow = null;
+    }
+  },
+
+  tick() {
+    if (!this.glow) return;
+    const t = lessonSeconds(), from = beat(this.data.glows - 1), to = beat(this.data.glows);
+    const lit = Math.max(0, Math.min(1, (t - from - 0.4) / 0.9, (to - 0.15 - t) / 0.6));
+    this.glow.visible = lit > 0;
+    this.glow.material.opacity = lit * (0.78 + 0.16 * Math.sin(t * 2.1));
   },
 
   highlightAnchor() {

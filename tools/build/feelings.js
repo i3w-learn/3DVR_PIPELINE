@@ -1,222 +1,164 @@
 #!/usr/bin/env node
 /**
- * Lay the feelings lesson out in a child's bedroom.
+ * Lay out the feelings lesson: one girl, six feelings, each with its reason.
  *
- *   node tools/build/feelings.js    writes app/stages/feelingroom.json
+ *   node tools/build/feelings.js    writes app/stages/manrang.json
  *                                   and app/lessons/eng-nur-feelings.json
  *
- * The lesson is six feelings, one at a time, and each is a girl FEELING it,
- * because of something that happens in her room as the voice says it: a
- * gift (happy), her ice cream on the floor (sad), a ball that knocks her
- * tower down (angry), lightning in the window (scared), a jack-in-the-box
- * (surprised), bedtime (sleepy). The name of the feeling hangs in the air
- * over her bed in solid letters, with its Hindi on a card under it, and the
- * face of the feeling, a round picture-card face, hangs beside her: her own
- * face is a model's and cannot change, and a small child reads a feeling
- * from a face first.
+ * The lesson is a little play with one player (`manbhav`,
+ * app/src/builders/manbhav.js) on one plain page. It was a real-looking bedroom
+ * with a photo-real girl a third of the picture high, whose face could not
+ * change, so a yellow button beside her had to do the feeling. Now her FACE is
+ * the lesson: she is over half the picture high, and as the voice says it a
+ * thing happens to her and then she feels it.
  *
- * "Hello kids!" first, and last the six faces side by side and a question
- * to the child: how do YOU feel today?
+ *   1 FEELINGS   she walks in and waves; six small faces of hers peep up
+ *   2 HAPPY      a gift floats down into her hands; a huge smile, a hug, a jump
+ *   3 SAD        the scoop falls off her cone; mouth down, one tear
+ *   4 ANGRY      a ball knocks her tower down; brows down, red cheeks, arms crossed, a stamp
+ *   5 SCARED     one small dark cloud, one soft zigzag; wide eyes, her teddy held tight
+ *   6 SURPRISED  a bunny springs out of a box; round eyes, a big "o", then a laugh
+ *   7 SLEEPY     night clothes, a moon and three stars; a yawn, a rubbed eye, z z z
+ *   8            an open hand to the child; six face cards, each lights as it is named
  *
- * The room is app/stages/feelingroom.json: a downloaded bedroom
- * (`realkidbedroom`), made 1.3 times its size as the girl is, with the walls
- * it lacks added by `feelingwalls`. The girl and what happens to the things
- * round her are `feelinglife` (app/src/builders/feelinglife.js); where
- * everything stands is app/src/builders/feeling-plan.js; the faces are
- * `feelingface`.
+ * The page (app/stages/manrang.json) is one colour all round; `manbhav` tints it
+ * for each feeling. The names stand on the left, in one place, at one letter
+ * height; the girl a little left of the middle; the reason on the right.
  *
- * The lesson's words are written HERE, in English and Hindi (`say`).
- * Marathi and Odia come from raw/translations/, as for every lesson.
+ * The lesson's words are written HERE, in English and Hindi (`say`). Marathi and
+ * Odia come from raw/translations/, as for every lesson.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { FEELING_COLOURS, GROWN, feelingPlan } from '../../app/src/builders/feeling-plan.js';
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { signs } from '../lib/clearing.js';
+import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
 import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at, cap } from '../lib/shelf.js';
 
 const LESSON = 'eng-nur-feelings';
-const STAGE = 'feelingroom';
-const plan = feelingPlan();
-const { cause, girl } = plan;
+const STAGE = 'manrang';
 
-/**
- * The feelings, in the order of the lesson. `say` is the line the voice
- * speaks: what happened, then the feeling's name. `act` is what the girl
- * does (feelinglife.js); `thing` is a model the step puts beside her, if it
- * needs one (the rest of what happens is built in feelinglife.js).
- */
-const FEELINGS = [
+/** Each step in order: its line, its name with the Hindi, the colour of the name (a deep shade of that step's page) and how long it is. */
+const STEPS = [
   {
-    id: 'happy', word: 'HAPPY', hindi: 'खुश',
+    id: 'hello', word: 'FEELINGS', hindi: 'भावनाएँ', ink: '#e8622c', long: 7000,
+    say: { en: 'Hello kids! Today we will learn about feelings.', hi: 'नमस्ते बच्चो! आज हम भावनाओं के बारे में सीखेंगे।' },
+  },
+  {
+    id: 'happy', word: 'HAPPY', hindi: 'खुश', ink: '#c4560a', long: 8500,
     say: { en: 'She got a gift. She feels happy!', hi: 'उसे एक तोहफ़ा मिला। वह खुश है!' },
-    thing: { model: 'realgift', scale: 1.15, turn: -20 },
   },
   {
-    id: 'sad', word: 'SAD', hindi: 'उदास',
+    id: 'sad', word: 'SAD', hindi: 'उदास', ink: '#1f5fb8', long: 8500,
     say: { en: 'Her ice cream fell down. She feels sad.', hi: 'उसकी आइसक्रीम गिर गई। वह उदास है।' },
-    // Lying on its side in the pink splash on the floor.
-    thing: { model: 'realicecream', scale: 1.5, turn: 70, tip: 100, lift: 0.05 },
   },
   {
-    id: 'angry', word: 'ANGRY', hindi: 'गुस्सा',
+    id: 'angry', word: 'ANGRY', hindi: 'गुस्सा', ink: '#c92a1c', long: 8500,
     say: { en: 'The ball knocked down her tower. She feels angry!', hi: 'गेंद ने उसका टावर गिरा दिया। उसे गुस्सा आया!' },
   },
   {
-    id: 'scared', word: 'SCARED', hindi: 'डर',
+    id: 'scared', word: 'SCARED', hindi: 'डर', ink: '#552f9e', long: 8500,
     say: { en: 'Thunder and lightning! She feels scared.', hi: 'बादल गरजे, बिजली चमकी! वह डर गई।' },
   },
   {
-    id: 'surprised', word: 'SURPRISED', hindi: 'हैरान',
+    id: 'surprised', word: 'SURPRISED', hindi: 'हैरान', ink: '#077a5b', long: 8500,
     say: { en: 'A toy jumped out of the box! She feels surprised!', hi: 'डिब्बे से एक खिलौना उछला! वह हैरान है!' },
   },
   {
-    id: 'sleepy', word: 'SLEEPY', hindi: 'नींद',
+    id: 'sleepy', word: 'SLEEPY', hindi: 'नींद', ink: '#c3d2ff', long: 8500,
     say: { en: 'It is bedtime. She feels sleepy.', hi: 'सोने का समय हो गया। उसे नींद आ रही है।' },
   },
+  {
+    id: 'ask', long: 10000,
+    say: {
+      en: 'How do you feel today? Happy, sad, angry, scared, surprised or sleepy?',
+      hi: 'आज तुम कैसा महसूस कर रहे हो? खुश, उदास, गुस्सा, डर, हैरान या नींद?',
+    },
+  },
 ];
 
-const HELLO = {
-  word: 'FEELINGS', hindi: 'भावनाएँ',
-  say: { en: 'Hello kids! Today we will learn about feelings.', hi: 'नमस्ते बच्चो! आज हम भावनाओं के बारे में सीखेंगे।' },
+/**
+ * When the words each step goes by are said, in seconds from the start of the
+ * step, read off the loudness of each clip. The last of a row is the feeling's
+ * own word (step 8: the six names).
+ *   1 feelings · 2 gift, happy · 3 fell, sad · 4 the ball, knocked, angry
+ *   5 thunder, lightning, scared · 6 jumped, surprised · 7 bedtime, sleepy
+ */
+const CUES = {
+  en: [[2.95], [0.95, 2.5], [1.45, 2.9], [0.3, 0.95, 2.8], [0.3, 0.95, 2.35], [0.8, 2.75], [0.7, 2.45], [1.8, 2.25, 2.75, 3.1, 3.85, 4.6]],
+  hi: [[2.6], [0.65, 1.7], [1.5, 2.55], [0.3, 1.45, 2.9], [0.3, 1.4, 2.85], [1.2, 2.4], [0.5, 2.4], [2.75, 3.75, 4.4, 5.15, 5.65, 6.4]],
+  mr: [[2.6], [0.75, 2.35], [1.3, 2.55], [0.3, 1.6, 3.0], [0.3, 2.0, 2.85], [1.35, 3.75], [0.6, 2.55], [2.35, 3.35, 4.75, 5.85, 6.95, 7.5]],
+  or: [[2.75], [0.85, 2.85], [1.4, 2.9], [0.3, 1.4, 3.0], [0.3, 1.9, 3.5], [1.55, 3.55], [0.6, 2.7], [2.7, 3.25, 4.05, 4.4, 5.2, 6.2]],
 };
-
-const ASK = {
-  say: {
-    en: 'How do you feel today? Happy, sad, angry, scared, surprised or sleepy?',
-    hi: 'आज तुम कैसा महसूस कर रहे हो? खुश, उदास, गुस्सा, डर, हैरान या नींद?',
-  },
-};
-
-/** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
-const LENGTH = { hello: 7000, feeling: 8500, ask: 10000 };
-
-/** What the girl does on each step, in step order: the one thing the place and the lesson must agree on. */
-const acts = ['hello', ...FEELINGS.map((f) => f.id), 'ask'].join(' ');
 
 /* ------------------------------------------------------- the place -- */
-
-const { model } = plan;
-const props = [
-  // The bedroom: a red wall with a window on the left, a blue wall behind the bed, a desk, a wardrobe.
-  { model: 'realkidbedroom', position: at(model.x, model.y, model.z), scale: at(GROWN, GROWN, GROWN), contact: false, castShadow: false },
-  // The two walls it lacks, the ceiling and the rest of the floor.
-  { build: 'feelingwalls', position: '0 0 0', contact: false, castShadow: false },
-  // Her own things: a teddy on the bed, the penguin clock on the bedside table, a chest of drawers and her toy shelf on the right.
-  { model: 'realteddy', position: at(0.5, (0.73 - 0.26) * GROWN, -4.35), rotation: '0 -20 0', scale: '1.3 1.3 1.3', contact: false },
-  { model: 'realpenguinclock', position: at(-1.75, (0.89 - 0.26) * GROWN, -1.35), rotation: '0 60 0', scale: '1.2 1.2 1.2', contact: false },
-  { model: 'realkiddresser', position: at(plan.room.right - 0.36, 0, -1.0), rotation: '0 -90 0', scale: '1.05 1.05 1.05', contact: false },
-  { model: 'realtoyshelf', position: at(plan.room.right - 0.3, 0, 0.35), rotation: '0 -90 0', scale: '0.9 0.9 0.9', contact: false },
-  { model: 'realrug', position: at(0, 0.015, -0.3), rotation: '0 90 0', scale: '1.1 0.5 1.1', contact: false, castShadow: false },
-  { build: 'feelinglife', position: '0 0 0', params: { acts }, contact: false },
-];
 
 const stage = {
   id: STAGE,
   _comment:
-    'A child\'s bedroom, for the feelings lesson: a red wall with a curtained window on the left, a blue wall behind the bed with three small paintings, a white desk and a wardrobe, a teddy on the bed and a penguin clock by it. ' +
-    'The room is a downloaded model (`realkidbedroom`) made 1.3 times its size, as the girl in it is, so she and her bed agree; `feelingwalls` adds the wall on the right, the wall behind the child, the ceiling and the floor out to it. ' +
-    'The girl and what happens round her (a ball and a tower, a jack-in-the-box, lightning, tears) are `feelinglife`, and `acts` is what she does on each step, in step order. ' +
-    'Where everything stands is app/src/builders/feeling-plan.js. WRITTEN BY tools/build/feelings.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.4, _comment: 'Dimmed so the sun, not the sky, lights the room: that is what makes a shadow dark.' },
-  ground: { color: 'paving_color.jpg', normal: 'paving_normal.jpg', rough: 'paving_rough.jpg', ao: 'paving_ao.jpg', repeat: 40 },
-  sun: {
-    position: '-7 9 3.5', color: '#fff1dc', intensity: 2.1,
-    _comment: 'From the window side, the child\'s left, high and a little behind them: the girl and her things each throw a clear shadow to the right and away. The walls throw none, so the sun comes in as if through the window wall.',
-  },
-  light: { sky: '#eef0f2', ground: '#c99a72', intensity: 0.42 },
-  fog: { color: '#d6dfe4', near: 40, far: 160 },
+    'One plain page, for the feelings lesson: a single soft colour all round, overhead and underfoot, and nothing in it. The lesson stands a low round stand and one girl on it, and tints the page for each feeling ' +
+    '(app/src/builders/manbhav.js). Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/feelings.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.36, _comment: 'Low: a little fill and a little shine on the solid letters.' },
+  sun: { position: '-2.6 5.5 5', color: '#fff2e0', intensity: 1.2, _comment: 'From in front, above and a little to the left: her face is in the light, and her shadow falls behind her on the stand.' },
+  light: { sky: '#ffffff', ground: '#f0d8c4', intensity: 0.5 },
   shadows: true,
-  shadow: { extent: 6, mapSize: 2048, centre: '0 0 -2.5', contactLift: 0.02, _comment: 'Only the room: a small box, so the shadow of a hand is sharp.' },
-  start: { position: '0 1.15 0', facing: 0 },
-  props,
+  shadow: { extent: 4, mapSize: 2048, centre: '0 0.8 -2.4', contact: 0, _comment: 'Only the stand.' },
+  start: { position: '0 1.25 0', facing: 0 },
+  props: [
+    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: '#ffe9cf', shade: '#7a4a00', strength: 0, floor: 0.1 } },
+  ],
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /* ------------------------------------------------------ the lesson -- */
 
-const BUDGET = {
-  distinctProps: 8,
-  why:
-    'Eight different models stand in the bedroom (the room itself, teddy, penguin clock, chest of drawers, toy shelf, rug, and the gift and the ice cream of two steps) where a place is allowed four: ' +
-    'a child\'s room is known by her things, and a room with a bed alone is a box. Not in the checker\'s sum, because they are built and not placed: the girl (5,900 triangles), the tower, the ball, the jack-in-the-box, the tears, the Zs and the six faces (a few hundred each).',
-};
-
 const font = await loadFont();
 const tables = await loadTables();
-const sign = signs(font, plan.sign);
 
-/** The face of a feeling, in the air beside the girl. */
-const face = (mood, key) => ({
-  id: `face${key}`, build: 'feelingface', contact: false, castShadow: false,
-  params: { mood, size: plan.face.size },
-  position: at(plan.face.x, plan.face.y, plan.face.z),
-  arrive: 'pop',
-});
+/** The names: on the left of the picture, beside her head, over nothing. One letter height: the longest is as wide as `widest`. */
+const NAME = { x: -1.92, z: -2.6, foot: 2.19, card: 0.3, gap: 0.07, widest: 1.72 };
+const LETTERS = Math.min(...STEPS.filter((s) => s.word).map((s) => letterHeight(font, s.word, 0.3, NAME.widest)));
+
+const named = ({ id, word, hindi, ink }) => [
+  {
+    id: `word${cap(id)}`, build: 'letter3d', contact: false, castShadow: false,
+    params: { char: word, height: LETTERS, depth: 0.03, drop: 0, color: ink, float: false, shadow: false, spacing: SPACING },
+    position: at(NAME.x, NAME.foot, NAME.z),
+  },
+  {
+    id: `hindi${cap(id)}`, build: 'glyph', contact: false, castShadow: false,
+    // A space at each end: the card is as wide as its letters are many, and a wide word ran to its edge.
+    params: { char: ` ${hindi} `, height: NAME.card, card: '#fffaf0' },
+    position: at(NAME.x, NAME.foot - NAME.gap - NAME.card, NAME.z),
+  },
+];
 
 const file = lessonFile(LESSON);
 const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-const objects = [];
 const { steps, add: step } = stepsFor(LESSON, tables, old);
-const ids = (list) => list.map((made) => made.id);
 
-// "Hello kids!": the title over the bed, and the girl waving.
-const title = sign('Hello', HELLO.word, HELLO.hindi, FEELING_COLOURS.hello);
-objects.push(...title);
-step(HELLO.say, LENGTH.hello, { show: ids(title) });
-
-// One feeling a step: its name, its face, and what caused it.
-for (const feeling of FEELINGS) {
-  const key = cap(feeling.id);
-  const shown = [...sign(key, feeling.word, feeling.hindi, FEELING_COLOURS[feeling.id]), face(feeling.id, key)];
-  if (feeling.thing) {
-    const { model: id, scale, turn, tip = 0, lift = 0 } = feeling.thing;
-    shown.push({
-      id: `thing${key}`, model: id,
-      position: at(cause.x, lift, cause.z),
-      rotation: `${tip} ${turn} 0`,
-      scale: at(scale, scale, scale),
-      arrive: 'pop',
-    });
-  }
-  objects.push(...shown);
-  step(feeling.say, LENGTH.feeling, { show: ids(shown) });
-}
-
-// "How do you feel today?": the title again, and the six faces side by side under it.
-const { faces } = plan;
-const row = FEELINGS.map((feeling, i) => {
-  const x = girl.x + (i - (FEELINGS.length - 1) / 2) * (faces.size + faces.gap);
-  return {
-    id: `row${cap(feeling.id)}`, build: 'feelingface', contact: false, castShadow: false,
-    params: { mood: feeling.id, size: faces.size },
-    position: at(x, faces.y, faces.z),
-    arrive: 'pop',
-  };
-});
-objects.push(...row);
-step(ASK.say, LENGTH.ask, { show: [...ids(title), ...ids(row)] });
+const names = STEPS.map((s) => (s.word ? named(s) : []));
+const shown = names.map((own) => (own.length ? own : names[0]).map((o) => o.id));
+const play = { id: 'feelingsPlay', build: 'manbhav', contact: false, params: {}, position: '0 0 0' };
+STEPS.forEach((s, i) => step(s.say, s.long, { show: [play.id, ...shown[i]] }));
+play.params = { cues: JSON.stringify(CUES), lengths: JSON.stringify(steps.map((s) => s.duration / 1000)), words: JSON.stringify(shown) };
+const objects = [play, ...names.flat()];
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'Feelings, in a child\'s bedroom, one at a time, and each one is a girl FEELING it because of something that happens as the voice says it. ' +
-    '"Hello kids!": she waves. Happy: a gift at her feet, she jumps for joy and claps. Sad: her ice cream is on the floor, head down, rubbing her eyes, tears running. ' +
-    'Angry: a ball rolls in and knocks her tower of blocks down, fists on her hips, stamping. Scared: lightning flashes in the window, she shrinks down with her hands over her face. ' +
-    'Surprised: a jack-in-the-box springs open, she jumps back with her hands on her cheeks. Sleepy: bedtime, a long yawn, rubbing her eyes, Zs floating up. ' +
-    'The name of each feeling hangs over the bed in solid letters with its Hindi on a card, and its face (a round picture-card face, feelingface.js) beside her: her own face is a model\'s and cannot change. ' +
-    'Last, the six faces side by side and the question "How do you feel today?". ' +
-    `What she does on each step is \`acts\` in app/stages/${STAGE}.json ("${acts}"). ` +
-    'Words, layout and the place all come from tools/build/feelings.js: change them there.',
-  budget: BUDGET,
+    'Feelings, as a little play with one girl on one plain page (app/stages/manrang.json, app/src/builders/manbhav.js), one feeling a step: something happens to her as the voice says it, and then her big round face, drawn to act, feels it. The page takes a soft tint for each. ' +
+    '"Hello kids!": she walks in and waves, and six small faces of hers peep up. Happy: a gift floats into her hands, she hugs it and jumps. Sad: the scoop falls off her ice cream cone, her mouth turns down, one tear. ' +
+    'Angry: a ball knocks down her tower, brows down, red cheeks, arms crossed, a stamp. Scared: one small cloud and one soft zigzag, she hugs her teddy, and the cloud goes away. ' +
+    'Surprised: a bunny springs out of a box, eyes and mouth round, then she laughs. Sleepy: night clothes, a moon and three stars, a yawn, a rubbed eye, z z z. ' +
+    'Last, "How do you feel today?": an open hand to the child, and six face cards that light as they are named while her own face shows each. ' +
+    'Each act and each name comes at the second its word is said, in each of the four languages (`cues`). ' +
+    'Words, layout and times come from tools/build/feelings.js: change them there.',
   objects,
   steps,
 };
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); letters ${LETTERS} m; ${path.relative(ROOT, stageFile(STAGE))}`);

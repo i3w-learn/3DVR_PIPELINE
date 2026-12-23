@@ -1,0 +1,47 @@
+{
+  "id": "paasdoor",
+  "_comment": "पास और दूर (near and far): the page the \"This and That\" lesson is played on. One plain sky all round and a flat calm sea out to a straight horizon, and nothing else in it. The lesson stands a low sandbank two metres in front of the child, with one girl on it; near things are on the sand beside her, far things 36 to 60 metres out on the sea. The sky, the sea and the play are app/src/builders/paasdoor.js; the wall of one colour behind them is app/src/builders/studio.js. WRITTEN BY tools/build/thisthat.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.42,
+    "_comment": "Low: it is kept for a little shine on the round heads; a bright sky washes the colours out."
+  },
+  "sun": {
+    "position": "-4.5 7.5 6",
+    "color": "#fff6e6",
+    "intensity": 1.3,
+    "_comment": "To the child's left, in front of the sandbank and above it: the girl's face is in the light, and each thing throws a short shadow back and to the right across the sand."
+  },
+  "light": {
+    "sky": "#f4fbff",
+    "ground": "#fbe7b9",
+    "intensity": 0.66
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 5,
+    "mapSize": 3072,
+    "centre": "0 0 -2.3",
+    "contact": 0.3,
+    "contactLift": 0.012,
+    "_comment": "Everything that throws a shadow is on the sandbank, so the shadow picture is stretched over a small box and its edges are sharp."
+  },
+  "start": {
+    "position": "0 1.25 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "studio",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#eaf6fe",
+        "radius": 320,
+        "shade": "#b08a4a",
+        "strength": 0
+      }
+    }
+  ]
+}

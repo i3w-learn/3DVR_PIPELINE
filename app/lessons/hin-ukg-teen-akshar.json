@@ -1,26 +1,24 @@
 {
   "id": "hin-ukg-teen-akshar",
   "template": "match",
-  "stage": "beach",
+  "stage": "teenmanch",
   "link": false,
   "next": "hin-ukg-char-akshar",
-  "notes": "Hindi words of three letters, with no matra, on the letter beach. \"Hello kids!\" first, under a big 3. Then each word in two steps: its three letters drop out of the sky one after another and stand apart (\"Look: क, म, ल.\"), then the same three slide together until their top lines join into the word, and the real thing arrives on the sand under it: a lotus, a salt pot, a duck, a crocodile, a pot of honey, a building. बतख and शहद stand where सरल (easy) and चमक (a shine) used to, which cannot be shown; and मगर, the everyday word for a crocodile, where मकर was. Runs on into the words of four letters. Words and layout both come from tools/build/akshar.js: change them there.",
-  "budget": {
-    "triangles": 285000,
-    "drawCalls": 150,
-    "why": "Every letter of every word is placed twice over (standing apart, and joined in the word), but a step shows the letters of one word and one thing; the checker counts them all at once. The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset."
-  },
+  "notes": "Hindi words of three letters, with no matra, on a plain cream page with one low round stand. \"Hello kids!\" first, under a big 3 and \"तीन अक्षर\", while three blank tiles, each hanging from its own bit of line, come in and join into one line. Then each word in two steps. \"Look: क, म, ल.\": its three letters come down over the stand one at a time, apart, as they are named, and each is lit once more after the voice. \"Together they make कमल — a lotus.\": the same letters slide together until their top lines are one line, click, and go up to hang as the word; the thing it names comes up on the stand under it and does something: a lotus opens on a pond, salt is shaken onto a plate, a duck swims in and quacks, a crocodile crawls up, bees go round a pot of honey, a building goes up. Its English name is written on the name plate on the front of the stand. Nothing is ringed. Runs on into the words of four letters. Words, timing and layout come from tools/build/teenakshar.js and app/src/builders/wordjoin.js: change them there.",
   "objects": [
     {
       "id": "titleNumber",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "3",
-        "height": 2.3,
-        "depth": 0.32,
-        "color": "#1557d6"
+        "height": 0.52,
+        "depth": 0.1,
+        "color": "#1557d6",
+        "shadow": false,
+        "drop": 2.2
       },
-      "position": "0 3.5 -6.8"
+      "position": "0 1.932 -2.4"
     },
     {
       "id": "titleHindi",
@@ -28,584 +26,1214 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "तीन अक्षर के शब्द",
-        "height": 1.2,
-        "card": "#fff3b0"
+        "char": "तीन अक्षर",
+        "height": 0.34,
+        "ink": "#5a3a22",
+        "bare": true
       },
-      "position": "0 1.9 -6.6",
+      "position": "0 1.462 -2.4",
       "arrive": "pop"
     },
     {
-      "id": "w1l1",
-      "build": "letter3d",
+      "id": "titleTiles",
+      "build": "jointiles",
+      "contact": false,
       "params": {
-        "char": "क",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#cf1414",
-        "wait": 0
+        "colors": "#cf1414,#1557d6,#0f8a32",
+        "size": 0.4,
+        "gap": 0.3,
+        "step": 1,
+        "beats": "2.3,2.75,3.2",
+        "joinAt": 4.4
       },
-      "position": "-2.625 3 -6.8"
+      "position": "0 0.942 -2.3"
     },
     {
-      "id": "w1l2",
-      "build": "letter3d",
+      "id": "w1",
+      "build": "wordjoin",
+      "contact": false,
       "params": {
-        "char": "म",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#1557d6",
-        "wait": 0.9
+        "word": "कमल",
+        "colors": "#cf1414,#1557d6,#0f8a32",
+        "look": 2,
+        "join": 3,
+        "tall": 0.8,
+        "gap": 0.3,
+        "small": 0.68,
+        "depth": 0.085,
+        "hover": 0.298,
+        "rise": 1.05,
+        "beats": "1.05,1.5,1.95",
+        "echo": "3.3,4,4.7",
+        "slideAt": 0.35,
+        "slideFor": 0.8,
+        "riseAt": 1.65,
+        "riseFor": 0.7
       },
-      "position": "0.113 3 -6.8"
-    },
-    {
-      "id": "w1l3",
-      "build": "letter3d",
-      "params": {
-        "char": "ल",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#0f8a32",
-        "wait": 1.8
-      },
-      "position": "2.739 3 -6.8"
-    },
-    {
-      "id": "w1j1",
-      "build": "letter3d",
-      "params": {
-        "char": "क",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#cf1414",
-        "drop": 0,
-        "slide": -1.04,
-        "float": false
-      },
-      "position": "-1.589 3 -6.8"
-    },
-    {
-      "id": "w1j2",
-      "build": "letter3d",
-      "params": {
-        "char": "म",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#1557d6",
-        "drop": 0,
-        "slide": 0,
-        "float": false
-      },
-      "position": "0.112 3 -6.812"
-    },
-    {
-      "id": "w1j3",
-      "build": "letter3d",
-      "params": {
-        "char": "ल",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#0f8a32",
-        "drop": 0,
-        "slide": 1.04,
-        "float": false
-      },
-      "position": "1.703 3 -6.824"
+      "position": "0 0.862 -2.4"
     },
     {
       "id": "lotus",
-      "model": "reallotus",
-      "position": "0.1 0 -3.3",
-      "scale": "2.7 2.7 2.7",
-      "arrive": "pop",
-      "ring": 0.85,
-      "name": {
-        "en": "Lotus",
-        "hi": "कमल",
-        "mr": "कमळ",
-        "or": "ପଦ୍ମ"
+      "build": "lotuspond",
+      "contact": false,
+      "params": {
+        "wide": 1.3,
+        "deep": 0.8,
+        "lotus": 0.64,
+        "step": 3,
+        "openAt": 3,
+        "pads": "-0.95 0.2 0.2 40, 0.96 -0.16 0.18 200, 0.72 0.42 0.13 120, -0.6 -0.5 0.12 300"
+      },
+      "position": "0 0.862 -2.32",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.862,
+              -2.32
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0,
+              0.862,
+              -2.32
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.62,
+            "at": [
+              0,
+              0.862,
+              -2.32
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1.08
+          },
+          {
+            "t": 2.8,
+            "at": [
+              0,
+              0.862,
+              -2.32
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "w2l1",
-      "build": "letter3d",
+      "id": "tag1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "न",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#e25a00",
-        "wait": 0
+        "char": "lotus",
+        "height": 0.19,
+        "ink": "#5a3a22",
+        "bare": true
       },
-      "position": "-2.739 3 -6.8"
+      "position": "0 0.54 -1.364",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.82,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1.08
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "w2l2",
-      "build": "letter3d",
+      "id": "w2",
+      "build": "wordjoin",
+      "contact": false,
       "params": {
-        "char": "म",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#7b2fbe",
-        "wait": 0.9
+        "word": "नमक",
+        "colors": "#e25a00,#7b2fbe,#d6156f",
+        "look": 4,
+        "join": 5,
+        "tall": 0.8,
+        "gap": 0.3,
+        "small": 0.68,
+        "depth": 0.085,
+        "hover": 0.28,
+        "rise": 1.05,
+        "beats": "1.05,1.5,1.95",
+        "echo": "3.3,4,4.7",
+        "slideAt": 0.35,
+        "slideFor": 0.8,
+        "riseAt": 1.65,
+        "riseFor": 0.7
       },
-      "position": "-0.267 3 -6.8"
-    },
-    {
-      "id": "w2l3",
-      "build": "letter3d",
-      "params": {
-        "char": "क",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#d6156f",
-        "wait": 1.8
-      },
-      "position": "2.472 3 -6.8"
-    },
-    {
-      "id": "w2j1",
-      "build": "letter3d",
-      "params": {
-        "char": "न",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#e25a00",
-        "drop": 0,
-        "slide": -1.03,
-        "float": false
-      },
-      "position": "-1.704 3 -6.8"
-    },
-    {
-      "id": "w2j2",
-      "build": "letter3d",
-      "params": {
-        "char": "म",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#7b2fbe",
-        "drop": 0,
-        "slide": 0,
-        "float": false
-      },
-      "position": "-0.267 3 -6.812"
-    },
-    {
-      "id": "w2j3",
-      "build": "letter3d",
-      "params": {
-        "char": "क",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#d6156f",
-        "drop": 0,
-        "slide": 1.03,
-        "float": false
-      },
-      "position": "1.437 3 -6.824"
+      "position": "0 0.862 -2.4"
     },
     {
       "id": "salt",
-      "model": "realsaltshaker",
-      "position": "0.1 0 -3.2",
-      "scale": "8 8 8",
-      "arrive": {
-        "how": "fall",
-        "from": 4.2
+      "build": "saltplate",
+      "contact": false,
+      "params": {
+        "radius": 0.6,
+        "heap": 0.32,
+        "from": "0.2 0.46 0",
+        "step": 5,
+        "pourAt": 3.05
       },
-      "ring": 0.45,
-      "name": {
-        "en": "Salt",
-        "hi": "नमक",
-        "mr": "मीठ",
-        "or": "ଲୁଣ"
+      "position": "-0.14 0.862 -2.35",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.14,
+              0.862,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              -0.14,
+              0.862,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -0.14,
+              0.862,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1.08
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -0.14,
+              0.862,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "w3l1",
-      "build": "letter3d",
-      "params": {
-        "char": "ब",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#00838a",
-        "wait": 0
-      },
-      "position": "-2.765 3 -6.8"
+      "id": "shaker",
+      "model": "realsaltshaker",
+      "scale": "4.727 4.727 4.727",
+      "contact": false,
+      "position": "0.47 1.642 -2.35",
+      "rotation": "0 0 128",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.42,
+          0.7,
+          1
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.46976559187549544,
+              1.6421439671693423,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 68,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.45,
+            "at": [
+              0.46976559187549544,
+              1.6421439671693423,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 68,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              0.46976559187549544,
+              1.6421439671693423,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 98,
+            "size": 1.06
+          },
+          {
+            "t": 3.05,
+            "at": [
+              0.47,
+              1.642,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 128,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3.21,
+            "at": [
+              0.47,
+              1.677,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 121,
+            "size": 1
+          },
+          {
+            "t": 3.37,
+            "at": [
+              0.47,
+              1.642,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 128,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3.53,
+            "at": [
+              0.47,
+              1.677,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 121,
+            "size": 1
+          },
+          {
+            "t": 3.69,
+            "at": [
+              0.47,
+              1.642,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 128,
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "loop": [
+          3.05,
+          3.69
+        ]
+      }
     },
     {
-      "id": "w3l2",
-      "build": "letter3d",
+      "id": "tag2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "त",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#cf1414",
-        "wait": 0.9
+        "char": "salt",
+        "height": 0.19,
+        "ink": "#5a3a22",
+        "bare": true
       },
-      "position": "-0.308 3 -6.8"
+      "position": "0 0.54 -1.364",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.82,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1.08
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "w3l3",
-      "build": "letter3d",
+      "id": "w3",
+      "build": "wordjoin",
+      "contact": false,
       "params": {
-        "char": "ख",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#1557d6",
-        "wait": 1.8
+        "word": "बतख",
+        "colors": "#00838a,#cf1414,#1557d6",
+        "look": 6,
+        "join": 7,
+        "tall": 0.8,
+        "gap": 0.3,
+        "small": 0.68,
+        "depth": 0.085,
+        "hover": 0.298,
+        "rise": 1.05,
+        "beats": "1.05,1.5,1.95",
+        "echo": "3.3,4,4.7",
+        "slideAt": 0.35,
+        "slideFor": 0.8,
+        "riseAt": 1.65,
+        "riseFor": 0.7
       },
-      "position": "2.457 3 -6.8"
+      "position": "0 0.862 -2.4"
     },
     {
-      "id": "w3j1",
-      "build": "letter3d",
+      "id": "pond",
+      "build": "lotuspond",
+      "contact": false,
       "params": {
-        "char": "ब",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#00838a",
-        "drop": 0,
-        "slide": -1.03,
-        "float": false
+        "wide": 1.3,
+        "deep": 0.8,
+        "pads": "0.96 -0.16 0.17 200, 0.72 0.42 0.12 120, -0.9 0.3 0.14 60",
+        "ripple": "0.05 0.05"
       },
-      "position": "-1.73 3 -6.8"
-    },
-    {
-      "id": "w3j2",
-      "build": "letter3d",
-      "params": {
-        "char": "त",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#cf1414",
-        "drop": 0,
-        "slide": 0,
-        "float": false
-      },
-      "position": "-0.308 3 -6.812"
-    },
-    {
-      "id": "w3j3",
-      "build": "letter3d",
-      "params": {
-        "char": "ख",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#1557d6",
-        "drop": 0,
-        "slide": 1.03,
-        "float": false
-      },
-      "position": "1.422 3 -6.824"
+      "position": "0 0.862 -2.32",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.862,
+              -2.32
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.05,
+            "at": [
+              0,
+              0.862,
+              -2.32
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.37,
+            "at": [
+              0,
+              0.862,
+              -2.32
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1.08
+          },
+          {
+            "t": 2.55,
+            "at": [
+              0,
+              0.862,
+              -2.32
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "duck",
       "model": "realduck",
-      "position": "0.1 0 -3.2",
-      "rotation": "0 55 0",
-      "scale": "2.3 2.3 2.3",
-      "clip": "walk",
+      "scale": "2.239 2.239 2.239",
+      "contact": false,
       "sound": "duck.mp3",
-      "arrive": {
-        "how": "walk",
-        "side": -1,
-        "from": 6,
-        "duration": 4.5
-      },
-      "ring": 0.6,
-      "name": {
-        "en": "Duck",
-        "hi": "बतख",
-        "mr": "बदक",
-        "or": "ବତକ"
+      "position": "0.08 0.672 -2.3",
+      "rotation": "0 40 0",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "paddle": {
+            "clip": "walk",
+            "speed": 0.7
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "paddle"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.72,
+              0.672,
+              -2.38
+            ],
+            "yaw": 90,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.45,
+            "at": [
+              -0.72,
+              0.672,
+              -2.38
+            ],
+            "yaw": 90,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.85,
+            "at": [
+              -0.6,
+              0.672,
+              -2.37
+            ],
+            "yaw": 90,
+            "size": 1
+          },
+          {
+            "t": 4.2,
+            "at": [
+              -0.05,
+              0.672,
+              -2.32
+            ],
+            "yaw": 75,
+            "size": 1
+          },
+          {
+            "t": 4.9,
+            "at": [
+              0.08,
+              0.672,
+              -2.3
+            ],
+            "yaw": 40,
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.016,
+          "every": 1.7
+        },
+        "calls": 5.4
       }
     },
     {
-      "id": "w4l1",
-      "build": "letter3d",
+      "id": "tag3",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "म",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#0f8a32",
-        "wait": 0
+        "char": "duck",
+        "height": 0.19,
+        "ink": "#5a3a22",
+        "bare": true
       },
-      "position": "-2.248 3 -6.8"
+      "position": "0 0.54 -1.364",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.82,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1.08
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "w4l2",
-      "build": "letter3d",
+      "id": "w4",
+      "build": "wordjoin",
+      "contact": false,
       "params": {
-        "char": "ग",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#e25a00",
-        "wait": 0.9
+        "word": "मगर",
+        "colors": "#0f8a32,#e25a00,#7b2fbe",
+        "look": 8,
+        "join": 9,
+        "tall": 0.8,
+        "gap": 0.3,
+        "small": 0.68,
+        "depth": 0.085,
+        "hover": 0.295,
+        "rise": 1.05,
+        "beats": "1.05,1.5,1.95",
+        "echo": "3.3,4,4.7",
+        "slideAt": 0.35,
+        "slideFor": 0.8,
+        "riseAt": 1.65,
+        "riseFor": 0.7
       },
-      "position": "0.234 3 -6.8"
-    },
-    {
-      "id": "w4l3",
-      "build": "letter3d",
-      "params": {
-        "char": "र",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#7b2fbe",
-        "wait": 1.8
-      },
-      "position": "2.482 3 -6.8"
-    },
-    {
-      "id": "w4j1",
-      "build": "letter3d",
-      "params": {
-        "char": "म",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#0f8a32",
-        "drop": 0,
-        "slide": -1.03,
-        "float": false
-      },
-      "position": "-1.213 3 -6.8"
-    },
-    {
-      "id": "w4j2",
-      "build": "letter3d",
-      "params": {
-        "char": "ग",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#e25a00",
-        "drop": 0,
-        "slide": 0,
-        "float": false
-      },
-      "position": "0.234 3 -6.812"
-    },
-    {
-      "id": "w4j3",
-      "build": "letter3d",
-      "params": {
-        "char": "र",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#7b2fbe",
-        "drop": 0,
-        "slide": 1.03,
-        "float": false
-      },
-      "position": "1.447 3 -6.824"
+      "position": "0 0.862 -2.4"
     },
     {
       "id": "crocodile",
       "model": "realalligator",
-      "position": "0.2 0 -4.6",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "arrive": {
-        "how": "walk",
-        "side": -1,
-        "from": 8,
-        "duration": 5
-      },
-      "ring": 1.6,
-      "name": {
-        "en": "Crocodile",
-        "hi": "मगर",
-        "mr": "मगर",
-        "or": "କୁମ୍ଭୀର"
+      "scale": "0.771 0.771 0.771",
+      "contact": false,
+      "position": "0.05 0.862 -2.4",
+      "rotation": "0 -162 0",
+      "perform": {
+        "exact": true,
+        "tint": [
+          1.2,
+          1.5,
+          1
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.55,
+              0.862,
+              -2.7
+            ],
+            "yaw": -162,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.55,
+              0.862,
+              -2.7
+            ],
+            "yaw": -162,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.7,
+            "at": [
+              0.5,
+              0.862,
+              -2.67
+            ],
+            "yaw": -156,
+            "size": 1
+          },
+          {
+            "t": 3.2,
+            "at": [
+              0.38,
+              0.862,
+              -2.6
+            ],
+            "yaw": -168,
+            "size": 1
+          },
+          {
+            "t": 3.7,
+            "at": [
+              0.26,
+              0.862,
+              -2.53
+            ],
+            "yaw": -156,
+            "size": 1
+          },
+          {
+            "t": 4.2,
+            "at": [
+              0.14,
+              0.862,
+              -2.46
+            ],
+            "yaw": -168,
+            "size": 1
+          },
+          {
+            "t": 4.7,
+            "at": [
+              0.05,
+              0.862,
+              -2.4
+            ],
+            "yaw": -162,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 5.7,
+            "at": [
+              0.05,
+              0.862,
+              -2.4
+            ],
+            "yaw": -157,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.7,
+            "at": [
+              0.05,
+              0.862,
+              -2.4
+            ],
+            "yaw": -167,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 7.7,
+            "at": [
+              0.05,
+              0.862,
+              -2.4
+            ],
+            "yaw": -157,
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "loop": [
+          5.7,
+          7.7
+        ]
       }
     },
     {
-      "id": "w5l1",
-      "build": "letter3d",
+      "id": "tag4",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "श",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#d6156f",
-        "wait": 0
+        "char": "crocodile",
+        "height": 0.19,
+        "ink": "#5a3a22",
+        "bare": true
       },
-      "position": "-2.354 3 -6.8"
+      "position": "0 0.54 -1.364",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.82,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1.08
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "w5l2",
-      "build": "letter3d",
+      "id": "w5",
+      "build": "wordjoin",
+      "contact": false,
       "params": {
-        "char": "ह",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#00838a",
-        "wait": 0.9
+        "word": "शहद",
+        "colors": "#d6156f,#00838a,#cf1414",
+        "look": 10,
+        "join": 11,
+        "tall": 0.8,
+        "gap": 0.3,
+        "small": 0.68,
+        "depth": 0.085,
+        "hover": 0.463,
+        "rise": 1.05,
+        "beats": "1.05,1.5,1.95",
+        "echo": "3.3,4,4.7",
+        "slideAt": 0.35,
+        "slideFor": 0.8,
+        "riseAt": 1.65,
+        "riseFor": 0.7
       },
-      "position": "0.156 3 -6.8"
-    },
-    {
-      "id": "w5l3",
-      "build": "letter3d",
-      "params": {
-        "char": "द",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#cf1414",
-        "wait": 1.8
-      },
-      "position": "2.51 3 -6.8"
-    },
-    {
-      "id": "w5j1",
-      "build": "letter3d",
-      "params": {
-        "char": "श",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#d6156f",
-        "drop": 0,
-        "slide": -1.03,
-        "float": false
-      },
-      "position": "-1.319 3 -6.8"
-    },
-    {
-      "id": "w5j2",
-      "build": "letter3d",
-      "params": {
-        "char": "ह",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#00838a",
-        "drop": 0,
-        "slide": 0,
-        "float": false
-      },
-      "position": "0.156 3 -6.812"
-    },
-    {
-      "id": "w5j3",
-      "build": "letter3d",
-      "params": {
-        "char": "द",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#cf1414",
-        "drop": 0,
-        "slide": 1.03,
-        "float": false
-      },
-      "position": "1.475 3 -6.824"
+      "position": "0 0.862 -2.4"
     },
     {
       "id": "honey",
-      "model": "realhoney",
-      "position": "0.1 0 -3.2",
-      "scale": "6 6 6",
-      "arrive": {
-        "how": "fall",
-        "from": 4.2
+      "build": "honeypot",
+      "contact": false,
+      "params": {
+        "tall": 0.6
       },
-      "ring": 0.6,
-      "name": {
-        "en": "Honey",
-        "hi": "शहद",
-        "mr": "मध",
-        "or": "ମହୁ"
+      "position": "0 0.862 -2.35",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.862,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0,
+              0.862,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.62,
+            "at": [
+              0,
+              0.862,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1.08
+          },
+          {
+            "t": 2.8,
+            "at": [
+              0,
+              0.862,
+              -2.35
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "w6l1",
-      "build": "letter3d",
+      "id": "tag5",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
       "params": {
-        "char": "भ",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#1557d6",
-        "wait": 0
+        "char": "honey",
+        "height": 0.19,
+        "ink": "#5a3a22",
+        "bare": true
       },
-      "position": "-2.42 3 -6.8"
+      "position": "0 0.54 -1.364",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.82,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1.08
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "w6l2",
-      "build": "letter3d",
+      "id": "w6",
+      "build": "wordjoin",
+      "contact": false,
       "params": {
-        "char": "व",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#0f8a32",
-        "wait": 0.9
+        "word": "भवन",
+        "colors": "#1557d6,#0f8a32,#e25a00",
+        "look": 12,
+        "join": 13,
+        "tall": 0.8,
+        "gap": 0.3,
+        "small": 0.68,
+        "depth": 0.085,
+        "hover": 0.28,
+        "rise": 1.05,
+        "beats": "1.05,1.5,1.95",
+        "echo": "3.3,4,4.7",
+        "slideAt": 0.35,
+        "slideFor": 0.8,
+        "riseAt": 1.65,
+        "riseFor": 0.7
       },
-      "position": "0.127 3 -6.8"
-    },
-    {
-      "id": "w6l3",
-      "build": "letter3d",
-      "params": {
-        "char": "न",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#e25a00",
-        "wait": 1.8
-      },
-      "position": "2.547 3 -6.8"
-    },
-    {
-      "id": "w6j1",
-      "build": "letter3d",
-      "params": {
-        "char": "भ",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#1557d6",
-        "drop": 0,
-        "slide": -1.03,
-        "float": false
-      },
-      "position": "-1.385 3 -6.8"
-    },
-    {
-      "id": "w6j2",
-      "build": "letter3d",
-      "params": {
-        "char": "व",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#0f8a32",
-        "drop": 0,
-        "slide": 0,
-        "float": false
-      },
-      "position": "0.127 3 -6.812"
-    },
-    {
-      "id": "w6j3",
-      "build": "letter3d",
-      "params": {
-        "char": "न",
-        "height": 1.78,
-        "depth": 0.24,
-        "color": "#e25a00",
-        "drop": 0,
-        "slide": 1.03,
-        "float": false
-      },
-      "position": "1.512 3 -6.824"
+      "position": "0 0.862 -2.4"
     },
     {
       "id": "building",
-      "model": "realbrickshop",
-      "position": "0.3 0 -8.8",
-      "rotation": "0 -20 0",
-      "scale": "0.4 0.4 0.4",
-      "arrive": "pop",
-      "ring": 2.4,
-      "name": {
-        "en": "Building",
-        "hi": "भवन",
-        "mr": "इमारत",
-        "or": "କୋଠା"
+      "model": "realshophouse",
+      "scale": "0.137 0.137 0.137",
+      "contact": false,
+      "position": "0 0.862 -2.45",
+      "rotation": "0 28 0",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.862,
+              -2.45
+            ],
+            "yaw": 28,
+            "size": 0.001,
+            "squash": 0.6,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0,
+              0.862,
+              -2.45
+            ],
+            "yaw": 28,
+            "size": 0.001,
+            "squash": 0.6,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0,
+              0.862,
+              -2.45
+            ],
+            "yaw": 28,
+            "size": 0.8,
+            "squash": 0.6
+          },
+          {
+            "t": 3.3,
+            "at": [
+              0,
+              0.862,
+              -2.45
+            ],
+            "yaw": 28,
+            "size": 1,
+            "squash": 1.06
+          },
+          {
+            "t": 3.55,
+            "at": [
+              0,
+              0.862,
+              -2.45
+            ],
+            "yaw": 28,
+            "size": 1,
+            "squash": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag6",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "building",
+        "height": 0.19,
+        "ink": "#5a3a22",
+        "bare": true
+      },
+      "position": "0 0.54 -1.364",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.82,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1.08
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              0.54,
+              -1.364
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     }
   ],
@@ -621,7 +1249,8 @@
       "audio": "hin-ukg-teen-akshar-s01.mp3",
       "show": [
         "titleNumber",
-        "titleHindi"
+        "titleHindi",
+        "titleTiles"
       ]
     },
     {
@@ -634,9 +1263,7 @@
       },
       "audio": "hin-ukg-teen-akshar-s02.mp3",
       "show": [
-        "w1l1",
-        "w1l2",
-        "w1l3"
+        "w1"
       ]
     },
     {
@@ -649,12 +1276,10 @@
       },
       "audio": "hin-ukg-teen-akshar-s03.mp3",
       "show": [
-        "w1j1",
-        "w1j2",
-        "w1j3",
-        "lotus"
-      ],
-      "highlight": "lotus"
+        "w1",
+        "lotus",
+        "tag1"
+      ]
     },
     {
       "duration": 6500,
@@ -666,9 +1291,7 @@
       },
       "audio": "hin-ukg-teen-akshar-s04.mp3",
       "show": [
-        "w2l1",
-        "w2l2",
-        "w2l3"
+        "w2"
       ]
     },
     {
@@ -681,12 +1304,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s05.mp3",
       "show": [
-        "w2j1",
-        "w2j2",
-        "w2j3",
-        "salt"
-      ],
-      "highlight": "salt"
+        "w2",
+        "salt",
+        "shaker",
+        "tag2"
+      ]
     },
     {
       "duration": 6500,
@@ -698,9 +1320,7 @@
       },
       "audio": "hin-ukg-teen-akshar-s06.mp3",
       "show": [
-        "w3l1",
-        "w3l2",
-        "w3l3"
+        "w3"
       ]
     },
     {
@@ -713,12 +1333,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s07.mp3",
       "show": [
-        "w3j1",
-        "w3j2",
-        "w3j3",
-        "duck"
-      ],
-      "highlight": "duck"
+        "w3",
+        "pond",
+        "duck",
+        "tag3"
+      ]
     },
     {
       "duration": 6500,
@@ -730,9 +1349,7 @@
       },
       "audio": "hin-ukg-teen-akshar-s08.mp3",
       "show": [
-        "w4l1",
-        "w4l2",
-        "w4l3"
+        "w4"
       ]
     },
     {
@@ -745,12 +1362,10 @@
       },
       "audio": "hin-ukg-teen-akshar-s09.mp3",
       "show": [
-        "w4j1",
-        "w4j2",
-        "w4j3",
-        "crocodile"
-      ],
-      "highlight": "crocodile"
+        "w4",
+        "crocodile",
+        "tag4"
+      ]
     },
     {
       "duration": 6500,
@@ -762,9 +1377,7 @@
       },
       "audio": "hin-ukg-teen-akshar-s10.mp3",
       "show": [
-        "w5l1",
-        "w5l2",
-        "w5l3"
+        "w5"
       ]
     },
     {
@@ -777,12 +1390,10 @@
       },
       "audio": "hin-ukg-teen-akshar-s11.mp3",
       "show": [
-        "w5j1",
-        "w5j2",
-        "w5j3",
-        "honey"
-      ],
-      "highlight": "honey"
+        "w5",
+        "honey",
+        "tag5"
+      ]
     },
     {
       "duration": 6500,
@@ -794,9 +1405,7 @@
       },
       "audio": "hin-ukg-teen-akshar-s12.mp3",
       "show": [
-        "w6l1",
-        "w6l2",
-        "w6l3"
+        "w6"
       ]
     },
     {
@@ -809,12 +1418,10 @@
       },
       "audio": "hin-ukg-teen-akshar-s13.mp3",
       "show": [
-        "w6j1",
-        "w6j2",
-        "w6j3",
-        "building"
-      ],
-      "highlight": "building"
+        "w6",
+        "building",
+        "tag6"
+      ]
     }
   ]
 }

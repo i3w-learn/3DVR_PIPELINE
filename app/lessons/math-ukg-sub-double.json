@@ -1,23 +1,154 @@
 {
   "id": "math-ukg-sub-double",
   "template": "count",
-  "stage": "numberland",
-  "notes": "Taking away from numbers above ten, on the counting board in number land. \"Hello kids!\" first, with TAKE AWAY, a minus sign and the Hindi word on the left. Then three sums of two steps each (15 - 5, 18 - 6, 30 - 10). A number is tens and ones, as in the counting lessons: a ten is a tray of ten balls on the rack over the board, a one is a tennis ball in a box. \"18 - 6. Have a think.\" shows 18 as things in blue (a blue tray, boxes lit blue), strikes the six to be taken out with a red cross, lights their boxes purple and counts them from one, and writes \"18\" and \"- 6\" on the left, tens under tens and ones under ones. The answer is not there yet: this is the thinking time. \"18 minus 6 is 12.\" shows them gone: what is left is green and counted (the tray says 10, the boxes one and two), the line is drawn under the sum and \"= 12\" written in green. 30 - 10 takes a whole ten, and it is the third tray that is struck out. None of the sums borrows. It follows adding bigger numbers (math-ukg-add-double) and is the last of the four sum lessons. Words and layout both come from tools/build/subdouble.js and tools/lib/sums.js: change them there.",
+  "stage": "sumstudio",
+  "notes": "Taking away from numbers above ten, with real things on a table of light wood in a room of one colour (tools/lib/sums.js). \"Hello kids!\" first, with TAKE AWAY, a minus sign and the Hindi word over the table, and a tray of ten and three balls standing on it. Then three sums of two steps each (15 - 5, 18 - 6, 30 - 10). A number is tens and ones, as in the counting lessons: a ten is a coral tray of ten balls on the open shelf along the back of the table, a one is a tennis ball on the table under it. \"18 - 6. Have a think.\" shows 18 as things in blue, counted on from the tray (it fills ball by ball, says 10, then 11, 12); the six to be taken stand apart on lilac cards that lean towards the basket, counted from one; \"18 - 6 =\" is written over them, with a pale question-mark tile where the answer will be. Nothing is struck out. \"18 minus 6 is 12.\" has the six jump into the open basket at the right end of the table, one after another, and lie there; what is left is green and counted; 12 is written in green where the tile was, and what is left hops. 30 - 10 takes a whole ten. It has no ones, so there is no shelf: its three trays stand on the table itself and the sum is written bigger over them; the third tray leans towards the basket, and it is the tray that jumps into it. None of the sums borrows. It follows adding bigger numbers (math-ukg-add-double) and is the last of the four sum lessons. Words and layout both come from tools/build/subdouble.js and tools/lib/sums.js: change them there.",
   "objects": [
     {
-      "id": "cover",
-      "build": "boxcover",
+      "id": "stillTray",
+      "build": "tentray",
       "contact": false,
-      "castShadow": false,
-      "params": {},
-      "position": "0 0 -6"
+      "params": {
+        "n": 1,
+        "color": "#1557d6",
+        "body": "#d8360c",
+        "bed": "#cfe3ff",
+        "ball": "#c6da2b",
+        "width": 0.88,
+        "tilt": 5
+      },
+      "position": "-1.6 0.68 -2.84",
+      "arrive": "pop"
     },
     {
-      "id": "rack",
-      "build": "tensrack",
+      "id": "still1",
+      "model": "realtennisball",
       "contact": false,
-      "params": {},
-      "position": "0 0 -6"
+      "position": "-0.36 0.68 -2.74",
+      "scale": "5.95 5.95 5.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.36,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.36,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "still2",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "0.26 0.68 -2.74",
+      "scale": "5.95 5.95 5.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.26,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              0.26,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "still3",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "0.88 0.68 -2.74",
+      "scale": "5.95 5.95 5.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.88,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              0.88,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "build": "sumtable",
+      "contact": false,
+      "params": {
+        "width": 5.2,
+        "depth": 1.15,
+        "top": 0.68
+      },
+      "position": "0 0 -3"
+    },
+    {
+      "id": "basket",
+      "model": "realbasketlight",
+      "contact": false,
+      "position": "2 0.765 -2.74",
+      "rotation": "24 0 0",
+      "scale": "2.833 2.833 2.833"
     },
     {
       "id": "title1",
@@ -26,7 +157,7 @@
       "castShadow": false,
       "params": {
         "char": "TAKE",
-        "height": 0.46,
+        "height": 0.45,
         "depth": 0.13,
         "drop": 3,
         "color": "#1557d6",
@@ -34,7 +165,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-2.44 2.76 -5.75"
+      "position": "-1.053 1.906 -3.2"
     },
     {
       "id": "title2",
@@ -43,7 +174,7 @@
       "castShadow": false,
       "params": {
         "char": "AWAY",
-        "height": 0.46,
+        "height": 0.45,
         "depth": 0.13,
         "drop": 3,
         "color": "#1557d6",
@@ -51,7 +182,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-2.44 2.16 -5.75"
+      "position": "0.926 1.906 -3.2"
     },
     {
       "id": "titleSign",
@@ -60,11 +191,11 @@
       "castShadow": false,
       "params": {
         "sign": "minus",
-        "size": 0.62,
+        "size": 0.34,
         "color": "#7b2fbe",
-        "depth": 0.16
+        "depth": 0.12
       },
-      "position": "-2.44 1.6 -5.7",
+      "position": "-0.6 1.586 -3.2",
       "arrive": "pop"
     },
     {
@@ -75,737 +206,4329 @@
       "params": {
         "char": "घटाना",
         "height": 0.36,
-        "card": "#fff3b0"
+        "card": "#ffedb8"
       },
-      "position": "-2.465 0.66 -5.88",
+      "position": "0.38 1.406 -3.2",
       "arrive": "pop"
     },
     {
-      "id": "ball1",
-      "model": "realtennisball",
-      "position": "-0.54 1.95 -5.67",
-      "scale": "8.55 8.55 8.55",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.34
-    },
-    {
-      "id": "ball2",
-      "model": "realtennisball",
-      "position": "0.41 1.95 -5.67",
-      "scale": "8.55 8.55 8.55",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.34
-    },
-    {
-      "id": "ball3",
-      "model": "realtennisball",
-      "position": "1.36 1.95 -5.67",
-      "scale": "8.55 8.55 8.55",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.34
-    },
-    {
-      "id": "ball4",
-      "model": "realtennisball",
-      "position": "2.31 1.95 -5.67",
-      "scale": "8.55 8.55 8.55",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.34
-    },
-    {
-      "id": "ball5",
-      "model": "realtennisball",
-      "position": "3.26 1.95 -5.67",
-      "scale": "8.55 8.55 8.55",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.34
-    },
-    {
-      "id": "line1Tens1",
+      "id": "sum15minus5p0Whole",
       "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "1",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
+        "char": "15",
+        "height": 0.44,
+        "depth": 0.13,
+        "drop": 0,
         "color": "#1557d6",
         "float": false,
-        "shadow": false
+        "shadow": false,
+        "spacing": 0.03
       },
-      "position": "-2.357 2.56 -5.7"
-    },
-    {
-      "id": "line1Ones5",
-      "build": "letter3d",
       "contact": false,
       "castShadow": false,
-      "params": {
-        "char": "5",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false
-      },
-      "position": "-1.765 2.56 -5.7"
+      "position": "-1.18 2.343 -3.2"
     },
     {
-      "id": "line2minus",
+      "id": "sum15minus5p1Whole",
       "build": "sumsign",
-      "contact": false,
-      "castShadow": false,
       "params": {
         "sign": "minus",
-        "size": 0.36,
+        "size": 0.246,
         "color": "#7b2fbe",
         "depth": 0.1
       },
-      "position": "-3.085 2.03 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "line2Ones5",
-      "build": "letter3d",
       "contact": false,
       "castShadow": false,
+      "position": "-0.497 2.563 -3.2"
+    },
+    {
+      "id": "sum15minus5p2Whole",
+      "build": "letter3d",
       "params": {
         "char": "5",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
+        "height": 0.44,
+        "depth": 0.13,
+        "drop": 0,
         "color": "#7b2fbe",
         "float": false,
-        "shadow": false
+        "shadow": false,
+        "spacing": 0.03
       },
-      "position": "-1.765 1.7 -5.7"
-    },
-    {
-      "id": "trayFirst1n1",
-      "build": "tenstray",
       "contact": false,
       "castShadow": false,
-      "params": {
-        "n": 1,
-        "color": "#1557d6",
-        "ball": "#bfd400"
-      },
-      "position": "-3.559 4.03 -5.98",
-      "arrive": "pop"
+      "position": "0 2.343 -3.2"
     },
     {
-      "id": "litSecond1n1",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 1,
-        "color": "#7b2fbe"
-      },
-      "position": "-0.54 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "litSecond2n2",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 2,
-        "color": "#7b2fbe"
-      },
-      "position": "0.41 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "litSecond3n3",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 3,
-        "color": "#7b2fbe"
-      },
-      "position": "1.36 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "litSecond4n4",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 4,
-        "color": "#7b2fbe"
-      },
-      "position": "2.31 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "litSecond5n5",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 5,
-        "color": "#7b2fbe"
-      },
-      "position": "3.26 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "crossball1",
+      "id": "sum15minus5p3Whole",
       "build": "sumsign",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "sign": "cross",
-        "size": 0.488,
-        "weight": 0.17,
-        "color": "#e0201b",
-        "depth": 0.05
-      },
-      "position": "-0.507 2.213 -5.319",
-      "arrive": "pop"
-    },
-    {
-      "id": "crossball2",
-      "build": "sumsign",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "sign": "cross",
-        "size": 0.488,
-        "weight": 0.17,
-        "color": "#e0201b",
-        "depth": 0.05
-      },
-      "position": "0.385 2.213 -5.318",
-      "arrive": "pop"
-    },
-    {
-      "id": "crossball3",
-      "build": "sumsign",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "sign": "cross",
-        "size": 0.488,
-        "weight": 0.17,
-        "color": "#e0201b",
-        "depth": 0.05
-      },
-      "position": "1.278 2.215 -5.327",
-      "arrive": "pop"
-    },
-    {
-      "id": "crossball4",
-      "build": "sumsign",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "sign": "cross",
-        "size": 0.49,
-        "weight": 0.17,
-        "color": "#e0201b",
-        "depth": 0.05
-      },
-      "position": "2.177 2.218 -5.342",
-      "arrive": "pop"
-    },
-    {
-      "id": "crossball5",
-      "build": "sumsign",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "sign": "cross",
-        "size": 0.492,
-        "weight": 0.17,
-        "color": "#e0201b",
-        "depth": 0.05
-      },
-      "position": "3.083 2.221 -5.363",
-      "arrive": "pop"
-    },
-    {
-      "id": "rule",
-      "build": "sumsign",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "sign": "line",
-        "size": 2.05,
-        "weight": 0.03,
-        "color": "#3a3f55",
-        "depth": 0.06
-      },
-      "position": "-2.405 1.53 -5.76",
-      "arrive": "pop"
-    },
-    {
-      "id": "line3equals",
-      "build": "sumsign",
-      "contact": false,
-      "castShadow": false,
       "params": {
         "sign": "equals",
-        "size": 0.36,
+        "size": 0.246,
         "color": "#0f8a32",
         "depth": 0.1
       },
-      "position": "-3.085 1.03 -5.7",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.497 2.563 -3.2"
+    },
+    {
+      "id": "sum15minus5Slot",
+      "build": "answerslot",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.622,
+        "height": 0.51
+      },
+      "position": "1.18 2.563 -3.21",
       "arrive": "pop"
     },
     {
-      "id": "line3Tens1",
-      "build": "letter3d",
+      "id": "tableShelf385at944",
+      "build": "sumtable",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "1",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#0f8a32",
-        "float": false,
-        "shadow": false
+        "width": 5.2,
+        "depth": 1.15,
+        "top": 0.68,
+        "rise": 0.85,
+        "shelfDepth": 0.5,
+        "shelfWidth": 3.85,
+        "shelfX": -0.56
       },
-      "position": "-2.357 0.7 -5.7"
+      "position": "0 0 -3"
     },
     {
-      "id": "line3Ones0",
-      "build": "letter3d",
+      "id": "trayFirst1of1o5n1Fill",
+      "build": "tentray",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "0",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#0f8a32",
-        "float": false,
-        "shadow": false
-      },
-      "position": "-1.765 0.7 -5.7"
-    },
-    {
-      "id": "trayAnswer1n1",
-      "build": "tenstray",
-      "contact": false,
-      "castShadow": false,
       "params": {
         "n": 1,
-        "color": "#0f8a32",
-        "ball": "#bfd400"
-      },
-      "position": "-3.559 4.03 -5.98",
-      "arrive": "pop"
-    },
-    {
-      "id": "ball6",
-      "model": "realtennisball",
-      "position": "-0.54 0.65 -5.67",
-      "scale": "8.55 8.55 8.55",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.34
-    },
-    {
-      "id": "ball7",
-      "model": "realtennisball",
-      "position": "0.41 0.65 -5.67",
-      "scale": "8.55 8.55 8.55",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.34
-    },
-    {
-      "id": "ball8",
-      "model": "realtennisball",
-      "position": "1.36 0.65 -5.67",
-      "scale": "8.55 8.55 8.55",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.34
-    },
-    {
-      "id": "line1Ones8",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "8",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
         "color": "#1557d6",
-        "float": false,
-        "shadow": false
+        "body": "#d8360c",
+        "bed": "#cfe3ff",
+        "ball": "#c6da2b",
+        "width": 1.1,
+        "tilt": 5,
+        "fillFrom": 0.3,
+        "fillEvery": 0.07
       },
-      "position": "-1.765 2.56 -5.7"
+      "position": "-0.56 1.53 -3.365"
     },
     {
-      "id": "line2Ones6",
-      "build": "letter3d",
+      "id": "cardSecond1of5n1Lean",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "6",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
+        "n": 1,
         "color": "#7b2fbe",
-        "float": false,
-        "shadow": false
+        "fill": "#e8d5ff",
+        "width": 0.53,
+        "height": 0.735,
+        "tab": 0.367,
+        "lean": 6
       },
-      "position": "-1.765 1.7 -5.7"
-    },
-    {
-      "id": "litFirst1n1",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 1,
-        "color": "#1557d6"
-      },
-      "position": "-0.54 2.55 -5.988",
+      "position": "-1.928 0.684 -3.02",
       "arrive": "pop"
     },
     {
-      "id": "litFirst2n2",
-      "build": "countlit",
+      "id": "cardSecond2of5n2Lean",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 2,
-        "color": "#1557d6"
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.53,
+        "height": 0.735,
+        "tab": 0.367,
+        "lean": 6
       },
-      "position": "0.41 2.55 -5.988",
+      "position": "-1.27 0.684 -3.02",
       "arrive": "pop"
     },
     {
-      "id": "litSecond3n1",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 1,
-        "color": "#7b2fbe"
-      },
-      "position": "1.36 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "litSecond4n2",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 2,
-        "color": "#7b2fbe"
-      },
-      "position": "2.31 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "litSecond5n3",
-      "build": "countlit",
+      "id": "cardSecond3of5n3Lean",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 3,
-        "color": "#7b2fbe"
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.53,
+        "height": 0.735,
+        "tab": 0.367,
+        "lean": 6
       },
-      "position": "3.26 2.55 -5.988",
+      "position": "-0.613 0.684 -3.02",
       "arrive": "pop"
     },
     {
-      "id": "litSecond6n4",
-      "build": "countlit",
+      "id": "cardSecond4of5n4Lean",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 4,
-        "color": "#7b2fbe"
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.53,
+        "height": 0.735,
+        "tab": 0.367,
+        "lean": 6
       },
-      "position": "-0.54 1.25 -5.988",
+      "position": "0.044 0.684 -3.02",
       "arrive": "pop"
     },
     {
-      "id": "litSecond7n5",
-      "build": "countlit",
+      "id": "cardSecond5of5n5Lean",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 5,
-        "color": "#7b2fbe"
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.53,
+        "height": 0.735,
+        "tab": 0.367,
+        "lean": 6
       },
-      "position": "0.41 1.25 -5.988",
+      "position": "0.701 0.684 -3.02",
       "arrive": "pop"
     },
     {
-      "id": "litSecond8n6",
-      "build": "countlit",
+      "id": "ball1of5In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-1.76 0.68 -2.74",
+      "scale": "5.9 5.9 5.9",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.76,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.1,
+            "at": [
+              -1.76,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.44,
+            "at": [
+              -1.76,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 0.6,
+            "at": [
+              -1.76,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.76,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball2of5In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-1.16 0.68 -2.74",
+      "scale": "5.9 5.9 5.9",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.16,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.17,
+            "at": [
+              -1.16,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.51,
+            "at": [
+              -1.16,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 0.67,
+            "at": [
+              -1.16,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.16,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball3of5In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-0.56 0.68 -2.74",
+      "scale": "5.9 5.9 5.9",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.56,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.24,
+            "at": [
+              -0.56,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.58,
+            "at": [
+              -0.56,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 0.74,
+            "at": [
+              -0.56,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.56,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball4of5In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "0.04 0.68 -2.74",
+      "scale": "5.9 5.9 5.9",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.04,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.31,
+            "at": [
+              0.04,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.65,
+            "at": [
+              0.04,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 0.81,
+            "at": [
+              0.04,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.04,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball5of5In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "0.64 0.68 -2.74",
+      "scale": "5.9 5.9 5.9",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.64,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.38,
+            "at": [
+              0.64,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.72,
+            "at": [
+              0.64,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 0.88,
+            "at": [
+              0.64,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.64,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball5of5Going5",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "0.64 0.68 -2.74",
+      "scale": "5.9 5.9 5.9",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.12,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.64,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 0.34,
+            "at": [
+              0.64,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0.64,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.84,
+            "arc": 0.18916743115543244
+          },
+          {
+            "t": 1.197,
+            "at": [
+              1.75,
+              1.505,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1,
+            "squash": 1.04
+          },
+          {
+            "t": 1.437,
+            "at": [
+              1.75,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 0.9
+          },
+          {
+            "t": 1.577,
+            "at": [
+              1.75,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.75,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball4of5Going8",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "0.04 0.68 -2.74",
+      "scale": "5.9 5.9 5.9",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.12,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.04,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 0.66,
+            "at": [
+              0.04,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 0.82,
+            "at": [
+              0.04,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.84,
+            "arc": 0.22632809192608266
+          },
+          {
+            "t": 1.569,
+            "at": [
+              2,
+              1.505,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1,
+            "squash": 1.04
+          },
+          {
+            "t": 1.809,
+            "at": [
+              2,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 0.9
+          },
+          {
+            "t": 1.949,
+            "at": [
+              2,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              2,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball3of5Going11",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-0.56 0.68 -2.74",
+      "scale": "5.9 5.9 5.9",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.12,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.56,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 0.98,
+            "at": [
+              -0.56,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.14,
+            "at": [
+              -0.56,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.84,
+            "arc": 0.26641138457320007
+          },
+          {
+            "t": 1.945,
+            "at": [
+              2.25,
+              1.505,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1,
+            "squash": 1.04
+          },
+          {
+            "t": 2.185,
+            "at": [
+              2.25,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 0.9
+          },
+          {
+            "t": 2.325,
+            "at": [
+              2.25,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              2.25,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball2of5Going15",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-1.16 0.68 -2.74",
+      "scale": "5.9 5.9 5.9",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.12,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.16,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.3,
+            "at": [
+              -1.16,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.46,
+            "at": [
+              -1.16,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.84,
+            "arc": 0.2772665276930901
+          },
+          {
+            "t": 2.28,
+            "at": [
+              1.875,
+              1.505,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1,
+            "squash": 1.04
+          },
+          {
+            "t": 2.52,
+            "at": [
+              1.875,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 0.9
+          },
+          {
+            "t": 2.66,
+            "at": [
+              1.875,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.875,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball1of5Going18",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-1.76 0.68 -2.74",
+      "scale": "5.9 5.9 5.9",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.12,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.76,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.62,
+            "at": [
+              -1.76,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.78,
+            "at": [
+              -1.76,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.84,
+            "arc": 0.31857200389944573
+          },
+          {
+            "t": 2.658,
+            "at": [
+              2.125,
+              1.505,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1,
+            "squash": 1.04
+          },
+          {
+            "t": 2.898,
+            "at": [
+              2.125,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 0.9
+          },
+          {
+            "t": 3.038,
+            "at": [
+              2.125,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              2.125,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.5811138014527844,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "basketAt14x18x22x25x29",
+      "model": "realbasketlight",
+      "contact": false,
+      "position": "2 0.765 -2.74",
+      "rotation": "24 0 0",
+      "scale": "2.833 2.833 2.833",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 1.417,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 1.561,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": 3,
+            "squash": 0.93
+          },
+          {
+            "t": 1.685,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": -1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 1.789,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 1.934,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": -3,
+            "squash": 0.93
+          },
+          {
+            "t": 2.06,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 2.165,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 2.297,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": 3,
+            "squash": 0.93
+          },
+          {
+            "t": 2.408,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": -1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 2.5,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 2.646,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": -3,
+            "squash": 0.93
+          },
+          {
+            "t": 2.772,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 2.878,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 3.028,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": 3,
+            "squash": 0.93
+          },
+          {
+            "t": 3.158,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": -1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 3.348,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum15minus5SlotUntil32",
+      "build": "answerslot",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.622,
+        "height": 0.51
+      },
+      "position": "1.18 2.563 -3.21",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.18,
+              2.563,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.078,
+            "at": [
+              1.18,
+              2.563,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.258,
+            "at": [
+              1.18,
+              2.563,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 90,
+            "at": [
+              1.18,
+              2.563,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum15minus5p4At32",
+      "build": "letter3d",
+      "params": {
+        "char": "10",
+        "height": 0.44,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "1.18 2.343 -3.2",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.18,
+              2.343,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 3.198,
+            "at": [
+              1.18,
+              2.343,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 3.398,
+            "at": [
+              1.18,
+              2.343,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 3.538,
+            "at": [
+              1.18,
+              2.343,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.18,
+              2.343,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "trayAnswer1of1o5n1Hop380",
+      "build": "tentray",
+      "contact": false,
+      "params": {
+        "n": 1,
+        "color": "#0f8a32",
+        "body": "#d8360c",
+        "bed": "#cff3d6",
+        "ball": "#c6da2b",
+        "width": 1.1,
+        "tilt": 5
+      },
+      "position": "-0.56 1.53 -3.365",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.658,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.798,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.13
+          },
+          {
+            "t": 4.198,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 4.338,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum18minus6p0Whole",
+      "build": "letter3d",
+      "params": {
+        "char": "18",
+        "height": 0.44,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.18 2.343 -3.2"
+    },
+    {
+      "id": "sum18minus6p1Whole",
+      "build": "sumsign",
+      "params": {
+        "sign": "minus",
+        "size": 0.246,
+        "color": "#7b2fbe",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.497 2.563 -3.2"
+    },
+    {
+      "id": "sum18minus6p2Whole",
+      "build": "letter3d",
+      "params": {
+        "char": "6",
+        "height": 0.44,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0 2.343 -3.2"
+    },
+    {
+      "id": "sum18minus6p3Whole",
+      "build": "sumsign",
+      "params": {
+        "sign": "equals",
+        "size": 0.246,
+        "color": "#0f8a32",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0.497 2.563 -3.2"
+    },
+    {
+      "id": "sum18minus6Slot",
+      "build": "answerslot",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 0.622,
+        "height": 0.51
+      },
+      "position": "1.18 2.563 -3.21",
+      "arrive": "pop"
+    },
+    {
+      "id": "tableShelf406at944",
+      "build": "sumtable",
+      "contact": false,
+      "params": {
+        "width": 5.2,
+        "depth": 1.15,
+        "top": 0.68,
+        "rise": 0.85,
+        "shelfDepth": 0.5,
+        "shelfWidth": 4.055,
+        "shelfX": -0.56
+      },
+      "position": "0 0 -3"
+    },
+    {
+      "id": "trayFirst1of1o8g2n1Fill",
+      "build": "tentray",
+      "contact": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6",
+        "body": "#d8360c",
+        "bed": "#cfe3ff",
+        "ball": "#c6da2b",
+        "width": 1.1,
+        "tilt": 5,
+        "fillFrom": 0.3,
+        "fillEvery": 0.07
+      },
+      "position": "-0.56 1.53 -3.365"
+    },
+    {
+      "id": "cardFirst1of8g2n11",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 11,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.357,
+        "height": 0.586,
+        "tab": 0.46,
+        "lean": 0
+      },
+      "position": "-2.367 0.684 -3.02",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardFirst2of8g2n12",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 12,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.357,
+        "height": 0.586,
+        "tab": 0.46,
+        "lean": 0
+      },
+      "position": "-1.9 0.684 -3.02",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardSecond3of8g2n1Lean",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.357,
+        "height": 0.586,
+        "tab": 0.46,
+        "lean": 6
+      },
+      "position": "-1.198 0.684 -3.02",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardSecond4of8g2n2Lean",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.357,
+        "height": 0.586,
+        "tab": 0.46,
+        "lean": 6
+      },
+      "position": "-0.73 0.684 -3.02",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardSecond5of8g2n3Lean",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.357,
+        "height": 0.586,
+        "tab": 0.46,
+        "lean": 6
+      },
+      "position": "-0.263 0.684 -3.02",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardSecond6of8g2n4Lean",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.357,
+        "height": 0.586,
+        "tab": 0.46,
+        "lean": 6
+      },
+      "position": "0.205 0.684 -3.02",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardSecond7of8g2n5Lean",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.357,
+        "height": 0.586,
+        "tab": 0.46,
+        "lean": 6
+      },
+      "position": "0.673 0.684 -3.02",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardSecond8of8g2n6Lean",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 6,
-        "color": "#7b2fbe"
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.357,
+        "height": 0.586,
+        "tab": 0.46,
+        "lean": 6
       },
-      "position": "1.36 1.25 -5.988",
+      "position": "1.141 0.684 -3.02",
       "arrive": "pop"
     },
     {
-      "id": "crossball6",
-      "build": "sumsign",
+      "id": "ball1of8g2In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-2.161 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.161,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.1,
+            "at": [
+              -2.161,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.44,
+            "at": [
+              -2.161,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 0.6,
+            "at": [
+              -2.161,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -2.161,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball2of8g2In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-1.734 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.734,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.17,
+            "at": [
+              -1.734,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.51,
+            "at": [
+              -1.734,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 0.67,
+            "at": [
+              -1.734,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.734,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball3of8g2In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-1.094 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.094,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.24,
+            "at": [
+              -1.094,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.58,
+            "at": [
+              -1.094,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 0.74,
+            "at": [
+              -1.094,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.094,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball4of8g2In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-0.667 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.667,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.31,
+            "at": [
+              -0.667,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.65,
+            "at": [
+              -0.667,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 0.81,
+            "at": [
+              -0.667,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.667,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball5of8g2In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-0.24 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.24,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.38,
+            "at": [
+              -0.24,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.72,
+            "at": [
+              -0.24,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 0.88,
+            "at": [
+              -0.24,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.24,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball6of8g2In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "0.187 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.187,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.45,
+            "at": [
+              0.187,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.79,
+            "at": [
+              0.187,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 0.95,
+            "at": [
+              0.187,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.187,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball7of8g2In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "0.614 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.614,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.52,
+            "at": [
+              0.614,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.86,
+            "at": [
+              0.614,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 1.02,
+            "at": [
+              0.614,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.614,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball8of8g2In",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "1.041 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.041,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.59,
+            "at": [
+              1.041,
+              1.13,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 0.93,
+            "at": [
+              1.041,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86
+          },
+          {
+            "t": 1.09,
+            "at": [
+              1.041,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.041,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball8of8g2Going5",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "1.041 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.12,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.041,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 0.34,
+            "at": [
+              1.041,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 0.5,
+            "at": [
+              1.041,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.84,
+            "arc": 0.1743885595488988
+          },
+          {
+            "t": 1.176,
+            "at": [
+              1.75,
+              1.505,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1,
+            "squash": 1.04
+          },
+          {
+            "t": 1.416,
+            "at": [
+              1.75,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 0.9
+          },
+          {
+            "t": 1.556,
+            "at": [
+              1.75,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.75,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball7of8g2Going8",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "0.614 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.12,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.614,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 0.66,
+            "at": [
+              0.614,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 0.82,
+            "at": [
+              0.614,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.84,
+            "arc": 0.20063063950574345
+          },
+          {
+            "t": 1.533,
+            "at": [
+              2,
+              1.505,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1,
+            "squash": 1.04
+          },
+          {
+            "t": 1.773,
+            "at": [
+              2,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 0.9
+          },
+          {
+            "t": 1.913,
+            "at": [
+              2,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              2,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball6of8g2Going11",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "0.187 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.12,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.187,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 0.98,
+            "at": [
+              0.187,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.14,
+            "at": [
+              0.187,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.84,
+            "arc": 0.23105773481260652
+          },
+          {
+            "t": 1.895,
+            "at": [
+              2.25,
+              1.505,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1,
+            "squash": 1.04
+          },
+          {
+            "t": 2.135,
+            "at": [
+              2.25,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 0.9
+          },
+          {
+            "t": 2.275,
+            "at": [
+              2.25,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              2.25,
+              0.985,
+              -2.584
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball5of8g2Going15",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-0.24 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.12,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.24,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.3,
+            "at": [
+              -0.24,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.46,
+            "at": [
+              -0.24,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.84,
+            "arc": 0.23350652122529864
+          },
+          {
+            "t": 2.219,
+            "at": [
+              1.875,
+              1.505,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1,
+            "squash": 1.04
+          },
+          {
+            "t": 2.459,
+            "at": [
+              1.875,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 0.9
+          },
+          {
+            "t": 2.599,
+            "at": [
+              1.875,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.875,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball4of8g2Going18",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-0.667 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.12,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.667,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.62,
+            "at": [
+              -0.667,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.78,
+            "at": [
+              -0.667,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.84,
+            "arc": 0.26554637371113565
+          },
+          {
+            "t": 2.584,
+            "at": [
+              2.125,
+              1.505,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1,
+            "squash": 1.04
+          },
+          {
+            "t": 2.824,
+            "at": [
+              2.125,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 0.9
+          },
+          {
+            "t": 2.964,
+            "at": [
+              2.125,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              2.125,
+              1.177,
+              -2.614
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ball3of8g2Going21",
+      "model": "realtennisball",
+      "contact": false,
+      "position": "-1.094 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.12,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.094,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.94,
+            "at": [
+              -1.094,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 2.1,
+            "at": [
+              -1.094,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.84,
+            "arc": 0.2800969181792584
+          },
+          {
+            "t": 2.924,
+            "at": [
+              2,
+              1.505,
+              -2.644
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1,
+            "squash": 1.04
+          },
+          {
+            "t": 3.164,
+            "at": [
+              2,
+              1.369,
+              -2.644
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 0.9
+          },
+          {
+            "t": 3.304,
+            "at": [
+              2,
+              1.369,
+              -2.644
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              2,
+              1.369,
+              -2.644
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8679927667269438,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "basketAt14x18x21x25x28x32",
+      "model": "realbasketlight",
+      "contact": false,
+      "position": "2 0.765 -2.74",
+      "rotation": "24 0 0",
+      "scale": "2.833 2.833 2.833",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 1.396,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 1.535,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": 3,
+            "squash": 0.93
+          },
+          {
+            "t": 1.654,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": -1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 1.753,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 1.894,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": -3,
+            "squash": 0.93
+          },
+          {
+            "t": 2.015,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 2.115,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 2.243,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": 3,
+            "squash": 0.93
+          },
+          {
+            "t": 2.351,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": -1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 2.439,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 2.581,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": -3,
+            "squash": 0.93
+          },
+          {
+            "t": 2.702,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 2.804,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 2.937,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": 3,
+            "squash": 0.93
+          },
+          {
+            "t": 3.051,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": -1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 3.144,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 3.294,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": -3,
+            "squash": 0.93
+          },
+          {
+            "t": 3.424,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 3.614,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum18minus6SlotUntil35",
+      "build": "answerslot",
       "contact": false,
       "castShadow": false,
       "params": {
-        "sign": "cross",
-        "size": 0.487,
-        "weight": 0.17,
-        "color": "#e0201b",
-        "depth": 0.05
+        "width": 0.622,
+        "height": 0.51
       },
-      "position": "-0.506 0.994 -5.313",
-      "arrive": "pop"
+      "position": "1.18 2.563 -3.21",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.18,
+              2.563,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.344,
+            "at": [
+              1.18,
+              2.563,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.524,
+            "at": [
+              1.18,
+              2.563,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 90,
+            "at": [
+              1.18,
+              2.563,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          }
+        ]
+      }
     },
     {
-      "id": "crossball7",
-      "build": "sumsign",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "sign": "cross",
-        "size": 0.487,
-        "weight": 0.17,
-        "color": "#e0201b",
-        "depth": 0.05
-      },
-      "position": "0.384 0.994 -5.312",
-      "arrive": "pop"
-    },
-    {
-      "id": "crossball8",
-      "build": "sumsign",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "sign": "cross",
-        "size": 0.488,
-        "weight": 0.17,
-        "color": "#e0201b",
-        "depth": 0.05
-      },
-      "position": "1.276 0.994 -5.321",
-      "arrive": "pop"
-    },
-    {
-      "id": "line3Ones2",
+      "id": "sum18minus6p4At35",
       "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "2",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
+        "char": "12",
+        "height": 0.44,
+        "depth": 0.13,
+        "drop": 0,
         "color": "#0f8a32",
         "float": false,
-        "shadow": false
+        "shadow": false,
+        "spacing": 0.03
       },
-      "position": "-1.765 0.7 -5.7"
-    },
-    {
-      "id": "litAnswer1n1",
-      "build": "countlit",
       "contact": false,
       "castShadow": false,
+      "position": "1.18 2.343 -3.2",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.18,
+              2.343,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 3.464,
+            "at": [
+              1.18,
+              2.343,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 3.664,
+            "at": [
+              1.18,
+              2.343,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 3.804,
+            "at": [
+              1.18,
+              2.343,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.18,
+              2.343,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "trayAnswer1of1o8g2n1Hop406",
+      "build": "tentray",
+      "contact": false,
       "params": {
         "n": 1,
-        "color": "#0f8a32"
+        "color": "#0f8a32",
+        "body": "#d8360c",
+        "bed": "#cff3d6",
+        "ball": "#c6da2b",
+        "width": 1.1,
+        "tilt": 5
       },
-      "position": "-0.54 2.55 -5.988",
+      "position": "-0.56 1.53 -3.365",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.924,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 4.064,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.13
+          },
+          {
+            "t": 4.464,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 4.604,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.56,
+              1.53,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardAnswer1of8g2n11",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 11,
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.357,
+        "height": 0.586,
+        "tab": 0.46,
+        "lean": 0
+      },
+      "position": "-2.367 0.684 -3.02",
       "arrive": "pop"
     },
     {
-      "id": "litAnswer2n2",
-      "build": "countlit",
+      "id": "cardAnswer2of8g2n12",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
-        "n": 2,
-        "color": "#0f8a32"
+        "n": 12,
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.357,
+        "height": 0.586,
+        "tab": 0.46,
+        "lean": 0
       },
-      "position": "0.41 2.55 -5.988",
+      "position": "-1.9 0.684 -3.02",
       "arrive": "pop"
     },
     {
-      "id": "line1Tens3",
-      "build": "letter3d",
+      "id": "ball1of8g2Hop424",
+      "model": "realtennisball",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "3",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false
-      },
-      "position": "-2.357 2.56 -5.7"
+      "position": "-2.161 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.161,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 4.104,
+            "at": [
+              -2.161,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 4.244,
+            "at": [
+              -2.161,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 4.644,
+            "at": [
+              -2.161,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 4.784,
+            "at": [
+              -2.161,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -2.161,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
     },
     {
-      "id": "line1Ones0",
-      "build": "letter3d",
+      "id": "ball2of8g2Hop442",
+      "model": "realtennisball",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "0",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false
-      },
-      "position": "-1.765 2.56 -5.7"
+      "position": "-1.734 0.68 -2.74",
+      "scale": "3.95 3.95 3.95",
+      "perform": {
+        "exact": true,
+        "tint": [
+          0.86,
+          0.96,
+          0.42
+        ],
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.734,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 4.284,
+            "at": [
+              -1.734,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 4.424,
+            "at": [
+              -1.734,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 4.824,
+            "at": [
+              -1.734,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 4.964,
+            "at": [
+              -1.734,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.734,
+              0.68,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
     },
     {
-      "id": "line2Tens1",
+      "id": "sum30minus10p0Whole",
       "build": "letter3d",
+      "params": {
+        "char": "30",
+        "height": 0.55,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
       "contact": false,
       "castShadow": false,
+      "position": "-1.706 1.713 -3.2"
+    },
+    {
+      "id": "sum30minus10p1Whole",
+      "build": "sumsign",
       "params": {
-        "char": "1",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
+        "sign": "minus",
+        "size": 0.308,
+        "color": "#7b2fbe",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.853 1.988 -3.2"
+    },
+    {
+      "id": "sum30minus10p2Whole",
+      "build": "letter3d",
+      "params": {
+        "char": "10",
+        "height": 0.55,
+        "depth": 0.13,
+        "drop": 0,
         "color": "#7b2fbe",
         "float": false,
-        "shadow": false
+        "shadow": false,
+        "spacing": 0.03
       },
-      "position": "-2.357 1.7 -5.7"
+      "contact": false,
+      "castShadow": false,
+      "position": "0 1.713 -3.2"
     },
     {
-      "id": "line2Ones0",
-      "build": "letter3d",
+      "id": "sum30minus10p3Whole",
+      "build": "sumsign",
+      "params": {
+        "sign": "equals",
+        "size": 0.308,
+        "color": "#0f8a32",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0.853 1.988 -3.2"
+    },
+    {
+      "id": "sum30minus10Slot",
+      "build": "answerslot",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "0",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#7b2fbe",
-        "float": false,
-        "shadow": false
+        "width": 0.778,
+        "height": 0.638
       },
-      "position": "-1.765 1.7 -5.7"
-    },
-    {
-      "id": "trayFirst2n2",
-      "build": "tenstray",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 2,
-        "color": "#1557d6",
-        "ball": "#bfd400"
-      },
-      "position": "-2.768 4.03 -5.98",
+      "position": "1.706 1.988 -3.21",
       "arrive": "pop"
     },
     {
-      "id": "traySecond3n1",
-      "build": "tenstray",
+      "id": "trayFirst1of3g2n1Fill",
+      "build": "tentray",
       "contact": false,
-      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6",
+        "body": "#d8360c",
+        "bed": "#cfe3ff",
+        "ball": "#c6da2b",
+        "width": 1.1,
+        "tilt": 5,
+        "fillFrom": 0.3,
+        "fillEvery": 0.07
+      },
+      "position": "-1.84 0.68 -3.365"
+    },
+    {
+      "id": "trayFirst2of3g2n2Fill",
+      "build": "tentray",
+      "contact": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6",
+        "body": "#d8360c",
+        "bed": "#cfe3ff",
+        "ball": "#c6da2b",
+        "width": 1.1,
+        "tilt": 5,
+        "fillFrom": 1.3,
+        "fillEvery": 0.07
+      },
+      "position": "-0.66 0.68 -3.365"
+    },
+    {
+      "id": "traySecond3of3g2n1FillLean",
+      "build": "tentray",
+      "contact": false,
       "params": {
         "n": 1,
         "color": "#7b2fbe",
-        "ball": "#bfd400"
+        "body": "#d8360c",
+        "bed": "#e8d5ff",
+        "ball": "#c6da2b",
+        "width": 1.1,
+        "tilt": 5,
+        "fillFrom": 2.3,
+        "fillEvery": 0.07,
+        "lean": 4
       },
-      "position": "-1.978 4.03 -5.98",
-      "arrive": "pop"
+      "position": "0.72 0.68 -3.365"
     },
     {
-      "id": "trayCross3",
-      "build": "sumsign",
+      "id": "traySecond3of3g2n1Going5",
+      "build": "tentray",
+      "contact": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe",
+        "body": "#d8360c",
+        "bed": "#e8d5ff",
+        "ball": "#c6da2b",
+        "width": 1.1,
+        "tilt": 5
+      },
+      "position": "0.72 0.68 -3.365",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.72,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.34,
+            "at": [
+              0.72,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0.72,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "arc": 0.19614238722709898
+          },
+          {
+            "t": 1.207,
+            "at": [
+              2,
+              1.505,
+              -2.594
+            ],
+            "yaw": 0,
+            "stop": false,
+            "size": 1
+          },
+          {
+            "t": 1.447,
+            "at": [
+              2,
+              1.005,
+              -2.594
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.66
+          },
+          {
+            "t": 1.587,
+            "at": [
+              2,
+              1.005,
+              -2.594
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.66
+          },
+          {
+            "t": 90,
+            "at": [
+              2,
+              1.005,
+              -2.594
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.66
+          }
+        ]
+      }
+    },
+    {
+      "id": "basketAt14",
+      "model": "realbasketlight",
+      "contact": false,
+      "position": "2 0.765 -2.74",
+      "rotation": "24 0 0",
+      "scale": "2.833 2.833 2.833",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 1.427,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 1.577,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 26.5,
+            "roll": 3,
+            "squash": 0.93
+          },
+          {
+            "t": 1.707,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": -1.5,
+            "squash": 1.03
+          },
+          {
+            "t": 1.897,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              2,
+              0.765,
+              -2.74
+            ],
+            "yaw": 0,
+            "stop": true,
+            "pitch": 24,
+            "roll": 0,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum30minus10SlotUntil19",
+      "build": "answerslot",
       "contact": false,
       "castShadow": false,
       "params": {
-        "sign": "cross",
-        "size": 0.485,
-        "weight": 0.17,
-        "color": "#e0201b",
-        "depth": 0.05
+        "width": 0.778,
+        "height": 0.638
       },
-      "position": "-1.92 3.909 -5.806",
-      "arrive": "pop"
+      "position": "1.706 1.988 -3.21",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.706,
+              1.988,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.78,
+            "at": [
+              1.706,
+              1.988,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.96,
+            "at": [
+              1.706,
+              1.988,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 90,
+            "at": [
+              1.706,
+              1.988,
+              -3.21
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          }
+        ]
+      }
     },
     {
-      "id": "line3Tens2",
+      "id": "sum30minus10p4At19",
       "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "2",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
+        "char": "20",
+        "height": 0.55,
+        "depth": 0.13,
+        "drop": 0,
         "color": "#0f8a32",
         "float": false,
-        "shadow": false
+        "shadow": false,
+        "spacing": 0.03
       },
-      "position": "-2.357 0.7 -5.7"
-    },
-    {
-      "id": "trayAnswer2n2",
-      "build": "tenstray",
       "contact": false,
       "castShadow": false,
+      "position": "1.706 1.713 -3.2",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.706,
+              1.713,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.9,
+            "at": [
+              1.706,
+              1.713,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.1,
+            "at": [
+              1.706,
+              1.713,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.24,
+            "at": [
+              1.706,
+              1.713,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.706,
+              1.713,
+              -3.2
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "trayAnswer1of3g2n1Hop250",
+      "build": "tentray",
+      "contact": false,
+      "params": {
+        "n": 1,
+        "color": "#0f8a32",
+        "body": "#d8360c",
+        "bed": "#cff3d6",
+        "ball": "#c6da2b",
+        "width": 1.1,
+        "tilt": 5
+      },
+      "position": "-1.84 0.68 -3.365",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.84,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.36,
+            "at": [
+              -1.84,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -1.84,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.13
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -1.84,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.04,
+            "at": [
+              -1.84,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.84,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "trayAnswer2of3g2n2Hop268",
+      "build": "tentray",
+      "contact": false,
       "params": {
         "n": 2,
         "color": "#0f8a32",
-        "ball": "#bfd400"
+        "body": "#d8360c",
+        "bed": "#cff3d6",
+        "ball": "#c6da2b",
+        "width": 1.1,
+        "tilt": 5
       },
-      "position": "-2.768 4.03 -5.98",
-      "arrive": "pop"
+      "position": "-0.66 0.68 -3.365",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.66,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.54,
+            "at": [
+              -0.66,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.68,
+            "at": [
+              -0.66,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.13
+          },
+          {
+            "t": 3.08,
+            "at": [
+              -0.66,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.22,
+            "at": [
+              -0.66,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.66,
+              0.68,
+              -3.365
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
     }
   ],
   "steps": [
@@ -819,8 +4542,12 @@
       },
       "audio": "math-ukg-sub-double-s01.mp3",
       "show": [
-        "cover",
-        "rack",
+        "table",
+        "basket",
+        "stillTray",
+        "still1",
+        "still2",
+        "still3",
         "title1",
         "title2",
         "titleSign",
@@ -837,30 +4564,25 @@
       },
       "audio": "math-ukg-sub-double-s02.mp3",
       "show": [
-        "cover",
-        "rack",
-        "line1Tens1",
-        "line1Ones5",
-        "line2minus",
-        "line2Ones5",
-        "trayFirst1n1",
-        "ball1",
-        "ball2",
-        "ball3",
-        "ball4",
-        "ball5",
-        "litSecond1n1",
-        "litSecond2n2",
-        "litSecond3n3",
-        "litSecond4n4",
-        "litSecond5n5",
-        "crossball1",
-        "crossball2",
-        "crossball3",
-        "crossball4",
-        "crossball5"
-      ],
-      "highlight": "trayFirst1n1"
+        "tableShelf385at944",
+        "basket",
+        "sum15minus5p0Whole",
+        "sum15minus5p1Whole",
+        "sum15minus5p2Whole",
+        "sum15minus5p3Whole",
+        "sum15minus5Slot",
+        "trayFirst1of1o5n1Fill",
+        "cardSecond1of5n1Lean",
+        "cardSecond2of5n2Lean",
+        "cardSecond3of5n3Lean",
+        "cardSecond4of5n4Lean",
+        "cardSecond5of5n5Lean",
+        "ball1of5In",
+        "ball2of5In",
+        "ball3of5In",
+        "ball4of5In",
+        "ball5of5In"
+      ]
     },
     {
       "duration": 7000,
@@ -872,17 +4594,20 @@
       },
       "audio": "math-ukg-sub-double-s03.mp3",
       "show": [
-        "cover",
-        "rack",
-        "line1Tens1",
-        "line1Ones5",
-        "line2minus",
-        "line2Ones5",
-        "rule",
-        "line3equals",
-        "line3Tens1",
-        "line3Ones0",
-        "trayAnswer1n1"
+        "tableShelf385at944",
+        "basketAt14x18x22x25x29",
+        "sum15minus5p0Whole",
+        "sum15minus5p1Whole",
+        "sum15minus5p2Whole",
+        "sum15minus5p3Whole",
+        "sum15minus5SlotUntil32",
+        "sum15minus5p4At32",
+        "trayAnswer1of1o5n1Hop380",
+        "ball5of5Going5",
+        "ball4of5Going8",
+        "ball3of5Going11",
+        "ball2of5Going15",
+        "ball1of5Going18"
       ]
     },
     {
@@ -895,37 +4620,31 @@
       },
       "audio": "math-ukg-sub-double-s04.mp3",
       "show": [
-        "cover",
-        "rack",
-        "line1Tens1",
-        "line1Ones8",
-        "line2minus",
-        "line2Ones6",
-        "trayFirst1n1",
-        "ball1",
-        "ball2",
-        "ball3",
-        "ball4",
-        "ball5",
-        "ball6",
-        "ball7",
-        "ball8",
-        "litFirst1n1",
-        "litFirst2n2",
-        "litSecond3n1",
-        "litSecond4n2",
-        "litSecond5n3",
-        "litSecond6n4",
-        "litSecond7n5",
-        "litSecond8n6",
-        "crossball3",
-        "crossball4",
-        "crossball5",
-        "crossball6",
-        "crossball7",
-        "crossball8"
-      ],
-      "highlight": "trayFirst1n1"
+        "tableShelf406at944",
+        "basket",
+        "sum18minus6p0Whole",
+        "sum18minus6p1Whole",
+        "sum18minus6p2Whole",
+        "sum18minus6p3Whole",
+        "sum18minus6Slot",
+        "trayFirst1of1o8g2n1Fill",
+        "cardFirst1of8g2n11",
+        "cardFirst2of8g2n12",
+        "cardSecond3of8g2n1Lean",
+        "cardSecond4of8g2n2Lean",
+        "cardSecond5of8g2n3Lean",
+        "cardSecond6of8g2n4Lean",
+        "cardSecond7of8g2n5Lean",
+        "cardSecond8of8g2n6Lean",
+        "ball1of8g2In",
+        "ball2of8g2In",
+        "ball3of8g2In",
+        "ball4of8g2In",
+        "ball5of8g2In",
+        "ball6of8g2In",
+        "ball7of8g2In",
+        "ball8of8g2In"
+      ]
     },
     {
       "duration": 7000,
@@ -937,21 +4656,25 @@
       },
       "audio": "math-ukg-sub-double-s05.mp3",
       "show": [
-        "cover",
-        "rack",
-        "line1Tens1",
-        "line1Ones8",
-        "line2minus",
-        "line2Ones6",
-        "rule",
-        "line3equals",
-        "line3Tens1",
-        "line3Ones2",
-        "trayAnswer1n1",
-        "ball1",
-        "ball2",
-        "litAnswer1n1",
-        "litAnswer2n2"
+        "tableShelf406at944",
+        "basketAt14x18x21x25x28x32",
+        "sum18minus6p0Whole",
+        "sum18minus6p1Whole",
+        "sum18minus6p2Whole",
+        "sum18minus6p3Whole",
+        "sum18minus6SlotUntil35",
+        "sum18minus6p4At35",
+        "trayAnswer1of1o8g2n1Hop406",
+        "cardAnswer1of8g2n11",
+        "cardAnswer2of8g2n12",
+        "ball1of8g2Hop424",
+        "ball2of8g2Hop442",
+        "ball8of8g2Going5",
+        "ball7of8g2Going8",
+        "ball6of8g2Going11",
+        "ball5of8g2Going15",
+        "ball4of8g2Going18",
+        "ball3of8g2Going21"
       ]
     },
     {
@@ -964,17 +4687,16 @@
       },
       "audio": "math-ukg-sub-double-s06.mp3",
       "show": [
-        "cover",
-        "rack",
-        "line1Tens3",
-        "line1Ones0",
-        "line2minus",
-        "line2Tens1",
-        "line2Ones0",
-        "trayFirst1n1",
-        "trayFirst2n2",
-        "traySecond3n1",
-        "trayCross3"
+        "table",
+        "basket",
+        "sum30minus10p0Whole",
+        "sum30minus10p1Whole",
+        "sum30minus10p2Whole",
+        "sum30minus10p3Whole",
+        "sum30minus10Slot",
+        "trayFirst1of3g2n1Fill",
+        "trayFirst2of3g2n2Fill",
+        "traySecond3of3g2n1FillLean"
       ]
     },
     {
@@ -987,19 +4709,17 @@
       },
       "audio": "math-ukg-sub-double-s07.mp3",
       "show": [
-        "cover",
-        "rack",
-        "line1Tens3",
-        "line1Ones0",
-        "line2minus",
-        "line2Tens1",
-        "line2Ones0",
-        "rule",
-        "line3equals",
-        "line3Tens2",
-        "line3Ones0",
-        "trayAnswer1n1",
-        "trayAnswer2n2"
+        "table",
+        "basketAt14",
+        "sum30minus10p0Whole",
+        "sum30minus10p1Whole",
+        "sum30minus10p2Whole",
+        "sum30minus10p3Whole",
+        "sum30minus10SlotUntil19",
+        "sum30minus10p4At19",
+        "trayAnswer1of3g2n1Hop250",
+        "trayAnswer2of3g2n2Hop268",
+        "traySecond3of3g2n1Going5"
       ]
     }
   ]

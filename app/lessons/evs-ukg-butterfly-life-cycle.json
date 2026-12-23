@@ -1,1020 +1,930 @@
 {
   "id": "evs-ukg-butterfly-life-cycle",
   "template": "identify",
-  "stage": "paudhnursery",
-  "notes": "The life cycle of a butterfly on one milkweed plant (आक), drawn about seven times life size, in a big clay pot in the middle aisle of a plant nursery. \"Hello kids!\" first, with a monarch butterfly fluttering round the plant. EGG: the butterfly settles on the leaf and leaves an egg there. CATERPILLAR: the egg hatches. EAT: the caterpillar crawls to the edge and bites the leaf away. GROW: it eats on and grows big and fat. PUPA: it hangs from the twig in a J and closes a green case over itself. CHANGE: the case goes dark and clear and the wings show. BUTTERFLY: the case splits and it climbs out. FLY: it dries its wings and flies away. LIFE CYCLE: the four stages round a circle with arrows, each lit as it is named. Covers the sheet's UKG EVS \"Life cycle of a butterfly\". When each thing happens is written in tools/build/butterflycycle.js, to the pace of the voice: change it there.",
-  "budget": {
-    "triangles": 160000,
-    "drawCalls": 170,
-    "distinctProps": 16,
-    "why": "A plant nursery is its rows of potted plants of many kinds (four kinds of pot plant, marigolds, sunflowers, clay pots), the shade houses, the brick walls, a water tank, a shed, a wheelbarrow, a potting table, a bucket and a watering can, and the town over the walls. The plant and everything on it are drawn in code (a few thousand triangles); one butterfly is shown at a time."
-  },
+  "stage": "titlichakra",
+  "notes": "The life cycle of a butterfly on one big milkweed leaf, on a plain page, the child as small as a ladybird (sheet topic UKG EVS \"Life cycle of a butterfly\"). Everything is drawn and played by `titlichakra` (app/src/builders/titlichakra.js), and each line is seen as it is said: a butterfly lands; she leaves one pearly egg and it comes close (EGG); it cracks and a tiny striped caterpillar comes out, eats round bites out of the leaf, swells with every bite and pats its tummy (CATERPILLAR); it hangs from the twig in a J and a jade case closes over it from the top, then turns to glass so its folded wings are seen (PUPA); the case splits, the butterfly pulls herself out crumpled, opens her wings, flaps twice and flies away (BUTTERFLY); the four stand round a wheel of vine, each hopping as it is named, she lays an egg again and the wheel goes round once (LIFE CYCLE); at the end all four are on the plant. The voice says pupa, not cocoon, and so do the words. When each thing happens, for each language, is in CUES there. The layout comes from tools/build/butterflycycle.js: change it there.",
   "objects": [
     {
-      "id": "pot",
-      "model": "realclaypot",
-      "position": "0.1 0 -1.15",
-      "scale": "2.4 2.4 2.4",
-      "contact": false
-    },
-    {
-      "id": "wordTitle1",
+      "id": "word1",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "LIFE",
-        "height": 0.31,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#7b2fb5",
+        "height": 0.29,
+        "depth": 0.046,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.324 2.5 -2.7"
+      "position": "-2.79 2.607 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.79,
+              2.607,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.6,
+            "at": [
+              -2.79,
+              2.607,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.82,
+            "at": [
+              -2.79,
+              2.607,
+              -2.6
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1,
+            "at": [
+              -2.79,
+              2.607,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordTitle2",
+      "id": "word1b",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "CYCLE",
-        "height": 0.31,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#7b2fb5",
+        "height": 0.29,
+        "depth": 0.046,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.011 2.5 -2.7"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "जीवन चक्र",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "-0.55 2.08 -2.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "plant1",
-      "build": "milkweedlife",
-      "contact": false,
-      "position": "0.1 0.72 -1.15",
-      "params": {
-        "scene": "plant"
-      }
-    },
-    {
-      "id": "flyHello",
-      "model": "realbutterfly2",
-      "contact": false,
-      "position": "-0.47 2.14 -0.92",
-      "scale": "1.9 1.9 1.9",
+      "position": "-1.57 2.607 -2.6",
       "perform": {
-        "moves": {
-          "flap": {
-            "clip": "metarig|2",
-            "speed": 1.4
-          },
-          "slow": {
-            "clip": "metarig|2",
-            "speed": 0.45
-          }
-        },
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              -0.47000000000000003,
-              2.14,
-              -0.92
-            ]
-          },
-          {
-            "t": 1.6,
-            "at": [
-              -0.020000000000000004,
-              2.34,
-              -0.72
-            ]
-          },
-          {
-            "t": 3,
-            "at": [
-              0.63,
-              2.09,
-              -1.07
-            ]
-          },
-          {
-            "t": 4.2,
-            "at": [
-              0.28,
-              1.9100000000000001,
-              -1.32
-            ]
-          },
-          {
-            "t": 5,
-            "at": [
-              0.08,
-              1.79,
-              -1.27
+              -1.57,
+              2.607,
+              -2.6
             ],
-            "stop": true,
-            "yaw": 200
+            "size": 0.001
           },
           {
-            "t": 7.5,
+            "t": 0.6,
             "at": [
-              0.08,
-              1.79,
-              -1.27
+              -1.57,
+              2.607,
+              -2.6
             ],
-            "stop": true,
-            "yaw": 200
+            "size": 0.001
           },
           {
-            "t": 8.8,
+            "t": 0.82,
             "at": [
-              -0.47000000000000003,
-              2.14,
-              -0.92
-            ]
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "flap"
+              -1.57,
+              2.607,
+              -2.6
+            ],
+            "size": 1.1
           },
           {
-            "t": 4.9,
-            "move": "slow",
-            "fade": 0.4
-          },
-          {
-            "t": 7.4,
-            "move": "flap",
-            "fade": 0.3
+            "t": 1,
+            "at": [
+              -1.57,
+              2.607,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
           }
-        ],
-        "loop": [
-          0,
-          8.8
-        ],
-        "bob": {
-          "high": 0.03,
-          "every": 0.5
-        }
+        ]
       }
     },
     {
-      "id": "wordEgg",
+      "id": "hindi1",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " जीवन चक्र ",
+        "height": 0.36,
+        "ink": "#35204f",
+        "bare": true
+      },
+      "position": "-2.07 2.154 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.02,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.2000000000000002,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "word2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "EGG",
-        "height": 0.32,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#b0661c",
-        "float": true,
+        "height": 0.33,
+        "depth": 0.053,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.55 2.5 -2.7"
-    },
-    {
-      "id": "hindiEgg",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "अंडा",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "-0.55 2.08 -2.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "plant2",
-      "build": "milkweedlife",
-      "contact": false,
-      "position": "0.1 0.72 -1.15",
-      "params": {
-        "scene": "eggs",
-        "at": 4.2
-      }
-    },
-    {
-      "id": "flyEgg",
-      "model": "realbutterfly2",
-      "contact": false,
-      "position": "0.08 1.79 -1.27",
-      "scale": "1.9 1.9 1.9",
+      "position": "-2.07 2.607 -2.6",
       "perform": {
-        "moves": {
-          "flap": {
-            "clip": "metarig|2",
-            "speed": 1.4
-          },
-          "slow": {
-            "clip": "metarig|2",
-            "speed": 0.45
-          }
-        },
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              0.08,
-              1.79,
-              -1.27
+              -2.07,
+              2.607,
+              -2.6
             ],
-            "yaw": 200,
-            "stop": true
+            "size": 0.001
           },
           {
-            "t": 0.6,
+            "t": 2.1,
             "at": [
-              0.08,
-              1.79,
-              -1.27
+              -2.07,
+              2.607,
+              -2.6
             ],
-            "yaw": 200
+            "size": 0.001
           },
           {
-            "t": 1.9,
+            "t": 2.3200000000000003,
             "at": [
-              -0.5880000000000001,
-              1.5330000000000001,
-              -0.831
-            ]
-          },
-          {
-            "t": 2.8,
-            "at": [
-              -0.388,
-              1.2730000000000001,
-              -1.061
+              -2.07,
+              2.607,
+              -2.6
             ],
-            "stop": true,
-            "yaw": 150
+            "size": 1.1
           },
           {
-            "t": 4.1,
+            "t": 2.5,
             "at": [
-              -0.388,
-              1.2730000000000001,
-              -1.061
+              -2.07,
+              2.607,
+              -2.6
             ],
-            "stop": true,
-            "yaw": 150
-          },
-          {
-            "t": 5.1,
-            "at": [
-              -0.938,
-              1.733,
-              -0.7809999999999999
-            ]
-          },
-          {
-            "t": 6.800000000000001,
-            "at": [
-              -1.52,
-              3.19,
-              -2.77
-            ]
-          },
-          {
-            "t": 8.6,
-            "at": [
-              -2.92,
-              4.1899999999999995,
-              -5.27
-            ],
+            "size": 1,
             "stop": true
           }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "slow"
-          },
-          {
-            "t": 0.5,
-            "move": "flap",
-            "fade": 0.3
-          },
-          {
-            "t": 2.8,
-            "move": "slow",
-            "fade": 0.3
-          },
-          {
-            "t": 4.1,
-            "move": "flap",
-            "fade": 0.2
-          }
-        ],
-        "bob": {
-          "high": 0.02,
-          "every": 0.5
-        }
+        ]
       }
     },
     {
-      "id": "wordCaterpillar",
+      "id": "hindi2",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " अंडा ",
+        "height": 0.36,
+        "ink": "#35204f",
+        "bare": true
+      },
+      "position": "-2.07 2.154 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.3000000000000003,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.5200000000000005,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.7,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "word3",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "CATERPILLAR",
-        "height": 0.25,
-        "depth": 0.07,
-        "drop": 3,
-        "color": "#1f7a3a",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.037,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.55 2.5 -2.7"
+      "position": "-2.07 2.607 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "hindiCaterpillar",
+      "id": "hindi3",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "इल्ली",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "char": " इल्ली ",
+        "height": 0.36,
+        "ink": "#35204f",
+        "bare": true
       },
-      "position": "-0.55 2.08 -2.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "plant3",
-      "build": "milkweedlife",
-      "contact": false,
-      "position": "0.1 0.72 -1.15",
-      "params": {
-        "scene": "hatch",
-        "at": 1.6,
-        "over": 4,
-        "sizeTo": 0.07
+      "position": "-2.07 2.154 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8200000000000003,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "wordEat",
+      "id": "word4",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "EAT",
-        "height": 0.32,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "char": "CATERPILLAR",
+        "height": 0.23,
+        "depth": 0.037,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.55 2.5 -2.7"
+      "position": "-2.07 2.607 -2.6"
     },
     {
-      "id": "hindiEat",
+      "id": "hindi4",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "खाना",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "char": " इल्ली ",
+        "height": 0.36,
+        "ink": "#35204f",
+        "bare": true
       },
-      "position": "-0.55 2.08 -2.7",
-      "arrive": "pop"
+      "position": "-2.07 2.154 -2.6"
     },
     {
-      "id": "plant4",
-      "build": "milkweedlife",
-      "contact": false,
-      "position": "0.1 0.72 -1.15",
-      "params": {
-        "scene": "eat",
-        "at": 0.5,
-        "over": 9,
-        "bitesFrom": 0,
-        "bitesTo": 6,
-        "sizeFrom": 0.07,
-        "sizeTo": 0.11
-      }
-    },
-    {
-      "id": "wordGrow",
+      "id": "word5",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "GROW",
-        "height": 0.32,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#00756b",
-        "float": true,
+        "char": "CATERPILLAR",
+        "height": 0.23,
+        "depth": 0.037,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.55 2.5 -2.7"
+      "position": "-2.07 2.607 -2.6"
     },
     {
-      "id": "hindiGrow",
+      "id": "hindi5",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "बढ़ना",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "char": " इल्ली ",
+        "height": 0.36,
+        "ink": "#35204f",
+        "bare": true
       },
-      "position": "-0.55 2.08 -2.7",
-      "arrive": "pop"
+      "position": "-2.07 2.154 -2.6"
     },
     {
-      "id": "plant5",
-      "build": "milkweedlife",
-      "contact": false,
-      "position": "0.1 0.72 -1.15",
-      "params": {
-        "scene": "grow",
-        "at": 0.3,
-        "over": 8,
-        "bitesFrom": 6,
-        "bitesTo": 15,
-        "sizeFrom": 0.11,
-        "sizeTo": 0.3
-      }
-    },
-    {
-      "id": "wordPupa",
+      "id": "word6",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "PUPA",
-        "height": 0.32,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#2e7d32",
-        "float": true,
+        "height": 0.33,
+        "depth": 0.053,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.55 2.5 -2.7"
+      "position": "-2.07 2.607 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 3.4,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 3.62,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3.8,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "hindiPupa",
+      "id": "hindi6",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "प्यूपा",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "char": " प्यूपा ",
+        "height": 0.36,
+        "ink": "#35204f",
+        "bare": true
       },
-      "position": "-0.55 2.08 -2.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "plant6",
-      "build": "milkweedlife",
-      "contact": false,
-      "position": "0.1 0.72 -1.15",
-      "params": {
-        "scene": "pupa",
-        "at": 3.5,
-        "over": 4,
-        "bitesTo": 15,
-        "sizeTo": 0.3
+      "position": "-2.07 2.154 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 3.6,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 3.8200000000000003,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 4,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "wordChange",
+      "id": "word7",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "CHANGE",
-        "height": 0.32,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#6a3d9a",
-        "float": true,
+        "char": "PUPA",
+        "height": 0.33,
+        "depth": 0.053,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.55 2.5 -2.7"
+      "position": "-2.07 2.607 -2.6"
     },
     {
-      "id": "hindiChange",
+      "id": "hindi7",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "बदलाव",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "char": " प्यूपा ",
+        "height": 0.36,
+        "ink": "#35204f",
+        "bare": true
       },
-      "position": "-0.55 2.08 -2.7",
-      "arrive": "pop"
+      "position": "-2.07 2.154 -2.6"
     },
     {
-      "id": "plant7",
-      "build": "milkweedlife",
-      "contact": false,
-      "position": "0.1 0.72 -1.15",
-      "params": {
-        "scene": "change",
-        "at": 1.2,
-        "over": 5,
-        "bitesTo": 15
-      }
-    },
-    {
-      "id": "wordButterfly",
+      "id": "word8",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "BUTTERFLY",
-        "height": 0.3,
-        "depth": 0.08,
-        "drop": 3,
-        "color": "#d0581a",
-        "float": true,
+        "height": 0.28,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.55 2.5 -2.7"
-    },
-    {
-      "id": "hindiButterfly",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "तितली",
-        "height": 0.3,
-        "card": "#fff3b0"
-      },
-      "position": "-0.55 2.08 -2.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "plant8",
-      "build": "milkweedlife",
-      "contact": false,
-      "position": "0.1 0.72 -1.15",
-      "params": {
-        "scene": "emerge",
-        "at": 2.2,
-        "bitesTo": 15
-      }
-    },
-    {
-      "id": "flyOut",
-      "model": "realbutterfly2",
-      "contact": false,
-      "position": "0.425 1.225 -1.118",
-      "scale": "1.9 1.9 1.9",
+      "position": "-2.07 2.607 -2.6",
       "perform": {
-        "moves": {
-          "closed": {
-            "clip": "metarig|!",
-            "from": 0.6,
-            "to": 0.6
-          },
-          "dry": {
-            "clip": "metarig|!",
-            "speed": 0.8
-          }
-        },
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              0.425,
-              1.225,
-              -1.118
+              -2.07,
+              2.607,
+              -2.6
             ],
-            "size": 0.01,
-            "yaw": 0,
-            "pitch": 80,
-            "stop": true
+            "size": 0.001
+          },
+          {
+            "t": 1.8,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.02,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 1.1
           },
           {
             "t": 2.2,
             "at": [
-              0.425,
-              1.225,
-              -1.118
-            ],
-            "size": 0.01,
-            "yaw": 0,
-            "pitch": 80,
-            "stop": true
-          },
-          {
-            "t": 3.4000000000000004,
-            "at": [
-              0.425,
-              1.121,
-              -1.088
-            ],
-            "size": 0.45,
-            "yaw": 0,
-            "pitch": 80,
-            "stop": true
-          },
-          {
-            "t": 7.7,
-            "at": [
-              0.425,
-              1.121,
-              -1.088
+              -2.07,
+              2.607,
+              -2.6
             ],
             "size": 1,
-            "yaw": 0,
-            "pitch": 80,
             "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "closed"
-          },
-          {
-            "t": 6.4,
-            "move": "dry",
-            "fade": 0.8
           }
         ]
       }
     },
     {
-      "id": "wordFly",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FLY",
-        "height": 0.32,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#1c5fc0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.55 2.5 -2.7"
-    },
-    {
-      "id": "hindiFly",
+      "id": "hindi8",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "उड़ना",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "char": " तितली ",
+        "height": 0.36,
+        "ink": "#35204f",
+        "bare": true
       },
-      "position": "-0.55 2.08 -2.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "plant9",
-      "build": "milkweedlife",
-      "contact": false,
-      "position": "0.1 0.72 -1.15",
-      "params": {
-        "scene": "empty",
-        "bitesTo": 15
-      }
-    },
-    {
-      "id": "flyAway",
-      "model": "realbutterfly2",
-      "contact": false,
-      "position": "0.425 1.121 -1.088",
-      "scale": "1.9 1.9 1.9",
+      "position": "-2.07 2.154 -2.6",
       "perform": {
-        "moves": {
-          "flap": {
-            "clip": "metarig|2",
-            "speed": 1.4
-          },
-          "dry": {
-            "clip": "metarig|!",
-            "speed": 0.8
-          }
-        },
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              0.425,
-              1.121,
-              -1.088
+              -2.07,
+              2.154,
+              -2.6
             ],
-            "yaw": 0,
-            "pitch": 80,
-            "stop": true
+            "size": 0.001
           },
           {
-            "t": 5.2,
+            "t": 2,
             "at": [
-              0.425,
-              1.121,
-              -1.088
+              -2.07,
+              2.154,
+              -2.6
             ],
-            "yaw": 0,
-            "pitch": 80,
-            "stop": true
+            "size": 0.001
           },
           {
-            "t": 6,
+            "t": 2.22,
             "at": [
-              0.675,
-              1.371,
-              -0.7380000000000001
-            ]
-          },
-          {
-            "t": 7.2,
-            "at": [
-              0.024999999999999967,
-              1.821,
-              -0.4880000000000001
-            ]
-          },
-          {
-            "t": 8.6,
-            "at": [
-              -1.175,
-              2.3209999999999997,
-              -1.488
-            ]
-          },
-          {
-            "t": 10.7,
-            "at": [
-              -3.575,
-              4.621,
-              -7.088
+              -2.07,
+              2.154,
+              -2.6
             ],
+            "size": 1.1
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 1,
             "stop": true
           }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "dry"
-          },
-          {
-            "t": 5,
-            "move": "flap",
-            "fade": 0.3
-          }
-        ],
-        "bob": {
-          "high": 0.03,
-          "every": 0.45
-        }
+        ]
       }
     },
     {
-      "id": "wordCycle1",
+      "id": "word9",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BUTTERFLY",
+        "height": 0.28,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.07 2.607 -2.6"
+    },
+    {
+      "id": "hindi9",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": " तितली ",
+        "height": 0.36,
+        "ink": "#35204f",
+        "bare": true
+      },
+      "position": "-2.07 2.154 -2.6"
+    },
+    {
+      "id": "word10",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "LIFE",
-        "height": 0.31,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#7b2fb5",
+        "height": 0.29,
+        "depth": 0.046,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.324 3 -2.7"
+      "position": "-2.79 2.607 -2.6"
     },
     {
-      "id": "wordCycle2",
+      "id": "word10b",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "CYCLE",
-        "height": 0.31,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#7b2fb5",
+        "height": 0.29,
+        "depth": 0.046,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.011 3 -2.7"
+      "position": "-1.57 2.607 -2.6"
     },
     {
-      "id": "hindiCycle",
+      "id": "hindi10",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "जीवन चक्र",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "char": " जीवन चक्र ",
+        "height": 0.36,
+        "ink": "#35204f",
+        "bare": true
       },
-      "position": "-0.55 2.58 -2.7",
-      "arrive": "pop"
+      "position": "-2.07 2.154 -2.6"
     },
     {
-      "id": "ring",
-      "build": "lifering",
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.3 -1.9",
-      "params": {
-        "radius": 0.5,
-        "beats": "0.4,1.2,2.5,3.3",
-        "round": 6.5
-      }
-    },
-    {
-      "id": "stage1",
-      "build": "glyph",
+      "id": "word11",
+      "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "EGG अंडा",
-        "height": 0.085,
-        "card": "#fff3b0"
+        "char": "BUTTERFLY",
+        "height": 0.28,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#7a3fc4",
+        "side": "#4d2390",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "0 2.04 -1.85"
-    },
-    {
-      "id": "stage2",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CATERPILLAR इल्ली",
-        "height": 0.085,
-        "card": "#fff3b0"
-      },
-      "position": "0.56 1.1 -1.85"
-    },
-    {
-      "id": "stage3",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PUPA प्यूपा",
-        "height": 0.085,
-        "card": "#fff3b0"
-      },
-      "position": "0 0.53 -1.85"
-    },
-    {
-      "id": "stage4",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BUTTERFLY तितली",
-        "height": 0.085,
-        "card": "#fff3b0"
-      },
-      "position": "-0.56 1.1 -1.85"
-    },
-    {
-      "id": "flyRing",
-      "model": "realbutterfly2",
-      "contact": false,
-      "position": "-0.5 1.28 -1.88",
-      "scale": "1.5 1.5 1.5",
+      "position": "-2.07 2.607 -2.6",
       "perform": {
-        "moves": {
-          "slow": {
-            "clip": "metarig|2",
-            "speed": 0.45
-          }
-        },
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              -0.5,
-              1.28,
-              -1.88
+              -2.07,
+              2.607,
+              -2.6
             ],
-            "yaw": 0,
-            "pitch": 70,
-            "stop": true
+            "size": 0.001
           },
           {
-            "t": 30,
+            "t": 0.6,
             "at": [
-              -0.5,
-              1.28,
-              -1.88
+              -2.07,
+              2.607,
+              -2.6
             ],
-            "yaw": 0,
-            "pitch": 70,
-            "stop": true
-          }
-        ],
-        "play": [
+            "size": 0.001
+          },
           {
-            "t": 0,
-            "move": "slow"
+            "t": 0.82,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1,
+            "at": [
+              -2.07,
+              2.607,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
           }
         ]
       }
     },
     {
-      "id": "wordBye1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WELL",
-        "height": 0.28,
-        "depth": 0.08,
-        "drop": 3,
-        "color": "#7b2fb5",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.222 3 -2.7"
-    },
-    {
-      "id": "wordBye2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "DONE",
-        "height": 0.28,
-        "depth": 0.08,
-        "drop": 3,
-        "color": "#7b2fb5",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.051 3 -2.7"
-    },
-    {
-      "id": "hindiBye",
+      "id": "hindi11",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "शाबाश",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "char": " तितली ",
+        "height": 0.36,
+        "ink": "#35204f",
+        "bare": true
       },
-      "position": "-0.55 2.58 -2.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "ring2",
-      "build": "lifering",
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.3 -1.9",
-      "params": {
-        "radius": 0.5,
-        "beats": "",
-        "round": 0.8
+      "position": "-2.07 2.154 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.02,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.2000000000000002,
+            "at": [
+              -2.07,
+              2.154,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     }
   ],
@@ -1029,12 +939,9 @@
       },
       "audio": "evs-ukg-butterfly-life-cycle-s01.mp3",
       "show": [
-        "wordTitle1",
-        "wordTitle2",
-        "hindiTitle",
-        "pot",
-        "plant1",
-        "flyHello"
+        "word1",
+        "word1b",
+        "hindi1"
       ]
     },
     {
@@ -1047,11 +954,8 @@
       },
       "audio": "evs-ukg-butterfly-life-cycle-s02.mp3",
       "show": [
-        "wordEgg",
-        "hindiEgg",
-        "pot",
-        "plant2",
-        "flyEgg"
+        "word2",
+        "hindi2"
       ]
     },
     {
@@ -1064,10 +968,8 @@
       },
       "audio": "evs-ukg-butterfly-life-cycle-s03.mp3",
       "show": [
-        "wordCaterpillar",
-        "hindiCaterpillar",
-        "pot",
-        "plant3"
+        "word3",
+        "hindi3"
       ]
     },
     {
@@ -1080,10 +982,8 @@
       },
       "audio": "evs-ukg-butterfly-life-cycle-s04.mp3",
       "show": [
-        "wordEat",
-        "hindiEat",
-        "pot",
-        "plant4"
+        "word4",
+        "hindi4"
       ]
     },
     {
@@ -1096,10 +996,8 @@
       },
       "audio": "evs-ukg-butterfly-life-cycle-s05.mp3",
       "show": [
-        "wordGrow",
-        "hindiGrow",
-        "pot",
-        "plant5"
+        "word5",
+        "hindi5"
       ]
     },
     {
@@ -1112,10 +1010,8 @@
       },
       "audio": "evs-ukg-butterfly-life-cycle-s06.mp3",
       "show": [
-        "wordPupa",
-        "hindiPupa",
-        "pot",
-        "plant6"
+        "word6",
+        "hindi6"
       ]
     },
     {
@@ -1128,10 +1024,8 @@
       },
       "audio": "evs-ukg-butterfly-life-cycle-s07.mp3",
       "show": [
-        "wordChange",
-        "hindiChange",
-        "pot",
-        "plant7"
+        "word7",
+        "hindi7"
       ]
     },
     {
@@ -1144,11 +1038,8 @@
       },
       "audio": "evs-ukg-butterfly-life-cycle-s08.mp3",
       "show": [
-        "wordButterfly",
-        "hindiButterfly",
-        "pot",
-        "plant8",
-        "flyOut"
+        "word8",
+        "hindi8"
       ]
     },
     {
@@ -1161,11 +1052,8 @@
       },
       "audio": "evs-ukg-butterfly-life-cycle-s09.mp3",
       "show": [
-        "wordFly",
-        "hindiFly",
-        "pot",
-        "plant9",
-        "flyAway"
+        "word9",
+        "hindi9"
       ]
     },
     {
@@ -1178,15 +1066,9 @@
       },
       "audio": "evs-ukg-butterfly-life-cycle-s10.mp3",
       "show": [
-        "wordCycle1",
-        "wordCycle2",
-        "hindiCycle",
-        "ring",
-        "stage1",
-        "stage2",
-        "stage3",
-        "stage4",
-        "flyRing"
+        "word10",
+        "word10b",
+        "hindi10"
       ]
     },
     {
@@ -1199,15 +1081,8 @@
       },
       "audio": "evs-ukg-butterfly-life-cycle-s11.mp3",
       "show": [
-        "wordBye1",
-        "wordBye2",
-        "hindiBye",
-        "ring2",
-        "stage1",
-        "stage2",
-        "stage3",
-        "stage4",
-        "flyRing"
+        "word11",
+        "hindi11"
       ]
     }
   ]

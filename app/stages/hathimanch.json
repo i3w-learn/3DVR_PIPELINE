@@ -1,0 +1,93 @@
+{
+  "id": "hathimanch",
+  "_comment": "The little stage (मंच) of the poem \"हाथी राजा कहाँ चले\": one low round stand in front of the child on a cream page (`studio`), a warm card behind it, and on it the Elephant King and the girl who calls him. `hathiraja` (app/src/builders/hathiraja.js) draws all of it and plays the poem a line a step: he walks across swaying, swings his trunk, comes to her house, eats her puris, sits on her little chair, and the chair creaks and gives way. The child is not moved: the King is three metres off, about half the picture high, level with their eyes. The sun is on the child's left and a little behind them, so the front of everything is in the light and a shadow falls to the right and away. WRITTEN BY tools/build/kavitahathi.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.6,
+    "_comment": "Kept only for its light: the cream page is all that is seen."
+  },
+  "sun": {
+    "position": "-6.5 9 7.5",
+    "color": "#fff3e0",
+    "intensity": 1.35
+  },
+  "light": {
+    "sky": "#fff6e8",
+    "ground": "#ffe6c4",
+    "intensity": 0.85,
+    "_comment": "Soft and warm: a side in shade is still its own colour."
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 8,
+    "mapSize": 3072,
+    "centre": "0 0 -2.8",
+    "contact": 0.26,
+    "contactLift": 0.014,
+    "_comment": "The stand and all that is on it."
+  },
+  "start": {
+    "position": "0 1.25 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "studio",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffeccf",
+        "radius": 45,
+        "floor": 18,
+        "shade": "#8a5a2a",
+        "strength": 0.36
+      },
+      "_comment": "The cream page: all there is behind and under the stand."
+    },
+    {
+      "build": "hathiraja",
+      "position": "0 0.45 -3.9",
+      "contact": false,
+      "params": {
+        "eye": {
+          "x": 0,
+          "y": 0.8,
+          "z": 3.9
+        },
+        "size": 1,
+        "words": [
+          "हाथी राजा",
+          "हाथी",
+          "सूँड",
+          "घर",
+          "हलवा-पूरी",
+          "कुर्सी",
+          "चर-चर-चर",
+          "हाथी राजा",
+          "टाटा"
+        ],
+        "wide": [
+          1.685,
+          1.077,
+          0.7,
+          0.636,
+          1.307,
+          0.667,
+          0.667,
+          1.685,
+          0.378
+        ],
+        "board": {
+          "x": 1.95,
+          "y": 1.98,
+          "z": 0.02
+        },
+        "high": 0.8,
+        "letters": 0.34,
+        "voice": "wordElephantKing1"
+      },
+      "_comment": "The stand, the card, the Elephant King, the girl, and what each line of the poem brings up: her house, the plate, the chair."
+    }
+  ]
+}

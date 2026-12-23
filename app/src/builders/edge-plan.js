@@ -1,8 +1,8 @@
 /**
  * Where things stand in the yard at the edge of the village
- * (app/stages/villageedge.json), for the two lessons taught there: who lives
- * where (tools/build/animalhomes.js) and whose footprints
- * (tools/build/footprints.js).
+ * (app/stages/villageedge.json), for the lesson taught there: whose
+ * footprints (tools/build/footprints.js). "Who lives where" was taught there
+ * too, and now has a land of its own (tools/build/animalhomes.js).
  *
  * The yard is beaten earth, pale and plain, with the village on the child's
  * left and the jungle beginning at the far end. It has no board and no

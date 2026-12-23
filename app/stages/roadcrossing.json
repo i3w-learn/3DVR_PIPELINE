@@ -1,242 +1,53 @@
 {
   "id": "roadcrossing",
-  "_comment": "A town crossing, for the road safety lesson (tools/build/roadsafety.js). The child stands on the near footpath and looks across a two-lane street: the near lane comes from the right (India keeps left), the far lane from the left. A zebra crossing goes across a little to the left, and the traffic light stands on the far footpath at its right-hand edge with its lamps to the child. Shops and blocks of flats line both sides, so every way the child turns is town. The light, the road paint, the vehicles, the woman on the scooter and the mother and girl who cross are `roadlife` (app/src/builders/roadlife.js), which plays app/src/builders/road-plan.js step by step. WRITTEN BY tools/build/roadsafety.js: change the place there, not here.",
+  "_comment": "A plain page for the road safety lesson (tools/build/roadsafety.js): one soft colour all round, no ground, no trees, no hills. Everything the lesson shows is `roadlife` (app/src/builders/roadlife.js), which stands one small piece of a street on the page at a time, close to the child and raised on a low base, and plays app/src/builders/road-plan.js on it step by step: a one-way street with brick footpaths, a zebra crossing seen from the side, the kerb close up for looking right and left, the traffic light by itself on a round stand, and a kerb where the mother puts her helmet on. WRITTEN BY tools/build/roadsafety.js: change the place there, not here.",
   "sky": {
     "hdri": "cloudy.jpg",
-    "intensity": 0.36,
-    "turn": 40,
-    "_comment": "Dimmed, so the sun and not the sky lights the street: that is what makes a shadow dark."
-  },
-  "ground": {
-    "color": "paving_color.jpg",
-    "normal": "paving_normal.jpg",
-    "rough": "paving_rough.jpg",
-    "ao": "paving_ao.jpg",
-    "repeat": 56,
-    "matte": true
+    "intensity": 0.75,
+    "_comment": "Only for the soft light it gives: the page hides it."
   },
   "sun": {
-    "position": "-11.8 11.7 7",
-    "color": "#fff1dc",
-    "intensity": 2.25,
-    "_comment": "Low, behind the child and to the left: every car, pole and person throws its shadow forward and to the right, across the road where the child can see it."
+    "position": "5 9 8",
+    "color": "#fff6e6",
+    "intensity": 2.1,
+    "_comment": "Behind the child and to the right: everybody here walks from left to right, and this is the side that lights their faces. Shadows fall away from the child and a little to the left, short and soft."
   },
   "light": {
-    "sky": "#e6ecf0",
-    "ground": "#b9b0a0",
-    "intensity": 0.17
-  },
-  "fog": {
-    "color": "#d9dfe4",
-    "near": 38,
-    "far": 125
+    "sky": "#f4faff",
+    "ground": "#bcd6ea",
+    "intensity": 0.38
   },
   "shadows": true,
   "shadow": {
-    "extent": 22,
+    "extent": 13,
     "mapSize": 3072,
-    "centre": "0 0 -5",
-    "_comment": "The street in front of the child, the crossing and both footpaths."
+    "centre": "0 0 -4",
+    "contact": 0.3,
+    "contactLift": 0.012,
+    "_comment": "The piece of street in front of the child."
   },
   "start": {
-    "position": "0 1.2 0.3",
+    "position": "0 1.25 0",
     "facing": 0
   },
   "props": [
     {
-      "build": "path",
-      "position": "0 0 -4.9",
-      "rotation": "0 90 0",
+      "build": "studio",
+      "position": "0 0 0",
       "contact": false,
+      "castShadow": false,
+      "_comment": "A plain page of one soft colour all the way round: the wall and the floor are one, and only shadows show where the floor is.",
       "params": {
-        "length": 170,
-        "width": 7.2,
-        "kerb": 0.15,
-        "surface": "asphalt",
-        "repeat": 42,
-        "lane": true,
-        "kerbColor": "#c9c4b8"
+        "color": "#dcecf7",
+        "shade": "#3f6a8c",
+        "strength": 0.34
       }
     },
     {
       "build": "roadlife",
       "position": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realflatsfour",
-      "position": "-44 0 -16.925",
-      "rotation": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realflatsfive",
-      "position": "-24.5 0 -17.91",
-      "rotation": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realshophouse",
-      "position": "-7.6 0 -15.27",
-      "rotation": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realbrickshop",
-      "position": "0.6 0 -15",
-      "rotation": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realshophouse",
-      "position": "8.6 0 -15.27",
-      "rotation": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realflatsfour",
-      "position": "21.5 0 -16.925",
-      "rotation": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realflatsfive",
-      "position": "43 0 -17.91",
-      "rotation": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realflatsfive",
-      "position": "-26 0 11.06",
-      "rotation": "0 180 0",
-      "contact": false
-    },
-    {
-      "model": "realshophouse",
-      "position": "-8.5 0 8.42",
-      "rotation": "0 180 0",
-      "contact": false
-    },
-    {
-      "model": "realbrickshop",
-      "position": "0 0 8.15",
-      "rotation": "0 180 0",
-      "contact": false
-    },
-    {
-      "model": "realshophouse",
-      "position": "8.4 0 8.42",
-      "rotation": "0 180 0",
-      "contact": false
-    },
-    {
-      "model": "realflatsfour",
-      "position": "22 0 10.075",
-      "rotation": "0 180 0",
-      "contact": false
-    },
-    {
-      "model": "realflatsfour",
-      "position": "44 0 10.075",
-      "rotation": "0 180 0",
-      "contact": false
-    },
-    {
-      "model": "realflatsnine",
-      "position": "-10 0 -42",
-      "rotation": "0 0 0",
       "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realofficeblock",
-      "position": "22 0 -58",
-      "rotation": "0 0 0",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realflatsnine",
-      "position": "52 0 -36",
-      "rotation": "0 90 0",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realflatsnine",
-      "position": "-55 0 -30",
-      "rotation": "0 0 0",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realhighrise",
-      "position": "-34 0 -80",
-      "rotation": "0 0 0",
-      "contact": false,
-      "castShadow": false,
-      "scale": "0.42 0.42 0.42"
-    },
-    {
-      "model": "realflatsnine",
-      "position": "6 0 40",
-      "rotation": "0 180 0",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realroadlight",
-      "position": "-13 0 -9.5",
-      "rotation": "0 180 0",
-      "contact": false
-    },
-    {
-      "model": "realroadlight",
-      "position": "13.5 0 -9.5",
-      "rotation": "0 180 0",
-      "contact": false
-    },
-    {
-      "model": "realroadlight",
-      "position": "-19 0 -0.65",
-      "rotation": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realroadlight",
-      "position": "7 0 -0.65",
-      "rotation": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realbusshelter",
-      "position": "12.6 0 -10.25",
-      "rotation": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realchaatcart",
-      "position": "-8.5 0 1.9",
-      "rotation": "0 200 0",
-      "contact": false
-    },
-    {
-      "model": "realpostbox",
-      "position": "-6.2 0 -10.3",
-      "rotation": "0 10 0",
-      "contact": false
-    },
-    {
-      "model": "realpottedplant",
-      "position": "4.6 0 -11",
-      "rotation": "0 0 0",
-      "contact": false
-    },
-    {
-      "model": "realpottedplant",
-      "position": "-11.2 0 -11",
-      "rotation": "0 0 0",
-      "contact": false
+      "_comment": "The pieces of street, the traffic light, the vehicles and the people: all of it, step by step (app/src/builders/road-plan.js)."
     }
   ]
 }

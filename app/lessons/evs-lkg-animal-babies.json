@@ -1,167 +1,3874 @@
 {
   "id": "evs-lkg-animal-babies",
-  "template": "match",
-  "stage": "farmyard",
+  "template": "identify",
+  "stage": "younglawn",
+  "notes": "Animals and their young ones on a plain pale page: one round of soft sky blue, and in front of the child a low oval lawn. \"Hello kids!\" first, with all five families as a class is photographed: the cow and the sheep on a step at the back of the lawn, the dog, the cat and the hen in a row in front of it, and at \"every animal has a baby\" each one's young one pops up beside her. Then each mother comes onto the lawn and stops close in front of the child, about half as tall as the picture, turns her face to them, and her name comes down over her (COW); in the next step her young one comes to her from the right, its own name over it on the same line and the same size (CALF). It skips, goes right up to her, she turns her head to it and lowers it, and three tiny hearts go up from between their noses and fade, well under the names. Cow and calf (the cow is the calf's own smooth model drawn big, longer in the body and smaller in the head), sheep and lamb, dog and puppy, cat and kitten (made of simple shapes for this lesson: round, ginger, with ears, whiskers and a striped tail; `softcat`), hen and chick. The cow, the calf and the chick have no walk of their own: the cow grows up out of the lawn, the calf and the chick come skipping; the cats come in jumps. Tails swing and ears flick by `sway`, and heads turn by `nod`, in app/src/behaviours/perform.js. Covers the sheet's LKG EVS \"Animals and their young ones\". The voice is kept word for word. When each thing moves is written in tools/build/youngones.js: change it there.",
+  "budget": {
+    "triangles": 230000,
+    "why": "The checker counts everything the lesson places as if it were all shown at once, and nearly twice over because the page has sun shadows: about 91,000 triangles of animal models, where each mother is placed three times (in the hello picture, coming in, and waiting while her young one comes) and each young one twice. A step shows far less. The hello picture, the fullest, has the five mothers and their five young ones: about 36,000 triangles of models, 72,000 with their shadows, and the two cats and the lawn a few thousand more. A pair step has one mother and her young one: about 13,000 at most, 26,000 with their shadows."
+  },
   "objects": [
     {
-      "id": "cow",
-      "model": "zebu",
-      "position": "-3.350 0.000 -5.687",
-      "rotation": "0 65 0",
-      "ring": 1.38,
-      "name": {
-        "en": "Cow",
-        "hi": "गाय"
+      "id": "helloStep",
+      "build": "lawnstand",
+      "contact": false,
+      "position": "0 0 -4.15",
+      "params": {
+        "wide": 2.5,
+        "deep": 0.8,
+        "high": 1.2,
+        "color": "#b9e193",
+        "side": "#9fd27f",
+        "foot": "#97cc79"
+      }
+    },
+    {
+      "id": "helloCow",
+      "model": "realcalf",
+      "contact": false,
+      "position": "-1.427 1.2 -3.853",
+      "scale": "1.496 1.496 1.735",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.427,
+              1.2,
+              -3.853
+            ],
+            "yaw": 50.323,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -1.427,
+              1.2,
+              -3.853
+            ],
+            "yaw": 50.323,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "neck.x_06": [
+            0,
+            -10.5,
+            0
+          ],
+          "head.x_07": [
+            0,
+            -10.5,
+            0,
+            0.9
+          ]
+        },
+        "sway": {
+          "c_tail_00.x_0120": [
+            0,
+            0,
+            11,
+            2.4
+          ],
+          "c_ear_01.l_079": [
+            0,
+            9,
+            5,
+            3.1
+          ],
+          "c_ear_01.r_077": [
+            0,
+            9,
+            5,
+            3.1,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "id": "helloCalf",
+      "model": "realcalf",
+      "contact": false,
+      "position": "-0.268 1.2 -3.715",
+      "scale": "0.91 0.91 0.91",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.268,
+              1.2,
+              -3.715
+            ],
+            "yaw": -25.874,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.268,
+              1.2,
+              -3.715
+            ],
+            "yaw": -25.874,
+            "size": 0.0001,
+            "stop": true,
+            "arc": 0.16
+          },
+          {
+            "t": 2.42,
+            "at": [
+              -0.268,
+              1.2,
+              -3.715
+            ],
+            "yaw": -25.874,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 5.6,
+            "at": [
+              -0.268,
+              1.2,
+              -3.715
+            ],
+            "yaw": -25.874,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 6.02,
+            "at": [
+              -0.268,
+              1.2,
+              -3.715
+            ],
+            "yaw": -25.874,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.268,
+              1.2,
+              -3.715
+            ],
+            "yaw": -25.874,
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "neck.x_06": [
+            0,
+            10.5,
+            0
+          ],
+          "head.x_07": [
+            0,
+            10.5,
+            0,
+            1.1
+          ]
+        },
+        "sway": {
+          "c_tail_00.x_0120": [
+            0,
+            0,
+            22,
+            0.9
+          ],
+          "c_ear_01.l_079": [
+            0,
+            12,
+            6,
+            1.7
+          ],
+          "c_ear_01.r_077": [
+            0,
+            12,
+            6,
+            1.7,
+            0.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "helloSheep",
+      "model": "realsheep",
+      "contact": false,
+      "position": "0.903 1.2 -3.764",
+      "scale": "1.176 1.176 1.176",
+      "perform": {
+        "moves": {
+          "rest": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.903,
+              1.2,
+              -3.764
+            ],
+            "yaw": 16.509,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0.903,
+              1.2,
+              -3.764
+            ],
+            "yaw": 16.509,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "Neck3_17": [
+            0,
+            -10.5,
+            0
+          ],
+          "Head_16": [
+            0,
+            -10.5,
+            0
+          ]
+        },
+        "sway": {
+          "Tail1_9": [
+            0,
+            0,
+            16,
+            1.3
+          ]
+        }
+      }
+    },
+    {
+      "id": "helloLamb",
+      "model": "realsheep",
+      "contact": false,
+      "position": "1.795 1.2 -3.953",
+      "scale": "0.706 0.706 0.706",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.795,
+              1.2,
+              -3.953
+            ],
+            "yaw": -54.422,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              1.795,
+              1.2,
+              -3.953
+            ],
+            "yaw": -54.422,
+            "size": 0.0001,
+            "stop": true,
+            "arc": 0.16
+          },
+          {
+            "t": 2.82,
+            "at": [
+              1.795,
+              1.2,
+              -3.953
+            ],
+            "yaw": -54.422,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 5.76,
+            "at": [
+              1.795,
+              1.2,
+              -3.953
+            ],
+            "yaw": -54.422,
+            "stop": true,
+            "arc": 0.13
+          },
+          {
+            "t": 6.18,
+            "at": [
+              1.795,
+              1.2,
+              -3.953
+            ],
+            "yaw": -54.422,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              1.795,
+              1.2,
+              -3.953
+            ],
+            "yaw": -54.422,
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "Neck3_17": [
+            0,
+            10.5,
+            0
+          ],
+          "Head_16": [
+            0,
+            10.5,
+            0,
+            1.16
+          ]
+        },
+        "sway": {
+          "Tail1_9": [
+            0,
+            0,
+            26,
+            0.45
+          ]
+        }
+      }
+    },
+    {
+      "id": "helloDog",
+      "model": "realdog",
+      "contact": false,
+      "position": "-1.534 0.45 -2.539",
+      "scale": "0.92 0.92 0.92",
+      "perform": {
+        "moves": {
+          "rest": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.534,
+              0.45,
+              -2.539
+            ],
+            "yaw": 61.139,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -1.534,
+              0.45,
+              -2.539
+            ],
+            "yaw": 61.139,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "Neck3_12": [
+            0,
+            -10.5,
+            0
+          ],
+          "Head_1": [
+            0,
+            -10.5,
+            0
+          ]
+        },
+        "sway": {
+          "Tail1_37": [
+            0,
+            0,
+            20,
+            0.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "helloPuppy",
+      "model": "realpuppy",
+      "contact": false,
+      "position": "-0.852 0.45 -2.443",
+      "scale": "1.133 1.133 1.133",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.852,
+              0.45,
+              -2.443
+            ],
+            "yaw": -10.774,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -0.852,
+              0.45,
+              -2.443
+            ],
+            "yaw": -10.774,
+            "size": 0.0001,
+            "stop": true,
+            "arc": 0.16
+          },
+          {
+            "t": 3.22,
+            "at": [
+              -0.852,
+              0.45,
+              -2.443
+            ],
+            "yaw": -10.774,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 5.92,
+            "at": [
+              -0.852,
+              0.45,
+              -2.443
+            ],
+            "yaw": -10.774,
+            "stop": true,
+            "arc": 0.11
+          },
+          {
+            "t": 6.34,
+            "at": [
+              -0.852,
+              0.45,
+              -2.443
+            ],
+            "yaw": -10.774,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.852,
+              0.45,
+              -2.443
+            ],
+            "yaw": -10.774,
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "Dog_Neck_TopSHJnt_19": [
+            0,
+            21,
+            0
+          ]
+        },
+        "sway": {
+          "Dog_Tail_01_02SHJnt_42": [
+            0,
+            0,
+            28,
+            0.32
+          ]
+        }
+      }
+    },
+    {
+      "id": "helloCat",
+      "build": "softcat",
+      "contact": false,
+      "position": "-0.144 0.45 -2.401",
+      "params": {
+        "tall": 0.62,
+        "head": 1,
+        "seed": 8,
+        "look": -4.8,
+        "tail": 1
       },
-      "clip": "Armature|CombinedAnim|Base Layer.001",
-      "clipSpeed": 0.8,
-      "arrive": "pop"
+      "perform": {
+        "path": [
+          {
+            "squash": 1,
+            "t": 0,
+            "at": [
+              -0.144,
+              0.45,
+              -2.401
+            ],
+            "yaw": 11.432,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 30,
+            "at": [
+              -0.144,
+              0.45,
+              -2.401
+            ],
+            "yaw": 11.432,
+            "stop": true
+          }
+        ],
+        "exact": true,
+        "stretch": 0.1
+      }
+    },
+    {
+      "id": "helloKitten",
+      "build": "softcat",
+      "contact": false,
+      "position": "0.256 0.45 -2.404",
+      "params": {
+        "tall": 0.38,
+        "head": 1.2,
+        "seed": 14,
+        "look": 4.8,
+        "tail": -1
+      },
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "squash": 1,
+            "t": 0,
+            "at": [
+              0.256,
+              0.45,
+              -2.404
+            ],
+            "yaw": -14.078,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 3.2,
+            "at": [
+              0.256,
+              0.45,
+              -2.404
+            ],
+            "yaw": -14.078,
+            "size": 0.0001,
+            "stop": true,
+            "arc": 0.16
+          },
+          {
+            "squash": 1,
+            "t": 3.62,
+            "at": [
+              0.256,
+              0.45,
+              -2.404
+            ],
+            "yaw": -14.078,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 6.08,
+            "at": [
+              0.256,
+              0.45,
+              -2.404
+            ],
+            "yaw": -14.078,
+            "stop": true,
+            "arc": 0.09
+          },
+          {
+            "squash": 1,
+            "t": 6.5,
+            "at": [
+              0.256,
+              0.45,
+              -2.404
+            ],
+            "yaw": -14.078,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 30,
+            "at": [
+              0.256,
+              0.45,
+              -2.404
+            ],
+            "yaw": -14.078,
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "stretch": 0.1
+      }
+    },
+    {
+      "id": "helloHen",
+      "model": "realhen",
+      "contact": false,
+      "position": "1.057 0.45 -2.466",
+      "scale": "1.325 1.325 1.325",
+      "perform": {
+        "moves": {
+          "rest": {
+            "clip": "peck_idle2",
+            "from": 6.9,
+            "to": 8.5,
+            "back": true,
+            "speed": 0.5
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.057,
+              0.45,
+              -2.466
+            ],
+            "yaw": 6.799,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              1.057,
+              0.45,
+              -2.466
+            ],
+            "yaw": 6.799,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "helloChick",
+      "model": "realchick",
+      "contact": false,
+      "position": "1.744 0.45 -2.58",
+      "scale": "3.069 3.069 3.069",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "Take 001",
+            "speed": 1.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.744,
+              0.45,
+              -2.58
+            ],
+            "yaw": -64.057,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.6,
+            "at": [
+              1.744,
+              0.45,
+              -2.58
+            ],
+            "yaw": -64.057,
+            "size": 0.0001,
+            "stop": true,
+            "arc": 0.16
+          },
+          {
+            "t": 4.02,
+            "at": [
+              1.744,
+              0.45,
+              -2.58
+            ],
+            "yaw": -64.057,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.24,
+            "at": [
+              1.744,
+              0.45,
+              -2.58
+            ],
+            "yaw": -64.057,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 6.66,
+            "at": [
+              1.744,
+              0.45,
+              -2.58
+            ],
+            "yaw": -64.057,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              1.744,
+              0.45,
+              -2.58
+            ],
+            "yaw": -64.057,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ANIMAL",
+        "height": 0.308,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 0.3
+      },
+      "position": "-0.78 2.982 -3.9"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BABIES",
+        "height": 0.308,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 0.3
+      },
+      "position": "1.075 2.982 -3.9"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जानवरों के बच्चे",
+        "height": 0.339,
+        "card": "#fff3b0"
+      },
+      "position": "0.1 2.572 -3.9",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.1,
+              2.572,
+              -3.9
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.1,
+              2.572,
+              -3.9
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.3,
+            "at": [
+              0.1,
+              2.572,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0.1,
+              2.572,
+              -3.9
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cowIn",
+      "model": "realcalf",
+      "contact": false,
+      "position": "-0.74 0.45 -2.6",
+      "scale": "2.02 2.02 2.343",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.74,
+              0.45,
+              -2.6
+            ],
+            "yaw": 64,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.1,
+            "at": [
+              -0.74,
+              0.45,
+              -2.6
+            ],
+            "yaw": 64,
+            "size": 0.0001,
+            "stop": true,
+            "arc": 0.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -0.74,
+              0.45,
+              -2.6
+            ],
+            "yaw": 64,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.74,
+              0.45,
+              -2.6
+            ],
+            "yaw": 64,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "neck.x_06": [
+            0,
+            0,
+            0
+          ],
+          "head.x_07": [
+            0,
+            0,
+            0,
+            0.9
+          ]
+        },
+        "nod": {
+          "neck.x_06": [
+            [
+              0,
+              -17,
+              0,
+              0.7,
+              1.2999999999999998
+            ]
+          ],
+          "head.x_07": [
+            [
+              0,
+              -17,
+              0,
+              0.7,
+              1.2999999999999998
+            ]
+          ]
+        },
+        "sway": {
+          "c_tail_00.x_0120": [
+            0,
+            0,
+            11,
+            2.4
+          ],
+          "c_ear_01.l_079": [
+            0,
+            9,
+            5,
+            3.1
+          ],
+          "c_ear_01.r_077": [
+            0,
+            9,
+            5,
+            3.1,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "id": "wordCow",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COW",
+        "height": 0.297,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 0.6
+      },
+      "position": "-0.64 2.47 -2.6"
+    },
+    {
+      "id": "hindiCow",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गाय",
+        "height": 0.226,
+        "card": "#fff3b0"
+      },
+      "position": "-0.64 2.196 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.64,
+              2.196,
+              -2.6
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              -0.64,
+              2.196,
+              -2.6
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -0.64,
+              2.196,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.64,
+              2.196,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cow",
+      "model": "realcalf",
+      "contact": false,
+      "position": "-0.74 0.45 -2.6",
+      "scale": "2.02 2.02 2.343",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.74,
+              0.45,
+              -2.6
+            ],
+            "yaw": 64,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              -0.74,
+              0.45,
+              -2.6
+            ],
+            "yaw": 64,
+            "stop": true
+          },
+          {
+            "t": 5.9,
+            "at": [
+              -0.74,
+              0.45,
+              -2.6
+            ],
+            "yaw": 64,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.74,
+              0.45,
+              -2.6
+            ],
+            "yaw": 64,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "neck.x_06": [
+            0,
+            -17,
+            0
+          ],
+          "head.x_07": [
+            0,
+            -17,
+            0,
+            0.9
+          ]
+        },
+        "nod": {
+          "neck.x_06": [
+            [
+              0,
+              17,
+              0,
+              2,
+              2.7
+            ],
+            [
+              12,
+              0,
+              0,
+              5.3999999999999995,
+              6
+            ]
+          ],
+          "head.x_07": [
+            [
+              0,
+              17,
+              0,
+              2,
+              2.7
+            ],
+            [
+              12,
+              0,
+              0,
+              5.3999999999999995,
+              6
+            ]
+          ]
+        },
+        "sway": {
+          "c_tail_00.x_0120": [
+            0,
+            0,
+            11,
+            2.4
+          ],
+          "c_ear_01.l_079": [
+            0,
+            9,
+            5,
+            3.1
+          ],
+          "c_ear_01.r_077": [
+            0,
+            9,
+            5,
+            3.1,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "id": "wordCowKept",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "COW",
+        "height": 0.297,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0
+      },
+      "position": "-0.64 2.47 -2.6"
+    },
+    {
+      "id": "hindiCowKept",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गाय",
+        "height": 0.226,
+        "card": "#fff3b0"
+      },
+      "position": "-0.64 2.196 -2.6"
     },
     {
       "id": "calf",
       "model": "realcalf",
-      "position": "-1.597 0.000 -6.404",
-      "rotation": "0 -20 0",
-      "ring": 0.634,
-      "name": {
-        "en": "Calf",
-        "hi": "बछड़ा"
+      "contact": false,
+      "position": "2.3 0.45 -2.62",
+      "scale": "1.222 1.222 1.222",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.3,
+              0.45,
+              -2.62
+            ],
+            "yaw": -90,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.3,
+            "at": [
+              2.3,
+              0.45,
+              -2.62
+            ],
+            "yaw": -90,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 0.35,
+            "at": [
+              2.3,
+              0.45,
+              -2.62
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 0.85,
+            "at": [
+              2.065,
+              0.45,
+              -2.59
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 1.35,
+            "at": [
+              1.83,
+              0.45,
+              -2.56
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 1.85,
+            "at": [
+              1.595,
+              0.45,
+              -2.53
+            ],
+            "yaw": -60,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 2.35,
+            "at": [
+              1.36,
+              0.45,
+              -2.5
+            ],
+            "yaw": -60,
+            "stop": true
+          },
+          {
+            "t": 3.6,
+            "at": [
+              1.36,
+              0.45,
+              -2.5
+            ],
+            "yaw": -60,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 4.02,
+            "at": [
+              1.36,
+              0.45,
+              -2.5
+            ],
+            "yaw": -60,
+            "stop": true
+          },
+          {
+            "t": 4.3,
+            "at": [
+              1.36,
+              0.45,
+              -2.5
+            ],
+            "yaw": -60,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 4.72,
+            "at": [
+              1.36,
+              0.45,
+              -2.5
+            ],
+            "yaw": -60,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              1.36,
+              0.45,
+              -2.5
+            ],
+            "yaw": -60,
+            "stop": true,
+            "arc": 0.098
+          },
+          {
+            "t": 5.7,
+            "at": [
+              1,
+              0.45,
+              -2.48
+            ],
+            "yaw": -60,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              1,
+              0.45,
+              -2.48
+            ],
+            "yaw": -60,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "neck.x_06": [
+            0,
+            13,
+            0
+          ],
+          "head.x_07": [
+            0,
+            13,
+            0,
+            1.1
+          ]
+        },
+        "nod": {
+          "neck.x_06": [
+            [
+              0,
+              -9.1,
+              0,
+              5.3,
+              5.8
+            ]
+          ],
+          "head.x_07": [
+            [
+              0,
+              -9.1,
+              0,
+              5.3,
+              5.8
+            ]
+          ]
+        },
+        "sway": {
+          "c_tail_00.x_0120": [
+            0,
+            0,
+            22,
+            0.9
+          ],
+          "c_ear_01.l_079": [
+            0,
+            12,
+            6,
+            1.7
+          ],
+          "c_ear_01.r_077": [
+            0,
+            12,
+            6,
+            1.7,
+            0.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "wordCalf",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CALF",
+        "height": 0.297,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#d6332b",
+        "side": "#7a1712",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 2.5
       },
-      "clip": "root|bodyAction",
-      "clipSpeed": 0.8,
-      "arrive": "pop"
+      "position": "1.1 2.47 -2.6"
+    },
+    {
+      "id": "hindiCalf",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बछड़ा",
+        "height": 0.226,
+        "card": "#fff3b0"
+      },
+      "position": "1.1 2.196 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.1,
+              2.196,
+              -2.6
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.1,
+            "at": [
+              1.1,
+              2.196,
+              -2.6
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.5,
+            "at": [
+              1.1,
+              2.196,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              1.1,
+              2.196,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "loveCalf",
+      "build": "lovehearts",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.5 1.49 -2.3",
+      "params": {
+        "count": 3,
+        "size": 0.111,
+        "rise": 0.295,
+        "life": 1.5,
+        "wait": 5.8,
+        "every": 0.4
+      }
+    },
+    {
+      "id": "sheepIn",
+      "model": "realsheep",
+      "contact": false,
+      "position": "-1.75 0.45 -2.3",
+      "scale": "1.588 1.588 1.588",
+      "perform": {
+        "moves": {
+          "go": {
+            "clip": "Animation",
+            "speed": 1.2
+          },
+          "rest": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "go"
+          },
+          {
+            "t": 1.25,
+            "move": "rest",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.75,
+              0.45,
+              -2.3
+            ],
+            "size": 0.0001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -1.575,
+              0.45,
+              -2.259
+            ],
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -1.05,
+              0.45,
+              -2.136
+            ]
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -0.65,
+              0.45,
+              -2.1
+            ],
+            "yaw": 66,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.65,
+              0.45,
+              -2.1
+            ],
+            "yaw": 66,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "Neck3_17": [
+            0,
+            0,
+            0
+          ],
+          "Head_16": [
+            0,
+            0,
+            0
+          ]
+        },
+        "nod": {
+          "Neck3_17": [
+            [
+              0,
+              -20,
+              0,
+              1.5,
+              2.0999999999999996
+            ]
+          ],
+          "Head_16": [
+            [
+              0,
+              -20,
+              0,
+              1.5,
+              2.0999999999999996
+            ]
+          ]
+        },
+        "sway": {
+          "Tail1_9": [
+            0,
+            0,
+            16,
+            1.3
+          ]
+        }
+      }
+    },
+    {
+      "id": "wordSheep",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHEEP",
+        "height": 0.24,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 1.4
+      },
+      "position": "-0.53 2.095 -2.1"
+    },
+    {
+      "id": "hindiSheep",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भेड़",
+        "height": 0.183,
+        "card": "#fff3b0"
+      },
+      "position": "-0.53 1.874 -2.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.53,
+              1.874,
+              -2.1
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.53,
+              1.874,
+              -2.1
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -0.53,
+              1.874,
+              -2.1
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.53,
+              1.874,
+              -2.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "sheep",
       "model": "realsheep",
-      "position": "-1.016 0.000 -4.075",
-      "rotation": "0 49 0",
-      "ring": 0.686,
-      "name": {
-        "en": "Sheep",
-        "hi": "भेड़"
+      "contact": false,
+      "position": "-0.65 0.45 -2.1",
+      "scale": "1.588 1.588 1.588",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0,
+            "lead": 5.1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.65,
+              0.45,
+              -2.1
+            ],
+            "yaw": 66,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              -0.65,
+              0.45,
+              -2.1
+            ],
+            "yaw": 66,
+            "stop": true
+          },
+          {
+            "t": 5.9,
+            "at": [
+              -0.65,
+              0.45,
+              -2.1
+            ],
+            "yaw": 66,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.65,
+              0.45,
+              -2.1
+            ],
+            "yaw": 66,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "Neck3_17": [
+            0,
+            -20,
+            0
+          ],
+          "Head_16": [
+            0,
+            -20,
+            0
+          ]
+        },
+        "nod": {
+          "Neck3_17": [
+            [
+              0,
+              20,
+              0,
+              1.7999999999999998,
+              2.5
+            ],
+            [
+              10,
+              0,
+              0,
+              5.3999999999999995,
+              6
+            ]
+          ],
+          "Head_16": [
+            [
+              0,
+              20,
+              0,
+              1.7999999999999998,
+              2.5
+            ],
+            [
+              10,
+              0,
+              0,
+              5.3999999999999995,
+              6
+            ]
+          ]
+        },
+        "sway": {
+          "Tail1_9": [
+            0,
+            0,
+            16,
+            1.3
+          ]
+        }
+      }
+    },
+    {
+      "id": "wordSheepKept",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SHEEP",
+        "height": 0.24,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0
       },
-      "clip": "Animation",
-      "clipSpeed": 0.8,
-      "arrive": "pop"
+      "position": "-0.53 2.095 -2.1"
+    },
+    {
+      "id": "hindiSheepKept",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भेड़",
+        "height": 0.183,
+        "card": "#fff3b0"
+      },
+      "position": "-0.53 1.874 -2.1"
     },
     {
       "id": "lamb",
       "model": "realsheep",
-      "position": "-0.073 0.000 -4.199",
-      "rotation": "0 -32 0",
-      "scale": "0.600 0.600 0.600",
-      "ring": 0.42,
-      "name": {
-        "en": "Lamb",
-        "hi": "मेमना"
+      "contact": false,
+      "position": "1.75 0.45 -2.25",
+      "scale": "0.941 0.941 0.941",
+      "perform": {
+        "moves": {
+          "go": {
+            "clip": "Animation",
+            "speed": 1.9
+          },
+          "rest": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "go"
+          },
+          {
+            "t": 2.15,
+            "move": "rest",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.75,
+              0.45,
+              -2.25
+            ],
+            "size": 0.0001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              1.643,
+              0.45,
+              -2.203
+            ],
+            "size": 1
+          },
+          {
+            "t": 1.8,
+            "at": [
+              1.32,
+              0.45,
+              -2.061
+            ]
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.92,
+              0.45,
+              -2.02
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.92,
+              0.45,
+              -2.02
+            ],
+            "yaw": -62,
+            "stop": true,
+            "arc": 0.13
+          },
+          {
+            "t": 3.92,
+            "at": [
+              0.92,
+              0.45,
+              -2.02
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 4.2,
+            "at": [
+              0.92,
+              0.45,
+              -2.02
+            ],
+            "yaw": -62,
+            "stop": true,
+            "arc": 0.13
+          },
+          {
+            "t": 4.62,
+            "at": [
+              0.92,
+              0.45,
+              -2.02
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              0.92,
+              0.45,
+              -2.02
+            ],
+            "yaw": -62,
+            "stop": true,
+            "arc": 0.091
+          },
+          {
+            "t": 5.7,
+            "at": [
+              0.69,
+              0.45,
+              -2
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0.69,
+              0.45,
+              -2
+            ],
+            "yaw": -62,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "Neck3_17": [
+            0,
+            15,
+            0
+          ],
+          "Head_16": [
+            0,
+            15,
+            0,
+            1.16
+          ]
+        },
+        "nod": {
+          "Neck3_17": [
+            [
+              0,
+              -10.5,
+              0,
+              5.3,
+              5.8
+            ]
+          ],
+          "Head_16": [
+            [
+              0,
+              -10.5,
+              0,
+              5.3,
+              5.8
+            ]
+          ]
+        },
+        "sway": {
+          "Tail1_9": [
+            0,
+            0,
+            26,
+            0.45
+          ]
+        }
+      }
+    },
+    {
+      "id": "wordLamb",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LAMB",
+        "height": 0.24,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#d6332b",
+        "side": "#7a1712",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 2.3
       },
-      "clip": "Animation",
-      "clipSpeed": 0.8,
-      "arrive": "pop"
+      "position": "0.8 2.095 -2.1"
+    },
+    {
+      "id": "hindiLamb",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मेमना",
+        "height": 0.183,
+        "card": "#fff3b0"
+      },
+      "position": "0.8 1.874 -2.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.8,
+              1.874,
+              -2.1
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              0.8,
+              1.874,
+              -2.1
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.3,
+            "at": [
+              0.8,
+              1.874,
+              -2.1
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0.8,
+              1.874,
+              -2.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "loveLamb",
+      "build": "lovehearts",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.36 1.31 -1.88",
+      "params": {
+        "count": 3,
+        "size": 0.09,
+        "rise": 0.241,
+        "life": 1.5,
+        "wait": 5.8,
+        "every": 0.4
+      }
+    },
+    {
+      "id": "dogIn",
+      "model": "realdog",
+      "contact": false,
+      "position": "-1.8 0.45 -2.3",
+      "scale": "2.065 2.065 2.065",
+      "perform": {
+        "moves": {
+          "go": {
+            "clip": "Animation",
+            "speed": 1.3
+          },
+          "rest": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "go"
+          },
+          {
+            "t": 1.25,
+            "move": "rest",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.8,
+              0.45,
+              -2.3
+            ],
+            "size": 0.0001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -1.625,
+              0.45,
+              -2.284
+            ],
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -1.1,
+              0.45,
+              -2.234
+            ]
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -0.7,
+              0.45,
+              -2.22
+            ],
+            "yaw": 70,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.7,
+              0.45,
+              -2.22
+            ],
+            "yaw": 70,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "Neck3_12": [
+            0,
+            0,
+            0
+          ],
+          "Head_1": [
+            0,
+            0,
+            0
+          ]
+        },
+        "nod": {
+          "Neck3_12": [
+            [
+              0,
+              -20,
+              0,
+              1.5,
+              2.0999999999999996
+            ]
+          ],
+          "Head_1": [
+            [
+              0,
+              -20,
+              0,
+              1.5,
+              2.0999999999999996
+            ]
+          ]
+        },
+        "sway": {
+          "Tail1_37": [
+            0,
+            0,
+            20,
+            0.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "wordDog",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOG",
+        "height": 0.254,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 1.4
+      },
+      "position": "-0.55 2.041 -2.22"
+    },
+    {
+      "id": "hindiDog",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कुत्ता",
+        "height": 0.193,
+        "card": "#fff3b0"
+      },
+      "position": "-0.55 1.807 -2.22",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.55,
+              1.807,
+              -2.22
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.55,
+              1.807,
+              -2.22
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -0.55,
+              1.807,
+              -2.22
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.55,
+              1.807,
+              -2.22
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "dog",
       "model": "realdog",
-      "position": "0.178 0.000 -3.395",
-      "rotation": "0 32 0",
-      "ring": 0.71,
-      "name": {
-        "en": "Dog",
-        "hi": "कुत्ता"
+      "contact": false,
+      "position": "-0.7 0.45 -2.22",
+      "scale": "2.065 2.065 2.065",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0,
+            "lead": 5.1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.7,
+              0.45,
+              -2.22
+            ],
+            "yaw": 70,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              -0.7,
+              0.45,
+              -2.22
+            ],
+            "yaw": 70,
+            "stop": true
+          },
+          {
+            "t": 5.9,
+            "at": [
+              -0.7,
+              0.45,
+              -2.22
+            ],
+            "yaw": 70,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.7,
+              0.45,
+              -2.22
+            ],
+            "yaw": 70,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "Neck3_12": [
+            0,
+            -20,
+            0
+          ],
+          "Head_1": [
+            0,
+            -20,
+            0
+          ]
+        },
+        "nod": {
+          "Neck3_12": [
+            [
+              0,
+              20,
+              0,
+              1.7000000000000002,
+              2.4000000000000004
+            ],
+            [
+              11,
+              0,
+              0,
+              5.3999999999999995,
+              6
+            ]
+          ],
+          "Head_1": [
+            [
+              0,
+              20,
+              0,
+              1.7000000000000002,
+              2.4000000000000004
+            ],
+            [
+              11,
+              0,
+              0,
+              5.3999999999999995,
+              6
+            ]
+          ]
+        },
+        "sway": {
+          "Tail1_37": [
+            0,
+            0,
+            20,
+            0.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "wordDogKept",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOG",
+        "height": 0.254,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0
       },
-      "clip": "Animation",
-      "clipSpeed": 0.8,
-      "arrive": "pop"
+      "position": "-0.55 2.041 -2.22"
+    },
+    {
+      "id": "hindiDogKept",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कुत्ता",
+        "height": 0.193,
+        "card": "#fff3b0"
+      },
+      "position": "-0.55 1.807 -2.22"
     },
     {
       "id": "puppy",
       "model": "realpuppy",
-      "position": "1.079 0.000 -3.224",
-      "rotation": "0 -48 0",
-      "ring": 0.3,
-      "name": {
-        "en": "Puppy",
-        "hi": "पिल्ला"
-      },
-      "clip": "Animation",
-      "clipSpeed": 0.8,
+      "contact": false,
+      "position": "1.75 0.45 -2.2",
+      "scale": "2.533 2.533 2.533",
+      "perform": {
+        "moves": {
+          "go": {
+            "clip": "Animation",
+            "speed": 2.1
+          },
+          "rest": {
+            "clip": "Animation",
+            "from": 0,
+            "to": 0
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "go"
+          },
+          {
+            "t": 2.05,
+            "move": "rest",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.75,
+              0.45,
+              -2.2
+            ],
+            "size": 0.0001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              1.637,
+              0.45,
+              -2.179
+            ],
+            "size": 1
+          },
+          {
+            "t": 1.7,
+            "at": [
+              1.3,
+              0.45,
+              -2.118
+            ]
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0.9,
+              0.45,
+              -2.1
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.9,
+              0.45,
+              -2.1
+            ],
+            "yaw": -62,
+            "stop": true,
+            "arc": 0.11
+          },
+          {
+            "t": 3.92,
+            "at": [
+              0.9,
+              0.45,
+              -2.1
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 4.2,
+            "at": [
+              0.9,
+              0.45,
+              -2.1
+            ],
+            "yaw": -62,
+            "stop": true,
+            "arc": 0.11
+          },
+          {
+            "t": 4.62,
+            "at": [
+              0.9,
+              0.45,
+              -2.1
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              0.9,
+              0.45,
+              -2.1
+            ],
+            "yaw": -62,
+            "stop": true,
+            "arc": 0.077
+          },
+          {
+            "t": 5.7,
+            "at": [
+              0.69,
+              0.45,
+              -2.08
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0.69,
+              0.45,
+              -2.08
+            ],
+            "yaw": -62,
+            "stop": true
+          }
+        ],
+        "bend": {
+          "Dog_Neck_TopSHJnt_19": [
+            0,
+            30,
+            0
+          ]
+        },
+        "nod": {
+          "Dog_Neck_TopSHJnt_19": [
+            [
+              0,
+              -21,
+              0,
+              5.3,
+              5.8
+            ]
+          ]
+        },
+        "sway": {
+          "Dog_Tail_01_02SHJnt_42": [
+            0,
+            0,
+            28,
+            0.32
+          ]
+        }
+      }
+    },
+    {
+      "id": "wordPuppy",
+      "build": "letter3d",
+      "contact": false,
       "castShadow": false,
-      "arrive": "pop"
+      "params": {
+        "char": "PUPPY",
+        "height": 0.254,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#d6332b",
+        "side": "#7a1712",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 2.2
+      },
+      "position": "0.88 2.041 -2.22"
+    },
+    {
+      "id": "hindiPuppy",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पिल्ला",
+        "height": 0.193,
+        "card": "#fff3b0"
+      },
+      "position": "0.88 1.807 -2.22",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.88,
+              1.807,
+              -2.22
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              0.88,
+              1.807,
+              -2.22
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              0.88,
+              1.807,
+              -2.22
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0.88,
+              1.807,
+              -2.22
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "lovePuppy",
+      "build": "lovehearts",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.62 1.37 -1.95",
+      "params": {
+        "count": 3,
+        "size": 0.094,
+        "rise": 0.232,
+        "life": 1.5,
+        "wait": 5.8,
+        "every": 0.4
+      }
+    },
+    {
+      "id": "catIn",
+      "build": "softcat",
+      "contact": false,
+      "position": "-1.45 0.45 -2.05",
+      "params": {
+        "tall": 1.26,
+        "head": 1,
+        "seed": 5,
+        "look": -22,
+        "tail": 1
+      },
+      "perform": {
+        "path": [
+          {
+            "squash": 1,
+            "t": 0,
+            "at": [
+              -1.45,
+              0.45,
+              -2.05
+            ],
+            "yaw": 34,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 0.3,
+            "at": [
+              -1.45,
+              0.45,
+              -2.05
+            ],
+            "yaw": 34,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "squash": 0.86,
+            "t": 0.35,
+            "at": [
+              -1.45,
+              0.45,
+              -2.05
+            ],
+            "yaw": 34,
+            "stop": true,
+            "arc": 0.3
+          },
+          {
+            "squash": 0.86,
+            "t": 0.8,
+            "at": [
+              -0.965,
+              0.45,
+              -2.015
+            ],
+            "yaw": 34,
+            "stop": true,
+            "arc": 0.3
+          },
+          {
+            "squash": 0.84,
+            "t": 1.25,
+            "at": [
+              -0.48,
+              0.45,
+              -1.98
+            ],
+            "yaw": 34,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 1.55,
+            "at": [
+              -0.48,
+              0.45,
+              -1.98
+            ],
+            "yaw": 34,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 30,
+            "at": [
+              -0.48,
+              0.45,
+              -1.98
+            ],
+            "yaw": 34,
+            "stop": true
+          }
+        ],
+        "exact": true,
+        "stretch": 0.1
+      }
+    },
+    {
+      "id": "wordCat",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CAT",
+        "height": 0.227,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 1.25
+      },
+      "position": "-0.5 1.969 -1.98"
+    },
+    {
+      "id": "hindiCat",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बिल्ली",
+        "height": 0.172,
+        "card": "#fff3b0"
+      },
+      "position": "-0.5 1.761 -1.98",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.5,
+              1.761,
+              -1.98
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.85,
+            "at": [
+              -0.5,
+              1.761,
+              -1.98
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.25,
+            "at": [
+              -0.5,
+              1.761,
+              -1.98
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.5,
+              1.761,
+              -1.98
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "cat",
-      "model": "realcat",
-      "position": "1.173 0.000 -2.977",
-      "rotation": "0 -56 0",
-      "scale": "1.404 1.404 1.404",
-      "ring": 0.48,
-      "name": {
-        "en": "Cat",
-        "hi": "बिल्ली"
+      "build": "softcat",
+      "contact": false,
+      "position": "-0.48 0.45 -1.98",
+      "params": {
+        "tall": 1.26,
+        "head": 1,
+        "seed": 3,
+        "look": -22,
+        "tail": 1,
+        "happy": 5.5,
+        "toLook": 10,
+        "toTip": -12
       },
-      "clip": "Take 001",
-      "clipSpeed": 0.8,
-      "arrive": "pop"
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "squash": 1,
+            "t": 0,
+            "at": [
+              -0.48,
+              0.45,
+              -1.98
+            ],
+            "yaw": 34,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 5.4,
+            "at": [
+              -0.48,
+              0.45,
+              -1.98
+            ],
+            "yaw": 34,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 5.9,
+            "at": [
+              -0.48,
+              0.45,
+              -1.98
+            ],
+            "yaw": 34,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 30,
+            "at": [
+              -0.48,
+              0.45,
+              -1.98
+            ],
+            "yaw": 34,
+            "stop": true
+          }
+        ],
+        "stretch": 0.1
+      }
+    },
+    {
+      "id": "wordCatKept",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "CAT",
+        "height": 0.227,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0
+      },
+      "position": "-0.5 1.969 -1.98"
+    },
+    {
+      "id": "hindiCatKept",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बिल्ली",
+        "height": 0.172,
+        "card": "#fff3b0"
+      },
+      "position": "-0.5 1.761 -1.98"
     },
     {
       "id": "kitten",
-      "model": "realcat",
-      "position": "0.490 0.000 -3.162",
-      "rotation": "0 24 0",
-      "scale": "0.850 0.850 0.850",
-      "ring": 0.28,
-      "name": {
-        "en": "Kitten",
-        "hi": "बिल्ली का बच्चा"
+      "build": "softcat",
+      "contact": false,
+      "position": "1.55 0.45 -2",
+      "params": {
+        "tall": 0.78,
+        "head": 1.2,
+        "seed": 9,
+        "look": 20,
+        "tail": -1,
+        "happy": 5.5,
+        "toLook": -8,
+        "toTip": 14
       },
-      "labelAt": "0.490 0.38 -3.162",
-      "clip": "Take 001",
-      "clipSpeed": 0.8,
+      "perform": {
+        "path": [
+          {
+            "squash": 1,
+            "t": 0,
+            "at": [
+              1.55,
+              0.45,
+              -2
+            ],
+            "yaw": -32,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 0.3,
+            "at": [
+              1.55,
+              0.45,
+              -2
+            ],
+            "yaw": -32,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "squash": 0.86,
+            "t": 0.4,
+            "at": [
+              1.55,
+              0.45,
+              -2
+            ],
+            "yaw": -32,
+            "stop": true,
+            "arc": 0.24
+          },
+          {
+            "squash": 0.86,
+            "t": 0.96,
+            "at": [
+              1.267,
+              0.45,
+              -1.973
+            ],
+            "yaw": -32,
+            "stop": true,
+            "arc": 0.24
+          },
+          {
+            "squash": 0.86,
+            "t": 1.52,
+            "at": [
+              0.983,
+              0.45,
+              -1.947
+            ],
+            "yaw": -32,
+            "stop": true,
+            "arc": 0.24
+          },
+          {
+            "squash": 0.84,
+            "t": 2.08,
+            "at": [
+              0.7,
+              0.45,
+              -1.92
+            ],
+            "yaw": -32,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 2.38,
+            "at": [
+              0.7,
+              0.45,
+              -1.92
+            ],
+            "yaw": -32,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 3.5,
+            "at": [
+              0.7,
+              0.45,
+              -1.92
+            ],
+            "yaw": -32,
+            "stop": true,
+            "arc": 0.09
+          },
+          {
+            "squash": 1,
+            "t": 3.92,
+            "at": [
+              0.7,
+              0.45,
+              -1.92
+            ],
+            "yaw": -32,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 4.2,
+            "at": [
+              0.7,
+              0.45,
+              -1.92
+            ],
+            "yaw": -32,
+            "stop": true,
+            "arc": 0.09
+          },
+          {
+            "squash": 1,
+            "t": 4.62,
+            "at": [
+              0.7,
+              0.45,
+              -1.92
+            ],
+            "yaw": -32,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 5.3,
+            "at": [
+              0.7,
+              0.45,
+              -1.92
+            ],
+            "yaw": -32,
+            "stop": true,
+            "arc": 0.063
+          },
+          {
+            "squash": 1,
+            "t": 5.7,
+            "at": [
+              0.36,
+              0.45,
+              -1.92
+            ],
+            "yaw": -32,
+            "stop": true
+          },
+          {
+            "squash": 1,
+            "t": 30,
+            "at": [
+              0.36,
+              0.45,
+              -1.92
+            ],
+            "yaw": -32,
+            "stop": true
+          }
+        ],
+        "exact": true,
+        "stretch": 0.1
+      }
+    },
+    {
+      "id": "wordKitten",
+      "build": "letter3d",
+      "contact": false,
       "castShadow": false,
-      "arrive": "pop"
+      "params": {
+        "char": "KITTEN",
+        "height": 0.227,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#d6332b",
+        "side": "#7a1712",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 2.1
+      },
+      "position": "0.62 1.969 -1.98"
+    },
+    {
+      "id": "hindiKitten",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बिल्ली का बच्चा",
+        "height": 0.172,
+        "card": "#fff3b0"
+      },
+      "position": "0.62 1.761 -1.98",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.62,
+              1.761,
+              -1.98
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.7,
+            "at": [
+              0.62,
+              1.761,
+              -1.98
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.1,
+            "at": [
+              0.62,
+              1.761,
+              -1.98
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0.62,
+              1.761,
+              -1.98
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "loveKitten",
+      "build": "lovehearts",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.3 1.27 -1.8",
+      "params": {
+        "count": 3,
+        "size": 0.086,
+        "rise": 0.231,
+        "life": 1.5,
+        "wait": 5.8,
+        "every": 0.4
+      }
+    },
+    {
+      "id": "henIn",
+      "model": "realhen",
+      "contact": false,
+      "position": "-1.6 0.45 -2.1",
+      "scale": "2.87 2.87 2.87",
+      "perform": {
+        "moves": {
+          "go": {
+            "clip": "walk01",
+            "speed": 1.1
+          },
+          "rest": {
+            "clip": "peck_idle2",
+            "from": 6.9,
+            "to": 8.5,
+            "back": true,
+            "speed": 0.5
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "go"
+          },
+          {
+            "t": 1.25,
+            "move": "rest",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.6,
+              0.45,
+              -2.1
+            ],
+            "size": 0.0001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -1.425,
+              0.45,
+              -2.079
+            ],
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.9,
+              0.45,
+              -2.018
+            ]
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -0.5,
+              0.45,
+              -2
+            ],
+            "yaw": 68,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.5,
+              0.45,
+              -2
+            ],
+            "yaw": 68,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordHen",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HEN",
+        "height": 0.229,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 1.4
+      },
+      "position": "-0.46 2.042 -2"
+    },
+    {
+      "id": "hindiHen",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुर्गी",
+        "height": 0.174,
+        "card": "#fff3b0"
+      },
+      "position": "-0.46 1.831 -2",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.46,
+              1.831,
+              -2
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.46,
+              1.831,
+              -2
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -0.46,
+              1.831,
+              -2
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.46,
+              1.831,
+              -2
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hen",
       "model": "realhen",
-      "position": "2.069 0.000 -3.067",
-      "rotation": "0 -75 0",
-      "scale": "1.298 1.298 1.298",
-      "ring": 0.4,
-      "name": {
-        "en": "Hen",
-        "hi": "मुर्गी"
+      "contact": false,
+      "position": "-0.5 0.45 -2",
+      "scale": "2.87 2.87 2.87",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "peck_idle2",
+            "from": 6.9,
+            "to": 8.5,
+            "back": true,
+            "speed": 0.5,
+            "lead": 5.1
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.5,
+              0.45,
+              -2
+            ],
+            "yaw": 68,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              -0.5,
+              0.45,
+              -2
+            ],
+            "yaw": 68,
+            "stop": true
+          },
+          {
+            "t": 5.9,
+            "at": [
+              -0.5,
+              0.45,
+              -2
+            ],
+            "yaw": 68,
+            "pitch": 12,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              -0.5,
+              0.45,
+              -2
+            ],
+            "yaw": 68,
+            "pitch": 12,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordHenKept",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "HEN",
+        "height": 0.229,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#7a3fb0",
+        "side": "#3d1f5c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0
       },
-      "clip": "peck_idle2",
-      "clipSpeed": 0.45,
-      "arrive": "pop"
+      "position": "-0.46 2.042 -2"
+    },
+    {
+      "id": "hindiHenKept",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मुर्गी",
+        "height": 0.174,
+        "card": "#fff3b0"
+      },
+      "position": "-0.46 1.831 -2"
     },
     {
       "id": "chick",
       "model": "realchick",
-      "position": "1.161 0.000 -2.874",
-      "rotation": "0 9 0",
-      "scale": "2.000 2.000 2.000",
-      "ring": 0.15,
-      "name": {
-        "en": "Chick",
-        "hi": "चूज़ा"
-      },
-      "clip": "Take 001",
-      "clipSpeed": 0.8,
+      "contact": false,
+      "position": "1.5 0.45 -2",
+      "scale": "6.535 6.535 6.535",
+      "perform": {
+        "moves": {
+          "rest": {
+            "clip": "Take 001",
+            "speed": 1.2
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.5,
+              0.45,
+              -2
+            ],
+            "yaw": -90,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.3,
+            "at": [
+              1.5,
+              0.45,
+              -2
+            ],
+            "yaw": -90,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 0.35,
+            "at": [
+              1.5,
+              0.45,
+              -2
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 0.72,
+            "at": [
+              1.348,
+              0.45,
+              -1.976
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 1.09,
+            "at": [
+              1.196,
+              0.45,
+              -1.952
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 1.46,
+            "at": [
+              1.044,
+              0.45,
+              -1.928
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 1.83,
+            "at": [
+              0.892,
+              0.45,
+              -1.904
+            ],
+            "yaw": -62,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0.74,
+              0.45,
+              -1.88
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.74,
+              0.45,
+              -1.88
+            ],
+            "yaw": -62,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 3.92,
+            "at": [
+              0.74,
+              0.45,
+              -1.88
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 4.2,
+            "at": [
+              0.74,
+              0.45,
+              -1.88
+            ],
+            "yaw": -62,
+            "stop": true,
+            "arc": 0.07
+          },
+          {
+            "t": 4.62,
+            "at": [
+              0.74,
+              0.45,
+              -1.88
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 5.3,
+            "at": [
+              0.74,
+              0.45,
+              -1.88
+            ],
+            "yaw": -62,
+            "stop": true,
+            "arc": 0.049
+          },
+          {
+            "t": 5.7,
+            "at": [
+              0.66,
+              0.45,
+              -1.86
+            ],
+            "yaw": -62,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0.66,
+              0.45,
+              -1.86
+            ],
+            "yaw": -62,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordChick",
+      "build": "letter3d",
+      "contact": false,
       "castShadow": false,
-      "arrive": "pop"
+      "params": {
+        "char": "CHICK",
+        "height": 0.229,
+        "depth": 0.05,
+        "drop": 0.9,
+        "color": "#d6332b",
+        "side": "#7a1712",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0,
+        "wait": 2.2
+      },
+      "position": "0.62 2.042 -2"
+    },
+    {
+      "id": "hindiChick",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चूज़ा",
+        "height": 0.174,
+        "card": "#fff3b0"
+      },
+      "position": "0.62 1.831 -2",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.62,
+              1.831,
+              -2
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              0.62,
+              1.831,
+              -2
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.2,
+            "at": [
+              0.62,
+              1.831,
+              -2
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 30,
+            "at": [
+              0.62,
+              1.831,
+              -2
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "loveChick",
+      "build": "lovehearts",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.5 1.21 -1.8",
+      "params": {
+        "count": 3,
+        "size": 0.086,
+        "rise": 0.231,
+        "life": 1.5,
+        "wait": 5.8,
+        "every": 0.4
+      }
     }
   ],
   "steps": [
     {
-      "show": [
-        "cow",
-        "sheep",
-        "dog",
-        "cat",
-        "hen"
-      ],
       "duration": 9000,
       "script": {
         "hi": "नमस्ते बच्चो! हर जानवर का एक बच्चा होता है। चलो देखें किसका बच्चा कौन है।",
@@ -169,13 +3876,25 @@
         "mr": "नमस्ते मुलांनो! प्रत्येक प्राण्याला पिल्लू असतं. बघूया, कोणाचं पिल्लू कोणतं.",
         "or": "ନମସ୍କାର ପିଲାମାନେ! ପ୍ରତ୍ୟେକ ପଶୁର ଛୁଆ ଥାଏ। ଆସ ଦେଖିବା, କାହାର ଛୁଆ କିଏ।"
       },
-      "audio": "evs-lkg-animal-babies-s01.mp3"
+      "audio": "evs-lkg-animal-babies-s01.mp3",
+      "show": [
+        "helloStep",
+        "helloCow",
+        "helloCalf",
+        "helloSheep",
+        "helloLamb",
+        "helloDog",
+        "helloPuppy",
+        "helloCat",
+        "helloKitten",
+        "helloHen",
+        "helloChick",
+        "wordTitle1",
+        "wordTitle2",
+        "hindiTitle"
+      ]
     },
     {
-      "show": [
-        "cow"
-      ],
-      "highlight": "cow",
       "duration": 6500,
       "script": {
         "hi": "यह गाय है।",
@@ -183,15 +3902,14 @@
         "mr": "ही गाय आहे.",
         "or": "ଏହା ଏକ ଗାଈ।"
       },
-      "audio": "evs-lkg-animal-babies-s02.mp3"
+      "audio": "evs-lkg-animal-babies-s02.mp3",
+      "show": [
+        "cowIn",
+        "wordCow",
+        "hindiCow"
+      ]
     },
     {
-      "show": [
-        "cow",
-        "calf"
-      ],
-      "highlight": "calf",
-      "partner": "cow",
       "duration": 7500,
       "script": {
         "hi": "और यह उसका बच्चा — बछड़ा।",
@@ -199,13 +3917,18 @@
         "mr": "आणि हे तिचं पिल्लू — वासरू.",
         "or": "ଆଉ ଏ ତାର ଛୁଆ — ବାଛୁରୀ।"
       },
-      "audio": "evs-lkg-animal-babies-s03.mp3"
+      "audio": "evs-lkg-animal-babies-s03.mp3",
+      "show": [
+        "cow",
+        "calf",
+        "wordCowKept",
+        "hindiCowKept",
+        "wordCalf",
+        "hindiCalf",
+        "loveCalf"
+      ]
     },
     {
-      "show": [
-        "sheep"
-      ],
-      "highlight": "sheep",
       "duration": 6500,
       "script": {
         "hi": "यह भेड़ है।",
@@ -213,15 +3936,14 @@
         "mr": "ही मेंढी आहे.",
         "or": "ଏହା ଏକ ମେଣ୍ଢା।"
       },
-      "audio": "evs-lkg-animal-babies-s04.mp3"
+      "audio": "evs-lkg-animal-babies-s04.mp3",
+      "show": [
+        "sheepIn",
+        "wordSheep",
+        "hindiSheep"
+      ]
     },
     {
-      "show": [
-        "sheep",
-        "lamb"
-      ],
-      "highlight": "lamb",
-      "partner": "sheep",
       "duration": 7500,
       "script": {
         "hi": "और यह उसका बच्चा — मेमना।",
@@ -229,13 +3951,18 @@
         "mr": "आणि हे तिचं पिल्लू — कोकरू.",
         "or": "ଆଉ ଏ ତାର ଛୁଆ — ମେଣ୍ଢା ଛୁଆ।"
       },
-      "audio": "evs-lkg-animal-babies-s05.mp3"
+      "audio": "evs-lkg-animal-babies-s05.mp3",
+      "show": [
+        "sheep",
+        "lamb",
+        "wordSheepKept",
+        "hindiSheepKept",
+        "wordLamb",
+        "hindiLamb",
+        "loveLamb"
+      ]
     },
     {
-      "show": [
-        "dog"
-      ],
-      "highlight": "dog",
       "duration": 6500,
       "script": {
         "hi": "यह कुत्ता है।",
@@ -243,15 +3970,14 @@
         "mr": "हा कुत्रा आहे.",
         "or": "ଏହା ଏକ କୁକୁର।"
       },
-      "audio": "evs-lkg-animal-babies-s06.mp3"
+      "audio": "evs-lkg-animal-babies-s06.mp3",
+      "show": [
+        "dogIn",
+        "wordDog",
+        "hindiDog"
+      ]
     },
     {
-      "show": [
-        "dog",
-        "puppy"
-      ],
-      "highlight": "puppy",
-      "partner": "dog",
       "duration": 7500,
       "script": {
         "hi": "और यह उसका बच्चा — पिल्ला।",
@@ -259,13 +3985,18 @@
         "mr": "आणि हे त्याचं पिल्लू — कुत्र्याचं पिल्लू.",
         "or": "ଆଉ ଏ ତାର ଛୁଆ — କୁକୁର ଛୁଆ।"
       },
-      "audio": "evs-lkg-animal-babies-s07.mp3"
+      "audio": "evs-lkg-animal-babies-s07.mp3",
+      "show": [
+        "dog",
+        "puppy",
+        "wordDogKept",
+        "hindiDogKept",
+        "wordPuppy",
+        "hindiPuppy",
+        "lovePuppy"
+      ]
     },
     {
-      "show": [
-        "cat"
-      ],
-      "highlight": "cat",
       "duration": 6500,
       "script": {
         "hi": "यह बिल्ली है।",
@@ -273,15 +4004,14 @@
         "mr": "हे मांजर आहे.",
         "or": "ଏହା ଏକ ବିଲେଇ।"
       },
-      "audio": "evs-lkg-animal-babies-s08.mp3"
+      "audio": "evs-lkg-animal-babies-s08.mp3",
+      "show": [
+        "catIn",
+        "wordCat",
+        "hindiCat"
+      ]
     },
     {
-      "show": [
-        "cat",
-        "kitten"
-      ],
-      "highlight": "kitten",
-      "partner": "cat",
       "duration": 7500,
       "script": {
         "hi": "और यह उसका बच्चा — बिल्ली का बच्चा।",
@@ -289,13 +4019,18 @@
         "mr": "आणि हे तिचं पिल्लू — मांजराचं पिल्लू.",
         "or": "ଆଉ ଏ ତାର ଛୁଆ — ବିଲେଇ ଛୁଆ।"
       },
-      "audio": "evs-lkg-animal-babies-s09.mp3"
+      "audio": "evs-lkg-animal-babies-s09.mp3",
+      "show": [
+        "cat",
+        "kitten",
+        "wordCatKept",
+        "hindiCatKept",
+        "wordKitten",
+        "hindiKitten",
+        "loveKitten"
+      ]
     },
     {
-      "show": [
-        "hen"
-      ],
-      "highlight": "hen",
       "duration": 6500,
       "script": {
         "hi": "यह मुर्गी है।",
@@ -303,15 +4038,14 @@
         "mr": "ही कोंबडी आहे.",
         "or": "ଏହା ଏକ କୁକୁଡ଼ା।"
       },
-      "audio": "evs-lkg-animal-babies-s10.mp3"
+      "audio": "evs-lkg-animal-babies-s10.mp3",
+      "show": [
+        "henIn",
+        "wordHen",
+        "hindiHen"
+      ]
     },
     {
-      "show": [
-        "hen",
-        "chick"
-      ],
-      "highlight": "chick",
-      "partner": "hen",
       "duration": 7500,
       "script": {
         "hi": "और यह उसका बच्चा — चूज़ा।",
@@ -319,7 +4053,16 @@
         "mr": "आणि हे तिचं पिल्लू — कोंबडीचं पिल्लू.",
         "or": "ଆଉ ଏ ତାର ଛୁଆ — କୁକୁଡ଼ା ଛୁଆ।"
       },
-      "audio": "evs-lkg-animal-babies-s11.mp3"
+      "audio": "evs-lkg-animal-babies-s11.mp3",
+      "show": [
+        "hen",
+        "chick",
+        "wordHenKept",
+        "hindiHenKept",
+        "wordChick",
+        "hindiChick",
+        "loveChick"
+      ]
     }
   ]
 }

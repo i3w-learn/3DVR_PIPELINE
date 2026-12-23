@@ -1,0 +1,58 @@
+{
+  "id": "rasoicorner",
+  "_comment": "The page the \"things in the kitchen\" lesson is played on: one warm cream all round, overhead and underfoot (app/src/builders/studio.js), and on it one small kitchen corner close to the child: a teal counter with a wooden top, a tiled wall with one shelf of jars behind it, a mint fridge at its end, and Mummy and her little girl behind the counter. The corner, the people, the eight things and what happens on each step are `kitchenshow` (app/src/builders/kitchenshow.js). WRITTEN BY tools/build/kitchenthings.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.5,
+    "_comment": "Kept for the shine on the steel; a bright sky washes the colours out."
+  },
+  "sun": {
+    "position": "-4.5 7.5 6",
+    "color": "#fff4e2",
+    "intensity": 1.3,
+    "_comment": "To the child's left, in front of the counter and above it: every face and every thing is in the light, and its shadow falls back and to the right across the counter."
+  },
+  "light": {
+    "sky": "#fffaf0",
+    "ground": "#f8deb0",
+    "intensity": 0.7
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 5,
+    "mapSize": 3072,
+    "centre": "0 0 -1.8",
+    "contact": 0.3,
+    "contactLift": 0.012,
+    "_comment": "Everything is within two metres of the counter, so the shadow picture is stretched over a small box and its edges are sharp."
+  },
+  "start": {
+    "position": "0 1.25 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "studio",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffefd2",
+        "radius": 45,
+        "floor": 16,
+        "shade": "#9a6a3a",
+        "strength": 0.3
+      }
+    },
+    {
+      "build": "kitchenshow",
+      "position": "0 0 0",
+      "contact": false,
+      "params": {
+        "acts": "hello stove cooker rolling tawa thali matka glass fridge bye",
+        "whistleAt": 5.3,
+        "named": "hi:0.28 1.06 1.65 2.36 2.99 3.6 4.23 4.95;en:0.55 1.15 1.75 2.7 3.35 3.9 4.73 5.4;mr:0.2 1.18 2.07 3.09 3.67 4.38 5.1 6.04;or:0.32 0.95 1.79 2.77 3.45 4.04 5.18 5.95"
+      }
+    }
+  ]
+}

@@ -1,125 +1,18 @@
 {
   "id": "eng-lkg-animal-products",
-  "template": "match",
-  "stage": "farmyard",
+  "template": "identify",
+  "stage": "dengaurjeev",
+  "notes": "Who gives us what, as a little play on a plain blue page (app/src/builders/animalgifts.js): a cow, a hen, a sheep and a bee, one at a time, on one low green stand close to the child. Each walks or flies in, says hello in its own way and is named; then it gives, and a toy child takes: milk into a pail and a glass, three eggs into a basket, a coat of wool wound into a ball and knitted into a sweater, honey from a comb into a jar. One name over each step, English and Hindi side by side. The words said are what the lesson has always said, so the clips are the old ones; when each word is spoken in each language is in the builder. Words and lengths come from tools/build/animalproducts.js: change them there.",
   "objects": [
     {
-      "id": "cow",
-      "model": "zebu",
-      "position": "-3.400 0.000 -6.800",
-      "rotation": "0 62 0",
-      "ring": 1.38,
-      "name": {
-        "en": "Cow",
-        "hi": "गाय"
-      },
-      "clip": "Armature|CombinedAnim|Base Layer.001",
-      "clipSpeed": 0.8
-    },
-    {
-      "id": "milk",
-      "model": "realmilkbottle",
-      "position": "-1.900 0.000 -3.200",
-      "scale": "2.214 2.214 2.214",
-      "ring": 0.28,
-      "name": {
-        "en": "Milk",
-        "hi": "दूध"
-      },
-      "labelAt": "-2.55 0.1 -2.85"
-    },
-    {
-      "id": "hen",
-      "model": "realhen",
-      "position": "-0.900 0.000 -5.400",
-      "rotation": "0 44 0",
-      "ring": 0.371,
-      "scale": "1.391 1.391 1.391",
-      "name": {
-        "en": "Hen",
-        "hi": "मुर्गी"
-      },
-      "clip": "peck_idle2",
-      "clipSpeed": 0.45
-    },
-    {
-      "id": "egg",
-      "model": "realegg",
-      "position": "-0.600 0.000 -2.900",
-      "scale": "1.600 1.600 1.600",
-      "ring": 0.13,
-      "name": {
-        "en": "Egg",
-        "hi": "अंडा"
-      },
-      "labelAt": "-0.15 -0.1 -2.3"
-    },
-    {
-      "id": "sheep",
-      "model": "realsheep",
-      "position": "1.500 0.000 -6.200",
-      "rotation": "0 -49 0",
-      "ring": 0.686,
-      "name": {
-        "en": "Sheep",
-        "hi": "भेड़"
-      },
-      "clip": "Animation",
-      "clipSpeed": 0.8
-    },
-    {
-      "id": "wool",
-      "model": "realyarn",
-      "position": "0.700 0.000 -3.000",
-      "scale": "2.400 2.400 2.400",
-      "ring": 0.244,
-      "name": {
-        "en": "Wool",
-        "hi": "ऊन"
-      },
-      "labelAt": "0.05 -0.1 -2.4"
-    },
-    {
-      "id": "sunflower",
-      "model": "realsunflower",
-      "position": "3.200 0.000 -4.950",
-      "rotation": "0 -33 0",
-      "ring": 0.48,
-      "scale": "0.850 0.850 0.850",
-      "name": {
-        "en": "Flower",
-        "hi": "फूल"
-      }
-    },
-    {
-      "id": "bee",
-      "model": "realhoneybee",
-      "position": "1.820 1.200 -4.000",
-      "rotation": "0 145 0",
-      "ring": 0.34,
-      "scale": "10.000 10.000 10.000",
-      "name": {
-        "en": "Bee",
-        "hi": "मधुमक्खी"
-      },
+      "id": "giftsPlay",
+      "build": "animalgifts",
       "contact": false,
-      "hover": true,
-      "turn": {
-        "period": 9,
-        "swing": 14
+      "position": "0 0.35 -2.4",
+      "params": {
+        "high": 0.35,
+        "long": "9.5 6 8.5 6 7.5 6 9 6 7 7.5"
       }
-    },
-    {
-      "id": "honey",
-      "model": "realhoney",
-      "position": "2.000 0.000 -3.100",
-      "scale": "3.194 3.194 3.194",
-      "ring": 0.267,
-      "name": {
-        "en": "Honey",
-        "hi": "शहद"
-      },
-      "labelAt": "2.7 0.1 -2.7"
     }
   ],
   "steps": [
@@ -131,10 +24,12 @@
         "mr": "नमस्ते मुलांनो! प्राणी आपल्याला खूप काही देतात. बघूया, कोण काय देतं.",
         "or": "ନମସ୍କାର ପିଲାମାନେ! ପଶୁମାନେ ଆମକୁ ବହୁତ କିଛି ଦିଅନ୍ତି। ଆସ ଦେଖିବା, କିଏ କଣ ଦିଏ।"
       },
-      "audio": "eng-lkg-animal-products-s01.mp3"
+      "audio": "eng-lkg-animal-products-s01.mp3",
+      "show": [
+        "giftsPlay"
+      ]
     },
     {
-      "highlight": "cow",
       "duration": 6000,
       "script": {
         "hi": "यह गाय है।",
@@ -142,22 +37,25 @@
         "mr": "ही गाय आहे.",
         "or": "ଏହା ଏକ ଗାଈ।"
       },
-      "audio": "eng-lkg-animal-products-s02.mp3"
+      "audio": "eng-lkg-animal-products-s02.mp3",
+      "show": [
+        "giftsPlay"
+      ]
     },
     {
-      "highlight": "milk",
-      "partner": "cow",
-      "duration": 7500,
+      "duration": 8500,
       "script": {
         "hi": "गाय हमें दूध देती है।",
         "en": "The cow gives us milk.",
         "mr": "गाय आपल्याला दूध देते.",
         "or": "ଗାଈ ଆମକୁ କ୍ଷୀର ଦିଏ।"
       },
-      "audio": "eng-lkg-animal-products-s03.mp3"
+      "audio": "eng-lkg-animal-products-s03.mp3",
+      "show": [
+        "giftsPlay"
+      ]
     },
     {
-      "highlight": "hen",
       "duration": 6000,
       "script": {
         "hi": "यह मुर्गी है।",
@@ -165,11 +63,12 @@
         "mr": "ही कोंबडी आहे.",
         "or": "ଏହା ଏକ କୁକୁଡ଼ା।"
       },
-      "audio": "eng-lkg-animal-products-s04.mp3"
+      "audio": "eng-lkg-animal-products-s04.mp3",
+      "show": [
+        "giftsPlay"
+      ]
     },
     {
-      "highlight": "egg",
-      "partner": "hen",
       "duration": 7500,
       "script": {
         "hi": "मुर्गी हमें अंडे देती है।",
@@ -177,10 +76,12 @@
         "mr": "कोंबडी आपल्याला अंडी देते.",
         "or": "କୁକୁଡ଼ା ଆମକୁ ଅଣ୍ଡା ଦିଏ।"
       },
-      "audio": "eng-lkg-animal-products-s05.mp3"
+      "audio": "eng-lkg-animal-products-s05.mp3",
+      "show": [
+        "giftsPlay"
+      ]
     },
     {
-      "highlight": "sheep",
       "duration": 6000,
       "script": {
         "hi": "यह भेड़ है।",
@@ -188,22 +89,25 @@
         "mr": "ही मेंढी आहे.",
         "or": "ଏହା ଏକ ମେଣ୍ଢା।"
       },
-      "audio": "eng-lkg-animal-products-s06.mp3"
+      "audio": "eng-lkg-animal-products-s06.mp3",
+      "show": [
+        "giftsPlay"
+      ]
     },
     {
-      "highlight": "wool",
-      "partner": "sheep",
-      "duration": 7500,
+      "duration": 9000,
       "script": {
         "hi": "भेड़ हमें ऊन देती है। ऊन से स्वेटर बनता है।",
         "en": "The sheep gives us wool. Wool makes our sweaters.",
         "mr": "मेंढी आपल्याला लोकर देते. लोकरीपासून स्वेटर बनतो.",
         "or": "ମେଣ୍ଢା ଆମକୁ ପଶମ ଦିଏ। ପଶମରୁ ସ୍ୱେଟର ତିଆରି ହୁଏ।"
       },
-      "audio": "eng-lkg-animal-products-s07.mp3"
+      "audio": "eng-lkg-animal-products-s07.mp3",
+      "show": [
+        "giftsPlay"
+      ]
     },
     {
-      "highlight": "bee",
       "duration": 6000,
       "script": {
         "hi": "यह मधुमक्खी है।",
@@ -211,11 +115,12 @@
         "mr": "ही मधमाशी आहे.",
         "or": "ଏହା ଏକ ମହୁମାଛି।"
       },
-      "audio": "eng-lkg-animal-products-s08.mp3"
+      "audio": "eng-lkg-animal-products-s08.mp3",
+      "show": [
+        "giftsPlay"
+      ]
     },
     {
-      "highlight": "sunflower",
-      "partner": "bee",
       "duration": 7000,
       "script": {
         "hi": "मधुमक्खी फूलों से रस लेती है।",
@@ -223,11 +128,12 @@
         "mr": "मधमाशी फुलांमधून मकरंद गोळा करते.",
         "or": "ମହୁମାଛି ଫୁଲରୁ ରସ ସଂଗ୍ରହ କରେ।"
       },
-      "audio": "eng-lkg-animal-products-s09.mp3"
+      "audio": "eng-lkg-animal-products-s09.mp3",
+      "show": [
+        "giftsPlay"
+      ]
     },
     {
-      "highlight": "honey",
-      "partner": "bee",
       "duration": 7500,
       "script": {
         "hi": "मधुमक्खी हमें शहद देती है।",
@@ -235,7 +141,10 @@
         "mr": "मधमाशी आपल्याला मध देते.",
         "or": "ମହୁମାଛି ଆମକୁ ମହୁ ଦିଏ।"
       },
-      "audio": "eng-lkg-animal-products-s10.mp3"
+      "audio": "eng-lkg-animal-products-s10.mp3",
+      "show": [
+        "giftsPlay"
+      ]
     }
   ]
 }

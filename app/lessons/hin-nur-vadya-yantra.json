@@ -1,14 +1,8 @@
 {
   "id": "hin-nur-vadya-yantra",
   "template": "identify",
-  "stage": "musicpark",
-  "notes": "Nine musical instruments at the bandstand in the park, one at a time, the way a music teacher shows them before the music starts. \"Hello kids!\" first, over five instruments set out on the rug. Then each instrument alone on the rug on the low wooden platform, with its name in the air over it in solid letters and in Hindi, while the voice names it and says one thing about it (\"This is the tabla. It is played with the hands.\"). All are bigger than life so they can be seen from a bench, but the piano is still the biggest. Words and layout both come from `node tools/build/instruments.js`: change them there.",
-  "budget": {
-    "triangles": 330000,
-    "drawCalls": 150,
-    "distinctProps": 8,
-    "why": "All nine instruments and the five of the hello step are placed, but a step shows one of them; the checker counts them all at once, and twice over because the park has sun shadows. Eight models stand in the park (wooden platform, rug, bandstand, loudspeaker, microphone stand, bench, plastic chair, mango tree) where a place is allowed four: a place for music that is only grass is a field, and it is these few things that say a concert is about to begin. All eight are small, under 2.5 MB together."
-  },
+  "stage": "vadyamanch",
+  "notes": "Nine musical instruments, one a step, played by one small boy on a low round stand on a plain warm page, with a little bird listening. \"Hello kids!\": he walks in and waves, and at \"musical instruments\" all nine peep up small in a row. Then each comes up big as its name is said, with the name over it in solid letters and in Hindi, and he plays it as the voice says: hands tap the two skins of the tabla; light runs over the sitar's many strings; a finger presses the harmonium's keys while the other hand works the bellows; he blows into the flute; plucks the guitar string by string; beats the drum with two sticks; blows the trumpet so loud that the bird hops back and then laughs; draws the bow over the violin; and on the piano the black keys light, then the white, and his fingers walk along them. No instrument is heard, only the voice: there is no recording of them in the library. The play is `vadyanatak` in the place (app/src/builders/vadyanatak.js); the lesson's own objects are only the names. Words and layout come from `node tools/build/instruments.js`: change them there.",
   "objects": [
     {
       "id": "wordHello",
@@ -16,16 +10,33 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "INSTRUMENTS",
-        "height": 0.48,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "char": "MUSICAL",
+        "height": 0.27,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b8215d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "-1.568 2.68 -2.9"
+    },
+    {
+      "id": "wordHelloTwo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "INSTRUMENTS",
+        "height": 0.27,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b8215d",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.968 2.68 -2.9"
     },
     {
       "id": "hindiHello",
@@ -33,70 +44,12 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "वाद्य यंत्र",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": " वाद्य यंत्र ",
+        "height": 0.42,
+        "bare": true,
+        "ink": "#5a2140"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "helloSitar",
-      "model": "realsitar",
-      "position": "-0.05 0.685 -4.75",
-      "scale": "1.45 1.45 1.45",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      }
-    },
-    {
-      "id": "helloTabla",
-      "model": "realtabla",
-      "position": "-0.85 0.685 -4.55",
-      "scale": "2.5 2.5 2.5",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      }
-    },
-    {
-      "id": "helloGuitar",
-      "model": "realguitar",
-      "position": "0.82 1.41 -4.7",
-      "scale": "1.45 1.45 1.45",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "rotation": "90 0 0",
-      "contact": false
-    },
-    {
-      "id": "helloTrumpet",
-      "model": "realtrumpet",
-      "position": "-0.42 0.685 -3.85",
-      "scale": "1.7 1.7 1.7",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      }
-    },
-    {
-      "id": "helloDrum",
-      "model": "realdhol",
-      "position": "0.6 0.685 -3.88",
-      "scale": "2.25 2.25 2.25",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "rotation": "0 90 0"
+      "position": "0 2.24 -2.9"
     },
     {
       "id": "wordTabla",
@@ -105,15 +58,15 @@
       "castShadow": false,
       "params": {
         "char": "TABLA",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#a5521c",
-        "float": true,
+        "height": 0.27,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b8215d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.68 -2.9"
     },
     {
       "id": "hindiTabla",
@@ -121,24 +74,12 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "तबला",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": " तबला ",
+        "height": 0.42,
+        "bare": true,
+        "ink": "#5a2140"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "tabla",
-      "model": "realtabla",
-      "position": "0 0.685 -4.3",
-      "scale": "4 4 4",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": 12
+      "position": "0 2.24 -2.9"
     },
     {
       "id": "wordSitar",
@@ -147,15 +88,15 @@
       "castShadow": false,
       "params": {
         "char": "SITAR",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#b3261e",
-        "float": true,
+        "height": 0.27,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b8215d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.68 -2.9"
     },
     {
       "id": "hindiSitar",
@@ -163,27 +104,12 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "सितार",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": " सितार ",
+        "height": 0.42,
+        "bare": true,
+        "ink": "#5a2140"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "sitar",
-      "model": "realsitar",
-      "position": "0 0.685 -4.3",
-      "scale": "1.55 1.55 1.55",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": {
-        "period": 9,
-        "swing": 32
-      }
+      "position": "0 2.24 -2.9"
     },
     {
       "id": "wordHarmonium",
@@ -192,15 +118,15 @@
       "castShadow": false,
       "params": {
         "char": "HARMONIUM",
-        "height": 0.53,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
+        "height": 0.27,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b8215d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.68 -2.9"
     },
     {
       "id": "hindiHarmonium",
@@ -208,29 +134,12 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "हारमोनियम",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": " हारमोनियम ",
+        "height": 0.42,
+        "bare": true,
+        "ink": "#5a2140"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "harmonium",
-      "model": "realharmonium",
-      "position": "0 0.907 -4.3",
-      "scale": "2.65 2.65 2.65",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "rotation": "40 0 0",
-      "contact": false,
-      "turn": {
-        "period": 9,
-        "swing": 32
-      }
+      "position": "0 2.24 -2.9"
     },
     {
       "id": "wordFlute",
@@ -239,15 +148,15 @@
       "castShadow": false,
       "params": {
         "char": "FLUTE",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#1f8a70",
-        "float": true,
+        "height": 0.27,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b8215d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.68 -2.9"
     },
     {
       "id": "hindiFlute",
@@ -255,29 +164,12 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "बाँसुरी",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": " बाँसुरी ",
+        "height": 0.42,
+        "bare": true,
+        "ink": "#5a2140"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "flute",
-      "model": "realbansuri",
-      "position": "0 1.257 -4.3",
-      "scale": "3.6 3.6 3.6",
-      "rotation": "0 0 32",
-      "contact": false,
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": {
-        "period": 9,
-        "swing": 32
-      }
+      "position": "0 2.24 -2.9"
     },
     {
       "id": "wordGuitar",
@@ -286,15 +178,15 @@
       "castShadow": false,
       "params": {
         "char": "GUITAR",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#d9820b",
-        "float": true,
+        "height": 0.27,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b8215d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.68 -2.9"
     },
     {
       "id": "hindiGuitar",
@@ -302,29 +194,12 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "गिटार",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": " गिटार ",
+        "height": 0.42,
+        "bare": true,
+        "ink": "#5a2140"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "guitar",
-      "model": "realguitar",
-      "position": "0 1.635 -4.3",
-      "scale": "1.9 1.9 1.9",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "rotation": "90 0 0",
-      "contact": false,
-      "turn": {
-        "period": 9,
-        "swing": 32
-      }
+      "position": "0 2.24 -2.9"
     },
     {
       "id": "wordDrum",
@@ -333,15 +208,15 @@
       "castShadow": false,
       "params": {
         "char": "DRUM",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
+        "height": 0.27,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b8215d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.68 -2.9"
     },
     {
       "id": "hindiDrum",
@@ -349,25 +224,12 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "ढोल",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": " ढोल ",
+        "height": 0.42,
+        "bare": true,
+        "ink": "#5a2140"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "drum",
-      "model": "realdhol",
-      "position": "0 0.685 -4.3",
-      "scale": "3.6 3.6 3.6",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "rotation": "0 90 0",
-      "turn": 12
+      "position": "0 2.24 -2.9"
     },
     {
       "id": "wordTrumpet",
@@ -376,15 +238,15 @@
       "castShadow": false,
       "params": {
         "char": "TRUMPET",
-        "height": 0.74,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#b98a00",
-        "float": true,
+        "height": 0.27,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b8215d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.68 -2.9"
     },
     {
       "id": "hindiTrumpet",
@@ -392,24 +254,12 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "तुरही",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": " तुरही ",
+        "height": 0.42,
+        "bare": true,
+        "ink": "#5a2140"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "trumpet",
-      "model": "realtrumpet",
-      "position": "0 0.685 -4.3",
-      "scale": "3.25 3.25 3.25",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": 12
+      "position": "0 2.24 -2.9"
     },
     {
       "id": "wordViolin",
@@ -418,15 +268,15 @@
       "castShadow": false,
       "params": {
         "char": "VIOLIN",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#8b3a1a",
-        "float": true,
+        "height": 0.27,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b8215d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.68 -2.9"
     },
     {
       "id": "hindiViolin",
@@ -434,29 +284,12 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "वायलिन",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": " वायलिन ",
+        "height": 0.42,
+        "bare": true,
+        "ink": "#5a2140"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "violin",
-      "model": "realviolin",
-      "position": "0 1.626 -4.3",
-      "scale": "0.45 0.45 0.45",
-      "rotation": "0 -90 -90",
-      "contact": false,
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": {
-        "period": 9,
-        "swing": 32
-      }
+      "position": "0 2.24 -2.9"
     },
     {
       "id": "wordPiano",
@@ -465,15 +298,15 @@
       "castShadow": false,
       "params": {
         "char": "PIANO",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#1f5fa8",
-        "float": true,
+        "height": 0.27,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#b8215d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.68 -2.9"
     },
     {
       "id": "hindiPiano",
@@ -481,29 +314,12 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "पियानो",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": " पियानो ",
+        "height": 0.42,
+        "bare": true,
+        "ink": "#5a2140"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "piano",
-      "model": "realpiano",
-      "position": "0 0.757 -4.3",
-      "scale": "1.25 1.25 1.25",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "rotation": "12 0 0",
-      "contact": false,
-      "turn": {
-        "period": 10,
-        "swing": 20
-      }
+      "position": "0 2.24 -2.9"
     }
   ],
   "steps": [
@@ -518,12 +334,8 @@
       "audio": "hin-nur-vadya-yantra-s01.mp3",
       "show": [
         "wordHello",
-        "hindiHello",
-        "helloSitar",
-        "helloTabla",
-        "helloGuitar",
-        "helloTrumpet",
-        "helloDrum"
+        "wordHelloTwo",
+        "hindiHello"
       ]
     },
     {
@@ -537,8 +349,7 @@
       "audio": "hin-nur-vadya-yantra-s02.mp3",
       "show": [
         "wordTabla",
-        "hindiTabla",
-        "tabla"
+        "hindiTabla"
       ]
     },
     {
@@ -552,8 +363,7 @@
       "audio": "hin-nur-vadya-yantra-s03.mp3",
       "show": [
         "wordSitar",
-        "hindiSitar",
-        "sitar"
+        "hindiSitar"
       ]
     },
     {
@@ -567,8 +377,7 @@
       "audio": "hin-nur-vadya-yantra-s04.mp3",
       "show": [
         "wordHarmonium",
-        "hindiHarmonium",
-        "harmonium"
+        "hindiHarmonium"
       ]
     },
     {
@@ -582,8 +391,7 @@
       "audio": "hin-nur-vadya-yantra-s05.mp3",
       "show": [
         "wordFlute",
-        "hindiFlute",
-        "flute"
+        "hindiFlute"
       ]
     },
     {
@@ -597,8 +405,7 @@
       "audio": "hin-nur-vadya-yantra-s06.mp3",
       "show": [
         "wordGuitar",
-        "hindiGuitar",
-        "guitar"
+        "hindiGuitar"
       ]
     },
     {
@@ -612,8 +419,7 @@
       "audio": "hin-nur-vadya-yantra-s07.mp3",
       "show": [
         "wordDrum",
-        "hindiDrum",
-        "drum"
+        "hindiDrum"
       ]
     },
     {
@@ -627,8 +433,7 @@
       "audio": "hin-nur-vadya-yantra-s08.mp3",
       "show": [
         "wordTrumpet",
-        "hindiTrumpet",
-        "trumpet"
+        "hindiTrumpet"
       ]
     },
     {
@@ -642,8 +447,7 @@
       "audio": "hin-nur-vadya-yantra-s09.mp3",
       "show": [
         "wordViolin",
-        "hindiViolin",
-        "violin"
+        "hindiViolin"
       ]
     },
     {
@@ -657,8 +461,7 @@
       "audio": "hin-nur-vadya-yantra-s10.mp3",
       "show": [
         "wordPiano",
-        "hindiPiano",
-        "piano"
+        "hindiPiano"
       ]
     }
   ]

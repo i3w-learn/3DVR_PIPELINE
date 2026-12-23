@@ -1,442 +1,18 @@
 {
   "id": "eng-nur-rhyme-jackjill",
   "template": "identify",
-  "stage": "pahadkuan",
-  "notes": "The rhyme \"Jack and Jill\", a line a step, on a round green hill with a well on top, in a bright picture-book look. Jack and Jill wave from the foot of the path, close (hello); they go up the path side by side with the pail, and the child walks up behind them (`stand`) to a place part of the way up, where the well is near (HILL); Jack hooks the pail on, lets it down the well and pulls it up brimming (WATER); he sets off down with it, trips, and tumbles head over heels down the path to the child's feet, the pail bouncing beside him and the water flying out, and sits up holding his head with stars going round it (FELL DOWN); Jill comes tumbling after and sits beside him (TUMBLING); then they get up, dust themselves off, jump and laugh: nobody is hurt (FINE); then the whole rhyme together, and bye-bye. Each line: key word in solid letters, the line on a caption card, the word in Hindi. The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia. \"Broke his crown\" is given as \"slipped and fell\" in the meanings, and no hurt is shown. Words and layout come from tools/build/rhymejackjill.js (the rhyme pattern is described there and in tools/lib/rhyme.js); what happens when is `BEATS` in app/src/builders/jackjill-plan.js: change them there.",
-  "budget": {
-    "distinctProps": 4,
-    "triangles": 150000,
-    "why": "Nothing is raised. Counted in the browser: the drawn land (field, hill, path, well, cottage, far hills) is about 32,000 triangles, the clouds 8,600, the tufts of grass 23,700, the flowers 13,600, the fence 6,100, the trees, bushes and rocks 4,500, and Jack, Jill and the pail 12,600: about 100,000 to 120,000 drawn in a picture with the shadows, in 45 to 65 draw calls."
-  },
+  "stage": "pahadipage",
+  "notes": "The rhyme \"Jack and Jill\", a line a step, as a little play on one round toy hill seen from the side, on a plain sky-blue page (app/stages/pahadipage.json, app/src/builders/pahadinatak.js). Jack and Jill come round the foot of the hill hand in hand and wave; they climb the path step by step, rest halfway and look up at the well, and reach the top; the pail goes down the well and Jill winds it up full; Jack slips, the water flies and he rolls to the foot, holds his head, and a bump and stars come up; Jill reaches out, slips and rolls after him, and the pail lands on his head like a hat; they pull each other up, dust themselves off, laugh and dance round: nobody is hurt; then the whole rhyme with each act again at its own words; then a wave, and hand in hand up the path again. Each line is written up in two rows with its key word in colour, and the key word in Hindi under it. The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia. \"Broke his crown\" is given as \"slipped and fell\" in the meanings, and no hurt is shown. Words and the moments they are said come from tools/build/rhymejackjill.js: change them there.",
   "objects": [
     {
-      "id": "wordTitle",
-      "build": "letter3d",
+      "id": "jackjillPlay",
+      "build": "pahadinatak",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "JACK",
-        "height": 0.38,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#e2531f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#7a2608"
+        "words": "{\"en\":[{\"title\":2.68},{\"jack\":0.4,\"jill\":0.95,\"go\":1.75},{\"first\":0.44,\"water\":1.6},{\"first\":0.44,\"fell\":0.8,\"crown\":2.24},{\"first\":0.48,\"came\":1.16,\"tumbling\":1.52},{\"up\":0.48,\"fine\":2.5,\"laugh\":3.4},{\"jack\":2.36,\"first2\":4.76,\"water\":5.78,\"first3\":6.64,\"fell\":7,\"crown\":8.36,\"first4\":9,\"came\":9.6,\"tumbling\":10.08},{\"bye\":1.96}],\"hi\":[{\"title\":4.52},{\"jack\":0.32,\"jill\":1.05,\"go\":1.95},{\"first\":0.32,\"water\":1.55},{\"first\":0.28,\"fell\":0.72,\"crown\":2.36,\"again\":5.04},{\"first\":0.32,\"came\":1.28,\"tumbling\":1.68,\"again\":5},{\"up\":0.76,\"fine\":3.75,\"laugh\":5.16},{\"jack\":1.8,\"first2\":4.04,\"water\":5.2,\"first3\":6.8,\"fell\":7.16,\"crown\":9.48,\"first4\":10.36,\"came\":10.75,\"tumbling\":11.44},{\"bye\":1.56}],\"mr\":[{\"title\":4.4},{\"jack\":0.32,\"jill\":0.9,\"go\":1.75},{\"first\":0.32,\"water\":1.7},{\"first\":0.32,\"fell\":0.8,\"crown\":2.76,\"again\":5.2},{\"first\":0.2,\"came\":0.92,\"tumbling\":1.36,\"again\":4.9},{\"up\":0.92,\"fine\":3.7,\"laugh\":5.45},{\"jack\":2.48,\"first2\":5.64,\"water\":6.88,\"first3\":8.16,\"fell\":8.48,\"crown\":10.84,\"first4\":11.64,\"came\":12.1,\"tumbling\":12.5},{\"bye\":1.96}],\"or\":[{\"title\":4.64},{\"jack\":0.32,\"jill\":1,\"go\":1.95},{\"first\":0.32,\"water\":1.9},{\"first\":0.32,\"fell\":0.75,\"crown\":2.6,\"again\":5.1},{\"first\":0.32,\"came\":1.2,\"tumbling\":1.76,\"again\":4.88},{\"up\":1.08,\"fine\":4.44,\"laugh\":6.3},{\"jack\":2.76,\"first2\":6.44,\"water\":8.72,\"first3\":9.88,\"fell\":10.48,\"crown\":12.68,\"first4\":13.48,\"came\":14.52,\"tumbling\":15.12},{\"bye\":2}]}",
+        "lasts": "[9.38,13.753,8.42,8.44,8,10.62,24.32,11]"
       },
-      "position": "-4.784 4.95 -8.4"
-    },
-    {
-      "id": "wordTitleb",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "AND",
-        "height": 0.38,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#e2531f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#7a2608"
-      },
-      "position": "-3.367 4.95 -8.4"
-    },
-    {
-      "id": "wordTitlec",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "JILL",
-        "height": 0.38,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#e2531f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#7a2608"
-      },
-      "position": "-2.083 4.95 -8.4"
-    },
-    {
-      "id": "captionTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Jack and Jill",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "-3.5 4.38 -8.35",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "जैक और जिल",
-        "height": 0.4,
-        "card": "#fff3b0"
-      },
-      "position": "-3.5 3.88 -8.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse1",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Jack and Jill went up the hill,",
-        "height": 0.24,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "-2.95 5.6 -10.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse2",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "To fetch a pail of water.",
-        "height": 0.24,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "-2.95 5.16 -10.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse3",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Jack fell down and broke his crown,",
-        "height": 0.24,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "-2.95 4.72 -10.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse4",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "And Jill came tumbling after.",
-        "height": 0.24,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "-2.95 4.28 -10.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBye",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BYE",
-        "height": 0.49,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#e2531f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#7a2608"
-      },
-      "position": "-3.522 5.1 -10.3"
-    },
-    {
-      "id": "wordByeb",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BYE",
-        "height": 0.49,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#e2531f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#7a2608"
-      },
-      "position": "-1.978 5.1 -10.3"
-    },
-    {
-      "id": "hindiBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "टाटा",
-        "height": 0.36,
-        "card": "#fff3b0"
-      },
-      "position": "-2.75 4.5 -10.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordHill",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HILL",
-        "height": 0.5,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#e2531f",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#7a2608"
-      },
-      "position": "-2.75 5.1 -10.3"
-    },
-    {
-      "id": "captionHill",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Jack and Jill went up the hill,",
-        "height": 0.2,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "-2.75 4.58 -10.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiHill",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पहाड़ी",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "-2.75 4.12 -10.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordWater",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WATER",
-        "height": 0.5,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#1f6fe0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#0d3a80"
-      },
-      "position": "-2.75 5.1 -10.3"
-    },
-    {
-      "id": "captionWater",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "To fetch a pail of water.",
-        "height": 0.2,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "-2.75 4.58 -10.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiWater",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पानी",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "-2.75 4.12 -10.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordFell",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FELL",
-        "height": 0.33,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#8a3fd1",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#431a78"
-      },
-      "position": "-3.649 5.1 -10.3"
-    },
-    {
-      "id": "wordFellb",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "DOWN",
-        "height": 0.33,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#8a3fd1",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#431a78"
-      },
-      "position": "-2.126 5.1 -10.3"
-    },
-    {
-      "id": "captionFell",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Jack fell down and broke his crown,",
-        "height": 0.2,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "-2.75 4.58 -10.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiFell",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गिर गया",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "-2.75 4.12 -10.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordTumbling",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TUMBLING",
-        "height": 0.33,
-        "depth": 0.1,
-        "drop": 3,
-        "color": "#e0348a",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#7a1147"
-      },
-      "position": "-2.75 5.1 -10.3"
-    },
-    {
-      "id": "captionTumbling",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "And Jill came tumbling after.",
-        "height": 0.2,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "-2.75 4.58 -10.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiTumbling",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "लुढ़कती",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "-2.75 4.12 -10.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordFine",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FINE",
-        "height": 0.5,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#f08a00",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#8a4a00"
-      },
-      "position": "-2.75 5.1 -10.3"
-    },
-    {
-      "id": "captionFine",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "Jack and Jill are fine!",
-        "height": 0.2,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "-2.75 4.58 -10.25",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiFine",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ठीक हैं",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "-2.75 4.12 -10.2",
-      "arrive": "pop"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -450,13 +26,8 @@
       },
       "audio": "eng-nur-rhyme-jackjill-s01.mp3",
       "show": [
-        "wordTitle",
-        "wordTitleb",
-        "wordTitlec",
-        "captionTitle",
-        "hindiTitle"
-      ],
-      "stand": "0 0 0"
+        "jackjillPlay"
+      ]
     },
     {
       "duration": 13753,
@@ -468,11 +39,8 @@
       },
       "audio": "eng-nur-rhyme-jackjill-s02.mp3",
       "show": [
-        "wordHill",
-        "captionHill",
-        "hindiHill"
-      ],
-      "stand": "0 1.32 -5.65"
+        "jackjillPlay"
+      ]
     },
     {
       "duration": 8420,
@@ -484,11 +52,8 @@
       },
       "audio": "eng-nur-rhyme-jackjill-s03.mp3",
       "show": [
-        "wordWater",
-        "captionWater",
-        "hindiWater"
-      ],
-      "stand": "0 1.32 -5.65"
+        "jackjillPlay"
+      ]
     },
     {
       "duration": 8440,
@@ -500,12 +65,8 @@
       },
       "audio": "eng-nur-rhyme-jackjill-s04.mp3",
       "show": [
-        "wordFell",
-        "wordFellb",
-        "captionFell",
-        "hindiFell"
-      ],
-      "stand": "0 1.32 -5.65"
+        "jackjillPlay"
+      ]
     },
     {
       "duration": 8000,
@@ -517,11 +78,8 @@
       },
       "audio": "eng-nur-rhyme-jackjill-s05.mp3",
       "show": [
-        "wordTumbling",
-        "captionTumbling",
-        "hindiTumbling"
-      ],
-      "stand": "0 1.32 -5.65"
+        "jackjillPlay"
+      ]
     },
     {
       "duration": 10620,
@@ -533,11 +91,8 @@
       },
       "audio": "eng-nur-rhyme-jackjill-s06.mp3",
       "show": [
-        "wordFine",
-        "captionFine",
-        "hindiFine"
-      ],
-      "stand": "0 1.32 -5.65"
+        "jackjillPlay"
+      ]
     },
     {
       "duration": 24320,
@@ -549,12 +104,8 @@
       },
       "audio": "eng-nur-rhyme-jackjill-s07.mp3",
       "show": [
-        "captionVerse1",
-        "captionVerse2",
-        "captionVerse3",
-        "captionVerse4"
-      ],
-      "stand": "0 1.32 -5.65"
+        "jackjillPlay"
+      ]
     },
     {
       "duration": 11000,
@@ -566,11 +117,8 @@
       },
       "audio": "eng-nur-rhyme-jackjill-s08.mp3",
       "show": [
-        "wordBye",
-        "wordByeb",
-        "hindiBye"
-      ],
-      "stand": "0 1.32 -5.65"
+        "jackjillPlay"
+      ]
     }
   ]
 }

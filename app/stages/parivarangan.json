@@ -1,0 +1,57 @@
+{
+  "id": "parivarangan",
+  "_comment": "Meena's courtyard (घर का आँगन), for the \"my family\" lesson: one plain warm page with one small set on it, close to the child. A round floor of clay tiles raised like a low stage, a low strip of the house wall along the back of it with a teal door under a round clay arch, and a tulsi in its pedestal at the right end. The set, the family (built figures: app/src/builders/parivar-folk.js) and what they do on each step are `parivarlife` (app/src/builders/parivarlife.js); `acts` is what happens, in step order. Where everything stands is `parivarPlan` in app/src/builders/parivar-plan.js. WRITTEN BY tools/build/myfamily.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.75,
+    "_comment": "Kept only for its light: the page hides it."
+  },
+  "sun": {
+    "position": "-5 9 8",
+    "color": "#fff4e2",
+    "intensity": 2.1,
+    "_comment": "To the left of the child and behind them: the front of everyone is in the light, and their shadows fall back and to the right."
+  },
+  "light": {
+    "sky": "#fff7ec",
+    "ground": "#ffd2a6",
+    "intensity": 0.35
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 9,
+    "mapSize": 3072,
+    "centre": "0 0 -3.1",
+    "contact": 0.3,
+    "_comment": "The box is the courtyard and no more, so a shadow is drawn sharp."
+  },
+  "start": {
+    "position": "0 1.25 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "studio",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffe3c8",
+        "shade": "#8a4a1c",
+        "strength": 0.42
+      },
+      "_comment": "The page: one warm colour all round, overhead and underfoot."
+    },
+    {
+      "build": "parivarlife",
+      "position": "0 0 0",
+      "contact": false,
+      "params": {
+        "acts": "hello mother father grandmother grandfather brother sister baby family love",
+        "heart": "1.5 2.889 -3.9",
+        "heartSize": 0.6
+      },
+      "_comment": "The courtyard, the family and what they do on each step."
+    }
+  ]
+}

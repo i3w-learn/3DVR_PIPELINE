@@ -1,231 +1,392 @@
 /**
- * Where everything is at the town crossing, and what happens on it in each
- * step of the road safety lesson. Read by the builder that makes the road
- * come alive (roadlife.js) and by the tool that writes the lesson
+ * Where everything is in the road safety lesson, and what happens in each of
+ * its steps. Read by the builder that makes the road come alive
+ * (roadlife.js) and by the tool that writes the lesson
  * (tools/build/roadsafety.js), so the words in the air and the things on
  * the road agree.
  *
- * The child stands on the footpath of a town street and looks across it.
- * The road runs from left to right in front of them, two lanes, with shops
- * on the far side and behind. Traffic in India keeps to the left, so the
- * near lane comes from the child's right and goes off to the left, and the
- * far lane comes from the left. A zebra crossing goes straight across a
- * little to the child's left, and the traffic light stands on the far
- * footpath at its right-hand edge, its lamps turned to the child.
+ * The lesson is taught on a plain page of one colour. On it stands one small
+ * piece of a street at a time, like a model on a table, close to the child:
  *
- * Every number is in metres, in the land's own space (the child at 0 0 0,
- * looking along -z). Times are seconds into the step.
+ *   across   a one-way street that runs from right to left in front of the
+ *            child, a brick footpath on each side of it. Cars drive along
+ *            it, stop at the light and go again; a mother and her daughter
+ *            walk on the near footpath. The light stands on the far
+ *            footpath, BEHIND the cars: nothing that drives is ever cut by
+ *            its pole.
+ *   crossing a short piece of road that runs away from the child, with a
+ *            zebra crossing over it, so the two who cross walk from left to
+ *            right across the picture and are seen from the side. A car
+ *            waits behind the stop line with its nose to the child. No
+ *            traffic light here: a red lamp shining at the class while the
+ *            two walk would say "stop" as they go. A small lamp with a
+ *            green walking figure on it lights when they step off.
+ *   lookout  the kerb close up, built out into the road, the two on it face
+ *            to face with the child and the road running left and right
+ *            between them: for "look right, look left".
+ *   podium   a round stand with the traffic light on it and nothing else,
+ *            for the step that names its three lamps.
+ *   kerb     the edge of a road, close up, with the footpath behind it: the
+ *            mother, on her scooter, puts her helmet on here and rides away.
+ *
+ * Every piece stands on a base 0.45 m high. On the teacher's flat screen the
+ * caption bar covers the floor nearer than about 2.5 m; standing on the
+ * base, a child of a metre can be 2.2 m away and so twice as big.
+ *
+ * Traffic in India keeps to the left, so the traffic nearest somebody who
+ * steps off a kerb comes from their right: on the street it comes from the
+ * child's right.
+ *
+ * Every number is in metres, the child at 0 0 0 looking along -z. Times are
+ * seconds into the step. Facing is in radians: 0 looks at the child (+z),
+ * PI / 2 looks to the child's right (+x).
  *
  * Plain numbers only: no three.js here, so the tool can read it in Node.
  */
 
-/** The road: its middle, how wide it is, and its two lanes. */
-export const ROAD = {
-  z: -4.9,
-  wide: 7.2,
-  kerb: 0.15,
-  /** The near edge (the child's kerb) and the far edge. */
-  near: -1.3,
-  far: -8.5,
+/** The top of the footpaths, and of the road, which is a kerb lower. */
+export const BASE = 0.45;
+export const ROAD_Y = 0.37;
+
+/** The street across the view: one lane, one way, a footpath on each side. */
+export const ACROSS = {
+  /** The front edge of the base, the kerb of the child's footpath, the far kerb, the back of the far footpath, and of the green verge. */
+  front: -1.75,
+  kerb: -3.0,
+  far: -4.6,
+  path: -5.6,
+  back: -6.2,
+  /** Half its length: it goes off to both sides. */
+  half: 42,
+  /** The middle of the lane, and the way its traffic goes along x. */
+  lane: { z: -3.8, dir: -1 },
+  /** The white line the traffic waits behind at red. */
+  stop: -2.4,
 };
 
 /**
- * The two lanes. `z` is the middle of the lane, `dir` the way traffic in it
- * goes along x, and `stop` the white line a vehicle waits behind at red.
+ * The piece of road with the zebra crossing: it runs away from the child.
+ * A narrow road, one car wide, so the two who cross it are never far off to
+ * either side of the child's view.
  */
-export const LANES = {
-  near: { z: -3.15, dir: -1, stop: -0.55 },
-  far: { z: -6.65, dir: 1, stop: -4.65 },
+export const CROSS = {
+  x: 0.05,
+  /** Half the road's width, and how far out the footpaths go. */
+  half: 1.1,
+  out: 5.6,
+  front: -1.75,
+  back: -12,
+  /** Where the brick footpaths end and the green verge beside the road begins. */
+  verge: -4.9,
+  /** The white bars of the crossing: from where to where, how wide, the gap, and how many. */
+  bars: { from: -1.85, to: -3.45, wide: 0.28, gap: 0.17, count: 5 },
+  /** The line the car waits behind. */
+  stop: -3.85,
 };
 
-/** The zebra crossing: its middle across the road, how wide, and its stripes. */
-export const CROSSING = { x: -2.6, wide: 3.2, stripe: 0.5, gap: 0.5 };
-
-/** The traffic light, on the far footpath at the crossing's right-hand edge, lamps to the child. */
-export const LIGHT = { x: -0.35, z: -8.95, size: 1.3 };
-
-/** The footpaths: where the people walk. */
-export const PATHS = { near: -0.85, far: -9.9 };
+/**
+ * The little lamp for people on foot, on the kerb the two set off from: a
+ * box on a short post, a green walking figure on it. All of it is lower
+ * than a child's chin, so nobody's head ever has it behind them.
+ */
+export const WALKER = { x: CROSS.x - CROSS.half - 0.25, z: -3.4, top: 1.18, tall: 0.62, wide: 0.44 };
 
 /**
- * The people who cross: a mother and her daughter in her school clothes,
- * hand in hand. The girl walks on her mother's left, so it is the mother's
- * left hand and the girl's right that hold.
+ * The kerb close up, for looking right and left. The footpath is built out
+ * toward the child (`half` wide, as far forward as `front`); beside the
+ * built-out piece the road comes back as far as `back`, so on the teacher's
+ * flat screen, where the caption covers the road in front, there is road to
+ * be seen to the left and to the right of the two. `near` is the road's
+ * edge on the child's side; `lights` where the road brightens on the side
+ * they look at.
+ */
+export const LOOKOUT = {
+  half: 1.0,
+  front: -1.6,
+  back: -2.85,
+  path: -3.9,
+  verge: -4.6,
+  near: -0.6,
+  wide: 42,
+  mother: [0.33, -1.94],
+  girl: [-0.3, -1.86],
+  lights: { x: 2.2, z: -2.2 },
+};
+
+/** The round stand the traffic light is shown on by itself: a little to the left, its lamps' names to the right. */
+export const PODIUM = { x: -0.95, z: -2.05, r: 0.72 };
+
+/** The edge of a road close up: the road in front, its kerb, the footpath and a green verge behind. `park` is where the scooter stands. */
+export const KERBSIDE = { front: -1.75, kerb: -2.75, path: -3.75, back: -4.35, half: 42, park: -2.17 };
+
+/**
+ * The traffic light. `head` is how tall its box of lamps is, `wide` how wide.
+ * Bigger than a real one: it is the thing being taught.
+ */
+export const LIGHT = { head: 1.3, wide: 0.52, deep: 0.26 };
+
+/**
+ * The three lamps, from the top, and how far up the head each one's middle
+ * is (0 to 1). Over them, in the top of the head, are its two eyes: `EYES`
+ * is how far up they are.
+ */
+export const LAMPS = ['red', 'yellow', 'green'];
+const LAMP_UP = { red: 0.71, yellow: 0.44, green: 0.17 };
+export const EYES = 0.905;
+
+/**
+ * Where the light stands in each piece: `foot` is the height of the bottom
+ * of its head, `scale` how much bigger than itself it is made. On the
+ * street it stands behind the lane, on the far footpath, so it is made
+ * bigger to be as big to the eye, and its head begins above the roofs of
+ * the cars that pass in front of it.
+ */
+export const LIGHT_AT = {
+  podium: { x: PODIUM.x, z: PODIUM.z, ground: BASE, foot: 0.95, scale: 1 },
+  across: { x: ACROSS.stop - 0.35, z: ACROSS.far - 0.3, ground: BASE, foot: 1.92, scale: 1.45 },
+};
+
+/** How high the middle of a lamp is when the light stands in `where`. */
+export const lampY = (where, name) => LIGHT_AT[where].foot + LAMP_UP[name] * LIGHT.head * LIGHT_AT[where].scale;
+export const lampUp = (name) => LAMP_UP[name];
+
+/**
+ * The mother and her daughter. They walk one behind the other and almost in
+ * a line across the view, the mother in front: seen from the side neither
+ * hides the other, and the hands they hold are in the gap between them.
  */
 export const FOLK = {
-  mother: 1.56,
-  girl: 1.02,
-  /** How far apart they walk, side to side. */
-  apart: 0.52,
-  /** Their walking pace, metres a second. */
-  pace: 0.85,
+  mother: 1.5,
+  girl: 1.08,
+  /** How far away from the child each walks, and how far the girl is behind her mother. */
+  lines: { mother: -2.42, girl: -2.3 },
+  apart: 0.58,
+  /** Their walking pace, metres a second: nobody runs on a road. */
+  pace: 0.82,
+  /** Their joined hands: how high above the ground, and how far from the mother toward the girl (0 to 1). An arm is only so long. */
+  hands: { up: 0.76, from: 0.45 },
+  wear: { girl: { top: '#ffc928', bottom: '#1f7fd1' } },
+  /** The way they stand when they wait at a kerb they came to from the left: toward the road, and a quarter toward the child. */
+  rest: 1.0,
 };
 
-/** The rider on the scooter, and what she wears. */
-export const RIDER = { height: 1.58, helmet: '#c8202a' };
+/** The helmet the mother puts on to ride her scooter. */
+export const HELMET = '#ffc400';
 
 /**
- * The vehicles. `long` is the real length, from the model library's own
- * measure; `model` is the library id.
+ * The vehicles: a red car, a yellow taxi and a red scooter. `long` is how
+ * long each is as it stands here (the two cars well under their real size,
+ * so both fit in the view when they wait at the light), `scale` what that
+ * is of the model, `paint` the colour its body is painted (`part` is in
+ * the name of the material that is its body), `glass` what is in the name
+ * of the material of its windows, `seat` where its driver's head is (in
+ * the vehicle's own metres: across, up, and forward of its middle) and how
+ * big, and `shirt` what the driver wears. The scooter is built, not fetched
+ * (roadlife.js): `wheel` is how big its wheels are.
  */
 export const VEHICLES = {
-  car: { model: 'realcar', long: 3.9 },
-  auto: { model: 'realauto', long: 2.7 },
-  bus: { model: 'realbus', long: 9 },
-  schoolbus: { model: 'realschoolbus', long: 8 },
-  scooter: { model: 'realscooter', long: 1.66, rider: true },
+  car: { model: 'realcar', long: 3.9 * 0.8, wide: 1.56, scale: 0.8, paint: '#e5352b', part: 'body', glass: 'transperent', seat: [0.3, 0.9, -0.1, 0.125], shirt: '#2f6fd0' },
+  taxi: { model: 'taxi', long: 4.3 * 0.74, wide: 1.36, scale: 0.74, paint: '#f6b100', part: 'yellow', glass: 'windows', seat: [0.27, 0.71, 0.0, 0.105], shirt: '#f4f1e8' },
+  scooter: { long: 1.52, wide: 0.6, wheel: 0.2 },
 };
 
-/** A town speed: about 25 km an hour, and how hard a vehicle slows and pulls away. */
-export const SPEED = 7;
-export const BRAKE = 2.2;
-export const PULL = 1.8;
+/** A calm speed, about 16 km an hour, and how hard a vehicle slows and pulls away. */
+export const SPEED = 4.5;
+export const BRAKE = 2.0;
+export const PULL = 1.5;
 
 /**
- * Where vehicle number `queue` (0 is the first) waits in a lane: its middle,
- * behind the stop line, with a gap in front of it. `lengths` is the list of
+ * Where vehicle number `queue` (0 is the first) waits on the street: its
+ * middle, behind the stop line. `lengths` is the list of
  * lengths of those in front of it, and its own last.
  */
-export function waitAt(lane, lengths) {
-  const back = -LANES[lane].dir;
-  let x = LANES[lane].stop + back * 0.35;
+export function waitAt(lengths) {
+  const back = -ACROSS.lane.dir;
+  let x = ACROSS.stop + back * 0.15;
   lengths.forEach((long, i) => {
     x += back * (long / 2);
-    if (i < lengths.length - 1) x += back * (long / 2 + 1.3);
+    if (i < lengths.length - 1) x += back * (long / 2 + 0.3);
   });
   return x;
 }
 
+const HALF = Math.PI / 2;
+
+/** The two of them with the mother at `x`: [x, z] for each. */
+const pairAt = (x) => ({ mother: [x, FOLK.lines.mother], girl: [x - FOLK.apart, FOLK.lines.girl] });
+
+/** Where the two wait at the left kerb of the crossing, facing over it; where they end up on the other side; and where they come from. */
+const KERB = pairAt(CROSS.x - CROSS.half - 0.5);
+const OVER = pairAt(CROSS.x + CROSS.half + 0.8);
+const IN = pairAt(-3.4);
+/** A step short of the kerb. */
+const SHORT = pairAt(KERB.mother[0] - 0.9);
+
 /**
  * The lesson, step by step. For each step:
  *
- *   light   what the traffic light shows: a colour for the whole step, or a
- *           list of [second, colour] to change at; `cycle` turns through the
- *           three again and again from `from`, `every` seconds apart.
- *   traffic the vehicles on the road, each one of:
- *             { kind, lane, flow: offset }      driving past, round and round
- *             { kind, lane, queue, arrive: t }  comes in and stops at the line by second t
- *             { kind, lane, queue }             already waiting at the line
- *             { kind, lane, queue, go: t }      waiting, and pulls away at second t
- *   folk    the mother and the girl: `stand` at a place (x, z, facing), or
- *           `walk` along a list of points from second `from`; `look` turns
- *           their heads right, left and right again at the given seconds;
- *           `wave` waves from that second.
- *
- * Facing is in radians: 0 is looking along +z (at the child), PI along -z.
+ *   set     which piece stands on the page: 'across', 'crossing', 'lookout', 'podium' or 'kerb'
+ *   light   what the light shows: a colour for the whole step ('none' is all
+ *           three dark), or a list of [second, colour]; no `light`, no light
+ *   traffic the vehicles, each one of:
+ *             { kind, pass: t }                  drives by, straight in front of the child at second t
+ *             { kind, queue, arrive: t }         comes in and stops at the line by second t
+ *             { kind, queue }                    waiting at the line
+ *             { kind, queue, go: t }             waiting, and pulls away at second t
+ *             { kind, wait: true, arrive: t }    (crossing) at the stop line, nose to the child; with `arrive`, it comes up the road and stops there by second t
+ *             { kind: 'scooter', park: x, go: t } (kerb) stands at the kerb with its rider, and rides off to the right at second t
+ *   ready   the second from which the waiting engines rev (yellow light)
+ *   folk    the mother and the girl, each `at` [x, z, facing] or walking:
+ *           `walk` a list of points, `from` the second they set off (before
+ *           0: already on their way), `then` the way they turn when there;
+ *           `rest` they stand as people do who wait at a kerb (`FOLK.rest`)
+ *           whenever they are not walking;
+ *           `hold` the second their hands join (true: all along);
+ *           `look` four seconds: heads one way, the other, the first again,
+ *           and back. The first way is their own right; with `mirror` it is
+ *           the child's right (they face the child, and do as a mirror does);
+ *           `wave` the second they turn to the child and wave;
+ *           `glow` a soft light on the joined hands, from and to
+ *   walker  the second the little green walking figure lights (crossing)
+ *   bars    the seconds at which a ripple runs over the bars of the crossing, one bar after another
+ *   paving  the stretch of seconds the footpath brightens
+ *   helmet  the seconds the rider lifts her helmet, has it on, and takes the grips
  */
-const SCOOTER = (lane, more) => ({ kind: 'scooter', lane, ...more });
-
 export const STEPS = [
-  // 1 "Hello kids!": a busy town street, the light green, everything driving by.
+  // 1 "Hello kids! ... stay safe on the road.": the two wave from the footpath, a car and a taxi drive by behind them.
   {
-    light: 'green',
+    set: 'across',
     traffic: [
-      { kind: 'car', lane: 'near', flow: 4 },
-      { kind: 'auto', lane: 'near', flow: 30 },
-      SCOOTER('near', { flow: 52 }),
-      { kind: 'bus', lane: 'far', flow: 10 },
-      { kind: 'car', lane: 'far', flow: 44 },
-      { kind: 'auto', lane: 'far', flow: 66 },
+      { kind: 'car', pass: 2.3 },
+      { kind: 'taxi', pass: 5.6 },
+    ],
+    folk: {
+      mother: { at: [-1.66, FOLK.lines.mother, 0] },
+      girl: { at: [-1.14, FOLK.lines.girl, 0] },
+      hold: true,
+      wave: 0.4,
+    },
+  },
+  // 2 "This is a traffic light. It has three lights: red, yellow and green.": the light alone, dark; each lamp lights as it is said, then they take turns.
+  {
+    set: 'podium',
+    light: [[0, 'none'], [3.4, 'red'], [4.0, 'yellow'], [4.7, 'green'], [5.9, 'red'], [7.1, 'yellow'], [8.3, 'green']],
+  },
+  // 3 "Red light means stop. All the cars stop.": red; a car comes in and stops at the line, and a taxi behind it.
+  {
+    set: 'across',
+    light: [[0, 'red']],
+    traffic: [
+      { kind: 'car', queue: 0, arrive: 2.7 },
+      { kind: 'taxi', queue: 1, arrive: 4.0 },
     ],
   },
-  // 2 "This is a traffic light…red, yellow and green.": the road empty, the lamps lit one after another.
-  { light: { cycle: true, from: 3, every: 1.1 }, traffic: [] },
-  // 3 "Red light means stop.": it turns red and the traffic comes in and stops at the lines.
+  // 4 "Yellow light means get ready.": yellow, and the engines rev.
   {
-    light: [[0, 'green'], [0.6, 'yellow'], [1.6, 'red']],
+    set: 'across',
+    light: [[0, 'red'], [0.45, 'yellow']],
     traffic: [
-      { kind: 'car', lane: 'near', queue: 0, arrive: 3.4 },
-      { kind: 'auto', lane: 'near', queue: 1, arrive: 4.8 },
-      { kind: 'bus', lane: 'far', queue: 0, arrive: 3.9 },
+      { kind: 'car', queue: 0 },
+      { kind: 'taxi', queue: 1 },
+    ],
+    ready: 1.7,
+  },
+  // 5 "Green light means go. Now the cars can go.": green, and they pull away one after the other, in front of the light.
+  {
+    set: 'across',
+    light: [[0, 'yellow'], [0.45, 'green']],
+    traffic: [
+      { kind: 'car', queue: 0, go: 2.5 },
+      { kind: 'taxi', queue: 1, go: 3.3 },
     ],
   },
-  // 4 "Yellow light means get ready.": still waiting, engines running.
+  // 6 "This is a zebra crossing...": a ripple runs over the white bars, one after another; the two walk up to the kerb, and the car comes up the road and stops at its line.
   {
-    light: [[0, 'red'], [0.5, 'yellow']],
-    traffic: [
-      { kind: 'car', lane: 'near', queue: 0 },
-      { kind: 'auto', lane: 'near', queue: 1 },
-      { kind: 'bus', lane: 'far', queue: 0 },
-    ],
+    set: 'crossing',
+    traffic: [{ kind: 'car', wait: true, arrive: 2.6 }],
+    bars: [0.9, 3.4],
+    folk: {
+      mother: { walk: [IN.mother, KERB.mother], from: 0.6 },
+      girl: { walk: [IN.girl, KERB.girl], from: 0.6 },
+      rest: true,
+    },
   },
-  // 5 "Green light means go.": green, and they pull away one after another.
+  // 7 "...we look right, look left, and look right again.": the kerb close up, the two face to face with the child. Heads only: to the child's right, to the left, to the right again, and the road brightens on that side.
   {
-    light: [[0, 'yellow'], [0.5, 'green']],
-    traffic: [
-      { kind: 'car', lane: 'near', queue: 0, go: 1.2 },
-      { kind: 'auto', lane: 'near', queue: 1, go: 2.0 },
-      { kind: 'bus', lane: 'far', queue: 0, go: 1.6 },
-    ],
+    set: 'lookout',
+    folk: {
+      mother: { at: [...LOOKOUT.mother, 0] },
+      girl: { at: [...LOOKOUT.girl, 0] },
+      look: [1.7, 2.9, 4.25, 5.95],
+      mirror: true,
+    },
   },
-  // 6 "This is a zebra crossing…": red, the cars waiting, the mother and girl at the kerb.
+  // 8 "We hold a grown-up's hand and walk across. We never run on the road.": the hands join, the green figure lights, and they walk over, side on.
   {
-    light: 'red',
-    traffic: [
-      { kind: 'auto', lane: 'near', queue: 0 },
-      { kind: 'car', lane: 'far', queue: 0 },
-    ],
-    folk: { stand: { x: CROSSING.x, z: PATHS.near, facing: Math.PI } },
+    set: 'crossing',
+    traffic: [{ kind: 'car', wait: true }],
+    walker: 1.8,
+    folk: {
+      mother: { walk: [KERB.mother, OVER.mother], from: 2.3, then: 0 },
+      girl: { walk: [KERB.girl, OVER.girl], from: 2.3, then: 0 },
+      rest: true,
+      hold: 0.5,
+      glow: [0.9, 3.6],
+      wave: 8.2,
+    },
   },
-  // 7 "We look right, look left, and look right again.": their heads turn, at the kerb.
+  // 9 "We walk on the footpath, not on the road.": back on the street: the two walk along the brick footpath, cars pass behind on the road.
   {
-    light: 'red',
+    set: 'across',
     traffic: [
-      { kind: 'auto', lane: 'near', queue: 0 },
-      { kind: 'car', lane: 'far', queue: 0 },
+      { kind: 'car', pass: 2.2 },
+      { kind: 'taxi', pass: 6.0 },
     ],
-    folk: { stand: { x: CROSSING.x, z: PATHS.near, facing: Math.PI }, look: [1.6, 3.0, 4.4, 5.9] },
+    paving: [0.8, 3.0],
+    folk: {
+      mother: { walk: [pairAt(-2.9).mother, pairAt(0.9).mother], from: -0.2, then: 0 },
+      girl: { walk: [pairAt(-2.9).girl, pairAt(0.9).girl], from: -0.2, then: 0 },
+      hold: true,
+      wave: 5.5,
+    },
   },
-  // 8 "We hold a grown-up's hand and walk across.": over the stripes, hand in hand.
+  // 10 "On a scooter or a bike, we always wear a helmet.": close up at the kerb; she lifts the helmet on, the strap clicks, she takes both grips and only then rolls off.
   {
-    light: 'red',
-    traffic: [
-      { kind: 'auto', lane: 'near', queue: 0 },
-      { kind: 'car', lane: 'far', queue: 0 },
-    ],
-    folk: { walk: [[CROSSING.x, PATHS.near], [CROSSING.x, PATHS.far]], from: 0.4 },
+    set: 'kerb',
+    traffic: [{ kind: 'scooter', park: 0.6, go: 5.5 }],
+    helmet: { lift: 2.3, on: 3.5, grips: 4.0 },
   },
-  // 9 "We walk on the footpath…": green, the traffic going by on the road, the two of them safe on the far footpath.
+  // 11 "Stop, look, and then cross. Be safe on the road, kids!": the three in a row: they stop at the kerb, look, and cross hand in hand; then wave.
   {
-    light: 'green',
-    traffic: [
-      { kind: 'auto', lane: 'near', queue: 0, go: 0.6 },
-      { kind: 'car', lane: 'far', queue: 0, go: 0.9 },
-      { kind: 'auto', lane: 'near', flow: 70 },
-      { kind: 'schoolbus', lane: 'far', flow: 62 },
-    ],
-    folk: { walk: [[CROSSING.x, PATHS.far], [CROSSING.x + 0.6, PATHS.far - 0.1], [6.5, PATHS.far - 0.1]], from: 0.2 },
-  },
-  // 10 "On a scooter, we wear a helmet.": the light red, the scooter rides in and stops right in front.
-  {
-    light: 'red',
-    traffic: [SCOOTER('near', { queue: 0, arrive: 3.2 })],
-    folk: { stand: { x: 5.2, z: PATHS.far - 0.1, facing: 0 } },
-  },
-  // 11 "Stop, look, and cross with care…": green, the scooter rides off, the two of them wave.
-  {
-    light: 'green',
-    traffic: [
-      SCOOTER('near', { queue: 0, go: 0.8 }),
-      { kind: 'car', lane: 'far', flow: 20 },
-      { kind: 'auto', lane: 'near', flow: 64 },
-    ],
-    folk: { stand: { x: 5.2, z: PATHS.far - 0.1, facing: 0 }, wave: 1.2 },
+    set: 'crossing',
+    traffic: [{ kind: 'car', wait: true }],
+    walker: 2.3,
+    folk: {
+      mother: { walks: [{ walk: [SHORT.mother, KERB.mother], from: -0.45 }, { walk: [KERB.mother, OVER.mother], from: 2.7 }], then: 0 },
+      girl: { walks: [{ walk: [SHORT.girl, KERB.girl], from: -0.45 }, { walk: [KERB.girl, OVER.girl], from: 2.7 }], then: 0 },
+      rest: true,
+      hold: 2.0,
+      look: [0.85, 1.45, 2.0, 2.45],
+      wave: 7.5,
+    },
   },
 ];
 
-/** The colour the light shows in step `n` (from 1), `t` seconds in. */
+/** The colour the light shows in step `n` (from 1), `t` seconds in: one of the three, 'none', or null for no light at all. */
 export function lightAt(n, t) {
-  const plan = STEPS[n - 1]?.light ?? 'green';
+  const plan = STEPS[n - 1]?.light;
+  if (!plan) return null;
   if (typeof plan === 'string') return plan;
-  if (Array.isArray(plan)) {
-    let now = plan[0][1];
-    for (const [at, colour] of plan) if (t >= at) now = colour;
-    return now;
-  }
-  if (plan.cycle) {
-    if (t < plan.from) return 'green';
-    return ['red', 'yellow', 'green'][Math.floor((t - plan.from) / plan.every) % 3];
-  }
-  return 'green';
+  let now = plan[0][1];
+  for (const [at, colour] of plan) if (t >= at) now = colour;
+  return now;
+}
+
+/** The second lamp `name` last came on in step `n`, at or before `t` (for the small jump it gives as it lights). */
+export function litSince(n, t) {
+  const plan = STEPS[n - 1]?.light;
+  if (!Array.isArray(plan)) return -9;
+  let since = -9;
+  for (const [at] of plan) if (t >= at) since = at;
+  return since;
 }

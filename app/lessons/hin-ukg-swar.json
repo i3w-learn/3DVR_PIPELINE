@@ -1,39 +1,154 @@
 {
   "id": "hin-ukg-swar",
-  "template": "match",
-  "stage": "beach",
-  "link": false,
+  "template": "identify",
+  "stage": "swarstudio",
   "next": "hin-ukg-vyanjan",
-  "notes": "The Hindi vowels on the letter beach, the way the English alphabet is taught there. \"Hello kids!\" first, under the title. \"Now look at these vowels.\" drops a set of them into the sky on two lines (अ–ऊ, then ऋ–औ). Then each vowel in two steps: it drops out of the sky alone, as big as a door (\"This is अ\"), and one real thing whose name begins with it arrives on the sand under it (\"अ for अनार\"): अनार, आम, इमली, ईख, उल्लू, ऊन, ऋषि, एक, ऐनक, ओखली, औरत. Runs on into the consonants. Words and layout both come from tools/build/swar.js: change them there.",
   "budget": {
-    "triangles": 340000,
-    "drawCalls": 120,
-    "why": "Every vowel is placed twice (small in its row, and big on its own) with the thing that arrives for it, but a step shows one row or one vowel and at most one thing; the checker counts them all at once (about 327,000). The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset."
+    "triangles": 170000,
+    "why": "Each vowel's thing is placed once and a step shows one of them beside one letter; the checker counts all of them at once, and again for their shadows (162,844). The most in any one step is the pair of glasses: 26,320."
   },
+  "notes": "The Hindi vowels and their pictures, matched, on a plain page of one soft apricot with one low white oval table on it (app/stages/swarstudio.json). \"Hello kids!\" first: HINDI VOWELS on the table and हिंदी के स्वर written on its front. \"Now look at these vowels.\" brings a set of them up in a tidy grid (अ–ऊ, then ऋ–औ) over the word स्वर. Then each vowel in two steps: the letter alone in the middle of the table, as big as a child, with a glow behind it (\"This is अ\"); then it moves aside, the thing whose name begins with it comes along the table to it (fruit hops, the owl flies down, the sage and the woman come smoothly), the two swell together, and its word comes up on the front of the table with its first letter in the vowel's colour (\"अ for अनार\"): अनार, आम, इमली, ईख, उल्लू, ऊन, ऋषि, एक, ऐनक, ओखली, औरत. No ring and no arrow: the pair is shown by coming together. The sugarcane is drawn by the app (three cut canes, app/src/builders/canes.js) and the sage is the downloaded one painted again in saffron (tools/build/sadhu.js). Runs on into the consonants. The words are what the lesson has always said, so every clip is the old one. Words, layout and the page all come from tools/build/swar.js: change them there.",
   "objects": [
     {
       "id": "title1",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "HINDI",
-        "height": 1.06,
-        "depth": 0.24,
+        "height": 0.56,
+        "depth": 0.068,
         "color": "#cf1414",
+        "float": false,
+        "drop": 0,
+        "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4.505 -6.8"
+      "position": "0 1.612 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.612,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.3,
+            "at": [
+              0,
+              1.612,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.46,
+            "at": [
+              0,
+              1.612,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.612,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "title2",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "VOWELS",
-        "height": 1.06,
-        "depth": 0.24,
+        "height": 0.56,
+        "depth": 0.068,
         "color": "#1557d6",
+        "float": false,
+        "drop": 0,
+        "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3 -6.8"
+      "position": "0 0.85 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.85,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              0,
+              0.85,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.54,
+            "at": [
+              0,
+              0.85,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 0.7,
+            "at": [
+              0,
+              0.85,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.85,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "titleHindi",
@@ -42,457 +157,5265 @@
       "castShadow": false,
       "params": {
         "char": "हिंदी के स्वर",
-        "height": 0.9,
-        "card": "#fff3b0"
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#2b2f3a"
       },
-      "position": "0 1.7 -6.6",
-      "arrive": "pop"
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.7,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.94,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.1,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "set1v1",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "अ",
-        "height": 1.5,
-        "depth": 0.2,
-        "color": "#cf1414"
+        "height": 0.66,
+        "depth": 0.081,
+        "color": "#cf1414",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "-2.009 4.9 -6.8"
+      "position": "-1.3 1.844 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.46,
+            "at": [
+              -1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "set1v2",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "आ",
-        "height": 1.5,
-        "depth": 0.2,
+        "height": 0.66,
+        "depth": 0.081,
         "color": "#1557d6",
-        "wait": 0.55
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0.257 4.9 -6.8"
+      "position": "0 1.844 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.74,
+            "at": [
+              0,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "set1v3",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "इ",
-        "height": 1.5,
-        "depth": 0.2,
+        "height": 0.66,
+        "depth": 0.081,
         "color": "#0f8a32",
-        "wait": 1.1
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "2.267 4.9 -6.8"
+      "position": "1.3 1.844 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1,
+            "at": [
+              1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.24,
+            "at": [
+              1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.4,
+            "at": [
+              1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "set1v4",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ई",
-        "height": 1.5,
-        "depth": 0.2,
+        "height": 0.66,
+        "depth": 0.081,
         "color": "#e25a00",
-        "wait": 1.65
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "-1.852 2.6 -6.8"
+      "position": "-1.3 0.869 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -1.3,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              -1.3,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              -1.3,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -1.3,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "set1v5",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "उ",
-        "height": 1.5,
-        "depth": 0.2,
+        "height": 0.66,
+        "depth": 0.081,
         "color": "#7b2fbe",
-        "wait": 2.2
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "-0.31 2.6 -6.8"
+      "position": "0 0.869 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 2,
+            "at": [
+              0,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 2.24,
+            "at": [
+              0,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "set1v6",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ऊ",
-        "height": 1.5,
-        "depth": 0.2,
+        "height": 0.66,
+        "depth": 0.081,
         "color": "#d6156f",
-        "wait": 2.75
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "1.542 2.6 -6.8"
+      "position": "1.3 0.869 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.3,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 2.5,
+            "at": [
+              1.3,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 2.74,
+            "at": [
+              1.3,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 2.9,
+            "at": [
+              1.3,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              1.3,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "set1vword",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्वर",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#2b2f3a"
+      },
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.2,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.44,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 0.6,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v1",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "अ",
-        "height": 3,
-        "depth": 0.4,
-        "color": "#cf1414"
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#cf1414",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0 3 -6.8"
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.08
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v1with",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "अ",
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#cf1414",
+        "float": false,
+        "drop": 0,
+        "shadow": false
+      },
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.656,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.656,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              -0.656,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.656,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.656,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v1thing",
       "model": "realpomegranate",
-      "position": "0.1 0 -3",
-      "scale": "7.5 7.5 7.5",
-      "arrive": {
-        "how": "fall",
-        "from": 4.2
+      "scale": "11.111 11.111 11.111",
+      "position": "0.807 0.65 -2.41",
+      "rotation": "0 90 0",
+      "perform": {
+        "exact": true,
+        "stretch": 0.1,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 90,
+            "stop": true,
+            "size": 0.8,
+            "squash": 1
+          },
+          {
+            "t": 0.2,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 90,
+            "stop": true,
+            "size": 0.8,
+            "squash": 0.88,
+            "arc": 0.24
+          },
+          {
+            "t": 0.65,
+            "at": [
+              1.254,
+              0.65,
+              -2.41
+            ],
+            "yaw": 90,
+            "stop": true,
+            "size": 0.9,
+            "squash": 0.86,
+            "arc": 0.28
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.807,
+              0.65,
+              -2.41
+            ],
+            "yaw": 90,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.807,
+              0.65,
+              -2.41
+            ],
+            "yaw": 90,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.807,
+              0.65,
+              -2.41
+            ],
+            "yaw": 90,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              0.807,
+              0.65,
+              -2.41
+            ],
+            "yaw": 90,
+            "stop": true,
+            "size": 1.09,
+            "squash": 1
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.807,
+              0.65,
+              -2.41
+            ],
+            "yaw": 90,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0.807,
+              0.65,
+              -2.41
+            ],
+            "yaw": 90,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v1word",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "अनार",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#cf1414"
       },
-      "ring": 0.4,
-      "name": {
-        "en": "Pomegranate",
-        "hi": "अनार",
-        "mr": "डाळिंब",
-        "or": "ଡାଳିମ୍ବ"
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
       }
     },
     {
       "id": "v2",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "आ",
-        "height": 3,
-        "depth": 0.4,
-        "color": "#1557d6"
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#1557d6",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0 3 -6.8"
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.08
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v2with",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "आ",
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#1557d6",
+        "float": false,
+        "drop": 0,
+        "shadow": false
+      },
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.725,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.725,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              -0.725,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.725,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.725,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v2thing",
       "model": "realmango",
-      "position": "0.1 0 -3",
-      "scale": "6 6 6",
-      "arrive": {
-        "how": "fall",
-        "from": 4.2
+      "scale": "9.583 9.583 9.583",
+      "position": "1.032 0.65 -2.41",
+      "rotation": "0 0 0",
+      "perform": {
+        "exact": true,
+        "stretch": 0.1,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 1
+          },
+          {
+            "t": 0.2,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 0.88,
+            "arc": 0.24
+          },
+          {
+            "t": 0.65,
+            "at": [
+              1.366,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.9,
+            "squash": 0.86,
+            "arc": 0.28
+          },
+          {
+            "t": 1.15,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.35,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09,
+            "squash": 1
+          },
+          {
+            "t": 2.5,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v2word",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आम",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#1557d6"
       },
-      "ring": 0.4,
-      "name": {
-        "en": "Mango",
-        "hi": "आम",
-        "mr": "आंबा",
-        "or": "ଆମ୍ବ"
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
       }
     },
     {
       "id": "v3",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "इ",
-        "height": 3,
-        "depth": 0.4,
-        "color": "#0f8a32"
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#0f8a32",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0 3 -6.8"
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.08
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v3with",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "इ",
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#0f8a32",
+        "float": false,
+        "drop": 0,
+        "shadow": false
+      },
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.75,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.75,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              -0.75,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.75,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.75,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v3thing",
       "model": "realimli",
-      "position": "0.1 0.308 -3",
+      "scale": "6.218 6.218 6.218",
+      "position": "0.592 1.019 -2.41",
       "rotation": "68 0 0",
-      "scale": "4.4 4.4 4.4",
-      "arrive": {
-        "how": "fall",
-        "from": 4.2
+      "perform": {
+        "exact": true,
+        "stretch": 0.1,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.7,
+              1.019,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 1,
+            "pitch": 68
+          },
+          {
+            "t": 0.2,
+            "at": [
+              1.7,
+              1.019,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 0.88,
+            "arc": 0.24,
+            "pitch": 68
+          },
+          {
+            "t": 0.65,
+            "at": [
+              1.146,
+              1.019,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.9,
+            "squash": 0.86,
+            "arc": 0.28,
+            "pitch": 68
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.592,
+              1.019,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86,
+            "pitch": 68
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.592,
+              1.019,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1,
+            "pitch": 68
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.592,
+              1.019,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1,
+            "pitch": 68
+          },
+          {
+            "t": 2.07,
+            "at": [
+              0.592,
+              1.019,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09,
+            "squash": 1,
+            "pitch": 68
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.592,
+              1.019,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1,
+            "pitch": 68
+          },
+          {
+            "t": 120,
+            "at": [
+              0.592,
+              1.019,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1,
+            "pitch": 68
+          }
+        ]
+      }
+    },
+    {
+      "id": "v3word",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "इमली",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#0f8a32"
       },
-      "ring": 0.45,
-      "name": {
-        "en": "Tamarind",
-        "hi": "इमली",
-        "mr": "चिंच",
-        "or": "ତେନ୍ତୁଳି"
-      },
-      "contact": false
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v4",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ई",
-        "height": 3,
-        "depth": 0.4,
-        "color": "#e25a00"
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#e25a00",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0 3 -6.8"
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.08
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v4with",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "ई",
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#e25a00",
+        "float": false,
+        "drop": 0,
+        "shadow": false
+      },
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.5,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.5,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              -0.5,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.5,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.5,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v4thing",
-      "model": "realsugarcane",
-      "position": "-2.3 0 -3.6",
-      "scale": "2 1.1 2",
-      "arrive": {
-        "how": "pop"
+      "build": "sugarcane",
+      "params": {
+        "height": 1.45
       },
-      "ring": 0.5,
-      "name": {
-        "en": "Sugarcane",
-        "hi": "ईख",
-        "mr": "ऊस",
-        "or": "ଆଖୁ"
+      "position": "0.592 0.65 -2.41",
+      "rotation": "0 0 0",
+      "perform": {
+        "exact": true,
+        "stretch": 0.1,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 1
+          },
+          {
+            "t": 0.2,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 0.88,
+            "arc": 0.24
+          },
+          {
+            "t": 0.65,
+            "at": [
+              1.146,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.9,
+            "squash": 0.86,
+            "arc": 0.28
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.592,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.592,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.592,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              0.592,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09,
+            "squash": 1
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.592,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0.592,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v4word",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ईख",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#e25a00"
+      },
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
       }
     },
     {
       "id": "v5",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "उ",
-        "height": 3,
-        "depth": 0.4,
-        "color": "#7b2fbe"
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#7b2fbe",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0 3 -6.8"
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.08
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v5with",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "उ",
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#7b2fbe",
+        "float": false,
+        "drop": 0,
+        "shadow": false
+      },
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.457,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.457,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              -0.457,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.457,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.457,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v5thing",
       "model": "realowl",
-      "position": "0.1 0 -3",
-      "scale": "1.8 1.8 1.8",
+      "scale": "2.667 2.667 2.667",
       "sound": "owl.mp3",
-      "arrive": {
-        "how": "fly",
-        "side": 1,
-        "from": 9,
-        "duration": 3.5
+      "position": "0.643 0.65 -2.41",
+      "rotation": "0 0 0",
+      "perform": {
+        "exact": true,
+        "stretch": 0.1,
+        "calls": 3.9,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.95,
+              1.7,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 1
+          },
+          {
+            "t": 0.2,
+            "at": [
+              1.95,
+              1.7,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 1
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.643,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.9
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.643,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.643,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              0.643,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09,
+            "squash": 1
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.643,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0.643,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v5word",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उल्लू",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#7b2fbe"
       },
-      "ring": 0.45,
-      "name": {
-        "en": "Owl",
-        "hi": "उल्लू",
-        "mr": "घुबड",
-        "or": "ପେଚା"
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
       }
     },
     {
       "id": "v6",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ऊ",
-        "height": 3,
-        "depth": 0.4,
-        "color": "#d6156f"
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#d6156f",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0 3 -6.8"
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.08
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v6with",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "ऊ",
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#d6156f",
+        "float": false,
+        "drop": 0,
+        "shadow": false
+      },
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.625,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.625,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              -0.625,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.625,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.625,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v6thing",
       "model": "realyarn",
-      "position": "0.1 0 -3",
-      "scale": "4.6 4.6 4.6",
-      "arrive": {
-        "how": "pop"
+      "scale": "6.786 6.786 6.786",
+      "position": "0.85 0.65 -2.41",
+      "rotation": "0 0 0",
+      "perform": {
+        "exact": true,
+        "stretch": 0.1,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 1
+          },
+          {
+            "t": 0.2,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 0.88,
+            "arc": 0.24
+          },
+          {
+            "t": 0.65,
+            "at": [
+              1.275,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.9,
+            "squash": 0.86,
+            "arc": 0.28
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.85,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.85,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.85,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              0.85,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09,
+            "squash": 1
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.85,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0.85,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v6word",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऊन",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#d6156f"
       },
-      "ring": 0.4,
-      "name": {
-        "en": "Wool",
-        "hi": "ऊन",
-        "mr": "लोकर",
-        "or": "ଉଲ"
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
       }
     },
     {
       "id": "set2v1",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ऋ",
-        "height": 1.5,
-        "depth": 0.2,
-        "color": "#00838a"
+        "height": 0.66,
+        "depth": 0.081,
+        "color": "#00838a",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "-1.613 4.9 -6.8"
+      "position": "-1.3 1.844 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.3,
+            "at": [
+              -1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.46,
+            "at": [
+              -1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "set2v2",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ए",
-        "height": 1.5,
-        "depth": 0.2,
+        "height": 0.66,
+        "depth": 0.081,
         "color": "#cf1414",
-        "wait": 0.55
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0.314 4.9 -6.8"
+      "position": "0 1.844 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.74,
+            "at": [
+              0,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "set2v3",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ऐ",
-        "height": 1.5,
-        "depth": 0.2,
+        "height": 0.66,
+        "depth": 0.081,
         "color": "#1557d6",
-        "wait": 1.1
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "1.927 4.9 -6.8"
+      "position": "1.3 1.844 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1,
+            "at": [
+              1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.24,
+            "at": [
+              1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.4,
+            "at": [
+              1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              1.3,
+              1.844,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "set2v4",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ओ",
-        "height": 1.5,
-        "depth": 0.2,
+        "height": 0.66,
+        "depth": 0.081,
         "color": "#0f8a32",
-        "wait": 1.65
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "-1.269 2.6 -6.8"
+      "position": "-0.65 0.869 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.65,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -0.65,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              -0.65,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              -0.65,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.65,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "set2v5",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "औ",
-        "height": 1.5,
-        "depth": 0.2,
+        "height": 0.66,
+        "depth": 0.081,
         "color": "#e25a00",
-        "wait": 2.2
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "1.269 2.6 -6.8"
+      "position": "0.65 0.869 -2.5",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.65,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 2,
+            "at": [
+              0.65,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 2.24,
+            "at": [
+              0.65,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0.65,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0.65,
+              0.869,
+              -2.5
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "set2vword",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "स्वर",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#2b2f3a"
+      },
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.2,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 0.44,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 0.6,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v7",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ऋ",
-        "height": 3,
-        "depth": 0.4,
-        "color": "#00838a"
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#00838a",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0 3 -6.8"
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.08
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v7with",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "ऋ",
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#00838a",
+        "float": false,
+        "drop": 0,
+        "shadow": false
+      },
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.7,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.7,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              -0.7,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.7,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.7,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v7thing",
-      "model": "realrishi",
-      "position": "0.1 0 -3.6",
-      "scale": "1 1 1",
+      "model": "realsadhu",
+      "scale": "1.294 1.294 1.294",
       "clip": "mixamo.com",
       "clipSpeed": 0.8,
-      "arrive": {
-        "how": "pop"
+      "position": "0.909 0.65 -2.83",
+      "rotation": "0 -32 0",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.7,
+              0.65,
+              -2.83
+            ],
+            "yaw": -32,
+            "stop": true,
+            "size": 0.84
+          },
+          {
+            "t": 0.2,
+            "at": [
+              1.7,
+              0.65,
+              -2.83
+            ],
+            "yaw": -32,
+            "stop": true,
+            "size": 0.84
+          },
+          {
+            "t": 1.3,
+            "at": [
+              0.909,
+              0.65,
+              -2.83
+            ],
+            "yaw": -32,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.909,
+              0.65,
+              -2.83
+            ],
+            "yaw": -32,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              0.909,
+              0.65,
+              -2.83
+            ],
+            "yaw": -32,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.909,
+              0.65,
+              -2.83
+            ],
+            "yaw": -32,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0.909,
+              0.65,
+              -2.83
+            ],
+            "yaw": -32,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v7word",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऋषि",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#00838a"
       },
-      "ring": 0.6,
-      "name": {
-        "en": "Sage",
-        "hi": "ऋषि",
-        "mr": "ऋषी",
-        "or": "ଋଷି"
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
       }
     },
     {
       "id": "v8",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ए",
-        "height": 3,
-        "depth": 0.4,
-        "color": "#cf1414"
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#cf1414",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0 3 -6.8"
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.08
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v8with",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "ए",
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#cf1414",
+        "float": false,
+        "drop": 0,
+        "shadow": false
+      },
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.355,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.355,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              -0.355,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.355,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.355,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v8thing",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "1",
-        "height": 1.3,
-        "depth": 0.3,
-        "color": "#3d8bd9",
-        "side": "#2a66a8",
+        "height": 1.1,
+        "depth": 0.198,
+        "color": "#1557d6",
         "float": false,
-        "drop": 3
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0.1 0 -3.6",
-      "name": {
-        "en": "One",
-        "hi": "एक",
-        "mr": "एक",
-        "or": "ଏକ"
+      "position": "0.647 0.67 -2.41",
+      "rotation": "0 0 0",
+      "perform": {
+        "exact": true,
+        "stretch": 0.1,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.7,
+              0.67,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 1
+          },
+          {
+            "t": 0.2,
+            "at": [
+              1.7,
+              0.67,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 0.88,
+            "arc": 0.24
+          },
+          {
+            "t": 0.65,
+            "at": [
+              1.173,
+              0.67,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.9,
+            "squash": 0.86,
+            "arc": 0.28
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.647,
+              0.67,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.647,
+              0.67,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.647,
+              0.67,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              0.647,
+              0.67,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09,
+            "squash": 1
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.647,
+              0.67,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0.647,
+              0.67,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v8word",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "एक",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#cf1414"
       },
-      "labelAt": "1.05 0.8 -3.6"
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v9",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ऐ",
-        "height": 3,
-        "depth": 0.4,
-        "color": "#1557d6"
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#1557d6",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0 3 -6.8"
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.08
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v9with",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "ऐ",
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#1557d6",
+        "float": false,
+        "drop": 0,
+        "shadow": false
+      },
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.69,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.69,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              -0.69,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.69,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.69,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v9thing",
       "model": "realglasses",
-      "position": "0.1 0 -3",
+      "scale": "5.902 5.902 5.902",
+      "position": "0.647 0.65 -2.55",
       "rotation": "0 -90 0",
-      "scale": "4.5 4.5 4.5",
-      "arrive": {
-        "how": "fall",
-        "from": 4.2
+      "perform": {
+        "exact": true,
+        "stretch": 0.1,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.7,
+              0.65,
+              -2.55
+            ],
+            "yaw": -90,
+            "stop": true,
+            "size": 0.8,
+            "squash": 1
+          },
+          {
+            "t": 0.2,
+            "at": [
+              1.7,
+              0.65,
+              -2.55
+            ],
+            "yaw": -90,
+            "stop": true,
+            "size": 0.8,
+            "squash": 0.88,
+            "arc": 0.24
+          },
+          {
+            "t": 0.65,
+            "at": [
+              1.173,
+              0.65,
+              -2.55
+            ],
+            "yaw": -90,
+            "stop": true,
+            "size": 0.9,
+            "squash": 0.86,
+            "arc": 0.28
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.647,
+              0.65,
+              -2.55
+            ],
+            "yaw": -90,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.647,
+              0.65,
+              -2.55
+            ],
+            "yaw": -90,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0.647,
+              0.65,
+              -2.55
+            ],
+            "yaw": -90,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              0.647,
+              0.65,
+              -2.55
+            ],
+            "yaw": -90,
+            "stop": true,
+            "size": 1.09,
+            "squash": 1
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.647,
+              0.65,
+              -2.55
+            ],
+            "yaw": -90,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0.647,
+              0.65,
+              -2.55
+            ],
+            "yaw": -90,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v9word",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ऐनक",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#1557d6"
       },
-      "ring": 0.55,
-      "name": {
-        "en": "Glasses",
-        "hi": "ऐनक",
-        "mr": "चष्मा",
-        "or": "ଚଷମା"
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
       }
     },
     {
       "id": "v10",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "ओ",
-        "height": 3,
-        "depth": 0.4,
-        "color": "#0f8a32"
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#0f8a32",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0 3 -6.8"
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.08
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v10with",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "ओ",
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#0f8a32",
+        "float": false,
+        "drop": 0,
+        "shadow": false
+      },
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.597,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.597,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              -0.597,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.597,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.597,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v10thing",
       "model": "realmortar",
-      "position": "0.1 0 -3",
-      "scale": "3.2 3.2 3.2",
-      "arrive": {
-        "how": "pop"
+      "scale": "5 5 5",
+      "position": "1.032 0.65 -2.41",
+      "rotation": "0 0 0",
+      "perform": {
+        "exact": true,
+        "stretch": 0.1,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 1
+          },
+          {
+            "t": 0.2,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.8,
+            "squash": 0.88,
+            "arc": 0.24
+          },
+          {
+            "t": 0.65,
+            "at": [
+              1.366,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.9,
+            "squash": 0.86,
+            "arc": 0.28
+          },
+          {
+            "t": 1.15,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.35,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09,
+            "squash": 1
+          },
+          {
+            "t": 2.5,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v10word",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ओखली",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#0f8a32"
       },
-      "ring": 0.45,
-      "name": {
-        "en": "Mortar",
-        "hi": "ओखली",
-        "mr": "उखळ",
-        "or": "ହେମଦସ୍ତା"
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
       }
     },
     {
       "id": "v11",
       "build": "letter3d",
+      "contact": false,
       "params": {
         "char": "औ",
-        "height": 3,
-        "depth": 0.4,
-        "color": "#e25a00"
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#e25a00",
+        "float": false,
+        "drop": 0,
+        "shadow": false
       },
-      "position": "0 3 -6.8"
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.82
+          },
+          {
+            "t": 0.32,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.06
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 3.35,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.08
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v11with",
+      "build": "letter3d",
+      "contact": false,
+      "params": {
+        "char": "औ",
+        "height": 1.25,
+        "depth": 0.15,
+        "color": "#e25a00",
+        "float": false,
+        "drop": 0,
+        "shadow": false
+      },
+      "position": "0 1.002 -2.45",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.394,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              -0.394,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              -0.394,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              -0.394,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.394,
+              1.002,
+              -2.45
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
       "id": "v11thing",
-      "model": "realwoman",
-      "position": "0.1 0 -3.6",
-      "scale": "1 1 1",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8,
-      "arrive": {
-        "how": "pop"
+      "model": "realsareewoman",
+      "scale": "0.988 0.988 0.988",
+      "position": "1.032 0.65 -2.41",
+      "rotation": "0 0 0",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.84
+          },
+          {
+            "t": 0.2,
+            "at": [
+              1.7,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.84
+          },
+          {
+            "t": 1.3,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.75,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 2.07,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.09
+          },
+          {
+            "t": 2.5,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              1.032,
+              0.65,
+              -2.41
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "v11word",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "औरत",
+        "height": 0.4,
+        "bare": true,
+        "ink": "#2b2f3a",
+        "lead": "#e25a00"
       },
-      "ring": 0.5,
-      "name": {
-        "en": "Woman",
-        "hi": "औरत",
-        "mr": "बाई",
-        "or": "ମହିଳା"
+      "position": "0 0.225 -1.865",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.0001
+          },
+          {
+            "t": 1.74,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.12
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              0.225,
+              -1.865
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
       }
     }
   ],
@@ -527,7 +5450,8 @@
         "set1v3",
         "set1v4",
         "set1v5",
-        "set1v6"
+        "set1v6",
+        "set1vword"
       ]
     },
     {
@@ -554,11 +5478,11 @@
       },
       "audio": "hin-ukg-swar-s04.mp3",
       "show": [
-        "v1",
-        "v1thing"
+        "v1with",
+        "v1thing",
+        "v1word"
       ],
-      "highlight": "v1thing",
-      "partner": "v1"
+      "highlight": "v1with"
     },
     {
       "duration": 6000,
@@ -584,11 +5508,11 @@
       },
       "audio": "hin-ukg-swar-s06.mp3",
       "show": [
-        "v2",
-        "v2thing"
+        "v2with",
+        "v2thing",
+        "v2word"
       ],
-      "highlight": "v2thing",
-      "partner": "v2"
+      "highlight": "v2with"
     },
     {
       "duration": 6000,
@@ -614,11 +5538,11 @@
       },
       "audio": "hin-ukg-swar-s08.mp3",
       "show": [
-        "v3",
-        "v3thing"
+        "v3with",
+        "v3thing",
+        "v3word"
       ],
-      "highlight": "v3thing",
-      "partner": "v3"
+      "highlight": "v3with"
     },
     {
       "duration": 6000,
@@ -644,11 +5568,11 @@
       },
       "audio": "hin-ukg-swar-s10.mp3",
       "show": [
-        "v4",
-        "v4thing"
+        "v4with",
+        "v4thing",
+        "v4word"
       ],
-      "highlight": "v4thing",
-      "partner": "v4"
+      "highlight": "v4with"
     },
     {
       "duration": 6000,
@@ -674,11 +5598,11 @@
       },
       "audio": "hin-ukg-swar-s12.mp3",
       "show": [
-        "v5",
-        "v5thing"
+        "v5with",
+        "v5thing",
+        "v5word"
       ],
-      "highlight": "v5thing",
-      "partner": "v5"
+      "highlight": "v5with"
     },
     {
       "duration": 6000,
@@ -704,11 +5628,11 @@
       },
       "audio": "hin-ukg-swar-s14.mp3",
       "show": [
-        "v6",
-        "v6thing"
+        "v6with",
+        "v6thing",
+        "v6word"
       ],
-      "highlight": "v6thing",
-      "partner": "v6"
+      "highlight": "v6with"
     },
     {
       "duration": 6000,
@@ -724,7 +5648,8 @@
         "set2v2",
         "set2v3",
         "set2v4",
-        "set2v5"
+        "set2v5",
+        "set2vword"
       ]
     },
     {
@@ -751,11 +5676,11 @@
       },
       "audio": "hin-ukg-swar-s17.mp3",
       "show": [
-        "v7",
-        "v7thing"
+        "v7with",
+        "v7thing",
+        "v7word"
       ],
-      "highlight": "v7thing",
-      "partner": "v7"
+      "highlight": "v7with"
     },
     {
       "duration": 6000,
@@ -781,11 +5706,11 @@
       },
       "audio": "hin-ukg-swar-s19.mp3",
       "show": [
-        "v8",
-        "v8thing"
+        "v8with",
+        "v8thing",
+        "v8word"
       ],
-      "highlight": "v8thing",
-      "partner": "v8"
+      "highlight": "v8with"
     },
     {
       "duration": 6000,
@@ -811,11 +5736,11 @@
       },
       "audio": "hin-ukg-swar-s21.mp3",
       "show": [
-        "v9",
-        "v9thing"
+        "v9with",
+        "v9thing",
+        "v9word"
       ],
-      "highlight": "v9thing",
-      "partner": "v9"
+      "highlight": "v9with"
     },
     {
       "duration": 6000,
@@ -841,11 +5766,11 @@
       },
       "audio": "hin-ukg-swar-s23.mp3",
       "show": [
-        "v10",
-        "v10thing"
+        "v10with",
+        "v10thing",
+        "v10word"
       ],
-      "highlight": "v10thing",
-      "partner": "v10"
+      "highlight": "v10with"
     },
     {
       "duration": 6500,
@@ -871,11 +5796,11 @@
       },
       "audio": "hin-ukg-swar-s25.mp3",
       "show": [
-        "v11",
-        "v11thing"
+        "v11with",
+        "v11thing",
+        "v11word"
       ],
-      "highlight": "v11thing",
-      "partner": "v11"
+      "highlight": "v11with"
     }
   ]
 }

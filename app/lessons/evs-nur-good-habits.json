@@ -1,323 +1,21 @@
 {
   "id": "evs-nur-good-habits",
   "template": "identify",
-  "stage": "habithome",
-  "notes": "Good habits in a home, one at a time, the way a morning goes, and each one is a girl DOING it where it is done. \"Hello kids!\": she waves. Then the washroom: she brushes her teeth at the basin in front of the mirror (and is seen in it), washes her hands with soap under the running tap, has her bath under the shower behind a low wall and comes out to dry herself with a towel, and combs her hair. Then the next room: she sits at the table and eats a banana and a carrot, drinks her milk (it goes down in the glass, and leaves her a white lip), and says namaste to her mother. The name of each habit hangs beside her in solid letters, with its Hindi on a card under it; on the last step PLEASE and THANK YOU drop in as the voice says them. The child watching sits still; `stand` is the seat a step is watched from, and the washroom is far enough off that going there is a moment of dark. The girl is where a step wants her from its first moment, so a lesson that is paused, or stepped back, shows the right picture. All eight steps say what they always said, in the same order, so their clips still fit. What she does on each step is `acts` in app/stages/habithome.json (\"hello brush wash dry comb fruit milk greet\"). Words, layout and the place all come from tools/build/goodhabits.js: change them there.",
-  "budget": {
-    "distinctProps": 11,
-    "why": "Eleven different models stand in the home (window, door, table, bowl of fruit, tomato, carrot, rug, plant, shelf, rubber duck, and the mango tree in the garden, twice) where a place is allowed four: a home is known by its things, and a room with a table alone is a hall. They are all light. Not in the checker's sum, because they are built and not placed: the two rooms (one of them is in view at a time), the girl and her twin in the mirror (5,900 triangles each), her mother (7,900, on the last step only) and what they hold."
-  },
+  "stage": "aadatpage",
+  "notes": "Good habits as one child's good day, on a plain page of one soft colour with one low stand (app/src/builders/aadatplay.js). The same little girl does every habit at the moment the voice names it: she stretches awake and waves while the day's things peep up; brushes her teeth, by the sun at \"morning\" and in her night suit under the moon at \"night\"; washes her hands with soap and foam under a tap, with a plate of food for \"before we eat\" and a small door for \"after the toilet\"; sits in a tub of foam, only head, shoulders and arms over it, and dries herself in a big towel; has a funny mess of hair combed neat stroke by stroke; bites an apple and munches a carrot; drinks a big glass of milk that leaves a white lip; and folds her hands to her grandparents, asks for a sweet at \"please\" and has it at \"thank you\". One word or pair a step, in one place, in solid letters with its Hindi on a card. The words are part of the play (they come at a different second in each language), so they are in its `words` and not separate objects. All eight steps say what they always said, so their clips still fit. Words, moments and layout come from tools/build/goodhabits.js: change them there.",
   "objects": [
     {
-      "id": "wordHelloPart1",
-      "build": "letter3d",
+      "id": "habitPlay",
+      "build": "aadatplay",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "GOOD",
-        "height": 0.21,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "acts": "hello brush wash bath comb food milk greet",
+        "stand": 0.46,
+        "size": 1.32,
+        "times": "{\"hello\":{\"en\":{\"hello\":0.4,\"good\":2.65},\"hi\":{\"hello\":0.35,\"good\":2.15},\"mr\":{\"hello\":0.3,\"good\":2.3},\"or\":{\"hello\":0.35,\"good\":2.85}},\"brush\":{\"en\":{\"word\":0.6,\"morning\":1.7,\"night\":3.05,\"done\":5.8},\"hi\":{\"word\":0.6,\"morning\":1.1,\"night\":2.2,\"done\":5.6},\"mr\":{\"word\":0.6,\"morning\":1,\"night\":2.1,\"done\":5.6},\"or\":{\"word\":0.6,\"morning\":1.6,\"night\":2.6,\"done\":5.7}},\"wash\":{\"en\":{\"word\":0.6,\"eat\":2.2,\"goes\":3.3,\"out\":3.95,\"wash\":[[0.6,2.25],[4.8,6.3]],\"shows\":[[2.4,3.3]],\"takes\":6.45},\"hi\":{\"word\":2.75,\"eat\":0.3,\"goes\":1.05,\"out\":1.85,\"wash\":[[2.8,5.8]],\"shows\":[[0.4,1.05,0],[5.85,6.45]],\"takes\":6.5},\"mr\":{\"word\":2.7,\"eat\":0.25,\"goes\":0.95,\"out\":1.8,\"wash\":[[2.75,5.8]],\"shows\":[[0.35,0.95,0],[5.85,6.45]],\"takes\":6.5},\"or\":{\"word\":2.75,\"eat\":0.4,\"goes\":1.2,\"out\":1.9,\"wash\":[[2.8,5.8]],\"shows\":[[0.5,1.2,0],[5.85,6.45]],\"takes\":6.5}},\"bath\":{\"en\":{\"bath\":0.9,\"towel\":2.4,\"wrapped\":3.1,\"dry\":5.8},\"hi\":{\"bath\":1,\"towel\":2.15,\"wrapped\":2.85,\"dry\":5.6},\"mr\":{\"bath\":1,\"towel\":2.5,\"wrapped\":3.2,\"dry\":5.8},\"or\":{\"bath\":1.4,\"towel\":2.65,\"wrapped\":3.35,\"dry\":5.8}},\"comb\":{\"en\":{\"comb\":0.65},\"hi\":{\"comb\":1.45},\"mr\":{\"comb\":1},\"or\":{\"comb\":1.7}},\"food\":{\"en\":{\"fruit\":1.05,\"veg\":1.55},\"hi\":{\"fruit\":0.55,\"veg\":1.05},\"mr\":{\"fruit\":0.65,\"veg\":1.35},\"or\":{\"fruit\":0.85,\"veg\":1.55}},\"milk\":{\"en\":{\"drink\":0.75,\"milk\":1.35},\"hi\":{\"drink\":0.8,\"milk\":0.75},\"mr\":{\"drink\":1.1,\"milk\":1.05},\"or\":{\"drink\":1.05,\"milk\":1}},\"greet\":{\"en\":{\"greet\":0.9,\"please\":3.1,\"thank\":3.75},\"hi\":{\"greet\":1.15,\"please\":3.65,\"thank\":4.35},\"mr\":{\"greet\":1.2,\"please\":3.6,\"thank\":4.45},\"or\":{\"greet\":1.45,\"please\":4.05,\"thank\":5}}}",
+        "words": "[{\"act\":\"hello\",\"rows\":[{\"char\":\"GOOD\",\"x\":-1.02,\"y\":1.62},{\"char\":\"HABITS\",\"x\":-1.02,\"y\":1.35}],\"hindi\":\"अच्छी आदतें\",\"x\":-1.02,\"foot\":1.075,\"z\":0.02,\"height\":0.19,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"good\"},{\"act\":\"brush\",\"rows\":[{\"char\":\"BRUSH\",\"x\":-1.02,\"y\":1.62}],\"hindi\":\"दाँत साफ़\",\"x\":-1.02,\"foot\":1.345,\"z\":0.02,\"height\":0.19,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"word\"},{\"act\":\"wash\",\"rows\":[{\"char\":\"WASH\",\"x\":-1.02,\"y\":1.62},{\"char\":\"HANDS\",\"x\":-1.02,\"y\":1.35}],\"hindi\":\"हाथ धोना\",\"x\":-1.02,\"foot\":1.075,\"z\":0.02,\"height\":0.19,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"word\"},{\"act\":\"bath\",\"rows\":[{\"char\":\"BATH\",\"x\":-1.02,\"y\":1.62}],\"hindi\":\"नहाना\",\"x\":-1.02,\"foot\":1.345,\"z\":0.02,\"height\":0.19,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"bath\",\"until\":\"wrapped\"},{\"act\":\"bath\",\"rows\":[{\"char\":\"TOWEL\",\"x\":-1.02,\"y\":1.62}],\"hindi\":\"तौलिया\",\"x\":-1.02,\"foot\":1.345,\"z\":0.02,\"height\":0.19,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"wrapped\"},{\"act\":\"comb\",\"rows\":[{\"char\":\"COMB\",\"x\":-1.02,\"y\":1.62}],\"hindi\":\"कंघी\",\"x\":-1.02,\"foot\":1.345,\"z\":0.02,\"height\":0.19,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"comb\"},{\"act\":\"food\",\"rows\":[{\"char\":\"FRUIT\",\"x\":-1.02,\"y\":1.62}],\"hindi\":\"फल\",\"x\":-1.02,\"foot\":1.345,\"z\":0.02,\"height\":0.19,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"fruit\"},{\"act\":\"food\",\"rows\":[{\"char\":\"VEGETABLES\",\"x\":-1.02,\"y\":1.09}],\"hindi\":\"सब्ज़ियाँ\",\"x\":-1.02,\"foot\":0.815,\"z\":0.02,\"height\":0.15,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"veg\"},{\"act\":\"milk\",\"rows\":[{\"char\":\"MILK\",\"x\":-1.02,\"y\":1.62}],\"hindi\":\"दूध\",\"x\":-1.02,\"foot\":1.345,\"z\":0.02,\"height\":0.19,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"milk\"},{\"act\":\"greet\",\"rows\":[{\"char\":\"NAMASTE\",\"x\":-1.22,\"y\":1.62}],\"hindi\":\"नमस्ते\",\"x\":-1.22,\"foot\":1.345,\"z\":0.02,\"height\":0.19,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"greet\",\"until\":\"please\"},{\"act\":\"greet\",\"rows\":[{\"char\":\"PLEASE\",\"x\":-1.22,\"y\":1.62}],\"hindi\":\"कृपया\",\"x\":-1.22,\"foot\":1.345,\"z\":0.02,\"height\":0.19,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"please\",\"until\":\"thank\"},{\"act\":\"greet\",\"rows\":[{\"char\":\"THANK\",\"x\":-1.22,\"y\":1.62},{\"char\":\"YOU\",\"x\":-1.22,\"y\":1.35}],\"hindi\":\"धन्यवाद\",\"x\":-1.22,\"foot\":1.075,\"z\":0.02,\"height\":0.19,\"card\":0.225,\"color\":\"#4a2a9c\",\"spacing\":0.07,\"at\":\"thank\"}]"
       },
-      "position": "-1.186 2.08 -3.6"
-    },
-    {
-      "id": "wordHello",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HABITS",
-        "height": 0.21,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.02 2.08 -3.6"
-    },
-    {
-      "id": "hindiHello",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "अच्छी आदतें",
-        "height": 0.38,
-        "card": "#fff3b0"
-      },
-      "position": "-0.55 1.6 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordToothbrush",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TOOTHBRUSH",
-        "height": 0.17,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#0f8a32",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-19.9 1.93 -3.3"
-    },
-    {
-      "id": "hindiToothbrush",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "टूथब्रश",
-        "height": 0.35,
-        "card": "#fff3b0"
-      },
-      "position": "-19.9 1.5 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSoap",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SOAP",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#d6336c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-19.9 1.93 -3.3"
-    },
-    {
-      "id": "hindiSoap",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "साबुन",
-        "height": 0.35,
-        "card": "#fff3b0"
-      },
-      "position": "-19.9 1.5 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordTowel",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TOWEL",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-19.9 1.93 -3.3"
-    },
-    {
-      "id": "hindiTowel",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "तौलिया",
-        "height": 0.35,
-        "card": "#fff3b0"
-      },
-      "position": "-19.9 1.5 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordComb",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "COMB",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#9c6426",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-19.9 1.93 -3.3"
-    },
-    {
-      "id": "hindiComb",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कंघी",
-        "height": 0.35,
-        "card": "#fff3b0"
-      },
-      "position": "-19.9 1.5 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordFruits",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FRUITS",
-        "height": 0.33,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#d42a20",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.93 2.08 -3.6"
-    },
-    {
-      "id": "hindiFruits",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "फल",
-        "height": 0.38,
-        "card": "#fff3b0"
-      },
-      "position": "0.93 1.6 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordMilk",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "MILK",
-        "height": 0.4,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1f8a70",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.93 2.08 -3.6"
-    },
-    {
-      "id": "hindiMilk",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दूध",
-        "height": 0.38,
-        "card": "#fff3b0"
-      },
-      "position": "0.93 1.6 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordNamaste",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "NAMASTE",
-        "height": 0.24,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#d99a00",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.55 2.08 -3.6"
-    },
-    {
-      "id": "hindiNamaste",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "नमस्ते",
-        "height": 0.38,
-        "card": "#fff3b0"
-      },
-      "position": "-0.55 1.6 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordPlease",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PLEASE",
-        "height": 0.16,
-        "depth": 0.14,
-        "drop": 0.02,
-        "wait": 4.1,
-        "color": "#d6336c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.49 1.36 -3.6"
-    },
-    {
-      "id": "wordThank",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THANK",
-        "height": 0.16,
-        "depth": 0.14,
-        "drop": 0.02,
-        "wait": 5.1,
-        "color": "#0f8a32",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.78 1.1 -3.6"
-    },
-    {
-      "id": "wordYou",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "YOU",
-        "height": 0.16,
-        "depth": 0.14,
-        "drop": 0.02,
-        "wait": 5.1,
-        "color": "#0f8a32",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.029 1.1 -3.6"
+      "position": "0 0.46 -2.38"
     }
   ],
   "steps": [
@@ -331,11 +29,8 @@
       },
       "audio": "evs-nur-good-habits-s01.mp3",
       "show": [
-        "wordHelloPart1",
-        "wordHello",
-        "hindiHello"
-      ],
-      "stand": "-0.55 0 0"
+        "habitPlay"
+      ]
     },
     {
       "duration": 8000,
@@ -347,10 +42,8 @@
       },
       "audio": "evs-nur-good-habits-s02.mp3",
       "show": [
-        "wordToothbrush",
-        "hindiToothbrush"
-      ],
-      "stand": "-20 0 0"
+        "habitPlay"
+      ]
     },
     {
       "duration": 8000,
@@ -362,10 +55,8 @@
       },
       "audio": "evs-nur-good-habits-s03.mp3",
       "show": [
-        "wordSoap",
-        "hindiSoap"
-      ],
-      "stand": "-20 0 0"
+        "habitPlay"
+      ]
     },
     {
       "duration": 8000,
@@ -377,10 +68,8 @@
       },
       "audio": "evs-nur-good-habits-s04.mp3",
       "show": [
-        "wordTowel",
-        "hindiTowel"
-      ],
-      "stand": "-20 0 0"
+        "habitPlay"
+      ]
     },
     {
       "duration": 8000,
@@ -392,10 +81,8 @@
       },
       "audio": "evs-nur-good-habits-s05.mp3",
       "show": [
-        "wordComb",
-        "hindiComb"
-      ],
-      "stand": "-20 0 0"
+        "habitPlay"
+      ]
     },
     {
       "duration": 8000,
@@ -407,10 +94,8 @@
       },
       "audio": "evs-nur-good-habits-s06.mp3",
       "show": [
-        "wordFruits",
-        "hindiFruits"
-      ],
-      "stand": "1.25 0 -0.55"
+        "habitPlay"
+      ]
     },
     {
       "duration": 8000,
@@ -422,10 +107,8 @@
       },
       "audio": "evs-nur-good-habits-s07.mp3",
       "show": [
-        "wordMilk",
-        "hindiMilk"
-      ],
-      "stand": "1.25 0 -0.55"
+        "habitPlay"
+      ]
     },
     {
       "duration": 9500,
@@ -437,13 +120,8 @@
       },
       "audio": "evs-nur-good-habits-s08.mp3",
       "show": [
-        "wordNamaste",
-        "hindiNamaste",
-        "wordPlease",
-        "wordThank",
-        "wordYou"
-      ],
-      "stand": "-0.55 0 0"
+        "habitPlay"
+      ]
     }
   ]
 }

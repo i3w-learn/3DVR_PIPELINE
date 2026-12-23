@@ -32,8 +32,34 @@
  *          an animal does not talk over the sentence about it.
  *   tint   [red, green, blue]: how much of its own colours it is drawn with (1 is
  *          as it is): a young one, paler than its mother, from the one model.
+ *          Or { name: [red, green, blue] }: only the materials of those names
+ *          (a black cat made ginger, its eyes left as they are).
+ *   bend   { bone: [pitch, yaw, roll, size] }: degrees a bone of the model is
+ *          turned further than its clip turns it, about its own joint and in
+ *          the animal's own directions (as `pitch`, `yaw` and `roll` on the
+ *          path are): a cat filmed washing a paw with its head down, made to
+ *          lift its head and look at us. `size` (left out: 1) draws what
+ *          hangs from the bone that much bigger: a kitten's big head.
+ *   sway   { bone: [pitch, yaw, roll, every, lead] }: the bone swings that
+ *          many degrees to either side of where its clip (and `bend`) leave
+ *          it, there and back once every `every` seconds (`lead`: how many
+ *          seconds into a swing it begins). A tail that swishes and ears that
+ *          flick on a model that was given no movement of its own.
+ *   nod    { bone: [pitch, yaw, roll, from, to] }: the bone is turned that
+ *          many degrees further, little by little between seconds `from` and
+ *          `to` of the step, and stays so: a mother who lowers her head to
+ *          her young one when it has come to her. Or a list of such turns,
+ *          one after another, each added to those before it.
+ *   wash   { color, amount }: it is drawn part of the way to a plain colour
+ *          (`amount` 0 to 1), as a thing is on a page when it is not the one
+ *          being talked about: a bird named earlier, still in the tree, pale
+ *          against the page behind it.
+ *   plumage  a rim of light round it, a gloss on it, or a parakeet's green
+ *          coat: see plumage.js. A very large bird, close to the child.
  *   loop   [from, to]: after second `to` it goes back to second `from`, for a
  *          step that is held longer than the part lasts.
+ *   hide   names of pieces of the model that are not part of the thing and
+ *          are not drawn: the patch of ground a spinning top was modelled on.
  *   exact  true: it never goes past a place it is given (see below).
  *
  * More, for an animal that must move smoothly from step to step. A part that
@@ -90,6 +116,7 @@
  */
 
 import { lessonSeconds, stepSeconds } from '../builders/lesson-seconds.js';
+import { plumage } from './plumage.js';
 
 const DEG = Math.PI / 180;
 const clamp01 = (k) => (k < 0 ? 0 : k > 1 ? 1 : k);
@@ -277,6 +304,7 @@ AFRAME.registerComponent('perform', {
     this.score = JSON.parse(this.data);
     this.read = readPath(this.score);
     this.euler = new THREE.Euler(0, 0, 0, 'YXZ');
+    this.euler2 = new THREE.Euler(0, 0, 0, 'YXZ');
     this.whole = this.el.object3D.scale.clone();
     this.actions = null;
     /** For a move with a `stride`: how far the path goes (made when such a move is bound), and how far it has gone now. */
@@ -299,10 +327,55 @@ AFRAME.registerComponent('perform', {
     model.traverse((o) => { if (o.isSkinnedMesh) o.frustumCulled = false; });
 
     const { moves = {}, tint } = this.score;
+    for (const name of this.score.hide ?? []) { const part = model.getObjectByName(name); if (part) part.visible = false; }
     if (tint && !this.tinted) {
-      this.tinted = new THREE.Color().setRGB(...tint, THREE.LinearSRGBColorSpace);
-      model.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.color?.multiply(this.tinted); } });
+      this.tinted = true;
+      // One colour for the whole animal, or one for each of its materials by name (a material not named is left as it is).
+      const colour = (rgb) => rgb && new THREE.Color().setRGB(...rgb, THREE.LinearSRGBColorSpace);
+      const whole = Array.isArray(tint) ? colour(tint) : null;
+      model.traverse((o) => {
+        if (!o.isMesh) return;
+        const by = whole ?? colour(tint[o.material.name]);
+        if (!by) return;
+        o.material = o.material.clone();
+        o.material.color?.multiply(by);
+      });
     }
+    const { wash } = this.score;
+    if (wash && !this.washed) {
+      // Less of its own colour, and the page's colour added in its place, whatever light falls on it.
+      this.washed = true;
+      const amount = Math.min(1, Math.max(0, wash.amount ?? 0.4));
+      const page = new THREE.Color(wash.color ?? '#ffffff').multiplyScalar(amount);
+      const pale = (material) => {
+        const one = material.clone();
+        one.color?.multiplyScalar(1 - amount);
+        if (one.emissive) { one.emissive.copy(page); one.emissiveMap = null; one.emissiveIntensity = 1; }
+        return one;
+      };
+      model.traverse((o) => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(pale) : pale(o.material); });
+    }
+    const deep = (o) => { let n = 0; for (let p = o.parent; p; p = p.parent) n += 1; return n; };
+    const { bend = {}, sway = {}, nod = {} } = this.score;
+    const rad = (by) => by.slice(0, 3).map((d) => (d * Math.PI) / 180);
+    if (this.bentOn !== model) this.bent = [...new Set([...Object.keys(bend), ...Object.keys(sway), ...Object.keys(nod)])].flatMap((name) => {
+      // The loader takes the dots and brackets out of a bone's name ("head.x" is kept as "headx"): either way of writing it finds it.
+      const bone = model.getObjectByName(name) ?? model.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(name));
+      if (!bone) { console.warn(`[perform] ${this.el.id}: the model has no bone called "${name}"`); return []; }
+      const by = bend[name] ?? [0, 0, 0];
+      const turn = new THREE.Quaternion().setFromEuler(new THREE.Euler(...rad(by), 'YXZ'));
+      return [{
+        bone, turn, size: by[3] ?? 1, deep: deep(bone),
+        clip: bone.quaternion.clone(), left: new THREE.Quaternion(NaN, 0, 0, 1),
+        grown: bone.scale.clone(), big: new THREE.Vector3(NaN, 0, 0),
+        // A bone that swings or nods is turned afresh each moment: `still` is where `bend` alone leaves it.
+        ...(sway[name] || nod[name] ? { still: turn.clone() } : {}),
+        ...(sway[name] ? { sway: { by: rad(sway[name]), every: sway[name][3] ?? 2, lead: sway[name][4] ?? 0 } } : {}),
+        ...(nod[name] ? { nod: (Array.isArray(nod[name][0]) ? nod[name] : [nod[name]]).map((one) => ({ by: rad(one), from: one[3] ?? 0, to: one[4] ?? 1 })) } : {}),
+      }];
+    }).sort((a, b) => a.deep - b.deep);
+    this.bentOn = model;
+    this.hung = new THREE.Quaternion();
     const names = Object.keys(moves);
     if (!names.length) return;
     this.mixer = new THREE.AnimationMixer(model);
@@ -351,6 +424,11 @@ AFRAME.registerComponent('perform', {
     const o = this.el.object3D;
     if (!o.visible) return;
     const { score, read } = this;
+    // Put on once the model is here and everything else has dressed it (flex.js copies the material it finds).
+    if (score.plumage && !this.plumed && this.el.getObject3D('mesh')) {
+      this.plumed = true;
+      this.el.getObject3D('mesh').traverse((m) => { if (m.isMesh) m.material = Array.isArray(m.material) ? m.material.map((one) => plumage(one, score.plumage)) : plumage(m.material, score.plumage); });
+    }
     const step = score.clock === 'lesson' ? lessonSeconds() : stepSeconds();
     const t = partSecond(score.loop, step);
 
@@ -379,7 +457,8 @@ AFRAME.registerComponent('perform', {
     }
 
     // What its own body is doing.
-    if (!this.actions) return;
+    this.second = t;
+    if (!this.actions) { this.bend(); return; }
     if (this.walk) this.far = (score.walked ?? 0) + walkedAt(this.walk, step);
     const { play } = score;
     let now = 0;
@@ -390,6 +469,38 @@ AFRAME.registerComponent('perform', {
     if (melt < 1) this.pose(before.move, t - before.t, 1 - melt);
     this.pose(turn.move, t - turn.t, melt);
     this.mixer.update(0);
+    this.bend();
+  },
+
+  /**
+   * Turn each bent bone on from where its clip has put it, the bones nearest the body first.
+   * The clip only writes to a bone when its pose changes, so a bone found as it was left is
+   * not turned twice. The turn is in the animal's directions and the bone hangs from bones
+   * that are turned themselves, so it is carried into the bone's own.
+   */
+  bend() {
+    for (const b of this.bent ?? []) {
+      if (b.still) {
+        // Swinging, or nodding: where `bend` leaves it, and then so much further at this second.
+        const t = this.second ?? 0;
+        const swing = b.sway ? Math.sin(((t + b.sway.lead) / b.sway.every) * Math.PI * 2) : 0;
+        const by = [0, 1, 2].map((k) => (b.sway?.by[k] ?? 0) * swing);
+        for (const one of b.nod ?? []) {
+          const down = smooth((t - one.from) / Math.max(0.001, one.to - one.from));
+          for (const k of [0, 1, 2]) by[k] += one.by[k] * down;
+        }
+        b.turn.setFromEuler(this.euler2.set(by[0], by[1], by[2], 'YXZ')).multiply(b.still);
+      }
+      if (!b.bone.quaternion.equals(b.left)) b.clip.copy(b.bone.quaternion);
+      const hung = this.hung.identity();
+      for (let p = b.bone.parent; p && p !== this.el.object3D; p = p.parent) hung.premultiply(p.quaternion);
+      b.bone.quaternion.copy(hung).invert().multiply(b.turn).multiply(hung).multiply(b.clip);
+      b.left.copy(b.bone.quaternion);
+      if (b.size === 1) continue;
+      if (!b.bone.scale.equals(b.big)) b.grown.copy(b.bone.scale);
+      b.bone.scale.copy(b.grown).multiplyScalar(b.size);
+      b.big.copy(b.bone.scale);
+    }
   },
 
   remove() {

@@ -2,209 +2,8 @@
   "id": "gk-lkg-desert-snow-animals",
   "template": "identify",
   "stage": "desertsnow",
-  "notes": "Animals of the hot desert and of the cold snow. \"Hello kids!\" in a Thar desert of golden dunes, acacias and prickly pear; then one desert animal at a time doing what the voice says: the camel walks in on its long legs, the desert fox trots up and sniffs about, the lizard dashes over the hot sand, the snake lifts its hood by its rock. Then the view goes dark and the child is in the snow (600 m off: lesson things shown only on those steps): the polar bear plods along the frozen shore, the penguin waddles to the edge and dives in, the yak swings its shaggy head, the snow leopard watches from its rock, the mountain goat hops up the boulders. The last step says some animals live in the heat and some in the cold. Every movement runs on the lesson's clock (app/src/behaviours/perform.js). Words, layout and the stage all come from tools/build/desertsnow.js: change them there.",
-  "budget": {
-    "triangles": 560000,
-    "drawCalls": 190,
-    "distinctProps": 6,
-    "why": "Two places in one lesson. Every animal of every step is placed, and the whole snow place too (its floor, four mountain ranges, firs, ice and rocks), but a step shows one place and one animal; the checker counts them all at once, and twice over because both places have sun shadows. The most on show at once is the snow place with the polar bear and the penguin. The desert needs acacias, prickly pear and rocks (three models) and the snow place its own: a desert that is only sand is a beach. Measured in the browser while playing, no step draws more than 148,000 triangles (the hello step with the camel) or 80 draw calls."
-  },
+  "notes": "Animals of the hot desert and of the cold snow, on a plain page with one ribbon of ground along the bottom (sheet topic \"Animals of snow and desert\"). The child is not moved. Everything but the names is drawn by `snowsand` (app/src/builders/snowsand.js), and each animal does what its sentence says while it is said: step 1, the hot sun comes up over the golden dune and the four desert animals look over it; step 2, the camel walks a long slow way across, past a dry bowl, and does not stop; step 3, the desert fox sleeps in the shade of the rock, night comes with a moon and stars, and it wakes with its big ears up and trots out; step 4, the lizard dashes over the hot sand in quick bursts, lifting its feet; step 5, the snake slides into the cool shade under the rock and peeps out; step 6, the sand slides away and the snow slides in, the sun turns pale and shivers in a woolly cap, and the five snow animals look out; step 7, the polar bear's thick fur fluffs up, snow lands on it and it glows warm; step 8, the penguin flaps and cannot fly, then dives into the water and swims fast; step 9, the yak stands on the slope in the falling snow with its long hair swaying; step 10, the snow leopard leaps up the crag and sits high on top; step 11, the mountain goat climbs the crag in three sure hops; step 12, the page is cut in two, the desert and its four animals on the left and the snow and its five on the right, each lit as its sentence is said. No desert animal is ever in the snow and no snow animal in the desert. Each step has one name in one place: the word in solid letters with its Hindi on a card under it. Words, names and the stage all come from tools/build/desertsnow.js: change them there.",
   "objects": [
-    {
-      "id": "snowFloor",
-      "build": "snowfloor",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "radius": 150,
-        "lift": 0.04,
-        "sky": 0.3,
-        "color": "#c9d5e3"
-      },
-      "position": "600 0 0"
-    },
-    {
-      "id": "snowRange1",
-      "model": "realrange",
-      "contact": false,
-      "castShadow": false,
-      "position": "600 -0.3 -88",
-      "rotation": "0 90 0",
-      "scale": "0.3 1 0.3"
-    },
-    {
-      "id": "snowRange2",
-      "model": "realrange",
-      "contact": false,
-      "castShadow": false,
-      "position": "689.9 -0.3 3.1",
-      "rotation": "0 182 0",
-      "scale": "0.3 1 0.3"
-    },
-    {
-      "id": "snowRange3",
-      "model": "realrange",
-      "contact": false,
-      "castShadow": false,
-      "position": "603 -0.3 85.9",
-      "rotation": "0 268 0",
-      "scale": "0.3 1 0.3"
-    },
-    {
-      "id": "snowRange4",
-      "model": "realrange",
-      "contact": false,
-      "castShadow": false,
-      "position": "508.1 -0.3 3.2",
-      "rotation": "0 358 0",
-      "scale": "0.3 1 0.3"
-    },
-    {
-      "id": "snowPeak",
-      "model": "realpeak",
-      "contact": false,
-      "castShadow": false,
-      "position": "628 -0.5 -70",
-      "rotation": "0 30 0",
-      "scale": "0.55 0.8 0.55"
-    },
-    {
-      "id": "snowFir1",
-      "model": "realfir",
-      "contact": true,
-      "castShadow": true,
-      "position": "611 0 -15",
-      "rotation": "0 47 0",
-      "scale": "1 1 1"
-    },
-    {
-      "id": "snowFir2",
-      "model": "realfir",
-      "contact": true,
-      "castShadow": true,
-      "position": "615.5 0 -8",
-      "rotation": "0 94 0",
-      "scale": "0.85 0.85 0.85"
-    },
-    {
-      "id": "snowFir3",
-      "model": "realfir",
-      "contact": true,
-      "castShadow": true,
-      "position": "613 0 3",
-      "rotation": "0 141 0",
-      "scale": "0.95 0.95 0.95"
-    },
-    {
-      "id": "snowFir4",
-      "model": "realfir",
-      "contact": true,
-      "castShadow": true,
-      "position": "588 0 6",
-      "rotation": "0 188 0",
-      "scale": "0.9 0.9 0.9"
-    },
-    {
-      "id": "snowFir5",
-      "model": "realfir",
-      "contact": true,
-      "castShadow": false,
-      "position": "619 0 -20",
-      "rotation": "0 235 0",
-      "scale": "1.1 1.1 1.1"
-    },
-    {
-      "id": "snowFir6",
-      "model": "realfir",
-      "contact": true,
-      "castShadow": false,
-      "position": "583 0 -3",
-      "rotation": "0 282 0",
-      "scale": "1 1 1"
-    },
-    {
-      "id": "snowSea",
-      "build": "waterbody",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "shape": "pond",
-        "radius": 6.5,
-        "stretch": 2.2,
-        "color": "#0f4e78",
-        "mud": "#e6f4fb",
-        "rim": 0.5,
-        "trees": 1.2,
-        "flow": 0.06
-      },
-      "position": "596.6 0.03 -16"
-    },
-    {
-      "id": "snowIce",
-      "build": "icebergs",
-      "contact": false,
-      "params": {
-        "seed": 5,
-        "pieces": "-7.6 0 -8.6 1.6 0.9 1.3 20 b, -9.0 0 -9.8 1.2 1.4 1 70 b, 1.6 0 -9.4 1.3 0.6 1.1 40 b, -6.4 0.03 -17.6 2.4 0.2 1.8 30 f, 0.2 0.03 -18.6 2.8 0.22 2 80 f, -14 0 -27 11 3.2 7 12 b, -6 0 -30 8 7.5 6 60 b, 2 0 -29 9 3 6 120 b, -22 0 -18 8 4.6 6 80 b"
-      },
-      "position": "600 0 0"
-    },
-    {
-      "id": "snowCliff",
-      "model": "realcliff",
-      "contact": true,
-      "position": "607.8 0 -11",
-      "rotation": "0 200 0",
-      "scale": "1.3 1.3 1.3"
-    },
-    {
-      "id": "snowStone1",
-      "model": "realboulder",
-      "contact": true,
-      "position": "600.9 0 -5",
-      "rotation": "0 10 0",
-      "scale": "1.3 1.3 1.3"
-    },
-    {
-      "id": "snowStone2",
-      "model": "realboulder",
-      "contact": true,
-      "position": "601.9 0 -5.8",
-      "rotation": "0 80 0",
-      "scale": "2.1 2.1 2.1"
-    },
-    {
-      "id": "snowStone3",
-      "model": "realboulder",
-      "contact": true,
-      "position": "603.1 0 -6.6",
-      "rotation": "0 140 0",
-      "scale": "3.0 3.0 3.0"
-    },
-    {
-      "id": "snowDrifts",
-      "build": "drifts",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "count": 20,
-        "inner": 7,
-        "outer": 32
-      },
-      "position": "600 0.04 10"
-    },
-    {
-      "id": "snowFlakes",
-      "build": "snowfall",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "count": 280,
-        "radius": 10,
-        "speed": 0.4
-      },
-      "position": "600 0 -7"
-    },
     {
       "id": "wordDesert",
       "build": "letter3d",
@@ -212,15 +11,15 @@
       "castShadow": false,
       "params": {
         "char": "DESERT",
-        "height": 0.62,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c2410c",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#d9480f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.35 -7.2"
+      "position": "0 2.76 -3.3"
     },
     {
       "id": "hindiDesert",
@@ -229,35 +28,11 @@
       "castShadow": false,
       "params": {
         "char": "रेगिस्तान",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "0 2.55 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
-    },
-    {
-      "id": "camel",
-      "model": "realcamel",
-      "position": "-4.8 0 -8.2",
-      "scale": "1.079 1.079 1.079",
-      "contact": false,
-      "perform": {
-        "nose": 180,
-        "moves": {
-          "walk": {"clip": "Armature|WalkCycle", "speed": 1.05},
-          "chew": {"clip": "Armature|Idle_01", "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "walk"},
-          {"t": 3.4, "move": "chew", "fade": 0.5}
-        ],
-        "path": [
-          {"t": 0, "at": [-4.8, 0, -8.2]},
-          {"t": 2.2, "at": [-1.2, 0, -6.2]},
-          {"t": 3.6, "at": [0.4, 0, -5.8], "yaw": 276, "stop": true},
-          {"t": 30, "at": [0.4, 0, -5.8], "yaw": 276, "stop": true}
-        ]
-      }
     },
     {
       "id": "wordCamel",
@@ -266,15 +41,15 @@
       "castShadow": false,
       "params": {
         "char": "CAMEL",
-        "height": 0.62,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#b45309",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#d9480f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.35 -7.2"
+      "position": "0 2.76 -3.3"
     },
     {
       "id": "hindiCamel",
@@ -282,11 +57,11 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "ऊंट",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "char": "ऊँट",
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "0 2.55 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
     },
     {
@@ -296,15 +71,15 @@
       "castShadow": false,
       "params": {
         "char": "DESERT",
-        "height": 0.62,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c2410c",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#d9480f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.025 2.75 -7.2"
+      "position": "-0.413 2.76 -3.3"
     },
     {
       "id": "wordFox2",
@@ -313,15 +88,15 @@
       "castShadow": false,
       "params": {
         "char": "FOX",
-        "height": 0.62,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c2410c",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#d9480f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.862 2.75 -7.2"
+      "position": "0.751 2.76 -3.3"
     },
     {
       "id": "hindiFox",
@@ -330,36 +105,11 @@
       "castShadow": false,
       "params": {
         "char": "लोमड़ी",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "0 1.95 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
-    },
-    {
-      "id": "fox",
-      "model": "realfox",
-      "position": "4.2 0 -7.4",
-      "scale": "1.875 1.875 1.875",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "trot": {"clip": "Loco_Walk", "speed": 1.5},
-          "look": {"clip": "A3_Stand_Idle_01", "speed": 1},
-          "sniff": {"clip": "A2_Stand_Eating_01", "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "trot"},
-          {"t": 2.8, "move": "look", "fade": 0.3},
-          {"t": 7.8, "move": "sniff", "fade": 0.4}
-        ],
-        "path": [
-          {"t": 0, "at": [4.2, 0, -7.4]},
-          {"t": 2.4, "at": [0.4, 0, -5.4]},
-          {"t": 3, "at": [0, 0, -5.2], "yaw": -70, "stop": true},
-          {"t": 30, "at": [0, 0, -5.2], "yaw": -70, "stop": true}
-        ]
-      }
     },
     {
       "id": "wordLizard",
@@ -368,15 +118,15 @@
       "castShadow": false,
       "params": {
         "char": "LIZARD",
-        "height": 0.62,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#15803d",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#d9480f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.55 -7.2"
+      "position": "0 2.76 -3.3"
     },
     {
       "id": "hindiLizard",
@@ -385,45 +135,11 @@
       "castShadow": false,
       "params": {
         "char": "छिपकली",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "0 1.75 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
-    },
-    {
-      "id": "lizard",
-      "model": "reallizard",
-      "position": "-2.6 0 -3.7",
-      "scale": "6 6 6",
-      "contact": false,
-      "perform": {
-        "loop": [0, 9],
-        "moves": {
-          "dash": {"clip": "Armature|WALK.002", "speed": 2.6},
-          "rest": {"clip": "Armature|idle", "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "rest"},
-          {"t": 0.8, "move": "dash", "fade": 0.1},
-          {"t": 1.6, "move": "rest", "fade": 0.1},
-          {"t": 3.4, "move": "dash", "fade": 0.1},
-          {"t": 4.2, "move": "rest", "fade": 0.1},
-          {"t": 5.9, "move": "dash", "fade": 0.1},
-          {"t": 8.4, "move": "rest", "fade": 0.1}
-        ],
-        "path": [
-          {"t": 0, "at": [-2.6, 0, -3.7], "yaw": 70, "stop": true},
-          {"t": 0.8, "at": [-2.6, 0, -3.7], "yaw": 70, "stop": true},
-          {"t": 1.6, "at": [-0.4, 0, -3], "yaw": 80, "stop": true},
-          {"t": 3.4, "at": [-0.4, 0, -3], "yaw": 80, "stop": true},
-          {"t": 4.2, "at": [1.9, 0, -3.7], "yaw": 110, "stop": true},
-          {"t": 5.8, "at": [1.9, 0, -3.7], "yaw": 200, "stop": true},
-          {"t": 7.3, "at": [-1, 0, -4.5], "yaw": 255, "stop": true},
-          {"t": 8.4, "at": [-2.6, 0, -3.7], "yaw": 430, "stop": true},
-          {"t": 9, "at": [-2.6, 0, -3.7], "yaw": 430, "stop": true}
-        ]
-      }
     },
     {
       "id": "wordSnake",
@@ -432,15 +148,15 @@
       "castShadow": false,
       "params": {
         "char": "SNAKE",
-        "height": 0.62,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#7c2d12",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#d9480f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.75 -7.2"
+      "position": "0 2.76 -3.3"
     },
     {
       "id": "hindiSnake",
@@ -449,40 +165,11 @@
       "castShadow": false,
       "params": {
         "char": "साँप",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "0 1.95 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
-    },
-    {
-      "id": "snake",
-      "model": "realcobra",
-      "position": "0.3 0 -3.9",
-      "scale": "2.059 2.059 2.059",
-      "contact": false,
-      "perform": {
-        "path": [
-          {"t": 0, "at": [0.3, 0, -3.9], "yaw": 12, "stop": true}
-        ]
-      },
-      "flex": {
-        "kind": "hood",
-        "from": 0.1,
-        "to": 0.46,
-        "at": "-0.08 0.2",
-        "amount": 0.035,
-        "period": 4.6,
-        "looks": "0 0.2, 2.2 0.3, 3.4 1, 11.5 0.85",
-        "tint": "1.7 1.5 1.25"
-      }
-    },
-    {
-      "id": "snakeRock",
-      "model": "realboulder",
-      "position": "-1 0 -4.7",
-      "rotation": "0 30 0",
-      "scale": "1.6 1.6 1.6"
     },
     {
       "id": "wordSnow",
@@ -491,15 +178,15 @@
       "castShadow": false,
       "params": {
         "char": "SNOW",
-        "height": 0.62,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1d4ed8",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#1d5fd0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "600 3.35 -7.2"
+      "position": "0 2.76 -3.3"
     },
     {
       "id": "hindiSnow",
@@ -508,75 +195,11 @@
       "castShadow": false,
       "params": {
         "char": "बर्फ़",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "600 2.55 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
-    },
-    {
-      "id": "polarBear",
-      "model": "realpolarbear",
-      "position": "595.2 0 -5.6",
-      "scale": "1.013 1.013 1.013",
-      "contact": false,
-      "perform": {
-        "loop": [0, 16],
-        "moves": {
-          "walk": {"clip": "Walk", "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "walk"}
-        ],
-        "path": [
-          {"t": 0, "at": [595.2, 0, -5.6]},
-          {"t": 3.2, "at": [597.6, 0, -4.7]},
-          {"t": 5.6, "at": [599.5, 0, -5.3]},
-          {"t": 8.2, "at": [599, 0, -7.5]},
-          {"t": 11.2, "at": [596.5, 0, -8]},
-          {"t": 13.8, "at": [594.5, 0, -7]},
-          {"t": 16, "at": [595.2, 0, -5.6]}
-        ]
-      }
-    },
-    {
-      "id": "penguin",
-      "model": "realpenguin",
-      "position": "599.6 0 -4.8",
-      "scale": "1.958 1.958 1.958",
-      "contact": false,
-      "perform": {
-        "loop": [0, 15],
-        "moves": {
-          "walk": {"clip": "Walk", "speed": 1.25},
-          "stand": {"clip": "Idle", "speed": 1},
-          "flap": {"clip": "Shake", "from": 0.62, "to": 1.34, "speed": 2.4, "back": true},
-          "swim": {"clip": "Penguin swim", "speed": 1.25}
-        },
-        "play": [
-          {"t": 0, "move": "walk"},
-          {"t": 1.8, "move": "flap", "fade": 0.15},
-          {"t": 5.3, "move": "walk", "fade": 0.2},
-          {"t": 7.5, "move": "swim", "fade": 0.25},
-          {"t": 12.8, "move": "walk", "fade": 0.3}
-        ],
-        "path": [
-          {"t": 0, "at": [599.6, 0, -4.8], "yaw": 200},
-          {"t": 1.8, "at": [599, 0, -5.6], "yaw": 210, "stop": true},
-          {"t": 2.4, "at": [599, 0, -5.6], "yaw": 180, "stop": true, "arc": 0.12},
-          {"t": 5.2, "at": [599, 0, -5.6], "yaw": 180, "stop": true},
-          {"t": 6.2, "at": [598.7, 0, -7.6], "yaw": 195},
-          {"t": 7.4, "at": [598.4, 0, -9.3], "yaw": 205, "stop": true, "arc": 0.3},
-          {"t": 7.9, "at": [598, -0.24, -10.6], "yaw": 205, "pitch": 40},
-          {"t": 8.6, "at": [597.2, -0.34, -11.6], "yaw": 200, "pitch": 4},
-          {"t": 9.6, "at": [595.4, -0.24, -12.6], "yaw": 235},
-          {"t": 10.6, "at": [595, -0.24, -13.6], "yaw": 320},
-          {"t": 11.4, "at": [597, -0.24, -13.4], "yaw": 420},
-          {"t": 12.2, "at": [599, -0.24, -11.6], "yaw": 520, "arc": 0.4},
-          {"t": 13, "at": [599.4, 0, -9.2], "yaw": 520, "stop": true},
-          {"t": 15, "at": [599.6, 0, -4.8], "yaw": 560}
-        ]
-      }
     },
     {
       "id": "wordPolarbear1",
@@ -585,15 +208,15 @@
       "castShadow": false,
       "params": {
         "char": "POLAR",
-        "height": 0.6,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#0e7490",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#1d5fd0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "598.711 3.35 -7.2"
+      "position": "-0.537 2.76 -3.3"
     },
     {
       "id": "wordPolarbear2",
@@ -602,15 +225,15 @@
       "castShadow": false,
       "params": {
         "char": "BEAR",
-        "height": 0.6,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#0e7490",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#1d5fd0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "601.635 3.35 -7.2"
+      "position": "0.681 2.76 -3.3"
     },
     {
       "id": "hindiPolarbear",
@@ -619,10 +242,10 @@
       "castShadow": false,
       "params": {
         "char": "ध्रुवीय भालू",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "600 2.55 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
     },
     {
@@ -632,15 +255,15 @@
       "castShadow": false,
       "params": {
         "char": "PENGUIN",
-        "height": 0.62,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1e3a8a",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#1d5fd0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "600 2.85 -7.2"
+      "position": "0 2.76 -3.3"
     },
     {
       "id": "hindiPenguin",
@@ -649,10 +272,10 @@
       "castShadow": false,
       "params": {
         "char": "पेंगुइन",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "600 2.05 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
     },
     {
@@ -662,15 +285,15 @@
       "castShadow": false,
       "params": {
         "char": "YAK",
-        "height": 0.62,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#6d28d9",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#1d5fd0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "600 3.35 -7.2"
+      "position": "0 2.76 -3.3"
     },
     {
       "id": "hindiYak",
@@ -679,27 +302,11 @@
       "castShadow": false,
       "params": {
         "char": "याक",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "600 2.55 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
-    },
-    {
-      "id": "yak",
-      "model": "realyak2",
-      "position": "599.4 0 -6.2",
-      "scale": "1.139 1.139 1.139",
-      "contact": false,
-      "perform": {
-        "loop": [0, 12],
-        "path": [
-          {"t": 0, "at": [599.4, 0, -6.2], "yaw": 78, "stop": true},
-          {"t": 4, "at": [599.4, 0, -6.2], "yaw": 96, "stop": true},
-          {"t": 8, "at": [599.4, 0, -6.2], "yaw": 70, "stop": true},
-          {"t": 12, "at": [599.4, 0, -6.2], "yaw": 78, "stop": true}
-        ]
-      }
     },
     {
       "id": "wordSnowleopard1",
@@ -708,15 +315,15 @@
       "castShadow": false,
       "params": {
         "char": "SNOW",
-        "height": 0.46,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#0f766e",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#1d5fd0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "598.254 3.35 -7.2"
+      "position": "-0.949 2.76 -3.3"
     },
     {
       "id": "wordSnowleopard2",
@@ -725,15 +332,15 @@
       "castShadow": false,
       "params": {
         "char": "LEOPARD",
-        "height": 0.46,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#0f766e",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#1d5fd0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "601.149 3.35 -7.2"
+      "position": "0.624 2.76 -3.3"
     },
     {
       "id": "hindiSnowleopard",
@@ -742,27 +349,11 @@
       "castShadow": false,
       "params": {
         "char": "हिम तेंदुआ",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "600 2.55 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
-    },
-    {
-      "id": "snowLeopard",
-      "model": "realsnowleopard",
-      "position": "599.4 -0.4 -4.9",
-      "scale": "1.893 1.893 1.893",
-      "contact": false,
-      "perform": {
-        "loop": [0, 12],
-        "path": [
-          {"t": 0, "at": [599.4, -0.4, -4.9], "yaw": -28, "stop": true},
-          {"t": 4, "at": [599.4, -0.4, -4.9], "yaw": -12, "stop": true},
-          {"t": 8, "at": [599.4, -0.4, -4.9], "yaw": -40, "stop": true},
-          {"t": 12, "at": [599.4, -0.4, -4.9], "yaw": -28, "stop": true}
-        ]
-      }
     },
     {
       "id": "wordGoat1",
@@ -771,15 +362,15 @@
       "castShadow": false,
       "params": {
         "char": "MOUNTAIN",
-        "height": 0.4,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#9a3412",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#1d5fd0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "598.577 3.35 -7.2"
+      "position": "-0.577 2.76 -3.3"
     },
     {
       "id": "wordGoat2",
@@ -788,15 +379,15 @@
       "castShadow": false,
       "params": {
         "char": "GOAT",
-        "height": 0.4,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#9a3412",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#1d5fd0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "601.408 3.35 -7.2"
+      "position": "1.193 2.76 -3.3"
     },
     {
       "id": "hindiGoat",
@@ -805,41 +396,11 @@
       "castShadow": false,
       "params": {
         "char": "पहाड़ी बकरी",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "599.5 2.55 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
-    },
-    {
-      "id": "goat",
-      "model": "realgoat",
-      "position": "598.6 0 -4.2",
-      "scale": "1.61 1.61 1.61",
-      "contact": false,
-      "perform": {
-        "loop": [0, 12],
-        "moves": {
-          "walk": {"clip": "Armature|walk", "speed": 1.2},
-          "stand": {"clip": "Armature|idle", "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "walk"},
-          {"t": 1.4, "move": "stand", "fade": 0.15}
-        ],
-        "path": [
-          {"t": 0, "at": [598.6, 0, -4.2], "yaw": 60},
-          {"t": 1.4, "at": [600, 0, -4.6], "stop": true},
-          {"t": 2.2, "at": [600.9, 0.76, -5], "stop": true, "arc": 0.35},
-          {"t": 3.6, "at": [600.9, 0.76, -5], "yaw": 70, "stop": true},
-          {"t": 4.4, "at": [601.9, 1.24, -5.8], "stop": true, "arc": 0.45},
-          {"t": 5.8, "at": [601.9, 1.24, -5.8], "yaw": 60, "stop": true},
-          {"t": 6.6, "at": [603.1, 1.78, -6.6], "stop": true, "arc": 0.5},
-          {"t": 9.8, "at": [603.1, 1.78, -6.6], "yaw": -40, "stop": true},
-          {"t": 11, "at": [603.1, 1.78, -6.6], "yaw": -100, "stop": true},
-          {"t": 12, "at": [603.1, 1.78, -6.6], "yaw": -100, "stop": true}
-        ]
-      }
     },
     {
       "id": "wordBye1",
@@ -848,15 +409,15 @@
       "castShadow": false,
       "params": {
         "char": "HOT",
-        "height": 0.49,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1d4ed8",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#d9480f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "597.968 3.35 -7.2"
+      "position": "-1.037 2.76 -3.3"
     },
     {
       "id": "wordBye2",
@@ -865,15 +426,15 @@
       "castShadow": false,
       "params": {
         "char": "AND",
-        "height": 0.49,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1d4ed8",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#5b6472",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "599.745 3.35 -7.2"
+      "position": "-0.13 2.76 -3.3"
     },
     {
       "id": "wordBye3",
@@ -882,15 +443,15 @@
       "castShadow": false,
       "params": {
         "char": "COLD",
-        "height": 0.49,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1d4ed8",
-        "float": true,
+        "height": 0.25,
+        "depth": 0.075,
+        "drop": 0.4,
+        "color": "#1d5fd0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "601.776 3.35 -7.2"
+      "position": "0.906 2.76 -3.3"
     },
     {
       "id": "hindiBye",
@@ -899,10 +460,10 @@
       "castShadow": false,
       "params": {
         "char": "गरम और ठंडा",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.32,
+        "card": "#fffaf0"
       },
-      "position": "600 2.55 -7.2",
+      "position": "0 2.37 -3.3",
       "arrive": "pop"
     }
   ],
@@ -916,11 +477,9 @@
         "or": "ନମସ୍କାର ପିଲାମାନେ! ଏହା ଏକ ଗରମ ମରୁଭୂମି। ଚାଲ, ଏଠାରେ ରହୁଥିବା ପଶୁମାନଙ୍କୁ ଭେଟିବା।"
       },
       "audio": "gk-lkg-desert-snow-animals-s01.mp3",
-      "stand": "0 0 0",
       "show": [
         "wordDesert",
-        "hindiDesert",
-        "camel"
+        "hindiDesert"
       ]
     },
     {
@@ -932,11 +491,9 @@
         "or": "ଏହା ଓଟ। ଏହା ପାଣି ନ ପିଇ ଅନେକ ଦିନ ଚାଲିପାରେ।"
       },
       "audio": "gk-lkg-desert-snow-animals-s02.mp3",
-      "stand": "0 0 0",
       "show": [
         "wordCamel",
-        "hindiCamel",
-        "camel"
+        "hindiCamel"
       ]
     },
     {
@@ -948,12 +505,10 @@
         "or": "ଏହା ମରୁଭୂମିର ଠେକୁଆ। ଏହା ଦିନରେ ଶୋଏ ଏବଂ ରାତିରେ ବାହାରକୁ ଆସେ।"
       },
       "audio": "gk-lkg-desert-snow-animals-s03.mp3",
-      "stand": "0 0 0",
       "show": [
         "wordFox1",
         "wordFox2",
-        "hindiFox",
-        "fox"
+        "hindiFox"
       ]
     },
     {
@@ -965,11 +520,9 @@
         "or": "ଏହା ଝିଟିପିଟି। ଏହା ଗରମ ବାଲି ଉପରେ ବହୁତ ଜୋରରେ ଦୌଡ଼େ।"
       },
       "audio": "gk-lkg-desert-snow-animals-s04.mp3",
-      "stand": "0 0 0",
       "show": [
         "wordLizard",
-        "hindiLizard",
-        "lizard"
+        "hindiLizard"
       ]
     },
     {
@@ -981,12 +534,9 @@
         "or": "ଏହା ସାପ। ଥଣ୍ଡା ରହିବା ପାଇଁ ଏହା ପଥର ପାଖରେ ଲୁଚେ।"
       },
       "audio": "gk-lkg-desert-snow-animals-s05.mp3",
-      "stand": "0 0 0",
       "show": [
         "wordSnake",
-        "hindiSnake",
-        "snake",
-        "snakeRock"
+        "hindiSnake"
       ]
     },
     {
@@ -998,32 +548,9 @@
         "or": "ଏବେ ଆମେ ଥଣ୍ଡା ବରଫରେ ଅଛୁ। ବ୍ରର୍! ଚାଲ, ଏଠାରେ ରହୁଥିବା ପଶୁମାନଙ୍କୁ ଭେଟିବା।"
       },
       "audio": "gk-lkg-desert-snow-animals-s06.mp3",
-      "stand": "600 0 0",
       "show": [
-        "snowFloor",
-        "snowRange1",
-        "snowRange2",
-        "snowRange3",
-        "snowRange4",
-        "snowPeak",
-        "snowFir1",
-        "snowFir2",
-        "snowFir3",
-        "snowFir4",
-        "snowFir5",
-        "snowFir6",
-        "snowSea",
-        "snowIce",
-        "snowCliff",
-        "snowStone1",
-        "snowStone2",
-        "snowStone3",
-        "snowDrifts",
-        "snowFlakes",
         "wordSnow",
-        "hindiSnow",
-        "polarBear",
-        "penguin"
+        "hindiSnow"
       ]
     },
     {
@@ -1035,32 +562,10 @@
         "or": "ଏହା ଧଳା ଭାଲୁ। ଏହାର ଘନ ଧଳା ଲୋମ ଏହାକୁ ଗରମ ରଖେ।"
       },
       "audio": "gk-lkg-desert-snow-animals-s07.mp3",
-      "stand": "600 0 0",
       "show": [
-        "snowFloor",
-        "snowRange1",
-        "snowRange2",
-        "snowRange3",
-        "snowRange4",
-        "snowPeak",
-        "snowFir1",
-        "snowFir2",
-        "snowFir3",
-        "snowFir4",
-        "snowFir5",
-        "snowFir6",
-        "snowSea",
-        "snowIce",
-        "snowCliff",
-        "snowStone1",
-        "snowStone2",
-        "snowStone3",
-        "snowDrifts",
-        "snowFlakes",
         "wordPolarbear1",
         "wordPolarbear2",
-        "hindiPolarbear",
-        "polarBear"
+        "hindiPolarbear"
       ]
     },
     {
@@ -1072,31 +577,9 @@
         "or": "ଏହା ପେଙ୍ଗୁଇନ। ଏହା ଉଡ଼ି ପାରେ ନାହିଁ, କିନ୍ତୁ ବହୁତ ଭଲ ପହଁରେ।"
       },
       "audio": "gk-lkg-desert-snow-animals-s08.mp3",
-      "stand": "600 0 0",
       "show": [
-        "snowFloor",
-        "snowRange1",
-        "snowRange2",
-        "snowRange3",
-        "snowRange4",
-        "snowPeak",
-        "snowFir1",
-        "snowFir2",
-        "snowFir3",
-        "snowFir4",
-        "snowFir5",
-        "snowFir6",
-        "snowSea",
-        "snowIce",
-        "snowCliff",
-        "snowStone1",
-        "snowStone2",
-        "snowStone3",
-        "snowDrifts",
-        "snowFlakes",
         "wordPenguin",
-        "hindiPenguin",
-        "penguin"
+        "hindiPenguin"
       ]
     },
     {
@@ -1108,31 +591,9 @@
         "or": "ଏହା ୟାକ। ଏହାର ଲମ୍ବା କେଶ ଏହାକୁ ପାହାଡ଼ରେ ଗରମ ରଖେ।"
       },
       "audio": "gk-lkg-desert-snow-animals-s09.mp3",
-      "stand": "600 0 0",
       "show": [
-        "snowFloor",
-        "snowRange1",
-        "snowRange2",
-        "snowRange3",
-        "snowRange4",
-        "snowPeak",
-        "snowFir1",
-        "snowFir2",
-        "snowFir3",
-        "snowFir4",
-        "snowFir5",
-        "snowFir6",
-        "snowSea",
-        "snowIce",
-        "snowCliff",
-        "snowStone1",
-        "snowStone2",
-        "snowStone3",
-        "snowDrifts",
-        "snowFlakes",
         "wordYak",
-        "hindiYak",
-        "yak"
+        "hindiYak"
       ]
     },
     {
@@ -1144,32 +605,10 @@
         "or": "ଏହା ହିମ ଚିତାବାଘ। ଏହା ଉଚ୍ଚ ବରଫ ପାହାଡ଼ରେ ରହେ।"
       },
       "audio": "gk-lkg-desert-snow-animals-s10.mp3",
-      "stand": "600 0 0",
       "show": [
-        "snowFloor",
-        "snowRange1",
-        "snowRange2",
-        "snowRange3",
-        "snowRange4",
-        "snowPeak",
-        "snowFir1",
-        "snowFir2",
-        "snowFir3",
-        "snowFir4",
-        "snowFir5",
-        "snowFir6",
-        "snowSea",
-        "snowIce",
-        "snowCliff",
-        "snowStone1",
-        "snowStone2",
-        "snowStone3",
-        "snowDrifts",
-        "snowFlakes",
         "wordSnowleopard1",
         "wordSnowleopard2",
-        "hindiSnowleopard",
-        "snowLeopard"
+        "hindiSnowleopard"
       ]
     },
     {
@@ -1181,32 +620,10 @@
         "or": "ଏହା ପାହାଡ଼ି ଛେଳି। ଏହା ଖାଡ଼ା ପଥର ଉପରକୁ ଚଢ଼େ।"
       },
       "audio": "gk-lkg-desert-snow-animals-s11.mp3",
-      "stand": "600 0 0",
       "show": [
-        "snowFloor",
-        "snowRange1",
-        "snowRange2",
-        "snowRange3",
-        "snowRange4",
-        "snowPeak",
-        "snowFir1",
-        "snowFir2",
-        "snowFir3",
-        "snowFir4",
-        "snowFir5",
-        "snowFir6",
-        "snowSea",
-        "snowIce",
-        "snowCliff",
-        "snowStone1",
-        "snowStone2",
-        "snowStone3",
-        "snowDrifts",
-        "snowFlakes",
         "wordGoat1",
         "wordGoat2",
-        "hindiGoat",
-        "goat"
+        "hindiGoat"
       ]
     },
     {
@@ -1218,34 +635,11 @@
         "or": "କିଛି ପଶୁ ଗରମ ମରୁଭୂମିରେ ରୁହନ୍ତି। କିଛି ପଶୁ ଥଣ୍ଡା ବରଫରେ ରୁହନ୍ତି।"
       },
       "audio": "gk-lkg-desert-snow-animals-s12.mp3",
-      "stand": "600 0 0",
       "show": [
-        "snowFloor",
-        "snowRange1",
-        "snowRange2",
-        "snowRange3",
-        "snowRange4",
-        "snowPeak",
-        "snowFir1",
-        "snowFir2",
-        "snowFir3",
-        "snowFir4",
-        "snowFir5",
-        "snowFir6",
-        "snowSea",
-        "snowIce",
-        "snowCliff",
-        "snowStone1",
-        "snowStone2",
-        "snowStone3",
-        "snowDrifts",
-        "snowFlakes",
         "wordBye1",
         "wordBye2",
         "wordBye3",
-        "hindiBye",
-        "polarBear",
-        "penguin"
+        "hindiBye"
       ]
     }
   ]

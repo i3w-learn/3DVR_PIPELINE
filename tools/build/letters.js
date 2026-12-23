@@ -41,9 +41,10 @@ const LATIN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 const DIGITS = '0123456789';
 /**
  * The apostrophe, for a name such as "O'CLOCK" in the time lesson (tools/build/clocktime.js),
- * and the hyphen, for "T-SHIRT" in the clothes lesson (tools/build/clothes.js).
+ * the hyphen, for "T-SHIRT" in the clothes lesson (tools/build/clothes.js), and the
+ * question mark, for "NAME?" in the lesson about myself (tools/build/myself.js).
  */
-const MARKS = "'-";
+const MARKS = "'-?";
 const SWAR = 'अआइईउऊऋएऐओऔ';
 const VYANJAN = 'कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह';
 

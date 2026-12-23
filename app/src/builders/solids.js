@@ -14,6 +14,10 @@
  *   kind   cube | cuboid | sphere | cylinder | cone | pyramid
  *   size   how tall, in metres (default 0.2); a cuboid is twice as long as it is tall
  *   color  its paint
+ *   rough  how matt the paint is, 0 to 1 (default 0.35: the gloss of a toy)
+ *   flat   true for paint that takes no light and no shadow: one even tone,
+ *          for a shape that is part of the page and not a thing on it
+ *          (default false)
  */
 
 /** Each shape's geometry for a height of 1, standing on y = 0. */
@@ -32,6 +36,8 @@ AFRAME.registerComponent('solidshape', {
     kind: { type: 'string', default: 'cube' },
     size: { type: 'number', default: 0.2 },
     color: { type: 'color', default: '#d6332b' },
+    rough: { type: 'number', default: 0.35 },
+    flat: { type: 'boolean', default: false },
   },
 
   init() {
@@ -41,11 +47,13 @@ AFRAME.registerComponent('solidshape', {
     const geometry = make();
     // Flat faces keep their own normals: a cube must show six flat faces, not one rounded lump.
     if (d.kind === 'sphere') geometry.computeVertexNormals();
-    const paint = new THREE.MeshStandardMaterial({ color: d.color, roughness: 0.35, metalness: 0.05, flatShading: d.kind === 'pyramid' });
+    const paint = d.flat
+      ? new THREE.MeshBasicMaterial({ color: d.color, fog: false, toneMapped: false })
+      : new THREE.MeshStandardMaterial({ color: d.color, roughness: d.rough, metalness: 0.05, flatShading: d.kind === 'pyramid' });
     const mesh = new THREE.Mesh(geometry, paint);
     mesh.scale.setScalar(d.size);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
+    mesh.castShadow = !d.flat;
+    mesh.receiveShadow = !d.flat;
     this.el.setObject3D('mesh', mesh);
   },
 

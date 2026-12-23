@@ -1,0 +1,50 @@
+{
+  "id": "dinraat",
+  "_comment": "Day and night (दिन-रात): one low round green hill in front of the child, with a little house, a tree, a cock on a post and a girl, and all round it a sky of one soft colour that changes as the day goes. `dinraat` (app/src/builders/dinraat.js) draws all of it and plays the day a step at a time: the sun comes up, comes close, the children play, the sun goes down, the window lights, the moon and the stars come out, she sleeps, and morning comes again. The child is not moved: the hill is 3.3 m off, and the sun and the moon go over on the child's left. The light written here is the day's; `dinraat` moves and colours it with the time of day, and puts it back when the lesson ends. WRITTEN BY tools/build/daynight.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.6,
+    "_comment": "Kept only for its light: the sky that is seen is drawn by `dinraat`."
+  },
+  "sun": {
+    "position": "-2.5 10 3.7",
+    "color": "#fff3e0",
+    "intensity": 1.5
+  },
+  "light": {
+    "sky": "#f2f8ff",
+    "ground": "#d6ecb8",
+    "intensity": 0.85,
+    "_comment": "Soft: a side in shade is still its own colour."
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 7,
+    "mapSize": 3072,
+    "centre": "0 0 -3.3",
+    "contact": 0.26,
+    "contactLift": 0.014,
+    "_comment": "The hill and all that is on it."
+  },
+  "start": {
+    "position": "0 1.25 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "dinraat",
+      "position": "0 0 -3.3",
+      "contact": false,
+      "params": {
+        "eye": {
+          "x": 0,
+          "y": 1.25,
+          "z": 3.3
+        },
+        "radius": 40,
+        "voice": "wordMorning"
+      },
+      "_comment": "The sky all round, the sun, the moon, the stars and the clouds; the hill, the house, the tree, the cock, the birds, the two children and their ball."
+    }
+  ]
+}

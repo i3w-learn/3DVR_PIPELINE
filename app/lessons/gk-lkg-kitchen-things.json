@@ -1,293 +1,49 @@
 {
   "id": "gk-lkg-kitchen-things",
   "template": "identify",
-  "stage": "homekitchen",
-  "notes": "Things in an Indian home kitchen, one at a time, each doing its job (app/stages/homekitchen.json). \"Hello kids!\" from the middle of the floor; then the child stands at the platform: the gas stove lights blue; the pressure cooker on the left burner steams and whistles; the rolling pin rolls a ball of dough out into a round roti on the chakla; the roti on the tawa puffs up; a thali with a meal on it; the matka on its brass ring; the matka's tap runs and a glass fills; the fridge opens and cold air rolls out. Then all of them together. Each name hangs over its thing in solid letters, with its Hindi on a card under it. The flames, the rotis and the water are app/src/builders/homekitchen.js, driven by `acts`; the cooker's whistle is its own sound, after the voice. Things are their real size: the child stands at the platform to see them. Words, layout and the place all come from tools/build/kitchenthings.js: change them there.",
-  "budget": {
-    "distinctProps": 16,
-    "why": "Fifteen different models are in the kitchen (matka, tap, window, door, bucket, clock, table, chairs, fruit bowl, flats outside the window; and on their own steps the cooker, rolling pin, thali and the food in the fridge) where a place is allowed four: a kitchen is known by its things, and the lesson is those things. The heaviest is the thali, at fourteen thousand triangles; the flats outside are a few hundred each. Not in the checker's sum, because they are built and not placed: the room, its platform, sink, stove, cylinder and steel rack, the fridge, the flames, the tawa and the rotis, the chakla and the glass."
-  },
+  "stage": "rasoicorner",
+  "notes": "Things in an Indian kitchen, one at a time, each doing its job, at one kitchen counter on a plain warm page (app/stages/rasoicorner.json). Mummy and her little girl stand behind the counter. \"Hello kids!\" with a namaste and a wave. Then each thing stands big in the middle of the counter: the gas stove (Mummy sets a pot on it, the flame lights blue, the lid rattles, steam rises); the pressure cooker (it hisses, and after the voice it whistles: a jet of steam, and the girl covers her ears); the rolling pin (Mummy rolls a ball of dough into a round roti on the board); the tawa (the roti lands on it, browns and puffs up); the thali (Mummy holds it out and the food arrives in it); the matka on its stool (cool drops run down it; the girl touches it and shivers); the glass (the matka's tap fills it; the girl drinks from her own little glass); the fridge at the end of the counter (the girl pulls it open, cold air rolls out, milk, fruit and vegetables inside). Last, all eight in a row along the counter, and each hops and grows as the voice names it (timed for each language). The things are drawn much bigger than life, like toys on a table, and Mummy and the girl are dolls with big faces, so that each thing is read from where the child stands. Nothing points: a round of light on the wall is behind the thing of the moment, and a thing already taught that is needed again (the stove under the cooker and the tawa, the matka over the glass) is washed pale. Each name hangs above the tiled wall in solid letters with its Hindi on a card under it, all in one colour. The cooker's whistle is its own sound (`cookerWhistle`). What happens on each step is `acts` (\"hello stove cooker rolling tawa thali matka glass fridge bye\"). Words, the names' places and the stage come from tools/build/kitchenthings.js; everything seen comes from app/src/builders/kitchenshow.js.",
   "objects": [
     {
-      "id": "cooker",
-      "model": "realcooker",
-      "position": "-1.03 1.025 -1.2",
-      "rotation": "0 125 0",
-      "contact": false,
+      "id": "cookerWhistle",
+      "build": "kitchenshow",
+      "params": {
+        "whistle": 5.3
+      },
       "sound": "cookerwhistle.mp3",
-      "perform": {
-        "calls": 5.6,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.03,
-              1.025,
-              -1.2
-            ],
-            "yaw": 125,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "cookerSteam",
-      "build": "steam",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "width": 0.03,
-        "height": 0.55,
-        "size": 0.07,
-        "puffs": 12,
-        "life": 1.6,
-        "opacity": 0.85
-      },
-      "position": "-1.03 1.325 -1.2"
-    },
-    {
-      "id": "cookerStill",
-      "model": "realcooker",
-      "position": "-1.03 1.025 -1.2",
-      "rotation": "0 125 0",
-      "contact": false
-    },
-    {
-      "id": "belan",
-      "model": "realbelan",
-      "position": "0.3 0.929 -1.105",
-      "rotation": "0 90 0",
-      "contact": false,
-      "perform": {
-        "loop": [
-          0,
-          5.949999999999999
-        ],
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.3,
-              0.929,
-              -1.255
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 0.85,
-            "at": [
-              0.3,
-              0.929,
-              -1.105
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 1.7,
-            "at": [
-              0.3,
-              0.929,
-              -1.255
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 2.55,
-            "at": [
-              0.3,
-              0.929,
-              -1.105
-            ],
-            "yaw": 115,
-            "stop": true
-          },
-          {
-            "t": 3.4,
-            "at": [
-              0.3,
-              0.929,
-              -1.255
-            ],
-            "yaw": 115,
-            "stop": true
-          },
-          {
-            "t": 4.25,
-            "at": [
-              0.3,
-              0.929,
-              -1.105
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 5.1,
-            "at": [
-              0.3,
-              0.929,
-              -1.255
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 5.949999999999999,
-            "at": [
-              0.3,
-              0.929,
-              -1.105
-            ],
-            "yaw": 115,
-            "stop": true
-          },
-          {
-            "t": 6.799999999999999,
-            "at": [
-              0.3,
-              0.929,
-              -1.255
-            ],
-            "yaw": 115,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "belanStill",
-      "model": "realbelan",
-      "position": "0.56 0.88 -1.16",
-      "rotation": "0 80 0",
-      "contact": false
-    },
-    {
-      "id": "thali",
-      "model": "realthali",
-      "position": "0.95 0.88 -1.2",
-      "rotation": "0 0 0",
-      "scale": "1.3 1.3 1.3",
-      "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "tawaSteam",
-      "build": "steam",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "width": 0.16,
-        "height": 0.4,
-        "size": 0.09,
-        "puffs": 9,
-        "life": 2.2,
-        "opacity": 0.55
-      },
-      "position": "-0.67 1.085 -1.2"
-    },
-    {
-      "id": "fridgeMilk",
-      "model": "realmilkbottle",
-      "position": "2.66 0.864 -1.2",
-      "rotation": "0 20 0",
-      "scale": "1 1 1",
+      "position": "-0.22 1.5 -1.48",
       "contact": false,
       "castShadow": false
     },
     {
-      "id": "fridgeEggs",
-      "model": "realbowl",
-      "position": "2.91 0.864 -1.18",
-      "rotation": "0 0 0",
-      "scale": "1.1 1.1 1.1",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "id": "fridgeApple",
-      "model": "realapple",
-      "position": "2.62 0.504 -1.16",
-      "rotation": "0 0 0",
-      "scale": "1.2 1.2 1.2",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "id": "fridgeOrange",
-      "model": "realorange",
-      "position": "2.73 0.504 -1.14",
-      "rotation": "0 30 0",
-      "scale": "1.2 1.2 1.2",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "id": "fridgeTomato",
-      "model": "realtomato2",
-      "position": "2.86 0.504 -1.18",
-      "rotation": "0 60 0",
-      "scale": "1 1 1",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "id": "fridgeCarrot",
-      "model": "realcarrot2",
-      "position": "2.96 0.528 -1.2",
-      "rotation": "0 -70 90",
-      "scale": "1 1 1",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "id": "fridgeMist",
-      "build": "steam",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "width": 0.5,
-        "height": 0.7,
-        "size": 0.26,
-        "puffs": 16,
-        "life": 3.6,
-        "opacity": 0.7,
-        "sink": true,
-        "color": "#d6efff"
-      },
-      "position": "2.78 1.12 -0.78"
-    },
-    {
-      "id": "wordHello",
+      "id": "wordTitle",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "KITCHEN",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 3,
-        "color": "#e8541c",
-        "float": true,
+        "height": 0.17,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.3 1.88 -1.32"
+      "position": "-0.12 2.26 -2.26"
     },
     {
-      "id": "hindiHello",
+      "id": "hindiTitle",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "रसोई",
-        "height": 0.22,
-        "card": "#fff3b0"
+        "height": 0.25,
+        "card": "#fff3b0",
+        "width": 0.44
       },
-      "position": "-0.3 1.55 -1.32",
+      "position": "-0.12 1.92 -2.26",
       "arrive": "pop"
     },
     {
@@ -297,15 +53,15 @@
       "castShadow": false,
       "params": {
         "char": "GAS",
-        "height": 0.15,
-        "depth": 0.035,
-        "drop": 3,
-        "color": "#1f63c9",
-        "float": true,
+        "height": 0.17,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.245 1.74 -1.32"
+      "position": "-0.667 2.26 -2.26"
     },
     {
       "id": "wordStove",
@@ -314,15 +70,15 @@
       "castShadow": false,
       "params": {
         "char": "STOVE",
-        "height": 0.15,
-        "depth": 0.035,
-        "drop": 3,
-        "color": "#1f63c9",
-        "float": true,
+        "height": 0.17,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.592 1.74 -1.32"
+      "position": "0.072 2.26 -2.26"
     },
     {
       "id": "hindiStove",
@@ -331,11 +87,29 @@
       "castShadow": false,
       "params": {
         "char": "गैस चूल्हा",
-        "height": 0.14,
-        "card": "#fff3b0"
+        "height": 0.25,
+        "card": "#fff3b0",
+        "width": 0.66
       },
-      "position": "-0.85 1.5 -1.32",
+      "position": "-0.22 1.92 -2.26",
       "arrive": "pop"
+    },
+    {
+      "id": "wordCookerPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PRESSURE",
+        "height": 0.13,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.659 2.26 -2.26"
     },
     {
       "id": "wordCooker",
@@ -344,15 +118,15 @@
       "castShadow": false,
       "params": {
         "char": "COOKER",
-        "height": 0.15,
-        "depth": 0.035,
-        "drop": 3,
-        "color": "#6b7a8a",
-        "float": true,
+        "height": 0.13,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.85 1.74 -1.32"
+      "position": "0.313 2.26 -2.26"
     },
     {
       "id": "hindiCooker",
@@ -361,10 +135,11 @@
       "castShadow": false,
       "params": {
         "char": "प्रेशर कुकर",
-        "height": 0.14,
-        "card": "#fff3b0"
+        "height": 0.25,
+        "card": "#fff3b0",
+        "width": 0.78
       },
-      "position": "-0.85 1.5 -1.32",
+      "position": "-0.22 1.92 -2.26",
       "arrive": "pop"
     },
     {
@@ -374,15 +149,15 @@
       "castShadow": false,
       "params": {
         "char": "ROLLING",
-        "height": 0.12,
-        "depth": 0.035,
-        "drop": 3,
-        "color": "#b5651d",
-        "float": true,
+        "height": 0.17,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.112 1.74 -1.32"
+      "position": "-0.486 2.26 -2.26"
     },
     {
       "id": "wordRolling",
@@ -391,15 +166,15 @@
       "castShadow": false,
       "params": {
         "char": "PIN",
-        "height": 0.12,
-        "depth": 0.035,
-        "drop": 3,
-        "color": "#b5651d",
-        "float": true,
+        "height": 0.17,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.73 1.74 -1.32"
+      "position": "0.389 2.26 -2.26"
     },
     {
       "id": "hindiRolling",
@@ -408,10 +183,11 @@
       "castShadow": false,
       "params": {
         "char": "बेलन",
-        "height": 0.14,
-        "card": "#fff3b0"
+        "height": 0.25,
+        "card": "#fff3b0",
+        "width": 0.4
       },
-      "position": "0.3 1.5 -1.32",
+      "position": "-0.22 1.92 -2.26",
       "arrive": "pop"
     },
     {
@@ -421,15 +197,15 @@
       "castShadow": false,
       "params": {
         "char": "TAWA",
-        "height": 0.18,
-        "depth": 0.035,
-        "drop": 3,
-        "color": "#3b3b3b",
-        "float": true,
+        "height": 0.17,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.85 1.74 -1.32"
+      "position": "-0.22 2.26 -2.26"
     },
     {
       "id": "hindiTawa",
@@ -438,10 +214,11 @@
       "castShadow": false,
       "params": {
         "char": "तवा",
-        "height": 0.14,
-        "card": "#fff3b0"
+        "height": 0.25,
+        "card": "#fff3b0",
+        "width": 0.36
       },
-      "position": "-0.85 1.5 -1.32",
+      "position": "-0.22 1.92 -2.26",
       "arrive": "pop"
     },
     {
@@ -451,15 +228,15 @@
       "castShadow": false,
       "params": {
         "char": "THALI",
-        "height": 0.18,
-        "depth": 0.035,
-        "drop": 3,
-        "color": "#8c8f94",
-        "float": true,
+        "height": 0.17,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.95 1.74 -1.32"
+      "position": "-0.22 2.26 -2.26"
     },
     {
       "id": "hindiThali",
@@ -468,10 +245,11 @@
       "castShadow": false,
       "params": {
         "char": "थाली",
-        "height": 0.14,
-        "card": "#fff3b0"
+        "height": 0.25,
+        "card": "#fff3b0",
+        "width": 0.41
       },
-      "position": "0.95 1.5 -1.32",
+      "position": "-0.22 1.92 -2.26",
       "arrive": "pop"
     },
     {
@@ -481,15 +259,15 @@
       "castShadow": false,
       "params": {
         "char": "MATKA",
-        "height": 0.18,
-        "depth": 0.035,
-        "drop": 3,
-        "color": "#b8481f",
-        "float": true,
+        "height": 0.17,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.67 1.74 -1.32"
+      "position": "-0.22 2.26 -2.26"
     },
     {
       "id": "hindiMatka",
@@ -498,10 +276,11 @@
       "castShadow": false,
       "params": {
         "char": "मटका",
-        "height": 0.14,
-        "card": "#fff3b0"
+        "height": 0.25,
+        "card": "#fff3b0",
+        "width": 0.44
       },
-      "position": "1.67 1.5 -1.32",
+      "position": "-0.22 1.92 -2.26",
       "arrive": "pop"
     },
     {
@@ -511,15 +290,15 @@
       "castShadow": false,
       "params": {
         "char": "GLASS",
-        "height": 0.18,
-        "depth": 0.035,
-        "drop": 3,
-        "color": "#1a9bd7",
-        "float": true,
+        "height": 0.17,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.67 1.74 -1.32"
+      "position": "-0.22 2.26 -2.26"
     },
     {
       "id": "hindiGlass",
@@ -528,10 +307,11 @@
       "castShadow": false,
       "params": {
         "char": "गिलास",
-        "height": 0.14,
-        "card": "#fff3b0"
+        "height": 0.25,
+        "card": "#fff3b0",
+        "width": 0.49
       },
-      "position": "1.67 1.5 -1.32",
+      "position": "-0.22 1.92 -2.26",
       "arrive": "pop"
     },
     {
@@ -541,15 +321,15 @@
       "castShadow": false,
       "params": {
         "char": "FRIDGE",
-        "height": 0.14,
-        "depth": 0.035,
-        "drop": 3,
-        "color": "#2c8c5a",
-        "float": true,
+        "height": 0.17,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e4521b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "2.23 1.95 -1"
+      "position": "1.3 2.26 -2.26"
     },
     {
       "id": "hindiFridge",
@@ -558,40 +338,11 @@
       "castShadow": false,
       "params": {
         "char": "फ्रिज",
-        "height": 0.14,
-        "card": "#fff3b0"
+        "height": 0.25,
+        "card": "#fff3b0",
+        "width": 0.44
       },
-      "position": "2.23 1.72 -1",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBye",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "KITCHEN",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 3,
-        "color": "#e8541c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.3 1.88 -1.32"
-    },
-    {
-      "id": "hindiBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "रसोई",
-        "height": 0.22,
-        "card": "#fff3b0"
-      },
-      "position": "-0.3 1.55 -1.32",
+      "position": "1.3 1.92 -2.26",
       "arrive": "pop"
     }
   ],
@@ -606,10 +357,9 @@
       },
       "audio": "gk-lkg-kitchen-things-s01.mp3",
       "show": [
-        "wordHello",
-        "hindiHello"
-      ],
-      "stand": "-0.3 0 1.6"
+        "wordTitle",
+        "hindiTitle"
+      ]
     },
     {
       "duration": 8000,
@@ -624,8 +374,7 @@
         "wordStovePart1",
         "wordStove",
         "hindiStove"
-      ],
-      "stand": "-0.85 0 0.05"
+      ]
     },
     {
       "duration": 9500,
@@ -637,12 +386,11 @@
       },
       "audio": "gk-lkg-kitchen-things-s03.mp3",
       "show": [
+        "wordCookerPart1",
         "wordCooker",
         "hindiCooker",
-        "cooker",
-        "cookerSteam"
-      ],
-      "stand": "-0.85 0 0.05"
+        "cookerWhistle"
+      ]
     },
     {
       "duration": 8500,
@@ -656,10 +404,8 @@
       "show": [
         "wordRollingPart1",
         "wordRolling",
-        "hindiRolling",
-        "belan"
-      ],
-      "stand": "0.3 0 0.05"
+        "hindiRolling"
+      ]
     },
     {
       "duration": 8000,
@@ -672,10 +418,8 @@
       "audio": "gk-lkg-kitchen-things-s05.mp3",
       "show": [
         "wordTawa",
-        "hindiTawa",
-        "tawaSteam"
-      ],
-      "stand": "-0.85 0 0.05"
+        "hindiTawa"
+      ]
     },
     {
       "duration": 7500,
@@ -688,10 +432,8 @@
       "audio": "gk-lkg-kitchen-things-s06.mp3",
       "show": [
         "wordThali",
-        "hindiThali",
-        "thali"
-      ],
-      "stand": "0.95 0 0.05"
+        "hindiThali"
+      ]
     },
     {
       "duration": 7000,
@@ -705,8 +447,7 @@
       "show": [
         "wordMatka",
         "hindiMatka"
-      ],
-      "stand": "1.72 0 0.05"
+      ]
     },
     {
       "duration": 7500,
@@ -720,8 +461,7 @@
       "show": [
         "wordGlass",
         "hindiGlass"
-      ],
-      "stand": "1.72 0 0.05"
+      ]
     },
     {
       "duration": 8500,
@@ -734,16 +474,8 @@
       "audio": "gk-lkg-kitchen-things-s09.mp3",
       "show": [
         "wordFridge",
-        "hindiFridge",
-        "fridgeMilk",
-        "fridgeEggs",
-        "fridgeApple",
-        "fridgeOrange",
-        "fridgeTomato",
-        "fridgeCarrot",
-        "fridgeMist"
-      ],
-      "stand": "2.68 0 0.55"
+        "hindiFridge"
+      ]
     },
     {
       "duration": 14500,
@@ -755,13 +487,9 @@
       },
       "audio": "gk-lkg-kitchen-things-s10.mp3",
       "show": [
-        "wordBye",
-        "hindiBye",
-        "cookerStill",
-        "belanStill",
-        "thali"
-      ],
-      "stand": "-0.3 0 1.6"
+        "wordTitle",
+        "hindiTitle"
+      ]
     }
   ]
 }

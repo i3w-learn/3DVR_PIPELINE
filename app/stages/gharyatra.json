@@ -1,158 +1,53 @@
 {
   "id": "gharyatra",
-  "_comment": "The village of the types-of-houses lesson (evs-ukg-types-of-houses): packed earth to low earthen rises all round, the thatched hut ahead, a mud house and a tiled house to the sides, hay, a hand pump and a rope cot. The other seven places of the lesson are NOT here: they are lesson things, 600 m apart along +x, each shown only on its own step. WRITTEN BY tools/build/housetypes.js: change the place there, not here.",
+  "_comment": "The page of the types-of-houses lesson (evs-ukg-types-of-houses): one soft colour all round, one low oval stand close to the child and a pale round of light behind it. The stand, the eight houses, the boy who walks past them and what happens on each step are `gharsair` (app/src/builders/gharsair.js); `acts` is what happens, in step order. WRITTEN BY tools/build/housetypes.js: change the place there, not here.",
   "sky": {
-    "hdri": "field.jpg",
-    "intensity": 0.42,
-    "turn": -116
-  },
-  "ground": {
-    "color": "drymud_color.jpg",
-    "normal": "drymud_normal.jpg",
-    "rough": "drymud_rough.jpg",
-    "ao": "drymud_ao.jpg",
-    "repeat": 40
+    "hdri": "cloudy.jpg",
+    "intensity": 0.38,
+    "_comment": "Kept only for its light: the page hides it."
   },
   "sun": {
-    "position": "-12 9 6",
-    "color": "#fff1dc",
-    "intensity": 2.3,
-    "_comment": "Low on the child's left and a little behind, so every house throws a long shadow to the right."
+    "position": "-4.5 8 6.5",
+    "color": "#fff3e0",
+    "intensity": 1.15,
+    "_comment": "In front of the houses, above and to the left: every face is lit, and shadows fall back and to the right."
   },
   "light": {
-    "sky": "#dde7ee",
-    "ground": "#8a7458",
-    "intensity": 0.2
-  },
-  "fog": {
-    "color": "#dfe5ea",
-    "near": 60,
-    "far": 220
+    "sky": "#fffaf2",
+    "ground": "#f3dcb4",
+    "intensity": 0.6
   },
   "shadows": true,
   "shadow": {
-    "extent": 30,
+    "extent": 7,
     "mapSize": 3072,
-    "centre": "0 0 -12",
-    "contactLift": 0.03,
-    "_comment": "Wide enough for a block of flats 30 m off; it follows the child from place to place."
+    "centre": "0 0 -2.9",
+    "contact": 0,
+    "_comment": "The box is the stand and no more, so a shadow is drawn sharp."
   },
   "start": {
-    "position": "0 1.25 0.2",
+    "position": "0 1.25 0",
     "facing": 0
   },
   "props": [
     {
-      "build": "dunes",
+      "build": "studio",
       "position": "0 0 0",
+      "contact": false,
       "castShadow": false,
+      "params": {
+        "color": "#bfe4e6",
+        "floor": 0.1
+      },
+      "_comment": "The page. Its floor is as good as none: the stand has its own top for shadows, and the round of light reaches below it."
+    },
+    {
+      "build": "gharsair",
+      "position": "0 0 0",
       "contact": false,
       "params": {
-        "radius": 150,
-        "inner": 24,
-        "height": 5,
-        "texture": "drymud",
-        "repeat": 120,
-        "tint": "#f1f4fb",
-        "segments": 110,
-        "seed": 11,
-        "matte": true
+        "acts": "hello hut pucca flats boat igloo tent stilt tree all"
       }
-    },
-    {
-      "model": "realmudhouse",
-      "position": "-12.5 0 -17",
-      "rotation": "0 25 0",
-      "scale": "1 1 1"
-    },
-    {
-      "model": "realoldhouse",
-      "position": "13.5 0 -19",
-      "rotation": "0 -30 0",
-      "scale": "0.9 0.9 0.9"
-    },
-    {
-      "model": "realmudwall",
-      "position": "-6.2 0 -9.5",
-      "rotation": "0 90 0",
-      "scale": "1 1 1"
-    },
-    {
-      "model": "realmudwall",
-      "position": "6.6 0 -9.8",
-      "rotation": "0 90 0",
-      "scale": "1 1 1"
-    },
-    {
-      "model": "realhaybale",
-      "position": "5.2 0 -7.6",
-      "rotation": "0 30 0",
-      "scale": "2.2 2.2 2.2"
-    },
-    {
-      "model": "realhaybale",
-      "position": "6.3 0 -8.7",
-      "rotation": "0 80 0",
-      "scale": "2 2 2"
-    },
-    {
-      "model": "realhandpump",
-      "position": "-3.9 0 -6.4",
-      "rotation": "0 -20 0",
-      "scale": "1 1 1"
-    },
-    {
-      "model": "realcharpai",
-      "position": "3.6 0 -5.2",
-      "rotation": "0 70 0",
-      "scale": "1.2 1.2 1.2"
-    },
-    {
-      "model": "realbananaplant",
-      "position": "-9.5 0 -7.5",
-      "rotation": "0 200 0",
-      "scale": "1 1 1",
-      "contact": false
-    },
-    {
-      "model": "realbananaplant",
-      "position": "10.5 0 -12",
-      "rotation": "0 70 0",
-      "scale": "1.1 1.1 1.1",
-      "contact": false
-    },
-    {
-      "model": "realneem",
-      "position": "-18 0 -4",
-      "rotation": "0 40 0",
-      "scale": "0.8 0.8 0.8"
-    },
-    {
-      "model": "realneem",
-      "position": "19 0 -6",
-      "rotation": "0 200 0",
-      "scale": "0.85 0.85 0.85"
-    },
-    {
-      "model": "realneem",
-      "position": "-11 0 9",
-      "rotation": "0 120 0",
-      "scale": "0.8 0.8 0.8",
-      "castShadow": false
-    },
-    {
-      "model": "realthatchhouse",
-      "position": "9 0 10",
-      "rotation": "0 160 0",
-      "scale": "1 1 1",
-      "castShadow": false
-    },
-    {
-      "model": "realmudhouse",
-      "position": "-8 0 14",
-      "rotation": "0 200 0",
-      "scale": "1 1 1",
-      "castShadow": false
     }
   ]
 }

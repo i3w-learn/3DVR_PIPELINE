@@ -1,596 +1,18 @@
 {
   "id": "evs-ukg-states-india",
   "template": "identify",
-  "stage": "countryside",
-  "notes": "Eight states of India, one at a time, in open country (app/stages/countryside.json): the state's name in solid letters and in Hindi, and the thing its sentence is about: a camel on sand (Rajasthan), a lion (Gujarat), a mango (Maharashtra), coconut palms (Kerala), turtles on sand (Odisha), a tiger in tall grass (West Bengal), a rhinoceros in tall grass (Assam), a field of wheat with a tractor (Punjab). \"Hello kids!\" first, under 28 STATES; a question at the end. No map on purpose: a hand-drawn outline of India would be wrong somewhere, and its borders are not a thing to approximate. Add one only from an approved Survey of India outline. Every state is shown the same way, with the same care. Every sentence after the greeting is the old one. Words and layout both come from tools/build/states.js: change them there.",
-  "budget": {
-    "triangles": 330000,
-    "drawCalls": 170,
-    "distinctProps": 6,
-    "why": "The checker counts everything the lesson places at once, and twice over because the ground has sun shadows; a step shows one state: its name and one thing. Six models stand round the country (two kinds of mango tree, a farmhouse, hay bales, bulrushes round the pond, a fence) where a place is allowed four: open country with four is a bare floor. All are small: the heaviest is the mango tree."
-  },
+  "stage": "rajyayatra",
+  "notes": "A journey round eight states of India on a little toy train (app/stages/rajyayatra.json, app/src/builders/rajyayatra.js). One child with a yellow backpack rides in, hops down and looks; on one low round stand is the one special thing of the state, big and moving: camels on the dunes (Rajasthan), a lion and a lioness in the Gir forest (Gujarat), a tree and a basket of Alphonso mangoes (Maharashtra), coconut palms and a long boat (Kerala), turtles coming up the beach (Odisha), a tiger swimming among mangroves (West Bengal), a one-horned rhinoceros in tall grass (Assam), wheat, a farmer and a heap of grain (Punjab). First twenty-eight plain tiles and the number 28; at the end the eight names, and the question. NO MAP and NO FLAG, on purpose: a hand-drawn outline of India would be wrong somewhere, and its borders are not a thing to approximate. Each act begins at its word, by a table of times for each language. Words, times and place come from tools/build/states.js: change them there.",
   "objects": [
     {
-      "id": "wordTitle1",
-      "build": "letter3d",
+      "id": "statesPlay",
+      "build": "rajyayatra",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "28",
-        "height": 0.74,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1565c0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "times": "{\"en\":{\"1\":{\"big\":2.05,\"eight\":4.44,\"states\":5.1,\"special\":6.9},\"2\":{\"name\":0.42,\"desert\":1.4,\"camels\":2.7},\"3\":{\"name\":2.5,\"lion\":0.45,\"forest\":1.5,\"ground\":0.15,\"roar\":3.1},\"4\":{\"name\":0.42,\"mangoes\":1.9},\"5\":{\"name\":0.42,\"many\":1.15},\"6\":{\"name\":3.84,\"beach\":0.2,\"first\":0.9,\"turtles\":1.68,\"five\":1.68,\"crowd\":2.58},\"7\":{\"name\":2.55,\"tiger\":0.45,\"trees\":0.2,\"sundarbans\":1.7,\"wade\":1.7},\"8\":{\"name\":3.05,\"rhino\":0.45,\"gleam\":3.05},\"9\":{\"name\":1.14,\"fields\":0.45,\"wheat\":1.86},\"10\":{\"name\":0.45,\"teacher\":2.13}},\"hi\":{\"1\":{\"big\":2.05,\"eight\":4.02,\"states\":4.62,\"special\":6.18},\"2\":{\"name\":0.3,\"desert\":1.3,\"camels\":2.85},\"3\":{\"name\":0.3,\"lion\":2.37,\"forest\":1.35,\"ground\":0.15,\"roar\":3.97},\"4\":{\"name\":0.3,\"mangoes\":1.2},\"5\":{\"name\":0.3,\"many\":1.15},\"6\":{\"name\":0.3,\"beach\":0.9,\"first\":1.7,\"turtles\":2.25,\"five\":2.25,\"crowd\":3.15},\"7\":{\"name\":0.3,\"tiger\":2.6,\"trees\":1.55,\"sundarbans\":1.6,\"wade\":3.7},\"8\":{\"name\":0.3,\"rhino\":1.1,\"gleam\":2.6},\"9\":{\"name\":0.3,\"fields\":0.9,\"wheat\":1.71},\"10\":{\"name\":0.35,\"teacher\":2.37}},\"mr\":{\"1\":{\"big\":2.31,\"eight\":4.5,\"states\":5.1,\"special\":7.5},\"2\":{\"name\":0.3,\"desert\":1.23,\"camels\":2.85},\"3\":{\"name\":0.3,\"lion\":2.28,\"forest\":1.4,\"ground\":0.15,\"roar\":3.88},\"4\":{\"name\":0.25,\"mangoes\":1.5},\"5\":{\"name\":0.25,\"many\":1.35},\"6\":{\"name\":0.25,\"beach\":1,\"first\":2.4,\"turtles\":3.45,\"five\":3.45,\"crowd\":4.3500000000000005},\"7\":{\"name\":0.3,\"tiger\":2.75,\"trees\":1.8,\"sundarbans\":1.83,\"wade\":3.85},\"8\":{\"name\":0.25,\"rhino\":1.45,\"gleam\":2.8},\"9\":{\"name\":0.25,\"fields\":1,\"wheat\":2.13},\"10\":{\"name\":0.3,\"teacher\":2.31}},\"or\":{\"1\":{\"big\":2.52,\"eight\":4.95,\"states\":6,\"special\":8.3},\"2\":{\"name\":0.3,\"desert\":1.5,\"camels\":3.1},\"3\":{\"name\":0.33,\"lion\":2.46,\"forest\":1.26,\"ground\":0.15,\"roar\":4.0600000000000005},\"4\":{\"name\":0.3,\"mangoes\":1.44},\"5\":{\"name\":0.33,\"many\":1.2},\"6\":{\"name\":0.3,\"beach\":1.3,\"first\":2.3,\"turtles\":3.36,\"five\":3.36,\"crowd\":4.26},\"7\":{\"name\":0.3,\"tiger\":2.43,\"trees\":1.35,\"sundarbans\":1.4,\"wade\":3.5300000000000002},\"8\":{\"name\":0.3,\"rhino\":1.17,\"gleam\":2.5},\"9\":{\"name\":0.33,\"fields\":1.15,\"wheat\":1.7},\"10\":{\"name\":0.35,\"teacher\":2.52}}}",
+        "names": "{\"1\":[\"28\",\"STATES\",\"भारत के 28 राज्य\"],\"2\":[\"RAJASTHAN\",\"राजस्थान\"],\"3\":[\"GUJARAT\",\"गुजरात\"],\"4\":[\"MAHARASHTRA\",\"महाराष्ट्र\"],\"5\":[\"KERALA\",\"केरल\"],\"6\":[\"ODISHA\",\"ओडिशा\"],\"7\":[\"WEST BENGAL\",\"पश्चिम बंगाल\"],\"8\":[\"ASSAM\",\"असम\"],\"9\":[\"PUNJAB\",\"पंजाब\"]}"
       },
-      "position": "-2.172 3.4 -6.6"
-    },
-    {
-      "id": "wordTitle2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "STATES",
-        "height": 0.74,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1565c0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.863 3.4 -6.6"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "भारत के 28 राज्य",
-        "height": 0.6,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.6 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordRajasthan",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RAJASTHAN",
-        "height": 0.52,
-        "depth": 0.16,
-        "drop": 3,
-        "color": "#c2410c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.836 -4.8"
-    },
-    {
-      "id": "hindiRajasthan",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "राजस्थान",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.246 -4.8",
-      "arrive": "pop"
-    },
-    {
-      "id": "desertSand",
-      "build": "path",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 15,
-        "width": 24,
-        "kerb": 0,
-        "surface": "sand",
-        "repeat": 9,
-        "tint": "#ffe2a6"
-      },
-      "position": "0 0.012 -6.5"
-    },
-    {
-      "id": "camel",
-      "model": "realcamel",
-      "position": "0 0 -4.5",
-      "rotation": "0 62 0",
-      "scale": "1 1 1",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 22
-      },
-      "clip": "Armature|Idle_01"
-    },
-    {
-      "id": "wordGujarat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GUJARAT",
-        "height": 0.62,
-        "depth": 0.19,
-        "drop": 3,
-        "color": "#7b2fb5",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.232 -4.9"
-    },
-    {
-      "id": "hindiGujarat",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गुजरात",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.643 -4.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "lion",
-      "model": "reallion",
-      "position": "0 0 -4.6",
-      "rotation": "0 58 0",
-      "scale": "1.1 1.1 1.1",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 22
-      },
-      "clip": "Unreal Take"
-    },
-    {
-      "id": "wordMaharashtra",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "MAHARASHTRA",
-        "height": 0.38,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#b8860b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 1.9 -3.7"
-    },
-    {
-      "id": "hindiMaharashtra",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "महाराष्ट्र",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.31 -3.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "mangoStool",
-      "model": "realchowki",
-      "position": "0 0 -3.4",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "arrive": "pop"
-    },
-    {
-      "id": "mango",
-      "model": "realmango",
-      "position": "0 0.45 -3.4",
-      "rotation": "0 0 0",
-      "scale": "8.73 8.73 8.73",
-      "arrive": "pop",
-      "turn": {
-        "period": 16
-      }
-    },
-    {
-      "id": "wordKerala",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "KERALA",
-        "height": 0.9,
-        "depth": 0.27,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.61 -7.6"
-    },
-    {
-      "id": "hindiKerala",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "केरल",
-        "height": 0.64,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.8 -7.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "palms1",
-      "model": "realpalms",
-      "position": "-3.4 0 -11.2",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "arrive": "pop"
-    },
-    {
-      "id": "palms2",
-      "model": "realpalms",
-      "position": "4.4 0 -13.8",
-      "rotation": "0 150 0",
-      "scale": "1 1 1",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordOdisha",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ODISHA",
-        "height": 0.62,
-        "depth": 0.19,
-        "drop": 3,
-        "color": "#0b6fb8",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 1.549 -3.9"
-    },
-    {
-      "id": "hindiOdisha",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ओडिशा",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 0.959 -3.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "beachSand",
-      "build": "path",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "length": 15,
-        "width": 24,
-        "kerb": 0,
-        "surface": "sand",
-        "repeat": 9,
-        "tint": "#ffe2a6"
-      },
-      "position": "0 0.012 -6.5"
-    },
-    {
-      "id": "turtle",
-      "model": "realturtle",
-      "position": "0 0 -3.6",
-      "rotation": "0 62 0",
-      "scale": "1.78 1.78 1.78",
-      "arrive": "pop",
-      "clip": "Armature|Tortue Anim"
-    },
-    {
-      "id": "turtle2",
-      "model": "realturtle",
-      "position": "-2.3 0 -5.3",
-      "rotation": "0 38 0",
-      "scale": "1.39 1.39 1.39",
-      "arrive": "pop",
-      "clip": "Armature|Tortue Anim"
-    },
-    {
-      "id": "turtle3",
-      "model": "realturtle",
-      "position": "2.2 0 -5.8",
-      "rotation": "0 80 0",
-      "scale": "1.39 1.39 1.39",
-      "arrive": "pop",
-      "clip": "Armature|Tortue Anim"
-    },
-    {
-      "id": "wordBengal1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WEST",
-        "height": 0.44,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.474 2.173 -4.9"
-    },
-    {
-      "id": "wordBengal2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BENGAL",
-        "height": 0.44,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.979 2.173 -4.9"
-    },
-    {
-      "id": "hindiBengal",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पश्चिम बंगाल",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.583 -4.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "tigerGrass1",
-      "model": "realcattail",
-      "position": "-2.9 0 -6.9",
-      "rotation": "0 0 0",
-      "scale": "1.19 1.19 1.19",
-      "arrive": "pop"
-    },
-    {
-      "id": "tigerGrass2",
-      "model": "realcattail",
-      "position": "3.1 0 -7.3",
-      "rotation": "0 120 0",
-      "scale": "1.19 1.19 1.19",
-      "arrive": "pop"
-    },
-    {
-      "id": "tigerGrass3",
-      "model": "realcattail",
-      "position": "-4.6 0 -5.6",
-      "rotation": "0 240 0",
-      "scale": "1.19 1.19 1.19",
-      "arrive": "pop"
-    },
-    {
-      "id": "tiger",
-      "model": "realtiger",
-      "position": "0 0 -4.6",
-      "rotation": "0 60 0",
-      "scale": "1.09 1.09 1.09",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 22
-      },
-      "clip": "Walk"
-    },
-    {
-      "id": "wordAssam",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ASSAM",
-        "height": 0.62,
-        "depth": 0.19,
-        "drop": 3,
-        "color": "#5d4037",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.334 -5.3"
-    },
-    {
-      "id": "hindiAssam",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "असम",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.744 -5.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "rhinoGrass1",
-      "model": "realcattail",
-      "position": "-2.9 0 -6.9",
-      "rotation": "0 0 0",
-      "scale": "1.19 1.19 1.19",
-      "arrive": "pop"
-    },
-    {
-      "id": "rhinoGrass2",
-      "model": "realcattail",
-      "position": "3.1 0 -7.3",
-      "rotation": "0 120 0",
-      "scale": "1.19 1.19 1.19",
-      "arrive": "pop"
-    },
-    {
-      "id": "rhinoGrass3",
-      "model": "realcattail",
-      "position": "-4.6 0 -5.6",
-      "rotation": "0 240 0",
-      "scale": "1.19 1.19 1.19",
-      "arrive": "pop"
-    },
-    {
-      "id": "rhino",
-      "model": "realrhino",
-      "position": "0 0 -5",
-      "rotation": "0 60 0",
-      "scale": "0.89 0.89 0.89",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 22
-      },
-      "clip": "Animation"
-    },
-    {
-      "id": "wordPunjab",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PUNJAB",
-        "height": 0.9,
-        "depth": 0.27,
-        "drop": 3,
-        "color": "#12863a",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.4 3.71 -7.4"
-    },
-    {
-      "id": "hindiPunjab",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पंजाब",
-        "height": 0.64,
-        "card": "#fff3b0"
-      },
-      "position": "-0.4 2.9 -7.4",
-      "arrive": "pop"
-    },
-    {
-      "id": "wheat",
-      "build": "wheatfield",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "width": 15,
-        "depth": 9,
-        "gap": 0.34,
-        "height": 1.15,
-        "seed": 3
-      },
-      "position": "-0.5 0 -10.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "tractor",
-      "model": "realtractor",
-      "position": "3.3 0 -5.5",
-      "rotation": "0 40 0",
-      "scale": "1 1 1",
-      "arrive": "pop"
-    },
-    {
-      "id": "bale1",
-      "model": "realhaybale",
-      "position": "-3.5 0 -4.5",
-      "rotation": "0 20 0",
-      "scale": "1.91 1.91 1.91",
-      "arrive": "pop"
-    },
-    {
-      "id": "bale2",
-      "model": "realhaybale",
-      "position": "-4.55 0 -5.3",
-      "rotation": "0 75 0",
-      "scale": "1.91 1.91 1.91",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordYours1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "YOUR",
-        "height": 0.74,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1565c0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.907 3.4 -6.6"
-    },
-    {
-      "id": "wordYours2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "STATE",
-        "height": 0.74,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1565c0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.767 3.4 -6.6"
-    },
-    {
-      "id": "hindiYours",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "तुम्हारा राज्य?",
-        "height": 0.6,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.6 -6.6",
-      "arrive": "pop"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -604,9 +26,7 @@
       },
       "audio": "evs-ukg-states-india-s01.mp3",
       "show": [
-        "wordTitle1",
-        "wordTitle2",
-        "hindiTitle"
+        "statesPlay"
       ]
     },
     {
@@ -619,10 +39,7 @@
       },
       "audio": "evs-ukg-states-india-s02.mp3",
       "show": [
-        "wordRajasthan",
-        "hindiRajasthan",
-        "desertSand",
-        "camel"
+        "statesPlay"
       ]
     },
     {
@@ -635,9 +52,7 @@
       },
       "audio": "evs-ukg-states-india-s03.mp3",
       "show": [
-        "wordGujarat",
-        "hindiGujarat",
-        "lion"
+        "statesPlay"
       ]
     },
     {
@@ -650,10 +65,7 @@
       },
       "audio": "evs-ukg-states-india-s04.mp3",
       "show": [
-        "wordMaharashtra",
-        "hindiMaharashtra",
-        "mangoStool",
-        "mango"
+        "statesPlay"
       ]
     },
     {
@@ -666,10 +78,7 @@
       },
       "audio": "evs-ukg-states-india-s05.mp3",
       "show": [
-        "wordKerala",
-        "hindiKerala",
-        "palms1",
-        "palms2"
+        "statesPlay"
       ]
     },
     {
@@ -682,12 +91,7 @@
       },
       "audio": "evs-ukg-states-india-s06.mp3",
       "show": [
-        "wordOdisha",
-        "hindiOdisha",
-        "beachSand",
-        "turtle",
-        "turtle2",
-        "turtle3"
+        "statesPlay"
       ]
     },
     {
@@ -700,13 +104,7 @@
       },
       "audio": "evs-ukg-states-india-s07.mp3",
       "show": [
-        "wordBengal1",
-        "wordBengal2",
-        "hindiBengal",
-        "tigerGrass1",
-        "tigerGrass2",
-        "tigerGrass3",
-        "tiger"
+        "statesPlay"
       ]
     },
     {
@@ -719,12 +117,7 @@
       },
       "audio": "evs-ukg-states-india-s08.mp3",
       "show": [
-        "wordAssam",
-        "hindiAssam",
-        "rhinoGrass1",
-        "rhinoGrass2",
-        "rhinoGrass3",
-        "rhino"
+        "statesPlay"
       ]
     },
     {
@@ -737,12 +130,7 @@
       },
       "audio": "evs-ukg-states-india-s09.mp3",
       "show": [
-        "wordPunjab",
-        "hindiPunjab",
-        "wheat",
-        "tractor",
-        "bale1",
-        "bale2"
+        "statesPlay"
       ]
     },
     {
@@ -755,9 +143,7 @@
       },
       "audio": "evs-ukg-states-india-s10.mp3",
       "show": [
-        "wordYours1",
-        "wordYours2",
-        "hindiYours"
+        "statesPlay"
       ]
     }
   ]

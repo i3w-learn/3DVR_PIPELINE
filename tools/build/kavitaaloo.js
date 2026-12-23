@@ -1,41 +1,51 @@
 #!/usr/bin/env node
 /**
- * Lay out the Hindi poem "आलू कचालू बेटा कहाँ गए थे" in a vegetable mandi,
- * and write its place.
+ * Lay out the Hindi poem "आलू कचालू बेटा कहाँ गए थे" as a little play on a
+ * plain page, and write its place.
  *
  *   node tools/build/kavitaaloo.js
- *     writes app/stages/sabzimandi.json and app/lessons/hin-nur-kavita-aloo.json
+ *     writes app/stages/aloomanch.json and app/lessons/hin-nur-kavita-aloo.json
  *
- * The rhyme pattern (tools/lib/rhyme.js), as in kavitahathi.js: greeting,
- * one line of the poem a step, the key word in solid letters (in English:
- * the 3D letters have no Hindi vowel signs), the line on a caption card, the
- * word in Hindi on a small card; then the whole poem together. Said in Hindi
- * in every language; the English, Marathi and Odia clips add the meaning.
+ * The place (app/stages/aloomanch.json): one soft butter-yellow all round,
+ * overhead and underfoot, and nothing in it (app/src/builders/studio.js).
+ * It was a wholesale vegetable market: a tin roof on steel posts, heaps,
+ * carts, shops and flats beyond, and on a crate in the middle of it all the
+ * potatoes, each about as big as a hand. The eye went everywhere but to them.
  *
- * The place (app/stages/sabzimandi.json): a wholesale vegetable market under
- * a tin roof on steel posts, a concrete floor, heaps of potatoes, onions,
- * tomatoes, brinjals and carrots on jute sacks, carts and a weighing table;
- * the town's houses beyond the open sides. No grass.
+ * The play (`aloonatak`, app/src/builders/aloonatak.js) is on one low oval
+ * stand close in front of the child, with a pale round of light behind it:
+ * a basket of sleepy brinjals, Beta Aloo (1.05 m tall, a blue cap) and Mummy
+ * Aloo (1.25 m, a pink sari and a bindi). A step is a line of the poem, and
+ * the line is ACTED as it is said:
  *
- * What happens (all of it `aloolife`, app/src/builders/kavitatwo.js, on a
- * wooden crate right in front of the child): Mummy Aloo, a big potato with a
- * bindi and a pink sari, looks all round for her son (POTATO); Beta Aloo is
- * fast asleep in the basket of brinjals, Zs rising over him (SLEEP); the
- * brinjal next to him kicks, he flies out onto the crate and cries (KICK);
- * Mummy comes and hugs him, hearts float up, and he laughs (LOVE). Nobody is
- * hurt.
+ *   1 hello     Beta Aloo waves, yawns, and hops into the basket to sleep
+ *   2 कहाँ गए थे?  Mummy comes looking, a hand over her eyes, a "?" beside her
+ *   3 सो रहे थे    she finds him asleep among the brinjals, the Zs rising
+ *   4 लात मारी, रो रहे थे  the brinjal beside him stretches in its sleep, its
+ *               foot bumps him out of the basket, and he cries. Nobody is hurt.
+ *   5 प्यार किया, हँस रहे थे  Mummy hugs him, hearts rise, and he laughs
+ *   6 together  the whole play again, a line at a time, and then a dance
+ *   7 bye       both wave
+ *
+ * The line being said is written over their heads in Hindi, its key word in
+ * colour. It is drawn by the browser's text shaper: the solid letters have no
+ * Hindi vowel signs, and the old step wrote POTATO, SLEEP, KICK and LOVE in
+ * English over a Hindi poem instead.
+ *
+ * Said in Hindi in every language; the English, Marathi and Odia clips add
+ * the meaning. Words and clips are as they were recorded.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { caption, hindiCard, keyWord, rhymeLength } from '../lib/rhyme.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { rhymeLength } from '../lib/rhyme.js';
 import { ROOT, lessonFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 const LESSON = 'hin-nur-kavita-aloo';
-const STAGE = 'sabzimandi';
+const STAGE = 'aloomanch';
 
 const LINE = {
   one: { hi: 'आलू कचालू बेटा कहाँ गए थे?', roman: 'Aloo kachaloo beta kahaan gaye the?', means: 'Little Potato, where had you gone?' },
@@ -45,136 +55,83 @@ const LINE = {
 };
 const lineSay = (l) => ({ hi: l.hi, en: `${l.roman.replace(/[.!]$/, '')} — ${l.means}` });
 
-/** The crate the potatoes are on, right in front; its top is at CRATE.y. */
-const CRATE = { x: 0, y: 0.55, z: -2.45 };
-/** The family is drawn a quarter bigger than life-size toys would be, so a child sees their faces from where they stand. */
-const SCALE = 1.3;
-/** The words: over the crate, high enough to be clear of Mummy's head. */
-const ROW = { x: 0, word: { y: 2.75, z: -3.7 }, caption: { y: 2.23, z: -3.6 }, hindi: { y: 1.85, z: -3.55 } };
+/** The page: a soft butter yellow, which the golden potatoes, the purple brinjals and the pink sari all stand clear of. */
+const PAGE = '#fff0c2';
+/** The paler round behind the stand. */
+const GLOW = '#fffaea';
+
+/**
+ * The stand: its top is 0.5 m up, its middle 2.25 m in front of the child.
+ * From a child's eye at 1.25 m the feet on it are then just above the bar of
+ * words a teacher's flat screen has along its bottom, the tallest head is 15
+ * degrees above eye level and the writing 22, and the basket at one end and
+ * Mummy at the other are 36 degrees to either side.
+ */
+const STAND = { x: 0, y: 0.5, z: -2.25, wide: 1.85, deep: 0.7 };
+
+/**
+ * The step that says the whole poem, in each language it is said in: when each
+ * of the four lines starts, when the kick lands (on "लात मारी"), and when the
+ * dance starts, in seconds. Read off the pauses in each clip
+ * (ffmpeg silencedetect): the same four Hindi lines take 11 seconds in the
+ * Hindi clip, 14 in the English one and 20 in the Odia one.
+ */
+const VERSE = {
+  hi: [2, 4.5, 7.1, 10.7, 7.75, 14],
+  en: [2.3, 6.2, 9.9, 13, 11.2, 16.3],
+  mr: [2.5, 5.4, 7.9, 10.6, 8.6, 14],
+  or: [2.5, 7.9, 13.6, 18.5, 16.6, 23.2],
+};
 
 const STEPS = [
+  { key: 'Hello', act: 'hello', say: { hi: 'नमस्ते बच्चो! आओ, एक कविता बोलें: आलू कचालू।', en: 'Hello kids! Let\'s say a Hindi poem: Aloo kachaloo — Little Potato!' } },
+  { key: 'Where', act: 'search', line: LINE.one },
+  { key: 'Sleep', act: 'sleep', line: LINE.two },
+  { key: 'Kick', act: 'kick', line: LINE.three },
+  { key: 'Love', act: 'love', line: LINE.four },
   {
-    key: 'Hello', title: true, act: 'hello',
-    say: { hi: 'नमस्ते बच्चो! आओ, एक कविता बोलें: आलू कचालू।', en: 'Hello kids! Let\'s say a Hindi poem: Aloo kachaloo — Little Potato!' },
-  },
-  { key: 'Potato', word: 'POTATO', hindi: 'आलू', ink: '#c9772a', side: '#6e3d10', line: LINE.one, act: 'search' },
-  { key: 'Sleep', word: 'SLEEP', hindi: 'सो रहे थे', ink: '#3f7fe8', side: '#1b3f8a', line: LINE.two, act: 'sleep' },
-  { key: 'Kick', word: 'KICK', hindi: 'लात', ink: '#b06bd6', side: '#5a2470', line: LINE.three, act: 'kick' },
-  { key: 'Love', word: 'LOVE', hindi: 'प्यार', ink: '#ff6f91', side: '#b02a50', line: LINE.four, act: 'love' },
-  {
-    key: 'Together', together: true, act: 'happy',
+    key: 'Together', act: 'together', together: true,
     say: {
       hi: 'अब सब मिलकर बोलो! आलू कचालू बेटा कहाँ गए थे? बैंगन की टोकरी में सो रहे थे। बैंगन ने लात मारी, रो रहे थे। मम्मी ने प्यार किया, हँस रहे थे।',
       en: 'Now let\'s say it all together! Aloo kachaloo beta kahaan gaye the? Baingan ki tokri mein so rahe the. Baingan ne laat maari, ro rahe the. Mummy ne pyaar kiya, hans rahe the.',
     },
   },
-  {
-    key: 'Bye', word: 'BYE', hindi: 'टाटा', ink: '#f2a900', side: '#8a5a00', captionText: 'टाटा, आलू कचालू!', act: 'bye',
-    say: { hi: 'शाबाश बच्चो! टाटा, आलू कचालू!', en: 'Well done, kids! Bye-bye, Little Potato!' },
-  },
+  { key: 'Bye', act: 'bye', say: { hi: 'शाबाश बच्चो! टाटा, आलू कचालू!', en: 'Well done, kids! Bye-bye, Little Potato!' } },
 ];
 
 /* ----------------------------------------------------------- the place -- */
 
-const heap = (kind, x, z, size, seed) => ({ build: 'sabziheap', position: at(x, 0.03, z), contact: false, params: { kind, size, seed } });
-
 const stage = {
   id: STAGE,
   _comment:
-    'A wholesale vegetable market (सब्ज़ी मंडी) in the morning, for the poem "आलू कचालू". The child stands under a tin roof on steel posts, on a concrete floor; in front, a wooden crate with the basket of brinjals and the potato family; ' +
-    'round about, heaps of potatoes, onions, tomatoes, brinjals and carrots on jute sacks, sacks stacked up, carts and a weighing table; beyond the open sides, the town\'s houses and flats. No grass. ' +
-    'The sun is low on the child\'s right and comes in under the roof, so the crate and the heaps throw long shadows to the left. WRITTEN BY tools/build/kavitaaloo.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.4, turn: 160 },
-  ground: { color: 'paving_color.jpg', normal: 'paving_normal.jpg', rough: 'paving_rough.jpg', ao: 'paving_ao.jpg', repeat: 40 },
-  sun: { position: '12 6.5 -2', color: '#fff0d6', intensity: 2.3, _comment: 'Low on the child\'s right, under the edge of the roof: long shadows to the left.' },
-  light: { sky: '#e6ebee', ground: '#9c958a', intensity: 0.3 },
-  fog: { color: '#dcdcd6', near: 34, far: 120 },
+    'The page the poem "आलू कचालू" is played on: one soft butter yellow all round, overhead and underfoot, and nothing in it. The lesson stands one low oval stand in front of the child, a pale round of light behind it, ' +
+    'and on the stand the basket of brinjals and the potato family. Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/kavitaaloo.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.38, _comment: 'Low: it is kept for a little shine on the round bodies; a bright sky washes their colours out.' },
+  sun: { position: '-4.5 7.5 6', color: '#fff4e2', intensity: 1.25, _comment: 'To the child\'s left, in front of the stand and above it: every face is in the light, and each body throws a short shadow back and to the right across the top of the stand.' },
+  light: { sky: '#fffaf0', ground: '#f8deb0', intensity: 0.6 },
   shadows: true,
-  shadow: { extent: 12, mapSize: 3072, centre: '0 0 -3', contactLift: 0.02 },
-  start: { position: '0 1.1 0', facing: 0 },
+  shadow: { extent: 5, mapSize: 3072, centre: '0 0 -2.4', contact: 0.3, contactLift: 0.012, _comment: 'Everything is within two metres of the stand, so the shadow picture is stretched over a small box and its edges are sharp.' },
+  start: { position: '0 1.25 0', facing: 0 },
   props: [
-    { build: 'mandished', position: '0 0 -2.5', contact: false, params: { width: 16, depth: 11, height: 6.4, bays: 4 } },  // a high roof: its ribbed tin ends above the key word, which is read against the open sky beyond
-    // The heaps, on both sides and behind the crate.
-    heap('potato', -2.6, -4.2, 1.5, 1), heap('onion', -4.4, -3.4, 1.3, 2), heap('tomato', 2.8, -4.6, 1.2, 3),
-    heap('brinjal', 4.4, -3.2, 1.2, 4), heap('potato', -1.3, -6.2, 1.4, 6),
-    // And behind the child.
-    heap('onion', -2.4, 3.4, 1.4, 7), heap('potato', 2.2, 3.8, 1.5, 8), heap('tomato', -0.2, 5.2, 1.1, 9),
-    { model: 'realfruitcart', position: '5 0.03 4.5', rotation: '0 200 0', castShadow: false, contact: false },
-    { model: 'realvegrack', position: '-6.2 0.03 -5.5', rotation: '0 40 0', castShadow: false, contact: false },
-    { model: 'realfruitcart', position: '6.4 0.03 -6.2', rotation: '0 -30 0', contact: false },
-    { model: 'realwoodtable', position: '5.2 0.03 -1.0', rotation: '0 -80 0', contact: false },
-    { model: 'realplasticchair', position: '-5.6 0.03 -1.2', rotation: '0 60 0', contact: false },
-    // The town beyond.
-    { model: 'realshophouse', position: '-14 0 -16', rotation: '0 20 0', contact: false },
-    { model: 'realbrickshop', position: '2 0 -18', rotation: '0 0 0', contact: false },
-    { model: 'realoldhouse', position: '14 0 -14', rotation: '0 -30 0', contact: false },
-    { model: 'realflatsfive', position: '-22 0 2', rotation: '0 80 0', castShadow: false, contact: false },
-    { model: 'realflatsfive', position: '22 0 -2', rotation: '0 -90 0', castShadow: false, contact: false },
-    { model: 'realflatsfive', position: '0 0 20', rotation: '0 180 0', castShadow: false, contact: false },
-    { model: 'realauto', position: '-9 0 -9', rotation: '0 70 0', castShadow: false, contact: false },
+    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#9a6a3a', strength: 0 } },
   ],
 };
 
-const BUDGET = {
-  distinctProps: 12,
-  triangles: 200000,
-  drawCalls: 140,
-  why:
-    'A mandi is a tin shed, heaps and baskets: the shed, the heaps (one shape drawn many times), the crate, the basket, the brinjals and the potato family are drawn in code; ' +
-    'the models are a rack, a cart, a table, a chair, a few houses, and an auto. Measured in the browser (19 December 2026), shadows included, the busiest step draws about 142,000 triangles.',
-};
-
-const font = await loadFont();
 const tables = await loadTables();
 const file = lessonFile(LESSON);
 const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-const objects = [];
-const ids = (things) => things.map((thing) => thing.id);
-
-const family = {
-  id: 'alooFamily', build: 'aloolife', contact: false,
-  params: { acts: STEPS.map((s) => s.act).join(' '), crate: CRATE.y / SCALE },
-  position: at(CRATE.x, CRATE.y, CRATE.z),
-  scale: `${SCALE} ${SCALE} ${SCALE}`,
+const play = {
+  id: 'alooPlay', build: 'aloonatak', contact: false,
+  params: { acts: STEPS.map((s) => s.act).join(' '), stand: STAND.y, wide: STAND.wide, deep: STAND.deep, glow: GLOW, verse: Object.entries(VERSE).map(([lang, times]) => `${lang}:${times.join(' ')}`).join(';') },
+  position: at(STAND.x, STAND.y, STAND.z),
 };
-objects.push(family);
-
-// Two small lamps in front of the cards: under the roof the cards are in shade and came out grey.
-const lamps = [-0.95, 0.95].map((x, i) => ({
-  id: `cardLamp${i + 1}`, build: 'cardlamp', contact: false, castShadow: false,
-  params: { intensity: 3, reach: 2.4 },
-  position: at(x, 2.3, -2.85),
-}));
-objects.push(...lamps);
-
-const title = [
-  ...keyWord(font, 'wordTitle', 'POTATO', '#c9772a', { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: '#6e3d10', widest: 3 }),
-  caption('captionTitle', 'आलू कचालू', ROW.x, ROW.caption.y, ROW.caption.z, 0.34),
-  hindiCard('hindiTitle', 'आलू', ROW.x, ROW.hindi.y, ROW.hindi.z),
-];
-objects.push(...title);
-
-const verse = [LINE.one, LINE.two, LINE.three, LINE.four].map((l, i) =>
-  caption(`captionVerse${i + 1}`, l.hi, ROW.x, 2.95 - i * 0.36, -3.6, 0.26));
-objects.push(...verse);
+const objects = [play];
 
 for (const s of STEPS) {
-  const shown = [family, ...lamps];
-  if (s.title) shown.push(...title);
-  if (s.together) shown.push(...verse);
-  if (s.word) {
-    const named = [
-      ...keyWord(font, `word${s.key}`, s.word, s.ink, { x: ROW.x, y: ROW.word.y, z: ROW.word.z, side: s.side, widest: 3 }),
-      caption(`caption${s.key}`, s.captionText ?? s.line.hi, ROW.x, ROW.caption.y, ROW.caption.z, 0.3),
-      hindiCard(`hindi${s.key}`, s.hindi, ROW.x, ROW.hindi.y, ROW.hindi.z),
-    ];
-    objects.push(...named);
-    shown.push(...named);
-  }
   const say = s.say ?? lineSay(s.line);
-  step(say, rhymeLength(say.hi, s.together ? 3500 : 2500), { show: ids(shown) });
+  step(say, rhymeLength(say.hi, s.together ? 3500 : 2500), { show: [play.id] });
 }
 
 const lesson = {
@@ -182,15 +139,14 @@ const lesson = {
   template: 'identify',
   stage: STAGE,
   notes:
-    'The Hindi poem "आलू कचालू बेटा कहाँ गए थे", a line a step, in a vegetable mandi. On a crate in front of the child, Mummy Aloo looks all round for her son (POTATO); Beta Aloo is asleep in the basket of brinjals (SLEEP); ' +
-    'a brinjal kicks him out and he cries (KICK); Mummy hugs him and he laughs (LOVE); together; bye. ' +
-    'Key words are in English in the solid letters (the 3D letters have no Hindi vowel signs), in Hindi on the cards. Said in Hindi in every language, with the meaning in English, Marathi and Odia. ' +
+    'The Hindi poem "आलू कचालू बेटा कहाँ गए थे" as a little play on a plain butter-yellow page: one low stand close to the child, a basket of sleepy brinjals, Beta Aloo and Mummy Aloo, all drawn big (app/src/builders/aloonatak.js). ' +
+    'Beta waves, yawns and hops into the basket; Mummy comes looking; she finds him asleep; the brinjal beside him stretches in its sleep and bumps him out, and he cries; Mummy hugs him and he laughs; the whole play again, then a dance; bye. ' +
+    'The line being said is written over them in Hindi with its key word in colour. Said in Hindi in every language, with the meaning in English, Marathi and Odia. ' +
     'Words and layout come from tools/build/kavitaaloo.js: change them there.',
-  budget: BUDGET,
   objects,
   steps,
 };
 
 await fs.writeFile(path.join(ROOT, 'app', 'stages', `${STAGE}.json`), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps; app/stages/${STAGE}.json`);
+console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);

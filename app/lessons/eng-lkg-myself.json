@@ -1,15 +1,432 @@
 {
   "id": "eng-lkg-myself",
   "template": "identify",
-  "stage": "homeyard",
-  "notes": "Meena and her family, in the yard in front of their own house. \"Hello kids! My name is Meena…\" first, Meena alone under her name. Then one person at a time, alone in the middle of the yard, with who they are in the air over the roof in solid letters and in Hindi: her mother, her father, her brother Raju. Then all four together in front of the house, under MY HOME (Meena stays where she stood and her family stand round her), and last Meena alone again, asking the child their own name and age. Meena and Raju are figures of children downloaded for this lesson (Raju's arms were put down by tools/build/raju.js); everyone is taller than life, all by the same amount (1.3 times), so that Meena is not tiny. Steps 2 to 6 say what the lesson has always said, so their clips are the old ones; step 1 is the old line with \"Hello kids!\". Words and layout both come from tools/build/myself.js: change them there.",
-  "budget": {
-    "triangles": 330000,
-    "drawCalls": 160,
-    "distinctProps": 10,
-    "why": "Meena's mother, father and brother are each placed twice, once alone in the middle of the yard and once in the family standing together, but a step shows one person or the one family; the checker counts them all at once, and twice over because the yard has sun shadows. Ten models stand in the yard (the house, a neighbour's house, fence, mango tree, far mango tree, banana plant, hand pump, bucket, washing line, potted plant, marigold) where a place is allowed four: a yard is its house, its fence and what stands and grows in it, and with four it is a house on an empty floor. All of them together are under 3.8 MB."
-  },
+  "stage": "meenastudio",
+  "notes": "Meena, her age, her family and her home, on a plain page of one soft peach (app/stages/meenastudio.json). \"Hello kids! My name is Meena. I am four years old…\" first: Meena alone in the middle, on a rangoli; MEENA comes up over her head as she says her name, a big 4 with YEARS and four balloons (one for each year, one after another) at one side as she says her age, and GIRL at the other side as she says that. Then Meena takes a step back to make room and her family comes to stand beside her one at a time and stays (her mother, her father, her brother Raju), each with who they are in solid letters and in Hindi straight over their own head while they are being named: a row of four, nobody in front of anybody. Meena is one figure all through, and her part (where she stands, her two steps, her rocking) is scored by the seconds of the whole lesson; her father stands in the first, upright moments of the movement his model came with, played slowly there and back. Then their house comes up behind the four of them with MY HOME across its roof, and last Meena comes forward alone and asks the child: YOUR NAME? at one side and YOUR AGE? at the other, each as she asks it, in the colour her own name and age had. A word is never on top of a person, and only what is being said is written. Meena and Raju are figures of children downloaded for this lesson (Raju's arms were put down by tools/build/raju.js); everyone is a very little taller than life, all by the same amount (1.05 times). Everybody stands on a low round stand half a metre high, near the child, with a paler round-shouldered panel behind it: on a flat screen the lesson's words hide the near floor, and on the stand the family fills the picture instead of standing small and low in it. The words are what the lesson has always said, so every clip is the old one. Words, layout and the page all come from tools/build/myself.js: change them there.",
   "objects": [
+    {
+      "id": "rangoli",
+      "model": "realrangoli",
+      "contact": false,
+      "castShadow": false,
+      "position": "0 0.504 -1.65",
+      "scale": "0.56 1 0.56"
+    },
+    {
+      "id": "meena",
+      "model": "realgirl",
+      "position": "0 0.5 -1.65",
+      "rotation": "0 0 0",
+      "scale": "1.05 1.05 1.05",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.375,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 7.125,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 9.5,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 9.65,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.1
+          },
+          {
+            "t": 10.2,
+            "at": [
+              0.42,
+              0.5,
+              -2.35
+            ],
+            "yaw": -9,
+            "stop": true
+          },
+          {
+            "t": 12.507,
+            "at": [
+              0.42,
+              0.5,
+              -2.35
+            ],
+            "yaw": -4,
+            "stop": true
+          },
+          {
+            "t": 17.121,
+            "at": [
+              0.42,
+              0.5,
+              -2.35
+            ],
+            "yaw": -14,
+            "stop": true
+          },
+          {
+            "t": 21.736,
+            "at": [
+              0.42,
+              0.5,
+              -2.35
+            ],
+            "yaw": -4,
+            "stop": true
+          },
+          {
+            "t": 26.35,
+            "at": [
+              0.42,
+              0.5,
+              -2.35
+            ],
+            "yaw": -14,
+            "stop": true
+          },
+          {
+            "t": 30.964,
+            "at": [
+              0.42,
+              0.5,
+              -2.35
+            ],
+            "yaw": -4,
+            "stop": true
+          },
+          {
+            "t": 35.579,
+            "at": [
+              0.42,
+              0.5,
+              -2.35
+            ],
+            "yaw": -14,
+            "stop": true
+          },
+          {
+            "t": 40.193,
+            "at": [
+              0.42,
+              0.5,
+              -2.35
+            ],
+            "yaw": -4,
+            "stop": true
+          },
+          {
+            "t": 42.5,
+            "at": [
+              0.42,
+              0.5,
+              -2.35
+            ],
+            "yaw": -9,
+            "stop": true
+          },
+          {
+            "t": 42.65,
+            "at": [
+              0.42,
+              0.5,
+              -2.35
+            ],
+            "yaw": -9,
+            "stop": true,
+            "arc": 0.1
+          },
+          {
+            "t": 43.2,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 45.525,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 50.175,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 54.825,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 59.475,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 64.125,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 68.775,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 73.425,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 78.075,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 82.725,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 87.375,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 92.025,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 96.675,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 101.325,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 105.975,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 110.625,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 115.275,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 119.925,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 124.575,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 129.225,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 133.875,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 138.525,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 5,
+            "stop": true
+          },
+          {
+            "t": 143.175,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": -5,
+            "stop": true
+          },
+          {
+            "t": 145.5,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1052.5,
+            "at": [
+              0,
+              0.5,
+              -1.65
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
     {
       "id": "wordMeena",
       "build": "letter3d",
@@ -17,15 +434,75 @@
       "castShadow": false,
       "params": {
         "char": "MEENA",
-        "height": 0.72,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
+        "height": 0.21,
+        "depth": 0.063,
+        "drop": 0,
+        "color": "#d01c5b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4.28 -5"
+      "position": "0 1.864 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.864,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              1.864,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.14,
+            "at": [
+              0,
+              1.864,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0,
+              1.864,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.864,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiMeena",
@@ -34,22 +511,746 @@
       "castShadow": false,
       "params": {
         "char": "मीना",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "height": 0.152,
+        "card": "#ffffff"
       },
-      "position": "0 3.55 -5",
-      "arrive": "pop"
+      "position": "0 1.669 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.669,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.02,
+            "at": [
+              0,
+              1.669,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.26,
+            "at": [
+              0,
+              1.669,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.42,
+            "at": [
+              0,
+              1.669,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              1.669,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "meena",
-      "model": "realgirl",
-      "position": "0 0 -2.5",
-      "scale": "1.3 1.3 1.3",
+      "id": "wordFour",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.36,
+        "depth": 0.108,
+        "drop": 0,
+        "color": "#1c5fd4",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.94 1.225 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.94,
+              1.225,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.3,
+            "at": [
+              0.94,
+              1.225,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.54,
+            "at": [
+              0.94,
+              1.225,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              0.94,
+              1.225,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.94,
+              1.225,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordYears",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YEARS",
+        "height": 0.16,
+        "depth": 0.06,
+        "drop": 0,
+        "color": "#1c5fd4",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.94 0.995 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.94,
+              0.995,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.42,
+            "at": [
+              0.94,
+              0.995,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.66,
+            "at": [
+              0.94,
+              0.995,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 3.82,
+            "at": [
+              0.94,
+              0.995,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.94,
+              0.995,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hindiYears",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "चार साल",
+        "height": 0.152,
+        "card": "#ffffff"
+      },
+      "position": "0.94 0.8 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.94,
+              0.8,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.54,
+            "at": [
+              0.94,
+              0.8,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.78,
+            "at": [
+              0.94,
+              0.8,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 3.94,
+            "at": [
+              0.94,
+              0.8,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.94,
+              0.8,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon1",
+      "model": "realpinkballoonlight",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.859 1.298 -1.85",
+      "scale": "0.614 0.614 0.614",
+      "perform": {
+        "exact": true,
+        "bob": {
+          "high": 0.016,
+          "every": 3
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.859,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.55,
+            "at": [
+              0.859,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.65,
+            "at": [
+              0.859,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.6,
+            "stop": true
+          },
+          {
+            "t": 4.25,
+            "at": [
+              0.67,
+              1.655,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.67,
+              1.655,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon2",
+      "model": "realyellowballoonlight",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.913 1.298 -1.85",
+      "scale": "0.614 0.614 0.614",
+      "perform": {
+        "exact": true,
+        "bob": {
+          "high": 0.016,
+          "every": 3.35
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.913,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.85,
+            "at": [
+              0.913,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.95,
+            "at": [
+              0.913,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.6,
+            "stop": true
+          },
+          {
+            "t": 4.55,
+            "at": [
+              0.85,
+              1.74,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.85,
+              1.74,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon3",
+      "model": "realblueballoonlight",
+      "contact": false,
+      "castShadow": false,
+      "position": "0.967 1.298 -1.85",
+      "scale": "0.614 0.614 0.614",
+      "perform": {
+        "exact": true,
+        "bob": {
+          "high": 0.016,
+          "every": 3.7
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.967,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.15,
+            "at": [
+              0.967,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.25,
+            "at": [
+              0.967,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.6,
+            "stop": true
+          },
+          {
+            "t": 4.85,
+            "at": [
+              1.03,
+              1.74,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              1.03,
+              1.74,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon4",
+      "model": "realgreenballoonlight",
+      "contact": false,
+      "castShadow": false,
+      "position": "1.021 1.298 -1.85",
+      "scale": "0.614 0.614 0.614",
+      "perform": {
+        "exact": true,
+        "bob": {
+          "high": 0.016,
+          "every": 4.05
+        },
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.021,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.45,
+            "at": [
+              1.021,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 4.55,
+            "at": [
+              1.021,
+              1.298,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 0.6,
+            "stop": true
+          },
+          {
+            "t": 5.15,
+            "at": [
+              1.21,
+              1.655,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              1.21,
+              1.655,
+              -1.85
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordGirl",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GIRL",
+        "height": 0.211,
+        "depth": 0.063,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.94 1.3 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.94,
+              1.3,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 5.15,
+            "at": [
+              -0.94,
+              1.3,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 5.39,
+            "at": [
+              -0.94,
+              1.3,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 5.55,
+            "at": [
+              -0.94,
+              1.3,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.94,
+              1.3,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hindiGirl",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लड़की",
+        "height": 0.152,
+        "card": "#ffffff"
+      },
+      "position": "-0.94 1.105 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.94,
+              1.105,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 5.27,
+            "at": [
+              -0.94,
+              1.105,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 5.51,
+            "at": [
+              -0.94,
+              1.105,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 5.67,
+            "at": [
+              -0.94,
+              1.105,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.94,
+              1.105,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "mother",
+      "model": "realwoman",
+      "position": "-0.5 0.5 -2.8",
+      "rotation": "0 9 0",
+      "scale": "1.049 1.049 1.049",
       "arrive": "pop",
       "turn": {
         "period": 11,
-        "swing": 12
-      }
+        "swing": 3
+      },
+      "clip": "mixamo.com"
     },
     {
       "id": "wordMother",
@@ -58,15 +1259,75 @@
       "castShadow": false,
       "params": {
         "char": "MOTHER",
-        "height": 0.72,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "height": 0.18,
+        "depth": 0.06,
+        "drop": 0,
+        "color": "#00897b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4.28 -5"
+      "position": "-0.5 2.482 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.5,
+              2.482,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.75,
+            "at": [
+              -0.5,
+              2.482,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.99,
+            "at": [
+              -0.5,
+              2.482,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.15,
+            "at": [
+              -0.5,
+              2.482,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.5,
+              2.482,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiMother",
@@ -75,20 +1336,263 @@
       "castShadow": false,
       "params": {
         "char": "माँ",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "height": 0.198,
+        "card": "#ffffff"
       },
-      "position": "0 3.55 -5",
-      "arrive": "pop"
+      "position": "-0.5 2.235 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.5,
+              2.235,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.87,
+            "at": [
+              -0.5,
+              2.235,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.11,
+            "at": [
+              -0.5,
+              2.235,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.27,
+            "at": [
+              -0.5,
+              2.235,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.5,
+              2.235,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "mother",
-      "model": "realwoman",
-      "position": "0 0 -2.5",
-      "scale": "1.299 1.299 1.299",
-      "arrive": "pop",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8
+      "id": "father",
+      "model": "realman",
+      "position": "-1.5 0.5 -2.8",
+      "rotation": "0 27 0",
+      "scale": "1.049 1.049 1.049",
+      "perform": {
+        "clock": "lesson",
+        "exact": true,
+        "moves": {
+          "stand": {
+            "clip": "mixamo.com",
+            "from": 0,
+            "to": 0.8,
+            "speed": 0.4,
+            "back": true
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "stand"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 27,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 17.5,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 27,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 17.92,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 27,
+            "size": 1.08,
+            "stop": true
+          },
+          {
+            "t": 18.1,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 27,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 21.35,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 30,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 27.85,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 24,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 34.35,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 30,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40.85,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 24,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 47.35,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 30,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 53.85,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 24,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 60.35,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 30,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 66.85,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 24,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 73.35,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 30,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 79.85,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 24,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 240,
+            "at": [
+              -1.5,
+              0.5,
+              -2.8
+            ],
+            "yaw": 27,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordFather",
@@ -97,15 +1601,75 @@
       "castShadow": false,
       "params": {
         "char": "FATHER",
-        "height": 0.72,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1565c0",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.069,
+        "drop": 0,
+        "color": "#1c5fd4",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4.28 -5"
+      "position": "-1.5 2.638 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.5,
+              2.638,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.75,
+            "at": [
+              -1.5,
+              2.638,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.99,
+            "at": [
+              -1.5,
+              2.638,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.15,
+            "at": [
+              -1.5,
+              2.638,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              -1.5,
+              2.638,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiFather",
@@ -114,20 +1678,82 @@
       "castShadow": false,
       "params": {
         "char": "पिता",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "height": 0.218,
+        "card": "#ffffff"
       },
-      "position": "0 3.55 -5",
-      "arrive": "pop"
+      "position": "-1.5 2.366 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.5,
+              2.366,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.87,
+            "at": [
+              -1.5,
+              2.366,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.11,
+            "at": [
+              -1.5,
+              2.366,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.27,
+            "at": [
+              -1.5,
+              2.366,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              -1.5,
+              2.366,
+              -2.8
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "father",
-      "model": "realman",
-      "position": "0 0 -2.5",
-      "scale": "1.299 1.299 1.299",
+      "id": "brother",
+      "model": "realboy",
+      "position": "1.28 0.5 -2.35",
+      "rotation": "0 -27 0",
+      "scale": "1.05 1.05 1.05",
       "arrive": "pop",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8
+      "turn": {
+        "period": 8.5,
+        "swing": 5
+      }
     },
     {
       "id": "wordBrother",
@@ -136,15 +1762,75 @@
       "castShadow": false,
       "params": {
         "char": "BROTHER",
-        "height": 0.72,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#12863a",
-        "float": true,
+        "height": 0.16,
+        "depth": 0.06,
+        "drop": 0,
+        "color": "#2e8b3a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4.28 -5"
+      "position": "1.28 2.021 -2.35",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.28,
+              2.021,
+              -2.35
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.75,
+            "at": [
+              1.28,
+              2.021,
+              -2.35
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.99,
+            "at": [
+              1.28,
+              2.021,
+              -2.35
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.15,
+            "at": [
+              1.28,
+              2.021,
+              -2.35
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              1.28,
+              2.021,
+              -2.35
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiBrother",
@@ -153,56 +1839,236 @@
       "castShadow": false,
       "params": {
         "char": "भाई",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "height": 0.185,
+        "card": "#ffffff"
       },
-      "position": "0 3.55 -5",
-      "arrive": "pop"
-    },
-    {
-      "id": "brother",
-      "model": "realboy",
-      "position": "0 0 -2.5",
-      "scale": "1.3 1.3 1.3",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 12
+      "position": "1.28 1.79 -2.35",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.28,
+              1.79,
+              -2.35
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 0.87,
+            "at": [
+              1.28,
+              1.79,
+              -2.35
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.11,
+            "at": [
+              1.28,
+              1.79,
+              -2.35
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.27,
+            "at": [
+              1.28,
+              1.79,
+              -2.35
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              1.28,
+              1.79,
+              -2.35
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "wordHomePart1",
+      "id": "home",
+      "model": "realthatchhouse",
+      "contact": false,
+      "position": "0 0 -7.4",
+      "rotation": "0 0 0",
+      "scale": "1.262 1.262 1.262",
+      "arrive": {
+        "how": "pop",
+        "duration": 0.8
+      }
+    },
+    {
+      "id": "wordHome1",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "MY",
-        "height": 0.72,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#7b2fb5",
-        "float": true,
+        "height": 0.42,
+        "depth": 0.126,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.816 4.28 -5"
+      "position": "-1.06 3.19 -4.46",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.06,
+              3.19,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1,
+            "at": [
+              -1.06,
+              3.19,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.24,
+            "at": [
+              -1.06,
+              3.19,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.4,
+            "at": [
+              -1.06,
+              3.19,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              -1.06,
+              3.19,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordHome",
+      "id": "wordHome2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "HOME",
-        "height": 0.72,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#7b2fb5",
-        "float": true,
+        "height": 0.42,
+        "depth": 0.126,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.963 4.28 -5"
+      "position": "0.562 3.19 -4.46",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.562,
+              3.19,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.12,
+            "at": [
+              0.562,
+              3.19,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.36,
+            "at": [
+              0.562,
+              3.19,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.52,
+            "at": [
+              0.562,
+              3.19,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.562,
+              3.19,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiHome",
@@ -211,39 +2077,523 @@
       "castShadow": false,
       "params": {
         "char": "मेरा घर",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "height": 0.3,
+        "card": "#ffffff"
       },
-      "position": "0 3.55 -5",
-      "arrive": "pop"
+      "position": "0 2.82 -4.46",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.82,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.3,
+            "at": [
+              0,
+              2.82,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.54,
+            "at": [
+              0,
+              2.82,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 1.7,
+            "at": [
+              0,
+              2.82,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0,
+              2.82,
+              -4.46
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "fatherToo",
-      "model": "realman",
-      "position": "-1.85 0 -3.25",
-      "scale": "1.299 1.299 1.299",
-      "arrive": "pop",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8
+      "id": "wordYourNameAsked",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YOUR",
+        "height": 0.108,
+        "depth": 0.06,
+        "drop": 0,
+        "color": "#d01c5b",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.94 1.52 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.94,
+              1.52,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              -0.94,
+              1.52,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.84,
+            "at": [
+              -0.94,
+              1.52,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.94,
+              1.52,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.94,
+              1.52,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "motherToo",
-      "model": "realwoman",
-      "position": "-0.9 0 -3.4",
-      "scale": "1.299 1.299 1.299",
-      "arrive": "pop",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8
+      "id": "wordNameAsked",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NAME?",
+        "height": 0.16,
+        "depth": 0.06,
+        "drop": 0,
+        "color": "#d01c5b",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.94 1.295 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.94,
+              1.295,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.7,
+            "at": [
+              -0.94,
+              1.295,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.94,
+            "at": [
+              -0.94,
+              1.295,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.1,
+            "at": [
+              -0.94,
+              1.295,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.94,
+              1.295,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "brotherToo",
-      "model": "realboy",
-      "position": "1 0 -2.95",
-      "scale": "1.3 1.3 1.3",
-      "arrive": "pop",
-      "turn": {
-        "period": 11,
-        "swing": 12
+      "id": "hindiNameAsked",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तुम्हारा नाम ?",
+        "height": 0.152,
+        "card": "#ffffff",
+        "width": 0.7
+      },
+      "position": "-0.94 1.1 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.94,
+              1.1,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 1.82,
+            "at": [
+              -0.94,
+              1.1,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 2.06,
+            "at": [
+              -0.94,
+              1.1,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 2.22,
+            "at": [
+              -0.94,
+              1.1,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              -0.94,
+              1.1,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordYourAgeAsked",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YOUR",
+        "height": 0.108,
+        "depth": 0.06,
+        "drop": 0,
+        "color": "#1c5fd4",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.94 1.52 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.94,
+              1.52,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              0.94,
+              1.52,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.24,
+            "at": [
+              0.94,
+              1.52,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 3.4,
+            "at": [
+              0.94,
+              1.52,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.94,
+              1.52,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordAgeAsked",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AGE?",
+        "height": 0.16,
+        "depth": 0.06,
+        "drop": 0,
+        "color": "#1c5fd4",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.94 1.295 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.94,
+              1.295,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.1,
+            "at": [
+              0.94,
+              1.295,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.34,
+            "at": [
+              0.94,
+              1.295,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.94,
+              1.295,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.94,
+              1.295,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hindiAgeAsked",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "तुम्हारी उम्र ?",
+        "height": 0.152,
+        "card": "#ffffff",
+        "width": 0.7
+      },
+      "position": "0.94 1.1 -1.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.94,
+              1.1,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.22,
+            "at": [
+              0.94,
+              1.1,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 0.001,
+            "stop": true
+          },
+          {
+            "t": 3.46,
+            "at": [
+              0.94,
+              1.1,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1.12,
+            "stop": true
+          },
+          {
+            "t": 3.62,
+            "at": [
+              0.94,
+              1.1,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 120,
+            "at": [
+              0.94,
+              1.1,
+              -1.65
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     }
   ],
@@ -258,9 +2608,19 @@
       },
       "audio": "eng-lkg-myself-s01.mp3",
       "show": [
+        "rangoli",
+        "meena",
         "wordMeena",
         "hindiMeena",
-        "meena"
+        "wordFour",
+        "wordYears",
+        "hindiYears",
+        "balloon1",
+        "balloon2",
+        "balloon3",
+        "balloon4",
+        "wordGirl",
+        "hindiGirl"
       ]
     },
     {
@@ -273,9 +2633,10 @@
       },
       "audio": "eng-lkg-myself-s02.mp3",
       "show": [
+        "meena",
+        "mother",
         "wordMother",
-        "hindiMother",
-        "mother"
+        "hindiMother"
       ]
     },
     {
@@ -288,9 +2649,11 @@
       },
       "audio": "eng-lkg-myself-s03.mp3",
       "show": [
+        "meena",
+        "mother",
+        "father",
         "wordFather",
-        "hindiFather",
-        "father"
+        "hindiFather"
       ]
     },
     {
@@ -303,9 +2666,12 @@
       },
       "audio": "eng-lkg-myself-s04.mp3",
       "show": [
+        "meena",
+        "mother",
+        "father",
+        "brother",
         "wordBrother",
-        "hindiBrother",
-        "brother"
+        "hindiBrother"
       ]
     },
     {
@@ -318,13 +2684,14 @@
       },
       "audio": "eng-lkg-myself-s05.mp3",
       "show": [
-        "wordHomePart1",
-        "wordHome",
-        "hindiHome",
         "meena",
-        "fatherToo",
-        "motherToo",
-        "brotherToo"
+        "mother",
+        "father",
+        "brother",
+        "home",
+        "wordHome1",
+        "wordHome2",
+        "hindiHome"
       ]
     },
     {
@@ -337,9 +2704,14 @@
       },
       "audio": "eng-lkg-myself-s06.mp3",
       "show": [
-        "wordMeena",
-        "hindiMeena",
-        "meena"
+        "rangoli",
+        "meena",
+        "wordYourNameAsked",
+        "wordNameAsked",
+        "hindiNameAsked",
+        "wordYourAgeAsked",
+        "wordAgeAsked",
+        "hindiAgeAsked"
       ]
     }
   ]

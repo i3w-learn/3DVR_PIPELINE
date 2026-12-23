@@ -1,569 +1,20 @@
 {
   "id": "evs-nur-trees",
   "template": "identify",
-  "stage": "treelane",
-  "notes": "Trees around us, as a walk down a village lane of packed earth, one tree at a time, each in its place in the lane: \"Hello kids!\" at the gate end under TREES, then MANGO, NEEM, BANYAN, COCONUT, BANANA and PEEPAL, then PLANT A TREE and SAVE TREES. At each stop the child stands with the tree ahead of them, its name in solid letters in the air with its Hindi on a card, and a village boy who walks the lane with them shows what the tree gives (treelife.js). Covers the sheet's Nursery EVS \"Trees around us\" and the trees half of UKG EVS \"Save water, save trees\". Words, layout and the place all come from tools/build/trees.js; where everything stands is app/src/builders/tree-plan.js.",
-  "budget": {
-    "triangles": 252000,
-    "drawCalls": 170,
-    "distinctProps": 16,
-    "why": "A village lane is known by its trees and its houses: six trees (each a different kind, which is the lesson), four kinds of house with mud walls between them, a gate, a cot, a buffalo and hay. The peepal's nest and its two parrots add 10,000 for the last three steps. Seen from any one stop only a few of them are near; the checker adds every one, and twice over for the sun shadows. The lane is long (80 m) and closed on every side by houses, so there are many cheap ones (a few hundred triangles each) and so many draw calls; the thatched house, the dearest, is used only along the front rows."
-  },
+  "stage": "vrikshmanch",
+  "notes": "Trees around us, as a little play on one page of soft sky (app/src/builders/vrikshmela.js): a low round of grass, a pale round of light, one girl in a red frock, and one big tree a step for her to stand under. 1: she walks in and waves, and six small trees come up round her; TREES. 2: the mangoes turn golden, one comes down on its stalk, she bites it and rubs her tummy. 3: a neem twig comes to her hand; a close picture of her brushing; a white twinkle. 4: the banyan spreads and its roots reach the ground; the sun shines, she sits in its shade and cools down, and a calf lies down by her. 5: the coconut palm rises and rises; one coconut comes gently down and she drinks. 6: the bunch turns yellow; she picks a banana, peels it and eats. 7: two sparrows build a nest twig by twig; one sits in it; two chicks look out. 8: on bare brown ground she plants a sapling and waters it; the sun goes over three times, it grows each day and the ground turns green. 9: all six trees: fruit, shade, fresh air; she hugs a trunk and waves. What must fall on a word falls on it in each of the four recordings (CUES in vrikshmela.js). Covers the sheet's Nursery EVS \"Trees around us\" and the trees half of UKG EVS \"Save water, save trees\". Words, names and the place all come from tools/build/trees.js: change them there.",
   "objects": [
     {
-      "id": "nest",
-      "model": "realnest",
-      "position": "3.7 3.2 -58.05",
-      "rotation": "0 20 0",
-      "scale": "2.6 2.6 2.6",
-      "contact": false
-    },
-    {
-      "id": "parrot1",
-      "model": "realparrot",
-      "position": "15.2 7.5 -49.8",
-      "scale": "3.1 3.1 3.1",
+      "id": "treePlay",
+      "build": "vrikshmela",
       "contact": false,
-      "perform": {
-        "moves": {
-          "fly": {
-            "clip": "Land",
-            "from": 0.73,
-            "to": 1.46,
-            "speed": 2.1,
-            "back": true
-          },
-          "fold": {
-            "clip": "Land",
-            "from": 1.46,
-            "to": 2.35,
-            "speed": 1.5,
-            "once": true
-          },
-          "sit": {
-            "clip": "Land",
-            "from": 2.4,
-            "to": 2.9,
-            "speed": 0.4,
-            "back": true
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "fly"
-          },
-          {
-            "t": 9.128,
-            "move": "fold",
-            "fade": 0.15
-          },
-          {
-            "t": 9.678,
-            "move": "sit",
-            "fade": 0.2
-          }
-        ],
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              15.2,
-              7.5,
-              -49.8
-            ]
-          },
-          {
-            "t": 3.917,
-            "at": [
-              12.7,
-              6.9,
-              -52.3
-            ]
-          },
-          {
-            "t": 6.528,
-            "at": [
-              7.2,
-              4.46,
-              -55.6
-            ]
-          },
-          {
-            "t": 8.088,
-            "at": [
-              5.1,
-              3.76,
-              -57.2
-            ]
-          },
-          {
-            "t": 9.128,
-            "at": [
-              4,
-              3.26,
-              -58
-            ],
-            "yaw": -40,
-            "stop": true
-          },
-          {
-            "t": 12.128,
-            "at": [
-              4,
-              3.26,
-              -58
-            ],
-            "yaw": -10,
-            "stop": true
-          },
-          {
-            "t": 14.128,
-            "at": [
-              4,
-              3.26,
-              -58
-            ],
-            "yaw": -40,
-            "stop": true
-          }
-        ],
-        "bank": 0.5
+      "position": "0 0 0",
+      "params": {
+        "acts": "hello mango neem banyan coconut banana peepal plant bye",
+        "words": "TREES|MANGO|NEEM|BANYAN|COCONUT|BANANA|PEEPAL|PLANT A TREE|SAVE TREES",
+        "hindi": " पेड़ | आम का पेड़ | नीम का पेड़ | बरगद का पेड़ | नारियल का पेड़ | केले का पेड़ | पीपल का पेड़ | पेड़ लगाओ | पेड़ बचाओ ",
+        "colours": "#2f8f3a #e8780c #5c9a1e #a0582a #0f8a63 #d99200 #1f8f7a #2f8f3a #2f8f3a"
       }
-    },
-    {
-      "id": "parrot2",
-      "model": "realparrot",
-      "position": "17.2 8.2 -52.8",
-      "scale": "3.1 3.1 3.1",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "fly": {
-            "clip": "Land",
-            "from": 0.73,
-            "to": 1.46,
-            "speed": 2.1,
-            "back": true
-          },
-          "fold": {
-            "clip": "Land",
-            "from": 1.46,
-            "to": 2.35,
-            "speed": 1.5,
-            "once": true
-          },
-          "sit": {
-            "clip": "Land",
-            "from": 2.4,
-            "to": 2.9,
-            "speed": 0.4,
-            "back": true
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "fly"
-          },
-          {
-            "t": 10.328,
-            "move": "fold",
-            "fade": 0.15
-          },
-          {
-            "t": 10.878,
-            "move": "sit",
-            "fade": 0.2
-          }
-        ],
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              17.2,
-              8.2,
-              -52.8
-            ]
-          },
-          {
-            "t": 4.457,
-            "at": [
-              14.7,
-              7.6,
-              -55.3
-            ]
-          },
-          {
-            "t": 7.428,
-            "at": [
-              6.54,
-              4.48,
-              -55.55
-            ]
-          },
-          {
-            "t": 9.168,
-            "at": [
-              4.44,
-              3.78,
-              -57.15
-            ]
-          },
-          {
-            "t": 10.328,
-            "at": [
-              3.34,
-              3.28,
-              -57.95
-            ],
-            "yaw": 20,
-            "stop": true
-          },
-          {
-            "t": 13.328,
-            "at": [
-              3.34,
-              3.28,
-              -57.95
-            ],
-            "yaw": 50,
-            "stop": true
-          },
-          {
-            "t": 15.328,
-            "at": [
-              3.34,
-              3.28,
-              -57.95
-            ],
-            "yaw": 20,
-            "stop": true
-          }
-        ],
-        "bank": 0.5
-      }
-    },
-    {
-      "id": "wordTitle",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TREES",
-        "height": 0.44,
-        "depth": 0.12,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.45 -4.2"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पेड़",
-        "height": 0.4,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.89 -4.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordMango",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "MANGO",
-        "height": 0.42,
-        "depth": 0.12,
-        "drop": 3,
-        "color": "#e07b00",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.1 2.45 -9.2"
-    },
-    {
-      "id": "hindiMango",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आम का पेड़",
-        "height": 0.4,
-        "card": "#fff3b0"
-      },
-      "position": "-1.1 1.89 -9.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordNeem",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "NEEM",
-        "height": 0.44,
-        "depth": 0.12,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.1 2.45 -20.2"
-    },
-    {
-      "id": "hindiNeem",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "नीम का पेड़",
-        "height": 0.4,
-        "card": "#fff3b0"
-      },
-      "position": "1.1 1.89 -20.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBanyan",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BANYAN",
-        "height": 0.4,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#9c2a1a",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.1 2.45 -32.2"
-    },
-    {
-      "id": "hindiBanyan",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बरगद का पेड़",
-        "height": 0.4,
-        "card": "#fff3b0"
-      },
-      "position": "-1.1 1.89 -32.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordCoconut",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "COCONUT",
-        "height": 0.32,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#7a4a1e",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.3 2.45 -38.4"
-    },
-    {
-      "id": "hindiCoconut",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "नारियल का पेड़",
-        "height": 0.4,
-        "card": "#fff3b0"
-      },
-      "position": "1.3 1.89 -38.4",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBanana",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BANANA",
-        "height": 0.4,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#c99a00",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.9 2.45 -46.8"
-    },
-    {
-      "id": "hindiBanana",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "केले का पेड़",
-        "height": 0.4,
-        "card": "#fff3b0"
-      },
-      "position": "1.9 1.89 -46.8",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordPeepal",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PEEPAL",
-        "height": 0.44,
-        "depth": 0.12,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.6 2.45 -54.8"
-    },
-    {
-      "id": "hindiPeepal",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पीपल का पेड़",
-        "height": 0.4,
-        "card": "#fff3b0"
-      },
-      "position": "0.6 1.89 -54.8",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordPlant1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PLANT",
-        "height": 0.24,
-        "depth": 0.07,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-2.245 2.45 -61.6"
-    },
-    {
-      "id": "wordPlant2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "A",
-        "height": 0.24,
-        "depth": 0.07,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.457 2.45 -61.6"
-    },
-    {
-      "id": "wordPlant3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TREE",
-        "height": 0.24,
-        "depth": 0.07,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.812 2.45 -61.6"
-    },
-    {
-      "id": "hindiPlant",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पेड़ लगाओ",
-        "height": 0.4,
-        "card": "#fff3b0"
-      },
-      "position": "-1.6 1.89 -61.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSave1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SAVE",
-        "height": 0.28,
-        "depth": 0.08,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-2.299 2.45 -61.6"
-    },
-    {
-      "id": "wordSave2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TREES",
-        "height": 0.28,
-        "depth": 0.08,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.018 2.45 -61.6"
-    },
-    {
-      "id": "hindiSave",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पेड़ बचाओ",
-        "height": 0.4,
-        "card": "#fff3b0"
-      },
-      "position": "-1.6 1.89 -61.6",
-      "arrive": "pop"
     }
   ],
   "steps": [
@@ -577,10 +28,8 @@
       },
       "audio": "evs-nur-trees-s01.mp3",
       "show": [
-        "wordTitle",
-        "hindiTitle"
-      ],
-      "stand": "0 0 0"
+        "treePlay"
+      ]
     },
     {
       "duration": 12757,
@@ -592,10 +41,8 @@
       },
       "audio": "evs-nur-trees-s02.mp3",
       "show": [
-        "wordMango",
-        "hindiMango"
-      ],
-      "stand": "-3.4 0 -5"
+        "treePlay"
+      ]
     },
     {
       "duration": 16807,
@@ -607,10 +54,8 @@
       },
       "audio": "evs-nur-trees-s03.mp3",
       "show": [
-        "wordNeem",
-        "hindiNeem"
-      ],
-      "stand": "3.4 0 -16"
+        "treePlay"
+      ]
     },
     {
       "duration": 17040,
@@ -622,10 +67,8 @@
       },
       "audio": "evs-nur-trees-s04.mp3",
       "show": [
-        "wordBanyan",
-        "hindiBanyan"
-      ],
-      "stand": "-2.4 0 -28"
+        "treePlay"
+      ]
     },
     {
       "duration": 16608,
@@ -637,10 +80,8 @@
       },
       "audio": "evs-nur-trees-s05.mp3",
       "show": [
-        "wordCoconut",
-        "hindiCoconut"
-      ],
-      "stand": "3.6 0 -34.2"
+        "treePlay"
+      ]
     },
     {
       "duration": 15557,
@@ -652,10 +93,8 @@
       },
       "audio": "evs-nur-trees-s06.mp3",
       "show": [
-        "wordBanana",
-        "hindiBanana"
-      ],
-      "stand": "-1.6 0 -42.6"
+        "treePlay"
+      ]
     },
     {
       "duration": 15154,
@@ -667,13 +106,8 @@
       },
       "audio": "evs-nur-trees-s07.mp3",
       "show": [
-        "wordPeepal",
-        "hindiPeepal",
-        "nest",
-        "parrot1",
-        "parrot2"
-      ],
-      "stand": "3 0 -50.6"
+        "treePlay"
+      ]
     },
     {
       "duration": 14029,
@@ -685,13 +119,8 @@
       },
       "audio": "evs-nur-trees-s08.mp3",
       "show": [
-        "wordPlant1",
-        "wordPlant2",
-        "wordPlant3",
-        "hindiPlant",
-        "nest"
-      ],
-      "stand": "-1.6 0 -57.4"
+        "treePlay"
+      ]
     },
     {
       "duration": 9000,
@@ -703,12 +132,8 @@
       },
       "audio": "evs-nur-trees-s09.mp3",
       "show": [
-        "wordSave1",
-        "wordSave2",
-        "hindiSave",
-        "nest"
-      ],
-      "stand": "-1.6 0 -57.4"
+        "treePlay"
+      ]
     }
   ]
 }

@@ -1,450 +1,17 @@
 {
   "id": "eng-nur-classroom-things",
   "template": "identify",
-  "stage": "gaonshala",
-  "notes": "Things in my classroom, in a real school room (app/stages/gaonshala.json). One thing a step, each named over it in solid letters with its Hindi, and each shown being used. The child is walked to each thing (`stand`); a step with a walk is longer by the time the walk takes. BLACKBOARD: the teacher runs her hand along it. CHALK: she writes A, B, C. DUSTER: she wipes it clean, row by row. DESK: the boy pats his desk. BENCH: he sits down on it. BAG: his bag opens and he takes his book out. BOOK: the girl opens her book and turns a page. PENCIL: she writes a b c. ERASER: she rubs it out. CLOCK: the teacher points at it; it ticks. DUSTBIN: the girl throws a paper in. FAN: the two fans start and spin. On the chalk, duster, pencil and eraser steps a big one hangs in the air beside the name, because the real one is too small to see across a room. What happens on each step is `acts` in app/stages/gaonshala.json; it is app/src/builders/classthings.js. Words, layout and the place all come from tools/build/classthings.js: change them there.",
-  "budget": {
-    "triangles": 330000,
-    "drawCalls": 150,
-    "distinctProps": 16,
-    "why": "A real room is many kinds of thing: the room itself (20,000 triangles), one kind of low wooden table used eight times as the four desks and four benches, the teacher's table and chair, two school bags, a toy shelf drawn twice with five kinds of toy on it, a plant, a carpet with a children's table, and two mango trees outside the windows. Everything in the sun is counted twice by the checker, for its shadow. The class and the teacher (about 6,000 triangles a child and 8,000 the teacher), the slate, the clock, the fans, the bin, the bag and the books are built, not placed."
-  },
+  "stage": "kakshamanch",
+  "notes": "Things in my classroom as one small play on a plain warm page (app/stages/kakshamanch.json): one low stand, a teacher in a sari, a boy and a girl in school uniform, and only the thing the voice is naming, big in the middle; its name at the upper left. BLACKBOARD: the teacher draws a line and a smiling sun. CHALK: she writes A, B, C, each as it is named. DUSTER: three strokes, and they are gone. DESK: the girl puts three books on it, one, two, three. BENCH: the boy walks up, sits down and swings his legs. BAG: he unzips it and takes his book out. BOOK: the girl opens a big one (A and an apple) and turns a page (B and a ball). PENCIL: she writes a, a, a. ERASER: she rubs them out, one by one. CLOCK: it leans at \"tick\" and at \"tock\", then its hands go round from two to three. DUSTBIN: she picks up a ball of paper and drops it in; the lid swings. FAN: it starts at \"whirr\", spins to a blur at \"round and round\", and blows their hair. Last, the twelve stand in two rows, the fan over them, and each lights and hops as it is named. What happens is app/src/builders/kakshanatak.js (with kaksha-folk.js and kaksha-things.js); the words, and when the voice says each thing in each language (WHEN), come from tools/build/classthings.js: change them there.",
   "objects": [
     {
-      "id": "wordHello",
-      "build": "letter3d",
+      "id": "kakshaPlay",
+      "build": "kakshanatak",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "CLASSROOM",
-        "height": 0.17,
-        "depth": 0.221,
-        "drop": 3,
-        "color": "#f03e3e",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "plan": "{\"steps\":[{\"act\":\"hello\",\"word\":\"CLASSROOM\",\"hindi\":\"कक्षा\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":2.1,\"things\":3.3},\"hi\":{\"word\":2.5,\"things\":4.1},\"mr\":{\"word\":2.45,\"things\":4.4},\"or\":{\"word\":3.1,\"things\":5.2}}},{\"act\":\"blackboard\",\"word\":\"BLACKBOARD\",\"hindi\":\"श्यामपट्ट\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":0.95,\"walk\":1.95,\"write\":2.45},\"hi\":{\"word\":0.5,\"walk\":2.2,\"write\":2.95},\"mr\":{\"word\":0.42,\"walk\":1.88,\"write\":2.6},\"or\":{\"word\":0.7,\"walk\":1.8,\"write\":3.1}}},{\"act\":\"chalk\",\"word\":\"CHALK\",\"hindi\":\"चॉक\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":0.85,\"walk\":1.72,\"abc\":[2.62,3.22,3.7]},\"hi\":{\"word\":0.5,\"walk\":1.35,\"abc\":[2.52,3.05,3.35]},\"mr\":{\"word\":0.42,\"walk\":1.75,\"abc\":[2.9,3.25,3.78]},\"or\":{\"word\":0.7,\"walk\":1.25,\"abc\":[2.48,2.72,3]}}},{\"act\":\"duster\",\"word\":\"DUSTER\",\"hindi\":\"डस्टर\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":0.98,\"wipe\":2.05},\"hi\":{\"word\":0.55,\"wipe\":2.2},\"mr\":{\"word\":0.4,\"wipe\":2.2},\"or\":{\"word\":0.65,\"wipe\":2.35}}},{\"act\":\"desk\",\"word\":\"DESK\",\"hindi\":\"डेस्क\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":0.92,\"books\":[2.1,2.6,3.1]},\"hi\":{\"word\":0.5,\"books\":[2.2,2.7,3.25]},\"mr\":{\"word\":0.42,\"books\":[2.55,3.1,3.65]},\"or\":{\"word\":0.7,\"books\":[2.2,2.85,3.45]}}},{\"act\":\"bench\",\"word\":\"BENCH\",\"hindi\":\"बेंच\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":1.1,\"sit\":2.3},\"hi\":{\"word\":0.5,\"sit\":2.75},\"mr\":{\"word\":0.42,\"sit\":2.6},\"or\":{\"word\":0.65,\"sit\":2.75}}},{\"act\":\"bag\",\"word\":\"SCHOOL BAG\",\"hindi\":\"बस्ता\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":1,\"zip\":1.75,\"out\":2.45},\"hi\":{\"word\":0.48,\"zip\":2,\"out\":2.8},\"mr\":{\"word\":0.42,\"zip\":2.4,\"out\":3.35},\"or\":{\"word\":0.7,\"zip\":2,\"out\":2.7}}},{\"act\":\"book\",\"word\":\"BOOK\",\"hindi\":\"किताब\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":0.98,\"open\":2.12},\"hi\":{\"word\":0.55,\"open\":2.75},\"mr\":{\"word\":0.4,\"open\":3.3},\"or\":{\"word\":0.65,\"open\":2.65}}},{\"act\":\"pencil\",\"word\":\"PENCIL\",\"hindi\":\"पेंसिल\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":0.88,\"write\":2.12},\"hi\":{\"word\":0.55,\"write\":2.35},\"mr\":{\"word\":0.42,\"write\":2.5},\"or\":{\"word\":0.68,\"write\":2.6}}},{\"act\":\"eraser\",\"word\":\"ERASER\",\"hindi\":\"रबड़\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":1.1,\"rub\":3.05},\"hi\":{\"word\":0.45,\"rub\":2.4},\"mr\":{\"word\":0.42,\"rub\":3},\"or\":{\"word\":0.62,\"rub\":2.9}}},{\"act\":\"clockStep\",\"word\":\"CLOCK\",\"hindi\":\"घड़ी\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":0.88,\"tick\":[1.62,2.05],\"time\":3},\"hi\":{\"word\":0.52,\"tick\":[1.3,1.93],\"time\":2.9},\"mr\":{\"word\":0.45,\"tick\":[1.68,2.25],\"time\":3.5},\"or\":{\"word\":0.72,\"tick\":[1.23,1.58],\"time\":2.5}}},{\"act\":\"dustbin\",\"word\":\"DUSTBIN\",\"hindi\":\"कूड़ेदान\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":0.95,\"throw\":2.27,\"bin\":3.35},\"hi\":{\"word\":0.55,\"throw\":2.1,\"bin\":3.3},\"mr\":{\"word\":0.4,\"throw\":2.42,\"bin\":3.85},\"or\":{\"word\":0.65,\"throw\":2.33,\"bin\":3.9}}},{\"act\":\"fan\",\"word\":\"FAN\",\"hindi\":\"पंखा\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":0.95,\"whirr\":1.5,\"round\":3.3},\"hi\":{\"word\":0.55,\"whirr\":2.15,\"round\":3.5},\"mr\":{\"word\":0.55,\"whirr\":1.8,\"round\":3.8},\"or\":{\"word\":0.78,\"whirr\":1.52,\"round\":3.08}}},{\"act\":\"bye\",\"word\":\"CLASSROOM\",\"hindi\":\"कक्षा\",\"color\":\"#2450b8\",\"at\":{\"en\":{\"word\":8,\"names\":[0.42,1.18,1.8,2.28,2.8,3.4,3.88,4.38,5.1,5.97,6.55,7.47],\"bye\":8.03},\"hi\":{\"word\":8.9,\"names\":[0.3,1.2,1.85,2.68,3.27,3.98,4.47,5.12,5.83,6.67,7.25,8.33],\"bye\":8.95},\"mr\":{\"word\":11,\"names\":[0.23,0.97,1.77,2.67,3.52,4.28,5.2,6,6.97,7.95,9.05,10.15],\"bye\":11.1},\"or\":{\"word\":11.5,\"names\":[0.33,1.48,2.12,2.95,3.75,4.6,5.58,6.55,7.58,8.5,9.22,10.72],\"bye\":11.57}}}]}"
       },
-      "position": "0 2.749 -3.4"
-    },
-    {
-      "id": "hindiHello",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कक्षा",
-        "height": 0.28900000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.307 -3.4",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBlackboard",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BLACKBOARD",
-        "height": 0.11,
-        "depth": 0.14300000000000002,
-        "drop": 3,
-        "color": "#f59f00",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.277 -4.3"
-    },
-    {
-      "id": "hindiBlackboard",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "श्यामपट्ट",
-        "height": 0.18700000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.991 -4.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordChalk",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CHALK",
-        "height": 0.22,
-        "depth": 0.14300000000000002,
-        "drop": 3,
-        "color": "#7048e8",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.277 -4.3"
-    },
-    {
-      "id": "hindiChalk",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "चॉक",
-        "height": 0.18700000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.991 -4.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordDuster",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "DUSTER",
-        "height": 0.18,
-        "depth": 0.14300000000000002,
-        "drop": 3,
-        "color": "#c2255c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.277 -4.3"
-    },
-    {
-      "id": "hindiDuster",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "डस्टर",
-        "height": 0.18700000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.991 -4.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordDesk",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "DESK",
-        "height": 0.231,
-        "depth": 0.14300000000000002,
-        "drop": 3,
-        "color": "#f03e3e",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.4 1.617 -1.8",
-      "rotation": "0 -1 0"
-    },
-    {
-      "id": "hindiDesk",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "डेस्क",
-        "height": 0.18700000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "-1.4 1.331 -1.8",
-      "rotation": "0 -1 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBench",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BENCH",
-        "height": 0.2,
-        "depth": 0.14300000000000002,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.4 1.617 -1.8",
-      "rotation": "0 -1 0"
-    },
-    {
-      "id": "hindiBench",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बेंच",
-        "height": 0.18700000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "-1.4 1.331 -1.8",
-      "rotation": "0 -1 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBag",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BAG",
-        "height": 0.231,
-        "depth": 0.14300000000000002,
-        "drop": 3,
-        "color": "#d6336c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.4 1.617 -1.8",
-      "rotation": "0 -1 0"
-    },
-    {
-      "id": "hindiBag",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बस्ता",
-        "height": 0.18700000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "-1.4 1.331 -1.8",
-      "rotation": "0 -1 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBook",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BOOK",
-        "height": 0.231,
-        "depth": 0.14300000000000002,
-        "drop": 3,
-        "color": "#1971c2",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.4 1.617 -1.8",
-      "rotation": "0 -1 0"
-    },
-    {
-      "id": "hindiBook",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "किताब",
-        "height": 0.18700000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "1.4 1.331 -1.8",
-      "rotation": "0 -1 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordPencil",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PENCIL",
-        "height": 0.19,
-        "depth": 0.14300000000000002,
-        "drop": 3,
-        "color": "#e67700",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.4 1.617 -1.8",
-      "rotation": "0 -1 0"
-    },
-    {
-      "id": "hindiPencil",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पेंसिल",
-        "height": 0.18700000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "1.4 1.331 -1.8",
-      "rotation": "0 -1 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordEraser",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ERASER",
-        "height": 0.19,
-        "depth": 0.14300000000000002,
-        "drop": 3,
-        "color": "#d6336c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.4 1.617 -1.8",
-      "rotation": "0 -1 0"
-    },
-    {
-      "id": "hindiEraser",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "रबड़",
-        "height": 0.18700000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "1.4 1.331 -1.8",
-      "rotation": "0 -1 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordClock",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CLOCK",
-        "height": 0.22,
-        "depth": 0.14300000000000002,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.76 2.017 -4.5",
-      "rotation": "0 -3 0"
-    },
-    {
-      "id": "hindiClock",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "घड़ी",
-        "height": 0.18700000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "0.76 1.731 -4.5",
-      "rotation": "0 -3 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordDustbin",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "DUSTBIN",
-        "height": 0.18,
-        "depth": 0.156,
-        "drop": 3,
-        "color": "#f03e3e",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "2.036 1.224 -1.332",
-      "rotation": "0 -1 0"
-    },
-    {
-      "id": "hindiDustbin",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कूड़ेदान",
-        "height": 0.20400000000000001,
-        "card": "#fff3b0"
-      },
-      "position": "2.036 0.912 -1.332",
-      "rotation": "0 -1 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordFan",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FAN",
-        "height": 0.294,
-        "depth": 0.182,
-        "drop": 3,
-        "color": "#f59f00",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.378 -2.5"
-    },
-    {
-      "id": "hindiFan",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पंखा",
-        "height": 0.238,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.014 -2.5",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBye",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CLASSROOM",
-        "height": 0.17,
-        "depth": 0.221,
-        "drop": 3,
-        "color": "#f03e3e",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.749 -3.4"
-    },
-    {
-      "id": "hindiBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कक्षा",
-        "height": 0.28900000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.307 -3.4",
-      "arrive": "pop"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -458,10 +25,8 @@
       },
       "audio": "eng-nur-classroom-things-s01.mp3",
       "show": [
-        "wordHello",
-        "hindiHello"
-      ],
-      "stand": "0 0 0.9"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 10500,
@@ -473,10 +38,8 @@
       },
       "audio": "eng-nur-classroom-things-s02.mp3",
       "show": [
-        "wordBlackboard",
-        "hindiBlackboard"
-      ],
-      "stand": "0 0 -1.5"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 9500,
@@ -488,10 +51,8 @@
       },
       "audio": "eng-nur-classroom-things-s03.mp3",
       "show": [
-        "wordChalk",
-        "hindiChalk"
-      ],
-      "stand": "0 0 -1.5"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 9000,
@@ -503,10 +64,8 @@
       },
       "audio": "eng-nur-classroom-things-s04.mp3",
       "show": [
-        "wordDuster",
-        "hindiDuster"
-      ],
-      "stand": "0 0 -1.5"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 10500,
@@ -518,10 +77,8 @@
       },
       "audio": "eng-nur-classroom-things-s05.mp3",
       "show": [
-        "wordDesk",
-        "hindiDesk"
-      ],
-      "stand": "-1.45 0 0.75"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 8000,
@@ -533,10 +90,8 @@
       },
       "audio": "eng-nur-classroom-things-s06.mp3",
       "show": [
-        "wordBench",
-        "hindiBench"
-      ],
-      "stand": "-1.45 0 0.75"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 9000,
@@ -548,10 +103,8 @@
       },
       "audio": "eng-nur-classroom-things-s07.mp3",
       "show": [
-        "wordBag",
-        "hindiBag"
-      ],
-      "stand": "-1.45 0 0.75"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 11000,
@@ -563,10 +116,8 @@
       },
       "audio": "eng-nur-classroom-things-s08.mp3",
       "show": [
-        "wordBook",
-        "hindiBook"
-      ],
-      "stand": "1.35 0 0.5"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 8500,
@@ -578,10 +129,8 @@
       },
       "audio": "eng-nur-classroom-things-s09.mp3",
       "show": [
-        "wordPencil",
-        "hindiPencil"
-      ],
-      "stand": "1.35 0 0.5"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 8500,
@@ -593,10 +142,8 @@
       },
       "audio": "eng-nur-classroom-things-s10.mp3",
       "show": [
-        "wordEraser",
-        "hindiEraser"
-      ],
-      "stand": "1.35 0 0.5"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 10500,
@@ -608,10 +155,8 @@
       },
       "audio": "eng-nur-classroom-things-s11.mp3",
       "show": [
-        "wordClock",
-        "hindiClock"
-      ],
-      "stand": "0.6 0 -1.5"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 11500,
@@ -623,10 +168,8 @@
       },
       "audio": "eng-nur-classroom-things-s12.mp3",
       "show": [
-        "wordDustbin",
-        "hindiDustbin"
-      ],
-      "stand": "2 0 0.75"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 10000,
@@ -638,10 +181,8 @@
       },
       "audio": "eng-nur-classroom-things-s13.mp3",
       "show": [
-        "wordFan",
-        "hindiFan"
-      ],
-      "stand": "0 0 0.9"
+        "kakshaPlay"
+      ]
     },
     {
       "duration": 15000,
@@ -653,10 +194,8 @@
       },
       "audio": "eng-nur-classroom-things-s14.mp3",
       "show": [
-        "wordBye",
-        "hindiBye"
-      ],
-      "stand": "0 0 0.9"
+        "kakshaPlay"
+      ]
     }
   ]
 }

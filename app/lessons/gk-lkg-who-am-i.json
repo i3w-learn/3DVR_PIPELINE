@@ -1,0 +1,7027 @@
+{
+  "id": "gk-lkg-who-am-i",
+  "template": "identify",
+  "stage": "whoamistage",
+  "notes": "A guessing game: a helper's tools come first, and then the helper. On a plain apricot page with a low oval stage. \"Hello kids!\" has all six helpers in a row as plain grey-blue shapes under WHO AM I?, waving one after another. Then each helper has two steps. The riddle (nothing is said: the teacher reads the line under the picture and the class guesses): the helper stands as a plain shape with a question mark beside them, and their three tools drop onto the table one by one. The answer (the line of the helpers lesson, in its own voice): colour rises up the shape from the feet with a few stars, the name comes over the head, and the helper does their work. The DOCTOR lays her hand on the head of a boy who is ill, and he jumps for joy; the TEACHER points at A, B and C as they are written; the POLICE officer holds up his hand and a little car stops; the FARMER's wheat comes up beside him; the FIREFIGHTER takes the hose and puts a fire out; the POSTMAN hands a girl her letter. At the end the six stand in their colours, each with a tool at their feet, two children run in with heart balloons, and the lesson says thank you. Every spoken line was recorded for evs-lkg-community-helpers and is carried here by tools/build/carry-clips.js; the six riddles have no clip. Words and layout come from tools/build/whoami.js, and the shapes from app/src/builders/whoamiset.js: change them there.",
+  "budget": {
+    "triangles": 410000,
+    "drawCalls": 190,
+    "why": "Each helper is in the lesson three times: as a plain shape in the riddle, in colour in the answer, and in the row of six (shapes at \"hello\", in colour at \"thank you\"). A step shows one helper, or the row, never both: the most on screen at once is 144,846 triangles with the shadow pass (the row of six and the two children), under the 150,000 a headset draws. The checker counts all fourteen steps together, and twice over for the shadows. The tools, the table and the stage are drawn from plain shapes and are in no count."
+  },
+  "objects": [
+    {
+      "id": "wordHelloPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WHO",
+        "height": 0.38,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0,
+        "color": "#4c57a8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.989 2.73 -3.4"
+    },
+    {
+      "id": "wordHelloPart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AM",
+        "height": 0.38,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0,
+        "color": "#4c57a8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.337 2.73 -3.4"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "I",
+        "height": 0.38,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0,
+        "color": "#4c57a8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.049 2.73 -3.4"
+    },
+    {
+      "id": "markHello",
+      "build": "qmark",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "height": 0.745,
+        "color": "#ff7a3d",
+        "bob": 0.04
+      },
+      "position": "1.469 2.61 -3.4"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मैं कौन हूँ?",
+        "height": 0.3,
+        "card": "#ffefb5"
+      },
+      "position": "0 2.37 -3.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowDoctor",
+      "model": "realdoctorcoat",
+      "position": "-1.987 0.126 -2.802",
+      "rotation": "0 33.5 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "care": {
+            "clip": "care"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          },
+          {
+            "t": 1.2,
+            "move": "wave",
+            "fade": 0.3
+          },
+          {
+            "t": 2.8,
+            "move": "rest",
+            "fade": 0.4
+          },
+          {
+            "t": 5.6,
+            "move": "wave",
+            "fade": 0.35
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.987,
+              0.126,
+              -2.802
+            ],
+            "yaw": 33.5,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.987,
+              0.126,
+              -2.802
+            ],
+            "yaw": 33.5,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowTeacher",
+      "model": "realteachersaree",
+      "position": "-1.237 0.126 -3.181",
+      "rotation": "0 20.1 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "pointa": {
+            "clip": "pointa"
+          },
+          "pointb": {
+            "clip": "pointb"
+          },
+          "pointc": {
+            "clip": "pointc"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          },
+          {
+            "t": 1.8,
+            "move": "wave",
+            "fade": 0.3
+          },
+          {
+            "t": 3.4,
+            "move": "rest",
+            "fade": 0.4
+          },
+          {
+            "t": 5.6,
+            "move": "wave",
+            "fade": 0.35
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.237,
+              0.126,
+              -3.181
+            ],
+            "yaw": 20.1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.237,
+              0.126,
+              -3.181
+            ],
+            "yaw": 20.1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowPolice",
+      "model": "realpolicestop",
+      "position": "-0.42 0.126 -3.375",
+      "rotation": "0 6.7 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "stop": {
+            "clip": "stop"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          },
+          {
+            "t": 2.4,
+            "move": "wave",
+            "fade": 0.3
+          },
+          {
+            "t": 4,
+            "move": "rest",
+            "fade": 0.4
+          },
+          {
+            "t": 5.6,
+            "move": "wave",
+            "fade": 0.35
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.42,
+              0.126,
+              -3.375
+            ],
+            "yaw": 6.7,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -0.42,
+              0.126,
+              -3.375
+            ],
+            "yaw": 6.7,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowFarmer",
+      "model": "realturbanman",
+      "position": "0.42 0.126 -3.375",
+      "rotation": "0 -6.7 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.42,
+              0.126,
+              -3.375
+            ],
+            "yaw": -6.7,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.42,
+              0.126,
+              -3.375
+            ],
+            "yaw": -6.7,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowFirefighter",
+      "model": "realfirehose",
+      "position": "1.237 0.126 -3.181",
+      "rotation": "0 -20.1 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "hold": {
+            "clip": "hold"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          },
+          {
+            "t": 3.6,
+            "move": "wave",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.237,
+              0.126,
+              -3.181
+            ],
+            "yaw": -20.1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.237,
+              0.126,
+              -3.181
+            ],
+            "yaw": -20.1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowPostman",
+      "model": "realpostmanbag",
+      "position": "1.987 0.126 -2.802",
+      "rotation": "0 -33.5 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "give": {
+            "clip": "give"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          },
+          {
+            "t": 4.2,
+            "move": "wave",
+            "fade": 0.3
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.987,
+              0.126,
+              -2.802
+            ],
+            "yaw": -33.5,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.987,
+              0.126,
+              -2.802
+            ],
+            "yaw": -33.5,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "rowDoctor, rowTeacher, rowPolice, rowFarmer, rowFirefighter, rowPostman",
+        "color": "#7c90b4",
+        "reveal": -1,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "tableTop",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#d3cbf5"
+      },
+      "position": "-1.08 0.536 -2.5",
+      "scale": "1.7 0.05 0.6"
+    },
+    {
+      "id": "tableSkirt",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#b7acec"
+      },
+      "position": "-1.08 0.456 -2.5",
+      "scale": "1.58 0.08 0.48"
+    },
+    {
+      "id": "tableLeg1",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#b7acec"
+      },
+      "position": "-1.84 0.126 -2.71",
+      "scale": "0.055 0.41 0.055"
+    },
+    {
+      "id": "tableLeg2",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#b7acec"
+      },
+      "position": "-0.32 0.126 -2.71",
+      "scale": "0.055 0.41 0.055"
+    },
+    {
+      "id": "tableLeg3",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#b7acec"
+      },
+      "position": "-1.84 0.126 -2.29",
+      "scale": "0.055 0.41 0.055"
+    },
+    {
+      "id": "tableLeg4",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#b7acec"
+      },
+      "position": "-0.32 0.126 -2.29",
+      "scale": "0.055 0.41 0.055"
+    },
+    {
+      "id": "askMark",
+      "build": "qmark",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "height": 1.05,
+        "color": "#ff7a3d",
+        "bob": 0.05
+      },
+      "position": "1.52 0.906 -2.8"
+    },
+    {
+      "id": "wordAskPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WHO",
+        "height": 0.24,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0,
+        "color": "#4c57a8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.25 2.59 -2.8"
+    },
+    {
+      "id": "wordAskPart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "AM",
+        "height": 0.24,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0,
+        "color": "#4c57a8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.587 2.59 -2.8"
+    },
+    {
+      "id": "wordAsk",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "I",
+        "height": 0.24,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0,
+        "color": "#4c57a8",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.037 2.59 -2.8"
+    },
+    {
+      "id": "markAsk",
+      "build": "qmark",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "height": 0.269,
+        "color": "#4c57a8",
+        "bob": 0
+      },
+      "position": "1.214 2.59 -2.8"
+    },
+    {
+      "id": "hindiAsk",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "मैं कौन हूँ?",
+        "height": 0.22,
+        "card": "#ffefb5"
+      },
+      "position": "0.3 2.31 -2.8",
+      "arrive": "pop"
+    },
+    {
+      "id": "shapeDoctor",
+      "model": "realdoctorcoat",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "care": {
+            "clip": "care"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          }
+        ]
+      },
+      "castShadow": false
+    },
+    {
+      "id": "shapeDoctorInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "shapeDoctor",
+        "color": "#7c90b4",
+        "reveal": -1,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "askDoctorTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "stethoscope",
+        "size": 0.8
+      },
+      "position": "-1.63 0.586 -2.42",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.63,
+              0.806,
+              -2.42
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.63,
+              0.806,
+              -2.42
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.94,
+            "at": [
+              -1.63,
+              0.586,
+              -2.42
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 1.12,
+            "at": [
+              -1.63,
+              0.586,
+              -2.42
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.63,
+              0.586,
+              -2.42
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askDoctorTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "thermometer",
+        "size": 1
+      },
+      "position": "-1.12 0.586 -2.64",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.12,
+              0.806,
+              -2.64
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.12,
+              0.806,
+              -2.64
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.44,
+            "at": [
+              -1.12,
+              0.586,
+              -2.64
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -1.12,
+              0.586,
+              -2.64
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.12,
+              0.586,
+              -2.64
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askDoctorTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "medbag",
+        "size": 0.6
+      },
+      "position": "-0.62 0.586 -2.42",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.62,
+              0.806,
+              -2.42
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              -0.62,
+              0.806,
+              -2.42
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.94,
+            "at": [
+              -0.62,
+              0.586,
+              -2.42
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 4.12,
+            "at": [
+              -0.62,
+              0.586,
+              -2.42
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -0.62,
+              0.586,
+              -2.42
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordDoctor",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DOCTOR",
+        "height": 0.26,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0.95,
+        "color": "#12988a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.3 2.416 -2.8"
+    },
+    {
+      "id": "hindiDoctor",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डॉक्टर",
+        "height": 0.22,
+        "card": "#ffefb5"
+      },
+      "position": "0.3 2.136 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              2.136,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              0.3,
+              2.136,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.3,
+              2.136,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              2.136,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "doctorTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "stethoscope",
+        "size": 0.8
+      },
+      "position": "-1.63 0.586 -2.42"
+    },
+    {
+      "id": "doctorTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "thermometer",
+        "size": 1
+      },
+      "position": "-1.12 0.586 -2.64"
+    },
+    {
+      "id": "doctorTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "medbag",
+        "size": 0.6
+      },
+      "position": "-0.62 0.586 -2.42"
+    },
+    {
+      "id": "doctor",
+      "model": "realdoctorcoat",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "care": {
+            "clip": "care"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          },
+          {
+            "t": 2.3,
+            "move": "care",
+            "fade": 0.6
+          },
+          {
+            "t": 5.3,
+            "move": "rest",
+            "fade": 0.5
+          },
+          {
+            "t": 6.7,
+            "move": "wave",
+            "fade": 0.35
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true,
+            "arc": 0.12
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 2.7,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 24,
+            "stop": true
+          },
+          {
+            "t": 6.3,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 24,
+            "stop": true
+          },
+          {
+            "t": 7.1,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 12,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 12,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "illChild",
+      "model": "realboy",
+      "contact": false,
+      "position": "2.243 0.126 -2.951",
+      "scale": "0.984 0.984 0.984",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.243,
+              0.126,
+              -2.951
+            ],
+            "size": 0.0001,
+            "stop": true,
+            "yaw": -70,
+            "pitch": 14
+          },
+          {
+            "t": 1.5,
+            "at": [
+              2.243,
+              0.126,
+              -2.951
+            ],
+            "size": 0.0001,
+            "stop": true,
+            "yaw": -70,
+            "pitch": 14
+          },
+          {
+            "t": 1.85,
+            "at": [
+              2.243,
+              0.126,
+              -2.951
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -70,
+            "pitch": 14
+          },
+          {
+            "t": 1.9,
+            "at": [
+              2.243,
+              0.126,
+              -2.951
+            ],
+            "yaw": -70,
+            "stop": true,
+            "arc": 0.04,
+            "pitch": 14
+          },
+          {
+            "t": 2.233,
+            "at": [
+              1.826,
+              0.126,
+              -2.968
+            ],
+            "yaw": -70,
+            "stop": true,
+            "pitch": 14
+          },
+          {
+            "t": 2.333,
+            "at": [
+              1.826,
+              0.126,
+              -2.968
+            ],
+            "yaw": -70,
+            "stop": true,
+            "arc": 0.04,
+            "pitch": 14
+          },
+          {
+            "t": 2.666,
+            "at": [
+              1.41,
+              0.126,
+              -2.984
+            ],
+            "yaw": -70,
+            "stop": true,
+            "pitch": 14
+          },
+          {
+            "t": 2.766,
+            "at": [
+              1.41,
+              0.126,
+              -2.984
+            ],
+            "yaw": -70,
+            "stop": true,
+            "arc": 0.04,
+            "pitch": 14
+          },
+          {
+            "t": 3.099,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "yaw": -70,
+            "stop": true,
+            "pitch": 14
+          },
+          {
+            "t": 5.5,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "yaw": -30,
+            "pitch": 14,
+            "stop": true
+          },
+          {
+            "t": 5.8,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "yaw": -14,
+            "pitch": 0,
+            "stop": true
+          },
+          {
+            "t": 5.9,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "yaw": -14,
+            "stop": true,
+            "arc": 0.24
+          },
+          {
+            "t": 6.4,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "yaw": -14,
+            "stop": true
+          },
+          {
+            "t": 6.52,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "yaw": -14,
+            "stop": true,
+            "arc": 0.24
+          },
+          {
+            "t": 7.02,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "yaw": -14,
+            "stop": true
+          },
+          {
+            "t": 7.14,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "yaw": -14,
+            "stop": true,
+            "arc": 0.24
+          },
+          {
+            "t": 7.64,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "yaw": -14,
+            "stop": true
+          },
+          {
+            "t": 7.76,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "yaw": -14,
+            "stop": true,
+            "arc": 0.24
+          },
+          {
+            "t": 8.26,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "yaw": -14,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.993,
+              0.126,
+              -3.001
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -14
+          }
+        ]
+      }
+    },
+    {
+      "id": "doctorInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "doctor",
+        "color": "#7c90b4",
+        "reveal": 0.35,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "shapeTeacher",
+      "model": "realteachersaree",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "pointa": {
+            "clip": "pointa"
+          },
+          "pointb": {
+            "clip": "pointb"
+          },
+          "pointc": {
+            "clip": "pointc"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          }
+        ]
+      },
+      "castShadow": false
+    },
+    {
+      "id": "shapeTeacherInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "shapeTeacher",
+        "color": "#7c90b4",
+        "reveal": -1,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "askTeacherTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "slate",
+        "size": 0.78
+      },
+      "position": "-1.54 0.586 -2.64",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.54,
+              0.806,
+              -2.64
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.54,
+              0.806,
+              -2.64
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.94,
+            "at": [
+              -1.54,
+              0.586,
+              -2.64
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 1.12,
+            "at": [
+              -1.54,
+              0.586,
+              -2.64
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.54,
+              0.586,
+              -2.64
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askTeacherTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "books",
+        "size": 0.52
+      },
+      "position": "-0.88 0.586 -2.38",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.88,
+              0.806,
+              -2.38
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -0.88,
+              0.806,
+              -2.38
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.44,
+            "at": [
+              -0.88,
+              0.586,
+              -2.38
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -0.88,
+              0.586,
+              -2.38
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -0.88,
+              0.586,
+              -2.38
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askTeacherTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "bell",
+        "size": 0.64
+      },
+      "position": "-0.44 0.586 -2.54",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.44,
+              0.806,
+              -2.54
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              -0.44,
+              0.806,
+              -2.54
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.94,
+            "at": [
+              -0.44,
+              0.586,
+              -2.54
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 4.12,
+            "at": [
+              -0.44,
+              0.586,
+              -2.54
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -0.44,
+              0.586,
+              -2.54
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordTeacher",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TEACHER",
+        "height": 0.26,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0.95,
+        "color": "#e2721b",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.3 2.386 -2.8"
+    },
+    {
+      "id": "hindiTeacher",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शिक्षिका",
+        "height": 0.22,
+        "card": "#ffefb5"
+      },
+      "position": "0.3 2.106 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              2.106,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              0.3,
+              2.106,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.3,
+              2.106,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              2.106,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "teacherTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "slate",
+        "size": 0.78
+      },
+      "position": "-1.54 0.586 -2.64"
+    },
+    {
+      "id": "teacherTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "books",
+        "size": 0.52
+      },
+      "position": "-0.88 0.586 -2.38"
+    },
+    {
+      "id": "teacherTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "bell",
+        "size": 0.64
+      },
+      "position": "-0.44 0.586 -2.54"
+    },
+    {
+      "id": "boardLeg1",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#a8743e"
+      },
+      "position": "1.729 0.126 -3.815",
+      "scale": "0.08 2.436 0.07",
+      "rotation": "0 -28.024 0",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.729,
+              0.126,
+              -3.815
+            ],
+            "size": 0.0001,
+            "stop": true,
+            "yaw": -28.024
+          },
+          {
+            "t": 1.5,
+            "at": [
+              1.729,
+              0.126,
+              -3.815
+            ],
+            "size": 0.0001,
+            "stop": true,
+            "yaw": -28.024
+          },
+          {
+            "t": 1.85,
+            "at": [
+              1.729,
+              0.126,
+              -3.815
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -28.024
+          },
+          {
+            "t": 40,
+            "at": [
+              1.729,
+              0.126,
+              -3.815
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -28.024
+          }
+        ]
+      }
+    },
+    {
+      "id": "boardLeg2",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#a8743e"
+      },
+      "position": "2.365 0.126 -3.477",
+      "scale": "0.08 2.436 0.07",
+      "rotation": "0 -28.024 0",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.365,
+              0.126,
+              -3.477
+            ],
+            "size": 0.0001,
+            "stop": true,
+            "yaw": -28.024
+          },
+          {
+            "t": 1.5,
+            "at": [
+              2.365,
+              0.126,
+              -3.477
+            ],
+            "size": 0.0001,
+            "stop": true,
+            "yaw": -28.024
+          },
+          {
+            "t": 1.85,
+            "at": [
+              2.365,
+              0.126,
+              -3.477
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -28.024
+          },
+          {
+            "t": 40,
+            "at": [
+              2.365,
+              0.126,
+              -3.477
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -28.024
+          }
+        ]
+      }
+    },
+    {
+      "id": "classBoard",
+      "build": "blackboard",
+      "contact": false,
+      "params": {
+        "width": 0.92,
+        "height": 1.572,
+        "sill": 0.704,
+        "frame": "#a8743e"
+      },
+      "position": "2.014 0.126 -3.584",
+      "rotation": "0 -28.024 0",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.014,
+              0.126,
+              -3.584
+            ],
+            "size": 0.0001,
+            "stop": true,
+            "yaw": -28.024
+          },
+          {
+            "t": 1.5,
+            "at": [
+              2.014,
+              0.126,
+              -3.584
+            ],
+            "size": 0.0001,
+            "stop": true,
+            "yaw": -28.024
+          },
+          {
+            "t": 1.85,
+            "at": [
+              2.014,
+              0.126,
+              -3.584
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -28.024
+          },
+          {
+            "t": 40,
+            "at": [
+              2.014,
+              0.126,
+              -3.584
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -28.024
+          }
+        ]
+      }
+    },
+    {
+      "id": "chalkA",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "A",
+        "height": 0.3,
+        "depth": 0.03,
+        "drop": 0.3,
+        "wait": 3,
+        "color": "#fff8dc",
+        "float": false,
+        "shadow": false
+      },
+      "position": "1.981 1.972 -3.522",
+      "rotation": "0 -28.024 0"
+    },
+    {
+      "id": "chalkB",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "B",
+        "height": 0.3,
+        "depth": 0.03,
+        "drop": 0.3,
+        "wait": 4.2,
+        "color": "#fff8dc",
+        "float": false,
+        "shadow": false
+      },
+      "position": "1.981 1.49 -3.522",
+      "rotation": "0 -28.024 0"
+    },
+    {
+      "id": "chalkC",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "C",
+        "height": 0.3,
+        "depth": 0.03,
+        "drop": 0.3,
+        "wait": 5.4,
+        "color": "#fff8dc",
+        "float": false,
+        "shadow": false
+      },
+      "position": "1.981 1.03 -3.522",
+      "rotation": "0 -28.024 0"
+    },
+    {
+      "id": "teacher",
+      "model": "realteachersaree",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "pointa": {
+            "clip": "pointa"
+          },
+          "pointb": {
+            "clip": "pointb"
+          },
+          "pointc": {
+            "clip": "pointc"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          },
+          {
+            "t": 1.9,
+            "move": "pointa",
+            "fade": 0.5
+          },
+          {
+            "t": 4,
+            "move": "pointb",
+            "fade": 0.4
+          },
+          {
+            "t": 5.2,
+            "move": "pointc",
+            "fade": 0.4
+          },
+          {
+            "t": 6.6,
+            "move": "rest",
+            "fade": 0.6
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true,
+            "arc": 0.12
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 1.7,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 22,
+            "stop": true
+          },
+          {
+            "t": 6.7,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 22,
+            "stop": true
+          },
+          {
+            "t": 7.5,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 14,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 14,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "teacherInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "teacher",
+        "color": "#7c90b4",
+        "reveal": 0.35,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "shapePolice",
+      "model": "realpolicestop",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "stop": {
+            "clip": "stop"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          }
+        ]
+      },
+      "castShadow": false
+    },
+    {
+      "id": "shapePoliceInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "shapePolice",
+        "color": "#7c90b4",
+        "reveal": -1,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "askPoliceTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "cap",
+        "size": 0.34
+      },
+      "position": "-1.58 0.586 -2.44",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.58,
+              0.806,
+              -2.44
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.58,
+              0.806,
+              -2.44
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.94,
+            "at": [
+              -1.58,
+              0.586,
+              -2.44
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 1.12,
+            "at": [
+              -1.58,
+              0.586,
+              -2.44
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.58,
+              0.586,
+              -2.44
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askPoliceTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "whistle",
+        "size": 0.3
+      },
+      "position": "-0.98 0.586 -2.34",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.98,
+              0.806,
+              -2.34
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -0.98,
+              0.806,
+              -2.34
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.44,
+            "at": [
+              -0.98,
+              0.586,
+              -2.34
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -0.98,
+              0.586,
+              -2.34
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -0.98,
+              0.586,
+              -2.34
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askPoliceTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "stopsign",
+        "size": 1.05
+      },
+      "position": "-0.52 0.586 -2.62",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.52,
+              0.806,
+              -2.62
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              -0.52,
+              0.806,
+              -2.62
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.94,
+            "at": [
+              -0.52,
+              0.586,
+              -2.62
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 4.12,
+            "at": [
+              -0.52,
+              0.586,
+              -2.62
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -0.52,
+              0.586,
+              -2.62
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordPolice",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POLICE",
+        "height": 0.26,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0.95,
+        "color": "#3157a6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.3 2.564 -2.8"
+    },
+    {
+      "id": "hindiPolice",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पुलिस",
+        "height": 0.22,
+        "card": "#ffefb5"
+      },
+      "position": "0.3 2.284 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              2.284,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              0.3,
+              2.284,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.3,
+              2.284,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              2.284,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "policeTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "cap",
+        "size": 0.34
+      },
+      "position": "-1.58 0.586 -2.44"
+    },
+    {
+      "id": "policeTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "whistle",
+        "size": 0.3
+      },
+      "position": "-0.98 0.586 -2.34"
+    },
+    {
+      "id": "policeTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "stopsign",
+        "size": 1.05
+      },
+      "position": "-0.52 0.586 -2.62"
+    },
+    {
+      "id": "roadCar",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "toycar",
+        "size": 0.62
+      },
+      "position": "3.5 0.126 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.5,
+              0.126,
+              -2.6
+            ],
+            "yaw": 0,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              3.5,
+              0.126,
+              -2.6
+            ],
+            "yaw": 0,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.9,
+            "at": [
+              3.15,
+              0.126,
+              -2.6
+            ],
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 3.65,
+            "at": [
+              2.01,
+              0.126,
+              -2.6
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1
+          },
+          {
+            "t": 3.9,
+            "at": [
+              1.95,
+              0.126,
+              -2.6
+            ],
+            "yaw": 0,
+            "roll": 5,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 4.25,
+            "at": [
+              1.95,
+              0.126,
+              -2.6
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.95,
+              0.126,
+              -2.6
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "police",
+      "model": "realpolicestop",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "stop": {
+            "clip": "stop"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          },
+          {
+            "t": 2.1,
+            "move": "stop",
+            "fade": 0.55
+          },
+          {
+            "t": 5.9,
+            "move": "rest",
+            "fade": 0.6
+          },
+          {
+            "t": 6.8,
+            "move": "wave",
+            "fade": 0.35
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true,
+            "arc": 0.12
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 52,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 52,
+            "stop": true
+          },
+          {
+            "t": 7.2,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 12,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 12,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "policeInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "police",
+        "color": "#7c90b4",
+        "reveal": 0.35,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "shapeFarmer",
+      "model": "realturbanman",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          }
+        ]
+      },
+      "castShadow": false
+    },
+    {
+      "id": "shapeFarmerInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "shapeFarmer",
+        "color": "#7c90b4",
+        "reveal": -1,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "askFarmerTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "spade",
+        "size": 1.1
+      },
+      "position": "-1.82 0.586 -2.6",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.82,
+              0.806,
+              -2.6
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.82,
+              0.806,
+              -2.6
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.94,
+            "at": [
+              -1.82,
+              0.586,
+              -2.6
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 1.12,
+            "at": [
+              -1.82,
+              0.586,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.82,
+              0.586,
+              -2.6
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askFarmerTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "wateringcan",
+        "size": 0.43
+      },
+      "position": "-1.28 0.586 -2.4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.28,
+              0.806,
+              -2.4
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.28,
+              0.806,
+              -2.4
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.44,
+            "at": [
+              -1.28,
+              0.586,
+              -2.4
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -1.28,
+              0.586,
+              -2.4
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.28,
+              0.586,
+              -2.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askFarmerTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "vegbasket",
+        "size": 0.62
+      },
+      "position": "-0.56 0.586 -2.52",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.56,
+              0.806,
+              -2.52
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              -0.56,
+              0.806,
+              -2.52
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.94,
+            "at": [
+              -0.56,
+              0.586,
+              -2.52
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 4.12,
+            "at": [
+              -0.56,
+              0.586,
+              -2.52
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -0.56,
+              0.586,
+              -2.52
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordFarmer",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FARMER",
+        "height": 0.26,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0.95,
+        "color": "#4a962a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.3 2.482 -2.8"
+    },
+    {
+      "id": "hindiFarmer",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "किसान",
+        "height": 0.22,
+        "card": "#ffefb5"
+      },
+      "position": "0.3 2.202 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              2.202,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              0.3,
+              2.202,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.3,
+              2.202,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              2.202,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "farmerTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "spade",
+        "size": 1.1
+      },
+      "position": "-1.82 0.586 -2.6"
+    },
+    {
+      "id": "farmerTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "wateringcan",
+        "size": 0.43
+      },
+      "position": "-1.28 0.586 -2.4"
+    },
+    {
+      "id": "farmerTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "vegbasket",
+        "size": 0.62
+      },
+      "position": "-0.56 0.586 -2.52"
+    },
+    {
+      "id": "fieldEarth",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#9a6a3c"
+      },
+      "position": "1.62 0.126 -3.15",
+      "scale": "1.35 0.07 1"
+    },
+    {
+      "id": "wheat11",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.145 0.196 -3.45",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.145,
+              0.196,
+              -3.45
+            ],
+            "yaw": -40,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              1.145,
+              0.196,
+              -3.45
+            ],
+            "yaw": -40,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              1.145,
+              0.196,
+              -3.45
+            ],
+            "yaw": -40,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.145,
+              0.196,
+              -3.45
+            ],
+            "yaw": -40,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat12",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.343 0.196 -3.45",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.343,
+              0.196,
+              -3.45
+            ],
+            "yaw": 7,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              1.343,
+              0.196,
+              -3.45
+            ],
+            "yaw": 7,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              1.343,
+              0.196,
+              -3.45
+            ],
+            "yaw": 7,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.343,
+              0.196,
+              -3.45
+            ],
+            "yaw": 7,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat13",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.54 0.196 -3.45",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.54,
+              0.196,
+              -3.45
+            ],
+            "yaw": -26,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              1.54,
+              0.196,
+              -3.45
+            ],
+            "yaw": -26,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              1.54,
+              0.196,
+              -3.45
+            ],
+            "yaw": -26,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.54,
+              0.196,
+              -3.45
+            ],
+            "yaw": -26,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat14",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.738 0.196 -3.45",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.738,
+              0.196,
+              -3.45
+            ],
+            "yaw": 21,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              1.738,
+              0.196,
+              -3.45
+            ],
+            "yaw": 21,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              1.738,
+              0.196,
+              -3.45
+            ],
+            "yaw": 21,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.738,
+              0.196,
+              -3.45
+            ],
+            "yaw": 21,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat15",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.935 0.196 -3.45",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.935,
+              0.196,
+              -3.45
+            ],
+            "yaw": -12,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              1.935,
+              0.196,
+              -3.45
+            ],
+            "yaw": -12,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.4,
+            "at": [
+              1.935,
+              0.196,
+              -3.45
+            ],
+            "yaw": -12,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.935,
+              0.196,
+              -3.45
+            ],
+            "yaw": -12,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat21",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.244 0.196 -3.15",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.244,
+              0.196,
+              -3.15
+            ],
+            "yaw": -9,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              1.244,
+              0.196,
+              -3.15
+            ],
+            "yaw": -9,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.6,
+            "at": [
+              1.244,
+              0.196,
+              -3.15
+            ],
+            "yaw": -9,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.244,
+              0.196,
+              -3.15
+            ],
+            "yaw": -9,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat22",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.441 0.196 -3.15",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.441,
+              0.196,
+              -3.15
+            ],
+            "yaw": 38,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              1.441,
+              0.196,
+              -3.15
+            ],
+            "yaw": 38,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.6,
+            "at": [
+              1.441,
+              0.196,
+              -3.15
+            ],
+            "yaw": 38,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.441,
+              0.196,
+              -3.15
+            ],
+            "yaw": 38,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat23",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.639 0.196 -3.15",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.639,
+              0.196,
+              -3.15
+            ],
+            "yaw": 5,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              1.639,
+              0.196,
+              -3.15
+            ],
+            "yaw": 5,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.6,
+            "at": [
+              1.639,
+              0.196,
+              -3.15
+            ],
+            "yaw": 5,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.639,
+              0.196,
+              -3.15
+            ],
+            "yaw": 5,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat24",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.836 0.196 -3.15",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.836,
+              0.196,
+              -3.15
+            ],
+            "yaw": -28,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              1.836,
+              0.196,
+              -3.15
+            ],
+            "yaw": -28,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.6,
+            "at": [
+              1.836,
+              0.196,
+              -3.15
+            ],
+            "yaw": -28,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.836,
+              0.196,
+              -3.15
+            ],
+            "yaw": -28,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat25",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "2.034 0.196 -3.15",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.034,
+              0.196,
+              -3.15
+            ],
+            "yaw": 19,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              2.034,
+              0.196,
+              -3.15
+            ],
+            "yaw": 19,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.6,
+            "at": [
+              2.034,
+              0.196,
+              -3.15
+            ],
+            "yaw": 19,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              2.034,
+              0.196,
+              -3.15
+            ],
+            "yaw": 19,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat31",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.145 0.196 -2.85",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.145,
+              0.196,
+              -2.85
+            ],
+            "yaw": 22,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.145,
+              0.196,
+              -2.85
+            ],
+            "yaw": 22,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.8,
+            "at": [
+              1.145,
+              0.196,
+              -2.85
+            ],
+            "yaw": 22,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.145,
+              0.196,
+              -2.85
+            ],
+            "yaw": 22,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat32",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.343 0.196 -2.85",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.343,
+              0.196,
+              -2.85
+            ],
+            "yaw": -11,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.343,
+              0.196,
+              -2.85
+            ],
+            "yaw": -11,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.8,
+            "at": [
+              1.343,
+              0.196,
+              -2.85
+            ],
+            "yaw": -11,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.343,
+              0.196,
+              -2.85
+            ],
+            "yaw": -11,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat33",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.54 0.196 -2.85",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.54,
+              0.196,
+              -2.85
+            ],
+            "yaw": 36,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.54,
+              0.196,
+              -2.85
+            ],
+            "yaw": 36,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.8,
+            "at": [
+              1.54,
+              0.196,
+              -2.85
+            ],
+            "yaw": 36,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.54,
+              0.196,
+              -2.85
+            ],
+            "yaw": 36,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat34",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.738 0.196 -2.85",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.738,
+              0.196,
+              -2.85
+            ],
+            "yaw": 3,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.738,
+              0.196,
+              -2.85
+            ],
+            "yaw": 3,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.8,
+            "at": [
+              1.738,
+              0.196,
+              -2.85
+            ],
+            "yaw": 3,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.738,
+              0.196,
+              -2.85
+            ],
+            "yaw": 3,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheat35",
+      "model": "cosywheat",
+      "contact": false,
+      "position": "1.935 0.196 -2.85",
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.935,
+              0.196,
+              -2.85
+            ],
+            "yaw": -30,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.935,
+              0.196,
+              -2.85
+            ],
+            "yaw": -30,
+            "size": 0.1,
+            "stop": true
+          },
+          {
+            "t": 5.8,
+            "at": [
+              1.935,
+              0.196,
+              -2.85
+            ],
+            "yaw": -30,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.935,
+              0.196,
+              -2.85
+            ],
+            "yaw": -30,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "farmer",
+      "model": "realturbanman",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 12 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 12,
+            "stop": true
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 12,
+            "stop": true,
+            "arc": 0.12
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 12,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 12,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "farmerInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "farmer",
+        "color": "#7c90b4",
+        "reveal": 0.35,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "shapeFirefighter",
+      "model": "realfirehose",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "hold": {
+            "clip": "hold"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          }
+        ]
+      },
+      "castShadow": false
+    },
+    {
+      "id": "shapeFirefighterInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "shapeFirefighter",
+        "color": "#7c90b4",
+        "reveal": -1,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "askFirefighterTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "helmet",
+        "size": 0.34
+      },
+      "position": "-1.54 0.586 -2.38",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.54,
+              0.806,
+              -2.38
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.54,
+              0.806,
+              -2.38
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.94,
+            "at": [
+              -1.54,
+              0.586,
+              -2.38
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 1.12,
+            "at": [
+              -1.54,
+              0.586,
+              -2.38
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.54,
+              0.586,
+              -2.38
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askFirefighterTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "hosecoil",
+        "size": 0.68
+      },
+      "position": "-1.02 0.586 -2.64",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.02,
+              0.806,
+              -2.64
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.02,
+              0.806,
+              -2.64
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.44,
+            "at": [
+              -1.02,
+              0.586,
+              -2.64
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -1.02,
+              0.586,
+              -2.64
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.02,
+              0.586,
+              -2.64
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askFirefighterTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "extinguisher",
+        "size": 0.85
+      },
+      "position": "-0.48 0.586 -2.44",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.48,
+              0.806,
+              -2.44
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              -0.48,
+              0.806,
+              -2.44
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.94,
+            "at": [
+              -0.48,
+              0.586,
+              -2.44
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 4.12,
+            "at": [
+              -0.48,
+              0.586,
+              -2.44
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -0.48,
+              0.586,
+              -2.44
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordFirefighter",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIREFIGHTER",
+        "height": 0.2,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0.95,
+        "color": "#dd3b22",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.3 2.59 -2.8"
+    },
+    {
+      "id": "hindiFirefighter",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दमकलकर्मी",
+        "height": 0.22,
+        "card": "#ffefb5"
+      },
+      "position": "0.3 2.31 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              2.31,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              0.3,
+              2.31,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.3,
+              2.31,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              2.31,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefighterTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "helmet",
+        "size": 0.34
+      },
+      "position": "-1.54 0.586 -2.38"
+    },
+    {
+      "id": "firefighterTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "hosecoil",
+        "size": 0.68
+      },
+      "position": "-1.02 0.586 -2.64"
+    },
+    {
+      "id": "firefighterTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "extinguisher",
+        "size": 0.85
+      },
+      "position": "-0.48 0.586 -2.44"
+    },
+    {
+      "id": "firePile",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "crates",
+        "size": 0.92
+      },
+      "position": "2.05 0.126 -3.7"
+    },
+    {
+      "id": "fireFlames",
+      "build": "campfire",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.62,
+        "bare": true
+      },
+      "position": "2.05 0.926 -3.65",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.05,
+              0.926,
+              -3.65
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              2.05,
+              0.926,
+              -3.65
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 5.8,
+            "at": [
+              2.05,
+              0.926,
+              -3.65
+            ],
+            "size": 0.14,
+            "stop": true
+          },
+          {
+            "t": 6.1,
+            "at": [
+              2.05,
+              0.926,
+              -3.65
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              2.05,
+              0.926,
+              -3.65
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fireHose",
+      "build": "firehose",
+      "contact": false,
+      "params": {
+        "points": "-0.82 0.636 -2.69, -0.17 0.566 -2.76, -0.07 0.171 -2.94, -1.027 0.171 -2.906, -0.727 0.181 -2.706, -0.066 0.99 -2.569, 0.463 1.29 -2.6, 0.798 1.43 -2.652, 0.906 1.54 -2.738",
+        "thick": 0.075,
+        "aim": "0.672 0.5 -0.536",
+        "nozzle": 0.24
+      },
+      "position": "0 0 0",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.65,
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fireWater",
+      "build": "waterjet",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "to": "0.983 -0.434 -0.783",
+        "rise": 0.42,
+        "thick": 0.05,
+        "spread": 0.26,
+        "color": "#8fd1ff"
+      },
+      "position": "1.067 1.66 -2.867",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.067,
+              1.66,
+              -2.867
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              1.067,
+              1.66,
+              -2.867
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.55,
+            "at": [
+              1.067,
+              1.66,
+              -2.867
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.4,
+            "at": [
+              1.067,
+              1.66,
+              -2.867
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.9,
+            "at": [
+              1.067,
+              1.66,
+              -2.867
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.067,
+              1.66,
+              -2.867
+            ],
+            "size": 0.0001,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefighter",
+      "model": "realfirehose",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "hold": {
+            "clip": "hold"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          },
+          {
+            "t": 1.7,
+            "move": "hold",
+            "fade": 0.5
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 66,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 66,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefighterInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "firefighter",
+        "color": "#7c90b4",
+        "reveal": 0.35,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "shapePostman",
+      "model": "realpostmanbag",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "give": {
+            "clip": "give"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          }
+        ]
+      },
+      "castShadow": false
+    },
+    {
+      "id": "shapePostmanInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "shapePostman",
+        "color": "#7c90b4",
+        "reveal": -1,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "askPostmanTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "letterbox",
+        "size": 1
+      },
+      "position": "-1.64 0.586 -2.62",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.64,
+              0.806,
+              -2.62
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.64,
+              0.806,
+              -2.62
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 0.94,
+            "at": [
+              -1.64,
+              0.586,
+              -2.62
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 1.12,
+            "at": [
+              -1.64,
+              0.586,
+              -2.62
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.64,
+              0.586,
+              -2.62
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askPostmanTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "postbag",
+        "size": 0.64
+      },
+      "position": "-1.06 0.586 -2.4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.06,
+              0.806,
+              -2.4
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.06,
+              0.806,
+              -2.4
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.44,
+            "at": [
+              -1.06,
+              0.586,
+              -2.4
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 2.62,
+            "at": [
+              -1.06,
+              0.586,
+              -2.4
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.06,
+              0.586,
+              -2.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "askPostmanTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "envelopes",
+        "size": 0.48
+      },
+      "position": "-0.54 0.586 -2.4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.54,
+              0.806,
+              -2.4
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              -0.54,
+              0.806,
+              -2.4
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 3.94,
+            "at": [
+              -0.54,
+              0.586,
+              -2.4
+            ],
+            "size": 1.14,
+            "stop": true
+          },
+          {
+            "t": 4.12,
+            "at": [
+              -0.54,
+              0.586,
+              -2.4
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -0.54,
+              0.586,
+              -2.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordPostman",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "POSTMAN",
+        "height": 0.26,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0.95,
+        "color": "#a45f27",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.3 2.53 -2.8"
+    },
+    {
+      "id": "hindiPostman",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "डाकिया",
+        "height": 0.22,
+        "card": "#ffefb5"
+      },
+      "position": "0.3 2.25 -2.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              2.25,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.2,
+            "at": [
+              0.3,
+              2.25,
+              -2.8
+            ],
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.3,
+              2.25,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              2.25,
+              -2.8
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "postmanTool1",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "letterbox",
+        "size": 1
+      },
+      "position": "-1.64 0.586 -2.62"
+    },
+    {
+      "id": "postmanTool2",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "postbag",
+        "size": 0.64
+      },
+      "position": "-1.06 0.586 -2.4"
+    },
+    {
+      "id": "postmanTool3",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "envelopes",
+        "size": 0.48
+      },
+      "position": "-0.54 0.586 -2.4"
+    },
+    {
+      "id": "letterChild",
+      "model": "realgirlmid",
+      "contact": false,
+      "position": "2.313 0.126 -2.79",
+      "scale": "1 1 1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.313,
+              0.126,
+              -2.79
+            ],
+            "size": 0.0001,
+            "stop": true,
+            "yaw": -52
+          },
+          {
+            "t": 1.1,
+            "at": [
+              2.313,
+              0.126,
+              -2.79
+            ],
+            "size": 0.0001,
+            "stop": true,
+            "yaw": -52
+          },
+          {
+            "t": 1.45,
+            "at": [
+              2.313,
+              0.126,
+              -2.79
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -52
+          },
+          {
+            "t": 1.5,
+            "at": [
+              2.313,
+              0.126,
+              -2.79
+            ],
+            "yaw": -52,
+            "stop": true,
+            "arc": 0.12
+          },
+          {
+            "t": 1.933,
+            "at": [
+              1.93,
+              0.126,
+              -2.707
+            ],
+            "yaw": -52,
+            "stop": true
+          },
+          {
+            "t": 2.033,
+            "at": [
+              1.93,
+              0.126,
+              -2.707
+            ],
+            "yaw": -52,
+            "stop": true,
+            "arc": 0.12
+          },
+          {
+            "t": 2.466,
+            "at": [
+              1.546,
+              0.126,
+              -2.623
+            ],
+            "yaw": -52,
+            "stop": true
+          },
+          {
+            "t": 2.566,
+            "at": [
+              1.546,
+              0.126,
+              -2.623
+            ],
+            "yaw": -52,
+            "stop": true,
+            "arc": 0.12
+          },
+          {
+            "t": 2.999,
+            "at": [
+              1.163,
+              0.126,
+              -2.54
+            ],
+            "yaw": -52,
+            "stop": true
+          },
+          {
+            "t": 5.1,
+            "at": [
+              1.163,
+              0.126,
+              -2.54
+            ],
+            "yaw": -52,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 5.6,
+            "at": [
+              1.163,
+              0.126,
+              -2.54
+            ],
+            "yaw": -52,
+            "stop": true
+          },
+          {
+            "t": 5.72,
+            "at": [
+              1.163,
+              0.126,
+              -2.54
+            ],
+            "yaw": -52,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 6.22,
+            "at": [
+              1.163,
+              0.126,
+              -2.54
+            ],
+            "yaw": -52,
+            "stop": true
+          },
+          {
+            "t": 6.34,
+            "at": [
+              1.163,
+              0.126,
+              -2.54
+            ],
+            "yaw": -52,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 6.84,
+            "at": [
+              1.163,
+              0.126,
+              -2.54
+            ],
+            "yaw": -52,
+            "stop": true
+          },
+          {
+            "t": 6.96,
+            "at": [
+              1.163,
+              0.126,
+              -2.54
+            ],
+            "yaw": -52,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 7.46,
+            "at": [
+              1.163,
+              0.126,
+              -2.54
+            ],
+            "yaw": -52,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.163,
+              0.126,
+              -2.54
+            ],
+            "size": 1,
+            "stop": true,
+            "yaw": -52
+          }
+        ]
+      }
+    },
+    {
+      "id": "letter",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#fffdf2"
+      },
+      "position": "0.543 1.322 -2.37",
+      "scale": "0.3 0.2 0.012",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.543,
+              1.322,
+              -2.37
+            ],
+            "yaw": 0,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.543,
+              1.322,
+              -2.37
+            ],
+            "yaw": 0,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              0.543,
+              1.322,
+              -2.37
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.543,
+              1.322,
+              -2.37
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 4.7,
+            "at": [
+              0.963,
+              0.726,
+              -2.37
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.963,
+              0.726,
+              -2.37
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "letterStamp",
+      "build": "solidshape",
+      "contact": false,
+      "params": {
+        "kind": "cube",
+        "size": 1,
+        "color": "#e0352b"
+      },
+      "position": "0.633 1.437 -2.366",
+      "scale": "0.06 0.066 0.012",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.633,
+              1.437,
+              -2.366
+            ],
+            "yaw": 0,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.633,
+              1.437,
+              -2.366
+            ],
+            "yaw": 0,
+            "size": 0.0001,
+            "stop": true
+          },
+          {
+            "t": 2.8,
+            "at": [
+              0.633,
+              1.437,
+              -2.366
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 3.8,
+            "at": [
+              0.633,
+              1.437,
+              -2.366
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 4.7,
+            "at": [
+              1.053,
+              0.841,
+              -2.366
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.053,
+              0.841,
+              -2.366
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "postman",
+      "model": "realpostmanbag",
+      "position": "0.3 0.126 -2.8",
+      "rotation": "0 10 0",
+      "scale": "1.2 1.2 1.2",
+      "perform": {
+        "exact": true,
+        "moves": {
+          "rest": {
+            "clip": "rest"
+          },
+          "give": {
+            "clip": "give"
+          },
+          "wave": {
+            "clip": "wave"
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "rest"
+          },
+          {
+            "t": 2.1,
+            "move": "give",
+            "fade": 0.6
+          },
+          {
+            "t": 5,
+            "move": "rest",
+            "fade": 0.6
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true,
+            "arc": 0.12
+          },
+          {
+            "t": 1.55,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 10,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 58,
+            "stop": true
+          },
+          {
+            "t": 6.1,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 58,
+            "stop": true
+          },
+          {
+            "t": 6.9,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 20,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.3,
+              0.126,
+              -2.8
+            ],
+            "yaw": 20,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "postmanInk",
+      "build": "shadeof",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "of": "postman",
+        "color": "#7c90b4",
+        "reveal": 0.35,
+        "wipe": 0.9,
+        "low": 0.12,
+        "high": 2.3
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordThanksPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THANK",
+        "height": 0.38,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0,
+        "color": "#e0447c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.689 2.73 -3.4"
+    },
+    {
+      "id": "wordThanks",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "YOU",
+        "height": 0.38,
+        "depth": 0.035,
+        "drop": 1,
+        "wait": 0,
+        "color": "#e0447c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.095 2.73 -3.4"
+    },
+    {
+      "id": "hindiThanks",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "धन्यवाद",
+        "height": 0.3,
+        "card": "#ffefb5"
+      },
+      "position": "0 2.37 -3.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowDoctorTool",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "medbag",
+        "size": 0.4
+      },
+      "position": "-1.556 0.126 -2.152"
+    },
+    {
+      "id": "rowTeacherTool",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "books",
+        "size": 0.36
+      },
+      "position": "-0.969 0.126 -2.448"
+    },
+    {
+      "id": "rowPoliceTool",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "stopsign",
+        "size": 0.62
+      },
+      "position": "-0.329 0.126 -2.601"
+    },
+    {
+      "id": "rowFarmerTool",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "vegbasket",
+        "size": 0.42
+      },
+      "position": "0.329 0.126 -2.601"
+    },
+    {
+      "id": "rowFirefighterTool",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "extinguisher",
+        "size": 0.5
+      },
+      "position": "0.969 0.126 -2.448"
+    },
+    {
+      "id": "rowPostmanTool",
+      "build": "helpertool",
+      "contact": false,
+      "params": {
+        "kind": "postbag",
+        "size": 0.42
+      },
+      "position": "1.556 0.126 -2.152"
+    },
+    {
+      "id": "thanksGirl",
+      "model": "realgirlfar",
+      "contact": false,
+      "position": "-3.9 0.126 -2.75",
+      "scale": "1 1 1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.9,
+              0.126,
+              -2.75
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -3.9,
+              0.126,
+              -2.75
+            ],
+            "yaw": 90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 0.78,
+            "at": [
+              -3.373,
+              0.126,
+              -2.774
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 0.88,
+            "at": [
+              -3.373,
+              0.126,
+              -2.774
+            ],
+            "yaw": 90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 1.16,
+            "at": [
+              -2.846,
+              0.126,
+              -2.798
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 1.26,
+            "at": [
+              -2.846,
+              0.126,
+              -2.798
+            ],
+            "yaw": 90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 1.54,
+            "at": [
+              -2.319,
+              0.126,
+              -2.821
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 1.64,
+            "at": [
+              -2.319,
+              0.126,
+              -2.821
+            ],
+            "yaw": 90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 1.92,
+            "at": [
+              -1.791,
+              0.126,
+              -2.845
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.02,
+            "at": [
+              -1.791,
+              0.126,
+              -2.845
+            ],
+            "yaw": 90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 2.3,
+            "at": [
+              -1.264,
+              0.126,
+              -2.869
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -1.264,
+              0.126,
+              -2.869
+            ],
+            "yaw": 90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 2.68,
+            "at": [
+              -0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 3.3,
+            "at": [
+              -0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": 16,
+            "stop": true
+          },
+          {
+            "t": 4.4,
+            "at": [
+              -0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": 16,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 4.9,
+            "at": [
+              -0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": 16,
+            "stop": true
+          },
+          {
+            "t": 5.02,
+            "at": [
+              -0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": 16,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 5.52,
+            "at": [
+              -0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": 16,
+            "stop": true
+          },
+          {
+            "t": 5.64,
+            "at": [
+              -0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": 16,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 6.14,
+            "at": [
+              -0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": 16,
+            "stop": true
+          },
+          {
+            "t": 6.26,
+            "at": [
+              -0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": 16,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 6.76,
+            "at": [
+              -0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": 16,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": 16,
+            "stop": true
+          }
+        ]
+      },
+      "castShadow": false
+    },
+    {
+      "id": "heartGirl",
+      "model": "realheartballoon",
+      "contact": false,
+      "position": "-3.9 0.911 -2.85",
+      "scale": "1.55 1.55 1.55",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.9,
+              0.911,
+              -2.85
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -3.9,
+              0.911,
+              -2.85
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 0.78,
+            "at": [
+              -3.373,
+              0.911,
+              -2.874
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 0.88,
+            "at": [
+              -3.373,
+              0.911,
+              -2.874
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 1.16,
+            "at": [
+              -2.846,
+              0.911,
+              -2.898
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 1.26,
+            "at": [
+              -2.846,
+              0.911,
+              -2.898
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 1.54,
+            "at": [
+              -2.319,
+              0.911,
+              -2.921
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 1.64,
+            "at": [
+              -2.319,
+              0.911,
+              -2.921
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 1.92,
+            "at": [
+              -1.791,
+              0.911,
+              -2.945
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 2.02,
+            "at": [
+              -1.791,
+              0.911,
+              -2.945
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 2.3,
+            "at": [
+              -1.264,
+              0.911,
+              -2.969
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -1.264,
+              0.911,
+              -2.969
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 2.68,
+            "at": [
+              -0.737,
+              0.911,
+              -2.993
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 3.3,
+            "at": [
+              -0.737,
+              0.911,
+              -2.993
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 3.45,
+            "at": [
+              -0.737,
+              0.911,
+              -2.993
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 4.1,
+            "at": [
+              -0.739,
+              1.766,
+              -2.9
+            ],
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 4.8,
+            "at": [
+              -1.7,
+              2.27,
+              -3.1
+            ],
+            "yaw": 0,
+            "size": 1.1
+          },
+          {
+            "t": 5.3,
+            "at": [
+              -1.9,
+              2.72,
+              -3.4
+            ],
+            "yaw": 0,
+            "size": 1.5,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              -1.9,
+              2.78,
+              -3.4
+            ],
+            "yaw": 0,
+            "size": 1.5
+          },
+          {
+            "t": 6.7,
+            "at": [
+              -1.9,
+              2.72,
+              -3.4
+            ],
+            "yaw": 0,
+            "size": 1.5,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              -1.9,
+              2.72,
+              -3.4
+            ],
+            "yaw": 0,
+            "size": 1.5,
+            "stop": true
+          }
+        ]
+      },
+      "castShadow": false
+    },
+    {
+      "id": "thanksBoy",
+      "model": "realboyfar",
+      "contact": false,
+      "position": "3.9 0.126 -2.75",
+      "scale": "1 1 1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.9,
+              0.126,
+              -2.75
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 0.5,
+            "at": [
+              3.9,
+              0.126,
+              -2.75
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 0.78,
+            "at": [
+              3.373,
+              0.126,
+              -2.774
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 0.88,
+            "at": [
+              3.373,
+              0.126,
+              -2.774
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 1.16,
+            "at": [
+              2.846,
+              0.126,
+              -2.798
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 1.26,
+            "at": [
+              2.846,
+              0.126,
+              -2.798
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 1.54,
+            "at": [
+              2.319,
+              0.126,
+              -2.821
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 1.64,
+            "at": [
+              2.319,
+              0.126,
+              -2.821
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 1.92,
+            "at": [
+              1.791,
+              0.126,
+              -2.845
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 2.02,
+            "at": [
+              1.791,
+              0.126,
+              -2.845
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 2.3,
+            "at": [
+              1.264,
+              0.126,
+              -2.869
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 2.4,
+            "at": [
+              1.264,
+              0.126,
+              -2.869
+            ],
+            "yaw": -90,
+            "stop": true,
+            "arc": 0.14
+          },
+          {
+            "t": 2.68,
+            "at": [
+              0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": -90,
+            "stop": true
+          },
+          {
+            "t": 3.3,
+            "at": [
+              0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": -16,
+            "stop": true
+          },
+          {
+            "t": 4.4,
+            "at": [
+              0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": -16,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 4.9,
+            "at": [
+              0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": -16,
+            "stop": true
+          },
+          {
+            "t": 5.02,
+            "at": [
+              0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": -16,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 5.52,
+            "at": [
+              0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": -16,
+            "stop": true
+          },
+          {
+            "t": 5.64,
+            "at": [
+              0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": -16,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 6.14,
+            "at": [
+              0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": -16,
+            "stop": true
+          },
+          {
+            "t": 6.26,
+            "at": [
+              0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": -16,
+            "stop": true,
+            "arc": 0.22
+          },
+          {
+            "t": 6.76,
+            "at": [
+              0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": -16,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              0.737,
+              0.126,
+              -2.893
+            ],
+            "yaw": -16,
+            "stop": true
+          }
+        ]
+      },
+      "castShadow": false
+    },
+    {
+      "id": "heartBoy",
+      "model": "realheartballoon",
+      "contact": false,
+      "position": "3.9 1.041 -2.85",
+      "scale": "1.55 1.55 1.55",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              3.9,
+              1.041,
+              -2.85
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 0.5,
+            "at": [
+              3.9,
+              1.041,
+              -2.85
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 0.78,
+            "at": [
+              3.373,
+              1.041,
+              -2.874
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 0.88,
+            "at": [
+              3.373,
+              1.041,
+              -2.874
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 1.16,
+            "at": [
+              2.846,
+              1.041,
+              -2.898
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 1.26,
+            "at": [
+              2.846,
+              1.041,
+              -2.898
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 1.54,
+            "at": [
+              2.319,
+              1.041,
+              -2.921
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 1.64,
+            "at": [
+              2.319,
+              1.041,
+              -2.921
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 1.92,
+            "at": [
+              1.791,
+              1.041,
+              -2.945
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 2.02,
+            "at": [
+              1.791,
+              1.041,
+              -2.945
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 2.3,
+            "at": [
+              1.264,
+              1.041,
+              -2.969
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 2.4,
+            "at": [
+              1.264,
+              1.041,
+              -2.969
+            ],
+            "stop": true,
+            "arc": 0.14,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 2.68,
+            "at": [
+              0.737,
+              1.041,
+              -2.993
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 3.3,
+            "at": [
+              0.737,
+              1.041,
+              -2.993
+            ],
+            "stop": true,
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 3.45,
+            "at": [
+              0.737,
+              1.041,
+              -2.993
+            ],
+            "yaw": 0,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 4.1,
+            "at": [
+              0.739,
+              1.766,
+              -2.9
+            ],
+            "yaw": 0,
+            "size": 1
+          },
+          {
+            "t": 4.8,
+            "at": [
+              1.7,
+              2.27,
+              -3.1
+            ],
+            "yaw": 0,
+            "size": 1.1
+          },
+          {
+            "t": 5.3,
+            "at": [
+              1.9,
+              2.72,
+              -3.4
+            ],
+            "yaw": 0,
+            "size": 1.5,
+            "stop": true
+          },
+          {
+            "t": 6,
+            "at": [
+              1.9,
+              2.78,
+              -3.4
+            ],
+            "yaw": 0,
+            "size": 1.5
+          },
+          {
+            "t": 6.7,
+            "at": [
+              1.9,
+              2.72,
+              -3.4
+            ],
+            "yaw": 0,
+            "size": 1.5,
+            "stop": true
+          },
+          {
+            "t": 40,
+            "at": [
+              1.9,
+              2.72,
+              -3.4
+            ],
+            "yaw": 0,
+            "size": 1.5,
+            "stop": true
+          }
+        ]
+      },
+      "castShadow": false
+    }
+  ],
+  "steps": [
+    {
+      "duration": 10500,
+      "script": {
+        "hi": "नमस्ते बच्चो! ये हमारे मददगार हैं। ये सब हमारी मदद करते हैं।",
+        "en": "Hello kids! These are our community helpers. Every one of them helps us.",
+        "mr": "नमस्ते मुलांनो! हे आपले मदतनीस आहेत. हे सगळे आपल्याला मदत करतात.",
+        "or": "ନମସ୍କାର ପିଲାମାନେ! ଏମାନେ ଆମର ସାହାଯ୍ୟକାରୀ। ଏମାନେ ସମସ୍ତେ ଆମକୁ ସାହାଯ୍ୟ କରନ୍ତି।"
+      },
+      "audio": "gk-lkg-who-am-i-s01.mp3",
+      "show": [
+        "wordHelloPart1",
+        "wordHelloPart2",
+        "wordHello",
+        "markHello",
+        "hindiHello",
+        "rowDoctor",
+        "rowTeacher",
+        "rowPolice",
+        "rowFarmer",
+        "rowFirefighter",
+        "rowPostman",
+        "rowInk"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "मेरे पास स्टेथोस्कोप, थर्मामीटर और दवाइयों का बैग है। मैं कौन हूँ?",
+        "en": "I have a stethoscope, a thermometer and a medicine bag. Who am I?",
+        "mr": "माझ्याकडे स्टेथोस्कोप, थर्मामीटर आणि औषधांची बॅग आहे. मी कोण?",
+        "or": "ମୋ ପାଖରେ ଷ୍ଟେଥୋସ୍କୋପ, ଥର୍ମୋମିଟର ଆଉ ଔଷଧ ବ୍ୟାଗ ଅଛି। ମୁଁ କିଏ?"
+      },
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "askMark",
+        "wordAskPart1",
+        "wordAskPart2",
+        "wordAsk",
+        "markAsk",
+        "hindiAsk",
+        "shapeDoctor",
+        "shapeDoctorInk",
+        "askDoctorTool1",
+        "askDoctorTool2",
+        "askDoctorTool3"
+      ]
+    },
+    {
+      "duration": 9000,
+      "script": {
+        "hi": "यह डॉक्टर हैं। जब हम बीमार होते हैं, डॉक्टर हमें ठीक करते हैं।",
+        "en": "This is a doctor. When we are ill, the doctor makes us well.",
+        "mr": "हे डॉक्टर आहेत. आपण आजारी पडलो की डॉक्टर आपल्याला बरं करतात.",
+        "or": "ଏ ଜଣେ ଡାକ୍ତର। ଆମେ ଅସୁସ୍ଥ ହେଲେ ଡାକ୍ତର ଆମକୁ ଭଲ କରନ୍ତି।"
+      },
+      "audio": "gk-lkg-who-am-i-s03.mp3",
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "wordDoctor",
+        "hindiDoctor",
+        "doctorTool1",
+        "doctorTool2",
+        "doctorTool3",
+        "doctor",
+        "illChild",
+        "doctorInk"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "मेरे पास ब्लैकबोर्ड, किताबें और घंटी है। मैं कौन हूँ?",
+        "en": "I have a blackboard, books and a bell. Who am I?",
+        "mr": "माझ्याकडे फळा, पुस्तकं आणि घंटा आहे. मी कोण?",
+        "or": "ମୋ ପାଖରେ କଳାପଟା, ବହି ଆଉ ଘଣ୍ଟି ଅଛି। ମୁଁ କିଏ?"
+      },
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "askMark",
+        "wordAskPart1",
+        "wordAskPart2",
+        "wordAsk",
+        "markAsk",
+        "hindiAsk",
+        "shapeTeacher",
+        "shapeTeacherInk",
+        "askTeacherTool1",
+        "askTeacherTool2",
+        "askTeacherTool3"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह शिक्षिका हैं। वे हमें पढ़ाती हैं।",
+        "en": "This is a teacher. She teaches us.",
+        "mr": "या शिक्षिका आहेत. त्या आपल्याला शिकवतात.",
+        "or": "ଏ ଜଣେ ଶିକ୍ଷୟିତ୍ରୀ। ସେ ଆମକୁ ପଢ଼ାନ୍ତି।"
+      },
+      "audio": "gk-lkg-who-am-i-s05.mp3",
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "wordTeacher",
+        "hindiTeacher",
+        "teacherTool1",
+        "teacherTool2",
+        "teacherTool3",
+        "boardLeg1",
+        "boardLeg2",
+        "classBoard",
+        "chalkA",
+        "chalkB",
+        "chalkC",
+        "teacher",
+        "teacherInk"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "मेरे पास टोपी, सीटी और रुकने का संकेत है। मैं कौन हूँ?",
+        "en": "I have a cap, a whistle and a stop sign. Who am I?",
+        "mr": "माझ्याकडे टोपी, शिट्टी आणि थांबा अशी पाटी आहे. मी कोण?",
+        "or": "ମୋ ପାଖରେ ଟୋପି, ସିଟି ଆଉ ଅଟକିବା ସଙ୍କେତ ଅଛି। ମୁଁ କିଏ?"
+      },
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "askMark",
+        "wordAskPart1",
+        "wordAskPart2",
+        "wordAsk",
+        "markAsk",
+        "hindiAsk",
+        "shapePolice",
+        "shapePoliceInk",
+        "askPoliceTool1",
+        "askPoliceTool2",
+        "askPoliceTool3"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह पुलिस हैं। पुलिस हमारी रक्षा करती है।",
+        "en": "This is a police officer. The police keep us safe.",
+        "mr": "हे पोलीस आहेत. पोलीस आपलं रक्षण करतात.",
+        "or": "ଏ ଜଣେ ପୋଲିସ। ପୋଲିସ ଆମକୁ ସୁରକ୍ଷା ଦିଅନ୍ତି।"
+      },
+      "audio": "gk-lkg-who-am-i-s07.mp3",
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "wordPolice",
+        "hindiPolice",
+        "policeTool1",
+        "policeTool2",
+        "policeTool3",
+        "roadCar",
+        "police",
+        "policeInk"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "मेरे पास फावड़ा, पानी का झारा और सब्ज़ियों की टोकरी है। मैं कौन हूँ?",
+        "en": "I have a spade, a watering can and a basket of vegetables. Who am I?",
+        "mr": "माझ्याकडे फावडं, झारी आणि भाज्यांची टोपली आहे. मी कोण?",
+        "or": "ମୋ ପାଖରେ କୋଦାଳ, ପାଣି ଝରା ଆଉ ପନିପରିବା ଟୋକେଇ ଅଛି। ମୁଁ କିଏ?"
+      },
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "askMark",
+        "wordAskPart1",
+        "wordAskPart2",
+        "wordAsk",
+        "markAsk",
+        "hindiAsk",
+        "shapeFarmer",
+        "shapeFarmerInk",
+        "askFarmerTool1",
+        "askFarmerTool2",
+        "askFarmerTool3"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह किसान हैं। किसान हमारे लिए अनाज उगाते हैं।",
+        "en": "This is a farmer. The farmer grows our food.",
+        "mr": "हे शेतकरी आहेत. शेतकरी आपल्यासाठी धान्य पिकवतात.",
+        "or": "ଏ ଜଣେ ଚାଷୀ। ଚାଷୀ ଆମ ପାଇଁ ଖାଦ୍ୟ ଉପୁଜାନ୍ତି।"
+      },
+      "audio": "gk-lkg-who-am-i-s09.mp3",
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "wordFarmer",
+        "hindiFarmer",
+        "farmerTool1",
+        "farmerTool2",
+        "farmerTool3",
+        "fieldEarth",
+        "wheat11",
+        "wheat12",
+        "wheat13",
+        "wheat14",
+        "wheat15",
+        "wheat21",
+        "wheat22",
+        "wheat23",
+        "wheat24",
+        "wheat25",
+        "wheat31",
+        "wheat32",
+        "wheat33",
+        "wheat34",
+        "wheat35",
+        "farmer",
+        "farmerInk"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "मेरे पास लाल हेलमेट, पानी का पाइप और आग बुझाने का यंत्र है। मैं कौन हूँ?",
+        "en": "I have a red helmet, a hose and a fire extinguisher. Who am I?",
+        "mr": "माझ्याकडे लाल हेल्मेट, पाण्याचा पाइप आणि आग विझवायचं यंत्र आहे. मी कोण?",
+        "or": "ମୋ ପାଖରେ ନାଲି ହେଲମେଟ, ପାଣି ପାଇପ ଆଉ ନିଆଁ ଲିଭା ଯନ୍ତ୍ର ଅଛି। ମୁଁ କିଏ?"
+      },
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "askMark",
+        "wordAskPart1",
+        "wordAskPart2",
+        "wordAsk",
+        "markAsk",
+        "hindiAsk",
+        "shapeFirefighter",
+        "shapeFirefighterInk",
+        "askFirefighterTool1",
+        "askFirefighterTool2",
+        "askFirefighterTool3"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह दमकलकर्मी हैं। वे आग बुझाते हैं।",
+        "en": "This is a firefighter. Firefighters put out fires.",
+        "mr": "हे अग्निशमन दलाचे जवान आहेत. ते आग विझवतात.",
+        "or": "ଏ ଜଣେ ଅଗ୍ନିଶମ କର୍ମଚାରୀ। ସେମାନେ ନିଆଁ ଲିଭାନ୍ତି।"
+      },
+      "audio": "gk-lkg-who-am-i-s11.mp3",
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "wordFirefighter",
+        "hindiFirefighter",
+        "firefighterTool1",
+        "firefighterTool2",
+        "firefighterTool3",
+        "firePile",
+        "fireFlames",
+        "fireHose",
+        "fireWater",
+        "firefighter",
+        "firefighterInk"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "मेरे पास लेटर बॉक्स, थैला और बहुत सारी चिट्ठियाँ हैं। मैं कौन हूँ?",
+        "en": "I have a letter box, a bag and many letters. Who am I?",
+        "mr": "माझ्याकडे पत्रपेटी, पिशवी आणि खूप पत्रं आहेत. मी कोण?",
+        "or": "ମୋ ପାଖରେ ଡାକବାକ୍ସ, ବ୍ୟାଗ ଆଉ ବହୁତ ଚିଠି ଅଛି। ମୁଁ କିଏ?"
+      },
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "askMark",
+        "wordAskPart1",
+        "wordAskPart2",
+        "wordAsk",
+        "markAsk",
+        "hindiAsk",
+        "shapePostman",
+        "shapePostmanInk",
+        "askPostmanTool1",
+        "askPostmanTool2",
+        "askPostmanTool3"
+      ]
+    },
+    {
+      "duration": 8000,
+      "script": {
+        "hi": "यह डाकिया हैं। डाकिया हमारी चिट्ठियाँ लाते हैं।",
+        "en": "This is a postman. The postman brings our letters.",
+        "mr": "हे पोस्टमन आहेत. पोस्टमन आपली पत्रं आणतात.",
+        "or": "ଏ ଜଣେ ଡାକବାଲା। ଡାକବାଲା ଆମ ଚିଠି ଆଣନ୍ତି।"
+      },
+      "audio": "gk-lkg-who-am-i-s13.mp3",
+      "show": [
+        "tableTop",
+        "tableSkirt",
+        "tableLeg1",
+        "tableLeg2",
+        "tableLeg3",
+        "tableLeg4",
+        "wordPostman",
+        "hindiPostman",
+        "postmanTool1",
+        "postmanTool2",
+        "postmanTool3",
+        "letterChild",
+        "letter",
+        "letterStamp",
+        "postman",
+        "postmanInk"
+      ]
+    },
+    {
+      "duration": 7500,
+      "script": {
+        "hi": "जब ये हमारी मदद करें, तो हम कहते हैं — धन्यवाद!",
+        "en": "When they help us, we say — thank you!",
+        "mr": "ते आपल्याला मदत करतात, तेव्हा आपण म्हणतो — धन्यवाद!",
+        "or": "ସେମାନେ ଆମକୁ ସାହାଯ୍ୟ କଲେ, ଆମେ କହୁ — ଧନ୍ୟବାଦ!"
+      },
+      "audio": "gk-lkg-who-am-i-s14.mp3",
+      "show": [
+        "wordThanksPart1",
+        "wordThanks",
+        "hindiThanks",
+        "rowDoctor",
+        "rowTeacher",
+        "rowPolice",
+        "rowFarmer",
+        "rowFirefighter",
+        "rowPostman",
+        "rowDoctorTool",
+        "rowTeacherTool",
+        "rowPoliceTool",
+        "rowFarmerTool",
+        "rowFirefighterTool",
+        "rowPostmanTool",
+        "thanksGirl",
+        "heartGirl",
+        "thanksBoy",
+        "heartBoy"
+      ]
+    }
+  ]
+}

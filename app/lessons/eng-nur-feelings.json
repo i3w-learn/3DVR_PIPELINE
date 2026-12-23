@@ -1,13 +1,20 @@
 {
   "id": "eng-nur-feelings",
   "template": "identify",
-  "stage": "feelingroom",
-  "notes": "Feelings, in a child's bedroom, one at a time, and each one is a girl FEELING it because of something that happens as the voice says it. \"Hello kids!\": she waves. Happy: a gift at her feet, she jumps for joy and claps. Sad: her ice cream is on the floor, head down, rubbing her eyes, tears running. Angry: a ball rolls in and knocks her tower of blocks down, fists on her hips, stamping. Scared: lightning flashes in the window, she shrinks down with her hands over her face. Surprised: a jack-in-the-box springs open, she jumps back with her hands on her cheeks. Sleepy: bedtime, a long yawn, rubbing her eyes, Zs floating up. The name of each feeling hangs over the bed in solid letters with its Hindi on a card, and its face (a round picture-card face, feelingface.js) beside her: her own face is a model's and cannot change. Last, the six faces side by side and the question \"How do you feel today?\". What she does on each step is `acts` in app/stages/feelingroom.json (\"hello happy sad angry scared surprised sleepy ask\"). Words, layout and the place all come from tools/build/feelings.js: change them there.",
-  "budget": {
-    "distinctProps": 8,
-    "why": "Eight different models stand in the bedroom (the room itself, teddy, penguin clock, chest of drawers, toy shelf, rug, and the gift and the ice cream of two steps) where a place is allowed four: a child's room is known by her things, and a room with a bed alone is a box. Not in the checker's sum, because they are built and not placed: the girl (5,900 triangles), the tower, the ball, the jack-in-the-box, the tears, the Zs and the six faces (a few hundred each)."
-  },
+  "stage": "manrang",
+  "notes": "Feelings, as a little play with one girl on one plain page (app/stages/manrang.json, app/src/builders/manbhav.js), one feeling a step: something happens to her as the voice says it, and then her big round face, drawn to act, feels it. The page takes a soft tint for each. \"Hello kids!\": she walks in and waves, and six small faces of hers peep up. Happy: a gift floats into her hands, she hugs it and jumps. Sad: the scoop falls off her ice cream cone, her mouth turns down, one tear. Angry: a ball knocks down her tower, brows down, red cheeks, arms crossed, a stamp. Scared: one small cloud and one soft zigzag, she hugs her teddy, and the cloud goes away. Surprised: a bunny springs out of a box, eyes and mouth round, then she laughs. Sleepy: night clothes, a moon and three stars, a yawn, a rubbed eye, z z z. Last, \"How do you feel today?\": an open hand to the child, and six face cards that light as they are named while her own face shows each. Each act and each name comes at the second its word is said, in each of the four languages (`cues`). Words, layout and times come from tools/build/feelings.js: change them there.",
   "objects": [
+    {
+      "id": "feelingsPlay",
+      "build": "manbhav",
+      "contact": false,
+      "params": {
+        "cues": "{\"en\":[[2.95],[0.95,2.5],[1.45,2.9],[0.3,0.95,2.8],[0.3,0.95,2.35],[0.8,2.75],[0.7,2.45],[1.8,2.25,2.75,3.1,3.85,4.6]],\"hi\":[[2.6],[0.65,1.7],[1.5,2.55],[0.3,1.45,2.9],[0.3,1.4,2.85],[1.2,2.4],[0.5,2.4],[2.75,3.75,4.4,5.15,5.65,6.4]],\"mr\":[[2.6],[0.75,2.35],[1.3,2.55],[0.3,1.6,3],[0.3,2,2.85],[1.35,3.75],[0.6,2.55],[2.35,3.35,4.75,5.85,6.95,7.5]],\"or\":[[2.75],[0.85,2.85],[1.4,2.9],[0.3,1.4,3],[0.3,1.9,3.5],[1.55,3.55],[0.6,2.7],[2.7,3.25,4.05,4.4,5.2,6.2]]}",
+        "lengths": "[7,8.5,8.5,8.5,8.5,8.5,8.5,10]",
+        "words": "[[\"wordHello\",\"hindiHello\"],[\"wordHappy\",\"hindiHappy\"],[\"wordSad\",\"hindiSad\"],[\"wordAngry\",\"hindiAngry\"],[\"wordScared\",\"hindiScared\"],[\"wordSurprised\",\"hindiSurprised\"],[\"wordSleepy\",\"hindiSleepy\"],[\"wordHello\",\"hindiHello\"]]"
+      },
+      "position": "0 0 0"
+    },
     {
       "id": "wordHello",
       "build": "letter3d",
@@ -15,15 +22,15 @@
       "castShadow": false,
       "params": {
         "char": "FEELINGS",
-        "height": 0.39,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#ff8a3d",
-        "float": true,
+        "height": 0.2,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#e8622c",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.05 2.62 -4.1"
+      "position": "-1.92 2.19 -2.6"
     },
     {
       "id": "hindiHello",
@@ -31,12 +38,11 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "भावनाएँ",
+        "char": " भावनाएँ ",
         "height": 0.3,
-        "card": "#fff3b0"
+        "card": "#fffaf0"
       },
-      "position": "0.05 2.2 -4.06",
-      "arrive": "pop"
+      "position": "-1.92 1.82 -2.6"
     },
     {
       "id": "wordHappy",
@@ -45,15 +51,15 @@
       "castShadow": false,
       "params": {
         "char": "HAPPY",
-        "height": 0.44,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#f2a900",
-        "float": true,
+        "height": 0.2,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#c4560a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.05 2.62 -4.1"
+      "position": "-1.92 2.19 -2.6"
     },
     {
       "id": "hindiHappy",
@@ -61,32 +67,11 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "खुश",
+        "char": " खुश ",
         "height": 0.3,
-        "card": "#fff3b0"
+        "card": "#fffaf0"
       },
-      "position": "0.05 2.2 -4.06",
-      "arrive": "pop"
-    },
-    {
-      "id": "faceHappy",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "happy",
-        "size": 0.56
-      },
-      "position": "-1.2 1.6 -2.5",
-      "arrive": "pop"
-    },
-    {
-      "id": "thingHappy",
-      "model": "realgift",
-      "position": "0.82 0 -2.25",
-      "rotation": "0 -20 0",
-      "scale": "1.15 1.15 1.15",
-      "arrive": "pop"
+      "position": "-1.92 1.82 -2.6"
     },
     {
       "id": "wordSad",
@@ -95,15 +80,15 @@
       "castShadow": false,
       "params": {
         "char": "SAD",
-        "height": 0.44,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#2f78d0",
-        "float": true,
+        "height": 0.2,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#1f5fb8",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.05 2.62 -4.1"
+      "position": "-1.92 2.19 -2.6"
     },
     {
       "id": "hindiSad",
@@ -111,32 +96,11 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "उदास",
+        "char": " उदास ",
         "height": 0.3,
-        "card": "#fff3b0"
+        "card": "#fffaf0"
       },
-      "position": "0.05 2.2 -4.06",
-      "arrive": "pop"
-    },
-    {
-      "id": "faceSad",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "sad",
-        "size": 0.56
-      },
-      "position": "-1.2 1.6 -2.5",
-      "arrive": "pop"
-    },
-    {
-      "id": "thingSad",
-      "model": "realicecream",
-      "position": "0.82 0.05 -2.25",
-      "rotation": "100 70 0",
-      "scale": "1.5 1.5 1.5",
-      "arrive": "pop"
+      "position": "-1.92 1.82 -2.6"
     },
     {
       "id": "wordAngry",
@@ -145,15 +109,15 @@
       "castShadow": false,
       "params": {
         "char": "ANGRY",
-        "height": 0.44,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e0352b",
-        "float": true,
+        "height": 0.2,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#c92a1c",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.05 2.62 -4.1"
+      "position": "-1.92 2.19 -2.6"
     },
     {
       "id": "hindiAngry",
@@ -161,24 +125,11 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "गुस्सा",
+        "char": " गुस्सा ",
         "height": 0.3,
-        "card": "#fff3b0"
+        "card": "#fffaf0"
       },
-      "position": "0.05 2.2 -4.06",
-      "arrive": "pop"
-    },
-    {
-      "id": "faceAngry",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "angry",
-        "size": 0.56
-      },
-      "position": "-1.2 1.6 -2.5",
-      "arrive": "pop"
+      "position": "-1.92 1.82 -2.6"
     },
     {
       "id": "wordScared",
@@ -187,15 +138,15 @@
       "castShadow": false,
       "params": {
         "char": "SCARED",
-        "height": 0.44,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#8a4fd1",
-        "float": true,
+        "height": 0.2,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#552f9e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.05 2.62 -4.1"
+      "position": "-1.92 2.19 -2.6"
     },
     {
       "id": "hindiScared",
@@ -203,24 +154,11 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "डर",
+        "char": " डर ",
         "height": 0.3,
-        "card": "#fff3b0"
+        "card": "#fffaf0"
       },
-      "position": "0.05 2.2 -4.06",
-      "arrive": "pop"
-    },
-    {
-      "id": "faceScared",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "scared",
-        "size": 0.56
-      },
-      "position": "-1.2 1.6 -2.5",
-      "arrive": "pop"
+      "position": "-1.92 1.82 -2.6"
     },
     {
       "id": "wordSurprised",
@@ -229,15 +167,15 @@
       "castShadow": false,
       "params": {
         "char": "SURPRISED",
-        "height": 0.33,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#f0508a",
-        "float": true,
+        "height": 0.2,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#077a5b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.05 2.62 -4.1"
+      "position": "-1.92 2.19 -2.6"
     },
     {
       "id": "hindiSurprised",
@@ -245,24 +183,11 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "हैरान",
+        "char": " हैरान ",
         "height": 0.3,
-        "card": "#fff3b0"
+        "card": "#fffaf0"
       },
-      "position": "0.05 2.2 -4.06",
-      "arrive": "pop"
-    },
-    {
-      "id": "faceSurprised",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "surprised",
-        "size": 0.56
-      },
-      "position": "-1.2 1.6 -2.5",
-      "arrive": "pop"
+      "position": "-1.92 1.82 -2.6"
     },
     {
       "id": "wordSleepy",
@@ -271,15 +196,15 @@
       "castShadow": false,
       "params": {
         "char": "SLEEPY",
-        "height": 0.44,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1f9e8f",
-        "float": true,
+        "height": 0.2,
+        "depth": 0.03,
+        "drop": 0,
+        "color": "#c3d2ff",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.05 2.62 -4.1"
+      "position": "-1.92 2.19 -2.6"
     },
     {
       "id": "hindiSleepy",
@@ -287,96 +212,11 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "नींद",
+        "char": " नींद ",
         "height": 0.3,
-        "card": "#fff3b0"
+        "card": "#fffaf0"
       },
-      "position": "0.05 2.2 -4.06",
-      "arrive": "pop"
-    },
-    {
-      "id": "faceSleepy",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "sleepy",
-        "size": 0.56
-      },
-      "position": "-1.2 1.6 -2.5",
-      "arrive": "pop"
-    },
-    {
-      "id": "rowHappy",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "happy",
-        "size": 0.4
-      },
-      "position": "-1.25 1.72 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "rowSad",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "sad",
-        "size": 0.4
-      },
-      "position": "-0.73 1.72 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "rowAngry",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "angry",
-        "size": 0.4
-      },
-      "position": "-0.21 1.72 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "rowScared",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "scared",
-        "size": 0.4
-      },
-      "position": "0.31 1.72 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "rowSurprised",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "surprised",
-        "size": 0.4
-      },
-      "position": "0.83 1.72 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "rowSleepy",
-      "build": "feelingface",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "mood": "sleepy",
-        "size": 0.4
-      },
-      "position": "1.35 1.72 -3.3",
-      "arrive": "pop"
+      "position": "-1.92 1.82 -2.6"
     }
   ],
   "steps": [
@@ -390,6 +230,7 @@
       },
       "audio": "eng-nur-feelings-s01.mp3",
       "show": [
+        "feelingsPlay",
         "wordHello",
         "hindiHello"
       ]
@@ -404,10 +245,9 @@
       },
       "audio": "eng-nur-feelings-s02.mp3",
       "show": [
+        "feelingsPlay",
         "wordHappy",
-        "hindiHappy",
-        "faceHappy",
-        "thingHappy"
+        "hindiHappy"
       ]
     },
     {
@@ -420,10 +260,9 @@
       },
       "audio": "eng-nur-feelings-s03.mp3",
       "show": [
+        "feelingsPlay",
         "wordSad",
-        "hindiSad",
-        "faceSad",
-        "thingSad"
+        "hindiSad"
       ]
     },
     {
@@ -436,9 +275,9 @@
       },
       "audio": "eng-nur-feelings-s04.mp3",
       "show": [
+        "feelingsPlay",
         "wordAngry",
-        "hindiAngry",
-        "faceAngry"
+        "hindiAngry"
       ]
     },
     {
@@ -451,9 +290,9 @@
       },
       "audio": "eng-nur-feelings-s05.mp3",
       "show": [
+        "feelingsPlay",
         "wordScared",
-        "hindiScared",
-        "faceScared"
+        "hindiScared"
       ]
     },
     {
@@ -466,9 +305,9 @@
       },
       "audio": "eng-nur-feelings-s06.mp3",
       "show": [
+        "feelingsPlay",
         "wordSurprised",
-        "hindiSurprised",
-        "faceSurprised"
+        "hindiSurprised"
       ]
     },
     {
@@ -481,9 +320,9 @@
       },
       "audio": "eng-nur-feelings-s07.mp3",
       "show": [
+        "feelingsPlay",
         "wordSleepy",
-        "hindiSleepy",
-        "faceSleepy"
+        "hindiSleepy"
       ]
     },
     {
@@ -496,14 +335,9 @@
       },
       "audio": "eng-nur-feelings-s08.mp3",
       "show": [
+        "feelingsPlay",
         "wordHello",
-        "hindiHello",
-        "rowHappy",
-        "rowSad",
-        "rowAngry",
-        "rowScared",
-        "rowSurprised",
-        "rowSleepy"
+        "hindiHello"
       ]
     }
   ]

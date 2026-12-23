@@ -1,20 +1,20 @@
 {
   "id": "evs-nur-festivals",
   "template": "identify",
-  "stage": "festivalyard",
-  "notes": "Seven festival things in the courtyard of a house, one at a time. \"Hello kids!\" first, over a chowki with several of them together. Then each alone, the real thing, with its name in the air over it in solid letters and in Hindi, while the voice says which festival it belongs to: lit diyas (Diwali), a rangoli on the floor, a kite in the air (Makar Sankranti), bowls of gulal (Holi), a decorated tree and wrapped gifts (Christmas), the new moon and a lantern (Eid). The last step asks which festivals the child keeps at home, over all of them together again. Everything is far bigger than life so that it can be seen from a bench. Steps 2 to 9 say what the lesson has always said, so their clips are the old ones; only the greeting is new. Words and layout both come from tools/build/festivals.js: change them there.",
-  "budget": {
-    "triangles": 330000,
-    "drawCalls": 150,
-    "distinctProps": 9,
-    "why": "All seven festival things and the group that says hello are placed, but a step shows one of them; the checker counts them all at once, and twice over because the courtyard has sun shadows. Nine models stand in the courtyard (house, wall, marigold garland, mango tree, banana plant, potted plant, marigold, door, bench) where a place is allowed four: a courtyard is its walls and what grows and stands in it, and with four it is an empty floor. The wall and the garland are made for this lesson and are 26 KB together; all nine are under 3.2 MB."
-  },
+  "stage": "utsavmanch",
+  "notes": "A year of festivals as a little play on a plain page (app/src/builders/utsavnatak.js): a sister and her brother on one low stand close to the child, and for every festival its own colour of page and one small hand-made set. Hello under strings of marigolds; Diwali on an indigo night, five diyas lit one by one; a rangoli that draws itself petal by petal on a slab of floor tipped up to face the child; two kites climbing on a sky-blue page; Holi on a white page that takes the colours, gulal on their white kurtas and on each other's cheeks; a Christmas tree that gets its baubles, its lights and its star on a pine-green page, and a box given each to the other; the new moon of Eid rising over a dome and a minaret at dusk, and a hug; and last a diya, a kite, a plate of colours, a tree and a moon in an arc, each lighting in turn, for \"which do you celebrate at home?\". One name over each step, in solid letters with its Hindi on a card. The words are what the lesson has always said, so the clips are the old ones. Words and layout come from tools/build/festivals.js: change them there.",
   "objects": [
     {
-      "id": "chowki",
-      "model": "realchowki",
-      "position": "0 0 -4.3",
-      "scale": "2.128 1.111 2.484"
+      "id": "utsavPlay",
+      "build": "utsavnatak",
+      "contact": false,
+      "params": {
+        "acts": "hello diwali rangoli kite holi tree gifts eid ask",
+        "stand": 0.5,
+        "wide": 1.8,
+        "deep": 0.7
+      },
+      "position": "0 0.5 -2.3"
     },
     {
       "id": "wordHello",
@@ -23,15 +23,57 @@
       "castShadow": false,
       "params": {
         "char": "FESTIVALS",
-        "height": 0.68,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#e5502a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.22 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.72,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiHello",
@@ -40,130 +82,164 @@
       "castShadow": false,
       "params": {
         "char": "त्योहार",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#fffdf3"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "helloGift",
-      "model": "realgift",
-      "position": "-0.45 0.5 -4.35",
-      "scale": "2.6 2.6 2.6",
-      "rotation": "0 18 0",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
+      "position": "0 1.95 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.75,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.97,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "helloGulal",
-      "model": "realgulal",
-      "position": "0.38 0.5 -4.18",
-      "scale": "1.134 1.134 1.134",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      }
-    },
-    {
-      "id": "helloTree",
-      "model": "realxmastree",
-      "position": "-2.1 0 -4.7",
-      "scale": "1.056 1.056 1.056",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      }
-    },
-    {
-      "id": "helloKite",
-      "model": "realkite",
-      "position": "2 1.55 -5.4",
-      "scale": "0.744 0.744 0.744",
-      "rotation": "70 0 0",
-      "contact": false,
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": {
-        "period": 7,
-        "swing": 16
-      }
-    },
-    {
-      "id": "helloRangoli",
-      "model": "realrangoli",
-      "position": "1.75 0.03 -3.55",
-      "scale": "1.7 1.7 1.7",
-      "arrive": "pop",
-      "castShadow": false
-    },
-    {
-      "id": "helloRangoliDiya1",
-      "model": "realdiyaone",
-      "position": "1.053 0.03 -2.853",
-      "scale": "1.417 1.417 1.417",
-      "arrive": "pop"
-    },
-    {
-      "id": "helloRangoliDiya2",
-      "model": "realdiyaone",
-      "position": "2.447 0.03 -4.247",
-      "scale": "1.417 1.417 1.417",
-      "rotation": "0 90 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordDiya",
+      "id": "wordDiwali",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "DIYA",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
+        "char": "DIWALI",
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#ffc93c",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.22 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.52,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.7,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "hindiDiya",
+      "id": "hindiDiwali",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "दीया",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": "दिवाली",
+        "height": 0.2,
+        "card": "#fffdf3"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "diya",
-      "model": "realdiya",
-      "position": "0 0.5 -4.3",
-      "scale": "3.2 3.2 3.2",
-      "rotation": "0 90 0",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": {
-        "period": 9,
-        "swing": 18
+      "position": "0 1.95 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.55,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.77,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9500000000000001,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
@@ -173,15 +249,57 @@
       "castShadow": false,
       "params": {
         "char": "RANGOLI",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#7b2fb5",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#ff8fc0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.22 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.12,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.3,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiRangoli",
@@ -190,50 +308,52 @@
       "castShadow": false,
       "params": {
         "char": "रंगोली",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#fffdf3"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "rangoli",
-      "model": "realrangoli",
-      "position": "0 0.03 -4",
-      "scale": "3 3 3",
-      "arrive": "pop",
-      "castShadow": false
-    },
-    {
-      "id": "rangoliDiya1",
-      "model": "realdiyaone",
-      "position": "-1.23 0.03 -5.23",
-      "scale": "2.5 2.5 2.5",
-      "arrive": "pop"
-    },
-    {
-      "id": "rangoliDiya2",
-      "model": "realdiyaone",
-      "position": "1.23 0.03 -5.23",
-      "scale": "2.5 2.5 2.5",
-      "rotation": "0 90 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "rangoliDiya3",
-      "model": "realdiyaone",
-      "position": "-1.23 0.03 -2.77",
-      "scale": "2.5 2.5 2.5",
-      "rotation": "0 180 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "rangoliDiya4",
-      "model": "realdiyaone",
-      "position": "1.23 0.03 -2.77",
-      "scale": "2.5 2.5 2.5",
-      "rotation": "0 270 0",
-      "arrive": "pop"
+      "position": "0 1.95 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.3699999999999999,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5499999999999998,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordKite",
@@ -242,15 +362,57 @@
       "castShadow": false,
       "params": {
         "char": "KITE",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#d42a20",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#e8452c",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.22 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.5,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.72,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiKite",
@@ -259,254 +421,503 @@
       "castShadow": false,
       "params": {
         "char": "पतंग",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#fffdf3"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "kite",
-      "model": "realkite",
-      "position": "0 1 -4.3",
-      "scale": "1.116 1.116 1.116",
-      "rotation": "70 0 0",
-      "contact": false,
-      "arrive": {
-        "how": "fall",
-        "from": 2.4,
-        "duration": 1.1
-      },
-      "turn": {
-        "period": 7,
-        "swing": 16
+      "position": "0 1.95 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.75,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.97,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.15,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "wordColours",
+      "id": "wordHoli",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "COLOURS",
-        "height": 0.73,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#ff3d9a",
-        "float": true,
+        "char": "HOLI",
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#e6337f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "0 2.22 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.52,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.7,
+            "at": [
+              0,
+              2.22,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "hindiColours",
+      "id": "hindiHoli",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "रंग",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": "होली",
+        "height": 0.2,
+        "card": "#fffdf3"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "gulal",
-      "model": "realgulal",
-      "position": "0 0.5 -4.2",
-      "scale": "2.124 2.124 2.124",
-      "rotation": "18 0 0",
-      "contact": false,
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": {
-        "period": 9,
-        "swing": 18
+      "position": "0 1.95 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.55,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.77,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9500000000000001,
+            "at": [
+              0,
+              1.95,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "wordTreeA",
+      "id": "wordChristmas",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "CHRISTMAS",
-        "height": 0.48,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#12a03c",
-        "float": true,
+        "height": 0.19,
+        "depth": 0.027,
+        "drop": 0,
+        "color": "#ffd95a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.985 3.62 -4.7"
+      "position": "-0.46 2.22 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.46,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.4,
+            "at": [
+              -0.46,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.62,
+            "at": [
+              -0.46,
+              2.22,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.46,
+              2.22,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordTreeB",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TREE",
-        "height": 0.48,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#12a03c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "2.194 3.62 -4.7"
-    },
-    {
-      "id": "hindiTree",
+      "id": "hindiChristmas",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "क्रिसमस ट्री",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": "क्रिसमस",
+        "height": 0.2,
+        "card": "#fffdf3"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "xmastree",
-      "model": "realxmastree",
-      "position": "0 0 -4.3",
-      "scale": "1.417 1.417 1.417",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": {
-        "period": 11,
-        "swing": 26
+      "position": "-0.46 1.95 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.46,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.65,
+            "at": [
+              -0.46,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.87,
+            "at": [
+              -0.46,
+              1.95,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.05,
+            "at": [
+              -0.46,
+              1.95,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "wordGifts",
+      "id": "wordGift",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "GIFTS",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#00857a",
-        "float": true,
+        "char": "GIFT",
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#ff9c9c",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "-0.46 2.22 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.46,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.46,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.12,
+            "at": [
+              -0.46,
+              2.22,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.3,
+            "at": [
+              -0.46,
+              2.22,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "hindiGifts",
+      "id": "hindiGift",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "उपहार",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#fffdf3"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "giftRed",
-      "model": "realgift",
-      "position": "-0.5 0.5 -4.3",
-      "scale": "3.267 3.267 3.267",
-      "rotation": "0 20 0",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": {
-        "period": 9,
-        "swing": 18
+      "position": "-0.46 1.95 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.46,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.15,
+            "at": [
+              -0.46,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.3699999999999999,
+            "at": [
+              -0.46,
+              1.95,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5499999999999998,
+            "at": [
+              -0.46,
+              1.95,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     },
     {
-      "id": "giftPair",
-      "model": "realgiftpair",
-      "position": "0.36 0.5 -4.25",
-      "scale": "2.033 2.033 2.033",
-      "rotation": "0 -8 0",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": {
-        "period": 9,
-        "swing": 18
-      }
-    },
-    {
-      "id": "wordMoon",
+      "id": "wordEid",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "MOON",
-        "height": 0.75,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#c98200",
-        "float": true,
+        "char": "EID",
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#ffe9a8",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.62 -4.7"
+      "position": "-0.5 2.22 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.5,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -0.5,
+              2.22,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.72,
+            "at": [
+              -0.5,
+              2.22,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.5,
+              2.22,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "hindiMoon",
+      "id": "hindiEid",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "चाँद",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "char": "ईद",
+        "height": 0.2,
+        "card": "#fffdf3"
       },
-      "position": "0 2.82 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "crescent",
-      "model": "realcrescent",
-      "position": "-0.32 0.5 -4.3",
-      "scale": "2.8 2.8 2.8",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
-      },
-      "turn": {
-        "period": 9,
-        "swing": 22
-      }
-    },
-    {
-      "id": "lantern",
-      "model": "reallantern",
-      "position": "0.62 0.5 -4.25",
-      "scale": "1.9 1.9 1.9",
-      "arrive": {
-        "how": "fall",
-        "from": 1.6,
-        "duration": 0.8
+      "position": "-0.5 1.95 -2.72",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.5,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.75,
+            "at": [
+              -0.5,
+              1.95,
+              -2.72
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.97,
+            "at": [
+              -0.5,
+              1.95,
+              -2.72
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.15,
+            "at": [
+              -0.5,
+              1.95,
+              -2.72
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
       }
     }
   ],
@@ -521,16 +932,9 @@
       },
       "audio": "evs-nur-festivals-s01.mp3",
       "show": [
-        "chowki",
+        "utsavPlay",
         "wordHello",
-        "hindiHello",
-        "helloGift",
-        "helloGulal",
-        "helloTree",
-        "helloKite",
-        "helloRangoli",
-        "helloRangoliDiya1",
-        "helloRangoliDiya2"
+        "hindiHello"
       ]
     },
     {
@@ -543,10 +947,9 @@
       },
       "audio": "evs-nur-festivals-s02.mp3",
       "show": [
-        "chowki",
-        "wordDiya",
-        "hindiDiya",
-        "diya"
+        "utsavPlay",
+        "wordDiwali",
+        "hindiDiwali"
       ]
     },
     {
@@ -559,13 +962,9 @@
       },
       "audio": "evs-nur-festivals-s03.mp3",
       "show": [
+        "utsavPlay",
         "wordRangoli",
-        "hindiRangoli",
-        "rangoli",
-        "rangoliDiya1",
-        "rangoliDiya2",
-        "rangoliDiya3",
-        "rangoliDiya4"
+        "hindiRangoli"
       ]
     },
     {
@@ -578,9 +977,9 @@
       },
       "audio": "evs-nur-festivals-s04.mp3",
       "show": [
+        "utsavPlay",
         "wordKite",
-        "hindiKite",
-        "kite"
+        "hindiKite"
       ]
     },
     {
@@ -593,10 +992,9 @@
       },
       "audio": "evs-nur-festivals-s05.mp3",
       "show": [
-        "chowki",
-        "wordColours",
-        "hindiColours",
-        "gulal"
+        "utsavPlay",
+        "wordHoli",
+        "hindiHoli"
       ]
     },
     {
@@ -609,10 +1007,9 @@
       },
       "audio": "evs-nur-festivals-s06.mp3",
       "show": [
-        "wordTreeA",
-        "wordTreeB",
-        "hindiTree",
-        "xmastree"
+        "utsavPlay",
+        "wordChristmas",
+        "hindiChristmas"
       ]
     },
     {
@@ -625,11 +1022,9 @@
       },
       "audio": "evs-nur-festivals-s07.mp3",
       "show": [
-        "chowki",
-        "wordGifts",
-        "hindiGifts",
-        "giftRed",
-        "giftPair"
+        "utsavPlay",
+        "wordGift",
+        "hindiGift"
       ]
     },
     {
@@ -642,11 +1037,9 @@
       },
       "audio": "evs-nur-festivals-s08.mp3",
       "show": [
-        "chowki",
-        "wordMoon",
-        "hindiMoon",
-        "crescent",
-        "lantern"
+        "utsavPlay",
+        "wordEid",
+        "hindiEid"
       ]
     },
     {
@@ -659,16 +1052,7 @@
       },
       "audio": "evs-nur-festivals-s09.mp3",
       "show": [
-        "chowki",
-        "wordHello",
-        "hindiHello",
-        "helloGift",
-        "helloGulal",
-        "helloTree",
-        "helloKite",
-        "helloRangoli",
-        "helloRangoliDiya1",
-        "helloRangoliDiya2"
+        "utsavPlay"
       ]
     }
   ]

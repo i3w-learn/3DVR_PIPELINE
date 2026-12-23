@@ -189,6 +189,8 @@ AFRAME.registerComponent('campfire', {
     flame: { type: 'color', default: '#ff7a1f' },
     core: { type: 'color', default: '#fff3b0' },
     lit: { type: 'boolean', default: true },
+    /** Flames only, with no pit of logs and stones and no ring of melted ground: a fire on a roof, not a camp fire. */
+    bare: { type: 'boolean', default: false },
   },
 
   init() {
@@ -201,25 +203,27 @@ AFRAME.registerComponent('campfire', {
   },
 
   build() {
-    const { radius, flame, core, lit } = this.data;
+    const { radius, flame, core, lit, bare } = this.data;
     this.clear();
 
-    // The pit. The model is 0.94 m across; the lesson says how wide it is.
-    const pit = document.createElement('a-entity');
-    pit.setAttribute('gltf-model', 'assets/models/realbonfire.glb');
-    const s = (radius * 2) / 0.94;
-    pit.setAttribute('scale', `${s} ${s} ${s}`);
-    this.el.appendChild(pit);
+    if (!bare) {
+      // The pit. The model is 0.94 m across; the lesson says how wide it is.
+      const pit = document.createElement('a-entity');
+      pit.setAttribute('gltf-model', 'assets/models/realbonfire.glb');
+      const s = (radius * 2) / 0.94;
+      pit.setAttribute('scale', `${s} ${s} ${s}`);
+      this.el.appendChild(pit);
 
-    // Melted ground: a dark ring where the snow has gone.
-    const melt = new THREE.Mesh(
-      new THREE.CircleGeometry(radius * 1.3, 24),
-      new THREE.MeshStandardMaterial({ color: '#6f675e', roughness: 1 })
-    );
-    melt.rotation.x = -Math.PI / 2;
-    melt.position.y = 0.012;
-    melt.receiveShadow = true;
-    this.el.setObject3D('melt', melt);
+      // Melted ground: a dark ring where the snow has gone.
+      const melt = new THREE.Mesh(
+        new THREE.CircleGeometry(radius * 1.3, 24),
+        new THREE.MeshStandardMaterial({ color: '#6f675e', roughness: 1 })
+      );
+      melt.rotation.x = -Math.PI / 2;
+      melt.position.y = 0.012;
+      melt.receiveShadow = true;
+      this.el.setObject3D('melt', melt);
+    }
 
     if (!lit) return;
 

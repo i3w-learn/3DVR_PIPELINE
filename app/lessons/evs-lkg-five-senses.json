@@ -1,31 +1,155 @@
 {
   "id": "evs-lkg-five-senses",
   "template": "identify",
-  "stage": "senseyard",
-  "notes": "The five senses, shown by a real boy in the paved front yard of his house, one sense at a time, each with a real thing being sensed. \"Hello kids!\" first, under FIVE SENSES. Then EYES: he looks about under his hand and a butterfly flutters past his face and settles on the sunflower. EARS: hands behind his ears, and the sparrow on the bird table sings once the voice has said \"Listen\". NOSE: a long sniff, with a red rose in a glass of water on the table. TONGUE: he eats from his hand, with a ripe mango on the table. SKIN: he holds up his open hands, with a soft teddy on the table. A dark arrow and a ring point at each part (bodychild.js); the name hangs over him in solid letters with its Hindi on a card. The last step names all five with all five things in view. Covers the sheet's LKG EVS \"Five senses\" and UKG EVS \"Our sense organs\". What he does on each step is `acts` (\"body eyes ears nose mouth hands body\"). Words, layout and the place all come from tools/build/fivesenses.js: change them there.",
-  "budget": {
-    "triangles": 215000,
-    "distinctProps": 16,
-    "why": "A yard is known by its things: the house, its walls, the town over them (three kinds of building), pots, a bench, a bicycle and a kite, and beside the boy a sunflower, a bird table and a table. All are light (the buildings are the heaviest, at 20,000 triangles for the largest). The boy is built in the headset and is not in the sum. The checker counts the yard twice over because of its sun shadows; the five buildings of the town make up most of it. Each step adds one more thing: a butterfly, a sparrow, a rose, a mango or a teddy."
-  },
+  "stage": "sensestudio",
+  "notes": "The five senses, shown by a smiling cartoon child on a plain warm page, head and shoulders, one sense at a time, each with the one thing being sensed on a round stool beside it. \"Hello kids!\" under FIVE SENSES: the child pops up, and stars go over the five parts in turn. EYES: the eyes are lit; a butterfly leaves its sunflower and flutters by, the child turns to watch, and sparkles go from the butterfly to the eyes. EARS: the ears are lit; the sparrow on its perch sings once the voice has said \"Listen\", the child turns an ear to it, and notes go from the bird into the ear. NOSE: the nose is lit; the child leans to the rose in its vase and waves of scent go to the nose. TONGUE: the tongue comes out and wags; a piece comes up from the mango and lands on it, in they go, a chew, and the tongue licks the lips. SKIN: the cheeks are lit; the teddy hops up and is held against the cheek, the child tips its head onto it, and hearts rise. Nothing is drawn round a part (no ring, no arrow): it is lit, the rest of the child is dimmed a little, and small stars twinkle about it. The name of the part stands on the left, level with the face, with its Hindi under it in the same colour, straight on the page. The last step sets the five things on five round plates in an arc round the child, and each plate swells and its part is lit as it is said. Covers the sheet's LKG EVS \"Five senses\" and UKG EVS \"Our sense organs\". What is shown on each step is `acts` (\"hello eyes ears nose tongue skin all\"), played by app/src/builders/senseshow.js. Words, layout and the place all come from tools/build/fivesenses.js: change them there.",
   "objects": [
     {
       "id": "child",
-      "build": "bodychild",
+      "model": "realkid",
+      "position": "0 -0.103 -1",
+      "scale": "1.55 1.55 1.55",
+      "contact": false
+    },
+    {
+      "id": "show",
+      "build": "senseshow",
       "position": "0 0 0",
       "contact": false,
+      "castShadow": false,
       "params": {
-        "acts": "body eyes ears nose mouth hands body",
-        "height": 1.4,
-        "near": -1.5
+        "acts": "hello eyes ears nose tongue skin all",
+        "child": "child",
+        "plan": "{\"child\":{\"at\":[0,-0.103,-1],\"scale\":1.55},\"poses\":{\"hello\":{\"at\":[0,-0.111,-1],\"scale\":1.4},\"all\":{\"at\":[0,-0.02,-1],\"scale\":1.25}},\"parts\":{\"eyes\":[[-0.046,0.908,0.121],[0.046,0.908,0.121]],\"ears\":[[-0.133,0.867,-0.005],[0.133,0.867,-0.005]],\"hear\":[[0.133,0.867,0]],\"nose\":[[-0.003,0.852,0.134]],\"mouth\":[[0,0.812,0.124]],\"lick\":[[0,0.796,0.126]],\"skin\":[[-0.064,0.836,0.105],[0.064,0.836,0.105]]},\"glow\":{\"eyes\":0.105,\"ears\":0.075,\"hear\":0.075,\"nose\":0.085,\"lick\":0.1,\"skin\":0.09,\"color\":\"#fff0c8\",\"bright\":0.055,\"dim\":0.38},\"twinkles\":{\"eyes\":[[-0.095,0.94,0.1],[0.095,0.935,0.1],[-0.088,0.88,0.1],[0.09,0.885,0.1],[0,0.955,0.14]],\"ears\":[[-0.165,0.91,0],[0.165,0.91,0],[-0.172,0.84,0],[0.172,0.84,0]],\"hear\":[[0.165,0.91,0],[0.172,0.84,0]],\"nose\":[[-0.032,0.868,0.14],[0.034,0.85,0.14],[0.004,0.888,0.145]],\"lick\":[[-0.058,0.828,0.12],[0.058,0.822,0.12],[-0.04,0.778,0.12],[0.044,0.78,0.12]],\"skin\":[[-0.112,0.86,0.07],[0.112,0.86,0.07],[-0.09,0.8,0.09],[0.094,0.802,0.09]]},\"twinkle\":0.026,\"tongue\":{\"wide\":0.023,\"long\":0.046},\"from\":{\"eyes\":{\"id\":\"butterfly\",\"add\":[0,0.02,0.02]},\"ears\":{\"id\":\"sparrow\",\"add\":[-0.19,0.22,0.08]},\"nose\":[0.63,1.29,-1]},\"slice\":{\"from\":[0.65,0.98,-1.06],\"size\":0.04},\"yum\":0.25,\"hearts\":[0.239,1.393,-0.797],\"plates\":[{\"at\":[-0.737,0.932,-1.04],\"color\":\"#bfe3ff\",\"size\":0.15},{\"at\":[-0.535,1.423,-1.04],\"color\":\"#e2d2ff\",\"size\":0.15},{\"at\":[0,1.649,-1.04],\"color\":\"#c9f0d8\",\"size\":0.15},{\"at\":[0.535,1.423,-1.04],\"color\":\"#ffd0dd\",\"size\":0.15},{\"at\":[0.737,0.932,-1.04],\"color\":\"#ffe49c\",\"size\":0.15}],\"turns\":[0.35,1.15,1.9,2.7,3.5]}"
       }
+    },
+    {
+      "id": "stool",
+      "build": "senseprop",
+      "position": "0.68 0 -1.08",
+      "contact": false,
+      "params": {
+        "kind": "stool",
+        "height": 0.78,
+        "width": 0.46,
+        "color": "#d9a15e",
+        "trim": "#b98148"
+      }
+    },
+    {
+      "id": "wordTitle1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FIVE",
+        "height": 0.125,
+        "depth": 0.03,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0
+      },
+      "position": "-0.375 1.712 -1"
+    },
+    {
+      "id": "wordTitle2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SENSES",
+        "height": 0.125,
+        "depth": 0.03,
+        "drop": 3,
+        "color": "#c2185b",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0
+      },
+      "position": "0.223 1.712 -1"
+    },
+    {
+      "id": "hindiTitle",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पाँच इंद्रियाँ",
+        "height": 0.125,
+        "card": "#fff3b0",
+        "bare": true,
+        "ink": "#c2185b"
+      },
+      "position": "0 1.553 -1",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordEyes",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EYES",
+        "height": 0.115,
+        "depth": 0.03,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0
+      },
+      "position": "-0.66 1.38 -1",
+      "rotation": "0 14.405 0"
+    },
+    {
+      "id": "hindiEyes",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आँखें",
+        "height": 0.18,
+        "card": "#fff3b0",
+        "bare": true,
+        "ink": "#1565c0"
+      },
+      "position": "-0.66 1.17 -1",
+      "arrive": "pop",
+      "rotation": "0 14.405 0"
+    },
+    {
+      "id": "pot",
+      "build": "senseprop",
+      "position": "0.7 0.78 -1.08",
+      "contact": false,
+      "arrive": "pop",
+      "params": {
+        "kind": "pot",
+        "height": 0.2,
+        "color": "#e07a45",
+        "trim": "#c25f30"
+      }
+    },
+    {
+      "id": "sunflower",
+      "model": "realsunflower",
+      "position": "0.7 0.39 -1.08",
+      "rotation": "0 158 0",
+      "scale": "0.82 0.82 0.82",
+      "contact": false,
+      "arrive": "pop"
     },
     {
       "id": "butterfly",
       "model": "realbutterfly2",
-      "scale": "2.8 2.8 2.8",
+      "scale": "1.5 1.5 1.5",
       "contact": false,
-      "position": "-0.85 1.25 -0.95",
+      "position": "0.68 1.5 -0.92",
       "perform": {
         "moves": {
           "fly": {
@@ -40,213 +164,286 @@
           }
         ],
         "bob": {
-          "high": 0.05,
+          "high": 0.03,
           "every": 0.6
         },
         "path": [
           {
             "t": 0,
             "at": [
-              -0.85,
-              1.12,
-              -0.95
-            ],
-            "pitch": 30
-          },
-          {
-            "t": 1.6,
-            "at": [
-              -0.25,
-              1.18,
-              -0.9
-            ],
-            "pitch": 30
-          },
-          {
-            "t": 3,
-            "at": [
-              0.4,
-              1.12,
-              -1
-            ],
-            "pitch": 30
-          },
-          {
-            "t": 4.2,
-            "at": [
-              0.62,
-              1.32,
-              -1.7
-            ],
-            "pitch": 30
-          },
-          {
-            "t": 5.6,
-            "at": [
-              -0.75,
-              1.35,
-              -1.95
-            ],
-            "pitch": 30
-          },
-          {
-            "t": 6.8,
-            "at": [
-              -2.09,
-              1.36,
-              -2.43
+              0.68,
+              1.5,
+              -0.92
             ],
             "yaw": 0,
             "pitch": 70,
             "stop": true
           },
           {
-            "t": 9.6,
+            "t": 2.4,
             "at": [
-              -2.09,
-              1.36,
-              -2.43
+              0.68,
+              1.5,
+              -0.92
             ],
             "yaw": 0,
             "pitch": 70,
             "stop": true
           },
           {
-            "t": 10.8,
+            "t": 3.3,
             "at": [
-              -1.3,
-              1.45,
-              -1.4
+              0.52,
+              1.61,
+              -0.82
             ],
             "pitch": 30
           },
           {
-            "t": 12,
+            "t": 4.3,
             "at": [
-              -0.85,
-              1.12,
-              -0.95
+              0.38,
+              1.58,
+              -0.72
             ],
             "pitch": 30
+          },
+          {
+            "t": 5.2,
+            "at": [
+              0.44,
+              1.46,
+              -0.68
+            ],
+            "pitch": 30
+          },
+          {
+            "t": 6.1,
+            "at": [
+              0.56,
+              1.6,
+              -0.78
+            ],
+            "pitch": 30
+          },
+          {
+            "t": 7.1,
+            "at": [
+              0.68,
+              1.5,
+              -0.92
+            ],
+            "yaw": 0,
+            "pitch": 70,
+            "stop": true
+          },
+          {
+            "t": 9.4,
+            "at": [
+              0.68,
+              1.5,
+              -0.92
+            ],
+            "yaw": 0,
+            "pitch": 70,
+            "stop": true
+          },
+          {
+            "t": 10.4,
+            "at": [
+              0.48,
+              1.61,
+              -0.76
+            ],
+            "pitch": 30
+          },
+          {
+            "t": 11.4,
+            "at": [
+              0.42,
+              1.48,
+              -0.72
+            ],
+            "pitch": 30
+          },
+          {
+            "t": 12.6,
+            "at": [
+              0.68,
+              1.5,
+              -0.92
+            ],
+            "yaw": 0,
+            "pitch": 70,
+            "stop": true
           }
         ],
         "loop": [
-          0,
-          12
+          7.1,
+          12.6
         ]
+      }
+    },
+    {
+      "id": "wordEars",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "EARS",
+        "height": 0.115,
+        "depth": 0.03,
+        "drop": 3,
+        "color": "#6a2fb0",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07,
+        "halo": 0
+      },
+      "position": "-0.66 1.38 -1",
+      "rotation": "0 14.405 0"
+    },
+    {
+      "id": "hindiEars",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "कान",
+        "height": 0.18,
+        "card": "#fff3b0",
+        "bare": true,
+        "ink": "#6a2fb0"
+      },
+      "position": "-0.66 1.17 -1",
+      "arrive": "pop",
+      "rotation": "0 14.405 0"
+    },
+    {
+      "id": "perch",
+      "build": "senseprop",
+      "position": "0.68 0.78 -1.08",
+      "contact": false,
+      "arrive": "pop",
+      "params": {
+        "kind": "perch",
+        "height": 0.4,
+        "color": "#c9925a",
+        "trim": "#a06f3d"
       }
     },
     {
       "id": "sparrow",
       "model": "realsparrow2",
-      "scale": "1.9 1.9 1.9",
+      "scale": "1.8 1.8 1.8",
       "contact": false,
       "sound": "sparrow.mp3",
-      "position": "-0.98 1.12 -1.43",
+      "position": "0.68 1.188 -1.08",
+      "rotation": "0 -150 0",
       "perform": {
         "path": [
           {
             "t": 0,
             "at": [
-              -0.98,
-              1.12,
-              -1.43
+              0.68,
+              1.188,
+              -1.08
             ],
-            "yaw": 50,
+            "yaw": -150,
             "stop": true
           },
           {
             "t": 1.2,
             "at": [
-              -0.98,
-              1.12,
-              -1.43
+              0.68,
+              1.188,
+              -1.08
             ],
-            "yaw": 50,
+            "yaw": -150,
             "stop": true,
-            "arc": 0.06
+            "arc": 0.05
           },
           {
             "t": 1.45,
             "at": [
-              -0.88,
-              1.12,
-              -1.45
+              0.76,
+              1.188,
+              -1.08
             ],
-            "yaw": 20,
+            "yaw": -125,
             "stop": true
           },
           {
             "t": 2.6,
             "at": [
-              -0.88,
-              1.12,
-              -1.45
+              0.76,
+              1.188,
+              -1.08
             ],
-            "yaw": 70,
+            "yaw": -165,
             "stop": true
           },
           {
             "t": 3.4,
             "at": [
-              -0.88,
-              1.12,
-              -1.45
+              0.76,
+              1.188,
+              -1.08
             ],
-            "yaw": 70,
+            "yaw": -165,
             "stop": true,
-            "arc": 0.06
+            "arc": 0.05
           },
           {
             "t": 3.65,
             "at": [
-              -0.98,
-              1.12,
-              -1.43
+              0.68,
+              1.188,
+              -1.08
             ],
-            "yaw": 40,
+            "yaw": -150,
             "stop": true
           },
           {
             "t": 4.4,
             "at": [
-              -0.98,
-              1.12,
-              -1.43
+              0.68,
+              1.188,
+              -1.08
             ],
-            "yaw": 40,
+            "yaw": -150,
             "pitch": -14,
             "stop": true
           },
           {
             "t": 6.2,
             "at": [
-              -0.98,
-              1.12,
-              -1.43
+              0.68,
+              1.188,
+              -1.08
             ],
-            "yaw": 40,
+            "yaw": -150,
             "pitch": -14,
             "stop": true
           },
           {
             "t": 6.6,
             "at": [
-              -0.98,
-              1.12,
-              -1.43
+              0.68,
+              1.188,
+              -1.08
             ],
-            "yaw": 40,
+            "yaw": -150,
             "stop": true
           },
           {
             "t": 9,
             "at": [
-              -0.98,
-              1.12,
-              -1.43
+              0.68,
+              1.188,
+              -1.08
             ],
-            "yaw": 50,
+            "yaw": -150,
             "stop": true
           }
         ],
@@ -258,198 +455,23 @@
       }
     },
     {
-      "id": "rose",
-      "model": "realrose",
-      "position": "0.97 0.72 -1.68",
-      "rotation": "0 20 0",
-      "scale": "1.2 1.2 1.2",
-      "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "roseGlass",
-      "model": "realglass",
-      "position": "0.97 0.72 -1.68",
-      "scale": "1.7 1.7 1.7",
-      "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "mango",
-      "model": "realmango",
-      "position": "0.97 0.72 -1.66",
-      "rotation": "0 -30 0",
-      "scale": "2.2 2.2 2.2",
-      "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "teddy",
-      "model": "realteddy",
-      "position": "1 0.72 -1.7",
-      "rotation": "0 -40 0",
-      "scale": "1.7 1.7 1.7",
-      "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "roseAll",
-      "model": "realrose",
-      "position": "1.1 0.72 -1.72",
-      "rotation": "0 20 0",
-      "scale": "1.2 1.2 1.2",
-      "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "roseGlassAll",
-      "model": "realglass",
-      "position": "1.1 0.72 -1.72",
-      "scale": "1.7 1.7 1.7",
-      "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "mangoAll",
-      "model": "realmango",
-      "position": "0.82 0.72 -1.64",
-      "rotation": "0 -30 0",
-      "scale": "2.2 2.2 2.2",
-      "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "teddyAll",
-      "model": "realteddy",
-      "position": "1.4 0.72 -1.74",
-      "rotation": "0 -40 0",
-      "scale": "1.7 1.7 1.7",
-      "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "wordTitle1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FIVE",
-        "height": 0.32,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.961 2.62 -3.4"
-    },
-    {
-      "id": "wordTitle2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SENSES",
-        "height": 0.32,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.572 2.62 -3.4"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पाँच इंद्रियाँ",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.03 -3.4",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordEyes",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "EYES",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#1565c0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.62 -3.4"
-    },
-    {
-      "id": "hindiEyes",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आँखें",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.03 -3.4",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordEars",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "EARS",
-        "height": 0.5,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#7b2fb5",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.62 -3.4"
-    },
-    {
-      "id": "hindiEars",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कान",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.03 -3.4",
-      "arrive": "pop"
-    },
-    {
       "id": "wordNose",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "NOSE",
-        "height": 0.5,
-        "depth": 0.14,
+        "height": 0.115,
+        "depth": 0.03,
         "drop": 3,
-        "color": "#d42a20",
-        "float": true,
+        "color": "#d0312a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "halo": 0
       },
-      "position": "0 2.62 -3.4"
+      "position": "-0.66 1.38 -1",
+      "rotation": "0 14.405 0"
     },
     {
       "id": "hindiNose",
@@ -458,10 +480,35 @@
       "castShadow": false,
       "params": {
         "char": "नाक",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.18,
+        "card": "#fff3b0",
+        "bare": true,
+        "ink": "#d0312a"
       },
-      "position": "0 2.03 -3.4",
+      "position": "-0.66 1.17 -1",
+      "arrive": "pop",
+      "rotation": "0 14.405 0"
+    },
+    {
+      "id": "vase",
+      "build": "senseprop",
+      "position": "0.68 0.78 -1.06",
+      "contact": false,
+      "arrive": "pop",
+      "params": {
+        "kind": "vase",
+        "height": 0.26,
+        "color": "#6fb7e8",
+        "trim": "#ffffff"
+      }
+    },
+    {
+      "id": "rose",
+      "model": "realrose",
+      "position": "0.68 0.58 -1.06",
+      "rotation": "0 20 0",
+      "scale": "1.5 1.5 1.5",
+      "contact": false,
       "arrive": "pop"
     },
     {
@@ -471,15 +518,17 @@
       "castShadow": false,
       "params": {
         "char": "TONGUE",
-        "height": 0.48,
-        "depth": 0.13,
+        "height": 0.1,
+        "depth": 0.03,
         "drop": 3,
-        "color": "#ad1457",
-        "float": true,
+        "color": "#c2185b",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "halo": 0
       },
-      "position": "0 2.62 -3.4"
+      "position": "-0.66 1.38 -1",
+      "rotation": "0 14.405 0"
     },
     {
       "id": "hindiTongue",
@@ -488,10 +537,22 @@
       "castShadow": false,
       "params": {
         "char": "जीभ",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.18,
+        "card": "#fff3b0",
+        "bare": true,
+        "ink": "#c2185b"
       },
-      "position": "0 2.03 -3.4",
+      "position": "-0.66 1.17 -1",
+      "arrive": "pop",
+      "rotation": "0 14.405 0"
+    },
+    {
+      "id": "mango",
+      "model": "realmango",
+      "position": "0.65 0.78 -1.06",
+      "rotation": "0 -30 0",
+      "scale": "3.1 3.1 3.1",
+      "contact": false,
       "arrive": "pop"
     },
     {
@@ -501,15 +562,17 @@
       "castShadow": false,
       "params": {
         "char": "SKIN",
-        "height": 0.5,
-        "depth": 0.14,
+        "height": 0.115,
+        "depth": 0.03,
         "drop": 3,
-        "color": "#00756b",
-        "float": true,
+        "color": "#00796b",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "halo": 0
       },
-      "position": "0 2.62 -3.4"
+      "position": "-0.66 1.38 -1",
+      "rotation": "0 14.405 0"
     },
     {
       "id": "hindiSkin",
@@ -518,11 +581,337 @@
       "castShadow": false,
       "params": {
         "char": "त्वचा",
-        "height": 0.42,
-        "card": "#fff3b0"
+        "height": 0.18,
+        "card": "#fff3b0",
+        "bare": true,
+        "ink": "#00796b"
       },
-      "position": "0 2.03 -3.4",
-      "arrive": "pop"
+      "position": "-0.66 1.17 -1",
+      "arrive": "pop",
+      "rotation": "0 14.405 0"
+    },
+    {
+      "id": "teddy",
+      "model": "realteddy",
+      "position": "0.68 0.78 -1.06",
+      "rotation": "0 -20 0",
+      "scale": "1.3 1.3 1.3",
+      "contact": false,
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.68,
+              0.78,
+              -1.06
+            ],
+            "yaw": -20,
+            "stop": true
+          },
+          {
+            "t": 2.5,
+            "at": [
+              0.68,
+              0.78,
+              -1.06
+            ],
+            "yaw": -20,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 3.4,
+            "at": [
+              0.369,
+              0.823,
+              -0.817
+            ],
+            "yaw": -18,
+            "roll": 12,
+            "stop": true
+          },
+          {
+            "t": 4.1,
+            "at": [
+              0.354,
+              0.823,
+              -0.817
+            ],
+            "yaw": -18,
+            "roll": 16,
+            "stop": true
+          },
+          {
+            "t": 4.8,
+            "at": [
+              0.377,
+              0.823,
+              -0.817
+            ],
+            "yaw": -18,
+            "roll": 10,
+            "stop": true
+          },
+          {
+            "t": 5.5,
+            "at": [
+              0.354,
+              0.823,
+              -0.817
+            ],
+            "yaw": -18,
+            "roll": 16,
+            "stop": true
+          },
+          {
+            "t": 6.2,
+            "at": [
+              0.377,
+              0.823,
+              -0.817
+            ],
+            "yaw": -18,
+            "roll": 10,
+            "stop": true
+          }
+        ],
+        "loop": [
+          3.4,
+          6.2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "butterflyAll",
+      "castShadow": false,
+      "model": "realbutterfly2",
+      "scale": "0.92 0.92 0.92",
+      "contact": false,
+      "position": "-0.617 0.952 -0.97",
+      "perform": {
+        "moves": {
+          "fly": {
+            "clip": "metarig|2",
+            "speed": 0.9
+          }
+        },
+        "play": [
+          {
+            "t": 0,
+            "move": "fly"
+          }
+        ],
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.617,
+              0.952,
+              -0.97
+            ],
+            "yaw": 0,
+            "pitch": 60,
+            "stop": true
+          },
+          {
+            "t": 9,
+            "at": [
+              -0.617,
+              0.952,
+              -0.97
+            ],
+            "yaw": 0,
+            "pitch": 60,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.012,
+          "every": 1.1
+        }
+      }
+    },
+    {
+      "id": "sparrowAll",
+      "castShadow": false,
+      "model": "realsparrow2",
+      "scale": "1.05 1.05 1.05",
+      "contact": false,
+      "position": "-0.535 1.338 -0.97",
+      "rotation": "0 -30 0",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.535,
+              1.338,
+              -0.97
+            ],
+            "stop": true,
+            "yaw": -30
+          },
+          {
+            "t": 1.15,
+            "at": [
+              -0.535,
+              1.338,
+              -0.97
+            ],
+            "stop": true,
+            "arc": 0.05,
+            "yaw": -30
+          },
+          {
+            "t": 1.5499999999999998,
+            "at": [
+              -0.535,
+              1.338,
+              -0.97
+            ],
+            "stop": true,
+            "yaw": -30
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "roseAll",
+      "castShadow": false,
+      "model": "realrose",
+      "scale": "0.52 0.52 0.52",
+      "contact": false,
+      "position": "0.005 1.509 -0.97",
+      "rotation": "0 20 0",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.005,
+              1.509,
+              -0.97
+            ],
+            "stop": true,
+            "yaw": 20
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0.005,
+              1.509,
+              -0.97
+            ],
+            "stop": true,
+            "arc": 0.05,
+            "yaw": 20
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.005,
+              1.509,
+              -0.97
+            ],
+            "stop": true,
+            "yaw": 20
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "mangoAll",
+      "castShadow": false,
+      "model": "realmango",
+      "scale": "1.7 1.7 1.7",
+      "contact": false,
+      "position": "0.523 1.365 -0.97",
+      "rotation": "0 -30 0",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.523,
+              1.365,
+              -0.97
+            ],
+            "stop": true,
+            "yaw": -30
+          },
+          {
+            "t": 2.7,
+            "at": [
+              0.523,
+              1.365,
+              -0.97
+            ],
+            "stop": true,
+            "arc": 0.05,
+            "yaw": -30
+          },
+          {
+            "t": 3.1,
+            "at": [
+              0.523,
+              1.365,
+              -0.97
+            ],
+            "stop": true,
+            "yaw": -30
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "teddyAll",
+      "castShadow": false,
+      "model": "realteddy",
+      "scale": "0.68 0.68 0.68",
+      "contact": false,
+      "position": "0.702 0.86 -0.97",
+      "rotation": "0 -10 0",
+      "perform": {
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.702,
+              0.86,
+              -0.97
+            ],
+            "stop": true,
+            "yaw": -10
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.702,
+              0.86,
+              -0.97
+            ],
+            "stop": true,
+            "arc": 0.05,
+            "yaw": -10
+          },
+          {
+            "t": 3.9,
+            "at": [
+              0.702,
+              0.86,
+              -0.97
+            ],
+            "stop": true,
+            "yaw": -10
+          }
+        ],
+        "exact": true
+      }
     }
   ],
   "steps": [
@@ -536,10 +925,11 @@
       },
       "audio": "evs-lkg-five-senses-s01.mp3",
       "show": [
+        "child",
+        "show",
         "wordTitle1",
         "wordTitle2",
-        "hindiTitle",
-        "child"
+        "hindiTitle"
       ]
     },
     {
@@ -552,9 +942,13 @@
       },
       "audio": "evs-lkg-five-senses-s02.mp3",
       "show": [
+        "child",
+        "show",
+        "stool",
         "wordEyes",
         "hindiEyes",
-        "child",
+        "pot",
+        "sunflower",
         "butterfly"
       ]
     },
@@ -568,9 +962,12 @@
       },
       "audio": "evs-lkg-five-senses-s03.mp3",
       "show": [
+        "child",
+        "show",
+        "stool",
         "wordEars",
         "hindiEars",
-        "child",
+        "perch",
         "sparrow"
       ]
     },
@@ -584,11 +981,13 @@
       },
       "audio": "evs-lkg-five-senses-s04.mp3",
       "show": [
+        "child",
+        "show",
+        "stool",
         "wordNose",
         "hindiNose",
-        "child",
-        "rose",
-        "roseGlass"
+        "vase",
+        "rose"
       ]
     },
     {
@@ -601,9 +1000,11 @@
       },
       "audio": "evs-lkg-five-senses-s05.mp3",
       "show": [
+        "child",
+        "show",
+        "stool",
         "wordTongue",
         "hindiTongue",
-        "child",
         "mango"
       ]
     },
@@ -617,9 +1018,11 @@
       },
       "audio": "evs-lkg-five-senses-s06.mp3",
       "show": [
+        "child",
+        "show",
+        "stool",
         "wordSkin",
         "hindiSkin",
-        "child",
         "teddy"
       ]
     },
@@ -633,14 +1036,11 @@
       },
       "audio": "evs-lkg-five-senses-s07.mp3",
       "show": [
-        "wordTitle1",
-        "wordTitle2",
-        "hindiTitle",
         "child",
-        "butterfly",
-        "sparrow",
+        "show",
+        "butterflyAll",
+        "sparrowAll",
         "roseAll",
-        "roseGlassAll",
         "mangoAll",
         "teddyAll"
       ]

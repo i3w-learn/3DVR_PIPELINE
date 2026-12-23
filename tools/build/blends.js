@@ -1,127 +1,153 @@
 #!/usr/bin/env node
 /**
- * Lay the blends lesson out at a village pond by the railway line.
+ * Lay the blends lesson out: two letters glide together and are said as one.
  *
- *   node tools/build/blends.js    writes app/stages/relpokhar.json
+ *   node tools/build/blends.js    writes app/stages/blendmanch.json
  *                                 and app/lessons/eng-ukg-blends.json
  *
- * A blend is two letters said together at the start of a word: B and L make
- * "bl" in BLOCK. Each step shows it happen in solid letters: the two letters
- * hang apart, slide together as the voice says the blend, the rest of the
- * word comes up after them, and the thing itself is there and doing
- * something: a frog hops out of the pond, a crab scuttles along the mud, the
- * flag by the shrine flutters, a train runs along the line behind the pond.
+ * A plain warm page, and on it one low long stage, round at its ends. A blend
+ * is one step, in three beats, to the voice's "B and L say bluh. Bluh, block.
+ * Block!":
  *
- * The place (रेल वाली पोखर) is the edge of a village where the railway line
- * runs behind the pond: bare earth underfoot, the pond in front with reeds
- * and lily pads, a little white shrine to the right, a jute mat where the
- * children have their things, and mud houses all round. The children and
- * what they do are `wordfolk` (app/src/builders/wordfolk.js); the animals,
- * the train and the things are lesson objects with their own parts
- * (app/src/behaviours/perform.js).
+ *   "B and L"        two big lower-case letters stand apart on the stage,
+ *                    each in its own colour, and each hops as it is named
+ *   "say bluh"       the two glide to each other until they touch, give a
+ *                    little, shine, and jump once as one
+ *   "Bluh, block."   the pair goes up, smaller, the rest of the word slides
+ *                    in after it in a quiet slate, its Hindi comes under it
+ *                    on a card, and the thing itself arrives on the stage
+ *                    and does what such a thing does
  *
- * WHEN the letters slide and the rest of the word comes is written here
- * (`BEAT`), in seconds from the start of a step, to the pace of a voice that
- * says "B and L say bluh" in about two seconds. Once the clips are recorded,
- * listen to one step and change BEAT, not the words.
+ * "Hello kids!" first: a b and an l with faces, arms and feet run in and
+ * wave, run to each other and hold hands, and stand close as one pair; then
+ * the nine things pop up small along the front of the stage. The goodbye: the
+ * nine things in three rows of three, each with its word, each coming forward
+ * as the voice names it.
  *
- * Words are written HERE in English and Hindi (`say`); Marathi and Odia come
- * from raw/translations/. The English words the Hindi, Marathi and Odia
- * voices say ("bluh", "block") are in tools/lib/tts/spoken-data.js. A clip is
- * named after its step (eng-ukg-blends-s04.mp3): moving a step means
- * recording again from that step on.
+ * ## What it was, and why it changed
+ *
+ * It was at a village pond by a railway line: mud houses, a neem, a shrine,
+ * a cot, and the word in capitals hung in the sky over it all. The thing
+ * named was a small real-looking model somewhere on the bare earth (the frog
+ * was a few pixels of green by the pond, the train a far strip behind it),
+ * and the eye went to the houses and the tree. Here there is nothing but the
+ * letters, the stage and the one thing, and they fill the middle of the
+ * picture. It is the page the Hindi words of two and three letters are made
+ * on (doakshar.js, teenakshar.js), so the word lessons are one family.
+ *
+ * ## Letters
+ *
+ * Lower case, as a child reads them in a word: b and l, then bl, then block.
+ * A letter keeps one colour wherever it is met (r is green in cr, fr, gr and
+ * tr), and the rest of a word is slate, so the blend is what the eye takes.
+ * Letters with a tail (g, p) stand on it; the other letter of the pair is
+ * then on the same line of writing, as it is in a book.
+ *
+ * All the moving is app/src/builders/blendmel.js; this file says where
+ * everything is and when, and hands it the plan.
+ *
+ * The lesson's words are written HERE, in English and Hindi; Marathi and
+ * Odia come from raw/translations/. A clip is named after its step
+ * (eng-ukg-blends-s04.mp3), so the sentences and their order are the ones
+ * that were recorded.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { SPACING, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { LIBRARY_FILE, ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { lessonText, tidy } from '../lib/score.js';
+import { loadFont, loadTables, stepsFor } from '../lib/board.js';
+import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 const LESSON = 'eng-ukg-blends';
-const STAGE = 'relpokhar';
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
-const need = (model) => { if (!library[model]) throw new Error(`${model} is not in the library`); return model; };
-const round = (v) => Number(v.toFixed(3));
-const TINY = 0.0001;
+const STAGE = 'blendmanch';
 
-/** When things happen in a blend step, in seconds. */
-// Measured from the recorded English clips (Whisper word times, 2026-12-19): "say" at about 1.3 s, the blend at 1.7, the word at 2.6–3.2.
-const BEAT = { slide: 1.2, joined: 1.7, rest: 2.6, gap: 0.14, thing: 3.3 };
+const round = (v, places = 3) => Number(v.toFixed(places));
+const degrees = (rad) => rad * 180 / Math.PI;
+
+/* ------------------------------------------------------------- layout -- */
+
+/** Where the child's eyes are. */
+const EYE = { x: 0, y: 1.25, z: 0 };
+
+/** The one colour of the page, and the round of paler page behind the stage. */
+const PAGE = '#ffeccd', LIGHT = '#fff7e6';
 
 /**
- * The colours of the alphabet on the letter beach: a letter keeps its colour
- * here, so the B of BLOCK is the blue B the child met in "B for Ball". The
- * rest of the word is a quiet slate, so the blend stands out.
+ * The stage: low and long, round at its ends, its middle 2.6 m in front of
+ * the child. `wide` and `deep` are half its width and half its depth. Its top
+ * is as low as it can be with its front edge still over the caption bar of
+ * the teacher's flat screen.
  */
-const COLOURS = ['#cf1414', '#1557d6', '#0f8a32', '#e25a00', '#7b2fbe', '#d6156f', '#00838a'];
-const colourOf = (letter) => COLOURS[(letter.charCodeAt(0) - 65) % COLOURS.length];
-const REST = '#3b4a5a';
-const TITLE = '#6a2c91';
+const MANCH = { z: -2.6, top: 0.42, wide: 1.78, deep: 0.88, colours: { top: '#ffd28a', side: '#eda85c', rim: '#fff6e2', band: '#3a8fd6' } };
 
-/* Where the word hangs: over the middle of the pond's near bank, as the grammar lessons hang theirs. */
-const SIGN = { x: 0, z: -4.9, base: 1.66 };
-const HEIGHT = 0.5;
+/**
+ * The letters. `em` is the size of the type in metres: a b or an l is 0.76
+ * of it tall, a c or an r 0.55, and a g or a p hangs 0.24 of it below the
+ * line. The two letters of a blend stand on the stage, `gap` ems of clear
+ * stage between them; touching, there is `tight` between their outlines,
+ * which is their rounded edges meeting.
+ */
+const BIG = { em: 1.85, gap: 0.3, tight: 0.034, lift: 0.03 };
+/** The word, up over the thing: its size, and the height of the line it is written on. */
+const WORD = { em: 0.52, base: 2.01, track: 0.03 };
+/** Its Hindi, on a card under it. */
+const CARD = { high: 0.19, y: 1.76 };
+/** How thick a letter is, as a share of its em: a tile and not a block. */
+const DEEP = 0.085;
+/** Font units: the em, how tall a letter with a stalk is, and how far a tail hangs. */
+const UNITS = 1000, STALK = 765;
 
-/* Where things are. The child stands on the bank; the pond is in front and to the left. */
-const POND = { x: -2.6, z: -6.6, radius: 2.3, stretch: 1.6 };
-const MAT = { x: 1.75, z: -3.2 };
-const SHRINE = { x: 4.6, z: -7.6 };
-const LINE = -17.5; // the railway line behind the pond
-const BANK = 1.0; // how high its bank is
-const STONE = { x: -0.95, z: -3.55 };
+/** One colour to a letter, wherever it is met. */
+const INK = { b: '#1d5bc9', l: '#ec7200', c: '#d9361e', r: '#1f8f3c', f: '#7b33b0', g: '#cf2270', p: '#008a94', s: '#2b3a9e', n: '#e0522d', t: '#c98a00' };
+/** The rest of a word. */
+const SLATE = '#3b4a5a';
 
-/* ------------------------------------------------------ who does what -- */
-
-const FOLK = {
-  hello: [
-    { who: 'girl', x: -0.55, z: -2.7, face: 8, do: 'wave' },
-    { who: 'boy', x: 0.55, z: -2.8, face: -8, do: 'wave' },
-  ],
-  block: [{ who: 'boy', x: 0.55, z: -2.3, face: 75, do: 'point', at: [MAT.x, 0.25, MAT.z], hand: 1, from: 3.4 }],
-  crab: [{ who: 'girl', x: 0.3, z: -2.4, face: -50, do: 'point', at: [-1.4, 0.1, -3.4], hand: -1, from: 3.6 }],
-  flag: [{ who: 'boy', x: 1.6, z: -3.2, face: 140, do: 'point', at: [SHRINE.x, 3.2, SHRINE.z], hand: 1, from: 3.4 }],
-  frog: [{ who: 'girl', x: 0.4, z: -2.5, face: -40, do: 'point', at: [-0.8, 0.2, -4.4], hand: -1, from: 3.6 }],
-  grapes: [{ who: 'boy', x: 0.55, z: -2.3, face: 75, do: 'point', at: [MAT.x + 0.3, 0.2, MAT.z], hand: 1, from: 3.4 }],
-  plate: [{ who: 'girl', x: 0.55, z: -2.3, face: 75, do: 'point', at: [MAT.x - 0.3, 0.1, MAT.z], hand: 1, from: 3.4 }],
-  snake: [{ who: 'boy', x: 0.6, z: -2.5, face: -45, do: 'stand', at: [-2.0, 0.1, -3.4] }],
-  stone: [{ who: 'girl', x: STONE.x + 0.55, z: STONE.z + 0.15, face: -95, do: 'knock', at: [STONE.x + 0.08, 0.5, STONE.z], from: 3.4 }],
-  train: [
-    { who: 'girl', x: -0.6, z: -2.9, face: 180, do: 'wave', both: true },
-    { who: 'boy', x: 0.6, z: -2.9, face: 180, do: 'wave' },
-  ],
-  bye: [
-    { who: 'girl', x: -0.55, z: -2.7, face: 8, do: 'wave' },
-    { who: 'boy', x: 0.55, z: -2.8, face: -8, do: 'wave' },
-  ],
+/**
+ * When things happen in a blend step, in seconds from its start. The clips
+ * were measured (the pauses in them): in all four languages the first letter
+ * is named at about 0.4 s and the second at about 1.0 s; the blend is first
+ * said between 1.7 s and 2.4 s; the word between 3.1 s and 3.9 s, and the
+ * longest clip ends at 6.2 s.
+ */
+const TIMES = {
+  /** each letter hops as it is named */
+  hop: [0.4, 1.0],
+  /** the glide, and the going up into the word */
+  slide: [1.35, 1.95], rise: [2.5, 3.05],
+  /** the rest of the word slides in from here, a letter every `gap`; then the card */
+  rest: 3.0, gap: 0.09, card: 3.35,
+  /** the thing arrives; the word swells as it is said, and once more for the class to say it */
+  thing: 3.3, say: 3.9, again: 7.4,
 };
 
-/* ------------------------------------------------------------ the steps -- */
+/** How long each kind of step is on show, in milliseconds; a step is never shorter than it was. */
+const LENGTH = { hello: 10000, blend: 9500, train: 12000, bye: 11000 };
 
 /**
- * Each blend: its two letters, the word, the sound as the voice writes it
- * ("bluh": the two letters said together, as the phonics lesson writes "buh"
- * for B), the word's Hindi, and what the voice says.
+ * Each blend: the word, the sound as the voice writes it ("bluh": the two
+ * letters said together), the word's Hindi, the picture blendmel.js draws,
+ * how big it is shown (`size` times as drawn) and how far in front of the
+ * word it stands (`front`, metres: nearer is bigger to the eye, and the word
+ * is as clear of it as it was).
  */
 const BLENDS = [
-  { act: 'block', word: 'BLOCK', sound: 'bluh', hindi: 'गुटका', means: 'लकड़ी का गुटका' },
-  { act: 'crab', word: 'CRAB', sound: 'kruh', hindi: 'केकड़ा', means: 'केकड़ा' },
-  { act: 'flag', word: 'FLAG', sound: 'fluh', hindi: 'झंडा', means: 'झंडा' },
-  { act: 'frog', word: 'FROG', sound: 'fruh', hindi: 'मेंढक', means: 'मेंढक' },
-  { act: 'grapes', word: 'GRAPES', sound: 'gruh', hindi: 'अंगूर', means: 'अंगूर' },
-  { act: 'plate', word: 'PLATE', sound: 'pluh', hindi: 'थाली', means: 'थाली' },
-  { act: 'snake', word: 'SNAKE', sound: 'snuh', hindi: 'साँप', means: 'साँप' },
-  { act: 'stone', word: 'STONE', sound: 'stuh', hindi: 'पत्थर', means: 'पत्थर' },
-  { act: 'train', word: 'TRAIN', sound: 'truh', hindi: 'रेलगाड़ी', means: 'रेलगाड़ी' },
+  { word: 'block', sound: 'bluh', hindi: 'गुटका', means: 'लकड़ी का गुटका', thing: 'block', size: 1.09, front: 0.5 },
+  { word: 'crab', sound: 'kruh', hindi: 'केकड़ा', means: 'केकड़ा', thing: 'crab', size: 1.3, front: 0.42 },
+  { word: 'flag', sound: 'fluh', hindi: 'झंडा', means: 'झंडा', thing: 'flag', size: 0.99, front: 0.5 },
+  { word: 'frog', sound: 'fruh', hindi: 'मेंढक', means: 'मेंढक', thing: 'frog', size: 1.18, front: 0.45 },
+  { word: 'grapes', sound: 'gruh', hindi: 'अंगूर', means: 'अंगूर', thing: 'grapes', size: 1.1, front: 0.5 },
+  { word: 'plate', sound: 'pluh', hindi: 'थाली', means: 'थाली', thing: 'plate', size: 1.2, front: 0.15 },
+  { word: 'snake', sound: 'snuh', hindi: 'साँप', means: 'साँप', thing: 'snake', size: 1.24, front: 0.4 },
+  { word: 'stone', sound: 'stuh', hindi: 'पत्थर', means: 'पत्थर', thing: 'stone', size: 1.5, front: 0.25 },
+  { word: 'train', sound: 'truh', hindi: 'रेलगाड़ी', means: 'रेलगाड़ी', thing: 'train', size: 1.3, front: 0.3 },
 ];
 for (const b of BLENDS) {
-  const [one, two] = b.word;
-  const lower = b.word.toLowerCase();
+  const [one, two] = b.word.toUpperCase();
+  const cap = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
   b.say = {
-    en: `${one} and ${two} say ${b.sound}. ${b.sound[0].toUpperCase()}${b.sound.slice(1)}, ${lower}. ${lower[0].toUpperCase()}${lower.slice(1)}!`,
-    hi: `${one} और ${two} मिलकर — ${b.sound}। ${b.sound}, ${lower} — ${b.means}!`,
+    en: `${one} and ${two} say ${b.sound}. ${cap(b.sound)}, ${b.word}. ${cap(b.word)}!`,
+    hi: `${one} और ${two} मिलकर — ${b.sound}। ${b.sound}, ${b.word} — ${b.means}!`,
   };
 }
 
@@ -133,304 +159,288 @@ const BYE = {
   en: 'Block, crab, flag, frog, grapes, plate, snake, stone, train. Well done!',
   hi: 'block, crab, flag, frog, grapes, plate, snake, stone, train। शाबाश!',
 };
-const ACTS = ['hello', ...BLENDS.map((b) => b.act), 'bye'];
+
+/**
+ * The noises the lesson makes itself, each after the voice has done
+ * (app/assets/sfx/): the frog croaks, the train's horn sounds as its whistle
+ * steams, and hands clap for "Well done!". The lesson plays an object's noise
+ * when that object is asked for by name, so the frog, the train and the stars
+ * are each an object of the lesson (`blendpart`), drawn and moved by the show.
+ */
+const PARTS = {
+  frog: { draws: 'frog', sound: 'frog.mp3' },
+  train: { draws: 'train', sound: 'trainhorn.mp3' },
+  cheer: { draws: 'stars', sound: 'clapping.mp3' },
+};
+/** When, in seconds from the start of its step, each is heard. */
+const CALLS = { frog: { frog: TIMES.thing + 3.3 }, train: { train: TIMES.thing + 3.1 } };
+
+/**
+ * "Hello kids!": a b and an l, `em` big, with faces, arms and feet. They run
+ * in from `from` metres either side to stand `gap.apart` ems apart, and wave.
+ * Over `together` they run to each other and hold hands (`gap.hold` between
+ * them, which is two arms); at `blend` they close up and are one pair; from
+ * `peep` the nine things pop up along the front of the stage, one every
+ * `beat`. The times are each language's own (the pauses in each clip):
+ * "said together" ends, "they make a blend" begins, "Let us hear them" begins.
+ * A thing in the row is no taller than `high` and no wider than `wide`.
+ */
+const HELLO_SHOW = {
+  em: 1.45, lift: 0.03, back: 0.1, from: 1.6, gap: { apart: 0.78, hold: 0.35 },
+  times: {
+    en: { together: [2.2, 3.3], blend: 4.1, peep: 5.6 },
+    hi: { together: [3.2, 4.5], blend: 5.25, peep: 7.3 },
+    mr: { together: [2.5, 3.6], blend: 4.35, peep: 6.6 },
+    or: { together: [2.8, 4.0], blend: 4.65, peep: 6.3 },
+  },
+  beat: 0.2, high: 0.3, wide: 0.42, forward: 0.56,
+};
+/** How wide and how high each picture is at rest, as blendmel.js draws it, in metres. */
+const REST = { block: [0.45, 0.95], crab: [1.38, 0.82], flag: [1.06, 1.15], frog: [0.98, 0.84], grapes: [0.92, 1.0], plate: [1.2, 0.76], snake: [1.85, 0.92], stone: [0.8, 0.68], train: [2.3, 0.74] };
+
+/**
+ * The goodbye: three rows of three. `cols` and `rows` are where the words
+ * are written (the middle of each, and its line); the thing stands `gap`
+ * over the line, fitted into `box`. `named` is when the voice says each
+ * word, in each language, and `cheer` when it says "Well done!" (measured:
+ * the pauses in each clip); `clap` when the clapping begins, after the voice.
+ */
+const BYE_SHOW = {
+  cols: [-1.2, 0, 1.2], rows: [1.85, 1.15, 0.455], gap: 0.21, box: [1.05, 0.41], em: 0.22,
+  named: {
+    en: [0.37, 0.95, 1.88, 2.57, 3.34, 4.0, 4.46, 5.18, 5.85],
+    hi: [0.3, 0.85, 1.52, 2.11, 2.66, 3.37, 3.9, 4.64, 5.31],
+    mr: [0.2, 1.02, 1.87, 2.75, 3.54, 4.45, 5.11, 6.01, 7.02],
+    or: [0.31, 1.17, 1.94, 2.62, 3.48, 4.39, 4.87, 5.82, 6.67],
+  },
+  cheer: { en: 7.1, hi: 5.9, mr: 7.6, or: 7.2 },
+  clap: { en: 8.5, hi: 6.8, mr: 8.5, or: 7.9 },
+};
 
 /* ------------------------------------------------------- the place -- */
-
-const FAR = { castShadow: false, contact: false };
-const props = [
-  // Bare sun-dried earth all round: no grass. (A light warm brown: the darker brown it was made the whole near view one heavy dark
-  // band, and the frog, the crab and the shadows were lost on it.)
-  {
-    build: 'path', position: at(0, 0, -2), contact: false, castShadow: false,
-    params: { length: 40, width: 40, kerb: 0, surface: 'sand', tint: '#c9b594', repeat: 30 },
-  },
-  // The pond: muddy edges, reeds, lily pads.
-  {
-    build: 'waterbody', position: at(POND.x, 0, POND.z), contact: false, castShadow: false,
-    params: { shape: 'pond', radius: POND.radius, stretch: POND.stretch, color: '#2b5a55', mud: '#5d4733', rim: 0.55, trees: 2 },
-  },
-  { build: 'pondlife', position: at(POND.x, 0, POND.z), contact: false, params: { radius: POND.radius, stretch: POND.stretch, reeds: 10, tufts: 0, pads: 7, flies: 0, clear: 80, seed: 23 } },
-  { model: need('realrocks'), position: at(POND.x + 3.2, 0, POND.z + 1.7), rotation: '0 30 0', scale: '0.8 0.8 0.8', contact: false },
-  { model: need('realcattail'), position: at(POND.x - 3.4, 0, POND.z + 1.5), rotation: '0 20 0', contact: false },
-  { model: 'realcattail', position: at(POND.x - 2.6, 0, POND.z + 2.0), rotation: '0 120 0', contact: false },
-
-  // The jute mat where the children keep their things.
-  { model: need('realjutemat'), position: at(MAT.x, 0.005, MAT.z), rotation: '0 90 0', scale: '0.62 1 0.62', contact: false, castShadow: false },
-
-  // A little whitewashed stone platform to the right, under a neem: the shrine's flag stands on it.
-  { build: 'wall', position: at(SHRINE.x, 0, SHRINE.z), rotation: '0 -20 0', params: { length: 1.6, height: 0.45, thickness: 1.4, pillarEvery: 1000, gate: 0, wall: '#ece6da', trim: '#d9d1c2' }, contact: false },
-  { model: need('realneem'), position: at(SHRINE.x + 2.6, 0, SHRINE.z - 1.6), rotation: '0 35 0', scale: '0.85 0.85 0.85', contact: false },
-  { model: need('realclaypot'), position: at(SHRINE.x - 1.2, 0, SHRINE.z + 0.9), rotation: '0 40 0', contact: false },
-
-  // Off to the right, a rope cot; to the left behind the pond, a hand pump. (A buffalo stood here too: under the neem it was a flat black shape.)
-  { model: need('realcharpai'), position: at(6.2, 0, -3.4), rotation: '0 -70 0', contact: false },
-  { model: need('realhandpump'), position: at(-6.6, 0, -9.8), rotation: '0 40 0', contact: false },
-
-  // The railway behind the pond, up on its earth bank.
-  { build: 'wall', position: at(0, 0, LINE), params: { length: 140, height: BANK, thickness: 5, pillarEvery: 1000, gate: 0, wall: '#9b8466', trim: '#8f7a5e' }, contact: false, castShadow: false },
-  { build: 'railway', position: at(0, BANK, LINE), rotation: '0 90 0', params: { length: 140 }, contact: false, castShadow: false },
-
-  // The village beyond the line, and palms over it.
-  { model: need('realthatchhouse'), position: at(-9, 0, -27), rotation: '0 10 0', ...FAR },
-  { model: need('realmudhouse'), position: at(-1.5, 0, -28), rotation: '0 -5 0', ...FAR },
-  { model: 'realthatchhouse', position: at(7, 0, -26.5), rotation: '0 -20 0', ...FAR },
-  { model: 'realmudhouse', position: at(15, 0, -29), rotation: '0 -30 0', ...FAR },
-  { model: need('realpalm'), position: at(-4.5, 0, -31), rotation: '0 0 0', ...FAR },
-  { model: 'realpalm', position: at(11, 0, -33), rotation: '0 120 0', ...FAR },
-  { model: need('realbigjungletree'), position: at(-17, 0, -30), rotation: '0 40 0', ...FAR },
-
-  // Mud houses and walls round the child's side of the pond.
-  { model: 'realmudhouse', position: at(-13.5, 0, -6), rotation: '0 70 0', contact: false },
-  { model: 'realthatchhouse', position: at(-14, 0, 4), rotation: '0 100 0', contact: false },
-  { model: 'realthatchhouse', position: at(13.5, 0, 3), rotation: '0 -100 0', contact: false },
-  { model: 'realmudhouse', position: at(-4.5, 0, 12.5), rotation: '0 180 0', castShadow: false, contact: false },
-  { model: 'realthatchhouse', position: at(5, 0, 12.5), rotation: '0 180 0', contact: false },
-  { model: need('realmudwall'), position: at(-3.1, 0, 8.5), rotation: '0 180 0', contact: false },
-  { model: 'realmudwall', position: at(3.1, 0, 8.5), rotation: '0 180 0', contact: false },
-  { model: 'realmudwall', position: at(9.3, 0, 8.0), rotation: '0 170 0', contact: false },
-  { model: 'realmudwall', position: at(-9.3, 0, 8.0), rotation: '0 190 0', contact: false },
-
-  { build: 'wordfolk', position: '0 0 0', params: { acts: ACTS.join(' '), plan: JSON.stringify({ acts: FOLK }) }, contact: false },
-];
 
 const stage = {
   id: STAGE,
   _comment:
-    'A village pond by the railway line (रेल वाली पोखर): the place the blends lesson is taught in. ' +
-    'The child stands on bare earth at the pond\'s near bank: the pond in front and to the left with muddy edges, reeds and lily pads; a jute mat to the right where the children keep their things; ' +
-    'a little whitewashed stone platform with an orange flag under a neem, a rope cot further right; a hand pump beyond the pond. Behind the pond the railway line runs across the view on its earth bank, and the village and palms beyond. Mud houses and walls behind the child. ' +
-    'The children and what they do on each step are `wordfolk` (app/src/builders/wordfolk.js). ' +
-    'WRITTEN BY tools/build/blends.js: change the place there, not here.',
-  sky: { hdri: 'field.jpg', intensity: 0.34, turn: -116 },
-  ground: { color: 'sand_color.jpg', normal: 'sand_normal.jpg', rough: 'sand_rough.jpg', ao: 'sand_ao.jpg', repeat: 40 },
+    'The page the English blends are made on: one warm cream all round, overhead and underfoot, and nothing in it. ' +
+    'The lesson stands one low long stage in front of the child; the letters stand and meet on it, and the thing the word names comes onto it. ' +
+    'The same page as the Hindi words of two and three letters, with a blue band round the stage. ' +
+    'Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/blends.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.35, _comment: 'Low: it is kept only for the shine on the letters, and a bright sky washes their colour out.' },
   sun: {
-    position: '-11.8 11.7 7', color: '#fff1da', intensity: 2.3,
-    _comment: 'Low and to the child\'s left, a little behind them: everyone on the bank throws a clear dark shadow to the right and away, across the earth.',
+    position: '-5.5 7.5 6', color: '#fff4e2', intensity: 1.2,
+    _comment: 'To the child\'s left, in front of the letters and above them: their faces are in the light, and what stands on the stage throws its shadow to the right and back across the top of the stage.',
   },
-  light: { sky: '#e2e9ee', ground: '#9a8466', intensity: 0.2 },
-  fog: { color: '#d8dfe2', near: 40, far: 130 },
+  light: { sky: '#fffaf0', ground: '#f6dcb6', intensity: 0.62 },
   shadows: true,
-  shadow: { extent: 16, mapSize: 3072, centre: '0.5 0 -4', contactLift: 0.02 },
-  start: { position: '0 1.1 0', facing: 0 },
-  props,
+  shadow: { extent: 5, mapSize: 3072, centre: at(0, 0, MANCH.z), contact: 0.3, contactLift: 0.012, _comment: 'Everything is within a metre or two of the stage, so the shadow picture is stretched over a small box and its edges are sharp.' },
+  start: { position: at(EYE.x, EYE.y, EYE.z), facing: 0 },
+  props: [
+    // No shadow on the floor: the caption bar hides the floor near by, and a shadow thrown far back shows over the bar as a brown blot.
+    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#9a6a3a', strength: 0 } },
+  ],
 };
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
-/* ------------------------------------------------------ the lesson -- */
+/* ------------------------------------------------------ the letters -- */
 
 const font = await loadFont();
 const tables = await loadTables();
 
-/** Where each letter of `text` stands, in metres from the word's middle, at letters `height` tall. */
-function lettersOf(text, height) {
-  const scale = height / 0.714 / font.unitsPerEm;
-  const glyphs = [...text].map((c) => font.glyphs[c]);
-  const pens = [];
-  let pen = 0;
-  for (const g of glyphs) { pens.push(pen); pen += g.advance + SPACING * font.unitsPerEm; }
-  const left = pens[0] + glyphs[0].box[0];
-  const right = pens.at(-1) + glyphs.at(-1).box[2];
-  const middle = (left + right) / 2;
-  return glyphs.map((g, i) => round((pens[i] + (g.box[0] + g.box[2]) / 2 - middle) * scale));
+function glyphOf(char) {
+  const glyph = font.glyphs[char];
+  if (!glyph) throw new Error(`the letter font has no "${char}"`);
+  return glyph;
+}
+/** A letter's outline: its left and right edges and how wide it is, in ems. */
+const edges = (char) => { const { box } = glyphOf(char); return { left: box[0] / UNITS, right: box[2] / UNITS, wide: (box[2] - box[0]) / UNITS }; };
+/** How far a letter's tail hangs below the line, in ems: nothing for the small overshoot of a round letter. */
+const tailOf = (char) => { const low = -glyphOf(char).box[1] / UNITS; return low > 0.05 ? low : 0; };
+
+/** Where the middle of each letter is when their outlines stand `gap` ems clear of each other, the row centred; in ems. */
+function row(text, gap) {
+  const widths = [...text].map((char) => edges(char).wide);
+  const all = widths.reduce((sum, w) => sum + w, 0) + gap * (widths.length - 1);
+  let left = -all / 2;
+  return widths.map((w) => { const middle = left + w / 2; left += w + gap; return round(middle, 4); });
 }
 
-const p = (t, where, size = 1) => ({ t: round(t), at: where, yaw: 0, size, stop: true });
-
-/** A word whose first two letters slide together and whose rest comes up after them. */
-function blendWord(key, word) {
-  const xs = lettersOf(word, HEIGHT);
-  const y = SIGN.base + 0.94;
-  const apart = 0.55;
-  return [...word].map((c, i) => {
-    const home = [round(SIGN.x + xs[i]), y, SIGN.z];
-    const common = { id: `${key}_${i}`, build: 'letter3d', contact: false, castShadow: false, position: at(...home) };
-    if (i < 2) {
-      const from = [round(home[0] + (i === 0 ? -apart : apart)), y, SIGN.z];
-      return {
-        ...common,
-        params: { char: c, height: HEIGHT, depth: 0.13, drop: 0, color: colourOf(c), float: false, shadow: false },
-        perform: { path: [p(0, from), p(BEAT.slide, from), p(BEAT.joined, home), p(BEAT.joined + 0.15, [home[0], round(y + 0.08), SIGN.z], 1.08), p(BEAT.joined + 0.35, home)] },
-      };
-    }
-    const t = BEAT.rest + (i - 2) * BEAT.gap;
-    return {
-      ...common,
-      params: { char: c, height: HEIGHT, depth: 0.13, drop: 0, color: REST, float: false, shadow: false },
-      perform: { path: [p(0, home, TINY), p(t, home, TINY), p(t + 0.2, home, 1.12), p(t + 0.36, home)] },
-    };
-  });
-}
-
-/** The two cards under the word: "b + l = bl" on white, the Hindi on yellow. */
-function cards(key, one, two, hindi) {
-  const things = [];
-  if (one) {
-    things.push({
-      id: `line${key}`, build: 'glyph', contact: false, castShadow: false,
-      params: { char: `${one} + ${two} = ${one}${two}`, height: 0.34, card: '#ffffff', ink: '#22303c' },
-      position: at(SIGN.x, SIGN.base + 0.42, SIGN.z), arrive: 'pop',
-    });
+/** Where the middle of each letter is when the word is set as type is, a little opened out (`track`), the word centred; in ems. And how wide it is. */
+function typeset(text, track) {
+  let pen = 0, right = 0;
+  const middles = [];
+  for (const char of text) {
+    const { left, right: r } = edges(char);
+    middles.push(pen + (left + r) / 2);
+    right = pen + r;
+    pen += glyphOf(char).advance / UNITS + track;
   }
-  things.push({
-    id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-    params: { char: hindi, height: 0.34, card: '#fff3b0' },
-    position: at(SIGN.x, one ? SIGN.base : SIGN.base + 0.42, SIGN.z), arrive: 'pop',
-  });
-  return things;
+  const first = edges([...text][0]).left;
+  const centre = (first + right) / 2;
+  return { at: middles.map((m) => round(m - centre, 4)), wide: right - first };
 }
 
-/** A title in solid letters with its Hindi card: for hello and bye. */
-function title(key) {
-  const word = 'BLENDS';
-  const xs = lettersOf(word, 0.62);
-  const y = SIGN.base + 0.94;
-  return [
-    ...[...word].map((c, i) => ({
-      id: `${key}_${i}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char: c, height: 0.62, depth: 0.16, drop: 3, color: i < 2 ? colourOf(c) : TITLE, float: true, shadow: false },
-      position: at(round(SIGN.x + xs[i]), y, SIGN.z),
-    })),
-    ...cards(key, null, null, 'मिश्रित ध्वनियाँ'),
-  ];
+/* ------------------------------------------------------- the checks -- */
+
+/** How far from its middle the stage reaches at `front` metres before its middle. */
+const stageHalf = (front) => MANCH.wide * Math.sqrt(Math.max(0, 1 - (front / MANCH.deep) ** 2));
+/** The row of the teacher's flat screen (1280 x 720, 437 px to the metre at a metre, eyes level with row 360) a point `high` up and `far` away is drawn on. */
+const screenRow = (high, far) => 360 - 437 * (high - EYE.y) / far;
+
+const far = EYE.z - MANCH.z;
+// The front edge of the stage has to be over the caption bar, which begins at row 580.
+const edgeRow = screenRow(MANCH.top, far - MANCH.deep);
+if (edgeRow > 576) throw new Error(`the front edge of the stage is at row ${edgeRow.toFixed(0)} of the flat screen; the caption bar hides everything below 580`);
+// The top of the word: 25 degrees above the child's eyes is as far up as a child looks without tipping the head back.
+const wordTop = degrees(Math.atan2(WORD.base + WORD.em * STALK / UNITS - EYE.y, far));
+if (wordTop > 25.5) throw new Error(`the top of the word is ${wordTop.toFixed(1)} degrees above the child's eyes; 25 is as far up as a child looks`);
+// The card is clear of the tail of a g or a p over it.
+if (CARD.y + CARD.high / 2 > WORD.base - 0.24 * WORD.em - 0.02) throw new Error('the Hindi card touches the tails of the word over it');
+/** The row of the flat screen the card's lower edge is on: nothing on the stage may be drawn above it. */
+const cardRow = screenRow(CARD.y - CARD.high / 2, far);
+
+/** How high each picture ever reaches while it does what it does, as blendmel.js draws it, in metres. */
+const HIGH = { block: 1.04, crab: 0.86, flag: 1.15, frog: 0.97, grapes: 1.0, plate: 0.8, snake: 0.93, stone: 0.78, train: 0.9 };
+let widest = 0, tallest = 0;
+const words = BLENDS.map((b) => {
+  const chars = [...b.word];
+  const set = typeset(b.word, WORD.track);
+  const pair = b.word.slice(0, 2);
+  const apart = row(pair, BIG.gap), tight = row(pair, BIG.tight);
+  const tails = [tailOf(chars[0]), tailOf(chars[1])];
+  const tail = Math.max(...tails);
+  // The outer edge of the pair standing apart, and of the word, in degrees to the side.
+  const reach = Math.max((Math.abs(apart[0]) + edges(chars[0]).wide / 2) * BIG.em, (apart[1] + edges(chars[1]).wide / 2) * BIG.em, set.wide * WORD.em / 2);
+  widest = Math.max(widest, degrees(Math.atan2(reach, far)));
+  if (reach > MANCH.wide - 0.15) throw new Error(`${b.word}: the letters reach ${reach.toFixed(2)} m from the middle; the stage is ${MANCH.wide} m`);
+  // The top of the taller of the two, standing on the stage.
+  const top = MANCH.top + BIG.lift + (tail + STALK / UNITS) * BIG.em;
+  tallest = Math.max(tallest, degrees(Math.atan2(top - EYE.y, far)));
+  // The thing, as high as it ever is, must stay under the card on the flat screen.
+  const thingRow = screenRow(MANCH.top + HIGH[b.thing] * b.size, far - b.front);
+  if (thingRow < cardRow + 4) throw new Error(`${b.word}: its picture reaches row ${thingRow.toFixed(0)} of the flat screen and the card over it ends at row ${cardRow.toFixed(0)}`);
+  if (b.front > MANCH.deep - 0.3) throw new Error(`${b.word}: its picture stands ${b.front} m to the front; the stage is ${MANCH.deep} m deep from its middle`);
+  return {
+    word: b.word,
+    letters: chars.map((char, i) => ({ char, color: i < 2 ? INK[char] : SLATE })),
+    apart, tight, set: set.at, tail: round(tail), tails: tails.map((one) => round(one)),
+    // Where the two meet, from the middle of the pair, in ems.
+    seam: round(tight[0] + edges(chars[0]).wide / 2 + BIG.tight / 2, 4),
+    hindi: b.hindi,
+    thing: b.thing, size: b.size, front: b.front,
+    // Where the stage ends at the thing's depth, in the thing's own metres.
+    edge: round((stageHalf(b.front) - 0.06) / b.size),
+    ...(CALLS[b.thing] ? { calls: CALLS[b.thing] } : {}),
+  };
+});
+if (widest > 35) throw new Error(`the letters reach ${widest.toFixed(1)} degrees to the side; 35 is as far as a child sees without turning`);
+if (tallest > 25.5) throw new Error(`the tallest pair of letters reaches ${tallest.toFixed(1)} degrees above the child's eyes; 25 is as far up as a child looks`);
+
+const gridSide = degrees(Math.atan2(BYE_SHOW.cols[2] + BYE_SHOW.box[0] / 2, far));
+const gridTop = degrees(Math.atan2(BYE_SHOW.rows[0] + BYE_SHOW.gap + BYE_SHOW.box[1] - EYE.y, far));
+if (gridSide > 35 || gridTop > 27) throw new Error(`the goodbye's rows reach ${gridSide.toFixed(1)} degrees to the side and ${gridTop.toFixed(1)} up`);
+if (BYE_SHOW.rows[2] < MANCH.top + 0.02) throw new Error('the lowest row of words is in the stage');
+if (BYE_SHOW.rows[0] - BYE_SHOW.rows[1] < BYE_SHOW.gap + BYE_SHOW.box[1] + 0.24 * BYE_SHOW.em + 0.02) throw new Error('a thing of the goodbye would touch the tails of the word over it');
+if (BYE_SHOW.gap < STALK / UNITS * BYE_SHOW.em + 0.04) throw new Error('a thing of the goodbye would stand on its own word');
+for (const { word } of BLENDS) {
+  const wide = typeset(word, WORD.track).wide * BYE_SHOW.em;
+  if (wide > BYE_SHOW.cols[2] - BYE_SHOW.cols[1] - 0.12) throw new Error(`"${word}" is ${wide.toFixed(2)} m wide in the goodbye and would touch the word beside it`);
 }
 
-/** An animal or a train with a part to play: `long` metres at its longest. */
-function actor(id, model, long, score, more = {}) {
-  const size = library[need(model)];
-  const k = round(long / Math.max(size.width, size.height, size.depth));
-  return { id, model, position: at(...score.path[0].at), scale: `${k} ${k} ${k}`, contact: false, perform: tidy(score), ...more };
-}
-const T = BEAT.thing;
+/* ------------------------------------------------------ the lesson -- */
 
-const WITH = {
-  // Three toy blocks drop onto the mat one on another.
-  block: () => ['#d6332b', '#1e6fd9', '#f0b419'].map((color, i) => {
-    const x = MAT.x - 0.2, z = MAT.z + 0.1, s = 0.26, y = round(0.01 + i * s);
-    const t = T + i * 0.45;
-    return {
-      id: `block${i}`, build: 'toyblock', contact: false, params: { size: s, color, letter: 'OLB'[i] }, position: at(x, y, z),
-      perform: { path: [p(0, [x, y + 0.9, z], TINY), p(t, [x, y + 0.9, z], TINY), p(t + 0.05, [x, y + 0.9, z]), p(t + 0.35, [x, y, z])] },
-    };
-  }),
-  // A crab comes out of the reeds and scuttles sideways along the mud of the bank, then stops and waves its claws.
-  crab: () => [actor('crab', 'realcrab', 0.5, {
-    path: [
-      { t: 0, at: [-3.6, 0.01, -3.75], yaw: 10, stop: true },
-      { t: T, at: [-3.6, 0.01, -3.75], yaw: 10, stop: true },
-      { t: T + 2.6, at: [-1.4, 0.01, -3.5], yaw: 10, stop: true },
-      { t: 40, at: [-1.4, 0.01, -3.5], yaw: 10, stop: true },
-    ],
-    moves: { dance: { clip: 'Dance', speed: 1 } },
-    play: [{ t: 0, move: 'dance' }],
-  })],
-  // The shrine's flag flutters on its pole in the wind.
-  flag: () => [{
-    id: 'flag', build: 'pennant', contact: false, params: { height: 3.4, width: 1.25, drop: 0.8, color: '#f07a12', wave: 0.2, speed: 1.4 },
-    position: at(SHRINE.x, 0.45, SHRINE.z), arrive: 'pop',
-  }],
-  // A frog sits on a lily pad, then hops out of the pond onto the bank: hop, hop, hop.
-  frog: () => [actor('frog', 'realfrog', 0.42, {
-    path: [
-      { t: 0, at: [-1.7, 0.02, -5.3], yaw: 20, stop: true },
-      { t: T, at: [-1.7, 0.02, -5.3], yaw: 20, stop: true, arc: 0.45 },
-      { t: T + 0.6, at: [-1.25, 0.02, -4.55], yaw: 25, stop: true },
-      { t: T + 1.2, at: [-1.25, 0.02, -4.55], yaw: 25, stop: true, arc: 0.45 },
-      { t: T + 1.8, at: [-0.85, 0.02, -3.85], yaw: 30, stop: true },
-      { t: T + 2.4, at: [-0.85, 0.02, -3.85], yaw: 30, stop: true, arc: 0.35 },
-      { t: T + 2.95, at: [-0.55, 0.02, -3.35], yaw: 30, stop: true },
-      { t: 40, at: [-0.55, 0.02, -3.35], yaw: 30, stop: true },
-    ],
-    calls: 7.0,
-  }, { sound: 'frog.mp3' })],
-  // A bowl of grapes is set down on the mat.
-  grapes: () => [{
-    id: 'grapes', model: need('realgrapes'), position: at(MAT.x + 0.3, 0.01, MAT.z - 0.15), rotation: '0 20 0', scale: '3.2 3.2 3.2', contact: false,
-    perform: { path: [p(0, [MAT.x + 0.3, 0.01, MAT.z - 0.15], TINY), p(T, [MAT.x + 0.3, 0.01, MAT.z - 0.15], TINY), p(T + 0.25, [MAT.x + 0.3, 0.01, MAT.z - 0.15], 1.1), p(T + 0.45, [MAT.x + 0.3, 0.01, MAT.z - 0.15])] },
-  }],
-  // A plate is laid on the mat.
-  plate: () => [{
-    id: 'plate', model: need('realplate'), position: at(MAT.x - 0.05, 0.03, MAT.z + 0.1), rotation: '-62 0 0', scale: '2.4 2.4 2.4', contact: false,
-    arrive: 'pop',
-  }],
-  // A green snake slides out of the reeds along the bank, its head swinging side to side.
-  snake: () => [actor('snake', 'realgreensnake', 0.85, {
-    path: [
-      { t: 0, at: [-4.3, 0.01, -3.9], yaw: 80, stop: true },
-      { t: T, at: [-4.3, 0.01, -3.9], yaw: 80, stop: true },
-      { t: T + 1.0, at: [-3.6, 0.01, -3.6], yaw: 60 },
-      { t: T + 2.0, at: [-2.9, 0.01, -3.75], yaw: 100 },
-      { t: T + 3.0, at: [-2.2, 0.01, -3.5], yaw: 70, stop: true },
-      { t: 40, at: [-2.2, 0.01, -3.5], yaw: 70, stop: true },
-    ],
-  })],
-  // A big smooth stone on the bank: the girl knocks on it and it is hard.
-  stone: () => [{
-    id: 'stone', model: need('realboulder'), position: at(STONE.x, 0, STONE.z), rotation: '0 30 0', scale: '0.75 0.75 0.75', contact: false, arrive: 'pop',
-  }],
-  // A train runs along the line behind the pond, right to left: an engine and two coaches, its horn as it comes.
-  train: () => {
-    const ENGINE = 13.4, COACH = 23.2, GAP = 0.6;
-    const go = (x) => [
-      { t: 0, at: [x + 40, BANK + 0.25, LINE], yaw: -90, stop: true },
-      { t: T - 1.0, at: [x + 40, BANK + 0.25, LINE], yaw: -90 },
-      { t: T + 9, at: [x - 22, BANK + 0.25, LINE], yaw: -90 },
-      { t: 40, at: [x - 120, BANK + 0.25, LINE], yaw: -90 },
-    ];
-    const first = ENGINE / 2 + GAP + COACH / 2;
-    return [
-      { id: 'engine', model: need('realeleloco'), position: at(40, BANK + 0.25, LINE), contact: false, perform: tidy({ path: go(0), calls: 3.0 }), sound: 'trainhorn.mp3' },
-      { id: 'coach1', model: need('reallhbcoach'), position: at(40 + first, BANK + 0.25, LINE), contact: false, perform: tidy({ path: go(first) }) },
-      { id: 'coach2', model: 'reallhbcoach', position: at(40 + first + COACH + GAP, BANK + 0.25, LINE), contact: false, perform: tidy({ path: go(first + COACH + GAP) }) },
-    ];
+const title = { word: 'blends', letters: [...'blends'].map((char, i) => ({ char, color: i < 2 ? INK[char] : SLATE })), set: typeset('blends', WORD.track).at, hindi: 'मिश्रित ध्वनियाँ' };
+
+// The nine things of the hello: a row along the front of the stage, each as big as its place allows, even gaps between them.
+const peepReach = stageHalf(HELLO_SHOW.forward) - 0.1;
+let peeps = BLENDS.map((b) => Math.min(HELLO_SHOW.high / REST[b.thing][1], HELLO_SHOW.wide / REST[b.thing][0]));
+const widthOf = () => BLENDS.reduce((sum, b, n) => sum + REST[b.thing][0] * peeps[n], 0);
+if (widthOf() > 2 * peepReach - 8 * 0.05) { const less = (2 * peepReach - 8 * 0.05) / widthOf(); peeps = peeps.map((size) => size * less); }
+const peepGap = (2 * peepReach - widthOf()) / 8;
+let peepLeft = -peepReach;
+const spots = BLENDS.map((b, n) => {
+  const wide = REST[b.thing][0] * peeps[n];
+  const x = peepLeft + wide / 2;
+  peepLeft += wide + peepGap;
+  return [round(x), HELLO_SHOW.forward, round(peeps[n])];
+});
+
+// Where a face, arms and feet go on the b and the l of the hello, in ems from the middle of each outline.
+const stalk = edges('l').wide;
+const limbs = [...'bl'].map((char) => {
+  const { wide } = edges(char);
+  const stem = char === 'b' ? -wide / 2 + stalk / 2 : 0;
+  return {
+    stem: round(stem), eyes: 0.63, mouth: 0.495,
+    arms: char === 'b' ? [[round(-wide / 2 + 0.01), 0.37], [round(wide / 2 - 0.015), 0.27]] : [[round(-stalk / 2 + 0.01), 0.37], [round(stalk / 2 - 0.01), 0.37]],
+    feet: char === 'b' ? [round(stem), round(wide / 2 - 0.2)] : [-0.055, 0.055],
+  };
+});
+// The two of the hello, hopping, stay under the card of the lesson's name.
+if (MANCH.top + HELLO_SHOW.lift + STALK / UNITS * HELLO_SHOW.em + 0.08 > CARD.y - CARD.high / 2) throw new Error('the letters of the hello reach the card of the name over them');
+
+const plan = {
+  at: [0, MANCH.top, MANCH.z],
+  stage: { wide: MANCH.wide, deep: MANCH.deep, ...MANCH.colours },
+  disc: { radius: 2.8, y: 1.15, back: 1.1, color: LIGHT },
+  big: { em: BIG.em, lift: BIG.lift },
+  word: { em: WORD.em, base: WORD.base },
+  card: CARD,
+  deep: DEEP,
+  font: 'lib/fonts/NotoSansDevanagari-Regular.ttf',
+  times: TIMES,
+  parts: Object.fromEntries(Object.entries(PARTS).map(([id, part]) => [id, part.draws])),
+  words,
+  title,
+  hello: {
+    ...HELLO_SHOW,
+    letters: [...'bl'].map((char) => ({ char, color: INK[char] })),
+    apart: row('bl', HELLO_SHOW.gap.apart), hold: row('bl', HELLO_SHOW.gap.hold), tight: row('bl', BIG.tight),
+    seam: round(row('bl', BIG.tight)[0] + edges('b').wide / 2 + BIG.tight / 2, 4),
+    limbs,
+    spots,
+  },
+  bye: {
+    ...BYE_SHOW,
+    cells: BYE_SHOW.rows.flatMap((y) => BYE_SHOW.cols.map((x) => [x, y])),
   },
 };
 
-const BUDGET = {
-  distinctProps: 16,
-  triangles: 280000,
-  drawCalls: 330,
-  why:
-    'A village pond by a railway line is known by its things: the pond with reeds, the line with a train on it, a shrine under a neem, a mat, a cot, mud houses and palms. ' +
-    'The checker adds up every step\'s things at once (the frog, the crab, the snake, the train and the things on the mat are never on screen together), and twice for the sun\'s shadows. ' +
-    'The train is the heaviest step: an engine and two coaches, about 45,000 triangles, far off and in no shadow. Measured in the browser a step draws 60,000 to 100,000 triangles. ' +
-    'The draw calls are counted the same way, for every step\'s letters at once (each letter of each word is its own solid piece, so that the first two can slide); a step shows one word.',
-};
+const acts = ['hello', ...BLENDS.map((_, n) => `blend:${n}`), 'bye'].join(' ');
 
-const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
-const { steps, add } = stepsFor(LESSON, tables, old);
-const objects = [];
+const show = { id: 'mel', build: 'blendmel', position: '0 0 0', contact: false, params: { acts, plan: JSON.stringify(plan) } };
+/** The frog, the train and the stars: objects of the lesson with a noise each, which the show draws and moves. */
+const parts = Object.entries(PARTS).map(([id, part]) => ({ id, build: 'blendpart', position: '0 0 0', contact: false, sound: part.sound }));
+/** Everything is there in every step; the show itself takes out what a step needs. */
+const all = [show.id, ...parts.map((part) => part.id)];
 
-const hello = title('Hello');
-objects.push(...hello);
-add(HELLO, 9000, { show: hello.map((o) => o.id) });
+const file = lessonFile(LESSON);
+const old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null);
+const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-for (const b of BLENDS) {
-  const key = b.act[0].toUpperCase() + b.act.slice(1);
-  const letters = blendWord(`word${key}`, b.word);
-  const things = [...letters, ...cards(key, b.word[0].toLowerCase(), b.word[1].toLowerCase(), b.hindi), ...WITH[b.act]()];
-  objects.push(...things);
-  add(b.say, b.act === 'train' ? 12000 : 9500, { show: things.map((o) => o.id) });
-}
-
-const bye = title('Bye');
-objects.push(...bye);
-add(BYE, 11000, { show: bye.map((o) => o.id) });
+step(HELLO, LENGTH.hello, { show: all });
+for (const b of BLENDS) step(b.say, b.thing === 'train' ? LENGTH.train : LENGTH.blend, { show: all });
+step(BYE, LENGTH.bye, { show: all });
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'UKG English "Blends", at a village pond by the railway line (app/stages/relpokhar.json). "Hello kids!": a girl and a boy wave under BLENDS. ' +
-    'Then nine blends, one a step: the two letters hang apart in their alphabet colours, slide together as the voice says the blend ("B and L say bluh"), the rest of the word comes up after them in slate, ' +
-    'a white card says "b + l = bl" and a yellow card the Hindi; and the thing is there doing something: toy blocks drop onto the mat, a crab scuttles along the mud, the shrine\'s flag flutters, a frog hops out of the pond, ' +
-    'grapes and a plate on the mat, a snake slides out of the reeds, the girl knocks on a big stone, a train runs along the line behind the pond and the children wave. ' +
-    `When the letters slide is \`BEAT\` in tools/build/blends.js, to the pace of the voice: change it there. What the children do on each step is \`wordfolk\` in app/stages/${STAGE}.json.`,
-  budget: BUDGET,
-  objects,
+    'UKG English "Blends", made in front of the child on a plain warm page with one low long stage (app/stages/blendmanch.json). ' +
+    '"Hello kids!": a b and an l with faces, arms and feet run in and wave, run to each other and hold hands, and then stand close as one pair, under the lesson\'s name; then the nine things pop up small along the front of the stage. ' +
+    'Then nine blends, one a step, in three beats to the voice ("B and L say bluh. Bluh, block. Block!"): the two lower-case letters stand apart on the stage, big, each in its own colour, and each hops as it is named; ' +
+    'they glide to each other until they touch, give, shine and jump once as one; the pair goes up, smaller, the rest of the word slides in after it in slate, its Hindi comes on a card under it, ' +
+    'and the thing itself arrives on the stage and does what such a thing does: blue blocks tumble into a tower, a red crab scuttles in sideways and snaps its claws, a plain pennant runs up its pole and waves, a frog hops in and croaks, ' +
+    'a bunch of grapes swings on its vine and drops one grape, a plate slides in spinning and three laddoos land on it, a smiling snake slides in and lifts its head and puts out its tongue, a round grey stone rolls in, rocks, and bumps down in a puff of dust, a toy train puffs in and sounds its horn. ' +
+    'The goodbye: the nine things in three rows of three, each with its word under it and its blend in colour; each comes forward as the voice names it (timed for each language), and all jump for "Well done!" as hands clap. ' +
+    'The frog croaks and the train sounds its horn after the voice has done. The frog, the train and the stars are objects of their own (blendpart), because the lesson plays a noise by the name of its object; the show draws and moves them. ' +
+    'A letter keeps one colour in every word it is in (r is green in crab, frog, grapes and train). Nothing is drawn round anything and nothing points: what is being said is the thing that moves. ' +
+    `What each step is is \`acts\` ("${acts}"), played by app/src/builders/blendmel.js. Words, layout, timing and the place all come from tools/build/blends.js: change them there.`,
+  objects: [show, ...parts],
   steps,
 };
-await fs.writeFile(lessonFile(LESSON), lessonText(lesson));
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
-console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${objects.length} objects, ${steps.length} steps`);
+
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
+await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${stage.props.length} props`);
+console.log(`${path.relative(ROOT, file)}: ${lesson.objects.length} objects, ${steps.length} steps (letters ${widest.toFixed(1)} deg to the side and ${tallest.toFixed(1)} up, word ${wordTop.toFixed(1)} up, stage edge at row ${edgeRow.toFixed(0)}, card ends at row ${cardRow.toFixed(0)})`);

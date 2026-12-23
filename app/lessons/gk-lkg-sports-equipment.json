@@ -1,591 +1,24 @@
 {
   "id": "gk-lkg-sports-equipment",
   "template": "identify",
-  "stage": "sportsground",
-  "notes": "The things six games are played with, on a playing ground with a pitch of pale earth down the middle. \"Hello kids!\" first, with a bat, two balls and a racket on the pitch. Then for each game one thing alone with its name over it in solid letters and in Hindi, and after it the things of the game together under the name of the game (BAT and CRICKET, RACKET and BADMINTON, HOCKEY STICK and HOCKEY, RACKET and TENNIS); football and basketball name the GOAL and the HOOP, which stand on the ground for them. Everything is far larger than life and stood on end, to be seen. Words and layout both come from tools/build/sports.js: change them there.",
-  "budget": {
-    "triangles": 330000,
-    "drawCalls": 170,
-    "distinctProps": 6,
-    "why": "The checker counts everything the lesson places at once, and twice over because the ground has sun shadows; a step shows two or three of the things. The bats, balls and rackets are scans of real ones, 6,000 to 9,000 triangles each. Six models stand round the ground (mango tree, big old tree, fence, bench, pavilion and the far trees) where a place is allowed four: a playing ground with nothing round it is a field."
-  },
+  "stage": "khelmanch",
+  "notes": "Sports and games as a little play on a plain page (app/src/builders/khelnatak.js): a girl in red and a boy in blue on one low strip of green close to the child. They run in, wave and do two star jumps, and the six things peep up in a row. Then for each game the thing alone and big with its name (a bat, a football, a light badminton racket, a hockey stick, a basketball, a sturdier tennis racket with the light one pale beside it at first), which a child runs up to and takes; and then the game itself, side to side across the picture, each thing at its own word: the ball is bowled and hit away; kicked past the keeper into the net; a shuttlecock goes to and fro over the net; a ball is dribbled into a low goal, and at \"our national game\" the two hold their sticks high and a golden cup comes up between them; the ball is bounced, thrown up and drops through the hoop; a tennis ball goes over a low net with one bounce on each side. When each word is said, in each language, is `cues`. The words said are what the lesson has always said, so the clips are the old ones. Words, times and layout come from tools/build/sports.js: change them there.",
   "objects": [
     {
-      "id": "wordTitle1",
-      "build": "letter3d",
+      "id": "khelPlay",
+      "build": "khelnatak",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "SPORTS",
-        "height": 0.9,
-        "depth": 0.27,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "acts": "hello thing:bat:red cricket thing:football:red football thing:racket:blue badminton thing:stick:red hockey thing:basketball:red basketball thing:tennis:blue tennis",
+        "words": "GAMES 5.263|BAT 2.857|CRICKET 6.25|FOOTBALL 7.692|FOOTBALL 7.692|RACKET 5.882|BADMINTON 10|HOCKEY/STICK 6.25/4.348|HOCKEY 6.25|BASKETBALL 10|BASKETBALL 10|RACKET 5.882|TENNIS 5.556",
+        "hindi": "खेल|बल्ला|क्रिकेट|फ़ुटबॉल|फ़ुटबॉल|रैकेट|बैडमिंटन|हॉकी स्टिक|हॉकी|बास्केटबॉल|बास्केटबॉल|रैकेट|टेनिस",
+        "inks": "#6a2c91 #d42027 #d42027 #1b3f9c #1b3f9c #7a22cf #7a22cf #0b7d6c #0b7d6c #e2560a #e2560a #c43a10 #c43a10",
+        "cues": "en:1.7 2.4 4.1|0.8|0.45 1.65 2.5|0.8|0.45 1.8 2.75|0.75|0.4 1.7 2.6|0.8|0.45 1.45 2.25 3.35 4.3|0.75|0.45 1.9 2.85|0.75|0.45 1.6 2.5;hi:1.8 2.15 4.6|0.5|0.3 1.3 1.75|0.5|0.3 1.5 2.45|0.5|0.3 1 1.95|0.5|0.3 0.5 1.1 3 3.7|0.5|0.3 1.2 2.1|0.5|0.3 0.65 1.3;mr:1.85 2.9 5.9|0.5|0.3 1.4 1.95|0.5|0.3 2.5 3.45|0.5|0.25 1.5 2.35|0.5|0.25 0.5 1.6 3.35 4.6|0.5|0.25 2.1 3|0.5|0.2 0.6 1.65;or:2.45 3.1 6.2|0.8|0.3 1.1 1.75|0.8|0.35 2.1 3|0.8|0.35 1.05 2.3|0.8|0.35 0.6 1.4 3.15 3.8|0.8|0.35 2.1 3.25|0.8|0.3 0.9 1.75",
+        "stand": 0.28,
+        "page": "#a9d8f5",
+        "glow": "#d6eefc"
       },
-      "position": "0 3.7 -6.4"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "खेल",
-        "height": 0.6,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.9 -6.4",
-      "arrive": "pop"
-    },
-    {
-      "id": "helloBat",
-      "model": "realcricketbat",
-      "position": "-1.55 0 -4.3",
-      "rotation": "0 0 0",
-      "scale": "2.11 2.11 2.11",
-      "arrive": "pop"
-    },
-    {
-      "id": "helloFootball",
-      "model": "realsoccerball",
-      "position": "-0.5 0 -3.7",
-      "rotation": "0 0 0",
-      "scale": "4.32 4.32 4.32",
-      "arrive": "pop"
-    },
-    {
-      "id": "helloBasketball",
-      "model": "realbasketball",
-      "position": "0.55 0 -3.7",
-      "rotation": "0 0 0",
-      "scale": "3.96 3.96 3.96",
-      "arrive": "pop"
-    },
-    {
-      "id": "helloRacket",
-      "model": "realracket",
-      "position": "1.55 0.949 -4.3",
-      "rotation": "-90 0 0",
-      "scale": "2.75 2.75 2.75",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BAT",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#c62828",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.73 -3.6"
-    },
-    {
-      "id": "hindiBat",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बल्ला",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.14 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "bat",
-      "model": "realcricketbat",
-      "position": "0 0 -3.3",
-      "rotation": "0 0 0",
-      "scale": "2.11 2.11 2.11",
-      "arrive": "pop",
-      "turn": {
-        "period": 10,
-        "swing": 32
-      }
-    },
-    {
-      "id": "wordCricket",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CRICKET",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#c62828",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.525 2.73 -3.6"
-    },
-    {
-      "id": "hindiCricket",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "क्रिकेट",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0.525 2.14 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "cricketBall",
-      "model": "realcricketball",
-      "position": "1.05 0 -3",
-      "rotation": "0 0 0",
-      "scale": "6.94 6.94 6.94",
-      "arrive": "pop",
-      "turn": {
-        "period": 16
-      }
-    },
-    {
-      "id": "wicket",
-      "model": "realwicket",
-      "position": "-0.75 0 -5.2",
-      "rotation": "0 0 0",
-      "scale": "1.93 1.93 1.93",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordFootball",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FOOTBALL",
-        "height": 0.54,
-        "depth": 0.16,
-        "drop": 3,
-        "color": "#0d47a1",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.33 -3.6"
-    },
-    {
-      "id": "hindiFootball",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "फ़ुटबॉल",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.74 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "football",
-      "model": "realsoccerball",
-      "position": "0 0 -3.3",
-      "rotation": "0 0 0",
-      "scale": "4.32 4.32 4.32",
-      "arrive": "pop",
-      "turn": {
-        "period": 16
-      }
-    },
-    {
-      "id": "wordGoal",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GOAL",
-        "height": 0.9,
-        "depth": 0.27,
-        "drop": 3,
-        "color": "#0d47a1",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 3.68 -6.9"
-    },
-    {
-      "id": "hindiGoal",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गोल",
-        "height": 0.64,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.88 -6.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "goal",
-      "model": "realgoalpost",
-      "position": "0 0 -6.6",
-      "rotation": "0 90 0",
-      "scale": "1.18 1.18 1.18",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordRacket",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RACKET",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#7b2fbe",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.73 -3.6"
-    },
-    {
-      "id": "hindiRacket",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "रैकेट",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.14 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "racket",
-      "model": "realbadminton",
-      "position": "0 0.951 -3.3",
-      "rotation": "-90 0 0",
-      "scale": "2.84 2.84 2.84",
-      "arrive": "pop",
-      "turn": {
-        "period": 10,
-        "swing": 32
-      }
-    },
-    {
-      "id": "wordBadminton",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BADMINTON",
-        "height": 0.42,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#7b2fbe",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.525 2.73 -3.6"
-    },
-    {
-      "id": "hindiBadminton",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बैडमिंटन",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0.525 2.14 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "shuttle",
-      "model": "realshuttle",
-      "position": "1.05 0 -3",
-      "rotation": "0 0 0",
-      "scale": "7.22 7.22 7.22",
-      "arrive": "pop",
-      "turn": {
-        "period": 16
-      }
-    },
-    {
-      "id": "wordStick1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HOCKEY",
-        "height": 0.38,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#00838f",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.912 2.73 -3.6"
-    },
-    {
-      "id": "wordStick2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "STICK",
-        "height": 0.38,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#00838f",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.273 2.73 -3.6"
-    },
-    {
-      "id": "hindiStick",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "हॉकी स्टिक",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.14 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "stick",
-      "model": "realhockeystick",
-      "position": "0 0.95 -3.3",
-      "rotation": "-90 0 0",
-      "scale": "2 2 2",
-      "arrive": "pop",
-      "turn": {
-        "period": 10,
-        "swing": 32
-      }
-    },
-    {
-      "id": "wordHockey",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HOCKEY",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#00838f",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.525 2.73 -3.6"
-    },
-    {
-      "id": "hindiHockey",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "हॉकी",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0.525 2.14 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "hockeyBall",
-      "model": "realhockeyball",
-      "position": "1.05 0 -3",
-      "rotation": "0 0 0",
-      "scale": "6.94 6.94 6.94",
-      "arrive": "pop",
-      "turn": {
-        "period": 16
-      }
-    },
-    {
-      "id": "wordBasketball",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BASKETBALL",
-        "height": 0.42,
-        "depth": 0.13,
-        "drop": 3,
-        "color": "#e2600d",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.33 -3.6"
-    },
-    {
-      "id": "hindiBasketball",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बास्केटबॉल",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.74 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "basketball",
-      "model": "realbasketball",
-      "position": "0 0 -3.3",
-      "rotation": "0 0 0",
-      "scale": "3.96 3.96 3.96",
-      "arrive": "pop",
-      "turn": {
-        "period": 16
-      }
-    },
-    {
-      "id": "wordHoop",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HOOP",
-        "height": 0.9,
-        "depth": 0.27,
-        "drop": 3,
-        "color": "#e2600d",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.95 4.08 -5.9"
-    },
-    {
-      "id": "hindiHoop",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बास्केट",
-        "height": 0.64,
-        "card": "#fff3b0"
-      },
-      "position": "0.95 3.28 -5.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "hoop",
-      "model": "realhoopstand",
-      "position": "0.95 0 -5.6",
-      "rotation": "0 0 0",
-      "scale": "0.91 0.91 0.91",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordTennisRacket",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RACKET",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#ad1457",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.73 -3.6"
-    },
-    {
-      "id": "hindiTennisRacket",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "रैकेट",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.14 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "tennisRacket",
-      "model": "realracket",
-      "position": "0 0.949 -3.3",
-      "rotation": "-90 0 0",
-      "scale": "2.75 2.75 2.75",
-      "arrive": "pop",
-      "turn": {
-        "period": 10,
-        "swing": 32
-      }
-    },
-    {
-      "id": "wordTennis",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TENNIS",
-        "height": 0.6,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#ad1457",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.525 2.73 -3.6"
-    },
-    {
-      "id": "hindiTennis",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "टेनिस",
-        "height": 0.46,
-        "card": "#fff3b0"
-      },
-      "position": "0.525 2.14 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "tennisBall",
-      "model": "realtennisball",
-      "position": "1.05 0 -3",
-      "rotation": "0 0 0",
-      "scale": "7.14 7.14 7.14",
-      "arrive": "pop",
-      "turn": {
-        "period": 16
-      }
+      "position": "0 0.28 -2.65"
     }
   ],
   "steps": [
@@ -599,12 +32,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s01.mp3",
       "show": [
-        "wordTitle1",
-        "hindiTitle",
-        "helloBat",
-        "helloFootball",
-        "helloBasketball",
-        "helloRacket"
+        "khelPlay"
       ]
     },
     {
@@ -617,9 +45,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s02.mp3",
       "show": [
-        "wordBat",
-        "hindiBat",
-        "bat"
+        "khelPlay"
       ]
     },
     {
@@ -632,11 +58,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s03.mp3",
       "show": [
-        "wordCricket",
-        "hindiCricket",
-        "bat",
-        "cricketBall",
-        "wicket"
+        "khelPlay"
       ]
     },
     {
@@ -649,9 +71,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s04.mp3",
       "show": [
-        "wordFootball",
-        "hindiFootball",
-        "football"
+        "khelPlay"
       ]
     },
     {
@@ -664,10 +84,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s05.mp3",
       "show": [
-        "wordGoal",
-        "hindiGoal",
-        "goal",
-        "football"
+        "khelPlay"
       ]
     },
     {
@@ -680,9 +97,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s06.mp3",
       "show": [
-        "wordRacket",
-        "hindiRacket",
-        "racket"
+        "khelPlay"
       ]
     },
     {
@@ -695,10 +110,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s07.mp3",
       "show": [
-        "wordBadminton",
-        "hindiBadminton",
-        "racket",
-        "shuttle"
+        "khelPlay"
       ]
     },
     {
@@ -711,10 +123,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s08.mp3",
       "show": [
-        "wordStick1",
-        "wordStick2",
-        "hindiStick",
-        "stick"
+        "khelPlay"
       ]
     },
     {
@@ -727,10 +136,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s09.mp3",
       "show": [
-        "wordHockey",
-        "hindiHockey",
-        "stick",
-        "hockeyBall"
+        "khelPlay"
       ]
     },
     {
@@ -743,9 +149,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s10.mp3",
       "show": [
-        "wordBasketball",
-        "hindiBasketball",
-        "basketball"
+        "khelPlay"
       ]
     },
     {
@@ -758,10 +162,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s11.mp3",
       "show": [
-        "wordHoop",
-        "hindiHoop",
-        "hoop",
-        "basketball"
+        "khelPlay"
       ]
     },
     {
@@ -774,9 +175,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s12.mp3",
       "show": [
-        "wordTennisRacket",
-        "hindiTennisRacket",
-        "tennisRacket"
+        "khelPlay"
       ]
     },
     {
@@ -789,10 +188,7 @@
       },
       "audio": "gk-lkg-sports-equipment-s13.mp3",
       "show": [
-        "wordTennis",
-        "hindiTennis",
-        "tennisRacket",
-        "tennisBall"
+        "khelPlay"
       ]
     }
   ]

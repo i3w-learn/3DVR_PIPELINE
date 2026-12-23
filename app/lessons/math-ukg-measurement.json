@@ -1,222 +1,118 @@
 {
   "id": "math-ukg-measurement",
   "template": "identify",
-  "stage": "naapbazaar",
-  "notes": "Measurement, on the paved front of a market row (app/stages/naapbazaar.json): measuring and counting, not comparing. \"Hello kids!\": a girl, a boy and Didi wave. Then: the girl measures a low table with hand spans, one, two, three, four, five, a pink mark and a number coming up at each span; the boy walks a durrie, one, two … six, an orange footprint and a number at each step; Didi lays a metre ruler along the carpenter's plank and runs her finger from 0 to 100, and \"1 metre\" comes up; Didi puts a melon on one pan of a hanging balance, with a feather on the other, and the melon's side goes down; then she puts apples on the feather's pan one by one, one, two, three, four, until the beam is level; the girl fills a jug cup by cup, one, two, three, four, the water rising to a mark for each; and all three wave goodbye. The name of each hangs over its part of the row in solid letters, with its Hindi on a card under it. What the people do on each step is `acts` in app/stages/naapbazaar.json (\"hello span steps ruler balance weigh cups bye\"); they are app/src/builders/naaplife.js, and WHEN each count lands is `BEAT` in app/src/builders/naap-plan.js. Covers the sheet's UKG Maths \"Measurement\". Words, layout and the place come from tools/build/measurement.js: change them there.",
-  "budget": {
-    "distinctProps": 14,
-    "why": "Thirteen different models stand round the market row (the kirana, three kinds of shop and house, a yard wall, a neem, a street light, a bicycle, a pot, a plant, the jute mat and the basket) where a place is allowed four: a market row is known by its shops. The heaviest are the basket (9,500 triangles) and the neem (9,200). Not in the checker's sum, because they are built and not placed: the three people (about 6,000 triangles each), the table, plank, counter and balance (one mesh), the jug, cups and ruler, and the melon, feather and four apples (about 11,000 together)."
-  },
+  "stage": "naapmanch",
+  "notes": "Measurement as a small play on a plain page (app/stages/naapmanch.json): measuring is something a child DOES, so one built girl does all of it on one low stand, and each number counted is one thing seen. The three questions come in small (plank and ruler, balance, jug and cup); her spread hand goes five times along the front of a table that is exactly five spans long; she walks heel to toe along a mat of exactly six feet; her mother's hand needs three spans where hers needs five, so a ruler is laid along a plank that it fits end to end; a melon sinks one pan of a balance and a feather rides up on the other; four apples bring the beam level; four cups fill a clear jug mark by mark; and the three questions are lit again, one by one. The plank and ruler are drawn larger than a metre, as everything here is drawn larger than life, so that they can be read. The English names and all the numbers are drawn by the play, because they come at a different second in each language (`CUES` in app/src/builders/naapkhel.js, read off the pauses in the clips); the Hindi cards are objects here. The words are what the lesson has always said, so the clips are the old ones. Covers the sheet's UKG Maths \"Measurement\". Words and layout come from tools/build/measurement.js: change them there.",
   "objects": [
     {
-      "id": "wordHello",
-      "build": "letter3d",
+      "id": "naapPlay",
+      "build": "naapkhel",
       "contact": false,
-      "castShadow": false,
+      "position": "0 0 0",
       "params": {
-        "char": "MEASURE",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.45 -4.6"
+        "acts": "hello span steps ruler balance weigh cups bye",
+        "names": "MEASURE|SPAN|STEPS|RULER|BALANCE|WEIGH|CUPS|MEASURE",
+        "sign": "-1.05 2.31 -2.35",
+        "letters": 0.19
+      }
     },
     {
       "id": "hindiHello",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
+      "arrive": "pop",
       "params": {
         "char": "नापना",
-        "height": 0.36,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "width": 0.46,
+        "card": "#fffdf5"
       },
-      "position": "0 1.97 -4.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSpan",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SPAN",
-        "height": 0.34,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#d6336c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.3 1.95 -3.1"
+      "position": "-1.05 2.07 -2.35"
     },
     {
       "id": "hindiSpan",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
+      "arrive": "pop",
       "params": {
         "char": "बित्ता",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "width": 0.46,
+        "card": "#fffdf5"
       },
-      "position": "-1.3 1.58 -3.1",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSteps",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "STEPS",
-        "height": 0.4,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.3 -3.9"
+      "position": "-1.05 2.07 -2.35"
     },
     {
       "id": "hindiSteps",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
+      "arrive": "pop",
       "params": {
         "char": "कदम",
-        "height": 0.32,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "width": 0.37,
+        "card": "#fffdf5"
       },
-      "position": "0 1.88 -3.9",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordRuler",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RULER",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.4 -4.6"
+      "position": "-1.05 2.07 -2.35"
     },
     {
       "id": "hindiRuler",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
+      "arrive": "pop",
       "params": {
         "char": "स्केल",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "width": 0.37,
+        "card": "#fffdf5"
       },
-      "position": "0 1.95 -4.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBalance",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BALANCE",
-        "height": 0.22,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#0f7f86",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "2.38 2.75 -2.95"
+      "position": "-1.05 2.07 -2.35"
     },
     {
       "id": "hindiBalance",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
+      "arrive": "pop",
       "params": {
         "char": "तराज़ू",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "width": 0.42,
+        "card": "#fffdf5"
       },
-      "position": "2.38 2.38 -2.95",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordWeigh",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WEIGH",
-        "height": 0.3,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#2b8a3e",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "2.38 2.75 -2.95"
+      "position": "-1.05 2.07 -2.35"
     },
     {
       "id": "hindiWeigh",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
+      "arrive": "pop",
       "params": {
         "char": "तौलना",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "width": 0.46,
+        "card": "#fffdf5"
       },
-      "position": "2.38 2.38 -2.95",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordCups",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CUPS",
-        "height": 0.34,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#7048e8",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.3 1.95 -3.1"
+      "position": "-1.05 2.07 -2.35"
     },
     {
       "id": "hindiCups",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
+      "arrive": "pop",
       "params": {
         "char": "कप",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "width": 0.32,
+        "card": "#fffdf5"
       },
-      "position": "-1.3 1.58 -3.1",
-      "arrive": "pop"
+      "position": "-1.05 2.07 -2.35"
     }
   ],
   "steps": [
@@ -230,7 +126,7 @@
       },
       "audio": "math-ukg-measurement-s01.mp3",
       "show": [
-        "wordHello",
+        "naapPlay",
         "hindiHello"
       ]
     },
@@ -244,7 +140,7 @@
       },
       "audio": "math-ukg-measurement-s02.mp3",
       "show": [
-        "wordSpan",
+        "naapPlay",
         "hindiSpan"
       ]
     },
@@ -258,7 +154,7 @@
       },
       "audio": "math-ukg-measurement-s03.mp3",
       "show": [
-        "wordSteps",
+        "naapPlay",
         "hindiSteps"
       ]
     },
@@ -272,7 +168,7 @@
       },
       "audio": "math-ukg-measurement-s04.mp3",
       "show": [
-        "wordRuler",
+        "naapPlay",
         "hindiRuler"
       ]
     },
@@ -286,7 +182,7 @@
       },
       "audio": "math-ukg-measurement-s05.mp3",
       "show": [
-        "wordBalance",
+        "naapPlay",
         "hindiBalance"
       ]
     },
@@ -300,7 +196,7 @@
       },
       "audio": "math-ukg-measurement-s06.mp3",
       "show": [
-        "wordWeigh",
+        "naapPlay",
         "hindiWeigh"
       ]
     },
@@ -314,7 +210,7 @@
       },
       "audio": "math-ukg-measurement-s07.mp3",
       "show": [
-        "wordCups",
+        "naapPlay",
         "hindiCups"
       ]
     },
@@ -328,7 +224,7 @@
       },
       "audio": "math-ukg-measurement-s08.mp3",
       "show": [
-        "wordHello",
+        "naapPlay",
         "hindiHello"
       ]
     }

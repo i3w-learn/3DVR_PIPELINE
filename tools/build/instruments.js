@@ -1,243 +1,144 @@
 #!/usr/bin/env node
 /**
- * Lay the musical instruments lesson out at the bandstand in the park.
+ * Lay the musical instruments lesson out on its own plain page.
  *
- *   node tools/build/instruments.js     rewrites app/lessons/hin-nur-vadya-yantra.json
+ *   node tools/build/instruments.js     rewrites app/stages/vadyamanch.json
+ *                                       and app/lessons/hin-nur-vadya-yantra.json
  *
- * The lesson is a music teacher showing the instruments before the evening's
- * music: "Hello kids!", then ONE instrument on the rug, alone, with its name
- * in the air over it, and the voice says what it is and one thing about it.
- * Nine instruments, ten steps. There is no board: the place is a real park
- * (app/stages/musicpark.json), and the instrument is the thing to look at.
+ * A small boy on a low round stand plays nine instruments, one a step, and a
+ * little bird listens. "Hello kids!": he walks in and waves, and at "musical
+ * instruments" all nine peep up small in a row. Then each comes up BIG as
+ * its name is said, and he plays it just as the voice says it is played:
+ * "It is played with the hands", "It has many strings", "We press its keys".
  *
- * The lesson's words are written HERE, in English and Hindi (`say`), because
- * the layout and the words are one decision: a step exists for each
- * instrument that is named. Marathi and Odia come from raw/translations/, as
- * they do for every lesson. A clip is named after its step
- * (hin-nur-vadya-yantra-s07.mp3), so adding or moving a step means recording
- * again from that step on.
+ * The page is app/src/builders/studio.js. The stand, the boy, the bird, the
+ * nine instruments and all that they do are app/src/builders/vadyanatak.js
+ * (with vadya-baal.js and vadya-yantra.js); places, colours and the second
+ * each word is said in each language are vadya-plan.js, which this tool
+ * reads too. The lesson's own objects are only the names.
+ *
+ * The lesson's words are written HERE, in English and Hindi (`say`); Marathi
+ * and Odia come from raw/translations/, as they do for every lesson. The
+ * voice was recorded once: what is said, the clips, and how long each step
+ * lasts are as they were.
  *
  * The name in solid letters is the English one and the Hindi one is on the
- * card under it, as in the fruit market and on the farm: the solid-letter
- * font has the Hindi letters but none of the vowel signs that join on to
- * them, so it cannot write तबला.
+ * card under it: the solid-letter font has none of the vowel signs that join
+ * on to a Hindi letter, so it cannot write तबला.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { MUSIC_COLOURS, parkPlan } from '../../app/src/builders/music-plan.js';
+import { ACTS, PLACE, VADYA_COLOURS as INK } from '../../app/src/builders/vadya-plan.js';
 import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
-import { at, cap, shelfThing } from '../lib/shelf.js';
+import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
+import { at, cap } from '../lib/shelf.js';
 
 const LESSON = 'hin-nur-vadya-yantra';
+const STAGE = 'vadyamanch';
 
-/**
- * The nine instruments, in the order the lesson says them. The order is the
- * old lesson's, so a sentence that did not change is still said at the step
- * its clip is named after (tabla 2, flute 5, guitar 6, drum 7); the sitar
- * stands where the dholak was, because no good dholak could be found, and
- * the piano is new at the end. The colour of each name is in music-plan.js.
- *
- * `say` is the line the voice speaks while the instrument is the one thing on
- * the rug: its name, then one thing about how it is played or what a child
- * can see on it.
- *
- * `size` is how long the instrument's longest side is on the rug, in metres.
- * All are bigger than life, or a flute could not be seen from a school bench,
- * but the piano is still the biggest and the tabla is still small beside it.
- *
- * `tilt` tips an instrument up to face the child: the guitar lies on its
- * back and is stood right up; the harmonium and the piano have their keys on
- * top, above the eye of a child on a bench, and are tipped forward enough to
- * show them. `yaw` turns a long thing side on. `lean` lifts one end of a thing
- * that lies flat (the flute, which flat on the rug is a line). `upend` stands
- * a thing that lies on its back with its neck to one side up on its end,
- * face to the child (the violin).
- *
- * `turn` is how it moves once it has landed. A number is seconds for one
- * full turn. Most instruments have a face and a back that says nothing (the
- * back of a guitar is a board), so they rock from side to side instead and
- * the strings or keys never leave the child.
- */
-const ROCK = { period: 9, swing: 32 };
-const INSTRUMENTS = [
-  {
-    id: 'tabla', model: 'realtabla', word: 'TABLA', hindi: 'तबला', size: 1.2,
-    say: { en: 'This is the tabla. It is played with the hands.', hi: 'यह तबला है। इसे हाथों से बजाते हैं।' },
+/** The steps, in the order of ACTS: the name that comes up, and the line the voice speaks. */
+const STEPS = {
+  hello: {
+    word: 'MUSICAL INSTRUMENTS', hindi: 'वाद्य यंत्र', length: 6500,
+    say: { en: 'Hello kids! Today we will learn the names of musical instruments.', hi: 'नमस्ते बच्चो! आज हम वाद्य यंत्रों के नाम सीखेंगे।' },
   },
-  {
-    id: 'sitar', model: 'realsitar', word: 'SITAR', hindi: 'सितार', size: 1.9, turn: ROCK,
-    say: { en: 'This is the sitar. It has many strings.', hi: 'यह सितार है। इसमें बहुत सारे तार होते हैं।' },
-  },
-  {
-    id: 'harmonium', model: 'realharmonium', word: 'HARMONIUM', hindi: 'हारमोनियम', size: 1.6, tilt: 40, turn: ROCK,
-    say: { en: 'This is the harmonium. We press its keys to play.', hi: 'यह हारमोनियम है। इसकी पट्टियाँ दबाकर बजाते हैं।' },
-  },
-  {
-    id: 'flute', model: 'realbansuri', word: 'FLUTE', hindi: 'बाँसुरी', size: 1.9, lean: 32, turn: ROCK,
-    say: { en: 'This is the flute. We blow into it to play.', hi: 'यह बाँसुरी है। इसमें फूँक मारकर बजाते हैं।' },
-  },
-  {
-    id: 'guitar', model: 'realguitar', word: 'GUITAR', hindi: 'गिटार', size: 1.9, tilt: 90, turn: ROCK,
-    say: { en: 'This is the guitar. We pluck its strings.', hi: 'यह गिटार है। इसके तार छेड़कर बजाते हैं।' },
-  },
-  {
-    id: 'drum', model: 'realdhol', word: 'DRUM', hindi: 'ढोल', size: 1.45, yaw: 90,
-    say: { en: 'This is the drum. It is played with sticks.', hi: 'यह ढोल है। इसे डंडियों से बजाते हैं।' },
-  },
-  {
-    id: 'trumpet', model: 'realtrumpet', word: 'TRUMPET', hindi: 'तुरही', size: 1.8,
-    say: { en: 'This is the trumpet. It makes a loud sound.', hi: 'यह तुरही है। इसकी आवाज़ बहुत तेज़ होती है।' },
-  },
-  {
-    id: 'violin', model: 'realviolin', word: 'VIOLIN', hindi: 'वायलिन', size: 1.9, upend: true, turn: ROCK,
-    say: { en: 'This is the violin. It is played with a bow.', hi: 'यह वायलिन है। इसे गज से बजाते हैं।' },
-  },
-  {
-    id: 'piano', model: 'realpiano', word: 'PIANO', hindi: 'पियानो', size: 1.9, tilt: 12,
-    // A piano is a heavy thing: it is tipped only as far as shows the keys, and it rocks less than the rest.
-    turn: { period: 10, swing: 20 },
-    say: { en: 'This is the piano. It has black and white keys.', hi: 'यह पियानो है। इसमें काली और सफ़ेद पट्टियाँ होती हैं।' },
-  },
-];
-
-/**
- * The step that says hello: the lesson's title in the air, and five of the
- * lesson's own instruments set out on the rug under it, the way a band's
- * instruments wait before the players come. What the child is about to be
- * shown one by one is first seen together.
- *
- * `at` is where an instrument stands on the rug: metres right of the rug's
- * middle and metres towards the child. `size`, `tilt` and `yaw` are as above.
- */
-const HELLO = {
-  word: 'INSTRUMENTS', hindi: 'वाद्य यंत्र',
-  group: [
-    { id: 'Sitar', model: 'realsitar', size: 1.75, at: [-0.05, -0.45] },
-    { id: 'Tabla', model: 'realtabla', size: 0.75, at: [-0.85, -0.25] },
-    { id: 'Guitar', model: 'realguitar', size: 1.45, tilt: 90, at: [0.82, -0.4] },
-    { id: 'Trumpet', model: 'realtrumpet', size: 0.95, at: [-0.42, 0.45] },
-    { id: 'Drum', model: 'realdhol', size: 0.9, yaw: 90, at: [0.6, 0.42] },
-  ],
-  say: { en: 'Hello kids! Today we will learn the names of musical instruments.', hi: 'नमस्ते बच्चो! आज हम वाद्य यंत्रों के नाम सीखेंगे।' },
+  tabla: { word: 'TABLA', hindi: 'तबला', say: { en: 'This is the tabla. It is played with the hands.', hi: 'यह तबला है। इसे हाथों से बजाते हैं।' } },
+  sitar: { word: 'SITAR', hindi: 'सितार', say: { en: 'This is the sitar. It has many strings.', hi: 'यह सितार है। इसमें बहुत सारे तार होते हैं।' } },
+  harmonium: { word: 'HARMONIUM', hindi: 'हारमोनियम', say: { en: 'This is the harmonium. We press its keys to play.', hi: 'यह हारमोनियम है। इसकी पट्टियाँ दबाकर बजाते हैं।' } },
+  flute: { word: 'FLUTE', hindi: 'बाँसुरी', say: { en: 'This is the flute. We blow into it to play.', hi: 'यह बाँसुरी है। इसमें फूँक मारकर बजाते हैं।' } },
+  guitar: { word: 'GUITAR', hindi: 'गिटार', say: { en: 'This is the guitar. We pluck its strings.', hi: 'यह गिटार है। इसके तार छेड़कर बजाते हैं।' } },
+  drum: { word: 'DRUM', hindi: 'ढोल', say: { en: 'This is the drum. It is played with sticks.', hi: 'यह ढोल है। इसे डंडियों से बजाते हैं।' } },
+  trumpet: { word: 'TRUMPET', hindi: 'तुरही', say: { en: 'This is the trumpet. It makes a loud sound.', hi: 'यह तुरही है। इसकी आवाज़ बहुत तेज़ होती है।' } },
+  violin: { word: 'VIOLIN', hindi: 'वायलिन', say: { en: 'This is the violin. It is played with a bow.', hi: 'यह वायलिन है। इसे गज से बजाते हैं।' } },
+  piano: { word: 'PIANO', hindi: 'पियानो', say: { en: 'This is the piano. It has black and white keys.', hi: 'यह पियानो है। इसमें काली और सफ़ेद पट्टियाँ होती हैं।' } },
 };
+/** How long an instrument's step stays up, in milliseconds. */
+const LENGTH = 7500;
 
-/** Seconds an instrument takes to turn once round on the rug: slow enough to look at, quick enough that a step shows its back. */
-const TURN = 12;
-
-/** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
-const LENGTH = { hello: 6500, instrument: 7500 };
-
-/**
- * The checker adds up every model the lesson places, and twice over because
- * the place has sun shadows. This lesson places nine instruments and five
- * more for the hello step, and shows one. The park also needs more models
- * than the checker allows a place: see `why`.
- */
-const BUDGET = {
-  triangles: 330000,
-  drawCalls: 150,
-  distinctProps: 8,
-  why:
-    'All nine instruments and the five of the hello step are placed, but a step shows one of them; the checker counts them all at once, and twice over because the park has sun shadows. ' +
-    'Eight models stand in the park (wooden platform, rug, bandstand, loudspeaker, microphone stand, bench, plastic chair, mango tree) where a place is allowed four: ' +
-    'a place for music that is only grass is a field, and it is these few things that say a concert is about to begin. All eight are small, under 2.5 MB together.',
-};
-
-const plan = parkPlan();
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
+const r3 = (v) => Number(v.toFixed(3));
 const font = await loadFont();
 const tables = await loadTables();
+const { word: WORD, hindi: HINDI } = PLACE;
 
-/**
- * A name in the air over the rug: the word in solid letters, and its Hindi
- * on a card under it. The letters are thick and solid; they drop in from
- * above and then bob a little in the air, as the letters on the letter beach do.
- */
-function sign(key, word, hindi, color) {
-  return [
+/* ------------------------------------------------------------ the place -- */
+
+const stage = {
+  id: STAGE,
+  _comment:
+    'The musical instruments lesson: one plain warm page with one low round stand on it, close to the child, and a pale round of light behind. ' +
+    'The stand, the boy who plays, the bird who listens, the nine instruments and what happens on each step are `vadyanatak` (app/src/builders/vadyanatak.js). ' +
+    'WRITTEN BY tools/build/instruments.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.6, _comment: 'Kept only for its light: the page hides it.' },
+  sun: { position: '-4 9 8', color: '#fff4e2', intensity: 1.7, _comment: 'To the left of the child and behind them, so the front of everything is in the light.' },
+  light: { sky: '#fff7ec', ground: '#ffd9b4', intensity: 0.5 },
+  shadows: true,
+  shadow: { extent: 6, mapSize: 2048, centre: '0 0.4 -2.4', contact: 0.3 },
+  start: { position: at(0, PLACE.eye, 0), facing: 0 },
+  props: [
     {
-      id: `word${key}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char: word, height: letterHeight(font, word, plan.word.most, plan.word.widest), depth: 0.24, drop: 3, color, float: true, shadow: false, spacing: SPACING },
-      position: at(plan.stand.x, plan.word.y, plan.word.z),
+      build: 'studio', position: '0 0 0', contact: false, castShadow: false,
+      params: { color: INK.page, floor: 0.1 },
+      _comment: 'The page: one warm colour all round, overhead and underfoot.',
     },
+    { build: 'vadyanatak', position: '0 0 0', contact: false, _comment: 'The stand, the boy, the bird, the instruments and the play.' },
+  ],
+};
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
+
+/* ----------------------------------------------------------- the lesson -- */
+
+/** How wide a word is in letters as tall as every name's. */
+const wide = (text) => WORD.letter / letterHeight(font, text, Infinity, 1);
+/** The space between two words, which the solid letters have no letter for. */
+const GAP = WORD.letter * 0.5;
+
+/** A name: solid letters, and its Hindi on a card under them. Always in the same place and the same size. */
+function sign(key, text, hindi) {
+  const words = text.split(' ');
+  let left = -(words.reduce((sum, one) => sum + wide(one), 0) + GAP * (words.length - 1)) / 2;
+  const letters = words.map((one, i) => {
+    const x = left + wide(one) / 2;
+    left += wide(one) + GAP;
+    return {
+      id: `word${key}${i ? 'Two' : ''}`, build: 'letter3d', contact: false, castShadow: false,
+      params: { char: one, height: WORD.letter, depth: 0.045, drop: 0, color: INK.word, float: false, shadow: false, spacing: SPACING },
+      position: at(r3(x), WORD.foot, WORD.z),
+    };
+  });
+  return [
+    ...letters,
     {
       id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-      params: { char: hindi, height: plan.hindi.height, card: '#fff3b0' },
-      position: at(plan.stand.x, plan.hindi.y, plan.hindi.z),
-      arrive: 'pop',
+      // A space at each end, so nothing clips the edge of a letter.
+      params: { char: ` ${hindi} `, height: HINDI.box, bare: true, ink: INK.hindi },
+      position: at(0, HINDI.foot, HINDI.z),
     },
   ];
 }
 
-/** How a thing comes to the rug: it drops from a little way up, so the eye is on the rug when it lands. */
-const FALL = { how: 'fall', from: 1.6, duration: 0.8 };
-
 const file = lessonFile(LESSON);
 const old = JSON.parse(await fs.readFile(file, 'utf8'));
-
-/** The scale that fits a thing `wide` by `tall` by `deep` as it stands into `size` metres, in the twentieths the lesson files use. */
-const fitted = (size, wide, tall, deep) => Math.floor(Math.min(size / wide, size / tall, plan.deep / deep) * 20) / 20;
-
-/** One thing stood on the rug at `right` and `near` of its middle, `size` metres along its longest side and no deeper than the rug has room for. */
-function onRug(id, thing, right = 0, near = 0) {
-  const [x, top, z] = [plan.stand.x + right, plan.stand.top, plan.stand.z + near];
-  const size = library[thing.model];
-  if (!size) throw new Error(`${thing.model} is not in the library`);
-
-  if (thing.lean) {
-    // One end lifted: turned about the line of sight, and raised by what the other end swings below the rug.
-    const a = (thing.lean * Math.PI) / 180;
-    const k = fitted(thing.size, size.width * Math.cos(a) + size.height * Math.sin(a), size.width * Math.sin(a) + size.height * Math.cos(a), size.depth);
-    return {
-      id, model: thing.model, position: at(x, top + (size.width / 2) * Math.sin(a) * k, z), scale: at(k, k, k),
-      rotation: `0 0 ${thing.lean}`, contact: false, arrive: FALL,
-    };
-  }
-  if (thing.upend) {
-    // Stood on its end: its length becomes its height, and what was its top faces the child.
-    const k = fitted(thing.size, size.depth, size.width, size.height);
-    return {
-      id, model: thing.model, position: at(x, top + (size.width / 2) * k, z), scale: at(k, k, k),
-      rotation: '0 -90 -90', contact: false, arrive: FALL,
-    };
-  }
-  const fit = { width: thing.size, height: thing.size, depth: plan.deep };
-  const { ring, ...stood } = shelfThing(library, id, thing, x, top, z, fit);
-  return { ...stood, arrive: FALL };
-}
-
-// The hello step's instruments stand still: five things turning at once is a fairground, not a band's corner.
-const group = HELLO.group.map((thing) => onRug(`hello${thing.id}`, thing, ...thing.at));
-const objects = [...sign('Hello', HELLO.word, HELLO.hindi, MUSIC_COLOURS.hello), ...group];
 const { steps, add: step } = stepsFor(LESSON, tables, old);
-
-// "Hello kids!": the title, and a few instruments to say what the word means.
-step(HELLO.say, LENGTH.hello, { show: ['wordHello', 'hindiHello', ...group.map((thing) => thing.id)] });
-
-for (const instrument of INSTRUMENTS) {
-  const name = cap(instrument.id);
-  objects.push(...sign(name, instrument.word, instrument.hindi, MUSIC_COLOURS[instrument.id]));
-  // Once it has landed it turns or rocks slowly: this is 3D, and the light sliding over it says it is a solid thing.
-  objects.push({ ...onRug(instrument.id, instrument), turn: instrument.turn ?? TURN });
-
-  // "This is the tabla. It is played with the hands.": the one instrument, and its name over it.
-  step(instrument.say, LENGTH.instrument, { show: [`word${name}`, `hindi${name}`, instrument.id] });
+const objects = [];
+for (const act of ACTS) {
+  const { word, hindi, say, length = LENGTH } = STEPS[act];
+  const names = sign(cap(act), word, hindi);
+  objects.push(...names);
+  step(say, length, { show: names.map((one) => one.id) });
 }
 
 const lesson = {
   id: old.id,
   template: 'identify',
-  stage: 'musicpark',
+  stage: STAGE,
   notes:
-    'Nine musical instruments at the bandstand in the park, one at a time, the way a music teacher shows them before the music starts. ' +
-    '"Hello kids!" first, over five instruments set out on the rug. Then each instrument alone on the rug on the low wooden platform, with its name in the air over it in solid letters and in Hindi, ' +
-    'while the voice names it and says one thing about it ("This is the tabla. It is played with the hands."). ' +
-    'All are bigger than life so they can be seen from a bench, but the piano is still the biggest. ' +
-    'Words and layout both come from `node tools/build/instruments.js`: change them there.',
-  budget: BUDGET,
+    'Nine musical instruments, one a step, played by one small boy on a low round stand on a plain warm page, with a little bird listening. ' +
+    '"Hello kids!": he walks in and waves, and at "musical instruments" all nine peep up small in a row. Then each comes up big as its name is said, with the name over it in solid letters and in Hindi, and he plays it as the voice says: ' +
+    'hands tap the two skins of the tabla; light runs over the sitar\'s many strings; a finger presses the harmonium\'s keys while the other hand works the bellows; he blows into the flute; plucks the guitar string by string; beats the drum with two sticks; blows the trumpet so loud that the bird hops back and then laughs; draws the bow over the violin; and on the piano the black keys light, then the white, and his fingers walk along them. ' +
+    'No instrument is heard, only the voice: there is no recording of them in the library. ' +
+    'The play is `vadyanatak` in the place (app/src/builders/vadyanatak.js); the lesson\'s own objects are only the names. Words and layout come from `node tools/build/instruments.js`: change them there.',
   objects,
   steps,
 };

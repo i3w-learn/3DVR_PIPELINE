@@ -1,95 +1,58 @@
 #!/usr/bin/env node
 /**
- * Lay the days of the week and the months of the year out on the park lawn.
+ * The months of the year as one big toy tear-off calendar that a child turns.
  *
- *   node tools/build/calendar.js     rewrites app/lessons/eng-lkg-days-week.json
- *                                    and app/lessons/eng-lkg-months-year.json
+ *   node tools/build/calendar.js     rewrites app/lessons/eng-lkg-months-year.json
+ *                                    and app/stages/yearstudio.json
  *
- * A day and a month are not things a child can be shown. What can be shown
- * is that there are seven of the one and twelve of the other, and that they
- * come in an order. So each lesson stands a row of real things across the
- * lawn of the park (app/stages/sizepark.json), left to right, one more with
- * every step:
+ * ## What was wrong
  *
- *   the week   seven balloons, each tied to a name board (Mon, Tue …)
- *   the year   twelve flags on poles, each with a name board (Jan, Feb …)
+ * Twelve small flags went up in a row across a park lawn six metres off, with
+ * the month's name nine metres off in the sky over them. The park was the
+ * picture; the flags were a finger tall, their boards could not be read, a
+ * yellow hoop lay round each pole, and nothing said what a month is.
  *
- * and the name being said hangs in the sky over the row in solid letters,
- * big, in the colour of its balloon or its flag, with the Hindi on a card
- * under it. A day that has been said keeps its balloon and its small board;
- * only the big name moves on. At the end the whole row stands under the
- * title: "that is the whole week".
+ * ## What it is now
  *
- * The old lessons stood name cards on posts in a ring on bare ground. The
- * sentences are the ones those lessons had, word for word, so their voice
- * is kept; only "Hello kids!" is new.
+ * One plain page and one low white stand (app/stages/yearstudio.json). On it
+ * a calendar as tall as the child can reach, its page showing the month's
+ * number and its name in Hindi, with the English name in solid letters over
+ * it. At every "then" the child beside it turns the page up and over. The
+ * page that was turned flies small to a row along the front of the stand, so
+ * the year so far stands there in order. The colour of the whole page and the
+ * child's clothes are the season's, as in most of India: nobody names it, it
+ * is only seen. All of that is app/src/builders/yearcalendar.js, which also
+ * holds the moments at which each of the four languages says its words.
  *
- * The words are written HERE, in English and Hindi (`say`); Marathi and Odia
- * come from raw/translations/. A clip is named after its step
- * (eng-lkg-days-week-s03.mp3).
+ * The days of the week are the sister lesson: tools/build/weektrain.js.
+ *
+ * ## The words
+ *
+ * The sentences are the ones the lesson has always said, word for word and in
+ * the same order, so every clip still belongs to its step, and no step is
+ * shorter than it was. They are written HERE in English and Hindi (`say`);
+ * Marathi and Odia come from raw/translations/. A clip is named after its
+ * step (eng-lkg-months-year-s03.mp3).
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
+import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
-/** The card a Hindi word is written on, the same pale yellow as everywhere; and a name board's own off-white. */
-const CARD = '#fff3b0';
-const BOARD = '#fdf6e6';
-
-/**
- * `count` places in a straight row across the lawn, left to right, `gap`
- * metres apart, `z` metres out.
- *
- * Straight, and not curved round the child: the sun is low on the left and
- * a little behind, so every shadow falls to the right and away. In a curved
- * row each thing on the left half stands a little behind the one before it,
- * which is where that one's shadow lies, and the name boards there were
- * grey. In a straight row every shadow falls behind the row, on the grass.
- */
-const places = (count, gap, z) => Array.from({ length: count }, (_, i) => ({ x: (i - (count - 1) / 2) * gap, z }));
-
-const WEEK = {
-  id: 'eng-lkg-days-week',
-  hello: { en: 'Hello kids! Today we will learn the days of the week.', hi: 'नमस्ते बच्चो! आज हम हफ़्ते के दिनों के नाम सीखेंगे।' },
-  whole: { en: 'Monday to Sunday — that is the whole week.', hi: 'सोमवार से रविवार — पूरा हफ़्ता।' },
-  title: { words: ['THE', 'WEEK'], hindi: 'हफ़्ते के सात दिन', colors: ['#cf1414', '#1557d6'] },
-  /** The row: the room each balloon has, how far off the row stands, and the name in the sky over it. */
-  row: { gap: 1.45, z: -5.0 },
-  sky: { y: 4.0, z: -7.3, most: 0.86, widest: 6.2, card: { y: 3.18, height: 0.62 } },
-  length: { hello: 7000, first: 7000, next: 5000, whole: 7000 },
-  /**
-   * Seven balloons, a colour each, in the order of the rainbow as near as
-   * seven strong colours come to it. No yellow: the name in the sky is
-   * written in the balloon's colour, and yellow letters are lost in a sky.
-   */
-  items: [
-    { key: 'mon', short: 'Mon', name: 'MONDAY', hindi: 'सोमवार', color: '#cf1414', model: 'realredballoon', say: { en: 'There are seven days in a week. The first is Monday.', hi: 'हफ़्ते में सात दिन होते हैं। पहला दिन सोमवार।' } },
-    { key: 'tue', short: 'Tue', name: 'TUESDAY', hindi: 'मंगलवार', color: '#e25a00', model: 'realorangeballoon', say: { en: 'After Monday comes Tuesday.', hi: 'मंगलवार।' } },
-    { key: 'wed', short: 'Wed', name: 'WEDNESDAY', hindi: 'बुधवार', color: '#0f8a32', model: 'realgreenballoon', say: { en: 'After Tuesday comes Wednesday.', hi: 'बुधवार।' } },
-    { key: 'thu', short: 'Thu', name: 'THURSDAY', hindi: 'गुरुवार', color: '#00838a', model: 'realtealballoon', say: { en: 'After Wednesday comes Thursday.', hi: 'गुरुवार।' } },
-    { key: 'fri', short: 'Fri', name: 'FRIDAY', hindi: 'शुक्रवार', color: '#1557d6', model: 'realblueballoon', say: { en: 'After Thursday comes Friday.', hi: 'शुक्रवार।' } },
-    { key: 'sat', short: 'Sat', name: 'SATURDAY', hindi: 'शनिवार', color: '#7b2fbe', model: 'realpurpleballoon', say: { en: 'After Friday comes Saturday.', hi: 'शनिवार।' } },
-    { key: 'sun', short: 'Sun', name: 'SUNDAY', hindi: 'रविवार', color: '#d6156f', model: 'realpinkballoon', say: { en: 'After Saturday comes Sunday.', hi: 'रविवार।' } },
-  ],
-  notes:
-    'The days of the week on the park lawn. "Hello kids!" first, under the title. Then one day a step: a balloon tied to a small name board (Mon, Tue …) pops up in its place in a row across the lawn, ' +
-    'and the day\'s whole name hangs in the sky over the row in solid letters the colour of its balloon, with the Hindi on a card under it. A day that has been said keeps its balloon, so the row grows from left to right; ' +
-    'at the end all seven stand under the title. The sentences are the old lesson\'s, word for word. Words and layout both come from tools/build/calendar.js: change them there.',
-};
+const STAGE = 'yearstudio';
 
 const YEAR = {
   id: 'eng-lkg-months-year',
   hello: { en: 'Hello kids! Today we will learn the months of the year.', hi: 'नमस्ते बच्चो! आज हम साल के महीनों के नाम सीखेंगे।' },
   whole: { en: 'January to December — that is the whole year.', hi: 'जनवरी से दिसंबर — पूरा साल।' },
-  title: { words: ['THE', 'YEAR'], hindi: 'साल के बारह महीने', colors: ['#cf1414', '#1557d6'] },
-  row: { gap: 1.05, z: -6.0 },
-  sky: { y: 4.9, z: -9.3, most: 0.95, widest: 6.8, card: { y: 4.06, height: 0.66 } },
+  /** The word over the calendar at the hello (its Hindi is on the calendar's cover) and at the end (its Hindi is on a card under it). */
+  title: { word: 'MONTHS', hindi: 'महीने', color: '#1557d6' },
+  end: { word: 'YEAR', hindi: 'पूरा साल', color: '#1557d6' },
   length: { hello: 7000, first: 7000, next: 4500, whole: 7000 },
-  /** Twelve flags, the colours going round from red to pink as the year goes round. */
+  /** The twelve, each a colour of its own, going round from red to pink as the year goes round. */
   items: [
     { key: 'jan', short: 'Jan', name: 'JANUARY', hindi: 'जनवरी', color: '#cf1414', say: { en: 'There are twelve months in a year. The first is January.', hi: 'साल में बारह महीने होते हैं। पहला महीना जनवरी।' } },
     { key: 'feb', short: 'Feb', name: 'FEBRUARY', hindi: 'फ़रवरी', color: '#e25a00', say: { en: 'Then February.', hi: 'फ़रवरी।' } },
@@ -104,144 +67,83 @@ const YEAR = {
     { key: 'nov', short: 'Nov', name: 'NOVEMBER', hindi: 'नवंबर', color: '#b0179b', say: { en: 'Then November.', hi: 'नवंबर।' } },
     { key: 'dec', short: 'Dec', name: 'DECEMBER', hindi: 'दिसंबर', color: '#d6156f', say: { en: 'Then December.', hi: 'दिसंबर।' } },
   ],
-  notes:
-    'The months of the year on the park lawn. "Hello kids!" first, under the title. Then one month a step: a flag on a pole goes up in its place in a row across the lawn, with a small name board on its pole (Jan, Feb …), ' +
-    'and the month\'s whole name hangs in the sky over the row in solid letters the colour of its flag, with the Hindi on a card under it. A month that has been said keeps its flag, so the row grows from left to right; ' +
-    'at the end all twelve stand under the title. The sentences are the old lesson\'s, word for word. Words and layout both come from tools/build/calendar.js: change them there.',
 };
 
-/**
- * One day of the week on the lawn: a name board on a post, and a balloon
- * tied to the top of it. The balloon is a party balloon three times the size
- * of a real one, so that seven of them can be told apart across a lawn.
- */
-const BALLOON = { tall: 1.25, post: 0.8, board: 0.52 };
+/** The child's eyes are 1.25 m up. The names stand on one line, a little in front of the calendar so that a page passes behind them. */
+const EYE = 1.25;
+const SIGN = { x: 0.16, y: 2.18, z: -2.12, most: 0.27, widest: 2.4 };
 
-function day(library, item, spot) {
-  const size = library[item.model];
-  if (!size) throw new Error(`${item.model} is not in the library`);
-  const grown = Math.round((BALLOON.tall / size.height) * 100) / 100;
-  return [
-    {
-      id: item.key, build: 'glyph',
-      params: { char: item.short, height: BALLOON.board, card: BOARD, post: BALLOON.post },
-      position: at(spot.x, 0, spot.z),
-      arrive: 'pop',
-    },
-    {
-      // Its knot sits on the top edge of the board, where its string is tied.
-      id: `${item.key}Balloon`, model: item.model, contact: false,
-      position: at(spot.x, BALLOON.post + BALLOON.board - 0.03, spot.z),
-      scale: at(grown, grown, grown),
-      arrive: 'pop',
-    },
-  ];
-}
-
-/** One month of the year on the lawn: a flag on a pole, and a name board fixed to the pole at a child's height. */
-const FLAG = { height: 2.8, width: 0.92, drop: 0.7, board: 0.45, boardFoot: 0.98 };
-
-function month(_library, item, spot) {
-  return [
-    {
-      id: item.key, build: 'pennant',
-      params: { height: FLAG.height, width: FLAG.width, drop: FLAG.drop, color: item.color },
-      position: at(spot.x, 0, spot.z),
-      arrive: 'pop',
-    },
-    {
-      // On the child's side of the pole, a hand's width off it.
-      id: `${item.key}Board`, build: 'glyph', contact: false,
-      params: { char: item.short, height: FLAG.board, card: BOARD },
-      position: at(spot.x, FLAG.boardFoot, spot.z + 0.07),
-      arrive: 'pop',
-    },
-  ];
-}
-
-/**
- * The park's own budget (see tools/build/bigsmall.js), with room for a row
- * of name boards: each board and each name in the sky is a draw call or two.
- */
-const BUDGET = {
-  triangles: 330000,
-  drawCalls: 210,
-  distinctProps: 8,
-  why:
-    'The checker counts everything the lesson places at once, and twice over because the park has sun shadows; a step shows the row so far and one name in the sky. ' +
-    'Every day or month has a small name board and its own big name with a Hindi card, and each of those is a draw call or two: that is what takes the count past the park\'s usual 150. They are words on cards, a few triangles each. ' +
-    'Eight models stand in the park (mango tree, big old tree, bench, fence, park shelter, sunflower, marigold, daisies) where a place is allowed four: a park that is one kind of tree on bare grass is a field.',
-};
-
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 const font = await loadFont();
 const tables = await loadTables();
+const file = lessonFile(YEAR.id);
+const old = JSON.parse(await fs.readFile(file, 'utf8'));
 
-for (const [spec, one] of [[WEEK, day], [YEAR, month]]) {
-  const file = lessonFile(spec.id);
-  const old = JSON.parse(await fs.readFile(file, 'utf8'));
-  const { steps, add: step } = stepsFor(spec.id, tables, old);
-  const ids = (placed) => placed.map((thing) => thing.id);
+/** One letter height for all fourteen names: what lets the widest of them fit. */
+const names = [YEAR.title.word, YEAR.end.word, ...YEAR.items.map((item) => item.name)];
+const TALL = Math.min(...names.map((name) => letterHeight(font, name, SIGN.most, SIGN.widest)));
+/** Thin letters that hang still and face straight ahead; `yearcalendar` brings each in on its word. */
+const letters = (id, word, color, x = SIGN.x) => ({
+  id, build: 'letter3d', contact: false, castShadow: false,
+  params: { char: word, height: TALL, depth: 0.045, drop: 0, float: false, shadow: false, color, spacing: SPACING },
+  position: at(x, SIGN.y, SIGN.z),
+});
 
-  /** Solid letters in the sky over the row. */
-  const letters = (id, word, color, height, x, y) => ({
-    id, build: 'letter3d', contact: false, castShadow: false,
-    params: { char: word, height, depth: Math.round(height * 28) / 100, drop: 3, color, float: true, shadow: false, spacing: SPACING },
-    position: at(x, y, spec.sky.z),
-  });
-  const hindi = (id, word) => ({
-    id, build: 'glyph', contact: false, castShadow: false,
-    params: { char: word, height: spec.sky.card.height, card: CARD },
-    position: at(0, spec.sky.card.y, spec.sky.z + 0.15),
-    arrive: 'pop',
-  });
+const objects = [
+  letters('monthsWord', YEAR.title.word, YEAR.title.color),
+  ...YEAR.items.map((item) => letters(`${item.key}Name`, item.name, item.color)),
+  letters('yearWord', YEAR.end.word, YEAR.end.color, 0),
+];
 
-  // The title: its two words on one line, and the Hindi under them.
-  const wide = (word, height) => height / letterHeight(font, word, Infinity, 1);
-  const GAP = 0.6;
-  const widths = spec.title.words.map((word) => wide(word, spec.sky.most));
-  let left = -(widths.reduce((sum, w) => sum + w, 0) + GAP * (widths.length - 1)) / 2;
-  const heading = [
-    ...spec.title.words.map((word, i) => {
-      const middle = left + widths[i] / 2;
-      left += widths[i] + GAP;
-      return letters(`title${i + 1}`, word, spec.title.colors[i], spec.sky.most, middle, spec.sky.y);
-    }),
-    hindi('titleHindi', spec.title.hindi),
-  ];
+const { steps, add: step } = stepsFor(YEAR.id, tables, old);
+// "Hello kids!": the calendar hops in, shut.
+step(YEAR.hello, YEAR.length.hello, { show: ['monthsWord'] });
+// "There are twelve months …" and then one page a month.
+YEAR.items.forEach((item, i) => step(item.say, i === 0 ? YEAR.length.first : YEAR.length.next, { show: [`${item.key}Name`] }));
+// "January to December": the light runs along the row, and the twelve rise round the child.
+step(YEAR.whole, YEAR.length.whole, { show: ['yearWord'] });
 
-  // The row, left to right, and each one's own name for the sky.
-  const spots = places(spec.items.length, spec.row.gap, spec.row.z);
-  const row = spec.items.map((item, i) => one(library, item, spots[i]));
-  const names = spec.items.map((item) => [
-    letters(`${item.key}Name`, item.name, item.color, letterHeight(font, item.name, spec.sky.most, spec.sky.widest), 0, spec.sky.y),
-    hindi(`${item.key}Hindi`, item.hindi),
-  ]);
+// No step may be shorter than the lesson had it, or say anything else.
+steps.forEach((made, i) => {
+  if (made.duration < old.steps[i].duration || made.script.en !== old.steps[i].script.en || made.audio !== old.steps[i].audio) throw new Error(`${YEAR.id}: step ${i + 1} is not the step it was`);
+});
 
-  // "Hello kids!": the title over the open lawn.
-  step(spec.hello, spec.length.hello, { show: ids(heading) });
+const stage = {
+  id: STAGE,
+  _comment:
+    'The page the months of the year are taught on: one plain colour, which is the season\'s, and one low white stand with a big toy tear-off calendar and a child who turns it. ' +
+    '`yearcalendar` (app/src/builders/yearcalendar.js) draws all of it and plays the lesson a sentence a step. Written by tools/build/calendar.js: change it there and lay the lesson out again; do not edit this file.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.32, _comment: 'Kept only for its light: the plain page is all that is seen.' },
+  sun: { position: '-5 9 8', color: '#fff8ee', intensity: 1.2, _comment: 'To the left of the child and behind them: the calendar and the face beside it are in the light.' },
+  light: { sky: '#fffaf4', ground: '#f3e6d4', intensity: 0.7 },
+  shadows: true,
+  shadow: { extent: 6, mapSize: 2048, centre: at(0, 0, -2.4), contact: 0.26, _comment: 'The stand and what is on it.' },
+  start: { position: at(0, EYE, 0), facing: 0 },
+  props: [
+    { build: 'studio', position: at(0, 0, 0), contact: false, castShadow: false, params: { color: '#ffe9cc', radius: 45, floor: 0.1 } },
+    {
+      build: 'yearcalendar', position: at(0, 0, 0), contact: false,
+      params: {
+        hindi: YEAR.items.map((item) => item.hindi), short: YEAR.items.map((item) => item.short.toUpperCase()), colors: YEAR.items.map((item) => item.color),
+        cover: YEAR.title.hindi, whole: YEAR.end.hindi,
+        words: objects.map((thing) => thing.id), lengths: steps.map((one) => one.duration / 1000),
+      },
+    },
+  ],
+};
 
-  // One more each step: everything said so far stays, and the new one's name is in the sky.
-  spec.items.forEach((item, i) => {
-    step(item.say, i === 0 ? spec.length.first : spec.length.next, {
-      show: ids([...row.slice(0, i + 1).flat(), ...names[i]]),
-      highlight: item.key,
-    });
-  });
-
-  // The whole row under the title.
-  step(spec.whole, spec.length.whole, { show: ids([...row.flat(), ...heading]) });
-
-  const objects = [...heading, ...row.flat(), ...names.flat()];
-  const lesson = {
-    id: old.id,
-    template: 'identify',
-    stage: 'sizepark',
-    notes: spec.notes,
-    budget: BUDGET,
-    objects,
-    steps,
-  };
-  await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-  console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
-}
+const lesson = {
+  id: old.id,
+  template: 'identify',
+  stage: STAGE,
+  notes:
+    'The months of the year as one big toy tear-off calendar on a plain page, and a child beside it who turns it. "Hello kids!": the calendar hops in, shut, with 12 महीने on its cover. "There are twelve months": twelve coloured pages fan out and close, and the cover turns up to January. ' +
+    'Then a page a month: at "then" the child turns the page up and over; the month\'s number and its Hindi name are on the one under it, and its English name lands over the calendar as it is said. The turned page flies small to a row along the front of the stand, so the year so far is always there in order. ' +
+    'The page\'s colour and the child\'s clothes follow the season of most of India and are never named: cap and muffler, light shirt, sun hat, raincoat and umbrella, light sweater. ' +
+    'At the end a light runs along the row from January to December, and the twelve pages rise round the child, who jumps. The sentences are the old lesson\'s, word for word. ' +
+    'Words and layout come from tools/build/calendar.js, the play and its timing in each language from app/src/builders/yearcalendar.js.',
+  objects,
+  steps,
+};
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
+await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps, letters ${TALL.toFixed(3)} m`);

@@ -1,117 +1,940 @@
 {
   "id": "eng-lkg-transport-types",
   "template": "identify",
-  "stage": "lakeroad",
+  "stage": "transportpage",
   "next": "eng-lkg-transport-sort",
-  "notes": "The kinds of transport, on a road beside a lake. \"Hello kids!\" first, with the three places named where they are: ROAD on the road, WATER on the lake, SKY in the sky. Then each place in turn, and after it one thing at a time, alone, in the place it really goes: car, bus, bicycle and auto on the road and the train on the railway beside it; boat, ship and sailboat on the lake; aeroplane, helicopter and rocket in the sky. Each drives, sails or flies in, and its name is in the air with it in solid letters and in Hindi. It runs on into the touch game (eng-lkg-transport-sort). Laid out by tools/build/transport.js with tools/lib/lakeroad.js: change words and places there.",
-  "budget": {
-    "triangles": 290000,
-    "drawCalls": 130,
-    "distinctProps": 11,
-    "why": "The checker counts everything the lesson places at once, and the things on the road twice over for their sun shadows; a step shows one thing, or at most two. Eleven models stand in the place (street light, bus shelter, bench, jetty, cliff, lighthouse, palm, rocks, mango tree and two houses) where a place is allowed four: a road with nothing beside it is a strip of grey on a field, and the one place serves all three transport lessons. The eleven together are under 5 MB."
-  },
+  "notes": "The kinds of transport, on a plain page of one pale sky colour. One ribbon lies across the bottom of the picture and says where we are: a slice of ground with a road, the same with a railway for the train (a train is never shown on the road), a slice of water with waves, a bank of clouds. \"Hello kids!\" shows a short piece of each side by side, each named as the voice comes to it. \"These go on the road.\" brings the whole ribbon with its things rolling in to stand in a row; then one thing at a time comes in along it, stops in front of the child and turns a little towards them, and its name pops up in solid letters with the Hindi under it. The toys are library models painted and dressed by the `toyride` builder (app/src/builders/transportworlds.js): children at the windows, a rotor that turns, steam, oars. Because a builder fetches them the checker does not count their triangles: measured in the browser, the busiest step draws about 48,000 a frame (shadows included) in 55 calls. It runs on into the touch game (eng-lkg-transport-sort), which is still by the lake road. Laid out by tools/build/transport.js, which also writes the page (app/stages/transportpage.json): change words and places there.",
   "objects": [
     {
-      "id": "placeRoad",
+      "id": "land",
+      "build": "landslab",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 18,
+        "depth": 2.6,
+        "height": 0.5,
+        "top": "road",
+        "wide": 1.9
+      },
+      "position": "0 0 -3.1"
+    },
+    {
+      "id": "rails",
+      "build": "landslab",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 18,
+        "depth": 2.6,
+        "height": 0.5,
+        "top": "rail",
+        "wide": 0.9
+      },
+      "position": "0 0 -3.1"
+    },
+    {
+      "id": "water",
+      "build": "waterslab",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 18,
+        "depth": 2.6,
+        "height": 0.5,
+        "fish": 5
+      },
+      "position": "0 0 -3.1"
+    },
+    {
+      "id": "clouds",
+      "build": "cloudbank",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 18,
+        "depth": 2.6,
+        "height": 0.62
+      },
+      "position": "0 0 -3.1"
+    },
+    {
+      "id": "cloudLeft",
+      "build": "cloudpuff",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 2.4,
+        "drift": 0.3,
+        "every": 22,
+        "seed": 4
+      },
+      "position": "-6.3 2.5 -7"
+    },
+    {
+      "id": "cloudRight",
+      "build": "cloudpuff",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "size": 1.9,
+        "drift": 0.25,
+        "every": 17,
+        "seed": 9
+      },
+      "position": "6.6 3 -7"
+    },
+    {
+      "id": "helloLand",
+      "build": "landslab",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 1.7,
+        "depth": 1.3,
+        "height": 0.9,
+        "top": "road",
+        "wide": 0.84,
+        "seed": 5
+      },
+      "position": "-1.95 0 -3.4"
+    },
+    {
+      "id": "helloCar",
+      "position": "-1.95 0.988 -3.4",
+      "rotation": "0 80 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "car",
+        "paint": "LightBlue=#d11f1f;Windows=#cdeefc;Black=#2b2e34;Grey=#9aa1ab;Material.007=#eef1f4;Headlights=#fff4b8;TailLights=#ff7466",
+        "hide": "",
+        "extras": "[{\"kind\":\"face\",\"at\":[-0.86,1.17,0.3],\"r\":0.19,\"hair\":\"short\",\"skin\":\"#c98f5f\"},{\"kind\":\"face\",\"at\":[-0.86,1.17,-0.85],\"r\":0.19,\"hair\":\"pigtails\",\"skin\":\"#d8a273\"}]"
+      },
+      "scale": "0.31 0.31 0.31",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.95,
+              0.988,
+              -3.4
+            ],
+            "yaw": 80,
+            "size": 1
+          },
+          {
+            "t": 6,
+            "at": [
+              -1.95,
+              0.988,
+              -3.4
+            ],
+            "yaw": 80,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 6.25,
+            "at": [
+              -1.95,
+              0.988,
+              -3.4
+            ],
+            "yaw": 80,
+            "size": 1.16,
+            "stop": true
+          },
+          {
+            "t": 6.6,
+            "at": [
+              -1.95,
+              0.988,
+              -3.4
+            ],
+            "yaw": 80,
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordHelloRoad",
       "build": "letter3d",
       "contact": false,
-      "castShadow": true,
+      "castShadow": false,
       "params": {
         "char": "ROAD",
-        "height": 0.9,
-        "depth": 0.27,
-        "drop": 3,
-        "color": "#37474f",
-        "float": true,
+        "height": 0.3,
+        "depth": 0.042,
+        "drop": 0,
+        "color": "#e8590c",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-4.6 0.02 -5.2"
+      "position": "-1.95 2.549 -3.4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.95,
+              2.549,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 6,
+            "at": [
+              -1.95,
+              2.549,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 6.22,
+            "at": [
+              -1.95,
+              2.549,
+              -3.4
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 6.4,
+            "at": [
+              -1.95,
+              2.549,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "placeHindiRoad",
+      "id": "hindiHelloRoad",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "सड़क",
-        "height": 0.5,
-        "card": "#fff3b0"
+        "height": 0.22941176470588232,
+        "card": "#fffdf3"
       },
-      "position": "-4.6 1.172 -5.2",
-      "arrive": "pop"
+      "position": "-1.95 2.24 -3.4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.95,
+              2.24,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 6.25,
+            "at": [
+              -1.95,
+              2.24,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 6.47,
+            "at": [
+              -1.95,
+              2.24,
+              -3.4
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 6.65,
+            "at": [
+              -1.95,
+              2.24,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "placeWater",
+      "id": "helloWater",
+      "build": "waterslab",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 1.7,
+        "depth": 1.3,
+        "height": 0.9,
+        "fish": 2
+      },
+      "position": "0 0 -3.4"
+    },
+    {
+      "id": "helloSailboat",
+      "position": "0 0.858 -3.4",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "sailboat",
+        "paint": "07___Default=#d9480f",
+        "hide": "",
+        "extras": "[{\"kind\":\"bust\",\"at\":[0,1.74,-1.5],\"r\":0.34,\"top\":\"#d11f1f\",\"hair\":\"pigtails\",\"skin\":\"#d8a273\"},{\"kind\":\"ball\",\"at\":[0,0.235,0],\"size\":[1.52,0.012,2.55],\"color\":\"#f4fbff\",\"shade\":[1,1]}]"
+      },
+      "scale": "0.192 0.192 0.192",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.858,
+              -3.4
+            ],
+            "yaw": 90,
+            "size": 1
+          },
+          {
+            "t": 8.5,
+            "at": [
+              0,
+              0.858,
+              -3.4
+            ],
+            "yaw": 90,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 8.75,
+            "at": [
+              0,
+              0.858,
+              -3.4
+            ],
+            "yaw": 90,
+            "size": 1.16,
+            "stop": true
+          },
+          {
+            "t": 9.1,
+            "at": [
+              0,
+              0.858,
+              -3.4
+            ],
+            "yaw": 90,
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.014,
+          "every": 2.8
+        }
+      }
+    },
+    {
+      "id": "wordHelloWater",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "WATER",
-        "height": 1.9,
-        "depth": 0.57,
-        "drop": 3,
-        "color": "#0d5c8c",
-        "float": true,
+        "height": 0.28,
+        "depth": 0.039,
+        "drop": 0,
+        "color": "#0b7fa3",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "5.2 0.5 -17"
+      "position": "0 2.549 -3.4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.549,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 8.5,
+            "at": [
+              0,
+              2.549,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 8.72,
+            "at": [
+              0,
+              2.549,
+              -3.4
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 8.9,
+            "at": [
+              0,
+              2.549,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "placeHindiWater",
+      "id": "hindiHelloWater",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "पानी",
-        "height": 1.2,
-        "card": "#fff3b0"
+        "height": 0.22941176470588232,
+        "card": "#fffdf3"
       },
-      "position": "5.2 2.932 -17",
-      "arrive": "pop"
+      "position": "0 2.24 -3.4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.24,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 8.75,
+            "at": [
+              0,
+              2.24,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 8.97,
+            "at": [
+              0,
+              2.24,
+              -3.4
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 9.15,
+            "at": [
+              0,
+              2.24,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "placeSky",
+      "id": "helloClouds",
+      "build": "cloudbank",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 1.7,
+        "depth": 1.3,
+        "height": 1.02,
+        "seed": 5
+      },
+      "position": "1.95 0 -3.4"
+    },
+    {
+      "id": "helloAeroplane",
+      "position": "1.95 1.42 -3.4",
+      "rotation": "0 78 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "airplane",
+        "paint": "",
+        "hide": "",
+        "extras": "[]"
+      },
+      "scale": "0.114 0.114 0.114",
+      "castShadow": false,
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.95,
+              1.42,
+              -3.4
+            ],
+            "yaw": 78,
+            "size": 1
+          },
+          {
+            "t": 10.8,
+            "at": [
+              1.95,
+              1.42,
+              -3.4
+            ],
+            "yaw": 78,
+            "size": 1,
+            "stop": true
+          },
+          {
+            "t": 11.05,
+            "at": [
+              1.95,
+              1.42,
+              -3.4
+            ],
+            "yaw": 78,
+            "size": 1.16,
+            "stop": true
+          },
+          {
+            "t": 11.4,
+            "at": [
+              1.95,
+              1.42,
+              -3.4
+            ],
+            "yaw": 78,
+            "size": 1,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 3.2
+        }
+      }
+    },
+    {
+      "id": "wordHelloSky",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "SKY",
-        "height": 2.6,
-        "depth": 0.78,
-        "drop": 3,
-        "color": "#1976d2",
-        "float": true,
+        "height": 0.3,
+        "depth": 0.042,
+        "drop": 0,
+        "color": "#6741d9",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 9.2 -25"
+      "position": "1.95 2.549 -3.4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.95,
+              2.549,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 10.8,
+            "at": [
+              1.95,
+              2.549,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 11.020000000000001,
+            "at": [
+              1.95,
+              2.549,
+              -3.4
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 11.200000000000001,
+            "at": [
+              1.95,
+              2.549,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "placeHindiSky",
+      "id": "hindiHelloSky",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "आसमान",
-        "height": 1.7,
-        "card": "#fff3b0"
+        "height": 0.22941176470588232,
+        "card": "#fffdf3"
       },
-      "position": "0 6.72 -25",
-      "arrive": "pop"
+      "position": "1.95 2.24 -3.4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.95,
+              2.24,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 11.05,
+            "at": [
+              1.95,
+              2.24,
+              -3.4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 11.270000000000001,
+            "at": [
+              1.95,
+              2.24,
+              -3.4
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 11.450000000000001,
+            "at": [
+              1.95,
+              2.24,
+              -3.4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowCar",
+      "position": "-2.187 0.588 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "car",
+        "paint": "LightBlue=#d11f1f;Windows=#cdeefc;Black=#2b2e34;Grey=#9aa1ab;Material.007=#eef1f4;Headlights=#fff4b8;TailLights=#ff7466",
+        "hide": "",
+        "extras": "[{\"kind\":\"face\",\"at\":[-0.86,1.17,0.3],\"r\":0.19,\"hair\":\"short\",\"skin\":\"#c98f5f\"},{\"kind\":\"face\",\"at\":[-0.86,1.17,-0.85],\"r\":0.19,\"hair\":\"pigtails\",\"skin\":\"#d8a273\"}]"
+      },
+      "scale": "0.31 0.31 0.31",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -4.687,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0
+          },
+          {
+            "t": 1.8,
+            "at": [
+              -4.687,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.7,
+            "at": [
+              -2.187,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowBus",
+      "position": "-0.309 0.588 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "bus",
+        "paint": "02___Default=#ffa800;_crayfishdiffuse=#ffffff;03___Default=#2b2e34",
+        "hide": "Text100",
+        "extras": "[{\"kind\":\"box\",\"at\":[-1.93,3.05,2.75],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.93,3.05,1.53],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.93,3.05,0.31],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.93,3.05,-0.91],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.93,3.05,-2.13],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.93,3.05,-3.35],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.92,1.75,1.17],\"size\":[0.05,0.95,0.27],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.92,1.75,1.52],\"size\":[0.05,0.95,0.27],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[0,3.22,3.8],\"size\":[3.4,1.02,0.06],\"tilt\":-17,\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"face\",\"at\":[-1.9,2.98,2.75],\"r\":0.34,\"hair\":\"cap\",\"skin\":\"#c98f5f\",\"cap\":\"#2f6fd0\"},{\"kind\":\"face\",\"at\":[-1.9,2.98,1.53],\"r\":0.34,\"hair\":\"pigtails\",\"skin\":\"#d8a273\"},{\"kind\":\"face\",\"at\":[-1.9,2.98,-0.91],\"r\":0.34,\"hair\":\"short\",\"skin\":\"#c98f5f\"},{\"kind\":\"face\",\"at\":[-1.9,2.98,-2.13],\"r\":0.34,\"hair\":\"cap\",\"skin\":\"#e0ad80\",\"cap\":\"#f08c00\"}]",
+        "turn": 180
+      },
+      "scale": "0.206 0.206 0.206",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.809,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -2.809,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.15,
+            "at": [
+              -0.309,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowBicycle",
+      "position": "1.318 0.588 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "bicycle",
+        "paint": "",
+        "hide": "",
+        "extras": "[]"
+      },
+      "scale": "0.471 0.471 0.471",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.182,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.182,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.318,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowAuto",
+      "position": "2.428 0.588 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyauto",
+      "params": {
+        "length": 0.82
+      },
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.072,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -0.072,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.05,
+            "at": [
+              2.428,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordPlaceRoad",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ROAD",
+        "height": 0.46,
+        "depth": 0.064,
+        "drop": 0,
+        "color": "#e8590c",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.314 -3.1"
+    },
+    {
+      "id": "hindiPlaceRoad",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "सड़क",
+        "height": 0.3517647058823529,
+        "card": "#fffdf3"
+      },
+      "position": "0 1.84 -3.1"
     },
     {
       "id": "car",
-      "model": "realcar",
-      "position": "0 0 -3.9",
-      "rotation": "0 -90 0",
-      "scale": "1 1 1",
-      "arrive": {
-        "how": "walk",
-        "from": 16,
-        "side": 1,
-        "duration": 3.4
+      "position": "0 0.588 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "car",
+        "paint": "LightBlue=#d11f1f;Windows=#cdeefc;Black=#2b2e34;Grey=#9aa1ab;Material.007=#eef1f4;Headlights=#fff4b8;TailLights=#ff7466",
+        "hide": "",
+        "extras": "[{\"kind\":\"face\",\"at\":[-0.86,1.17,0.3],\"r\":0.19,\"hair\":\"short\",\"skin\":\"#c98f5f\"},{\"kind\":\"face\",\"at\":[-0.86,1.17,-0.85],\"r\":0.19,\"hair\":\"pigtails\",\"skin\":\"#d8a273\"}]"
+      },
+      "scale": "0.857 0.857 0.857",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -4.4,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.9000000000000004,
+            "at": [
+              0,
+              0.588,
+              -3.1
+            ],
+            "yaw": 80,
+            "stop": true
+          }
+        ]
       }
     },
     {
@@ -121,15 +944,57 @@
       "castShadow": false,
       "params": {
         "char": "CAR",
-        "height": 0.472077577337666,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#c62828",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.048,
+        "drop": 0,
+        "color": "#e8590c",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.163 -3.9"
+      "position": "0 2.45 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.35,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.5700000000000003,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.75,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiCar",
@@ -138,23 +1003,100 @@
       "castShadow": false,
       "params": {
         "char": "कार",
-        "height": 0.37,
-        "card": "#fff3b0"
+        "height": 0.26,
+        "card": "#fffdf3"
       },
-      "position": "0 1.651 -3.9",
-      "arrive": "pop"
+      "position": "0 2.1 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8200000000000003,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "bus",
-      "model": "realbus",
-      "position": "0 0 -6.6",
+      "position": "-0.68 0.588 -3.1",
       "rotation": "0 90 0",
-      "scale": "0.889 0.889 0.889",
-      "arrive": {
-        "how": "walk",
-        "from": 16,
-        "side": -1,
-        "duration": 3.4
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "bus",
+        "paint": "02___Default=#ffa800;_crayfishdiffuse=#ffffff;03___Default=#2b2e34",
+        "hide": "Text100",
+        "extras": "[{\"kind\":\"box\",\"at\":[-1.93,3.05,2.75],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.93,3.05,1.53],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.93,3.05,0.31],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.93,3.05,-0.91],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.93,3.05,-2.13],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.93,3.05,-3.35],\"size\":[0.05,0.9,1.05],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.92,1.75,1.17],\"size\":[0.05,0.95,0.27],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.92,1.75,1.52],\"size\":[0.05,0.95,0.27],\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[0,3.22,3.8],\"size\":[3.4,1.02,0.06],\"tilt\":-17,\"color\":\"#cdeefc\",\"shade\":[1,1]},{\"kind\":\"face\",\"at\":[-1.9,2.98,2.75],\"r\":0.34,\"hair\":\"cap\",\"skin\":\"#c98f5f\",\"cap\":\"#2f6fd0\"},{\"kind\":\"face\",\"at\":[-1.9,2.98,1.53],\"r\":0.34,\"hair\":\"pigtails\",\"skin\":\"#d8a273\"},{\"kind\":\"face\",\"at\":[-1.9,2.98,-0.91],\"r\":0.34,\"hair\":\"short\",\"skin\":\"#c98f5f\"},{\"kind\":\"face\",\"at\":[-1.9,2.98,-2.13],\"r\":0.34,\"hair\":\"cap\",\"skin\":\"#e0ad80\",\"cap\":\"#f08c00\"}]",
+        "turn": 180
+      },
+      "scale": "0.378 0.378 0.378",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -4.301,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -0.68,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.9000000000000004,
+            "at": [
+              -0.68,
+              0.588,
+              -3.1
+            ],
+            "yaw": 80,
+            "stop": true
+          }
+        ]
       }
     },
     {
@@ -164,15 +1106,57 @@
       "castShadow": false,
       "params": {
         "char": "BUS",
-        "height": 0.7890706326539616,
-        "depth": 0.24,
-        "drop": 3,
-        "color": "#1b7a3a",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.048,
+        "drop": 0,
+        "color": "#e8590c",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 3.355 -6.6"
+      "position": "1.881 1.65 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.881,
+              1.65,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.35,
+            "at": [
+              1.881,
+              1.65,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.5700000000000003,
+            "at": [
+              1.881,
+              1.65,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.75,
+            "at": [
+              1.881,
+              1.65,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiBus",
@@ -181,19 +1165,100 @@
       "castShadow": false,
       "params": {
         "char": "बस",
-        "height": 0.62,
-        "card": "#fff3b0"
+        "height": 0.26,
+        "card": "#fffdf3"
       },
-      "position": "0 2.498 -6.6",
-      "arrive": "pop"
+      "position": "1.881 1.3 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.881,
+              1.3,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.881,
+              1.3,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8200000000000003,
+            "at": [
+              1.881,
+              1.3,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3,
+            "at": [
+              1.881,
+              1.3,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "bicycle",
-      "model": "realbicycle",
-      "position": "0 0 -3.3",
-      "rotation": "0 -90 0",
-      "scale": "1.242 1.242 1.242",
-      "arrive": "pop"
+      "position": "-1.211 0.588 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "bicycle",
+        "paint": "",
+        "hide": "",
+        "extras": "[]"
+      },
+      "scale": "1.471 1.471 1.471",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.85,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.211,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.9000000000000004,
+            "at": [
+              -1.211,
+              0.588,
+              -3.1
+            ],
+            "yaw": 80,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordBicycle",
@@ -202,15 +1267,57 @@
       "castShadow": false,
       "params": {
         "char": "BICYCLE",
-        "height": 0.40250399701221967,
-        "depth": 0.12,
-        "drop": 3,
-        "color": "#1565c0",
-        "float": true,
+        "height": 0.33,
+        "depth": 0.046,
+        "drop": 0,
+        "color": "#e8590c",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.865 -3.3"
+      "position": "1.431 1.64 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.431,
+              1.64,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.35,
+            "at": [
+              1.431,
+              1.64,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.5700000000000003,
+            "at": [
+              1.431,
+              1.64,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.75,
+            "at": [
+              1.431,
+              1.64,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiBicycle",
@@ -219,23 +1326,173 @@
       "castShadow": false,
       "params": {
         "char": "साइकिल",
-        "height": 0.31,
-        "card": "#fff3b0"
+        "height": 0.2523529411764706,
+        "card": "#fffdf3"
       },
-      "position": "0 1.435 -3.3",
-      "arrive": "pop"
+      "position": "1.431 1.3 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.431,
+              1.3,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.431,
+              1.3,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8200000000000003,
+            "at": [
+              1.431,
+              1.3,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3,
+            "at": [
+              1.431,
+              1.3,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "train",
-      "model": "realtrain",
-      "position": "0 0 -10",
+      "position": "1.98 0.643 -3.1",
       "rotation": "0 90 0",
-      "scale": "1 1 1",
-      "arrive": {
-        "how": "walk",
-        "from": 30,
-        "side": -1,
-        "duration": 3.4
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "train",
+        "paint": "13___Default=#d11f1f;21___Default=#ffa800;02___Default=#2563c9;07___Default=#cdeefc;19___Default=#2b2e34",
+        "hide": "03___Default;20___Default;15___Default",
+        "extras": "[{\"kind\":\"steam\",\"at\":[0,3.3,2.7],\"r\":0.4,\"rise\":2,\"back\":2.4,\"every\":2.6},{\"kind\":\"face\",\"at\":[-0.7,2.47,0.1],\"r\":0.27,\"hair\":\"cap\",\"skin\":\"#c98f5f\",\"cap\":\"#2f6fd0\"}]"
+      },
+      "scale": "0.313 0.313 0.313",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.872,
+              0.643,
+              -3.1
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.8,
+            "at": [
+              1.98,
+              0.643,
+              -3.1
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 3.5,
+            "at": [
+              1.98,
+              0.643,
+              -3.1
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "trainCoach1",
+      "build": "toycoach",
+      "contact": false,
+      "params": {
+        "length": 1.9,
+        "body": "#f59f00",
+        "roof": "#2563c9",
+        "riders": "pigtails,short,cap,short"
+      },
+      "position": "-0.302 0.696 -3.1",
+      "rotation": "0 90 0",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -4.154,
+              0.696,
+              -3.1
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -0.302,
+              0.696,
+              -3.1
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "trainCoach2",
+      "build": "toycoach",
+      "contact": false,
+      "params": {
+        "length": 1.9,
+        "body": "#2f9e44",
+        "roof": "#d11f1f",
+        "riders": "short,none,cap,short"
+      },
+      "position": "-2.282 0.696 -3.1",
+      "rotation": "0 90 0",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -6.134,
+              0.696,
+              -3.1
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.8,
+            "at": [
+              -2.282,
+              0.696,
+              -3.1
+            ],
+            "yaw": 90,
+            "stop": true
+          }
+        ]
       }
     },
     {
@@ -245,15 +1502,57 @@
       "castShadow": false,
       "params": {
         "char": "TRAIN",
-        "height": 1.1911046986831175,
-        "depth": 0.36,
-        "drop": 3,
-        "color": "#b3261e",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.048,
+        "drop": 0,
+        "color": "#e8590c",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4.837 -10"
+      "position": "0 2.45 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.9499999999999997,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 3.17,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3.3499999999999996,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiTrain",
@@ -262,23 +1561,95 @@
       "castShadow": false,
       "params": {
         "char": "रेलगाड़ी",
-        "height": 0.93,
-        "card": "#fff3b0"
+        "height": 0.26,
+        "card": "#fffdf3"
       },
-      "position": "0 3.549 -10",
-      "arrive": "pop"
+      "position": "0 2.1 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 3.1999999999999997,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 3.42,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3.5999999999999996,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "auto",
-      "model": "realauto",
-      "position": "0 0 -3.9",
-      "rotation": "0 -90 0",
-      "scale": "1.074 1.074 1.074",
-      "arrive": {
-        "how": "walk",
-        "from": 16,
-        "side": 1,
-        "duration": 3.4
+      "position": "-0.888 0.588 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyauto",
+      "params": {
+        "length": 2.3
+      },
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.75,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -0.888,
+              0.588,
+              -3.1
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.9000000000000004,
+            "at": [
+              -0.888,
+              0.588,
+              -3.1
+            ],
+            "yaw": 80,
+            "stop": true
+          }
+        ]
       }
     },
     {
@@ -288,15 +1659,57 @@
       "castShadow": false,
       "params": {
         "char": "AUTO",
-        "height": 0.47770021449191585,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#1f7a2e",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.048,
+        "drop": 0,
+        "color": "#e8590c",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.631 -3.9"
+      "position": "1.33 1.65 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.33,
+              1.65,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.35,
+            "at": [
+              1.33,
+              1.65,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.5700000000000003,
+            "at": [
+              1.33,
+              1.65,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.75,
+            "at": [
+              1.33,
+              1.65,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiAuto",
@@ -305,26 +1718,298 @@
       "castShadow": false,
       "params": {
         "char": "ऑटो",
-        "height": 0.37,
-        "card": "#fff3b0"
+        "height": 0.26,
+        "card": "#fffdf3"
       },
-      "position": "0 2.118 -3.9",
-      "arrive": "pop"
+      "position": "1.33 1.3 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.33,
+              1.3,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.33,
+              1.3,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8200000000000003,
+            "at": [
+              1.33,
+              1.3,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3,
+            "at": [
+              1.33,
+              1.3,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowBoat",
+      "position": "-1.889 0.405 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "boat",
+        "paint": "DarkWood=#a4561f;Wood=#e39a4a",
+        "hide": "",
+        "extras": "[{\"kind\":\"bust\",\"at\":[0,1.3,-0.25],\"r\":0.3,\"top\":\"#d11f1f\",\"hair\":\"pigtails\",\"skin\":\"#d8a273\"},{\"kind\":\"oar\",\"at\":[-0.98,0.78,-0.1],\"long\":1.15},{\"kind\":\"oar\",\"at\":[0.98,0.78,-0.1],\"long\":1.15,\"far\":true},{\"kind\":\"ball\",\"at\":[0,0.29,-0.05],\"size\":[1.32,0.012,2.15],\"color\":\"#f4fbff\",\"shade\":[1,1]}]"
+      },
+      "scale": "0.338 0.338 0.338",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -4.389,
+              0.405,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -4.389,
+              0.405,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.15,
+            "at": [
+              -1.889,
+              0.405,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.014,
+          "every": 2.6
+        }
+      }
+    },
+    {
+      "id": "rowShip",
+      "position": "0.187 0.445 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "ship",
+        "paint": "Black=#d11f1f;Red=#d11f1f;F2F2F2=#ffffff;Texture=#ffffff",
+        "hide": "",
+        "extras": "[{\"kind\":\"ball\",\"at\":[-2.2,2.2,-7.8],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,-6.3],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,-4.8],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,-3.3],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,-1.8],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,-0.3],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,1.2],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,2.7],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,4.2],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,-7],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,-5.2],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,-3.4],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,-1.6],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,0.2],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,2],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,3.8],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-2.21,2.88,-1.6],\"size\":[0.05,0.13,13.4],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"steam\",\"at\":[0,6.1,-3.6],\"r\":0.5,\"rise\":1.9,\"back\":2.6,\"every\":3.4},{\"kind\":\"ball\",\"at\":[0,0.53,-1.1],\"size\":[2.8,0.02,8.7],\"color\":\"#f4fbff\",\"shade\":[1,1]}]"
+      },
+      "scale": "0.11 0.11 0.11",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -2.313,
+              0.445,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -2.313,
+              0.445,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.187,
+              0.445,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.014,
+          "every": 2.9
+        }
+      }
+    },
+    {
+      "id": "rowSailboat",
+      "position": "2.076 0.456 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "sailboat",
+        "paint": "07___Default=#d9480f",
+        "hide": "",
+        "extras": "[{\"kind\":\"bust\",\"at\":[0,1.74,-1.5],\"r\":0.34,\"top\":\"#d11f1f\",\"hair\":\"pigtails\",\"skin\":\"#d8a273\"},{\"kind\":\"ball\",\"at\":[0,0.235,0],\"size\":[1.52,0.012,2.55],\"color\":\"#f4fbff\",\"shade\":[1,1]}]"
+      },
+      "scale": "0.2 0.2 0.2",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.424,
+              0.456,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -0.424,
+              0.456,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.05,
+            "at": [
+              2.076,
+              0.456,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.014,
+          "every": 3.2
+        }
+      }
+    },
+    {
+      "id": "wordPlaceWater",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "WATER",
+        "height": 0.46,
+        "depth": 0.064,
+        "drop": 0,
+        "color": "#0b7fa3",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.314 -3.1"
+    },
+    {
+      "id": "hindiPlaceWater",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पानी",
+        "height": 0.3517647058823529,
+        "card": "#fffdf3"
+      },
+      "position": "0 1.84 -3.1"
     },
     {
       "id": "boat",
-      "model": "realboat",
-      "position": "0 -0.333 -14.8",
+      "position": "0 0.276 -3.1",
       "rotation": "0 90 0",
-      "scale": "2.262 2.262 2.262",
-      "arrive": {
-        "how": "walk",
-        "from": 16,
-        "side": -1,
-        "duration": 3.4
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "boat",
+        "paint": "DarkWood=#a4561f;Wood=#e39a4a",
+        "hide": "",
+        "extras": "[{\"kind\":\"bust\",\"at\":[0,1.3,-0.25],\"r\":0.3,\"top\":\"#d11f1f\",\"hair\":\"pigtails\",\"skin\":\"#d8a273\"},{\"kind\":\"oar\",\"at\":[-0.98,0.78,-0.1],\"long\":1.15},{\"kind\":\"oar\",\"at\":[0.98,0.78,-0.1],\"long\":1.15,\"far\":true},{\"kind\":\"ball\",\"at\":[0,0.29,-0.05],\"size\":[1.32,0.012,2.15],\"color\":\"#f4fbff\",\"shade\":[1,1]}]"
       },
-      "castShadow": false,
-      "contact": false
+      "scale": "0.8 0.8 0.8",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -4.2,
+              0.276,
+              -3.1
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0,
+              0.276,
+              -3.1
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.9000000000000004,
+            "at": [
+              0,
+              0.276,
+              -3.1
+            ],
+            "yaw": 80,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.022,
+          "every": 2.8
+        }
+      }
     },
     {
       "id": "wordBoat",
@@ -333,15 +2018,57 @@
       "castShadow": false,
       "params": {
         "char": "BOAT",
-        "height": 1.3542446731287159,
-        "depth": 0.41,
-        "drop": 3,
-        "color": "#6b3f1d",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.048,
+        "drop": 0,
+        "color": "#0b7fa3",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4.475 -14.8"
+      "position": "0 2.45 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.35,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.5700000000000003,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.75,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiBoat",
@@ -350,26 +2077,104 @@
       "castShadow": false,
       "params": {
         "char": "नाव",
-        "height": 1.06,
-        "card": "#fff3b0"
+        "height": 0.26,
+        "card": "#fffdf3"
       },
-      "position": "0 3.009 -14.8",
-      "arrive": "pop"
+      "position": "0 2.1 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8200000000000003,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "ship",
-      "model": "realship",
-      "position": "0 -0.95 -30",
+      "position": "0 0.39 -3.1",
       "rotation": "0 90 0",
-      "scale": "1.7 1.7 1.7",
-      "arrive": {
-        "how": "walk",
-        "from": 44,
-        "side": -1,
-        "duration": 3.4
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "ship",
+        "paint": "Black=#d11f1f;Red=#d11f1f;F2F2F2=#ffffff;Texture=#ffffff",
+        "hide": "",
+        "extras": "[{\"kind\":\"ball\",\"at\":[-2.2,2.2,-7.8],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,-6.3],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,-4.8],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,-3.3],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,-1.8],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,-0.3],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,1.2],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,2.7],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"ball\",\"at\":[-2.2,2.2,4.2],\"size\":[0.05,0.21,0.21],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,-7],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,-5.2],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,-3.4],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,-1.6],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,0.2],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,2],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-1.77,3.66,3.8],\"size\":[0.05,0.3,0.62],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"box\",\"at\":[-2.21,2.88,-1.6],\"size\":[0.05,0.13,13.4],\"color\":\"#2563c9\",\"shade\":[1,1]},{\"kind\":\"steam\",\"at\":[0,6.1,-3.6],\"r\":0.5,\"rise\":1.9,\"back\":2.6,\"every\":3.4},{\"kind\":\"ball\",\"at\":[0,0.53,-1.1],\"size\":[2.8,0.02,8.7],\"color\":\"#f4fbff\",\"shade\":[1,1]}]"
       },
-      "castShadow": false,
-      "contact": false
+      "scale": "0.22 0.22 0.22",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -4.8,
+              0.39,
+              -3.1
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0,
+              0.39,
+              -3.1
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.9000000000000004,
+            "at": [
+              0,
+              0.39,
+              -3.1
+            ],
+            "yaw": 80,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.022,
+          "every": 2.8
+        }
+      }
     },
     {
       "id": "wordShip",
@@ -378,15 +2183,57 @@
       "castShadow": false,
       "params": {
         "char": "SHIP",
-        "height": 2.796335523689709,
-        "depth": 0.84,
-        "drop": 3,
-        "color": "#b3261e",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.048,
+        "drop": 0,
+        "color": "#0b7fa3",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 12.746 -30"
+      "position": "0 2.45 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.35,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.5700000000000003,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.75,
+            "at": [
+              0,
+              2.45,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiShip",
@@ -395,26 +2242,104 @@
       "castShadow": false,
       "params": {
         "char": "जहाज़",
-        "height": 2.18,
-        "card": "#fff3b0"
+        "height": 0.26,
+        "card": "#fffdf3"
       },
-      "position": "0 9.727 -30",
-      "arrive": "pop"
+      "position": "0 2.1 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8200000000000003,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              2.1,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "sailboat",
-      "model": "realsailboat",
-      "position": "0 -1.032 -16.5",
+      "position": "-1.218 0.416 -3.1",
       "rotation": "0 90 0",
-      "scale": "1.433 1.433 1.433",
-      "arrive": {
-        "how": "walk",
-        "from": 16,
-        "side": -1,
-        "duration": 3.4
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "sailboat",
+        "paint": "07___Default=#d9480f",
+        "hide": "",
+        "extras": "[{\"kind\":\"bust\",\"at\":[0,1.74,-1.5],\"r\":0.34,\"top\":\"#d11f1f\",\"hair\":\"pigtails\",\"skin\":\"#d8a273\"},{\"kind\":\"ball\",\"at\":[0,0.235,0],\"size\":[1.52,0.012,2.55],\"color\":\"#f4fbff\",\"shade\":[1,1]}]"
       },
-      "castShadow": false,
-      "contact": false
+      "scale": "0.383 0.383 0.383",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.536,
+              0.416,
+              -3.1
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.218,
+              0.416,
+              -3.1
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 2.9000000000000004,
+            "at": [
+              -1.218,
+              0.416,
+              -3.1
+            ],
+            "yaw": 80,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.022,
+          "every": 2.8
+        }
+      }
     },
     {
       "id": "wordSailboat",
@@ -423,15 +2348,57 @@
       "castShadow": false,
       "params": {
         "char": "SAILBOAT",
-        "height": 1.6069093287035703,
-        "depth": 0.48,
-        "drop": 3,
-        "color": "#1565c0",
-        "float": true,
+        "height": 0.27,
+        "depth": 0.038,
+        "drop": 0,
+        "color": "#0b7fa3",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 9.973 -16.5"
+      "position": "1.117 1.578 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.117,
+              1.578,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.35,
+            "at": [
+              1.117,
+              1.578,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.5700000000000003,
+            "at": [
+              1.117,
+              1.578,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.75,
+            "at": [
+              1.117,
+              1.578,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiSailboat",
@@ -440,26 +2407,294 @@
       "castShadow": false,
       "params": {
         "char": "पाल वाली नाव",
-        "height": 1.25,
-        "card": "#fff3b0"
+        "height": 0.2064705882352941,
+        "card": "#fffdf3"
       },
-      "position": "0 8.241 -16.5",
-      "arrive": "pop"
+      "position": "1.117 1.3 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.117,
+              1.3,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6,
+            "at": [
+              1.117,
+              1.3,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8200000000000003,
+            "at": [
+              1.117,
+              1.3,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3,
+            "at": [
+              1.117,
+              1.3,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rowAeroplane",
+      "position": "-1.394 1.05 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "airplane",
+        "paint": "",
+        "hide": "",
+        "extras": "[]"
+      },
+      "scale": "0.136 0.136 0.136",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.894,
+              1.35,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -3.894,
+              1.35,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 3.15,
+            "at": [
+              -1.394,
+              1.05,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 3
+        }
+      }
+    },
+    {
+      "id": "rowHelicopter",
+      "position": "0.581 1 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "helicopter",
+        "paint": "_crayfishdiffuse=#ffa800;07___Default=#ffa800;03___Default=#d11f1f;02___Default=#cdeefc",
+        "hide": "Box04_Box014",
+        "extras": "[{\"kind\":\"rotor\",\"at\":[0,2.3,1.39],\"r\":3.2},{\"kind\":\"rotor\",\"at\":[-0.36,2.04,-2.78],\"r\":0.5,\"side\":true,\"speed\":3.1},{\"kind\":\"face\",\"at\":[-0.78,0.98,2.55],\"r\":0.27,\"hair\":\"cap\",\"skin\":\"#c98f5f\",\"cap\":\"#2f6fd0\"},{\"kind\":\"face\",\"at\":[-0.8,0.98,1.47],\"r\":0.27,\"hair\":\"pigtails\",\"skin\":\"#d8a273\"}]"
+      },
+      "scale": "0.224 0.224 0.224",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.919,
+              1.3,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0
+          },
+          {
+            "t": 0.7,
+            "at": [
+              -1.919,
+              1.3,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.581,
+              1,
+              -3.1
+            ],
+            "yaw": 90,
+            "roll": 0,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.03,
+          "every": 3.4
+        }
+      }
+    },
+    {
+      "id": "rowRocket",
+      "position": "2.127 0.92 -3.1",
+      "rotation": "0 0 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "realrocket",
+        "paint": "",
+        "hide": "",
+        "extras": "[{\"kind\":\"flame\",\"node\":\"fire\"},{\"kind\":\"jet\",\"at\":[0,0.1,0],\"long\":0.25,\"r\":0.08}]"
+      },
+      "scale": "0.833 0.833 0.833",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.373,
+              1.22,
+              -3.1
+            ],
+            "yaw": 0,
+            "roll": -50
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -0.373,
+              1.22,
+              -3.1
+            ],
+            "yaw": 0,
+            "roll": -50,
+            "stop": true
+          },
+          {
+            "t": 2.05,
+            "at": [
+              2.127,
+              0.92,
+              -3.1
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wordPlaceSky",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SKY",
+        "height": 0.46,
+        "depth": 0.064,
+        "drop": 0,
+        "color": "#6741d9",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 2.314 -3.1"
+    },
+    {
+      "id": "hindiPlaceSky",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "आसमान",
+        "height": 0.3517647058823529,
+        "card": "#fffdf3"
+      },
+      "position": "0 1.84 -3.1"
     },
     {
       "id": "aeroplane",
-      "model": "realairplane",
-      "position": "0 10.8 -27",
+      "position": "0 1 -4",
       "rotation": "0 90 0",
-      "scale": "1.429 1.429 1.429",
-      "arrive": {
-        "how": "fly",
-        "from": 36,
-        "side": -1,
-        "duration": 4.5
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "airplane",
+        "paint": "",
+        "hide": "",
+        "extras": "[]"
       },
-      "castShadow": false,
-      "contact": false
+      "scale": "0.386 0.386 0.386",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -5.302,
+              1.5,
+              -4
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0,
+              1,
+              -4
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              1,
+              -4
+            ],
+            "yaw": 76,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.05,
+          "every": 3.4
+        }
+      }
     },
     {
       "id": "wordAeroplane",
@@ -468,15 +2703,57 @@
       "castShadow": false,
       "params": {
         "char": "AEROPLANE",
-        "height": 2.594502698013629,
-        "depth": 0.78,
-        "drop": 3,
-        "color": "#1b7a3a",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.048,
+        "drop": 0,
+        "color": "#6741d9",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 6.026 -27"
+      "position": "0.75 2.61 -4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.75,
+              2.61,
+              -4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.35,
+            "at": [
+              0.75,
+              2.61,
+              -4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.5700000000000003,
+            "at": [
+              0.75,
+              2.61,
+              -4
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.75,
+            "at": [
+              0.75,
+              2.61,
+              -4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiAeroplane",
@@ -485,26 +2762,104 @@
       "castShadow": false,
       "params": {
         "char": "हवाई जहाज़",
-        "height": 2.02,
-        "card": "#fff3b0"
+        "height": 0.26,
+        "card": "#fffdf3"
       },
-      "position": "0 3.228 -27",
-      "arrive": "pop"
+      "position": "0.75 2.26 -4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.75,
+              2.26,
+              -4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0.75,
+              2.26,
+              -4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8200000000000003,
+            "at": [
+              0.75,
+              2.26,
+              -4
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3,
+            "at": [
+              0.75,
+              2.26,
+              -4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "helicopter",
-      "model": "realhelicopter",
-      "position": "0 8.4 -19",
-      "rotation": "0 180 0",
-      "scale": "1.378 1.378 1.378",
-      "arrive": {
-        "how": "fly",
-        "from": 22,
-        "side": -1,
-        "duration": 4.5
+      "position": "-0.337 0.8 -4",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "helicopter",
+        "paint": "_crayfishdiffuse=#ffa800;07___Default=#ffa800;03___Default=#d11f1f;02___Default=#cdeefc",
+        "hide": "Box04_Box014",
+        "extras": "[{\"kind\":\"rotor\",\"at\":[0,2.3,1.39],\"r\":3.2},{\"kind\":\"rotor\",\"at\":[-0.36,2.04,-2.78],\"r\":0.5,\"side\":true,\"speed\":3.1},{\"kind\":\"face\",\"at\":[-0.78,0.98,2.55],\"r\":0.27,\"hair\":\"cap\",\"skin\":\"#c98f5f\",\"cap\":\"#2f6fd0\"},{\"kind\":\"face\",\"at\":[-0.8,0.98,1.47],\"r\":0.27,\"hair\":\"pigtails\",\"skin\":\"#d8a273\"}]"
       },
-      "castShadow": false,
-      "contact": false
+      "scale": "0.495 0.495 0.495",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -4.872,
+              1.3,
+              -4
+            ],
+            "yaw": 90
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -0.337,
+              0.8,
+              -4
+            ],
+            "yaw": 90,
+            "stop": true
+          },
+          {
+            "t": 3,
+            "at": [
+              -0.337,
+              0.8,
+              -4
+            ],
+            "yaw": 76,
+            "stop": true
+          }
+        ],
+        "bob": {
+          "high": 0.05,
+          "every": 3.4
+        }
+      }
     },
     {
       "id": "wordHelicopter",
@@ -513,15 +2868,57 @@
       "castShadow": false,
       "params": {
         "char": "HELICOPTER",
-        "height": 1.8439295675269163,
-        "depth": 0.55,
-        "drop": 3,
-        "color": "#2e6b2e",
-        "float": true,
+        "height": 0.32,
+        "depth": 0.045,
+        "drop": 0,
+        "color": "#6741d9",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 5.007 -19"
+      "position": "0 2.769 -4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.769,
+              -4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.35,
+            "at": [
+              0,
+              2.769,
+              -4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.5700000000000003,
+            "at": [
+              0,
+              2.769,
+              -4
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.75,
+            "at": [
+              0,
+              2.769,
+              -4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiHelicopter",
@@ -530,25 +2927,103 @@
       "castShadow": false,
       "params": {
         "char": "हेलीकॉप्टर",
-        "height": 1.44,
-        "card": "#fff3b0"
+        "height": 0.2447058823529412,
+        "card": "#fffdf3"
       },
-      "position": "0 3.014 -19",
-      "arrive": "pop"
+      "position": "0 2.44 -4",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.44,
+              -4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.6,
+            "at": [
+              0,
+              2.44,
+              -4
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8200000000000003,
+            "at": [
+              0,
+              2.44,
+              -4
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3,
+            "at": [
+              0,
+              2.44,
+              -4
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "rocket",
-      "model": "realrocket",
-      "position": "0 6.4 -23",
-      "rotation": "0 0 0",
-      "scale": "7.5 7.5 7.5",
-      "arrive": {
-        "how": "launch",
-        "from": 1.4000000000000004,
-        "duration": 3.2
+      "position": "-1.18 0.86 -3.1",
+      "rotation": "0 90 0",
+      "contact": false,
+      "build": "toyride",
+      "params": {
+        "model": "realrocket",
+        "paint": "",
+        "hide": "",
+        "extras": "[{\"kind\":\"flame\",\"node\":\"fire\"},{\"kind\":\"jet\",\"at\":[0,0.1,0],\"long\":0.25,\"r\":0.08}]"
       },
-      "castShadow": false,
-      "contact": false
+      "scale": "1.542 1.542 1.542",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -3.38,
+              1.21,
+              -3.1
+            ],
+            "yaw": 0,
+            "roll": -50
+          },
+          {
+            "t": 2.4,
+            "at": [
+              -1.18,
+              0.86,
+              -3.1
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "stop": true
+          },
+          {
+            "t": 7.5,
+            "at": [
+              -1.18,
+              0.94,
+              -3.1
+            ],
+            "yaw": 0,
+            "roll": 0,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordRocket",
@@ -557,15 +3032,57 @@
       "castShadow": false,
       "params": {
         "char": "ROCKET",
-        "height": 2.138825904556049,
-        "depth": 0.64,
-        "drop": 3,
-        "color": "#d32f2f",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.048,
+        "drop": 0,
+        "color": "#6741d9",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.465 -25"
+      "position": "0.585 1.65 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.585,
+              1.65,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.55,
+            "at": [
+              0.585,
+              1.65,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.77,
+            "at": [
+              0.585,
+              1.65,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.9499999999999997,
+            "at": [
+              0.585,
+              1.65,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiRocket",
@@ -574,11 +3091,52 @@
       "castShadow": false,
       "params": {
         "char": "रॉकेट",
-        "height": 1.67,
-        "card": "#fff3b0"
+        "height": 0.26,
+        "card": "#fffdf3"
       },
-      "position": "0 0.153 -25",
-      "arrive": "pop"
+      "position": "0.585 1.3 -3.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.585,
+              1.3,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.8,
+            "at": [
+              0.585,
+              1.3,
+              -3.1
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 3.02,
+            "at": [
+              0.585,
+              1.3,
+              -3.1
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 3.1999999999999997,
+            "at": [
+              0.585,
+              1.3,
+              -3.1
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     }
   ],
   "steps": [
@@ -592,12 +3150,18 @@
       },
       "audio": "eng-lkg-transport-types-s01.mp3",
       "show": [
-        "placeRoad",
-        "placeHindiRoad",
-        "placeWater",
-        "placeHindiWater",
-        "placeSky",
-        "placeHindiSky"
+        "helloLand",
+        "helloCar",
+        "wordHelloRoad",
+        "hindiHelloRoad",
+        "helloWater",
+        "helloSailboat",
+        "wordHelloWater",
+        "hindiHelloWater",
+        "helloClouds",
+        "helloAeroplane",
+        "wordHelloSky",
+        "hindiHelloSky"
       ]
     },
     {
@@ -610,8 +3174,13 @@
       },
       "audio": "eng-lkg-transport-types-s02.mp3",
       "show": [
-        "placeRoad",
-        "placeHindiRoad"
+        "land",
+        "rowCar",
+        "rowBus",
+        "rowBicycle",
+        "rowAuto",
+        "wordPlaceRoad",
+        "hindiPlaceRoad"
       ]
     },
     {
@@ -624,6 +3193,7 @@
       },
       "audio": "eng-lkg-transport-types-s03.mp3",
       "show": [
+        "land",
         "car",
         "wordCar",
         "hindiCar"
@@ -639,6 +3209,7 @@
       },
       "audio": "eng-lkg-transport-types-s04.mp3",
       "show": [
+        "land",
         "bus",
         "wordBus",
         "hindiBus"
@@ -654,6 +3225,7 @@
       },
       "audio": "eng-lkg-transport-types-s05.mp3",
       "show": [
+        "land",
         "bicycle",
         "wordBicycle",
         "hindiBicycle"
@@ -669,7 +3241,10 @@
       },
       "audio": "eng-lkg-transport-types-s06.mp3",
       "show": [
+        "rails",
         "train",
+        "trainCoach1",
+        "trainCoach2",
         "wordTrain",
         "hindiTrain"
       ]
@@ -684,6 +3259,7 @@
       },
       "audio": "eng-lkg-transport-types-s07.mp3",
       "show": [
+        "land",
         "auto",
         "wordAuto",
         "hindiAuto"
@@ -699,8 +3275,12 @@
       },
       "audio": "eng-lkg-transport-types-s08.mp3",
       "show": [
-        "placeWater",
-        "placeHindiWater"
+        "water",
+        "rowBoat",
+        "rowShip",
+        "rowSailboat",
+        "wordPlaceWater",
+        "hindiPlaceWater"
       ]
     },
     {
@@ -713,6 +3293,7 @@
       },
       "audio": "eng-lkg-transport-types-s09.mp3",
       "show": [
+        "water",
         "boat",
         "wordBoat",
         "hindiBoat"
@@ -728,6 +3309,7 @@
       },
       "audio": "eng-lkg-transport-types-s10.mp3",
       "show": [
+        "water",
         "ship",
         "wordShip",
         "hindiShip"
@@ -743,6 +3325,7 @@
       },
       "audio": "eng-lkg-transport-types-s11.mp3",
       "show": [
+        "water",
         "sailboat",
         "wordSailboat",
         "hindiSailboat"
@@ -758,8 +3341,14 @@
       },
       "audio": "eng-lkg-transport-types-s12.mp3",
       "show": [
-        "placeSky",
-        "placeHindiSky"
+        "clouds",
+        "cloudLeft",
+        "cloudRight",
+        "rowAeroplane",
+        "rowHelicopter",
+        "rowRocket",
+        "wordPlaceSky",
+        "hindiPlaceSky"
       ]
     },
     {
@@ -772,6 +3361,9 @@
       },
       "audio": "eng-lkg-transport-types-s13.mp3",
       "show": [
+        "clouds",
+        "cloudLeft",
+        "cloudRight",
         "aeroplane",
         "wordAeroplane",
         "hindiAeroplane"
@@ -787,6 +3379,9 @@
       },
       "audio": "eng-lkg-transport-types-s14.mp3",
       "show": [
+        "clouds",
+        "cloudLeft",
+        "cloudRight",
         "helicopter",
         "wordHelicopter",
         "hindiHelicopter"
@@ -802,6 +3397,9 @@
       },
       "audio": "eng-lkg-transport-types-s15.mp3",
       "show": [
+        "clouds",
+        "cloudLeft",
+        "cloudRight",
         "rocket",
         "wordRocket",
         "hindiRocket"

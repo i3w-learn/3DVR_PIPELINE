@@ -1,27 +1,34 @@
 #!/usr/bin/env node
 /**
- * Lay out the rhyme "Baa Baa Black Sheep" at a sheep pen in a hill village.
+ * Lay out the rhyme "Baa Baa Black Sheep" as a little play on one low round of
+ * grass, and write its place.
  *
- *   node tools/build/rhymebaabaa.js     writes app/stages/bhedbada.json
+ *   node tools/build/rhymebaabaa.js     writes app/stages/bhedmaidan.json
  *                                       and app/lessons/eng-nur-rhyme-baabaa.json
  *
- * The rhyme pattern is the one tools/build/rhymetwinkle.js began (rules in
- * tools/lib/rhyme.js): a greeting under the title; one line of the rhyme per
- * step, its key word in solid letters, the line on a caption card, the word in
- * Hindi on a small card, and the scene acting the line as it is said; then the
- * whole rhyme together.
+ * The place (app/stages/bhedmaidan.json): one soft blue all round, overhead and
+ * underfoot, and nothing in it. It was a sheep pen in a hill village
+ * (app/stages/bhedbada.json, which is kept but no longer used): stone walls,
+ * seven houses, mountains and five white sheep, and the black sheep a small
+ * dark patch in the middle of them.
  *
- * Here: the child stands at the dry-stone wall of a sheep pen in a hill
- * village (app/stages/bhedbada.json), white sheep grazing inside, stone
- * houses with slate roofs behind it and the mountains beyond. A village man
- * in a turban (the master) stands on the left of the wall and a woman in a
- * saree (the dame) on the right; a lane runs down the right side of the pen
- * to the little boy's house; the boy stands at the near end of the lane, where
- * he is seen whole. The black sheep walks out through the gateway in the wall,
- * turns its face to the child and baas ("have you any wool?"); three bags of
- * wool pop up beside it ("three bags full!"); and one by one they are lifted
- * to the master, to the dame, and across to the little boy, who holds out
- * his hands for it (baabaalife, app/src/builders/baabaa.js).
+ * The play (`baabaaplay`, app/src/builders/baabaaplay.js; its people are in
+ * baabaafolk.js, its sheep, bags, lane, house and words in baabaaset.js). A step is a
+ * line of the rhyme, and the line is ACTED as it is said:
+ *
+ *   1 hello   the child walks in and waves; the sheep trots in and bows
+ *   2 ask     two bleats; the wool fluffs up; the child asks, and strokes it
+ *   3 bags    two nods; three bags drop, 1, 2, 3
+ *   4 master  the first bag hops to him; he tips his cap
+ *   5 dame    the second; she curtsies
+ *   6 boy     the third; he carries it down the lane to his tiny house
+ *   7 whole   the whole rhyme again, each line at its own words; then all sway
+ *   8 bye     everyone waves, the sheep baas and jumps, the child hugs it
+ *
+ * The rhyme is SPOKEN (there is no music). In Hindi, Marathi and Odia each line
+ * is said in English and then its meaning, so the act is played, and played
+ * again at the meaning. The four clips are of different lengths: WHEN each word is
+ * said was measured in each of them and is written in TIMES below.
  *
  * The words are written HERE, in English and Hindi; Marathi and Odia come from
  * raw/translations/. A clip is named after its step, so adding or moving a step
@@ -31,13 +38,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { caption, hindiCard, keyWord, rhymeLength, rhymeSay } from '../lib/rhyme.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { rhymeLength, rhymeSay } from '../lib/rhyme.js';
 import { ROOT, lessonFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
 
 const LESSON = 'eng-nur-rhyme-baabaa';
-const STAGE = 'bhedbada';
+const STAGE = 'bhedmaidan';
+/** The page: a soft sky blue that the black sheep and the green grass both stand clear of. */
+const PAGE = '#c4e4f6';
 
 const LINE = {
   one: 'Baa, baa, black sheep, have you any wool?',
@@ -47,265 +55,133 @@ const LINE = {
   five: 'And one for the little boy who lives down the lane.',
 };
 
+/* ------------------------------------------------------------------ when */
+
 /**
- * Where the words hang: over the black sheep's head, near enough to read, against the open sky
- * (the big peak stands off to the right, not behind them).
+ * When each word is said, in seconds from the start of its step, a row for each
+ * step: measured from the clips in app/assets/audio/ by where each burst of
+ * sound begins, and for the whole rhyme (step 7) by where each line's own short clip is heard
+ * again in the long one. `again` is the meaning, said after the English line.
+ * Step 7: `one` is the "one" of each of the three gifts; `end` is the end of the voice.
+ * The Hindi clip of step 7 says "down the lane" more than once (15.9 to 21.1 s),
+ * and the Odia one goes slowly there: the boy is on the lane all that time.
  */
-const ROW = { word: { y: 2.72, z: -4.7 }, caption: { y: 2.2, z: -4.65 }, hindi: { y: 1.8, z: -4.6 } };
+const TIMES = {
+  en: [
+    { title: 2.6 },
+    { baa: [0.45, 1.0], black: 1.6, have: 2.5, wool: 3.05 },
+    { yes: [0.4, 1.1], three: 1.95 },
+    { one: 0.5, name: 1.0 },
+    { one: 0.45, name: 0.85 },
+    { one: 0.5, boy: 1.3, lane: 2.05 },
+    { baa: [2.65, 3.0], black: 3.4, have: 4.35, yes: [5.45, 6.45], three: 7.25, one: [8.45, 9.6, 10.75], master: 8.75, dame: 10.05, boy: 11.2, lane: 12.15, end: 13.2 },
+    { bye: 2.15, black: 3.0 },
+  ],
+  hi: [
+    { title: 4.4 },
+    { baa: [0.3, 1.05], black: 1.6, have: 2.9, wool: 3.4, again: { baa: [4.65, 4.95], black: 5.2, have: 6.05, wool: 6.9 } },
+    { yes: [0.3, 2.25], three: 3.3, again: { yes: [4.8, 5.45], three: 6.4 } },
+    { one: 0.3, name: 1.15 },
+    { one: 0.3, name: 1.0 },
+    { one: 0.6, boy: 1.4, lane: 2.55, again: { lane: 7.05 } },
+    { baa: [2.65, 3.2], black: 4.05, have: 5.1, yes: [6.6, 7.3], three: 8.55, one: [9.95, 11.7, 13.4], master: 10.75, dame: 12.55, boy: 14.45, lane: 15.95, end: 21.1 },
+    { bye: 1.45, black: 2.45 },
+  ],
+  mr: [
+    { title: 4.3 },
+    { baa: [0.2, 0.9], black: 1.8, have: 2.9, wool: 3.4, again: { baa: [4.3, 4.6], black: 4.8, have: 6.15, wool: 6.85 } },
+    { yes: [0.2, 1.3], three: 2.4, again: { yes: [3.55, 4.8], three: 6.95 } },
+    { one: 0.25, name: 1.2 },
+    { one: 0.2, name: 1.15 },
+    { one: 0.6, boy: 1.4, lane: 2.15, again: { lane: 5.55 } },
+    { baa: [2.7, 3.55], black: 4.35, have: 5.5, yes: [7.55, 8.55], three: 9.5, one: [11.2, 12.6, 14.5], master: 11.85, dame: 13.7, boy: 15.25, lane: 16.1, end: 18.05 },
+    { bye: 2.0, black: 2.8 },
+  ],
+  or: [
+    { title: 5.85 },
+    { baa: [0.3, 1.1], black: 1.6, have: 2.85, wool: 3.4, again: { baa: [4.85, 5.2], black: 5.6, have: 6.8, wool: 7.4 } },
+    { yes: [0.3, 1.6], three: 3.0, again: { yes: [4.7, 5.65], three: 6.7 } },
+    { one: 0.3, name: 1.15 },
+    { one: 0.3, name: 0.95 },
+    { one: 0.4, boy: 1.4, lane: 2.05, again: { lane: 5.5 } },
+    { baa: [2.8, 3.45], black: 3.95, have: 4.8, yes: [7.45, 8.85], three: 10.0, one: [11.95, 13.6, 16.1], master: 12.55, dame: 14.6, boy: 16.9, lane: 18.2, end: 23.1 },
+    { bye: 2.9, black: 4.3 },
+  ],
+};
 
-/** The pen: its dry-stone walls, from x −3.8 to 3, z −3.6 to −10. */
-const PEN = { left: -3.8, right: 3, front: -3.6, back: -10 };
-/** The gateway in the front wall, in front of the child: the black sheep walks out through it, so all of it is seen. */
-const GAP = { left: -1.0, right: 1.0 };
+/** The sheep's real "baa" (app/assets/sfx/sheep.mp3): on the step of the first line, at this second of it, between the English and the meaning. */
+const CALL = { step: 2, at: 4.2 };
 
-/** Where the black sheep stands at the start (grazing in the pen), and where it stops (out through the gateway, between the master and the dame). */
-const SHEEP_BACK = [-0.4, 0, -7.2];
-const SHEEP_FRONT = [0, 0, -3.3];
-/** Which way it stands there: its face to the child, turned a little so its side is seen too (0 is nose to the child for this model). */
-const FACING = 28;
-
-/** The master and the dame, just this side of the wall; the little boy's door down the lane. */
-const MASTER = { x: -2.05, z: -2.5, turn: 35 };
-const DAME = { x: 1.9, z: -2.6, turn: -32 };
-/** The little boy has come up the lane to its near end, where he is seen whole, clear of the pen's walls and of the dame. */
-const BOY = { x: 4.9, z: -4.9, turn: -40 };
-
-const blackSheep = (id, path, calls) => ({
-  id, model: 'realblacksheep', contact: false, castShadow: true,
-  position: at(...path[0].at), scale: '1.4 1.4 1.4',
-  sound: 'sheep.mp3',
-  perform: {
-    ...(calls ? { calls } : {}),
-    moves: { amble: { clip: 'Animation', speed: 1 } },
-    play: [{ t: 0, move: 'amble' }],
-    path,
-  },
-});
+/* ----------------------------------------------------------------- the steps */
 
 const STEPS = [
+  { act: 'hello', say: { en: 'Hello kids! Let\'s say a rhyme: Baa Baa Black Sheep.', hi: 'नमस्ते बच्चो! आओ, एक कविता बोलें: Baa Baa Black Sheep.' } },
+  { act: 'ask', say: rhymeSay(LINE.one, 'बा बा काली भेड़, क्या तुम्हारे पास ऊन है?') },
+  { act: 'bags', say: rhymeSay(LINE.two, 'हाँ जी, हाँ जी, तीन थैले भरे!') },
+  { act: 'master', say: rhymeSay(LINE.three, 'एक मालिक के लिए,') },
+  { act: 'dame', say: rhymeSay(LINE.four, 'एक मालकिन के लिए,') },
+  { act: 'boy', say: rhymeSay(LINE.five, 'और एक उस छोटे लड़के के लिए, जो गली में रहता है।'), more: 2600 },
   {
-    key: 'Hello', title: true,
+    act: 'whole', more: 2500,
     say: {
-      en: 'Hello kids! Let\'s say a rhyme: Baa Baa Black Sheep.',
-      hi: 'नमस्ते बच्चो! आओ, एक कविता बोलें: Baa Baa Black Sheep.',
+      en: 'Now let\'s say it all together! Baa, baa, black sheep, have you any wool? Yes sir, yes sir, three bags full! One for the master, one for the dame, and one for the little boy who lives down the lane.',
+      hi: 'अब सब मिलकर बोलो! Baa, baa, black sheep, have you any wool? Yes sir, yes sir, three bags full! One for the master, one for the dame, and one for the little boy who lives down the lane.',
     },
-    sheep: [{ t: 0, at: SHEEP_BACK, yaw: 50, stop: true }],
   },
-  {
-    key: 'Sheep', word: 'SHEEP', hindi: 'भेड़', ink: '#3b3b46', side: '#15151c', line: LINE.one,
-    say: rhymeSay(LINE.one, 'बा बा काली भेड़, क्या तुम्हारे पास ऊन है?'),
-    // It walks up from the back of the pen to the wall, and baas when the line is said.
-    sheep: [{ t: 0, at: SHEEP_BACK, yaw: 50 }, { t: 0.5, at: SHEEP_BACK, yaw: 5 }, { t: 3.2, at: [0, 0, -3.7], yaw: 0 }, { t: 3.7, at: SHEEP_FRONT, yaw: FACING, stop: true }],
-    calls: 4.2,
-  },
-  {
-    key: 'Bags', word: 'THREE BAGS', hindi: 'तीन थैले', ink: '#b5752a', side: '#6b4214', line: LINE.two,
-    say: rhymeSay(LINE.two, 'हाँ जी, हाँ जी, तीन थैले भरे!'),
-    sheep: [{ t: 0, at: SHEEP_FRONT, yaw: FACING, stop: true }],
-  },
-  {
-    key: 'Master', word: 'MASTER', hindi: 'मालिक', ink: '#c0392b', side: '#6e1a12', line: LINE.three,
-    say: rhymeSay(LINE.three, 'एक मालिक के लिए,'),
-    sheep: [{ t: 0, at: SHEEP_FRONT, yaw: FACING, stop: true }],
-  },
-  {
-    key: 'Dame', word: 'DAME', hindi: 'मालकिन', ink: '#d6457c', side: '#7a1d44', line: LINE.four,
-    say: rhymeSay(LINE.four, 'एक मालकिन के लिए,'),
-    sheep: [{ t: 0, at: SHEEP_FRONT, yaw: FACING, stop: true }],
-  },
-  {
-    key: 'Boy', word: 'LITTLE BOY', hindi: 'छोटा लड़का', ink: '#2b6cc4', side: '#12366e', line: LINE.five,
-    say: rhymeSay(LINE.five, 'और एक उस छोटे लड़के के लिए, जो गली में रहता है।'),
-    sheep: [{ t: 0, at: SHEEP_FRONT, yaw: FACING, stop: true }],
-  },
-  {
-    key: 'Together', together: true,
-    say: {
-      en: `Now let's say it all together! ${LINE.one} ${LINE.two} ${LINE.three} ${LINE.four.replace(/^One/, 'one')} ${LINE.five.replace(/^And/, 'and')}`,
-      hi: `अब सब मिलकर बोलो! ${LINE.one} ${LINE.two} ${LINE.three} ${LINE.four.replace(/^One/, 'one')} ${LINE.five.replace(/^And/, 'and')}`,
-    },
-    sheep: [{ t: 0, at: SHEEP_FRONT, yaw: FACING, stop: true }],
-  },
-  {
-    key: 'Bye', bye: true,
-    say: { en: 'Well done, kids! Bye-bye, black sheep!', hi: 'शाबाश बच्चो! टाटा, काली भेड़!' },
-    sheep: [{ t: 0, at: SHEEP_FRONT, yaw: FACING, stop: true }],
-    calls: 3.2,
-  },
+  { act: 'bye', say: { en: 'Well done, kids! Bye-bye, black sheep!', hi: 'शाबाश बच्चो! टाटा, काली भेड़!' } },
 ];
 
-/* ------------------------------------------------------------------ place */
-
-const wall = (x, z, length, turn, height = 0.95, seed = 1, color = '#8d8576') => ({
-  build: 'drystone', contact: false, castShadow: true,
-  position: at(x, 0, z), rotation: `0 ${turn} 0`,
-  params: { length, height, thick: 0.6, color, seed },
-});
+/* ----------------------------------------------------------------- the place */
 
 const stage = {
   id: STAGE,
   _comment:
-    'A sheep pen in a hill village, for the rhyme "Baa Baa Black Sheep": the child stands at its dry-stone wall (flat field stones stacked without mortar, as hill villages pen their sheep), ' +
-    'white sheep grazing on the trodden earth inside, stone houses behind it and beyond them brown hills and the mountains. A lane of packed earth runs down the right side of the pen to the little boy\'s house. ' +
-    'No grass and no green lawn (Manas, 16 December 2026): trodden earth, stone and slate, the hills dry and brown. The master, the dame, the black sheep, the bags and the little boy are the lesson\'s. ' +
-    'WRITTEN BY tools/build/rhymebaabaa.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.36, turn: 20, _comment: 'Dimmed so the sun, not the sky, lights the pen: that is what makes a shadow dark.' },
-  ground: { color: 'earth_color.jpg', normal: 'earth_normal.jpg', rough: 'earth_rough.jpg', ao: 'earth_ao.jpg', repeat: 40 },
-  sun: { position: '-11 12 7', color: '#fff1dc', intensity: 2.35, _comment: 'Low and to the child\'s left, a little behind: the stones and the sheep throw their shadows to the right and away.' },
-  light: { sky: '#e3ebf2', ground: '#a8926e', intensity: 0.27 },
-  fog: { color: '#d9e1e8', near: 60, far: 240 },
+    'The page the rhyme "Baa Baa Black Sheep" is played on: one soft blue all round, overhead and underfoot, and nothing in it. The lesson lays a low round of grass on it, with a big woolly black sheep, a child, three bags of wool and the three they are for ' +
+    '(app/src/builders/baabaaplay.js). Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/rhymebaabaa.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.42, _comment: 'Kept only for its light: the page hides it.' },
+  sun: { position: '-3.5 6 6', color: '#fff4e2', intensity: 1.45, _comment: 'From in front and above, a little to the left: every face is in the light, and the curls of the dark wool show.' },
+  light: { sky: '#ffffff', ground: '#dfe9c8', intensity: 0.75 },
   shadows: true,
-  shadow: { extent: 16, mapSize: 3072, centre: '0 0 -5', contactLift: 0.02 },
-  start: { position: '0 1.25 0.2', facing: 0 },
+  shadow: { extent: 6.4, mapSize: 2048, centre: '0 0.6 -2.8', contact: 0, _comment: 'The box is the round of grass and no more, so a shadow is drawn sharp.' },
+  start: { position: '0 1.25 0', facing: 0 },
   props: [
-    { build: 'path', contact: false, castShadow: false, position: '0 0 -6', _comment: 'The village ground: dry packed earth.', params: { length: 60, width: 44, kerb: 0, surface: 'earth', tint: '#c2a27c', repeat: 26 } },
-    { build: 'path', contact: false, castShadow: false, position: at((PEN.left + PEN.right) / 2, 0.004, (PEN.front + PEN.back) / 2), _comment: 'The floor of the pen, trodden darker by the sheep.', params: { length: PEN.front - PEN.back - 0.4, width: PEN.right - PEN.left - 0.4, kerb: 0, surface: 'earth', tint: '#9c8264', repeat: 6 } },
-    { build: 'path', contact: false, castShadow: false, position: '4.25 0.006 -7.4', _comment: 'The lane down the right side of the pen, to the little boy\'s door.', params: { length: 12, width: 1.9, kerb: 0, surface: 'plaster', tint: '#b8996f', repeat: 8 } },
-
-    // The pen's walls: lower at the front, where the child looks over.
-    wall((PEN.left + GAP.left) / 2, PEN.front, GAP.left - PEN.left, 0, 0.6, 3),
-    wall((GAP.right + PEN.right) / 2, PEN.front, PEN.right - GAP.right, 0, 0.6, 4),
-    wall((PEN.left + PEN.right) / 2, PEN.back, PEN.right - PEN.left, 0, 0.95, 5),
-    wall(PEN.left, (PEN.front + PEN.back) / 2, PEN.front - PEN.back, 90, 0.8, 7),
-    wall(PEN.right, (PEN.front + PEN.back) / 2, PEN.front - PEN.back, 90, 0.8, 9),
-    // The lane's far side, and the low walls that close the yard round the child.
-    wall(5.5, -6.4, 10, 90, 0.9, 13, '#857c6c'),
-    wall(-3.4, 3.2, 8.4, 0, 0.9, 15, '#857c6c'),
-    wall(3.5, 3.2, 4, 0, 0.9, 17, '#857c6c'),
-
-    // A wooden gate in the pen's left wall, and hay for the sheep.
-    { model: 'realwoodgate', position: at(PEN.left, 0, -6.4), rotation: '0 90 0', scale: '0.8 0.8 0.8' },
-    { model: 'realhaybale', position: '-3 0 -9.2', rotation: '0 25 0', scale: '0.8 0.8 0.8' },
-    { model: 'realfodder', position: '2.2 0 -9.3', rotation: '0 -15 0', scale: '0.7 0.7 0.7' },
-
-    // White sheep grazing at the back of the pen.
-    { model: 'realsheep', position: '-2.6 0 -7.6', rotation: '0 70 0', scale: '1.15 1.15 1.15' },
-    { model: 'realsheep', position: '1.7 0 -8.6', rotation: '0 -120 0', scale: '1.1 1.1 1.1' },
-    { model: 'realsheep', position: '-1.6 0 -9.2', rotation: '0 200 0', scale: '1.05 1.05 1.05' },
-    { model: 'realsheep', position: '2.1 0 -5.6', rotation: '0 -60 0', scale: '1.1 1.1 1.1' },
-
-    // The village: mud-and-stone houses behind the pen and round about.
-    { model: 'realmudhouse', position: '-5.5 0 -17', rotation: '0 8 0', scale: '0.9 0.9 0.9' },
-    { model: 'realthatchhouse', position: '1 0 -18.5', rotation: '0 -6 0', scale: '1 1 1' },
-    { model: 'realmudhouse', position: '6 0 -15.2', rotation: '0 -25 0', scale: '0.75 0.75 0.75', _comment: 'The little boy\'s house, at the end of the lane.' },
-    { model: 'realthatchhouse', position: '-13 0 -8', rotation: '0 60 0', scale: '1 1 1' },
-    { model: 'realmudhouse', position: '12 0 -5', rotation: '0 -80 0', scale: '0.9 0.9 0.9' },
-    { model: 'realthatchhouse', position: '-10 0 9', rotation: '0 160 0', scale: '1 1 1' },
-    { model: 'realmudhouse', position: '9 0 10', rotation: '0 200 0', scale: '0.9 0.9 0.9' },
-
-    // A few hill firs between the houses.
-    { model: 'realfir', position: '-9.5 0 -19', scale: '1 1 1' },
-    { model: 'realfir', position: '10 0 -17', scale: '0.9 0.9 0.9' },
-    { model: 'realfir', position: '-15 0 2', scale: '1.1 1.1 1.1' },
-
-    // The mountains, far off all round (sized as in the hill bazaar).
-    { model: 'realrange', position: '0 -0.5 -110', rotation: '0 90 0', scale: '0.32 0.9 0.32', contact: false, castShadow: false },
-    { model: 'realpeak', position: '96 -0.5 -78', rotation: '0 138 0', scale: '0.4 1.25 0.4', contact: false, castShadow: false },
-    { model: 'realrange', position: '112 -0.5 4', rotation: '0 182 0', scale: '0.32 0.85 0.32', contact: false, castShadow: false },
-    { model: 'realrange', position: '-112 -0.5 4', rotation: '0 358 0', scale: '0.32 0.9 0.32', contact: false, castShadow: false },
-
-    // The bags and the little boy down the lane.
-    {
-      build: 'baabaalife', contact: false, position: '0 0 0',
-      params: {
-        acts: 'hello sheep three master dame little together bye',
-        bags: '-1.2 -3.05, 0.92 -2.85, -0.62 -2.4',
-        master: `${MASTER.x + 0.45} ${MASTER.z - 0.2}`,
-        dame: `${DAME.x - 0.45} ${DAME.z - 0.2}`,
-        lad: `${BOY.x - 0.8} ${BOY.z + 0.3}`,
-        boy: `${BOY.x} ${BOY.z} ${BOY.turn}`,
-      },
-    },
+    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#35607a', strength: 0, floor: 0.1 } },
   ],
 };
 
-/* ----------------------------------------------------------------- lesson */
+/* ---------------------------------------------------------------- the lesson */
 
-const BUDGET = {
-  distinctProps: 12,
-  triangles: 210000,
-  why:
-    'The checker counts every step\'s things at once and every caster twice: about 207,000. Measured in the browser (renderer.info, shadow pass included): 133,000 to 149,000 a step. A village pen is made of many small things: dry-stone walls drawn in code, five sheep, hay, a gate, seven village houses, firs and mountains. ' +
-    'The master and the dame are two figures of about 12,000 and 15,000 triangles; the bags and the little boy are drawn in code.',
-};
-
-const font = await loadFont();
-const tables = await loadTables();
 const file = lessonFile(LESSON);
 const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
+const { steps, add: step } = stepsFor(LESSON, await loadTables(), old);
 
-const objects = [];
-const ids = (things) => things.map((thing) => thing.id);
-
-// The master and the dame, on every step.
-const people = [
-  { id: 'master', model: 'realturbanman', position: at(MASTER.x, 0, MASTER.z), rotation: `0 ${MASTER.turn} 0`, scale: '1 1 1' },
-  { id: 'dame', model: 'realsareewoman', position: at(DAME.x, 0, DAME.z), rotation: `0 ${DAME.turn} 0`, scale: '1 1 1' },
-];
-objects.push(...people);
-
-const title = [
-  ...keyWord(font, 'wordTitle', 'BAA BAA', '#3b3b46', { y: ROW.word.y, z: ROW.word.z, most: 0.5, widest: 3.3, side: '#15151c' }),
-  caption('captionTitle', 'Baa Baa Black Sheep', 0, ROW.caption.y, ROW.caption.z, 0.26),
-  hindiCard('hindiTitle', 'बा बा काली भेड़', 0, ROW.hindi.y, ROW.hindi.z),
-];
-objects.push(...title);
-
-// The whole rhyme, a card a line, for saying it together.
-const verse = [
-  'Baa, baa, black sheep, have you any wool?',
-  'Yes sir, yes sir, three bags full!',
-  'One for the master, one for the dame,',
-  'And one for the little boy who lives down the lane.',
-].map((text, i) => caption(`captionVerse${i + 1}`, text, 0, 3.0 - i * 0.34, -4.7, 0.21));
-objects.push(...verse);
-
-const bye = [
-  ...keyWord(font, 'wordBye', 'BYE BYE', '#3b3b46', { y: ROW.word.y, z: ROW.word.z, most: 0.5, widest: 3.2, side: '#15151c' }),
-  hindiCard('hindiBye', 'टाटा', 0, ROW.caption.y, ROW.caption.z),
-];
-objects.push(...bye);
-
-for (const s of STEPS) {
-  const shown = [...people];
-  const sheep = blackSheep(`sheep${s.key}`, s.sheep, s.calls);
-  objects.push(sheep);
-  shown.push(sheep);
-
-  if (s.title) shown.push(...title);
-  if (s.together) shown.push(...verse);
-  if (s.bye) shown.push(...bye);
-
-  if (s.word) {
-    const named = [
-      ...keyWord(font, `word${s.key}`, s.word, s.ink, { y: ROW.word.y, z: ROW.word.z, side: s.side, most: 0.5, widest: 3.3 }),
-      caption(`caption${s.key}`, s.line, 0, ROW.caption.y, ROW.caption.z, s.line.length > 40 ? 0.19 : 0.24),
-      hindiCard(`hindi${s.key}`, s.hindi, 0, ROW.hindi.y, ROW.hindi.z),
-    ];
-    objects.push(...named);
-    shown.push(...named);
-  }
-
-  step(s.say, rhymeLength(s.say.en, s.together ? 2500 : s.key === 'Boy' ? 2600 : 1200), { show: ids(shown) });
-}
+const play = {
+  id: 'blackSheepPlay', build: 'baabaaplay', contact: false,
+  sound: 'sheep.mp3',
+  params: {
+    acts: STEPS.map((s) => s.act).join(' '),
+    times: JSON.stringify(TIMES),
+    callStep: CALL.step, call: CALL.at,
+  },
+  position: '0 0 0',
+};
+for (const s of STEPS) step(s.say, rhymeLength(s.say.en, s.more ?? 1200), { show: [play.id] });
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'The rhyme "Baa Baa Black Sheep", a line a step, at the dry-stone wall of a sheep pen in a hill village. ' +
-    'The black sheep walks up to the wall and baas (SHEEP); three bags of wool pop up beside it (THREE BAGS); one is lifted over the wall to the master (MASTER), one to the dame (DAME), ' +
-    'and one all the way down the lane to the little boy, who holds out his hands for it (LITTLE BOY); then the whole rhyme together, and bye-bye. Each line: key word in solid letters, the line on a caption card, the word in Hindi. ' +
-    'The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia. ' +
-    'Words and layout come from tools/build/rhymebaabaa.js (the rhyme pattern is described there and in tools/lib/rhyme.js): change them there.',
-  budget: BUDGET,
-  objects,
+    'The rhyme "Baa Baa Black Sheep", a line a step, as a little play on one low round of grass on a plain soft-blue page (app/stages/bhedmaidan.json, app/src/builders/baabaaplay.js). A big black sheep of many woolly puffs, with a kind grey face and a bell, and a child who asks it for wool: ' +
+    'it bleats, fluffs up its wool, and is stroked; it nods twice and three bags of wool drop in, 1, 2, 3; the first hops to the master, who tips his cap; the second to the dame, who curtsies; the little boy hugs the third and carries it down his lane to his tiny house; ' +
+    'then the whole rhyme, each line acted at its own words; and everyone waves, and the child hugs the sheep. Each line is written up whole in two rows, its key word in colour, with the key word in Hindi under it. ' +
+    'The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia; the acts go by times measured in each language\'s own clip. ' +
+    'Words, times and layout come from tools/build/rhymebaabaa.js: change them there.',
+  objects: [play],
   steps,
 };
 
 const stageFile = path.join(ROOT, 'app', 'stages', `${STAGE}.json`);
 await fs.writeFile(stageFile, `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile)}; ${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+console.log(`${path.relative(ROOT, stageFile)}; ${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')})`);

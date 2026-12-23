@@ -1,564 +1,50 @@
 {
   "id": "eng-ukg-naming-words",
   "template": "identify",
-  "stage": "railplatform",
-  "notes": "Naming words, on the platform of a small-town railway station (app/stages/railplatform.json). \"Hello kids!\": a girl and a boy wave. Then each name as its thing is there and doing something: a teacher waiting on the platform; a doctor; a cow wandering along the platform, stopping and mooing (the girl points); a dog trotting up to the boy and barking; the yellow school bus pulling up at the school across the line; the children's park beside it, two children playing in it; a schoolbag standing on the platform (the boy points); a ball the boy kicks across the platform; and all four children wave goodbye. Each name hangs over its scene: the word in solid letters (people blue, animals green, places orange, things pink), a sentence on a white card (\"The cow is an animal.\"), its Hindi on a yellow card. What the children do on each step is `wordfolk` in app/stages/railplatform.json (app/src/builders/wordfolk.js). Words, layout and the place all come from tools/build/namingwords.js: change them there.",
-  "budget": {
-    "distinctProps": 18,
-    "triangles": 280000,
-    "drawCalls": 130,
-    "why": "A railway platform is known by its things: track, an engine, platform sheds, benches, lamps, passengers, and the school and park over the line that the lesson names. The checker adds up every step's things at once (the teacher, the doctor, the cow, the dog and the bus are never on screen together), and twice for the sun's shadows; measured in the browser a step draws under 150,000. Not in the checker's sum, because they are built and not placed: the children (about 6,000 triangles each; a page shows one to four), the ball and the buildings."
-  },
+  "stage": "namepage",
+  "notes": "Naming words, as a small museum on a plain page (app/stages/namepage.json, app/src/builders/namelife.js). Four kinds of names in four colours kept all through: a person pink, an animal orange, a place green, a thing blue. \"Hello kids!\": four big shelves come one by one as people, animals, places and things are said, with the soft shapes of what will stand on them, then go to the side. Then one thing at a time comes on to the stand and does what it does: the teacher writes A B C; the doctor listens to a teddy; the cow chews and moos; the dog trots in, wags and barks; the school rises and its bell rings; the park slides in, its swing swinging; the bag's flap lifts and a book looks out; the ball bounces in and rolls. At \"...is a person\" the round behind takes the kind's colour and the kind's tag lights; at \"Teacher!\" the label springs up beside it (the word in solid letters, its Hindi under it); then a small copy hops on to its kind's shelf. Last, the full shelves come back to the middle and each thing lights, hops and gets its name as it is named; at \"These are naming words!\" all eight names pop together. When each word is said was measured from the clips for each language. Words, seconds and the place come from tools/build/namingwords.js: change them there.",
   "objects": [
     {
-      "id": "wordHelloPart1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
+      "id": "namePage",
+      "build": "namelife",
       "params": {
-        "char": "NAMING",
-        "height": 0.33,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "plan": "{\"hindi\":[\"शिक्षिका\",\"डॉक्टर\",\"गाय\",\"कुत्ता\",\"विद्यालय\",\"पार्क\",\"बस्ता\",\"गेंद\"],\"title\":\"संज्ञा\",\"lengths\":[9.5,8,8,9.5,8.5,9.5,9,8,8,12],\"first\":{\"en\":[2.9,3.4,4.15,4.5],\"hi\":[2.3,2.8,3.55,4.15],\"mr\":[2.35,2.9,3.78,4.7],\"or\":[3.65,4.87,5.52,6.3]},\"titleAt\":{\"en\":1.6,\"hi\":1.45,\"mr\":1.7,\"or\":2.1},\"kinds\":{\"en\":[1.35,1.3,1.15,1.1,1.35,1.3,1.15,1.25],\"hi\":[1.4,1.28,1.4,1,1.4,1.1,0.9,1.2],\"mr\":[1.2,0.85,1.12,1.2,0.9,0.9,0.9,0.95],\"or\":[1.5,1,1.3,1.15,1.5,1.5,1.25,1.2]},\"names\":{\"en\":[2.05,1.95,2.12,2,2,2,1.8,1.95],\"hi\":[2.67,2.33,2.34,2.28,2.44,2.18,1.95,2.2],\"mr\":[2.62,1.5,2.22,2.62,1.4,2.8,2.28,2.34],\"or\":[2.3,2.2,2.03,2.04,2.65,3.05,2,1.87]},\"last\":{\"en\":[0.45,1.1,1.75,2.33,2.92,3.44,3.85,4.25],\"hi\":[0.28,1.2,2.02,2.66,3.38,4.37,5,5.6],\"mr\":[0.2,1.03,1.96,3.02,3.8,4.64,5.38,6.19],\"or\":[0.44,1.4,2.33,2.84,3.52,4.49,5.22,6.03]},\"end\":{\"en\":4.88,\"hi\":6.53,\"mr\":7.1,\"or\":6.93},\"calls\":{\"cow\":3.4,\"dog\":4.45,\"school\":4.1}}"
       },
-      "position": "-0.999 2.6 -4.7"
-    },
-    {
-      "id": "wordHello",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WORDS",
-        "height": 0.33,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.183 2.6 -4.7"
-    },
-    {
-      "id": "hindiHello",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "संज्ञा",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordTeacher",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TEACHER",
-        "height": 0.34,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.6 -4.7"
-    },
-    {
-      "id": "lineTeacher",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "The teacher is a person.",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiTeacher",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "शिक्षिका",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.66 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "teacher",
-      "model": "realteacher",
-      "position": "-0.55 0 -3.4",
-      "rotation": "0 12 0",
-      "scale": "1.0 1.0 1.0",
-      "arrive": "pop",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8,
+      "position": "0 0 0",
       "contact": false
     },
     {
-      "id": "wordDoctor",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
+      "id": "cowMoo",
+      "build": "namelife",
       "params": {
-        "char": "DOCTOR",
-        "height": 0.36,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "call": 3.4
       },
-      "position": "0 2.6 -4.7"
+      "sound": "cow.mp3",
+      "position": "-0.2 1.2 -2.4",
+      "contact": false,
+      "castShadow": false
     },
     {
-      "id": "lineDoctor",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
+      "id": "dogBark",
+      "build": "namelife",
       "params": {
-        "char": "The doctor is a person.",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
+        "call": 4.45
       },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "sound": "dog.mp3",
+      "position": "-0.2 1.2 -2.4",
+      "contact": false,
+      "castShadow": false
     },
     {
-      "id": "hindiDoctor",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
+      "id": "schoolBell",
+      "build": "namelife",
       "params": {
-        "char": "डॉक्टर",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "call": 4.1
       },
-      "position": "0 1.66 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "doctor",
-      "model": "realdoctor",
-      "position": "0.6 0 -3.4",
-      "rotation": "0 -10 0",
-      "scale": "1.0 1.0 1.0",
-      "arrive": "pop",
-      "turn": {
-        "period": 13,
-        "swing": 16
-      },
-      "contact": false
-    },
-    {
-      "id": "wordCow",
-      "build": "letter3d",
+      "sound": "templebell.mp3",
+      "position": "-0.2 1.2 -2.4",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "COW",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#0f8a32",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.6 -4.7"
-    },
-    {
-      "id": "lineCow",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "The cow is an animal.",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiCow",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गाय",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.66 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "cow",
-      "model": "cow",
-      "position": "5.6 0 -4.2",
-      "scale": "0.908 0.908 0.908",
-      "contact": false,
-      "perform": {
-        "calls": 7,
-        "moves": {
-          "walk": {"clip": "Armature|Walk", "speed": 0.8},
-          "idle": {"clip": "Armature|Idle", "speed": 1}
-        },
-        "play": [
-          {"t": 0, "move": "walk"},
-          {"t": 6.4, "move": "idle", "fade": 0.5}
-        ],
-        "path": [
-          {"t": 0, "at": [5.6, 0, -4.2]},
-          {"t": 6, "at": [0.3, 0, -4.4]},
-          {"t": 6.8, "at": [0, 0, -4.4], "yaw": -80, "stop": true},
-          {"t": 30, "at": [0, 0, -4.4], "yaw": -80, "stop": true}
-        ]
-      },
-      "sound": "cow.mp3"
-    },
-    {
-      "id": "wordDog",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "DOG",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#0f8a32",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.6 -4.7"
-    },
-    {
-      "id": "lineDog",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "The dog is an animal.",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiDog",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कुत्ता",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.66 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "dog",
-      "model": "realdog",
-      "position": "-4.2 0 -4.4",
-      "scale": "0.818 0.818 0.818",
-      "contact": false,
-      "perform": {
-        "calls": 4.6,
-        "moves": {
-          "walk": {"clip": "Animation", "speed": 1.3},
-          "stand": {"clip": "Animation", "from": 0, "to": 0}
-        },
-        "play": [
-          {"t": 0, "move": "walk"},
-          {"t": 3.6, "move": "stand", "fade": 0.3}
-        ],
-        "path": [
-          {"t": 0, "at": [-4.2, 0, -4.4]},
-          {"t": 3.2, "at": [-0.4, 0, -3.3]},
-          {"t": 3.8, "at": [-0.2, 0, -3.25], "yaw": 60, "stop": true},
-          {"t": 30, "at": [-0.2, 0, -3.25], "yaw": 60, "stop": true}
-        ]
-      },
-      "sound": "dog.mp3"
-    },
-    {
-      "id": "wordSchool",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SCHOOL",
-        "height": 0.46,
-        "depth": 0.325,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.75 3.475 -5.75",
-      "rotation": "0 9 0"
-    },
-    {
-      "id": "lineSchool",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "The school is a place.",
-        "height": 0.475,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "-1.75 2.825 -5.75",
-      "rotation": "0 9 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiSchool",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "विद्यालय",
-        "height": 0.42500000000000004,
-        "card": "#fff3b0"
-      },
-      "position": "-1.75 2.3 -5.75",
-      "rotation": "0 9 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "schoolBus",
-      "model": "realschoolbus",
-      "position": "-26 0 -15.6",
-      "scale": "1 1 1",
-      "contact": false,
-      "perform": {
-        "path": [
-          {"t": 0, "at": [-26, 0, -15.6]},
-          {"t": 5.5, "at": [-4, 0, -15.6]},
-          {"t": 6.6, "at": [-2.3, 0, -15.6], "yaw": 90, "stop": true},
-          {"t": 30, "at": [-2.3, 0, -15.6], "yaw": 90, "stop": true}
-        ]
-      }
-    },
-    {
-      "id": "wordPark",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PARK",
-        "height": 0.525,
-        "depth": 0.325,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "2.2 3.475 -5.5",
-      "rotation": "0 -12 0"
-    },
-    {
-      "id": "linePark",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "The park is a place.",
-        "height": 0.475,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "2.2 2.825 -5.5",
-      "rotation": "0 -12 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiPark",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पार्क",
-        "height": 0.42500000000000004,
-        "card": "#fff3b0"
-      },
-      "position": "2.2 2.3 -5.5",
-      "rotation": "0 -12 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBag",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BAG",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#d6336c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.6 -4.7"
-    },
-    {
-      "id": "lineBag",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "The bag is a thing.",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiBag",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बस्ता",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.66 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "bag",
-      "model": "schoolbag",
-      "position": "-0.25 0 -3.2",
-      "rotation": "0 -15 0",
-      "scale": "1.5 1.5 1.5",
-      "arrive": "pop",
-      "contact": false
-    },
-    {
-      "id": "wordBall",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BALL",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#d6336c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.6 -4.7"
-    },
-    {
-      "id": "lineBall",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "The ball is a thing.",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiBall",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गेंद",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.66 -4.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordByePart1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "NAMING",
-        "height": 0.33,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.999 2.6 -4.7"
-    },
-    {
-      "id": "wordBye",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WORDS",
-        "height": 0.33,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.183 2.6 -4.7"
-    },
-    {
-      "id": "hindiBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "संज्ञा",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "castShadow": false
     }
   ],
   "steps": [
@@ -572,9 +58,7 @@
       },
       "audio": "eng-ukg-naming-words-s01.mp3",
       "show": [
-        "wordHelloPart1",
-        "wordHello",
-        "hindiHello"
+        "namePage"
       ]
     },
     {
@@ -587,10 +71,7 @@
       },
       "audio": "eng-ukg-naming-words-s02.mp3",
       "show": [
-        "wordTeacher",
-        "lineTeacher",
-        "hindiTeacher",
-        "teacher"
+        "namePage"
       ]
     },
     {
@@ -603,10 +84,7 @@
       },
       "audio": "eng-ukg-naming-words-s03.mp3",
       "show": [
-        "wordDoctor",
-        "lineDoctor",
-        "hindiDoctor",
-        "doctor"
+        "namePage"
       ]
     },
     {
@@ -619,10 +97,8 @@
       },
       "audio": "eng-ukg-naming-words-s04.mp3",
       "show": [
-        "wordCow",
-        "lineCow",
-        "hindiCow",
-        "cow"
+        "namePage",
+        "cowMoo"
       ]
     },
     {
@@ -635,10 +111,8 @@
       },
       "audio": "eng-ukg-naming-words-s05.mp3",
       "show": [
-        "wordDog",
-        "lineDog",
-        "hindiDog",
-        "dog"
+        "namePage",
+        "dogBark"
       ]
     },
     {
@@ -651,10 +125,8 @@
       },
       "audio": "eng-ukg-naming-words-s06.mp3",
       "show": [
-        "wordSchool",
-        "lineSchool",
-        "hindiSchool",
-        "schoolBus"
+        "namePage",
+        "schoolBell"
       ]
     },
     {
@@ -667,9 +139,7 @@
       },
       "audio": "eng-ukg-naming-words-s07.mp3",
       "show": [
-        "wordPark",
-        "linePark",
-        "hindiPark"
+        "namePage"
       ]
     },
     {
@@ -682,10 +152,7 @@
       },
       "audio": "eng-ukg-naming-words-s08.mp3",
       "show": [
-        "wordBag",
-        "lineBag",
-        "hindiBag",
-        "bag"
+        "namePage"
       ]
     },
     {
@@ -698,9 +165,7 @@
       },
       "audio": "eng-ukg-naming-words-s09.mp3",
       "show": [
-        "wordBall",
-        "lineBall",
-        "hindiBall"
+        "namePage"
       ]
     },
     {
@@ -713,9 +178,7 @@
       },
       "audio": "eng-ukg-naming-words-s10.mp3",
       "show": [
-        "wordByePart1",
-        "wordBye",
-        "hindiBye"
+        "namePage"
       ]
     }
   ]

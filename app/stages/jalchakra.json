@@ -1,0 +1,101 @@
+{
+  "id": "jalchakra",
+  "_comment": "The place of the water cycle lesson (जल चक्र): one plain page whose colour is the weather, and one low green stand in front of the child with one round pond in it and one built child beside it. `jalchakra` (app/src/builders/jalchakra.js) draws all of it and plays the lesson a sentence a step: the sun warms the pond, vapour climbs off it, a cloud is made of the vapour, the cloud rains, the pond fills, and it begins again. The child is not moved: the stand's top is 0.45 m up and its middle 2.75 m off. The light is on the right, where the drawn sun is. WRITTEN BY tools/build/watercycle.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.28,
+    "_comment": "Kept only for its light: the plain page is all that is seen."
+  },
+  "sun": {
+    "position": "6 9 7.5",
+    "color": "#fffaf0",
+    "intensity": 1.12
+  },
+  "light": {
+    "sky": "#f6fbff",
+    "ground": "#e3f4d6",
+    "intensity": 0.7,
+    "_comment": "Soft and even: a side in shade is still its own colour."
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 8,
+    "mapSize": 3072,
+    "centre": "0 0 -2.75",
+    "contact": 0.26,
+    "contactLift": 0.014,
+    "_comment": "The stand and all that is on it."
+  },
+  "start": {
+    "position": "0 1.25 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "studio",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#bfe3fa",
+        "radius": 45,
+        "floor": 18,
+        "shade": "#4f7fa8",
+        "strength": 0.2
+      },
+      "_comment": "The plain page: all there is behind and under the stand. `jalchakra` paints the weather's colour over it."
+    },
+    {
+      "build": "jalchakra",
+      "position": "0 0.45 -2.75",
+      "contact": false,
+      "params": {
+        "eye": {
+          "x": 0,
+          "y": 0.8,
+          "z": 2.75
+        },
+        "names": [
+          "बारिश",
+          "सूरज",
+          "भाप",
+          "बादल",
+          "बारिश",
+          "जल चक्र"
+        ],
+        "edges": [
+          "#1c6fd0",
+          "#f5a300",
+          "#1694a3",
+          "#6f66c9",
+          "#1c6fd0",
+          "#1c6fd0"
+        ],
+        "waits": [
+          2,
+          0.1,
+          0.9,
+          1.7,
+          1.6,
+          2.7
+        ],
+        "rows": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "card": {
+          "x": 308,
+          "y": 122,
+          "z": 6
+        },
+        "tall": 0.78,
+        "row": 0.92
+      },
+      "_comment": "The stand, the pond and the paper boat, the child and the umbrella, the sun, the vapour, the cloud and the rain."
+    }
+  ]
+}
