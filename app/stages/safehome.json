@@ -1,36 +1,33 @@
 {
   "id": "safehome",
-  "_comment": "The room the home safety lesson is taught in: a cream wall three metres ahead of the child with one window in it, a wooden floor, a warm light. Nothing else stays: each step changes only the furniture (an ironing board, a low table, a balcony railing and a chair, a wet patch), and for the plug point, which is low on a wall, the child is near the wall. The people, everything hand-made and what happens on each step are `safetylife` (app/src/builders/safetylife.js); where everything stands is `safetyPlan` in app/src/builders/safety-plan.js. WRITTEN BY tools/build/homesafety.js: change the place there, not here.",
+  "_comment": "The place of the home safety lesson: one plain page of soft green, one low oval stand close to the child, and a pale house of light behind it: we are at home. The stand, the three people, every danger and what happens on each step are `surakshaplay` (app/src/builders/surakshaplay.js); `words` tells it which of the lesson's own words belong to which step, because it brings each in at the second the language being heard says it. Where everything is, and those seconds, are in app/src/builders/suraksha-plan.js. WRITTEN BY tools/build/homesafety.js: change the place there, not here.",
   "sky": {
     "hdri": "cloudy.jpg",
-    "intensity": 0.6,
-    "_comment": "Kept only for its light: the room hides it."
+    "intensity": 0.5,
+    "_comment": "Kept only for its light: the page hides it."
   },
   "sun": {
-    "position": "-6.5 9 7.5",
-    "color": "#fff3e0",
-    "intensity": 1.35,
-    "_comment": "To the left of the child and behind them: the front of each person and thing is in the light, and its shadow falls back and to the right."
+    "position": "-4 9 8",
+    "color": "#fff4e2",
+    "intensity": 1.45,
+    "_comment": "To the left of the child and behind them: every face is in the light, and shadows fall back and to the right."
   },
   "light": {
-    "sky": "#fff6e8",
-    "ground": "#ffe6c4",
-    "intensity": 0.85,
-    "_comment": "Soft and warm: a wall in shade is still its own colour."
+    "sky": "#f7fcff",
+    "ground": "#e8dcc4",
+    "intensity": 0.25
   },
   "shadows": true,
   "shadow": {
-    "extent": 9,
+    "extent": 7,
     "mapSize": 3072,
-    "centre": "0 0 -3",
-    "contact": 0.26,
-    "contactLift": 0.014,
-    "_comment": "From the child to the back wall of the room."
+    "centre": "0 0 -2.6",
+    "contact": 0.3,
+    "_comment": "The box is the stand and no more, so a shadow is drawn sharp."
   },
   "start": {
-    "position": "0 0.85 0",
-    "facing": 0,
-    "_comment": "The eyes of whoever watches on a screen are a small child's own: the boy is met eye to eye."
+    "position": "0 1.25 0",
+    "facing": 0
   },
   "props": [
     {
@@ -39,37 +36,21 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "color": "#fbe6c4",
-        "radius": 45,
-        "floor": 18,
-        "shade": "#8a5a2a",
-        "strength": 0.36
-      }
-    },
-    {
-      "build": "room",
-      "position": "0 0 -0.275",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "width": 6.2,
-        "depth": 5,
-        "height": 3,
-        "windows": 0,
-        "wall": "#fbdfa6",
-        "dado": "#f2c685",
-        "floor": "#d9a86f",
-        "ceiling": "#fff6e8"
+        "color": "#a9d9cd",
+        "shade": "#2f6f63",
+        "strength": 0.3
       },
-      "_comment": "One warm corner of a home: three cream walls, a wooden floor, open towards the child."
+      "_comment": "The page: one soft colour all round, overhead and underfoot."
     },
     {
-      "build": "safetylife",
+      "build": "surakshaplay",
       "position": "0 0 0",
+      "contact": false,
       "params": {
-        "acts": "hello iron socket knife scissors medicine balcony wet bye"
+        "words": "wordHello+wordHelloPart2+wordHelloPart3 wordIron+wordIronPart2 wordSocket wordKnife wordScissors wordMedicine wordBalcony wordWet+wordWetPart2 wordBye+wordByePart2+wordByePart3",
+        "hindi": "घर में सुरक्षा|गरम इस्त्री|बिजली का सॉकेट|चाकू|कैंची|दवाई|बालकनी|गीला फ़र्श|घर में सुरक्षा"
       },
-      "contact": false
+      "_comment": "The stand, the people, the things and what happens on each step."
     }
   ]
 }
