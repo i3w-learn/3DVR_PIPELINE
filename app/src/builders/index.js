@@ -269,3 +269,4 @@ import './rajyayatra.js';
 import './dhoopbaarish.js';
 import './teeliyan.js';
 import './titlinatak.js';
+import './taranatak.js';
