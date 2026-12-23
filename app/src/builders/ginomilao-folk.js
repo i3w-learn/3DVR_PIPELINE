@@ -228,8 +228,8 @@ export function makeDog({ coat, ear, collar }) {
     { geometry: ball(r, 26, 18), matrix: place(0, 0.12, 0, { sx: 1.05, sy: 0.95, sz: 0.94 }), color: coat, shade: tone },
     { geometry: ball(0.112, 18, 12), matrix: place(0, 0.05, 0.17, { sx: 1.15, sy: 0.8, sz: 0.86 }), color: pale, shade: [0.95, 1.02] },
     { geometry: ball(0.045, 14, 10), matrix: place(0, 0.107, 0.25, { sx: 1.25, sy: 0.85, sz: 0.8 }), color: '#2c1a14', shade: [0.9, 1.5] },
-    { geometry: new THREE.TorusGeometry(0.128, 0.027, 8, 26), matrix: place(0, -0.075, -0.015, { rx: Math.PI / 2 - 0.1 }), color: collar, shade: [1, 1] },
-    { geometry: ball(0.034, 12, 8), matrix: place(0, -0.115, 0.12), color: '#ffd23f', shade: [1, 1] },
+    { geometry: new THREE.TorusGeometry(0.128, 0.027, 8, 26), matrix: place(0, -0.112, -0.01, { rx: Math.PI / 2 - 0.1 }), color: collar, shade: [1, 1] },
+    { geometry: ball(0.034, 12, 8), matrix: place(0, -0.155, 0.13), color: '#ffd23f', shade: [1, 1] },
   ]));
   const ears = [-1, 1].map((s) => {
     const e = new THREE.Group();
@@ -238,9 +238,9 @@ export function makeDog({ coat, ear, collar }) {
     head.add(e);
     return e;
   });
-  const face = makeFace({ r: 0.235, ex: 0.088, ey: 0.175, my: 0.03, surf: (x, y) => (y < 0.09 ? 0.262 : Math.sqrt(Math.max(0.001, r * r - x * x - (y - 0.12) ** 2)) * 0.95), cheeks: null });
+  const face = makeFace({ r: 0.235, ex: 0.088, ey: 0.175, my: 0.056, surf: (x, y) => (y < 0.09 ? 0.262 : Math.sqrt(Math.max(0.001, r * r - x * x - (y - 0.12) ** 2)) * 0.95), cheeks: null });
   head.add(face.group);
-  return { group, trunk, front, back, tail, head, ears, face, mouth: new THREE.Vector3(0, 0.022, 0.29) };
+  return { group, trunk, front, back, tail, head, ears, face, mouth: new THREE.Vector3(0, -0.034, 0.29) };
 }
 /**
  * `sit` 0 on four legs, 1 sitting. `gait` is the beat of the trot and `much`

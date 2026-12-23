@@ -32,11 +32,11 @@ const matte = () => (paint ??= new THREE.MeshStandardMaterial({ vertexColors: tr
 export const box = (w, h, d, x, y, z, color, turn = {}) => ({ geometry: new THREE.BoxGeometry(w, h, d), matrix: place(x, y, z, turn), color });
 export const drum = (top, foot, h, x, y, z, color, turn = {}, sides = 24) => ({ geometry: new THREE.CylinderGeometry(top, foot, h, sides), matrix: place(x, y, z, turn), color });
 export const ball = (r, x, y, z, color, turn = {}) => ({ geometry: new THREE.SphereGeometry(r, 16, 12), matrix: place(x, y, z, turn), color, shade: [0.88, 1.05] });
-export const hoop = (r, thick, x, y, z, color, turn = {}, arc = TAU) => ({ geometry: new THREE.TorusGeometry(r, thick, 8, 32, arc), matrix: place(x, y, z, turn), color });
+export const hoop = (r, thick, x, y, z, color, turn = {}, arc = TAU, around = 32) => ({ geometry: new THREE.TorusGeometry(r, thick, 8, around, arc), matrix: place(x, y, z, turn), color });
 
 /** A shape pulled out `d` deep with soft edges, its middle (front to back) at the origin of the matrix. */
-function thick(shape, d, matrix, color, edge = Math.min(0.03, d * 0.25)) {
-  const geometry = new THREE.ExtrudeGeometry(shape, { depth: d - edge * 2, bevelEnabled: true, bevelThickness: edge, bevelSize: edge, bevelOffset: -edge, bevelSegments: 3, curveSegments: 10 });
+function thick(shape, d, matrix, color, edge = Math.min(0.03, d * 0.25), curves = 6) {
+  const geometry = new THREE.ExtrudeGeometry(shape, { depth: d - edge * 2, bevelEnabled: true, bevelThickness: edge, bevelSize: edge, bevelOffset: -edge, bevelSegments: 2, curveSegments: curves });
   geometry.translate(0, 0, -(d - edge * 2) / 2);
   return { geometry, matrix, color };
 }
@@ -49,7 +49,7 @@ export function pad(w, h, d, r, x, y, z, color, turn = {}) {
   s.lineTo(a, b - r); s.absarc(a - r, b - r, r, 0, Math.PI / 2, false);
   s.lineTo(-a + r, b); s.absarc(-a + r, b - r, r, Math.PI / 2, Math.PI, false);
   s.lineTo(-a, -b + r); s.absarc(-a + r, -b + r, r, Math.PI, Math.PI * 1.5, false);
-  return thick(s, d, place(x, y, z, turn), color, Math.min(0.025, d * 0.25, r * 0.6));
+  return thick(s, d, place(x, y, z, turn), color, Math.min(0.025, d * 0.25, r * 0.6), 3);
 }
 
 /** Parts as one thing of matte colour. */
@@ -258,17 +258,16 @@ export function schoolBag() {
     // The shoulder straps, seen at each side.
     ...[-1, 1].map((s) => hoop(0.2, 0.04, s * (a - 0.02), 0.36, -D / 2 + 0.02, blue, { ry: s * 0.5, sy: 1.35 }, TAU)),
     ...[-1, 1].map((s) => box(0.05, 0.44, D * 0.5, s * (a - 0.012), 0.34, 0.02, deep)),
+    // The zip and its teeth.
+    box(W - 0.03, 0.03, 0.02, 0, seam, D / 2 + 0.004, gold),
+    ...Array.from({ length: 25 }, (_, i) => box(0.012, 0.022, 0.012, -W / 2 + 0.05 + i * ((W - 0.1) / 24), seam, D / 2 + 0.016, '#b9781a')),
   ]));
   const lid = new THREE.Group();
   lid.position.set(0, seam, -D / 2 + 0.02);
   const cover = made([thick(lidShape, D, place(0, 0.004, D / 2 - 0.02), red), box(W - 0.07, 0.012, D - 0.07, 0, -0.001, D / 2 - 0.02, '#ffd98a'), hoop(0.085, 0.024, 0, 0.32, D / 2 - 0.06, blue, { ry: Math.PI / 2 * 0, sy: 1 }, Math.PI), pad(0.3, 0.07, 0.03, 0.03, 0, 0.17, D - 0.01, gold)]);
   lid.add(cover);
-  const zip = made([box(W - 0.03, 0.03, 0.02, 0, seam, D / 2 + 0.004, gold)], { casts: false });
-  const teeth = [];
-  for (let i = 0; i < 25; i += 1) teeth.push(box(0.012, 0.022, 0.012, -W / 2 + 0.05 + i * ((W - 0.1) / 24), seam, D / 2 + 0.016, '#b9781a'));
-  const teethMesh = made(teeth, { casts: false });
   const slider = made([box(0.06, 0.055, 0.035, 0, 0, 0.012, '#dfe5ec'), box(0.04, 0.11, 0.02, 0, -0.075, 0.03, blue)], { casts: false });
-  g.add(lid, zip, teethMesh, slider);
+  g.add(lid, slider);
   g.userData.open = (run, back) => {
     slider.position.set(-W / 2 + 0.06 + (W - 0.12) * run, seam, D / 2 + 0.02);
     lid.rotation.x = -2.05 * back;
@@ -316,15 +315,23 @@ export function book() {
   const { w, h, t } = BOOK, blue = '#2467bd';
   const face = (map, x, z, turned = false) => { const m = sheet(w - 0.075, h - 0.085, map); m.position.set(x - 0.012, h / 2, z); if (turned) m.rotation.y = Math.PI; return m; };
   const g = group(made([box(w, h, 0.022, w / 2, h / 2, -t / 2, blue), box(w - 0.07, h - 0.08, t - 0.035, w / 2 - 0.012, h / 2, -0.004, '#efe0c2'), box(0.03, h, t + 0.02, -0.004, h / 2, 0, blue)]));
-  g.add(face(letterPage('B', '#1f9c57'), w / 2, t / 2 - 0.019));
+  const last = face(letterPage('B', '#1f9c57'), w / 2, t / 2 - 0.019);
+  g.add(last);
   const leaf = new THREE.Group(); leaf.position.set(0, 0, t / 2 - 0.012);
   leaf.add(made([box(w - 0.072, h - 0.082, 0.003, w / 2 - 0.012, h / 2, 0, '#f3e8d2')]), face(letterPage('A', '#d6336c'), w / 2, 0.004), face(ballPage(), w / 2, -0.004, true));
   const cover = new THREE.Group(); cover.position.set(0, 0, t / 2 + 0.004);
   cover.add(made([box(w, h, 0.022, w / 2, h / 2, 0, blue)]));
   const front = sheet(w, h, coverMap()); front.position.set(w / 2, h / 2, 0.0125);
-  cover.add(front, face(applePage(), w / 2, -0.0135, true));
+  const apple = face(applePage(), w / 2, -0.0135, true);
+  cover.add(front, apple);
   g.add(leaf, cover);
-  g.userData.open = (c, l) => { cover.rotation.y = -Math.PI * 0.965 * c; leaf.rotation.y = -Math.PI * 0.925 * l; };
+  // The leaf comes to lie ON the open cover: its hinge comes forward as it turns, or the apple page would stand in front of the
+  // ball page near the spine. Once it lies there the apple is put away. What a shut book hides is not drawn.
+  g.userData.open = (c, l) => {
+    cover.rotation.y = -Math.PI * 0.965 * c; leaf.rotation.y = -Math.PI * 0.94 * l;
+    leaf.position.z = t / 2 - 0.012 + 0.04 * l;
+    leaf.visible = last.visible = c > 0.001; apple.visible = c > 0.001 && l < 0.98;
+  };
   g.userData.open(0, 0);
   return g;
 }
@@ -375,7 +382,7 @@ export function clock() {
     for (let n = 1; n <= 12; n += 1) { const a = (n * TAU) / 12; c.fillText(String(n), m + Math.sin(a) * m * 0.725, m - Math.cos(a) * m * 0.725 + 5); }
   });
   const g = group(made([
-    drum(0.5, 0.5, 0.1, 0, 0, -0.03, '#ef4f3e', { rx: Math.PI / 2 }, 48), hoop(0.468, 0.036, 0, 0, 0.03, '#ef4f3e'),
+    drum(0.5, 0.5, 0.1, 0, 0, -0.03, '#ef4f3e', { rx: Math.PI / 2 }, 64), hoop(0.468, 0.036, 0, 0, 0.03, '#ef4f3e', {}, TAU, 64),
   ]));
   const face = new THREE.Mesh(new THREE.CircleGeometry(0.45, 48), new THREE.MeshStandardMaterial({ map: p.map, roughness: 1, toneMapped: false, emissive: '#ffffff', emissiveMap: p.map, emissiveIntensity: 0.16 }));
   face.userData.castShadow = false; face.position.z = 0.024;
@@ -390,11 +397,20 @@ export function clock() {
 
 export const BIN = { w: 0.62, high: 0.98, mouth: [0, 0.8, 0.12] };
 
+/** The wooden block the big clock stands in: a hollow in its top, as round as the clock (`r`), so the clock can rock in it. Its foot at the origin; the clock's middle is `up` above that. */
+export function clockFoot(r = 0.83, up = 1.07) {
+  const s = new THREE.Shape(), a = 0.44, b = 0.52, reach = Math.asin(a / r);
+  s.moveTo(-b, 0); s.lineTo(b, 0); s.lineTo(a, up - Math.sqrt(r * r - a * a));
+  for (let i = 1; i <= 16; i += 1) { const q = reach - (reach * i) / 8; s.lineTo(Math.sin(q) * r, up - Math.cos(q) * r); }
+  s.lineTo(-b, 0);
+  return made([thick(s, 0.34, place(0, 0, 0), '#c98544', 0.02), box(1.14, 0.05, 0.4, 0, 0.025, 0, '#a9692f')]);
+}
+
 /** 11. A dustbin with a swinging lid. `swing(a)` tips the flap. */
 export function dustbin() {
   const green = '#35b06a', deep = '#23864e', body = [], S = Math.SQRT2;
   body.push({ geometry: new THREE.CylinderGeometry(0.29 * S, 0.235 * S, 0.62, 4), matrix: place(0, 0.31, 0, { ry: Math.PI / 4 }), color: green, flat: true, shade: [0.9, 1.04] });
-  body.push(pad(0.64, 0.07, 0.62, 0.03, 0, 0.63, 0, deep));
+  body.push(pad(0.64, 0.07, 0.62, 0.018, 0, 0.63, 0, deep));
   for (let i = -1; i <= 1; i += 1) body.push(box(0.05, 0.42, 0.02, i * 0.15, 0.31, 0.268, '#58c987', { rx: 0.087 }));
   // The hood: two gable ends with the flap hung between them, and its dark inside.
   const end = new THREE.Shape(); end.moveTo(-0.29, 0); end.lineTo(0.29, 0); end.lineTo(0.07, 0.32); end.lineTo(-0.2, 0.32); end.lineTo(-0.29, 0);

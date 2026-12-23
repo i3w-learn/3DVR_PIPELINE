@@ -97,17 +97,6 @@ export function makeSaucer(color) {
   return s;
 }
 
-/** The bare place where a saucer would be: a pale empty round lying on the stand. */
-export function makeBare() {
-  // The pale ghost of the saucer that is not there, in the green of the cup that looks for it.
-  const m = quiet(new THREE.Mesh(mergeParts([
-    { geometry: new THREE.CircleGeometry(0.37, 48).rotateX(-Math.PI / 2), color: '#a5dbb6', shade: plain },
-    { geometry: new THREE.CircleGeometry(0.325, 48).rotateX(-Math.PI / 2), matrix: place(0, 0.003, 0), color: '#d6f2dd', shade: plain },
-  ]), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, toneMapped: false })));
-  m.renderOrder = 1;
-  return m;
-}
-
 /** A small wooden chair, its seat 0.34 up, its back behind. */
 export const SEAT = 0.34;
 export function makeChair(color) {
@@ -147,7 +136,7 @@ export function makeNest() {
 
 /** A big toy bone lying across, 0.46 long, its middle at the middle. */
 export function makeBone() {
-  const c = '#fffdf5', s = [0.86, 1.03];
+  const c = '#f2d591', s = [0.86, 1.03];
   return thing([
     { geometry: new THREE.CapsuleGeometry(0.042, 0.26, 6, 14), matrix: place(0, 0, 0, { rz: Math.PI / 2 }), color: c, shade: s },
     ...[-1, 1].flatMap((x) => [-1, 1].map((y) => ({ geometry: ball(0.066), matrix: place(x * 0.17, y * 0.047, 0, { sz: 0.85 }), color: c, shade: s }))),

@@ -2,22 +2,26 @@
  * How a butterfly grows, played on one big milkweed leaf ("तितली का जीवन चक्र").
  *
  * The child is as small as a ladybird: one milkweed stem stands close to them,
- * with one leaf as wide as half the picture and one twig over it, on a plain
- * page. Nothing else is there. The lesson (tools/build/butterflycycle.js) is one
- * life, a step a line:
+ * with one leaf and one twig over it, on a plain page. Nothing else is there,
+ * and the plant is a soft sage: what acts is the brightest thing in sight.
  *
- *   hello    a butterfly flies in and lands on the leaf
- *   egg      she dips and leaves one pearly egg; she goes, and the egg comes close
- *   hatch    the egg wobbles and cracks, and a tiny striped caterpillar comes out
- *   eat      it takes round bites out of the leaf
- *   grow     with every bite it swells, till it is long and fat, and pats its tummy
- *   pupa     it climbs to the twig, hangs in a J, and a jade case closes over it
- *   change   the case turns to glass, and folded orange wings are seen in it
- *   out      the case splits and the butterfly pulls itself out, small and crumpled
- *   fly      its wings open wide, flap twice, and it flies away in a loop
- *   cycle    the four of them round a wheel of vine, each hopping as it is named;
- *            the butterfly lays an egg again, and the wheel goes round once
- *   bye      all four on the plant, the butterfly in the middle opening her wings
+ * Every act is seen from near. The set (never the child) comes close about the
+ * thing that acts, holds while it acts, and goes back: `look` and `shots`
+ * below. The words are not part of the set and stay where they are. The lesson
+ * (tools/build/butterflycycle.js) is one life, a step a line:
+ *
+ *   hello    a butterfly flies in, sits on the leaf and waves
+ *   laying   she touches her tail to the leaf and leaves one pearly egg; close on the egg
+ *   hatch    close: a crack runs, the top breaks off, a tiny caterpillar peeps and climbs out
+ *   eat      close: it rubs its tummy, and takes round bites out of the leaf
+ *   grow     it swells in three stages, and the view goes back as it does
+ *   turning  it climbs to the twig and hangs in a J; close: a jade case grows over it
+ *   change   very close: the case turns to glass, and folded orange wings light up in it
+ *   out      close: the case splits from the bottom and the butterfly climbs out, crumpled
+ *   dries    its wings pump open; then far back, and it flies off in a loop
+ *   cycle    the four of them on a ring of vine, each coming forward as it is named;
+ *            the butterfly lays an egg again, and a light runs round the ring
+ *   bye      all four on the plant, and butterflies fly in
  *
  * ## Dots
  *
@@ -56,16 +60,27 @@ const across = (x) => x - 640, up = (y) => 360 - y;
  * Measured from the clips; the four languages differ.
  */
 const CUES = {
-  egg: { name: { en: 5.1, hi: 3.95, mr: 4.6, or: 5.2 } },
+  /** When the word of a step lands (0: it is there from the start). */
+  word: [
+    { en: 5.1, hi: 5.7, mr: 6.7, or: 6.6 }, { en: 5.5, hi: 4.1, mr: 4.75, or: 5.4 }, { en: 3.3, hi: 3.0, mr: 3.0, or: 3.6 }, 0, 0,
+    { en: 5.9, hi: 7.3, mr: 7.4, or: 8.7 }, 0, { en: 2.8, hi: 3.0, mr: 3.4, or: 3.7 }, 0,
+    { en: 8.3, hi: 9.2, mr: 10.8, or: 9.2 }, { en: 3.4, hi: 2.8, mr: 3.6, or: 4.3 },
+  ],
+  egg: { lays: { en: 2.2, hi: 2.75, mr: 3.4, or: 3.8 } },
+  hatch: { cracks: { en: 1.45, hi: 1.4, mr: 1.35, or: 1.7 }, peeps: { en: 2.9, hi: 2.7, mr: 2.6, or: 3.1 }, out: { en: 4.1, hi: 3.9, mr: 3.8, or: 4.5 } },
+  eat: { hungry: { en: 1.3, hi: 1.2, mr: 1.4, or: 1.5 }, one: { en: 2.75, hi: 3.05, mr: 3.4, or: 4.35 }, two: { en: 3.4, hi: 3.7, mr: 4.1, or: 5.3 } },
+  grow: { grows: { en: 1.95, hi: 1.6, mr: 1.55, or: 1.7 }, big: { en: 2.55, hi: 2.15, mr: 2.1, or: 2.2 }, fat: { en: 3.2, hi: 2.75, mr: 2.7, or: 2.8 } },
   pupa: {
-    wrap: { en: 3.0, hi: 3.6, mr: 4.4, or: 4.2 }, closed: { en: 5.4, hi: 6.3, mr: 6.6, or: 7.7 },
-    name: { en: 5.8, hi: 7.1, mr: 7.1, or: 8.5 },
+    hangs: { en: 1.7, hi: 2.3, mr: 2.2, or: 2.75 },
+    wrap: { en: 3.1, hi: 3.7, mr: 4.4, or: 4.2 }, closed: { en: 5.4, hi: 6.3, mr: 6.6, or: 7.7 },
   },
-  change: { wings: { en: 3.4, hi: 3.3, mr: 2.9, or: 3.3 } },
+  change: { changes: { en: 2.0, hi: 1.7, mr: 1.7, or: 2.0 }, wings: { en: 4.6, hi: 4.15, mr: 3.7, or: 4.1 } },
+  out: { opens: { en: 1.25, hi: 0.85, mr: 0.9, or: 0.95 }, comes: { en: 1.9, hi: 1.5, mr: 1.75, or: 1.9 } },
+  dries: { off: { en: 3.6, hi: 3.4, mr: 3.9, or: 3.4 } },
   cycle: {
     egg: { en: 0.4, hi: 0.8, mr: 0.3, or: 0.35 }, cat: { en: 1.0, hi: 1.5, mr: 0.95, or: 0.95 },
     pupa: { en: 1.8, hi: 2.15, mr: 1.5, or: 2.0 }, fly: { en: 2.35, hi: 2.8, mr: 2.35, or: 2.65 },
-    lays: { en: 3.5, hi: 3.8, mr: 3.75, or: 3.7 }, round: { en: 6.0, hi: 6.4, mr: 6.5, or: 6.3 },
+    lays: { en: 3.5, hi: 3.8, mr: 3.75, or: 3.7 }, round: { en: 5.9, hi: 6.2, mr: 6.9, or: 6.0 },
   },
 };
 
@@ -93,8 +108,9 @@ const EGG = across(640);
 const broad = (u) => Math.sin(Math.PI * clamp01(u) ** 0.88) ** 0.6;
 
 /** Paint a milkweed leaf on 1024 by 512, its stalk on the left; `bites` are round pieces gone: [u, v, r]. */
-function paintLeaf(c, bites = []) {
+function paintLeaf(c, bites = [], fine = 1) {
   const W = 1024, H = 512, x0 = 14, L = W - 28, half = 240;
+  c.setTransform(fine, 0, 0, fine, 0, 0);
   c.globalCompositeOperation = 'source-over';
   c.clearRect(0, 0, W, H);
   const outline = () => {
@@ -104,7 +120,7 @@ function paintLeaf(c, bites = []) {
     c.closePath();
   };
   const fill = c.createLinearGradient(0, 0, 0, H);
-  fill.addColorStop(0, '#58b64a'); fill.addColorStop(0.49, '#7fd265'); fill.addColorStop(0.51, '#6cc457'); fill.addColorStop(1, '#4aa844');
+  fill.addColorStop(0, '#a3c39c'); fill.addColorStop(0.49, '#b4d0aa'); fill.addColorStop(0.51, '#adcaa4'); fill.addColorStop(1, '#9dbf97');
   c.fillStyle = fill;
   outline(); c.fill();
   c.save();
@@ -115,36 +131,31 @@ function paintLeaf(c, bites = []) {
     for (const side of [-1, 1]) {
       const x = x0 + u * L, reach = half * broad(u + 0.09) * 0.93;
       c.beginPath(); c.moveTo(x, H / 2); c.quadraticCurveTo(x + 62, H / 2 + side * reach * 0.4, x + 112, H / 2 + side * reach);
-      c.strokeStyle = 'rgba(40,120,52,0.28)'; c.lineWidth = 13; c.stroke();
-      c.strokeStyle = '#b4e694'; c.lineWidth = 5; c.stroke();
+      c.strokeStyle = '#bfd8b6'; c.lineWidth = 3; c.stroke();
     }
   }
-  c.strokeStyle = '#d6f3b6'; c.lineWidth = 15;
+  c.strokeStyle = '#c8dfbf'; c.lineWidth = 9;
   c.beginPath(); c.moveTo(0, H / 2); c.lineTo(W * 0.6, H / 2); c.stroke();
-  c.lineWidth = 8;
+  c.lineWidth = 5;
   c.beginPath(); c.moveTo(W * 0.6, H / 2); c.lineTo(W - 20, H / 2); c.stroke();
-  outline(); c.strokeStyle = '#a5df83'; c.lineWidth = 10; c.stroke();
+  outline(); c.strokeStyle = '#c0d9b6'; c.lineWidth = 6; c.stroke();
   c.restore();
   const round = (u, v, r, more) => { c.beginPath(); c.ellipse(x0 + u * L, H / 2 + v * half, (r + more) * L / LEAF.long, (r + more) * half / LEAF.wide, 0, 0, TAU); c.fill(); };
   c.globalCompositeOperation = 'source-atop';
-  c.fillStyle = '#d4efac';
-  for (const [u, v, r] of bites) round(u, v, r, 5);
+  c.fillStyle = '#e4efd3';
+  for (const [u, v, r] of bites) round(u, v, r, 3);
   c.globalCompositeOperation = 'destination-out';
   c.fillStyle = '#000';
   for (const [u, v, r] of bites) round(u, v, r, 0);
-  c.fillRect(x0 + LEFT[bites.length] * L, 0, W, H);
   c.globalCompositeOperation = 'source-over';
 }
 
-/** The bites, in the order they are taken: four while it is hungry, four more as it grows. */
+/** The bites, in the order they are taken: five small ones while it is tiny, four big ones as it grows. */
 const BITES = [
-  [0.97, 0.02, 40], [0.915, -0.5, 40], [0.91, 0.5, 42], [0.875, 0.0, 42],
-  [0.835, -0.62, 45], [0.828, 0.62, 47], [0.8, 0.06, 45], [0.765, -0.4, 45],
+  [0.985, 0, 27], [0.945, 0.2, 24], [0.94, -0.22, 25], [0.912, 0.04, 24], [0.9, 0.44, 24],
+  [0.88, -0.3, 40], [0.862, 0.36, 42], [0.82, -0.6, 42], [0.815, 0.02, 44],
 ];
-/** After so many bites nothing is left of the leaf past this far from its stalk: no loose scraps hang in the air. */
-const LEFT = [1.2, 0.97, 0.955, 0.905, 0.895, 0.885, 0.83, 0.82, 0.79];
-/** When they are taken: the first four in the `eat` step, the others in the `grow` step. */
-const EATS = [2.2, 3.3, 4.4, 5.7], GROWS = [0.6, 1.6, 2.6, 3.6];
+const SMALL = 5;
 
 /** A leaf as a thin bent sheet: `long` from its stalk towards -x, `wide` its half width, near edge down. */
 function leafShape(long, wide, lineY, nx = 26, ny = 8) {
@@ -165,6 +176,21 @@ function leafShape(long, wide, lineY, nx = 26, ny = 8) {
 
 /** Bright toy colours that keep their colour in the shade. */
 const toy = (more = {}) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0, toneMapped: false, ...more });
+
+/** How far the plant has faded into the page, for all that belongs to it. */
+const PALE = { value: 0 }, INTO = { value: new THREE.Color('#dcebf0').convertLinearToSRGB() };
+/** Let a material fade into the page when something else is acting. */
+function quiet(material) {
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.pale = PALE;
+    shader.uniforms.into = INTO;
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform float pale;\nuniform vec3 into;')
+      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.rgb = mix(gl_FragColor.rgb, into, pale);');
+  };
+  material.customProgramCacheKey = () => 'titlichakra-quiet';
+  return material;
+}
 
 function mesh(geometry, material, casts = true, takes = false) {
   const one = new THREE.Mesh(geometry, material);
@@ -326,14 +352,17 @@ function butterflyKit(paint) {
     const r = 14.5 * Math.sqrt(1 - ((y + 34) / 49) ** 2) + 0.7;
     body.push({ geometry: new THREE.CylinderGeometry(r, r, 5.5, 18, 1, true), matrix: place(0, y, 0), color: '#ffc04a', shade: [1, 1] });
   }
-  // Her head: a warm brown cap, and a kind light face in it.
-  body.push(ball(0, 62, 2, 29, 28, 26, brown, { w: 24, h: 18 }), ball(0, 59, 9, 25, 23.5, 21.5, '#ffd79a', { w: 24, h: 18 }));
-  body.push(ball(-15, 51, 26, 5, 3.6, 2.5, '#ff9478', { ry: -0.5, shade: [1, 1] }), ball(15, 51, 26, 5, 3.6, 2.5, '#ff9478', { ry: 0.5, shade: [1, 1] }), smileOf(46.5, 29.6, 7.5, 1.25));
+  // Her head: a warm brown cap, and a kind light face in it. It is its own piece, so she looks at the child however she leans.
+  const head = [], arm = [];
+  head.push(ball(0, 62, 2, 29, 28, 26, brown, { w: 24, h: 18 }), ball(0, 59, 9, 25, 23.5, 21.5, '#ffd79a', { w: 24, h: 18 }));
+  head.push(ball(-15, 51, 26, 5, 3.6, 2.5, '#ff9478', { ry: -0.5, shade: [1, 1] }), ball(15, 51, 26, 5, 3.6, 2.5, '#ff9478', { ry: 0.5, shade: [1, 1] }), smileOf(46.5, 29.6, 7.5, 1.25));
   for (const s of [-1, 1]) {
-    wire(body, [[s * 9, 84, 2], [s * 14, 106, 4], [s * 30, 124, 6]], 1.9, brown);
-    body.push(ball(s * 31, 125, 6, 4.8, 4.8, 4.8, brown, { w: 10, h: 8 }));
+    wire(head, [[s * 9, 84, 2], [s * 14, 106, 4], [s * 30, 124, 6]], 1.9, brown);
+    head.push(ball(s * 31, 125, 6, 4.8, 4.8, 4.8, brown, { w: 10, h: 8 }));
     for (const [y, x, fy] of [[14, 30, -36], [4, 22, -52]]) wire(body, [[s * 12, y, 10], [s * (x + 6), y - 14, 18], [s * x, fy, 12]], 1.7, brown);
   }
+  wire(arm, [[0, 0, 0], [22, 0, 8], [42, 10, 12]], 3, brown);
+  arm.push(ball(47, 14, 12, 7.5, 8.5, 6, cream, { w: 12, h: 8 }));
   const [open, shut] = eyesOf(9.6, 28.4, 6.6);
   const wing = wingShape();
   creaseWings(wing, 0);
@@ -341,18 +370,28 @@ function butterflyKit(paint) {
   const hindMap = wingPaint(HIND, [[70, 12, 158, -14], [70, -8, 156, -52], [56, -20, 128, -96], [36, -30, 82, -114], [90, 10, 150, 6]], false);
   const wingMat = (map) => new THREE.MeshStandardMaterial({ map, transparent: true, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.7, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0.25, toneMapped: false });
   return {
-    body: mergeParts(body), eyes: mergeParts(open), shut: mergeParts(shut), wing, paint,
+    body: mergeParts(body), head: mergeParts(head), arm: mergeParts(arm), eyes: mergeParts(open), shut: mergeParts(shut), wing, paint,
     fore: wingMat(foreMap), hind: wingMat(hindMap),
   };
 }
+
+/** Where her head turns on her body. */
+const NECK = 44;
 
 function makeButterfly(kit) {
   const root = new THREE.Group();
   root.rotation.order = 'YXZ';
   root.add(mesh(kit.body, kit.paint));
+  const head = new THREE.Group(), face = new THREE.Group();
+  head.position.y = NECK;
+  face.position.y = -NECK;
   const eyes = mesh(kit.eyes, kit.paint, false), happy = mesh(kit.shut, kit.paint, false);
   eyes.position.y = happy.position.y = 61;
-  root.add(eyes, happy);
+  face.add(mesh(kit.head, kit.paint), eyes, happy);
+  head.add(face);
+  const arm = mesh(kit.arm, kit.paint, false);
+  arm.position.set(12, 20, 14);
+  root.add(head, arm);
   const wings = [-1, 1].map((s) => {
     const hinge = new THREE.Group();
     const back = mesh(kit.wing, kit.hind), front = mesh(kit.wing, kit.fore);
@@ -363,23 +402,23 @@ function makeButterfly(kit) {
     root.add(hinge);
     return hinge;
   });
-  return { root, eyes, happy, wings };
+  return { root, head, arm, eyes, happy, wings };
 }
 
 /* ----------------------------------------------------- the egg, the pupa -- */
 
 const EGGS = { high: 82, wide: 30, crack: 0.6 };
 /** The outline of the egg: how wide it is `k` of the way up. */
-const eggWide = (k) => EGGS.wide * Math.sin(Math.PI * lerp(0.1, 1, clamp01(k)) ** 0.82) ** 0.62 * (1 - 0.12 * k);
+const eggWide = (k) => EGGS.wide * Math.sin(Math.PI * lerp(0.1, 1, clamp01(k)) ** 0.82) ** 0.5 * (1 - 0.12 * k);
 
 /** A piece of the egg from `a` to `b` of its height, with its fine ribs; a broken edge goes up and down. */
 function eggShape(a, b, brokenLow, brokenTop) {
-  const around = 56, rows = 14, pos = [], index = [];
+  const around = 98, rows = 16, pos = [], index = [];
   for (let j = 0; j <= rows; j += 1) {
     for (let i = 0; i <= around; i += 1) {
       const turn = (i / around) * TAU, zig = (Math.abs(((i / around) * 9) % 1 - 0.5) - 0.25) * 0.26;
       const k = lerp(a + (brokenLow ? zig : 0), b + (brokenTop ? zig : 0), j / rows);
-      const r = eggWide(k) * (1 + 0.035 * Math.cos(turn * 14));
+      const r = eggWide(k) * (1 + 0.05 * Math.cos(turn * 14));
       pos.push(Math.sin(turn) * r, k * EGGS.high, Math.cos(turn) * r);
     }
   }
@@ -389,6 +428,16 @@ function eggShape(a, b, brokenLow, brokenTop) {
   geometry.setIndex(index);
   geometry.computeVertexNormals();
   return geometry;
+}
+
+/** The crack: a thin dark line along the broken edge, round the front of the egg from left to right. */
+function crackShape() {
+  const points = Array.from({ length: 41 }, (_, i) => {
+    const turn = lerp(-1.75, 1.75, i / 40), part = turn / TAU + 1;
+    const k = EGGS.crack + (Math.abs((part * 9) % 1 - 0.5) - 0.25) * 0.26, r = eggWide(k) * 1.085;
+    return new THREE.Vector3(Math.sin(turn) * r, k * EGGS.high, Math.cos(turn) * r);
+  });
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, false, 'catmullrom', 0.1), 120, 0.75, 5);
 }
 
 const PUPA = { high: 232 };
@@ -487,13 +536,28 @@ function flight(keys, t) {
   return { x: across(here[0]), y: up(here[1]), z: here[2], going: next[0] - was[0] };
 }
 
-const FLAP = 2.6;
-/** How far the wings are folded back while flying. */
-const beat = (t) => 0.62 + 0.55 * Math.sin(t * FLAP * TAU);
+/** Wing beats a second: in the air; and at rest, one slow open and close in so many seconds. */
+const FLAP = 3.3, REST = 1.7;
+/** How far the wings are folded back (over 0, up) or forward (under 0, down) while flying: about 65 degrees each way. */
+const beat = (t) => 0.1 + 1.12 * Math.sin(t * FLAP * TAU);
+/** The same at rest: from nearly flat to well up and back. */
+const breathe = (t) => 0.55 - 0.5 * Math.cos((t * TAU) / REST);
 
 /** How high above the leaf a butterfly of size `s` that sits there has her middle. */
-const sits = (s) => 90 * s;
-const BIG = 1.12;
+const sits = (s) => 80 * s;
+const BIG = 1;
+
+/* ------------------------------------------------------------- its views -- */
+
+/** A view of the set: its place (x, y) is seen at the picture's dot `at`, `size` times as big. */
+const shot = (x, y, size, at) => ({ x, y, size, px: across(at[0]) - x * size, py: up(at[1]) - y * size });
+const HOME = shot(0, 0, 1, [640, 360]);
+/** From one view to another: the thing the nearer of them looks at goes straight to its place, and all grows by even steps. */
+function between(a, b, k) {
+  const f = b.size > a.size ? b : a, size = a.size * (b.size / a.size) ** k;
+  const seen = (v, p, q) => v[p] + v.size * f[q];
+  return { x: f.x, y: f.y, size, px: lerp(seen(a, 'px', 'x'), seen(b, 'px', 'x'), k) - size * f.x, py: lerp(seen(a, 'py', 'y'), seen(b, 'py', 'y'), k) - size * f.y };
+}
 
 /** The steps, by the part of the play below that each is. */
 const STEPS = ['hello', 'laying', 'hatch', 'eat', 'grow', 'turning', 'change', 'out', 'dries', 'cycle', 'bye'];
@@ -502,7 +566,7 @@ const STEPS = ['hello', 'laying', 'hatch', 'eat', 'grow', 'turning', 'change', '
 const CRAWL = (() => {
   const low = leafY(EGG), leaf = (x, r) => [x, leafY(x) + r, 0];
   return {
-    out: new THREE.CatmullRomCurve3([[EGG, low - 100, 0], [EGG, low - 30, 0], [EGG, low + 40, 0], [EGG - 2, low + 86, 4], [EGG - 34, low + 104, 10], [EGG - 62, low + 62, 10], [EGG - 92, leafY(EGG - 92) + 21, 6], leaf(EGG - 150, 19), leaf(EGG - 200, 19), leaf(EGG - 260, 19)].map((p) => new THREE.Vector3(...p))),
+    out: new THREE.CatmullRomCurve3([[EGG, low - 100, 12], [EGG, low - 30, 12], [EGG, low + 30, 12], [EGG - 1, low + 62, 14], [EGG - 24, low + 74, 16], [EGG - 50, low + 50, 16], [EGG - 74, leafY(EGG - 74) + 20, 12], leaf(EGG - 112, 16), leaf(EGG - 160, 16), leaf(across(420), 16)].map((p) => new THREE.Vector3(...p))),
     climb: new THREE.CatmullRomCurve3([
       leaf(across(440), 48), leaf(across(600), 48), leaf(across(760), 48), leaf(across(880), 48), [across(962), up(370), 34], [across(994), up(300), 52], [across(992), up(230), 50],
       [across(940), up(182), 40], [across(860), twigY(across(860)) - 72, 26], [across(760), twigY(across(760)) - 66, 22], [across(585), twigY(across(585)) - 62, 22],
@@ -514,12 +578,22 @@ for (const one of Object.values(CRAWL)) { one.arcLengthDivisions = 300; one.leng
 /** How it hangs: a J, its tail on the twig and its head curled up at the end. */
 const JAY = [[0, 20], [-3, 44], [-6, 76], [-8, 112], [-6, 148], [2, 182], [20, 210], [46, 224], [72, 216], [84, 196]].map(([x, y]) => [HANG + x, twigY(HANG) - y, 12]);
 
+/** How big its head is when it is born; and how finely the bitten leaf is painted, for it is seen from very near. */
+const TINY = 26, FINE = 2;
+
+/** The views that one step ends in and the next begins in. */
+const WIDE = shot(across(740), up(330), 0.9, [775, 338]);
+const EGGNEAR = shot(EGG, leafY(EGG) + 41, 2.85, [750, 345]), EGGMID = shot(EGG, leafY(EGG) + 41, 2.15, [750, 360]);
+const WHOLELEAF = shot(across(560), leafY(across(560)), 1.25, [660, 430]);
+const EATMID = shot(across(500), leafY(across(500)) + 30, 2.5, [770, 350]);
+const GROWN = shot(0, 0, 1.05, [670, 392]);
+const PUPANEAR = shot(HANG, twigY(HANG) - 135, 1.42, [800, 322]), PUPAMID = shot(HANG, twigY(HANG) - 135, 1.08, [800, 322]);
+const OUTMID = shot(HANG, twigY(HANG) - 150, 1.12, [800, 322]), FAROFF = shot(HANG, twigY(HANG) - 180, 0.62, [850, 335]);
+
 AFRAME.registerComponent('titlichakra', {
   schema: {
     /** How far off the plant is, in metres. */
     far: { type: 'number', default: 2.6 },
-    /** The colour of the round of light behind it. */
-    light: { type: 'color', default: '#e9f5fc' },
   },
 
   init() {
@@ -528,26 +602,24 @@ AFRAME.registerComponent('titlichakra', {
     this.view = new THREE.Group();
     this.root.add(this.view);
     this.paint = toy();
+    this.leafy = quiet(toy({ roughness: 0.8 }));
     this.v = new THREE.Vector3();
     this.w = new THREE.Vector3();
-
-    const disc = mesh(new THREE.CircleGeometry(1, 72), new THREE.MeshBasicMaterial({ color: this.data.light, toneMapped: false, fog: false }), false);
-    disc.position.set(across(740) * 1.9, up(300) * 1.9, -393);
-    disc.scale.setScalar(296 * 1.9);
-    this.root.add(disc);
 
     this.makePlant();
     this.cat = makeCaterpillar(this.paint);
     this.kit = butterflyKit(this.paint);
     this.fly = makeButterfly(this.kit);
     this.friends = [0, 1, 2].map(() => makeButterfly(this.kit));
+    // So small and far to the side, they throw no shadow anyone would see.
+    for (const f of this.friends) f.root.traverse((o) => { if (o.isMesh) o.userData.castShadow = false; });
     this.view.add(this.cat.root, this.fly.root, ...this.friends.map((f) => f.root));
     this.makeEggs();
     this.makePupa();
     this.makeWheel();
 
     // Crumbs of leaf, and a soft light for what is named.
-    const crumb = mergeParts([ball(0, 0, 0, 1, 0.7, 0.8, '#5fb84e', { w: 6, h: 4 })]);
+    const crumb = mergeParts([ball(0, 0, 0, 1, 0.7, 0.8, '#8cc279', { w: 6, h: 4 })]);
     this.crumbs = Array.from({ length: 7 }, () => { const m = mesh(crumb, this.paint, false); this.view.add(m); return m; });
     this.glowMap = painted(128, 128, (c) => {
       const g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -557,6 +629,8 @@ AFRAME.registerComponent('titlichakra', {
     this.glow = mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: this.glowMap, color: '#ffe27a', transparent: true, depthWrite: false, toneMapped: false, fog: false }), false);
     this.glow.renderOrder = -2;
     this.view.add(this.glow);
+    this.spark = mesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshBasicMaterial({ color: '#fff3b0', toneMapped: false, fog: false }), false);
+    this.view.add(this.spark);
     this.el.setObject3D('life', this.root);
   },
 
@@ -565,27 +639,28 @@ AFRAME.registerComponent('titlichakra', {
     this.view.add(this.plant);
     const foot = -1.25 * 437 / this.data.far;
     const parts = [];
-    const stem = '#58a548', wood = '#a8743f';
+    const stem = '#83a17d', wood = '#ab9279';
     const line = [[STEM + 14, foot - 4, -4], [STEM + 4, up(500), 0], [STEM - 2, up(400), 0], [STEM + 3, up(250), 0], [STEM, up(120), 0], [STEM + 6, up(40), 0]].map((p) => new THREE.Vector3(...p));
     parts.push({ geometry: new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line), 40, 11, 12), matrix: new THREE.Matrix4(), color: stem, shade: [0.92, 1.05] });
     const twig = Array.from({ length: 9 }, (_, i) => { const x = lerp(STEM, across(596), i / 8); return new THREE.Vector3(x, twigY(x), 6); });
     parts.push({ geometry: new THREE.TubeGeometry(new THREE.CatmullRomCurve3(twig), 30, 7.5, 10), matrix: new THREE.Matrix4(), color: wood, shade: [0.9, 1.08] });
     parts.push(ball(across(596), twigY(across(596)), 6, 8.5, 8.5, 8.5, wood, { w: 10, h: 8 }), ball(STEM, twigY(STEM), 3, 13, 11, 13, wood, { w: 12, h: 8 }));
-    parts.push(rod([across(700), twigY(across(700)), 6], [across(684), twigY(across(700)) + 26, 8], 4.5, wood, 8), ball(across(684), twigY(across(700)) + 27, 8, 5.5, 7, 5.5, '#8ccf62', { w: 10, h: 8 }));
-    parts.push(rod([STEM, up(462), 0], [LEAF.from - 4, leafY(LEAF.from), 0], 8, '#7cc060', 10));
-    parts.push(ball(STEM + 14, foot - 40, -4, 90, 30, 70, '#c08a5c', { w: 26, h: 10 }));
-    this.plant.add(mesh(mergeParts(parts), this.paint, true, true));
+    parts.push(rod([across(700), twigY(across(700)), 6], [across(684), twigY(across(700)) + 26, 8], 4.5, wood, 8), ball(across(684), twigY(across(700)) + 27, 8, 5.5, 7, 5.5, '#93b18b', { w: 10, h: 8 }));
+    parts.push(rod([STEM, up(462), 0], [LEAF.from - 4, leafY(LEAF.from), 0], 8, '#8fad88', 10));
+    parts.push(ball(STEM + 14, foot - 40, -4, 90, 30, 70, '#b3a18c', { w: 26, h: 10 }));
+    this.plant.add(mesh(mergeParts(parts), this.leafy, true, true));
 
+    // The leaves are drawn first and hide nothing: what stands on one is never cut by it.
     // The big leaf, painted on its own sheet so bites can be taken out of it.
     this.leafCanvas = document.createElement('canvas');
-    this.leafCanvas.width = 1024; this.leafCanvas.height = 512;
+    this.leafCanvas.width = 1024 * FINE; this.leafCanvas.height = 512 * FINE;
     this.leafMap = new THREE.CanvasTexture(this.leafCanvas);
     this.leafMap.colorSpace = THREE.SRGBColorSpace;
     this.leafMap.anisotropy = 8;
     this.bitten = '';
-    const skin = (map, color = '#ffffff') => new THREE.MeshStandardMaterial({ map, color, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.7, toneMapped: false });
+    const skin = (map, color = '#ffffff') => quiet(new THREE.MeshStandardMaterial({ map, color, alphaTest: 0.5, alphaToCoverage: true, depthWrite: false, side: THREE.DoubleSide, roughness: 0.85, toneMapped: false }));
     const shape = leafShape(LEAF.long, LEAF.wide, (u) => leafY(LEAF.from - u * LEAF.long));
-    const top = mesh(shape, skin(this.leafMap), true, true), under = mesh(shape, skin(this.leafMap, '#4f8f4c'), false);
+    const top = mesh(shape, skin(this.leafMap), true, true), under = mesh(shape, skin(this.leafMap, '#c3d3bd'), false);
     top.position.x = under.position.x = LEAF.from;
     under.position.y = -7;
     under.renderOrder = -6;
@@ -599,6 +674,7 @@ AFRAME.registerComponent('titlichakra', {
     const other = leafShape(150, 44, (u) => 26 * Math.sin(Math.PI * u * 0.8), 12, 4);
     for (const [x, y, turn, size] of [[STEM + 6, up(300), 0.42, 1], [STEM + 6, up(170), 0.7, 0.82], [STEM + 8, up(470), 0.12, 0.95]]) {
       const leaf = mesh(other, this.smallSkin, true, true);
+      leaf.renderOrder = -7;
       leaf.position.set(x, y, -14);
       leaf.rotation.set(0, Math.PI, 0);
       leaf.rotation.z = -turn;
@@ -609,7 +685,7 @@ AFRAME.registerComponent('titlichakra', {
   },
 
   makeEggs() {
-    const pearl = this.pearl = new THREE.MeshPhysicalMaterial({ color: '#ffe6ae', toneMapped: false, roughness: 0.28, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.2, sheen: 0.6, sheenColor: '#ffd9ec', emissive: '#ffd890', emissiveIntensity: 0.12, side: THREE.DoubleSide });
+    const pearl = this.pearl = new THREE.MeshPhysicalMaterial({ color: '#dac193', toneMapped: false, roughness: 0.28, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.2, sheen: 0.6, sheenColor: '#ffd9ec', emissive: '#ffd890', emissiveIntensity: 0.06, side: THREE.DoubleSide });
     const whole = eggShape(0, 1, false, false), cup = eggShape(0, EGGS.crack, false, true), lid = eggShape(EGGS.crack, 1, true, false);
     const one = () => { const g = new THREE.Group(); g.add(mesh(whole, pearl)); this.view.add(g); return g; };
     this.eggOne = one();
@@ -620,7 +696,8 @@ AFRAME.registerComponent('titlichakra', {
     const cap = mesh(lid, pearl);
     cap.position.y = -EGGS.crack * EGGS.high;
     this.lid.add(cap);
-    this.broken.add(this.cup, this.lid);
+    this.crack = mesh(crackShape(), new THREE.MeshBasicMaterial({ color: '#8a5a2c', toneMapped: false }), false);
+    this.broken.add(this.cup, this.lid, this.crack);
     this.view.add(this.broken);
   },
 
@@ -646,37 +723,54 @@ AFRAME.registerComponent('titlichakra', {
   makeWheel() {
     this.wheel = new THREE.Group();
     this.wheel.position.set(WHEEL.x, WHEEL.y, -30);
-    const green = this.vinePaint = new THREE.MeshStandardMaterial({ color: '#66ad4c', roughness: 0.7, toneMapped: false });
-    const dark = this.vineDark = new THREE.MeshStandardMaterial({ color: '#488f40', roughness: 0.7, toneMapped: false });
+    const green = this.vinePaint = quiet(new THREE.MeshStandardMaterial({ color: '#a9c5a1', roughness: 0.8, toneMapped: false }));
+    const dark = this.vineDark = quiet(new THREE.MeshStandardMaterial({ color: '#94b38d', roughness: 0.8, toneMapped: false }));
     this.wheel.add(mesh(vineShape(0), green), mesh(vineShape(Math.PI), dark));
     const small = this.sprig = leafShape(42, 12, (u) => 6 * Math.sin(Math.PI * u), 6, 2);
     this.sprigs = Array.from({ length: 28 }, () => { const m = mesh(small, this.smallSkin, false); this.wheel.add(m); return m; });
     this.view.add(this.wheel);
     const seat = this.seat = leafShape(190, 40, (u) => 10 * Math.sin(Math.PI * u), 14, 4);
-    this.seats = [0, 1, 2, 3].map(() => { const m = mesh(seat, this.smallSkin, true, true); this.view.add(m); return m; });
+    this.seats = [0, 1, 2, 3].map(() => { const m = mesh(seat, this.smallSkin, true, true); m.renderOrder = -4; this.view.add(m); return m; });
   },
 
   /* ---- posing ---- */
 
   /** Nothing is there but the plant, unless a step asks for it. */
   clean() {
-    this.view.scale.setScalar(1);
-    this.view.position.set(0, 0, 0);
+    this.look(HOME);
     this.plant.visible = true;
-    for (const one of [this.cat.root, this.fly.root, this.eggOne, this.eggTwo, this.broken, this.pupa, this.wheel, this.glow, ...this.seats, ...this.crumbs, ...this.friends.map((f) => f.root)]) one.visible = false;
+    for (const one of [this.cat.root, this.fly.root, this.eggOne, this.eggTwo, this.broken, this.pupa, this.wheel, this.glow, this.spark, ...this.seats, ...this.crumbs, ...this.friends.map((f) => f.root)]) one.visible = false;
   },
 
-  /** Bring a place on the leaf nearer: everything `size` times as big about it. */
-  near(x, y, size) {
-    this.view.scale.setScalar(size);
-    this.view.position.set(x * (1 - size), y * (1 - size), 0);
+  /** Show the set in one view. The nearer it is, the further the plant fades back behind what acts. */
+  look(v, pale = 0.42 * smooth((v.size - 0.9) / 1.3)) {
+    this.view.scale.setScalar(v.size);
+    this.view.position.set(v.px, v.py, 0);
+    PALE.value = pale;
+  },
+
+  /** The views of a step: the first, and then each `[second, takes, view]` in turn. Between two moves, also from one step to the next, it stands still for about two seconds. */
+  shots(t, first, ...moves) {
+    let here = first;
+    for (const [at, takes, next] of moves) {
+      const k = ease(t, at, takes);
+      if (k >= 1) here = next;
+      else { if (k > 0) here = between(here, next, k); break; }
+    }
+    this.look(here);
+  },
+
+  /** A place of the set as the picture shows it now: [x, y, z], for the way of something that flies free of the set. */
+  spotOf(x, y, z = 0) {
+    const s = this.view.scale.x, near = 437 / (437 - z * s);
+    return [640 + (this.view.position.x + x * s) * near, 360 - (this.view.position.y + y * s) * near, z * s];
   },
 
   bites(count) {
     const key = String(count);
     if (key === this.bitten) return;
     this.bitten = key;
-    paintLeaf(this.leafCanvas.getContext('2d'), BITES.slice(0, count));
+    paintLeaf(this.leafCanvas.getContext('2d'), BITES.slice(0, count), FINE);
     this.leafMap.needsUpdate = true;
   },
 
@@ -694,24 +788,48 @@ AFRAME.registerComponent('titlichakra', {
     egg.rotation.z = lean;
   },
 
-  /** A butterfly: where, how big, how folded her wings are (0 wide open), and her lean. */
-  setFly(one, { x, y, z = 20, s = BIG, fold = 0.1, yaw = 0, roll = 0, tip = 0, glad = 0, shut = 0 }) {
+  /**
+   * A butterfly: where, how big, how far her wings are folded back (0 flat to
+   * the child, under 0 forward), and how she leans. `tip` leans her towards the
+   * child, so that wings that beat back and forward are seen to go up and down
+   * with their flat sides showing; her face stays up. `wave` lifts one hand.
+   */
+  setFly(one, { x, y, z = 20, s = BIG, fold = 0.1, yaw = 0, roll = 0, tip = 0.4, glad = 0, shut = 0, wave = 0, face = 0.4 }) {
     one.root.visible = s > 0.02;
     one.root.position.set(x, y, z);
     one.root.scale.setScalar(Math.max(0.02, s));
-    one.root.rotation.set(tip, yaw - 0.4 * Math.atan2(this.view.position.x + x * this.view.scale.x, 437 - z), roll);
+    one.root.rotation.set(tip, yaw - face * Math.atan2(this.view.position.x + x * this.view.scale.x, 437 - z), roll);
+    one.head.rotation.x = -tip * 0.85;
     one.wings[0].rotation.y = -fold;
     one.wings[1].rotation.y = fold;
+    one.arm.visible = wave > 0.02;
+    one.arm.scale.setScalar(Math.max(0.02, wave));
+    one.arm.rotation.z = -0.05 + 0.4 * Math.sin(lessonSeconds() * 10);
     one.happy.visible = glad > 0.5;
     one.eyes.visible = glad <= 0.5;
     one.eyes.scale.y = 1 - 0.9 * shut;
   },
 
-  /** In the air at a place of a flight. */
+  /**
+   * How she is in the air at second `t` of a way: her lean, her beating wings, and how her body goes down a
+   * little as they go up. She comes into it from sitting, and goes out of it into sitting, without a jump.
+   */
+  flown(keys, f, t, beats = t) {
+    const own = Math.min(t - keys[0][0], keys[keys.length - 1][0] - t), into = smooth(own / 0.35);
+    const lean = into * Math.max(-0.35, Math.min(0.35, -f.going * 0.01));
+    return { bob: -8 * into * Math.sin(beats * FLAP * TAU), pose: { fold: lerp(0.5, beat(beats), smooth(own / 0.15)), roll: lean, yaw: -lean * 0.7, tip: lerp(0.4, 0.62, into) } };
+  },
+
+  /** In the air at a place of a flight in the set. */
   flies(one, keys, t, s, more = {}) {
-    const f = flight(keys, t);
-    const lean = Math.max(-0.45, Math.min(0.45, -f.going * 0.012));
-    this.setFly(one, { x: f.x, y: f.y + 7 * Math.sin(t * FLAP * TAU + 1), z: f.z, s, fold: beat(t), roll: lean, yaw: -lean * 0.9, ...more });
+    const f = flight(keys, t), { bob, pose } = this.flown(keys, f, t);
+    this.setFly(one, { x: f.x, y: f.y + s * bob, z: f.z, s, ...pose, ...more });
+  },
+
+  /** The same, but the way is in dots of the picture and `s` is her size there, whatever the view of the set is doing. */
+  aloft(one, keys, t, s, { off = 0, ...more } = {}) {
+    const f = flight(keys, t), v = this.view, size = v.scale.x, far = (437 - f.z) / 437, { bob, pose } = this.flown(keys, f, t, t + off);
+    this.setFly(one, { x: (f.x * far - v.position.x) / size, y: ((f.y + s * bob) * far - v.position.y) / size, z: f.z / size, s: (s * far) / size, face: lerp(0.4, 0.9, smooth((t - keys[0][0]) / 0.4)), ...pose, ...more });
   },
 
   /**
@@ -754,6 +872,32 @@ AFRAME.registerComponent('titlichakra', {
     a.scale.set(r, length, r);
     h.position.set(...to);
     h.scale.setScalar(r * 1.7);
+  },
+
+  /** Its head moves by [x, y, z], and the rings behind it stretch after it, so its neck never parts. */
+  leans(points, move) {
+    [[RINGS, 1], [8, 0.72], [7, 0.45], [6, 0.22], [5, 0.08]].forEach(([i, k]) => move.forEach((d, j) => { points[i][j] += d * k; }));
+  },
+
+  /** It sits up: the front of it, from ring 5 on, bends up by `how` (0 to 1). */
+  rears(points, how) {
+    const from = 5, was = points.map((p) => [...p]);
+    for (let i = from + 1; i <= RINGS; i += 1) {
+      const a = -0.62 * how * ((i - from) / (RINGS - from)) * 1.9, dx = was[i][0] - was[i - 1][0], dy = was[i][1] - was[i - 1][1];
+      points[i] = [points[i - 1][0] + dx * Math.cos(a) - dy * Math.sin(a), points[i - 1][1] + dx * Math.sin(a) + dy * Math.cos(a), was[i][2] + 6 * how];
+    }
+  },
+
+  /** Its two short arms come out and pat its tummy. */
+  pats(points, r, now, w) {
+    if (w <= 0) return;
+    const q = r / 58, shoulder = points[8], belly = points[6];
+    [0, 1].forEach((i) => {
+      const pat = 0.5 + 0.5 * Math.sin(now * 7 + i * Math.PI);
+      const from = [shoulder[0] + (i ? 40 : -30) * q, shoulder[1] + (i ? 4 : -22) * q, shoulder[2] + r * 0.8];
+      const to = [belly[0] + (i ? 40 : -22) * q, belly[1] - 2 * q, belly[2] + r * 1.12 + 16 * q * pat];
+      this.reach(i, from, from.map((v, j) => lerp(v, to[j], w)), 9 * q * w);
+    });
   },
 
   /** Points for a caterpillar on the leaf with its head at `x`; it humps along as `pace` goes. */
@@ -799,7 +943,8 @@ AFRAME.registerComponent('titlichakra', {
     this.jade.opacity = 1 - clear;
     this.jade.depthWrite = clear < 0.5;
     this.clear.visible = clear > 0.01 && split <= 0;
-    this.halves.forEach((m) => { m.visible = split > 0; m.rotation.z = m.userData.side * 0.3 * split; m.position.x = m.userData.side * 14 * split; });
+    this.glass.opacity = lerp(0.16, 0.38, clamp01(split));
+    this.halves.forEach((m) => { m.visible = split > 0; m.rotation.z = m.userData.side * 0.36 * split; m.position.x = m.userData.side * 4 * split; });
     this.inner.visible = clear > 0.01 && inner > 0.02;
     this.inner.scale.set(inner, 1, inner);
     this.inner.rotation.y = wriggle;
@@ -818,134 +963,139 @@ AFRAME.registerComponent('titlichakra', {
     this.lang = spoken();
     this.clean();
     this.blink = during((now + 1.1) % 3.7, 3.3, 3.55, 0.08);
+    this.word(step, t);
     this[STEPS[step - 1]](t, now);
   },
 
   cue(act, name) { const c = CUES[act][name]; return c[this.lang] ?? c.en; },
 
+  /** The word of a step lands when it is said, in each language at its own time. The words are the lesson's; they are not part of the set. */
+  word(step, t) {
+    const c = CUES.word[step - 1], when = c ? c[this.lang] ?? c.en : -9;
+    [['word', '', 0], ['word', 'b', 0], ['hindi', '', 0.15]].forEach(([kind, more, late]) => {
+      document.getElementById(`${kind}${step}${more}`)?.object3D.scale.setScalar(Math.max(0.001, smooth((t - when - late) / 0.35) * (1 + 0.05 * hop(t, when + late + 0.1, 0.5))));
+    });
+  },
+
   hello(t, now) {
     this.bites(0);
-    const x = 736, y = 360 - (leafY(across(x)) + sits(BIG));
-    const keys = [[0, 1330, 60, 60], [0.9, 1120, 210, 60], [1.7, 900, 330, 50], [2.5, 690, 250, 56], [3.2, x, y, 56]];
-    if (t < 3.2) { this.flies(this.fly, keys, t, BIG); return; }
-    const wide = 0.12 + 0.5 * Math.max(0, Math.sin((t - 3.2) * TAU * 0.62)) * (1 - 0.7 * during(t, 5, 6.2));
-    this.setFly(this.fly, { x: across(x), y: up(y) + 16 * hop(t, 3.7) + 16 * hop(t, 5.2) + 1.5 * Math.sin(now * 3), z: 56, fold: wide * 0.8, roll: 0.05 * Math.sin(now * 1.6), shut: this.blink, tip: -0.22, glad: during(t, 5.1, 6.6) });
+    this.look(WIDE);
+    const x = across(736), y = leafY(x) + sits(BIG), IN = 1.9;
+    if (t < IN) { this.aloft(this.fly, [[0, 1330, 150, -40], [0.7, 1060, 330, -40], [1.3, 840, 230, -20], [IN, ...this.spotOf(x, y, 40)]], t, BIG * WIDE.size, { wave: ease(t, 0.5, 0.3) }); return; }
+    const word = CUES.word[0][this.lang] ?? 5.1;
+    this.setFly(this.fly, { x, y: y + 14 * hop(t, word) + 12 * hop(t, word + 0.7), z: 40, fold: breathe(t - IN + 0.4), roll: 0.04 * Math.sin(now * 1.6), shut: this.blink, wave: during(t, 0, 4.4, 0.3), glad: during(t, 2.2, 3.4, 0.1) + during(t, word, word + 1.4, 0.1) });
   },
 
   laying(t, now) {
     this.bites(0);
-    const s = BIG, ground = leafY(EGG), home = ground + sits(s), LAID = 2.0;
-    const zoom = ease(t, 3.1, 1.5);
-    this.near(EGG, ground + 20, 1 + 0.25 * zoom);
-    const size = popUp(t - LAID) * 1;
-    const name = this.cue('egg', 'name');
-    this.setEgg(this.eggOne, EGG, ground - 3 + 12 * hop(t, name), size, 0.05 * Math.sin((t - name) * 9) * during(t, name, name + 1.2));
-    this.light(EGG, ground + 42, 96 + 6 * Math.sin(now * 3), 0.85 * during(t, name - 0.2, 99, 0.4));
-    const high = 360 - home;
-    if (t < 1.0) this.flies(this.fly, [[0, 736, 360 - (leafY(across(736)) + sits(s)), 56], [0.45, 706, high - 44, 56], [1.0, 640, high, 56]], t, s);
-    else if (t < 2.75) {
-      const dip = during(t, 1.4, 2.1, 0.35), lift = ease(t, 2.0, 0.6);
-      this.setFly(this.fly, { x: EGG + 46 * lift, y: home - 14 * dip + 70 * lift, z: 56, s, fold: 0.1 + 0.5 * dip + lift * (0.45 + 0.25 * Math.sin(t * 16)), glad: during(t, 1.3, 2.3, 0.1), tip: -0.22 * (1 - lift) });
-    } else if (t < 5) this.flies(this.fly, [[2.75, 686, high - 70, 56], [3.3, 770, high - 130, 40], [3.9, 900, 180, 40], [4.6, 1190, 40, 0], [5, 1420, -80, 0]], t, s);
+    const ground = leafY(EGG), home = ground + sits(BIG), LAID = this.cue('egg', 'lays'), GO = LAID + 0.35;
+    this.shots(t, WIDE, [0.3, 1.4, shot(EGG, ground + 112, 1.28, [700, 345])], [Math.max(3.7, LAID + 0.95), 1.4, EGGNEAR], [8.2, 1.5, EGGMID]);
+    const name = CUES.word[1][this.lang] ?? 5.7;
+    this.setEgg(this.eggOne, EGG, ground - 3 + 7 * hop(t, name), popUp(t - LAID), 0.05 * Math.sin((t - name) * 9) * during(t, name, name + 1.2), 14);
+    this.light(EGG, ground + 40, 84 + 4 * Math.sin(now * 3), 0.9 * during(t, LAID + 0.2, 99, 0.6));
+    if (t < 1.1) this.flies(this.fly, [[0, 736, 360 - (leafY(across(736)) + sits(BIG)), 40], [0.45, 700, 360 - home - 40, 0], [1.1, 640, 360 - home, 30]], t, BIG);
+    else if (t < GO) {
+      // She lowers her tail to the leaf, and it is there that the egg is.
+      const dip = during(t, LAID - 0.6, LAID + 0.3, 0.35);
+      this.setFly(this.fly, { x: EGG, y: home - 9 * dip, z: 30, fold: lerp(breathe(t - 1.1), 0.75 + 0.1 * Math.sin(t * 20), dip), glad: dip, shut: this.blink, tip: 0.4 - 0.25 * dip });
+    } else if (t < GO + 2.2) {
+      this.aloft(this.fly, [[GO, ...this.spotOf(EGG, home, 30)], [GO + 0.5, 770, 275, -60], [GO + 1.1, 930, 250, -100], [GO + 1.6, 1200, 170, -100], [GO + 2.2, 1560, 0, -40]], t, lerp(BIG * 1.28, 1.05, ease(t, GO, 0.8)));
+    }
   },
 
   hatch(t, now) {
     this.bites(0);
-    const ground = leafY(EGG);
-    this.near(EGG, ground + 20, 1.25);
-    const shake = during(t, 0.3, 1.5, 0.25) * 0.13 * Math.sin(t * 21);
-    const OPEN = 1.4, gone = 1 - ease(t, 7.2, 0.8);
-    if (t < OPEN) this.setEgg(this.eggOne, EGG, ground - 3, 1, shake);
-    else {
-      const k = clamp01((t - OPEN) / 0.75);
-      this.broken.visible = gone > 0.01;
-      this.broken.position.set(EGG, ground - 3, 6);
-      this.broken.scale.setScalar(Math.max(0.01, gone));
-      this.lid.position.set(74 * k, EGGS.crack * EGGS.high + 92 * k - 142 * k * k, 4);
-      this.lid.rotation.z = -2.0 * smooth(k);
-    }
-    this.light(EGG, ground + 42, 100, 0.85 * (1 - ease(t, 2.2, 0.8)));
+    const ground = leafY(EGG), cracks = this.cue('hatch', 'cracks'), OPEN = cracks + 0.65, peeps = Math.max(OPEN + 0.15, this.cue('hatch', 'peeps')), comes = this.cue('hatch', 'out'), away = 7.4;
+    this.shots(t, EGGMID, [0, 1.3, shot(EGG, ground + 60, 3.0, [810, 318])], [away, 1.6, WHOLELEAF]);
+    const shake = during(t, 0.5, OPEN, 0.25) * 0.07 * Math.sin(t * 21);
+    // First the crack runs round it; then its top comes off.
+    if (t < cracks - 0.1) this.setEgg(this.eggOne, EGG, ground - 3, 1, shake, 14);
+    const left = 1 - ease(t, 9.3, 0.8);
+    this.broken.visible = t >= cracks - 0.1 && left > 0.01;
+    this.broken.position.set(EGG, ground - 3, 14);
+    this.broken.scale.setScalar(Math.max(0.01, left));
+    this.broken.rotation.z = shake;
+    const k = clamp01((t - OPEN) / 0.8);
+    this.lid.position.set(64 * k, EGGS.crack * EGGS.high + 84 * k - 116 * k * k, 4);
+    this.lid.rotation.z = -2.0 * smooth(k);
+    this.crack.visible = t > cracks - 0.1 && k <= 0;
+    this.crack.geometry.setDrawRange(0, Math.round(120 * ease(t, cracks - 0.1, 0.6)) * 30);
+    this.light(EGG, ground + 42, 84, 0.9 * (1 - ease(t, comes, 1)));
     if (t < OPEN + 0.1) return;
-    const go = ease(t, 1.7, 3.6), far = lerp(150, CRAWL.out.length - 22, go);
-    const points = this.onWay(CRAWL.out, far, 142, t * 1.3, 4 * during(t, 3.4, 5.3));
-    this.setCat(points, 19, { headR: 31, yaw: -0.4 + 0.4 * during(t, 5.4, 99, 0.4), roll: 0.12 * Math.sin(now * 2.4), shut: this.blink, glad: during(t, 5.9, 7.2, 0.1), open: 0.7 * during(t, 5.4, 5.9, 0.15), thin: (i) => (points[i][1] < ground + 14 && Math.abs(points[i][0] - EGG) < 20 ? 0 : 1) });
+    // It peeps over the edge, looks about, climbs out and down on the leaf; and goes on along it.
+    const rise = ease(t, peeps - 0.1, 0.6), long = 116, far = lerp(lerp(lerp(112, 156, rise), 318, ease(t, comes, 2.2)), CRAWL.out.length - 1, ease(t, away - 0.2, 2));
+    const walks = during(t, comes, comes + 2.2) + during(t, away - 0.2, away + 1.8), about = during(t, peeps + 0.4, comes + 0.1, 0.2);
+    const points = this.onWay(CRAWL.out, far, long, t * 1.3, 3.5 * walks);
+    this.setCat(points, 16, { headR: TINY * lerp(0.62, 1, rise), yaw: lerp(-0.25, 0.75 * Math.sin((t - peeps - 0.4) * 5), about), roll: 0.12 * Math.sin(now * 2.4), shut: this.blink, glad: during(t, comes + 2.2, away - 0.2, 0.1), open: 0.6 * during(t, comes + 0.2, comes + 1.0, 0.15), thin: (i) => (points[i][1] < ground + 16 && Math.abs(points[i][0] - EGG) < 16 ? 0 : 1) });
   },
 
-  /** Its head goes down to the leaf, chews and comes up: since the bite, in seconds. */
+  /** Its head goes to the leaf, bites, chews and draws back: since the bite, in seconds. */
   chew(since) {
-    if (since < -0.3 || since > 0.8) return { dip: 0, open: 0 };
+    if (since < -0.3 || since > 1) return { dip: 0, open: 0 };
     if (since < 0) return { dip: smooth((since + 0.3) / 0.3), open: smooth((since + 0.3) / 0.2) };
-    return { dip: 1 - smooth(since / 0.4), open: 0.45 * Math.abs(Math.sin(since * 11)) * (1 - smooth((since - 0.5) / 0.3)) };
+    return { dip: 1 - smooth(since / 0.35), open: 0.5 * Math.abs(Math.sin(since * 11)) * (1 - smooth((since - 0.7) / 0.3)) };
   },
 
   /** The bite nearest in time, its place on the leaf, and how long since. */
   biting(t, times, first) {
     let i = 0;
-    while (i < times.length - 1 && t > times[i + 1] - 0.35) i += 1;
+    while (i < times.length - 1 && t > times[i + 1] - 0.3) i += 1;
     const [u, v] = BITES[first + i], x = LEAF.from - u * LEAF.long;
     return { count: first + times.filter((at) => t >= at).length, since: t - times[i], x, y: leafY(x) - v * LEAF.wide * 0.6, v };
   },
 
   eat(t, now) {
-    // Nearer to the eater, and back again before it grows.
-    const ground = leafY(EGG), close = ease(t, 0, 1.6), back = ease(t, 7.6, 1.7);
-    this.near(lerp(EGG, across(395), close), ground + 20, lerp(lerp(1.25, 1.36, close), 1, back));
-    const b = this.biting(t, EATS, 0);
+    const one = this.cue('eat', 'one'), two = this.cue('eat', 'two'), hungry = this.cue('eat', 'hungry');
+    this.shots(t, WHOLELEAF, [0, 1.4, shot(across(462), leafY(across(462)) + 30, 3.15, [735, 322])], [8.5, 1.5, EATMID]);
+    const b = this.biting(t, [one, two, two + 1.05, two + 2.1, two + 3.1], 0);
     this.bites(b.count);
     const { dip, open } = this.chew(b.since);
-    const rest = lerp(across(408), across(462), ease(t, 2.4, 3.6));
-    const x = lerp(across(404), rest, ease(t, 0.2, 1.2));
-    const points = this.onLeaf(x, 146, 20, t * 1.2, 4 * during(t, 0.2, 1.4));
+    // It is a little bigger after every bite.
+    const k = lerp(b.count - 1, b.count, ease(b.since, 0.2, 0.5)) / SMALL, fed = clamp01(b.count ? k : 0);
+    const r = lerp(16, 20, fed), headR = lerp(TINY, 32, fed), long = lerp(116, 146, fed);
+    const x = lerp(across(420), across(476), ease(t, one, two + 2.6 - one));
+    const points = this.onLeaf(x, long, r);
+    const sit = during(t, hungry - 0.5, one - 0.45, 0.45);
+    this.rears(points, sit);
     const h = points[RINGS];
-    h[0] += lerp(0, b.x + 26 - h[0], 0.75 * dip); h[1] += lerp(0, b.y - h[1] + 14, 0.8 * dip) + 14 * during(t, 0.5, 1.8);
-    h[2] += b.v * 40 * dip;
-    this.setCat(points, 20, { headR: 32, yaw: -0.15 - 0.5 * dip, roll: 0.1 * Math.sin(now * 2.2) + 0.25 * dip, open: Math.max(open, 0.75 * during(t, 0.6, 1.7, 0.2) * (0.6 + 0.4 * Math.sin(t * 12))), shut: this.blink, glad: during(t, 6.6, 9.4, 0.1) });
-    this.falls(b.x + 10, b.y, b.since);
+    this.leans(points, [(b.x + headR * 0.75 - h[0]) * 0.9 * dip, (b.y + headR * 0.2 - h[1]) * 0.9 * dip + 5 * (1 - dip) * ease(b.since, 0.1, 0.3), b.v * 40 * dip]);
+    const licks = during(t, hungry - 0.2, one - 0.5, 0.2) * (0.55 + 0.45 * Math.sin(t * 11));
+    this.setCat(points, r, { headR, yaw: -0.3 - 0.55 * dip, roll: 0.06 * Math.sin(now * 2.2) + 0.2 * dip, open: Math.max(open, licks), shut: this.blink, glad: during(t, two + 3.9, 10.4, 0.1) });
+    this.pats(points, r * 1.15, now, smooth((sit - 0.3) / 0.7));
+    this.falls(b.x + 6, b.y, b.since, 0.5);
   },
 
   grow(t, now) {
-    const b = this.biting(t, GROWS, 4);
+    const grows = ['grows', 'big', 'fat'].map((name) => this.cue('grow', name));
+    const b = this.biting(t, [0.7, 1.4, grows[1] + 0.25, grows[2] + 0.45], SMALL);
     this.bites(b.count);
+    this.shots(t, EATMID, [grows[0] - 0.5, 2.1, GROWN]);
     const { dip, open } = this.chew(b.since);
-    // It swells after every bite, a little past its new size and back.
+    // Three sizes, one at each word: it swells a little past its new size and back.
     let k = 0;
-    for (const at of GROWS) k += 0.25 * smooth((t - at - 0.15) / 0.5) * (1 + 0.25 * Math.sin(clamp01((t - at - 0.15) / 0.8) * Math.PI));
+    for (const at of grows) k += (1 / 3) * smooth((t - at) / 0.4) * (1 + 0.22 * Math.sin(clamp01((t - at) / 0.6) * Math.PI));
     const long = lerp(146, 372, k), r = lerp(20, 58, k), headR = lerp(32, 66, k);
-    const x = lerp(across(462), across(552), smooth(k));
+    const x = lerp(across(476), across(566), smooth(k));
     const points = this.onLeaf(x, long, r);
     // At the end it sits up, turns to the child, and pats its tummy.
-    const sit = ease(t, 4.7, 0.7);
-    if (sit > 0) {
-      const from = 5, turn = -0.62 * sit;
-      for (let i = from + 1; i <= RINGS; i += 1) {
-        const was = this.onLeaf(x, long, r), a = turn * ((i - from) / (RINGS - from)) * 1.9;
-        const dx = was[i][0] - was[i - 1][0], dy = was[i][1] - was[i - 1][1];
-        points[i] = [points[i - 1][0] + dx * Math.cos(a) - dy * Math.sin(a), points[i - 1][1] + dx * Math.sin(a) + dy * Math.cos(a), 6 * sit];
-      }
-    }
+    const sit = ease(t, grows[2] + 1.2, 0.8);
+    if (sit > 0) this.rears(points, sit);
     const h = points[RINGS];
-    h[0] += lerp(0, b.x + 40 - h[0], 0.6 * dip); h[1] += lerp(0, b.y - h[1] + 26, 0.6 * dip); h[2] += b.v * 30 * dip;
+    this.leans(points, [(b.x + headR * 0.7 - h[0]) * 0.75 * dip, (b.y + headR * 0.3 - h[1]) * 0.75 * dip, b.v * 30 * dip]);
     const breath = 0.05 * sit * Math.sin(now * 3);
-    this.setCat(points, r, { headR, yaw: lerp(-0.2 - 0.4 * dip, -0.12, sit), roll: 0.06 * Math.sin(now * 2) + 0.2 * dip, open, shut: this.blink, glad: during(t, 5.4, 8.9, 0.1), fat: 0.1 * smooth(k) + breath });
-    if (sit > 0.3) {
-      const w = smooth((sit - 0.3) / 0.7), shoulder = points[8], belly = points[6];
-      [0, 1].forEach((i) => {
-        const pat = 0.5 + 0.5 * Math.sin(now * 7 + i * Math.PI);
-        const from = [shoulder[0] + (i ? 40 : -30), shoulder[1] + (i ? 4 : -22), shoulder[2] + r * 0.8];
-        const to = [belly[0] + (i ? 40 : -22), belly[1] - 2, belly[2] + r * 1.12 + 16 * pat];
-        this.reach(i, from, from.map((v, q) => lerp(v, to[q], w)), 9 * w);
-      });
-    }
-    this.falls(b.x + 14, b.y, b.since, 1.35);
+    this.setCat(points, r, { headR, yaw: lerp(-0.2 - 0.4 * dip, -0.12, sit), roll: 0.06 * Math.sin(now * 2) + 0.2 * dip, open: open * (1 - sit), shut: this.blink, glad: during(t, grows[2] + 2, 8.9, 0.1), fat: 0.1 * smooth(k) + breath });
+    this.pats(points, r, now, smooth((sit - 0.3) / 0.7));
+    this.falls(b.x + 10, b.y, b.since, lerp(0.6, 1.2, k));
   },
 
   turning(t, now) {
     this.bites(BITES.length);
-    const wrap = this.cue('pupa', 'wrap'), closed = this.cue('pupa', 'closed'), name = this.cue('pupa', 'name');
-    const way = CRAWL.climb, climbs = wrap - 1.0, go = smooth(t / climbs) * 0.5 + clamp01(t / climbs) * 0.5;
-    const long = lerp(372, 190, ease(t, climbs * 0.3, climbs * 0.7)), r = lerp(58, 42, ease(t, 0, climbs));
-    const walk = this.onWay(way, lerp(480, way.length - 2, go), long, t * 1.6, 7 * during(t, 0.1, climbs, 0.3));
-    const drop = ease(t, climbs, 0.75), k = clamp01((t - wrap) / (closed - wrap));
+    const climbs = this.cue('pupa', 'hangs'), wrap = this.cue('pupa', 'wrap'), closed = this.cue('pupa', 'closed'), name = CUES.word[5][this.lang] ?? 5.9;
+    this.shots(t, GROWN, [climbs - 0.45, 1.5, PUPANEAR], [Math.max(9.6, name + 2.4), 1.5, PUPAMID]);
+    const way = CRAWL.climb, go = smooth(t / climbs) * 0.5 + clamp01(t / climbs) * 0.5;
+    const long = lerp(300, 190, ease(t, climbs * 0.3, climbs * 0.7)), r = lerp(52, 42, ease(t, 0, climbs));
+    const walk = this.onWay(way, lerp(560, way.length - 2, go), long, t * 1.6, 7 * during(t, 0.1, climbs, 0.3));
+    const drop = ease(t, climbs, 0.8), k = clamp01((t - wrap) / (closed - wrap));
     // Under the case it draws itself up, straight and small, till the case is over it.
     const tuck = smooth((k - 0.25) / 0.7);
     const swing = 10 * Math.sin((t - climbs) * 5) * during(t, climbs + 0.2, wrap + 0.4, 0.3) * Math.exp(-(t - climbs - 0.2));
@@ -963,100 +1113,123 @@ AFRAME.registerComponent('titlichakra', {
       const own = smooth((i - 1) / 2);
       return swung.map((v, q) => lerp(lerp(p[q], hung[q], drop), v, own));
     });
-    if (k < 1) this.setCat(points, lerp(r, 40, drop), { headR: lerp(lerp(66, 50, clamp01(t / climbs)), 40, tuck), long: 26, yaw: lerp(-0.3, 0.1, drop), roll: 0.08 * Math.sin(now * 2), shut: Math.max(this.blink, ease(t, wrap - 0.1, 0.3) * 0), glad: ease(t, wrap - 0.3, 0.1), thin: (i) => lerp(1, [0.5, 0.8][i] ?? 1, drop) });
+    if (k < 1) this.setCat(points, lerp(r, 40, drop), { headR: lerp(lerp(62, 50, clamp01(t / climbs)), 40, tuck), long: 26, yaw: lerp(-0.3, 0.1, drop), roll: 0.08 * Math.sin(now * 2), shut: this.blink, glad: ease(t, wrap - 0.3, 0.1), thin: (i) => lerp(1, [0.5, 0.8][i] ?? 1, drop) });
     if (k > 0) this.setPupa({ closed: k, sway: 0.05 * Math.sin((t - closed) * 6) * during(t, closed, closed + 1.6, 0.2) + 0.06 * hop(t, name) });
-    this.light(HANG, twigY(HANG) - 128, 190, 0.8 * during(t, name - 0.1, 99, 0.4));
+    this.light(HANG, twigY(HANG) - 128, 180, 0.8 * during(t, name - 0.1, 99, 0.4));
   },
 
   change(t, now) {
     this.bites(BITES.length);
-    const wings = this.cue('change', 'wings'), clear = ease(t, wings - 1.7, 1.7);
-    const stir = during(t, 0.5, 9.2, 0.5);
+    const starts = this.cue('change', 'changes'), wings = this.cue('change', 'wings'), clear = ease(t, starts, 1.5), lit = ease(t, wings - 0.1, 0.5);
+    this.shots(t, PUPAMID, [0, 1.4, shot(HANG, twigY(HANG) - 128, 1.72, [800, 320])], [8.0, 1.4, PUPANEAR]);
+    const stir = during(t, 0.5, 11.4, 0.5), pulse = 0.5 + 0.5 * Math.sin((t - starts) * 4);
+    // Dim at first, a light coming and going in it; at "the wings" they light up.
+    this.inner.material.emissiveIntensity = lerp(0.02 + 0.1 * pulse, 0.12 + 0.08 * pulse, lit);
+    this.inner.material.color.setScalar(lerp(0.32, 0.7, lit));
     this.setPupa({
-      clear, inner: 1, size: 1 + 0.015 * Math.sin(now * 3.2),
-      sway: stir * (0.035 * Math.sin(now * 2.3) + 0.06 * Math.sin(t * 13) * (during(t, 0.6, 1.5, 0.2) + during(t, wings + 0.3, wings + 1.2, 0.2) + during(t, wings + 3, wings + 3.8, 0.2))),
-      wriggle: stir * 0.26 * Math.sin(now * 1.9),
+      clear, inner: 1, size: 1 + 0.012 * Math.sin(now * 3.2),
+      sway: stir * (0.03 * Math.sin(now * 2.3) + 0.05 * Math.sin(t * 13) * (during(t, 0.6, 1.5, 0.2) + during(t, wings + 0.6, wings + 1.4, 0.2))),
+      wriggle: stir * 0.22 * Math.sin(now * 1.9),
     });
-    this.light(HANG, twigY(HANG) - 128, 200 + 8 * Math.sin(now * 3), 0.85 * Math.max(clear, 0.6 * during(t, 0.4, 2.2, 0.4)));
+    this.light(HANG, twigY(HANG) - 128, 185 + 14 * pulse, Math.max(clear * lerp(0.5 + 0.3 * pulse, 0.95, lit), 0.8 * (1 - ease(t, 1.2, 1))));
   },
 
   /** Where she hangs from her empty case. */
-  hangs: { x: HANG, y: up(254) },
+  hangs: { x: HANG, y: twigY(HANG) - 158 },
 
   out(t, now) {
     this.bites(BITES.length);
-    const SPLIT = 0.8, split = ease(t, SPLIT, 0.7), come = ease(t, SPLIT + 0.55, 2.45);
-    this.setPupa({ clear: 1, split: Math.max(split, 0.001), inner: 1 - ease(t, SPLIT + 0.25, 0.4), sway: 0.05 * Math.sin(t * 17) * during(t, 0.1, SPLIT + 0.4, 0.2), z: lerp(12, -16, split) });
+    const SPLIT = this.cue('out', 'opens'), split = ease(t, SPLIT, 0.7), come = ease(t, Math.max(SPLIT + 0.45, this.cue('out', 'comes')), 2.2), done = this.cue('out', 'comes') + 2.2;
+    this.shots(t, PUPANEAR, [0, 1.2, shot(HANG, twigY(HANG) - 145, 1.6, [825, 322])], [8.0, 1.5, OUTMID]);
+    this.setPupa({ clear: 1, split: Math.max(split, 0.001), inner: 1 - ease(t, SPLIT + 0.35, 0.4), sway: 0.04 * Math.sin(t * 17) * during(t, 0.1, SPLIT + 0.4, 0.2), z: lerp(12, -16, split) });
+    this.light(HANG, twigY(HANG) - 128, 190, 0.9 * (1 - ease(t, 0, 0.9)));
+    this.inner.material.emissiveIntensity = 0.14;
+    this.inner.material.color.setScalar(0.7);
     creaseWings(this.kit.wing, 1);
     this.creased = 1;
-    if (come <= 0) return;
-    const pull = 0.12 * Math.sin(t * 7) * during(t, SPLIT + 0.6, SPLIT + 3, 0.3);
-    this.setFly(this.fly, { x: this.hangs.x, y: lerp(up(215), this.hangs.y, come) - 26 * Math.sin(Math.PI * come), z: lerp(4, 26, smooth(come * 3)), s: lerp(0.7, BIG, smooth(come * 1.25)), fold: lerp(1.1, 0.42, come) + 0.05 * Math.sin(now * 2.6), roll: pull, shut: Math.max(this.blink, 1 - ease(t, SPLIT + 2.2, 0.4)), glad: during(t, 5.2, 7.2, 0.1) });
+    // She is there in it as the folded wings slip together, small.
+    const born = ease(t, SPLIT + 0.35, 0.4);
+    if (born <= 0) return;
+    // She pushes herself down out of the open end, and climbs up to hang from it. Her small wet wings tremble, and move slowly.
+    const pull = 0.12 * Math.sin(t * 7) * during(t, SPLIT + 0.6, done, 0.3);
+    this.setFly(this.fly, { x: this.hangs.x, y: this.hangs.y + lerp(26, 0, come) - 34 * Math.sin(Math.PI * come), z: lerp(4, 26, smooth(come * 3)), s: born * lerp(0.7, BIG, smooth(come * 1.25)), fold: lerp(1.1, 0.12 + 0.64 * breathe(t), come), tip: lerp(0, 0.3, come), roll: pull, shut: Math.max(this.blink, 1 - ease(t, done - 0.7, 0.4)), glad: during(t, done + 0.6, 8.6, 0.1) });
   },
 
   dries(t, now) {
     this.bites(BITES.length);
-    const OFF = 3.9, crumple = 1 - ease(t, 0.3, 1.9);
+    const OFF = this.cue('dries', 'off'), open = ease(t, 0.5, OFF - 0.9), crumple = 1 - open;
     if (this.creased !== crumple) { creaseWings(this.kit.wing, crumple); this.creased = crumple; }
+    this.shots(t, OUTMID, [OFF - 0.1, 1.8, FAROFF]);
     this.setPupa({ clear: 1, split: 1, inner: 0, z: -16, sway: t > OFF ? 0.07 * Math.sin((t - OFF) * 7) * Math.exp(-(t - OFF)) : 0 });
     if (t < OFF) {
-      const flap = 0.85 * (hop(t, 2.5, 0.6) + hop(t, 3.15, 0.6));
-      this.setFly(this.fly, { ...this.hangs, z: 26, s: BIG, fold: lerp(0.03, 0.42, crumple) + flap * 0.85, roll: 0.03 * Math.sin(now * 2), shut: this.blink, glad: during(t, 2.0, 3.7, 0.1) });
+      // Slow pumps, one a second, wider as the wings grow.
+      const pump = 0.5 - 0.5 * Math.cos(t * TAU / 1.1);
+      this.setFly(this.fly, { ...this.hangs, z: 26, fold: lerp(0.12 + 0.64 * breathe(t), lerp(0, 1.05, pump), ease(t, 0, 0.8)), tip: 0.3 + 0.1 * open, roll: 0.03 * Math.sin(now * 2), shut: this.blink, glad: during(t, OFF - 1.6, OFF - 0.2, 0.1) });
       return;
     }
-    const y = 360 - this.hangs.y;
-    const keys = [[OFF, 760, y, 26], [OFF + 0.7, 680, 300, 60], [OFF + 1.5, 730, 372, 70], [OFF + 2.4, 920, 350, 70], [OFF + 3.2, 1010, 240, 70], [OFF + 4.0, 860, 140, 60], [OFF + 4.9, 690, 60, 20], [OFF + 5.7, 600, -190, 0]];
-    if (t < OFF + 5.7) this.flies(this.fly, keys, t, BIG);
+    const keys = [[OFF, ...this.spotOf(this.hangs.x, this.hangs.y, 26)], [OFF + 0.7, 770, 350, 40], [OFF + 1.5, 830, 385, 20], [OFF + 2.3, 880, 325, 20], [OFF + 3.1, 800, 275, 20], [OFF + 3.9, 690, 310, 20], [OFF + 4.7, 760, 385, 20], [OFF + 5.6, 920, 280, 20], [OFF + 6.8, 1420, -200, 0]];
+    if (t < OFF + 6.8) this.aloft(this.fly, keys, t, lerp(BIG * OUTMID.size, 0.9, ease(t, OFF, 1.8)), { glad: during(t, OFF + 1.6, OFF + 5, 0.1) });
   },
 
-  /** The four of them round the wheel. */
+  /** The four of them round the ring. */
   cycle(t, now) {
     this.flatten();
+    this.look(HOME, 0.3);
     this.plant.visible = false;
-    const round = this.cue('cycle', 'round'), lays = this.cue('cycle', 'lays');
+    const round = this.cue('cycle', 'round'), lays = this.cue('cycle', 'lays'), end = CUES.word[9][this.lang] ?? 8.3;
     const said = ['egg', 'cat', 'pupa', 'fly'].map((name) => this.cue('cycle', name));
-    const turn = ease(t, round, 3.4), grow = ease(t, -0.2, 0.5);
+    const grow = ease(t, -0.2, 0.5), there = lays + 0.8, leave = there + 0.7, home = leave + 0.75;
     this.wheel.visible = true;
     this.wheel.scale.setScalar(Math.max(0.01, grow));
     this.sprigs.forEach((leaf, i) => {
-      const a = (i / this.sprigs.length + turn) * TAU, out = i % 2 ? 1 : -1;
+      const a = (i / this.sprigs.length) * TAU, out = i % 2 ? 1 : -1;
       leaf.position.set(WHEEL.rx * Math.sin(a), WHEEL.ry * Math.cos(a), 4);
       leaf.rotation.set(0, 0, -a + (out > 0 ? -2.2 : 0.6));
     });
-    const end = this.cue('cycle', 'round') + 3.7;
+    // The light goes round twice, and each of them lifts as it passes.
+    const LAPS = 2, ran = LAPS * lerp(ease(t, round, 3.6), clamp01((t - round) / 3.6), 0.6), runs = during(t, round - 0.1, round + 3.7, 0.15);
     const spots = [0, 1, 2, 3].map((i) => {
-      const [x, y] = onWheel(i / 4 + turn);
-      const jump = hop(t, said[i]) + 0.8 * hop(t, end + i * 0.22) + 0.5 * hop(t, end + 1.6);
-      return { x, y: y + 22 * jump, big: 1 + 0.13 * during(t, said[i] - 0.05, said[i] + 0.65, 0.18), k: popUp(t + 0.3) };
+      const [x, y] = onWheel(i / 4), away = Math.abs(((ran - i / 4 + 0.5 + LAPS) % 1) - 0.5);
+      const pass = runs * smooth(1 - away * 7), cheer = hop(t, end + i * 0.2) + 0.6 * hop(t, end + 1.5);
+      const near = during(t, said[i] - 0.12, (said[i + 1] ?? said[i] + 0.95) + 0.02, 0.2), again = i === 0 ? during(t, lays + 0.1, Math.max(home, round) + 0.3, 0.5) : 0;
+      return { x: lerp(x, WHEEL.x, (i === 3 ? 0.35 : 0.55) * near + 0.1 * again), y: lerp(y, WHEEL.y, 0.6 * near + 0.95 * again) + 12 * pass + 18 * cheer - (i === 3 ? 25 * near : 0), big: 1 + [1.15, 0.8, 0.6, 0.6][i] * near + 0.25 * again + 0.16 * pass, z: 60 * near, k: popUp(t + 0.3) };
     });
-    let lit = -1;
-    said.forEach((at, i) => { if (t >= at - 0.1) lit = i; });
     // Each one's own leaf: it stands on it, or, the pupa, hangs under it.
-    const seat = [-34, -26, 66, -78];
+    const seat = [-34, -26, 66, -66];
     this.seats.forEach((leaf, i) => {
+      const { x, y, big, k, z } = spots[i];
       leaf.visible = true;
-      leaf.position.set(spots[i].x + 95, spots[i].y + seat[i], -6);
-      leaf.scale.setScalar(Math.max(0.01, spots[i].k));
+      leaf.position.set(x + 95 * big, y + seat[i] * big, z - 6);
+      leaf.scale.setScalar(Math.max(0.01, big * k));
     });
     const [egg, cat, pupa, fly] = spots;
-    this.setEgg(this.eggOne, egg.x - 6, egg.y - 26, 1.12 * egg.big * egg.k, 0.06 * Math.sin(now * 3) * (lit === 0));
+    this.setEgg(this.eggOne, egg.x - 6, egg.y - 26 * egg.big, 1.12 * egg.big * egg.k, 0.05 * Math.sin(now * 3), 6 + egg.z);
     const r = 25 * cat.big * cat.k, long = 128 * cat.big * cat.k;
-    const points = Array.from({ length: RINGS + 1 }, (_, i) => [cat.x - 52 + long * (1 - i / RINGS), cat.y - 16 + r + 7 * Math.max(0, Math.sin(now * 3 + i * 0.8)), 4]);
+    const points = Array.from({ length: RINGS + 1 }, (_, i) => [cat.x - 52 * cat.big + long * (1 - i / RINGS), cat.y - 16 * cat.big + r + 5 * Math.max(0, Math.sin(now * 3 + i * 0.8)), 4 + cat.z]);
     points[RINGS][1] += 10;
-    this.setCat(points, r, { headR: 39 * cat.big * cat.k, yaw: -0.1, roll: 0.1 * Math.sin(now * 2), shut: this.blink, glad: during(t, said[1], said[1] + 0.9, 0.1) });
-    this.setPupa({ x: pupa.x, y: pupa.y + 58, z: 4, size: 0.6 * pupa.big * pupa.k, sway: 0.06 * Math.sin(now * 2.2) });
+    this.setCat(points, r, { headR: 39 * cat.big * cat.k, yaw: -0.1, roll: 0.1 * Math.sin(now * 2), shut: this.blink, glad: during(t, said[1], said[1] + 0.9, 0.1) + during(t, end, end + 3, 0.1) });
+    this.setPupa({ x: pupa.x, y: pupa.y + 58 * pupa.big, z: 4 + pupa.z, size: 0.6 * pupa.big * pupa.k, sway: 0.06 * Math.sin(now * 2.2) });
 
     // The butterfly: at home on her leaf; at "lays eggs again" over to the egg's leaf, and back.
-    const s = 0.62, small = 0.42, fx = (p) => p + 640, fy = (p) => 360 - p;
-    const side = [egg.x + 56, egg.y - 26], sit = side[1] + 96 * small;
-    const out = lays, there = lays + 0.8, leave = there + 0.75, home = leave + 0.75;
-    if (t < out || t >= home) this.setFly(this.fly, { x: fly.x, y: fly.y + 5, z: 12, s: s * fly.big * fly.k, fold: 0.12 + 0.35 * Math.max(0, Math.sin(now * 2.6)), shut: this.blink, glad: during(t, said[3], said[3] + 0.9, 0.1) });
-    else if (t < there) this.flies(this.fly, [[out, fx(fly.x), fy(fly.y + 5), 12], [out + 0.4, fx((fly.x + side[0]) / 2 - 20), fy(sit + 10), 40], [there, fx(side[0]), fy(sit), 40]], t, lerp(s, small, ease(t, out, 0.8)));
-    else if (t < leave) { const dip = hop(t, there, 0.7); this.setFly(this.fly, { x: side[0], y: sit + 20 * ease(t, there + 0.4, 0.3) - 8 * dip, z: 40, s: small, fold: 0.3 + 0.4 * dip, glad: 1 }); }
-    else this.flies(this.fly, [[leave, fx(side[0]), fy(sit + 20), 40], [leave + 0.4, fx((fly.x + side[0]) / 2 - 20), fy(sit + 14), 40], [home, fx(fly.x), fy(fly.y + 5), 12]], t, lerp(small, s, ease(t, leave, 0.75)));
-    this.setEgg(this.eggTwo, side[0], side[1], 0.85 * popUp(t - there - 0.4), 0, 12);
-    if (lit >= 0 && t < lays) this.light(spots[lit].x, spots[lit].y + [14, 6, -8, 10][lit], 118, during(t, said[lit] - 0.1, (said[lit + 1] ?? said[lit] + 0.9), 0.15));
-    else this.light(side[0], side[1] + 36, 92, during(t, there + 0.5, round, 0.3));
+    const s = 0.68, small = 0.5, px = (p) => p + 640, py = (p) => 360 - p;
+    const side = [egg.x - 68 * egg.big, egg.y - 26 * egg.big], sit = side[1] + sits(small), rest = fly.y - 63 * fly.big + sits(s) * fly.big;
+    if (t < lays || t >= home) this.setFly(this.fly, { x: fly.x, y: rest, z: 12 + fly.z, s: s * fly.big * fly.k, fold: breathe(now), shut: this.blink, glad: during(t, said[3], said[3] + 0.9, 0.1) + during(t, end, end + 3, 0.1) });
+    else if (t < there) this.flies(this.fly, [[lays, px(fly.x), py(rest), 12], [lays + 0.4, px((fly.x + side[0]) / 2), py(sit), 60], [there, px(side[0]), py(sit), 90]], t, lerp(s, small, ease(t, lays, 0.8)));
+    else if (t < leave) { const dip = hop(t, there, 0.6); this.setFly(this.fly, { x: side[0], y: sit + 26 * ease(t, there + 0.45, 0.35) - 8 * dip, z: 90, s: small, fold: 0.5 + 0.4 * Math.sin(t * 12), glad: 1 }); }
+    else this.flies(this.fly, [[leave, px(side[0]), py(sit + 26), 90], [leave + 0.35, px((fly.x + side[0]) / 2), py(sit + 10), 60], [home, px(fly.x), py(rest), 12]], t, lerp(small, s, ease(t, leave, 0.75)));
+    this.setEgg(this.eggTwo, side[0], side[1], 0.95 * egg.big * popUp(t - there - 0.35), 0, 12 + egg.z);
+
+    let lit = -1;
+    said.forEach((at, i) => { if (t >= at - 0.1) lit = i; });
+    if (runs > 0) {
+      const [x, y] = onWheel(ran);
+      this.light(x, y, 84, runs);
+      this.spark.visible = true;
+      this.spark.position.set(x, y, 0);
+      this.spark.scale.setScalar(13 * runs);
+    } else if (lit >= 0 && t < lays) this.light(spots[lit].x, spots[lit].y, 95 * spots[lit].big, during(t, said[lit] - 0.1, (said[lit + 1] ?? said[lit] + 0.95), 0.15));
+    else if (t < round) this.light(side[0] + 30, side[1] + 36 * egg.big, 110, during(t, there + 0.4, round, 0.3));
+    else this.light(WHEEL.x, WHEEL.y, 330, 0.55 * during(t, end, 99, 0.5));
   },
 
   flatten() {
@@ -1064,24 +1237,24 @@ AFRAME.registerComponent('titlichakra', {
   },
 
   bye(t, now) {
+    this.flatten();
     this.bites(0);
-    const s = 0.98, x = 636, y = 360 - (leafY(across(x)) + sits(s));
-    const cheer = (i) => 18 * hop(t, 3.0 + i * 0.25) + 14 * hop(t, 5.4 + i * 0.12);
-    this.setEgg(this.eggOne, across(440), leafY(across(440)) - 3 + cheer(0), 1, 0.05 * Math.sin(now * 3), 26);
-    const points = this.onLeaf(across(842), 124, 23).map((p) => [p[0], p[1] + cheer(2), 20]);
-    this.setCat(points, 23, { headR: 37, yaw: -0.05, roll: 0.12 * Math.sin(now * 2.3), shut: this.blink, glad: during(t, 3, 4.6, 0.1) });
-    this.setPupa({ x: across(908), y: twigY(across(908)) - 12, size: 0.74, sway: 0.06 * Math.sin(now * 2) });
-    if (t < 2.2) this.flies(this.fly, [[0, 1340, 120, 40], [0.8, 1060, 300, 60], [1.5, 780, 200, 50], [2.2, x, y, 44]], t, s);
-    else this.setFly(this.fly, { x: across(x), y: up(y) + cheer(1) * 0.7, s, fold: lerp(1.0, 0.04, ease(t, 2.3, 0.9)) + 0.45 * (hop(t, 4.0, 0.6) + hop(t, 4.7, 0.6) + hop(t, 6.2, 0.6)), tip: -0.22, z: 44, roll: 0.03 * Math.sin(now * 2), shut: this.blink, glad: during(t, 3.4, 5.6, 0.1) });
-    // Two on the left, one after the other, and one on the right: never behind her.
-    const ways = [
-      [[1.6, -140, 420], [2.8, 130, 400], [3.8, 290, 300], [4.8, 120, 250], [5.8, -160, 330]],
-      [[5.0, -140, 440], [6.0, 190, 400], [6.9, 300, 290], [7.8, 120, 240], [9, -140, 200]],
-      [[2.4, 1420, 160], [3.7, 1180, 300], [5.0, 1120, 180], [6.2, 1200, 90], [7.6, 1430, 130]],
-    ];
+    this.look(WIDE, 0.1);
+    const s = 0.92, x = across(622), y = leafY(x) + sits(s), IN = 1.7;
+    const cheer = (i) => 18 * hop(t, 2.6 + i * 0.25) + 14 * hop(t, 5.0 + i * 0.12) + 14 * hop(t, 6.4 + i * 0.12), glad = during(t, 2.6, 4.4, 0.1) + during(t, 5, 7.6, 0.1);
+    this.setEgg(this.eggOne, across(430), leafY(across(430)) - 3 + cheer(0), 1.1, 0.05 * Math.sin(now * 3), 26);
+    const points = this.onLeaf(across(836), 134, 26).map((p) => [p[0], p[1] + cheer(2), 20]);
+    this.setCat(points, 26, { headR: 41, yaw: -0.05, roll: 0.12 * Math.sin(now * 2.3), shut: this.blink, glad });
+    this.setPupa({ x: across(922), y: twigY(across(922)) - 12, size: 0.8, sway: 0.06 * Math.sin(now * 2) + 0.004 * cheer(3) });
+    if (t < IN) this.aloft(this.fly, [[0, 1340, 160, -40], [0.6, 1040, 320, -40], [1.1, 800, 240, -20], [IN, ...this.spotOf(x, y, 44)]], t, s * WIDE.size);
+    else this.setFly(this.fly, { x, y: y + cheer(1) * 0.7, s, fold: breathe(t - IN + 0.3), z: 44, roll: 0.03 * Math.sin(now * 2), shut: this.blink, glad, wave: during(t, 3.2, 7.8, 0.3) });
+    // Three fly in and stay, dancing on the air, clear of the word and of each other.
+    const ways = [[1.2, -140, 420, 225, 340], [1.9, 1430, 60, 1095, 150], [2.6, -140, 600, 335, 480]];
     this.friends.forEach((f, i) => {
-      const way = ways[i];
-      if (t > way[0][0] && t < way[way.length - 1][0]) this.flies(f, way.map(([at, a, b]) => [at, a, b, -70]), t + 0, 0.46 + 0.05 * i, { fold: beat(t + i * 0.17) });
+      const [at, x0, y0, x1, y1] = ways[i];
+      if (t <= at) return;
+      const w = ease(t, at, 1.6), a = now * 1.5 + i * 2;
+      this.aloft(f, [-9, 9].map((k) => [k, lerp(x0, x1, w) + 22 * w * Math.sin(a), lerp(y0, y1, w) + 18 * w * Math.sin(a * 1.6), 0]), 0, [0.44, 0.38, 0.4][i], { off: t + i * 0.11, roll: 0.12 * Math.cos(a), yaw: 0.2 * Math.cos(a) });
     });
   },
 
@@ -1093,7 +1266,7 @@ AFRAME.registerComponent('titlichakra', {
       seen.add(object.material);
       if (object.material.map) seen.add(object.material.map);
     });
-    for (const one of [this.jade, this.glass, this.film, this.pearl, this.glowMap, this.leafMap, this.smallMap]) seen.add(one);
+    for (const one of [this.jade, this.glass, this.film, this.pearl, this.leafy, this.glowMap, this.leafMap, this.smallMap]) seen.add(one);
     seen.forEach((one) => one?.dispose?.());
     this.el.removeObject3D('life');
   },

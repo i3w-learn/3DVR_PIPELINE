@@ -30,7 +30,7 @@ import {
   armTo, blink, breathe, cheer, clap, faceTo, flutter, handAt, look, person, reachFor, rest, show, sitOn, stoop, stride, unmake, wave,
 } from './kaksha-folk.js';
 import {
-  BOARD, BOOK, bench, blackboard, book, bow, chalkStick, chalks, clock, desk, drum, duster, dustbin, eraser, fan, flatBook, line, looseSheet, made, notebook, pad, paperBall, penAt, pencil, picture, schoolBag, smallBook, speck, unmakeThing, writing,
+  BOARD, BOOK, bench, blackboard, book, bow, chalkStick, chalks, clock, clockFoot, desk, drum, duster, dustbin, eraser, fan, flatBook, line, looseSheet, made, notebook, pad, paperBall, penAt, pencil, picture, schoolBag, smallBook, speck, unmakeThing, writing,
 } from './kaksha-things.js';
 import { stepNumber, stepSeconds } from './lesson-seconds.js';
 import { loadOutlines } from './letter3d.js';
@@ -110,7 +110,7 @@ function theStand() {
   ]);
 }
 /** The riser: the back row and the people stand on it, so nobody is hidden by the front row. Its top is at 0. */
-const theRiser = () => made([pad(3.5, RISER, 1.0, 0.06, 0, -RISER / 2 - 0.02, 0, '#e9a274'), pad(3.54, 0.045, 1.04, 0.02, 0, -0.022, 0, '#f4cd9f')]);
+const theRiser = () => made([pad(3.66, RISER, 1.0, 0.06, 0, -RISER / 2 - 0.02, 0, '#e9a274'), pad(3.7, 0.045, 1.04, 0.02, 0, -0.022, 0, '#f4cd9f')]);
 
 let roundMap = null, glowMap = null;
 const softRound = () => (roundMap ??= picture(256, 256, (c, s) => {
@@ -153,7 +153,7 @@ function solidWord(font, text, color, cap) {
     pen += glyph.advance * s + 0.04;
   }
   const size = cap / 0.714;
-  const geometry = new THREE.ExtrudeGeometry(shapes, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.018, bevelSegments: 2, curveSegments: 7 });
+  const geometry = new THREE.ExtrudeGeometry(shapes, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.018, bevelSegments: 2, curveSegments: 5 });
   geometry.translate(-(pen - 0.04) / 2, 0, 0);
   geometry.scale(size, size, size);
   const mesh = new THREE.Mesh(geometry, [new THREE.MeshStandardMaterial({ color, roughness: 0.6 }), new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.62), roughness: 0.7 })]);
@@ -194,22 +194,27 @@ function hindiWord(text, tall, color) {
  * riser, five on the stand in front of them, and the fan hanging over the
  * middle. `size` is each one's scale there, `lift` what brings its foot to the
  * floor, `turn` how it leans, `dx` what brings it to the middle of its place, and
- * `fat` makes a thin thing thick enough to be seen so small.
+ * `fat` makes a thin thing thick enough to be seen so small; `short` draws the
+ * fan's rod in, so its blades turn well above the teacher's head; `grow` is how much
+ * bigger it gets as it is named. The children's legs show in the gaps between the
+ * chalks and the duster, and between the desk and the bench.
  */
 const ROWS = [
-  { key: 'blackboard', x: -1.4, back: true, size: 0.25 },
-  { key: 'chalks', x: -0.84, back: true, size: 0.34, fat: 1.35, lift: 0.14, turn: 0.38 },
-  { key: 'duster', x: -0.28, back: true, size: 0.48 },
-  { key: 'desk', x: 0.28, back: true, size: 0.4 },
-  { key: 'bench', x: 0.84, back: true, size: 0.36 },
-  { key: 'bag', x: 1.4, back: true, size: 0.46 },
+  { key: 'blackboard', x: -1.53, back: true, size: 0.25 },
+  { key: 'chalks', x: -1.03, back: true, size: 0.34, fat: 1.35, lift: 0.14, turn: 0.38, grow: 0.12 },
+  { key: 'duster', x: -0.31, back: true, size: 0.48 },
+  { key: 'desk', x: 0.3, back: true, size: 0.4, grow: 0.25 },
+  { key: 'bench', x: 1.03, back: true, size: 0.36, grow: 0.25 },
+  { key: 'bag', x: 1.55, back: true, size: 0.46 },
   { key: 'book', x: -1.12, size: 0.43, dx: -BOOK.w / 2 },
   { key: 'pencil', x: -0.56, size: 0.58, fat: 1.7, lift: 0.27, turn: 1.0 },
   { key: 'eraser', x: 0, size: 0.46, lift: 0.1 },
   { key: 'clock', x: 0.56, size: 0.44, lift: 0.22 },
   { key: 'bin', x: 1.12, size: 0.47 },
-  { key: 'fan', x: 0, hang: 3.02, size: 0.42 },
+  { key: 'fan', x: 0, hang: 3.2, size: 0.42, short: 0.8, grow: 0.25 },
 ];
+/** The three people behind the rows, a little smaller than when they act. */
+const ROW_FOLK = 0.96;
 const ROW_Z = { back: -2.22, front: -1.83, folk: -2.66, riser: -2.55, fan: -2.75 };
 
 const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
@@ -236,9 +241,9 @@ AFRAME.registerComponent('kakshanatak', {
     for (const [name, spec] of Object.entries(FOLK)) { const who = person(spec); this.people[name] = who; root.add(who.group); }
 
     this.things = {
-      blackboard: blackboard(), chalks: chalks(), duster: duster(), desk: desk(), bench: bench(), bag: schoolBag(), book: book(), pencil: new THREE.Group().add(pencil()), eraser: eraser(), clock: clock(), bin: dustbin(), fan: fan(),
+      blackboard: blackboard(), chalks: chalks(), duster: duster(), desk: desk(), bench: bench(), bag: schoolBag(), book: book(), pencil: new THREE.Group().add(pencil()), eraser: eraser(), clock: clock(), clockFoot: clockFoot(), bin: dustbin(), fan: fan(),
       chalkInHand: chalkStick(), dusterInHand: duster(), pencilInHand: pencil(), eraserInHand: eraser(),
-      notebook: notebook(), book1: flatBook('#e8483c'), book2: flatBook('#2f9c5a'), book3: flatBook('#2f7fe0'), hisBook: smallBook(), paper: paperBall(), loose: looseSheet(),
+      notebook: notebook(), book1: flatBook('#e8483c'), book2: flatBook('#2f9c5a'), book3: flatBook('#2f7fe0'), hisBook: smallBook(), paper: paperBall(), paper2: paperBall(), loose: looseSheet(),
     };
     // Dust and crumbs, placed one by one.
     this.dust = Array.from({ length: 10 }, () => light(softGlow(), '#ffffff', 0));
@@ -399,11 +404,12 @@ AFRAME.registerComponent('kakshanatak', {
     ROWS.forEach((one, i) => {
       const k = up(i), l = lit(i);
       if (k <= 0.01) return;
-      const thing = this.things[one.key], size = one.size * k * (1 + 0.5 * l);
+      const thing = this.things[one.key], size = one.size * k * (1 + (one.grow ?? 0.5) * l);
       const z = one.hang ? ROW_Z.fan : (one.back ? ROW_Z.back : ROW_Z.front) + 0.1 * l, floor = FLOOR + (one.back ? RISER : 0);
       const turn = one.turn ?? 0, dx = (one.dx ?? 0) * size * Math.cos(turn), y = one.hang ?? floor + (one.lift ?? 0) * (size / one.size);
       this.put(thing, one.x + dx, y + (one.hang ? 0 : 0.09 * l), z, size, one.hang ? 0 : -one.x * 0.1 * (1 - l), one.hang ? -0.12 : 0, turn);
       if (one.fat) { thing.scale.y *= one.fat; thing.scale.z *= one.fat; }
+      if (one.short) thing.scale.y *= one.short;
       if (one.key === 'blackboard') this.things.blackboard.userData.marks.visible = false;
       if (l > 0.02) {
         this.glow.position.set(one.x * (one.hang ? 1 : 1.05), one.hang ? one.hang - 0.3 : floor + 0.24, one.back ? -3.0 : z - 0.16);
@@ -425,6 +431,7 @@ AFRAME.registerComponent('kakshanatak', {
     const all = [['boy', -0.8, 0.1], ['teacher', 0, 0], ['girl', 0.8, -0.1]].map(([name, x, turn], i) => this.walk(name, t, [[-0.5, x * 1.1, -3.7], [0.75 + i * 0.12, x, ROW_Z.folk]], turn, { y: up, keep: 1 }));
     const peep = T.things;
     all.forEach((who, i) => {
+      who.group.scale.setScalar(ROW_FOLK);
       const hello = during(t, 0.15, peep - 0.3, 0.3);
       wave(who, i === 0 ? 0 : 1, t + i * 0.3, hello);
       look(who, (t + i) % 2.4 < 1.5 ? 'open' : 'happy', 'laugh');
@@ -524,9 +531,9 @@ AFRAME.registerComponent('kakshanatak', {
   desk(t, T) {
     this.leave(this.things.blackboard, t, 0, FLOOR, BOARD_Z, 1);
     this.things.blackboard.userData.marks.visible = false;
-    const [one] = T.books, at = [-0.12, FLOOR, -2.05, 1.08, 0.1, 0, 0];
+    const [one] = T.books, at = [-0.24, FLOOR, -2.05, 1.08, 0.1, 0, 0];
     const top = this.come(this.things.desk, t, [-0.2, FLOOR, -2.12, 1.5, 0.12, 0, 0], at, one - 1.0, 0.5);
-    const g = this.walk('girl', t, [[one - 1.75, 2.7, -1.98], [one - 0.3, 0.88, -1.98]], -0.5, { keep: 0.75 });
+    const g = this.walk('girl', t, [[one - 1.75, 2.7, -1.98], [one - 0.3, 1.07, -1.98]], -0.5, { keep: 0.75 });
     g.group.visible = t > one - 1.75;
     const books = [this.things.book1, this.things.book2, this.things.book3];
     // They ride in her arms, and go down on the desk one, two, three.
@@ -553,7 +560,7 @@ AFRAME.registerComponent('kakshanatak', {
 
   /** "This is a bench. The boy sits on the bench." */
   bench(t, T) {
-    this.leave(this.things.desk, t, -0.12, FLOOR, -2.05, 1.08, 0.1);
+    this.leave(this.things.desk, t, -0.24, FLOOR, -2.05, 1.08, 0.1);
     const s = 1.24, z = -2.18, sit = T.sit;
     this.come(this.things.bench, t, [0, FLOOR, -2.0, 1.52, 0.12, 0, 0], [0, FLOOR, z, s, 0, 0, 0], sit - 1.05, 0.5);
     const b = this.walk('boy', t, [[sit - 1.6, 2.7, -1.72], [sit - 0.12, 0.05, -1.72]], 0, { keep: 0.85, run: 0.35 });
@@ -708,6 +715,8 @@ AFRAME.registerComponent('kakshanatak', {
     const sweep = smooth((t - T.time) / 1.8), hours = 2 + sweep, seconds = jump + (60 - 10) * sweep;
     c.userData.set(hours, seconds);
     this.put(c, 0, 1.52, -2.5, 1.66 * pop(t, 0.1, 0.5), 0, 0, lean);
+    // It stands in the hollow of a wooden block, and rocks there.
+    this.put(this.things.clockFoot, 0, FLOOR, -2.5, pop(t, 0.05, 0.4));
     const cheerAt = T.time + 1.9;
     for (const [name, x, from, turn] of [['girl', 1.24, 1.2, -0.45], ['boy', -1.24, -2.8, 0.45]]) {
       const who = this.walk(name, t, [[0.05, from, name === 'girl' ? -1.78 : -2.0], [name === 'girl' ? 0.6 : 1.4, x, -2.0]], turn, { keep: 0.7 });
@@ -724,33 +733,49 @@ AFRAME.registerComponent('kakshanatak', {
   /** "This is a dustbin. The girl throws paper in the dustbin." */
   dustbin(t, T) {
     this.leave(this.things.clock, t, 0, 1.52, -2.5, 1.66);
+    this.leave(this.things.clockFoot, t, 0, FLOOR, -2.5, 1);
     this.things.clock.userData.set(3, 0);
     const pick = T.throw - 0.1, drop = Math.max(T.bin + 0.1, pick + 1.15), s = 1.12, bin = [-0.2, -2.05];
     const b = this.come(this.things.bin, t, [0, FLOOR, -1.98, 1.36, 0.15, 0, 0], [bin[0], FLOOR, bin[1], s, 0.28, 0, 0], pick - 0.75, 0.5);
     b.updateWorldMatrix(true, true);
-    const g = this.walk('girl', t, [[0.2, 1.24, -2.0], [1.0, 1.5, -1.86], [pick + 0.3, 1.5, -1.86], [drop - 0.3, 0.66, -1.84]], -0.45, { keep: 0.7 });
-    const down = during(t, pick - 0.5, pick + 0.42, 0.42);
+    // Two balls of paper lie there. She throws one in at the words, and then, as nobody has more to say, the other.
+    const again = drop + 3.3, throws = [
+      { ball: this.things.paper, lie: [1.06, FLOOR + 0.11, -1.72], pick, drop, pats: 1.5 },
+      { ball: this.things.paper2, lie: [0.36, FLOOR + 0.11, -1.68], pick: again, drop: again + 1.2, pats: 2.0 },
+    ];
+    const g = this.walk('girl', t, [
+      [0.2, 1.24, -2.0], [1.0, 1.5, -1.86], [pick + 0.3, 1.5, -1.86], [drop - 0.3, 0.7, -1.88],
+    ], -0.45, { keep: 0.7 });
+    const one = throws[t < again - 1.2 ? 0 : 1];
+    const down = during(t, one.pick - 0.5, one.pick + 0.42, 0.42);
     if (down > 0) stoop(g, down);
-    // The ball of paper: on the floor, in her hand, over the lid, and in.
-    const has = after(t, pick - 0.12, 0.12), ball = this.things.paper, fly = clamp01((t - drop) / 0.34);
-    const lie = [1.06, FLOOR + 0.11, -1.72];
-    if (down > 0 && t < pick + 0.1) reachFor(g, 0, lie[0] + 0.05, lie[1] + 0.05, lie[2], after(t, pick - 0.45, 0.35));
-    else if (t < drop + 0.6) {
-      const p = g.group.position, lift = after(t, drop - 0.32, 0.3);
+    // Her hand goes to the ball on the floor, carries it, and holds it over the lid.
+    if (down > 0 && t < one.pick + 0.1) reachFor(g, 0, one.lie[0] + 0.05, one.lie[1] + 0.05, one.lie[2], after(t, one.pick - 0.45, 0.35));
+    else if (t > one.pick && t < one.drop + 0.6) {
+      const p = g.group.position, lift = after(t, one.drop - 0.32, 0.3);
       A.set(mix(p.x - 0.36, bin[0] + 0.3, lift), mix(FLOOR + 0.42, FLOOR + 0.98, lift), mix(p.z + 0.2, bin[1] + 0.46, lift));
-      reachFor(g, 0, A.x, A.y, A.z, 1 - after(t, drop + 0.2, 0.3));
+      reachFor(g, 0, A.x, A.y, A.z, 1 - after(t, one.drop + 0.2, 0.3));
     }
-    handAt(g, 0, C);
-    A.set(C.x - 0.07, C.y - 0.03 + 0.08 * after(t, drop - 0.32, 0.3), C.z + 0.05);
-    B.set(...lie).lerp(A, has);
-    if (fly > 0) { C.set(0, 0.86, 0.02).applyMatrix4(b.matrixWorld); B.lerp(C, fly); B.y += 0.16 * Math.sin(fly * Math.PI); }
-    if (fly < 1) this.put(ball, B.x, B.y, B.z, 0.9 - 0.2 * fly, t * 0.0 + fly * 5, fly * 4);
-    const a = t - drop - 0.12;
-    if (a > 0) b.userData.swing(1.0 * Math.exp(-1.5 * a) * Math.abs(Math.cos(a * 5.2)) * Math.min(1, a * 9) * (a < 3 ? 1 : 0));
-    faceTo(g, t < pick ? lie[0] : bin[0], t < pick ? 0.6 : 1.2, -1.6, 0.25, t < drop + 0.8 ? 1 : 0);
+    let swing = 0;
+    for (const { ball, lie, pick: from, drop: to } of throws) {
+      // On the floor, in her hand, over the lid, and in.
+      const has = after(t, from - 0.12, 0.12), fly = clamp01((t - to) / 0.34);
+      handAt(g, 0, C);
+      A.set(C.x - 0.07, C.y - 0.03 + 0.08 * after(t, to - 0.32, 0.3), C.z + 0.05);
+      B.set(...lie).lerp(A, has);
+      if (fly > 0) { C.set(0, 0.86, 0.02).applyMatrix4(b.matrixWorld); B.lerp(C, fly); B.y += 0.16 * Math.sin(fly * Math.PI); }
+      if (fly < 1) this.put(ball, B.x, B.y, B.z, (0.9 - 0.2 * fly) * pop(t, 0.15, 0.4), fly * 5 + lie[0], fly * 4);
+      const a = t - to - 0.12;
+      if (a > 0 && a < 3) swing = 1.0 * Math.exp(-1.5 * a) * Math.abs(Math.cos(a * 5.2)) * Math.min(1, a * 9);
+    }
+    b.userData.swing(swing);
+    const seeks = t < one.pick;
+    faceTo(g, seeks ? one.lie[0] : bin[0], seeks ? 0.6 : 1.2, -1.6, 0.25, t < one.drop + 0.8 ? 1 : 0);
     // Clean hands: pat, pat, and a smile.
-    const dusts = during(t, drop + 0.65, drop + 2.6, 0.25);
-    if (dusts > 0) { const q = Math.sin(t * 9) * 0.07; armTo(g, 0, -0.02, 0.22 + q, 0.3, dusts); armTo(g, 1, 0.02, 0.22 - q, 0.3, dusts); }
+    for (const { drop: to, pats } of throws) {
+      const dusts = during(t, to + 0.65, to + 0.65 + pats, 0.25);
+      if (dusts > 0) { const q = Math.sin(t * 9) * 0.07; armTo(g, 0, -0.02, 0.22 + q, 0.3, dusts); armTo(g, 1, 0.02, 0.22 - q, 0.3, dusts); }
+    }
     if (t > drop + 0.4) look(g, t % 2.6 < 1.5 ? 'happy' : 'open', 'laugh');
   },
 
@@ -796,6 +821,7 @@ AFRAME.registerComponent('kakshanatak', {
     this.things.fan.userData.spin(0.35 + Math.min(spin, 0.6) ** 2 * 6 + Math.max(0, spin - 0.6) * 7, 0);
     const bye = after(t, T.bye - 0.1, 0.35);
     all.forEach((who, j) => {
+      who.group.scale.setScalar(ROW_FOLK);
       if (now >= 0 && bye < 1) { const one = ROWS[now]; faceTo(who, one.x * 1.2, one.hang ?? (one.back ? 1.1 : 0.7), -1.6, 0.35 * (1 - bye), 1 - bye); }
       wave(who, j === 0 ? 0 : 1, t + j * 0.3, bye);
       look(who, bye > 0.5 && (t + j) % 2.6 < 1.3 ? 'happy' : 'open', bye > 0.5 ? 'laugh' : 'smile');

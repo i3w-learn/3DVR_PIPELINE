@@ -1,233 +1,46 @@
 {
   "id": "launchsite",
-  "_comment": "A rocket launch site by the sea. The child stands on the sand where people watch from, behind a low fence. Ahead, with the sea behind it, a rocket stands on a round concrete pad beside a red steel tower; launch control and the flag on the left, the big white hall where rockets are put together on the right, a lighthouse far along the coast, palms, and dunes behind the child. Sand, sea and sky: no green field (Manas, 16 December 2026). Made for the countdown lesson. WRITTEN BY tools/build/countdown.js: change the place there, not here.",
+  "_comment": "The page the countdown is taught on: one calm pale blue all round, overhead and underfoot, and nothing in it. The stand, the numbers and the toy rocket are drawn by app/src/builders/countdownplay.js. WRITTEN BY tools/build/countdown.js: change the place there, not here.",
   "sky": {
-    "hdri": "beach.jpg",
-    "intensity": 0.5,
-    "_comment": "Dimmed so the sun, not the sky, lights the place: that is what makes a shadow dark."
-  },
-  "ground": {
-    "color": "sand_color.jpg",
-    "normal": "sand_normal.jpg",
-    "rough": "sand_rough.jpg",
-    "ao": "sand_ao.jpg",
-    "repeat": 40
+    "hdri": "cloudy.jpg",
+    "intensity": 0.4,
+    "_comment": "Low: it is kept for a little shine on the numbers and the rocket; a bright sky washes their colours out."
   },
   "sun": {
-    "position": "-10 12 7",
-    "color": "#fff2dc",
-    "intensity": 2.3,
-    "_comment": "To the child's left and a little behind: the rocket, the tower and the things on the table all throw clear shadows to the right."
+    "position": "-4.5 7.5 6",
+    "color": "#fff6e8",
+    "intensity": 1.25,
+    "_comment": "To the child's left, in front of the stand and above it: everything is in the light, and shadows fall short, back and to the right."
   },
   "light": {
-    "sky": "#d6e8f4",
-    "ground": "#e0d2ab",
-    "intensity": 0.28
-  },
-  "fog": {
-    "color": "#e3e3de",
-    "near": 60,
-    "far": 200
+    "sky": "#fffdf6",
+    "ground": "#f0e6d8",
+    "intensity": 0.85
   },
   "shadows": true,
   "shadow": {
-    "extent": 22,
-    "mapSize": 3072,
-    "centre": "3 0 -13",
-    "contactLift": 0.02,
-    "_comment": "Wide enough for the rocket and its tower 24 metres out, and the table close by."
+    "extent": 5,
+    "mapSize": 2048,
+    "centre": "0 0.6 -2.3",
+    "contact": 0.3,
+    "contactLift": 0.012
   },
   "start": {
-    "position": "0 1.25 0.2",
+    "position": "0 1.25 0",
     "facing": 0
   },
   "props": [
     {
-      "build": "waterbody",
-      "params": {
-        "shape": "river",
-        "length": 300,
-        "width": 120,
-        "color": "#3390a4",
-        "flow": 0.05,
-        "mud": "#d2c19a",
-        "swell": 0.07
-      },
-      "position": "0 0 -102",
-      "castShadow": false,
-      "contact": false
-    },
-    {
-      "build": "shore",
-      "params": {
-        "length": 280,
-        "reach": 3,
-        "period": 7.5
-      },
-      "position": "0 0 -42",
-      "castShadow": false,
-      "contact": false
-    },
-    {
-      "build": "launchtower",
-      "params": {
-        "height": 18,
-        "pad": 0.7,
-        "off": 5.2,
-        "reach": 2.6,
-        "arms": "7,13"
-      },
-      "position": "7 0 -24",
-      "rotation": "0 180 0",
+      "build": "studio",
+      "position": "0 0 0",
       "contact": false,
-      "_comment": "Turned round so the tower stands on the right of the rocket, away from the numbers."
-    },
-    {
-      "build": "building",
-      "params": {
-        "floors": 2,
-        "width": 16,
-        "depth": 8,
-        "windows": 7,
-        "veranda": false,
-        "wall": "#eef0ee",
-        "trim": "#1f4e8c",
-        "roof": "#cfd3d6",
-        "glass": "#6f97b8"
-      },
-      "position": "-17 0 -18",
-      "rotation": "0 55 0",
-      "contact": false
-    },
-    {
-      "build": "flagpole",
-      "params": {
-        "height": 8
-      },
-      "position": "-6 0 -12",
-      "contact": false
-    },
-    {
-      "build": "building",
-      "params": {
-        "floors": 4,
-        "width": 14,
-        "depth": 12,
-        "windows": 0,
-        "veranda": false,
-        "wall": "#f1f1ec",
-        "trim": "#9a2b24",
-        "roof": "#c9c9c4",
-        "glass": "#8aa3b8"
-      },
-      "position": "22 0 -14",
-      "rotation": "0 -70 0",
-      "contact": false
-    },
-    {
-      "model": "realfence",
-      "position": "-7.5 0 -11",
-      "contact": false
-    },
-    {
-      "model": "realfence",
-      "position": "-4.6 0 -11",
-      "contact": false
-    },
-    {
-      "model": "realfence",
-      "position": "-1.7 0 -11",
-      "contact": false
-    },
-    {
-      "model": "realfence",
-      "position": "1.2 0 -11",
-      "contact": false
-    },
-    {
-      "model": "realfence",
-      "position": "4.1 0 -11",
-      "contact": false
-    },
-    {
-      "model": "realfence",
-      "position": "7 0 -11",
-      "contact": false
-    },
-    {
-      "model": "realfence",
-      "position": "9.9 0 -11",
-      "contact": false
-    },
-    {
-      "model": "realfence",
-      "position": "12.8 0 -11",
-      "contact": false
-    },
-    {
-      "model": "realbuslight",
-      "position": "-7 0 10",
-      "rotation": "0 75 0",
-      "contact": false
-    },
-    {
-      "model": "realchaatcartlight",
-      "position": "5 0 7",
-      "rotation": "0 -150 0",
-      "contact": false
-    },
-    {
-      "model": "reallighthouse",
-      "position": "-46 0 -44",
-      "contact": false
-    },
-    {
-      "model": "realpalmtree",
-      "position": "-9 0 -3",
-      "rotation": "0 140 0",
-      "scale": "0.85 0.85 0.85"
-    },
-    {
-      "model": "realpalmtree",
-      "position": "10 0 -5",
-      "rotation": "0 -40 0",
-      "scale": "0.9 0.9 0.9"
-    },
-    {
-      "model": "realpalmtree",
-      "position": "14 0 2",
-      "rotation": "0 70 0",
-      "scale": "0.95 0.95 0.95"
-    },
-    {
-      "build": "dunes",
-      "params": {
-        "radius": 110,
-        "inner": 24,
-        "height": 3.4,
-        "arc": 210,
-        "facing": 180,
-        "seed": 3
-      },
-      "position": "0 0 0",
       "castShadow": false,
-      "contact": false
-    },
-    {
-      "build": "treeline",
       "params": {
-        "model": "realpalmfar",
-        "count": 9,
-        "inner": 30,
-        "outer": 50,
-        "arc": 170,
-        "facing": 180,
-        "height": 8,
-        "seed": 5
-      },
-      "position": "0 0 0",
-      "castShadow": false,
-      "contact": false
+        "color": "#cfe7f8",
+        "shade": "#3f6a8a",
+        "strength": 0,
+        "floor": 0.1
+      }
     }
   ]
 }

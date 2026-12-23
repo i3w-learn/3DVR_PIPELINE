@@ -19,9 +19,11 @@
  *   brush    the girl brushes; a big 2; a sunny morning, then a moonlit night
  *   updown   Toothy brushes the big smile: up and down, round and round, then
  *            every tooth, each one turning bright
- *   rinse    a glass of water, full cheeks left and right, out into the basin
- *   sweets   sweets rain down and stick to Toothy; a dark spot; he is sad
- *   fruit    good food dances in, the sweets are pushed out, he shines again
+ *   rinse    a glass of water, full cheeks left and right, out into the basin;
+ *            then once more
+ *   sweets   sweets rain down in heaps beside Toothy; a dark hole; he is sad
+ *   fruit    fruit on one side, vegetables on the other, each under its own
+ *            name; the sweets are pushed out, he shines again
  *   dentist  the girl opens wide, the dentist looks with a little mirror
  *   bye      brush, food, smile, and everybody waves
  *
@@ -38,8 +40,9 @@
  */
 
 import { stepNumber, stepSeconds, lessonSeconds } from './lesson-seconds.js';
+import './teethplay-cards.js';
 import { place } from './terrain.js';
-import { armTo, blink, breathe, cheer, clap, gaze, look, made, person, reachFor, rest, stride, toothy, toyPaint, wave } from './teethplay-folk.js';
+import { armTo, blink, breathe, cheer, clap, gaze, look, made, person, reachFor, rest, sit, stride, toothy, toyPaint, wave } from './teethplay-folk.js';
 import {
   BRUSH, appleBit, appleToy, bananaToy, basinToy, brushToy, candyToy, carrotToy, chairToy, cucumberToy, glassToy, lollyToy, mirrorToy,
   moonToy, smileModel, starShape, sunToy, toffeeToy,
@@ -92,8 +95,10 @@ const PAGES = {
 const SMILE = { x: -0.6, z: -0.1, s: 1.16 };
 const TOOTHY_AT = {
   hello: [1.28, 0.3, 1], milk: [1.2, 0.34, 1], front: [1.46, 0.3, 1], back: [1.32, 0.3, 1], brush: [1.38, 0.24, 1], updown: [1.0, 0.36, 1], rinse: [1.38, 0.24, 1],
-  sweets: [-0.42, 0.1, 1.42], fruit: [-0.42, 0.1, 1.42], dentist: [1.38, 0.24, 1], bye: [0.3, 0.24, 1.14],
+  sweets: [-0.42, 0.1, 1.42], fruit: [-0.17, 0.1, 1.34], dentist: [1.38, 0.24, 1], bye: [0.62, 0.24, 1],
 };
+/** The good food: x, z, how big, how high its middle is over its foot. The fruit is on the left, the vegetables on the right, each pair under its name. */
+const FOOD = { apple: [-1.72, 0.08, 1.05, 0.27], banana: [-1.2, 0.3, 0.92, 0], carrot: [1.14, 0.24, 0.98, 0], cucumber: [1.62, 0.1, 1, 0] };
 
 const V = new THREE.Vector3(), W = new THREE.Vector3(), H = new THREE.Vector3(), B = new THREE.Vector3(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3();
 const M = new THREE.Matrix4(), QA = new THREE.Quaternion(), QB = new THREE.Quaternion();
@@ -117,6 +122,20 @@ function twinkleMap() {
   starMap = new THREE.CanvasTexture(canvas);
   starMap.colorSpace = THREE.SRGBColorSpace;
   return starMap;
+}
+
+let lightMap = null;
+/** A soft round of warm light, drawn once. */
+function glowMap() {
+  if (lightMap) return lightMap;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext('2d'), g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, 'rgba(255,236,140,1)'); g.addColorStop(0.45, 'rgba(255,236,150,0.75)'); g.addColorStop(1, 'rgba(255,240,170,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+  lightMap = new THREE.CanvasTexture(canvas);
+  lightMap.colorSpace = THREE.SRGBColorSpace;
+  return lightMap;
 }
 
 AFRAME.registerComponent('teethplay', {
@@ -176,20 +195,20 @@ AFRAME.registerComponent('teethplay', {
     this.loose = add(new THREE.Mesh(gone.mesh.geometry, new THREE.MeshStandardMaterial({ color: '#ffeec2', roughness: 0.3 })));
     this.loose.userData.castShadow = true;
 
-    // The sweets: what each is, where it sticks to Toothy (on his body, x y z and turn) or lies on the stand.
+    // The sweets: what each is and where it lies on the stand (x, z, its turn, and how far up when it lies on another).
     this.sweets = [
-      { what: lollyToy(0.34, '#ff5d8f', '#ffffff'), stick: [0.43, 0.27, 0.13, -0.5], at: 0 },
-      { what: candyToy(0.3, '#ff5a4f', '#ffe45e'), stick: [-0.39, -0.17, 0.2, 0.7], at: 0.12 },
-      { what: candyToy(0.27, '#8b6cf0', '#ffffff'), stick: [0.2, 0.42, 0.13, 0.35], at: 0.3 },
-      { what: toffeeToy(0.3), stick: [0.41, 0.02, 0.17, -0.5], at: 0, toffee: true },
-      { what: toffeeToy(0.28, '#7a4322', '#ff9f43'), stick: [-0.17, -0.27, 0.27, 0.25], at: 0.16, toffee: true },
-      { what: candyToy(0.3, '#23b7d9', '#ffffff'), lie: [-1.42, 0.3, 0.4], at: 0.05 },
-      { what: lollyToy(0.42, '#ffb02e', '#ff5a4f'), lie: [0.72, 0.12, 0], up: true, at: 0.2 },
-      { what: toffeeToy(0.34), lie: [0.36, 0.46, 0.5], at: 0.28, toffee: true },
-      { what: candyToy(0.32, '#ff7ab8', '#ffffff'), lie: [1.12, 0.34, -0.4], at: 0.36 },
-      { what: toffeeToy(0.32, '#8a4b22', '#ffc94a'), lie: [-1.16, 0.44, -0.6], at: 0.4, toffee: true },
-      { what: lollyToy(0.38, '#8b6cf0', '#ffe45e'), lie: [-1.58, 0.02, 0], up: true, at: 0.45, toffee: false },
-      { what: toffeeToy(0.3, '#a8642c', '#ff7a59'), lie: [1.4, 0.2, 0.3], at: 0.5, toffee: true },
+      { what: candyToy(0.34, '#ff5a4f', '#ffe45e'), lie: [-1.34, 0.42, 0.3], at: 0 },
+      { what: candyToy(0.32, '#8b6cf0', '#ffffff'), lie: [0.56, 0.44, -0.35], at: 0.08 },
+      { what: lollyToy(0.46, '#ffb02e', '#ff5a4f'), lie: [0.62, 0.0, 0.08], up: true, at: 0.16 },
+      { what: lollyToy(0.46, '#8b6cf0', '#ffe45e'), lie: [-1.6, 0.0, -0.08], up: true, at: 0.24 },
+      { what: candyToy(0.34, '#ff7ab8', '#ffffff'), lie: [1.32, 0.3, 0.35], at: 0.32 },
+      { what: candyToy(0.32, '#23b7d9', '#ffffff'), lie: [-1.72, 0.26, -0.4], at: 0.4 },
+      { what: lollyToy(0.42, '#ff5d8f', '#ffffff'), lie: [1.2, 0.02, -0.05], up: true, at: 0.48 },
+      { what: toffeeToy(0.34), lie: [0.94, 0.42, 0.25], at: 0, toffee: true },
+      { what: toffeeToy(0.34, '#7a4322', '#ff9f43'), lie: [-1.06, 0.3, -0.3], at: 0.12, toffee: true },
+      { what: toffeeToy(0.32, '#8a4b22', '#ffc94a'), lie: [0.76, 0.42, -0.1, 0.17], at: 0.3, toffee: true },
+      { what: toffeeToy(0.32, '#a8642c', '#ff7a59'), lie: [-1.52, 0.36, 0.15, 0.18], at: 0.4, toffee: true },
+      { what: toffeeToy(0.3, '#7a4322', '#ffc94a'), lie: [1.62, 0.2, -0.3], at: 0.5, toffee: true },
     ];
     for (const s of this.sweets) add(s.what);
 
@@ -202,6 +221,12 @@ AFRAME.registerComponent('teethplay', {
     this.foam = many(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshStandardMaterial({ color: '#f2fbff', roughness: 0.25, emissive: '#bfe4f5', emissiveIntensity: 0.18 }), 46);
     this.crumbs = many(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: '#ffe9b0', roughness: 0.8 }), 22);
     this.drops = many(new THREE.SphereGeometry(1, 12, 9), new THREE.MeshStandardMaterial({ color: '#4fbdf5', roughness: 0.15, emissive: '#2f9fe0', emissiveIntensity: 0.25 }), 34);
+
+    // A soft warm light behind the fruit, and one behind the vegetables, as each is named.
+    this.glows = [0, 1].map(() => {
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowMap(), transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+      m.renderOrder = 1; m.userData.castShadow = false; root.add(m); return m;
+    });
 
     // Twinkles, and small gold stars.
     this.twinkles = Array.from({ length: 22 }, () => {
@@ -253,14 +278,20 @@ AFRAME.registerComponent('teethplay', {
     smile.turn.rotation.y = turn; smile.tip.rotation.x = tip;
     smile.pose({ open, slide });
   },
-  /** How one tooth looks: `light` gold and bright, `dull` stepped back, `size`. */
-  tooth(one, { light = 0, dull = 0, size = 1, tall = size, tint = null }) {
+  /** How one tooth looks: `light` a warm glow (the milk teeth), `shine` white and bright (the ones being taught: the others stay plain white, never dull), `size`. */
+  tooth(one, { light = 0, shine = 0, size = 1, tall = size, tint = null }) {
     c1.set(tint ?? '#ffffff');
-    if (dull) c1.lerp(c2.set('#b493a3'), dull * 0.9);
     if (light) c1.lerp(c2.set('#fff6c4'), light * 0.8);
     one.mat.color.copy(c1);
-    one.mat.emissive.set('#ffb800'); one.mat.emissiveIntensity = 0.16 * light;
+    one.mat.emissive.set(shine ? '#fff3cf' : '#ffb800'); one.mat.emissiveIntensity = shine ? 0.3 * shine : 0.16 * light;
     one.mesh.scale.set(size, tall, size);
+  },
+  /** The teeth being taught stand out: bigger and bright white, and a hop of light runs along them again and again. The others stay white and only draw back a little. `turn` is a tooth's place in the run. */
+  taught(one, is, light, since, turn, stars = true) {
+    if (!is) { this.tooth(one, { size: 1 - 0.07 * light }); return; }
+    const u = ((since - turn * 0.13) % 2.6) / 0.55, k = since > turn * 0.13 && u < 1 ? Math.sin(Math.PI * u) : 0;
+    this.tooth(one, { shine: light * (0.7 + 0.6 * k), size: 1 + (0.1 + 0.1 * k) * light });
+    if (stars && k > 0 && one.row === (one.order % 2 ? 'upper' : 'lower')) { this.on(one.hold, 0, 0.19, 0.13, V); this.twinkle(V.x, V.y, V.z + 0.04, 0.3 * k * light, '#ffffff', since * 2); }
   },
   /** Lay a brush at a place: `handle` the way its handle goes, `inward` the way its bristles point. */
   layBrush(group, at, handle, inward) {
@@ -274,11 +305,15 @@ AFRAME.registerComponent('teethplay', {
 
   /** The names: each comes up as its word is said, and stays. */
   names(act, t, w) {
-    for (const [i, id] of [`word${act}A`, `word${act}B`, `word${act}C`, `hindi${act}`].entries()) {
-      let el = this.words.get(id);
-      if (!el) { el = document.getElementById(id); if (el) this.words.set(id, el); }
-      if (el) el.object3D.scale.setScalar(Math.max(0.001, pop(t, w.word + [0, 0.12, 0.24, 0.3][i], 0.4)));
-    }
+    const up = (key, at) => {
+      for (const [i, id] of [`word${key}A`, `word${key}B`, `word${key}C`, `hindi${key}`].entries()) {
+        let el = this.words.get(id);
+        if (!el) { el = document.getElementById(id); if (el) this.words.set(id, el); }
+        if (el) el.object3D.scale.setScalar(Math.max(0.001, pop(t, at + [0, 0.12, 0.24, 0.3][i], 0.4)));
+      }
+    };
+    up(act, w.word);
+    if (act === 'fruit') up('veg', w.veg);
     // On the night page the red of the letters is lifted, so it is read on deep blue.
     if (act === 'brush') {
       const paint = this.words.get('wordbrushA')?.components.letter3d?.face;
@@ -334,6 +369,7 @@ AFRAME.registerComponent('teethplay', {
     for (const g of this.props) g.visible = false;
     for (const m of this.twinkles) m.visible = false;
     for (const m of this.stars) m.visible = false;
+    for (const m of this.glows) m.visible = false;
     for (const m of [this.foam, this.crumbs, this.drops]) if (m.visible) this.hideMany(m);
     this.lit = 0;
     rest(tt); rest(girl); rest(sleepy); rest(dentist);
@@ -412,8 +448,8 @@ AFRAME.registerComponent('teethplay', {
       }
 
       case 'front': {
-        // The smile turns a little to Toothy, who brings it an apple.
-        const TURN = 1.0, bring = ramp(t, w.cut - 1.15, w.cut - 0.25), away = ramp(t, w.bite + 0.75, w.apple + 0.25);
+        // The smile keeps its face to the child; Toothy brings the apple to its front teeth.
+        const TURN = 0.3, bring = ramp(t, w.cut - 1.15, w.cut - 0.25), away = ramp(t, w.bite + 0.75, w.apple + 0.25);
         const turn = TURN * ramp(t, w.cut - 1.4, w.cut - 0.5), light = during(t, w.front - 0.1, 99, 0.35);
         const shutAt = w.bite + 0.1;
         // Teeth touch the apple at "cut", close at "bite", open again to let it go.
@@ -422,22 +458,21 @@ AFRAME.registerComponent('teethplay', {
         open = mix(open, 0.04, ramp(t, shutAt - 0.05, shutAt + 0.22));
         const after = t - w.apple;
         if (after > 0.2) open = 0.04 + 0.32 * ramp(after, 0.2, 0.6) * (after < 2.6 ? 0.6 + 0.4 * Math.sin(T * 7) : 1);
-        this.mouth({ turn, open, tip: 0.05, z: SMILE.z - 0.2 * (turn / TURN) });
+        this.mouth({ turn, open, tip: 0.05 });
         for (const one of smile.teeth) {
           const f = one.kind === 'cut';
-          this.tooth(one, { light: f ? light * (0.75 + 0.25 * Math.sin(T * 4)) : 0, dull: f ? 0 : light, size: f ? 1 + 0.07 * during(t, w.front, w.front + 0.7) : 1 });
+          this.taught(one, f, light, t - w.front, one.order - 2, t < w.cut - 0.7 || away > 0.6); // no twinkle over the apple
         }
-        if (t < w.cut - 0.7 && t > w.front) for (const k of [0, 1]) { const one = smile.teeth.find((q) => q.k === 0 && q.row === (k ? 'upper' : 'lower') && q.side === (k ? 1 : -1)); this.on(one.hold, 0, 0.2, 0.12, V); this.twinkle(V.x, V.y, V.z, 0.22 * during(t, w.front + 0.2 + 0.25 * k, w.front + 1.0 + 0.25 * k, 0.25), '#ffffff', T); }
         const bitten = t > shutAt + 0.12, A = bitten ? this.bitten : this.apple;
-        const lips = this.on(smile.turn, 0, ARCH_MEET + 0.02 + 0.05 * open, 0.5 + 0.165, new THREE.Vector3());
+        const lips = this.on(smile.turn, 0, ARCH_MEET - 0.06 + 0.05 * open, 0.5 + 0.15, new THREE.Vector3());
         const inHand = W.set(tx - 0.66, 0.44, tz + 0.24);
         const kIn = bring * (1 - away);
-        const s = mix(pop(t, w.cut - 1.7, 0.4), 1.12, away);
+        const s = pop(t, w.cut - 1.7, 0.4) * mix(0.86, 1.05, away);
         const px = mix(inHand.x, lips.x, kIn), py = mix(inHand.y, lips.y, kIn) + 0.06 * Math.sin(Math.PI * away), pz = mix(inHand.z, lips.z, kIn);
         const ap = this.show(A, px, py, pz, s);
         // The bite faces the mouth; when it comes away the apple is turned to show it.
-        ap.rotation.set(0.1 * away, mix(Math.PI + TURN, TAU - 0.35, away), 0.12 * away * Math.sin(T * 2.5));
-        for (const i of [0, 1]) this.reach(tt, i, V.set(px + 0.27 * s, py - 0.06 + (i ? 0.1 : -0.13), pz + (i ? -0.02 : 0.08)), ramp(t, w.cut - 1.8, w.cut - 1.4), i ? 0.2 : 0);
+        ap.rotation.set(0.1 * away, mix(Math.PI + TURN, TAU - 0.3, away), 0.12 * away * Math.sin(T * 2.5));
+        for (const i of [0, 1]) this.reach(tt, i, V.set(px + 0.27 * s, py - 0.06 + (i ? 0.02 : -0.13), pz + (i ? -0.02 : 0.08)), ramp(t, w.cut - 1.8, w.cut - 1.4), i ? 0.2 : 0);
         gaze(tt, -0.9, 0); look(tt, 'open', bitten ? 'laugh' : 'smile');
         const near = Math.max(0, tx - 0.3 - Math.max(px, -9)) * 0.62;
         tt.group.position.x -= Math.max(0, near - 0.12);
@@ -446,7 +481,7 @@ AFRAME.registerComponent('teethplay', {
       }
 
       case 'back': {
-        const turn = mix(1.0, 1.08, ramp(t, 0, 0.8)), light = during(t, w.back - 0.1, 99, 0.35);
+        const turn = mix(0.3, 1.08, ramp(t, 0, 0.8)), light = during(t, w.back - 0.1, 99, 0.35);
         const CH = w.chew, begun = t - CH, END = Math.max(w.grind + 3.0, 7.6);
         const munch = during(t, CH, END, 0.25);
         let open = mix(0.36, 0.92, ramp(t, 0.1, 0.8)), slide = 0;
@@ -459,7 +494,7 @@ AFRAME.registerComponent('teethplay', {
         this.mouth({ turn, open, slide, tip: 0.16 * ramp(t, 0, 0.8), y: 0.13 * ramp(t, 0, 0.8), z: SMILE.z - 0.24 * ramp(t, 0, 0.8), x: SMILE.x + 0.06 });
         for (const one of smile.teeth) {
           const b = one.kind === 'grind';
-          this.tooth(one, { light: b ? light * (0.75 + 0.25 * Math.sin(T * 4)) : 0, dull: b ? 0 : light, size: b ? 1 + 0.08 * during(t, w.back, w.back + 0.8) : 1 });
+          this.taught(one, b, light, t - w.back, one.side < 0 ? 4 - one.k : one.k - 1);
         }
         // A piece of the apple between the near back teeth, squashed smaller at every bite.
         const seat = smile.teeth.find((q) => q.row === 'lower' && q.side === -1 && q.k === 3);
@@ -492,15 +527,23 @@ AFRAME.registerComponent('teethplay', {
         breathe(who, T);
         const YAWN = Math.max(7.6, w.night + 3.2), yawn = during(t, YAWN, YAWN + 1.9, 0.35), done = ramp(t, YAWN - 0.5, YAWN);
         const scrub = night ? ramp(t, w.night + 0.3, w.night + 0.55) * (1 - done) : ramp(t, 0.55, 0.85);
-        if (scrub > 0.02 || !night) { this.brushing(who, T, 1, 1.62); this.froth(who, T, night ? scrub * Math.min(1, t - w.night) : Math.min(1, Math.max(0, t - 0.9))); }
+        { this.brushing(who, T, 1, 1.62); this.froth(who, T, night ? scrub * Math.min(1, t - w.night) : Math.min(1, Math.max(0, t - 0.9))); }
         look(who, night ? ((T % 2.6) < 1.5 ? 'open' : 'shut') : 'happy', 'grin');
         who.head.rotation.z += 0.05 * Math.sin(T * 6.5) * scrub;
         if (done > 0) {
-          // Clean teeth, a big smile, and then a yawn behind her hand.
-          look(who, yawn > 0.25 ? 'shut' : 'happy', yawn > 0.25 ? 'yawn' : t > YAWN + 1.7 ? 'smile' : 'laugh');
+          // Clean teeth, a big smile, and then a yawn behind her free hand. The brush stays in the other, held up beside her.
+          look(who, yawn > 0.25 ? 'shut' : 'happy', yawn > 0.25 ? 'yawn' : 'laugh');
           who.head.rotation.x -= 0.16 * yawn;
-          armTo(who, 0, -0.19, who.torso + 0.52, 0.02, yawn, 0.9); armTo(who, 1, 0.19, who.torso + 0.56, -0.02, yawn, 0.9);
-          if (t > YAWN + 1.75) { who.head.rotation.z += 0.24 * ramp(t, YAWN + 1.75, YAWN + 2.3); look(who, 'shut', 'smile'); }
+          armTo(who, 0, -0.19, who.torso + 0.52, 0.02, yawn, 0.9);
+          const g = this.small.group, from = V.copy(g.position), q0 = new THREE.Quaternion().copy(g.quaternion);
+          const was = new THREE.Vector3().copy(from), grip = this.on(who.body, 0.37, 0.17, 0.2, new THREE.Vector3());
+          const long = BRUSH.hold * 0.82 * 0.36 * 1.62, lean = W.set(0.3 + 0.04 * Math.sin(T * 2.2), 1, 0.05).normalize();
+          const head = new THREE.Vector3().copy(grip).addScaledVector(lean, long);
+          this.show(this.small, 0, 0, 0, 0.36 * 1.62);
+          this.layBrush(g, head, H.copy(lean).negate(), B.set(-0.7, 0.1, 0.7));
+          g.quaternion.slerpQuaternions(q0, new THREE.Quaternion().copy(g.quaternion), done);
+          g.position.lerpVectors(was, head, done); g.position.z += 0.25 * Math.sin(Math.PI * done);
+          this.on(g, BRUSH.hold * 0.82, 0, 0.02, W); this.reach(who, 1, W, 1, 0.1);
         }
         const day = during(t, w.morning - 0.15, w.night + 0.1, 0.35), dark = ramp(t, w.night, w.night + 0.7);
         this.show(this.sun, -2.2, mix(1.0, 1.55, ramp(t, w.morning - 0.15, w.morning + 0.5)), -0.5, 1.2 * day); this.sun.rays.rotation.z = T * 0.3;
@@ -517,11 +560,15 @@ AFRAME.registerComponent('teethplay', {
         leaves((q) => hers(sleepy, -0.52, 0.2, 1.62 * q, 0.12));
         const UP = w.up, RO = w.round, EV = w.every, SWEEP = EV + 0.75, LONG = 3.4;
         const side = during(t, RO - 0.35, EV + 0.35, 0.45);
-        const turn = -0.92 * side;
-        this.mouth({ s: pop(t, 0.05, 0.45), open: 0.2, turn, tip: 0.04 + 0.04 * side, y: 0.04 * side, z: SMILE.z - 0.2 * side });
         // How far the brush has got along the row on "every tooth".
         const along = clamp01((t - SWEEP) / LONG);
-        const seen = mix(-0.7, 0.7, along);
+        const seen = mix(-0.7, 0.7, along), toBack = ramp(t, RO - 0.35, RO + 0.05), toFront = ramp(t, EV, EV + 0.6);
+        // At the end the brush is first lifted (`rise`) and then stood upright (`over`), so its handle never dips to the floor.
+        const rise = ramp(t, SWEEP + LONG + 0.1, SWEEP + LONG + 0.6), over = ramp(t, SWEEP + LONG + 0.35, SWEEP + LONG + 1.0);
+        // The smile turns under the brush, so that each tooth comes round to Toothy and the brush never leaves his hand.
+        const rowTurn = 0.45 - 0.8 * seen * 1.62;
+        const turn = mix(mix(-0.92 * side, rowTurn, toFront), 0, over), aside = Math.abs(turn) / 0.92;
+        this.mouth({ s: pop(t, 0.05, 0.45), open: 0.2, turn, tip: 0.04 + 0.04 * Math.min(1, aside), y: 0.06 * aside, z: SMILE.z - 0.2 * aside });
         for (const one of smile.teeth) {
           const mine = SWEEP + (LONG * one.order) / 9, clean = ramp(t, mine - 0.1, mine + 0.25);
           const front = one.k < 2 ? ramp(t, UP, UP + 1.6) * 0.45 : one.k > 2 && one.side === 1 ? ramp(t, RO, RO + 1.4) * 0.45 : 0;
@@ -540,23 +587,21 @@ AFRAME.registerComponent('teethplay', {
         const MID = 0.52, OFF = 0.29;
         const upDown = MID + 0.17 * Math.sin((t - UP) * TAU / 0.62), circ = (t - RO) * TAU / 0.72;
         const here = point(0.05, t > UP - 0.1 ? upDown : MID, OFF, new THREE.Vector3());
-        const toBack = ramp(t, RO - 0.35, RO + 0.05), toFront = ramp(t, EV, EV + 0.6);
         const backAt = point(1.13 + 0.16 * Math.cos(circ), MID + 0.14 * Math.sin(circ), OFF, new THREE.Vector3());
         const rowAt = point(seen * 1.62, MID + 0.13 * Math.sin((t - EV) * TAU / 0.5), OFF, new THREE.Vector3());
         const at = here.lerp(backAt, toBack).lerp(rowAt, toFront);
         const angle = mix(mix(0.05, 1.13, toBack), seen * 1.62, toFront) + turn;
         const inward = new THREE.Vector3(-Math.sin(angle), 0.12, -Math.cos(angle) * 1.1);
-        // Its handle goes to Toothy.
-        const shown = new THREE.Vector3(0.1, 1.16, 0.62), lift = ramp(t, UP - 0.75, UP - 0.1);
-        at.lerpVectors(shown, at.clone(), lift);
-        if (t > SWEEP + LONG + 0.2) at.lerp(new THREE.Vector3(0.1, 1.16, 0.62), ramp(t, SWEEP + LONG + 0.2, SWEEP + LONG + 0.8));
-        const back = ramp(t, SWEEP + LONG + 0.2, SWEEP + LONG + 0.8), flatK = lift * (1 - back);
-        const handle = new THREE.Vector3(1, mix(-0.88, -0.27, flatK), 0.12);
+        // Its handle goes to Toothy: held up to be seen first, and upright beside the clean teeth at the end.
+        const shown = new THREE.Vector3(0.1, 1.16, 0.62), lift = ramp(t, UP - 0.75, UP - 0.1), flatK = lift * (1 - over);
+        at.lerpVectors(shown, at.clone(), lift).lerp(H.set(0.46, 1.2, 0.56), rise);
+        const handle = new THREE.Vector3(mix(1, 0.34, over), mix(mix(-0.88, -0.2, lift), -1, over), 0.1);
         const bg = this.brush.group;
-        this.layBrush(bg, at, handle, B.set(0.66, 0.75, 0.3)); QA.copy(bg.quaternion);
+        // Before: the bristles up, with the paste on them. After: the bristles towards the teeth.
+        this.layBrush(bg, at, handle, over > 0 ? B.set(-1, -0.2, 0.45) : B.set(0.66, 0.75, 0.3)); QA.copy(bg.quaternion);
         this.layBrush(bg, at, handle, inward); bg.quaternion.slerpQuaternions(QA, QB.copy(bg.quaternion), flatK);
         this.show(this.brush, at.x, at.y, at.z, pop(t, 0.1, 0.4) * 0.86);
-        this.brush.paste.visible = flatK < 0.5 && back === 0;
+        this.brush.paste.visible = flatK < 0.5 && over === 0;
         // Foam where the brush has been.
         const foamy = ramp(t, UP + 0.1, UP + 0.8) * (1 - ramp(t, SWEEP + LONG - 0.2, SWEEP + LONG + 0.6));
         if (foamy > 0) for (let i = 0; i < 46; i += 1) {
@@ -564,39 +609,41 @@ AFRAME.registerComponent('teethplay', {
           V.set(at.x + Math.cos(a) * r * 1.25, at.y + Math.sin(a) * r * 0.85, at.z - 0.13 * Math.cos(angle) + 0.03);
           this.many(this.foam, i, V.x, V.y, V.z, (0.024 + 0.026 * ((i * 7) % 5) / 4) * foamy * (0.7 + 0.3 * puff));
         }
-        // Toothy walks with the handle in his near hand (the far one would cross his face).
-        this.on(bg, BRUSH.hold, 0, 0.02, W);
-        tt.group.position.x = Math.max(0.78, W.x + 0.34); tt.group.position.z = 0.4;
+        // Toothy goes with the handle, the end of it always in his near hand (the far one would cross his face).
+        this.on(bg, BRUSH.hold * 0.93, 0, 0.02, W);
+        tt.group.position.x = W.x + 0.37; tt.group.position.z = Math.max(0.2, W.z - 0.27);
         tt.group.rotation.y = -0.5;
-        this.reach(tt, 0, W, ramp(t, 0.1, 0.4));
+        tt.hips.position.y += hop(t, SWEEP + LONG + 0.9, 0.08) + hop(t, SWEEP + LONG + 1.5, 0.08);
+        this.reach(tt, 0, W, 1);
         gaze(tt, -0.6, 0); look(tt, t > SWEEP + LONG ? 'happy' : 'open', 'laugh');
-        tt.hips.position.y += hop(t, SWEEP + LONG + 0.5, 0.12) + hop(t, SWEEP + LONG + 1.1, 0.12);
         if (t > SWEEP + LONG + 0.9) this.sparkleRow((t - SWEEP - LONG - 0.9) % 2, 0, 0.06, 0.8);
         break;
       }
 
       case 'rinse': {
         leaves((q) => { stage.mouth({ s: q, open: 0.2 }); });
-        const RI = w.rinse, SP = w.spit, OUT = 0.95;
+        // Twice: once with the words, slowly, and once more in the time that is left.
+        const END = 11.0, OUT1 = 1.5, A = w.spit + OUT1 + 0.35, L = END - A;
+        const again = t > A, RI = again ? A + 0.27 * L : w.rinse, SP = again ? A + 0.66 * L : w.spit, OUT = again ? 0.27 * L : OUT1;
         hers(girl, -0.72, 0.16, 1.62 * pop(t, 0.02, 0.35), 0.42);
         breathe(girl, T);
         this.show(this.basin, 0.2, 0, 0.3, pop(t, 0.0, 0.35));
-        const lean = during(t, SP - 0.45, SP + OUT + 0.45, 0.4), sip = during(t, Math.max(0.35, RI - 1.25), RI - 0.02, 0.28), full = during(t, RI - 0.05, SP + 0.05, 0.14);
+        const lean = during(t, SP - 0.45, SP + OUT + 0.35, 0.35), sip = during(t, again ? A + 0.1 : Math.max(0.35, RI - 1.25), RI - 0.02, 0.28), full = during(t, RI - 0.05, SP + 0.05, 0.14);
         girl.body.rotation.x = 0.42 * lean; girl.head.rotation.x = 0.16 * lean - 0.2 * sip; girl.group.rotation.y = 0.42 + 0.5 * lean;
-        // The glass in her hand: up to her lips, then down again.
-        this.on(girl.body, 0.2, 0.17, 0.3, V);
-        this.on(girl.face.mouthAt, 0.0, -0.1, 0.13, W);
-        V.lerp(W, sip);
-        const gl = this.show(this.glass, V.x, V.y - 0.16 * (1 - sip), V.z, 1.0 * pop(t, 0.02, 0.35));
-        gl.rotation.set(-0.75 * sip, 0, -0.1 * sip); gl.rotation.y = girl.group.rotation.y;
-        this.glass.water.scale.y = mix(1, 0.45, ramp(t, RI - 0.8, RI));
-        this.on(gl, 0.1, 0.16, -0.02, W); this.reach(girl, 1, W, 1, 0.1);
-        this.on(gl, -0.1, 0.16, -0.02, W); this.reach(girl, 0, W, sip, 0.1);
+        // The glass in one hand: its rim up to her lower lip, then down again. It hangs below the lips and the hand holds it low, so nose and eyes stay clear.
+        const SMALL = 0.76, gl = this.show(this.glass, 0, 0, 0, SMALL * pop(t, 0.02, 0.35));
+        gl.rotation.set(-0.34 * sip, girl.group.rotation.y, 0, 'YXZ');
+        this.on(girl.body, 0.2, 0.17, 0.3, V); V.y -= 0.12;
+        this.on(girl.face.mouthAt, 0, -0.022, 0.012, W);
+        W.sub(H.set(0, 0.36, -0.108).multiplyScalar(SMALL).applyQuaternion(gl.quaternion));
+        gl.position.copy(V.lerp(W, sip));
+        this.glass.water.scale.y = mix(again ? 0.6 : 1, again ? 0.2 : 0.6, ramp(t, RI - 0.8, RI));
+        this.on(gl, 0.13, mix(0.16, 0.07, sip), 0, W); this.reach(girl, 1, W, 1, 0);
         look(girl, 'open', 'smile'); gaze(girl, 0.4, 0);
         if (sip > 0.4) look(girl, 'shut', 'lips');
         if (full > 0) {
           // Swish: the water goes from one cheek to the other.
-          const sw = Math.sin((t - RI) * TAU / 0.7);
+          const sw = Math.sin((t - RI) * TAU / 1.0);
           girl.cheeks.forEach((m, i) => { const q = full * (0.72 + 0.42 * (i ? sw : -sw)); m.visible = q > 0.05; m.scale.setScalar(Math.max(0.01, q)); });
           look(girl, lean > 0.5 ? 'open' : 'happy', 'lips'); girl.head.rotation.z += 0.12 * sw * full * (1 - lean);
         }
@@ -611,12 +658,12 @@ AFRAME.registerComponent('teethplay', {
             this.many(this.drops, i, mix(V.x, bx, u), mix(V.y, by, u * u), mix(V.z, bz, u) + 0.012 * Math.sin(i * 5), 0.03 + 0.016 * u);
           }
         }
-        if (t > SP + OUT + 0.35) {
+        if (again && t > SP + OUT + 0.3) {
           // All clean: a big smile that shines.
           look(girl, 'happy', 'laugh'); girl.body.position.y = 0.03 * Math.abs(Math.sin(T * 3.4));
           this.on(girl.face.mouthAt, 0.05, 0.012, 0.05, V);
-          this.twinkle(V.x, V.y, V.z, 0.18 * (0.6 + 0.4 * Math.sin(T * 5)) * ramp(t, SP + OUT + 0.5, SP + OUT + 0.9), '#ffffff', T);
-          clap(tt, T, during(t, SP + OUT + 0.6, SP + OUT + 3, 0.3));
+          this.twinkle(V.x, V.y, V.z, 0.18 * (0.6 + 0.4 * Math.sin(T * 5)) * ramp(t, SP + OUT + 0.4, SP + OUT + 0.7), '#ffffff', T);
+          clap(tt, T, during(t, SP + OUT + 0.4, 99, 0.3));
         }
         this.basin.water.scale.setScalar(1 + 0.03 * Math.sin(T * 6) * spit);
         gaze(tt, -0.9, 0); look(tt, 'open', t > SP ? 'laugh' : 'smile');
@@ -625,9 +672,9 @@ AFRAME.registerComponent('teethplay', {
 
       case 'sweets': {
         leaves((q) => { hers(girl, -0.72, 0.16, 1.62 * q, 0.42); look(girl, 'happy', 'laugh'); stage.show(stage.basin, 0.2, 0, 0.3, q); });
-        this.stickSweets(t, w, 1);
+        this.rainSweets(t, w);
         const hurt = ramp(t, w.hurt, w.hurt + 0.6), sad = t > w.sad - 0.15, worry = t > w.ohno - 0.1;
-        tt.spot.visible = hurt > 0.01; tt.spot.scale.set(Math.max(0.01, 1.35 * hurt), Math.max(0.01, 1.35 * hurt), 1);
+        tt.spot.visible = hurt > 0.01; tt.spot.scale.set(Math.max(0.01, 1.2 * hurt), Math.max(0.01, 1.2 * hurt), 1);
         look(tt, 'open', t < w.sweets + 0.2 ? 'smile' : t < w.hurt ? 'oh' : worry ? 'sad' : 'lips');
         gaze(tt, t < w.hurt ? 0.5 * Math.sin(t * 3) : worry ? 0 : -0.7, t < w.hurt ? 0.9 : worry ? -0.6 : 0.8);
         cheer(tt, T, during(t, w.sweets + 0.1, w.hurt + 0.1, 0.25) * 0.8);
@@ -644,19 +691,23 @@ AFRAME.registerComponent('teethplay', {
       case 'fruit': {
         const F = w.fruit - 0.15, G = w.veg - 0.1;
         const foods = [
-          [this.apple, -1.72, 0.08, F, 1.1, 0.27], [this.banana, -1.2, 0.3, F + 0.22, 0.95, 0],
-          [this.carrot, 0.48, 0.24, G, 1, 0], [this.cucumber, 0.98, 0.1, G + 0.22, 1, 0],
+          [this.apple, FOOD.apple, F], [this.banana, FOOD.banana, F + 0.15], [this.carrot, FOOD.carrot, G], [this.cucumber, FOOD.cucumber, G + 0.15],
         ];
         // The sweets are pushed off as the good food comes.
-        this.stickSweets(99, { sweets: 0, toffees: 0 }, 1, t - F - 0.1);
-        for (const [i, [what, x, z, at, s, base]] of foods.entries()) {
+        this.rainSweets(99, { sweets: 0, toffees: 0 }, t - F + 0.3);
+        for (const [i, [what, [x, z, s, base], at]] of foods.entries()) {
           const into = ramp(t, at, at + 0.55), dance = ramp(t, at + 0.55, at + 0.9);
           const beat = T * 4.6 + i * 0.9;
           const g = this.show(what, x + (x < 0 ? -1 : 1) * 0.75 * (1 - into), base * s + 0.32 * 4 * into * (1 - into) * 0.6 + 0.07 * Math.abs(Math.sin(beat)) * dance, z, s * pop(t, at, 0.35));
           g.rotation.set(0, 0, 0.13 * Math.sin(beat) * dance + (i === 1 ? -0.1 : 0));
         }
+        // Each pair lights up at its own name: first the fruit, then the vegetables, then both softly.
+        for (const [i, [x, at, end]] of [[-1.7, w.fruit, w.veg + 0.15], [1.6, w.veg, w.strong]].entries()) {
+          const k = ramp(t, at - 0.1, at + 0.25) * mix(1, 0.5, ramp(t, end, end + 0.6)), m = this.glows[i];
+          m.visible = k > 0.01; m.position.set(x, 0.46, -0.25); m.scale.set(1.75, 1.7, 1); m.material.opacity = k;
+        }
         const strong = w.strong, heal = ramp(t, F + 0.8, strong + 0.35);
-        tt.spot.visible = heal < 0.99; tt.spot.scale.set(1.35 * (1 - heal) + 0.01, 1.35 * (1 - heal) + 0.01, 1);
+        tt.spot.visible = heal < 0.99; tt.spot.scale.set(1.2 * (1 - heal) + 0.01, 1.2 * (1 - heal) + 0.01, 1);
         const happy = w.happy;
         look(tt, t > happy ? 'happy' : 'open', t < F + 0.5 ? 'sad' : t < strong - 0.2 ? 'smile' : t < happy ? 'smile' : 'laugh');
         if (t < F + 1.0) armTo(tt, 0, -0.245, -0.075, 0.285, 1 - ramp(t, F + 0.5, F + 1.0), 0.1);
@@ -669,7 +720,10 @@ AFRAME.registerComponent('teethplay', {
           tt.muscles[i].visible = flex > 0.5; tt.muscles[i].scale.setScalar(0.85 + 0.4 * squeeze);
         }
         const jump = Math.max(0, t - happy);
-        if (jump > 0) { cheer(tt, T, during(t, happy - 0.1, 99, 0.25)); tt.hips.position.y += 0.19 * Math.abs(Math.sin(jump * 5.2)) * (jump < 3.0 ? 1 : 0.35); }
+        // Both arms up, but not into the names beside him.
+        const up = during(t, happy - 0.15, 99, 0.45);
+        for (const i of [0, 1]) armTo(tt, i, (i ? 1 : -1) * (0.44 + 0.03 * Math.sin(T * 8 + i)), 0.4, 0.08, up);
+        tt.hips.position.y += 0.19 * Math.abs(Math.sin(jump * 5.2)) * (jump < 3.0 ? 1 : 0.35);
         const glow = ramp(t, strong, strong + 0.4);
         for (const [i, [x, y, s]] of [[-0.44, 0.52, 0.3], [0.4, 0.6, 0.26], [0.5, -0.12, 0.2], [-0.5, -0.05, 0.2]].entries()) {
           this.on(tt.body, x, y, 0.2, V); this.twinkle(V.x, V.y, V.z, glow * s * (0.75 + 0.45 * Math.sin(T * 5 + i * 1.8)), '#ffffff', T * 0.5);
@@ -678,20 +732,20 @@ AFRAME.registerComponent('teethplay', {
       }
 
       case 'dentist': {
-        leaves((q) => { for (const [o, x, z, y] of [[stage.apple, -1.72, 0.08, 0.27], [stage.banana, -1.2, 0.3, 0], [stage.carrot, 0.48, 0.24, 0], [stage.cucumber, 0.98, 0.1, 0]]) stage.show(o, x, y, z, q).rotation.set(0, 0, 0); });
+        leaves((q) => { for (const [key, [x, z, s, y]] of Object.entries(FOOD)) stage.show(stage[key], x, y * s, z, q * s).rotation.set(0, 0, 0); });
         const SC = 1.42, CX = -0.12, CZ = 0.02, open = during(t, w.open - 0.1, w.healthy - 0.1, 0.12), well = ramp(t, w.healthy - 0.15, w.healthy + 0.25);
         const ch = this.show(this.chair, CX, 0, CZ, pop(t, 0.1, 0.4)); ch.rotation.y = -0.05;
         hers(girl, CX, CZ + 0.04, SC * pop(t, 0.2, 0.4), -0.05);
         // Sat on the seat, her legs hanging and swinging a little.
         girl.hips.position.y = 0.5 / SC + 0.05;
-        girl.legs.forEach((leg, i) => leg.rotation.set(-1.25 + 0.12 * Math.sin(T * 2.4 + i * Math.PI), (i ? 1 : -1) * 0.1, 0));
+        sit(girl, T);
         breathe(girl, T);
         armTo(girl, 0, -0.2, 0.06, 0.18, 1); armTo(girl, 1, 0.2, 0.06, 0.18, 1);
         blink(girl, T, 'smile'); gaze(girl, -0.5, 0.1);
         if (open > 0.3) { look(girl, 'open', 'wide'); girl.head.rotation.x -= 0.14 * open; gaze(girl, -0.2, 0.5); }
         if (well > 0) { look(girl, 'happy', 'laugh'); girl.body.position.y += 0.02 * Math.abs(Math.sin(T * 4)); }
         // The dentist comes in beside her.
-        const come = ramp(t, w.dentist - 0.8, w.dentist + 0.1), dx = mix(-1.95, -1.08, come);
+        const come = ramp(t, w.dentist - 0.8, w.dentist + 0.1), dx = mix(-1.95, -1.16, come);
         hers(dentist, dx, -0.12, 1.42 * ramp(t, w.dentist - 0.85, w.dentist - 0.5), mix(0.9, 0.42, come));
         breathe(dentist, T); stride(dentist, come * 1.5, during(t, w.dentist - 0.8, w.dentist + 0.1, 0.15));
         blink(dentist, T, 'smile');
@@ -724,8 +778,9 @@ AFRAME.registerComponent('teethplay', {
       default: {
         leaves((q) => { stage.show(stage.chair, -0.12, 0, 0.02, q); });
         const smileNow = t > w.smile - 0.1, byeNow = during(t, w.bye - 0.15, 99, 0.3), go = ramp(t, 0, 0.6);
-        hers(girl, mix(-0.12, -0.6, go), mix(0.06, 0.26, go), mix(1.42, 1.3, go), 0.1);
-        hers(dentist, mix(-1.08, -1.56, go), -0.05, 1.42, 0.3);
+        hers(girl, mix(-0.12, -0.66, go), mix(0.06, 0.26, go), mix(1.42, 1.22, go), 0.1);
+        hers(dentist, mix(-1.16, -1.92, go), mix(-0.12, -0.05, go), mix(1.42, 1.34, go), mix(0.42, 0.3, go));
+        if (go < 0.35) sit(girl, T);
         for (const [who, i] of [[girl, 0], [dentist, 0]]) {
           breathe(who, T); blink(who, T, 'smile');
           if (smileNow) look(who, 'happy', 'laugh');
@@ -743,7 +798,7 @@ AFRAME.registerComponent('teethplay', {
         wave(tt, 0, T, byeNow);
         tt.hips.position.y += hop(t, w.brush, 0.1) + 0.06 * Math.abs(Math.sin(T * 4.2)) * byeNow;
         // Good food hops in beside him.
-        for (const [i, [what, x, z, s, base]] of [[this.apple, 1.34, 0.34, 1.0, 0.27], [this.carrot, 1.8, 0.2, 0.86, 0]].entries()) {
+        for (const [i, [what, x, z, s, base]] of [[this.apple, 1.52, 0.3, 0.8, 0.27], [this.carrot, 1.88, 0.12, 0.86, 0]].entries()) {
           const at = w.eat - 0.15 + i * 0.28, into = ramp(t, at, at + 0.5), dance = ramp(t, at + 0.5, at + 0.8);
           const g2 = this.show(what, x + 0.5 * (1 - into), base * s + 1.0 * into * (1 - into) + 0.06 * Math.abs(Math.sin(T * 4.4 + i)) * dance, z, s * pop(t, at, 0.3));
           g2.rotation.set(0, 0, 0.12 * Math.sin(T * 4.4 + i) * dance);
@@ -769,23 +824,20 @@ AFRAME.registerComponent('teethplay', {
     }
   },
 
-  /** The sweets: they fall, and stick to Toothy or lie on the stand. `off` seconds after they are pushed away. */
-  stickSweets(t, w, size, off = -1) {
+  /** The sweets: they fall, and lie on the stand on both sides of Toothy, never on him. `off` seconds after they are pushed away. */
+  rainSweets(t, w, off = -1) {
     this.sweets.forEach((s, i) => {
       const at = (s.toffee ? w.toffees : w.sweets) - 0.25 + s.at, u = clamp01((t - at) / 0.55);
       if (u <= 0) return;
-      let end, turn;
-      if (s.stick) { this.on(this.toothy.body, s.stick[0], s.stick[1], s.stick[2] + 0.05, V); end = V; turn = s.stick[3]; } else { end = V.set(s.lie[0], s.up ? 0.52 : 0.11, s.lie[1]); turn = s.lie[2]; }
-      const g = s.what, scale = size * (s.stick ? 1.12 : 1);
-      let y = mix(2.5, end.y, u * u) + (t < 90 ? hop(t, at + 0.55, 0.09, 0.3) : 0), x = end.x, z = end.z, sc = scale, spin = (1 - u) * 5 * (i % 2 ? 1 : -1);
+      const [x0, z, turn, up = 0] = s.lie, rests = s.up ? 0.54 : 0.12 + up;
+      let x = x0, y = mix(2.5, rests, u * u) + (t < 90 ? hop(t, at + 0.55, 0.09, 0.3) : 0), size = 1, spin = (1 - u) * 5 * (i % 2 ? 1 : -1);
       if (off > 0) {
         // Pushed: over the edge to its own side, getting smaller.
-        const k = clamp01((off - i * 0.05) / 0.75), way = end.x < -0.45 ? -1 : 1;
-        // Those that stuck to him drop off at his side: thrown up, they went over the name.
-        x += way * (s.stick ? 0.4 : 1.5) * k; y += s.stick ? -1.0 * k * k : 0.5 * k * (1 - k) * 4 - 0.5 * k * k; sc *= 1 - k * k; spin += way * -5 * k;
+        const k = clamp01((off - i * 0.03) / 0.7), way = x0 < -0.45 ? -1 : 1;
+        x += way * 1.3 * k; y += 0.5 * k * (1 - k) * 4 - 0.5 * k * k; size = 1 - k * k; spin += way * -5 * k;
       }
-      if (sc <= 0.01) return;
-      this.show(g, x, y, z, sc); g.rotation.set(0, s.stick ? 0 : 0.15, turn + spin);
+      if (size <= 0.01) return;
+      this.show(s.what, x, y, z, size); s.what.rotation.set(0, 0.15, turn + spin);
     });
   },
 

@@ -75,7 +75,7 @@ function face(r, paint, { bindi, brows, nose }) {
   if (brows) {
     for (const s of [-1, 1]) always.push(slab(r * 0.2, r * 0.045, r * 0.03, s * wide, y + r * 0.245, z + r * 0.0, brows, { rz: s * 0.16 }));
   }
-  f.always = made(always, paint, false);
+  f.always = always;
   return f;
 }
 
@@ -236,17 +236,20 @@ export function person(spec) {
     ...[-1, 1].map((s) => ball(R * 0.21, s * R * 0.98, -R * 0.075, 0, skin, { sx: 0.6 }, [0.9, 1.04], 12, 8)),
   ];
   if (spec.earrings) for (const s of [-1, 1]) round.push(ball(R * 0.07, s * R * 1.04, -R * 0.26, R * 0.04, spec.earrings, {}, [1, 1], 8, 6));
-  skull.add(made(round, paint));
-  skull.add(made(hairOf(spec.hair, R, spec.locks, spec.ribbon), paint));
+  // Head, hair and what never moves on the face are one mesh: the fewer the pieces, the lighter the headset's work.
+  const { always, ...f } = face(R, paint, spec);
+  skull.add(made([...round, ...hairOf(spec.hair, R, spec.locks, spec.ribbon), ...always], paint));
   // What the wind can take hold of.
   const loose = [];
   if (spec.hair === 'plaits') {
     for (const s of [-1, 1]) {
       const g = new THREE.Group();
       g.position.set(s * R * 1.0, -R * 0.1, -R * 0.12);
-      g.add(made(plait([0, -R * 0.1, 0], [s * R * 0.16, -R * 1.3, R * 0.16], R * 0.24, spec.locks, spec.ribbon), paint));
-      // A bow where the plait begins.
-      g.add(made([-1, 1].map((k) => ball(R * 0.17, s * R * 0.1 + k * R * 0.13, R * 0.06, R * 0.16, spec.ribbon, { sy: 0.7, sz: 0.5, rz: k * 0.4 }, [0.95, 1.05], 10, 8)), paint));
+      // The plait, and a bow where it begins.
+      g.add(made([
+        ...plait([0, -R * 0.1, 0], [s * R * 0.16, -R * 1.3, R * 0.16], R * 0.24, spec.locks, spec.ribbon),
+        ...[-1, 1].map((k) => ball(R * 0.17, s * R * 0.1 + k * R * 0.13, R * 0.06, R * 0.16, spec.ribbon, { sy: 0.7, sz: 0.5, rz: k * 0.4 }, [0.95, 1.05], 10, 8)),
+      ], paint));
       skull.add(g);
       loose.push({ at: g, s, much: 1 });
     }
@@ -254,7 +257,7 @@ export function person(spec) {
     for (const [x, lean, big] of [[0.16, -0.5, 1], [-0.06, 0.05, 0.85], [0.34, -0.9, 0.75]]) {
       const g = new THREE.Group();
       g.position.set(R * x, R * 0.9, -R * 0.1);
-      g.add(made([{ geometry: new THREE.ConeGeometry(R * 0.16 * big, R * 0.46 * big, 8), matrix: place(-lean * -R * 0.12, R * 0.16, 0, { rz: lean }), color: spec.locks, shade: [1, 1.5] }], paint));
+      g.add(made([{ geometry: new THREE.ConeGeometry(R * 0.16 * big, R * 0.46 * big, 8), matrix: place(-lean * -R * 0.12, R * 0.16, 0, { rz: lean }), color: spec.locks, shade: [1, 1.5] }], paint, false));
       skull.add(g);
       loose.push({ at: g, s: 1, much: 1.2 });
     }
@@ -265,7 +268,6 @@ export function person(spec) {
     body.add(g);
     loose.push({ at: g, s: -1, much: 0.7 });
   }
-  const f = face(R, paint, spec);
   Object.values(f).forEach((piece) => skull.add(piece));
 
   // Arms: a sleeve to the elbow, a forearm and a hand.

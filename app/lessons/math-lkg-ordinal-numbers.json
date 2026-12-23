@@ -1,619 +1,20 @@
 {
   "id": "math-lkg-ordinal-numbers",
   "template": "identify",
-  "stage": "dodmaidan",
-  "notes": "First, second, third, fourth, fifth, and first and last, at the race of a village fair, beside the village pond (the fifth racer is a duck). \"Hello kids!\" first, with five animals waiting on the start line to the child's right: horse, camel, donkey, goat and duck. On \"go\" they run across in front of the child, from right to left, so the child sees from the side who is in front: the horse pulls ahead and the duck drops back, each crosses the finish line in its turn and runs on to wait behind its own painted block (1st to 5th in white on the fronts, left to right; the blocks stand in a curve and each faces the child). Then one step each: the next one is named and hops up onto its block, and its place hangs in the air (FIRST … FIFTH) with the Hindi on a card. The duck is fifth, and last. Then the horse hops as \"first\" is said and the duck as \"last\"; and last all five names over their stands. Words, place and parts come from `node tools/build/ordinal.js`: change them there.",
-  "budget": {
-    "triangles": 640000,
-    "drawCalls": 190,
-    "distinctProps": 16,
-    "why": "An animal is one placement for each part it plays (waiting on the start line, the race, waiting behind its block, hopping up, standing on it, hopping for joy), so the checker adds up about thirty animal placements; no step shows more than five animals at once, and the browser draws about what one step shows. The camel is the heaviest at 26,000 triangles. The race ground is closed by low earth hills, a ring of mango trees, tents and mud houses, and the sun shadows count every animal twice."
-  },
+  "stage": "melapage",
+  "notes": "First, second, third, fourth, fifth, and first and last, as a toy race on one plain page, always seen from the side and run from left to right (app/src/builders/melarace.js). Five soft toy animals of one make: a horse, a camel, a donkey, a goat and a duck. They stand in a row before a tiny fair and each hops at \"five animals\"; they crouch side by side on one straight start line, nobody ahead, and swing round into the straight and gallop at \"go\", the ground goes by and the gaps between them open; the finish comes in from the right. Then one step each: the next one crosses the finish line at the very word that says so, comes round to the front, hops as it is named again, and jumps up onto its own block, which rises only then (so that nobody is ever seen at a number that is not its own), 1st to 5th from left to right, while FIRST … FIFTH stands in one fixed place with its Hindi under it, in the colour of the block; and LAST comes beside FIFTH as the duck \"is last\". Then the horse lights at \"first\" and the duck at \"last\"; and the five light in order, each under its own word, and all cheer. The duck is last and as glad as the rest. It is one play, not nine: each step begins exactly where the last one ended. The acts go by the second of each spoken word in each of the four languages (`TIMES` in tools/build/ordinal.js). The sentences are the old ones, so the clips are too. Page, words and times come from `node tools/build/ordinal.js`: change them there.",
   "objects": [
     {
-      "id": "stand1",
-      "build": "solidshape",
+      "id": "race",
+      "build": "racefair",
       "contact": false,
+      "position": "0 0 0",
       "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#d6332b"
-      },
-      "position": "-2.985 0 -5.461",
-      "rotation": "0 28 0",
-      "scale": "1.4 0.42 2"
-    },
-    {
-      "id": "stand2",
-      "build": "solidshape",
-      "contact": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#1c6fd0"
-      },
-      "position": "-1.537 0 -6.013",
-      "rotation": "0 14 0",
-      "scale": "1.4 0.42 2"
-    },
-    {
-      "id": "stand3",
-      "build": "solidshape",
-      "contact": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#2f8f3a"
-      },
-      "position": "0 0 -6.2",
-      "rotation": "0 0 0",
-      "scale": "1.4 0.42 2"
-    },
-    {
-      "id": "stand4",
-      "build": "solidshape",
-      "contact": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#7a3fb0"
-      },
-      "position": "1.537 0 -6.013",
-      "rotation": "0 -14 0",
-      "scale": "1.4 0.42 2"
-    },
-    {
-      "id": "stand5",
-      "build": "solidshape",
-      "contact": false,
-      "params": {
-        "kind": "cube",
-        "size": 1,
-        "color": "#e25a00"
-      },
-      "position": "2.985 0 -5.461",
-      "rotation": "0 -28 0",
-      "scale": "1.4 0.42 2"
-    },
-    {
-      "id": "standNumber1",
-      "build": "letter3d",
-      "castShadow": false,
-      "contact": false,
-      "params": {
-        "char": "1st",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#ffffff",
-        "side": "#d9d9d9",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-2.499 0.06 -4.547",
-      "rotation": "0 28 0"
-    },
-    {
-      "id": "standNumber2",
-      "build": "letter3d",
-      "castShadow": false,
-      "contact": false,
-      "params": {
-        "char": "2nd",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#ffffff",
-        "side": "#d9d9d9",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.287 0.06 -5.009",
-      "rotation": "0 14 0"
-    },
-    {
-      "id": "standNumber3",
-      "build": "letter3d",
-      "castShadow": false,
-      "contact": false,
-      "params": {
-        "char": "3rd",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#ffffff",
-        "side": "#d9d9d9",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 0.06 -5.165",
-      "rotation": "0 0 0"
-    },
-    {
-      "id": "standNumber4",
-      "build": "letter3d",
-      "castShadow": false,
-      "contact": false,
-      "params": {
-        "char": "4th",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#ffffff",
-        "side": "#d9d9d9",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.287 0.06 -5.009",
-      "rotation": "0 -14 0"
-    },
-    {
-      "id": "standNumber5",
-      "build": "letter3d",
-      "castShadow": false,
-      "contact": false,
-      "params": {
-        "char": "5th",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#ffffff",
-        "side": "#d9d9d9",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "2.499 0.06 -4.547",
-      "rotation": "0 -28 0"
-    },
-    {
-      "id": "horseStart",
-      "model": "realhorse",
-      "position": "-2.5 0 -12.1",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Skeleton|Walk",
-            "speed": 1.9
-          },
-          "walk": {
-            "clip": "Skeleton|Walk",
-            "speed": 1.5
-          },
-          "stand": {
-            "clip": "Skeleton|1 Ilde",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Skeleton|1 Ilde",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -2.5,
-              0,
-              -12.1
-            ],
-            "yaw": 90
-          },
-          {
-            "t": 7.18,
-            "at": [
-              13.3,
-              0,
-              -12.1
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 7.83,
-            "at": [
-              13.3,
-              0,
-              -12.1
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 8.48,
-            "at": [
-              13.3,
-              0,
-              -12.1
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              13.3,
-              0,
-              -12.1
-            ],
-            "yaw": -90,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "walk"
-          },
-          {
-            "t": 8.28,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "camelStart",
-      "model": "realcamel",
-      "position": "0.5 0 -13",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|WalkCycle",
-            "speed": 1.6
-          },
-          "walk": {
-            "clip": "Armature|WalkCycle",
-            "speed": 1.5
-          },
-          "stand": {
-            "clip": "Armature|Idle_01",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|Idle_01",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.5,
-              0,
-              -13
-            ],
-            "yaw": 270
-          },
-          {
-            "t": 5.8,
-            "at": [
-              13.25,
-              0,
-              -13
-            ],
-            "yaw": 270,
-            "stop": true
-          },
-          {
-            "t": 6.45,
-            "at": [
-              13.25,
-              0,
-              -13
-            ],
-            "yaw": 180
-          },
-          {
-            "t": 7.1,
-            "at": [
-              13.25,
-              0,
-              -13
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              13.25,
-              0,
-              -13
-            ],
-            "yaw": 90,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "walk"
-          },
-          {
-            "t": 6.9,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "donkeyStart",
-      "model": "realdonkey",
-      "position": "3.5 -0.32 -11.51",
-      "rotation": "0 0 0",
-      "scale": "1.05 1.05 1.05",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "H_Walk",
-            "speed": 1.7
-          },
-          "walk": {
-            "clip": "H_Walk",
-            "speed": 1.7
-          },
-          "stand": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              3.5,
-              -0.32,
-              -11.51
-            ],
-            "yaw": 90
-          },
-          {
-            "t": 4.14,
-            "at": [
-              12.6,
-              -0.32,
-              -11.51
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 4.79,
-            "at": [
-              12.91,
-              -0.32,
-              -11.2
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 5.44,
-            "at": [
-              12.6,
-              -0.32,
-              -10.89
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              12.6,
-              -0.32,
-              -10.89
-            ],
-            "yaw": -90,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "walk"
-          },
-          {
-            "t": 5.24,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "goatStart",
-      "model": "realgoat",
-      "position": "6 0 -10.3",
-      "rotation": "0 0 0",
-      "scale": "1.2 1.2 1.2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|walk",
-            "speed": 1.6
-          },
-          "walk": {
-            "clip": "Armature|walk",
-            "speed": 1.8
-          },
-          "stand": {
-            "clip": "Armature|idle",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|idle",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              6,
-              0,
-              -10.3
-            ],
-            "yaw": 90
-          },
-          {
-            "t": 3,
-            "at": [
-              12.6,
-              0,
-              -10.3
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 3.65,
-            "at": [
-              12.6,
-              0,
-              -10.3
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 4.3,
-            "at": [
-              12.6,
-              0,
-              -10.3
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              12.6,
-              0,
-              -10.3
-            ],
-            "yaw": -90,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "walk"
-          },
-          {
-            "t": 4.1,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "duckStart",
-      "model": "realduck",
-      "position": "8.5 0 -9.4",
-      "rotation": "0 0 0",
-      "scale": "2 2 2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "walk",
-            "speed": 1.8
-          },
-          "walk": {
-            "clip": "walk",
-            "speed": 2
-          },
-          "stand": {
-            "clip": "walk",
-            "from": 0,
-            "to": 0
-          },
-          "hop": {
-            "clip": "walk",
-            "speed": 2
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              8.5,
-              0,
-              -9.4
-            ],
-            "yaw": 90
-          },
-          {
-            "t": 1.83,
-            "at": [
-              12.535,
-              0,
-              -9.4
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 2.48,
-            "at": [
-              12.535,
-              0,
-              -9.4
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 3.13,
-            "at": [
-              12.535,
-              0,
-              -9.4
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              12.535,
-              0,
-              -9.4
-            ],
-            "yaw": -90,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "walk"
-          },
-          {
-            "t": 2.93,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
+        "lengths": "[9,13,8.5,8.5,8.5,8.5,8.5,9,9.5]",
+        "times": "{\"en\":[{\"race\":1.75,\"five\":3.45,\"run\":4.4},{\"ready\":0.45,\"steady\":0.95,\"go\":1.45},{\"cross\":1.4,\"name\":2.8},{\"cross\":1.25,\"name\":2.7},{\"cross\":1.4,\"name\":3.05},{\"cross\":1.28,\"name\":2.6},{\"cross\":1.35,\"name\":2.72},{\"first\":1.12,\"last\":2.32,\"first2\":3.32,\"last2\":3.86},{\"each\":[0.45,0.95,1.5,1.93,2.45],\"well\":3.12}],\"hi\":[{\"race\":3,\"five\":4.2,\"run\":5.3},{\"ready\":0.3,\"steady\":0.74,\"go\":1.58},{\"cross\":1.2,\"name\":2.82},{\"cross\":0.8,\"name\":2.94},{\"cross\":1,\"name\":3.3},{\"cross\":1.05,\"name\":3},{\"cross\":1,\"name\":3.4},{\"first\":0.68,\"last\":2.2,\"first2\":3.24,\"last2\":3.9},{\"each\":[0.3,1.5,2.17,2.8,3.68],\"well\":4.6}],\"mr\":[{\"race\":2.9,\"five\":4.3,\"run\":5.4},{\"ready\":0.22,\"steady\":1.22,\"go\":2.45},{\"cross\":1.28,\"name\":2.82},{\"cross\":0.85,\"name\":3.05},{\"cross\":1.1,\"name\":3.4},{\"cross\":0.95,\"name\":3.75},{\"cross\":0.9,\"name\":3.5},{\"first\":1.17,\"last\":3.28,\"first2\":4.45,\"last2\":5.45},{\"each\":[0.22,1.22,2.1,2.88,3.65],\"well\":4.95}],\"or\":[{\"race\":3.2,\"five\":4.05,\"run\":5.4},{\"ready\":0.32,\"steady\":1.08,\"go\":2.12},{\"cross\":1.32,\"name\":3.48},{\"cross\":0.8,\"name\":2.87},{\"cross\":0.98,\"name\":3.36},{\"cross\":1.15,\"name\":3.88},{\"cross\":1.02,\"name\":3.8},{\"first\":0.99,\"last\":2.12,\"first2\":2.84,\"last2\":3.6},{\"each\":[0.35,1.18,2.22,3,4.05],\"well\":4.95}]}",
+        "words": "[{\"ids\":[\"wordRace\",\"hindiRace\"],\"step\":1,\"key\":\"race\"},{\"ids\":[\"wordGo\",\"hindiGo\"],\"step\":2,\"key\":\"go\"},{\"ids\":[\"wordFirst\",\"hindiFirst\"],\"step\":3,\"key\":\"cross\",\"again\":\"name\"},{\"ids\":[\"wordSecond\",\"hindiSecond\"],\"step\":4,\"key\":\"cross\",\"again\":\"name\"},{\"ids\":[\"wordThird\",\"hindiThird\"],\"step\":5,\"key\":\"cross\",\"again\":\"name\"},{\"ids\":[\"wordFourth\",\"hindiFourth\"],\"step\":6,\"key\":\"cross\",\"again\":\"name\"},{\"ids\":[\"wordFifth\",\"hindiFifth\"],\"step\":7,\"key\":\"cross\"},{\"ids\":[\"wordLast\",\"hindiLast\"],\"step\":7,\"key\":\"name\"},{\"ids\":[\"wordBestFirst\",\"hindiBestFirst\"],\"step\":8,\"key\":\"first\",\"again\":\"first2\"},{\"ids\":[\"wordBestLast\",\"hindiBestLast\"],\"step\":8,\"key\":\"last\",\"again\":\"last2\"},{\"ids\":[\"wordAll1\",\"hindiAll1\"],\"step\":9,\"key\":\"each0\"},{\"ids\":[\"wordAll2\",\"hindiAll2\"],\"step\":9,\"key\":\"each1\"},{\"ids\":[\"wordAll3\",\"hindiAll3\"],\"step\":9,\"key\":\"each2\"},{\"ids\":[\"wordAll4\",\"hindiAll4\"],\"step\":9,\"key\":\"each3\"},{\"ids\":[\"wordAll5\",\"hindiAll5\"],\"step\":9,\"key\":\"each4\"}]",
+        "inks": "[\"#e0322d\",\"#1766cf\",\"#238a3a\",\"#7d3cb5\",\"#e2590a\"]",
+        "calls": "{\"3\":{\"id\":\"wordFirst\",\"at\":4},\"5\":{\"id\":\"wordThird\",\"at\":4},\"6\":{\"id\":\"wordFourth\",\"at\":4},\"7\":{\"id\":\"wordFifth\",\"at\":5.2}}"
       }
     },
     {
@@ -623,585 +24,30 @@
       "castShadow": false,
       "params": {
         "char": "RACE",
-        "height": 0.78,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#d6332b",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#e0322d",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 6,
+        "bevels": 2
       },
-      "position": "0 3.75 -6.6"
+      "position": "0 3.1 -2.9"
     },
     {
       "id": "hindiRace",
-      "build": "glyph",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "दौड़",
         "height": 0.5,
-        "card": "#fff3b0"
+        "ink": "#e0322d"
       },
-      "position": "0 3.12 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "horseGo",
-      "model": "realhorse",
-      "position": "13.3 0 -12.1",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Skeleton|Walk",
-            "speed": 1.9
-          },
-          "walk": {
-            "clip": "Skeleton|Walk",
-            "speed": 1.5
-          },
-          "stand": {
-            "clip": "Skeleton|1 Ilde",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Skeleton|1 Ilde",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              13.3,
-              0,
-              -12.1
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              13.3,
-              0,
-              -12.1
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 4,
-            "at": [
-              6.9,
-              0,
-              -12.1
-            ],
-            "yaw": -90
-          },
-          {
-            "t": 7.08,
-            "at": [
-              -3.357,
-              0,
-              -12.1
-            ],
-            "yaw": -90
-          },
-          {
-            "t": 8.62,
-            "at": [
-              -4.957,
-              0,
-              -9.169
-            ],
-            "yaw": 28
-          },
-          {
-            "t": 9.71,
-            "at": [
-              -4.393,
-              0,
-              -8.11
-            ],
-            "yaw": 28,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              -4.393,
-              0,
-              -8.11
-            ],
-            "yaw": 28,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          },
-          {
-            "t": 1.6,
-            "move": "run",
-            "fade": 0.3
-          },
-          {
-            "t": 9.61,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "camelGo",
-      "model": "realcamel",
-      "position": "13.25 0 -13",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|WalkCycle",
-            "speed": 1.6
-          },
-          "walk": {
-            "clip": "Armature|WalkCycle",
-            "speed": 1.5
-          },
-          "stand": {
-            "clip": "Armature|Idle_01",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|Idle_01",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              13.25,
-              0,
-              -13
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              13.25,
-              0,
-              -13
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 5.1,
-            "at": [
-              6.85,
-              0,
-              -13
-            ],
-            "yaw": 90
-          },
-          {
-            "t": 8.51,
-            "at": [
-              -0.953,
-              0,
-              -13
-            ],
-            "yaw": 90
-          },
-          {
-            "t": 10.75,
-            "at": [
-              -2.553,
-              0,
-              -10.088
-            ],
-            "yaw": 194
-          },
-          {
-            "t": 11.84,
-            "at": [
-              -2.263,
-              0,
-              -8.924
-            ],
-            "yaw": 194,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              -2.263,
-              0,
-              -8.924
-            ],
-            "yaw": 194,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          },
-          {
-            "t": 1.6,
-            "move": "run",
-            "fade": 0.3
-          },
-          {
-            "t": 11.74,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "donkeyGo",
-      "model": "realdonkey",
-      "position": "12.6 -0.32 -10.89",
-      "rotation": "0 0 0",
-      "scale": "1.05 1.05 1.05",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "H_Walk",
-            "speed": 1.7
-          },
-          "walk": {
-            "clip": "H_Walk",
-            "speed": 1.7
-          },
-          "stand": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              12.6,
-              -0.32,
-              -10.89
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              12.6,
-              -0.32,
-              -10.89
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              6.2,
-              -0.32,
-              -10.89
-            ],
-            "yaw": -90
-          },
-          {
-            "t": 8.84,
-            "at": [
-              1.6,
-              -0.32,
-              -10.89
-            ],
-            "yaw": -90
-          },
-          {
-            "t": 10.42,
-            "at": [
-              0.31,
-              -0.32,
-              -10.4
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 11.51,
-            "at": [
-              0.31,
-              -0.32,
-              -9.2
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              0.31,
-              -0.32,
-              -9.2
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          },
-          {
-            "t": 1.6,
-            "move": "run",
-            "fade": 0.3
-          },
-          {
-            "t": 11.41,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "goatGo",
-      "model": "realgoat",
-      "position": "12.6 0 -10.3",
-      "rotation": "0 0 0",
-      "scale": "1.2 1.2 1.2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|walk",
-            "speed": 1.6
-          },
-          "walk": {
-            "clip": "Armature|walk",
-            "speed": 1.8
-          },
-          "stand": {
-            "clip": "Armature|idle",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|idle",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              12.6,
-              0,
-              -10.3
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              12.6,
-              0,
-              -10.3
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 7.3,
-            "at": [
-              6.2,
-              0,
-              -10.3
-            ],
-            "yaw": -90
-          },
-          {
-            "t": 8.76,
-            "at": [
-              4.153,
-              0,
-              -10.3
-            ],
-            "yaw": -90
-          },
-          {
-            "t": 10.23,
-            "at": [
-              2.553,
-              0,
-              -10.088
-            ],
-            "yaw": -14
-          },
-          {
-            "t": 11.32,
-            "at": [
-              2.263,
-              0,
-              -8.924
-            ],
-            "yaw": -14,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              2.263,
-              0,
-              -8.924
-            ],
-            "yaw": -14,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          },
-          {
-            "t": 1.6,
-            "move": "run",
-            "fade": 0.3
-          },
-          {
-            "t": 11.22,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
-    },
-    {
-      "id": "duckGo",
-      "model": "realduck",
-      "position": "12.535 0 -9.4",
-      "rotation": "0 0 0",
-      "scale": "2 2 2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "walk",
-            "speed": 1.8
-          },
-          "walk": {
-            "clip": "walk",
-            "speed": 2
-          },
-          "stand": {
-            "clip": "walk",
-            "from": 0,
-            "to": 0
-          },
-          "hop": {
-            "clip": "walk",
-            "speed": 2
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              12.535,
-              0,
-              -9.4
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              12.535,
-              0,
-              -9.4
-            ],
-            "yaw": -90,
-            "stop": true
-          },
-          {
-            "t": 8.5,
-            "at": [
-              6.135,
-              0,
-              -9.4
-            ],
-            "yaw": -90
-          },
-          {
-            "t": 9.52,
-            "at": [
-              4.95,
-              0,
-              -9.4
-            ],
-            "yaw": -90
-          },
-          {
-            "t": 10.8,
-            "at": [
-              4.393,
-              0,
-              -8.11
-            ],
-            "yaw": -28,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              4.393,
-              0,
-              -8.11
-            ],
-            "yaw": -28,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          },
-          {
-            "t": 1.6,
-            "move": "run",
-            "fade": 0.3
-          },
-          {
-            "t": 10.7,
-            "move": "stand",
-            "fade": 0.4
-          }
-        ]
-      }
+      "position": "0 2.73 -2.9"
     },
     {
       "id": "wordGo",
@@ -1210,1276 +56,226 @@
       "castShadow": false,
       "params": {
         "char": "GO",
-        "height": 0.78,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#2f8f3a",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#238a3a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 6,
+        "bevels": 2
       },
-      "position": "0 3.75 -6.6"
+      "position": "0 3.1 -2.9"
     },
     {
       "id": "hindiGo",
-      "build": "glyph",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "दौड़ो",
         "height": 0.5,
-        "card": "#fff3b0"
+        "ink": "#238a3a"
       },
-      "position": "0 3.12 -6.6",
-      "arrive": "pop"
+      "position": "0 2.73 -2.9"
     },
     {
-      "id": "horseUp",
-      "model": "realhorse",
-      "position": "-4.393 0 -8.11",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Skeleton|Walk",
-            "speed": 1.9
-          },
-          "walk": {
-            "clip": "Skeleton|Walk",
-            "speed": 1.5
-          },
-          "stand": {
-            "clip": "Skeleton|1 Ilde",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Skeleton|1 Ilde",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -4.393,
-              0,
-              -8.11
-            ],
-            "yaw": 28,
-            "stop": true
-          },
-          {
-            "t": 0.7,
-            "at": [
-              -4.393,
-              0,
-              -8.11
-            ],
-            "yaw": 28,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              -3.642,
-              0,
-              -6.697
-            ],
-            "yaw": 28,
-            "stop": true,
-            "arc": 0.4
-          },
-          {
-            "t": 2.5,
-            "at": [
-              -2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": 28,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              -2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": 28,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          },
-          {
-            "t": 0.7,
-            "move": "run",
-            "fade": 0.2
-          },
-          {
-            "t": 1.5,
-            "move": "stand",
-            "fade": 0.3
-          }
-        ],
-        "calls": 4
-      },
-      "sound": "horse.mp3"
-    },
-    {
-      "id": "camelWait",
-      "model": "realcamel",
-      "position": "-2.263 0 -8.924",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|WalkCycle",
-            "speed": 1.6
-          },
-          "walk": {
-            "clip": "Armature|WalkCycle",
-            "speed": 1.5
-          },
-          "stand": {
-            "clip": "Armature|Idle_01",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|Idle_01",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -2.263,
-              0,
-              -8.924
-            ],
-            "yaw": 194,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              -2.263,
-              0,
-              -8.924
-            ],
-            "yaw": 194,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ]
-      }
-    },
-    {
-      "id": "donkeyWait",
-      "model": "realdonkey",
-      "position": "0.31 -0.32 -9.2",
-      "rotation": "0 0 0",
-      "scale": "1.05 1.05 1.05",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "H_Walk",
-            "speed": 1.7
-          },
-          "walk": {
-            "clip": "H_Walk",
-            "speed": 1.7
-          },
-          "stand": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.31,
-              -0.32,
-              -9.2
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              0.31,
-              -0.32,
-              -9.2
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ]
-      }
-    },
-    {
-      "id": "goatWait",
-      "model": "realgoat",
-      "position": "2.263 0 -8.924",
-      "rotation": "0 0 0",
-      "scale": "1.2 1.2 1.2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|walk",
-            "speed": 1.6
-          },
-          "walk": {
-            "clip": "Armature|walk",
-            "speed": 1.8
-          },
-          "stand": {
-            "clip": "Armature|idle",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|idle",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              2.263,
-              0,
-              -8.924
-            ],
-            "yaw": -14,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              2.263,
-              0,
-              -8.924
-            ],
-            "yaw": -14,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ]
-      }
-    },
-    {
-      "id": "duckWait",
-      "model": "realduck",
-      "position": "4.393 0 -8.11",
-      "rotation": "0 0 0",
-      "scale": "2 2 2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "walk",
-            "speed": 1.8
-          },
-          "walk": {
-            "clip": "walk",
-            "speed": 2
-          },
-          "stand": {
-            "clip": "walk",
-            "from": 0,
-            "to": 0
-          },
-          "hop": {
-            "clip": "walk",
-            "speed": 2
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              4.393,
-              0,
-              -8.11
-            ],
-            "yaw": -28,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              4.393,
-              0,
-              -8.11
-            ],
-            "yaw": -28,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordFIRST",
+      "id": "wordFirst",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "FIRST",
-        "height": 0.78,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#d6332b",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#e0322d",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 6,
+        "bevels": 2
       },
-      "position": "0 3.75 -6.6"
+      "position": "0 3.1 -2.9",
+      "sound": "horse.mp3"
     },
     {
-      "id": "hindiFIRST",
-      "build": "glyph",
+      "id": "hindiFirst",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "पहला",
         "height": 0.5,
-        "card": "#fff3b0"
+        "ink": "#e0322d"
       },
-      "position": "0 3.12 -6.6",
-      "arrive": "pop"
+      "position": "0 2.73 -2.9"
     },
     {
-      "id": "horseRest",
-      "model": "realhorse",
-      "position": "-2.985 0.42 -5.461",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Skeleton|Walk",
-            "speed": 1.9
-          },
-          "walk": {
-            "clip": "Skeleton|Walk",
-            "speed": 1.5
-          },
-          "stand": {
-            "clip": "Skeleton|1 Ilde",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Skeleton|1 Ilde",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": 28,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              -2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": 28,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ]
-      }
-    },
-    {
-      "id": "camelUp",
-      "model": "realcamel",
-      "position": "-2.263 0 -8.924",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|WalkCycle",
-            "speed": 1.6
-          },
-          "walk": {
-            "clip": "Armature|WalkCycle",
-            "speed": 1.5
-          },
-          "stand": {
-            "clip": "Armature|Idle_01",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|Idle_01",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -2.263,
-              0,
-              -8.924
-            ],
-            "yaw": 194,
-            "stop": true
-          },
-          {
-            "t": 0.7,
-            "at": [
-              -2.263,
-              0,
-              -8.924
-            ],
-            "yaw": 194,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              -1.876,
-              0,
-              -7.371
-            ],
-            "yaw": 194,
-            "stop": true,
-            "arc": 0.4
-          },
-          {
-            "t": 2.5,
-            "at": [
-              -1.537,
-              0.42,
-              -6.013
-            ],
-            "yaw": 194,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              -1.537,
-              0.42,
-              -6.013
-            ],
-            "yaw": 194,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          },
-          {
-            "t": 0.7,
-            "move": "run",
-            "fade": 0.2
-          },
-          {
-            "t": 1.5,
-            "move": "stand",
-            "fade": 0.3
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordSECOND",
+      "id": "wordSecond",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "SECOND",
-        "height": 0.78,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1c6fd0",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#1766cf",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 6,
+        "bevels": 2
       },
-      "position": "0 3.75 -6.6"
+      "position": "0 3.1 -2.9"
     },
     {
-      "id": "hindiSECOND",
-      "build": "glyph",
+      "id": "hindiSecond",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "दूसरा",
         "height": 0.5,
-        "card": "#fff3b0"
+        "ink": "#1766cf"
       },
-      "position": "0 3.12 -6.6",
-      "arrive": "pop"
+      "position": "0 2.73 -2.9"
     },
     {
-      "id": "camelRest",
-      "model": "realcamel",
-      "position": "-1.537 0.42 -6.013",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|WalkCycle",
-            "speed": 1.6
-          },
-          "walk": {
-            "clip": "Armature|WalkCycle",
-            "speed": 1.5
-          },
-          "stand": {
-            "clip": "Armature|Idle_01",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|Idle_01",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.537,
-              0.42,
-              -6.013
-            ],
-            "yaw": 194,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              -1.537,
-              0.42,
-              -6.013
-            ],
-            "yaw": 194,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ]
-      }
-    },
-    {
-      "id": "donkeyUp",
-      "model": "realdonkey",
-      "position": "0.31 -0.32 -9.2",
-      "rotation": "0 0 0",
-      "scale": "1.05 1.05 1.05",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "H_Walk",
-            "speed": 1.7
-          },
-          "walk": {
-            "clip": "H_Walk",
-            "speed": 1.7
-          },
-          "stand": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.31,
-              -0.32,
-              -9.2
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.7,
-            "at": [
-              0.31,
-              -0.32,
-              -9.2
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              0.31,
-              -0.32,
-              -7.6
-            ],
-            "yaw": 0,
-            "stop": true,
-            "arc": 0.4
-          },
-          {
-            "t": 2.5,
-            "at": [
-              0.31,
-              0.1,
-              -6.2
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              0.31,
-              0.1,
-              -6.2
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          },
-          {
-            "t": 0.7,
-            "move": "run",
-            "fade": 0.2
-          },
-          {
-            "t": 1.5,
-            "move": "stand",
-            "fade": 0.3
-          }
-        ],
-        "calls": 4
-      },
-      "sound": "donkey.mp3"
-    },
-    {
-      "id": "wordTHIRD",
+      "id": "wordThird",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "THIRD",
-        "height": 0.78,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#2f8f3a",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#238a3a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 6,
+        "bevels": 2
       },
-      "position": "0 3.75 -6.6"
+      "position": "0 3.1 -2.9",
+      "sound": "donkey.mp3"
     },
     {
-      "id": "hindiTHIRD",
-      "build": "glyph",
+      "id": "hindiThird",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "तीसरा",
         "height": 0.5,
-        "card": "#fff3b0"
+        "ink": "#238a3a"
       },
-      "position": "0 3.12 -6.6",
-      "arrive": "pop"
+      "position": "0 2.73 -2.9"
     },
     {
-      "id": "donkeyRest",
-      "model": "realdonkey",
-      "position": "0.31 0.1 -6.2",
-      "rotation": "0 0 0",
-      "scale": "1.05 1.05 1.05",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "H_Walk",
-            "speed": 1.7
-          },
-          "walk": {
-            "clip": "H_Walk",
-            "speed": 1.7
-          },
-          "stand": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "H_Idle_01",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.31,
-              0.1,
-              -6.2
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              0.31,
-              0.1,
-              -6.2
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ]
-      }
-    },
-    {
-      "id": "goatUp",
-      "model": "realgoat",
-      "position": "2.263 0 -8.924",
-      "rotation": "0 0 0",
-      "scale": "1.2 1.2 1.2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|walk",
-            "speed": 1.6
-          },
-          "walk": {
-            "clip": "Armature|walk",
-            "speed": 1.8
-          },
-          "stand": {
-            "clip": "Armature|idle",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|idle",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              2.263,
-              0,
-              -8.924
-            ],
-            "yaw": -14,
-            "stop": true
-          },
-          {
-            "t": 0.7,
-            "at": [
-              2.263,
-              0,
-              -8.924
-            ],
-            "yaw": -14,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              1.876,
-              0,
-              -7.371
-            ],
-            "yaw": -14,
-            "stop": true,
-            "arc": 0.4
-          },
-          {
-            "t": 2.5,
-            "at": [
-              1.537,
-              0.42,
-              -6.013
-            ],
-            "yaw": -14,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              1.537,
-              0.42,
-              -6.013
-            ],
-            "yaw": -14,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          },
-          {
-            "t": 0.7,
-            "move": "run",
-            "fade": 0.2
-          },
-          {
-            "t": 1.5,
-            "move": "stand",
-            "fade": 0.3
-          }
-        ],
-        "calls": 4
-      },
-      "sound": "goat.mp3"
-    },
-    {
-      "id": "wordFOURTH",
+      "id": "wordFourth",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "FOURTH",
-        "height": 0.78,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#7a3fb0",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#7d3cb5",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 6,
+        "bevels": 2
       },
-      "position": "0 3.75 -6.6"
+      "position": "0 3.1 -2.9",
+      "sound": "goat.mp3"
     },
     {
-      "id": "hindiFOURTH",
-      "build": "glyph",
+      "id": "hindiFourth",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "चौथा",
         "height": 0.5,
-        "card": "#fff3b0"
+        "ink": "#7d3cb5"
       },
-      "position": "0 3.12 -6.6",
-      "arrive": "pop"
+      "position": "0 2.73 -2.9"
     },
     {
-      "id": "goatRest",
-      "model": "realgoat",
-      "position": "1.537 0.42 -6.013",
-      "rotation": "0 0 0",
-      "scale": "1.2 1.2 1.2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Armature|walk",
-            "speed": 1.6
-          },
-          "walk": {
-            "clip": "Armature|walk",
-            "speed": 1.8
-          },
-          "stand": {
-            "clip": "Armature|idle",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Armature|idle",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.537,
-              0.42,
-              -6.013
-            ],
-            "yaw": -14,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              1.537,
-              0.42,
-              -6.013
-            ],
-            "yaw": -14,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ]
-      }
-    },
-    {
-      "id": "duckUp",
-      "model": "realduck",
-      "position": "4.393 0 -8.11",
-      "rotation": "0 0 0",
-      "scale": "2 2 2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "walk",
-            "speed": 1.8
-          },
-          "walk": {
-            "clip": "walk",
-            "speed": 2
-          },
-          "stand": {
-            "clip": "walk",
-            "from": 0,
-            "to": 0
-          },
-          "hop": {
-            "clip": "walk",
-            "speed": 2
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              4.393,
-              0,
-              -8.11
-            ],
-            "yaw": -28,
-            "stop": true
-          },
-          {
-            "t": 0.7,
-            "at": [
-              4.393,
-              0,
-              -8.11
-            ],
-            "yaw": -28,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              3.642,
-              0,
-              -6.697
-            ],
-            "yaw": -28,
-            "stop": true,
-            "arc": 0.4
-          },
-          {
-            "t": 2.5,
-            "at": [
-              2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": -28,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": -28,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          },
-          {
-            "t": 0.7,
-            "move": "run",
-            "fade": 0.2
-          },
-          {
-            "t": 1.5,
-            "move": "stand",
-            "fade": 0.3
-          }
-        ],
-        "calls": 5.2
-      },
-      "sound": "duck.mp3"
-    },
-    {
-      "id": "wordFIFTH",
+      "id": "wordFifth",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "FIFTH",
-        "height": 0.78,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#e25a00",
-        "float": true,
+        "height": 0.34,
+        "depth": 0.05,
+        "drop": 0,
+        "color": "#e2590a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 6,
+        "bevels": 2
       },
-      "position": "0 3.75 -6.6"
+      "position": "0 3.1 -2.9",
+      "sound": "duck.mp3"
     },
     {
-      "id": "hindiFIFTH",
-      "build": "glyph",
+      "id": "hindiFifth",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "पाँचवाँ",
         "height": 0.5,
-        "card": "#fff3b0"
+        "ink": "#e2590a"
       },
-      "position": "0 3.12 -6.6",
-      "arrive": "pop"
+      "position": "0 2.73 -2.9"
     },
     {
-      "id": "horseHop",
-      "model": "realhorse",
-      "position": "-2.985 0.42 -5.461",
-      "rotation": "0 0 0",
-      "scale": "1 1 1",
+      "id": "wordLast",
+      "build": "letter3d",
       "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "Skeleton|Walk",
-            "speed": 1.9
-          },
-          "walk": {
-            "clip": "Skeleton|Walk",
-            "speed": 1.5
-          },
-          "stand": {
-            "clip": "Skeleton|1 Ilde",
-            "speed": 1
-          },
-          "hop": {
-            "clip": "Skeleton|1 Ilde",
-            "speed": 1
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": 28,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              -2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": 28,
-            "stop": true,
-            "arc": 0.35
-          },
-          {
-            "t": 1.6,
-            "at": [
-              -2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": 28,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              -2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": 28,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ]
-      }
+      "castShadow": false,
+      "params": {
+        "char": "LAST",
+        "height": 0.31,
+        "depth": 0.018,
+        "drop": 0,
+        "color": "#e2590a",
+        "float": false,
+        "shadow": false,
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 6,
+        "bevels": 2
+      },
+      "position": "2.3 3.17 -2.9"
     },
     {
-      "id": "duckHop",
-      "model": "realduck",
-      "position": "2.985 0.42 -5.461",
-      "rotation": "0 0 0",
-      "scale": "2 2 2",
+      "id": "hindiLast",
+      "build": "melahindi",
       "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "walk",
-            "speed": 1.8
-          },
-          "walk": {
-            "clip": "walk",
-            "speed": 2
-          },
-          "stand": {
-            "clip": "walk",
-            "from": 0,
-            "to": 0
-          },
-          "hop": {
-            "clip": "walk",
-            "speed": 2
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": -28,
-            "stop": true
-          },
-          {
-            "t": 2.9,
-            "at": [
-              2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": -28,
-            "stop": true,
-            "arc": 0.35
-          },
-          {
-            "t": 3.6,
-            "at": [
-              2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": -28,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": -28,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ]
-      }
+      "castShadow": false,
+      "params": {
+        "char": "आख़िरी",
+        "height": 0.5,
+        "ink": "#e2590a"
+      },
+      "position": "2.3 2.87 -2.9"
     },
     {
       "id": "wordBestFirst",
@@ -2488,28 +284,30 @@
       "castShadow": false,
       "params": {
         "char": "FIRST",
-        "height": 0.66,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#d6332b",
-        "float": true,
+        "height": 0.31,
+        "depth": 0.018,
+        "drop": 0,
+        "color": "#e0322d",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 6,
+        "bevels": 2
       },
-      "position": "-2.9 3.75 -6.6"
+      "position": "-2.528 3.17 -2.9"
     },
     {
       "id": "hindiBestFirst",
-      "build": "glyph",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "पहला",
         "height": 0.5,
-        "card": "#fff3b0"
+        "ink": "#e0322d"
       },
-      "position": "-2.9 3.12 -6.6",
-      "arrive": "pop"
+      "position": "-2.528 2.87 -2.9"
     },
     {
       "id": "wordBestLast",
@@ -2518,28 +316,30 @@
       "castShadow": false,
       "params": {
         "char": "LAST",
-        "height": 0.66,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#e25a00",
-        "float": true,
+        "height": 0.31,
+        "depth": 0.018,
+        "drop": 0,
+        "color": "#e2590a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 6,
+        "bevels": 2
       },
-      "position": "2.9 3.75 -6.6"
+      "position": "2.528 3.17 -2.9"
     },
     {
       "id": "hindiBestLast",
-      "build": "glyph",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "आख़िरी",
         "height": 0.5,
-        "card": "#fff3b0"
+        "ink": "#e2590a"
       },
-      "position": "2.9 3.12 -6.6",
-      "arrive": "pop"
+      "position": "2.528 2.87 -2.9"
     },
     {
       "id": "wordAll1",
@@ -2548,30 +348,30 @@
       "castShadow": false,
       "params": {
         "char": "FIRST",
-        "height": 0.3,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#d6332b",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#e0322d",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 4,
+        "bevels": 1
       },
-      "position": "-2.985 3 -5.461",
-      "rotation": "0 28 0"
+      "position": "-2.528 3.24 -2.9"
     },
     {
       "id": "hindiAll1",
-      "build": "glyph",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "पहला",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.4,
+        "ink": "#e0322d"
       },
-      "position": "-2.985 3.42 -5.461",
-      "arrive": "pop",
-      "rotation": "0 28 0"
+      "position": "-2.528 2.97 -2.9"
     },
     {
       "id": "wordAll2",
@@ -2580,30 +380,30 @@
       "castShadow": false,
       "params": {
         "char": "SECOND",
-        "height": 0.2,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#1c6fd0",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#1766cf",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 4,
+        "bevels": 1
       },
-      "position": "-1.537 3 -6.013",
-      "rotation": "0 14 0"
+      "position": "-1.264 3.24 -2.9"
     },
     {
       "id": "hindiAll2",
-      "build": "glyph",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "दूसरा",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.4,
+        "ink": "#1766cf"
       },
-      "position": "-1.537 3.42 -6.013",
-      "arrive": "pop",
-      "rotation": "0 14 0"
+      "position": "-1.264 2.97 -2.9"
     },
     {
       "id": "wordAll3",
@@ -2612,30 +412,30 @@
       "castShadow": false,
       "params": {
         "char": "THIRD",
-        "height": 0.27,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#2f8f3a",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#238a3a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 4,
+        "bevels": 1
       },
-      "position": "0 3 -6.2",
-      "rotation": "0 0 0"
+      "position": "0 3.24 -2.9"
     },
     {
       "id": "hindiAll3",
-      "build": "glyph",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "तीसरा",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.4,
+        "ink": "#238a3a"
       },
-      "position": "0 3.42 -6.2",
-      "arrive": "pop",
-      "rotation": "0 0 0"
+      "position": "0 2.97 -2.9"
     },
     {
       "id": "wordAll4",
@@ -2644,30 +444,30 @@
       "castShadow": false,
       "params": {
         "char": "FOURTH",
-        "height": 0.2,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#7a3fb0",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#7d3cb5",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 4,
+        "bevels": 1
       },
-      "position": "1.537 3 -6.013",
-      "rotation": "0 -14 0"
+      "position": "1.264 3.24 -2.9"
     },
     {
       "id": "hindiAll4",
-      "build": "glyph",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "चौथा",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.4,
+        "ink": "#7d3cb5"
       },
-      "position": "1.537 3.42 -6.013",
-      "arrive": "pop",
-      "rotation": "0 -14 0"
+      "position": "1.264 2.97 -2.9"
     },
     {
       "id": "wordAll5",
@@ -2676,87 +476,30 @@
       "castShadow": false,
       "params": {
         "char": "FIFTH",
-        "height": 0.3,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#e25a00",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.014,
+        "drop": 0,
+        "color": "#e2590a",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "halo": 0,
+        "spacing": 0.07,
+        "curves": 4,
+        "bevels": 1
       },
-      "position": "2.985 3 -5.461",
-      "rotation": "0 -28 0"
+      "position": "2.528 3.24 -2.9"
     },
     {
       "id": "hindiAll5",
-      "build": "glyph",
+      "build": "melahindi",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "पाँचवाँ",
-        "height": 0.3,
-        "card": "#fff3b0"
+        "height": 0.4,
+        "ink": "#e2590a"
       },
-      "position": "2.985 3.42 -5.461",
-      "arrive": "pop",
-      "rotation": "0 -28 0"
-    },
-    {
-      "id": "duckRest",
-      "model": "realduck",
-      "position": "2.985 0.42 -5.461",
-      "rotation": "0 0 0",
-      "scale": "2 2 2",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "run": {
-            "clip": "walk",
-            "speed": 1.8
-          },
-          "walk": {
-            "clip": "walk",
-            "speed": 2
-          },
-          "stand": {
-            "clip": "walk",
-            "from": 0,
-            "to": 0
-          },
-          "hop": {
-            "clip": "walk",
-            "speed": 2
-          }
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": -28,
-            "stop": true
-          },
-          {
-            "t": 40,
-            "at": [
-              2.985,
-              0.42,
-              -5.461
-            ],
-            "yaw": -28,
-            "stop": true
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ]
-      }
+      "position": "2.528 2.97 -2.9"
     }
   ],
   "steps": [
@@ -2770,21 +513,7 @@
       },
       "audio": "math-lkg-ordinal-numbers-s01.mp3",
       "show": [
-        "stand1",
-        "stand2",
-        "stand3",
-        "stand4",
-        "stand5",
-        "standNumber1",
-        "standNumber2",
-        "standNumber3",
-        "standNumber4",
-        "standNumber5",
-        "horseStart",
-        "camelStart",
-        "donkeyStart",
-        "goatStart",
-        "duckStart",
+        "race",
         "wordRace",
         "hindiRace"
       ]
@@ -2799,21 +528,7 @@
       },
       "audio": "math-lkg-ordinal-numbers-s02.mp3",
       "show": [
-        "stand1",
-        "stand2",
-        "stand3",
-        "stand4",
-        "stand5",
-        "standNumber1",
-        "standNumber2",
-        "standNumber3",
-        "standNumber4",
-        "standNumber5",
-        "horseGo",
-        "camelGo",
-        "donkeyGo",
-        "goatGo",
-        "duckGo",
+        "race",
         "wordGo",
         "hindiGo"
       ]
@@ -2828,23 +543,9 @@
       },
       "audio": "math-lkg-ordinal-numbers-s03.mp3",
       "show": [
-        "stand1",
-        "stand2",
-        "stand3",
-        "stand4",
-        "stand5",
-        "standNumber1",
-        "standNumber2",
-        "standNumber3",
-        "standNumber4",
-        "standNumber5",
-        "horseUp",
-        "camelWait",
-        "donkeyWait",
-        "goatWait",
-        "duckWait",
-        "wordFIRST",
-        "hindiFIRST"
+        "race",
+        "wordFirst",
+        "hindiFirst"
       ]
     },
     {
@@ -2857,23 +558,9 @@
       },
       "audio": "math-lkg-ordinal-numbers-s04.mp3",
       "show": [
-        "stand1",
-        "stand2",
-        "stand3",
-        "stand4",
-        "stand5",
-        "standNumber1",
-        "standNumber2",
-        "standNumber3",
-        "standNumber4",
-        "standNumber5",
-        "horseRest",
-        "camelUp",
-        "donkeyWait",
-        "goatWait",
-        "duckWait",
-        "wordSECOND",
-        "hindiSECOND"
+        "race",
+        "wordSecond",
+        "hindiSecond"
       ]
     },
     {
@@ -2886,23 +573,9 @@
       },
       "audio": "math-lkg-ordinal-numbers-s05.mp3",
       "show": [
-        "stand1",
-        "stand2",
-        "stand3",
-        "stand4",
-        "stand5",
-        "standNumber1",
-        "standNumber2",
-        "standNumber3",
-        "standNumber4",
-        "standNumber5",
-        "horseRest",
-        "camelRest",
-        "donkeyUp",
-        "goatWait",
-        "duckWait",
-        "wordTHIRD",
-        "hindiTHIRD"
+        "race",
+        "wordThird",
+        "hindiThird"
       ]
     },
     {
@@ -2915,23 +588,9 @@
       },
       "audio": "math-lkg-ordinal-numbers-s06.mp3",
       "show": [
-        "stand1",
-        "stand2",
-        "stand3",
-        "stand4",
-        "stand5",
-        "standNumber1",
-        "standNumber2",
-        "standNumber3",
-        "standNumber4",
-        "standNumber5",
-        "horseRest",
-        "camelRest",
-        "donkeyRest",
-        "goatUp",
-        "duckWait",
-        "wordFOURTH",
-        "hindiFOURTH"
+        "race",
+        "wordFourth",
+        "hindiFourth"
       ]
     },
     {
@@ -2944,23 +603,11 @@
       },
       "audio": "math-lkg-ordinal-numbers-s07.mp3",
       "show": [
-        "stand1",
-        "stand2",
-        "stand3",
-        "stand4",
-        "stand5",
-        "standNumber1",
-        "standNumber2",
-        "standNumber3",
-        "standNumber4",
-        "standNumber5",
-        "horseRest",
-        "camelRest",
-        "donkeyRest",
-        "goatRest",
-        "duckUp",
-        "wordFIFTH",
-        "hindiFIFTH"
+        "race",
+        "wordFifth",
+        "hindiFifth",
+        "wordLast",
+        "hindiLast"
       ]
     },
     {
@@ -2973,21 +620,7 @@
       },
       "audio": "math-lkg-ordinal-numbers-s08.mp3",
       "show": [
-        "stand1",
-        "stand2",
-        "stand3",
-        "stand4",
-        "stand5",
-        "standNumber1",
-        "standNumber2",
-        "standNumber3",
-        "standNumber4",
-        "standNumber5",
-        "horseHop",
-        "camelRest",
-        "donkeyRest",
-        "goatRest",
-        "duckHop",
+        "race",
         "wordBestFirst",
         "hindiBestFirst",
         "wordBestLast",
@@ -3004,21 +637,7 @@
       },
       "audio": "math-lkg-ordinal-numbers-s09.mp3",
       "show": [
-        "stand1",
-        "stand2",
-        "stand3",
-        "stand4",
-        "stand5",
-        "standNumber1",
-        "standNumber2",
-        "standNumber3",
-        "standNumber4",
-        "standNumber5",
-        "horseRest",
-        "camelRest",
-        "donkeyRest",
-        "goatRest",
-        "duckRest",
+        "race",
         "wordAll1",
         "hindiAll1",
         "wordAll2",
