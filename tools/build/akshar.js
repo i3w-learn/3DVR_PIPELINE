@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Lay the Hindi word lessons of three and of four letters out on the letter beach.
+ * Lay the Hindi word lesson of four letters out on the letter beach.
  *
- *   node tools/build/akshar.js     rewrites app/lessons/hin-ukg-teen-akshar.json
- *                                  and hin-ukg-char-akshar.json
+ *   node tools/build/akshar.js     rewrites app/lessons/hin-ukg-char-akshar.json
  *
- * (The words of two letters, hin-ukg-do-akshar, are no longer made here: they
- * have a page and a show of their own, tools/build/doakshar.js.)
+ * (The words of two letters, hin-ukg-do-akshar, and of three letters,
+ * hin-ukg-teen-akshar, are no longer made here: each has a page and a show
+ * of its own, tools/build/doakshar.js and tools/build/teenakshar.js.)
  *
  * The beach is where letters live (app/stages/beach.json): a letter hangs in
  * the sky and the thing it stands for arrives on the sand. A word is the next
@@ -96,31 +96,10 @@ const BEHIND = 0.012;
  * a "together" step has the slide, the thing arriving and the longer sentence.
  */
 const LENGTH = {
-  'hin-ukg-teen-akshar': { hello: 7000, look: 6500, together: 8000 },
   'hin-ukg-char-akshar': { hello: 7000, look: 7000, together: 8500 },
 };
 
 const LESSONS = {
-  'hin-ukg-teen-akshar': {
-    next: 'hin-ukg-char-akshar',
-    hello: { en: 'Hello kids! Let us make words with three letters.', hi: 'नमस्ते बच्चो! चलो, तीन अक्षरों से शब्द बनाएँ।' },
-    title: { number: '3', hindi: 'तीन अक्षर के शब्द' },
-    letters: { tall: 1.55, apart: 1.0 },
-    words: [
-      { word: 'कमल', look: { en: 'Look: क, म, ल.', hi: 'देखो — क और म और ल।' }, together: { en: 'Together they make कमल — a lotus.', hi: 'मिलकर बनता है — कमल। कमल का मतलब a lotus।' }, thing: 'lotus' },
-      { word: 'नमक', look: { en: 'Look: न, म, क.', hi: 'देखो — न और म और क।' }, together: { en: 'Together they make नमक — salt.', hi: 'मिलकर बनता है — नमक। नमक का मतलब salt।' }, thing: 'salt' },
-      { word: 'बतख', look: { en: 'Look: ब, त, ख.', hi: 'देखो — ब और त और ख।' }, together: { en: 'Together they make बतख — a duck.', hi: 'मिलकर बनता है — बतख। बतख का मतलब a duck।' }, thing: 'duck' },
-      { word: 'मगर', look: { en: 'Look: म, ग, र.', hi: 'देखो — म और ग और र।' }, together: { en: 'Together they make मगर — a crocodile.', hi: 'मिलकर बनता है — मगर। मगर का मतलब a crocodile।' }, thing: 'crocodile' },
-      { word: 'शहद', look: { en: 'Look: श, ह, द.', hi: 'देखो — श और ह और द।' }, together: { en: 'Together they make शहद — honey.', hi: 'मिलकर बनता है — शहद। शहद का मतलब honey।' }, thing: 'honey' },
-      { word: 'भवन', look: { en: 'Look: भ, व, न.', hi: 'देखो — भ और व और न।' }, together: { en: 'Together they make भवन — a building.', hi: 'मिलकर बनता है — भवन। भवन का मतलब a building।' }, thing: 'building' },
-    ],
-    notes:
-      'Hindi words of three letters, with no matra, on the letter beach. "Hello kids!" first, under a big 3. Then each word in two steps: its three letters drop out of the sky one after another and stand apart ' +
-      '("Look: क, म, ल."), then the same three slide together until their top lines join into the word, and the real thing arrives on the sand under it: a lotus, a salt pot, a duck, a crocodile, a pot of honey, a building. ' +
-      'बतख and शहद stand where सरल (easy) and चमक (a shine) used to, which cannot be shown; and मगर, the everyday word for a crocodile, where मकर was. ' +
-      'Runs on into the words of four letters. Words and layout both come from tools/build/akshar.js: change them there.',
-  },
-
   'hin-ukg-char-akshar': {
     hello: { en: 'Hello kids! Let us make words with four letters.', hi: 'नमस्ते बच्चो! चलो, चार अक्षरों से शब्द बनाएँ।' },
     title: { number: '4', hindi: 'चार अक्षर के शब्द' },

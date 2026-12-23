@@ -212,3 +212,4 @@ import './vakyanatak.js';
 import './sightplay.js';
 import './whosays.js';
 import './prateek.js';
+import './wordjoin.js';
