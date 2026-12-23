@@ -55,6 +55,7 @@ import './aksharmel.js';
 import './measure.js';
 import './meteors.js';
 import './music.js';
+import './namelife.js';
 import './numberland.js';
 import './tens.js';
 import './pairs.js';
