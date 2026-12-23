@@ -1,17 +1,68 @@
 {
   "id": "math-ukg-add-single",
   "template": "count",
-  "stage": "numberland",
+  "stage": "sumstudio",
   "next": "math-ukg-sub-single",
-  "notes": "Adding, on the counting board in number land. \"Hello kids!\" first, with ADD, a plus sign and the Hindi word on the left. Then three sums of three steps each (2 + 3 in balloons, 4 + 1 in oranges, 3 + 4 in apples). \"Count these first — 2.\" stands the first number along the top row of boxes, each box lit blue with its count, and writes a blue 2 on the left. \"Now count these — 3.\" stands the second number along the bottom row, lit purple and counted from one, and writes \"+ 3\" under the 2 in purple. \"2 and 3 together make 5.\" lights every box green and counts straight through, the top row and then the bottom, draws the line under the sum and writes \"= 5\" in green. The sum on the left is written as in a copybook, one number under the other, and grows a line as each line is said. A plain cover lies over the board's own box numbers, because the bottom row is counted from one. It runs on into taking away (math-ukg-sub-single). Words and layout both come from tools/build/addsingle.js and tools/lib/sums.js: change them there.",
+  "budget": {
+    "triangles": 190000,
+    "why": "The checker adds up every object of every step as if all were shown at once, and each a second time for its shadow. A thing here is in the lesson two or three times over: standing in the middle, moving over to make room, hopping when the sum is done. A step begins its seconds at nothing, so a thing that moves in one step and stands in the next has to be two objects, and they are never shown together. The most a step really shows is seven apples: about 44,000 triangles, shadows counted. It comes to more than the standard budget only on paper."
+  },
+  "notes": "Adding, with real things on a table of light wood in a room of one colour (tools/lib/sums.js). \"Hello kids!\" first, with ADD, a plus sign and the Hindi word over the table, and one of each thing the lesson counts standing on it. Then three sums of three steps each (2 + 3 in balloons, 4 + 1 in teddy bears, 3 + 4 in apples). \"Count these first — 2.\" stands the first number in the middle of the table, each thing in front of a solid sky-blue card with its count, and writes a blue 2 over them. \"Now count these — 3.\" moves them over to the left and drops the second number in beside them on lilac cards counted from one, with a plus sign standing between the two lots; the 2 moves over and \"+ 3\" is written beside it. \"2 and 3 together make 5.\" turns every card mint green and counts the row straight through; \"2 + 3\" moves over, \"= 5\" is written in green, and the things hop one after another. What is on the table and what is written over it are in the middle of the picture at every moment. A balloon floats on a short string. It runs on into taking away (math-ukg-sub-single). Words and layout both come from tools/build/addsingle.js and tools/lib/sums.js: change them there.",
   "objects": [
     {
-      "id": "cover",
-      "build": "boxcover",
+      "id": "table",
+      "build": "sumtable",
+      "contact": false,
+      "params": {
+        "width": 4.75,
+        "depth": 1.15,
+        "top": 0.95
+      },
+      "position": "0 0 -3"
+    },
+    {
+      "id": "still1String",
+      "build": "balloonstrings",
       "contact": false,
       "castShadow": false,
-      "params": {},
-      "position": "0 0 -6"
+      "params": {
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
+      },
+      "position": "-1 0.95 -2.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "still1",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "-1 1.12 -2.78",
+      "scale": "1.4 1.4 1.4",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
+      },
+      "ring": 0.22
+    },
+    {
+      "id": "still2",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "0 0.95 -2.78",
+      "scale": "2 2 2",
+      "ring": 0.28
+    },
+    {
+      "id": "still3",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "1 0.95 -2.78",
+      "scale": "7.5 7.5 7.5",
+      "ring": 0.3
     },
     {
       "id": "title1",
@@ -20,15 +71,15 @@
       "castShadow": false,
       "params": {
         "char": "ADD",
-        "height": 0.6,
-        "depth": 0.17,
+        "height": 0.56,
+        "depth": 0.16,
         "drop": 3,
         "color": "#1557d6",
         "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-2.44 2.5 -5.75"
+      "position": "0 2.25 -3.14"
     },
     {
       "id": "titleSign",
@@ -37,11 +88,11 @@
       "castShadow": false,
       "params": {
         "sign": "plus",
-        "size": 0.62,
+        "size": 0.34,
         "color": "#7b2fbe",
-        "depth": 0.16
+        "depth": 0.12
       },
-      "position": "-2.44 1.6 -5.7",
+      "position": "-0.6 1.93 -3.14",
       "arrive": "pop"
     },
     {
@@ -52,625 +103,7030 @@
       "params": {
         "char": "जोड़",
         "height": 0.36,
-        "card": "#fff3b0"
+        "card": "#ffedb8"
       },
-      "position": "-2.465 0.66 -5.88",
+      "position": "0.38 1.75 -3.14",
       "arrive": "pop"
     },
     {
-      "id": "balloon1",
-      "model": "realredballoon",
-      "position": "-0.54 1.95 -5.67",
-      "scale": "2.05 2.05 2.05",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
+      "id": "sum2plus3p0Alone",
+      "build": "letter3d",
+      "params": {
+        "char": "2",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
       },
-      "ring": 0.3
+      "contact": false,
+      "castShadow": false,
+      "position": "0 2.134 -3.14"
     },
     {
-      "id": "balloon2",
-      "model": "realredballoon",
-      "position": "0.41 1.95 -5.67",
-      "scale": "2.05 2.05 2.05",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.3
-    },
-    {
-      "id": "balloon6",
-      "model": "realredballoon",
-      "position": "-0.54 0.65 -5.67",
-      "scale": "2.05 2.05 2.05",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.3
-    },
-    {
-      "id": "balloon7",
-      "model": "realredballoon",
-      "position": "0.41 0.65 -5.67",
-      "scale": "2.05 2.05 2.05",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.3
-    },
-    {
-      "id": "balloon8",
-      "model": "realredballoon",
-      "position": "1.36 0.65 -5.67",
-      "scale": "2.05 2.05 2.05",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.3
-    },
-    {
-      "id": "litFirst1n1",
-      "build": "countlit",
+      "id": "cardFirst1of5g2n1Alone",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 1,
-        "color": "#1557d6"
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
       },
-      "position": "-0.54 2.55 -5.988",
+      "position": "-0.423 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "litFirst2n2",
-      "build": "countlit",
+      "id": "cardFirst2of5g2n2Alone",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 2,
-        "color": "#1557d6"
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
       },
-      "position": "0.41 2.55 -5.988",
+      "position": "0.423 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "line1Ones2",
-      "build": "letter3d",
+      "id": "balloon1of5g2Alone",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "-0.38 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
+      },
+      "ring": 0.23,
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "balloon1of5g2AloneString",
+      "build": "balloonstrings",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "2",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
       },
-      "position": "-2.065 2.56 -5.7"
+      "position": "-0.38 0.95 -2.78",
+      "arrive": "pop"
     },
     {
-      "id": "line2plus",
+      "id": "balloon2of5g2Alone",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "0.38 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
+      },
+      "ring": 0.23,
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "balloon2of5g2AloneString",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
+      },
+      "position": "0.38 0.95 -2.78",
+      "arrive": "pop"
+    },
+    {
+      "id": "sum2plus3p0Of3At19",
+      "build": "letter3d",
+      "params": {
+        "char": "2",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.791 2.134 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              0,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.791,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.791,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum2plus3p1Of3At19",
+      "build": "sumsign",
+      "params": {
+        "sign": "plus",
+        "size": 0.392,
+        "color": "#7b2fbe",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0 2.484 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.1,
+            "at": [
+              0,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.24,
+            "at": [
+              0,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum2plus3p2Of3At19",
+      "build": "letter3d",
+      "params": {
+        "char": "3",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0.791 2.134 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.791,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.92,
+            "at": [
+              0.791,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.12,
+            "at": [
+              0.791,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.26,
+            "at": [
+              0.791,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.791,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardFirst1of5g2n1Slide",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
+      },
+      "position": "-1.905 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.423,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -0.423,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardFirst2of5g2n2Slide",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
+      },
+      "position": "-1.058 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.423,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0.423,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -1.058,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.058,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon1of5g2Slide",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "-1.71 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
+      },
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.38,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -0.38,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon1of5g2SlideString",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
+      },
+      "position": "-1.71 0.95 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.38,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -0.38,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon2of5g2Slide",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "-0.95 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
+      },
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.38,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0.38,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon2of5g2SlideString",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
+      },
+      "position": "-0.95 0.95 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.38,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0.38,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "between5g2At8",
       "build": "sumsign",
       "contact": false,
       "castShadow": false,
       "params": {
         "sign": "plus",
-        "size": 0.36,
+        "size": 0.3,
         "color": "#7b2fbe",
-        "depth": 0.1
+        "depth": 0.07
       },
-      "position": "-2.905 2.03 -5.7",
-      "arrive": "pop"
+      "position": "-0.38 1.397 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.38,
+              1.397,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.38,
+              1.397,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1,
+            "at": [
+              -0.38,
+              1.397,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 1.14,
+            "at": [
+              -0.38,
+              1.397,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.38,
+              1.397,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
-      "id": "line2Ones3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "3",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#7b2fbe",
-        "float": false,
-        "shadow": false
-      },
-      "position": "-2.065 1.7 -5.7"
-    },
-    {
-      "id": "litSecond6n1",
-      "build": "countlit",
+      "id": "cardSecond3of5g2n1Late",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 1,
-        "color": "#7b2fbe"
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
       },
-      "position": "-0.54 1.25 -5.988",
-      "arrive": "pop"
+      "position": "0.212 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.212,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.2,
+            "at": [
+              0.212,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.4,
+            "at": [
+              0.212,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 1.54,
+            "at": [
+              0.212,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.212,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
-      "id": "litSecond7n2",
-      "build": "countlit",
+      "id": "cardSecond4of5g2n2Late",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 2,
-        "color": "#7b2fbe"
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
       },
-      "position": "0.41 1.25 -5.988",
-      "arrive": "pop"
+      "position": "1.058 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.058,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.36,
+            "at": [
+              1.058,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.56,
+            "at": [
+              1.058,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 1.7,
+            "at": [
+              1.058,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.058,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
-      "id": "litSecond8n3",
-      "build": "countlit",
+      "id": "cardSecond5of5g2n3Late",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 3,
-        "color": "#7b2fbe"
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
       },
-      "position": "1.36 1.25 -5.988",
-      "arrive": "pop"
+      "position": "1.905 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.52,
+            "at": [
+              1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.72,
+            "at": [
+              1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 1.86,
+            "at": [
+              1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
-      "id": "rule",
-      "build": "sumsign",
+      "id": "balloon3of5g2Drop",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "0.19 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
+      },
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.19,
+              1.67,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.19,
+              1.67,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 0.96,
+            "at": [
+              0.19,
+              1.67,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.32,
+            "at": [
+              0.19,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.48,
+            "at": [
+              0.19,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.19,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon3of5g2DropString",
+      "build": "balloonstrings",
       "contact": false,
       "castShadow": false,
       "params": {
-        "sign": "line",
-        "size": 1.5,
-        "weight": 0.03,
-        "color": "#3a3f55",
-        "depth": 0.06
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
       },
-      "position": "-2.465 1.53 -5.76",
-      "arrive": "pop"
+      "position": "0.19 0.95 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.19,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.19,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 0.96,
+            "at": [
+              0.19,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.32,
+            "at": [
+              0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.48,
+            "at": [
+              0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
-      "id": "line3equals",
-      "build": "sumsign",
+      "id": "balloon4of5g2Drop",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "0.95 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
+      },
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.95,
+              1.67,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 1.06,
+            "at": [
+              0.95,
+              1.67,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 1.12,
+            "at": [
+              0.95,
+              1.67,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.48,
+            "at": [
+              0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.64,
+            "at": [
+              0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon4of5g2DropString",
+      "build": "balloonstrings",
       "contact": false,
       "castShadow": false,
+      "params": {
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
+      },
+      "position": "0.95 0.95 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.95,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.06,
+            "at": [
+              0.95,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.12,
+            "at": [
+              0.95,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.48,
+            "at": [
+              0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.64,
+            "at": [
+              0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon5of5g2Drop",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "1.71 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
+      },
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.71,
+              1.67,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 1.22,
+            "at": [
+              1.71,
+              1.67,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 1.28,
+            "at": [
+              1.71,
+              1.67,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.64,
+            "at": [
+              1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.8,
+            "at": [
+              1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon5of5g2DropString",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
+      },
+      "position": "1.71 0.95 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.71,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.22,
+            "at": [
+              1.71,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.28,
+            "at": [
+              1.71,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.64,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 1.8,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum2plus3p0Of5At21",
+      "build": "letter3d",
+      "params": {
+        "char": "2",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.581 2.134 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.791,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              -0.791,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.581,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.581,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum2plus3p1Of5At21",
+      "build": "sumsign",
+      "params": {
+        "sign": "plus",
+        "size": 0.392,
+        "color": "#7b2fbe",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.791 2.484 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -0.791,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.791,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum2plus3p2Of5At21",
+      "build": "letter3d",
+      "params": {
+        "char": "3",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0 2.134 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.791,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0.791,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              0,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum2plus3p3Of5At21",
+      "build": "sumsign",
       "params": {
         "sign": "equals",
-        "size": 0.36,
+        "size": 0.392,
         "color": "#0f8a32",
         "depth": 0.1
       },
-      "position": "-2.905 1.03 -5.7",
-      "arrive": "pop"
-    },
-    {
-      "id": "line3Ones5",
-      "build": "letter3d",
       "contact": false,
       "castShadow": false,
-      "params": {
-        "char": "5",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#0f8a32",
-        "float": false,
-        "shadow": false
-      },
-      "position": "-2.065 0.7 -5.7"
+      "position": "0.791 2.484 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.791,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.1,
+            "at": [
+              0.791,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.791,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.44,
+            "at": [
+              0.791,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.791,
+              2.484,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
-      "id": "litAnswer1n1",
-      "build": "countlit",
+      "id": "sum2plus3p4Of5At21",
+      "build": "letter3d",
+      "params": {
+        "char": "5",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "1.581 2.134 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.581,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.12,
+            "at": [
+              1.581,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.32,
+            "at": [
+              1.581,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.46,
+            "at": [
+              1.581,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.581,
+              2.134,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardAnswer1of5g2n1",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 1,
-        "color": "#0f8a32"
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
       },
-      "position": "-0.54 2.55 -5.988",
+      "position": "-1.905 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "litAnswer2n2",
-      "build": "countlit",
+      "id": "cardAnswer2of5g2n2",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 2,
-        "color": "#0f8a32"
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
       },
-      "position": "0.41 2.55 -5.988",
+      "position": "-1.058 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "litAnswer6n3",
-      "build": "countlit",
+      "id": "cardAnswer3of5g2n3",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 3,
-        "color": "#0f8a32"
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
       },
-      "position": "-0.54 1.25 -5.988",
+      "position": "0.212 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "litAnswer7n4",
-      "build": "countlit",
+      "id": "cardAnswer4of5g2n4",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 4,
-        "color": "#0f8a32"
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
       },
-      "position": "0.41 1.25 -5.988",
+      "position": "1.058 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "litAnswer8n5",
-      "build": "countlit",
+      "id": "cardAnswer5of5g2n5",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 5,
-        "color": "#0f8a32"
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.7,
+        "height": 1.064,
+        "tab": 0.289,
+        "lean": 0
       },
-      "position": "1.36 1.25 -5.988",
+      "position": "1.905 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "orange1",
-      "model": "realorange",
-      "position": "-0.54 1.95 -5.67",
-      "scale": "6.5 6.5 6.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
+      "id": "balloon1of5g2Hop270",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "-1.71 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
       },
-      "ring": 0.33
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.56,
+            "at": [
+              -1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.7,
+            "at": [
+              -1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.1,
+            "at": [
+              -1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.24,
+            "at": [
+              -1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
     },
     {
-      "id": "orange2",
-      "model": "realorange",
-      "position": "0.41 1.95 -5.67",
-      "scale": "6.5 6.5 6.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
+      "id": "balloon1of5g2Hop270String",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
       },
-      "ring": 0.33
+      "position": "-1.71 0.95 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.56,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.7,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 3.1,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.24,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "orange3",
-      "model": "realorange",
-      "position": "1.36 1.95 -5.67",
-      "scale": "6.5 6.5 6.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
+      "id": "balloon2of5g2Hop290",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "-0.95 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
       },
-      "ring": 0.33
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.76,
+            "at": [
+              -0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.3,
+            "at": [
+              -0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.44,
+            "at": [
+              -0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
     },
     {
-      "id": "orange4",
-      "model": "realorange",
-      "position": "2.31 1.95 -5.67",
-      "scale": "6.5 6.5 6.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
+      "id": "balloon2of5g2Hop290String",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
       },
-      "ring": 0.33
+      "position": "-0.95 0.95 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.76,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 3.3,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.44,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "orange6",
-      "model": "realorange",
-      "position": "-0.54 0.65 -5.67",
-      "scale": "6.5 6.5 6.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
+      "id": "balloon3of5g2Hop310",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "0.19 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
       },
-      "ring": 0.33
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.19,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.96,
+            "at": [
+              0.19,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.1,
+            "at": [
+              0.19,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.19,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.64,
+            "at": [
+              0.19,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.19,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
     },
     {
-      "id": "litFirst3n3",
-      "build": "countlit",
+      "id": "balloon3of5g2Hop310String",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
+      },
+      "position": "0.19 0.95 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.96,
+            "at": [
+              0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.1,
+            "at": [
+              0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.64,
+            "at": [
+              0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon4of5g2Hop330",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "0.95 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
+      },
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.16,
+            "at": [
+              0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.3,
+            "at": [
+              0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.7,
+            "at": [
+              0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.84,
+            "at": [
+              0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.95,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon4of5g2Hop330String",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
+      },
+      "position": "0.95 0.95 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.16,
+            "at": [
+              0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.3,
+            "at": [
+              0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 3.7,
+            "at": [
+              0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.84,
+            "at": [
+              0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon5of5g2Hop350",
+      "model": "realredballoonlight",
+      "contact": false,
+      "position": "1.71 1.12 -2.78",
+      "scale": "1.5 1.5 1.5",
+      "hover": {
+        "bob": 0.022,
+        "drift": 0.012,
+        "period": 3.011,
+        "beats": 0
+      },
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.36,
+            "at": [
+              1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.5,
+            "at": [
+              1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.9,
+            "at": [
+              1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 4.04,
+            "at": [
+              1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.71,
+              1.12,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "balloon5of5g2Hop350String",
+      "build": "balloonstrings",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "ends": "0 0.22 0",
+        "radius": 0.008,
+        "bow": 0.03,
+        "color": "#8c7b6a"
+      },
+      "position": "1.71 0.95 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.36,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 3.5,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "arc": 0.2
+          },
+          {
+            "t": 3.9,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 4.04,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "between5g2",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "plus",
+        "size": 0.3,
+        "color": "#7b2fbe",
+        "depth": 0.07
+      },
+      "position": "-0.38 1.397 -2.78"
+    },
+    {
+      "id": "sum4plus1p0Alone",
+      "build": "letter3d",
+      "params": {
+        "char": "4",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0 2.022 -3.14"
+    },
+    {
+      "id": "cardFirst1of5g4n1Alone",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-1.27 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardFirst2of5g4n2Alone",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-0.423 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardFirst3of5g4n3Alone",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 3,
-        "color": "#1557d6"
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
       },
-      "position": "1.36 2.55 -5.988",
+      "position": "0.423 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "litFirst4n4",
-      "build": "countlit",
+      "id": "cardFirst4of5g4n4Alone",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 4,
-        "color": "#1557d6"
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
       },
-      "position": "2.31 2.55 -5.988",
+      "position": "1.27 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "line1Ones4",
-      "build": "letter3d",
+      "id": "teddy1of5g4Alone",
+      "model": "realteddylight",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "4",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false
-      },
-      "position": "-2.065 2.56 -5.7"
+      "position": "-1.14 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "ring": 0.26,
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      }
     },
     {
-      "id": "line2Ones1",
+      "id": "teddy2of5g4Alone",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "-0.38 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "ring": 0.26,
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "teddy3of5g4Alone",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "0.38 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "ring": 0.26,
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "teddy4of5g4Alone",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "1.14 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "ring": 0.26,
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "sum4plus1p0Of3At19",
       "build": "letter3d",
+      "params": {
+        "char": "4",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
       "contact": false,
       "castShadow": false,
+      "position": "-0.791 2.022 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              0,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.791,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.791,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum4plus1p1Of3At19",
+      "build": "sumsign",
+      "params": {
+        "sign": "plus",
+        "size": 0.392,
+        "color": "#7b2fbe",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0 2.372 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.1,
+            "at": [
+              0,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.24,
+            "at": [
+              0,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum4plus1p2Of3At19",
+      "build": "letter3d",
       "params": {
         "char": "1",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
         "color": "#7b2fbe",
         "float": false,
-        "shadow": false
+        "shadow": false,
+        "spacing": 0.03
       },
-      "position": "-2.065 1.7 -5.7"
+      "contact": false,
+      "castShadow": false,
+      "position": "0.791 2.022 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.791,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.92,
+            "at": [
+              0.791,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.12,
+            "at": [
+              0.791,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.26,
+            "at": [
+              0.791,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.791,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
-      "id": "litAnswer3n3",
-      "build": "countlit",
+      "id": "cardFirst1of5g4n1Slide",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-1.905 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.27,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -1.27,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardFirst2of5g4n2Slide",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-1.058 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.423,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -0.423,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -1.058,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.058,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardFirst3of5g4n3Slide",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 3,
-        "color": "#0f8a32"
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
       },
-      "position": "1.36 2.55 -5.988",
-      "arrive": "pop"
+      "position": "-0.212 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.423,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0.423,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.212,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.212,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "litAnswer4n4",
-      "build": "countlit",
+      "id": "cardFirst4of5g4n4Slide",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 4,
-        "color": "#0f8a32"
-      },
-      "position": "2.31 2.55 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "litAnswer6n5",
-      "build": "countlit",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 5,
-        "color": "#0f8a32"
-      },
-      "position": "-0.54 1.25 -5.988",
-      "arrive": "pop"
-    },
-    {
-      "id": "apple1",
-      "model": "realapple",
-      "position": "-0.54 1.95 -5.67",
-      "scale": "7.5 7.5 7.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.3
-    },
-    {
-      "id": "apple2",
-      "model": "realapple",
-      "position": "0.41 1.95 -5.67",
-      "scale": "7.5 7.5 7.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.3
-    },
-    {
-      "id": "apple3",
-      "model": "realapple",
-      "position": "1.36 1.95 -5.67",
-      "scale": "7.5 7.5 7.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.3
-    },
-    {
-      "id": "apple6",
-      "model": "realapple",
-      "position": "-0.54 0.65 -5.67",
-      "scale": "7.5 7.5 7.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.3
-    },
-    {
-      "id": "apple7",
-      "model": "realapple",
-      "position": "0.41 0.65 -5.67",
-      "scale": "7.5 7.5 7.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.3
-    },
-    {
-      "id": "apple8",
-      "model": "realapple",
-      "position": "1.36 0.65 -5.67",
-      "scale": "7.5 7.5 7.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.3
-    },
-    {
-      "id": "apple9",
-      "model": "realapple",
-      "position": "2.31 0.65 -5.67",
-      "scale": "7.5 7.5 7.5",
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      },
-      "ring": 0.3
-    },
-    {
-      "id": "line1Ones3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "3",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
         "color": "#1557d6",
-        "float": false,
-        "shadow": false
+        "fill": "#cfe3ff",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
       },
-      "position": "-2.065 2.56 -5.7"
+      "position": "0.635 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.27,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              1.27,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              0.635,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              0.635,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "line2Ones4",
-      "build": "letter3d",
+      "id": "teddy1of5g4Slide",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "-1.71 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.14,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -1.14,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "teddy2of5g4Slide",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "-0.95 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.38,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -0.38,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "teddy3of5g4Slide",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "-0.19 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.38,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0.38,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "teddy4of5g4Slide",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "0.57 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.14,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              1.14,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              0.57,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              0.57,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "between5g4At8",
+      "build": "sumsign",
       "contact": false,
       "castShadow": false,
+      "params": {
+        "sign": "plus",
+        "size": 0.3,
+        "color": "#7b2fbe",
+        "depth": 0.07
+      },
+      "position": "1.14 1.35 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.14,
+              1.35,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 0.8,
+            "at": [
+              1.14,
+              1.35,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1,
+            "at": [
+              1.14,
+              1.35,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 1.14,
+            "at": [
+              1.14,
+              1.35,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.14,
+              1.35,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardSecond5of5g4n1Late",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "1.905 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.2,
+            "at": [
+              1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.4,
+            "at": [
+              1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 1.54,
+            "at": [
+              1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.905,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "teddy5of5g4Drop",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "1.71 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.71,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              1.71,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 0.96,
+            "at": [
+              1.71,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.32,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.48,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum4plus1p0Of5At21",
+      "build": "letter3d",
       "params": {
         "char": "4",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.581 2.022 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.791,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              -0.791,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.581,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.581,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum4plus1p1Of5At21",
+      "build": "sumsign",
+      "params": {
+        "sign": "plus",
+        "size": 0.392,
+        "color": "#7b2fbe",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.791 2.372 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -0.791,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.791,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum4plus1p2Of5At21",
+      "build": "letter3d",
+      "params": {
+        "char": "1",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
         "color": "#7b2fbe",
         "float": false,
-        "shadow": false
+        "shadow": false,
+        "spacing": 0.03
       },
-      "position": "-2.065 1.7 -5.7"
-    },
-    {
-      "id": "litSecond9n4",
-      "build": "countlit",
       "contact": false,
       "castShadow": false,
-      "params": {
-        "n": 4,
-        "color": "#7b2fbe"
-      },
-      "position": "2.31 1.25 -5.988",
-      "arrive": "pop"
+      "position": "0 2.022 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.791,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0.791,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              0,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "line3Ones7",
+      "id": "sum4plus1p3Of5At21",
+      "build": "sumsign",
+      "params": {
+        "sign": "equals",
+        "size": 0.392,
+        "color": "#0f8a32",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0.791 2.372 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.791,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.1,
+            "at": [
+              0.791,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.791,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.44,
+            "at": [
+              0.791,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.791,
+              2.372,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum4plus1p4Of5At21",
       "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "7",
-        "height": 0.66,
-        "depth": 0.14,
-        "drop": 3,
+        "char": "5",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
         "color": "#0f8a32",
         "float": false,
-        "shadow": false
+        "shadow": false,
+        "spacing": 0.03
       },
-      "position": "-2.065 0.7 -5.7"
+      "contact": false,
+      "castShadow": false,
+      "position": "1.581 2.022 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.581,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.12,
+            "at": [
+              1.581,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.32,
+            "at": [
+              1.581,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.46,
+            "at": [
+              1.581,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.581,
+              2.022,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
     },
     {
-      "id": "litAnswer6n4",
-      "build": "countlit",
+      "id": "cardAnswer1of5g4n1",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-1.905 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardAnswer2of5g4n2",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-1.058 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardAnswer3of5g4n3",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-0.212 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardAnswer4of5g4n4",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 4,
-        "color": "#0f8a32"
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
       },
-      "position": "-0.54 1.25 -5.988",
+      "position": "0.635 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "litAnswer7n5",
-      "build": "countlit",
+      "id": "cardAnswer5of5g4n5",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 5,
-        "color": "#0f8a32"
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.7,
+        "height": 0.952,
+        "tab": 0.324,
+        "lean": 0
       },
-      "position": "0.41 1.25 -5.988",
+      "position": "1.905 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "litAnswer8n6",
-      "build": "countlit",
+      "id": "teddy1of5g4Hop270",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "-1.71 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.56,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.7,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.1,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.24,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "teddy2of5g4Hop290",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "-0.95 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.76,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.3,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.44,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.95,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "teddy3of5g4Hop310",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "-0.19 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.96,
+            "at": [
+              -0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.1,
+            "at": [
+              -0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.5,
+            "at": [
+              -0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.64,
+            "at": [
+              -0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.19,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "teddy4of5g4Hop330",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "0.57 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.57,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.16,
+            "at": [
+              0.57,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.3,
+            "at": [
+              0.57,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.7,
+            "at": [
+              0.57,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.84,
+            "at": [
+              0.57,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.57,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "teddy5of5g4Hop350",
+      "model": "realteddylight",
+      "contact": false,
+      "position": "1.71 0.95 -2.78",
+      "scale": "1.85 1.85 1.85",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.36,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.5,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.9,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 4.04,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.71,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "between5g4",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "plus",
+        "size": 0.3,
+        "color": "#7b2fbe",
+        "depth": 0.07
+      },
+      "position": "1.14 1.35 -2.78"
+    },
+    {
+      "id": "sum3plus4p0Alone",
+      "build": "letter3d",
+      "params": {
+        "char": "3",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0 1.768 -3.14"
+    },
+    {
+      "id": "cardFirst1of7g3n1Alone",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-0.639 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardFirst2of7g3n2Alone",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "0 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardFirst3of7g3n3Alone",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "0.639 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "apple1of7g3Alone",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "-0.573 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "ring": 0.22,
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "apple2of7g3Alone",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "0 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "ring": 0.22,
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "apple3of7g3Alone",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "0.573 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "ring": 0.22,
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "sum3plus4p0Of3At19",
+      "build": "letter3d",
+      "params": {
+        "char": "3",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.791 1.768 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.6,
+            "at": [
+              0,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2,
+            "at": [
+              -0.791,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.791,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum3plus4p1Of3At19",
+      "build": "sumsign",
+      "params": {
+        "sign": "plus",
+        "size": 0.392,
+        "color": "#7b2fbe",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0 2.118 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.9,
+            "at": [
+              0,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.1,
+            "at": [
+              0,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.24,
+            "at": [
+              0,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum3plus4p2Of3At19",
+      "build": "letter3d",
+      "params": {
+        "char": "4",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0.791 1.768 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.791,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.92,
+            "at": [
+              0.791,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.12,
+            "at": [
+              0.791,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.26,
+            "at": [
+              0.791,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.791,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardFirst1of7g3n1Slide",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-2.076 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.639,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -0.639,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -2.076,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -2.076,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardFirst2of7g3n2Slide",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-1.437 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -1.437,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.437,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardFirst3of7g3n3Slide",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#1557d6",
+        "fill": "#cfe3ff",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-0.798 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.639,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0.639,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.798,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.798,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple1of7g3Slide",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "-1.863 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.573,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              -0.573,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple2of7g3Slide",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "-1.29 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple3of7g3Slide",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "-0.717 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.573,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.15,
+            "at": [
+              0.573,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "between7g3At8",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "plus",
+        "size": 0.241,
+        "color": "#7b2fbe",
+        "depth": 0.07
+      },
+      "position": "-0.287 1.243 -2.78",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.287,
+              1.243,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 0.8,
+            "at": [
+              -0.287,
+              1.243,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1,
+            "at": [
+              -0.287,
+              1.243,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 1.14,
+            "at": [
+              -0.287,
+              1.243,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.287,
+              1.243,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardSecond4of7g3n1Late",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "0.16 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.16,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.2,
+            "at": [
+              0.16,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.4,
+            "at": [
+              0.16,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 1.54,
+            "at": [
+              0.16,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.16,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardSecond5of7g3n2Late",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "0.798 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.798,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.36,
+            "at": [
+              0.798,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.56,
+            "at": [
+              0.798,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 1.7,
+            "at": [
+              0.798,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.798,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardSecond6of7g3n3Late",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "1.437 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.437,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.52,
+            "at": [
+              1.437,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.72,
+            "at": [
+              1.437,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 1.86,
+            "at": [
+              1.437,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.437,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardSecond7of7g3n4Late",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#7b2fbe",
+        "fill": "#e8d5ff",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "2.076 0.954 -3.12",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              2.076,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.68,
+            "at": [
+              2.076,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 1.88,
+            "at": [
+              2.076,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.02,
+            "at": [
+              2.076,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              2.076,
+              0.954,
+              -3.12
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple4of7g3Drop",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "0.143 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.143,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.143,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 0.96,
+            "at": [
+              0.143,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.32,
+            "at": [
+              0.143,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.48,
+            "at": [
+              0.143,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.143,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple5of7g3Drop",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "0.717 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.717,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 1.06,
+            "at": [
+              0.717,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 1.12,
+            "at": [
+              0.717,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.48,
+            "at": [
+              0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.64,
+            "at": [
+              0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple6of7g3Drop",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "1.29 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.29,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 1.22,
+            "at": [
+              1.29,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 1.28,
+            "at": [
+              1.29,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.64,
+            "at": [
+              1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.8,
+            "at": [
+              1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple7of7g3Drop",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "1.863 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.863,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 1.38,
+            "at": [
+              1.863,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001,
+            "squash": 1
+          },
+          {
+            "t": 1.44,
+            "at": [
+              1.863,
+              1.5,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 1.8,
+            "at": [
+              1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 0.86
+          },
+          {
+            "t": 1.96,
+            "at": [
+              1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum3plus4p0Of5At21",
+      "build": "letter3d",
+      "params": {
+        "char": "3",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "-1.581 1.768 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.791,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              -0.791,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -1.581,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.581,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum3plus4p1Of5At21",
+      "build": "sumsign",
+      "params": {
+        "sign": "plus",
+        "size": 0.392,
+        "color": "#7b2fbe",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "-0.791 2.118 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              -0.791,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.791,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum3plus4p2Of5At21",
+      "build": "letter3d",
+      "params": {
+        "char": "4",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0 1.768 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.791,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 1.8,
+            "at": [
+              0.791,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 2.2,
+            "at": [
+              0,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          },
+          {
+            "t": 90,
+            "at": [
+              0,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum3plus4p3Of5At21",
+      "build": "sumsign",
+      "params": {
+        "sign": "equals",
+        "size": 0.392,
+        "color": "#0f8a32",
+        "depth": 0.1
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "0.791 2.118 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.791,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.1,
+            "at": [
+              0.791,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.3,
+            "at": [
+              0.791,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.44,
+            "at": [
+              0.791,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.791,
+              2.118,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sum3plus4p4Of5At21",
+      "build": "letter3d",
+      "params": {
+        "char": "7",
+        "height": 0.7,
+        "depth": 0.13,
+        "drop": 0,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.03
+      },
+      "contact": false,
+      "castShadow": false,
+      "position": "1.581 1.768 -3.14",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.581,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.12,
+            "at": [
+              1.581,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 0.001
+          },
+          {
+            "t": 2.32,
+            "at": [
+              1.581,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1.14
+          },
+          {
+            "t": 2.46,
+            "at": [
+              1.581,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.581,
+              1.768,
+              -3.14
+            ],
+            "yaw": 0,
+            "stop": true,
+            "size": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cardAnswer1of7g3n1",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-2.076 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardAnswer2of7g3n2",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 2,
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-1.437 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardAnswer3of7g3n3",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 3,
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "-0.798 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardAnswer4of7g3n4",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 4,
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "0.16 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardAnswer5of7g3n5",
+      "build": "countcard",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 5,
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
+      },
+      "position": "0.798 0.954 -3.12",
+      "arrive": "pop"
+    },
+    {
+      "id": "cardAnswer6of7g3n6",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 6,
-        "color": "#0f8a32"
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
       },
-      "position": "1.36 1.25 -5.988",
+      "position": "1.437 0.954 -3.12",
       "arrive": "pop"
     },
     {
-      "id": "litAnswer9n7",
-      "build": "countlit",
+      "id": "cardAnswer7of7g3n7",
+      "build": "countcard",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 7,
-        "color": "#0f8a32"
+        "color": "#0f8a32",
+        "fill": "#cff3d6",
+        "width": 0.513,
+        "height": 0.698,
+        "tab": 0.324,
+        "lean": 0
       },
-      "position": "2.31 1.25 -5.988",
+      "position": "2.076 0.954 -3.12",
       "arrive": "pop"
+    },
+    {
+      "id": "apple1of7g3Hop270",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "-1.863 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.56,
+            "at": [
+              -1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.7,
+            "at": [
+              -1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.1,
+            "at": [
+              -1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.24,
+            "at": [
+              -1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple2of7g3Hop290",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "-1.29 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.76,
+            "at": [
+              -1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.9,
+            "at": [
+              -1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.3,
+            "at": [
+              -1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.44,
+            "at": [
+              -1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple3of7g3Hop310",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "-0.717 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 2.96,
+            "at": [
+              -0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.1,
+            "at": [
+              -0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.5,
+            "at": [
+              -0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.64,
+            "at": [
+              -0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              -0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple4of7g3Hop330",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "0.143 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.143,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.16,
+            "at": [
+              0.143,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.3,
+            "at": [
+              0.143,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.7,
+            "at": [
+              0.143,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 3.84,
+            "at": [
+              0.143,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.143,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple5of7g3Hop350",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "0.717 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.36,
+            "at": [
+              0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.5,
+            "at": [
+              0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 3.9,
+            "at": [
+              0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 4.04,
+            "at": [
+              0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              0.717,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple6of7g3Hop370",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "1.29 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.56,
+            "at": [
+              1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.7,
+            "at": [
+              1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 4.1,
+            "at": [
+              1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 4.24,
+            "at": [
+              1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.29,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple7of7g3Hop390",
+      "model": "realapplewhole",
+      "contact": false,
+      "position": "1.863 0.95 -2.78",
+      "scale": "5.1 5.1 5.1",
+      "perform": {
+        "exact": true,
+        "stretch": 0.14,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.76,
+            "at": [
+              1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 3.9,
+            "at": [
+              1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.86,
+            "arc": 0.2
+          },
+          {
+            "t": 4.3,
+            "at": [
+              1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 0.9
+          },
+          {
+            "t": 4.44,
+            "at": [
+              1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          },
+          {
+            "t": 90,
+            "at": [
+              1.863,
+              0.95,
+              -2.78
+            ],
+            "yaw": 0,
+            "stop": true,
+            "squash": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "between7g3",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "plus",
+        "size": 0.241,
+        "color": "#7b2fbe",
+        "depth": 0.07
+      },
+      "position": "-0.287 1.243 -2.78"
     }
   ],
   "steps": [
@@ -684,7 +7140,11 @@
       },
       "audio": "math-ukg-add-single-s01.mp3",
       "show": [
-        "cover",
+        "table",
+        "still1String",
+        "still1",
+        "still2",
+        "still3",
         "title1",
         "titleSign",
         "titleHindi"
@@ -700,12 +7160,14 @@
       },
       "audio": "math-ukg-add-single-s02.mp3",
       "show": [
-        "cover",
-        "line1Ones2",
-        "balloon1",
-        "balloon2",
-        "litFirst1n1",
-        "litFirst2n2"
+        "table",
+        "sum2plus3p0Alone",
+        "cardFirst1of5g2n1Alone",
+        "cardFirst2of5g2n2Alone",
+        "balloon1of5g2Alone",
+        "balloon1of5g2AloneString",
+        "balloon2of5g2Alone",
+        "balloon2of5g2AloneString"
       ]
     },
     {
@@ -718,20 +7180,26 @@
       },
       "audio": "math-ukg-add-single-s03.mp3",
       "show": [
-        "cover",
-        "line1Ones2",
-        "line2plus",
-        "line2Ones3",
-        "balloon1",
-        "balloon2",
-        "litFirst1n1",
-        "litFirst2n2",
-        "balloon6",
-        "balloon7",
-        "balloon8",
-        "litSecond6n1",
-        "litSecond7n2",
-        "litSecond8n3"
+        "table",
+        "sum2plus3p0Of3At19",
+        "sum2plus3p1Of3At19",
+        "sum2plus3p2Of3At19",
+        "cardFirst1of5g2n1Slide",
+        "cardFirst2of5g2n2Slide",
+        "balloon1of5g2Slide",
+        "balloon1of5g2SlideString",
+        "balloon2of5g2Slide",
+        "balloon2of5g2SlideString",
+        "between5g2At8",
+        "cardSecond3of5g2n1Late",
+        "cardSecond4of5g2n2Late",
+        "cardSecond5of5g2n3Late",
+        "balloon3of5g2Drop",
+        "balloon3of5g2DropString",
+        "balloon4of5g2Drop",
+        "balloon4of5g2DropString",
+        "balloon5of5g2Drop",
+        "balloon5of5g2DropString"
       ]
     },
     {
@@ -744,23 +7212,28 @@
       },
       "audio": "math-ukg-add-single-s04.mp3",
       "show": [
-        "cover",
-        "line1Ones2",
-        "line2plus",
-        "line2Ones3",
-        "rule",
-        "line3equals",
-        "line3Ones5",
-        "balloon1",
-        "balloon2",
-        "balloon6",
-        "balloon7",
-        "balloon8",
-        "litAnswer1n1",
-        "litAnswer2n2",
-        "litAnswer6n3",
-        "litAnswer7n4",
-        "litAnswer8n5"
+        "table",
+        "sum2plus3p0Of5At21",
+        "sum2plus3p1Of5At21",
+        "sum2plus3p2Of5At21",
+        "sum2plus3p3Of5At21",
+        "sum2plus3p4Of5At21",
+        "cardAnswer1of5g2n1",
+        "cardAnswer2of5g2n2",
+        "cardAnswer3of5g2n3",
+        "cardAnswer4of5g2n4",
+        "cardAnswer5of5g2n5",
+        "balloon1of5g2Hop270",
+        "balloon1of5g2Hop270String",
+        "balloon2of5g2Hop290",
+        "balloon2of5g2Hop290String",
+        "balloon3of5g2Hop310",
+        "balloon3of5g2Hop310String",
+        "balloon4of5g2Hop330",
+        "balloon4of5g2Hop330String",
+        "balloon5of5g2Hop350",
+        "balloon5of5g2Hop350String",
+        "between5g2"
       ]
     },
     {
@@ -773,16 +7246,16 @@
       },
       "audio": "math-ukg-add-single-s05.mp3",
       "show": [
-        "cover",
-        "line1Ones4",
-        "orange1",
-        "orange2",
-        "orange3",
-        "orange4",
-        "litFirst1n1",
-        "litFirst2n2",
-        "litFirst3n3",
-        "litFirst4n4"
+        "table",
+        "sum4plus1p0Alone",
+        "cardFirst1of5g4n1Alone",
+        "cardFirst2of5g4n2Alone",
+        "cardFirst3of5g4n3Alone",
+        "cardFirst4of5g4n4Alone",
+        "teddy1of5g4Alone",
+        "teddy2of5g4Alone",
+        "teddy3of5g4Alone",
+        "teddy4of5g4Alone"
       ]
     },
     {
@@ -795,20 +7268,21 @@
       },
       "audio": "math-ukg-add-single-s06.mp3",
       "show": [
-        "cover",
-        "line1Ones4",
-        "line2plus",
-        "line2Ones1",
-        "orange1",
-        "orange2",
-        "orange3",
-        "orange4",
-        "litFirst1n1",
-        "litFirst2n2",
-        "litFirst3n3",
-        "litFirst4n4",
-        "orange6",
-        "litSecond6n1"
+        "table",
+        "sum4plus1p0Of3At19",
+        "sum4plus1p1Of3At19",
+        "sum4plus1p2Of3At19",
+        "cardFirst1of5g4n1Slide",
+        "cardFirst2of5g4n2Slide",
+        "cardFirst3of5g4n3Slide",
+        "cardFirst4of5g4n4Slide",
+        "teddy1of5g4Slide",
+        "teddy2of5g4Slide",
+        "teddy3of5g4Slide",
+        "teddy4of5g4Slide",
+        "between5g4At8",
+        "cardSecond5of5g4n1Late",
+        "teddy5of5g4Drop"
       ]
     },
     {
@@ -821,23 +7295,23 @@
       },
       "audio": "math-ukg-add-single-s07.mp3",
       "show": [
-        "cover",
-        "line1Ones4",
-        "line2plus",
-        "line2Ones1",
-        "rule",
-        "line3equals",
-        "line3Ones5",
-        "orange1",
-        "orange2",
-        "orange3",
-        "orange4",
-        "orange6",
-        "litAnswer1n1",
-        "litAnswer2n2",
-        "litAnswer3n3",
-        "litAnswer4n4",
-        "litAnswer6n5"
+        "table",
+        "sum4plus1p0Of5At21",
+        "sum4plus1p1Of5At21",
+        "sum4plus1p2Of5At21",
+        "sum4plus1p3Of5At21",
+        "sum4plus1p4Of5At21",
+        "cardAnswer1of5g4n1",
+        "cardAnswer2of5g4n2",
+        "cardAnswer3of5g4n3",
+        "cardAnswer4of5g4n4",
+        "cardAnswer5of5g4n5",
+        "teddy1of5g4Hop270",
+        "teddy2of5g4Hop290",
+        "teddy3of5g4Hop310",
+        "teddy4of5g4Hop330",
+        "teddy5of5g4Hop350",
+        "between5g4"
       ]
     },
     {
@@ -850,14 +7324,14 @@
       },
       "audio": "math-ukg-add-single-s08.mp3",
       "show": [
-        "cover",
-        "line1Ones3",
-        "apple1",
-        "apple2",
-        "apple3",
-        "litFirst1n1",
-        "litFirst2n2",
-        "litFirst3n3"
+        "table",
+        "sum3plus4p0Alone",
+        "cardFirst1of7g3n1Alone",
+        "cardFirst2of7g3n2Alone",
+        "cardFirst3of7g3n3Alone",
+        "apple1of7g3Alone",
+        "apple2of7g3Alone",
+        "apple3of7g3Alone"
       ]
     },
     {
@@ -870,24 +7344,25 @@
       },
       "audio": "math-ukg-add-single-s09.mp3",
       "show": [
-        "cover",
-        "line1Ones3",
-        "line2plus",
-        "line2Ones4",
-        "apple1",
-        "apple2",
-        "apple3",
-        "litFirst1n1",
-        "litFirst2n2",
-        "litFirst3n3",
-        "apple6",
-        "apple7",
-        "apple8",
-        "apple9",
-        "litSecond6n1",
-        "litSecond7n2",
-        "litSecond8n3",
-        "litSecond9n4"
+        "table",
+        "sum3plus4p0Of3At19",
+        "sum3plus4p1Of3At19",
+        "sum3plus4p2Of3At19",
+        "cardFirst1of7g3n1Slide",
+        "cardFirst2of7g3n2Slide",
+        "cardFirst3of7g3n3Slide",
+        "apple1of7g3Slide",
+        "apple2of7g3Slide",
+        "apple3of7g3Slide",
+        "between7g3At8",
+        "cardSecond4of7g3n1Late",
+        "cardSecond5of7g3n2Late",
+        "cardSecond6of7g3n3Late",
+        "cardSecond7of7g3n4Late",
+        "apple4of7g3Drop",
+        "apple5of7g3Drop",
+        "apple6of7g3Drop",
+        "apple7of7g3Drop"
       ]
     },
     {
@@ -900,27 +7375,27 @@
       },
       "audio": "math-ukg-add-single-s10.mp3",
       "show": [
-        "cover",
-        "line1Ones3",
-        "line2plus",
-        "line2Ones4",
-        "rule",
-        "line3equals",
-        "line3Ones7",
-        "apple1",
-        "apple2",
-        "apple3",
-        "apple6",
-        "apple7",
-        "apple8",
-        "apple9",
-        "litAnswer1n1",
-        "litAnswer2n2",
-        "litAnswer3n3",
-        "litAnswer6n4",
-        "litAnswer7n5",
-        "litAnswer8n6",
-        "litAnswer9n7"
+        "table",
+        "sum3plus4p0Of5At21",
+        "sum3plus4p1Of5At21",
+        "sum3plus4p2Of5At21",
+        "sum3plus4p3Of5At21",
+        "sum3plus4p4Of5At21",
+        "cardAnswer1of7g3n1",
+        "cardAnswer2of7g3n2",
+        "cardAnswer3of7g3n3",
+        "cardAnswer4of7g3n4",
+        "cardAnswer5of7g3n5",
+        "cardAnswer6of7g3n6",
+        "cardAnswer7of7g3n7",
+        "apple1of7g3Hop270",
+        "apple2of7g3Hop290",
+        "apple3of7g3Hop310",
+        "apple4of7g3Hop330",
+        "apple5of7g3Hop350",
+        "apple6of7g3Hop370",
+        "apple7of7g3Hop390",
+        "between7g3"
       ]
     }
   ]

@@ -105,6 +105,7 @@ import './street.js';
 import './studio.js';
 import './phoolkyari.js';
 import './sums.js';
+import './sumtable.js';
 import './terrain.js';
 import './tracks.js';
 import './transport.js';
