@@ -1,605 +1,22 @@
 {
   "id": "eng-lkg-picture-talk-park",
   "template": "identify",
-  "stage": "shaharpark",
-  "notes": "Picture talk, in a busy city park (app/stages/shaharpark.json). Each step asks \"What do you see?\" and answers it as the thing happens. \"Hello kids!\": the two children with the kite turn and wave. SWING: the girl on the swing swings high. SLIDE: the boy climbs the ladder, sits at the top, slides down and jumps for joy. SEESAW: two children go up and down. FOUNTAIN: the middle jet climbs high and falls back. ICE CREAM: the boy walks to the cart, the lady hands him a cone, and he licks it. DOG: a lady walks her dog across in front on its lead; the dog barks. GARDENER: she lifts her can and waters the marigolds. KITE: the kite climbs high; the girl tugs the string, the boy points and jumps. PARK: everybody waves. Each name hangs over its thing: the word in solid letters, the sentence on a white card (\"I see a swing.\"), the Hindi on a yellow card. What happens on each step is `acts` in app/stages/shaharpark.json; it is app/src/builders/parktalk.js. Words, layout and the place all come from tools/build/parktalk.js: change them there.",
-  "budget": {
-    "distinctProps": 9,
-    "why": "A city park is known by its things: benches, trees, a railing, and the blocks of flats all round that say it is in a city and not in the fields. The flats are far and light (under 2,000 triangles each) and throw no shadow. Not in the checker's sum, because they are built and not placed: the ten people (about 6,000 triangles a child and 8,000 a lady), the swing, the see-saw, the fountain and its water, the cart, the kite, the slide, the sand, the lawns, the hedge, the flower bed and the lamps."
-  },
+  "stage": "chitrapark",
+  "notes": "Picture talk with a toy park on one plain page of sky colour (app/stages/chitrapark.json): a round of green with eight things on it, and a child at its front corner. Every step has two beats. \"What do you see?\": the whole park is there, the child shades her eyes, and a soft light drifts over it and comes to rest on one thing, which hops. \"I see a ...\": that thing comes to the front, big, the park slides back and pales, its name stands over it, and it does what the voice says; then it goes home and the park is whole again. SWING: the girl swings up and back, her hair flying. SLIDE: the boy climbs the ladder rung by rung and slides down, arms up. SEESAW: up and down, up and down. FOUNTAIN: the water goes up, falls, and splashes. ICE CREAM: the seller hands a cone over the cart; the boy licks it and rubs his tummy. DOG: a lady walks her dog across on its lead; it stops to sniff a flower. GARDENER: she waters the drooping flowers and they open one by one. KITE: the children run and it climbs to the top of the picture. Last, each of the eight lights and hops as it is named, everything moves together, and everybody waves. What happens is app/src/builders/parkpicture.js (with parkpicture-folk.js and parkpicture-things.js); the words, and when the voice says each thing in each language (WHEN), come from tools/build/parktalk.js: change them there.",
   "objects": [
     {
-      "id": "parkDog",
-      "model": "realdog",
-      "position": "-4.8 0 -2.85",
-      "scale": "0.818 0.818 0.818",
+      "id": "parkPicture",
+      "build": "parkpicture",
       "contact": false,
-      "perform": {
-        "calls": 7.2,
-        "moves": {
-          "walk": {
-            "clip": "Animation",
-            "speed": 1.2
-          },
-          "stand": {
-            "clip": "Animation",
-            "from": 0,
-            "to": 0
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "walk"
-          },
-          {
-            "t": 6.5,
-            "move": "stand",
-            "fade": 0.3
-          }
-        ],
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -4.8,
-              0,
-              -2.85
-            ]
-          },
-          {
-            "t": 6,
-            "at": [
-              0.9,
-              0,
-              -2.85
-            ]
-          },
-          {
-            "t": 6.7,
-            "at": [
-              1.15,
-              0,
-              -2.85
-            ],
-            "yaw": 45,
-            "stop": true
-          },
-          {
-            "t": 60,
-            "at": [
-              1.15,
-              0,
-              -2.85
-            ],
-            "yaw": 45,
-            "stop": true
-          }
-        ]
-      },
-      "sound": "dog.mp3"
-    },
-    {
-      "id": "parkDogRest",
-      "model": "realdog",
-      "position": "1.15 0 -2.85",
-      "rotation": "0 45 0",
-      "scale": "0.818 0.818 0.818",
-      "contact": false,
-      "perform": {
-        "moves": {
-          "stand": {
-            "clip": "Animation",
-            "from": 0,
-            "to": 0
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "stand"
-          }
-        ],
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.15,
-              0,
-              -2.85
-            ],
-            "yaw": 45,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordHello",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "PARK",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "plan": "{\"steps\":[{\"act\":\"hello\",\"word\":\"PARK\",\"hindi\":\"पार्क\",\"color\":\"#6b3fb0\",\"last\":10.5,\"at\":{\"en\":{\"park\":1.75,\"word\":2.1,\"ask\":4.85},\"hi\":{\"park\":1.85,\"word\":1.95,\"ask\":5.15},\"mr\":{\"park\":1.95,\"word\":2.1,\"ask\":6},\"or\":{\"park\":2.35,\"word\":2.55,\"ask\":6.45}}},{\"act\":\"swing\",\"word\":\"SWING\",\"hindi\":\"झूला\",\"color\":\"#d6336c\",\"last\":11,\"at\":{\"en\":{\"see\":1.27,\"word\":1.65,\"go\":2.5,\"swings\":[2.98,4.2],\"done\":6.6},\"hi\":{\"see\":2.05,\"word\":2.6,\"go\":4.2,\"swings\":[4.75,5.55,6.35,7.1],\"done\":8},\"mr\":{\"see\":1.88,\"word\":2.27,\"go\":3.75,\"swings\":[4.25,4.85,5.4,6.05],\"done\":7.4},\"or\":{\"see\":2.08,\"word\":2.65,\"go\":4.2,\"swings\":[4.75,5.65,6.6,7.45],\"done\":8.3}}},{\"act\":\"slide\",\"word\":\"SLIDE\",\"hindi\":\"फिसलपट्टी\",\"color\":\"#e0482a\",\"last\":11.5,\"at\":{\"en\":{\"see\":1.45,\"word\":1.85,\"climb\":2.75,\"whoosh\":4.15,\"ride\":1.1,\"done\":5.7},\"hi\":{\"see\":1.7,\"word\":2.45,\"climb\":4.2,\"whoosh\":6,\"ride\":1.4,\"done\":7.9},\"mr\":{\"see\":1.93,\"word\":2.48,\"climb\":4.2,\"whoosh\":5.8,\"ride\":1.35,\"done\":7.6},\"or\":{\"see\":2.02,\"word\":2.65,\"climb\":4.35,\"whoosh\":6.28,\"ride\":1.4,\"done\":8.1}}},{\"act\":\"seesaw\",\"word\":\"SEESAW\",\"hindi\":\"सी-सॉ\",\"color\":\"#7a45c9\",\"last\":9.5,\"at\":{\"en\":{\"see\":1.5,\"word\":1.8,\"tips\":[2.92,3.4,3.95,4.4],\"done\":6.2},\"hi\":{\"see\":1.77,\"word\":2.5,\"tips\":[4.1,4.6,5.22,5.7],\"done\":6.9},\"mr\":{\"see\":1.95,\"word\":2.42,\"tips\":[3.8,4.5,5.2,5.9],\"done\":6.9},\"or\":{\"see\":1.98,\"word\":2.6,\"tips\":[3.95,4.45,4.95,5.45],\"done\":6.9}}},{\"act\":\"fountain\",\"word\":\"FOUNTAIN\",\"hindi\":\"फव्वारा\",\"color\":\"#1579c4\",\"last\":10.5,\"at\":{\"en\":{\"see\":1.43,\"word\":1.85,\"up\":3.05,\"fall\":4.1,\"splash\":5.12,\"done\":6.6},\"hi\":{\"see\":2.25,\"word\":2.9,\"up\":5,\"fall\":6.25,\"splash\":7.62,\"done\":8.3},\"mr\":{\"see\":2,\"word\":2.42,\"up\":3.95,\"fall\":5.15,\"splash\":6.5,\"done\":7.6},\"or\":{\"see\":2.02,\"word\":2.8,\"up\":4.7,\"fall\":6.05,\"splash\":6.95,\"done\":8}}},{\"act\":\"icecream\",\"word\":\"ICE CREAM\",\"hindi\":\"आइसक्रीम\",\"color\":\"#d9337a\",\"last\":12,\"at\":{\"en\":{\"see\":1.23,\"word\":1.6,\"give\":2.9,\"take\":3.95,\"yum\":5.05,\"done\":7.4},\"hi\":{\"see\":2.38,\"word\":2.75,\"give\":4.75,\"take\":6.05,\"yum\":8.1,\"done\":9.6},\"mr\":{\"see\":1.98,\"word\":2.38,\"give\":4.7,\"take\":5.75,\"yum\":6.9,\"done\":8.8},\"or\":{\"see\":2.12,\"word\":3,\"give\":5.1,\"take\":6.2,\"yum\":7.5,\"done\":9.4}}},{\"act\":\"dog\",\"word\":\"DOG\",\"hindi\":\"कुत्ता\",\"color\":\"#c2620c\",\"last\":12,\"at\":{\"en\":{\"see\":1.5,\"word\":1.85,\"lady\":3.33,\"walk\":4.7,\"done\":20},\"hi\":{\"see\":1.77,\"word\":2.95,\"lady\":4.35,\"walk\":5.95,\"done\":20},\"mr\":{\"see\":1.95,\"word\":3.2,\"lady\":5.55,\"walk\":7.08,\"done\":20},\"or\":{\"see\":2.23,\"word\":3.9,\"lady\":5.45,\"walk\":7.2,\"done\":20}}},{\"act\":\"gardener\",\"word\":\"GARDENER\",\"hindi\":\"माली\",\"color\":\"#1f8f4d\",\"last\":10.5,\"at\":{\"en\":{\"see\":1.52,\"word\":1.95,\"water\":3.2,\"done\":6.2},\"hi\":{\"see\":1.77,\"word\":2.5,\"water\":5.1,\"done\":7.9},\"mr\":{\"see\":1.95,\"word\":2.35,\"water\":5,\"done\":7.8},\"or\":{\"see\":2.1,\"word\":2.7,\"water\":4.7,\"done\":7.6}}},{\"act\":\"kite\",\"word\":\"KITE\",\"hindi\":\"पतंग\",\"color\":\"#d63a2a\",\"last\":11,\"at\":{\"en\":{\"see\":1.45,\"word\":1.85,\"fly\":2.85,\"high\":4.15,\"done\":20},\"hi\":{\"see\":2.77,\"word\":3.15,\"fly\":4.6,\"high\":5.45,\"done\":20},\"mr\":{\"see\":2.15,\"word\":2.55,\"fly\":4,\"high\":5.35,\"done\":20},\"or\":{\"see\":1.98,\"word\":2.65,\"fly\":3.95,\"high\":5.2,\"done\":20}}},{\"act\":\"bye\",\"word\":\"PARK\",\"hindi\":\"पार्क\",\"color\":\"#6b3fb0\",\"last\":14.5,\"at\":{\"en\":{\"names\":[0.92,1.5,2.2,2.88,3.5,4.28,4.88,5.64],\"happy\":6.72,\"word\":7.2,\"bye\":7.8},\"hi\":{\"names\":[0.3,1.18,2.17,2.9,3.85,4.72,5.25,6.2],\"happy\":7.2,\"word\":8.1,\"bye\":8.97},\"mr\":{\"names\":[0.33,1.25,2.5,3.33,4.38,5.45,6.38,7.6],\"happy\":8.55,\"word\":9.3,\"bye\":9.97},\"or\":{\"names\":[0.33,1,1.73,2.77,3.65,4.7,5.53,6.25],\"happy\":7.05,\"word\":8,\"bye\":8.85}}}]}"
       },
-      "position": "0 2.89 -4.4"
-    },
-    {
-      "id": "lineHello",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "What do you see?",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "0 2.37 -4.4",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiHello",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पार्क",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.95 -4.4",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSwing",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SWING",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#d6336c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-3.9 3.64 -5.1",
-      "rotation": "0 37 0"
-    },
-    {
-      "id": "lineSwing",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "I see a swing.",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "-3.9 3.12 -5.1",
-      "rotation": "0 37 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiSwing",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "झूला",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "-3.9 2.7 -5.1",
-      "rotation": "0 37 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSlide",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SLIDE",
-        "height": 0.504,
-        "depth": 0.312,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1 3.778 -6",
-      "rotation": "0 9 0"
-    },
-    {
-      "id": "lineSlide",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "I see a slide.",
-        "height": 0.45599999999999996,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "-1 3.154 -6",
-      "rotation": "0 9 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiSlide",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "फिसलपट्टी",
-        "height": 0.40800000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "-1 2.65 -6",
-      "rotation": "0 9 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSeesaw",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SEESAW",
-        "height": 0.43,
-        "depth": 0.28600000000000003,
-        "drop": 3,
-        "color": "#7a3fb0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.9 2.984 -5.2",
-      "rotation": "0 -20 0"
-    },
-    {
-      "id": "lineSeesaw",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "I see a seesaw.",
-        "height": 0.41800000000000004,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "1.9 2.412 -5.2",
-      "rotation": "0 -20 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiSeesaw",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सी-सॉ",
-        "height": 0.37400000000000005,
-        "card": "#fff3b0"
-      },
-      "position": "1.9 1.95 -5.2",
-      "rotation": "0 -20 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordFountain",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FOUNTAIN",
-        "height": 0.49,
-        "depth": 0.468,
-        "drop": 3,
-        "color": "#1c7ed6",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.4 4.892 -10.6",
-      "rotation": "0 -2 0"
-    },
-    {
-      "id": "lineFountain",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "I see a fountain.",
-        "height": 0.684,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "0.4 3.956 -10.6",
-      "rotation": "0 -2 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiFountain",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "फव्वारा",
-        "height": 0.6120000000000001,
-        "card": "#fff3b0"
-      },
-      "position": "0.4 3.2 -10.6",
-      "rotation": "0 -2 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordIcecreamPart1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ICE",
-        "height": 0.31,
-        "depth": 0.221,
-        "drop": 3,
-        "color": "#c2255c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "2.868 3.299 -5.612",
-      "rotation": "0 -35 0"
-    },
-    {
-      "id": "wordIcecream",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CREAM",
-        "height": 0.31,
-        "depth": 0.221,
-        "drop": 3,
-        "color": "#c2255c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "3.966 3.299 -4.844",
-      "rotation": "0 -35 0"
-    },
-    {
-      "id": "lineIcecream",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "I see an ice cream cart.",
-        "height": 0.323,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "3.6 2.857 -5.1",
-      "rotation": "0 -35 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiIcecream",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आइसक्रीम",
-        "height": 0.28900000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "3.6 2.5 -5.1",
-      "rotation": "0 -35 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordDog",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "DOG",
-        "height": 0.378,
-        "depth": 0.234,
-        "drop": 3,
-        "color": "#8a5a2b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.9 2.796 -3.6",
-      "rotation": "0 14 0"
-    },
-    {
-      "id": "lineDog",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "I see a dog on a lead.",
-        "height": 0.342,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "-0.9 2.328 -3.6",
-      "rotation": "0 14 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiDog",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कुत्ता",
-        "height": 0.30600000000000005,
-        "card": "#fff3b0"
-      },
-      "position": "-0.9 1.95 -3.6",
-      "rotation": "0 14 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordGardener",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GARDENER",
-        "height": 0.38,
-        "depth": 0.364,
-        "drop": 3,
-        "color": "#2f8f3a",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "5.35 3.666 -8.2",
-      "rotation": "0 -33 0"
-    },
-    {
-      "id": "lineGardener",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "I see a gardener.",
-        "height": 0.5319999999999999,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "5.35 2.938 -8.2",
-      "rotation": "0 -33 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiGardener",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "माली",
-        "height": 0.476,
-        "card": "#fff3b0"
-      },
-      "position": "5.35 2.35 -8.2",
-      "rotation": "0 -33 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordKite",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "KITE",
-        "height": 0.504,
-        "depth": 0.312,
-        "drop": 3,
-        "color": "#d9480f",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-2.4 3.928 -6.6",
-      "rotation": "0 20 0"
-    },
-    {
-      "id": "lineKite",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "I see a kite.",
-        "height": 0.45599999999999996,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "-2.4 3.304 -6.6",
-      "rotation": "0 20 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiKite",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पतंग",
-        "height": 0.40800000000000003,
-        "card": "#fff3b0"
-      },
-      "position": "-2.4 2.8 -6.6",
-      "rotation": "0 20 0",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBye",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PARK",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.89 -4.4"
-    },
-    {
-      "id": "lineBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "What a happy park!",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
-      },
-      "position": "0 2.37 -4.4",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पार्क",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.95 -4.4",
-      "arrive": "pop"
+      "position": "0 0 0"
     }
   ],
   "steps": [
     {
-      "duration": 9500,
+      "duration": 10500,
       "script": {
         "hi": "नमस्ते बच्चो! हम पार्क में हैं। चलो देखें और बात करें। तुम्हें क्या दिखता है?",
         "en": "Hello kids! We are in the park. Let's look and talk. What do you see?",
@@ -608,13 +25,11 @@
       },
       "audio": "eng-lkg-picture-talk-park-s01.mp3",
       "show": [
-        "wordHello",
-        "lineHello",
-        "hindiHello"
+        "parkPicture"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 11000,
       "script": {
         "hi": "तुम्हें क्या दिखता है? मुझे झूला दिखता है। लड़की ऊँचा झूला झूल रही है, आगे और पीछे!",
         "en": "What do you see? I see a swing. The girl swings high, up and back!",
@@ -623,13 +38,11 @@
       },
       "audio": "eng-lkg-picture-talk-park-s02.mp3",
       "show": [
-        "wordSwing",
-        "lineSwing",
-        "hindiSwing"
+        "parkPicture"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 11500,
       "script": {
         "hi": "तुम्हें क्या दिखता है? मुझे फिसलपट्टी दिखती है। लड़का ऊपर चढ़ता है, और सर्र से नीचे फिसलता है!",
         "en": "What do you see? I see a slide. The boy climbs up, and whoosh, down he goes!",
@@ -638,13 +51,11 @@
       },
       "audio": "eng-lkg-picture-talk-park-s03.mp3",
       "show": [
-        "wordSlide",
-        "lineSlide",
-        "hindiSlide"
+        "parkPicture"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 9500,
       "script": {
         "hi": "तुम्हें क्या दिखता है? मुझे सी-सॉ दिखता है। ऊपर-नीचे, ऊपर-नीचे!",
         "en": "What do you see? I see a seesaw. Up and down, up and down!",
@@ -653,13 +64,11 @@
       },
       "audio": "eng-lkg-picture-talk-park-s04.mp3",
       "show": [
-        "wordSeesaw",
-        "lineSeesaw",
-        "hindiSeesaw"
+        "parkPicture"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 10500,
       "script": {
         "hi": "तुम्हें क्या दिखता है? मुझे फव्वारा दिखता है। पानी ऊपर जाता है, और नीचे गिरता है। छपाक!",
         "en": "What do you see? I see a fountain. The water goes up, and falls down. Splash!",
@@ -668,13 +77,11 @@
       },
       "audio": "eng-lkg-picture-talk-park-s05.mp3",
       "show": [
-        "wordFountain",
-        "lineFountain",
-        "hindiFountain"
+        "parkPicture"
       ]
     },
     {
-      "duration": 11000,
+      "duration": 12000,
       "script": {
         "hi": "तुम्हें क्या दिखता है? मुझे आइसक्रीम की गाड़ी दिखती है। लड़के को आइसक्रीम मिलती है। वाह, मज़ेदार!",
         "en": "What do you see? I see an ice cream cart. The boy gets an ice cream. Yummy!",
@@ -683,14 +90,11 @@
       },
       "audio": "eng-lkg-picture-talk-park-s06.mp3",
       "show": [
-        "wordIcecreamPart1",
-        "wordIcecream",
-        "lineIcecream",
-        "hindiIcecream"
+        "parkPicture"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 12000,
       "script": {
         "hi": "तुम्हें क्या दिखता है? मुझे पट्टे से बँधा कुत्ता दिखता है। दीदी अपने कुत्ते को सैर करा रही हैं।",
         "en": "What do you see? I see a dog on a lead. The lady takes her dog for a walk.",
@@ -699,14 +103,11 @@
       },
       "audio": "eng-lkg-picture-talk-park-s07.mp3",
       "show": [
-        "wordDog",
-        "lineDog",
-        "hindiDog",
-        "parkDog"
+        "parkPicture"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 10500,
       "script": {
         "hi": "तुम्हें क्या दिखता है? मुझे माली दीदी दिखती हैं। वे फूलों को पानी दे रही हैं।",
         "en": "What do you see? I see a gardener. She waters the flowers.",
@@ -715,13 +116,11 @@
       },
       "audio": "eng-lkg-picture-talk-park-s08.mp3",
       "show": [
-        "wordGardener",
-        "lineGardener",
-        "hindiGardener"
+        "parkPicture"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 11000,
       "script": {
         "hi": "तुम्हें क्या दिखता है? मुझे पतंग दिखती है। बच्चे आसमान में ऊँची पतंग उड़ा रहे हैं!",
         "en": "What do you see? I see a kite. The children fly the kite high in the sky!",
@@ -730,13 +129,11 @@
       },
       "audio": "eng-lkg-picture-talk-park-s09.mp3",
       "show": [
-        "wordKite",
-        "lineKite",
-        "hindiKite"
+        "parkPicture"
       ]
     },
     {
-      "duration": 13500,
+      "duration": 14500,
       "script": {
         "hi": "झूला, फिसलपट्टी, सी-सॉ, फव्वारा, आइसक्रीम, कुत्ता, माली और पतंग। कितना खुशियों भरा पार्क! बाय-बाय, बच्चो!",
         "en": "Swing, slide, seesaw, fountain, ice cream, dog, gardener and kite. What a happy park! Bye bye, kids!",
@@ -745,10 +142,7 @@
       },
       "audio": "eng-lkg-picture-talk-park-s10.mp3",
       "show": [
-        "wordBye",
-        "lineBye",
-        "hindiBye",
-        "parkDogRest"
+        "parkPicture"
       ]
     }
   ]

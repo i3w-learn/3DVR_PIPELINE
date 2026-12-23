@@ -192,6 +192,7 @@ import './landforms.js';
 import './naaplife.js';
 import './soundlife.js';
 import './bookstall.js';
+import './parkpicture.js';
 import './parktalk.js';
 import './classthings.js';
 import './kakshanatak.js';
