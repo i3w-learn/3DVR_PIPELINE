@@ -236,3 +236,4 @@ import './aadatplay.js';
 import './hareplay.js';
 import './ghadichuha.js';
 import './gharsair.js';
+import './humptyplay.js';

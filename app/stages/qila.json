@@ -1,146 +1,46 @@
 {
   "id": "qila",
-  "_comment": "Before an old fort: sandy ground, a long wall of red sandstone with battlements, a gate tower with an arch and a domed kiosk on the left, a round bastion at each end, palms along the foot of the wall and in the open. The sun is high and to the right so the wall, the palms and Humpty throw clear shadows on the sand. The wall, Humpty and the king's men are drawn or posed in code (app/src/builders/rhymeplay.js). Made for \"Humpty Dumpty\".",
+  "_comment": "The page the rhyme \"Humpty Dumpty\" is played on: one soft blue all round, overhead and underfoot, and nothing in it. The lesson stands one low round lawn in front of the child, a pale round of light behind it, and on the lawn one low brick wall and Humpty (app/src/builders/humptyplay.js). Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/rhymehumpty.js: change the place there, not here.",
   "sky": {
     "hdri": "cloudy.jpg",
-    "intensity": 0.8,
-    "turn": 40
-  },
-  "ground": {
-    "color": "sand_color.jpg",
-    "normal": "sand_normal.jpg",
-    "rough": "sand_rough.jpg",
-    "ao": "sand_ao.jpg",
-    "repeat": 60
+    "intensity": 0.4,
+    "_comment": "Low: it is kept for a little shine on the egg; a bright sky washes the colours out."
   },
   "sun": {
-    "position": "6 9 5",
-    "color": "#fff1d6",
-    "intensity": 2.6
+    "position": "-3.5 7 6.5",
+    "color": "#fff3df",
+    "intensity": 1.15,
+    "_comment": "In front, above, a little to the left: every face is in the light, and each body throws a short shadow back across the lawn."
   },
   "light": {
-    "sky": "#dfe9f5",
-    "ground": "#c9a678",
-    "intensity": 0.55
-  },
-  "fog": {
-    "color": "#e9dcc4",
-    "near": 35,
-    "far": 120
+    "sky": "#ffffff",
+    "ground": "#d9e6c8",
+    "intensity": 0.6
   },
   "shadows": true,
   "shadow": {
-    "extent": 11,
-    "mapSize": 2048,
-    "centre": "0 0 -3.5",
-    "contactLift": 0.02
+    "extent": 5,
+    "mapSize": 3072,
+    "centre": "0 0.4 -2.4",
+    "contact": 0.3,
+    "contactLift": 0.012,
+    "_comment": "Everything is within two metres of the lawn, so the shadow picture is stretched over a small box and its edges are sharp."
   },
   "start": {
-    "position": "0 1.25 0.8",
-    "facing": 0,
-    "_comment": "Where the teacher's laptop looks from: a step back, so Humpty on the sand and the men's feet are clear of the bar at the foot of the screen. The child in the headset stands where they always do."
+    "position": "0 1.25 0",
+    "facing": 0
   },
   "props": [
     {
-      "build": "fortwall",
-      "contact": false,
-      "position": "0 0 -4.6",
-      "_comment": "The fort wall, 18 m long, with a gap in the battlements over the middle where Humpty sits.",
-      "params": {
-        "length": 18,
-        "height": 2.2,
-        "thick": 0.9,
-        "gate": -5.4,
-        "seat": 0.62
-      }
-    },
-    {
-      "model": "realpalm",
-      "position": "-8.5 0 -2.6",
-      "rotation": "0 20 0",
-      "scale": "1.1 1.1 1.1"
-    },
-    {
-      "model": "realpalm",
-      "position": "7.2 0 -2.9",
-      "rotation": "0 140 0",
-      "scale": "1.25 1.25 1.25"
-    },
-    {
-      "model": "realpalm",
-      "position": "4.8 0 -3.4",
-      "rotation": "0 75 0",
-      "scale": "0.9 0.9 0.9"
-    },
-    {
-      "model": "realpalm",
-      "position": "-9.5 0 3.5",
-      "rotation": "0 300 0",
-      "scale": "1.2 1.2 1.2"
-    },
-    {
-      "model": "realpalm",
-      "position": "8.5 0 2.8",
-      "rotation": "0 30 0",
-      "scale": "1.05 1.05 1.05"
-    },
-    {
-      "model": "realpalm",
-      "position": "10 0 -0.5",
-      "rotation": "0 250 0",
-      "scale": "1.15 1.15 1.15"
-    },
-    {
-      "build": "fortwall",
+      "build": "studio",
+      "position": "0 0 0",
       "contact": false,
       "castShadow": false,
-      "position": "0 0 16",
-      "rotation": "0 180 0",
-      "_comment": "The far side of the fort courtyard, behind the child: another stretch of wall, so the fort is all round.",
       "params": {
-        "length": 34,
-        "height": 3,
-        "thick": 1.2,
-        "gate": 7,
-        "seat": 0
+        "color": "#a5d5ee",
+        "shade": "#3d6f8f",
+        "strength": 0
       }
-    },
-    {
-      "model": "realpalm",
-      "position": "-5 0 9",
-      "rotation": "0 60 0",
-      "scale": "1.2 1.2 1.2"
-    },
-    {
-      "model": "realpalm",
-      "position": "3.5 0 10.5",
-      "rotation": "0 190 0",
-      "scale": "1 1 1"
-    },
-    {
-      "model": "realpalm",
-      "position": "-12 0 -1",
-      "rotation": "0 100 0",
-      "scale": "1.1 1.1 1.1"
-    },
-    {
-      "model": "realpalm",
-      "position": "12.5 0 5.5",
-      "rotation": "0 330 0",
-      "scale": "1.2 1.2 1.2"
-    },
-    {
-      "_comment": "Rocks at the foot of the wall.",
-      "model": "realrocks",
-      "position": "3.4 0 -3.95",
-      "rotation": "0 30 0",
-      "scale": "0.7 0.6 0.7"
-    },
-    {
-      "model": "realrocks",
-      "position": "-7.2 0 -3.8",
-      "rotation": "0 200 0",
-      "scale": "0.8 0.6 0.8"
     }
   ]
 }
