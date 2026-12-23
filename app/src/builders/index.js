@@ -227,3 +227,4 @@ import './titlichakra.js';
 import './chandamama.js';
 import './ghadinatak.js';
 import './sandeshnatak.js';
+import './tulnakhel.js';
