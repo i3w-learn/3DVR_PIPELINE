@@ -124,6 +124,7 @@ import './birdtree.js';
 import './iceshore.js';
 import './undersea.js';
 import './bodychild.js';
+import './senseshow.js';
 import './dinopark.js';
 import './cloudpast.js';
 import './roomfolk.js';
