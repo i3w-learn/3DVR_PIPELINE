@@ -257,3 +257,4 @@ import './ultakhel.js';
 import './patternplay.js';
 import './animalgifts.js';
 import './baarishnatak.js';
+import './naavnatak.js';
