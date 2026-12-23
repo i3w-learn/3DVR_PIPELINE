@@ -20,6 +20,7 @@ import './showcase.js';
 import './clocktower.js';
 import './balloonland.js';
 import './balloonstring.js';
+import './basera.js';
 import './flagline.js';
 import './kanat.js';
 import './livetoy.js';
