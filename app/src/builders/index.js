@@ -81,6 +81,7 @@ import './riverman.js';
 import './room.js';
 import './rootbed.js';
 import './schoollife.js';
+import './schoolsets.js';
 import './sea.js';
 import './shore.js';
 import './shapes.js';
