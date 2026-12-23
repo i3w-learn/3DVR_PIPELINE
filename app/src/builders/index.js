@@ -173,3 +173,4 @@ import './aanplay.js';
 import './kriyanatak.js';
 import './blendmel.js';
 import './blockwords.js';
+import './snowsand.js';
