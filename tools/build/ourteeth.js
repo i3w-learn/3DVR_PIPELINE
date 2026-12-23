@@ -16,7 +16,8 @@
  * app/src/builders/teethplay.js. This tool says the words, stands the play in
  * front of the child, and hangs the name of each step: solid letters and
  * their Hindi on a card, always in the same place (above Toothy, to the
- * right), always as tall. A name of two words stands in two rows.
+ * right), always as tall. A name of two words stands in two rows. The one step
+ * that names two groups (fruit, vegetables) has each name over its own group.
  *
  * The lesson's words are written HERE, in English and Hindi (`say`); Marathi
  * and Odia come from raw/translations/. A clip is named after its step
@@ -37,8 +38,8 @@ const STAGE = 'toothstudio';
 /** The stand: where its middle is, how high its top, how far it reaches to each side and to front and back. Its near edge shows just over the teacher's caption bar, even when that has two rows. */
 const STAND = { x: 0, y: 0.45, z: -2.6, wide: 2.05, deep: 0.76 };
 
-/** The name of a step: its middle, the foot of the Hindi card, how tall the card and the letters are, and the gaps. The top of the upper row is 26 degrees above the child's eyes. */
-const NAME = { x: 1.66, z: -2.9, foot: 1.86, card: 0.23, gap: 0.075, letters: 0.23, row: 0.09, depth: 0.03, colour: '#e0301e', ink: '#5a2a22', paper: '#fffaf0' };
+/** The name of a step: its middle, the foot of the Hindi card, how tall the card and the letters are, and the gaps. `hindi` is the size of the Hindi letters, one size for every word. The top of the upper row is 28 degrees above the child's eyes. */
+const NAME = { x: 1.66, z: -2.9, foot: 1.86, card: 0.33, hindi: 0.23, gap: 0.05, letters: 0.23, row: 0.06, depth: 0.03, colour: '#e0301e', ink: '#5a2a22', paper: '#fffaf0' };
 
 /**
  * The steps, in order. `act` is what teethplay.js does. `rows` is the name,
@@ -78,7 +79,8 @@ const STEPS = [
     say: { en: 'Too many sweets and toffees hurt our teeth. Oh no, the tooth is sad!', hi: 'बहुत ज़्यादा मिठाई और टॉफ़ी हमारे दाँतों को खराब करती हैं। अरे, दाँत उदास हो गया!' },
   },
   {
-    act: 'fruit', rows: ['FRUIT'], hindi: 'फल', length: 9500,
+    act: 'fruit', rows: ['FRUIT'], hindi: 'फल', x: -1.8, length: 9500,
+    also: { act: 'veg', rows: ['VEGETABLES'], hindi: 'सब्ज़ियाँ', x: 1.84 },
     say: { en: 'Fruits and vegetables keep our teeth strong. Look, the tooth is happy again!', hi: 'फल और सब्ज़ियाँ हमारे दाँतों को मज़बूत रखते हैं। देखो, दाँत फिर से खुश है!' },
   },
   {
@@ -98,13 +100,13 @@ const r3 = (n) => Number(n.toFixed(3));
 const wide = (text) => 1 / letterHeight(font, text, Infinity, 1);
 
 /** The name of a step. teethplay.js brings each piece up as its word is said, by these ids. */
-function named({ act, rows, hindi }) {
+function named({ act, rows, hindi, x: middle = NAME.x }) {
   const made = [];
   const base = NAME.foot + NAME.card + NAME.gap;
   rows.forEach((row, r) => {
     const words = row.split(' '), GAP = 0.5;
     const all = words.reduce((sum, w) => sum + wide(w), 0) + GAP * (words.length - 1);
-    let left = NAME.x - (all * NAME.letters) / 2;
+    let left = middle - (all * NAME.letters) / 2;
     for (const word of words) {
       const width = wide(word) * NAME.letters;
       made.push({
@@ -116,9 +118,9 @@ function named({ act, rows, hindi }) {
     }
   });
   made.push({
-    id: `hindi${act}`, build: 'glyph', contact: false, castShadow: false,
-    params: { char: hindi, height: NAME.card, card: NAME.paper, ink: NAME.ink },
-    position: at(NAME.x, NAME.foot, NAME.z),
+    id: `hindi${act}`, build: 'teethcard', contact: false, castShadow: false,
+    params: { char: hindi, letters: NAME.hindi, height: NAME.card, card: NAME.paper, ink: NAME.ink },
+    position: at(middle, NAME.foot, NAME.z),
   });
   return made;
 }
@@ -161,7 +163,7 @@ const two = {
 };
 const objects = [play, two];
 for (const each of STEPS) {
-  const name = named(each);
+  const name = [...named(each), ...(each.also ? named(each.also) : [])];
   objects.push(...name);
   step(each.say, each.length, { show: [play.id, ...name.map((one) => one.id), ...(each.act === 'brush' ? [two.id] : [])] });
 }
@@ -175,7 +177,7 @@ const lesson = {
     'TEETH: Toothy runs in and waves, the smile hops in, its teeth twinkle one after another. MILK TEETH: small milk teeth glow, one wiggles twice and pops out into Toothy\'s hands, and a bigger, brighter tooth rises slowly into the gap. ' +
     'FRONT TEETH: they light up and close on Toothy\'s apple, which comes away with a clean bite out of it. BACK TEETH: the smile turns, the back teeth light up and grind a piece of apple to crumbs. ' +
     'BRUSH: the girl brushes, a big 2, a sunny morning, then a moonlit night in her night clothes, and a yawn. UP AND DOWN: Toothy brushes the smile up and down, round and round, then every tooth, each turning bright. ' +
-    'RINSE: a glass of water, full cheeks left and right, and out into the basin. SWEETS: they rain down and stick to Toothy, a dark spot comes, he is sad and holds his cheek. FRUIT: fruit and vegetables dance in, the sweets are pushed off, the spot goes, he flexes his arms and jumps. ' +
+    'RINSE: a glass of water, full cheeks left and right, and out into the basin, then once more, slowly. SWEETS: they rain down and lie in heaps on both sides of Toothy, a small dark hole comes, he is sad and holds his cheek. FRUIT: apple and banana dance in on the left under FRUIT and light up, carrot and cucumber on the right under VEGETABLES, the sweets are pushed off, the spot goes, he flexes his arms and jumps. ' +
     'DENTIST: the girl opens wide, the dentist looks with a little round mirror: thumbs up. SMILE: brush, food, smile, and everybody waves. ' +
     'What happens goes by the seconds each word is said in each of the four languages (`WHEN` in teethplay.js, read off the clips). The words are what the lesson has always said, so the clips are the old ones. ' +
     'Words and layout come from tools/build/ourteeth.js: change them there.',

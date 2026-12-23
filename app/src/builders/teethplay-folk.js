@@ -290,6 +290,22 @@ export function person(spec) {
     return pivot;
   });
 
+  // Sitting (the frock hides a leg held forward): thighs over the seat, knees, shins and shoes hanging down.
+  const sitting = dress === 'frock' ? [-1, 1].map((s) => {
+    const thigh = new THREE.Group(), shin = new THREE.Group();
+    thigh.position.set(s * hw * 1.12, 0.012, 0);
+    thigh.add(made([pill(lr * 1.04, 0.24, 0, 0, 0.17, skin, { rx: Math.PI / 2 })], paint));
+    shin.position.set(0, 0, 0.31);
+    shin.add(made([
+      ball(lr * 1.16, 0, 0, 0, skin),
+      pill(lr * 0.96, 0.16, 0, -0.115, 0, skin),
+      rim(lr * 1.08, 0.03, 0, -0.17, 0, trim, 14),
+      ball(0.055 + L * 0.03, 0, -0.235, 0.026, spec.shoe, { sy: 0.7, sz: 1.4 }),
+    ], paint));
+    thigh.add(shin); hips.add(thigh); thigh.visible = false;
+    return { thigh, shin };
+  }) : null;
+
   const cloth = [];
   const yoke = (w, c) => ball(w, 0, T * 0.975, 0, c, { sy: 0.42 }, [0.84, 1.04], 18, 10);
   if (dress === 'frock') {
@@ -348,7 +364,7 @@ export function person(spec) {
   body.add(thumb);
 
   const who = {
-    group, hips, body, head, skull, face: f, cheeks, arms, legs, paint, thumb,
+    group, hips, body, head, skull, face: f, cheeks, arms, legs, sitting, paint, thumb,
     spec, seed: spec.seed ?? 0, leg: L, torso: T, R, wide: SW, reach: A, upper: A / 2,
   };
   look(who, 'open', 'smile');
@@ -396,7 +412,8 @@ export function toothy() {
   // The dark spot the sweets leave.
   const spotPaper = new Paper(surf, 0.33);
   const spot = new THREE.Group(); // it grows from its own middle
-  for (const [x, y, rx, ry] of [[0.19, -0.19, 0.046, 0.036], [0.166, -0.176, 0.028, 0.026], [0.212, -0.2, 0.026, 0.026]]) spotPaper.disc(x, y, rx, ry, '#5b3a20', 0.02);
+  // A small pit: a thin grey rim and a nearly black middle, so it is a hole and not a piece of toffee.
+  spotPaper.disc(0.19, -0.19, 0.035, 0.031, '#8d8077', 0.018); spotPaper.disc(0.188, -0.187, 0.026, 0.023, '#1d1411', 0.026);
   const spotMesh = spotPaper.mesh(paint);
   const mz = surf(0.19, -0.19);
   spot.position.set(0.18, -0.19, mz * 0.93); spotMesh.position.set(-0.19, 0.19, -mz);
@@ -419,7 +436,8 @@ export function rest(who) {
   who.body.rotation.set(0, 0, 0);
   who.body.scale.set(1, 1, 1);
   who.head?.rotation.set(0, 0, 0);
-  who.legs.forEach((leg) => leg.rotation.set(0, 0, 0));
+  who.legs.forEach((leg) => { leg.visible = true; leg.rotation.set(0, 0, 0); });
+  who.sitting?.forEach((one) => { one.thigh.visible = false; });
   // Toothy stands with his hands by his hips, as a cheerful tooth does; people let their arms hang.
   who.arms.forEach((arm) => { arm.shoulder.rotation.set(0, 0, arm.s * (who.spot ? 0.75 : 0.24)); arm.elbow.rotation.set(-0.25, 0, who.spot ? -arm.s * 1.15 : 0); });
   who.muscles?.forEach((m) => { m.visible = false; });
@@ -427,6 +445,12 @@ export function rest(who) {
   if (who.spot) who.spot.visible = false;
   if (who.thumb) who.thumb.visible = false;
   gaze(who, 0, 0);
+}
+
+/** Sat on a seat: knees at its edge, shins hanging and swinging a little. */
+export function sit(who, T) {
+  who.legs.forEach((leg) => { leg.visible = false; });
+  who.sitting.forEach((one, i) => { one.thigh.visible = true; one.shin.rotation.x = 0.05 + 0.13 * Math.sin(T * 2.4 + i * Math.PI); });
 }
 
 /** Alive while standing: a breath, and a very small sway. */
