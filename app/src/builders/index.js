@@ -190,6 +190,7 @@ import './skipcount.js';
 import './tensticks.js';
 import './monumentlife.js';
 import './teethlife.js';
+import './teethplay.js';
 import './landforms.js';
 import './naaplife.js';
 import './soundlife.js';
