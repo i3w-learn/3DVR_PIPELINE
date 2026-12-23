@@ -207,3 +207,4 @@ import './sabzistall.js';
 import './seatoys.js';
 import './vakyanatak.js';
 import './sightplay.js';
+import './whosays.js';
