@@ -104,6 +104,7 @@ import './sprouting.js';
 import './street.js';
 import './studio.js';
 import './phoolkyari.js';
+import './paasdoor.js';
 import './sums.js';
 import './sumtable.js';
 import './terrain.js';
