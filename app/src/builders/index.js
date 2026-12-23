@@ -192,6 +192,7 @@ import './soundlife.js';
 import './bookstall.js';
 import './parktalk.js';
 import './classthings.js';
+import './kakshanatak.js';
 import './racefarm.js';
 import './raceforest.js';
 import './aanthings.js';
