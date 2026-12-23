@@ -1,48 +1,46 @@
 #!/usr/bin/env node
 /**
- * Lay the "Sounds around me" lesson out on the verandah of a house by a street.
+ * Lay the "Sounds around me" lesson out as a guessing game on a plain page.
  *
- *   node tools/build/soundsaround.js   writes app/stages/awaazghar.json
+ *   node tools/build/soundsaround.js   writes app/stages/sunopage.json
  *                                      and app/lessons/eng-nur-sounds-around-me.json
  *
- * A listening lesson with no animals in it (they have their own lessons,
- * eng-nur-animal-sounds and eng-nur-bird-animal-sounds): the everyday sounds
- * of a house and its street. Two steps for each sound. First the voice says
- * "Listen! What is that sound?" and the real sound plays, while the thing
- * makes it and rings of sound go out from it so the child can find it. Then
- * the voice names it, the name hangs over it in solid letters with its Hindi
- * on a card, and the sound comes again with the thing making it.
+ * A listening lesson with no animals in it (they have their own lessons). Two
+ * steps for each sound. First the voice says "Listen! What is that sound?": a
+ * girl puts her hand to her ear, and a thing stands beside her as one flat
+ * pale shape; then the real sound plays and the shape makes it. Then the voice
+ * names it: the colour runs into the shape, its name stands over it in solid
+ * letters with its Hindi under it, and the sound comes again with the thing
+ * making it, big and close. At the end all ten stand together and light as they
+ * are named.
  *
- * The door bell (its button lights), the pressure cooker (a jet of steam), the
- * phone on the table (it shakes, its screen lit), rain on the tin roof of the
- * shed (falling and splashing), a car horn (the car drives up the street and
- * stops), the temple bell (it swings), the clock (its red hand jumps with each
- * tick), a train's horn (the train runs along the line beyond the street), a
- * knock at the door (it jolts) and clapping (the two children clap).
+ * What is drawn and how it moves is app/src/builders/awaazkhel.js (the things
+ * awaaz-things.js, the children awaaz-folk.js). The sounds are in
+ * app/assets/sfx, each with its record in raw/sfx. WHICH sound, and at which
+ * second of a step, is `SOUNDS` and `CALL` in app/src/builders/sound-plan.js,
+ * as it has always been: the play moves with them.
  *
- * What moves is app/src/builders/soundlife.js; where everything stands, which
- * sound each step plays and when, is app/src/builders/sound-plan.js. The
- * sounds are in app/assets/sfx, each with its record in raw/sfx.
- *
- * The lesson's words are written HERE, in English and Hindi (`say`); Marathi
- * and Odia come from raw/translations/. A clip is named after its step
+ * The lesson's words are written HERE, in English and Hindi; Marathi and Odia
+ * come from raw/translations/. A clip is named after its step
  * (eng-nur-sounds-around-me-s04.mp3): adding or moving a step means recording
- * again from that step on.
+ * again from that step on. WHEN each word is said in each language is `WHEN`,
+ * read off the clips; if a clip is recorded again, change its row.
+ *
+ * (The lesson used to be taught on the verandah of a house. That place is
+ * still in the app: app/stages/awaazghar.json, soundlife.js, sound-plan.js.)
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { ACTS, CALL, SOUNDS, TITLE_COLOUR, TRAIN_RUN, soundPlan, trainNose } from '../../app/src/builders/sound-plan.js';
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { signs } from '../lib/clearing.js';
+import { CALL, SOUNDS, TITLE_COLOUR } from '../../app/src/builders/sound-plan.js';
+import { loadTables, stepsFor } from '../lib/board.js';
 import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 const LESSON = 'eng-nur-sounds-around-me';
-const STAGE = 'awaazghar';
-const plan = soundPlan();
-const round = (v) => Math.round(v * 1000) / 1000;
+const STAGE = 'sunopage';
+const PLAY = 'awaazPlay';
 
 /** The two ways of asking, by turns, so ten sounds are not ten times the same sentence. */
 const ASK = [
@@ -73,172 +71,116 @@ const BYE = {
   hi: 'दरवाज़े की घंटी, कुकर, फ़ोन, बारिश, हॉर्न, मंदिर की घंटी, घड़ी, रेलगाड़ी, खट-खट और ताली। हमारे चारों ओर आवाज़ें हैं!',
 };
 
+/** What a thing "says", as the voice says it: two halves one over the other, and the Hindi under them. A cooker and a train say nothing in the voice; a knock and a clap are names already. */
+const SAYS = {
+  doorbell: { en: ['DING', 'DONG'], hi: 'डिंग डॉन्ग' }, phone: { en: ['TRING', 'TRING'], hi: 'ट्रिंग ट्रिंग' }, rain: { en: ['PITTER', 'PATTER'], hi: 'टप टप' },
+  horn: { en: ['BEEP', 'BEEP'], hi: 'पीं पीं' }, bell: { en: ['TING', 'TING'], hi: 'टन टन' }, clock: { en: ['TICK', 'TOCK'], hi: 'टिक टिक' },
+};
+
+/** The word over a thing, where the voice names more of it than the list in sound-plan.js does. */
+const WORDS = { cooker: 'COOKER WHISTLE' };
+
+/* -------------------------------------------------------------- when -- */
+
+/**
+ * When things are said, in seconds from the start of the step, in each language.
+ *
+ *   hello   `many` "so many sounds"; `listen` "let us listen"; `find` "find them"
+ *   ask     by turns: "Listen! What is that sound?" and "Shh! Listen. What can you hear?"
+ *   name    `says` the sound words ("Ding", "dong"; for the cooker, its "whistle"); `name` the thing's name; `who` "someone"
+ *   bye     `names` the ten; `all` "sounds are all around us"
+ */
+const WHEN = {
+  hello: { en: { many: 1.7, listen: 3.75, find: 4.75 }, hi: { many: 2.15, listen: 4.75, find: 5.9 }, mr: { many: 3.1, listen: 5.0, find: 6.5 }, or: { many: 3.0, listen: 6.45, find: 8.5 } },
+  ask: [
+    { en: { listen: 0.45, what: 1.2 }, hi: { listen: 0.3, what: 0.95 }, mr: { listen: 0.2, what: 1.3 }, or: { listen: 0.35, what: 1.4 } },
+    { en: { shh: 0.15, listen: 1.05, what: 2.0 }, hi: { shh: 0.1, listen: 0.95, what: 1.6 }, mr: { shh: 0.1, listen: 0.85, what: 1.75 }, or: { shh: 0.15, listen: 0.8, what: 1.45 } },
+  ],
+  doorbell: { en: { says: [0.4, 0.72], name: 1.65 }, hi: { says: [0.3, 0.55], name: 1.4 }, mr: { says: [0.2, 0.6], name: 1.4 }, or: { says: [0.3, 0.75], name: 2.2 } },
+  cooker: { en: { says: [1.65], name: 0.8 }, hi: { says: [1.65], name: 0.5 }, mr: { says: [1.4], name: 0.45 }, or: { says: [1.95], name: 0.65 } },
+  phone: { en: { says: [0.45, 0.8], name: 1.5 }, hi: { says: [0.3, 0.6], name: 1.5 }, mr: { says: [0.2, 0.55], name: 1.2 }, or: { says: [0.3, 0.7], name: 1.45 } },
+  rain: { en: { says: [0.45, 0.8], name: 1.65 }, hi: { says: [0.3, 0.5], name: 2.35 }, mr: { says: [0.2, 0.42], name: 2.35 }, or: { says: [0.3, 0.55], name: 2.15 } },
+  horn: { en: { says: [0.4, 0.7], name: 1.75 }, hi: { says: [0.3, 0.52], name: 1.15 }, mr: { says: [0.2, 0.55], name: 1.5 }, or: { says: [0.3, 0.65], name: 1.6 } },
+  bell: { en: { says: [0.45, 0.72], name: 1.75 }, hi: { says: [0.3, 0.55], name: 1.6 }, mr: { says: [0.2, 0.6], name: 1.65 }, or: { says: [0.3, 0.7], name: 1.5 } },
+  clock: { en: { says: [0.45, 0.7], name: 1.4 }, hi: { says: [0.3, 0.52], name: 1.15 }, mr: { says: [0.2, 0.5], name: 1.3 }, or: { says: [0.3, 0.7], name: 1.2 } },
+  train: { en: { says: [1.45], name: 0.55 }, hi: { says: [0.75], name: 0.2 }, mr: { says: [1.2], name: 0.25 }, or: { says: [1.15], name: 0.35 } },
+  knock: { en: { says: [0.4, 0.75], name: 0.4, who: 1.3 }, hi: { says: [0.3, 0.52], name: 0.3, who: 1.9 }, mr: { says: [0.3, 0.6], name: 0.3, who: 2.05 }, or: { says: [0.35, 0.7], name: 0.35, who: 2.8 } },
+  clap: { en: { says: [0.45, 0.75], name: 0.45 }, hi: { says: [0.95, 1.4], name: 0.95 }, mr: { says: [0.55, 0.95], name: 0.55 }, or: { says: [1.3, 1.7], name: 1.3 } },
+  bye: {
+    en: { names: [0.4, 1.5, 2.2, 2.95, 3.55, 4.25, 5.15, 5.7, 6.15, 6.7], all: 7.4 }, hi: { names: [0.3, 1.95, 2.65, 3.25, 3.9, 4.55, 5.85, 6.6, 7.6, 8.25], all: 9.6 },
+    mr: { names: [0.2, 1.6, 2.35, 3.05, 3.85, 4.7, 6.05, 7.0, 8.0, 9.45], all: 10.3 }, or: { names: [0.3, 1.55, 2.55, 3.1, 3.95, 4.7, 6.25, 7.15, 8.3, 9.55], all: 10.3 },
+  },
+};
+
 /* ------------------------------------------------------- the place -- */
-
-const put = (model, x, z, turn = 0, scale = 1, y = 0) => ({
-  model, position: at(x, y, z), rotation: `0 ${turn} 0`, contact: false,
-  ...(scale !== 1 ? { scale: at(scale, scale, scale) } : {}),
-});
-
-const props = [
-  // The verandah: pale plaster underfoot from the house to the front wall, the plainest floor for a shadow.
-  {
-    build: 'path', position: '0 0 -1.6', rotation: '0 90 0', contact: false, castShadow: false,
-    params: { length: 18, width: 7.8, kerb: 0, surface: 'plaster', tint: '#ddd2bd', repeat: 12 },
-  },
-  // The street beyond the wall, with kerbs.
-  {
-    build: 'path', position: at(0, 0, plan.street.z), rotation: '0 90 0', contact: false, castShadow: false,
-    params: { length: 90, width: plan.street.width, kerb: 0.14, surface: 'asphalt', repeat: 30 },
-  },
-  // The railway line far off across the open ground.
-  { build: 'railway', position: at(0, 0, plan.rail.z), rotation: '0 90 0', params: { length: 220 }, contact: false, castShadow: false },
-  { build: 'soundlife', position: '0 0 0', params: { acts: ACTS.join(' ') }, contact: false },
-
-  // The pressure cooker on the stove; a bicycle under the shed; pots by the posts.
-  put('realcooker', plan.cooker.x, plan.cooker.z, 30, 1, plan.cooker.y),
-  put('realbicyclelight', plan.shed.x + 0.1, plan.shed.z + 0.35, 80),
-  put('realpottedplant', -1.55, -4.35, 0, 0.7),
-  put('realpottedplant', 1.55, -4.35, 0, 0.7),
-  put('realmatka', -3.2, -1.2, 0),
-
-  // Behind the child, the house itself; along the sides, the neighbours.
-  put('realverandahouse', 0, 7.6, 0),
-  put('realoldhouse', -10.5, -1.5, 90),
-  put('realshophouse', 10.6, -1.0, -90),
-  // Across the street, houses at the two ends and the open ground between them, so the railway shows.
-  put('realshophouse', -12.5, -12.0, 0),
-  put('realoldhouse', -21, -12.5, 0),
-  put('realverandahouse', 13.0, -12.3, 0),
-  put('realshophouse', 21.5, -12.0, 0),
-  put('realneem', -6.5, -12.2, 20, 0.8),
-  // Beyond the line, a far row of houses.
-  put('realoldhouse', -14, -34, 0),
-  put('realshophouse', 2, -36, 0),
-  put('realverandahouse', 18, -35, 0),
-];
 
 const stage = {
   id: STAGE,
   _comment:
-    'The verandah of a house by a street (आवाज़ों वाला घर): the place the "Sounds around me" lesson is taught in. ' +
-    'Pale plaster underfoot, a white-washed front wall waist high with a door in it on the right, and beyond it a street, open ground and a railway line, with houses at the two ends. ' +
-    'On the verandah, from left to right: a little shrine with a brass bell, the open kitchen counter with a pressure cooker on the stove, a small table with a mobile phone, two posts and a beam with a clock on it, two children, and a shed with a tin roof. ' +
-    'What moves and makes each sound is `soundlife` (app/src/builders/soundlife.js); `acts` is what happens on each step. Where everything stands is `soundPlan` in app/src/builders/sound-plan.js. ' +
+    'The page the "Sounds around me" lesson is played on: one soft sea green all round, overhead and underfoot, and nothing in it (app/src/builders/studio.js). The lesson stands one low wide stand in front of the child. ' +
     'WRITTEN BY tools/build/soundsaround.js: change the place there, not here.',
-  sky: { hdri: 'field.jpg', intensity: 0.34, turn: -116 },
-  ground: { color: 'drymud_color.jpg', normal: 'drymud_normal.jpg', rough: 'drymud_rough.jpg', ao: 'drymud_ao.jpg', repeat: 50 },
-  sun: {
-    position: '-4.5 10.5 11', color: '#fff3e0', intensity: 2.3,
-    _comment: 'Behind the child and to the left: the verandah is in sun from side to side, and everything on it throws a clear dark shadow forward and to the right across the pale plaster.',
-  },
-  light: { sky: '#e2e9ee', ground: '#a69c8c', intensity: 0.22 },
-  fog: { color: '#d6dfe4', near: 40, far: 130 },
+  sky: { hdri: 'cloudy.jpg', intensity: 0.36, _comment: 'Low: kept for a little shine on the brass and the steel; a bright sky washes the colours out.' },
+  sun: { position: '-4.5 7.5 6', color: '#fff6e8', intensity: 1.2, _comment: 'To the child\'s left, in front of the stand and above it: every face is in the light, and shadows fall short, back and to the right.' },
+  light: { sky: '#fffdf8', ground: '#dcebe8', intensity: 0.55 },
   shadows: true,
-  shadow: { extent: 14, mapSize: 3072, centre: '0 0 -3', contactLift: 0.02 },
-  start: { position: '0 1.1 0', facing: 0 },
-  props,
+  shadow: { extent: 4, mapSize: 3072, centre: '0 0 -2.3', contact: 0.3, contactLift: 0.012 },
+  start: { position: '0 1.25 0', facing: 0 },
+  props: [{ build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: '#a5d8d5', shade: '#3c7a7a', strength: 0 } }],
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 /* ------------------------------------------------------ the lesson -- */
 
-const font = await loadFont();
-const tables = await loadTables();
-const sign = Object.fromEntries(Object.entries(plan.signs).map(([where, one]) => [where, signs(font, one)]));
-
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-const objects = [];
-const once = new Set();
-const keep = (things) => { for (const thing of things) if (!once.has(thing.id)) { once.add(thing.id); objects.push(thing); } return things.map((thing) => thing.id); };
+const { steps, add: step } = stepsFor(LESSON, await loadTables(), old);
 
-/** A body for a sound to come out of, at the place it comes from, made at second `calls` of its step. */
-const source = (id, file, where, calls) => ({
-  id, build: 'soundsource', contact: false, castShadow: false, position: at(...where), sound: file,
-  perform: { path: [{ t: 0, at: where.map(round), stop: true }], calls },
+/** Where the sounds come from: the thing beside the girl. */
+const FROM = [0.2, 1.25, -2.2];
+/** A body for a sound to come out of: `calls` is the second of its step at which it is made. */
+const source = (id, file, calls) => ({
+  id, build: 'soundsource', contact: false, castShadow: false, position: at(...FROM), sound: file,
+  perform: { path: [{ t: 0, at: FROM, stop: true }], calls },
 });
 
-/** The car: parked in the street (the listen step), or driving up from the right and stopping (the name step). */
-const CAR_YAW = -90;
-const CAR_BIG = 1.22;
-const car = (id, drives) => {
-  const { stop, from } = plan.car;
-  const path = drives
-    ? [{ t: 0, at: [from.x, 0, from.z], yaw: CAR_YAW }, { t: 0.6, at: [from.x, 0, from.z], yaw: CAR_YAW }, { t: 3.9, at: [stop.x, 0, stop.z], yaw: CAR_YAW, stop: true }]
-    : [{ t: 0, at: [stop.x, 0, stop.z], yaw: CAR_YAW, stop: true }];
-  // A fifth bigger than life: the street is beyond the waist-high front wall, and at its own size only the roof of the car showed over it.
-  return { id, model: 'realcar', position: at(stop.x, 0, stop.z), rotation: `0 ${CAR_YAW} 0`, scale: at(CAR_BIG, CAR_BIG, CAR_BIG), contact: false, perform: { path } };
+const play = { id: PLAY, build: 'awaazkhel', contact: false, position: '0 0 0', params: {} };
+const objects = [play];
+const acts = [];
+/** One step: what is said, what is seen, and the sound it plays, if it plays one. */
+const add = (say, length, act, when, sound = null, made = null) => {
+  if (made) objects.push(made);
+  step(say, length, { show: [PLAY, ...(made ? [made.id] : [])] });
+  acts.push({ act, ...(sound ? { sound } : {}), length: steps[steps.length - 1].duration, at: when });
 };
 
-/** The train, running right to left along the line: an engine and a coach, placed second by second from `trainNose` so the rings follow it. */
-const LOCO = 9.0, COACH = 23.2;
-const train = (prefix, call) => [['Engine', 'realtrain', LOCO / 2], ['Coach', 'reallhbcoach', LOCO + TRAIN_RUN.gap + COACH / 2]].map(([part, model, back]) => {
-  const path = [];
-  for (let t = 0; t <= call + 9; t += 0.5) path.push({ t, at: [round(trainNose(t - call) + back), plan.rail.y, plan.rail.z], yaw: -90 });
-  return { id: `${prefix}${part}`, model, position: at(path[0].at[0], plan.rail.y, plan.rail.z), rotation: '0 -90 0', contact: false, perform: { path } };
-});
-
-/** Where each sound comes from, for its source (the car and the train make theirs where they are at that moment). */
-const from = (id) => {
-  const p = plan;
-  return {
-    doorbell: [p.button.x, p.button.y, p.button.z + 0.05], knock: [p.door.x, 1.35, p.door.z + 0.1],
-    cooker: [p.cooker.x, p.cooker.y + p.cooker.whistle + 0.1, p.cooker.z], phone: [p.phone.x, p.phone.y + 0.1, p.phone.z],
-    rain: [p.shed.x, p.shed.high + 0.3, p.shed.z], horn: [p.car.stop.x, 1.0, p.car.stop.z],
-    bell: [p.bell.x, p.bell.y - p.bell.drop, p.bell.z], clock: [p.clock.x, p.clock.y, p.clock.z + 0.06],
-    train: [TRAIN_RUN.atHorn, 2.4, p.rail.z], clap: [(p.kids.girl.x + p.kids.boy.x) / 2, 1.0, (p.kids.girl.z + p.kids.boy.z) / 2],
-  }[id];
-};
-
-const title = sign.middle('Title', 'SOUNDS', 'आवाज़ें', TITLE_COLOUR);
-const listen = sign.middle('Listen', 'LISTEN', 'सुनो', TITLE_COLOUR);
-step(HELLO, 8500, { show: keep(title) });
-
-SOUNDS.forEach(({ id, file, long, word, hindi, colour }, i) => {
+add(HELLO, 8500, 'hello', WHEN.hello);
+SOUNDS.forEach(({ id, file, long }, i) => {
   const key = id[0].toUpperCase() + id.slice(1);
-  const extra = (kind) => {
-    if (id === 'horn') return [car(`car${kind}`, kind === 'Name')];
-    if (id === 'train') return train(`train${kind}`, CALL[kind.toLowerCase()]);
-    return [];
-  };
-
-  // Listen: the voice asks, the sound plays and the thing makes it.
-  const asked = [source(`sound${key}Listen`, file, from(id), CALL.listen), ...extra('Listen')];
-  step(ASK[i % 2], Math.round((CALL.listen + long + 1.6) * 1000), { show: [...keep(listen), ...keep(asked)] });
-
-  // Name: the voice names it, the name hangs over it, and the sound comes again.
-  const named = [...sign[id](key, word, hindi, colour), source(`sound${key}Name`, file, from(id), CALL.name), ...extra('Name')];
-  step(NAME[id], Math.round((CALL.name + long + 1.4) * 1000), { show: keep(named) });
+  add(ASK[i % 2], Math.round((CALL.listen + long + 1.6) * 1000), 'ask', WHEN.ask[i % 2], id, source(`sound${key}Listen`, file, CALL.listen));
+  add(NAME[id], Math.round((CALL.name + long + 1.4) * 1000), 'name', WHEN[id], id, source(`sound${key}Name`, file, CALL.name));
 });
-step(BYE, 11000, { show: keep(title) });
+add(BYE, 11000, 'bye', WHEN.bye);
 
-const BUDGET = {
-  distinctProps: 10,
-  triangles: 270000,
-  drawCalls: 520,
-  why:
-    'Measured in the browser, shadows counted: 61,000 to 83,000 triangles and 89 to 107 draw calls a step, and at most 98,000 triangles and 119 draw calls while the train is in view. ' +
-    'Nine different models stand in the place (four kinds of house, the neem, the cooker, a bicycle, potted plants and a water pot) where a place is allowed four: ' +
-    'a street is known by its houses, and the cooker and bicycle are the things the lesson points at. The heaviest are the neem and the bicycle. ' +
-    'The checker adds every step\'s car and train together; a step shows at most one car, or one engine and one coach (about 32,000 triangles). ' +
-    'Not in the checker\'s sum, because they are built and not placed: the two children (about 6,000 triangles each), the counter, shrine, posts, clock, table, phone, wall, door and shed.',
-};
+play.params.plan = JSON.stringify({
+  calls: CALL,
+  signs: [{ id: 'sounds', word: 'SOUNDS', hindi: 'आवाज़ें', color: TITLE_COLOUR }, { id: 'listen', word: 'LISTEN', hindi: 'सुनो', color: TITLE_COLOUR }],
+  sounds: SOUNDS.map(({ id, word, hindi, colour }) => ({ id, word: WORDS[id] ?? word, hindi, color: colour, ...(SAYS[id] ? { says: SAYS[id] } : {}) })),
+  steps: acts,
+});
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'Sounds around me: the everyday sounds of a house and its street, on the verandah of a house (app/stages/awaazghar.json). No animals (they have their own lessons). ' +
-    'Two steps a sound: "Listen! What is that sound?", then the real sound plays while the thing makes it and rings of sound go out from it; then the voice names it, the name hangs over it in solid letters with its Hindi on a card, and the sound comes again. ' +
-    'Door bell (its button lights), pressure cooker (steam), phone (shakes, screen lit), rain on the tin roof of the shed (falling, splashing), car horn (the car drives up and stops), temple bell (swings), clock (the red hand jumps with each tick), train horn (the train runs along the line), a knock (the door jolts), clapping (the two children clap). ' +
-    `The sound of each step is a \`soundsource\` object with \`sound\` and \`perform.calls\`: ${CALL.listen} s into a listen step, ${CALL.name} s into a name step, after the sentence. If a recorded sentence runs past that, shorten it or move CALL in app/src/builders/sound-plan.js. ` +
-    'Words, layout and the place all come from tools/build/soundsaround.js: change them there.',
-  budget: BUDGET,
+    'Sounds around me, as a guessing game on a plain page (app/stages/sunopage.json). No animals (they have their own lessons). ' +
+    'Two steps a sound: "Listen! What is that sound?" with the thing as one flat pale shape that makes the real sound; then the voice names it, the colour runs into it, its name stands over it with its Hindi, and the sound comes again with the thing making it. ' +
+    'Door bell (the girl presses its button), pressure cooker (the whistle jumps and steams), phone (the handset leaps), rain on a tin roof (falls and splashes), car horn (the car shakes at each beep), temple bell (swings), clock (the red hand jumps, the pendulum swings), train (steam from its horn, its wheels turn), a knock (a friend knocks, and the door opens), clapping (the children clap). ' +
+    'At the end all ten stand in two rows of five and each lights as it is named. ' +
+    `The sound of each step is a \`soundsource\` object with \`sound\` and \`perform.calls\`: ${CALL.listen} s into a listen step, ${CALL.name} s into a name step, after the sentence. ` +
+    'The play is app/src/builders/awaazkhel.js. Words, layout and the moments of the voice come from tools/build/soundsaround.js: change them there.',
   objects,
   steps,
 };
 await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
-console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${objects.length} objects, ${steps.length} steps`);
+console.log(`${path.relative(ROOT, stageFile(STAGE))}`);
+console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')})`);
