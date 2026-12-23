@@ -98,6 +98,7 @@ import './sports.js';
 import './sprouting.js';
 import './street.js';
 import './studio.js';
+import './phoolkyari.js';
 import './sums.js';
 import './terrain.js';
 import './tracks.js';
