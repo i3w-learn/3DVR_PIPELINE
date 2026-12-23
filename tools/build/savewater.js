@@ -11,15 +11,18 @@
  * the child: a girl holds her hands under a running tap; she fills a glass
  * and drinks; her mother pours water from a lota over the rice and vegetables
  * in a glass pot on the stove, where it is seen to rise and boil; the girl,
- * up to her chest in a tub of foam, pours a mug over her head; her mother
+ * on a low stool, bathes with a bucket and a mug; her mother
  * scrubs a shirt and holds it up, dripping; the girl waters a flower that
  * hangs its head, and it stands up; the tap is left running, the bucket
  * spills over, and she runs to shut it; the tap drips, fat drop by fat drop,
  * and her mother tightens it; a pipe pours water away over the floor while a
  * flower wilts, her mother shuts it, and the girl gives the flower one mug
  * from a bucket; peel goes in the green dustbin and paper in the blue; and
- * they wave. A round blue drop of water with a face goes through it all with
- * the child, and is hugged at the end.
+ * they clap and cheer between the shut tap and the two bins. A round blue
+ * drop of water with a face goes through it all with the child: sad while
+ * water is wasted, glad when it stops. The girl and her mother are soft toys
+ * built to go with it (app/src/builders/savewater-folk.js), and their faces
+ * do the same.
  *
  * It was first all in one courtyard of a town house (which is why the place
  * is still called nalchowk): every scene was small, far off in its own
@@ -36,7 +39,8 @@
  * puts the others away. Where everything stands is `waterPlan` in
  * app/src/builders/savewater-plan.js. The name of each step is written at
  * the upper left, always in the same place and the same deep blue: solid
- * letters standing still on one line, with the Hindi on a card under them.
+ * letters standing still, on one line or two, with the Hindi on a card under
+ * them.
  *
  * The lesson's words are written HERE, in English and Hindi (`say`); Marathi
  * and Odia come from raw/translations/. A clip is named after its step
@@ -56,7 +60,7 @@ const LESSON = 'evs-lkg-save-water';
 const STAGE = 'nalchowk';
 const plan = waterPlan();
 
-/** The steps, in order, one for each act in savewater-plan.js. `word` is the step's name: one short word, so its letters are big; the Hindi under it says the whole of it. `wide`, where the scene leaves room, lets a longer name run further to the right. */
+/** The steps, in order, one for each act in savewater-plan.js. `word` is the step's name: short, so its letters are big, and it says what the Hindi under it says. `/` starts a second line. `wide`, where the scene leaves room, lets a longer name run further to the right. */
 const STEPS = [
   {
     act: 'hello', word: 'WATER', hindi: 'पानी', length: 8000,
@@ -83,7 +87,7 @@ const STEPS = [
     say: { en: 'We give water to the plants.', hi: 'हम पौधों को पानी देते हैं।' },
   },
   {
-    act: 'close', word: 'TAP', hindi: 'नल बंद करो', length: 8000,
+    act: 'close', word: 'CLOSE/THE TAP', hindi: 'नल बंद करो', length: 8000,
     say: { en: 'The tap is running and the bucket is full. Close the tap!', hi: 'नल चल रहा है और बाल्टी भर गई है। नल बंद करो!' },
   },
   {
@@ -91,7 +95,7 @@ const STEPS = [
     say: { en: 'Drip, drip, drip! A dripping tap wastes water. Get it fixed.', hi: 'टप, टप, टप! टपकता नल पानी बर्बाद करता है। उसे ठीक कराओ।' },
   },
   {
-    act: 'bucket', word: 'BUCKET', hindi: 'बाल्टी और मग', length: 9500,
+    act: 'bucket', word: 'BUCKET/AND MUG', hindi: 'बाल्टी और मग', length: 9500,
     say: { en: 'A pipe wastes water. Use a bucket and a mug.', hi: 'पाइप से पानी बर्बाद होता है। बाल्टी और मग से पानी डालो।' },
   },
   {
@@ -99,7 +103,7 @@ const STEPS = [
     say: { en: 'Keep our home clean. Peels go in the green dustbin, paper in the blue dustbin.', hi: 'घर को साफ़ रखो। छिलके हरे कूड़ेदान में, कागज़ नीले कूड़ेदान में।' },
   },
   {
-    act: 'save', word: 'SAVE WATER', hindi: 'पानी बचाओ', wide: 2.0, length: 8000,
+    act: 'save', word: 'SAVE/WATER', hindi: 'पानी बचाओ', length: 8000,
     say: { en: 'Save water and keep our home clean. Well done, kids!', hi: 'पानी बचाओ और घर को साफ़ रखो। शाबाश बच्चो!' },
   },
 ];
@@ -119,14 +123,14 @@ const stage = {
   id: STAGE,
   _comment:
     'The page the save-water lesson is taught on: one warm pale yellow all round, overhead and underfoot, and on it a low round stand of cream and coral, close to the child, with ONE small scene on it at a time: ' +
-    'a brass tap on a cream pillar over a floor of pale tiles; a kitchen counter with a stove, a glass pot, rice and vegetables; a bath tub heaped with foam; a wash tub with a line of washing behind; two pots of flowers; a green and a blue dustbin. ' +
+    'a brass tap on a cream pillar over a floor of pale tiles; a kitchen counter with a stove, a glass pot, rice and vegetables; a low stool with a bucket and a mug to bathe with; a wash tub on a low table with a line of washing behind; two pots of flowers; a green and a blue dustbin. ' +
     'It was a whole courtyard (नल चौक, which is where the name comes from) with all of these in it at once: each was small and far, and the eye had the others to go to. ' +
     'The stand, the scenes, the people, the water, the drop of water with a face, and what happens on each step are all `savewaterlife` (app/src/builders/savewaterlife.js); `acts` is what happens, in step order, and it shows only the scene a step needs. ' +
     'Where everything stands is `waterPlan` in app/src/builders/savewater-plan.js. ' +
     'WRITTEN BY tools/build/savewater.js: change the place there, not here.',
   sky: { hdri: 'cloudy.jpg', intensity: 0.75, _comment: 'Kept only for its light: the page (app/src/builders/studio.js) is all that is seen.' },
   sun: {
-    position: '-5 9 8', color: '#fff6e6', intensity: 1.9,
+    position: '-5 9 8', color: '#fff6e6', intensity: 1.6,
     _comment: 'To the child\'s left and behind them: the front of everybody is in the light, and their shadows fall back and to the right.',
   },
   light: { sky: '#fff8e6', ground: '#ffd98a', intensity: 0.34 },
@@ -145,7 +149,8 @@ const tables = await loadTables();
 /**
  * A step's name: the word in solid letters and its Hindi on a card under it.
  * Every word stands on the same line and stands still, in the one deep blue;
- * a long one has smaller letters, and still stands on that line. The card is
+ * a long one has smaller letters, and still stands on that line; a name of
+ * two lines starts a little higher. The card is
  * a clear gap below the feet of the letters.
  */
 function sign(key, word, hindi, wide) {
@@ -154,22 +159,26 @@ function sign(key, word, hindi, wide) {
   // A wider name starts at the same left edge, and runs further to the right.
   const x = s.x + (widest - s.widest) / 2;
   // The font has no letter for a space: two words are two sets of letters side by side, half a letter apart.
-  const words = word.split(' '), GAP = 0.5;
+  const GAP = 0.5, rows = word.split('/').map((row) => row.split(' '));
   const perMetre = (text) => 1 / letterHeight(font, text, Infinity, 1);
-  const whole = words.reduce((sum, text) => sum + perMetre(text), 0) + GAP * (words.length - 1);
-  const height = Math.min(s.most, Math.floor((widest / whole) * 100) / 100);
-  const line = s.top - s.most;
-  let left = x - (whole * height) / 2;
-  const letters = words.map((text, i) => {
-    const width = perMetre(text) * height, middle = left + width / 2;
-    left += width + GAP * height;
-    return {
-      id: `word${key}${i === words.length - 1 ? '' : `Part${i + 1}`}`, build: 'letter3d', contact: false, castShadow: false,
-      // Thin letters: on a name this small and this near, letters as deep as they are tall are a row of slabs seen from below.
-      params: { char: text, height, depth: Math.max(0.04, Math.round(height * 26) / 100), drop: 2, color: WORD, float: false, shadow: false, spacing: SPACING },
-      position: at(middle, line, s.z),
-    };
+  const wholeOf = (words) => words.reduce((sum, text) => sum + perMetre(text), 0) + GAP * (words.length - 1);
+  const height = Math.min(rows.length > 1 ? s.two : s.most, Math.floor((widest / Math.max(...rows.map(wholeOf))) * 100) / 100);
+  const lines = rows.length > 1 ? rows.map((_, i) => s.top + s.raised - height - i * (height + s.apart)) : [s.top - s.most];
+  const line = lines[lines.length - 1];
+  const texts = rows.flatMap((words, r) => {
+    let left = x - (wholeOf(words) * height) / 2;
+    return words.map((text) => {
+      const width = perMetre(text) * height, middle = left + width / 2;
+      left += width + GAP * height;
+      return { text, middle, y: lines[r] };
+    });
   });
+  const letters = texts.map(({ text, middle, y }, i) => ({
+    id: `word${key}${i === texts.length - 1 ? '' : `Part${i + 1}`}`, build: 'letter3d', contact: false, castShadow: false,
+    // Thin letters: on a name this small and this near, letters as deep as they are tall are a row of slabs seen from below.
+    params: { char: text, height, depth: 0.045, drop: 2, color: WORD, float: false, shadow: false, spacing: SPACING, halo: 0, curves: 8, bevels: 2 },
+    position: at(middle, y, s.z),
+  }));
   return [
     ...letters,
     {
@@ -199,13 +208,14 @@ const lesson = {
     'Water: what we use it for, how not to waste it, and keeping home clean (sheet topics LKG EVS "Uses of water", UKG EVS "Save water, save trees", Nursery EVS "Keeping my surroundings clean"), ' +
     'each one somebody DOING it, with the water itself thick and bright, and each one a small scene by itself on a low round stand on a plain yellow page (app/stages/nalchowk.json), close to the child. ' +
     '"Hello kids!": the tap runs into the bucket, a girl holds her hands under it and then closes it, and her mother waves. Then: she fills a glass at the tap, turns to the child and drinks it; ' +
-    'her mother pours water from a lota over the rice and vegetables in the glass pot on the stove, where it is seen to rise and come to the boil; the girl, up to her chest in a tub of foam with a heap of it on her head, pours mugs of water over her head; ' +
-    'her mother, sitting by the wash tub, scrubs a shirt in the suds and holds it up, dripping; two flowers hang their heads, the girl waters one from her can and it stands up; ' +
-    'the tap is running, the bucket spills over and a pool spreads, and she runs to shut it; fat drops fall from the tap into the bucket, each with a splash, and her mother tightens it with a spanner; ' +
+    'her mother pours water from a lota over the rice and vegetables in the glass pot on the stove, where it is seen to rise and come to the boil; the girl, on a low stool with foam in her hair, dips a mug in the bucket and pours it over her shoulder, twice; ' +
+    'her mother, standing behind the wash tub, scrubs a shirt in the suds and holds it up by both its shoulders, dripping; two flowers hang their heads, the girl waters one from her can and it stands up; ' +
+    'the tap is running, the bucket spills over and a pool spreads, and she sees it, worried, runs to shut it, and is glad; fat drops fall from the tap into the bucket, each with a splash, and her mother tightens it with a spanner; ' +
     'a green pipe pours water out over the floor while a flower wilts, her mother comes and shuts the tap, and the girl gives the flower one mug from a bucket, and it stands up; ' +
-    'she shows a banana peel and a ball of paper and throws one into the green dustbin and one into the blue; and they wave. ' +
-    'A round blue drop of water with a face is the child\'s guide: it jumps into the glass, the pot, the bath and a flower pot, is beside itself while water is wasted, and jumps into the girl\'s arms at the end. ' +
-    'The name of each step is at the upper left, always in the same place and the same deep blue, in solid letters that stand still on one line, with its Hindi on a card under it. ' +
+    'she shows a banana peel and a ball of paper and throws one into the green dustbin and one into the blue; and the two of them clap and cheer, the shut tap on one side and the two bins on the other. ' +
+    'The girl and her mother are soft toys built for this lesson (app/src/builders/savewater-folk.js): they smile, and make a worried "oh!" while water runs away. ' +
+    'A round blue drop of water with a face is the child\'s guide: it jumps into the glass, the pot and a flower pot, is beside itself while water is wasted, and leaps for joy at the end. ' +
+    'The name of each step is at the upper left, always in the same place and the same deep blue, in solid letters that stand still, with its Hindi on a card under it. ' +
     `What happens on each step is \`acts\` in app/stages/${STAGE}.json ("${ACTS.join(' ')}"); it is app/src/builders/savewaterlife.js, which shows only the scene the step needs. ` +
     'Words, layout and the place all come from tools/build/savewater.js: change them there.',
   objects,

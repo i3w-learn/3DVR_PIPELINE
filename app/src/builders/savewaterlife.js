@@ -2,7 +2,7 @@
  * The life of the save-water lesson, and the few things it happens among: a
  * girl holds her hands under a running tap; she fills a glass and drinks; her
  * mother pours water from a lota into the glass pot on the stove; the girl,
- * up to her chest in a tub of foam, pours a mug of water over her head; her
+ * on a low stool, bathes with a bucket and a mug; her
  * mother scrubs a shirt in the wash tub and holds it up, dripping; the girl
  * waters a flower that hangs its head, and it stands up; the tap is left
  * running and the bucket spills over, and she runs to close it; the tap
@@ -10,7 +10,7 @@
  * left running pours water out over the floor while a flower wilts, her
  * mother shuts it, and the girl waters the flower from a bucket with a mug
  * instead; peel goes into the green dustbin and paper into the blue one; and
- * the two of them wave.
+ * the two of them clap and cheer between the shut tap and the two bins.
  *
  * The lesson is taught on a plain page of one colour (app/src/builders/
  * studio.js). On it is a low round stand, like a small stage, and each step
@@ -21,10 +21,14 @@
  * savewater-plan.js). Everything here is measured from the top of the stand.
  *
  * A round blue drop of water with a face goes through the lesson with the
- * child: it hops into the glass, the pot, the bath and the flower pot, jumps
- * up and down while water is being wasted, and is hugged at the end.
+ * child: it hops into the glass, the pot and the flower pot, jumps
+ * up and down while water is being wasted, and leaps for joy at the end.
  *
- * As in mannerslife.js, nothing here remembers anything: each frame the
+ * The girl and her mother are built too, as soft toys of the same family as
+ * the drop (savewater-folk.js), and their faces go with the story: worried
+ * while water runs away, glad when it stops.
+ *
+ * Nothing here remembers anything: each frame the
  * whole place is asked "it is second 3 of the step called `close`, where is
  * everything?", and the answer is a sum. So a paused lesson holds still, a
  * step gone back to starts again, and thirty headsets agree. Between two
@@ -42,11 +46,9 @@
  * what happens on each step, written into the place by tools/build/savewater.js.
  */
 
-import { ACTS, MODELS, NEEDS, STAND, waterPlan } from './savewater-plan.js';
+import { ACTS, EYE, FIT, MODELS, NEEDS, STAND, waterPlan } from './savewater-plan.js';
+import { FOLK, armTo, breathe, cheer, clap, feel, gaze, handAt, person, rest, show, sitOn, stride, unmake, wave } from './savewater-folk.js';
 import { stepNumber, stepSeconds } from './lesson-seconds.js';
-import { clap, gaitOf, lookAt, sit, stand, walk, wave } from './people-moves.js';
-import { AT, graspAt, plant, strike } from './people-rig.js';
-import { fetchModels, person } from './schoollife.js';
 import { flatMaterial, mergeParts, place, rod } from './terrain.js';
 
 const TAU = Math.PI * 2;
@@ -63,10 +65,6 @@ const PAGE = 230;
 /** How fast people walk, in metres a second. */
 const PACE = 0.85;
 const G = 9.8;
-/** Where on a head the mouth and the crown are, as parts of the body's height from the joint of the head. */
-const MOUTH = { up: 0.056, out: 0.082 };
-const CROWN = 0.2;
-
 const UP = new THREE.Vector3(0, 1, 0);
 const Z = new THREE.Vector3(0, 0, 1);
 const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), d = new THREE.Vector3();
@@ -91,8 +89,11 @@ const water = () => (waterMaterial ??= new THREE.MeshStandardMaterial({
   color: '#0a5fd8', emissive: '#0a4fd6', emissiveIntensity: 0.55, transparent: true, opacity: 0.97, roughness: 0.6, metalness: 0, depthWrite: false,
 }));
 let stillMaterial = null;
-/** Water standing in a glass or in the glass pot: the same blue, but solid, so that the far wall of the glass is hidden behind it and does not pale it. */
-const still = () => (stillMaterial ??= new THREE.MeshStandardMaterial({ color: '#0a5fd8', emissive: '#0a4fd6', emissiveIntensity: 0.55, roughness: 0.6, metalness: 0 }));
+/** Water standing in a glass or in the glass pot: a clear pale blue, so that the glass is seen to be glass, and the rice and vegetables are seen all through the pot. */
+const still = () => (stillMaterial ??= new THREE.MeshStandardMaterial({ color: '#4fb0ff', emissive: '#2b8df5', emissiveIntensity: 0.4, transparent: true, opacity: 0.4, roughness: 0.4, metalness: 0, depthWrite: false }));
+let glassful = null;
+/** The same in the small glass, a little stronger, since there is less of it to look through. */
+const drinking = () => (glassful ??= Object.assign(still().clone(), { opacity: 0.62 }));
 let sprayMaterial = null;
 /** What water throws up where it lands: pale, nearly white, so a splash is a sparkle on the blue. */
 const spray = () => (sprayMaterial ??= new THREE.MeshStandardMaterial({ color: '#9fd4ff', emissive: '#3f9df0', emissiveIntensity: 0.55, roughness: 0.4, metalness: 0 }));
@@ -166,8 +167,8 @@ class Stream {
       one.position.set(from.x + vel.x * tau + side.x * fan, from.y + vel.y * tau - 0.5 * G * tau * tau + fan2, from.z + vel.z * tau + side.z * fan);
       one.quaternion.setFromUnitVectors(UP, this.along.set(vel.x, vel.y - G * tau, vel.z).normalize());
       // It swells and thins a little as it runs, so it is seen to move.
-      const thick = flow * (spread ? 0.8 : 1 + 0.07 * Math.sin(i * 0.9 - t * 12));
-      one.scale.set(thick, step * (spread ? 1.2 : 3.2), thick);
+      const thick = flow * (spread ? 0.8 : 1 + 0.07 * Math.sin(tau * 60 - t * 12));
+      one.scale.set(thick, spread ? Math.max(0.045, step * 1.2) : step * 3.2, thick);
       one.updateMatrix();
       mesh.setMatrixAt(i, one.matrix);
       if (spread) one.scale.setScalar(0);
@@ -198,7 +199,7 @@ class Splash {
     const mesh = this.mesh, n = mesh.count;
     mesh.visible = much > 0.02;
     for (let i = 0; i < n; i += 1) {
-      const life = (t * pace + i * 0.381) % 1, round = i * 2.399;
+      const life = (t * pace + i * 0.381) % 1, round = whim(i, 21) * TAU;
       const on = i / n < much;
       one.position.set(at.x + Math.cos(round) * wide * life, at.y + high * 4 * life * (1 - life), at.z + Math.sin(round) * wide * life);
       one.scale.setScalar(on ? 1 - 0.6 * life : 0);
@@ -230,7 +231,7 @@ class Splash {
     const mesh = this.mesh, n = mesh.count;
     mesh.visible = much > 0.02;
     for (let i = 0; i < n; i += 1) {
-      const life = (t * pace + i * 0.618) % 1, round = i * 2.399;
+      const life = (t * pace + i * 0.618) % 1, round = whim(i, 22) * TAU;
       const on = i / n < much;
       const r = wide * (0.5 + 0.5 * ((i * 7) % 5) / 4);
       one.position.set(x + Math.cos(round) * r, top - (top - bottom) * life * life, z + Math.sin(round) * r);
@@ -262,10 +263,10 @@ const lathe = (outline, x, y, z, color, turn = {}, sides = 28) => ({ geometry: n
 /** A long round thing lying any way: a leaf, a petal, a flap of peel. */
 const pod = (sx, sy, sz, x, y, z, color, turn = {}) => ({ geometry: new THREE.SphereGeometry(1, 12, 8), matrix: place(x, y, z, { ...turn, sx, sy, sz }), color });
 
-/** A drinking glass, its foot at 0 0 0: clear, so the water in it is seen from the side. Half as big again as a real one. */
-const GLASS = { r: 0.094, foot: 0.086, high: 0.27, grip: 0.11 };
+/** A drinking glass, its foot at 0 0 0: clear, so the water in it is seen from the side. As big as one is in a child's hand. */
+const GLASS = { r: 0.058, foot: 0.048, high: 0.17 };
 let clearMaterial = null;
-const clear = () => (clearMaterial ??= new THREE.MeshStandardMaterial({ color: '#d7efff', transparent: true, opacity: 0.3, roughness: 0.15, metalness: 0, side: THREE.DoubleSide, depthWrite: false }));
+const clear = () => (clearMaterial ??= new THREE.MeshStandardMaterial({ color: '#a9d8f7', transparent: true, opacity: 0.42, roughness: 0.15, metalness: 0, side: THREE.DoubleSide, depthWrite: false }));
 let paneMaterial = null;
 /** The glass of the cooking pot: much fainter than the drinking glass, which is seen by its rim and foot; under this sun a stronger one paled the water behind it. */
 const pane = () => (paneMaterial ??= new THREE.MeshStandardMaterial({ color: '#cfe9ff', transparent: true, opacity: 0.13, roughness: 0.55, metalness: 0, side: THREE.DoubleSide, depthWrite: false }));
@@ -273,11 +274,11 @@ function tumbler() {
   const glass = made([
     tube(GLASS.r, GLASS.foot, GLASS.high, 0, GLASS.high / 2, 0, WHITE, 24, true),
     tube(GLASS.foot, GLASS.foot, 0.012, 0, 0.006, 0, WHITE, 24),
-    { geometry: new THREE.TorusGeometry(GLASS.r, 0.006, 6, 26), matrix: place(0, GLASS.high, 0, { rx: Math.PI / 2 }), color: WHITE },
+    { geometry: new THREE.TorusGeometry(GLASS.r, 0.005, 6, 26), matrix: place(0, GLASS.high, 0, { rx: Math.PI / 2 }), color: WHITE },
   ], { material: clear(), casts: false });
   glass.renderOrder = 4;
-  // The water in it: a blue column as tall as the glass is full, right out to the wall of the glass, so the glass does not pale it.
-  const fill = new THREE.Mesh(new THREE.CylinderGeometry(GLASS.r * 1.015, GLASS.foot * 1.015, 1, 24).translate(0, 0.5, 0), still());
+  // The water in it: a blue column as tall as the glass is full, right out to the wall of the glass.
+  const fill = new THREE.Mesh(new THREE.CylinderGeometry(GLASS.r * 0.95, GLASS.foot * 0.95, 1, 24).translate(0, 0.5, 0), drinking());
   fill.position.y = 0.014;
   fill.renderOrder = 2;
   fill.visible = false;
@@ -299,14 +300,13 @@ function lota() {
   ], { material: steel() });
 }
 
-/** A plastic mug, its foot at 0 0 0, the handle on -x so the lip it pours from is +x. */
-const MUG = { r: 0.09, high: 0.17, color: '#e8432a' };
+/** A plastic mug, its foot at 0 0 0, the handle on -x so the lip it pours from is +x. It has a thick wall and a round lip, and is another colour than the bucket, so that the two are two things. `grip` is the middle of its handle. */
+const MUG = { r: 0.078, high: 0.155, color: '#12a594', grip: [-0.118, 0.085] };
 function mug() {
+  const { r, high, color } = MUG;
   return made([
-    tube(MUG.r, MUG.r * 0.88, MUG.high, 0, MUG.high / 2, 0, MUG.color, 22, true),
-    tube(MUG.r * 0.88, MUG.r * 0.88, 0.008, 0, 0.004, 0, '#c2331f', 22),
-    { geometry: new THREE.TorusGeometry(MUG.r, 0.008, 6, 24), matrix: place(0, MUG.high, 0, { rx: Math.PI / 2 }), color: '#f2664d' },
-    { geometry: new THREE.TorusGeometry(0.046, 0.012, 8, 14, Math.PI), matrix: place(-MUG.r, MUG.high * 0.52, 0, { rz: Math.PI / 2 }), color: MUG.color },
+    lathe([[0.0005, 0], [r * 0.86, 0], [r * 0.9, 0.008], [r, high - 0.008], [r + 0.004, high], [r - 0.004, high + 0.005], [r - 0.012, high - 0.002], [r * 0.8, 0.014], [0.0005, 0.014]], 0, 0, 0, color, {}, 24),
+    { geometry: new THREE.TorusGeometry(0.044, 0.012, 8, 16, Math.PI * 1.1), matrix: place(-r + 0.004, MUG.grip[1], 0, { rz: Math.PI * 0.45 }), color: '#0c8577' },
   ]);
 }
 
@@ -337,8 +337,8 @@ function wateringCan() {
 /** A spanner, its jaw at 0 0 0 and its handle up +y. */
 function spanner() {
   return made([
-    box(0.042, 0.34, 0.012, 0, 0.19, 0, '#c2c8cd'),
-    { geometry: new THREE.TorusGeometry(0.038, 0.015, 6, 14, Math.PI * 1.4), matrix: place(0, 0, 0, { rz: -Math.PI * 0.2 }), color: '#cfd4d8' },
+    box(0.05, 0.4, 0.016, 0, 0.22, 0, '#7f8a94'),
+    { geometry: new THREE.TorusGeometry(0.044, 0.018, 6, 14, Math.PI * 1.4), matrix: place(0, 0, 0, { rz: -Math.PI * 0.2 }), color: '#7f8a94' },
   ], { material: steel() });
 }
 
@@ -359,7 +359,7 @@ function shirtParts(color, trim, x = 0, y = 0, z = 0, k = 1) {
   ];
 }
 /** How big the shirt she washes is, of that. */
-const WASHED = 0.86;
+const WASHED = 0.8;
 
 /** A banana skin, held by its stalk: four yellow flaps hanging out and down. Three times the size of a real one, so it is seen. */
 function peel() {
@@ -589,8 +589,8 @@ function potOf(plan) {
 
 /** What cooks in the pot: coins of carrot, peas, and grains of rice. Each is placed anew every frame (`potAt`). */
 function stewOf() {
-  const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 10, 8), new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0 }), 18);
-  const colors = ['#ff7a0f', '#2fae45', '#fffdf4'], ink = new THREE.Color();
+  const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 10, 8), new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0 }), 27);
+  const colors = ['#ff6a00', '#1fa02f', '#fffdf4'], ink = new THREE.Color();
   for (let i = 0; i < mesh.count; i += 1) mesh.setColorAt(i, ink.set(colors[i % 3]));
   mesh.frustumCulled = false;
   mesh.userData.castShadow = false;
@@ -608,36 +608,18 @@ function capOf() {
   return mesh;
 }
 
-/**
- * The bath: a long tub, teal outside and white inside, on a dark foot,
- * heaped with white foam (none where the girl's head and shoulders come up
- * through it); and beside it a low stool with her towel.
- */
+/** The bathing place: a floor of pale tiles, and the low wooden stool on it. */
 function bathOf(plan) {
-  const { x, z, long, wide, rim, water, girl } = plan.bath;
-  const parts = [];
-  const turn = { sx: long, sz: wide };
-  parts.push(lathe([[0.0005, 0.07], [0.35, 0.07], [0.385, 0.11], [0.405, 0.5], [0.425, 0.535]], x, 0, z, TEAL, turn, 40));
-  parts.push(lathe([[0.425, 0.535], [0.44, 0.548], [0.44, rim], [0.41, rim], [0.385, 0.5], [0.37, 0.15], [0.34, 0.11], [0.0005, 0.11]], x, 0, z, WHITE, turn, 40));
-  parts.push(tube(0.33, 0.35, 0.075, x, 0.0375, z, '#0c8577', 40, false, turn));
-  parts.push(tube(0.39, 0.39, 0.006, x, water, z, '#2f8fef', 40, false, turn));
-  // The foam: heaped over the rim, highest round her, thinner towards the ends.
-  for (let i = 0; i < 78; i += 1) {
-    const round = whim(i) * TAU, far = Math.sqrt(whim(i, 2));
-    const fx = x + Math.cos(round) * far * 0.4 * long, fz = z + Math.sin(round) * far * 0.38 * wide;
-    const near = Math.max(0, 1 - Math.hypot((fx - girl.x) / 0.5, (fz - girl.z) / 0.45));
-    if (Math.hypot(fx - girl.x, (fz - girl.z + 0.02) * 1.2) < 0.2) continue;
-    const r = 0.07 + 0.05 * whim(i, 3) + 0.03 * near;
-    parts.push({ ...pod(r, r * 0.82, r, fx, rim - 0.03 + 0.09 * near + 0.05 * whim(i, 4), fz, WHITE), shade: [0.9, 1.04] });
+  const { x0, x1, z0, z1, top, stool } = plan.bath;
+  const ww = x1 - x0, wd = z1 - z0, wx = (x0 + x1) / 2, wz = (z0 + z1) / 2, wood = '#c98a4b';
+  const parts = [box(ww, top, wd, wx, top / 2, wz, '#bfe9ea'), box(ww, 0.07, 0.07, wx, top + 0.035, z0 + 0.035, TEAL)];
+  for (let x = x0 + 0.24; x < x1 - 0.05; x += 0.24) parts.push(box(0.012, 0.004, wd - 0.02, x, top + 0.001, wz, WHITE));
+  for (let z = z0 + 0.25; z < z1 - 0.05; z += 0.25) parts.push(box(ww - 0.02, 0.004, 0.012, wx, top + 0.001, z, WHITE));
+  parts.push(tube(stool.r, stool.r * 0.95, 0.045, stool.x, top + stool.high - 0.0225, stool.z, wood, 28));
+  for (let i = 0; i < 4; i += 1) {
+    const turn = (i / 4) * TAU + 0.785, c0 = Math.cos(turn), s0 = Math.sin(turn);
+    parts.push(rod([stool.x + c0 * stool.r * 0.95, top, stool.z + s0 * stool.r * 0.95], [stool.x + c0 * stool.r * 0.7, top + stool.high - 0.03, stool.z + s0 * stool.r * 0.7], 0.022, '#a86d36', 10));
   }
-  // A little of it over the rim, and down the side.
-  const front = z + 0.44 * wide;
-  for (const [dx, dy, dz, r] of [[-0.42, 0.0, -0.06, 0.08], [-0.32, -0.06, 0.0, 0.055], [0.3, 0.0, -0.02, 0.065], [-0.38, -0.15, 0.0, 0.04], [0.02, 0.01, 0.0, 0.06]]) parts.push({ ...pod(r, r * 0.8, r, x + dx, rim + dy, front + dz, WHITE), shade: [0.9, 1.04] });
-  // The stool, and her towel folded on it.
-  const tx = x + 0.44 * long + 0.46, tz = z - 0.05;
-  parts.push(tube(0.2, 0.2, 0.045, tx, 0.36, tz, '#c98a4b', 24));
-  for (let i = 0; i < 3; i += 1) { const r = (i / 3) * TAU + 0.5; parts.push(rod([tx + Math.cos(r) * 0.17, 0, tz + Math.sin(r) * 0.17], [tx + Math.cos(r) * 0.1, 0.34, tz + Math.sin(r) * 0.1], 0.022, '#a86d36', 8)); }
-  parts.push(box(0.3, 0.09, 0.26, tx, 0.428, tz, '#f0503c'), box(0.304, 0.018, 0.264, tx, 0.415, tz, WHITE), box(0.304, 0.018, 0.264, tx, 0.45, tz, WHITE));
   return made(parts, { shown: true });
 }
 
@@ -653,20 +635,17 @@ function duckOf() {
   return mesh;
 }
 
-/** The wash tub: wide and low, teal, with two ears. */
+/** The wash tub: wide and low, teal, on a low round wooden table, so that whoever washes stands up straight behind it. */
 function tubOf(plan) {
-  const { tub } = plan;
-  return made([
-    tube(tub.r, tub.r * 0.8, tub.high, tub.x, tub.high / 2, tub.z, TEAL, 30, true),
-    tube(tub.r * 0.8, tub.r * 0.8, 0.012, tub.x, 0.006, tub.z, '#249a8c', 30),
-    { geometry: new THREE.TorusGeometry(tub.r, 0.018, 8, 34), matrix: place(tub.x, tub.high, tub.z, { rx: Math.PI / 2 }), color: '#49c9ba' },
-  ], { shown: true });
-}
-
-/** The low wooden seat she sits on to wash. */
-function seatOf(plan) {
-  const { x, z, seat } = plan.spots.wash.mother;
-  return made([box(0.56, 0.05, 0.42, x, seat - 0.025, z - 0.03, '#c98a4b'), box(0.05, seat - 0.05, 0.36, x - 0.22, (seat - 0.05) / 2, z - 0.03, '#a86d36'), box(0.05, seat - 0.05, 0.36, x + 0.22, (seat - 0.05) / 2, z - 0.03, '#a86d36')], { shown: true });
+  const { x, z, r, foot, high } = plan.tub;
+  const parts = [
+    tube(r, r * 0.8, high, x, foot + high / 2, z, TEAL, 30, true),
+    tube(r * 0.8, r * 0.8, 0.012, x, foot + 0.006, z, '#249a8c', 30),
+    { geometry: new THREE.TorusGeometry(r, 0.018, 8, 34), matrix: place(x, foot + high, z, { rx: Math.PI / 2 }), color: '#49c9ba' },
+    tube(r + 0.03, r + 0.03, 0.045, x, foot - 0.0225, z, '#c98a4b', 30),
+  ];
+  for (let i = 0; i < 4; i += 1) { const turn = (i / 4) * TAU + 0.785; parts.push(tube(0.03, 0.026, foot - 0.04, x + Math.cos(turn) * r * 0.86, (foot - 0.04) / 2, z + Math.sin(turn) * r * 0.86, '#a86d36', 10)); }
+  return made(parts, { shown: true });
 }
 
 /** The line of washing behind: two poles, a rope that hangs a little, and three clean things pegged to it. */
@@ -696,19 +675,18 @@ function lineOf(plan) {
   return made(parts, { shown: true });
 }
 
-/** The two dustbins (their lids are their own, since they open): the green one has a leaf on it, the blue one a sheet of paper. */
-function dustbins(plan) {
+/** One of the two dustbins, 'green' with a leaf on it or 'blue' with a sheet of paper (its lid is its own, since it opens), its middle at x 0. */
+function dustbin(plan, which) {
   const { bins } = plan;
   const parts = [];
-  for (const [x, color, dark] of [[bins.green, '#17933a', '#0f7a2c'], [bins.blue, '#1560d4', '#0f4bab']]) {
-    parts.push(tube(bins.r, bins.r * 0.85, bins.high, x, bins.high / 2, bins.z, color, 26));
-    parts.push({ geometry: new THREE.TorusGeometry(bins.r, 0.016, 8, 28), matrix: place(x, bins.high, bins.z, { rx: Math.PI / 2 }), color: dark });
-    parts.push(tube(bins.r * 0.87, bins.r * 0.87, 0.03, x, 0.015, bins.z, dark, 26));
-  }
+  const [color, dark] = which === 'green' ? ['#17933a', '#0f7a2c'] : ['#1560d4', '#0f4bab'];
+  parts.push(tube(bins.r, bins.r * 0.85, bins.high, 0, bins.high / 2, bins.z, color, 26));
+  parts.push({ geometry: new THREE.TorusGeometry(bins.r, 0.016, 8, 28), matrix: place(0, bins.high, bins.z, { rx: Math.PI / 2 }), color: dark });
+  parts.push(tube(bins.r * 0.87, bins.r * 0.87, 0.03, 0, 0.015, bins.z, dark, 26));
   const face = bins.z + bins.r * 0.93 + 0.004, mid = bins.high * 0.52;
-  parts.push(pod(0.07, 0.1, 0.01, bins.green, mid, face, WHITE, { rz: -0.5 }), box(0.012, 0.2, 0.012, bins.green, mid, face + 0.006, '#17933a', { rz: -0.5 }));
-  parts.push(box(0.14, 0.18, 0.012, bins.blue, mid, face, WHITE));
-  for (const dy of [-0.045, 0, 0.045]) parts.push(box(0.09, 0.012, 0.014, bins.blue, mid + dy, face + 0.003, '#1560d4'));
+  if (which === 'green') parts.push(pod(0.07, 0.1, 0.01, 0, mid, face, WHITE, { rz: -0.5 }), box(0.012, 0.2, 0.012, 0, mid, face + 0.006, '#17933a', { rz: -0.5 }));
+  else parts.push(box(0.14, 0.18, 0.012, 0, mid, face, WHITE));
+  if (which === 'blue') for (const dy of [-0.045, 0, 0.045]) parts.push(box(0.09, 0.012, 0.014, 0, mid + dy, face + 0.003, '#1560d4'));
   return made(parts, { shown: true });
 }
 
@@ -758,7 +736,7 @@ function flames() {
 function puffs(count, radius, opacity, lit = false) {
   const material = lit
     ? new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.35, transparent: opacity < 1, opacity })
-    : new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity, depthWrite: false });
+    : new THREE.MeshBasicMaterial({ color: '#f4f8fb', transparent: true, opacity, depthWrite: false, toneMapped: false });
   const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(radius, 12, 9), material, count);
   mesh.frustumCulled = false;
   mesh.userData.castShadow = false;
@@ -776,9 +754,6 @@ function ripple() {
   return mesh;
 }
 
-/** Tip a head back (less than nought) or forward. */
-function p_head(p, much) { p[AT.head] += much; }
-
 /** A hop from one place to another between two moments, `high` over the straight way at its top: where the hopper is (into `out`), and how far along. */
 function hop(out, t, t0, t1, from, to, high) {
   const k = clamp01((t - t0) / (t1 - t0));
@@ -789,8 +764,22 @@ function hop(out, t, t0, t1, from, to, high) {
 /** From 0 to 1 between two moments, going a little past and coming back: a thing springing up. */
 const spring = (t, from, to) => { const k = span(t, from, to); return k * (1 + 0.22 * Math.sin(k * Math.PI)); };
 
-/** The colour of the girl's skin, for what she wears in the bath. */
-const SKIN = '#c8946c';
+/** A soft round of light on the page behind the stand. */
+function glow() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const pen = canvas.getContext('2d'), fade = pen.createRadialGradient(128, 128, 0, 128, 128, 128);
+  fade.addColorStop(0, 'rgba(255,250,232,0.95)'); fade.addColorStop(0.72, 'rgba(255,248,224,0.85)'); fade.addColorStop(0.86, 'rgba(255,244,208,0.4)'); fade.addColorStop(1, 'rgba(255,240,196,0)');
+  pen.fillStyle = fade; pen.fillRect(0, 0, 256, 256);
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 6.2), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+  mesh.position.set(0, 1.0, -4.0);
+  mesh.renderOrder = -1;
+  mesh.userData.castShadow = false;
+  mesh.userData.receiveShadow = false;
+  return mesh;
+}
 
 AFRAME.registerComponent('savewaterlife', {
   schema: {
@@ -808,18 +797,22 @@ AFRAME.registerComponent('savewaterlife', {
     this.undo = new THREE.Matrix4();
 
     // Everything is built on the top of the stand, and measured from it.
+    const whole = (this.whole = new THREE.Group());
+    whole.position.y = STAND.high;
+    // What a step shows is moved and grown a little on the stand (`FIT`); the stand is not.
     const root = (this.root = new THREE.Group());
-    root.position.y = STAND.high;
-    root.add(standOf());
+    whole.add(glow(), standOf(), root);
 
     this.knob = knob();
     this.knob.position.set(...plan.tap.knob);
     // Each lid is hinged on its outer side, so that open it stands clear of both bins: the green one is the blue one turned about.
     const green = lid(plan, '#0f7a2c'), blue = lid(plan, '#0f4bab');
-    green.position.set(plan.bins.green - plan.bins.r, plan.bins.high, plan.bins.z);
+    green.position.set(-plan.bins.r, plan.bins.high, plan.bins.z);
     green.rotation.y = Math.PI;
-    blue.position.set(plan.bins.blue + plan.bins.r, plan.bins.high, plan.bins.z);
+    blue.position.set(plan.bins.r, plan.bins.high, plan.bins.z);
     this.lids = { green, blue };
+    this.binned = {};
+    for (const [which, lid] of Object.entries(this.lids)) (this.binned[which] = new THREE.Group()).add(dustbin(plan, which), lid);
 
     // A flower in each pot: the two in the garden, and the one by the washing place.
     this.flowers = { A: flower('#f5317a', -1), B: flower('#f5317a', 1), C: flower('#e8281c', -1) };
@@ -832,10 +825,10 @@ AFRAME.registerComponent('savewaterlife', {
       tap: scene(washingPlace(plan), tapOf(plan), this.knob),
       kitchen: scene(...counter(plan), ...potOf(plan)),
       bath: scene(bathOf(plan), this.duck),
-      tub: scene(tubOf(plan), lineOf(plan), seatOf(plan)),
+      tub: scene(tubOf(plan), lineOf(plan)),
       garden: scene(this.flowers.A.group, this.flowers.C.group),
       bed: scene(this.flowers.B.group),
-      bins: scene(dustbins(plan), green, blue),
+      bins: scene(this.binned.green, this.binned.blue),
     };
     this.on = new Set();
 
@@ -879,34 +872,26 @@ AFRAME.registerComponent('savewaterlife', {
       ...Object.values(this.streams).map((s) => s.mesh), this.splash.mesh, this.splash2.mesh, this.plop.mesh, this.drips.mesh, ...Object.values(this.wet),
       this.flames, this.steam, this.suds, this.bubbles, this.ring, this.drop, this.swell, this.broth, this.stew, this.cap, this.buddy.group
     );
-    this.el.setObject3D('life', root);
 
-    const { people } = plan;
-    fetchModels(this.el.sceneEl, ['girl', 'woman']).then((models) => {
-      if (this.left) return;
-      this.people = {
-        girl: person(models, { kind: 'girl', height: people.girl, tone: 0, own: {}, wear: { top: '#f2c84b', bottom: '#2f9a7a' } }, true),
-        mother: person(models, { kind: 'woman', height: people.mother, tone: 3, own: {}, wear: { top: '#e2567c', bottom: '#6a3fa0' } }, true),
-        // In the bath she wears nothing: what the model has on is drawn in the colour of her skin.
-        bather: person(models, { kind: 'girl', height: people.girl * 1.2, tone: 0, own: { top: SKIN, bottom: SKIN }, wear: { frock: SKIN } }, true),
-      };
-      this.gaits = {};
-      for (const [who, figure] of Object.entries(this.people)) {
-        this.gaits[who] = gaitOf(figure, { bounce: who === 'mother' ? 0 : 0.4 });
-        root.add(figure.mesh);
-      }
-      // Said again, so the shadows are set on those who have just arrived.
-      this.el.setObject3D('life', root);
-    });
+    // The girl, her mother, and the girl in her bathing dress.
+    const ink = () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, side: THREE.DoubleSide });
+    this.inks = { skin: ink(), face: ink() };
+    this.people = {};
+    for (const [who, spec] of Object.entries(FOLK)) {
+      this.people[who] = person(spec, this.inks);
+      root.add(this.people[who].group);
+    }
+    this.el.setObject3D('life', whole);
   },
 
   remove() {
-    this.left = true;
-    for (const figure of Object.values(this.people ?? {})) figure.free();
-    const shared = new Set([flatMaterial(), steel(), water(), still(), spray(), clear(), pane()]);
-    this.root.traverse((object) => {
-      if (!object.isMesh || object.isSkinnedMesh) return;
+    for (const figure of Object.values(this.people)) unmake(figure);
+    for (const ink of Object.values(this.inks)) ink.dispose();
+    const shared = new Set([flatMaterial(), steel(), water(), still(), drinking(), spray(), clear(), pane()]);
+    this.whole.traverse((object) => {
+      if (!object.isMesh) return;
       object.geometry.dispose();
+      object.material.map?.dispose();
       if (!shared.has(object.material)) object.material.dispose();
     });
     this.el.removeObject3D('life');
@@ -914,27 +899,27 @@ AFRAME.registerComponent('savewaterlife', {
 
   /* ------------------------------------------------------------ helpers -- */
 
-  /** Show this person, standing at a place (on the stand, on the washing place if that is there, or `y` high) and facing a way. */
-  at(who, x, z, facing, y) {
+  /** Show this person, standing at a place (on the stand, on the washing place if that is there, or `y` high) and facing a way, arms down, alive. `t` is for the breath. */
+  at(who, x, z, facing, t = 0, y) {
     const figure = this.people[who], { wash } = this.plan;
-    figure.mesh.visible = true;
+    rest(figure);
     const raised = this.on.has('tap') && x > wash.x0 && x < wash.x1 && z > wash.z0 && z < wash.z1;
-    figure.mesh.position.set(x, y ?? (raised ? wash.top : 0.004), z);
-    figure.mesh.rotation.y = facing;
+    figure.group.position.set(x, y ?? (raised ? wash.top : 0.004), z);
+    figure.group.rotation.y = facing;
+    breathe(figure, t);
+    feel(figure, t);
     return figure;
   },
 
-  idle(who, t) {
-    const figure = this.people[who];
-    return stand(figure, figure.pose, t, who.length * 0.7);
-  },
+  /** What they feel: see `feel` in savewater-folk.js. */
+  feels(who, t, what) { feel(this.people[who], t, what); },
 
   /**
-   * Walking from one place to another from second `from`, by way of `start.by`
-   * if there is one: answers how far along (0 to 1); there, they stand
-   * facing `end.facing`.
+   * Walking (or, with `run`, running) from one place to another from second
+   * `from`, by way of `end.by` if there is one: answers how far along (0 to
+   * 1); there, they stand facing `end.facing`.
    */
-  going(who, t, from, start, end, pace = PACE) {
+  going(who, t, from, start, end, pace = PACE, run = 0) {
     const stops = end.by ? [start, end.by, end] : [start, end];
     let long = 0;
     for (let i = 1; i < stops.length; i += 1) long += Math.hypot(stops[i].x - stops[i - 1].x, stops[i].z - stops[i - 1].z);
@@ -949,64 +934,66 @@ AFRAME.registerComponent('savewaterlife', {
     }
     const p0 = stops[i - 1], p1 = stops[i], piece = Math.hypot(p1.x - p0.x, p1.z - p0.z) || 1;
     const along = Math.min(1, left / piece);
-    const heading = Math.atan2(p1.x - p0.x, p1.z - p0.z);
-    const figure = this.at(who, p0.x + (p1.x - p0.x) * along, p0.z + (p1.z - p0.z) * along, k >= 1 ? end.facing : heading);
-    if (k > 0 && k < 1) walk(figure, figure.pose, gone, this.gaits[who], t, who.length);
-    else stand(figure, figure.pose, t, who.length * 0.7);
+    // They walk half turned to the child, so that their faces are seen, and turn at each end without a jump.
+    const heading = Math.max(-1.05, Math.min(1.05, Math.atan2(p1.x - p0.x, p1.z - p0.z)));
+    const facing = mix(heading, end.facing, span(gone, long - 0.3, long));
+    const figure = this.at(who, p0.x + (p1.x - p0.x) * along, p0.z + (p1.z - p0.z) * along, facing, t);
+    stride(figure, gone, Math.min(span(gone, 0, 0.12), 1 - span(gone, long - 0.12, long)), run);
     return k;
   },
 
+  /** Look at a place: the head goes most of the way, the eyes the rest. `much` moves the look from wherever it was towards this. */
   gaze(who, x, y, z, much = 1) {
-    const figure = this.people[who], p = figure.pose;
-    const at = figure.mesh.position, facing = figure.mesh.rotation.y;
-    const dx = x - at.x, dz = z - at.z;
-    lookAt(p, dx * Math.cos(facing) - dz * Math.sin(facing), dx * Math.sin(facing) + dz * Math.cos(facing), y - (at.y + figure.size.h * 0.9 + p[AT.y]), much);
+    if (much <= 0) return;
+    const figure = this.people[who], { position, rotation } = figure.group, f = rotation.y;
+    const dx = x - position.x, dz = z - position.z;
+    const px = dx * Math.cos(f) - dz * Math.sin(f), pz = dx * Math.sin(f) + dz * Math.cos(f);
+    const turn = Math.max(-1.2, Math.min(1.2, Math.atan2(px, Math.max(0.05, pz))));
+    const up = Math.max(-0.5, Math.min(0.5, Math.atan2(y - (position.y + figure.eyesHigh), Math.hypot(px, pz))));
+    const head = figure.head.rotation;
+    head.y = mix(head.y, turn * 0.72, much);
+    head.x = mix(head.x, -up * 0.6 - figure.body.rotation.x * 0.7, much);
+    figure.eye = [mix(figure.eye?.[0] ?? 0, turn * 1.1, much), mix(figure.eye?.[1] ?? 0, up * 1.3, much)];
+    gaze(figure, ...figure.eye);
   },
 
-  atChild(who, much = 1) { const { x, y, z } = this.plan.child; this.gaze(who, x, y, z, much); },
+  atChild(who, much = 1) { const { x, y, z } = this.child; this.gaze(who, x, y, z, much); },
 
+  /** Put a hand (`s` 1 or -1, the side of the body it is on) at a place. */
   reach(who, s, x, y, z, much = 1) {
-    const figure = this.people[who], p = figure.pose;
-    const at = figure.mesh.position, facing = figure.mesh.rotation.y;
-    const dx = x - at.x, dz = z - at.z;
-    graspAt(figure, p, s, dx * Math.cos(facing) - dz * Math.sin(facing), y - at.y, dx * Math.sin(facing) + dz * Math.cos(facing), much);
-  },
-
-  lean(who, much) {
-    const figure = this.people[who], p = figure.pose, { h, hipWide, ankle } = figure.size;
-    p[AT.lean] += much;
-    p[AT.z] -= much * h * 0.09;
-    plant(figure, p, 1, hipWide * 1.08, ankle, 0);
-    plant(figure, p, -1, -hipWide * 1.08, ankle, 0);
-  },
-
-  pose(who) {
+    if (much <= 0) return;
     const figure = this.people[who];
-    strike(figure);
-    figure.mesh.updateWorldMatrix(true, true);
+    figure.group.updateWorldMatrix(true, true);
+    figure.body.worldToLocal(over.set(x, y, z).applyMatrix4(this.root.matrixWorld));
+    armTo(figure, s > 0 ? 1 : 0, over.x, over.y, over.z, much);
   },
 
-  point(bone, x, y, z, out) { return out.set(x, y, z).applyMatrix4(bone.matrixWorld).applyMatrix4(this.undo); },
-  way(bone, x, y, z, out) { return out.set(x, y, z).transformDirection(bone.matrixWorld).transformDirection(this.undo); },
+  lean(who, much) { this.people[who].body.rotation.x += much; },
 
-  hand(who, s, out) {
-    const figure = this.people[who], k = figure.size.foreArm;
-    return this.point(figure.bones[s > 0 ? 'foreR' : 'foreL'], s * figure.hang[0] * k, figure.hang[1] * k, figure.hang[2] * k, out);
-  },
+  hand(who, s, out) { return handAt(this.people[who], s > 0 ? 1 : 0, out).applyMatrix4(this.undo); },
 
   /** The mouth and the crown of a head, and the ways it faces. */
   face(who) {
-    const figure = this.people[who], head = figure.bones.head, h = figure.size.h;
-    this.way(head, 0, 0, 1, ahead);
-    this.way(head, 1, 0, 0, side);
-    this.way(head, 0, 1, 0, over);
-    this.mouth = this.point(head, 0, MOUTH.up * h, MOUTH.out * h, this.mouth ?? new THREE.Vector3());
-    this.crown = this.point(head, 0, CROWN * h, 0.01 * h, this.crown ?? new THREE.Vector3());
+    const { skull, group, R } = this.people[who];
+    group.updateWorldMatrix(true, true);
+    const point = (x, y, z, out) => out.set(x, y, z).applyMatrix4(skull.matrixWorld).applyMatrix4(this.undo);
+    const way = (x, y, z, out) => out.set(x, y, z).transformDirection(skull.matrixWorld).transformDirection(this.undo);
+    way(0, 0, 1, ahead);
+    way(1, 0, 0, side);
+    this.mouth = point(0, -R * 0.44, R * 0.9, this.mouth ?? new THREE.Vector3());
+    this.crown = point(0, R * 1.02, 0, this.crown ?? new THREE.Vector3());
+  },
+
+  /** The mug, held by its handle in a hand that is at `grip`: its lip points `toward`, and it is tipped `tip`. */
+  mugIn(grip, toward, tip) {
+    const cup = this.put('mug', 0, 0, 0, toward, -tip);
+    cup.position.set(...MUG.grip, 0).applyQuaternion(cup.quaternion).negate().add(grip);
+    return cup;
   },
 
   /** A place in front of a person: `forward` metres before them, `across` to their +x side, `y` up. */
   infront(who, forward, across, y) {
-    const { position, rotation } = this.people[who].mesh, f = rotation.y;
+    const { position, rotation } = this.people[who].group, f = rotation.y;
     return { x: position.x + Math.sin(f) * forward + Math.cos(f) * across, y, z: position.z + Math.cos(f) * forward - Math.sin(f) * across };
   },
 
@@ -1062,14 +1049,14 @@ AFRAME.registerComponent('savewaterlife', {
     mesh.visible = true;
     for (let i = 0; i < mesh.count; i += 1) {
       const round = whim(i, 11) * TAU + (0.25 + 0.5 * boil) * t * (0.6 + 0.4 * whim(i, 12)) * afloat;
-      // In the water they keep to the glass, where they are seen; dry, they lie all over the bottom.
-      const far = pot.r * mix(0.25 + 0.6 * whim(i, 13), 0.9, afloat);
+      // The water is clear, so they are seen all through it.
+      const far = pot.r * mix(0.25 + 0.6 * whim(i, 13), 0.35 + 0.53 * whim(i, 13), afloat);
       const y = Math.max(0.03 + 0.035 * whim(i, 14), deep * (0.12 + 0.72 * whim(i, 15)) + 0.012 * boil * Math.sin(t * 6 + i));
       one.position.set(pot.x + Math.cos(round) * far, foot + y, pot.z + Math.sin(round) * far);
       one.rotation.set(whim(i, 16) * 3, round, whim(i, 17) * 3);
-      if (i % 3 === 0) one.scale.set(1.2, 0.45, 1.2);
-      else if (i % 3 === 1) one.scale.setScalar(0.62);
-      else one.scale.set(0.4, 0.4, 0.85);
+      if (i % 3 === 0) one.scale.set(1.45, 0.55, 1.45);
+      else if (i % 3 === 1) one.scale.setScalar(0.8);
+      else one.scale.set(0.5, 0.5, 1.0);
       one.updateMatrix();
       mesh.setMatrixAt(i, one.matrix);
     }
@@ -1107,7 +1094,7 @@ AFRAME.registerComponent('savewaterlife', {
    * it is in a hop, which stretches it. It always looks at the child.
    */
   buddyAt(t, x, y, z, { mood = 1, size = 1, air = 0 } = {}) {
-    const { group, eyes, mouth, R } = this.buddy, { child } = this.plan;
+    const { group, eyes, mouth, R } = this.buddy, { child } = this;
     group.visible = size > 0.02;
     group.position.set(x, y, z);
     group.rotation.y = Math.atan2(child.x - x, child.z - z);
@@ -1151,14 +1138,14 @@ AFRAME.registerComponent('savewaterlife', {
     const { tap, wash, kitchen, jugRest, tub } = this.plan;
     if (this.on.has('tap')) {
       this.bucketAt('bucket', tap.mouth[0], tap.mouth[2], 0.45);
-      this.put('mug', wash.x0 + 0.2, wash.top, wash.z1 - 0.15, 0.7);
+      this.put('mug', wash.x0 + 0.2, wash.top, wash.z1 - 0.1, 0.35);
       this.turnTap(0);
     }
     if (this.on.has('kitchen')) {
       this.put('lota', jugRest[0], kitchen.top, jugRest[1]);
       this.potAt(0, 0);
     }
-    if (this.on.has('tub')) this.level('tub', tub.x, tub.high * 0.7, tub.z, tub.r * 0.9);
+    if (this.on.has('tub')) this.level('tub', tub.x, tub.foot + tub.high * 0.7, tub.z, tub.r * 0.9);
     this.lids.green.rotation.z = 0;
     this.lids.blue.rotation.z = 0;
     for (const each of Object.values(this.flowers)) each.set(0);
@@ -1169,10 +1156,12 @@ AFRAME.registerComponent('savewaterlife', {
   /** "Hello kids! Water is very precious…": the tap runs bright into the bucket, the girl holds her hands under it, and then closes it. */
   hello(t) {
     const { girl, mother } = this.plan.spots.hello;
-    const { tap, home } = this.plan;
+    const { tap } = this.plan;
     const [mx, , mz] = tap.mouth;
-    this.at('girl', girl.x, girl.z, girl.facing); this.idle('girl', t);
-    this.at('mother', mother.x, mother.z, mother.facing); this.idle('mother', t + 1.3);
+    this.at('girl', girl.x, girl.z, mix(girl.facing, girl.last, span(t, 6.9, 7.5)), t);
+    this.at('mother', mother.x, mother.z, mother.facing, t + 1.3);
+    this.feels('girl', t, t > 1.4 && t < 5.2 ? 'laugh' : 'glad');
+    this.feels('mother', t + 1.3, t < 4.2 || t > 7.2 ? 'glad' : 'smile');
 
     // The tap runs into the bucket until she closes it.
     const open = 1 - span(t, 6.3, 6.9);
@@ -1181,98 +1170,97 @@ AFRAME.registerComponent('savewaterlife', {
     const level = this.surfaceOf('bucket');
 
     // Her palms under the water; then one hand to the wheel of the tap; then a wave.
-    const under = during(t, 0.5, 5.9, 0.5), handsY = 0.58;
-    this.lean('girl', 0.12 * under);
-    for (const s of [1, -1]) this.reach('girl', s, mx + 0.035, handsY - 0.02, mz + s * 0.055, under);
-    this.reach('girl', -1, tap.knob[0] + 0.03, tap.knob[1] + 0.04, tap.knob[2], during(t, 5.7, 7.3, 0.45));
+    const under = during(t, 0.5, 5.9, 0.5), handsY = 0.6;
+    this.lean('girl', 0.14 * under);
     this.gaze('girl', mx, 0.7, mz);
     this.atChild('girl', span(t, 1.6, 2.2) * (1 - span(t, 5.4, 5.8)) + span(t, 6.9, 7.4));
-    wave(this.people.girl, this.people.girl.pose, t, during(t, 7.3, 99, 0.4), 1);
+    for (const s of [1, -1]) this.reach('girl', s, mx + 0.035, handsY - 0.02, mz + s * 0.055, under);
+    this.reach('girl', -1, tap.knob[0] + 0.05, tap.knob[1] + 0.05, tap.knob[2], during(t, 5.7, 7.3, 0.45));
+    wave(this.people.girl, 1, t, during(t, 7.3, 99, 0.6));
 
-    wave(this.people.mother, this.people.mother.pose, t + 0.4, during(t, 0.7, 4.4, 0.4), -1);
     this.gaze('mother', girl.x, 0.9, girl.z, during(t, 4.6, 7.0, 0.5));
     this.atChild('mother', 1 - during(t, 4.6, 7.0, 0.5));
-    this.pose('girl'); this.pose('mother');
+    wave(this.people.mother, 1, t + 0.4, Math.max(during(t, 0.3, 4.6, 0.6), during(t, 7.2, 99, 0.6)));
 
     const onHands = under > 0.75 && open > 0.05;
-    this.tapFlow(t, open, onHands ? handsY + 0.03 : level, onHands ? 0.2 : 0.12, onHands ? 0.14 : 0.1);
+    this.tapFlow(t, open, onHands ? handsY + 0.03 : level, onHands ? 0.17 : 0.12, onHands ? 0.1 : 0.1);
     if (onHands) {
       // Off her hands and on down into the bucket.
       const end = this.streams.pour.set(a.set(mx + 0.02, handsY - 0.05, mz), b.set(0, -0.3, 0), level, t, 0.85 * open);
       this.splash2.burst(end, t, 0.1, 0.07, open);
     }
     this.rippleAt(t, mx, level, mz, open, 0.15);
-    this.buddyHops(t, home);
+    this.buddyHops(t, this.home);
   },
 
   /** "We drink water when we are thirsty.": she fills a glass at the tap, shuts it, turns to the child and drinks it all. */
   drink(t) {
     const { girl } = this.plan.spots.drink;
-    const { tap, home } = this.plan;
+    const { tap } = this.plan;
     const [mx, , mz] = tap.mouth;
-    const turn = span(t, 3.3, 4.2);
-    const facing = mix(girl.facing, girl.turned, turn);
-    this.at('girl', girl.x, girl.z, facing); this.idle('girl', t);
+    const facing = mix(mix(girl.facing, girl.turned, span(t, 3.3, 4.2)), girl.last, span(t, 6.9, 7.7));
+    const up = span(t, 3.4, 4.3) * (1 - span(t, 6.9, 7.6));
+    const figure = this.at('girl', girl.x, girl.z, facing, t);
+    this.feels('girl', t, t > 7.0 ? 'laugh' : up > 0.8 ? 'laugh' : 'smile');
     this.lean('girl', 0.12 * during(t, 0.2, 3.3, 0.5));
     this.gaze('girl', mx, 0.6, mz, 1 - span(t, 3.4, 4.0));
-    const up = span(t, 3.4, 4.3) * (1 - span(t, 6.9, 7.6));
+    this.atChild('girl', span(t, 7.0, 7.6));
     // How far the glass is tipped: a sip, and then all of it. Her head goes back with it.
-    const tilt = (0.5 * span(t, 4.3, 4.9) + 0.6 * span(t, 4.9, 6.6)) * up;
-    p_head(this.people.girl.pose, -0.24 * span(t, 4.4, 5.4) * up);
-    this.atChild('girl', span(t, 7.2, 7.8));
-    this.pose('girl');
+    const tilt = (0.4 * span(t, 4.3, 4.9) + 0.5 * span(t, 4.9, 6.6)) * up;
+    figure.head.rotation.x -= 0.2 * span(t, 4.4, 5.4) * up;
     this.face('girl');
 
     // The glass: brought under the tap, filled, raised to her lips and tipped there, and lowered again.
-    const fx = Math.sin(facing), fz = Math.cos(facing);
-    // Its own up (y) and its own side towards her (x), as it is tipped back towards her mouth.
+    // Its own up (u) and its own side towards her (s), as it is tipped back towards her mouth: along the way her face looks.
+    const flat = Math.hypot(ahead.x, ahead.z), fx = ahead.x / flat, fz = ahead.z / flat;
     const ux = -fx * Math.sin(tilt), uy = Math.cos(tilt), uz = -fz * Math.sin(tilt);
     const sx = -fx * Math.cos(tilt), sy = -Math.sin(tilt), sz = -fz * Math.cos(tilt);
-    const lips = c.copy(this.mouth).addScaledVector(ahead, 0.02);
+    const lips = c.copy(this.mouth).addScaledVector(ahead, 0.012);
     const atLips = { x: lips.x - sx * GLASS.r - ux * GLASS.high, y: lips.y - sy * GLASS.r - uy * GLASS.high, z: lips.z - sz * GLASS.r - uz * GLASS.high };
-    const under = { x: mx, y: 0.5, z: mz };
-    const rest = this.infront('girl', 0.22, 0.15, 0.52);
+    const under = { x: mx, y: 0.53, z: mz };
+    const start = this.infront('girl', 0.26, 0.12, 0.5);
     const into = span(t, 0.2, 1.0), back = span(t, 6.9, 7.6);
-    let gx = mix(rest.x, under.x, into), gy = mix(rest.y, under.y, into), gz = mix(rest.z, under.z, into);
+    let gx = mix(start.x, under.x, into), gy = mix(start.y, under.y, into), gz = mix(start.z, under.z, into);
     if (t > 3.3) {
-      const low = this.infront('girl', 0.24, 0.12, 0.6);
-      const k = t < 6.9 ? up : 0;
-      gx = mix(t < 6.9 ? under.x : low.x, atLips.x, t < 6.9 ? k : 1 - back);
-      gy = mix(t < 6.9 ? under.y : low.y, atLips.y, t < 6.9 ? k : 1 - back);
-      gz = mix(t < 6.9 ? under.z : low.z, atLips.z, t < 6.9 ? k : 1 - back);
+      const low = this.infront('girl', 0.27, 0.12, 0.56);
+      gx = t < 6.9 ? mix(under.x, atLips.x, up) : mix(atLips.x, low.x, back);
+      gy = t < 6.9 ? mix(under.y, atLips.y, up) : mix(atLips.y, low.y, back);
+      gz = t < 6.9 ? mix(under.z, atLips.z, up) : mix(atLips.z, low.z, back);
     }
-    this.reach('girl', 1, gx + ux * GLASS.grip, gy + uy * GLASS.grip, gz + uz * GLASS.grip);
+    // It stands on the palm of her hand, so that all of the glass is seen.
+    this.reach('girl', 1, gx - ux * 0.035, gy - uy * 0.035, gz - uz * 0.035);
     // The other hand opens the tap, and shuts it.
-    this.reach('girl', -1, tap.knob[0] + 0.03, tap.knob[1] + 0.04, tap.knob[2], during(t, 0.5, 3.3, 0.45));
-    this.pose('girl');
+    this.reach('girl', -1, tap.knob[0] + 0.05, tap.knob[1] + 0.05, tap.knob[2], during(t, 0.5, 3.3, 0.45));
 
-    this.put('glass', gx, gy, gz, facing + Math.PI / 2, -tilt);
+    this.put('glass', gx, gy, gz, Math.atan2(fx, fz) + Math.PI / 2, -tilt);
     const open = span(t, 1.0, 1.4) * (1 - span(t, 2.8, 3.2));
     this.turnTap(open);
-    const full = clamp01((t - 1.3) / 1.6) * (1 - 0.8 * span(t, 4.5, 6.6));
+    const full = clamp01((t - 1.3) / 1.6) * (1 - 0.96 * clamp01((t - 4.5) / 2.4));
     const fill = this.things.glass.userData.fill;
     fill.visible = full > 0.03;
     fill.scale.y = Math.max(0.001, GLASS.high * 0.88 * full);
-    this.tapFlow(t, open, under.y + 0.02 + GLASS.high * 0.88 * Math.max(0.1, full), 0.1, 0.1);
+    // The water from the tap is no wider than the glass here.
+    this.tapFlow(t, open * 0.72, under.y + 0.02 + GLASS.high * 0.88 * Math.max(0.1, full), 0.1, 0.08);
     // The drop jumps into the glass with the water.
-    this.buddyInto(t, 1.25, 1.95, home, [mx, under.y + GLASS.high * 0.5, mz + 0.02], { high: 0.5, small: 0.3, wide: 0.16 });
+    this.buddyInto(t, 1.25, 1.95, this.home, [mx, under.y + GLASS.high * 0.5, mz + 0.02], { high: 0.2, small: 0.25, wide: 0.14 });
   },
 
   /** "We use water to cook our food.": rice and vegetables wait in the glass pot; her mother pours water over them from the lota, it is seen to rise, and it comes to the boil. */
   cook(t) {
     const { mother } = this.plan.spots.cook;
-    const { pot, kitchen, stove, jugRest, home } = this.plan;
-    this.at('mother', mother.x, mother.z, mother.facing); this.idle('mother', t);
+    const { pot, kitchen, stove, jugRest } = this.plan;
+    this.at('mother', mother.x, mother.z, mother.facing, t);
+    this.feels('mother', t, t > 5.4 ? 'glad' : 'smile');
     this.lean('mother', 0.06);
     const potTop = potFoot(this.plan) + pot.high;
     this.gaze('mother', pot.x, potTop, pot.z);
-    this.atChild('mother', span(t, 5.6, 6.3));
+    this.atChild('mother', 0.35 + 0.65 * span(t, 5.6, 6.3));
     // The lota: from the counter, up beside the pot, tipped over it, and back.
-    const lift = span(t, 0.4, 1.3) * (1 - span(t, 5.0, 5.9));
-    const hold = { x: mix(jugRest[0], pot.x + 0.37, lift), y: mix(kitchen.top + LOTA.hold, potTop + 0.24, lift), z: mix(jugRest[1], pot.z + 0.02, lift) };
-    this.reach('mother', -1, hold.x + 0.02, hold.y, hold.z - 0.03, during(t, 0.1, 6.3, 0.4));
-    this.pose('mother');
-    const tip = 1.5 * span(t, 1.3, 2.0) * (1 - span(t, 4.4, 5.0));
+    const lift = span(t, 0.2, 1.0) * (1 - span(t, 5.0, 5.9));
+    const hold = { x: mix(jugRest[0], pot.x + 0.32, lift), y: mix(kitchen.top + LOTA.hold, potTop + 0.2, lift), z: mix(jugRest[1], pot.z + 0.04, lift) };
+    this.reach('mother', -1, hold.x + 0.07, hold.y - 0.01, hold.z - 0.05, during(t, 0.02, 6.3, 0.3));
+    this.reach('mother', 1, mother.x + 0.02, 0.86, mother.z + 0.24, 0.9);
+    const tip = 1.5 * span(t, 1.0, 1.7) * (1 - span(t, 4.4, 5.0));
     const toward = Math.atan2(-(pot.z - hold.z), pot.x - hold.x);
     // It is held round its belly; turning it about there brings the lip over the pot.
     q.setFromAxisAngle(UP, toward);
@@ -1286,7 +1274,7 @@ AFRAME.registerComponent('savewaterlife', {
     const pouring = clamp01((tip - 0.95) / 0.4);
     // The water is seen to rise in the pot; the food lifts off the bottom and goes round in it.
     const boil = span(t, 4.6, 6.2);
-    const top = this.potAt(t, 0.82 * clamp01((t - 1.75) / 2.9), boil);
+    const top = this.potAt(t, 0.82 * clamp01((t - 1.5) / 3.1), boil);
     if (pouring > 0.02) {
       b.set(Math.cos(toward), 0, -Math.sin(toward)).multiplyScalar(0.5);
       this.streams.pour.set(lip, b, top, t, pouring * 1.1);
@@ -1298,167 +1286,167 @@ AFRAME.registerComponent('savewaterlife', {
     // The flame under the pot, and steam once the water is warming.
     this.flamesOn(t, pot.x, kitchen.top + stove.high + 0.012, pot.z, pot.r * 0.6, 0.5);
     this.steamUp(t, pot.x, potTop + 0.04, pot.z, span(t, 3.6, 6.0) * 0.85 + 0.1);
-    this.buddyInto(t, 1.6, 2.4, home, [pot.x - 0.04, potTop - 0.03, pot.z + 0.05], { high: 0.42, small: 0.45, wide: 0.13 });
+    // The drop waits before the counter and jumps straight up into the pot, well to the right of the name.
+    this.buddyInto(t, 1.3, 2.0, [pot.x - 0.3, 0, -1.6], [pot.x - 0.06, potTop - 0.06, pot.z + 0.08], { high: 0.22, small: 0.45, wide: 0.13 });
   },
 
-  /** "We use water to take a bath.": in a tub of foam to her chest, foam on her head, pouring mug after mug over it: the water runs down on both sides of her face. */
+  /** "We use water to take a bath.": on a low stool, foam in her hair, she dips the mug in the bucket at her side and pours it over her shoulder, twice, laughing: one bucket is a whole bath. */
   bathe(t) {
-    const { bath, home } = this.plan;
-    const { girl } = bath;
-    // She stands in it, up to her chest in the foam (so no knee comes through the side of the tub).
-    const figure = this.at('bather', girl.x, girl.z, girl.facing, girl.y);
-    stand(figure, figure.pose, t, 2);
-    // Two pours: down into the water, up over her head, tipped, and back.
-    const r = t < 4.3 ? t - 0.6 : t - 4.3;
-    const up = span(r, 0.3, 0.9) * (1 - span(r, 3.2, 3.6));
-    // The mug is tipped only as far as it must be: a child's arm does not lift it far over her own head, and the water needs room to fall.
-    const tip = 1.25 * span(r, 0.9, 1.3) * (1 - span(r, 2.9, 3.2));
-    const pouring = clamp01((tip - 0.8) / 0.35);
-    figure.pose[AT.lean] -= 0.04;
+    const { stool, girl, bucket, duck, top } = this.plan.bath;
+    const figure = this.at('bather', stool.x, stool.z, girl.facing, t, top);
+    sitOn(figure, stool.high);
+    // Two mugfuls: out of the bucket, up beside her shoulder, tipped, and down again for the next.
+    const r = t < 4.2 ? t : t - 4.2;
+    const up = span(r, 0.35, 1.05) * (1 - span(r, 3.0, 3.7));
+    const tip = 1.3 * span(r, 1.05, 1.45) * (1 - span(r, 2.7, 3.05));
+    const pouring = clamp01((tip - 0.75) / 0.35);
+    this.feels('bather', t, pouring > 0.1 ? 'laugh' : 'glad');
     this.atChild('bather');
-    p_head(figure.pose, 0.12 * pouring);
-    this.pose('bather');
+    // Her head leans a little away from the water.
+    figure.head.rotation.z += 0.1 * up;
+    figure.body.rotation.z += 0.03 * up - 0.06 * (1 - up);
     this.face('bather');
-    const foam = bath.rim + 0.04;
-    const low = { x: girl.x + 0.36, y: foam + 0.03, z: girl.z + 0.2 };
-    const high = c.copy(this.crown).addScaledVector(side, 0.2).addScaledVector(ahead, 0.06);
-    high.y += 0.16;
-    const hx = mix(low.x, high.x, up), hy = mix(low.y, high.y, up), hz = mix(low.z, high.z, up);
-    this.reach('bather', 1, hx, hy, hz, during(t, 0.6, 8.2, 0.4));
-    // The other hand waves at first, and then rubs her hair while the water comes down.
-    wave(figure, figure.pose, t, during(t, 0.2, 1.6, 0.3), -1);
-    this.reach('bather', -1, this.crown.x - side.x * 0.07 + 0.025 * Math.sin(t * 9), this.crown.y - 0.03, this.crown.z - side.z * 0.07 + 0.04, pouring);
-    this.pose('bather');
-    this.face('bather');
+
+    // The bucket, a mugful lower each time.
+    const [bx, bz] = bucket, full = 0.9 - 0.1 * span(r, 0.3, 0.7) - (t < 4.2 ? 0 : 0.1);
+    this.put('bucket', bx, top, bz);
+    const { high, foot, top: wide } = this.plan.bucket;
+    const level = top + 0.012 + (high - 0.016) * full;
+    this.level('bucket', bx, level, bz, foot + (wide - foot) * full - 0.008);
+    this.rippleAt(t, bx, level, bz, during(r, 0.05, 1.3, 0.3), 0.15);
+
+    // Where the water comes down on her: the front of her shoulder.
+    figure.group.updateWorldMatrix(true, true);
+    const on = figure.arms[1].shoulder.getWorldPosition(new THREE.Vector3()).applyMatrix4(this.undo);
+    on.y += 0.045; on.z += 0.03;
+    const low = { x: bx + 0.1, y: level + 0.05, z: bz };
+    const raised = { x: on.x + 0.27, y: on.y + 0.3, z: on.z + 0.05 };
+    // Straight up out of the bucket first, and then over to her.
+    const over = smooth((up - 0.35) / 0.65), rise = smooth(up / 0.75);
+    this.reach('bather', 1, mix(low.x, raised.x, over), mix(low.y, raised.y, rise), mix(low.z, raised.z, over));
+    // The other hand rubs the foam in her hair, and at the end waves.
+    this.reach('bather', -1, this.crown.x - side.x * 0.13 + 0.025 * Math.sin(t * 9), this.crown.y - 0.03, this.crown.z + 0.06);
+    // (A small wave, close to her, clear of the name.)
+    const from = figure.arms[0].shoulder.position;
+    armTo(figure, 0, from.x - 0.17 - 0.05 * Math.sin(t * 8.5), from.y + 0.33, 0.16, span(t, 7.2, 7.9));
 
     const grip = this.hand('bather', 1, a);
-    const toward = Math.atan2(-(this.crown.z - grip.z), this.crown.x - grip.x);
-    const cup = this.put('mug', grip.x, grip.y - 0.07, grip.z, toward, -tip);
+    const cup = this.mugIn(grip, Math.PI, tip);
+    const wetted = clamp01((t - 1.5) / 5.5);
+    this.wetAt('floor', stool.x + 0.22, top, stool.z + 0.24, 0.28 * Math.sqrt(wetted), 0.13 * Math.sqrt(wetted));
     if (pouring > 0.02) {
       const lip = b.set(MUG.r, MUG.high, 0).applyQuaternion(cup.quaternion).add(cup.position);
-      this.streams.pour.set(lip, d.set(Math.cos(toward), 0, -Math.sin(toward)).multiplyScalar(0.12), this.crown.y + 0.01, t, pouring * 1.15);
-      this.splash.burst(this.crown, t, 0.2, 0.1, pouring, 2.6);
-      // Drops off her shoulders, from below her chin, so that none of them falls across her face.
-      this.drips.rain(this.crown.x, this.crown.z, this.crown.y - 0.44, foam, t, 0.27, pouring * 0.6, 1.9);
-      // And on down off her head on both sides, clear of her face, into the foam.
-      for (const [stream, s] of [[this.streams.over, 1], [this.streams.over2, -1]]) {
-        a.copy(this.crown).addScaledVector(side, s * 0.1);
-        a.y -= 0.04;
-        stream.set(a, d.copy(side).multiplyScalar(s > 0 ? 0.46 : -0.34).setY(0.1), foam, t + s * 0.13, pouring * (s > 0 ? 0.85 : 0.7));
-      }
+      // As fast as it must leave the lip to come down just there.
+      this.streams.pour.set(lip, d.set(on.x - lip.x, 0, on.z - lip.z).divideScalar(Math.max(0.12, Stream.fall(lip.y, 0, on.y))), on.y + 0.07, t, pouring * 0.92);
+      this.splash.burst(on, t, 0.17, 0.1, pouring, 2.6);
+      // And on down off her, in front of her arm, to the tiles.
+      a.set(on.x, on.y + 0.03, on.z + 0.01);
+      const end = this.streams.over.set(a, d.set(0.09, -0.3, 0.35), top + 0.01, t, pouring * 1.38);
+      this.splash2.burst(end, t, 0.12, 0.08, pouring, 2.4);
     }
-    // A heap of foam on her head, which the first mug washes away.
-    const washed = span(t, 1.9, 2.8);
-    if (washed < 0.98) {
-      this.cap.visible = true;
-      this.cap.position.copy(this.crown);
-      this.cap.position.y -= 0.02 + 0.03 * washed;
-      this.cap.scale.setScalar(1 - 0.85 * washed);
-    }
-    // Her duck on the foam, bubbles going up, and the drop: in with a jump, and up again at the end to look.
-    this.duck.position.set(bath.x + 0.5 + 0.02 * Math.sin(t * 0.7), bath.rim + 0.03 + 0.012 * Math.sin(t * 2.1), bath.z + 0.26);
-    this.duck.rotation.set(0.07 * Math.sin(t * 1.7), -0.55 + 0.25 * Math.sin(t * 0.6), 0.08 * Math.sin(t * 2.3));
-    this.bubblesUp(t, bath.x - 0.05, bath.rim + 0.1, bath.z, 1.1, 0.5, 0.55);
-    const dive = [bath.x - 0.44, bath.rim + 0.04, bath.z + 0.26];
-    if (t < 5.8) this.buddyInto(t, 0.5, 1.2, home, dive, { high: 0.45, small: 0.7, wide: 0.24 });
-    else this.buddyAt(t, dive[0], dive[1] - 0.24 + 0.27 * span(t, 5.8, 6.5) + 0.012 * Math.sin(t * 3), dive[2]);
+    // Foam in her hair, spread wide over the front of it.
+    this.cap.visible = true;
+    this.cap.position.copy(this.crown);
+    this.cap.position.addScaledVector(ahead, 0.07).addScaledVector(side, -0.03);
+    this.cap.position.y -= 0.05;
+    this.cap.scale.set(1.35, 1.2 + 0.05 * Math.sin(t * 9), 1.3);
+    // Her duck on the floor beside her, rocking, and bubbles going up.
+    this.duck.position.set(duck[0], top, duck[1]);
+    this.duck.rotation.set(0, 0.45 + 0.15 * Math.sin(t * 0.9), 0.07 * Math.sin(t * 2.6));
+    this.bubblesUp(t, stool.x - 0.2, top + 0.45, stool.z - 0.2, 0.9, 0.3, 0.6);
   },
 
-  /** "We use water to wash our clothes.": her mother, sitting by the tub and turned to the child, scrubs a shirt in the suds, and holds it up beside her by its collar, bright and running with water. */
+  /** "We use water to wash our clothes.": her mother, standing behind the tub with her face to the child, scrubs a shirt in the suds, and holds it up by both its shoulders, bright and running with water, below her face. */
   wash(t) {
     const { mother } = this.plan.spots.wash;
-    const { tub, home } = this.plan;
-    const figure = this.at('mother', mother.x, mother.z, mother.facing, mother.seat);
-    sit(figure, figure.pose, t, 1);
-    const scrub = during(t, 0.2, 3.7, 0.4);
+    const { tub } = this.plan;
+    this.at('mother', mother.x, mother.z, mother.facing, t);
+    const scrub = during(t, 0.05, 3.7, 0.3);
     const lift = span(t, 3.7, 4.6);
-    const shake = during(t, 6.9, 8.3, 0.3);
-    figure.pose[AT.lean] += 0.34 * scrub * (1 - lift) + 0.06;
-    const rub = Math.sin(t * 8.5);
-    // Held up in one hand, out to the side: over the tub, and clear of her face.
-    const held = { x: mother.x + 0.52, y: mother.seat + 0.76 + 0.03 * Math.sin(t * 12) * shake, z: mother.z + 0.2 };
-    const inTub = { x: tub.x - 0.1 + 0.04 * rub, y: tub.high + 0.1, z: tub.z - 0.16 };
-    const soft = during(t, 0.05, 99, 0.3);
-    this.reach('mother', 1, mix(inTub.x + 0.11, held.x, lift), mix(inTub.y, held.y, lift), mix(inTub.z - 0.04 * rub, held.z, lift), soft);
-    // The other hand comes to rest on the rim of the tub.
-    this.reach('mother', -1, mix(inTub.x - 0.11, tub.x - 0.3, lift), mix(inTub.y, tub.high + 0.05, lift), mix(inTub.z + 0.04 * rub, tub.z - 0.24, lift), soft);
-    this.gaze('mother', tub.x, tub.high, tub.z);
-    this.gaze('mother', held.x, held.y - 0.2, held.z, lift);
-    this.atChild('mother', span(t, 5.0, 5.7));
-    this.pose('mother');
-    const high = this.hand('mother', 1, a), low = this.hand('mother', -1, b);
+    const shake = during(t, 6.6, 8.0, 0.3);
+    this.feels('mother', t, lift > 0.6 ? 'glad' : 'smile');
+    this.lean('mother', 0.42 * scrub * (1 - lift));
+    const rub = Math.sin(t * 8.5), rim = tub.foot + tub.high;
+    this.gaze('mother', tub.x, rim, tub.z);
+    this.atChild('mother', 0.45 + 0.55 * lift);
+    // Her two hands on its shoulders: in the suds, pushed to and fro; then held up before her.
+    const wide = SHIRT.wide * WASHED * 0.5 - 0.01;
+    const y = mix(rim + 0.11, 1.0 + 0.02 * Math.sin(t * 12) * shake, lift), z = mix(tub.z - 0.17, mother.z + 0.3, lift);
+    for (const s of [1, -1]) this.reach('mother', s, tub.x + s * mix(0.13, wide, lift), y, z + s * 0.045 * rub * (1 - lift));
+    const right = this.hand('mother', 1, a), left = this.hand('mother', -1, b);
     const piece = this.things.cloth;
     piece.visible = true;
-    // In the tub it lies sloped on the suds, its face to the child, pushed to and fro between her hands; lifted, it hangs by its collar from the one.
-    const k = span(t, 3.7, 4.3);
-    piece.position.set(mix((high.x + low.x) / 2, high.x, k), mix((high.y + low.y) / 2 + 0.08, high.y - 0.01, k), mix((high.z + low.z) / 2 - 0.06, high.z, k));
-    piece.rotation.set(mix(-0.95 + 0.1 * rub, 0.06 * Math.sin(t * 12) * shake, k), 0, mix(0.12 * rub, 0.05 * Math.sin(t * 2.2), k));
-    piece.scale.setScalar(mix(0.9, 1, k));
-    this.sudsOn(t, tub.x, tub.high - 0.03, tub.z, 0.75 + 0.25 * scrub);
-    this.bubblesUp(t, tub.x, tub.high + 0.12, tub.z, 0.7, 0.3, 0.5);
-    if (scrub > 0.1 && k < 0.5) this.splash.burst(d.set(tub.x, tub.high + 0.06, tub.z + 0.05), t, 0.3, 0.13, scrub * 0.8, 2.8);
-    if (k > 0.6) {
+    piece.position.set((right.x + left.x) / 2, mix((right.y + left.y) / 2 - 0.02, (right.y + left.y) / 2 + 0.01, lift), mix((right.z + left.z) / 2 + 0.02, (right.z + left.z) / 2 + 0.035, lift));
+    piece.rotation.set(mix(-1.15 + 0.1 * rub, 0.07 * Math.sin(t * 12) * shake, lift), 0, mix(0.1 * rub, 0.03 * Math.sin(t * 2.2), lift));
+    piece.scale.setScalar(mix(0.86, 1, lift));
+    this.sudsOn(t, tub.x, rim - 0.03, tub.z, 0.75 + 0.25 * scrub);
+    this.bubblesUp(t, tub.x, rim + 0.1, mother.z - 0.3, 1.3, 0.2, 0.6);
+    if (scrub > 0.1 && lift < 0.3) this.splash.burst(d.set(tub.x, rim + 0.06, tub.z + 0.05), t, 0.3, 0.13, scrub * 0.8, 2.8);
+    if (lift > 0.6) {
       // Water runs out of it and back into the tub: two streams that thin, and fat drops after them.
-      const px = piece.position.x, pz = piece.position.z, hem = piece.position.y - SHIRT.long * WASHED, wet = 1 - 0.7 * span(t, 4.6, 8.6);
-      this.drips.rain(px, pz, hem, tub.high + 0.04, t, 0.13, 0.4 + 0.6 * wet, 2.0);
-      this.streams.pour.set(a.set(px - 0.05, hem, pz), b.set(0, -0.2, 0), tub.high + 0.04, t, 0.9 * (1 - span(t, 5.4, 7.8)));
-      this.streams.over.set(a.set(px + 0.1, hem, pz), b.set(0, -0.2, 0), tub.high + 0.04, t + 0.2, 0.7 * (1 - span(t, 4.8, 6.6)));
-      this.splash.burst(d.set(px, tub.high + 0.08, pz), t, 0.16, 0.09, wet * 0.7, 2.6);
+      const px = piece.position.x, pz = piece.position.z, hem = piece.position.y - SHIRT.long * WASHED - 0.02, wet = 1 - 0.6 * span(t, 4.6, 8.8);
+      this.drips.rain(px, pz, hem, rim + 0.02, t, 0.13, 0.17, 1.4);
+      this.streams.pour.set(a.set(px - 0.08, hem, pz), b.set(0, -0.2, 0), rim + 0.02, t, 0.85 * (1 - 0.6 * span(t, 6.4, 9)));
+      this.streams.over.set(a.set(px + 0.1, hem, pz), b.set(0, -0.2, 0), rim + 0.02, t + 0.2, 0.75 * (1 - 0.6 * span(t, 5.8, 9)));
+      this.splash.burst(d.set(px, rim + 0.05, pz), t, 0.18, 0.05, wet * 0.5, 2.6);
     }
-    this.buddyHops(t, home);
+    this.buddyHops(t, this.home);
   },
 
   /** "We give water to the plants.": two flowers hang their heads; she waters one from her can and it stands up, and the drop jumps into the other pot. */
   plants(t) {
     const { girl } = this.plan.spots.plants;
-    const { home } = this.plan;
     const [pot, , other] = this.plan.plants;
-    this.at('girl', girl.x, girl.z, girl.facing); this.idle('girl', t);
-    const up = span(t, 0.3, 1.2) * (1 - span(t, 5.8, 6.6));
-    this.lean('girl', 0.1 * up);
-    this.gaze('girl', pot.x, pot.high + 0.2, pot.z);
-    this.atChild('girl', span(t, 5.9, 6.5));
-    const low = this.infront('girl', 0.12, -0.2, 0.62);
-    const out = { x: pot.x + 0.5, y: pot.high + 0.66, z: pot.z + 0.04 };
-    // With the hand on the side of the flowers, so that her arm does not cross her face.
+    this.at('girl', girl.x, girl.z, girl.facing, t);
+    this.feels('girl', t, t > 3.4 ? 'glad' : 'smile');
+    const up = span(t, 0.1, 0.9) * (1 - span(t, 5.8, 6.6));
+    this.lean('girl', 0.08 * up);
+    this.gaze('girl', pot.x, pot.high + 0.3, pot.z);
+    this.atChild('girl', 0.3 + 0.7 * span(t, 5.9, 6.5));
+    // Held low and out before her: the whole can is below her chin.
+    const low = this.infront('girl', 0.2, -0.24, 0.5);
+    const out = { x: pot.x + 0.54, y: pot.high + 0.345, z: pot.z + 0.05 };
+    // With the hand on the side of the flowers, so that her arm does not cross her.
     this.reach('girl', -1, mix(low.x, out.x, up), mix(low.y, out.y, up), mix(low.z, out.z, up));
-    this.pose('girl');
     const grip = this.hand('girl', -1, a);
     const toward = Math.atan2(-(pot.z - grip.z), pot.x - grip.x);
-    const tip = 0.72 * span(t, 1.1, 1.7) * (1 - span(t, 5.2, 5.8));
-    const can = this.put('can', grip.x, grip.y, grip.z, toward, -tip);
+    const tip = 0.5 * span(t, 0.8, 1.4) * (1 - span(t, 5.2, 5.8));
+    // At rest its spout is turned to the front, clear of the flowers.
+    const can = this.put('can', grip.x, grip.y, grip.z, toward + 0.8 * (1 - up), -tip);
     const rose = b.set(...CAN.rose).applyQuaternion(can.quaternion).add(can.position);
-    const pouring = clamp01((tip - 0.34) / 0.3);
+    const pouring = clamp01((tip - 0.24) / 0.2);
     if (pouring > 0.02) {
-      this.streams.rose.set(rose, c.set(Math.cos(toward), 0.15, -Math.sin(toward)).multiplyScalar(0.5), pot.high - 0.02, t, pouring * 1.6, 0.085);
+      this.streams.rose.set(rose, c.set(Math.cos(toward), 0.35, -Math.sin(toward)).multiplyScalar(0.55), pot.high - 0.02, t, pouring * 1.9, 0.09);
       this.splash.burst(d.set(pot.x, pot.high, pot.z), t, 0.16, 0.08, pouring * 0.7, 2.4);
     }
+    wave(this.people.girl, 1, t, during(t, 6.6, 99, 0.4));
     // The flower she waters lifts its head; then the drop jumps into the other pot, and that one does too.
-    const first = spring(t, 2.0, 3.8), second = spring(t, 4.5, 6.0);
+    const first = spring(t, 1.8, 3.6), second = spring(t, 4.5, 6.0);
     this.flowers.A.set(1 - first, 0.03 * Math.sin(t * 5) * pouring);
     this.flowers.C.set(1 - second);
-    this.wetAt('soilA', pot.x, pot.high - 0.03, pot.z, 0.15, 0.15, 0.8 * clamp01((t - 1.8) / 2));
+    this.wetAt('soilA', pot.x, pot.high - 0.03, pot.z, 0.15, 0.15, 0.8 * clamp01((t - 1.6) / 2));
     this.wetAt('soilC', other.x, other.high - 0.03, other.z, 0.15, 0.15, 0.8 * clamp01((t - 4.4) / 1));
-    this.buddyInto(t, 3.6, 4.4, home, [other.x, other.high + 0.02, other.z + 0.04], { high: 0.5, small: 0.5, wide: 0.2 });
+    this.buddyInto(t, 3.6, 4.4, this.home, [other.x, other.high + 0.02, other.z + 0.04], { high: 0.4, small: 0.5, wide: 0.2 });
   },
 
-  /** "The tap is running and the bucket is full. Close the tap!": water pours over the rim and across the floor; she runs to it and shuts it. */
+  /** "The tap is running and the bucket is full. Close the tap!": water pours over the rim and across the floor; she sees it, worried, runs to it and shuts it, and is glad. */
   close(t) {
     const { girl } = this.plan.spots.close;
-    const { tap, wash, bucket, home } = this.plan;
+    const { tap, wash, bucket } = this.plan;
     const [mx, , mz] = tap.mouth;
-    const k = this.going('girl', t, 1.4, girl.from, girl, PACE * 1.75);
+    const k = this.going('girl', t, 1.6, girl.from, girl, PACE * 1.5, 0.7);
+    const figure = this.people.girl;
     const open = 1 - span(t, 3.5, 4.1);
-    if (k >= 1) {
-      // She turns to the child when it is shut.
-      const done = span(t, 4.7, 5.5);
-      this.people.girl.mesh.rotation.y = mix(girl.facing, girl.turned, done);
-      this.reach('girl', -1, tap.knob[0] + 0.03, tap.knob[1] + 0.04, tap.knob[2], during(t, 2.7, 4.6, 0.4));
-      this.gaze('girl', mx, 0.6, mz);
-      this.atChild('girl', done);
-      wave(this.people.girl, this.people.girl.pose, t, during(t, 5.6, 99, 0.4), 1);
-    } else this.gaze('girl', mx, 0.6, mz, 0.8);
-    this.pose('girl');
+    this.feels('girl', t, t < 4.0 ? 'oh' : t < 5.4 ? 'glad' : 'laugh');
+    const done = span(t, 4.7, 5.5);
+    if (k >= 1) figure.group.rotation.y = mix(girl.facing, girl.turned, done);
+    this.gaze('girl', mx, 0.6, mz, 0.75);
+    this.atChild('girl', done);
+    // Before she runs, her hands go to her cheeks.
+    const fright = during(t, 0.3, 1.8, 0.3);
+    for (const s of [1, -1]) armTo(figure, s > 0 ? 1 : 0, s * 0.19, figure.torso - 0.01, 0.2, fright);
+    if (k >= 1) this.reach('girl', -1, tap.knob[0] + 0.05, tap.knob[1] + 0.05, tap.knob[2], during(t, 2.7, 4.6, 0.4));
+    clap(figure, t, during(t, 5.4, 99, 0.4));
     this.turnTap(open);
     this.bucketAt('bucket', mx, mz, 1);
     const rim = wash.top + bucket.high;
@@ -1477,32 +1465,33 @@ AFRAME.registerComponent('savewaterlife', {
     this.wetAt('wash', mx + 0.05, wash.top, mz + 0.02, 0.28 + 0.3 * grown, 0.2 + 0.1 * grown);
     this.wetAt('floor', mx + 0.02, 0, wash.z1 + 0.05, 0.2 + 0.38 * grown, 0.05 + 0.09 * grown);
     // The drop is beside itself until the tap is shut.
-    this.buddyHops(t, home, open > 0.5 ? { mood: -1, every: 0.5, high: 0.2 } : {});
+    if (t < 4) this.buddyHops(t, this.home, { mood: -1, every: 0.5, high: 0.2 });
+    else this.buddyHops(t - 4, this.home);
   },
 
   /** "Drip, drip, drip!…": fat drops fall into the bucket, each with a splash, until her mother tightens the tap with a spanner. */
   drip(t) {
     const { mother } = this.plan.spots.drip;
-    const { tap, post, home } = this.plan;
+    const { tap, post } = this.plan;
     const [mx, my, mz] = tap.mouth;
     const k = this.going('mother', t, 0.3, mother.from, mother);
+    const figure = this.people.mother;
     this.bucketAt('bucket', mx, mz, 0.93);
     const waterY = this.surfaceOf('bucket');
-    const fixing = during(t, 2.4, 5.2, 0.4);
-    if (k >= 1) {
-      const done = span(t, 5.6, 6.4);
-      this.people.mother.mesh.rotation.y = mix(mother.facing, mother.turned, done);
-      this.gaze('mother', mx, my, mz);
-      this.atChild('mother', done);
-      // One hand steadies the tap on its pillar; the other works the spanner back and forth.
-      this.reach('mother', -1, tap.mouth[0] - 0.02, tap.neck[1] + 0.05, post.z - 0.03, fixing);
-    } else this.gaze('mother', mx, my, mz, 0.7);
-    const swing = 0.5 * Math.sin((t - 2.6) * 4.2) * during(t, 2.7, 4.8, 0.3);
-    const dir = a.set(Math.cos(swing + 0.55), Math.sin(swing + 0.55), 0.12).normalize();
+    const fixing = during(t, 2.4, 5.2, 0.4), done = span(t, 5.4, 6.2);
+    this.feels('mother', t, t < 2.4 ? 'oh' : t < 5.2 ? 'smile' : 'glad');
+    if (k >= 1) figure.group.rotation.y = mix(mother.facing, mother.turned, done);
+    this.lean('mother', 0.1 * fixing);
+    this.gaze('mother', mx, my, mz, 0.75);
+    this.atChild('mother', done);
+    // One hand steadies the tap on its pillar; the other works the spanner back and forth.
+    if (k >= 1) this.reach('mother', -1, tap.mouth[0] - 0.02, tap.neck[1] + 0.07, post.z - 0.06, fixing);
+    const swing = 0.4 * Math.sin((t - 2.6) * 4.2) * during(t, 2.7, 4.8, 0.3);
+    const dir = a.set(Math.cos(swing + 0.35), Math.sin(swing + 0.35), 0.5).normalize();
     const [nx, ny, nz] = tap.neck;
     const grip = b.set(nx, ny, nz).addScaledVector(dir, 0.27);
     if (k >= 1) this.reach('mother', 1, grip.x, grip.y, grip.z, fixing);
-    this.pose('mother');
+    clap(figure, t, during(t, 6.2, 99, 0.4));
     if (fixing > 0.05) {
       const tool = this.things.spanner;
       tool.visible = true;
@@ -1542,8 +1531,9 @@ AFRAME.registerComponent('savewaterlife', {
       this.plop.once(d.set(mx, waterY + 0.01, mz), landed / 0.6, 0.24, 0.2);
     }
     // The drop on the floor jumps at each one, and is glad when they stop.
+    const { home } = this;
     if (t < STOP + 0.9) this.buddyAt(t, home[0], home[1] + 0.16 * 4 * clamp01(landed / 0.5) * (1 - clamp01(landed / 0.5)) * (dripping ? 1 : 0), home[2], { mood: -1 });
-    else this.buddyHops(t, home);
+    else this.buddyHops(t - STOP - 0.9, home);
   },
 
   /**
@@ -1554,7 +1544,7 @@ AFRAME.registerComponent('savewaterlife', {
    */
   bucket(t) {
     const { mother, girl, bucket: spot, pool } = this.plan.spots.bucket;
-    const { tap, home } = this.plan;
+    const { tap } = this.plan;
     const pot = this.plan.plants[1];
     const [mx, , mz] = tap.mouth;
     // The pipe, and its water running away across the floor.
@@ -1562,137 +1552,138 @@ AFRAME.registerComponent('savewaterlife', {
     const flow = 1 - span(t, 2.7, 3.3);
     if (flow > 0.02) {
       const end = this.streams.hose.set(this.hose.end, a.copy(this.hose.way).multiplyScalar(1.5).setY(0.85), 0.012, t, flow);
-      this.splash.burst(end, t, 0.3, 0.14, flow, 2.6);
+      this.splash.burst(end, t, 0.2, 0.14, flow, 2.6);
     }
     const grown = clamp01(t / 3.1);
     this.wetAt('floor', pool[0], 0, pool[1], 0.14 + 0.3 * grown, 0.05 + 0.065 * grown);
 
     // Her mother comes to the tap and shuts it.
-    const there = this.going('mother', t, 0.3, mother.from, mother, PACE * 1.1) >= 1;
-    if (there) {
-      const done = span(t, 3.8, 4.6);
-      this.people.mother.mesh.rotation.y = mix(mother.facing, mother.turned, done);
-      this.reach('mother', -1, tap.knob[0] + 0.03, tap.knob[1] + 0.04, tap.knob[2], during(t, 2.1, 3.8, 0.4));
-      this.gaze('mother', mx, 0.6, mz);
-      this.gaze('mother', pot.x, 0.6, pot.z, done);
-      this.atChild('mother', span(t, 8.0, 8.6));
-    } else this.gaze('mother', mx, 0.7, mz, 0.8);
+    const there = this.going('mother', t, 0.2, mother.from, mother, PACE * 1.1) >= 1;
+    const calm = span(t, 3.6, 4.4), woman = this.people.mother;
+    this.feels('mother', t, t < 3.0 ? 'oh' : t < 7.2 ? 'smile' : 'glad');
+    if (there) woman.group.rotation.y = mix(mother.facing, mother.turned, calm);
+    this.gaze('mother', mx, 0.7, mz, 0.75);
+    this.gaze('mother', pot.x, 0.6, pot.z, calm * 0.6);
+    this.atChild('mother', calm * 0.3);
+    this.atChild('mother', span(t, 7.4, 8.0));
+    if (there) this.reach('mother', -1, tap.knob[0] + 0.05, tap.knob[1] + 0.05, tap.knob[2], during(t, 2.1, 3.7, 0.4));
+    clap(woman, t, during(t, 7.6, 99, 0.4));
     this.turnTap(1 - span(t, 2.6, 3.1));
-    this.pose('mother');
 
     // The girl comes with the mug: she fills it at the bucket, turns to the flower, and pours it over.
     this.bucketAt('bucket', spot[0], spot[1], 0.9);
     const level = this.surfaceOf('bucket');
-    const here = this.going('girl', t, 1.5, girl.from, girl, PACE * 1.15) >= 1;
-    const dip = during(t, 3.1, 4.2, 0.35);
-    const round = span(t, 4.1, 4.8), done = span(t, 7.9, 8.6);
-    const up = span(t, 4.5, 5.2) * (1 - span(t, 7.3, 7.9));
-    const tip = 1.9 * span(t, 5.2, 5.7) * (1 - span(t, 6.9, 7.3));
-    if (here) {
-      this.people.girl.mesh.rotation.y = mix(mix(girl.facing, girl.turned, round), girl.last, done);
-      this.lean('girl', 0.42 * dip + 0.08 * up);
-      this.gaze('girl', t < 4.3 ? spot[0] : pot.x, 0.4, t < 4.3 ? spot[1] : pot.z);
-      this.atChild('girl', done);
-      this.pose('girl');
-      const low = { x: spot[0] + 0.03, y: level + 0.06, z: spot[1] - 0.02 };
-      const high = { x: pot.x - 0.3, y: pot.high + 0.54, z: pot.z - 0.02 };
-      const rest = this.infront('girl', 0.16, 0.17, 0.6);
-      const hx = up > 0 ? mix(t < 6 ? low.x : rest.x, high.x, up) : mix(rest.x, low.x, dip);
-      const hy = up > 0 ? mix(t < 6 ? low.y : rest.y, high.y, up) : mix(rest.y, low.y, dip);
-      const hz = up > 0 ? mix(t < 6 ? low.z : rest.z, high.z, up) : mix(rest.z, low.z, dip);
-      this.reach('girl', 1, hx, hy, hz);
-    } else {
-      const rest = this.infront('girl', 0.16, 0.17, 0.62);
-      this.reach('girl', 1, rest.x, rest.y, rest.z, 0.8);
-    }
-    this.pose('girl');
+    const here = this.going('girl', t, 1.2, girl.from, girl, PACE * 1.15) >= 1;
+    const dip = during(t, 3.0, 4.2, 0.35);
+    const round = span(t, 4.1, 4.8), done = span(t, 7.7, 8.4);
+    const up = span(t, 4.4, 5.0) * (1 - span(t, 7.1, 7.7));
+    const tip = 1.7 * span(t, 4.9, 5.4) * (1 - span(t, 6.7, 7.1));
+    const child = this.people.girl;
+    this.feels('girl', t, t < 3.0 ? 'oh' : t > 6.6 ? 'glad' : 'smile');
+    if (here) child.group.rotation.y = mix(mix(girl.facing, girl.turned, round), girl.last, done);
+    this.lean('girl', (here ? 0.3 : 0) * dip + 0.06 * up);
+    if (here) this.gaze('girl', mix(spot[0], pot.x, round), 0.45, mix(spot[1], pot.z, round), 0.7);
+    else this.gaze('girl', pool[0], 0, pool[1], 0.6);
+    // Her face stays half to the child while she pours.
+    this.atChild('girl', Math.max(done, 0.55 * round));
+    const low = { x: spot[0] + 0.1, y: level + 0.13, z: spot[1] - 0.02 };
+    const high = { x: pot.x - 0.25, y: pot.high + 0.36, z: pot.z + 0.0 };
+    const held = this.infront('girl', 0.25, mix(0.17, 0.08, done), 0.52);
+    const from = t < 6 ? { x: mix(held.x, low.x, dip), y: mix(held.y, low.y, dip), z: mix(held.z, low.z, dip) } : held;
+    this.reach('girl', 1, mix(from.x, high.x, up), mix(from.y, high.y, up), mix(from.z, high.z, up));
     const grip = this.hand('girl', 1, a);
-    const toward = up > 0.3 ? Math.atan2(-(pot.z - grip.z), pot.x - grip.x) : this.people.girl.mesh.rotation.y - Math.PI / 2;
-    const cup = this.put('mug', grip.x, grip.y - 0.07, grip.z, toward, -tip);
-    const pouring = clamp01((tip - 1.0) / 0.5);
+    // Carried, its handle is in her hand and its side to the child, so it is seen to be a mug.
+    const carried = 0.15, over = Math.atan2(-(pot.z - grip.z), pot.x - grip.x);
+    const toward = here && t < 4.2 ? mix(carried, Math.PI - 0.3, dip) : mix(carried, over, up);
+    const cup = this.mugIn(grip, toward, tip);
+    const pouring = clamp01((tip - 0.9) / 0.5);
     if (pouring > 0.02) {
       const lip = b.set(MUG.r, MUG.high, 0).applyQuaternion(cup.quaternion).add(cup.position);
-      this.streams.pour.set(lip, c.set(Math.cos(toward), 0, -Math.sin(toward)).multiplyScalar(0.3), pot.high, t, pouring * 1.1);
+      this.streams.pour.set(lip, c.set(Math.cos(toward), 0, -Math.sin(toward)).multiplyScalar(0.45), pot.high, t, pouring * 1.1);
       this.splash2.burst(d.set(pot.x, pot.high, pot.z), t, 0.15, 0.08, pouring * 0.8, 2.4);
     }
     // The flower: hanging its head beside all that wasted water, and standing up for one mugful.
-    this.flowers.B.set(1 - spring(t, 5.7, 7.4), 0.03 * Math.sin(t * 5) * pouring);
-    this.wetAt('soilB', pot.x, pot.high - 0.03, pot.z, 0.15, 0.15, 0.8 * clamp01((t - 5.6) / 1.2));
+    this.flowers.B.set(1 - spring(t, 5.4, 7.0), 0.03 * Math.sin(t * 5) * pouring);
+    this.wetAt('soilB', pot.x, pot.high - 0.03, pot.z, 0.15, 0.15, 0.8 * clamp01((t - 5.3) / 1.2));
     // The drop stands at the front here, clear of the water the pipe throws out.
-    this.buddyHops(t, [0, home[1], -1.5], flow > 0.4 ? { mood: -1, every: 0.5, high: 0.2 } : {});
+    if (t < 3) this.buddyHops(t, [0.04, 0, -1.5], { mood: -1, every: 0.5, high: 0.2 });
+    else this.buddyHops(t - 3, [0.04, 0, -1.5]);
   },
 
   /** "Keep our home clean. Peels go in the green dustbin, paper in the blue dustbin.": she stands between the two bins, shows a peel and a ball of paper, and throws each into its own. */
   bins(t) {
     const { girl } = this.plan.spots.bins;
-    const { bins, home } = this.plan;
-    this.at('girl', girl.x, girl.z, girl.facing); this.idle('girl', t);
+    const { bins } = this.plan;
+    const figure = this.at('girl', girl.x, girl.z, girl.facing, t);
     // The green lid opens for the peel, the blue one for the paper: each swings up and out, away from the other bin.
-    const THROWN = { peel: 3.7, paper: 6.3 }, FLIES = 0.5;
-    this.lids.green.rotation.z = -1.9 * during(t, 2.9, 4.8, 0.35);
-    this.lids.blue.rotation.z = -1.9 * during(t, 5.5, 7.4, 0.35);
-    // One in each hand, held up to be seen; then each is swung out towards its own bin and let go.
-    const held = (s) => this.infront('girl', 0.26, s * 0.25, 0.9);
-    const above = (x) => ({ x: mix(girl.x, x, 0.66), y: bins.high + 0.42, z: bins.z + 0.12 });
-    const show = during(t, 0.2, 99, 0.5);
-    const peelOut = span(t, 2.9, 3.6), paperOut = span(t, 5.5, 6.2);
+    const THROWN = { peel: 3.4, paper: 5.7 }, FLIES = 0.5;
+    this.feels('girl', t, t > THROWN.paper + 0.3 ? 'laugh' : t > THROWN.peel ? 'glad' : 'smile');
+    this.lids.green.rotation.z = -1.9 * during(t, 2.5, 4.5, 0.35);
+    this.lids.blue.rotation.z = -1.9 * during(t, 4.8, 6.8, 0.35);
+    // One in each hand, held out to be seen, below her face; then each is swung out towards its own bin and let go.
+    const held = (s) => this.infront('girl', 0.24, s * 0.24, 0.6);
+    const above = (x) => ({ x: mix(girl.x, x, 0.78), y: bins.high + 0.2, z: bins.z + 0.16 });
+    const shown = during(t, 0.05, 99, 0.3);
+    const peelOut = span(t, 2.6, 3.3), paperOut = span(t, 4.9, 5.6);
     const hp = held(-1), hq = held(1), og = above(bins.green), ob = above(bins.blue);
-    this.reach('girl', -1, mix(hp.x, og.x, peelOut), mix(hp.y, og.y, peelOut), mix(hp.z, og.z, peelOut), show * (1 - span(t, 4.3, 5.0)));
-    this.reach('girl', 1, mix(hq.x, ob.x, paperOut), mix(hq.y, ob.y, paperOut), mix(hq.z, ob.z, paperOut), show * (1 - span(t, 6.9, 7.6)));
+    this.reach('girl', -1, mix(hp.x, og.x, peelOut), mix(hp.y, og.y, peelOut), mix(hp.z, og.z, peelOut), shown * (1 - span(t, 4.0, 4.7)));
+    this.reach('girl', 1, mix(hq.x, ob.x, paperOut), mix(hq.y, ob.y, paperOut), mix(hq.z, ob.z, paperOut), shown * (1 - span(t, 6.3, 7.0)));
+    clap(figure, t, during(t, 7.0, 99, 0.35));
     this.atChild('girl');
-    this.gaze('girl', bins.green, bins.high, bins.z + 0.3, during(t, 2.7, 4.6, 0.4));
-    this.gaze('girl', bins.blue, bins.high, bins.z + 0.3, during(t, 5.3, 7.2, 0.4));
-    this.pose('girl');
+    this.gaze('girl', bins.green, bins.high, bins.z + 0.3, 0.7 * during(t, 2.4, 4.3, 0.4));
+    this.gaze('girl', bins.blue, bins.high, bins.z + 0.3, 0.7 * during(t, 4.7, 6.6, 0.4));
     // Carried, thrown, and falling in.
     const thrown = (name, s, from, binX, dy) => {
       const since = t - THROWN[name];
       if (since < 0) {
         const h = this.hand('girl', s, a);
-        this.put(name, h.x, h.y + dy, h.z + 0.03);
+        this.put(name, h.x, h.y + dy, h.z + 0.05);
       } else if (since < FLIES) {
-        hop(d, since, 0, FLIES, [from.x, from.y + dy, from.z], [binX, bins.high - 0.14, bins.z], 0.2);
+        hop(d, since, 0, FLIES, [from.x, from.y + dy, from.z + 0.05], [binX, bins.high - 0.14, bins.z], 0.2);
         this.put(name, d.x, d.y, d.z).rotation.z = since * 5 * s;
       }
     };
     thrown('peel', -1, og, bins.green, -0.03);
-    thrown('paper', 1, ob, bins.blue, 0.02);
+    thrown('paper', 1, ob, bins.blue, 0.07);
     // The drop is glad of each.
-    const cheer = Math.max(during(t, THROWN.peel + 0.4, THROWN.peel + 1.6, 0.1), during(t, THROWN.paper + 0.4, 99, 0.1));
-    this.buddyHops(t, home, { every: cheer ? 0.6 : 1.25, high: cheer ? 0.22 : 0.13 });
+    const EVERY = 0.8, hopped = Math.floor(t / EVERY) * EVERY;
+    const joy = (hopped > THROWN.peel && hopped < THROWN.peel + 1.3) || hopped > THROWN.paper;
+    this.buddyHops(t, this.home, { every: EVERY, high: joy ? 0.26 : 0.1 });
   },
 
-  /** "Save water and keep our home clean…": the tap is shut over a bucket of bright water; they wave, and the drop jumps into the girl's arms. */
+  /** "Save water and keep our home clean. Well done, kids!": the girl shows the shut tap, her mother the two dustbins, whose lids clap; then both clap and cheer to the child, and the drop leaps between them. */
   save(t) {
-    const { girl, mother } = this.plan.spots.save;
-    const { tap, home } = this.plan;
+    const { girl, mother, drop, bins: moved } = this.plan.spots.save;
+    const { tap, bins } = this.plan;
     const [mx, , mz] = tap.mouth;
+    for (const [which, bin] of Object.entries(this.binned)) { bin.position.set(moved[which], 0, moved.z - bins.z * moved.k); bin.scale.setScalar(moved.k); }
     this.bucketAt('bucket', mx, mz, 0.95);
     this.rippleAt(t * 0.6, mx, this.surfaceOf('bucket'), mz, 0.5, 0.14);
-    const figure = this.at('girl', girl.x, girl.z, girl.facing); this.idle('girl', t);
-    this.at('mother', mother.x, mother.z, mother.facing); this.idle('mother', t + 2);
-    wave(figure, figure.pose, t, during(t, 0.3, 2.3, 0.35), 1);
-    // The drop: across from its place in one long jump, into her arms.
-    const JUMP = 2.5, LANDS = 3.3;
-    const arms = this.infront('girl', 0.2, 0, 0.7);
-    const hug = span(t, JUMP + 0.3, LANDS);
-    for (const s of [1, -1]) {
-      const beside = this.infront('girl', 0.21, s * 0.12, 0.77);
-      this.reach('girl', s, beside.x, beside.y, beside.z, hug);
-    }
-    figure.pose[AT.tilt] += 0.05 * Math.sin(t * 2.2) * hug;
-    this.gaze('girl', arms.x, arms.y, arms.z, during(t, JUMP, 4.6, 0.4));
-    this.atChild('girl', 1 - during(t, JUMP, 4.6, 0.4));
-    const woman = this.people.mother;
-    wave(woman, woman.pose, t + 0.6, during(t, 0.6, 3.6, 0.4), -1);
-    clap(woman, woman.pose, t, during(t, 4.2, 7.4, 0.4), 2);
+    const child = this.at('girl', girl.x, girl.z, girl.facing, t), woman = this.at('mother', mother.x, mother.z, mother.facing, t + 2);
+    // "Save water": the tap. "Keep our home clean": the bins.
+    const tapShown = during(t, 0.1, 2.0, 0.35), binsShown = during(t, 1.2, 2.9, 0.35);
+    // "Well done, kids!": they clap, then throw up their arms, then clap again.
+    const WELL = 2.8, up = during(t, 4.5, 6.6, 0.6), claps = span(t, WELL, WELL + 0.5);
+    this.feels('girl', t, t > WELL ? 'laugh' : 'glad');
+    this.feels('mother', t, t > WELL ? 'laugh' : 'glad');
+    this.gaze('girl', mx, 0.6, mz, tapShown * 0.7);
+    this.atChild('girl', 1 - tapShown * 0.7);
     this.atChild('mother');
-    this.pose('girl'); this.pose('mother');
-    if (t < JUMP) this.buddyHops(t, home);
-    else {
-      const k = hop(d, t, JUMP, LANDS, home, [arms.x, arms.y, arms.z], 0.55);
-      const sway = k >= 1 ? 0.012 * Math.sin(t * 2.2) : 0;
-      this.buddyAt(t, d.x + sway, d.y, d.z, { air: 4 * k * (1 - k) });
-    }
+    this.gaze('mother', moved.green, 0.5, bins.z, binsShown * 0.6);
+    show(child, 0, tapShown);
+    show(woman, 1, binsShown);
+    clap(child, t, claps);
+    clap(woman, t + 0.1, claps);
+    cheer(child, t, up);
+    cheer(woman, t, up);
+    // A little hop on each beat of the cheer.
+    child.group.position.y += 0.07 * Math.abs(Math.sin(t * 5.2)) * up;
+    const flap = Math.abs(Math.sin(t * 6)) * during(t, 1.4, 2.8, 0.2);
+    this.lids.green.rotation.z = -1.1 * flap;
+    this.lids.blue.rotation.z = -1.1 * flap;
+    // The drop stands between them, and leaps when they are told "well done".
+    const joy = t > WELL;
+    this.buddyHops(joy ? t - WELL : t, drop, { every: joy ? 0.8 : WELL / 2, high: joy ? 0.36 : 0.12 });
   },
 
   /* --------------------------------------------------- small effects -- */
@@ -1787,7 +1778,6 @@ AFRAME.registerComponent('savewaterlife', {
   },
 
   tick() {
-    if (!this.people) return;
     let into = stepSeconds();
     let act = this.acts[Math.max(0, Math.min(this.acts.length - 1, stepNumber() - 1))] ?? 'hello';
     if (!this.turned(act)) {
@@ -1799,9 +1789,15 @@ AFRAME.registerComponent('savewaterlife', {
     this.reached = into;
     this.since = performance.now();
 
+    // Where this step's scene is on the stand, and where the child and the drop's own place are, as the scene measures them.
+    const { x: aside, k: grown } = FIT[act], back = -2 * (1 - grown), { home } = this.plan;
+    this.root.position.set(aside, 0, back);
+    this.root.scale.setScalar(grown);
+    this.child = { x: -aside / grown, y: (EYE - STAND.high) / grown, z: -back / grown };
+    this.home = [(home[0] - aside) / grown, home[1] / grown, (home[2] - back) / grown];
     this.root.updateWorldMatrix(true, false);
     this.undo.copy(this.root.matrixWorld).invert();
-    for (const figure of Object.values(this.people)) figure.mesh.visible = false;
+    for (const figure of Object.values(this.people)) { figure.group.visible = false; figure.eye = null; }
     for (const mesh of Object.values(this.things)) { mesh.visible = false; mesh.scale.setScalar(1); }
     for (const mesh of Object.values(this.levels)) mesh.visible = false;
     for (const s of Object.values(this.streams)) s.mesh.visible = false;
@@ -1812,6 +1808,7 @@ AFRAME.registerComponent('savewaterlife', {
     // Only the scenes this step needs: what is built here, and any models the tool stood in them.
     this.on = new Set(NEEDS[act] ?? []);
     for (const [name, group] of Object.entries(this.scenes)) group.visible = this.on.has(name);
+    for (const [which, bin] of Object.entries(this.binned)) { bin.position.set(this.plan.bins[which], 0, 0); bin.scale.setScalar(1); }
     for (const [name, ids] of Object.entries(MODELS)) {
       for (const id of ids) {
         const model = document.getElementById(id);
