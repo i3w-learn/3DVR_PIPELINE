@@ -180,3 +180,4 @@ import './blendmel.js';
 import './blockwords.js';
 import './snowsand.js';
 import './weektrain.js';
+import './phaltokri.js';
