@@ -90,6 +90,7 @@ import './volcano.js';
 import './grassfield.js';
 import './cosyfarm.js';
 import './croprows.js';
+import './foodlife.js';
 import './rainbow.js';
 import './rainfall.js';
 import './snowfloor.js';
