@@ -164,3 +164,4 @@ import './racefarm.js';
 import './raceforest.js';
 import './aanthings.js';
 import './aanplay.js';
+import './kriyanatak.js';
