@@ -156,6 +156,7 @@ import './aloonatak.js';
 import './storyhen.js';
 import './describeplay.js';
 import './storydog.js';
+import './greedydog.js';
 import './airlife.js';
 import './skipcount.js';
 import './tensticks.js';
