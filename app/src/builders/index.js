@@ -258,3 +258,4 @@ import './patternplay.js';
 import './animalgifts.js';
 import './baarishnatak.js';
 import './naavnatak.js';
+import './solidplay.js';
