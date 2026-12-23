@@ -168,6 +168,8 @@ import './storylion.js';
 import './solids.js';
 import './helperprops.js';
 import './whoamiset.js';
+import './canes.js';
+import './podium.js';
 import './nestlife.js';
 import './commlife.js';
 import './jackjill.js';

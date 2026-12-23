@@ -88,6 +88,13 @@ AFRAME.registerComponent('glyph', {
     /** A bare glyph with no card behind it — for operators like + and =. */
     bare: { type: 'boolean', default: false },
 
+    /**
+     * A colour for the first letter of a word, the rest staying in `ink`: for
+     * "अ से अनार", where the अ of the word is the letter being taught. A word
+     * that asks for this is always drawn by the browser.
+     */
+    lead: { type: 'color', default: '' },
+
     /** Lie flat on the table instead of standing up. */
     flat: { type: 'boolean', default: false },
 
@@ -145,7 +152,7 @@ AFRAME.registerComponent('glyph', {
     // off is two metres tall, and one millimetre of clearance at that range is
     // less than the depth buffer can tell apart — the word sank into the card.
     const front = bare ? 0 : Math.max(0.009, 0.008 + height * 0.015);
-    const glyph = this.render(char, height, ink);
+    const glyph = this.render(char, height, ink, this.data.lead);
 
     glyph.setAttribute('position', flat ? `0 ${lift + front} 0` : `0 ${lift} ${front}`);
     glyph.setAttribute('rotation', face);
@@ -158,11 +165,11 @@ AFRAME.registerComponent('glyph', {
   },
 
   /** MSDF where it is correct, canvas where it is not. */
-  render(char, height, ink) {
+  render(char, height, ink, lead = '') {
     const script = DEVANAGARI.test(char) ? 'devanagari' : 'latin';
 
-    return needsShaping(char)
-      ? canvasGlyph(char, height, ink, script)
+    return needsShaping(char) || lead
+      ? canvasGlyph(char, height, ink, script, lead)
       : msdfGlyph(char, height, ink, script);
   },
 
@@ -276,7 +283,7 @@ function msdfGlyph(char, height, ink, script) {
  * loaded explicitly rather than trusted to be present, because a Quest browser
  * has no Devanagari face installed and would otherwise draw boxes.
  */
-function canvasGlyph(char, height, ink, script) {
+function canvasGlyph(char, height, ink, script, lead = '') {
   const el = document.createElement('a-entity');
   const RESOLUTION = 512;
 
@@ -318,6 +325,21 @@ function canvasGlyph(char, height, ink, script) {
     ctx.textBaseline = 'middle';
     ctx.font = `${size}px ${family}`;
     ctx.fillText(char, canvas.width / 2, canvas.height / 2);
+    if (lead) {
+      // The same word again in the other colour, let through only as far as
+      // its first letter is wide: the shaper has still drawn one whole word.
+      const all = ctx.measureText(char).width;
+      const first = ctx.measureText([...char][0]).width;
+      const left = canvas.width / 2 - all / 2;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, left + first, canvas.height);
+      ctx.clip();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = lead;
+      ctx.fillText(char, canvas.width / 2, canvas.height / 2);
+      ctx.restore();
+    }
     texture.needsUpdate = true;
   });
 

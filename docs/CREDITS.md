@@ -477,6 +477,7 @@ Their authors must be credited wherever this application is distributed.
 - **realrose** — Sketchfab — "Rose 3D" by Julialovehearts
 - **realrubberduck** — Sketchfab — "Rubber duck" by Ikki_3d
 - **realrug** — Sketchfab — "Fancy Persian Carpet" by zhya
+- **realsadhu** — Sketchfab — "Sadhu" by bikramthapa
 - **realsailboat** — Sketchfab — "Sailboat" by Sergei
 - **realsaltshaker** — Sketchfab — "Salt And Pepper Shakers" by Yanez Designs
 - **realsamosa** — Sketchfab — "Samosa 02 — Photogrammetry 3D Scan" by ScanWOW.com - Free 3D Scans
