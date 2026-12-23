@@ -181,6 +181,7 @@ import './describeplay.js';
 import './storydog.js';
 import './greedydog.js';
 import './airlife.js';
+import './hawakhel.js';
 import './skipcount.js';
 import './tensticks.js';
 import './monumentlife.js';
