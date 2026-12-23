@@ -238,3 +238,4 @@ import './ghadichuha.js';
 import './gharsair.js';
 import './humptyplay.js';
 import './vadyanatak.js';
+import './pahadinatak.js';
