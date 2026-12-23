@@ -187,3 +187,4 @@ import './snowsand.js';
 import './weektrain.js';
 import './phaltokri.js';
 import './inonunder.js';
+import './bugkit.js';
