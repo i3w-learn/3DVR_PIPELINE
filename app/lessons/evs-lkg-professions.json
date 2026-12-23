@@ -1,14 +1,8 @@
 {
   "id": "evs-lkg-professions",
   "template": "identify",
-  "stage": "townsquare",
-  "notes": "Five jobs and the tool of each, in the square of a small town. \"Hello kids!\" first, with all five people standing in the square together. Then each person alone in the middle with their name in the air (DOCTOR, TEACHER, POSTMAN, FARMER, FIREFIGHTER), and then with their tool beside them and the name of the tool in the air (STETHOSCOPE, BOOK, LETTER, TRACTOR, FIRE ENGINE): a small tool much bigger than life, leaning on a low stand; the tractor and the fire engine on the paving behind. Words and layout both come from tools/build/jobs.js: change them there.",
-  "budget": {
-    "triangles": 420000,
-    "drawCalls": 200,
-    "distinctProps": 13,
-    "why": "Each of the five people is placed twice, alone in the middle and in the row of five, and all five tools are placed, but a step shows five people at most and usually one person and one tool; the checker counts everything at once, and twice over because the square has sun shadows. The firefighter is seventeen pieces and the tractor nine, which is most of what takes the count of pieces past the helpers lesson in the same square. Thirteen models stand round the square (five different houses, a yard wall, mango trees near and far, a palm, a snack cart, an auto, a hand pump and potted plants) where a place is allowed four: a town square whose houses are all one house is a film set, and the child can look all the way round. The houses are a few hundred to two thousand triangles each, and the thirteen together are under 6 MB."
-  },
+  "stage": "kaamghar",
+  "notes": "Five workers and what each works with, on one low stand on a plain soft page. \"Hello kids!\": two children wave, the five walk in and wave, and each holds up a tool. Then each worker walks in alone and stands under their name (DOCTOR, TEACHER, POSTMAN, FARMER, FIREFIGHTER), and on the next step does the work with the tool the voice names (STETHOSCOPE, BOOK, LETTERS, TRACTOR, FIRE ENGINE): the doctor listens to a boy's heart and a soft heart beats beside him; the teacher opens a big book to two children; the postman comes on his bicycle and gives a girl a letter at her door; the farmer drives a tractor from side to side and the plough leaves furrows; the firefighter comes in the fire engine and puts out a small fire of straw. The people and the play are `jobslife` in the place (app/src/builders/jobslife.js, with jobs-folk.js and jobs-plan.js); the lesson's own objects are only the English words, all one size and in one place, and the Hindi card under each is painted by `jobslife`. Words and layout both come from tools/build/jobs.js: change them there.",
   "objects": [
     {
       "id": "wordHello",
@@ -17,82 +11,17 @@
       "castShadow": false,
       "params": {
         "char": "JOBS",
-        "height": 0.52,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1f7a2e",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.8 -3.55"
-    },
-    {
-      "id": "hindiHello",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "काम",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.22 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "rowDoctor",
-      "model": "realdoctor",
-      "position": "-2.7 0 -4.477",
-      "rotation": "0 30 0",
-      "scale": "1.05 1.05 1.05",
-      "arrive": "pop"
-    },
-    {
-      "id": "rowTeacher",
-      "model": "realteacher",
-      "position": "-1.398 0 -5.016",
-      "rotation": "0 15 0",
-      "scale": "1.05 1.05 1.05",
-      "arrive": "pop",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8
-    },
-    {
-      "id": "rowPostman",
-      "model": "realpostman",
-      "position": "0 0 -5.2",
-      "rotation": "0 0 0",
-      "scale": "1.05 1.05 1.05",
-      "arrive": "pop",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8
-    },
-    {
-      "id": "rowFarmer",
-      "model": "realfarmer",
-      "position": "1.398 0 -5.016",
-      "rotation": "0 -15 0",
-      "scale": "1.05 1.05 1.05",
-      "arrive": "pop"
-    },
-    {
-      "id": "rowFirefighter",
-      "model": "realfirefighter",
-      "position": "2.7 0 -4.477",
-      "rotation": "0 -30 0",
-      "scale": "1.05 1.05 1.05",
-      "arrive": "pop",
-      "clip": "Take 001",
-      "clipSpeed": 0.8
-    },
-    {
-      "id": "stand",
-      "model": "realchowki",
-      "position": "1.1 0 -3",
-      "rotation": "0 -8 0",
-      "scale": "1.45 1.45 1.45",
-      "arrive": "pop"
+      "position": "0 2.436 -2.95"
     },
     {
       "id": "wordDoctor",
@@ -101,40 +30,17 @@
       "castShadow": false,
       "params": {
         "char": "DOCTOR",
-        "height": 0.52,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1565c0",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.8 -3.55"
-    },
-    {
-      "id": "hindiDoctor",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "डॉक्टर",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.22 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "doctor",
-      "model": "realdoctor",
-      "position": "0 0 -3",
-      "rotation": "0 0 0",
-      "scale": "1.14 1.14 1.14",
-      "arrive": "pop",
-      "turn": {
-        "period": 13,
-        "swing": 16
-      }
+      "position": "0 2.436 -2.95"
     },
     {
       "id": "wordStethoscope",
@@ -143,36 +49,17 @@
       "castShadow": false,
       "params": {
         "char": "STETHOSCOPE",
-        "height": 0.35,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1565c0",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.8 -3.55"
-    },
-    {
-      "id": "hindiStethoscope",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "स्टेथोस्कोप",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.22 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "stethoscope",
-      "model": "realstethoscope",
-      "position": "1.1 0.902 -2.98",
-      "rotation": "0 90 62",
-      "scale": "1.9 1.9 1.9",
-      "arrive": "pop"
+      "position": "0 2.436 -2.95"
     },
     {
       "id": "wordTeacher",
@@ -181,38 +68,17 @@
       "castShadow": false,
       "params": {
         "char": "TEACHER",
-        "height": 0.52,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#8e24aa",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.8 -3.55"
-    },
-    {
-      "id": "hindiTeacher",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "शिक्षिका",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.22 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "teacher",
-      "model": "realteacher",
-      "position": "0 0 -3",
-      "rotation": "0 0 0",
-      "scale": "1.14 1.14 1.14",
-      "arrive": "pop",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8
+      "position": "0 2.436 -2.95"
     },
     {
       "id": "wordBook",
@@ -221,36 +87,17 @@
       "castShadow": false,
       "params": {
         "char": "BOOK",
-        "height": 0.52,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#8e24aa",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.8 -3.55"
-    },
-    {
-      "id": "hindiBook",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "किताब",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.22 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "book",
-      "model": "realbook",
-      "position": "1.1 0.995 -2.98",
-      "rotation": "72 0 0",
-      "scale": "2.57 2.57 2.57",
-      "arrive": "pop"
+      "position": "0 2.436 -2.95"
     },
     {
       "id": "wordPostman",
@@ -259,76 +106,36 @@
       "castShadow": false,
       "params": {
         "char": "POSTMAN",
-        "height": 0.5,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#d9541a",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.8 -3.55"
+      "position": "0 2.436 -2.95"
     },
     {
-      "id": "hindiPostman",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "डाकिया",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.22 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "postman",
-      "model": "realpostman",
-      "position": "0 0 -3",
-      "rotation": "0 0 0",
-      "scale": "1.14 1.14 1.14",
-      "arrive": "pop",
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8
-    },
-    {
-      "id": "wordLetter",
+      "id": "wordLetters",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "LETTER",
-        "height": 0.52,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#d9541a",
-        "float": true,
+        "char": "LETTERS",
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.8 -3.55"
-    },
-    {
-      "id": "hindiLetter",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "चिट्ठी",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.22 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "letter",
-      "model": "realenvelope",
-      "position": "1.1 0.901 -2.98",
-      "rotation": "66 0 0",
-      "scale": "3.75 3.75 3.75",
-      "arrive": "pop"
+      "position": "0 2.436 -2.95"
     },
     {
       "id": "wordFarmer",
@@ -337,40 +144,17 @@
       "castShadow": false,
       "params": {
         "char": "FARMER",
-        "height": 0.52,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#2e7d32",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.8 -3.55"
-    },
-    {
-      "id": "hindiFarmer",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "किसान",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.22 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "farmer",
-      "model": "realfarmer",
-      "position": "0 0 -3",
-      "rotation": "0 0 0",
-      "scale": "1.14 1.14 1.14",
-      "arrive": "pop",
-      "turn": {
-        "period": 13,
-        "swing": 16
-      }
+      "position": "0 2.436 -2.95"
     },
     {
       "id": "wordTractor",
@@ -379,36 +163,17 @@
       "castShadow": false,
       "params": {
         "char": "TRACTOR",
-        "height": 0.52,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#2e7d32",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.8 -3.55"
-    },
-    {
-      "id": "hindiTractor",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ट्रैक्टर",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.22 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "tractor",
-      "model": "realtractor",
-      "position": "3.2 0 -6.3",
-      "rotation": "0 42 0",
-      "scale": "1 1 1",
-      "arrive": "pop"
+      "position": "0 2.436 -2.95"
     },
     {
       "id": "wordFirefighter",
@@ -417,93 +182,55 @@
       "castShadow": false,
       "params": {
         "char": "FIREFIGHTER",
-        "height": 0.39,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#c62828",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0 2.8 -3.55"
+      "position": "0 2.436 -2.95"
     },
     {
-      "id": "hindiFirefighter",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दमकलकर्मी",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.22 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "firefighter",
-      "model": "realfirefighter",
-      "position": "0 0 -3",
-      "rotation": "0 0 0",
-      "scale": "1.14 1.14 1.14",
-      "arrive": "pop",
-      "clip": "Take 001",
-      "clipSpeed": 0.8
-    },
-    {
-      "id": "wordFireenginePart1",
+      "id": "wordEngine",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "FIRE",
-        "height": 0.52,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#c62828",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "-1.659 2.8 -3.55"
+      "position": "-0.659 2.436 -2.95"
     },
     {
-      "id": "wordFireengine",
+      "id": "wordEnginePart2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "ENGINE",
-        "height": 0.52,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#c62828",
-        "float": true,
+        "height": 0.205,
+        "depth": 0.035,
+        "drop": 0,
+        "color": "#bb3412",
+        "float": false,
         "shadow": false,
-        "spacing": 0.07
+        "spacing": 0.07,
+        "curves": 5,
+        "bevels": 2
       },
-      "position": "0.969 2.8 -3.55"
-    },
-    {
-      "id": "hindiFireengine",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दमकल",
-        "height": 0.42,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.22 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "fireengine",
-      "model": "realfiretruck",
-      "position": "4.3 0 -8.6",
-      "rotation": "0 60 0",
-      "scale": "0.85 0.85 0.85",
-      "arrive": "pop"
+      "position": "0.387 2.436 -2.95"
     }
   ],
   "steps": [
@@ -517,13 +244,7 @@
       },
       "audio": "evs-lkg-professions-s01.mp3",
       "show": [
-        "wordHello",
-        "hindiHello",
-        "rowDoctor",
-        "rowTeacher",
-        "rowPostman",
-        "rowFarmer",
-        "rowFirefighter"
+        "wordHello"
       ]
     },
     {
@@ -536,9 +257,7 @@
       },
       "audio": "evs-lkg-professions-s02.mp3",
       "show": [
-        "wordDoctor",
-        "hindiDoctor",
-        "doctor"
+        "wordDoctor"
       ]
     },
     {
@@ -551,11 +270,7 @@
       },
       "audio": "evs-lkg-professions-s03.mp3",
       "show": [
-        "wordStethoscope",
-        "hindiStethoscope",
-        "doctor",
-        "stand",
-        "stethoscope"
+        "wordStethoscope"
       ]
     },
     {
@@ -568,9 +283,7 @@
       },
       "audio": "evs-lkg-professions-s04.mp3",
       "show": [
-        "wordTeacher",
-        "hindiTeacher",
-        "teacher"
+        "wordTeacher"
       ]
     },
     {
@@ -583,11 +296,7 @@
       },
       "audio": "evs-lkg-professions-s05.mp3",
       "show": [
-        "wordBook",
-        "hindiBook",
-        "teacher",
-        "stand",
-        "book"
+        "wordBook"
       ]
     },
     {
@@ -600,9 +309,7 @@
       },
       "audio": "evs-lkg-professions-s06.mp3",
       "show": [
-        "wordPostman",
-        "hindiPostman",
-        "postman"
+        "wordPostman"
       ]
     },
     {
@@ -615,11 +322,7 @@
       },
       "audio": "evs-lkg-professions-s07.mp3",
       "show": [
-        "wordLetter",
-        "hindiLetter",
-        "postman",
-        "stand",
-        "letter"
+        "wordLetters"
       ]
     },
     {
@@ -632,9 +335,7 @@
       },
       "audio": "evs-lkg-professions-s08.mp3",
       "show": [
-        "wordFarmer",
-        "hindiFarmer",
-        "farmer"
+        "wordFarmer"
       ]
     },
     {
@@ -647,10 +348,7 @@
       },
       "audio": "evs-lkg-professions-s09.mp3",
       "show": [
-        "wordTractor",
-        "hindiTractor",
-        "farmer",
-        "tractor"
+        "wordTractor"
       ]
     },
     {
@@ -663,9 +361,7 @@
       },
       "audio": "evs-lkg-professions-s10.mp3",
       "show": [
-        "wordFirefighter",
-        "hindiFirefighter",
-        "firefighter"
+        "wordFirefighter"
       ]
     },
     {
@@ -678,11 +374,8 @@
       },
       "audio": "evs-lkg-professions-s11.mp3",
       "show": [
-        "wordFireenginePart1",
-        "wordFireengine",
-        "hindiFireengine",
-        "firefighter",
-        "fireengine"
+        "wordEngine",
+        "wordEnginePart2"
       ]
     }
   ]

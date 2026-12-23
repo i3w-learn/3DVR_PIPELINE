@@ -47,6 +47,9 @@
  *   slide   metres to the side it comes in from, in place of falling
  *           (default 0; negative is the child's left): the letters of a word
  *           slide together from where they stood apart
+ *   curves  pieces each curve of the outline is cut into (default 14), and
+ *   bevels  pieces the rounded edge is cut into (default 4): a small word
+ *           shows no difference with fewer, and costs a fifth
  */
 
 const FILE = 'lib/fonts/letters-3d.json';
@@ -158,6 +161,9 @@ AFRAME.registerComponent('letter3d', {
     wait: { type: 'number', default: 0 },
     /** Metres to the side it slides in from, in place of falling. */
     slide: { type: 'number', default: 0 },
+    /** How finely the curves and the rounded edge are cut. */
+    curves: { type: 'int', default: 14 },
+    bevels: { type: 'int', default: 4 },
   },
 
   async init() {
@@ -209,8 +215,8 @@ AFRAME.registerComponent('letter3d', {
       // the letter is a cut-out; this is a finger's width on a metre letter.
       bevelThickness: 0.028,
       bevelSize: 0.022,
-      bevelSegments: 4,
-      curveSegments: 14,
+      bevelSegments: this.data.bevels,
+      curveSegments: this.data.curves,
     });
     geometry.computeBoundingBox();
     const box = geometry.boundingBox;

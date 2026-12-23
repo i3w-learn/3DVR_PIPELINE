@@ -1,213 +1,154 @@
 #!/usr/bin/env node
 /**
- * Lay the "jobs and their tools" lesson out in the town square.
+ * Lay the "people at work" lesson out on one low stand.
  *
- *   node tools/build/jobs.js     rewrites app/lessons/evs-lkg-professions.json
+ *   node tools/build/jobs.js     rewrites app/stages/kaamghar.json
+ *                                and app/lessons/evs-lkg-professions.json
  *
- * The second lesson taught in the square of a small town
- * (app/stages/townsquare.json; the people who help us are the first, see
- * tools/build/helpers.js). "Hello kids!" first, with all five people standing
- * in the square together. Then each of them twice: alone in the middle with
- * their name over them ("This is a doctor."), and then with the tool of their
- * job beside them and the name of the tool in the air ("The doctor listens
- * to our heartbeat with a stethoscope.").
+ * "Hello kids!" first: two children wave, and the five workers walk in, wave,
+ * and each holds up the tool of their work. Then each of the five twice:
+ * alone in the middle with their name over them ("This is a doctor."), and
+ * then AT work with the tool the voice names, the name of the tool in the
+ * same place ("The doctor listens to our heartbeat with a stethoscope."):
+ * the doctor and a boy's heartbeat, the teacher and a big book, the postman
+ * on his bicycle and a letter, the farmer and his tractor on a strip of
+ * field, the firefighter and the fire engine and a small fire of straw.
  *
- * A small tool (the stethoscope, the book, the letter) is shown much bigger
- * than life, leaning on a low stand beside the person so the child sees its
- * face and it throws a shadow. A tractor and a fire engine stand on the
- * paving behind the person, at their real size.
+ * The people and the play are app/src/builders/jobslife.js (figures:
+ * jobs-folk.js); who they are, where the words hang and the second each word
+ * is spoken at in each language are jobs-plan.js, which this tool reads too.
  *
  * The words are written HERE, in English and Hindi (`say`); Marathi and Odia
- * come from raw/translations/. Every line after the greeting is the old
- * lesson's line, word for word, so it keeps the voice already recorded for it.
- * A clip is named after its step (evs-lkg-professions-s03.mp3), so adding or
- * moving a step means recording again from that step on.
+ * come from raw/translations/. Every line is the line that was recorded, word
+ * for word, and no step is shorter than it was. A clip is named after its
+ * step (evs-lkg-professions-s03.mp3), so adding or moving a step means
+ * recording again from that step on.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { SQUARE_COLOURS, squarePlan } from '../../app/src/builders/square-plan.js';
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { signs } from '../lib/clearing.js';
-import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
-import { at, cap } from '../lib/shelf.js';
-import { PEOPLE, people, rows } from '../lib/square.js';
+import { ACTS, JOBS_COLOURS as INK, PLACE } from '../../app/src/builders/jobs-plan.js';
+import { letterHeight, loadFont, loadTables, SPACING, stepsFor } from '../lib/board.js';
+import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
+import { at } from '../lib/shelf.js';
 
 const LESSON = 'evs-lkg-professions';
-
-/**
- * The five jobs, in the order the lesson says them: who does it, the line
- * that names them, and their tool with the line that says what it is for.
- *
- * A tool on the stand is `long` metres on its longest side and leans back
- * `lean` degrees from lying flat, so its face is towards the child; `across`
- * turns it first so that its long side runs from left to right, and `settle`
- * lowers one whose underside is not flat, by that many metres. A tool on the
- * ground stands `right` and `near` metres from the middle of the square,
- * turned `face` degrees, at `grown` times its real size.
- */
-const JOBS = [
-  {
-    who: 'doctor',
-    say: { en: 'This is a doctor.', hi: 'यह डॉक्टर हैं।' },
-    tool: {
-      // `settle`: its tubes curl up off the flat the sum below takes it for, so it hung 3 cm over the stand.
-      id: 'stethoscope', model: 'realstethoscope', word: 'STETHOSCOPE', hindi: 'स्टेथोस्कोप', long: 0.95, lean: 62, across: true, settle: 0.03,
-      say: { en: 'The doctor listens to our heartbeat with a stethoscope.', hi: 'डॉक्टर स्टेथोस्कोप से हमारी धड़कन सुनते हैं।' },
-    },
-  },
-  {
-    who: 'teacher',
-    say: { en: 'This is a teacher.', hi: 'यह शिक्षिका हैं।' },
-    tool: {
-      id: 'book', model: 'realbook', word: 'BOOK', hindi: 'किताब', long: 0.72, lean: 72,
-      say: { en: 'The teacher teaches from a book.', hi: 'शिक्षिका किताब से पढ़ाती हैं।' },
-    },
-  },
-  {
-    who: 'postman',
-    say: { en: 'This is a postman.', hi: 'यह डाकिया हैं।' },
-    tool: {
-      id: 'letter', model: 'realenvelope', word: 'LETTER', hindi: 'चिट्ठी', long: 0.9, lean: 66,
-      say: { en: 'The postman brings letters.', hi: 'डाकिया चिट्ठियाँ लाते हैं।' },
-    },
-  },
-  {
-    who: 'farmer',
-    say: { en: 'This is a farmer.', hi: 'यह किसान हैं।' },
-    tool: {
-      id: 'tractor', model: 'realtractor', word: 'TRACTOR', hindi: 'ट्रैक्टर', right: 3.2, near: -3.3, face: 42, grown: 1,
-      say: { en: 'The farmer ploughs the field with a tractor.', hi: 'किसान ट्रैक्टर से खेत जोतते हैं।' },
-    },
-  },
-  {
-    who: 'firefighter',
-    say: { en: 'This is a firefighter.', hi: 'यह दमकलकर्मी हैं।' },
-    tool: {
-      id: 'fireengine', model: 'realfiretruck', word: 'FIRE ENGINE', hindi: 'दमकल', right: 4.3, near: -5.6, face: 60, grown: 0.85,
-      say: { en: 'The firefighter goes to put out fires in a fire engine.', hi: 'दमकलकर्मी दमकल की गाड़ी से आग बुझाने जाते हैं।' },
-    },
-  },
-];
-
-/** "Hello kids!": the title, and all five standing in the square together. */
-const HELLO = {
-  word: 'JOBS',
-  hindi: 'काम',
-  say: {
-    en: 'Hello kids! Everybody has a job to do, and every job has its own tools.',
-    hi: 'नमस्ते बच्चो! हर कोई अपना काम करता है, और हर काम का अपना औज़ार होता है।',
-  },
-};
-
-/** The low wooden stand a small tool leans on. */
-const STAND = 'realchowki';
+const STAGE = 'kaamghar';
 
 /** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
 const LENGTH = { hello: 10500, person: 6000, tool: 8000 };
 
-/** Every person is placed twice (alone, and in the row of five) and a step shows five at most; the square needs thirteen models. */
-const BUDGET = {
-  triangles: 420000,
-  drawCalls: 200,
-  distinctProps: 13,
-  why:
-    'Each of the five people is placed twice, alone in the middle and in the row of five, and all five tools are placed, but a step shows five people at most and usually one person and one tool; ' +
-    'the checker counts everything at once, and twice over because the square has sun shadows. ' +
-    'The firefighter is seventeen pieces and the tractor nine, which is most of what takes the count of pieces past the helpers lesson in the same square. ' +
-    'Thirteen models stand round the square (five different houses, a yard wall, mango trees near and far, a palm, a snack cart, an auto, a hand pump and potted plants) ' +
-    'where a place is allowed four: a town square whose houses are all one house is a film set, and the child can look all the way round. ' +
-    'The houses are a few hundred to two thousand triangles each, and the thirteen together are under 6 MB.',
-};
+/** The steps: the word that hangs, its Hindi, and what is said. In the order of ACTS (jobs-plan.js). */
+const STEPS = [
+  {
+    word: 'JOBS', hindi: 'काम', length: LENGTH.hello,
+    say: {
+      en: 'Hello kids! Everybody has a job to do, and every job has its own tools.',
+      hi: 'नमस्ते बच्चो! हर कोई अपना काम करता है, और हर काम का अपना औज़ार होता है।',
+    },
+  },
+  { word: 'DOCTOR', hindi: 'डॉक्टर', length: LENGTH.person, say: { en: 'This is a doctor.', hi: 'यह डॉक्टर हैं।' } },
+  {
+    word: 'STETHOSCOPE', hindi: 'स्टेथोस्कोप', length: LENGTH.tool,
+    say: { en: 'The doctor listens to our heartbeat with a stethoscope.', hi: 'डॉक्टर स्टेथोस्कोप से हमारी धड़कन सुनते हैं।' },
+  },
+  { word: 'TEACHER', hindi: 'शिक्षिका', length: LENGTH.person, say: { en: 'This is a teacher.', hi: 'यह शिक्षिका हैं।' } },
+  { word: 'BOOK', hindi: 'किताब', length: LENGTH.tool, say: { en: 'The teacher teaches from a book.', hi: 'शिक्षिका किताब से पढ़ाती हैं।' } },
+  { word: 'POSTMAN', hindi: 'डाकिया', length: LENGTH.person, say: { en: 'This is a postman.', hi: 'यह डाकिया हैं।' } },
+  { word: 'LETTERS', hindi: 'चिट्ठियाँ', length: LENGTH.tool, say: { en: 'The postman brings letters.', hi: 'डाकिया चिट्ठियाँ लाते हैं।' } },
+  { word: 'FARMER', hindi: 'किसान', length: LENGTH.person, say: { en: 'This is a farmer.', hi: 'यह किसान हैं।' } },
+  { word: 'TRACTOR', hindi: 'ट्रैक्टर', length: LENGTH.tool, say: { en: 'The farmer ploughs the field with a tractor.', hi: 'किसान ट्रैक्टर से खेत जोतते हैं।' } },
+  { word: 'FIREFIGHTER', hindi: 'दमकलकर्मी', length: LENGTH.person, say: { en: 'This is a firefighter.', hi: 'यह दमकलकर्मी हैं।' } },
+  {
+    word: 'FIRE ENGINE', hindi: 'दमकल', length: LENGTH.tool,
+    say: { en: 'The firefighter goes to put out fires in a fire engine.', hi: 'दमकलकर्मी दमकल की गाड़ी से आग बुझाने जाते हैं।' },
+  },
+];
+if (STEPS.length !== ACTS.length) throw new Error('A step for every act in jobs-plan.js, and an act for every step.');
 
-const plan = squarePlan();
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
+/* ------------------------------------------------------------ the words -- */
+
 const font = await loadFont();
 const tables = await loadTables();
-const sign = signs(font, plan);
-const person = people(library, plan);
-const row = rows(library, plan);
+const r3 = (v) => Number(v.toFixed(3));
+const { words: W } = PLACE;
 
-const sized = (model) => {
-  if (!library[model]) throw new Error(`${model} is not in the library`);
-  return library[model];
-};
-
-/** The stand, to the right of the person. */
-const stand = {
-  id: 'stand', model: STAND,
-  position: at(plan.stool.x, plan.stand.top, plan.stool.z),
-  rotation: '0 -8 0',
-  scale: at(plan.stool.scale, plan.stool.scale, plan.stool.scale),
-  arrive: 'pop',
-};
-const standTop = sized(STAND).height * plan.stool.scale;
-
-/** A tool: leaning on the stand, or standing on the paving behind the person. */
-function tool(spec) {
-  const size = sized(spec.model);
-  if (spec.long == null) {
+/** How wide a word is, in letters `W.cap` tall. */
+const wide = (text) => W.cap / letterHeight(font, text, Infinity, 1);
+/** The space between two words, in letter heights. */
+const SPACE = 0.55;
+/** One word in its place, in solid English letters, one size for all. The Hindi card under it is painted by jobslife.js, to the width the word comes out at. */
+function sign(key, word) {
+  const parts = word.split(' ');
+  let left = -(parts.reduce((sum, text) => sum + wide(text), 0) + SPACE * W.cap * (parts.length - 1)) / 2;
+  return parts.map((text, i) => {
+    const middle = left + wide(text) / 2;
+    left += wide(text) + SPACE * W.cap;
     return {
-      id: spec.id, model: spec.model,
-      position: at(plan.stand.x + spec.right, plan.stand.top, plan.stand.z + spec.near),
-      rotation: `0 ${spec.face} 0`,
-      scale: at(spec.grown, spec.grown, spec.grown),
-      arrive: 'pop',
+      id: `word${key}${i ? `Part${i + 1}` : ''}`, build: 'letter3d', contact: false, castShadow: false,
+      params: { char: text, height: W.cap, depth: 0.035, drop: 0, color: INK.word, float: false, shadow: false, spacing: SPACING, curves: 5, bevels: 2 },
+      position: at(r3(middle), W.english, W.z),
     };
-  }
-  const grown = Math.floor((spec.long / Math.max(size.width, size.depth)) * 100) / 100;
-  // The side that is lifted as the tool leans back: its depth, or its width if it was turned across first.
-  const lifted = (spec.across ? size.width : size.depth) * grown;
-  const lean = (spec.lean * Math.PI) / 180;
-  return {
-    id: spec.id, model: spec.model,
-    // Its near edge rests on the stand, a little in front of the stand's middle, and the rest leans back from there.
-    position: at(plan.stool.x, standTop + (lifted / 2) * Math.sin(lean) - (spec.settle ?? 0), plan.stool.z + 0.02),
-    rotation: spec.across ? `0 90 ${spec.lean}` : `${spec.lean} 0 0`,
-    scale: at(grown, grown, grown),
-    arrive: 'pop',
-  };
+  });
 }
+
+const KEYS = ACTS.map((act) => act[0].toUpperCase() + act.slice(1));
+const signs = STEPS.map((each, i) => sign(KEYS[i], each.word));
+
+/* ------------------------------------------------------------ the place -- */
+
+const stage = {
+  id: STAGE,
+  _comment:
+    'The place of the "people at work" lesson (काम): one plain page of soft blue-green, one low oval stand across it close to the child, and a pale round of light behind. ' +
+    'The stand, the five workers, the two children, the tools and vehicles and what they do on each step are `jobslife` (app/src/builders/jobslife.js); `words` tells it which of the lesson\'s own words belong to which step, because it brings each in at the second the language being heard says it. ' +
+    'Where everything is, and those seconds, are in app/src/builders/jobs-plan.js. WRITTEN BY tools/build/jobs.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.5, _comment: 'Kept only for its light: the page hides it.' },
+  sun: {
+    position: '-4 9 8', color: '#fff4e2', intensity: 1.45,
+    _comment: 'To the left of the child and behind them: every face is in the light, and shadows fall back and to the right.',
+  },
+  light: { sky: '#f7fcff', ground: '#e8dcc4', intensity: 0.25 },
+  shadows: true,
+  shadow: { extent: 9, mapSize: 3072, centre: '0 0 -2.8', contact: 0.3, _comment: 'The box is the stand and no more, so a shadow is drawn sharp.' },
+  start: { position: '0 1.25 0', facing: 0 },
+  props: [
+    {
+      build: 'studio', position: '0 0 0', contact: false, castShadow: false,
+      params: { color: INK.page, shade: '#2f6f7c', strength: 0.3 },
+      _comment: 'The page: one soft colour all round, overhead and underfoot.',
+    },
+    {
+      build: 'jobslife', position: '0 0 0', contact: false,
+      params: { words: signs.map((sign) => sign.map((one) => one.id).join('+')).join(' '), hindi: STEPS.map((each) => each.hindi).join('|') },
+      _comment: 'The stand, the people and what they do on each step.',
+    },
+  ],
+};
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
+
+/* ----------------------------------------------------------- the lesson -- */
 
 const file = lessonFile(LESSON);
 const old = JSON.parse(await fs.readFile(file, 'utf8'));
 const { steps, add: step } = stepsFor(LESSON, tables, old);
+STEPS.forEach((each, i) => step(each.say, each.length, { show: signs[i].map((one) => one.id) }));
 
-const together = row('row', JOBS.map((job) => job.who));
-const title = sign('Hello', HELLO.word, HELLO.hindi, SQUARE_COLOURS.hello);
-const objects = [...title, ...together, stand];
-
-// "Hello kids!": the title, and the five together.
-step(HELLO.say, LENGTH.hello, { show: [...title, ...together].map((thing) => thing.id) });
-
-for (const job of JOBS) {
-  const name = cap(job.who);
-  const label = sign(name, PEOPLE[job.who].word, PEOPLE[job.who].hindi, SQUARE_COLOURS[job.who]);
-  const toolLabel = sign(cap(job.tool.id), job.tool.word, job.tool.hindi, SQUARE_COLOURS[job.who]);
-  objects.push(...label, person(job.who, job.who), ...toolLabel, tool(job.tool));
-
-  // "This is a doctor.": the one person, and their name over them.
-  step(job.say, LENGTH.person, { show: [...label.map((thing) => thing.id), job.who] });
-
-  // "The doctor listens to our heartbeat with a stethoscope.": the person, their tool beside them, and the tool's name.
-  const beside = job.tool.long == null ? [job.tool.id] : ['stand', job.tool.id];
-  step(job.tool.say, LENGTH.tool, { show: [...toolLabel.map((thing) => thing.id), job.who, ...beside] });
-}
-
+const objects = signs.flat();
 const lesson = {
   id: old.id,
   template: 'identify',
-  stage: 'townsquare',
+  stage: STAGE,
   notes:
-    'Five jobs and the tool of each, in the square of a small town. "Hello kids!" first, with all five people standing in the square together. ' +
-    'Then each person alone in the middle with their name in the air (DOCTOR, TEACHER, POSTMAN, FARMER, FIREFIGHTER), ' +
-    'and then with their tool beside them and the name of the tool in the air (STETHOSCOPE, BOOK, LETTER, TRACTOR, FIRE ENGINE): ' +
-    'a small tool much bigger than life, leaning on a low stand; the tractor and the fire engine on the paving behind. ' +
+    'Five workers and what each works with, on one low stand on a plain soft page. "Hello kids!": two children wave, the five walk in and wave, and each holds up a tool. ' +
+    'Then each worker walks in alone and stands under their name (DOCTOR, TEACHER, POSTMAN, FARMER, FIREFIGHTER), and on the next step does the work with the tool the voice names (STETHOSCOPE, BOOK, LETTERS, TRACTOR, FIRE ENGINE): ' +
+    'the doctor listens to a boy\'s heart and a soft heart beats beside him; the teacher opens a big book to two children; the postman comes on his bicycle and gives a girl a letter at her door; the farmer drives a tractor from side to side and the plough leaves furrows; the firefighter comes in the fire engine and puts out a small fire of straw. ' +
+    'The people and the play are `jobslife` in the place (app/src/builders/jobslife.js, with jobs-folk.js and jobs-plan.js); the lesson\'s own objects are only the English words, all one size and in one place, and the Hindi card under each is painted by `jobslife`. ' +
     'Words and layout both come from tools/build/jobs.js: change them there.',
-  budget: BUDGET,
   objects,
   steps,
 };
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
 console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+for (const each of STEPS) console.log(each.word, 'is', r3(each.word.split(' ').reduce((s, x) => s + wide(x), 0)), 'm wide');
