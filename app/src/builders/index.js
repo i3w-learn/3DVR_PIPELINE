@@ -154,6 +154,8 @@ import './hathiraja.js';
 import './storycrow.js';
 import './storylion.js';
 import './solids.js';
+import './helperprops.js';
+import './whoamiset.js';
 import './nestlife.js';
 import './commlife.js';
 import './jackjill.js';
