@@ -168,3 +168,4 @@ import './raceforest.js';
 import './aanthings.js';
 import './aanplay.js';
 import './kriyanatak.js';
+import './blendmel.js';
