@@ -261,3 +261,4 @@ import './naavnatak.js';
 import './solidplay.js';
 import './rangtub.js';
 import './khelnatak.js';
+import './rajyayatra.js';
