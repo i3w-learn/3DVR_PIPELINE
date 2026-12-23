@@ -158,7 +158,8 @@ function furthestPast(read, name) {
 test('there are paths to test', () => {
   const lessons = new Set(AS_BEFORE.map((one) => one.lesson));
   console.log(`      ${AS_BEFORE.length} paths in ${lessons.size} lessons`);
-  assert.ok(AS_BEFORE.length > 500 && lessons.size > 40);
+  // Fewer than there were: a lesson rebuilt as a play of its own (app/src/builders/) has no `perform` paths.
+  assert.ok(AS_BEFORE.length > 200 && lessons.size > 10);
 });
 
 test('a path that does not ask for `exact` is read exactly as before', () => {
