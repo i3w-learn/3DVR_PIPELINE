@@ -153,6 +153,7 @@ import './jackjill.js';
 import './kavitatwo.js';
 import './aloonatak.js';
 import './storyhen.js';
+import './describeplay.js';
 import './storydog.js';
 import './airlife.js';
 import './skipcount.js';
