@@ -247,3 +247,4 @@ import './matraplay.js';
 import './naapkhel.js';
 import './yearcalendar.js';
 import './smarakplay.js';
+import './ghonsla.js';
