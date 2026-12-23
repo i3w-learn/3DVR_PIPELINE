@@ -156,6 +156,7 @@ import './petnatak.js';
 import './actionlife.js';
 import './parivarlife.js';
 import './wordfolk.js';
+import './seasonplay.js';
 import './butterflycycle.js';
 import './kavita.js';
 import './hathiraja.js';
