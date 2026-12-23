@@ -270,3 +270,4 @@ import './dhoopbaarish.js';
 import './teeliyan.js';
 import './titlinatak.js';
 import './taranatak.js';
+import './jalchakra.js';
