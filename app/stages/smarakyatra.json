@@ -1,339 +1,43 @@
 {
   "id": "smarakyatra",
-  "_comment": "The Taj Mahal, Agra, for the monuments lesson (gk-ukg-monuments): the child stands at the head of the long water channel, paved red walks either side of it and rows of trees, the white tomb on its plinth at the far end with its four minarets. The other four monuments are NOT here: they are lesson things, 800 m apart along +x, each shown only on its own step. WRITTEN BY tools/build/monuments.js: change the place there, not here.",
+  "_comment": "The page the monuments lesson (gk-ukg-monuments) is played on: one soft blue all round, overhead and underfoot, and nothing in it. The lesson stands a low round stand on it, and one toy monument at a time (app/src/builders/smarakplay.js). Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/monuments.js: change the place there, not here.",
   "sky": {
-    "hdri": "field.jpg",
-    "intensity": 0.45,
-    "turn": -116
-  },
-  "ground": {
-    "color": "paving_color.jpg",
-    "normal": "paving_normal.jpg",
-    "rough": "paving_rough.jpg",
-    "ao": "paving_ao.jpg",
-    "repeat": 160
+    "hdri": "cloudy.jpg",
+    "intensity": 0.32
   },
   "sun": {
-    "position": "-12 10 7",
-    "color": "#fff1dc",
-    "intensity": 2.4,
-    "_comment": "Low on the child's left and a little behind, so the visitors and trees throw long shadows to the right and the white dome is lit."
+    "position": "-3 6 5",
+    "color": "#fff1da",
+    "intensity": 1.3,
+    "_comment": "From the front, above and to the left: every arch has a shadow in it and every face is lit."
   },
   "light": {
-    "sky": "#dde7ee",
-    "ground": "#9a8060",
-    "intensity": 0.22
-  },
-  "fog": {
-    "color": "#e2e6ea",
-    "near": 180,
-    "far": 560
+    "sky": "#eef6ff",
+    "ground": "#e3cfa6",
+    "intensity": 0.42
   },
   "shadows": true,
   "shadow": {
-    "extent": 46,
-    "mapSize": 3072,
-    "centre": "0 0 -24",
-    "contactLift": 0.03,
-    "_comment": "The near walks, visitors and trees; the monuments far off are lit, not shadowed. It follows the child from place to place."
+    "extent": 4.2,
+    "mapSize": 2048,
+    "centre": "0.3 0.8 -2.9",
+    "contact": 0
   },
   "start": {
-    "position": "0 1.25 0.2",
+    "position": "0 1.25 0",
     "facing": 0
   },
   "props": [
     {
-      "build": "dunes",
+      "build": "studio",
       "position": "0 0 0",
+      "contact": false,
       "castShadow": false,
-      "contact": false,
       "params": {
-        "radius": 340,
-        "inner": 200,
-        "height": 6,
-        "texture": "plaster",
-        "repeat": 90,
-        "tint": "#c9b291",
-        "segments": 64,
-        "seed": 3,
-        "matte": true
+        "color": "#8cc6e8",
+        "strength": 0,
+        "floor": 0.1
       }
-    },
-    {
-      "build": "path",
-      "position": "0 0.006 -60",
-      "castShadow": false,
-      "contact": false,
-      "params": {
-        "length": 120,
-        "width": 64,
-        "kerb": 0,
-        "surface": "paving",
-        "repeat": 34,
-        "tint": "#efe6d8"
-      }
-    },
-    {
-      "build": "waterbody",
-      "position": "0 0.03 -37",
-      "rotation": "0 90 0",
-      "castShadow": false,
-      "contact": false,
-      "params": {
-        "shape": "river",
-        "length": 52,
-        "width": 5,
-        "color": "#3d7383",
-        "flow": 0.01,
-        "mud": "#cfc6b8",
-        "trees": 0
-      }
-    },
-    {
-      "build": "path",
-      "position": "-5.6 0.012 -37",
-      "castShadow": false,
-      "contact": false,
-      "params": {
-        "length": 52,
-        "width": 5.4,
-        "kerb": 0.14,
-        "surface": "paving",
-        "repeat": 25,
-        "tint": "#c98a6c",
-        "kerbColor": "#ece6da"
-      }
-    },
-    {
-      "build": "path",
-      "position": "5.6 0.012 -37",
-      "castShadow": false,
-      "contact": false,
-      "params": {
-        "length": 52,
-        "width": 5.4,
-        "kerb": 0.14,
-        "surface": "paving",
-        "repeat": 25,
-        "tint": "#c98a6c",
-        "kerbColor": "#ece6da"
-      }
-    },
-    {
-      "model": "realmangotreefar",
-      "position": "-17 0 -20",
-      "rotation": "0 0 0",
-      "scale": "0.95 1.05 0.95",
-      "contact": false
-    },
-    {
-      "model": "realmangotreefar",
-      "position": "-17 0 -32",
-      "rotation": "0 67 0",
-      "scale": "0.95 1.05 0.95",
-      "contact": false
-    },
-    {
-      "model": "realmangotreefar",
-      "position": "-17 0 -44",
-      "rotation": "0 134 0",
-      "scale": "0.95 1.05 0.95",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realmangotreefar",
-      "position": "-17 0 -56",
-      "rotation": "0 201 0",
-      "scale": "0.95 1.05 0.95",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realmangotreefar",
-      "position": "17 0 -20",
-      "rotation": "0 0 0",
-      "scale": "0.95 1.05 0.95",
-      "contact": false
-    },
-    {
-      "model": "realmangotreefar",
-      "position": "17 0 -32",
-      "rotation": "0 67 0",
-      "scale": "0.95 1.05 0.95",
-      "contact": false
-    },
-    {
-      "model": "realmangotreefar",
-      "position": "17 0 -44",
-      "rotation": "0 134 0",
-      "scale": "0.95 1.05 0.95",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realmangotreefar",
-      "position": "17 0 -56",
-      "rotation": "0 201 0",
-      "scale": "0.95 1.05 0.95",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "-36 0 -10",
-      "rotation": "0 0 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "-40 0 -34",
-      "rotation": "0 83 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "-37 0 -58",
-      "rotation": "0 166 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "-44 0 -80",
-      "rotation": "0 249 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "-58 0 -24",
-      "rotation": "0 332 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "-60 0 -62",
-      "rotation": "0 415 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "-72 0 -104",
-      "rotation": "0 498 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "-78 0 -140",
-      "rotation": "0 581 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "-44 0 16",
-      "rotation": "0 664 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "36 0 -10",
-      "rotation": "0 40 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "40 0 -34",
-      "rotation": "0 123 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "37 0 -58",
-      "rotation": "0 206 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "44 0 -80",
-      "rotation": "0 289 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "58 0 -24",
-      "rotation": "0 372 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "60 0 -62",
-      "rotation": "0 455 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "72 0 -104",
-      "rotation": "0 538 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "78 0 -140",
-      "rotation": "0 621 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realjungletreefar",
-      "position": "44 0 16",
-      "rotation": "0 704 0",
-      "scale": "1.05 1.1 1.05",
-      "contact": false,
-      "castShadow": false
-    },
-    {
-      "model": "realparkbench",
-      "position": "-9.2 0 -12",
-      "rotation": "0 90 0",
-      "scale": "1 1 1"
-    },
-    {
-      "model": "realparkbench",
-      "position": "9.2 0 -16",
-      "rotation": "0 -90 0",
-      "scale": "1 1 1"
     }
   ]
 }
