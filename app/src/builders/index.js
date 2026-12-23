@@ -149,6 +149,7 @@ import './actionlife.js';
 import './wordfolk.js';
 import './butterflycycle.js';
 import './kavita.js';
+import './hathiraja.js';
 import './storycrow.js';
 import './storylion.js';
 import './solids.js';
