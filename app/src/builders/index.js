@@ -195,3 +195,4 @@ import './inonunder.js';
 import './bugkit.js';
 import './kitchenshow.js';
 import './sherchooha.js';
+import './flowerbed.js';
