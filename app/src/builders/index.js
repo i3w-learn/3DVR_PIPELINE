@@ -241,3 +241,4 @@ import './vadyanatak.js';
 import './pahadinatak.js';
 import './jobslife.js';
 import './bhoomimodel.js';
+import './machhlirani.js';
