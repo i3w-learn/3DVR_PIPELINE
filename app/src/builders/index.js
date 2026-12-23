@@ -244,3 +244,4 @@ import './bhoomimodel.js';
 import './machhlirani.js';
 import './jadushabd.js';
 import './matraplay.js';
+import './naapkhel.js';
