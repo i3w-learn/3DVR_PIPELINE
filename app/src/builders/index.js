@@ -253,3 +253,4 @@ import './ginteenaam.js';
 import './jodiplay.js';
 import './ekanek.js';
 import './ultakhel.js';
+import './patternplay.js';
