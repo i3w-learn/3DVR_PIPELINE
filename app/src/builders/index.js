@@ -33,6 +33,7 @@ import './dunes.js';
 import './festival.js';
 import './utsavnatak.js';
 import './flagpole.js';
+import './froglog.js';
 import './furniture.js';
 import './garden.js';
 import './gate.js';
