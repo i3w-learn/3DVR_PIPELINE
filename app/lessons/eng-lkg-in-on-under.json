@@ -1,362 +1,557 @@
 {
   "id": "eng-lkg-in-on-under",
   "template": "identify",
-  "stage": "rooftop",
-  "notes": "On, under and in on the flat roof of a town house, with the town all round. \"Hello kids!\" first, under the three words, over a red ball on a table, a blue ball under a table and a yellow ball in a tub. Then each alone in the middle of the roof under its word (ON, UNDER, IN), and at the end all three side by side, each under its word. Each word is written in the colour of its ball. The tub is tipped a little towards the child so that the ball in it can be seen from a bench. Everything is bigger than life (a ball three times), or it could not be seen. The sentences are the ones the lesson always had, so its clips are unchanged. Words and layout both come from tools/build/inonunder.js: change them there.",
-  "budget": {
-    "triangles": 330000,
-    "drawCalls": 150,
-    "distinctProps": 12,
-    "why": "The checker counts everything the lesson places at once, and twice over because the roof has sun shadows; a step shows at most two tables, a tub and three balls. Twelve models stand on and round the roof (the wall, five buildings of the town, a water tank, a washing line, a rope cot, a potted plant, a plastic chair, a kite) where a place is allowed four: it is the other buildings on every side that make it a roof and not a yard, and the things on it that make it a home. All but one are under eight thousand triangles."
-  },
+  "stage": "pilla",
+  "notes": "On, under and in, played by a puppy on one plain page: a toy table, a clear tub and three balls. \"Hello kids!\": he leaps up onto the stand with three balls bouncing after him, and the three words pop up as they are said. He sets the red ball ON the table, noses the blue ball UNDER it, bats the yellow ball IN the tub, each as its line says it, and the balls stay. Each word stands at its place in the colour of its ball, and the place glows softly. At the end each word and its ball hop as they are said, and then the puppy does all three himself. The sheet's puppy (in, on, under) is the player because the recorded lines name balls. The four languages say the place word at different moments; CUES in app/src/builders/inonunder-plan.js holds them. The sentences are the ones the lesson always had, so its clips are unchanged. Place, words and parts all come from tools/build/inonunder.js: change them there.",
   "objects": [
     {
-      "id": "wordTitle1",
-      "build": "letter3d",
+      "id": "redThere",
+      "build": "inonball",
+      "contact": false,
+      "params": {
+        "radius": 0.155,
+        "color": "#e5322d",
+        "way": "[{\"t\":0,\"at\":[-0.39,1.255,-2.13],\"roll\":30}]"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "blueThere",
+      "build": "inonball",
+      "contact": false,
+      "params": {
+        "radius": 0.155,
+        "color": "#2a6fe0",
+        "way": "[{\"t\":0,\"at\":[-0.8,0.475,-2.18],\"roll\":269.845}]"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "pup1",
+      "build": "inonpup",
+      "contact": false,
+      "params": {
+        "size": 0.76,
+        "ballRadius": 0.155,
+        "way": "[{\"t\":0,\"at\":[0.235,0.2,-3.18],\"yaw\":0,\"arc\":0.24},{\"t\":0.4,\"at\":[0.235,0.32,-2.86],\"yaw\":0},{\"t\":0.95,\"at\":[0.235,0.32,-2.56],\"yaw\":0,\"stop\":true},{\"t\":1.15,\"at\":[0.235,0.32,-2.56],\"yaw\":0,\"arc\":0.12},{\"t\":1.5,\"at\":[0.235,0.32,-2.56],\"yaw\":0},{\"t\":60,\"at\":[0.235,0.32,-2.56],\"yaw\":0}]",
+        "ballColor": "#e5322d",
+        "walk": "0.3 0, 0.45 1, 0.8 1, 0.95 0",
+        "sit": "1.6 0, 2 1",
+        "tilt": "4.8 0, 5.2 12, 6.4 12, 7 0",
+        "nod": "0 -6, 1 8, 2.4 4, 2.6 20, 4.45 20, 4.85 6",
+        "look": "2.4 0, 2.6 -24, 3.05 -24, 3.2 0, 3.75 0, 3.9 24, 4.55 24, 4.95 0",
+        "jaw": "0 16",
+        "ears": "0 0.3, 1.6 0.2, 2.6 0.6, 5 0.2",
+        "tail": "0 55",
+        "wag": "0 0.6, 1.5 1",
+        "brow": "0 0.8"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "redComes",
+      "build": "inonball",
+      "contact": false,
+      "params": {
+        "radius": 0.155,
+        "color": "#e5322d",
+        "way": "[{\"t\":0,\"at\":[-0.175,0.02,-3.5],\"pitch\":0},{\"t\":0.35,\"at\":[-0.175,0.02,-3.5],\"arc\":0.55,\"pitch\":0},{\"t\":0.8,\"at\":[-0.155,0.475,-2.8],\"arc\":0.3,\"pitch\":200,\"squash\":0.86},{\"t\":1.2,\"at\":[-0.135,0.475,-2.22],\"arc\":0.16,\"pitch\":420,\"squash\":0.88},{\"t\":1.5,\"at\":[-0.125,0.475,-1.94],\"pitch\":520,\"squash\":0.94},{\"t\":1.65,\"at\":[-0.125,0.475,-1.94],\"pitch\":540,\"squash\":1},{\"t\":2.6,\"at\":[-0.125,0.475,-1.94],\"arc\":0.17,\"pitch\":540},{\"t\":3.02,\"at\":[-0.125,0.475,-1.94],\"pitch\":540,\"squash\":0.88},{\"t\":3.15,\"at\":[-0.125,0.475,-1.94],\"pitch\":540,\"squash\":1}]"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "blueComes",
+      "build": "inonball",
+      "contact": false,
+      "params": {
+        "radius": 0.155,
+        "color": "#2a6fe0",
+        "way": "[{\"t\":0,\"at\":[0.655,0.02,-3.5],\"pitch\":0},{\"t\":0.57,\"at\":[0.655,0.02,-3.5],\"arc\":0.55,\"pitch\":0},{\"t\":1.02,\"at\":[0.487,0.475,-2.8],\"arc\":0.3,\"pitch\":200,\"squash\":0.86},{\"t\":1.42,\"at\":[0.319,0.475,-2.22],\"arc\":0.16,\"pitch\":420,\"squash\":0.88},{\"t\":1.72,\"at\":[0.235,0.475,-1.94],\"pitch\":520,\"squash\":0.94},{\"t\":1.87,\"at\":[0.235,0.475,-1.94],\"pitch\":540,\"squash\":1},{\"t\":3.15,\"at\":[0.235,0.475,-1.94],\"arc\":0.17,\"pitch\":540},{\"t\":3.57,\"at\":[0.235,0.475,-1.94],\"pitch\":540,\"squash\":0.88},{\"t\":3.7,\"at\":[0.235,0.475,-1.94],\"pitch\":540,\"squash\":1}]"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "yellowComes",
+      "build": "inonball",
+      "contact": false,
+      "params": {
+        "radius": 0.155,
+        "color": "#ffc914",
+        "way": "[{\"t\":0,\"at\":[0.695,0.02,-3.5],\"pitch\":0},{\"t\":0.77,\"at\":[0.695,0.02,-3.5],\"arc\":0.55,\"pitch\":0},{\"t\":1.22,\"at\":[0.655,0.475,-2.8],\"arc\":0.3,\"pitch\":200,\"squash\":0.86},{\"t\":1.62,\"at\":[0.615,0.475,-2.22],\"arc\":0.16,\"pitch\":420,\"squash\":0.88},{\"t\":1.92,\"at\":[0.595,0.475,-1.94],\"pitch\":520,\"squash\":0.94},{\"t\":2.07,\"at\":[0.595,0.475,-1.94],\"pitch\":540,\"squash\":1},{\"t\":3.85,\"at\":[0.595,0.475,-1.94],\"arc\":0.17,\"pitch\":540},{\"t\":4.27,\"at\":[0.595,0.475,-1.94],\"pitch\":540,\"squash\":0.88},{\"t\":4.4,\"at\":[0.595,0.475,-1.94],\"pitch\":540,\"squash\":1}]"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "row1",
+      "build": "inonword",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "ON",
-        "height": 0.49,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#cf1414",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "height": 0.2,
+        "color": "#d3161c",
+        "hindi": "ऊपर",
+        "pen": "#d3161c",
+        "hindiHeight": 0.24,
+        "hindiX": 0,
+        "hindiY": -0.225,
+        "from": 2.5500000000000003
       },
-      "position": "-2.241 4.05 -6.6"
+      "position": "-0.85 1.7 -2.3"
     },
     {
-      "id": "wordTitle2",
-      "build": "letter3d",
+      "id": "row2",
+      "build": "inonword",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "UNDER",
-        "height": 0.49,
-        "depth": 0.15,
-        "drop": 3,
+        "height": 0.2,
         "color": "#1557d6",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "hindi": "नीचे",
+        "pen": "#1557d6",
+        "hindiHeight": 0.24,
+        "hindiX": 0,
+        "hindiY": -0.28,
+        "from": 3.1
       },
-      "position": "0.155 4.05 -6.6"
+      "position": "0.063 1.7 -2.3"
     },
     {
-      "id": "wordTitle3",
-      "build": "letter3d",
+      "id": "row3",
+      "build": "inonword",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "IN",
-        "height": 0.49,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#d99a00",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "height": 0.2,
+        "color": "#e27a00",
+        "hindi": "अंदर",
+        "pen": "#b45a00",
+        "hindiHeight": 0.24,
+        "hindiX": 0,
+        "hindiY": -0.225,
+        "from": 3.8000000000000003
       },
-      "position": "2.396 4.05 -6.6"
+      "position": "0.914 1.7 -2.3"
     },
     {
-      "id": "hindiTitle",
-      "build": "glyph",
+      "id": "light1a",
+      "build": "inonglow",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "ऊपर, नीचे और अंदर",
-        "height": 0.55,
-        "card": "#fff3b0"
+        "kind": "top",
+        "wide": 1.2,
+        "deep": 0.54,
+        "high": 0.42,
+        "shine": "2.52 0, 2.7 1, 3.35 1, 3.9 0"
       },
-      "position": "0 3.28 -6.6",
-      "arrive": "pop"
+      "position": "-0.8 1.1 -2.2"
     },
     {
-      "id": "tableOnAlone",
-      "model": "realwoodtable",
-      "position": "0 0 -4",
-      "rotation": "0 0 0",
-      "scale": "1.011 1.63 1.304",
-      "arrive": "pop"
-    },
-    {
-      "id": "redOnAlone",
-      "model": "realredball",
-      "position": "0 1.3 -4",
-      "rotation": "0 0 0",
-      "scale": "3.41 3.41 3.41",
-      "arrive": "pop",
-      "turn": 14,
-      "contact": false
-    },
-    {
-      "id": "wordOnAlone",
-      "build": "letter3d",
+      "id": "light1b",
+      "build": "inonglow",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "ON",
-        "height": 0.56,
-        "depth": 0.17,
-        "drop": 3,
-        "color": "#cf1414",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "under",
+        "wide": 1.0999999999999999,
+        "deep": 0.44000000000000006,
+        "high": 0.7150000000000001,
+        "shine": "3.07 0, 3.25 1, 3.9 1, 4.45 0"
       },
-      "position": "0 2.97 -4.3"
+      "position": "-0.8 0.32 -2.2"
     },
     {
-      "id": "hindiOnAlone",
-      "build": "glyph",
+      "id": "light1c",
+      "build": "inonglow",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "ऊपर",
-        "height": 0.5,
-        "card": "#fff3b0"
+        "kind": "tub",
+        "wide": 0.74,
+        "deep": 0.74,
+        "high": 0.4,
+        "shine": "3.77 0, 3.95 1, 4.6 1, 5.15 0"
       },
-      "position": "0 2.33 -4.3",
-      "arrive": "pop"
+      "position": "1.04 0.32 -2.2"
     },
     {
-      "id": "tableUnderAlone",
-      "model": "realwoodtable",
-      "position": "0 0 -4",
-      "rotation": "0 0 0",
-      "scale": "1.011 1.63 1.304",
-      "arrive": "pop"
-    },
-    {
-      "id": "blueUnderAlone",
-      "model": "realblueball",
-      "position": "0 0 -4",
-      "rotation": "0 0 0",
-      "scale": "3.41 3.41 3.41",
-      "arrive": "pop",
-      "turn": 14
-    },
-    {
-      "id": "wordUnderAlone",
-      "build": "letter3d",
+      "id": "pup2",
+      "build": "inonpup",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "UNDER",
-        "height": 0.56,
-        "depth": 0.17,
-        "drop": 3,
-        "color": "#1557d6",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "size": 0.76,
+        "ballRadius": 0.155,
+        "way": "[{\"t\":0,\"at\":[0.235,0.32,-2.56],\"yaw\":0},{\"t\":0.34,\"at\":[0.235,0.32,-2.56],\"yaw\":0,\"stop\":true},{\"t\":0.92,\"at\":[0.281,0.32,-2.22],\"yaw\":-90},{\"t\":1.05,\"at\":[0.241,0.32,-2.2],\"yaw\":-90},{\"t\":1.42,\"at\":[-0.064,0.557,-2.2],\"yaw\":-90,\"stop\":true},{\"t\":1.52,\"at\":[-0.064,0.557,-2.2],\"yaw\":-90},{\"t\":1.77,\"at\":[-0.004,0.32,-2.2],\"yaw\":-90},{\"t\":2.07,\"at\":[0.106,0.32,-2.2],\"yaw\":-90,\"stop\":true},{\"t\":3.9,\"at\":[0.106,0.32,-2.2],\"yaw\":-90},{\"t\":4.5,\"at\":[0.235,0.32,-2.26],\"yaw\":0,\"stop\":true},{\"t\":60,\"at\":[0.235,0.32,-2.26],\"yaw\":0}]",
+        "ballColor": "#e5322d",
+        "walk": "0.34 0, 0.46 0.8, 1.2 0.5, 1.35 0, 3.95 0, 4.05 0.8, 4.4 0.8, 4.55 0",
+        "rear": "0.34 0, 0.8 1, 3.6 0.92, 4 0",
+        "paws": "0.34 0, 0.8 50, 1.47 70, 1.77 118, 3.6 118, 4 0",
+        "sit": "0 1, 0.24 0, 4.6 0, 5 1",
+        "nod": "0 22, 0.34 4, 0.75 -26, 1.1 -26, 1.47 -14, 1.67 2, 3.7 2, 4.4 6",
+        "look": "0 0, 2.3 0, 2.7 62, 3.6 62, 4.1 0, 5.1 0, 5.5 -26, 6.3 -26, 6.7 0",
+        "jaw": "0 16, 0.24 40, 0.34 26, 1.39 26, 1.47 42, 1.82 14",
+        "ears": "0 0.2, 1.6 0.7, 3 0.3",
+        "tail": "0 50",
+        "wag": "0 0.5, 1.6 1",
+        "brow": "0 0.8",
+        "hold": "0.32 0, 0.34 1, 1.46 1, 1.47 0"
       },
-      "position": "0 2.224 -4.3"
+      "position": "0 0 0"
     },
     {
-      "id": "hindiUnderAlone",
-      "build": "glyph",
+      "id": "redSet",
+      "build": "inonball",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "नीचे",
-        "height": 0.5,
-        "card": "#fff3b0"
+        "radius": 0.155,
+        "color": "#e5322d",
+        "way": "[{\"t\":0,\"at\":[-0.125,0.475,-1.94],\"pitch\":540,\"size\":1,\"arc\":0.22},{\"t\":0.33,\"at\":[0.235,0.752,-1.924],\"pitch\":600,\"size\":1},{\"t\":0.34,\"at\":[0.235,0.752,-1.924],\"size\":0.001},{\"t\":0.36,\"at\":[-0.34,1.29,-2.2],\"pitch\":0,\"size\":0.001},{\"t\":1.465,\"at\":[-0.34,1.29,-2.2],\"size\":0.001},{\"t\":1.47,\"at\":[-0.34,1.29,-2.2],\"size\":1,\"roll\":-12},{\"t\":1.6,\"at\":[-0.345,1.255,-2.19],\"size\":1,\"roll\":-8,\"squash\":0.92},{\"t\":2.05,\"at\":[-0.44,1.255,-2.13],\"roll\":38,\"squash\":1},{\"t\":2.55,\"at\":[-0.368,1.255,-2.13],\"roll\":24},{\"t\":2.95,\"at\":[-0.398,1.255,-2.13],\"roll\":33},{\"t\":3.25,\"at\":[-0.39,1.255,-2.13],\"roll\":30}]"
       },
-      "position": "0 1.584 -4.3",
-      "arrive": "pop"
+      "position": "0 0 0"
     },
     {
-      "id": "tubInAlone",
-      "model": "realwashtub",
-      "position": "0 0.276 -4",
-      "rotation": "24 0 0",
-      "scale": "3.27 3.27 3.27",
-      "arrive": "pop"
-    },
-    {
-      "id": "yellowInAlone",
-      "model": "realyellowball",
-      "position": "0 0.394 -3.947",
-      "rotation": "0 0 0",
-      "scale": "3.41 3.41 3.41",
-      "arrive": "pop",
-      "contact": false
-    },
-    {
-      "id": "wordInAlone",
-      "build": "letter3d",
+      "id": "blueOff",
+      "build": "inonball",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "IN",
-        "height": 0.56,
-        "depth": 0.17,
-        "drop": 3,
-        "color": "#d99a00",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "radius": 0.155,
+        "color": "#2a6fe0",
+        "way": "[{\"t\":0,\"at\":[0.235,0.475,-1.94],\"pitch\":540},{\"t\":0.15,\"at\":[0.235,0.475,-1.94],\"arc\":0.3,\"pitch\":540},{\"t\":0.5,\"at\":[0.435,0.475,-2.7],\"arc\":0.3,\"pitch\":340,\"squash\":0.9},{\"t\":0.85,\"at\":[0.535,-0.03,-3.5],\"pitch\":100,\"squash\":1},{\"t\":0.9,\"at\":[0.535,-0.03,-3.5],\"size\":0.001}]"
       },
-      "position": "0 2.195 -4.247"
+      "position": "0 0 0"
     },
     {
-      "id": "hindiInAlone",
-      "build": "glyph",
+      "id": "yellowOff",
+      "build": "inonball",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "अंदर",
-        "height": 0.5,
-        "card": "#fff3b0"
+        "radius": 0.155,
+        "color": "#ffc914",
+        "way": "[{\"t\":0,\"at\":[0.595,0.475,-1.94],\"pitch\":540},{\"t\":0.05,\"at\":[0.595,0.475,-1.94],\"arc\":0.3,\"pitch\":540},{\"t\":0.4,\"at\":[0.795,0.475,-2.7],\"arc\":0.3,\"pitch\":340,\"squash\":0.9},{\"t\":0.75,\"at\":[0.895,-0.03,-3.5],\"pitch\":100,\"squash\":1},{\"t\":0.8,\"at\":[0.895,-0.03,-3.5],\"size\":0.001}]"
       },
-      "position": "0 1.555 -4.247",
-      "arrive": "pop"
-    },
-    {
-      "id": "tableOn",
-      "model": "realwoodtable",
-      "position": "-3 0 -4.9",
-      "rotation": "0 0 0",
-      "scale": "1.011 1.63 1.304",
-      "arrive": "pop"
-    },
-    {
-      "id": "redOn",
-      "model": "realredball",
-      "position": "-3 1.3 -4.9",
-      "rotation": "0 0 0",
-      "scale": "3.41 3.41 3.41",
-      "arrive": "pop",
-      "turn": 14,
-      "contact": false
+      "position": "0 0 0"
     },
     {
       "id": "wordOn",
-      "build": "letter3d",
+      "build": "inonword",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "ON",
-        "height": 0.56,
-        "depth": 0.17,
-        "drop": 3,
-        "color": "#cf1414",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "height": 0.27,
+        "color": "#d3161c",
+        "hindi": "ऊपर",
+        "pen": "#d3161c",
+        "hindiHeight": 0.26,
+        "hindiX": 0,
+        "hindiY": -0.245,
+        "from": 1.6,
+        "says": "1.6500000000000001"
       },
-      "position": "-3 2.97 -5.2"
+      "position": "-1.05 1.335 -2.18"
     },
     {
-      "id": "hindiOn",
-      "build": "glyph",
+      "id": "light2",
+      "build": "inonglow",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "ऊपर",
-        "height": 0.5,
-        "card": "#fff3b0"
+        "kind": "top",
+        "wide": 1.2,
+        "deep": 0.54,
+        "high": 0.42,
+        "shine": "1.45 0, 1.75 1, 4.2 1, 5.2 0.55"
       },
-      "position": "-3 2.33 -5.2",
-      "arrive": "pop"
+      "position": "-0.8 1.1 -2.2"
     },
     {
-      "id": "tableUnder",
-      "model": "realwoodtable",
-      "position": "0 0 -4.9",
-      "rotation": "0 0 0",
-      "scale": "1.011 1.63 1.304",
-      "arrive": "pop"
+      "id": "pup3",
+      "build": "inonpup",
+      "contact": false,
+      "params": {
+        "size": 0.76,
+        "ballRadius": 0.155,
+        "way": "[{\"t\":0,\"at\":[0.235,0.32,-2.26],\"yaw\":0},{\"t\":0.6,\"at\":[0.599,0.32,-2.2],\"yaw\":-90,\"stop\":true},{\"t\":0.78,\"at\":[0.599,0.32,-2.2],\"yaw\":-90},{\"t\":0.98,\"at\":[0.499,0.32,-2.2],\"yaw\":-90,\"stop\":true},{\"t\":1.5,\"at\":[0.499,0.32,-2.2],\"yaw\":-90},{\"t\":1.9,\"at\":[0.429,0.32,-2.17],\"yaw\":-90,\"stop\":true},{\"t\":4.6,\"at\":[0.429,0.32,-2.17],\"yaw\":-90},{\"t\":5.2,\"at\":[0.235,0.32,-2.26],\"yaw\":0,\"stop\":true},{\"t\":60,\"at\":[0.235,0.32,-2.26],\"yaw\":0}]",
+        "walk": "0.05 0, 0.2 0.8, 0.5 0.8, 0.65 0, 4.65 0, 4.8 0.8, 5.1 0.8, 5.25 0",
+        "sit": "0 1, 0.25 0, 5.3 0, 5.7 1",
+        "bow": "0.4 0, 0.81 0.75, 1.5 0.7, 1.9 1, 4.4 1, 4.8 0",
+        "nod": "0 6, 0.5 30, 0.8 34, 0.94 14, 1.6 10, 1.9 20, 2.8 20, 3.1 12, 4.5 12, 5.2 6",
+        "look": "0 0, 2.7 0, 3.1 58, 4.4 58, 4.9 0, 5.8 0, 6.1 -26, 6.6 -26, 7 0",
+        "tilt": "1.8 0, 2.2 10, 2.7 10, 3.1 -8, 4.4 -8, 4.8 0",
+        "jaw": "0 14, 0.5 4, 0.96 4, 1.6 16",
+        "ears": "0 0.2, 1.6 0.8, 3 0.4",
+        "tail": "0 55, 1.6 78, 4.6 78, 5.2 55",
+        "wag": "0 0.5, 1.6 1",
+        "brow": "0 0.8"
+      },
+      "position": "0 0 0"
     },
     {
-      "id": "blueUnder",
-      "model": "realblueball",
-      "position": "0 0 -4.9",
-      "rotation": "0 0 0",
-      "scale": "3.41 3.41 3.41",
-      "arrive": "pop",
-      "turn": 14
+      "id": "blueRolls",
+      "build": "inonball",
+      "contact": false,
+      "params": {
+        "radius": 0.155,
+        "color": "#2a6fe0",
+        "way": "[{\"t\":0,\"at\":[0.09,0.34,-3.2],\"arc\":0.26,\"roll\":0},{\"t\":0.34,\"at\":[0,0.475,-2.62],\"arc\":0.12,\"squash\":0.86},{\"t\":0.62,\"at\":[-0.07,0.475,-2.2],\"squash\":0.94},{\"t\":0.72,\"at\":[-0.07,0.475,-2.2],\"roll\":0,\"squash\":1},{\"t\":0.86,\"at\":[-0.07,0.475,-2.2],\"roll\":0},{\"t\":1.16,\"at\":[-0.493,0.475,-2.2],\"roll\":156.51},{\"t\":1.6,\"at\":[-0.82,0.475,-2.18],\"roll\":278.645},{\"t\":1.95,\"at\":[-0.792,0.475,-2.18],\"roll\":266.345},{\"t\":2.3,\"at\":[-0.8,0.475,-2.18],\"roll\":269.845}]"
+      },
+      "position": "0 0 0"
     },
     {
       "id": "wordUnder",
-      "build": "letter3d",
+      "build": "inonword",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "UNDER",
-        "height": 0.56,
-        "depth": 0.17,
-        "drop": 3,
+        "height": 0.205,
         "color": "#1557d6",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "hindi": "नीचे",
+        "pen": "#1557d6",
+        "hindiHeight": 0.26,
+        "hindiX": -0.32,
+        "hindiY": -0.29,
+        "from": 1.6,
+        "says": "1.6500000000000001"
       },
-      "position": "0 2.224 -5.2"
+      "position": "-0.71 0.78 -1.87"
     },
     {
-      "id": "hindiUnder",
-      "build": "glyph",
+      "id": "light3",
+      "build": "inonglow",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "नीचे",
-        "height": 0.5,
-        "card": "#fff3b0"
+        "kind": "under",
+        "wide": 1.0999999999999999,
+        "deep": 0.44000000000000006,
+        "high": 0.7150000000000001,
+        "shine": "1.45 0, 1.75 1, 4.2 1, 5.2 0.55"
       },
-      "position": "0 1.584 -5.2",
-      "arrive": "pop"
+      "position": "-0.8 0.32 -2.2"
     },
     {
-      "id": "tubIn",
-      "model": "realwashtub",
-      "position": "2.9 0.276 -4.4",
-      "rotation": "24 0 0",
-      "scale": "3.27 3.27 3.27",
-      "arrive": "pop"
+      "id": "pup4",
+      "build": "inonpup",
+      "contact": false,
+      "params": {
+        "size": 0.76,
+        "ballRadius": 0.155,
+        "way": "[{\"t\":0,\"at\":[0.235,0.32,-2.26],\"yaw\":0},{\"t\":0.55,\"at\":[-0.165,0.32,-2.2],\"yaw\":90,\"stop\":true},{\"t\":0.76,\"at\":[-0.165,0.32,-2.2],\"yaw\":90},{\"t\":0.93,\"at\":[-0.115,0.35,-2.2],\"yaw\":90},{\"t\":1.18,\"at\":[-0.145,0.32,-2.2],\"yaw\":90,\"stop\":true},{\"t\":1.9,\"at\":[-0.145,0.32,-2.2],\"yaw\":90},{\"t\":2.4,\"at\":[0.25,0.32,-2.16],\"yaw\":90,\"stop\":true},{\"t\":4.7,\"at\":[0.25,0.32,-2.16],\"yaw\":90},{\"t\":5.3,\"at\":[0.235,0.32,-2.26],\"yaw\":0,\"stop\":true},{\"t\":60,\"at\":[0.235,0.32,-2.26],\"yaw\":0}]",
+        "walk": "0.05 0, 0.2 0.8, 0.45 0.8, 0.6 0, 1.95 0, 2.05 0.6, 2.3 0.6, 2.4 0, 4.75 0, 4.9 0.8, 5.2 0.8, 5.35 0",
+        "sit": "0 1, 0.25 0, 5.4 0, 5.8 1",
+        "paw": "0.6 0, 0.74 -20, 0.94 95, 1.18 60, 1.48 0",
+        "rear": "0.76 0, 0.96 0.3, 1.38 0, 2.2 0, 2.6 0.62, 4.5 0.62, 4.8 0",
+        "paws": "2.2 0, 2.6 88, 4.5 88, 4.8 0",
+        "nod": "0 6, 0.5 26, 0.78 30, 0.98 -8, 1.4 -10, 1.6 14, 2.6 34, 3.4 34, 3.8 14, 4.6 14, 5.3 6",
+        "look": "0 0, 3.4 0, 3.8 -58, 4.6 -58, 5.1 0, 5.9 0, 6.2 26, 6.6 26, 7 0",
+        "jaw": "0 14, 0.5 6, 0.98 16",
+        "ears": "0 0.2, 0.88 0.8, 3 0.4",
+        "tail": "0 55, 0.88 70",
+        "wag": "0 0.5, 1.5 1",
+        "brow": "0 0.8"
+      },
+      "position": "0 0 0"
     },
     {
       "id": "yellowIn",
-      "model": "realyellowball",
-      "position": "2.9 0.394 -4.347",
-      "rotation": "0 0 0",
-      "scale": "3.41 3.41 3.41",
-      "arrive": "pop",
-      "contact": false
+      "build": "inonball",
+      "contact": false,
+      "params": {
+        "radius": 0.155,
+        "color": "#ffc914",
+        "way": "[{\"t\":0,\"at\":[0.335,0.34,-3.2],\"arc\":0.26,\"roll\":0},{\"t\":0.34,\"at\":[0.405,0.475,-2.6],\"arc\":0.12,\"squash\":0.86},{\"t\":0.62,\"at\":[0.455,0.475,-2.16],\"squash\":0.94},{\"t\":0.72,\"at\":[0.455,0.475,-2.16],\"roll\":0,\"squash\":1},{\"t\":0.88,\"at\":[0.455,0.475,-2.16],\"roll\":0,\"squash\":0.9},{\"t\":0.9,\"at\":[0.455,0.475,-2.16],\"roll\":0,\"squash\":1,\"arc\":0.74},{\"t\":1.5,\"at\":[1.05,0.52,-2.14],\"roll\":-260,\"squash\":0.84,\"arc\":0.13},{\"t\":1.84,\"at\":[1.1,0.52,-2.14],\"roll\":-300,\"squash\":0.92,\"arc\":0.03},{\"t\":2.06,\"at\":[1.09,0.52,-2.14],\"roll\":-312,\"squash\":1},{\"t\":2.5,\"at\":[1.064,0.52,-2.14],\"roll\":-300},{\"t\":2.9,\"at\":[1.07,0.52,-2.14],\"roll\":-304}]"
+      },
+      "position": "0 0 0"
     },
     {
       "id": "wordIn",
-      "build": "letter3d",
+      "build": "inonword",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "IN",
-        "height": 0.56,
-        "depth": 0.17,
-        "drop": 3,
-        "color": "#d99a00",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "height": 0.27,
+        "color": "#e27a00",
+        "hindi": "अंदर",
+        "pen": "#b45a00",
+        "hindiHeight": 0.26,
+        "hindiX": 0,
+        "hindiY": -0.245,
+        "from": 1.5,
+        "says": "1.55"
       },
-      "position": "2.9 2.195 -4.647"
+      "position": "1.04 1.05 -2.2"
     },
     {
-      "id": "hindiIn",
-      "build": "glyph",
+      "id": "light4",
+      "build": "inonglow",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "अंदर",
-        "height": 0.5,
-        "card": "#fff3b0"
+        "kind": "tub",
+        "wide": 0.74,
+        "deep": 0.74,
+        "high": 0.4,
+        "shine": "1.35 0, 1.65 1, 4.1 1, 5.1 0.55"
       },
-      "position": "2.9 1.555 -4.647",
-      "arrive": "pop"
+      "position": "1.04 0.32 -2.2"
+    },
+    {
+      "id": "pup5",
+      "build": "inonpup",
+      "contact": false,
+      "params": {
+        "size": 0.76,
+        "ballRadius": 0.155,
+        "way": "[{\"t\":0,\"at\":[0.235,0.32,-2.26],\"yaw\":0},{\"t\":2.35,\"at\":[0.235,0.32,-2.26],\"yaw\":0},{\"t\":2.6,\"at\":[0.235,0.32,-2.46],\"yaw\":-150},{\"t\":3,\"at\":[-0.47,0.32,-2.82],\"yaw\":-90},{\"t\":3.1,\"at\":[-0.52,0.32,-2.82],\"yaw\":0,\"arc\":0.3},{\"t\":3.55,\"at\":[-0.52,1.1,-2.34],\"yaw\":0,\"stop\":true},{\"t\":4.1,\"at\":[-0.52,1.1,-2.34],\"yaw\":0,\"arc\":0.07},{\"t\":4.4,\"at\":[-0.52,1.1,-2.34],\"yaw\":0},{\"t\":4.9,\"at\":[-0.52,1.1,-2.34],\"yaw\":0,\"arc\":0.16},{\"t\":5.3,\"at\":[-0.41,0.32,-2.86],\"yaw\":0,\"stop\":true},{\"t\":5.45,\"at\":[-0.41,0.32,-2.82],\"yaw\":0},{\"t\":6.1,\"at\":[-0.41,0.32,-2.36],\"yaw\":0,\"stop\":true},{\"t\":7.3,\"at\":[-0.41,0.32,-2.36],\"yaw\":0},{\"t\":7.7,\"at\":[-0.36,0.32,-2.82],\"yaw\":30},{\"t\":8.3,\"at\":[0.89,0.32,-2.82],\"yaw\":60},{\"t\":8.45,\"at\":[0.94,0.32,-2.82],\"yaw\":0,\"arc\":0.42},{\"t\":9,\"at\":[0.94,0.365,-2.3],\"yaw\":0,\"stop\":true},{\"t\":60,\"at\":[0.94,0.365,-2.3],\"yaw\":0}]",
+        "walk": "2.35 0, 2.5 1, 2.9 1, 3.05 0, 5.4 0, 5.5 0.7, 5.95 0.7, 6.1 0, 7.3 0, 7.45 1, 8.3 1, 8.45 0",
+        "sit": "0 1, 2.25 1, 2.45 0, 3.5 0, 3.8 1, 4.7 1, 4.9 0, 8.9 0, 9 1",
+        "bow": "5.4 0, 5.8 0.8, 6.1 1, 7.2 1, 7.5 0",
+        "lie": "5.4 0, 5.8 0.75, 6.1 1, 7.2 1, 7.6 0, 8.9 0, 9.05 1, 10 1, 10.2 0",
+        "nod": "0 6, 0.4 14, 2.2 14, 2.6 0, 3.75 10, 5.4 14, 6.1 -2, 7.2 -2, 7.6 0, 8.9 0, 9.08 38, 10 38, 10.2 4",
+        "look": "0 0, 0.3 -30, 1.3 -30, 1.6 34, 2.1 34, 2.3 0",
+        "tilt": "3.85 0, 4.25 10, 4.6 10, 4.9 0, 6.1 0, 6.5 -10, 7.1 -10, 7.4 0, 10.3 0, 10.7 10",
+        "jaw": "0 14, 9 14, 9.1 0, 10 0, 10.2 22",
+        "ears": "0 0.3, 9 0.5, 9.1 1, 10 1, 10.4 0.4",
+        "tail": "0 60",
+        "wag": "0 1",
+        "brow": "0 0.8"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "redHops",
+      "build": "inonball",
+      "contact": false,
+      "params": {
+        "radius": 0.155,
+        "color": "#e5322d",
+        "way": "[{\"t\":0,\"at\":[-0.39,1.255,-2.13],\"roll\":30},{\"t\":0.34,\"at\":[-0.39,1.255,-2.13],\"roll\":30,\"squash\":0.86},{\"t\":0.42,\"at\":[-0.39,1.255,-2.13],\"roll\":30,\"arc\":0.14},{\"t\":0.82,\"at\":[-0.39,1.255,-2.13],\"roll\":30,\"squash\":0.88},{\"t\":0.92,\"at\":[-0.39,1.255,-2.13],\"roll\":30,\"squash\":1,\"arc\":0.035},{\"t\":1.12,\"at\":[-0.39,1.255,-2.13],\"roll\":30,\"squash\":1}]"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "blueHops",
+      "build": "inonball",
+      "contact": false,
+      "params": {
+        "radius": 0.155,
+        "color": "#2a6fe0",
+        "way": "[{\"t\":0,\"at\":[-0.8,0.475,-2.18],\"roll\":269.845},{\"t\":0.94,\"at\":[-0.8,0.475,-2.18],\"roll\":269.845,\"squash\":0.86},{\"t\":1.02,\"at\":[-0.8,0.475,-2.18],\"roll\":269.845,\"arc\":0.09},{\"t\":1.42,\"at\":[-0.8,0.475,-2.18],\"roll\":269.845,\"squash\":0.88},{\"t\":1.52,\"at\":[-0.8,0.475,-2.18],\"roll\":269.845,\"squash\":1,\"arc\":0.023},{\"t\":1.72,\"at\":[-0.8,0.475,-2.18],\"roll\":269.845,\"squash\":1},{\"t\":5.75,\"at\":[-0.8,0.475,-2.18],\"roll\":269.845},{\"t\":6.2,\"at\":[-0.87,0.475,-2.18],\"roll\":295.721}]"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "yellowHops",
+      "build": "inonball",
+      "contact": false,
+      "params": {
+        "radius": 0.155,
+        "color": "#ffc914",
+        "way": "[{\"t\":0,\"at\":[1.07,0.52,-2.14],\"roll\":-304},{\"t\":1.54,\"at\":[1.07,0.52,-2.14],\"roll\":-304,\"squash\":0.86},{\"t\":1.62,\"at\":[1.07,0.52,-2.14],\"roll\":-304,\"arc\":0.16},{\"t\":2.02,\"at\":[1.07,0.52,-2.14],\"roll\":-304,\"squash\":0.88},{\"t\":2.12,\"at\":[1.07,0.52,-2.14],\"roll\":-304,\"squash\":1,\"arc\":0.04},{\"t\":2.32,\"at\":[1.07,0.52,-2.14],\"roll\":-304,\"squash\":1}]"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "byeOn",
+      "build": "inonword",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ON",
+        "height": 0.27,
+        "color": "#d3161c",
+        "hindi": "ऊपर",
+        "pen": "#d3161c",
+        "hindiHeight": 0.26,
+        "hindiX": 0,
+        "hindiY": -0.245,
+        "says": "0.4, 3.5999999999999996"
+      },
+      "position": "-1.05 1.335 -2.18"
+    },
+    {
+      "id": "byeUnder",
+      "build": "inonword",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "UNDER",
+        "height": 0.205,
+        "color": "#1557d6",
+        "hindi": "नीचे",
+        "pen": "#1557d6",
+        "hindiHeight": 0.26,
+        "hindiX": -0.32,
+        "hindiY": -0.29,
+        "says": "1, 6.1499999999999995"
+      },
+      "position": "-0.71 0.78 -1.87"
+    },
+    {
+      "id": "byeIn",
+      "build": "inonword",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "IN",
+        "height": 0.27,
+        "color": "#e27a00",
+        "hindi": "अंदर",
+        "pen": "#b45a00",
+        "hindiHeight": 0.26,
+        "hindiX": 0,
+        "hindiY": -0.245,
+        "says": "1.6, 9.05",
+        "lift": "8.4 0, 8.75 0.44"
+      },
+      "position": "1.04 1.05 -2.2"
+    },
+    {
+      "id": "light5a",
+      "build": "inonglow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "top",
+        "wide": 1.2,
+        "deep": 0.54,
+        "high": 0.42,
+        "shine": "0.32 0, 0.5 1, 1.15 1, 1.7 0, 3.45 0, 3.65 1, 4.75 1, 5.25 0"
+      },
+      "position": "-0.8 1.1 -2.2"
+    },
+    {
+      "id": "light5b",
+      "build": "inonglow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "under",
+        "wide": 1.0999999999999999,
+        "deep": 0.44000000000000006,
+        "high": 0.7150000000000001,
+        "shine": "0.92 0, 1.1 1, 1.75 1, 2.3 0, 6 0, 6.2 1, 7.3 1, 7.8 0"
+      },
+      "position": "-0.8 0.32 -2.2"
+    },
+    {
+      "id": "light5c",
+      "build": "inonglow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "kind": "tub",
+        "wide": 0.74,
+        "deep": 0.74,
+        "high": 0.4,
+        "shine": "1.52 0, 1.7 1, 2.35 1, 2.9 0, 8.9 0, 9.1 1, 10.2 1, 10.7 0"
+      },
+      "position": "1.04 0.32 -2.2"
     }
   ],
   "steps": [
@@ -370,16 +565,16 @@
       },
       "audio": "eng-lkg-in-on-under-s01.mp3",
       "show": [
-        "wordTitle1",
-        "wordTitle2",
-        "wordTitle3",
-        "hindiTitle",
-        "tableOn",
-        "redOn",
-        "tableUnder",
-        "blueUnder",
-        "tubIn",
-        "yellowIn"
+        "pup1",
+        "redComes",
+        "blueComes",
+        "yellowComes",
+        "row1",
+        "row2",
+        "row3",
+        "light1a",
+        "light1b",
+        "light1c"
       ]
     },
     {
@@ -392,10 +587,12 @@
       },
       "audio": "eng-lkg-in-on-under-s02.mp3",
       "show": [
-        "tableOnAlone",
-        "redOnAlone",
-        "wordOnAlone",
-        "hindiOnAlone"
+        "pup2",
+        "redSet",
+        "blueOff",
+        "yellowOff",
+        "wordOn",
+        "light2"
       ]
     },
     {
@@ -408,10 +605,11 @@
       },
       "audio": "eng-lkg-in-on-under-s03.mp3",
       "show": [
-        "tableUnderAlone",
-        "blueUnderAlone",
-        "wordUnderAlone",
-        "hindiUnderAlone"
+        "redThere",
+        "pup3",
+        "blueRolls",
+        "wordUnder",
+        "light3"
       ]
     },
     {
@@ -424,14 +622,16 @@
       },
       "audio": "eng-lkg-in-on-under-s04.mp3",
       "show": [
-        "tubInAlone",
-        "yellowInAlone",
-        "wordInAlone",
-        "hindiInAlone"
+        "redThere",
+        "blueThere",
+        "pup4",
+        "yellowIn",
+        "wordIn",
+        "light4"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 12500,
       "script": {
         "hi": "ऊपर, नीचे, अंदर।",
         "en": "On. Under. In.",
@@ -440,18 +640,16 @@
       },
       "audio": "eng-lkg-in-on-under-s05.mp3",
       "show": [
-        "tableOn",
-        "redOn",
-        "wordOn",
-        "hindiOn",
-        "tableUnder",
-        "blueUnder",
-        "wordUnder",
-        "hindiUnder",
-        "tubIn",
-        "yellowIn",
-        "wordIn",
-        "hindiIn"
+        "pup5",
+        "redHops",
+        "blueHops",
+        "yellowHops",
+        "byeOn",
+        "byeUnder",
+        "byeIn",
+        "light5a",
+        "light5b",
+        "light5c"
       ]
     }
   ]
