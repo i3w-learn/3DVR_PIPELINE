@@ -29,8 +29,10 @@ import { at } from '../lib/shelf.js';
 const LESSON = 'math-ukg-measurement';
 const STAGE = 'naapmanch';
 const PAGE = '#cfe9ea';
-/** Where a step's name stands: its foot, and the Hindi card under it. */
-const SIGN = { x: -1.05, y: 2.31, z: -2.35, letters: 0.19, card: 0.2, gap: 0.04 };
+/** Where a step's name stands: its foot, and the Hindi word under it (`card` is the height of the field it is written in; the letters are under half of it). */
+const SIGN = { x: -1.3, y: 2.5, z: -2.35, letters: 0.19, card: 0.48, gap: 0.035 };
+/** The Hindi word's colour. It has no card behind it. */
+const INK = '#22303c';
 
 const STEPS = [
   {
@@ -83,13 +85,6 @@ const stage = {
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
-/** A Hindi card as wide as its own word and a margin. */
-const cardWide = (text) => {
-  let n = 0;
-  for (const c of text) n += /[\u093e\u093f\u0940\u0949\u094b\u094c]/.test(c) ? 0.55 : /[\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962\u0963]/.test(c) ? 0 : 1;
-  return Math.max(1.6, 0.42 * n + 0.6);
-};
-
 const play = {
   id: 'naapPlay', build: 'naapkhel', contact: false, position: '0 0 0',
   params: { acts, names: STEPS.map((s) => s.word).join('|'), sign: at(SIGN.x, SIGN.y, SIGN.z), letters: SIGN.letters },
@@ -104,7 +99,8 @@ for (const s of STEPS) {
     cards.set(s.hindi, id);
     objects.push({
       id, build: 'glyph', contact: false, castShadow: false, arrive: 'pop',
-      params: { char: s.hindi, height: SIGN.card, width: Math.round(SIGN.card * cardWide(s.hindi) * 100) / 100, card: '#fffdf5' },
+      // `lead` in the word's own colour changes nothing to be seen, but has every word written by the browser, so all are one size.
+      params: { char: s.hindi, height: SIGN.card, bare: true, ink: INK, lead: INK },
       position: at(SIGN.x, Math.round((SIGN.y - SIGN.gap - SIGN.card) * 1000) / 1000, SIGN.z),
     });
   }
@@ -118,9 +114,9 @@ const lesson = {
   notes:
     'Measurement as a small play on a plain page (app/stages/naapmanch.json): measuring is something a child DOES, so one built girl does all of it on one low stand, and each number counted is one thing seen. ' +
     'The three questions come in small (plank and ruler, balance, jug and cup); her spread hand goes five times along the front of a table that is exactly five spans long; she walks heel to toe along a mat of exactly six feet; ' +
-    'her mother\'s hand needs three spans where hers needs five, so a ruler is laid along a plank that it fits end to end; a melon sinks one pan of a balance and a feather rides up on the other; four apples bring the beam level; ' +
-    'four cups fill a clear jug mark by mark; and the three questions are lit again, one by one. The plank and ruler are drawn larger than a metre, as everything here is drawn larger than life, so that they can be read. ' +
-    'The English names and all the numbers are drawn by the play, because they come at a different second in each language (`CUES` in app/src/builders/naapkhel.js, read off the pauses in the clips); the Hindi cards are objects here. ' +
+    'her mother\'s hand needs three spans where hers needs five, so a ruler is laid along a plank that it fits end to end; a melon sinks one pan of a balance and a feather rides up on the other; four apples, side by side in one row, bring the beam level; ' +
+    'standing beside it, she fills a clear jug with four cups, mark by mark; and the three questions are lit again, one by one. The plank and ruler are drawn larger than a metre, as everything here is drawn larger than life, so that they can be read. ' +
+    'The English names and all the numbers are drawn by the play, because they come at a different second in each language (`CUES` in app/src/builders/naapkhel.js, read off the pauses in the clips); the Hindi words are objects here. ' +
     'The words are what the lesson has always said, so the clips are the old ones. Covers the sheet\'s UKG Maths "Measurement". Words and layout come from tools/build/measurement.js: change them there.',
   objects,
   steps,

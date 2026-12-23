@@ -1,6 +1,6 @@
 /**
  * "Measurement" as a small play on one low wide stand
- * (tools/build/naapkhel.js).
+ * (tools/build/measurement.js).
  *
  *   naapkhel   the stand and the pale round of light behind it; a built girl
  *              who does every measuring with her own hands and feet, and her
@@ -16,7 +16,7 @@
  *   ruler    Mother's hand needs three spans and hers five; then a ruler is
  *            laid along a plank that is exactly as long
  *   balance  the melon goes on one pan, which sinks; a feather on the other
- *   weigh    four apples, one by one, until the beam is level
+ *   weigh    four apples, one by one in a row, until the beam is level
  *   cups     four cups of water fill the jug, mark by mark
  *   bye      the three questions again, each lit as it is said
  *
@@ -42,7 +42,7 @@ const CUES = {
     steps: { count: [2.93, 3.45, 4.1, 4.42, 4.9, 5.3], told: 6.3 },
     ruler: { same: 1.7, ruler: 3.94, metre: 5.95 },
     balance: { melon: 2.06, down: 4.4, feather: 5.43, up: 7.7 },
-    weigh: { count: [3.15, 4.16, 4.91, 5.2], level: 6.5, equal: 7.86 },
+    weigh: { count: [3.15, 4.16, 4.91, 5.2], level: 6.95, equal: 7.86 },
     cups: { fill: 2.85, count: [4.54, 5.26, 5.88, 6.14], told: 7.5 },
     bye: { long: [0.43, 0.96, 1.86], heavy: 3.6, much: 5.87, done: 7.57 },
   },
@@ -72,7 +72,7 @@ const CUES = {
     steps: { count: [4.28, 4.6, 4.86, 5.24, 5.56, 5.88], told: 7.1 },
     ruler: { same: 2.1, ruler: 4.7, metre: 8.07 },
     balance: { melon: 1.97, down: 4.95, feather: 6.02, up: 8.4 },
-    weigh: { count: [4.99, 5.25, 6.22, 6.66], level: 7.9, equal: 9.88 },
+    weigh: { count: [4.99, 5.25, 6.22, 6.66], level: 8.8, equal: 9.88 },
     cups: { fill: 2.59, count: [5.07, 5.32, 6.2, 6.56], told: 7.8 },
     bye: { long: [0.32, 1.29, 2.06], heavy: 4.95, much: 7.64, done: 9.81 },
   },
@@ -88,7 +88,7 @@ function spoken() {
 
 /** The stand: its top, its front and back, how wide. */
 const TOP = 0.67;
-const STAND = { front: -1.5, back: -2.55, wide: 3.1 };
+const STAND = { front: -1.5, back: -2.55, wide: 3.3 };
 /** How big the girl and her mother are drawn. */
 const KID = 0.82, MUM = 0.82;
 /** The table: five of the girl's spans long, three of her mother's. `face` is the tall front board the hand lies on. */
@@ -104,9 +104,13 @@ const MATUP = TOP + (MAT.deep / 2) * Math.sin(MAT.slope) + 0.012;
 /** The plank and the ruler are as long as each other. */
 const PLANK = { long: 1.5, high: 0.17, ruler: 0.17 };
 /** The balance. */
-const SCALE = { x: 0.32, z: -1.92, pivot: 1.06, arm: 0.6, hang: 0.68, pan: 0.235, most: 0.32 };
+const SCALE = { x: 0.2, z: -1.92, pivot: 1.06, arm: 0.62, hang: 0.68, pan: 0.36, most: 0.32 };
+/** Where the girl stands beside the balance: on the melon's side, then on the apples' side. */
+const BESIDE = { melon: -1.17, apples: 1.6 };
+/** How far apart the four apples stand in their pan: one row across the view, a gap between each two. */
+const ROW = 0.178;
 /** The jug: how high the water stands when it is full, and its radius. */
-const JUG = { x: 0, z: -1.7, high: 0.66, full: 0.56, r: 0.155 };
+const JUG = { x: 0.45, z: -1.7, high: 0.66, full: 0.56, r: 0.155 };
 const CUP = { high: 0.19, r: 0.09 };
 
 /* --------------------------------------------------------------- sums -- */
@@ -318,16 +322,16 @@ function mat() {
 }
 /** The print of a shoe seen from above, `FOOT` long, toe to the right. */
 function footprint() {
-  // The heel, a gap, and the sole.
-  const L = FOOT / 2 - 0.012, heel = new THREE.Shape(), sole = new THREE.Shape();
-  heel.absellipse(-L + 0.036, 0, 0.036, 0.046, 0, TAU);
-  const a = -L + 0.09;
-  sole.moveTo(a, 0.043);
-  sole.bezierCurveTo(0, 0.05, L * 0.2, 0.082, L * 0.5, 0.076);
-  sole.bezierCurveTo(L * 0.95, 0.068, L, 0.02, L, 0);
-  sole.bezierCurveTo(L, -0.05, L * 0.75, -0.078, L * 0.4, -0.07);
-  sole.bezierCurveTo(L * 0.1, -0.06, 0, -0.045, a, -0.043);
-  return new THREE.ShapeGeometry([heel, sole], 12);
+  // One shoe: a round heel, a narrower waist, a broad sole.
+  const L = FOOT / 2 - 0.008, shoe = new THREE.Shape();
+  shoe.moveTo(-L, 0);
+  shoe.bezierCurveTo(-L, 0.05, -L * 0.7, 0.056, -L * 0.45, 0.05);
+  shoe.bezierCurveTo(-L * 0.15, 0.042, 0, 0.082, L * 0.45, 0.08);
+  shoe.bezierCurveTo(L * 0.85, 0.076, L, 0.035, L, 0.004);
+  shoe.bezierCurveTo(L, -0.045, L * 0.75, -0.072, L * 0.4, -0.066);
+  shoe.bezierCurveTo(0, -0.058, -L * 0.15, -0.036, -L * 0.45, -0.046);
+  shoe.bezierCurveTo(-L * 0.7, -0.054, -L, -0.048, -L, 0);
+  return new THREE.ShapeGeometry(shoe, 12);
 }
 
 /** The plank: a thick board of brown wood standing on its long edge. */
@@ -336,17 +340,17 @@ function plank() {
   for (const [y, k] of [[0.3, 1], [0.55, 0.7], [0.78, 0.9]]) parts.push(slab(PLANK.long * k * 0.94, 0.006, 0.002, PLANK.long * (1 - k) * 0.3, PLANK.high * y, 0.0258, '#8a5128'));
   return made(parts);
 }
-/** The ruler: yellow wood, bold black marks, ten big and ten small, and the tens written. */
-function ruler() {
+/** The ruler: yellow wood, bold black marks, ten big and ten small, and the tens written. The `small` one, drawn far smaller, has only its two ends written, and larger. */
+function ruler(small = false) {
   const picture = painted(2048, 232, (c) => {
     c.fillStyle = '#ffd873'; c.fillRect(0, 0, 2048, 232);
     c.fillStyle = '#eebc4c'; c.fillRect(0, 214, 2048, 18);
     c.fillStyle = '#2d2016';
-    c.textAlign = 'center'; c.font = 'bold 74px Helvetica, Arial, sans-serif';
+    c.textAlign = 'center'; c.font = `bold ${small ? 128 : 74}px Helvetica, Arial, sans-serif`;
     for (let i = 0; i <= 20; i += 1) {
       const x = 7 + (i / 20) * 2034, big = i % 2 === 0;
       c.fillRect(x - (big ? 7 : 4), 0, big ? 14 : 8, big ? 88 : 52);
-      if (big) c.fillText(String(i * 5), i === 0 ? 34 : i === 20 ? 1968 : x, 176);
+      if (small ? i % 20 === 0 : big) c.fillText(String(i * 5), i === 0 ? (small ? 64 : 34) : i === 20 ? (small ? 1908 : 1968) : x, small ? 204 : 176);
     }
   });
   const side = new THREE.MeshStandardMaterial({ color: '#e0a93c', roughness: 0.8 });
@@ -381,7 +385,8 @@ function balance() {
       spun([[0, 0], [R * 0.6, 0.004], [R * 0.88, 0.022], [R, 0.055], [R * 1.03, 0.056], [R * 0.9, 0.014], [R * 0.6, -0.012], [0, -0.016]], 0, 0, 0, BRASS, {}, [0.85, 1.08], 40),
       ring(0.02, 0.006, 0, hang - 0.01, 0, '#8a6a30'),
     ];
-    for (let i = 0; i < 3; i += 1) { const a = HALF + (i / 3) * TAU; parts.push(stick([0, hang - 0.025, 0], [Math.cos(a) * R, 0.055, Math.sin(a) * R], 0.0045, '#8a6a30', 5)); }
+    // Two strings at the sides and one behind, so none crosses what lies in the pan.
+    for (const a of [-0.3, -HALF, Math.PI + 0.3]) { parts.push(stick([0, hang - 0.025, 0], [Math.cos(a) * R, 0.055, Math.sin(a) * R], 0.0045, '#8a6a30', 5)); }
     p.add(made(parts));
     g.add(p);
     return p;
@@ -417,7 +422,7 @@ function melon() {
   g.add(body, made([cyl(0.009, 0.013, 0.05, 0, MELON * 2.08, 0, '#5d7a2c', { rz: 0.35 }, undefined, 8)]));
   return g;
 }
-const APPLE = 0.078;
+const APPLE = 0.073;
 function apple() {
   const o = [[0, 0.09], [0.35, 0], [0.72, 0.14], [0.98, 0.62], [1, 1.02], [0.82, 1.5], [0.48, 1.72], [0.16, 1.62], [0, 1.48]].map(([r, y]) => new THREE.Vector2(r * APPLE, y * APPLE));
   const outline = new THREE.SplineCurve(o).getPoints(18).map((p) => { p.x = Math.max(0, p.x); return p; });
@@ -427,18 +432,51 @@ function apple() {
     ball(0.024, 0.03, APPLE * 1.93, 0, '#4fae3d', { rz: 0.45, sx: 1.15, sy: 0.3, sz: 0.65 }),
   ]);
 }
-/** A feather lying along x, a little curled, `L` long. */
-function feather(L = 0.36) {
-  const g = new THREE.Group(), s = new THREE.Shape();
-  s.moveTo(-L * 0.32, 0);
-  s.bezierCurveTo(-L * 0.24, L * 0.2, L * 0.2, L * 0.27, L * 0.5, L * 0.03);
-  s.bezierCurveTo(L * 0.25, -L * 0.17, -L * 0.18, -L * 0.17, -L * 0.32, 0);
-  const vane = new THREE.ShapeGeometry(s, 18);
-  const spine = [stick([-L * 0.5, -0.004, 0.004], [L * 0.42, 0.006, 0.004], 0.0042, '#ffffff', 6)];
-  for (let i = 0; i < 7; i += 1) { const x = -L * 0.2 + i * L * 0.085; for (const d of [-1, 1]) spine.push(stick([x, 0.002, 0.003], [x + L * 0.075, d * L * 0.105, 0.003], 0.0016, '#cbbcff', 4)); }
-  g.add(flat(vane, '#8d74ee'), made(spine, { cast: false }));
+/**
+ * A white feather along x, `L` long, its quill at -x: a curved shaft, a soft
+ * vane with its edge split in a few places, and a thin blue-grey rim so that
+ * it shows on a pale page. Its place is a third of the way up the shaft.
+ */
+const FEATHER = 0.74;
+function feather(L = FEATHER) {
+  const g = new THREE.Group(), N = 60, from = 0.2;
+  const spine = (u) => [(u - 0.34) * L, L * 0.17 * (u - 0.34) ** 2];
+  const wide = (u, side) => { const v = clamp01((u - from) / (1 - from)); return L * (side > 0 ? 0.125 : 0.092) * Math.pow(Math.sin(Math.PI * Math.pow(v, 0.62)), 0.72); };
+  // Where the edge is split, and how deep.
+  const splits = { 1: [[0.44, 0.6], [0.7, 0.42]], [-1]: [[0.36, 0.45], [0.58, 0.62], [0.8, 0.35]] };
+  const edge = (u, side, more) => {
+    let w = wide(u, side);
+    for (const [at, deep] of splits[side]) { const near = 1 - Math.abs(u - at) / 0.022; if (near > 0) w *= 1 - deep * near; }
+    // The barbs lean toward the tip.
+    const [x, y] = spine(u);
+    return [x + w * 0.32, y + side * (w + more)];
+  };
+  const vane = (more) => {
+    const shape = new THREE.Shape(), us = Array.from({ length: N + 1 }, (_, i) => from + ((1 - from) * i) / N);
+    shape.moveTo(spine(from)[0] - more, spine(from)[1]);
+    for (const u of us) shape.lineTo(...edge(u, 1, more));
+    shape.lineTo(spine(1)[0] + more * 1.5, spine(1)[1]);
+    for (const u of us.reverse()) shape.lineTo(...edge(u, -1, more));
+    return new THREE.ShapeGeometry(shape);
+  };
+  // The lower side of the vane is a little in shade.
+  const rim = flat(vane(0.008), '#7f9ab8'), white = flat(vane(0), '#ffffff'), shade = new THREE.Shape(), us = Array.from({ length: N + 1 }, (_, i) => from + ((1 - from) * i) / N);
+  shade.moveTo(...spine(from));
+  for (const u of us) shade.lineTo(...edge(u, -1, 0));
+  for (const u of us.reverse()) shade.lineTo(...spine(u));
+  const dim = flat(new THREE.ShapeGeometry(shade), '#dbe7f4');
+  white.position.z = 0.003; dim.position.z = 0.0045;
+  const lines = [];
+  for (let i = 0; i < 6; i += 1) lines.push(stick([...spine(i / 6), 0.006], [...spine((i + 1) / 6), 0.006], 0.0055 - i * 0.0006, '#c9a56a', 5));
+  for (let i = 0; i < 9; i += 1) for (const side of [-1, 1]) {
+    const u = 0.27 + i * 0.075, [x, y] = spine(u), w = wide(u, side) * 0.8;
+    lines.push(stick([x, y, 0.004], [x + w * 0.55, y + side * w, 0.004], 0.0014, '#c3d0de', 3));
+  }
+  g.add(rim, white, dim, made(lines, { cast: false }));
   return g;
 }
+/** How the feather rests in its pan: the quill down in the bowl, the tip standing up out of it. */
+const REST = { x: -0.09, y: 0.125, turn: 0.4 };
 
 /** The clear jug with four marks, a handle and a lip. Its water stands at `fill` (0 to 1). */
 function jug() {
@@ -452,8 +490,9 @@ function jug() {
   const lip = new THREE.Mesh(new THREE.TorusGeometry(r * 1.02, 0.009, 8, 44), lines);
   lip.rotation.x = HALF; lip.position.y = high;
   const base = lip.clone(); base.scale.setScalar(0.98); base.position.y = 0.012;
-  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.017, 10, 26, Math.PI), new THREE.MeshStandardMaterial({ color: '#bfe3f4', roughness: 0.3 }));
-  handle.rotation.z = HALF; handle.position.set(-r, high * 0.56, 0);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.017, 10, 26, Math.PI), new THREE.MeshStandardMaterial({ color: '#8ccbe8', roughness: 0.3 }));
+  // On the right and a little behind: the girl and the numbers are on the left.
+  handle.rotation.set(0, 0.2, -HALF, 'YXZ'); handle.position.set(r * 1.06 * Math.cos(0.2), high * 0.56, -r * 1.06 * Math.sin(0.2));
   const water = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.965, r * 0.955, 1, 36), new THREE.MeshStandardMaterial({ color: '#1b86ec', roughness: 0.25, transparent: true, opacity: 0.88, emissive: '#1c74d8', emissiveIntensity: 0.3 }));
   water.geometry.translate(0, 0.5, 0); water.position.y = 0.026;
   const skin = flat(new THREE.CircleGeometry(r * 0.965, 36), '#8fd0ff');
@@ -466,7 +505,7 @@ function jug() {
     g.add(m);
     return y;
   });
-  for (const m of [wall, foot, lip, base, water]) { m.userData.castShadow = false; m.userData.receiveShadow = false; }
+  for (const m of [wall, foot, lip, base, water, handle]) { m.userData.castShadow = false; m.userData.receiveShadow = false; }
   water.renderOrder = 2; skin.renderOrder = 3; foot.renderOrder = 4; wall.renderOrder = 5; lip.renderOrder = 6;
   const fill = (k) => { water.visible = skin.visible = k > 0.004; water.scale.y = Math.max(0.001, k * full); skin.position.y = 0.028 + k * full; };
   fill(0);
@@ -529,13 +568,24 @@ function look(who, eyes, mouth) {
  * from the tip of the thumb to the tip of the little finger it is `wide`.
  * Its place is the wrist.
  */
-function spread(wide, bangles = false) {
-  const h = wide / 2, y = -h * 0.42, parts = [ball(h * 0.4, 0, y, 0, SKIN, { sx: 1, sy: 1.02, sz: 0.42 }), cyl(h * 0.2, h * 0.24, h * 0.4, 0, -h * 0.1, 0, SKIN, {}, undefined, 14)];
+function spread(wide, bangles = false, { color = SKIN, wrist = true } = {}) {
+  const h = wide / 2, y = -h * 0.42, parts = [ball(h * 0.4, 0, y, 0, color, { sx: 1, sy: 1.02, sz: 0.42 })];
+  if (wrist) parts.push(cyl(h * 0.2, h * 0.24, h * 0.4, 0, -h * 0.1, 0, color, {}, undefined, 14));
   // Thumb, first, middle, ring, little: where each begins and where its tip is.
   const r = h * 0.105;
-  for (const [x0, y0, x1, y1, k] of [[-0.25, -0.3, -1 + 0.115, -0.42, 1.15], [-0.24, -0.6, -0.56, -1.0, 1], [-0.07, -0.68, -0.13, -1.13, 1.04], [0.11, -0.66, 0.32, -1.06, 1], [0.26, -0.5, 1 - 0.1, -0.62, 0.95]]) parts.push(stick([x0 * h, y0 * h, 0], [x1 * h, y1 * h, 0], r * k, SKIN, 10));
+  for (const [x0, y0, x1, y1, k] of [[-0.25, -0.3, -1 + 0.115, -0.42, 1.15], [-0.24, -0.6, -0.56, -1.0, 1], [-0.07, -0.68, -0.13, -1.13, 1.04], [0.11, -0.66, 0.32, -1.06, 1], [0.26, -0.5, 1 - 0.1, -0.62, 0.95]]) parts.push(stick([x0 * h, y0 * h, 0], [x1 * h, y1 * h, 0], r * k, color, 10));
   if (bangles) for (const [i, c] of [[0, GOLD], [1, '#e2352b'], [2, GOLD]]) parts.push(ring(h * 0.25, h * 0.035, 0, h * (0.02 + i * 0.08), 0, c, { rx: HALF }));
   return made(parts);
+}
+
+/** One span as a block, `wide` long: the pink of the table's marks, with the print of a spread hand on it that reaches from end to end. It stands on its place. */
+function spanBlock(wide, high = 0.23) {
+  const g = new THREE.Group(), print = spread(wide - 0.02, false, { color: '#fff6ea', wrist: false });
+  g.add(made([part(rounded(wide, high, 0.035, 0.05), 0, high / 2, 0, PINKS[0])]));
+  print.rotation.z = Math.PI; print.scale.z = 0.25; print.position.set(0, 0.022, 0.027);
+  print.userData.castShadow = false;
+  g.add(print);
+  return g;
 }
 
 /** The girl in her frock, with legs that walk; or (`kid: false`) her mother in a sari. Heights are from her own feet. */
@@ -652,7 +702,9 @@ function foot(who, i, ahead = 0, high = 0, apart = 0.075) {
 /* -------------------------------------------------------------- the play -- */
 
 /** Where the three questions stand, and how big, on the first step and the last. */
-const TRIO = [{ x: -0.36 }, { x: 0.42 }, { x: 1.16 }];
+const TRIO = [{ x: -0.57 }, { x: 0.45 }, { x: 1.23 }];
+/** How big the plank with its ruler is there, and where the girl stands. */
+const SMALL = 0.66, ASIDE = -1.38;
 
 AFRAME.registerComponent('naapkhel', {
   schema: {
@@ -686,7 +738,7 @@ AFRAME.registerComponent('naapkhel', {
       return p;
     });
     this.stepNumbers = Array.from({ length: 6 }, (_, i) => words(String(i + 1), 0.115, NUMBER, { depth: 0.08 }));
-    this.plank = plank(); this.ruler = ruler();
+    this.plank = plank(); this.ruler = ruler(); this.smallRuler = ruler(true);
     this.scale = balance();
     this.melon = melon(); this.apples = Array.from({ length: 4 }, () => apple()); this.feather = feather();
     this.jug = jug(); this.cups = Array.from({ length: 4 }, () => cup());
@@ -696,9 +748,9 @@ AFRAME.registerComponent('naapkhel', {
       return s;
     });
     this.markNumbers = [1, 2, 3, 4].map((n) => words(String(n), 0.095, NUMBER, { depth: 0.08 }));
-    this.icon = { hand: spread(0.36), foot: new THREE.Group() };
-    // Two prints, one a little ahead: feet walking.
-    for (const s of [-1, 1]) { const p = flat(footprint(), s < 0 ? '#ff7eab' : '#f4699c'); p.position.set(s * 0.04, s * 0.085, 0); p.scale.y = -s; this.icon.foot.add(p); }
+    this.icon = { span: spanBlock(0.32), foot: new THREE.Group() };
+    // Two prints side by side, toes up, standing on their heels.
+    for (const s of [-1, 1]) { const p = flat(footprint(), s < 0 ? '#ff7eab' : '#f4699c'); p.position.set(s * 0.095, FOOT / 2, 0); p.rotation.z = HALF; p.scale.y = s; this.icon.foot.add(p); }
 
     // The girl, her mother, and the spread hand of each.
     this.kid = person({ dress: '#ffb52e', sleeve: '#ffb52e' });
@@ -708,14 +760,14 @@ AFRAME.registerComponent('naapkhel', {
 
     this.names = this.data.names.split('|').map((n) => words(n, this.data.letters));
     this.said = {
-      five: words('5 SPANS', 0.19), six: words('6 STEPS', 0.19), metre: words('1 METRE', 0.135), cups: words('4 CUPS', 0.19),
+      five: words('5 SPANS', 0.21), six: words('6 STEPS', 0.19), metre: words('1 METRE', 0.135), cups: words('4 CUPS', 0.19),
       heavy: words('HEAVY', 0.135), light: words('LIGHT', 0.135), melon: words('MELON', 0.115), apples: words('4 APPLES', 0.115),
       long: stacked('HOW', 'LONG', 0.12), weight: stacked('HOW', 'HEAVY', 0.12), much: stacked('HOW', 'MUCH', 0.12),
     };
     this.counts = [1, 2, 3, 4].map((n) => words(String(n), 0.26, NUMBER));
 
-    this.things = [this.table, ...this.pink, ...this.blue, this.mat, ...this.prints, ...this.stepNumbers, this.plank, this.ruler, this.scale.group, this.melon, ...this.apples, this.feather,
-      this.jug.group, ...this.cups.map((c) => c.group), ...this.streams, ...this.markNumbers, this.icon.hand, this.icon.foot, this.mum.group, this.kid.palm, this.mum.palm, ...this.names, ...Object.values(this.said), ...this.counts];
+    this.things = [this.table, ...this.pink, ...this.blue, this.mat, ...this.prints, ...this.stepNumbers, this.plank, this.ruler, this.smallRuler, this.scale.group, this.melon, ...this.apples, this.feather,
+      this.jug.group, ...this.cups.map((c) => c.group), ...this.streams, ...this.markNumbers, this.icon.span, this.icon.foot, this.mum.group, this.kid.palm, this.mum.palm, ...this.names, ...Object.values(this.said), ...this.counts];
     add(...this.things, this.kid.group);
   },
 
@@ -779,18 +831,18 @@ AFRAME.registerComponent('naapkhel', {
 
   /** The three questions in small: a plank with its ruler, the balance, the jug and a cup. `at`: when each comes; `lit`: how much each is lit now. */
   trio(t, at, lit) {
-    const s = 0.46, z = -1.74, up = (i) => 0.035 * lit[i];
+    const s = SMALL, z = -1.74, up = (i) => 0.035 * lit[i];
     const k = at.map((a) => pop(t, a));
     this.plank.position.set(TRIO[0].x, TOP + PLANK.ruler * s + up(0), z);
     put(this.plank, TRIO[0].x, TOP + PLANK.ruler * s + up(0), z, k[0] * s);
-    put(this.ruler, TRIO[0].x, TOP + up(0), z, k[0] * s);
-    put(sc0(this), TRIO[1].x, TOP + up(1), z, k[1] * 0.56);
+    put(this.smallRuler, TRIO[0].x, TOP + up(0), z, k[0] * s);
+    put(sc0(this), TRIO[1].x, TOP + up(1), z, k[1] * 0.5);
     this.scale.tip(k[1] * (0.85 + 0.12 * Math.sin(t * 2.2)));
     this.onPan(this.melon, 0, 0, 0, 1, k[1]);
-    this.onPan(this.feather, 1, 0, 0.05, 1, k[1]);
-    this.feather.rotation.set(-0.5, 0, 0.12);
-    put(this.jug.group, TRIO[2].x - 0.02, TOP + up(2), z, k[2] * 0.86);
-    put(this.cups[0].group, TRIO[2].x + 0.27, TOP + up(2), z + 0.06, k[2] * 0.8);
+    this.onPan(this.feather, 1, REST.x, REST.y, 1, k[1]);
+    this.feather.rotation.set(-0.15, 0, REST.turn);
+    put(this.jug.group, TRIO[2].x, TOP + up(2), z, k[2] * 0.8);
+    put(this.cups[0].group, TRIO[2].x + 0.3, TOP + up(2), z + 0.06, k[2] * 0.8);
     this.jug.fill(0.75);
     const best = lit.indexOf(Math.max(...lit));
     this.light(TRIO[best].x * 1.5, 1.15, 1.7, lit[best]);
@@ -803,14 +855,14 @@ AFRAME.registerComponent('naapkhel', {
 
   act_hello(t, cue, { stand: at, watch, wave }) {
     const { kid } = this, a = cue.ask, over = ramp(t, a[0] - 0.9, a[0] - 0.2);
-    at(kid, lerp(-0.05, -1.18, over), lerp(-1.85, -1.95, over));
+    at(kid, lerp(-0.05, ASIDE, over), lerp(-1.85, -1.95, over));
     walk(kid, t, during(t, a[0] - 0.9, a[0] - 0.2, 0.15), -1);
     wave(kid, 0, during(t, 0.25, a[0] - 1.0, 0.3));
     if (t < 1.3) look(kid, 'happy', 'laugh');
     const lit = a.map((s, i) => during(t, s, (a[i + 1] ?? s + 1.6) + 0.1, 0.25));
     this.trio(t, a, lit);
     const now = a.findLastIndex((s) => t > s);
-    if (now >= 0) { watch(kid, TRIO[now].x, 1.0); reach(kid, 1, TRIO[0].x - 0.3, 1.25, -1.75, ramp(t, a[0], a[0] + 0.4)); }
+    if (now >= 0) { watch(kid, TRIO[now].x, 1.0); reach(kid, 1, ASIDE + 0.42, 1.22, -1.75, ramp(t, a[0], a[0] + 0.4)); }
     [this.said.long, this.said.weight, this.said.much].forEach((w, i) => put(w, TRIO[i].x, 1.43, -1.8, pop(t, a[i] + 0.2)));
   },
 
@@ -838,7 +890,7 @@ AFRAME.registerComponent('naapkhel', {
     if (t < c[0] - 0.3) watch(kid, lerp(kid.group.position.x, hx, shown), 1.5); else watch(kid, x, 1.0);
     this.pink.forEach((m, i) => showMark(m, pop(t, c[i], 0.25), during(t, c[i], c[i] + 0.35, 0.12) + during(t, cue.told, cue.told + 0.9, 0.2)));
     cheer(kid, cue.told + 0.2);
-    put(this.said.five, 0.2, 2.12, -2.1, pop(t, cue.told));
+    put(this.said.five, -0.2, 1.3, -1.95, pop(t, cue.told));
   },
 
   act_steps(t, cue, { stand: at, watch, cheer }) {
@@ -913,7 +965,7 @@ AFRAME.registerComponent('naapkhel', {
       watch(kid, lerp(0.8, 0.1, slide), 1.0); watch(mum, 0, 1.0);
     }
     if (t > metre) { look(kid, 'happy', 'laugh'); look(mum, 'happy', 'smile'); this.light(0, 1.3, 2.3, ramp(t, metre, metre + 0.4)); }
-    put(this.said.metre, 0.13, 1.5, -1.8, pop(t, metre));
+    put(this.said.metre, 0.095, 1.5, -1.8, pop(t, metre));
   },
 
   act_balance(t, cue, { stand: at, watch }) {
@@ -921,26 +973,26 @@ AFRAME.registerComponent('naapkhel', {
     put(this.scale.group, SCALE.x, TOP, SCALE.z, 1);
     const tilt = 0.7 * swing(t, down) + 0.3 * swing(t, up);
     this.scale.tip(tilt);
-    at(kid, -1.0, -1.92);
+    at(kid, BESIDE.melon, -1.92);
     // She shows the balance; hugs the melon, which is heavy; and sets it on the pan.
     const have = pop(t, m, 0.4), set = ramp(t, down - 0.75, down - 0.1);
     const sag = 0.035 * Math.sin(t * 9) * during(t, m + 0.4, down - 0.8, 0.2);
     const pan = this.scale.pans[0].position, px = SCALE.x + pan.x, py = TOP + pan.y + 0.008;
-    const hx = -0.76, hy = 1.0 + sag, hz = -1.6;
+    const hx = BESIDE.melon + 0.24, hy = 1.0 + sag, hz = -1.6;
     const x = lerp(hx, px, set), y = lerp(hy, py, set) + 0.12 * Math.sin(Math.PI * set), z = lerp(hz, SCALE.z + 0.035, set);
     put(this.melon, x, y, z, have);
     const hold = ramp(t, m, m + 0.3) * (1 - ramp(t, down, down + 0.35));
     kid.torso.rotation.z = -0.08 * hold; kid.group.rotation.y = 0.5 * hold;
-    if (hold > 0) { reach(kid, 0, x - 0.15, y + 0.1, z + 0.06, hold); reach(kid, 1, x + 0.1, y + 0.03, z + 0.13, hold); } else reach(kid, 1, -0.6, 1.4, -1.85, during(t, 0.3, m - 0.1, 0.3));
+    if (hold > 0) { reach(kid, 0, x - 0.15, y + 0.1, z + 0.06, hold); reach(kid, 1, x + 0.1, y + 0.03, z + 0.13, hold); } else reach(kid, 1, BESIDE.melon + 0.4, 1.4, -1.85, during(t, 0.3, m - 0.1, 0.3));
     watch(kid, t < m ? SCALE.x : t < f ? x : SCALE.x + SCALE.arm, t < m ? 1.6 : t < f ? y + 0.1 : 1.3);
     // The feather rocks down out of the air on to the other pan.
     const fall = clamp01((t - f) / (up - 0.25 - f)), q = this.scale.pans[1].position;
     if (t > f) {
       const free = 1 - smooth(fall * fall);
-      put(this.feather, SCALE.x + q.x + 0.17 * Math.sin((t - f) * 4.2) * free, lerp(2.02, TOP + q.y + 0.055, fall), SCALE.z + 0.06, 1.15 * pop(t, f, 0.3));
-      this.feather.rotation.set(-0.45, 0, 0.12 + 0.5 * Math.cos((t - f) * 4.2) * free);
+      put(this.feather, SCALE.x + q.x + REST.x + 0.17 * Math.sin((t - f) * 4.2) * free, lerp(1.95, TOP + q.y + REST.y, fall), SCALE.z + 0.06, pop(t, f, 0.3));
+      this.feather.rotation.set(-0.15, 0, REST.turn * (1 - free) + 0.5 * Math.cos((t - f) * 4.2) * free);
     }
-    put(this.said.heavy, SCALE.x - SCALE.arm + 0.06, 1.8, SCALE.z, pop(t, down + 0.1));
+    put(this.said.heavy, SCALE.x - SCALE.arm + 0.1, 1.77, SCALE.z, pop(t, down + 0.1));
     put(this.said.light, SCALE.x + SCALE.arm + 0.06, 2.07, SCALE.z, pop(t, up + 0.1));
     if (t > up + 0.5) look(kid, 'happy', 'laugh');
   },
@@ -948,24 +1000,27 @@ AFRAME.registerComponent('naapkhel', {
   act_weigh(t, cue, { stand: at, watch, cheer }) {
     const { kid } = this, c = cue.count;
     put(this.scale.group, SCALE.x, TOP, SCALE.z, 1);
-    const levels = [0.24, 0.24, 0.25, 0.27];
+    // Each apple brings its pan a step down; after the fourth the beam comes slowly level, and is level at the word.
     let tilt = 1;
-    c.forEach((s, i) => { tilt -= levels[i] * (i === 3 ? swing(t, s, 0.9) : ramp(t, s, s + 0.25)); });
+    c.forEach((s, i) => { tilt -= (i === 3 ? 0.1 : 0.22) * ramp(t, s, s + 0.22); });
+    tilt -= 0.24 * ramp(t, c[3] + 0.22, cue.level + 0.1);
+    tilt += 0.05 * Math.sin((t - cue.level - 0.1) * 7) * Math.exp(-(t - cue.level - 0.1) * 2.6) * (t > cue.level + 0.1 ? 1 : 0);
     this.scale.tip(tilt);
     this.onPan(this.melon, 0, 0, hop(t, cue.equal, 0.06, 0.45));
     // The feather blows away; she goes round behind to the apples.
     const blow = ramp(t, 0.2, 1.5), q = this.scale.pans[1].position;
-    if (blow < 1) { put(this.feather, SCALE.x + q.x + blow * 1.1, TOP + q.y + 0.055 + blow * 0.75, SCALE.z + 0.06, 1.15 * (1 - ramp(t, 1.0, 1.5))); this.feather.rotation.set(-0.45, 0, 0.12 + 1.2 * blow); }
+    if (blow < 1) { put(this.feather, SCALE.x + q.x + REST.x + blow * 1.1, TOP + q.y + REST.y + blow * 0.75, SCALE.z + 0.06, 1 - ramp(t, 1.0, 1.5)); this.feather.rotation.set(-0.15, 0, REST.turn + 1.2 * blow); }
     const cross = ramp(t, 0.1, 1.3);
-    at(kid, lerp(-1.0, 1.5, cross), -1.92 - 0.42 * Math.sin(Math.PI * cross));
+    at(kid, lerp(BESIDE.melon, BESIDE.apples, cross), -1.92 - 0.42 * Math.sin(Math.PI * cross));
     walk(kid, t, during(t, 0.1, 1.3, 0.15), 1);
-    const spots = [[-0.085, 0.0], [0.085, 0.0], [0.0, 0.085], [0.0, -0.09]];
     let hand = null;
     this.apples.forEach((a, i) => {
-      const x0 = 0.56 + i * 0.185, y0 = TOP, z0 = -1.63, k = pop(t, 0.9 + i * 0.12);
+      const x0 = 0.58 + i * 0.185, y0 = TOP, z0 = -1.63, k = pop(t, 0.9 + i * 0.12);
       const go = 0.38, u = clamp01((t - (c[i] - go)) / go), e = smooth(u);
-      const [dx, dz] = spots[i], x1 = SCALE.x + q.x + dx, y1 = TOP + q.y + 0.016 + hop(t, cue.equal + 0.15 + i * 0.09, 0.05, 0.4), z1 = SCALE.z + 0.035 + dz;
-      put(a, lerp(x0, x1, e), lerp(y0, y1, e) + 0.2 * Math.sin(Math.PI * e), lerp(z0, z1, e), k);
+      // Side by side, the far one first, so no apple passes over one that lies there.
+      const dx = (i - 1.5) * ROW, x1 = SCALE.x + q.x + dx, y1 = TOP + q.y + (i % 3 ? 0.026 : 0.034) + hop(t, cue.equal + 0.15 + i * 0.09, 0.05, 0.4), z1 = SCALE.z + 0.05;
+      // Up in front of the pan first, then in over its rim: never through it.
+      put(a, lerp(x0, x1, e), lerp(y0, y1, Math.sqrt(e)) + 0.2 * Math.sin(Math.PI * e), lerp(z0, z1, e * e) + 0.3 * Math.sin(Math.PI * Math.sqrt(e)), k);
       if (t > c[i] - go && t < c[i] + 0.12) hand = a.position;
     });
     const busy = during(t, c[0] - 0.5, c[3] + 0.35, 0.25);
@@ -973,73 +1028,78 @@ AFRAME.registerComponent('naapkhel', {
     if (cross >= 1) watch(kid, SCALE.x + SCALE.arm, 1.0);
     // The number of apples, over their pan.
     this.counts.forEach((n, i) => { const until = c[i + 1] ?? cue.equal; if (t >= c[i] && t < until) put(n, SCALE.x + SCALE.arm, 1.93, SCALE.z, pop(t, c[i], 0.22)); });
-    const level = ramp(t, c[3] + 0.45, c[3] + 0.9);
+    const level = ramp(t, cue.level - 0.1, cue.level + 0.3);
     this.scale.wood.emissiveIntensity = level * (0.42 + 0.16 * Math.sin(t * 4));
     this.beamGlow.visible = level > 0; this.beamGlow.position.set(SCALE.x, TOP + SCALE.pivot, SCALE.z - 0.12); this.beamGlow.scale.set(1.75, 0.5, 1); this.beamGlow.material.opacity = 0.75 * level;
-    put(this.said.melon, SCALE.x - SCALE.arm + 0.05, 1.9, SCALE.z, pop(t, cue.equal));
+    put(this.said.melon, SCALE.x - SCALE.arm + 0.08, 1.9, SCALE.z, pop(t, cue.equal));
     put(this.said.apples, SCALE.x + SCALE.arm - 0.04, 1.9, SCALE.z, pop(t, cue.equal + 0.1));
     cheer(kid, cue.level, 0.34);
   },
 
   act_cups(t, cue, { stand: at, watch, cheer }) {
     const { kid } = this, c = cue.count;
-    at(kid, 0, -2.08);
+    // She stands well to the left of the jug, half turned to it; her cups wait on her other side.
+    const free = ramp(t, cue.told - 0.25, cue.told + 0.1);
+    at(kid, JUG.x - 0.72, -1.98);
+    kid.group.rotation.y = 0.6 * ramp(t, cue.fill - 0.2, cue.fill + 0.3) * (1 - free);
     put(this.jug.group, JUG.x, TOP, JUG.z, 1);
     const pour = [0, 1].map((h) => Math.min(0.42, (c[h + 2] - c[h]) * 0.45));
-    const mouth = { y: TOP + JUG.high + 0.075 };
+    const mouth = TOP + JUG.high;
     let level = 0;
     const hands = [null, null];
-    this.streams.forEach((s) => { s.visible = false; });
     this.cups.forEach((one, i) => {
-      const h = i % 2, s = h ? 1 : -1, P = pour[h], x0 = s * (i < 2 ? 0.43 : 0.7), z0 = JUG.z + 0.04;
-      const start = i < 2 ? cue.fill + 0.1 + h * 0.15 : c[i - 2] + P + 0.02, there = i < 2 ? cue.fill + 0.8 : c[i] - 0.06;
-      const a = ramp(t, start, Math.max(start + 0.15, there)), tipIn = ramp(t, c[i] - 0.2, c[i] + 0.02), b = ramp(t, c[i] + P, c[i] + P + 0.38);
+      // Cups 1 and 3 are poured by the near hand (0), 2 and 4 by the far one (1), a little higher and behind.
+      const h = i % 2, P = pour[h], x0 = JUG.x - 1.12 - [2, 3, 0, 1][i] * 0.215, z0 = JUG.z + 0.02;
+      // A hand sets its first cup down before it takes the next one.
+      const rest = Math.min(0.26, (c[h + 2] - c[h]) * 0.2), start = i < 2 ? cue.fill + 0.1 + h * 0.2 : c[i - 2] + P + rest, there = i < 2 ? cue.fill + 0.9 + h * 0.2 : c[i] - 0.06;
+      const a = ramp(t, start, Math.max(start + 0.15, there)), tipIn = ramp(t, c[i] - 0.2, c[i] + 0.02), b = ramp(t, c[i] + P, c[i] + P + (i < 2 ? rest + 0.06 : 0.45));
       const out = tipIn * (1 - ramp(t, c[i] + P, c[i] + P + 0.2)), up = a * (1 - b);
-      const angle = 1.92 * out;
-      // Tipped, the cup's lip is over the jug's mouth; upright it waits beside it.
-      const lx = s * (0.33 - 0.03 * out), ly = mouth.y + 0.1 * out;
+      // Upright it waits just this side of the jug's mouth; tipped, its lip is over the mouth.
+      const lx = JUG.x - 0.3 + 0.03 * out, ly = mouth + 0.03 + h * 0.25 + (0.14 - h * 0.14) * out, lz = JUG.z + (h ? -0.09 : 0.09);
       const g = one.group;
-      put(g, lerp(x0, lx, up), lerp(TOP, ly, up), z0, 1);
-      g.rotation.z = s * angle;
+      put(g, lerp(x0, lx, up), lerp(TOP, ly, up), lerp(z0, lz, up), 1);
+      g.position.z += 0.2 * Math.sin(Math.PI * up); // round in front of her, and below her face
+      g.position.y += 0.16 * Math.sin(Math.PI * clamp01(up / 0.4)) - 0.2 * Math.sin(Math.PI * up) ** 3; // (first up over the other cups)
+      g.rotation.z = -1.92 * out;
       one.water.visible = t < c[i] + P * 0.85;
       const flow = during(t, c[i] - 0.02, c[i] + P, 0.06);
       level += ramp(t, c[i], c[i] + P);
       if (flow > 0.02) {
-        const st = this.streams[h], top = ly - 0.1, x = s * 0.1;
-        st.visible = true; st.position.set(x, top, z0 - 0.02);
+        const st = this.streams[h], top = ly - 0.1, x = JUG.x - 0.08;
+        st.visible = true; st.position.set(x, top, JUG.z + (h ? -0.06 : 0.06));
         st.scale.set(flow, Math.max(0.02, top - (TOP + 0.03 + (level / 4) * JUG.full)), flow);
       }
-      if (t > start && t < c[i] + P + (i > 1 ? 0.4 : 0.05)) hands[h] = { g, s, k: i < 2 ? ramp(t, start, start + 0.3) : 1 };
+      _p.set(-CUP.r * 0.9, CUP.high * 0.45, 0).applyEuler(g.rotation).add(g.position);
+      if (i < 2) { if (t > start) hands[h] = { at: _p.clone(), k: ramp(t, start, start + 0.3) }; }
+      else if (t > start - 0.14) hands[h] = { at: hands[h].at.lerp(_p, ramp(t, start - 0.14, start + 0.02)), k: 1 - ramp(t, c[i] + P + 0.4, c[i] + P + 0.65) };
     });
     hands.forEach((o, h) => {
       if (!o) return;
-      _p.set(0, CUP.high * 0.5, 0).applyEuler(o.g.rotation).add(o.g.position);
-      reach(kid, h, _p.x + o.s * CUP.r * 0.9, _p.y - 0.01, _p.z - 0.05, o.k);
+      reach(kid, h, o.at.x, o.at.y, o.at.z, o.k);
     });
     this.jug.fill(level / 4);
-    this.markNumbers.forEach((n, i) => put(n, JUG.x + JUG.r + 0.075, TOP + this.jug.marks[i] - 0.05, JUG.z + 0.05, pop(t, c[i], 0.25) * (1 + 0.3 * during(t, cue.told + i * 0.06, cue.told + 0.4 + i * 0.06, 0.15))));
-    watch(kid, 0, 1.2);
+    this.markNumbers.forEach((n, i) => put(n, JUG.x - JUG.r - 0.07, TOP + this.jug.marks[i] - 0.05, JUG.z + 0.05, pop(t, c[i], 0.25) * (1 + 0.3 * during(t, cue.told + i * 0.06, cue.told + 0.4 + i * 0.06, 0.15))));
+    watch(kid, JUG.x, 1.25);
     if (t > c[3] + 0.8) cheer(kid, cue.told);
-    this.light(0, 1.2, 1.9, ramp(t, cue.told, cue.told + 0.4));
-    put(this.said.cups, 0.98, 1.72, -2.05, pop(t, cue.told));
+    this.light(JUG.x * 1.55, 1.1, 1.9, ramp(t, cue.told, cue.told + 0.4));
+    put(this.said.cups, 1.36, 1.36, -2.05, pop(t, cue.told));
   },
 
   act_bye(t, cue, { stand: at, watch, cheer }) {
     const { kid } = this, { long, heavy, much, done } = cue;
-    at(kid, -1.18, -1.95);
+    at(kid, ASIDE, -1.95);
     const lit = [during(t, long[0], heavy, 0.25), during(t, heavy, much, 0.25), during(t, much, done, 0.25)];
     if (t > done) lit.fill(ramp(t, done, done + 0.4) * 0.6);
     this.trio(t + 1, [0, 0.1, 0.2], lit);
     // Spans, steps and a ruler: a hand, a foot, the ruler, each as it is said.
-    const x = TRIO[0].x, y = TOP + (PLANK.high + PLANK.ruler) * 0.46;
-    put(this.icon.hand, x - 0.19, y + 0.27, -1.72, pop(t, long[0]) * 0.95);
-    put(this.icon.foot, x + 0.1, y + 0.18, -1.72, pop(t, long[1]) * 0.95);
-    this.icon.foot.rotation.set(0, 0, HALF - 0.12);
-    const rule = hop(t, long[2], 0.05, 0.5);
-    this.ruler.position.y += rule; this.plank.position.y += rule;
+    // A block one hand span long and two shoe prints stand on the plank, clear of each other and of the girl.
+    const x = TRIO[0].x, y = TOP + (PLANK.high + PLANK.ruler) * SMALL, rule = hop(t, long[2], 0.05, 0.5), up = this.plank.position.y - (TOP + PLANK.ruler * SMALL) + rule;
+    put(this.icon.span, x - 0.09, y + up, -1.72, pop(t, long[0]));
+    put(this.icon.foot, x + 0.33, y + up + 0.006, -1.72, pop(t, long[1]) * 0.95);
+    this.smallRuler.position.y += rule; this.plank.position.y += rule;
     [this.said.long, this.said.weight, this.said.much].forEach((w, i) => put(w, TRIO[i].x, 1.43, -1.8, pop(t, [long[2] + 0.4, heavy + 0.5, much + 0.5][i])));
     const now = t < heavy ? 0 : t < much ? 1 : 2;
-    if (t < done) { watch(kid, TRIO[now].x, 1.0); reach(kid, 1, -0.66, 1.25, -1.75, ramp(t, 0.1, 0.4)); }
+    if (t < done) { watch(kid, TRIO[now].x, 1.0); reach(kid, 1, ASIDE + 0.42, 1.22, -1.75, ramp(t, 0.1, 0.4)); }
     cheer(kid, done);
   },
 
