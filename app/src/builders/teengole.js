@@ -8,16 +8,18 @@
  *
  *    1  hello   the three float in as each is named, and wave
  *    2  Sun     alone and big; at "ball of fire" its flames leap
- *    3  light   the Sun's light reaches the dark Earth; at "heat" all goes rosy
+ *    3  light   the Sun's light reaches the dark Earth, its face to us; at "heat" all goes rosy
  *    4  Earth   big; a small house and a waving child pop up on it
- *    5  India   the Earth turns until India faces us; the place glows
+ *    5  India   the Earth comes close, India to the front, glowing; the child
+ *               steps aside onto the sea and points to it
  *    6  spins   two slow turns and on, west to east, the child riding round
  *    7  day     India comes round into the Sun's light
  *    8  night   and on into the dark: the window lights, stars twinkle
- *    9  Moon    big; then small, round the Earth, before it and behind it
+ *    9  Moon    by itself, big; then small, round the Earth, under its chin
+ *               and behind it, ending at its side
  *   10  shines  dull and grey, until the Sun wakes and its light comes over
- *   11-13       where the Moon is that night, and, big, how the child sees it:
- *               full, half, new
+ *   11-13       the child on the Earth's dark side, and the one Moon in her sky:
+ *               all of it, half of it, and then none, only stars
  *   14  end     each does its part as it is said; then all three in a row
  *
  * WHERE THINGS ARE is given as they are seen: pixels on the flat 1280x720
@@ -75,110 +77,132 @@ const INDIA = { lon: 79, lat: 22 };
 const HOME = { lon: 79, lat: 30 };
 const PITCH = 24, LEAN = -20;
 
-/** The Moon's round: about the Earth's middle, seen from a little above. */
-const ORBIT = { x: 588, y: 300, wide: 165, deep: 0.55, tip: 15, size: 66 };
-/** Steps 11 to 13: the small Earth, and the small Moon's round about it. */
-const NIGHTS = { x: 535, y: 350, size: 164, wide: 142, moon: 56 };
-const BIG = { x: 900, y: 188, size: 240 };
+/** Step 5: the child steps aside onto the sea, so all of India is seen. */
+const SEA = { lon: 60, lat: -2 };
+/** Step 4: the child and the house stand higher up, clear of the Earth's eyes. */
+const HILL = { lon: 84, lat: 50 };
+
+/** How big the Moon is, in pixels, beside the Earth. In the child's sky (steps 11 to 13, `SKY`) it is the thing taught, and bigger. */
+const MOON = 110;
+/** The Moon's round: about the Earth's middle, seen from above enough to pass under the Earth's chin in front, and over its head behind. */
+const ORBIT = { x: 594, y: 280, wide: 195, deep: 0.64, drop: 1, size: MOON };
+/** Steps 11 to 13: the Earth with the child on it, and the Moon in her sky. */
+const NIGHTS = { x: 490, y: 385, size: 240 };
+const SKY = { x: 895, y: 178, size: 172 };
+
+/*
+ * HOW BIG: whenever two of them are seen together the Sun is the biggest, at
+ * least half as wide again as the Earth, and the Moon is the smallest. (A big
+ * ball looks a little bigger than its number here: we see round its sides.)
+ */
 
 /** Which way the Sun's light comes from: the child's left, a touch from the front. */
 const LEFT = new THREE.Vector3(-1, 0.06, 0.1).normalize();
+/** In step 3 it comes more from the front, so that the Earth's face is in it. */
+const AHEAD = new THREE.Vector3(-0.62, 0.2, 0.8).normalize();
 
 /* --------------------------------------------------------------- score -- */
 
 /** Before step 1. */
+const ROW = { sun: [330, 240], moon: [625, MOON], earth: [890, 156], y: 240 };
 const START = {
-  sx: 350, sy: -190, sd: 200, ex: 930, ey: -190, ed: 200, mx: 640, my: -190, md: 158, mz: AWAY,
+  sx: ROW.sun[0], sy: -220, sd: ROW.sun[1], ex: ROW.earth[0], ey: -190, ed: ROW.earth[1], mx: ROW.moon[0], my: -190, md: ROW.moon[1], mz: AWAY,
   on: 1, flame: 0.22, glow: 0.55, turn: 215,
-  power: 1, all: 1, warm: 0, eface: 1, mpower: 1, mall: 1, mp: 90, mface: 1, mdeep: 0,
-  orb: 0, oa: 0, child: 0, big: 1, house: 0, window: 0, mark: 0, beam: 0, heat: 0,
-  watch: 0, small: 0, sa: 0, hands: 0,
+  power: 1, all: 1, warm: 0, ahead: 0, eface: 1, mpower: 1, mall: 1, mp: 90, mface: 1, gone: 0,
+  orb: 0, oa: 0, child: 0, big: 1, house: 0, side: 1, sea: 0, hill: 1, window: 0, mark: 0, beam: 0, heat: 0,
+  watch: 0, hands: 0,
 };
 
 /** Each step's tweens: [channel, to, at, long, ease]. `c` is when its words are spoken. */
 const SCORE = [
   (c) => [
-    ['sy', 245, c.sun - 0.5, 0.9, 'bounce'], ['my', 245, c.moon - 0.45, 0.9, 'bounce'], ['ey', 245, c.earth - 0.4, 0.9, 'bounce'],
+    ['sy', ROW.y, c.sun - 0.5, 0.9, 'bounce'], ['my', ROW.y, c.moon - 0.45, 0.9, 'bounce'], ['ey', ROW.y, c.earth - 0.4, 0.9, 'bounce'],
     ['turn', 150, 0, 8.5, 'even'], ['hands', 1, 0, 0.01],
   ],
   (c) => [
     ['hands', 0, 0, 0.3], ['md', 0, 0, 0.5], ['ed', 0, 0, 0.5],
-    ['sx', 560, 0.05, 0.8], ['sy', 290, 0.05, 0.8], ['sd', 300, 0.05, 0.8],
-    ['flame', 0.52, c.fire - 0.2, 0.5], ['glow', 0.95, c.fire - 0.2, 0.6], ['flame', 0.4, c.fire + 2.2, 1],
+    ['sx', 545, 0.05, 0.8], ['sy', 290, 0.05, 0.8], ['sd', 325, 0.05, 0.8],
+    ['flame', 0.4, c.fire - 0.2, 0.5], ['glow', 0.95, c.fire - 0.2, 0.6], ['flame', 0.32, c.fire + 2.2, 1],
   ],
   (c) => [
-    ['ex', 1180, 0, 0.01], ['ey', 300, 0, 0.01], ['all', 0, 0, 0.01], ['power', 0, 0, 0.01],
-    ['sx', 330, 0, 0.8], ['sd', 210, 0, 0.8], ['flame', 0.24, 0, 0.6], ['glow', 0.45, 0, 0.6],
-    ['ed', 200, 0.05, 0.5], ['ex', 690, 0.05, 0.9],
-    ['beam', 1, c.light - 0.15, 0.6], ['glow', 0.9, c.light - 0.15, 0.6], ['power', 1, c.light + 0.15, 0.6],
+    ['ex', 1180, 0, 0.01], ['ey', 280, 0, 0.01], ['all', 0, 0, 0.01], ['power', 0, 0, 0.01], ['ahead', 1, 0, 0.01],
+    ['sx', 285, 0, 0.8], ['sy', 265, 0, 0.8], ['sd', 280, 0, 0.8], ['flame', 0.22, 0, 0.6], ['glow', 0.45, 0, 0.6],
+    ['ed', 180, 0.05, 0.5], ['ex', 690, 0.05, 0.9],
+    ['beam', 1, c.light - 0.15, 0.6], ['glow', 0.8, c.light - 0.15, 0.6], ['power', 1, c.light + 0.15, 0.6],
     ['heat', 1, c.heat - 0.05, 0.7], ['warm', 1, c.heat + 0.1, 0.7],
     ['turn', 131, 0, 7, 'even'],
   ],
   (c) => [
-    ['beam', 0, 0, 0.3], ['heat', 0, 0, 0.4], ['warm', 0, 0, 0.5], ['all', 1, 0, 0.6],
-    ['sx', -60, 0, 0.7], ['sd', 0, 0.3, 0.5],
-    ['ex', 560, 0, 0.9], ['ey', 305, 0, 0.9], ['ed', 340, 0, 0.9],
+    ['beam', 0, 0, 0.3], ['heat', 0, 0, 0.4], ['warm', 0, 0, 0.5], ['all', 1, 0, 0.6], ['ahead', 0, 0.7, 0.01],
+    ['sx', -330, 0, 0.8], ['glow', 0, 0, 0.7], ['sd', 0, 0.8, 0.01],
+    ['ex', 555, 0, 0.9], ['ey', 325, 0, 0.9], ['ed', 300, 0, 0.9], ['turn', 112, 0, 1.2],
     ['big', 1.25, 0, 0.01], ['house', 1, c.live - 0.1, 0.55, 'bounce'], ['child', 1, c.live + 0.25, 0.55, 'bounce'],
   ],
   (c) => [
-    ['eface', 0, 0, 0.4], ['turn', 106, 0.05, c.india + 0.45], ['big', 1, 0.05, c.india + 0.45], ['house', 0, 0, 0.5],
+    ['eface', 0, 0, 0.4], ['turn', 90, 0.05, c.india + 0.45], ['big', 0.8, 0.05, c.india + 0.45], ['house', 0, 0, 0.4], ['side', -1, 0.5, 0.01],
+    ['ex', 545, 0.05, c.india + 0.45], ['ey', 302, 0.05, c.india + 0.45], ['ed', 450, 0.05, c.india + 0.45], ['sea', 1, 0.05, c.india + 0.45], ['hill', 0, 0.05, 0.9],
     ['mark', 0.6, c.india - 0.1, 0.5], ['mark', 1, c.ours - 0.1, 0.4],
   ],
   (c) => [
-    ['ex', 610, 0, 0.9], ['ey', 290, 0, 0.9], ['ed', 312, 0, 0.9], ['mark', 0.7, 0, 0.5], ['house', 1, 0, 0.6],
-    ['sy', 285, 0, 0.01], ['sx', 318, 0.02, 1], ['sd', 132, 0.02, 0.9], ['all', 0, 0.1, 0.9], ['glow', 0.7, 0, 0.5],
-    ['turn', 90 - 720 - 125, c.spin - 0.25, 9.3 - c.spin, 'glide'],
+    ['ex', 638, 0, 0.9], ['ey', 290, 0, 0.9], ['ed', 258, 0, 0.9], ['mark', 0.7, 0, 0.5], ['house', 1, 0.2, 0.7], ['big', 1.25, 0, 0.9], ['sea', 0, 0, 0.9],
+    ['sx', -330, 0, 0.01], ['sy', 290, 0, 0.01], ['sd', 392, 0, 0.01], ['sx', 178, 0.02, 1], ['flame', 0.2, 0, 0.01], ['all', 0, 0.1, 0.9], ['glow', 0.5, 0, 0.5],
+    ['turn', 100 - 720, c.spin - 0.25, 9.3 - c.spin, 'glide'],
   ],
   (c) => [
-    ['turn', -944, 0.1, c.faces + 1.0], ['glow', 1, c.faces, 0.6], ['beam', 0.75, c.faces - 0.1, 0.7],
+    ['turn', 134 - 1080, 0.1, c.day + 0.1, 'glide'], ['glow', 0.75, c.faces, 0.6], ['beam', 0.75, c.faces - 0.1, 0.7],
   ],
   (c) => [
-    ['glow', 0.7, 0, 0.6], ['beam', 0, 0, 0.6],
-    ['turn', -1010, 0.25, c.away + 0.9], ['window', 1, c.night - 0.1, 0.35], ['mark', 0.35, 0.5, 1],
+    ['glow', 0.5, 0, 0.6], ['beam', 0, 0, 0.6],
+    ['turn', 74 - 1080, 0.25, c.away + 0.9], ['window', 1, c.night - 0.1, 0.35], ['mark', 0.35, 0.5, 1],
   ],
   (c) => [
-    ['child', 0, 0, 0.4], ['house', 0, 0, 0.4], ['mark', 0, 0, 0.4], ['window', 0, 0, 0.3], ['eface', 1, 0.2, 0.8],
-    ['sx', 300, 0, 0.9], ['sy', 300, 0, 0.9], ['sd', 110, 0, 0.9], ['ex', ORBIT.x, 0, 0.9], ['ey', ORBIT.y, 0, 0.9], ['ed', 210, 0, 0.9],
+    // The Moon by itself, big; then the Earth and the Sun come back, and it is the smallest of the three.
+    ['child', 0, 0, 0.4], ['house', 0, 0, 0.4], ['mark', 0, 0, 0.4], ['window', 0, 0, 0.3], ['eface', 1, 0.6, 0.01],
+    ['sx', -330, 0, 0.7], ['glow', 0, 0, 0.6], ['glow', 0.5, c.goes - 0.3, 0.8], ['ed', 0, 0, 0.55],
+    ['ex', ORBIT.x, 0.6, 0.01], ['ey', ORBIT.y, 0.6, 0.01], ['sy', ORBIT.y, 0.75, 0.01], ['sd', 292, 0.75, 0.01],
     ['mx', 1130, 0, 0.01], ['my', 60, 0, 0.01], ['mz', 3.2, 0, 0.01], ['mall', 1, 0, 0.01], ['mp', 90, 0, 0.01],
-    ['mx', 600, 0.02, 0.9], ['my', 285, 0.02, 0.9], ['md', 310, 0.02, 0.9],
-    ['orb', 1, c.goes - 0.2, 1.1], ['mall', 0.12, c.goes - 0.2, 1.1],
-    ['oa', 270, 0, 0.01], ['oa', 990, c.goes + 0.1, 10 - c.goes, 'glide'],
-    ['turn', -1010 - 170, 0, 10.4, 'even'],
+    ['mx', 590, 0.02, 0.9], ['my', 290, 0.02, 0.9], ['md', 240, 0.02, 0.9],
+    ['orb', 1, c.goes - 0.45, 0.9], ['mall', 0.12, c.goes - 0.2, 1.1], ['ed', 184, c.goes - 0.15, 0.7], ['sx', 145, c.goes - 0.3, 0.9],
+    ['oa', 310, 0, 0.01], ['oa', 1080, c.goes + 0.3, 9.6 - c.goes, 'glide'],
+    ['turn', 74 - 1080 - 170, 0, 10.4, 'even'],
   ],
   (c) => [
-    ['ed', 0, 0, 0.6], ['orb', 0, 0, 0.9], ['mz', AWAY, 0, 0.01], ['mx', 640, 0, 0.01], ['my', 290, 0, 0.01], ['md', 270, 0, 0.9],
-    ['sx', 320, 0, 0.9], ['sy', 290, 0, 0.9], ['sd', 155, 0, 0.9],
+    ['ed', 0, 0, 0.6], ['orb', 0, 0, 0.9], ['mz', AWAY, 0, 0.01], ['mx', 690, 0, 0.01], ['my', 290, 0, 0.01], ['md', 210, 0, 0.9],
+    ['sx', 260, 0, 0.9], ['sy', 290, 0, 0.9], ['sd', 330, 0, 0.9],
     ['on', 0, 0.1, 0.8], ['glow', 0.12, 0.1, 0.8], ['flame', 0.1, 0.1, 0.8],
     ['mall', 0, 0, 0.8], ['mpower', 0, c.none - 0.4, 0.8],
-    ['on', 1, c.light - 0.3, 0.5], ['glow', 1, c.light - 0.3, 0.6], ['flame', 0.26, c.light - 0.3, 0.6],
+    ['on', 1, c.light - 0.3, 0.5], ['glow', 0.75, c.light - 0.3, 0.6], ['flame', 0.22, c.light - 0.3, 0.6],
     ['beam', 1, c.light - 0.05, 0.8], ['mpower', 1, c.shine - 0.5, 0.7],
   ],
   (c) => [
-    ['beam', 0, 0, 0.4], ['glow', 0.6, 0, 0.6],
-    ['sx', 285, 0, 0.9], ['sy', 350, 0, 0.9], ['sd', 90, 0, 0.9],
+    // The Sun at the left edge, the child on the Earth's dark side, and the one Moon in her sky, as she sees it.
+    ['beam', 0, 0, 0.4], ['glow', 0.45, 0, 0.6],
+    ['sx', 95, 0, 0.9], ['sy', 350, 0, 0.9], ['sd', 360, 0, 0.9],
     ['ex', NIGHTS.x, 0, 0.01], ['ey', NIGHTS.y, 0, 0.01], ['eface', 0, 0, 0.01], ['turn', -1240, 0, 0.01],
     ['ed', NIGHTS.size, 0.25, 0.7],
-    ['mx', BIG.x, 0.05, 0.9], ['my', BIG.y, 0.05, 0.9], ['md', BIG.size, 0.05, 0.9],
-    ['sa', 0, 0, 0.01], ['small', 1, 0.6, 0.5], ['watch', 1, 0.7, 0.5, 'bounce'],
+    ['mx', SKY.x, 0.05, 0.9], ['my', SKY.y, 0.05, 0.9], ['md', SKY.size, 0.05, 0.9],
+    ['watch', 1, 0.7, 0.5, 'bounce'],
     ['mp', 0, c.see - 0.5, 1],
   ],
   (c) => [
-    ['sa', 90, 0.2, c.half], ['mp', 90, 0.2, c.half], ['mdeep', 0.6, 0.2, c.half],
+    ['gone', 0.93, 0.1, 0.5], ['mp', 90, 0.2, c.half],
   ],
   (c) => [
-    ['sa', 180, 0.2, c.none], ['mp', 180, 0.2, c.none], ['mdeep', 1, 0.2, c.none], ['mface', 0, 0.2 + c.none * 0.3, c.none * 0.7],
+    ['gone', 1, 0, 0.5], ['mp', 180, 0.2, c.none - 0.1],
   ],
   (c) => [
-    ['watch', 0, 0, 0.35], ['small', 0, 0, 0.35], ['mface', 1, 0.1, 0.8], ['mdeep', 0, 0, 0.6], ['mp', 90, 0, 0.8], ['eface', 1, 0.2, 0.6],
-    ['oa', -40, 0, 0.01], ['orb', 1, 0, 1], ['ex', ORBIT.x, 0, 0.9], ['ey', ORBIT.y, 0, 0.9], ['ed', 210, 0, 0.9],
-    ['sy', 300, 0, 0.9], ['sd', 112, 0, 0.9], ['glow', 0.4, 0, 0.5],
-    ['glow', 1.1, c.light - 0.2, 0.5], ['flame', 0.5, c.light - 0.2, 0.5], ['beam', 0.9, c.light - 0.1, 0.7],
-    ['beam', 0, c.spin - 0.2, 0.6], ['glow', 0.6, c.spin, 0.6], ['flame', 0.26, c.spin, 0.6],
-    ['turn', -1240 - 640, c.spin - 0.2, 11.8 - c.spin, 'glide'],
-    ['oa', 320, c.goes - 0.15, c.done - c.goes + 0.45],
-    ['sx', 350, c.done + 0.25, 1], ['sy', 245, c.done + 0.25, 1], ['sd', 200, c.done + 0.25, 1],
-    ['ex', 930, c.done + 0.25, 1], ['ey', 245, c.done + 0.25, 1], ['ed', 200, c.done + 0.25, 1],
-    ['mx', 640, c.done, 0.01], ['my', 245, c.done, 0.01], ['md', 158, c.done, 0.01], ['orb', 0, c.done + 0.4, 1], ['all', 1, c.done + 0.3, 1], ['mall', 1, c.done + 0.3, 1],
+    ['watch', 0, 0, 0.35], ['gone', 0, 0.75, 0.5], ['mp', 90, 0.7, 0.5], ['eface', 1, 0.2, 0.6],
+    ['oa', -150, 0, 0.01], ['orb', 1, 0, 0.01], ['ex', ORBIT.x, 0, 0.9], ['ey', ORBIT.y, 0, 0.9], ['ed', 184, 0, 0.9],
+    ['sx', 145, 0, 0.9], ['sy', ORBIT.y, 0, 0.9], ['sd', 292, 0, 0.9], ['glow', 0.35, 0, 0.5],
+    ['glow', 0.95, c.light - 0.2, 0.5], ['flame', 0.36, c.light - 0.2, 0.5], ['beam', 0.9, c.light - 0.1, 0.7],
+    ['beam', 0, c.spin - 0.2, 0.6], ['glow', 0.55, c.spin, 0.6], ['flame', 0.22, c.spin, 0.6],
+    // It ends with India to the front.
+    ['turn', -1240 - 820, c.spin - 0.2, 11.8 - c.spin, 'glide'],
+    // Once round, ending on the left: so that the Earth, going to its place on the right, does not cross it.
+    ['oa', 185, c.goes - 0.15, c.done - c.goes + 0.35],
+    ['sx', ROW.sun[0], c.done + 0.25, 1], ['sy', ROW.y, c.done + 0.25, 1], ['sd', ROW.sun[1], c.done + 0.25, 1],
+    ['ex', ROW.earth[0], c.done + 0.25, 1], ['ey', ROW.y, c.done + 0.25, 1], ['ed', ROW.earth[1], c.done + 0.25, 1],
+    ['mx', ROW.moon[0], c.done, 0.01], ['my', ROW.y, c.done, 0.01], ['md', ROW.moon[1], c.done, 0.01], ['orb', 0, c.done + 0.4, 1], ['all', 1, c.done + 0.3, 1], ['mall', 1, c.done + 0.3, 1],
     ['hands', 1, c.done + 1, 0.4],
   ],
 ];
@@ -233,7 +257,7 @@ const EARTH_FRAGMENT = `
 const CRATERS = [[-0.52, 0.56, 0.2], [0.12, 0.74, 0.13], [0.6, 0.5, 0.15], [-0.84, 0.08, 0.13], [0.86, -0.02, 0.15], [-0.5, -0.66, 0.17], [0.42, -0.72, 0.21], [-0.02, -0.86, 0.1], [0.34, 0.42, 0.07], [-0.72, -0.36, 0.08], [-0.16, 0.48, 0.075]]
   .map(([x, y, r]) => new THREE.Vector4(x, y, Math.sqrt(Math.max(0, 1 - x * x - y * y)), r));
 const MOON_FRAGMENT = `
-  uniform vec3 uSun; uniform float uPower, uAll, uDeep; uniform vec4 uCrater[${CRATERS.length}];
+  uniform vec3 uSun; uniform float uPower, uAll, uGone; uniform vec4 uCrater[${CRATERS.length}];
   void main() {
     vec3 n = normalize(vFace);
     vec3 col = vec3(0.72, 0.73, 0.80);
@@ -245,13 +269,14 @@ const MOON_FRAGMENT = `
     }
     float form = 0.80 + 0.32 * max(dot(n, normalize(vec3(-0.35, 0.55, 0.75))), 0.0);
     float day = mix(smoothstep(-0.05, 0.11, dot(n, uSun)) * uPower, 1.0, uAll);
-    float rim = pow(1.0 - max(n.z, 0.0), mix(3.0, 4.5, uDeep));
-    vec3 dark = mix(col * vec3(0.17, 0.18, 0.225), vec3(0.004, 0.008, 0.046) + col * 0.003, uDeep);
+    float rim = pow(1.0 - max(n.z, 0.0), 3.0);
+    vec3 dark = col * vec3(0.17, 0.18, 0.225);
     vec3 c = mix(dark, col * form * vec3(1.08, 1.05, 0.98), day);
-    c += rim * vec3(0.5, 0.6, 0.95) * mix(0.10, 0.42, uDeep) * (1.0 - day);
+    c += rim * vec3(0.5, 0.6, 0.95) * 0.10 * (1.0 - day);
     vec4 f = look(n);
-    c = mix(c, f.rgb * mix(0.22, 1.0, day), f.a * mix(1.0, 0.45, uDeep * (1.0 - day)));
-    gl_FragColor = vec4(c, 1.0);${TAIL}  }`;
+    c = mix(c, f.rgb * mix(0.22, 1.0, day), f.a);
+    // uGone: the part the Sun does not light melts into the page.
+    gl_FragColor = vec4(c, mix(1.0, day, uGone));${TAIL}  }`;
 
 const SUN_FRAGMENT = `
   uniform float uTime, uOn; ${NOISE}
@@ -285,9 +310,9 @@ const FLAME_FRAGMENT = `
 
 /** The Sun's light, reaching from it to a ball: soft at its sides, brightest at the Sun. `uGo` is how far it has come. */
 const BEAM_FRAGMENT = `
-  varying vec2 vUv; uniform float uGo, uTime, uFrom; uniform vec3 uColor; uniform float uStrong;
+  varying vec2 vUv; uniform float uGo, uTime, uFrom, uTo; uniform vec3 uColor; uniform float uStrong;
   void main() {
-    float half_ = mix(uFrom, 1.0, vUv.x), y = abs(vUv.y - 0.5) * 2.0 / half_;
+    float half_ = mix(uFrom, uTo, vUv.x), y = abs(vUv.y - 0.5) * 2.0 / half_;
     float side = 1.0 - smoothstep(0.0, 1.0, y);
     float come = 1.0 - smoothstep(uGo * 1.25 - 0.25, uGo * 1.25, vUv.x);
     float flow = 0.9 + 0.1 * sin(vUv.x * 14.0 - uTime * 5.0);
@@ -444,8 +469,11 @@ function smallHouse(material) {
   return { group, pane, glow };
 }
 
-/** A round mitten, its thumb up. */
-const mitten = (color, side, material) => solid([ball(0.5, 0, 0, 0, color, { sz: 0.55, sy: 1.12 }), ball(0.21, -side * 0.46, 0.05, 0.02, color, { sz: 0.7, sy: 1.35, rz: side * 0.7 })], material);
+/** A short arm and a round mitten at its end, reaching out along x from the ball's edge; its thumb towards the head. */
+const reach = (color, side, long, material) => solid([
+  { geometry: new THREE.CapsuleGeometry(0.055, long, 3, 10), matrix: place(long / 2, 0, 0, { rz: Math.PI / 2 }), color, shade: [0.84, 0.96] },
+  ball(0.15, long + 0.1, 0, 0.02, color, { sz: 0.6, sx: 1.1 }), ball(0.062, long + 0.05, side * 0.14, 0.03, color, { sz: 0.7, sy: 1.35 }),
+], material);
 
 /* ---------------------------------------------------------------- words -- */
 
@@ -536,10 +564,7 @@ AFRAME.registerComponent('teengole', {
     map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
     this.sun = body(ballMaterial({ uTime: { value: 0 }, uOn: { value: 1 } }, SUN_FRAGMENT));
     this.earth = body(ballMaterial({ uMap: { value: map }, uPower: { value: 1 }, uAll: { value: 1 }, uWarm: { value: 0 } }, EARTH_FRAGMENT));
-    const moonly = () => ({ uPower: { value: 1 }, uAll: { value: 0 }, uDeep: { value: 0 }, uCrater: { value: CRATERS } });
-    this.moon = body(ballMaterial(moonly(), MOON_FRAGMENT));
-    this.small = body(ballMaterial(moonly(), MOON_FRAGMENT));
-    this.small.u.uFace.value = 0;
+    this.moon = body(ballMaterial({ uPower: { value: 1 }, uAll: { value: 0 }, uGone: { value: 0 }, uCrater: { value: CRATERS } }, MOON_FRAGMENT));
 
     // The Sun's flames and glow.
     this.flames = quiet(new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.ShaderMaterial({
@@ -553,7 +578,7 @@ AFRAME.registerComponent('teengole', {
     this.moonGlow = light('#aebcff', -3);
     this.rose = light('#ff5a4a', -4);
     this.beam = quiet(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
-      uniforms: { uGo: { value: 0 }, uTime: { value: 0 }, uFrom: { value: 0.5 }, uStrong: { value: 1 }, uColor: { value: new THREE.Color() } },
+      uniforms: { uGo: { value: 0 }, uTime: { value: 0 }, uFrom: { value: 0.5 }, uTo: { value: 1 }, uStrong: { value: 1 }, uColor: { value: new THREE.Color() } },
       vertexShader: CARD_VERTEX, fragmentShader: BEAM_FRAGMENT, transparent: true, depthWrite: false, toneMapped: false,
     })));
     this.beam.renderOrder = -2;
@@ -572,11 +597,11 @@ AFRAME.registerComponent('teengole', {
     this.mark.renderOrder = 1;
     this.child = smallChild(home);
     this.house = smallHouse(home);
-    this.home = outward(HOME);
+    this.home = outward(HOME); this.sea = outward(SEA); this.hill = outward(HILL);
     this.earth.group.add(this.mark, this.child.group, this.house.group);
 
-    this.hands = [[this.sun, '#ffa51f'], [this.moon, '#c9ccd9'], [this.earth, '#2f9df0']].map(([who, color]) => [-1, 1].map((side) => {
-      const h = mitten(color, side, hand); who.group.add(h); return h;
+    this.hands = [[this.sun, '#ffa51f', 0.4], [this.moon, '#c9ccd9', 0.24], [this.earth, '#2f9df0', 0.24]].map(([who, color, long]) => [-1, 1].map((side) => {
+      const h = reach(color, side, long, hand); who.group.add(h); h.userData.who = who; return h;
     }));
 
     this.nameplates = [];
@@ -592,7 +617,8 @@ AFRAME.registerComponent('teengole', {
       const round = chance() * TAU, up = (chance() * 1.35 - 0.45);
       at.set(Math.sin(round) * Math.cos(up), Math.sin(up), -Math.cos(round) * Math.cos(up)).multiplyScalar(36);
       const px = 640 + (FOCAL * at.x) / -at.z, py = 360 - (FOCAL * at.y) / -at.z;
-      if (at.z < 0 && px > 770 && px < 1080 && py > 290 && py < 450) continue;
+      // None where a name will stand: a star beside a letter reads as a full stop.
+      if (at.z < 0 && ((px > 720 && px < 1100 && py > 180 && py < 450) || (px > 190 && px < 1010 && py > 395 && py < 545))) continue;
       const matrix = new THREE.Matrix4().lookAt(new THREE.Vector3(), at, new THREE.Vector3(0, 1, 0));
       matrix.setPosition(at.x, at.y + EYE, at.z);
       parts.push({ geometry: new THREE.CircleGeometry(0.075 + chance() * 0.085, 8), matrix, color: chance() > 0.3 ? '#8fa0e6' : '#cdbf96' });
@@ -600,10 +626,11 @@ AFRAME.registerComponent('teengole', {
     this.stars = quiet(new THREE.Mesh(mergeParts(parts), new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, fog: false, toneMapped: false, depthWrite: false })));
     this.stars.renderOrder = -8;
     root.add(this.stars);
-    this.twinkles = [[722, 118, 30], [786, 172, 40], [812, 262, 26], [666, 76, 22], [792, 462, 34], [730, 500, 24], [862, 214, 22]].map(([x, y, size]) => {
+    this.twinkles = [[776, 142, 30], [836, 190, 40], [850, 268, 26], [712, 118, 22], [812, 448, 34], [745, 482, 24], [908, 236, 22],
+      [790, 120, 30, true], [872, 72, 24, true], [968, 108, 36, true], [1010, 205, 24, true], [905, 176, 26, true], [815, 226, 34, true]].map(([x, y, size, late]) => {
       const s = quiet(new THREE.Sprite(new THREE.SpriteMaterial({ map: glint(), color: '#fff3b8', transparent: true, depthWrite: false, toneMapped: false, fog: false })));
       spot(x, y, 5.6, s.position);
-      s.userData.size = metres(size, 5.6);
+      s.userData.size = metres(size, 5.6); s.userData.late = late;
       root.add(s);
       return s;
     });
@@ -675,20 +702,18 @@ AFRAME.registerComponent('teengole', {
     set(this.sun, v.sx, v.sy, v.sd, AWAY, bob(0) + jump(0), 0.03 * Math.sin(t * 1.1));
     set(this.earth, v.ex, v.ey, v.ed, AWAY, (step > 3 && step < 9 ? 0 : bob(2)) + jump(2));
     // The Moon: at a place of its own, or on its round.
-    const oa = v.oa * DEG, back = Math.sin(oa) * metres(ORBIT.wide) * ORBIT.deep;
+    const oa = v.oa * DEG, back = Math.sin(oa) * metres(ORBIT.wide);
     const own = spot(v.mx, v.my, v.mz), round = spot(ORBIT.x + ORBIT.wide * Math.cos(oa), ORBIT.y);
-    round.z -= back * Math.cos(ORBIT.tip * DEG); round.y += back * Math.sin(ORBIT.tip * DEG) * 1.9;
+    round.z -= back * ORBIT.deep; round.y += back * ORBIT.deep * ORBIT.drop * 0.72;
     set(this.moon, v.mx, v.my, v.md, v.mz, v.orb > 0.01 ? 0 : bob(1) + jump(1), 0.03 * Math.sin(t * 0.9 + 1));
     if (v.orb > 0.001) {
       this.moon.group.position.lerpVectors(own, round, v.orb);
+      // It looks the same size all the way round, before the Earth and behind it.
       this.moon.sway = 0;
-      this.fit(this.moon, mix(metres(v.md / 2, v.mz), metres(ORBIT.size / 2), v.orb));
+      this.fit(this.moon, mix(metres(v.md / 2, v.mz), metres(ORBIT.size / 2, -this.moon.group.position.z), v.orb));
       this.moon.group.visible = v.md > 0.5 || v.orb > 0.99;
     }
-    const sa = v.sa * DEG;
-    // It swings out a little between its places, to pass over the child's head and not through it.
-    const wide = NIGHTS.wide + 80 * Math.sin(2 * sa) ** 2;
-    set(this.small, NIGHTS.x + wide * Math.cos(sa), NIGHTS.y - wide * Math.sin(sa), NIGHTS.moon * v.small);
+    if (v.gone > 0.99 && v.mp > 174) this.moon.group.visible = false;
 
     /* The Sun. */
     const flicker = 1 + 0.05 * Math.sin(t * 5.3) + 0.03 * Math.sin(t * 8.1);
@@ -699,14 +724,16 @@ AFRAME.registerComponent('teengole', {
     this.sun.u.uFaceMap.value = this.expression('sun', step, t, c, cheer, v);
 
     /* The Earth and what is on it. */
+    const sunward = WAY.copy(LEFT).lerp(AHEAD, v.ahead).normalize();
     const e = this.earth.u, rot = ROT.setFromEuler(TILT);
     TURN.setFromAxisAngle(UP, (Math.atan2(this.india.z, this.india.x) / DEG - v.turn) * DEG);
     rot.multiply(TURN);
     this.earth.mesh.quaternion.copy(rot);
     e.uRot.value.setFromMatrix4(M4.makeRotationFromQuaternion(rot));
+    e.uSun.value.copy(sunward);
     e.uPower.value = v.power; e.uAll.value = v.all; e.uWarm.value = v.warm; e.uFace.value = v.eface;
     e.uFaceMap.value = this.expression('earth', step, t, c, cheer, v);
-    const day = (n) => mix(smooth((n.dot(LEFT) + 0.12) / 0.34) * v.power, 1, v.all);
+    const day = (n) => mix(smooth((n.dot(sunward) + 0.12) / 0.34) * v.power, 1, v.all);
     for (const cloud of this.clouds) {
       const n = P.copy(cloud.userData.out).applyQuaternion(rot);
       cloud.position.copy(n).multiplyScalar(0.985);
@@ -720,28 +747,28 @@ AFRAME.registerComponent('teengole', {
     this.mark.visible = v.mark > 0.01 && spotOn.z > 0;
     this.mark.position.copy(spotOn).multiplyScalar(1.03);
     this.mark.quaternion.setFromUnitVectors(FRONT, spotOn);
-    this.mark.scale.setScalar(0.32 + 0.06 * v.mark * beat);
+    this.mark.scale.setScalar(0.27 + 0.06 * v.mark * beat);
     this.mark.material.opacity = v.mark * (0.5 + 0.2 * beat) * clamp01(spotOn.z * 3);
     this.homeOnEarth(step, t, c, v, rot, day);
 
     /* The Moon. */
     const mp = v.mp * DEG;
     this.moon.u.uSun.value.set(-Math.sin(mp), 0.0, Math.cos(mp)).normalize();
-    this.moon.u.uPower.value = v.mpower; this.moon.u.uAll.value = v.mall; this.moon.u.uDeep.value = v.mdeep; this.moon.u.uFace.value = v.mface;
+    this.moon.u.uPower.value = v.mpower; this.moon.u.uAll.value = v.mall; this.moon.u.uGone.value = v.gone; this.moon.mesh.material.transparent = v.gone > 0; this.moon.u.uFace.value = v.mface;
     this.moon.u.uFaceMap.value = this.expression('moon', step, t, c, cheer, v);
     const bright = mix(v.mpower * (0.5 + 0.5 * Math.cos(mp)), 1, v.mall);
-    this.shine(this.moonGlow, this.moon, 3.6, 0.42 * bright * (v.orb > 0.5 ? 0.3 : 1));
+    this.shine(this.moonGlow, this.moon, 3.6, 0.42 * bright * (v.orb > 0.5 ? 0.3 : 1) * (1 - 0.9 * v.gone));
 
     /* The Sun's light and its heat, on their way. */
     const to = step === 10 ? this.moon : this.earth, b = this.beam.material.uniforms;
     this.beam.visible = v.beam > 0.01;
     if (this.beam.visible) {
       const from = A.copy(this.sun.group.position), end = B.copy(to.group.position);
-      const long = from.distanceTo(end), high = to.r * 2.7;
+      const long = from.distanceTo(end), high = Math.max(to.r, this.sun.r) * 2.7;
       this.beam.position.lerpVectors(from, end, 0.5); this.beam.position.z -= 0.15;
       this.beam.rotation.z = Math.atan2(end.y - from.y, end.x - from.x);
       this.beam.scale.set(long, high, 1);
-      b.uFrom.value = Math.min(1, (this.sun.r * 2.6) / high);
+      b.uFrom.value = (this.sun.r * 2) / high; b.uTo.value = (to.r * 2.6) / high;
       b.uGo.value = clamp01(v.beam); b.uTime.value = t; b.uStrong.value = 0.95;
       b.uColor.value.copy(LIGHT).lerp(HEAT, v.heat * 0.8);
     }
@@ -753,16 +780,21 @@ AFRAME.registerComponent('teengole', {
     this.hands.forEach((pair, i) => pair.forEach((h, k) => {
       const side = k ? 1 : -1, up = k ? 1 : cheer, k1 = v.hands * waves[i];
       h.visible = k1 > 0.01;
-      h.scale.setScalar(Math.max(0.001, 0.36 * k1));
-      h.position.set(side * 1.12, mix(-0.32, 0.42, up), 0.35);
-      h.rotation.z = -side * 0.35 + up * 0.42 * Math.sin(t * 7 + i);
+      const lift = mix(-0.35, 0.42, up);
+      h.position.set(side * 0.9 * Math.cos(lift), 0.9 * Math.sin(lift), 0.3);
+      h.rotation.z = (side > 0 ? 0 : Math.PI) + side * (lift + up * (0.25 + 0.3 * Math.sin(t * 7 + i)));
+      // The hand on the outer side is nearer to the screen, which would draw it bigger than its fellow.
+      const nearer = A.set(side * 1.3, 0, 0.3).applyMatrix4(h.userData.who.group.matrix).z / h.userData.who.group.position.z;
+      h.scale.setScalar(Math.max(0.001, k1 * nearer));
     }));
 
-    /* Stars over the night side. */
+    /* Stars over the night side; and, on the night of the new moon, where the Moon was. */
     const night = step === 8 ? smooth((t - c.night + 0.2) / 0.7) : step === 9 ? 1 - smooth(t / 0.3) : 0;
+    const empty = step === 13 ? smooth((t - c.none) / 0.8) : step === 14 ? 1 - smooth(t / 0.3) : 0;
     this.twinkles.forEach((s, i) => {
-      s.visible = night > 0.01;
-      s.scale.setScalar(s.userData.size * night * (0.72 + 0.34 * Math.sin(t * 2.6 + i * 1.9)));
+      const k = s.userData.late ? empty : night;
+      s.visible = k > 0.01;
+      s.scale.setScalar(s.userData.size * k * (0.72 + 0.34 * Math.sin(t * 2.6 + i * 1.9)));
     });
 
     /* Names: each pops up as it is said, and stays while the next step says the same one. */
@@ -812,7 +844,7 @@ AFRAME.registerComponent('teengole', {
     if (who === 'earth') {
       if (step === 3) return t > c.heat ? set.ah : t > c.light + 0.4 ? set.laugh : set.blink;
       if (step === 4 && t > c.live) return set.laugh;
-      if (step === 14 && t > c.spin && t < c.spin + 2) return set.laugh;
+      if (step === 14 && t > c.spin && t < Math.min(c.spin + 2, c.goes)) return set.laugh;
     }
     if (who === 'moon') {
       if (step === 9 && t > 0.8 && t < c.goes) return set.joy;
@@ -833,28 +865,30 @@ AFRAME.registerComponent('teengole', {
       thing.scale.setScalar(Math.max(0.001, tall));
       thing.visible = tall > 0.01;
     };
-    const watching = v.watch > 0.01, at = watching ? WATCH : P.copy(this.home).applyQuaternion(rot);
-    stand(group, at, watching ? 0.92 * v.watch : 0.36 * v.big * v.child, watching ? 0 : 0.18 * v.big * v.house);
+    const watching = v.watch > 0.01, at = watching ? WATCH : P.copy(this.home).lerp(this.hill, v.hill).lerp(this.sea, v.sea).normalize().applyQuaternion(rot);
+    stand(group, at, watching ? 0.92 * v.watch : 0.36 * v.big * v.child, watching ? 0 : -v.side * 0.18 * v.big * v.house);
+    // Low on the front the ball swells out above her feet: a step towards us keeps her whole.
+    if (!watching) group.position.z += 0.17 * v.sea;
     this.lit.home.value = watching ? 0.62 : Math.max(0.14, day(at));
-    let wave = 0, up = 0, turn = 0, tip = 0, wide = 0, asleep = false;
+    let wave = 0, up = 0, turn = 0, tip = 0, wide = 0, point = 0, asleep = false;
     if (step === 4) wave = smooth((t - c.live - 0.5) / 0.3);
-    if (step === 5) wave = smooth((t - c.ours) / 0.3);
+    if (step === 5) { point = smooth((t - c.india) / 0.4); turn = 0.45 * point; }
     if (step === 6) wave = during(t, c.spin, 8.6);
     if (step === 7) { wave = smooth((t - c.faces - 0.6) / 0.3); up = during(t, c.day - 0.1, c.day + 2.4); }
     if (step === 8) asleep = t > c.night + 0.3;
-    if (step === 11) { turn = 0.95; tip = 0.1; wave = during(t, c.see, 8.4); }
-    if (step === 12) { turn = mix(0.95, -0.35, smooth(t / 2)); tip = mix(0.1, -0.42, smooth(t / 2)); up = during(t, c.half, 6, 0.4) * 0.7; }
-    if (step === 13) { turn = mix(-0.35, -0.95, smooth((t - 0.3) / 1.6)) + 0.55 * during(t, 3, 6, 0.8); tip = mix(-0.42, 0, smooth(t / 1.6)); wide = smooth((t - c.none) / 0.5); }
+    if (step === 11) { turn = 0.75; tip = -0.08; wave = during(t, c.see, 8.4); }
+    if (step === 12) { turn = 0.75; tip = -0.08; up = during(t, c.half, 6, 0.4) * 0.7; }
+    if (step === 13) { turn = 0.75 - 1.5 * during(t, c.none + 0.5, c.none + 3, 0.9) - 0.6 * smooth((t - c.none - 4) / 0.8); tip = -0.12; wide = smooth((t - c.none) / 0.5); }
     head.rotation.set(tip, turn, asleep ? 0.22 : 0.05 * Math.sin(t * 1.7));
     const blink = asleep || (t + 0.9) % 2.9 > 2.78;
     open.visible = !blink; shut.visible = blink;
-    arms[1].rotation.z = 0.28 + Math.max(wave * (2.35 + 0.35 * Math.sin(t * 9)), up * 2.6, wide * 1.15);
-    arms[0].rotation.z = -0.28 - Math.max(up * 2.6, wide * 1.15);
+    arms[1].rotation.z = 0.28 + Math.max(wave * (2.35 + 0.35 * Math.sin(t * 9)), up * 2.6, wide * 1.15, point * (1.45 + 0.1 * Math.sin(t * 4)));
+    arms[0].rotation.z = -0.28 - Math.max(up * 2.6, wide * 1.15, step === 5 ? smooth((t - c.ours) / 0.3) * (2.35 + 0.35 * Math.sin(t * 9)) : 0);
 
-    P.copy(this.home).applyQuaternion(rot);
-    stand(h.group, P, 0.31 * v.big * v.house * (watching ? 0 : 1), -0.17 * v.big);
+    P.copy(this.home).lerp(this.hill, v.hill).normalize().applyQuaternion(rot);
+    stand(h.group, P, 0.31 * v.big * v.house * (watching ? 0 : 1), v.side * 0.17 * v.big);
     h.pane.material.color.copy(PANE).multiplyScalar(mix(0.3, 1, this.lit.home.value)).lerp(LAMP, v.window);
-    h.glow.material.opacity = v.window * 0.85;
+    h.glow.material.opacity = v.window * 0.55;
     h.glow.visible = v.window > 0.01;
     h.glow.scale.setScalar(1.15);
   },
@@ -868,6 +902,7 @@ AFRAME.registerComponent('teengole', {
 const UP = new THREE.Vector3(0, 1, 0), FRONT = new THREE.Vector3(0, 0, 1);
 const A = new THREE.Vector3(), B = new THREE.Vector3(), P = new THREE.Vector3();
 const ROT = new THREE.Quaternion(), TURN = new THREE.Quaternion(), M4 = new THREE.Matrix4();
+const WAY = new THREE.Vector3();
 const TILT = new THREE.Euler(PITCH * DEG, 0, LEAN * DEG, 'XYZ');
 /** Where the child stands on the small Earth: up on its night side. */
 const WATCH = new THREE.Vector3(Math.cos(52 * DEG), Math.sin(52 * DEG), 0.12).normalize();

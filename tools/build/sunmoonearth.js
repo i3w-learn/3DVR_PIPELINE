@@ -13,9 +13,9 @@
  * language's clip (`cues`, in seconds, read off the clips' loudness), and the
  * NAMES: solid letters with the Hindi on a card under them, all one size, in
  * one place, to the right of the ball. The exceptions: in the first and last
- * steps each of the three has its own name under it; and SUN (step 3) and DAY
- * stand under the Sun, on the left, because the usual place is beside the
- * Earth, and beside its dark half.
+ * steps each of the three has its own name under it; in step 3 SUN is under the
+ * Sun, and LIGHT and HEAT beside the Earth they reach; and DAY is under the
+ * Earth's bright half.
  *
  * Words in English and Hindi here; Marathi and Odia from raw/translations/.
  */
@@ -32,17 +32,18 @@ const NIGHT = '#17235f';
 
 /** Where a name's letters are seen (their middle, in pixels), and DAY's own place. */
 const PLACE = [905, 352];
-const DAY = [318, 425];
-const MOON_AT = [925, 352]; // clear of the Moon's round
-const UNDER_SUN = [330, 462];
+const DAY = [574, 463];
+const MOON_AT = [952, 352]; // clear of the Moon's round
+const UNDER_SUN = [285, 462];
+const LIGHT = [905, 215], HEAT = [905, 345];
 const name = (word, hindi, cue, at = PLACE) => ({ word, hindi, at, cue });
 
 /** The first and last steps: each name under its own ball. */
-const ROW = 418;
+const ROW = 432;
 const THREE = {
-  sun: name('SUN', 'सूरज', 'sun', [350, ROW]),
-  moon: name('MOON', 'चाँद', 'moon', [640, ROW]),
-  earth: name('EARTH', 'पृथ्वी', 'earth', [930, ROW]),
+  sun: name('SUN', 'सूरज', 'sun', [330, ROW]),
+  moon: name('MOON', 'चाँद', 'moon', [625, ROW]),
+  earth: name('EARTH', 'पृथ्वी', 'earth', [890, ROW]),
 };
 const END = Object.values(THREE).map((one, i) => ({ ...one, cue: `row${i}` }));
 
@@ -75,7 +76,7 @@ const STEPS = [
     // The Sun's light reaches the dark Earth; then its heat, rosy.
     say: { en: 'The Sun gives us light and heat.', hi: 'सूरज हमें रोशनी और गर्मी देता है।' },
     length: 8000,
-    names: [name('SUN', 'सूरज', 'word', UNDER_SUN)],
+    names: [name('SUN', 'सूरज', 'word', UNDER_SUN), name('LIGHT', 'रोशनी', 'light', LIGHT), name('HEAT', 'गर्मी', 'heat', HEAT)],
     cues: {
       en: { word: 0.4, light: 1.3, heat: 2.0 },
       hi: { word: 0.3, light: 1.15, heat: 2.15 },
@@ -168,10 +169,10 @@ const STEPS = [
     },
   },
   {
-    // The Moon is on the far side from the Sun: we see all of it.
+    // We see all of the Moon.
     say: { en: 'When we see all of the Moon, it is a full moon.', hi: 'जब हमें पूरा चाँद दिखता है, उसे पूर्णिमा कहते हैं।' },
     length: 9000,
-    names: [name('FULL MOON', 'पूरा चाँद', 'word')],
+    names: [name('FULL MOON', 'पूर्णिमा', 'word')],
     cues: {
       en: { see: 1.1, word: 2.9 },
       hi: { see: 1.05, word: 2.8 },
@@ -180,7 +181,7 @@ const STEPS = [
     },
   },
   {
-    // The Moon is beside the Earth: we see half of it.
+    // The dark comes over it until we see half of it.
     say: { en: 'On some nights, we see only half of the Moon.', hi: 'कुछ रातों को हमें आधा चाँद ही दिखता है।' },
     length: 9000,
     names: [name('HALF MOON', 'आधा चाँद', 'half')],
@@ -192,7 +193,7 @@ const STEPS = [
     },
   },
   {
-    // The Moon is between us and the Sun: we do not see it.
+    // It goes right away: only stars, and the child looking for it.
     say: { en: 'On some nights, we cannot see the Moon at all. This is the new moon.', hi: 'किसी रात चाँद बिल्कुल नहीं दिखता। इसे अमावस्या कहते हैं।' },
     length: 10500,
     names: [name('NEW MOON', 'अमावस्या', 'word')],
@@ -260,10 +261,10 @@ const lesson = {
   stage: STAGE,
   notes:
     'The Sun, the Moon and the Earth as three toy balls with kind faces, floating before the child on one plain night-blue page (app/stages/neelgagan.json); all drawn and played by `teengole` (app/src/builders/teengole.js). ' +
-    'They float in as they are named and wave; the Sun alone, its flames leaping at "ball of fire"; its light and then its rosy heat reach the Earth; the Earth, with a small house and a waving child on it; India turned to face us, glowing; ' +
-    'two slow turns, west to east; India in the Sun\'s light (DAY), then round in the dark, its window lit (NIGHT); the Moon, big, then small and going round the Earth, before it and behind it; the Moon dull and grey until the Sun\'s light makes its near half shine; ' +
-    'full, half and new moon: where the Moon is that night, and big at the top right how the child on the Earth sees it; last, each does its part as it is said and all three line up and laugh. ' +
-    'From step 6 the Sun is always on the child\'s left, and all light and dark follow it. The Earth\'s surface is the app\'s own picture of it, only lit brighter. ' +
+    'They float in as they are named and wave; the Sun alone, its flames leaping at "ball of fire"; its light and then its rosy heat reach the Earth; the Earth, with a small house and a waving child on it; the Earth close, India turned to face us, glowing; ' +
+    'two slow turns, west to east; India in the Sun\'s light (DAY), then round in the dark, its window lit (NIGHT); the Moon by itself, big, then small and going round the Earth, before it and behind it; the Moon dull and grey until the Sun\'s light makes its near half shine; ' +
+    'full, half and new moon, as the child on the Earth\'s dark side sees it: all of it, half of it, and only stars; last, each does its part as it is said and all three line up and laugh. ' +
+    'Whenever two are seen together the Sun is the biggest (at least half as wide again as the Earth) and the Moon the smallest. From step 6 the Sun is always on the child\'s left, and all light and dark follow it. The Earth\'s surface is the app\'s own picture of it, only lit brighter. ' +
     'Each act is timed to its word in each language\'s clip. The lines, the word times and the names come from tools/build/sunmoonearth.js: change them there.',
   budget: {
     distinctProps: 4,
