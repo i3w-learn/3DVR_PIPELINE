@@ -147,6 +147,7 @@ import './nestlife.js';
 import './commlife.js';
 import './jackjill.js';
 import './kavitatwo.js';
+import './aloonatak.js';
 import './storyhen.js';
 import './storydog.js';
 import './airlife.js';

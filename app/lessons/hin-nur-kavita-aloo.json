@@ -1,373 +1,22 @@
 {
   "id": "hin-nur-kavita-aloo",
   "template": "identify",
-  "stage": "sabzimandi",
-  "notes": "The Hindi poem \"आलू कचालू बेटा कहाँ गए थे\", a line a step, in a vegetable mandi. On a crate in front of the child, Mummy Aloo looks all round for her son (POTATO); Beta Aloo is asleep in the basket of brinjals (SLEEP); a brinjal kicks him out and he cries (KICK); Mummy hugs him and he laughs (LOVE); together; bye. Key words are in English in the solid letters (the 3D letters have no Hindi vowel signs), in Hindi on the cards. Said in Hindi in every language, with the meaning in English, Marathi and Odia. Words and layout come from tools/build/kavitaaloo.js: change them there.",
-  "budget": {
-    "distinctProps": 12,
-    "triangles": 200000,
-    "drawCalls": 140,
-    "why": "A mandi is a tin shed, heaps and baskets: the shed, the heaps (one shape drawn many times), the crate, the basket, the brinjals and the potato family are drawn in code; the models are a rack, a cart, a table, a chair, a few houses, and an auto. Measured in the browser (19 December 2026), shadows included, the busiest step draws about 142,000 triangles."
-  },
+  "stage": "aloomanch",
+  "notes": "The Hindi poem \"आलू कचालू बेटा कहाँ गए थे\" as a little play on a plain butter-yellow page: one low stand close to the child, a basket of sleepy brinjals, Beta Aloo and Mummy Aloo, all drawn big (app/src/builders/aloonatak.js). Beta waves, yawns and hops into the basket; Mummy comes looking; she finds him asleep; the brinjal beside him stretches in its sleep and bumps him out, and he cries; Mummy hugs him and he laughs; the whole play again, then a dance; bye. The line being said is written over them in Hindi with its key word in colour. Said in Hindi in every language, with the meaning in English, Marathi and Odia. Words and layout come from tools/build/kavitaaloo.js: change them there.",
   "objects": [
     {
-      "id": "alooFamily",
-      "build": "aloolife",
+      "id": "alooPlay",
+      "build": "aloonatak",
       "contact": false,
       "params": {
-        "acts": "hello search sleep kick love happy bye",
-        "crate": 0.4230769230769231
+        "acts": "hello search sleep kick love together bye",
+        "stand": 0.5,
+        "wide": 1.85,
+        "deep": 0.7,
+        "glow": "#fffaea",
+        "verse": "hi:2 4.5 7.1 10.7 7.75 14;en:2.3 6.2 9.9 13 11.2 16.3;mr:2.5 5.4 7.9 10.6 8.6 14;or:2.5 7.9 13.6 18.5 16.6 23.2"
       },
-      "position": "0 0.55 -2.45",
-      "scale": "1.3 1.3 1.3"
-    },
-    {
-      "id": "cardLamp1",
-      "build": "cardlamp",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "intensity": 3,
-        "reach": 2.4
-      },
-      "position": "-0.95 2.3 -2.85"
-    },
-    {
-      "id": "cardLamp2",
-      "build": "cardlamp",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "intensity": 3,
-        "reach": 2.4
-      },
-      "position": "0.95 2.3 -2.85"
-    },
-    {
-      "id": "wordTitle",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "POTATO",
-        "height": 0.5,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#c9772a",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#6e3d10"
-      },
-      "position": "0 2.75 -3.7"
-    },
-    {
-      "id": "captionTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आलू कचालू",
-        "height": 0.34,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "0 2.23 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आलू",
-        "height": 0.36,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.85 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse1",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आलू कचालू बेटा कहाँ गए थे?",
-        "height": 0.26,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "0 2.95 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse2",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बैंगन की टोकरी में सो रहे थे।",
-        "height": 0.26,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "0 2.59 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse3",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बैंगन ने लात मारी, रो रहे थे।",
-        "height": 0.26,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "0 2.23 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "captionVerse4",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मम्मी ने प्यार किया, हँस रहे थे।",
-        "height": 0.26,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "0 1.87 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordPotato",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "POTATO",
-        "height": 0.5,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#c9772a",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#6e3d10"
-      },
-      "position": "0 2.75 -3.7"
-    },
-    {
-      "id": "captionPotato",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आलू कचालू बेटा कहाँ गए थे?",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "0 2.23 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiPotato",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आलू",
-        "height": 0.36,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.85 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSleep",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SLEEP",
-        "height": 0.55,
-        "depth": 0.17,
-        "drop": 3,
-        "color": "#3f7fe8",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#1b3f8a"
-      },
-      "position": "0 2.75 -3.7"
-    },
-    {
-      "id": "captionSleep",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बैंगन की टोकरी में सो रहे थे।",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "0 2.23 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiSleep",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सो रहे थे",
-        "height": 0.36,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.85 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordKick",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "KICK",
-        "height": 0.55,
-        "depth": 0.17,
-        "drop": 3,
-        "color": "#b06bd6",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#5a2470"
-      },
-      "position": "0 2.75 -3.7"
-    },
-    {
-      "id": "captionKick",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बैंगन ने लात मारी, रो रहे थे।",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "0 2.23 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiKick",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "लात",
-        "height": 0.36,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.85 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordLove",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LOVE",
-        "height": 0.55,
-        "depth": 0.17,
-        "drop": 3,
-        "color": "#ff6f91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#b02a50"
-      },
-      "position": "0 2.75 -3.7"
-    },
-    {
-      "id": "captionLove",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मम्मी ने प्यार किया, हँस रहे थे।",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "0 2.23 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiLove",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "प्यार",
-        "height": 0.36,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.85 -3.55",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBye",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BYE",
-        "height": 0.55,
-        "depth": 0.17,
-        "drop": 3,
-        "color": "#f2a900",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07,
-        "side": "#8a5a00"
-      },
-      "position": "0 2.75 -3.7"
-    },
-    {
-      "id": "captionBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "टाटा, आलू कचालू!",
-        "height": 0.3,
-        "card": "#fdf8ea",
-        "ink": "#1f2a44"
-      },
-      "position": "0 2.23 -3.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "hindiBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "टाटा",
-        "height": 0.36,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.85 -3.55",
-      "arrive": "pop"
+      "position": "0 0.5 -2.25"
     }
   ],
   "steps": [
@@ -381,12 +30,7 @@
       },
       "audio": "hin-nur-kavita-aloo-s01.mp3",
       "show": [
-        "alooFamily",
-        "cardLamp1",
-        "cardLamp2",
-        "wordTitle",
-        "captionTitle",
-        "hindiTitle"
+        "alooPlay"
       ]
     },
     {
@@ -399,12 +43,7 @@
       },
       "audio": "hin-nur-kavita-aloo-s02.mp3",
       "show": [
-        "alooFamily",
-        "cardLamp1",
-        "cardLamp2",
-        "wordPotato",
-        "captionPotato",
-        "hindiPotato"
+        "alooPlay"
       ]
     },
     {
@@ -417,12 +56,7 @@
       },
       "audio": "hin-nur-kavita-aloo-s03.mp3",
       "show": [
-        "alooFamily",
-        "cardLamp1",
-        "cardLamp2",
-        "wordSleep",
-        "captionSleep",
-        "hindiSleep"
+        "alooPlay"
       ]
     },
     {
@@ -435,12 +69,7 @@
       },
       "audio": "hin-nur-kavita-aloo-s04.mp3",
       "show": [
-        "alooFamily",
-        "cardLamp1",
-        "cardLamp2",
-        "wordKick",
-        "captionKick",
-        "hindiKick"
+        "alooPlay"
       ]
     },
     {
@@ -453,12 +82,7 @@
       },
       "audio": "hin-nur-kavita-aloo-s05.mp3",
       "show": [
-        "alooFamily",
-        "cardLamp1",
-        "cardLamp2",
-        "wordLove",
-        "captionLove",
-        "hindiLove"
+        "alooPlay"
       ]
     },
     {
@@ -471,13 +95,7 @@
       },
       "audio": "hin-nur-kavita-aloo-s06.mp3",
       "show": [
-        "alooFamily",
-        "cardLamp1",
-        "cardLamp2",
-        "captionVerse1",
-        "captionVerse2",
-        "captionVerse3",
-        "captionVerse4"
+        "alooPlay"
       ]
     },
     {
@@ -490,12 +108,7 @@
       },
       "audio": "hin-nur-kavita-aloo-s07.mp3",
       "show": [
-        "alooFamily",
-        "cardLamp1",
-        "cardLamp2",
-        "wordBye",
-        "captionBye",
-        "hindiBye"
+        "alooPlay"
       ]
     }
   ]
