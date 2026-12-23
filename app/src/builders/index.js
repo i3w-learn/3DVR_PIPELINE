@@ -198,3 +198,4 @@ import './bugkit.js';
 import './kitchenshow.js';
 import './sherchooha.js';
 import './flowerbed.js';
+import './rainbowplay.js';
