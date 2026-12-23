@@ -251,3 +251,4 @@ import './ghonsla.js';
 import './ginteenaam.js';
 import './jodiplay.js';
 import './ekanek.js';
+import './ultakhel.js';
