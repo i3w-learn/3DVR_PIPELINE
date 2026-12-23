@@ -1,0 +1,55 @@
+{
+  "id": "kapdemanch",
+  "_comment": "The little stage (मंच) of the clothes lesson: one low round stand in front of the child on a plain cream page (`studio`), a clothes rail at its left end, and nothing else. `kapdeplay` (app/src/builders/kapdeplay.js) draws all of it and plays the lesson a line a step: each piece of clothing leaves the rail, shows itself big, and lands on the boy, his sister or their mother; then the page itself turns yellow for summer, pale blue for winter and grey-blue for rain, with a sun, snow and rain that are drawn. The child is not moved: whoever is dressed stands two metres off, nearly half the picture high, a little to the right of the middle; the name of the step is always over the rail on the left. The sun is on the child's left and a little behind them, so the front of everything is in the light and a shadow falls to the right and away. WRITTEN BY tools/build/clothes.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.6,
+    "_comment": "Kept only for its light: the page is all that is seen."
+  },
+  "sun": {
+    "position": "-6.5 9 7.5",
+    "color": "#fff3e0",
+    "intensity": 1.35
+  },
+  "light": {
+    "sky": "#fff6e8",
+    "ground": "#ffe6c4",
+    "intensity": 0.85,
+    "_comment": "Soft and warm: a side in shade is still its own colour."
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 8,
+    "mapSize": 3072,
+    "centre": "0 0 -2.3",
+    "contact": 0.26,
+    "contactLift": 0.014,
+    "_comment": "The stand and all that is on it."
+  },
+  "start": {
+    "position": "0 1.25 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "studio",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#fdebd2",
+        "radius": 45,
+        "floor": 18,
+        "shade": "#8a5a2a",
+        "strength": 0.34
+      },
+      "_comment": "The cream page: all there is behind and under the stand. `kapdeplay` lays its own page of the season's colour inside this one."
+    },
+    {
+      "build": "kapdeplay",
+      "position": "0 0 -2.3",
+      "contact": false,
+      "_comment": "The stand, the clothes rail, the boy, his sister and their mother, every piece of clothing, and the three weathers."
+    }
+  ]
+}

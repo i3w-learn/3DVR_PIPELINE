@@ -127,6 +127,7 @@ import './placeslife.js';
 import './snowsettle.js';
 import './safetylife.js';
 import './clothesfolk.js';
+import './kapdeplay.js';
 import './savewaterlife.js';
 import './sunmoonearth.js';
 import './skyride.js';
