@@ -1,65 +1,194 @@
 {
   "id": "gk-lkg-things-that-fly",
   "template": "identify",
-  "stage": "seafront",
-  "notes": "Things that fly, on a sea-front promenade with a whole open sky over the sea. \"Hello kids!\" first. BIRD: an eagle sweeps past close, climbs and circles. BUTTERFLY: it flutters round the flowers by the wall and settles. KITE: a boy on the promenade flies his kite over the sea. AEROPLANE: an airliner crosses the sky, climbing. HELICOPTER: it comes in over the water, hovers with its blades spinning, and goes. BALLOON: a hot air balloon rises over the sea. ROCKET: on the island out at sea it smokes, \"three, two, one\", lifts off with a flame and climbs out of sight leaving a column of smoke. NO: \"Can an elephant fly? No!\": an elephant walks along the promenade and trumpets. Last: the fliers together. Each name in solid letters and in Hindi. Words, layout and the place all come from tools/build/thingsthatfly.js: change them there.",
-  "budget": {
-    "distinctProps": 12,
-    "triangles": 215000,
-    "drawCalls": 120,
-    "why": "The sea-front is made of eleven kinds of model (lamps, palms, potted plants, a sunflower, a bench, a snack cart, a sailboat, and five kinds of building for the flats behind and the city round the bay) where a place is allowed four: a city sea-front is many small things, and a wall by the sea alone is nowhere. The buildings are light (most under 4,000 triangles) and the far ones throw no shadow. Each step adds one flier (aeroplane 14,000, rocket 15,900, boy with kite 15,600, balloon 10,000, helicopter 9,600, elephant 4,800, eagle 3,900, butterfly 3,900); the checker adds them all at once and doubles them for shadows, which no step shows together."
-  },
+  "stage": "flysky",
+  "notes": "Things that fly, as a little play in a plain light-blue sky (app/src/builders/udaan.js): three soft clouds, and close to the child a thin ribbon of grass with a sister, her little brother and three flowers on it. Each thing comes in big, in the middle of the sky, does what its line says as the line says it, and then stays small and high, so the sky fills up. BIRD: slow big wing-beats, then it lands on the girl's hand and takes off. BUTTERFLY: flower, flower, flower. KITE: white streaks of wind, the grass and her hair lean, and the kite climbs high on its string, which she holds from then on. AEROPLANE: a smiling face at every window; it goes far away behind a cloud. HELICOPTER: it hovers with its rotor tipped to the child, the blades going round, and the pilot waves. BALLOON: two children in the basket; the flame puffs three times and it goes up in three steps. ROCKET: a pad comes up out of the grass, a solid 3, 2, 1 in the middle of the sky as each is said, fire and smoke, and it is gone out of the top; the page turns to deep blue with stars and the rocket is seen far off, still climbing. NO: an elephant flaps its ears like wings, jumps a hand high, comes down in a puff of dust, shrugs, and walks away; the children laugh kindly. Last: the bird, the kite, the aeroplane and the balloon come down again one by one as they are named. What must fall on a word falls on it in each of the four recordings (CUES in udaan.js). One name a step in one place, low in the middle, in solid letters all the same height, with its Hindi on a card. Words, layout and the place all come from tools/build/thingsthatfly.js: change them there.",
   "objects": [
     {
-      "id": "wordTitle1",
+      "id": "flyPlay",
+      "build": "udaan",
+      "contact": false,
+      "params": {
+        "acts": "hello bird butterfly kite plane heli balloon rocket no last"
+      },
+      "position": "0 0 0"
+    },
+    {
+      "id": "wordTitleA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "THINGS",
-        "height": 0.48,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#d6337a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.739 2.55 -8"
+      "position": "-0.44 1.23 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -0.44,
+              1.23,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.5,
+            "at": [
+              -0.44,
+              1.23,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.72,
+            "at": [
+              -0.44,
+              1.23,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              -0.44,
+              1.23,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordTitle2",
+      "id": "wordTitleB",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "THAT",
-        "height": 0.48,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#d6337a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.812 2.55 -8"
+      "position": "0.794 1.23 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.794,
+              1.23,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.5,
+            "at": [
+              0.794,
+              1.23,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.72,
+            "at": [
+              0.794,
+              1.23,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.794,
+              1.23,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordTitle3",
+      "id": "wordTitleC",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "FLY",
-        "height": 0.48,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#d6337a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "2.551 2.55 -8"
+      "position": "0.06 0.93 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.68,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.08,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiTitle",
@@ -68,11 +197,52 @@
       "castShadow": false,
       "params": {
         "char": "उड़ने वाली चीज़ें",
-        "height": 0.72,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#ffe9a0"
       },
-      "position": "0 1.61 -8",
-      "arrive": "pop"
+      "position": "0.06 0.66 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.93,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.1500000000000001,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.33,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordBird",
@@ -81,15 +251,57 @@
       "castShadow": false,
       "params": {
         "char": "BIRD",
-        "height": 0.75,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#b4531c",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#ef5a2b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.55 -8"
+      "position": "0.06 0.93 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.8,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.02,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.2000000000000002,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiBird",
@@ -98,11 +310,52 @@
       "castShadow": false,
       "params": {
         "char": "पक्षी",
-        "height": 0.72,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#ffe9a0"
       },
-      "position": "0 1.61 -8",
-      "arrive": "pop"
+      "position": "0.06 0.66 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.05,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.27,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.4500000000000002,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordButterfly",
@@ -111,15 +364,57 @@
       "castShadow": false,
       "params": {
         "char": "BUTTERFLY",
-        "height": 0.62,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#7a3fb0",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#8f45e6",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.55 -8"
+      "position": "0.06 0.93 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.8,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.02,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.2000000000000002,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiButterfly",
@@ -128,11 +423,52 @@
       "castShadow": false,
       "params": {
         "char": "तितली",
-        "height": 0.72,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#ffe9a0"
       },
-      "position": "0 1.61 -8",
-      "arrive": "pop"
+      "position": "0.06 0.66 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.05,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.27,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.4500000000000002,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordKite",
@@ -141,15 +477,57 @@
       "castShadow": false,
       "params": {
         "char": "KITE",
-        "height": 0.75,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#d6332b",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#e23b3b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.55 -8"
+      "position": "0.06 0.93 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.8,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.02,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.2000000000000002,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiKite",
@@ -158,11 +536,52 @@
       "castShadow": false,
       "params": {
         "char": "पतंग",
-        "height": 0.72,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#ffe9a0"
       },
-      "position": "0 1.61 -8",
-      "arrive": "pop"
+      "position": "0.06 0.66 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.05,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.27,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.4500000000000002,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordPlane",
@@ -171,15 +590,57 @@
       "castShadow": false,
       "params": {
         "char": "AEROPLANE",
-        "height": 0.57,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#123f9c",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#2a5fd0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.55 -8"
+      "position": "0.06 0.93 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.12,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.3,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiPlane",
@@ -188,11 +649,52 @@
       "castShadow": false,
       "params": {
         "char": "हवाई जहाज़",
-        "height": 0.72,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#ffe9a0"
       },
-      "position": "0 1.61 -8",
-      "arrive": "pop"
+      "position": "0.06 0.66 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.3699999999999999,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5499999999999998,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordHeli",
@@ -201,15 +703,57 @@
       "castShadow": false,
       "params": {
         "char": "HELICOPTER",
-        "height": 0.52,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#2f8f3a",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#e07b00",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.55 -8"
+      "position": "0.06 0.93 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.9,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.12,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.3,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiHeli",
@@ -218,11 +762,52 @@
       "castShadow": false,
       "params": {
         "char": "हेलीकॉप्टर",
-        "height": 0.72,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#ffe9a0"
       },
-      "position": "0 1.61 -8",
-      "arrive": "pop"
+      "position": "0.06 0.66 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.15,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.3699999999999999,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5499999999999998,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordBalloon",
@@ -231,15 +816,57 @@
       "castShadow": false,
       "params": {
         "char": "BALLOON",
-        "height": 0.72,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c2185b",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#d83a6a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.55 -8"
+      "position": "0.06 0.93 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.2,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.42,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.6,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiBalloon",
@@ -248,11 +875,52 @@
       "castShadow": false,
       "params": {
         "char": "गुब्बारा",
-        "height": 0.72,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#ffe9a0"
       },
-      "position": "0 1.61 -8",
-      "arrive": "pop"
+      "position": "0.06 0.66 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.45,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.67,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.85,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordRocket",
@@ -261,15 +929,57 @@
       "castShadow": false,
       "params": {
         "char": "ROCKET",
-        "height": 0.75,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#0f7f86",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#ff7a4d",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.55 -8"
+      "position": "0.06 0.93 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.7,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.9199999999999999,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.1,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiRocket",
@@ -278,11 +988,52 @@
       "castShadow": false,
       "params": {
         "char": "रॉकेट",
-        "height": 0.72,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#ffe9a0"
       },
-      "position": "0 1.61 -8",
-      "arrive": "pop"
+      "position": "0.06 0.66 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.95,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.17,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.35,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordNo",
@@ -291,15 +1042,57 @@
       "castShadow": false,
       "params": {
         "char": "NO",
-        "height": 0.75,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#d6332b",
-        "float": true,
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#e23b3b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 4.25 -8"
+      "position": "0.06 0.93 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 2.22,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 2.4,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiNo",
@@ -308,708 +1101,279 @@
       "castShadow": false,
       "params": {
         "char": "नहीं",
-        "height": 0.72,
-        "card": "#fff3b0"
+        "height": 0.2,
+        "card": "#ffe9a0"
       },
-      "position": "0 3.31 -8",
-      "arrive": "pop"
-    },
-    {
-      "id": "bird",
-      "model": "realeagle",
-      "scale": "2.1 2.1 2.1",
-      "contact": false,
-      "position": "-4.2 2.9 -6.6",
+      "position": "0.06 0.66 -3.25",
       "perform": {
-        "moves": {
-          "fly": {
-            "clip": "motion4",
-            "from": 0,
-            "to": 3.25,
-            "speed": 2.9
-          },
-          "soar": {
-            "clip": "motion4",
-            "from": 2.15,
-            "to": 2.4,
-            "speed": 0.12,
-            "back": true
-          }
-        },
-        "loop": [
-          6.8,
-          17.8
-        ],
-        "nose": 180,
-        "bank": -0.9,
-        "climb": -0.6,
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              -4.2,
-              2.9,
-              -6.6
-            ]
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
           },
           {
-            "t": 1,
+            "t": 2.25,
             "at": [
-              -1.2,
-              2.5,
-              -5.4
-            ]
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
           },
           {
-            "t": 1.9,
+            "t": 2.47,
             "at": [
-              1.8,
-              3,
-              -6
-            ]
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1.1
           },
           {
-            "t": 3,
+            "t": 2.65,
             "at": [
-              4.4,
-              5.2,
-              -11
-            ]
-          },
-          {
-            "t": 4.2,
-            "at": [
-              3.4,
-              7.2,
-              -13.5
-            ]
-          },
-          {
-            "t": 5.4,
-            "at": [
-              0.2,
-              8.4,
-              -11.2
-            ]
-          },
-          {
-            "t": 6.8,
-            "at": [
-              -2.7780926177492686,
-              8.5,
-              -10.79534951771922
-            ]
-          },
-          {
-            "t": 7.716666666666667,
-            "at": [
-              -5.142198618392829,
-              8.5,
-              -12.381686773400547
-            ]
-          },
-          {
-            "t": 8.633333333333333,
-            "at": [
-              -6.39640584434872,
-              8.5,
-              -14.937548136112051
-            ]
-          },
-          {
-            "t": 9.55,
-            "at": [
-              -6.20465048228078,
-              8.5,
-              -17.77809261774927
-            ]
-          },
-          {
-            "t": 10.466666666666667,
-            "at": [
-              -4.618313226599453,
-              8.5,
-              -20.14219861839283
-            ]
-          },
-          {
-            "t": 11.383333333333333,
-            "at": [
-              -2.06245186388795,
-              8.5,
-              -21.39640584434872
-            ]
-          },
-          {
-            "t": 12.3,
-            "at": [
-              0.77809261774927,
-              8.5,
-              -21.20465048228078
-            ]
-          },
-          {
-            "t": 13.216666666666667,
-            "at": [
-              3.142198618392828,
-              8.5,
-              -19.618313226599454
-            ]
-          },
-          {
-            "t": 14.133333333333333,
-            "at": [
-              4.396405844348719,
-              8.5,
-              -17.062451863887954
-            ]
-          },
-          {
-            "t": 15.05,
-            "at": [
-              4.20465048228078,
-              8.5,
-              -14.22190738225073
-            ]
-          },
-          {
-            "t": 15.966666666666669,
-            "at": [
-              2.6183132265994535,
-              8.5,
-              -11.857801381607171
-            ]
-          },
-          {
-            "t": 16.883333333333333,
-            "at": [
-              0.06245186388795543,
-              8.5,
-              -10.603594155651281
-            ]
-          },
-          {
-            "t": 17.8,
-            "at": [
-              -2.7780926177492695,
-              8.5,
-              -10.79534951771922
-            ]
-          }
-        ],
-        "play": [
-          {
-            "t": 0,
-            "move": "fly"
-          },
-          {
-            "t": 0.9,
-            "move": "soar",
-            "fade": 0.35
-          },
-          {
-            "t": 1.9,
-            "move": "fly",
-            "fade": 0.35
-          },
-          {
-            "t": 5.6,
-            "move": "soar",
-            "fade": 0.5
-          },
-          {
-            "t": 10.4,
-            "move": "fly",
-            "fade": 0.5
-          },
-          {
-            "t": 12.7,
-            "move": "soar",
-            "fade": 0.5
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
           }
         ]
       }
     },
     {
-      "id": "butterfly",
-      "model": "realbutterfly2",
-      "scale": "4.2 4.2 4.2",
+      "id": "wordLastA",
+      "build": "letter3d",
       "contact": false,
-      "position": "-0.6 1 -2.4",
-      "perform": {
-        "moves": {
-          "fly": {
-            "clip": "metarig|2",
-            "speed": 1.1
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "fly"
-          }
-        ],
-        "bob": {
-          "high": 0.06,
-          "every": 0.6
-        },
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.6,
-              1,
-              -2.4
-            ],
-            "pitch": 30
-          },
-          {
-            "t": 1.5,
-            "at": [
-              0.2,
-              1.15,
-              -2.7
-            ],
-            "pitch": 30
-          },
-          {
-            "t": 3,
-            "at": [
-              -0.4,
-              0.95,
-              -3.4
-            ],
-            "pitch": 30
-          },
-          {
-            "t": 4.4,
-            "at": [
-              -1.2,
-              1.2,
-              -3.2
-            ],
-            "pitch": 30
-          },
-          {
-            "t": 5.6,
-            "at": [
-              -1.79,
-              1.33,
-              -3.82
-            ],
-            "yaw": 0,
-            "pitch": 70,
-            "stop": true
-          },
-          {
-            "t": 8,
-            "at": [
-              -1.79,
-              1.33,
-              -3.82
-            ],
-            "yaw": 0,
-            "pitch": 70,
-            "stop": true
-          },
-          {
-            "t": 9.2,
-            "at": [
-              -2.7,
-              1.25,
-              -3
-            ],
-            "pitch": 30
-          },
-          {
-            "t": 10.6,
-            "at": [
-              -1.4,
-              0.95,
-              -2.3
-            ],
-            "pitch": 30
-          },
-          {
-            "t": 12,
-            "at": [
-              -0.6,
-              1,
-              -2.4
-            ],
-            "pitch": 30
-          }
-        ],
-        "loop": [
-          0,
-          12
-        ]
-      }
-    },
-    {
-      "id": "kiteBoy",
-      "build": "kiteflyer",
-      "contact": true,
+      "castShadow": false,
       "params": {
-        "kind": "boy",
-        "height": 1.15,
-        "facing": -159.6,
-        "tone": 1
+        "char": "THINGS",
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#d6337a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
       },
-      "position": "1.7 0 -3"
-    },
-    {
-      "id": "kite",
-      "model": "realpatang",
-      "contact": false,
-      "castShadow": false,
-      "position": "-3.5 9.5 -17",
-      "rotation": "0 10 0",
-      "scale": "3 3 3",
+      "position": "-0.44 1.23 -3.25",
       "perform": {
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              -3.5,
-              9.5,
-              -17
+              -0.44,
+              1.23,
+              -3.25
             ],
-            "yaw": 10,
-            "roll": -8,
-            "pitch": -6
+            "size": 0.001
           },
           {
-            "t": 2.1,
+            "t": 3.5,
             "at": [
-              -1.8,
-              10.6,
-              -17.6
+              -0.44,
+              1.23,
+              -3.25
             ],
-            "yaw": 12,
-            "roll": 12,
-            "pitch": -12
+            "size": 0.001
           },
           {
-            "t": 4.3,
+            "t": 3.72,
             "at": [
-              -4.6,
-              9.1,
-              -16.6
+              -0.44,
+              1.23,
+              -3.25
             ],
-            "yaw": 8,
-            "roll": -15,
-            "pitch": -4
+            "size": 1.1
           },
           {
-            "t": 6.3,
+            "t": 3.9,
             "at": [
-              -2.6,
-              10.3,
-              -17.3
+              -0.44,
+              1.23,
+              -3.25
             ],
-            "yaw": 11,
-            "roll": 7,
-            "pitch": -10
-          },
-          {
-            "t": 8.4,
-            "at": [
-              -3.5,
-              9.5,
-              -17
-            ],
-            "yaw": 10,
-            "roll": -8,
-            "pitch": -6
-          }
-        ],
-        "loop": [
-          0,
-          8.4
-        ]
-      }
-    },
-    {
-      "id": "kiteString",
-      "build": "kiteline",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "kite": "kite",
-        "sag": 0.06
-      },
-      "position": "1.596 1 -3.281"
-    },
-    {
-      "id": "plane",
-      "model": "realairplane",
-      "contact": false,
-      "castShadow": false,
-      "scale": "2.714 2.714 2.714",
-      "position": "-170 24 -120",
-      "perform": {
-        "nose": 0,
-        "bank": 0,
-        "climb": 1,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -150,
-              24,
-              -118
-            ]
-          },
-          {
-            "t": 6,
-            "at": [
-              -30,
-              34,
-              -105
-            ]
-          },
-          {
-            "t": 12,
-            "at": [
-              90,
-              48,
-              -100
-            ]
-          },
-          {
-            "t": 16,
-            "at": [
-              170,
-              58,
-              -105
-            ]
-          }
-        ],
-        "loop": [
-          0,
-          16
-        ]
-      }
-    },
-    {
-      "id": "heli",
-      "model": "realhelicopter",
-      "contact": false,
-      "scale": "1.5 1.5 1.5",
-      "position": "60 22 -60",
-      "perform": {
-        "nose": 0,
-        "bank": 0.6,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              55,
-              20,
-              -58
-            ]
-          },
-          {
-            "t": 4.5,
-            "at": [
-              5,
-              8.5,
-              -24
-            ]
-          },
-          {
-            "t": 6,
-            "at": [
-              2.5,
-              7.6,
-              -22
-            ],
-            "yaw": 0
-          },
-          {
-            "t": 8.6,
-            "at": [
-              1.8,
-              7.9,
-              -22
-            ],
-            "yaw": 30,
+            "size": 1,
             "stop": true
-          },
-          {
-            "t": 12,
-            "at": [
-              -40,
-              16,
-              -55
-            ]
-          },
-          {
-            "t": 15,
-            "at": [
-              -90,
-              24,
-              -80
-            ]
           }
-        ],
-        "bob": {
-          "high": 0.25,
-          "every": 2.2
-        },
-        "loop": [
-          0,
-          15
         ]
       }
     },
     {
-      "id": "heliBlades",
-      "build": "rotorblur",
+      "id": "wordLastB",
+      "build": "letter3d",
       "contact": false,
       "castShadow": false,
-      "position": "0 0 0",
       "params": {
-        "of": "heli",
-        "hub": {
-          "x": 0,
-          "y": 2.88,
-          "z": 0
-        },
-        "radius": 4.1,
-        "speed": 6,
-        "tail": {
-          "x": 0,
-          "y": 2.2,
-          "z": 0
-        },
-        "tailRadius": 0
-      }
-    },
-    {
-      "id": "balloon",
-      "model": "realballoon",
-      "contact": false,
-      "castShadow": false,
-      "scale": "1.1 1.1 1.1",
-      "position": "10 3 -46",
+        "char": "THAT",
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#d6337a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.794 1.23 -3.25",
       "perform": {
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              10,
-              3,
-              -46
+              0.794,
+              1.23,
+              -3.25
             ],
-            "yaw": 0
+            "size": 0.001
           },
           {
-            "t": 8,
+            "t": 3.5,
             "at": [
-              7,
-              13,
-              -47
+              0.794,
+              1.23,
+              -3.25
             ],
-            "yaw": 20
+            "size": 0.001
           },
           {
-            "t": 16,
+            "t": 3.72,
             "at": [
-              3,
-              23,
-              -49
+              0.794,
+              1.23,
+              -3.25
             ],
-            "yaw": 40
+            "size": 1.1
           },
           {
-            "t": 30,
+            "t": 3.9,
             "at": [
-              -5,
-              38,
-              -52
+              0.794,
+              1.23,
+              -3.25
             ],
-            "yaw": 70
+            "size": 1,
+            "stop": true
           }
-        ],
-        "bob": {
-          "high": 0.3,
-          "every": 4
-        }
+        ]
       }
     },
     {
-      "id": "rocket",
-      "model": "realgslv",
+      "id": "wordLastC",
+      "build": "letter3d",
       "contact": false,
       "castShadow": false,
-      "scale": "0.93 0.93 0.93",
-      "position": "-30 6.2 -92"
-    },
-    {
-      "id": "rocketGo",
-      "build": "rocketlaunch",
-      "contact": false,
-      "castShadow": false,
-      "position": "-30 6.2 -92",
       "params": {
-        "of": "rocket",
-        "lift": 5,
-        "pull": 8,
-        "tall": 40,
-        "puffs": 60,
-        "size": 13,
-        "life": 24
-      }
-    },
-    {
-      "id": "elephant",
-      "model": "realelephant",
-      "scale": "0.675 0.675 0.675",
-      "sound": "elephant.mp3",
-      "position": "-11 0 -3.2",
+        "char": "FLY",
+        "height": 0.23,
+        "depth": 0.032,
+        "drop": 0,
+        "color": "#d6337a",
+        "float": false,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0.06 0.93 -3.25",
       "perform": {
-        "moves": {
-          "walk": {
-            "clip": "Loco_WalkSlow",
-            "speed": 1
-          },
-          "stand": {
-            "clip": "Stand_01",
-            "speed": 1
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "walk"
-          },
-          {
-            "t": 6.8,
-            "move": "stand",
-            "fade": 0.6
-          }
-        ],
-        "nose": 0,
-        "calls": 7.4,
+        "exact": true,
         "path": [
           {
             "t": 0,
             "at": [
-              -11,
-              0,
-              -3.2
-            ]
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 0.001
           },
           {
-            "t": 7,
+            "t": 3.68,
             "at": [
-              -0.5,
-              0,
-              -3.2
+              0.06,
+              0.93,
+              -3.25
             ],
-            "yaw": 90,
+            "size": 0.001
+          },
+          {
+            "t": 3.9000000000000004,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 4.08,
+            "at": [
+              0.06,
+              0.93,
+              -3.25
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hindiLast",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "उड़ने वाली चीज़ें",
+        "height": 0.2,
+        "card": "#ffe9a0"
+      },
+      "position": "0.06 0.66 -3.25",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 3.93,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 4.15,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 4.33,
+            "at": [
+              0.06,
+              0.66,
+              -3.25
+            ],
+            "size": 1,
             "stop": true
           }
         ]
@@ -1027,9 +1391,10 @@
       },
       "audio": "gk-lkg-things-that-fly-s01.mp3",
       "show": [
-        "wordTitle1",
-        "wordTitle2",
-        "wordTitle3",
+        "flyPlay",
+        "wordTitleA",
+        "wordTitleB",
+        "wordTitleC",
         "hindiTitle"
       ]
     },
@@ -1043,9 +1408,9 @@
       },
       "audio": "gk-lkg-things-that-fly-s02.mp3",
       "show": [
+        "flyPlay",
         "wordBird",
-        "hindiBird",
-        "bird"
+        "hindiBird"
       ]
     },
     {
@@ -1058,9 +1423,9 @@
       },
       "audio": "gk-lkg-things-that-fly-s03.mp3",
       "show": [
+        "flyPlay",
         "wordButterfly",
-        "hindiButterfly",
-        "butterfly"
+        "hindiButterfly"
       ]
     },
     {
@@ -1073,11 +1438,9 @@
       },
       "audio": "gk-lkg-things-that-fly-s04.mp3",
       "show": [
+        "flyPlay",
         "wordKite",
-        "hindiKite",
-        "kiteBoy",
-        "kite",
-        "kiteString"
+        "hindiKite"
       ]
     },
     {
@@ -1090,9 +1453,9 @@
       },
       "audio": "gk-lkg-things-that-fly-s05.mp3",
       "show": [
+        "flyPlay",
         "wordPlane",
-        "hindiPlane",
-        "plane"
+        "hindiPlane"
       ]
     },
     {
@@ -1105,10 +1468,9 @@
       },
       "audio": "gk-lkg-things-that-fly-s06.mp3",
       "show": [
+        "flyPlay",
         "wordHeli",
-        "hindiHeli",
-        "heli",
-        "heliBlades"
+        "hindiHeli"
       ]
     },
     {
@@ -1121,9 +1483,9 @@
       },
       "audio": "gk-lkg-things-that-fly-s07.mp3",
       "show": [
+        "flyPlay",
         "wordBalloon",
-        "hindiBalloon",
-        "balloon"
+        "hindiBalloon"
       ]
     },
     {
@@ -1136,10 +1498,9 @@
       },
       "audio": "gk-lkg-things-that-fly-s08.mp3",
       "show": [
+        "flyPlay",
         "wordRocket",
-        "hindiRocket",
-        "rocket",
-        "rocketGo"
+        "hindiRocket"
       ]
     },
     {
@@ -1152,9 +1513,9 @@
       },
       "audio": "gk-lkg-things-that-fly-s09.mp3",
       "show": [
+        "flyPlay",
         "wordNo",
-        "hindiNo",
-        "elephant"
+        "hindiNo"
       ]
     },
     {
@@ -1167,12 +1528,11 @@
       },
       "audio": "gk-lkg-things-that-fly-s10.mp3",
       "show": [
-        "bird",
-        "kiteBoy",
-        "kite",
-        "kiteString",
-        "plane",
-        "balloon"
+        "flyPlay",
+        "wordLastA",
+        "wordLastB",
+        "wordLastC",
+        "hindiLast"
       ]
     }
   ]

@@ -43,6 +43,7 @@ import './habitlife.js';
 import './homekitchen.js';
 import './feelingface.js';
 import './flylife.js';
+import './udaan.js';
 import './feelinglife.js';
 import './mannerslife.js';
 import './home.js';
