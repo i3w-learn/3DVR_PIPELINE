@@ -148,6 +148,7 @@ import './clothesfolk.js';
 import './kapdeplay.js';
 import './savewaterlife.js';
 import './sunmoonearth.js';
+import './teengole.js';
 import './skyride.js';
 import './rhymestar.js';
 import './rhymeplay.js';

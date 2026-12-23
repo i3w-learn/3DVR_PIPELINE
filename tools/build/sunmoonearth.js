@@ -1,249 +1,278 @@
 #!/usr/bin/env node
 /**
- * Lay out the UKG lesson "Sun, moon and earth", close up in space.
+ * Lay out the UKG lesson "Sun, moon and earth": three toy balls with kind
+ * faces on one plain night-blue page.
  *
  *   node tools/build/sunmoonearth.js     writes app/lessons/evs-ukg-sun-moon-earth.json
+ *                                        and app/stages/neelgagan.json
  *
- * The child floats in space (app/stages/nearspace.json). The Sun burns off to
- * their left; the Earth hangs in front of them, a little to the right, lit on
- * the Sun's side and dark on the other, with India marked on it; the Moon goes
- * round it. Then, for the Moon's shapes, one big Moon in the night sky as it
- * is seen from the Earth: full, half, gone.
+ * All that is seen, and every move, is in app/src/builders/teengole.js; which
+ * places things by the pixel they are seen at on the flat view. This file
+ * holds what is SAID (the lines and their lengths, which match the recorded
+ * clips: do not change them), WHEN each word of a line is spoken in each
+ * language's clip (`cues`, in seconds, read off the clips' loudness), and the
+ * NAMES: solid letters with the Hindi on a card under them, all one size, in
+ * one place, to the right of the ball. The exceptions: in the first and last
+ * steps each of the three has its own name under it; and SUN (step 3) and DAY
+ * stand under the Sun, on the left, because the usual place is beside the
+ * Earth, and beside its dark half.
  *
- * Everything moves as the voice says it (app/src/builders/sunmoonearth.js):
- * the Sun's light and heat stream across and the Earth lights up; the Earth
- * turns India round to face the child, then two whole turns, then into the
- * day and on into the night; the Moon goes once round the Earth; the lit part
- * of the big Moon shrinks from full to half to nothing.
- *
- * The solar-system lesson (evs-ukg-solar-system) shows all the planets and
- * the day-and-night lesson (evs-nur-day-night) shows the sky from a roof;
- * this one is the three bodies together and why we have day, night and the
- * Moon's shapes.
- *
- * "Hello kids!" first, then ONE thing per step, named by the voice, with its
- * name in solid letters in the air and in Hindi on a card under it. Words in
- * English and Hindi here; Marathi and Odia from raw/translations/.
+ * Words in English and Hindi here; Marathi and Odia from raw/translations/.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { wordWidth } from '../lib/lawn.js';
-import { ROOT, lessonFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 
 const LESSON = 'evs-ukg-sun-moon-earth';
-const STAGE = 'nearspace';
+const STAGE = 'neelgagan';
+const NIGHT = '#17235f';
 
-/** Where things are, from the child's feet. The child's eyes are at 1.2. */
-const SUN = { x: -8, y: 2.6, z: -9, radius: 2.0 };
-const EARTH = { x: 1.5, y: 1.15, z: -6.5, radius: 1.5 };
+/** Where a name's letters are seen (their middle, in pixels), and DAY's own place. */
+const PLACE = [905, 352];
+const DAY = [318, 425];
+const MOON_AT = [925, 352]; // clear of the Moon's round
+const UNDER_SUN = [330, 462];
+const name = (word, hindi, cue, at = PLACE) => ({ word, hindi, at, cue });
 
-/** Where a name hangs: over the middle, between the Sun and the Earth. */
-const WORD = { x: -0.6, y: 3.55, z: -6.4, most: 0.62, widest: 3.4 };
-const HINDI = { x: -0.6, y: 2.98, z: -6.3, height: 0.42 };
-const CARD = '#fff3b0';
+/** The first and last steps: each name under its own ball. */
+const ROW = 418;
+const THREE = {
+  sun: name('SUN', 'सूरज', 'sun', [350, ROW]),
+  moon: name('MOON', 'चाँद', 'moon', [640, ROW]),
+  earth: name('EARTH', 'पृथ्वी', 'earth', [930, ROW]),
+};
+const END = Object.values(THREE).map((one, i) => ({ ...one, cue: `row${i}` }));
 
-/**
- * The steps. `earth` is what the Earth does (see earthmoon in the builder:
- * `from`/`to` is which way India faces, 90 towards the child, 180 towards the
- * Sun, going DOWN as the Earth turns forward), `phase` the big Moon, `sun`
- * whether the Sun is in the sky.
- */
 const STEPS = [
   {
-    key: 'hello', title: true, sun: true,
-    earth: { from: 200, to: 140, over: 9, wait: 0, moon: 'orbit', moonFrom: 300, moonTo: 345, moonOver: 9, moonWait: 0 },
+    // The three float in as each is named, each with its name under it, and wave.
     say: { en: 'Hello kids! Today we will learn about the Sun, the Moon and the Earth.', hi: 'नमस्ते बच्चो! आज हम सूरज, चाँद और पृथ्वी के बारे में सीखेंगे।' },
     length: 8500,
+    names: [THREE.sun, THREE.moon, THREE.earth],
+    cues: {
+      en: { sun: 2.95, moon: 3.5, earth: 4.15 },
+      hi: { sun: 2.0, moon: 2.65, earth: 3.3 },
+      mr: { sun: 2.5, moon: 3.4, earth: 4.3 },
+      or: { sun: 3.0, moon: 3.75, earth: 4.6 },
+    },
   },
   {
-    key: 'sun', word: 'SUN', hindi: 'सूरज', ink: '#f6b81c', sun: true,
-    earth: { from: 140, to: 120, over: 8, wait: 0, flare: true },
+    // The Sun alone, big; its flames leap at "ball of fire".
     say: { en: 'This is the Sun. The Sun is a big ball of fire.', hi: 'यह सूरज है। सूरज आग का एक बड़ा गोला है।' },
     length: 8000,
+    names: [name('SUN', 'सूरज', 'word')],
+    cues: {
+      en: { word: 0.9, fire: 2.95 },
+      hi: { word: 0.5, fire: 2.35 },
+      mr: { word: 0.5, fire: 2.6 },
+      or: { word: 0.6, fire: 2.35 },
+    },
   },
   {
-    key: 'light', word: 'LIGHT', hindi: 'रोशनी', ink: '#ffcf3a', sun: true,
-    earth: { from: 120, to: 100, over: 9, wait: 0, lightFrom: 0.08, lightTo: 1, stream: 'earth' },
+    // The Sun's light reaches the dark Earth; then its heat, rosy.
     say: { en: 'The Sun gives us light and heat.', hi: 'सूरज हमें रोशनी और गर्मी देता है।' },
     length: 8000,
+    names: [name('SUN', 'सूरज', 'word', UNDER_SUN)],
+    cues: {
+      en: { word: 0.4, light: 1.3, heat: 2.0 },
+      hi: { word: 0.3, light: 1.15, heat: 2.15 },
+      mr: { word: 0.2, light: 1.35, heat: 2.25 },
+      or: { word: 0.3, light: 1.7, heat: 2.45 },
+    },
   },
   {
-    key: 'earth', word: 'EARTH', hindi: 'पृथ्वी', ink: '#6cc0ff', sun: true,
-    earth: { from: 100, to: 90, over: 3, wait: 0.3 },
+    // The Earth, big; a small house and a waving child pop up on it.
     say: { en: 'This is the Earth. We live on the Earth.', hi: 'यह पृथ्वी है। हम पृथ्वी पर रहते हैं।' },
     length: 8000,
+    names: [name('EARTH', 'पृथ्वी', 'word')],
+    cues: {
+      en: { word: 1.0, live: 2.0 },
+      hi: { word: 0.55, live: 1.9 },
+      mr: { word: 0.5, live: 1.75 },
+      or: { word: 0.5, live: 1.55 },
+    },
   },
   {
-    key: 'india', word: 'INDIA', hindi: 'भारत', ink: '#ff8a2a', sun: true,
-    earth: { from: 90, to: 90, over: 1, wait: 0, india: true, point: true },
+    // The Earth turns until India faces us; the place glows, and the child waves.
     say: { en: 'This is India. India is our country.', hi: 'यह भारत है। भारत हमारा देश है।' },
     length: 7500,
+    names: [name('INDIA', 'भारत', 'india')],
+    cues: {
+      en: { india: 0.95, ours: 2.6 },
+      hi: { india: 0.6, ours: 2.1 },
+      mr: { india: 0.6, ours: 2.65 },
+      or: { india: 0.6, ours: 1.95 },
+    },
   },
   {
-    key: 'spin', word: 'SPIN', hindi: 'घूमना', ink: '#7ff0c0', sun: true,
-    earth: { from: 90, to: -630, over: 8, wait: 0.6, india: true },
+    // Two slow turns and on, west to east, the child riding round.
     say: { en: 'The Earth spins round and round, all the time.', hi: 'पृथ्वी हर समय गोल-गोल घूमती रहती है।' },
     length: 9500,
+    names: [name('EARTH', 'पृथ्वी', 'word')],
+    cues: {
+      en: { word: 0.5, spin: 1.2 },
+      hi: { word: 0.4, spin: 1.5 },
+      mr: { word: 0.4, spin: 1.3 },
+      or: { word: 0.5, spin: 1.75 },
+    },
   },
   {
-    key: 'day', word: 'DAY', hindi: 'दिन', ink: '#ffc23a', sun: true,
-    earth: { from: 90, to: -230, over: 4.5, wait: 0.5, india: true },
+    // India comes round into the Sun's light.
     say: { en: 'The side of the Earth that faces the Sun has day.', hi: 'पृथ्वी का जो हिस्सा सूरज की ओर होता है, वहाँ दिन होता है।' },
     length: 9000,
+    names: [name('DAY', 'दिन', 'day', DAY)],
+    cues: {
+      en: { faces: 1.7, day: 3.55 },
+      hi: { faces: 1.95, day: 3.4 },
+      mr: { faces: 1.8, day: 3.75 },
+      or: { faces: 1.8, day: 4.15 },
+    },
   },
   {
-    key: 'night', word: 'NIGHT', hindi: 'रात', ink: '#9fb8ff', sun: true,
-    earth: { from: -230, to: -310, over: 4, wait: 0.8, india: true },
+    // And on into the dark: the window lights, stars twinkle.
     say: { en: 'The side away from the Sun has night.', hi: 'जो हिस्सा सूरज से दूर होता है, वहाँ रात होती है।' },
     length: 8500,
+    names: [name('NIGHT', 'रात', 'night')],
+    cues: {
+      en: { away: 1.0, night: 2.15 },
+      hi: { away: 1.75, night: 3.25 },
+      mr: { away: 2.0, night: 3.85 },
+      or: { away: 2.2, night: 3.65 },
+    },
   },
   {
-    key: 'moon', word: 'MOON', hindi: 'चाँद', ink: '#f4f1e8', sun: true,
-    earth: { from: 50, to: -40, over: 10, wait: 0, moon: 'orbit', moonFrom: -60, moonTo: 300, moonOver: 9, moonWait: 0.8 },
+    // The Moon, big; then small, round and round the Earth.
     say: { en: 'This is the Moon. The Moon goes round and round the Earth.', hi: 'यह चाँद है। चाँद पृथ्वी के चारों ओर घूमता है।' },
     length: 10500,
+    names: [name('MOON', 'चाँद', 'word', MOON_AT)],
+    cues: {
+      en: { word: 1.0, goes: 2.6 },
+      hi: { word: 0.55, goes: 2.1 },
+      mr: { word: 0.5, goes: 2.0 },
+      or: { word: 0.8, goes: 2.05 },
+    },
   },
   {
-    key: 'shine', word: 'MOONLIGHT', hindi: 'चाँदनी', ink: '#e9e4ff', sun: true,
-    earth: { from: -40, to: -60, over: 10, wait: 0, moon: 'orbit', moonFrom: 230, moonTo: 260, moonOver: 10, moonWait: 0, stream: 'moon' },
+    // The Moon hangs dull and grey; then the Sun's light comes over and its near half shines.
     say: { en: 'The Moon has no light of its own. The Sun\'s light makes it shine.', hi: 'चाँद की अपनी रोशनी नहीं होती। सूरज की रोशनी से चाँद चमकता है।' },
     length: 10500,
+    names: [name('MOON', 'चाँद', 'word', MOON_AT)],
+    cues: {
+      en: { word: 0.4, none: 0.95, light: 2.65, shine: 3.7 },
+      hi: { word: 0.3, none: 0.75, light: 3.4, shine: 4.9 },
+      mr: { word: 0.3, none: 1.2, light: 3.55, shine: 5.15 },
+      or: { word: 0.4, none: 1.1, light: 2.9, shine: 4.1 },
+    },
   },
   {
-    key: 'full', word: 'FULL MOON', hindi: 'पूरा चाँद', ink: '#fff6c8',
-    phase: { from: 0, to: 0 },
+    // The Moon is on the far side from the Sun: we see all of it.
     say: { en: 'When we see all of the Moon, it is a full moon.', hi: 'जब हमें पूरा चाँद दिखता है, उसे पूर्णिमा कहते हैं।' },
     length: 9000,
+    names: [name('FULL MOON', 'पूरा चाँद', 'word')],
+    cues: {
+      en: { see: 1.1, word: 2.9 },
+      hi: { see: 1.05, word: 2.8 },
+      mr: { see: 1.55, word: 3.95 },
+      or: { see: 1.6, word: 3.6 },
+    },
   },
   {
-    key: 'half', word: 'HALF MOON', hindi: 'आधा चाँद', ink: '#fff0a8',
-    phase: { from: 0, to: 90, over: 4, wait: 1.2 },
+    // The Moon is beside the Earth: we see half of it.
     say: { en: 'On some nights, we see only half of the Moon.', hi: 'कुछ रातों को हमें आधा चाँद ही दिखता है।' },
     length: 9000,
+    names: [name('HALF MOON', 'आधा चाँद', 'half')],
+    cues: {
+      en: { half: 2.2 },
+      hi: { half: 1.65 },
+      mr: { half: 2.4 },
+      or: { half: 2.2 },
+    },
   },
   {
-    key: 'new', word: 'NEW MOON', hindi: 'अमावस्या', ink: '#b9c6ff',
-    phase: { from: 90, to: 180, over: 4.5, wait: 1.2 },
+    // The Moon is between us and the Sun: we do not see it.
     say: { en: 'On some nights, we cannot see the Moon at all. This is the new moon.', hi: 'किसी रात चाँद बिल्कुल नहीं दिखता। इसे अमावस्या कहते हैं।' },
     length: 10500,
+    names: [name('NEW MOON', 'अमावस्या', 'word')],
+    cues: {
+      en: { none: 1.9, word: 3.85 },
+      hi: { none: 1.7, word: 3.95 },
+      mr: { none: 2.0, word: 3.75 },
+      or: { none: 2.1, word: 4.4 },
+    },
   },
   {
-    key: 'end', title: true, sun: true,
-    earth: { from: 30, to: -150, over: 14, wait: 0, moon: 'orbit', moonFrom: 0, moonTo: 270, moonOver: 14, moonWait: 0, india: true },
+    // Each does its part as it is said; then all three in a row, laughing.
     say: { en: 'The Sun gives us light. The Earth spins. The Moon goes round the Earth. Well done, kids!', hi: 'सूरज हमें रोशनी देता है। पृथ्वी घूमती है। चाँद पृथ्वी के चारों ओर घूमता है। शाबाश बच्चो!' },
     length: 12500,
+    names: END,
+    cues: {
+      en: { light: 1.3, spin: 2.55, goes: 3.8, done: 6.2 },
+      hi: { light: 1.0, spin: 3.7, goes: 5.3, done: 7.75 },
+      mr: { light: 1.2, spin: 2.9, goes: 4.6, done: 6.15 },
+      or: { light: 1.4, spin: 3.4, goes: 5.2, done: 7.6 },
+    },
   },
 ];
+// At the end the names come when the three have lined up again.
+for (const cues of Object.values(STEPS.at(-1).cues)) for (let i = 0; i < 3; i += 1) cues[`row${i}`] = Math.round((cues.done + 1.2 + i * 0.15) * 100) / 100;
 
-const BUDGET = {
-  distinctProps: 4,
-  triangles: 60000,
-  why: 'Everything here is drawn in code: the Sun, the Earth with its clouds and air, the Moon and the stars. No downloaded models.',
+const play = {
+  id: 'teenGole', build: 'teengole', contact: false, castShadow: false,
+  params: {
+    cues: JSON.stringify(Object.fromEntries(['en', 'hi', 'mr', 'or'].map((lang) => [lang, STEPS.map((s) => s.cues[lang])]))),
+    names: JSON.stringify(STEPS.map((s) => s.names)),
+  },
+  position: '0 0 0',
 };
 
-const font = await loadFont();
-const tables = await loadTables();
 const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
+const old = JSON.parse(await fs.readFile(file, 'utf8'));
+const { steps, add: step } = stepsFor(LESSON, await loadTables(), old);
+for (const s of STEPS) step(s.say, s.length, { show: [play.id] });
 
-const WORD_GAP = 0.45;
-/** Solid letters for a name of one or more words, side by side, its middle at WORD.x. */
-function name(key, text, colors) {
-  const height = Math.min(WORD.most, Math.floor((WORD.widest / wordWidth(font, text)) * 100) / 100,
-    ...text.split(' ').map((part) => letterHeight(font, part, WORD.most, WORD.widest)));
-  const parts = text.split(' ');
-  const across = wordWidth(font, text) * height;
-  let left = WORD.x - across / 2;
-  return parts.map((part, i) => {
-    const wide = wordWidth(font, part) * height;
-    const middle = left + wide / 2;
-    left += wide + WORD_GAP * height;
-    return {
-      id: `word${key}${i ? String.fromCharCode(97 + i) : ''}`, build: 'letter3d', contact: false, castShadow: false,
-      params: {
-        char: part, height, depth: Math.round(height * 30) / 100, drop: 3,
-        color: Array.isArray(colors) ? colors[i] : colors, float: parts.length === 1, shadow: false, spacing: SPACING,
-      },
-      position: at(middle, WORD.y, WORD.z),
-    };
-  });
-}
-
-const card = (key, hindi) => ({
-  id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-  params: { char: hindi, height: HINDI.height, card: CARD },
-  position: at(HINDI.x, HINDI.y, HINDI.z),
-  arrive: 'pop',
+// The clips cannot be made again: the lines, their clips and their lengths must be what they were.
+steps.forEach((made, i) => {
+  const was = old.steps[i];
+  if (made.audio !== was.audio || JSON.stringify(made.script) !== JSON.stringify(was.script) || made.duration < was.duration) throw new Error(`${LESSON}: step ${i + 1} no longer matches its clip`);
 });
 
-const KEY = (s) => s.key[0].toUpperCase() + s.key.slice(1);
-
-// The Sun, one for every step it is in. Its own light is off: each step's Earth carries the Sun's light.
-const sun = {
-  id: 'theSun', build: 'sun', contact: false, castShadow: false,
-  params: { radius: SUN.radius, intensity: 0, distance: 0, spin: 120 },
-  position: at(SUN.x, SUN.y, SUN.z),
+const stage = {
+  id: STAGE,
+  _comment:
+    'The place of the lesson "Sun, moon and earth": one deep night blue all round, overhead and underfoot, and nothing in it. The lesson floats the Sun, the Moon and the Earth in front of the child, and a few tiny still stars (app/src/builders/teengole.js). ' +
+    'WRITTEN BY tools/build/sunmoonearth.js: change the place there, not here.',
+  sun: { position: '-3 5 7', color: '#fff4e2', intensity: 1 },
+  light: { sky: '#dfe6ff', ground: '#8f9be0', intensity: 0.6, _comment: 'The balls are painted by their own shaders and take no light from here.' },
+  sky: { hdri: 'cloudy.jpg', intensity: 0.3, _comment: 'Not seen: the plain page covers it.' },
+  shadows: false,
+  start: { position: '0 1.25 0', facing: 0 },
+  props: [
+    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: NIGHT, shade: '#0c1440', strength: 0, floor: 0.1 } },
+  ],
 };
-
-const title = [
-  ...name('Title', 'SUN MOON EARTH', ['#f6b81c', '#f4f1e8', '#6cc0ff']),
-  card('Title', 'सूरज, चाँद और पृथ्वी'),
-];
-
-const objects = [sun, ...title];
-const ids = (things) => things.map((thing) => thing.id);
-
-for (const s of STEPS) {
-  const shown = [];
-  if (s.sun) shown.push(sun);
-  if (s.title) shown.push(...title);
-  if (s.word) {
-    const named = [...name(KEY(s), s.word, s.ink), card(KEY(s), s.hindi)];
-    objects.push(...named);
-    shown.push(...named);
-  }
-  if (s.earth) {
-    const e = {
-      id: `earth${KEY(s)}`, build: 'earthmoon', contact: false, castShadow: false,
-      params: {
-        earthAt: `${EARTH.x} ${EARTH.y} ${EARTH.z}`, radius: EARTH.radius,
-        sunAt: `${SUN.x} ${SUN.y} ${SUN.z}`,
-        ...s.earth,
-      },
-      position: '0 0 0',
-    };
-    objects.push(e);
-    shown.push(e);
-  }
-  if (s.phase) {
-    const m = {
-      id: `moon${KEY(s)}`, build: 'moonphase', contact: false, castShadow: false,
-      params: { radius: 1.45, ...s.phase },
-      position: at(-0.6, 1.2, -6.4),
-    };
-    objects.push(m);
-    shown.push(m);
-  }
-  step(s.say, s.length, { show: ids(shown) });
-}
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'The Sun, the Earth and the Moon, close up in space. "Hello kids!" with all three; then the Sun (it glows brighter), its light and heat (sparks stream across and the dark Earth lights up), ' +
-    'the Earth (it turns until India faces the child), India (a pin with its name), the Earth spinning (two whole turns), day (India turns into the Sun\'s light) and night (on round into the dark), ' +
-    'the Moon going once round the Earth, and the Moon shining with the Sun\'s light (sparks stream to it). Then one big Moon as seen from the Earth: full, half (the lit part shrinks), new (gone). ' +
-    'Last, all three again. Moves are timed on the step\'s clock (app/src/builders/sunmoonearth.js). Words and layout come from tools/build/sunmoonearth.js: change them there.',
-  budget: BUDGET,
-  objects,
+    'The Sun, the Moon and the Earth as three toy balls with kind faces, floating before the child on one plain night-blue page (app/stages/neelgagan.json); all drawn and played by `teengole` (app/src/builders/teengole.js). ' +
+    'They float in as they are named and wave; the Sun alone, its flames leaping at "ball of fire"; its light and then its rosy heat reach the Earth; the Earth, with a small house and a waving child on it; India turned to face us, glowing; ' +
+    'two slow turns, west to east; India in the Sun\'s light (DAY), then round in the dark, its window lit (NIGHT); the Moon, big, then small and going round the Earth, before it and behind it; the Moon dull and grey until the Sun\'s light makes its near half shine; ' +
+    'full, half and new moon: where the Moon is that night, and big at the top right how the child on the Earth sees it; last, each does its part as it is said and all three line up and laugh. ' +
+    'From step 6 the Sun is always on the child\'s left, and all light and dark follow it. The Earth\'s surface is the app\'s own picture of it, only lit brighter. ' +
+    'Each act is timed to its word in each language\'s clip. The lines, the word times and the names come from tools/build/sunmoonearth.js: change them there.',
+  budget: {
+    distinctProps: 4,
+    triangles: 60000,
+    why: 'Everything here is drawn in code: the three balls, the small child and house, and the stars. No downloaded models.',
+  },
+  objects: [play],
   steps,
 };
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
