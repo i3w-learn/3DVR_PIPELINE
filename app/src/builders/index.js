@@ -272,3 +272,4 @@ import './titlinatak.js';
 import './taranatak.js';
 import './jalchakra.js';
 import './wildplay.js';
+import './skipplay.js';

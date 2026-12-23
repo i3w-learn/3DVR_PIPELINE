@@ -1,142 +1,48 @@
 #!/usr/bin/env node
 /**
- * Lay the skip-counting lesson out at a cobbler's corner of a small town.
+ * Lay the skip-counting lesson out on a plain page, and write its place.
  *
- *   node tools/build/skipcount.js   rewrites app/stages/mochichowk.json
+ *   node tools/build/skipcount.js   writes app/stages/skipmanch.json
  *                                   and app/lessons/math-ukg-skip-counting.json
  *
- * The child stands in a little square of packed earth (मोची चौक): a
- * whitewashed wall straight ahead with an old house and a neem tree behind
- * it, the cobbler's corner on the left (his umbrella, his shoe rack, a stool),
- * a cycle and a charpai on the right, and the houses of the town round about.
- * In front of the wall stands the chappal seller's wooden step display.
+ * The place (app/stages/skipmanch.json): one calm colour all round and
+ * nothing in it. It was a cobbler's square with houses, an umbrella, a cycle
+ * and a tree (app/stages/mochichowk.json, kept, no longer used): the chappals
+ * were a thirtieth of the picture and the jump over the numbers was never
+ * seen.
  *
- * Three runs of counting, each a jump at a time:
+ * The lesson is one thing, `skipplay` (app/src/builders/skipplay.js): a low
+ * stand of two steps close to the child, a smiling child, a board, a track of
+ * numbers with a frog on it, and one big numeral.
  *
- *   in twos   pairs of chappals land on the steps, one pair as each number is
- *             said: 2, 4, 6 … 20.
- *   in fives  children's handprints come up in paint on the wall, five
- *             fingers each: 5, 10, 15 … 50.
- *   in tens   ten-rupee notes stand up on the steps: 10, 20, 30 … 100.
+ *   in twos   a pair of chappals for each number:   2, 4, 6 … 20
+ *   in fives  a painted hand for each number:       5, 10, 15 … 50
+ *   in tens   a ten-rupee note for each number:     10, 20, 30 … 100
  *
- * Every number is its own step: the voice says it, the new group pops up at
- * that moment, and the number stands over it in solid figures with its Hindi
- * name on a card. Each run starts with a step that says what one group is
- * ("One pair has two chappals.") and ends with the whole run said in one
- * breath over everything counted.
+ * In every number's step the group flies from the child's hand and lands on
+ * the board in the moment the frog lands on its number, over the ones it has
+ * skipped, and the numeral changes. Each part has its own soft page colour.
+ * Each opens by saying what one group is and closes by saying the whole run,
+ * which lights the groups and sends the frog along again in time.
  *
- * The sheet asked for: UKG Maths "Skip counting (2s, 5s, 10s)".
- *
- * The lesson's words are written HERE, in English and Hindi (`say`); Marathi
- * and Odia come from raw/translations/, as they do for every lesson.
+ * The lesson's words are the ones it always had, so every line keeps the clip
+ * it was recorded with. The clips of the numbers say "Now say, eight.": the
+ * landing waits for the number itself. All the seconds below were measured on
+ * the clips, for each of the four languages (ffmpeg, silences of the voice
+ * with the hum below 450 Hz taken off).
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { signs } from '../lib/nature.js';
-import { LIBRARY_FILE, ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at, n3 } from '../lib/shelf.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 
 const LESSON = 'math-ukg-skip-counting';
-const STAGE = 'mochichowk';
+const STAGE = 'skipmanch';
 
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
-const need = (id) => { if (!library[id]) throw new Error(`${id} is not in the library`); return id; };
-const round = (v) => Number(v.toFixed(3));
-const scale = (k) => at(k, k, k);
-
-/* ------------------------------------------------------- the place -- */
-
-/** The whitewashed wall straight ahead: its middle, and how tall it is. */
-const WALL = { z: -4.4, height: 2.3, thickness: 0.3, length: 7.2 };
-/** Its face, where the paint goes. */
-const FACE = WALL.z + WALL.thickness / 2;
-
-/** Houses round the square, left, behind and right of the child, 14 m out, each turned to face it. */
-const RING = [
-  ['realshophouse', 58], ['realverandahouse', 82], ['realmudhouse', 106], ['realbrickshop', 130],
-  ['realoldhouse', 156], ['realshophouse', 182], ['realthatchhouse', 206], ['realverandahouse', 230],
-  ['realbrickshop', 254], ['realmudhouse', 278], ['realshophouse', 302],
-];
-function ring() {
-  return RING.map(([model, deg]) => {
-    const a = (deg * Math.PI) / 180;
-    const far = 14;
-    const x = far * Math.sin(a), z = -far * Math.cos(a);
-    const yaw = (Math.atan2(-x, -z) * 180) / Math.PI;
-    return { model: need(model), position: at(x, 0, z), rotation: `0 ${n3(yaw)} 0`, contact: false };
-  });
-}
-
-const props = [
-  {
-    build: 'wall', position: at(0, 0, WALL.z), contact: false,
-    _comment: 'The whitewashed wall the children press their painted hands on: the count in fives comes up here. Pillars only at its two ends, so none stands in front of a handprint.',
-    params: { length: WALL.length, height: WALL.height, thickness: WALL.thickness, pillarEvery: WALL.length, gate: 0, wall: '#f2ede2', trim: '#b5532f' },
-  },
-  // Behind the wall: an old house whose upper floor and roof show over it, and a neem tree.
-  { model: need('realoldhouse'), position: at(-1.2, 0, -10.5), rotation: '0 0 0', contact: false },
-  { model: need('realneem'), position: at(5.2, 0, -8.4), rotation: '0 40 0', contact: false },
-
-  // The cobbler's corner, on the left: his big umbrella, his shoe rack with a few pairs on it, and his rope cot.
-  { model: need('realumbrella'), position: at(-4.3, 0, -2.6), rotation: '0 30 0', scale: scale(1.25), contact: false },
-  { model: need('realshoerack'), position: at(-4.6, 0, -4.0), rotation: '0 35 0', scale: scale(1.2), contact: false },
-  { model: need('realshoes'), position: at(-4.6, 0.9, -4.0), rotation: '0 35 0', scale: scale(1.2), contact: false },
-  { model: need('realshoes'), position: at(-4.25, 0.9, -3.75), rotation: '0 50 0', scale: scale(1.2), contact: false },
-
-  // On the right: a cycle on its stand and a charpai in the sun.
-  { model: need('realbicyclelight'), position: at(4.2, 0, -3.1), rotation: '0 -70 0', contact: false },
-  { model: need('realcharpai'), position: at(4.4, 0, 0.6), rotation: '0 80 0', scale: scale(1.15), contact: false },
-
-  ...ring(),
-];
-
-const stage = {
-  id: STAGE,
-  _comment:
-    'A cobbler\'s corner of a small town (मोची चौक): a square of packed earth with a whitewashed wall straight ahead, an old house and a neem tree behind it; ' +
-    'on the left the cobbler\'s umbrella, his shoe rack and a few pairs of shoes; on the right a cycle and a charpai; the town\'s houses round about. ' +
-    'Dry mud underfoot, no lawn and no hills (Manas, 16 December 2026). Made for the skip-counting lesson: the chappal seller\'s step display stands in front of the wall, and the handprints go on the wall. ' +
-    'WRITTEN BY tools/build/skipcount.js: change the place there, not here.',
-  sky: { hdri: 'field.jpg', intensity: 0.32, turn: -100, _comment: 'Dimmed so the sun, not the sky, lights the square: that is what makes a shadow dark.' },
-  ground: { color: 'drymud_color.jpg', normal: 'drymud_normal.jpg', rough: 'drymud_rough.jpg', ao: 'drymud_ao.jpg', repeat: 60, _comment: 'Dry packed mud, swept. (The earth texture reads as grass from the seat.)' },
-  sun: {
-    position: '-9 10 7', color: '#fff1da', intensity: 2.35,
-    _comment: 'To the child\'s left and a little behind: the step display, the chappals and the notes throw clear dark shadows to the right and on to the wall.',
-  },
-  light: { sky: '#dfe8ee', ground: '#a8937a', intensity: 0.24 },
-  fog: { color: '#dcdfe0', near: 36, far: 120 },
-  shadows: true,
-  shadow: { extent: 11, mapSize: 3072, centre: '0 0 -3', contactLift: 0.015, _comment: 'A small box round the display and the wall, so their shadows are sharp.' },
-  start: { position: '0 1.2 0.2', facing: 0 },
-  props,
-};
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
-
-/* ------------------------------------------------------ the lesson -- */
-
-/** Where the number hangs: over the display, in front of the top of the wall. */
-const WHERE = {
-  word: { x: 0, y: 2.72, z: -3.5, most: 0.62, widest: 3.0 },
-  hindi: { y: 2.2, height: 0.34 },
-};
-
-/** The step display: two steps, the back one higher; its middle 2.6 m ahead. */
-/** Dark polished wood: on the pale wood it had, the brown ten-rupee notes were lost, wood on wood. */
-const STAND = { z: -2.15, width: 2.9, tiers: [[0.34, 0.5], [0.72, 0.5]], wood: '#3d2716', edge: '#22140a' };
-const DEEP = STAND.tiers.reduce((sum, [, d]) => sum + d, 0);
-/** Where a thing stands on step `row` (0 front, 1 back): the middle of that step's top. */
-const onStep = (row) => {
-  const [high, d] = STAND.tiers[row];
-  const front = STAND.z + DEEP / 2 - STAND.tiers.slice(0, row).reduce((sum, [, dd]) => sum + dd, 0);
-  return { y: high, z: round(front - d / 2) };
-};
-/** Five across a step. */
-const ACROSS = [-1.12, -0.56, 0, 0.56, 1.12];
-
-const INK = { title: '#7b2fb5', twos: '#c2410c', fives: '#be185d', tens: '#1d6b45' };
+/** The page of each part. */
+const PAGES = { twos: '#fff0d4', fives: '#deedfb', tens: '#e2f3df' };
 
 /** The numbers, in each language's words. */
 const WORDS = {
@@ -148,142 +54,122 @@ const WORDS = {
 };
 const said = (n) => ({ en: `${WORDS[n][0]}.`, hi: `${WORDS[n][1]}।` });
 
-const RUNS = [
-  {
-    key: 'twos', by: 2, word: 'TWOS', hindi: 'दो-दो', ink: INK.twos,
-    intro: { en: 'Look, chappals! One pair has two chappals. Let us count in twos.', hi: 'देखो, चप्पलें! एक जोड़ी में दो चप्पलें होती हैं। चलो दो-दो करके गिनें।' },
-    recap: { en: 'Two, four, six, eight, ten, twelve, fourteen, sixteen, eighteen, twenty! Twenty chappals.', hi: 'दो, चार, छह, आठ, दस, बारह, चौदह, सोलह, अठारह, बीस! बीस चप्पलें।' },
-  },
-  {
-    key: 'fives', by: 5, word: 'FIVES', hindi: 'पाँच-पाँच', ink: INK.fives,
-    intro: { en: 'Now look at the wall. Each handprint has five fingers. Let us count in fives.', hi: 'अब दीवार देखो। हर हाथ के छापे में पाँच उँगलियाँ हैं। चलो पाँच-पाँच करके गिनें।' },
-    recap: { en: 'Five, ten, fifteen, twenty, twenty-five, thirty, thirty-five, forty, forty-five, fifty! Fifty fingers.', hi: 'पाँच, दस, पंद्रह, बीस, पच्चीस, तीस, पैंतीस, चालीस, पैंतालीस, पचास! पचास उँगलियाँ।' },
-  },
-  {
-    key: 'tens', by: 10, word: 'TENS', hindi: 'दस-दस', ink: INK.tens,
-    intro: { en: 'Here are ten rupee notes. Each note is ten rupees. Let us count in tens.', hi: 'ये दस रुपये के नोट हैं। हर नोट दस रुपये का है। चलो दस-दस करके गिनें।' },
-    recap: { en: 'Ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred! One hundred rupees.', hi: 'दस, बीस, तीस, चालीस, पचास, साठ, सत्तर, अस्सी, नब्बे, सौ! सौ रुपये।' },
-  },
-];
-
 const HELLO = { en: 'Hello kids! Today we will skip count. We jump over numbers, and count in twos, fives and tens!', hi: 'नमस्ते बच्चो! आज हम छलांग लगाकर गिनेंगे। हम दो-दो, पाँच-पाँच और दस-दस करके गिनेंगे!' };
 const BYE = { en: 'Well done, kids! We counted in twos, in fives and in tens.', hi: 'शाबाश बच्चो! हमने दो-दो, पाँच-पाँच और दस-दस करके गिना।' };
 
-/** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
-const LENGTH = { hello: 8000, intro: 7500, count: 2600, recap: 9500, bye: 6500 };
+const LANGS = ['en', 'hi', 'mr', 'or'];
+const each = (en, hi, mr, or) => ({ en, hi, mr, or });
 
-/* ------------------------------------------------------ the groups -- */
+/** "Today", "we jump", "twos", "fives", "tens". */
+const HELLO_AT = each([1.5, 3.31, 5.47, 5.96, 6.68], [1.6, 2.2, 4.1, 5.11, 6.37], [1.71, 2.45, 4.44, 5.51, 6.81], [2.34, 2.9, 4.95, 5.82, 7.02]);
+/** "Twos", "fives", "tens", and when all is said. */
+const BYE_AT = each([3.15, 3.97, 4.79, 5.45], [2.2, 3.2, 4.45, 5.75], [2.18, 3.07, 4.35, 5.6], [2.28, 3.13, 4.45, 5.95]);
 
-/** A pair of chappals: the library's pair, made twice life size so each pair reads as two chappals from the seat, leaning back on its step to face the child. */
-const CHAPPAL = { model: need('realchappal'), size: 0.5, lean: 55 };
-const chappalScale = round(CHAPPAL.size / Math.max(library.realchappal.width, library.realchappal.depth));
+/**
+ * The three runs. `intro`: the group is named, one of it, how many it is,
+ * "let us count". `land`: for each number, the second it is said, in each
+ * language. `run`: the ten numbers said in one breath, then the total. (The
+ * English clip of the fives leaves "forty" out: the frog goes over 40 in the
+ * breath between thirty-five and forty-five.)
+ */
+const RUNS = [
+  {
+    key: 'twos', by: 2,
+    intro: { en: 'Look, chappals! One pair has two chappals. Let us count in twos.', hi: 'देखो, चप्पलें! एक जोड़ी में दो चप्पलें होती हैं। चलो दो-दो करके गिनें।' },
+    introAt: each([0.94, 1.9, 2.88, 4.09], [0.96, 1.78, 2.9, 4.29], [0.92, 1.52, 2.52, 4.15], [1.04, 1.63, 2.87, 4.52]),
+    land: [[1.74, 1.32, 1.33, 1.32], [1.39, 1.23, 1.22, 1.3], [1.38, 1.65, 1.35, 1.46], [1.4, 1.55, 1.09, 1.15], [1.26, 1.05, 1.42, 1.26],
+      [1.26, 1.09, 1.17, 1.31], [1.1, 1.25, 1.37, 1.17], [1.06, 1.0, 1.07, 1.15], [1.18, 0.85, 1.18, 1.24], [1.22, 1.02, 1.25, 1.36]],
+    recap: { en: 'Two, four, six, eight, ten, twelve, fourteen, sixteen, eighteen, twenty! Twenty chappals.', hi: 'दो, चार, छह, आठ, दस, बारह, चौदह, सोलह, अठारह, बीस! बीस चप्पलें।' },
+    run: each(
+      [0.5, 0.85, 1.36, 2.06, 2.47, 3.1, 3.72, 4.46, 5.21, 5.93, 6.7], [0.35, 0.88, 1.46, 2.03, 2.67, 3.2, 3.92, 4.54, 5.27, 6.08, 6.81],
+      [0.35, 1.0, 1.59, 2.4, 3.18, 4.1, 4.94, 5.77, 6.73, 7.49, 8.3], [0.44, 1.15, 1.66, 2.3, 2.6, 3.09, 3.93, 4.73, 5.42, 6.16, 6.93]),
+  },
+  {
+    key: 'fives', by: 5,
+    intro: { en: 'Now look at the wall. Each handprint has five fingers. Let us count in fives.', hi: 'अब दीवार देखो। हर हाथ के छापे में पाँच उँगलियाँ हैं। चलो पाँच-पाँच करके गिनें।' },
+    introAt: each([1.1, 2.24, 3.35, 4.84], [1.1, 1.84, 3.4, 5.37], [1.1, 2.23, 3.76, 5.46], [1.1, 2.06, 3.78, 5.86]),
+    land: [[2.23, 1.69, 1.14, 1.32], [1.3, 1.11, 1.65, 1.3], [1.42, 1.33, 1.31, 1.32], [1.79, 1.46, 1.27, 1.34], [1.23, 1.09, 1.25, 1.1],
+      [1.29, 1.04, 1.35, 1.3], [1.28, 1.36, 1.31, 1.24], [1.31, 1.0, 1.16, 1.26], [1.2, 0.99, 1.44, 1.29], [1.21, 1.06, 1.33, 1.22]],
+    recap: { en: 'Five, ten, fifteen, twenty, twenty-five, thirty, thirty-five, forty, forty-five, fifty! Fifty fingers.', hi: 'पाँच, दस, पंद्रह, बीस, पच्चीस, तीस, पैंतीस, चालीस, पैंतालीस, पचास! पचास उँगलियाँ।' },
+    run: each(
+      [0.46, 1.03, 1.45, 2.17, 2.82, 3.88, 4.26, 4.8, 5.2, 5.88, 6.5], [0.31, 0.99, 1.47, 1.93, 2.4, 3.2, 3.76, 5.32, 6.14, 7.05, 7.84],
+      [0.33, 1.08, 1.77, 2.65, 3.45, 4.5, 5.33, 6.28, 7.12, 8.26, 9.25], [0.34, 1.12, 1.6, 2.29, 2.76, 3.76, 4.5, 5.79, 6.69, 7.77, 8.72]),
+  },
+  {
+    key: 'tens', by: 10,
+    intro: { en: 'Here are ten rupee notes. Each note is ten rupees. Let us count in tens.', hi: 'ये दस रुपये के नोट हैं। हर नोट दस रुपये का है। चलो दस-दस करके गिनें।' },
+    introAt: each([0.95, 2.64, 3.5, 4.75], [0.95, 3.2, 3.76, 5.7], [0.95, 2.95, 4.39, 6.25], [0.95, 3.4, 5.0, 6.78]),
+    land: [[1.28, 1.07, 1.29, 1.26], [2.15, 1.41, 1.31, 2.04], [1.27, 1.51, 1.21, 1.32], [1.2, 1.08, 1.35, 1.24], [1.17, 1.24, 1.21, 1.34],
+      [1.2, 1.04, 1.09, 1.18], [1.21, 0.99, 1.07, 1.2], [1.32, 1.03, 1.26, 1.19], [1.1, 1.04, 1.2, 1.24], [0.6, 1.0, 1.16, 1.2]],
+    recap: { en: 'Ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred! One hundred rupees.', hi: 'दस, बीस, तीस, चालीस, पचास, साठ, सत्तर, अस्सी, नब्बे, सौ! सौ रुपये।' },
+    run: each(
+      [0.46, 1.03, 1.66, 2.22, 2.87, 3.37, 3.99, 4.71, 5.38, 6.13, 7.2], [0.33, 0.97, 1.69, 2.28, 3.03, 3.54, 4.56, 5.43, 6.07, 6.69, 7.0],
+      [0.3, 1.07, 1.86, 2.79, 3.67, 4.44, 5.24, 6.27, 7.05, 7.93, 8.71], [0.38, 0.98, 1.52, 2.4, 3.25, 4.1, 5.15, 6.24, 6.95, 7.73, 8.1]),
+  },
+];
 
-/** A ten-rupee note, stood up on its step and leaning back, three times its real size. */
-const NOTE = { model: need('realnote10'), scale: 3.8, lean: -22 };
+/** How long a step is, in milliseconds, if the lesson was not there yet; `stepsFor` never makes one shorter than it was. */
+const LENGTH = { hello: 10500, intro: 8500, count: 3500, recap: 10500, bye: 8000 };
 
-/** The handprints on the wall: two rows of five, red kumkum and yellow haldi in turn. */
-const PRINT = { size: 0.62, rows: [1.7, 0.98], across: [-1.9, -0.95, 0, 0.95, 1.9], colours: ['#c8261e', '#e0a10b'] };
+/* ----------------------------------------------------------- the place -- */
 
-/** Where group `i` (0–9) goes: the first five across the front or top row, the next five behind or below. */
-function group(run, i) {
-  const row = i < 5 ? 0 : 1;
-  const col = i % 5;
-  if (run.key === 'twos') {
-    const { y, z } = onStep(1 - row);
-    return {
-      id: `pair${i + 1}`, model: CHAPPAL.model, contact: false, arrive: 'pop',
-      position: at(ACROSS[col], y + 0.005, z), rotation: `${CHAPPAL.lean} ${(i * 37) % 11 - 5} 0`, scale: scale(chappalScale),
-    };
-  }
-  if (run.key === 'tens') {
-    const { y, z } = onStep(1 - row);
-    return {
-      id: `note${i + 1}`, model: NOTE.model, contact: false, arrive: 'pop',
-      position: at(ACROSS[col], y + 0.004, z + 0.08), rotation: `${NOTE.lean} 0 ${(i % 3) - 1}`, scale: scale(NOTE.scale),
-    };
-  }
-  return {
-    id: `hand${i + 1}`, build: 'handprint', contact: false, castShadow: false, arrive: 'pop',
-    params: { size: PRINT.size, color: PRINT.colours[(i + row) % 2], tilt: ((i * 7) % 13) - 6 },
-    position: at(PRINT.across[col], PRINT.rows[row], round(FACE + 0.006)),
-  };
-}
+const stage = {
+  id: STAGE,
+  _comment:
+    'The page skip counting is taught on: one calm colour all round, overhead and underfoot, and nothing in it. The lesson stands one low wide stand of two steps in front of the child and gives each of its three parts its own colour of page ' +
+    '(warm cream for the chappals, pale blue for the hands, pale green for the notes); both are drawn by app/src/builders/skipplay.js. WRITTEN BY tools/build/skipcount.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.4, _comment: 'Low: it is kept for a little shine on the numeral and the round heads; a bright sky washes their colours out.' },
+  sun: { position: '-4.5 7.5 6', color: '#fff6e8', intensity: 1.25, _comment: 'To the child\'s left, in front of the stand and above it: every face is in the light, and shadows fall short, back and to the right.' },
+  light: { sky: '#fffdf6', ground: '#f7e8d4', intensity: 0.85 },
+  shadows: true,
+  shadow: { extent: 5, mapSize: 2048, centre: '0 0.6 -2.3', contact: 0.3, contactLift: 0.012 },
+  start: { position: '0 1.25 0', facing: 0 },
+  props: [
+    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGES.twos, shade: '#8a6a3a', strength: 0, floor: 0.1 } },
+  ],
+};
 
-/* ------------------------------------------------------ the steps -- */
+/* ---------------------------------------------------------- the lesson -- */
 
-const font = await loadFont();
 const tables = await loadTables();
-const sign = signs(font, WHERE);
 const file = lessonFile(LESSON);
 const old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null);
-const ids = (list) => list.map((one) => one.id);
-
-const objects = [];
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-const stand = {
-  id: 'stand', build: 'tierstand', contact: false, position: at(0, 0, STAND.z),
-  params: { width: STAND.width, tiers: STAND.tiers.map(([h, d]) => `${h} ${d}`).join(', '), wood: STAND.wood, edge: STAND.edge },
-};
-objects.push(stand);
+const PLAY = 'skipPlay';
+const acts = [];
+const add = (say, length, act) => { step(say, length, { show: [PLAY] }); acts.push(act); };
 
-const title = sign('Title', 'SKIP COUNTING', 'छलांग वाली गिनती', INK.title);
-objects.push(...title);
-step(HELLO, LENGTH.hello, { show: [...ids(title), stand.id] });
-
-const signed = new Map();
-
+add(HELLO, LENGTH.hello, { act: 'hello', page: 'twos', at: HELLO_AT });
 for (const run of RUNS) {
-  const groups = Array.from({ length: 10 }, (_, i) => group(run, i));
-  // Each run has its own number signs (20 is said in twos and in fives, in different colours), so their ids carry the run's key.
-  objects.push(...groups);
-  const onDisplay = run.key === 'fives' ? [] : [stand.id];
-
-  const head = sign(run.key, run.word, run.hindi, run.ink);
-  objects.push(...head);
-  step(run.intro, LENGTH.intro, { show: [...ids(head), ...onDisplay] });
-
-  groups.forEach((_, i) => {
-    const n = run.by * (i + 1);
-    const key = `${run.key}${n}`;
-    if (!signed.has(key)) {
-      const made = sign(key, String(n), WORDS[n][1], run.ink);
-      objects.push(...made);
-      signed.set(key, ids(made));
-    }
-    step(said(n), LENGTH.count, { show: [...signed.get(key), ...onDisplay, ...ids(groups.slice(0, i + 1))] });
-  });
-
-  step(run.recap, LENGTH.recap, { show: [...signed.get(`${run.key}${run.by * 10}`), ...onDisplay, ...ids(groups)] });
+  const page = run.key, part = run.key;
+  add(run.intro, LENGTH.intro, { act: 'intro', page, part, at: run.introAt });
+  run.land.forEach((row, i) => add(said(run.by * (i + 1)), LENGTH.count, { act: 'count', page, part, i, at: Object.fromEntries(LANGS.map((l, k) => [l, [row[k]]])) }));
+  add(run.recap, LENGTH.recap, { act: 'recap', page, part, at: run.run });
 }
+add(BYE, LENGTH.bye, { act: 'bye', page: 'twos', at: BYE_AT });
 
-const done = sign('Done', 'WELL DONE', 'शाबाश', INK.title);
-objects.push(...done);
-step(BYE, LENGTH.bye, { show: [...ids(done), stand.id] });
-
-/** The checker allows a place four different models; this square has more. */
-const BUDGET = {
-  triangles: 170000,
-  drawCalls: 150,
-  distinctProps: 14,
-  why:
-    'A cobbler\'s corner is known by what stands in it: his umbrella, his shoe rack with shoes on it, a cycle, a charpai, a neem tree and the houses of the town round the square. ' +
-    'The heaviest are the neem (9,000 triangles), the shoes (6,800 a pair, two pairs) and the cycle (4,500). The lesson\'s own things are light: twenty chappal pairs at 256 triangles, ten notes at 12, ten flat handprints.',
+const plan = {
+  pages: PAGES,
+  title: 'छलांग वाली गिनती',
+  words: Object.fromEntries(RUNS.map((r) => [r.key, r.land.map((_, i) => WORDS[r.by * (i + 1)][1])])),
+  steps: acts,
 };
+const objects = [{ id: PLAY, build: 'skipplay', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0.55 -2.2' }];
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'Skip counting, at a cobbler\'s corner of a small town. "Hello kids!" under SKIP COUNTING. Then three runs: in twos, a pair of chappals lands on the seller\'s step display as each number is said (2 … 20); ' +
-    'in fives, a child\'s painted handprint comes up on the whitewashed wall for each number (5 … 50), five fingers each; in tens, a ten-rupee note stands up on the display for each number (10 … 100). ' +
-    'Every number is its own step, its figures over the display with its Hindi name on a card. Each run opens by saying what one group is and closes by saying the whole run over everything counted. ' +
-    'Covers the sheet\'s UKG Maths "Skip counting". Words, layout and the place all come from tools/build/skipcount.js: change them there.',
-  budget: BUDGET,
+    'Skip counting on a plain page (app/stages/skipmanch.json): one low stand of two steps, a smiling child on the left, a board in the middle, one big numeral on the right, and in front a track of numbers with a frog on it (app/src/builders/skipplay.js). ' +
+    'Three runs, each on its own soft colour of page: in twos a pair of chappals is added for each number (2 … 20), in fives a painted handprint (5 … 50), in tens a ten-rupee note (10 … 100), in two rows of five. ' +
+    'In each number\'s step the group flies from the child\'s hand and lands as the frog lands on the number, over the numbers it skips, and the numeral changes, all as the voice says the number. ' +
+    'Each run opens with what one group is and closes with the whole run said in one breath: the groups light and the frog leaps along again in time, then the total stands big. The last step lights the three finished sets as they are named. ' +
+    'Covers the sheet\'s UKG Maths "Skip counting". Words, times and pages come from tools/build/skipcount.js: change them there.',
   objects,
   steps,
 };
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.reduce((s, x) => s + x.duration, 0) / 1000} s); app/stages/${STAGE}.json`);
