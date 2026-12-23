@@ -162,3 +162,5 @@ import './parktalk.js';
 import './classthings.js';
 import './racefarm.js';
 import './raceforest.js';
+import './aanthings.js';
+import './aanplay.js';

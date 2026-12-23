@@ -1,727 +1,606 @@
 {
   "id": "eng-ukg-a-an",
   "template": "identify",
-  "stage": "kitabmelaan",
-  "notes": "\"A and An\", at the book fair in a school courtyard (app/stages/kitabmelaan.json), with a low table set out in front of the child. \"Hello kids!\": a girl and a boy wave. The rule once (AN before a word that begins with A, E, I, O or U), then eight things taking turns: AN apple, A ball, AN egg (each pops up on the table, turning), A cat (lying on the mat), AN umbrella (pops up open beside the table; the girl jumps under it), A dog (walks up and barks), AN owl (flies in to the table), A kite (rocking high in the sky). Over each thing: A or AN in solid letters (AN orange, A blue), the words on a white card, the Hindi on a yellow card. The hi/mr/or voices say the English words, the meaning and the rule. What the children do on each step is `wordfolk` in app/stages/kitabmelaan.json (app/src/builders/wordfolk.js). Words, layout and the place come from tools/build/aan.js and tools/lib/kitabmela.js: change them there.",
-  "budget": {
-    "distinctProps": 17,
-    "maxTriangles": 140000,
-    "why": "A book fair in a school courtyard is known by its things: book stalls, racks and a table of books, banners, flags, the school and its wall, a bench, trees, the town over the walls, and the low table the lesson's things are set on. Not in the checker's sum, because they are built and not placed: the children (about 6,000 triangles each; a page shows one to four), the stalls, the racks and the buildings."
-  },
+  "stage": "aanmanch",
+  "notes": "\"A and An\" on a plain pale green page with one low oval stand close to the child (app/stages/aanmanch.json). Two colours carry the rule: orange for \"an\" and a, e, i, o, u; blue for \"a\" and every other letter. \"a\" is always on the left, \"an\" on the right. \"Hello kids!\": the eight things come up small in two groups, and the two tags fly in as the voice says A and AN. The rule once: a e i o u wake one by one, big and orange, as they are named, and the \"an\" tag flies in over them; they draw aside, b c d k come up blue, and the \"a\" tag flies in. Then eight things taking turns, each big and doing something: an apple drops in and rocks, a ball bounces in, an egg rolls in and a chick peeps out, a cat hops in and sits, an umbrella pops open and spins, a dog trots in, barks and wags, an owl flies down and looks about, a kite swoops in on its string. Over each its two words in small letters: the little word on a tag that flies in, and the name. \"Apple begins with A\": the first letter lights, grows and takes its colour. \"So we say AN\": the tag and that letter beat together. Its Hindi is on a small yellow card at the front of the stand. Last, the two groups again under their tags: each thing lights and hops as it is named, its name comes up under its tag, and all eight hop at \"Well done, kids!\". Nothing is ringed. Every moment follows the voice, and the four voices differ, so the seconds are given for each language in tools/build/aan.js. The things are app/src/builders/aanthings.js; the stand, tags and words are app/src/builders/aanplay.js. Change words, timing and layout in tools/build/aan.js.",
   "objects": [
     {
-      "id": "wordHelloPart1",
-      "build": "letter3d",
+      "id": "tier",
+      "build": "aantier",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "A",
-        "height": 0.41,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "wide": 1.5,
+        "deep": 0.3,
+        "high": 0.45,
+        "grows": 1,
+        "at": 0.1
       },
-      "position": "-1.293 2.6 -4.7"
+      "position": "0 0.42 -2.76"
     },
     {
-      "id": "wordHelloPart2",
-      "build": "letter3d",
+      "id": "smallBall",
+      "build": "aanthing",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "AND",
-        "height": 0.41,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "ball",
+        "tall": 0.5,
+        "mode": "mini",
+        "slot": 0,
+        "last": 11,
+        "seed": 0.4,
+        "hop": 0.16,
+        "named": "{\"en\":0.5,\"hi\":0.3,\"mr\":0.32,\"or\":0.32}",
+        "cheer": "{\"en\":6.9,\"hi\":8,\"mr\":9.2,\"or\":8.95}"
       },
-      "position": "-0.242 2.6 -4.7"
+      "position": "-1.27 0.42 -2.08"
     },
     {
-      "id": "wordHello",
-      "build": "letter3d",
+      "id": "smallCat",
+      "build": "aanthing",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "AN",
-        "height": 0.41,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "cat",
+        "tall": 0.52,
+        "mode": "mini",
+        "slot": 1,
+        "last": 11,
+        "seed": 1.7000000000000002,
+        "hop": 0.16,
+        "named": "{\"en\":1.1,\"hi\":1.3,\"mr\":1.17,\"or\":1.3}",
+        "cheer": "{\"en\":6.9,\"hi\":8,\"mr\":9.2,\"or\":8.95}"
       },
-      "position": "1.051 2.6 -4.7"
+      "position": "-0.58 0.42 -2.08"
     },
     {
-      "id": "hindiHello",
-      "build": "glyph",
+      "id": "smallDog",
+      "build": "aanthing",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "ए और ऐन",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "kind": "dog",
+        "tall": 0.6,
+        "mode": "mini",
+        "slot": 2,
+        "last": 11,
+        "seed": 3,
+        "hop": 0.09,
+        "named": "{\"en\":1.75,\"hi\":2.05,\"mr\":2.09,\"or\":2.3}",
+        "cheer": "{\"en\":6.9,\"hi\":8,\"mr\":9.2,\"or\":8.95}"
       },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "position": "-1.22 0.87 -2.76"
     },
     {
-      "id": "wordRulePart1",
-      "build": "letter3d",
+      "id": "smallKite",
+      "build": "aanthing",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "A",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "kite",
+        "tall": 0.66,
+        "mode": "mini",
+        "slot": 3,
+        "last": 11,
+        "seed": 4.300000000000001,
+        "hop": 0.09,
+        "named": "{\"en\":2.35,\"hi\":2.85,\"mr\":2.88,\"or\":3.3}",
+        "cheer": "{\"en\":6.9,\"hi\":8,\"mr\":9.2,\"or\":8.95}"
       },
-      "position": "-1.131 2.6 -4.7"
+      "position": "-0.5 0.87 -2.76"
     },
     {
-      "id": "wordRulePart2",
-      "build": "letter3d",
+      "id": "smallApple",
+      "build": "aanthing",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "E",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "apple",
+        "tall": 0.5,
+        "mode": "mini",
+        "slot": 4,
+        "last": 11,
+        "seed": 5.6000000000000005,
+        "hop": 0.16,
+        "named": "{\"en\":3.4,\"hi\":3.65,\"mr\":4.37,\"or\":4}",
+        "cheer": "{\"en\":6.9,\"hi\":8,\"mr\":9.2,\"or\":8.95}"
       },
-      "position": "-0.568 2.6 -4.7"
+      "position": "0.58 0.42 -2.08"
     },
     {
-      "id": "wordRulePart3",
-      "build": "letter3d",
+      "id": "smallEgg",
+      "build": "aanthing",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "I",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "egg",
+        "tall": 0.52,
+        "mode": "mini",
+        "slot": 5,
+        "last": 11,
+        "seed": 6.9,
+        "hop": 0.16,
+        "named": "{\"en\":4.3,\"hi\":4.65,\"mr\":5.55,\"or\":5.2}",
+        "cheer": "{\"en\":6.9,\"hi\":8,\"mr\":9.2,\"or\":8.95}"
       },
-      "position": "-0.094 2.6 -4.7"
+      "position": "1.27 0.42 -2.08"
     },
     {
-      "id": "wordRulePart4",
-      "build": "letter3d",
+      "id": "smallUmbrella",
+      "build": "aanthing",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "O",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "umbrella",
+        "tall": 0.62,
+        "mode": "mini",
+        "slot": 6,
+        "last": 11,
+        "seed": 8.200000000000001,
+        "hop": 0.09,
+        "named": "{\"en\":5,\"hi\":5.35,\"mr\":6.93,\"or\":6.3}",
+        "cheer": "{\"en\":6.9,\"hi\":8,\"mr\":9.2,\"or\":8.95}"
       },
-      "position": "0.447 2.6 -4.7"
+      "position": "0.56 0.87 -2.76"
     },
     {
-      "id": "wordRule",
-      "build": "letter3d",
+      "id": "smallOwl",
+      "build": "aanthing",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "U",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "owl",
+        "tall": 0.6,
+        "mode": "mini",
+        "slot": 7,
+        "last": 11,
+        "seed": 9.5,
+        "hop": 0.09,
+        "named": "{\"en\":5.8,\"hi\":6.55,\"mr\":8.07,\"or\":7.65}",
+        "cheer": "{\"en\":6.9,\"hi\":8,\"mr\":9.2,\"or\":8.95}"
       },
-      "position": "1.104 2.6 -4.7"
+      "position": "1.27 0.87 -2.76"
     },
     {
-      "id": "lineRule",
-      "build": "glyph",
+      "id": "tagA",
+      "build": "aantag",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "an before a, e, i, o, u",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
+        "article": "a",
+        "cap": 0.4,
+        "color": "#1f6fd6",
+        "from": -1,
+        "said": "{\"en\":3.55,\"hi\":3.1,\"mr\":3.05,\"or\":5}",
+        "again": "{\"en\":4.9,\"hi\":5.6,\"mr\":5.65,\"or\":7.5}"
       },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "position": "-0.92 2 -2.42"
     },
     {
-      "id": "hindiRule",
-      "build": "glyph",
+      "id": "tagAn",
+      "build": "aantag",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "इनसे पहले AN",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "article": "an",
+        "cap": 0.4,
+        "color": "#f76707",
+        "from": 1,
+        "said": "{\"en\":4.1,\"hi\":4.2,\"mr\":4,\"or\":6.05}",
+        "again": "{\"en\":5.15,\"hi\":5.85,\"mr\":5.9,\"or\":7.75}"
       },
-      "position": "0 1.66 -4.7",
-      "arrive": "pop"
+      "position": "0.92 2 -2.42"
     },
     {
-      "id": "wordApple",
-      "build": "letter3d",
+      "id": "rule",
+      "build": "aanrule",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "AN",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "vowels": "aeiou",
+        "others": "bcdk",
+        "cap": 0.74,
+        "gap": 0.2,
+        "base": 0.25,
+        "tagUp": 1.24,
+        "small": 0.5,
+        "aside": 0.86,
+        "base2": 0.5,
+        "tagUp2": 0.76,
+        "tagCap": 0.36,
+        "warm": "#f76707",
+        "cool": "#1f6fd6",
+        "ink": "#2d3142",
+        "pale": "#a9c4b8",
+        "times": "{\"en\":{\"v\":[1.65,2.25,2.85,3.55,4],\"an\":5,\"other\":5.7,\"a\":7.3},\"hi\":{\"v\":[1.39,1.81,2.33,2.75,3.45],\"an\":5.2,\"other\":6.85,\"a\":8.9},\"mr\":{\"v\":[1.62,1.97,2.4,3.07,4.1],\"an\":6.4,\"other\":7.8,\"a\":9.2},\"or\":{\"v\":[1.98,2.36,2.68,3.27,4],\"an\":6.05,\"other\":7.2,\"a\":8.7}}",
+        "until": 10
       },
-      "position": "0 2.6 -4.7"
+      "position": "0 0.42 -2.4"
     },
     {
-      "id": "lineApple",
-      "build": "glyph",
+      "id": "apple",
+      "build": "aanthing",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "an apple",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
+        "kind": "apple",
+        "tall": 1.22,
+        "mode": "act",
+        "at": 0.3,
+        "seed": 0.2,
+        "encore": "{\"en\":4.95,\"hi\":5.75,\"mr\":7,\"or\":6.75}"
       },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "position": "0 0.42 -2.35"
     },
     {
-      "id": "hindiApple",
+      "id": "appleWords",
+      "build": "aanlabel",
+      "contact": false,
+      "params": {
+        "article": "an",
+        "word": "apple",
+        "cap": 0.3,
+        "warm": "#f76707",
+        "cool": "#1f6fd6",
+        "ink": "#2d3142",
+        "nameAt": 1.15,
+        "times": "{\"en\":[2.85,3.95],\"hi\":[2.5,4.75],\"mr\":[4.15,6.3],\"or\":[3.5,5.75]}",
+        "until": 7.5
+      },
+      "position": "0 2 -2.42"
+    },
+    {
+      "id": "appleHindi",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "एक सेब",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "height": 0.19,
+        "card": "#ffdf6b",
+        "ink": "#3a2a12"
       },
-      "position": "0 1.66 -4.7",
+      "position": "1.1 0.42 -1.98",
       "arrive": "pop"
     },
     {
-      "id": "apple",
-      "model": "realapple",
-      "position": "0 0.6 -2.85",
-      "rotation": "0 0 0",
-      "scale": "4.2 4.2 4.2",
+      "id": "ball",
+      "build": "aanthing",
       "contact": false,
-      "arrive": "pop",
-      "turn": {
-        "period": 9,
-        "swing": 40
-      }
-    },
-    {
-      "id": "wordBall",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "A",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "ball",
+        "tall": 1.22,
+        "mode": "act",
+        "at": 0.3,
+        "seed": 1.1,
+        "encore": "{\"en\":4.5,\"hi\":6.1,\"mr\":5.95,\"or\":6.6}"
       },
-      "position": "0 2.6 -4.7"
+      "position": "0 0.42 -2.35"
     },
     {
-      "id": "lineBall",
-      "build": "glyph",
+      "id": "ballWords",
+      "build": "aanlabel",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "a ball",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
+        "article": "a",
+        "word": "ball",
+        "cap": 0.3,
+        "warm": "#f76707",
+        "cool": "#1f6fd6",
+        "ink": "#2d3142",
+        "nameAt": 1.15,
+        "times": "{\"en\":[2.2,3.5],\"hi\":[2.95,5.1],\"mr\":[2.9,4.95],\"or\":[3.15,5.6]}",
+        "until": 7.5
       },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "position": "0 2 -2.42"
     },
     {
-      "id": "hindiBall",
+      "id": "ballHindi",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "एक गेंद",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "height": 0.19,
+        "card": "#ffdf6b",
+        "ink": "#3a2a12"
       },
-      "position": "0 1.66 -4.7",
+      "position": "1.1 0.42 -1.98",
       "arrive": "pop"
     },
     {
-      "id": "ball",
-      "model": "realredball",
-      "position": "0 0.6 -2.85",
-      "rotation": "0 0 0",
-      "scale": "1.5 1.5 1.5",
+      "id": "egg",
+      "build": "aanthing",
       "contact": false,
-      "arrive": "pop",
-      "turn": {
-        "period": 9,
-        "swing": 40
-      }
-    },
-    {
-      "id": "wordEgg",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "AN",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "egg",
+        "tall": 1.22,
+        "mode": "act",
+        "at": 0.3,
+        "seed": 2,
+        "encore": "{\"en\":5.05,\"hi\":6.65,\"mr\":6.95,\"or\":7}"
       },
-      "position": "0 2.6 -4.7"
+      "position": "0 0.42 -2.35"
     },
     {
-      "id": "lineEgg",
-      "build": "glyph",
+      "id": "eggWords",
+      "build": "aanlabel",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "an egg",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
+        "article": "an",
+        "word": "egg",
+        "cap": 0.3,
+        "warm": "#f76707",
+        "cool": "#1f6fd6",
+        "ink": "#2d3142",
+        "nameAt": 1.15,
+        "times": "{\"en\":[2.6,4.05],\"hi\":[2.95,5.65],\"mr\":[3.35,5.95],\"or\":[3.65,6.2]}",
+        "until": 7.5
       },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "position": "0 2 -2.42"
     },
     {
-      "id": "hindiEgg",
+      "id": "eggHindi",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "एक अंडा",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "height": 0.19,
+        "card": "#ffdf6b",
+        "ink": "#3a2a12"
       },
-      "position": "0 1.66 -4.7",
+      "position": "1.1 0.42 -1.98",
       "arrive": "pop"
     },
     {
-      "id": "egg",
-      "model": "realegg",
-      "position": "0 0.6 -2.85",
-      "rotation": "0 0 0",
-      "scale": "5.2 5.2 5.2",
+      "id": "cat",
+      "build": "aanthing",
       "contact": false,
-      "arrive": "pop",
-      "turn": {
-        "period": 9,
-        "swing": 40
-      }
-    },
-    {
-      "id": "wordCat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "A",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "cat",
+        "tall": 1.32,
+        "mode": "act",
+        "at": 0.3,
+        "seed": 2.9000000000000004,
+        "encore": "{\"en\":4.1,\"hi\":6.05,\"mr\":6.2,\"or\":7}"
       },
-      "position": "0 2.6 -4.7"
+      "position": "0 0.42 -2.35"
     },
     {
-      "id": "lineCat",
-      "build": "glyph",
+      "id": "catWords",
+      "build": "aanlabel",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "a cat",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
+        "article": "a",
+        "word": "cat",
+        "cap": 0.3,
+        "warm": "#f76707",
+        "cool": "#1f6fd6",
+        "ink": "#2d3142",
+        "nameAt": 1.15,
+        "times": "{\"en\":[1.95,3.1],\"hi\":[2.9,5.05],\"mr\":[2.9,5.2],\"or\":[3.4,6.3]}",
+        "until": 7.5
       },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "position": "0 2 -2.42"
     },
     {
-      "id": "hindiCat",
+      "id": "catHindi",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "एक बिल्ली",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "height": 0.19,
+        "card": "#ffdf6b",
+        "ink": "#3a2a12"
       },
-      "position": "0 1.66 -4.7",
+      "position": "1.1 0.42 -1.98",
       "arrive": "pop"
     },
     {
-      "id": "cat",
-      "model": "realcat",
-      "position": "1.7 0.02 -3.5",
-      "rotation": "0 -40 0",
-      "scale": "1.5 1.5 1.5",
-      "clip": "Take 001",
-      "clipSpeed": 0.8,
-      "arrive": "fade",
-      "sound": "cat.mp3",
-      "contact": false
-    },
-    {
-      "id": "wordUmbrella",
-      "build": "letter3d",
+      "id": "umbrella",
+      "build": "aanthing",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "AN",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "umbrella",
+        "tall": 1.32,
+        "mode": "act",
+        "at": 0.3,
+        "seed": 3.8000000000000003,
+        "encore": "{\"en\":5.6,\"hi\":7.2,\"mr\":7.5,\"or\":7.4}"
       },
-      "position": "0 2.6 -4.7"
+      "position": "0 0.42 -2.35"
     },
     {
-      "id": "lineUmbrella",
-      "build": "glyph",
+      "id": "umbrellaWords",
+      "build": "aanlabel",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "an umbrella",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
+        "article": "an",
+        "word": "umbrella",
+        "cap": 0.3,
+        "warm": "#f76707",
+        "cool": "#1f6fd6",
+        "ink": "#2d3142",
+        "nameAt": 1.15,
+        "times": "{\"en\":[3.2,4.6],\"hi\":[3.9,6.2],\"mr\":[4.15,6.6],\"or\":[4.15,6.4]}",
+        "until": 8
       },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "position": "0 2 -2.42"
     },
     {
-      "id": "hindiUmbrella",
+      "id": "umbrellaHindi",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "एक छाता",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "height": 0.19,
+        "card": "#ffdf6b",
+        "ink": "#3a2a12"
       },
-      "position": "0 1.66 -4.7",
+      "position": "1.1 0.42 -1.98",
       "arrive": "pop"
     },
     {
-      "id": "umbrella",
-      "model": "realumbrella",
-      "position": "-1.55 0 -2.75",
-      "rotation": "0 25 0",
-      "scale": "0.85 0.85 0.85",
+      "id": "dog",
+      "build": "aanthing",
       "contact": false,
-      "arrive": "pop"
-    },
-    {
-      "id": "wordDog",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "A",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "dog",
+        "tall": 1.22,
+        "mode": "act",
+        "at": 0.3,
+        "seed": 4.7,
+        "encore": "{\"en\":4.95,\"hi\":5.6,\"mr\":6.75,\"or\":7}"
       },
-      "position": "0 2.6 -4.7"
+      "position": "0 0.42 -2.35"
     },
     {
-      "id": "lineDog",
-      "build": "glyph",
+      "id": "dogWords",
+      "build": "aanlabel",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "a dog",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
+        "article": "a",
+        "word": "dog",
+        "cap": 0.3,
+        "warm": "#f76707",
+        "cool": "#1f6fd6",
+        "ink": "#2d3142",
+        "nameAt": 1.15,
+        "times": "{\"en\":[2.5,3.95],\"hi\":[2.55,4.6],\"mr\":[3.2,5.75],\"or\":[3.4,6.15]}",
+        "until": 7.5
       },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "position": "0 2 -2.42"
     },
     {
-      "id": "hindiDog",
+      "id": "dogHindi",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "एक कुत्ता",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "height": 0.19,
+        "card": "#ffdf6b",
+        "ink": "#3a2a12"
       },
-      "position": "0 1.66 -4.7",
+      "position": "1.1 0.42 -1.98",
       "arrive": "pop"
     },
     {
-      "id": "dog",
-      "model": "realdog",
-      "position": "-4.8 0 -5.2",
-      "scale": "0.818 0.818 0.818",
+      "id": "owl",
+      "build": "aanthing",
       "contact": false,
-      "perform": {
-        "calls": 5.2,
-        "moves": {
-          "walk": {"clip": "Animation", "speed": 1.3},
-          "stand": {"clip": "Animation", "from": 0, "to": 0}
-        },
-        "play": [
-          {"t": 0, "move": "walk"},
-          {"t": 3.8, "move": "stand", "fade": 0.3}
-        ],
-        "path": [
-          {"t": 0, "at": [-4.8, 0, -5.2]},
-          {"t": 3.4, "at": [-1.75, 0, -2.75]},
-          {"t": 4, "at": [-1.35, 0, -2.45], "yaw": 70, "stop": true},
-          {"t": 30, "at": [-1.35, 0, -2.45], "yaw": 70, "stop": true}
-        ]
-      },
-      "sound": "dog.mp3"
-    },
-    {
-      "id": "wordOwl",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "AN",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#e8590c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "owl",
+        "tall": 1.3,
+        "mode": "act",
+        "at": 0.3,
+        "seed": 5.6000000000000005,
+        "encore": "{\"en\":5.65,\"hi\":6.35,\"mr\":7.2,\"or\":7.15}"
       },
-      "position": "0 2.6 -4.7"
+      "position": "0 0.42 -2.35"
     },
     {
-      "id": "lineOwl",
-      "build": "glyph",
+      "id": "owlWords",
+      "build": "aanlabel",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "an owl",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
+        "article": "an",
+        "word": "owl",
+        "cap": 0.3,
+        "warm": "#f76707",
+        "cool": "#1f6fd6",
+        "ink": "#2d3142",
+        "nameAt": 1.15,
+        "times": "{\"en\":[2.7,4.65],\"hi\":[3.35,5.35],\"mr\":[3.3,6.2],\"or\":[3.7,6.15]}",
+        "until": 8
       },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "position": "0 2 -2.42"
     },
     {
-      "id": "hindiOwl",
+      "id": "owlHindi",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "एक उल्लू",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "height": 0.19,
+        "card": "#ffdf6b",
+        "ink": "#3a2a12"
       },
-      "position": "0 1.66 -4.7",
+      "position": "1.1 0.42 -1.98",
       "arrive": "pop"
     },
     {
-      "id": "owl",
-      "model": "realowl",
-      "position": "0 0.6 -2.85",
-      "rotation": "0 0 0",
-      "scale": "1.4 1.4 1.4",
+      "id": "kite",
+      "build": "aanthing",
       "contact": false,
-      "arrive": {
-        "how": "fly",
-        "side": 1,
-        "from": 7,
-        "duration": 3.2
-      },
-      "sound": "owl.mp3"
-    },
-    {
-      "id": "wordKite",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "A",
-        "height": 0.42,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#1c64c4",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "kind": "kite",
+        "tall": 1.4,
+        "mode": "act",
+        "at": 0.3,
+        "seed": 6.5,
+        "encore": "{\"en\":4.8,\"hi\":6.45,\"mr\":7,\"or\":6.5}"
       },
-      "position": "0 2.6 -4.7"
+      "position": "0 0.42 -2.35"
     },
     {
-      "id": "lineKite",
-      "build": "glyph",
+      "id": "kiteWords",
+      "build": "aanlabel",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "a kite",
-        "height": 0.38,
-        "card": "#ffffff",
-        "ink": "#22303c"
+        "article": "a",
+        "word": "kite",
+        "cap": 0.3,
+        "warm": "#f76707",
+        "cool": "#1f6fd6",
+        "ink": "#2d3142",
+        "nameAt": 1.15,
+        "times": "{\"en\":[2.4,3.8],\"hi\":[3.05,5.45],\"mr\":[3.6,6.2],\"or\":[3.1,5.5]}",
+        "until": 7.5
       },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "position": "0 2 -2.42"
     },
     {
-      "id": "hindiKite",
+      "id": "kiteHindi",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "एक पतंग",
-        "height": 0.34,
-        "card": "#fff3b0"
+        "height": 0.19,
+        "card": "#ffdf6b",
+        "ink": "#3a2a12"
       },
-      "position": "0 1.66 -4.7",
+      "position": "1.1 0.42 -1.98",
       "arrive": "pop"
     },
     {
-      "id": "kite",
-      "model": "realdiamondkite",
-      "position": "3.2 6.6 -12",
-      "scale": "3.2 3.2 3.2",
+      "id": "rollA",
+      "build": "aanroll",
       "contact": false,
-      "castShadow": false,
-      "perform": {
-        "path": [
-          {"t": 0, "at": [2.85, 6.6, -12], "yaw": 0, "roll": -12, "pitch": -10},
-          {"t": 1.6, "at": [3.55, 6.85, -12], "yaw": 0, "roll": 14, "pitch": -10},
-          {"t": 3.2, "at": [2.85, 6.6, -12], "yaw": 0, "roll": -12, "pitch": -10},
-          {"t": 4.8, "at": [3.55, 6.6, -12], "yaw": 0, "roll": 14, "pitch": -10},
-          {"t": 6.4, "at": [2.85, 6.85, -12], "yaw": 0, "roll": -12, "pitch": -10},
-          {"t": 8, "at": [3.55, 6.6, -12], "yaw": 0, "roll": 14, "pitch": -10},
-          {"t": 9.6, "at": [2.85, 6.6, -12], "yaw": 0, "roll": -12, "pitch": -10},
-          {"t": 11.2, "at": [3.55, 6.85, -12], "yaw": 0, "roll": 14, "pitch": -10},
-          {"t": 12.8, "at": [2.85, 6.6, -12], "yaw": 0, "roll": -12, "pitch": -10},
-          {"t": 14.4, "at": [3.55, 6.6, -12], "yaw": 0, "roll": 14, "pitch": -10}
-        ]
-      }
+      "params": {
+        "article": "a",
+        "words": "ball,cat,dog,kite",
+        "cap": 0.2,
+        "tagCap": 0.32,
+        "tagUp": 0.474,
+        "warm": "#f76707",
+        "cool": "#1f6fd6",
+        "ink": "#2d3142",
+        "times": "{\"en\":[0.5,1.1,1.75,2.35],\"hi\":[0.3,1.3,2.05,2.85],\"mr\":[0.32,1.17,2.09,2.88],\"or\":[0.32,1.3,2.3,3.3]}",
+        "cheer": "{\"en\":6.9,\"hi\":8,\"mr\":9.2,\"or\":8.95}"
+      },
+      "position": "-0.92 1.657 -2.42"
     },
     {
-      "id": "wordByePart1",
-      "build": "letter3d",
+      "id": "rollAn",
+      "build": "aanroll",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "A",
-        "height": 0.41,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
+        "article": "an",
+        "words": "apple,egg,umbrella,owl",
+        "cap": 0.2,
+        "tagCap": 0.32,
+        "tagUp": 0.474,
+        "warm": "#f76707",
+        "cool": "#1f6fd6",
+        "ink": "#2d3142",
+        "times": "{\"en\":[3.4,4.3,5,5.8],\"hi\":[3.65,4.65,5.35,6.55],\"mr\":[4.37,5.55,6.93,8.07],\"or\":[4,5.2,6.3,7.65]}",
+        "cheer": "{\"en\":6.9,\"hi\":8,\"mr\":9.2,\"or\":8.95}"
       },
-      "position": "-1.293 2.6 -4.7"
-    },
-    {
-      "id": "wordByePart2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "AND",
-        "height": 0.41,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.242 2.6 -4.7"
-    },
-    {
-      "id": "wordBye",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "AN",
-        "height": 0.41,
-        "depth": 0.26,
-        "drop": 3,
-        "color": "#6a2c91",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.051 2.6 -4.7"
-    },
-    {
-      "id": "hindiBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ए और ऐन",
-        "height": 0.34,
-        "card": "#fff3b0"
-      },
-      "position": "0 2.08 -4.7",
-      "arrive": "pop"
+      "position": "0.92 1.657 -2.42"
     }
   ],
   "steps": [
@@ -735,10 +614,17 @@
       },
       "audio": "eng-ukg-a-an-s01.mp3",
       "show": [
-        "wordHelloPart1",
-        "wordHelloPart2",
-        "wordHello",
-        "hindiHello"
+        "tier",
+        "smallBall",
+        "smallCat",
+        "smallDog",
+        "smallKite",
+        "smallApple",
+        "smallEgg",
+        "smallUmbrella",
+        "smallOwl",
+        "tagA",
+        "tagAn"
       ]
     },
     {
@@ -751,13 +637,7 @@
       },
       "audio": "eng-ukg-a-an-s02.mp3",
       "show": [
-        "wordRulePart1",
-        "wordRulePart2",
-        "wordRulePart3",
-        "wordRulePart4",
-        "wordRule",
-        "lineRule",
-        "hindiRule"
+        "rule"
       ]
     },
     {
@@ -770,10 +650,9 @@
       },
       "audio": "eng-ukg-a-an-s03.mp3",
       "show": [
-        "wordApple",
-        "lineApple",
-        "hindiApple",
-        "apple"
+        "apple",
+        "appleWords",
+        "appleHindi"
       ]
     },
     {
@@ -786,10 +665,9 @@
       },
       "audio": "eng-ukg-a-an-s04.mp3",
       "show": [
-        "wordBall",
-        "lineBall",
-        "hindiBall",
-        "ball"
+        "ball",
+        "ballWords",
+        "ballHindi"
       ]
     },
     {
@@ -802,10 +680,9 @@
       },
       "audio": "eng-ukg-a-an-s05.mp3",
       "show": [
-        "wordEgg",
-        "lineEgg",
-        "hindiEgg",
-        "egg"
+        "egg",
+        "eggWords",
+        "eggHindi"
       ]
     },
     {
@@ -818,10 +695,9 @@
       },
       "audio": "eng-ukg-a-an-s06.mp3",
       "show": [
-        "wordCat",
-        "lineCat",
-        "hindiCat",
-        "cat"
+        "cat",
+        "catWords",
+        "catHindi"
       ]
     },
     {
@@ -834,10 +710,9 @@
       },
       "audio": "eng-ukg-a-an-s07.mp3",
       "show": [
-        "wordUmbrella",
-        "lineUmbrella",
-        "hindiUmbrella",
-        "umbrella"
+        "umbrella",
+        "umbrellaWords",
+        "umbrellaHindi"
       ]
     },
     {
@@ -850,10 +725,9 @@
       },
       "audio": "eng-ukg-a-an-s08.mp3",
       "show": [
-        "wordDog",
-        "lineDog",
-        "hindiDog",
-        "dog"
+        "dog",
+        "dogWords",
+        "dogHindi"
       ]
     },
     {
@@ -866,10 +740,9 @@
       },
       "audio": "eng-ukg-a-an-s09.mp3",
       "show": [
-        "wordOwl",
-        "lineOwl",
-        "hindiOwl",
-        "owl"
+        "owl",
+        "owlWords",
+        "owlHindi"
       ]
     },
     {
@@ -882,10 +755,9 @@
       },
       "audio": "eng-ukg-a-an-s10.mp3",
       "show": [
-        "wordKite",
-        "lineKite",
-        "hindiKite",
-        "kite"
+        "kite",
+        "kiteWords",
+        "kiteHindi"
       ]
     },
     {
@@ -898,10 +770,17 @@
       },
       "audio": "eng-ukg-a-an-s11.mp3",
       "show": [
-        "wordByePart1",
-        "wordByePart2",
-        "wordBye",
-        "hindiBye"
+        "tier",
+        "smallBall",
+        "smallCat",
+        "smallDog",
+        "smallKite",
+        "smallApple",
+        "smallEgg",
+        "smallUmbrella",
+        "smallOwl",
+        "rollA",
+        "rollAn"
       ]
     }
   ]
