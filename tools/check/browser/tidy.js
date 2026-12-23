@@ -101,7 +101,7 @@ const HOLDS = [
 const NOT_HOLDS = 'mango|tomato|potato|panda|seal|rocket|coconut|human|cookie|whole|garden|golden|matra|seat|rockinghorse|pangolin|german';
 
 /** A land where being in the water is the lesson. */
-const WET_STAGES = ['sea', 'seabed', 'water', 'river', 'pondside', 'lakeroad', 'washroom', 'birdlake', 'birdtree'];
+const WET_STAGES = ['sea', 'seabed', 'water', 'river', 'pondside', 'lakeroad', 'lakejetty', 'washroom', 'birdlake', 'birdtree'];
 
 /** Words in a lesson's id that say it is ABOUT size: two sizes of one thing is then the lesson. */
 const ABOUT_SIZE = new Set(['big', 'small', 'tall', 'short', 'long', 'size', 'sizes', 'thick', 'thin', 'wide', 'narrow', 'near', 'far', 'heavy', 'light', 'more', 'less', 'same', 'different', 'opposites', 'compare', 'half', 'whole', 'full', 'empty', 'one', 'many']);
