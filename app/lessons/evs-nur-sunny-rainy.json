@@ -1,758 +1,31 @@
 {
   "id": "evs-nur-sunny-rainy",
   "template": "identify",
-  "stage": "societyyard",
-  "notes": "A sunny day and a rainy day, as one housing-society courtyard through one day. \"Hello kids!\" first. SUNNY: the sun and dark shadows. CAP: a boy in a cap. CLOTHES: the washing drying on the line. CLOUDS: grey sky, a dark cloud, the shadows go. RAIN: drops land and splash, the cement darkens, puddles fill. UMBRELLA: the boy under an umbrella, the rain breaking on it. RAINCOAT: a girl in a yellow raincoat. PAPER BOAT: it sails across the big puddle. FROG: it hops across the cement and into a puddle, splash, croak. RAINBOW: the rain stops, the sun comes back, a rainbow over the wall. Each name in solid letters and in Hindi. The weather, puddles and rainbow are drawn. Words and layout both come from tools/build/sunnyrainy.js: change them there.",
-  "budget": {
-    "distinctProps": 15,
-    "triangles": 195000,
-    "drawCalls": 110,
-    "why": "A housing-society yard is made of many small things, and with few of them it was an empty car park. Fifteen models are placed one by one where a place is allowed four (the wall, a block of flats, a veranda house, an old house, the corner shop, a far tall block, the tree, a bench, the washing line, the seesaw, a ball, a bicycle, the water tank, a bucket, a car); four more kinds (wall, chairs, palms in pots, leafy plants in pots) are each fetched once and drawn in all their places with one instruction. The buildings are light (the flats are 518 triangles) and throw no shadow. Triangles: the checker adds every lesson thing at once and counts each shadow caster twice. That is about 100,000 for the boy, his cap, his umbrella, the girl, the frog, the boat and the two pigeons, which are never shown together (the most in one step is the boy, his cap and the pigeons). Measured in the browser, looking ahead, shadow pass included: 90,000 to 125,000 a step, under the usual 150,000. Drawing instructions: the checker counts 106, of which 25 are those same lesson things; the corner shop seen through the gate is 16 and the washing line 11. The sun, the cloud, the rain, the puddles and the rainbow are drawn, and so are the gate, the brick seat, the flats' door, the footpath, the tap, the hedge and the flower bed (app/src/builders/societyyard.js, garden.js)."
-  },
+  "stage": "dhoopbaarish",
+  "notes": "A sunny day and a rainy day: the weather changes round one child through one day (sheet: sun, clouds, rain, rainbow). One plain page whose colour is the weather, one low grassy stand, one child: all drawn and played by `dhoopbaarish` (app/src/builders/dhoopbaarish.js), each line at its word in each language. The sun rises; the child puts on a cap; wet clothes dry on a line; dark clouds cover the sun; drip, drop, splash; an umbrella springs open; a yellow raincoat goes on; a paper boat sails over the puddle; a frog hops into it and croaks; the rain stops and a rainbow grows over the child; and last the cap for the sun, the umbrella for the rain, and a jump. The names are written by the play. The one object, `frog`, only carries the frog's noise. Words and layout both come from tools/build/sunnyrainy.js: change them there.",
   "objects": [
     {
-      "id": "wordTitle1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SUNNY",
-        "height": 0.31,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#7a3fb0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.244 2.55 -6.6"
-    },
-    {
-      "id": "wordTitle2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "AND",
-        "height": 0.31,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#7a3fb0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.211 2.55 -6.6"
-    },
-    {
-      "id": "wordTitle3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RAINY",
-        "height": 0.31,
-        "depth": 0.09,
-        "drop": 3,
-        "color": "#7a3fb0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.555 2.55 -6.6"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "धूप और बारिश",
-        "height": 0.52,
-        "card": "#fff3b0"
-      },
-      "position": "0.1 1.82 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSunny",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SUNNY",
-        "height": 0.66,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#f5a300",
-        "side": "#8a4b00",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.1 2.55 -6.6"
-    },
-    {
-      "id": "hindiSunny",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "धूप",
-        "height": 0.52,
-        "card": "#fff3b0"
-      },
-      "position": "0.1 1.82 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordCap",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CAP",
-        "height": 0.66,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#d6332b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.1 2.55 -6.6"
-    },
-    {
-      "id": "hindiCap",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "टोपी",
-        "height": 0.52,
-        "card": "#fff3b0"
-      },
-      "position": "0.1 1.82 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordClothes",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CLOTHES",
-        "height": 0.6,
-        "depth": 0.17,
-        "drop": 3,
-        "color": "#7a3fb0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.1 2.55 -6.6"
-    },
-    {
-      "id": "hindiClothes",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कपड़े",
-        "height": 0.52,
-        "card": "#fff3b0"
-      },
-      "position": "0.1 1.82 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordClouds",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CLOUDS",
-        "height": 0.64,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#5b21b6",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.1 2.55 -6.6"
-    },
-    {
-      "id": "hindiClouds",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बादल",
-        "height": 0.52,
-        "card": "#fff3b0"
-      },
-      "position": "0.1 1.82 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordRain",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RAIN",
-        "height": 0.66,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#1c6fd0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.1 2.55 -6.6"
-    },
-    {
-      "id": "hindiRain",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बारिश",
-        "height": 0.52,
-        "card": "#fff3b0"
-      },
-      "position": "0.1 1.82 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordUmbrella",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "UMBRELLA",
-        "height": 0.38,
-        "depth": 0.11,
-        "drop": 3,
-        "color": "#d6332b",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.85 2.55 -6.6"
-    },
-    {
-      "id": "hindiUmbrella",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "छाता",
-        "height": 0.52,
-        "card": "#fff3b0"
-      },
-      "position": "0.85 1.82 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordRaincoat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RAINCOAT",
-        "height": 0.52,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#b4531c",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.1 2.55 -6.6"
-    },
-    {
-      "id": "hindiRaincoat",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "रेनकोट",
-        "height": 0.52,
-        "card": "#fff3b0"
-      },
-      "position": "0.1 1.82 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBoat1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PAPER",
-        "height": 0.43,
-        "depth": 0.12,
-        "drop": 3,
-        "color": "#1c6fd0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.857 2.55 -6.6"
-    },
-    {
-      "id": "wordBoat2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BOAT",
-        "height": 0.43,
-        "depth": 0.12,
-        "drop": 3,
-        "color": "#1c6fd0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.221 2.55 -6.6"
-    },
-    {
-      "id": "hindiBoat",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कागज़ की नाव",
-        "height": 0.52,
-        "card": "#fff3b0"
-      },
-      "position": "0.1 1.82 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordFrog",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FROG",
-        "height": 0.66,
-        "depth": 0.18,
-        "drop": 3,
-        "color": "#2f8f3a",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.1 2.55 -6.6"
-    },
-    {
-      "id": "hindiFrog",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मेंढक",
-        "height": 0.52,
-        "card": "#fff3b0"
-      },
-      "position": "0.1 1.82 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordRainbow",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RAINBOW",
-        "height": 0.52,
-        "depth": 0.15,
-        "drop": 3,
-        "color": "#7a3fb0",
-        "float": true,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.1 2.55 -6.6"
-    },
-    {
-      "id": "hindiRainbow",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "इंद्रधनुष",
-        "height": 0.52,
-        "card": "#fff3b0"
-      },
-      "position": "0.1 1.82 -6.6",
-      "arrive": "pop"
-    },
-    {
-      "id": "sunDisc",
-      "build": "sunglow",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "radius": 4.4
-      },
-      "position": "-12.5 25.3 -50"
-    },
-    {
-      "id": "greySky",
-      "build": "overcast",
-      "contact": false,
-      "castShadow": false,
-      "params": {},
-      "position": "0 0 0"
-    },
-    {
-      "id": "rainCloud",
-      "build": "stormcloud",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "width": 90,
-        "depth": 18,
-        "height": 8,
-        "puffs": 140,
-        "size": 13,
-        "drift": 1.5,
-        "seed": 6
-      },
-      "position": "0 16 -26"
-    },
-    {
-      "id": "rainFall",
-      "build": "rainfall",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "width": 30,
-        "depth": 26,
-        "height": 13,
-        "drops": 520,
-        "near": 340,
-        "reach": 10,
-        "seed": 5,
-        "after": 0.8,
-        "fills": 6,
-        "drains": 0,
-        "dries": 6,
-        "roofs": [
-          "cone -1.35 1.718 -2.633 0.62 1.374 #umbrella"
-        ]
-      },
-      "position": "0.5 0 -3.5"
-    },
-    {
-      "id": "puddle1",
-      "build": "waterbody",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "shape": "pond",
-        "radius": 1,
-        "rainfed": 1.1,
-        "stretch": 1.5,
-        "mud": "#5c5a55",
-        "color": "#3a5560",
-        "trees": 0
-      },
-      "position": "0.6 0 -3.9",
-      "rotation": "0 0 0"
-    },
-    {
-      "id": "puddle2",
-      "build": "waterbody",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "shape": "pond",
-        "radius": 0.62,
-        "rainfed": 0.682,
-        "stretch": 1.5,
-        "mud": "#5c5a55",
-        "color": "#3a5560",
-        "trees": 0
-      },
-      "position": "-2.25 0 -3.35",
-      "rotation": "0 -25 0"
-    },
-    {
-      "id": "puddle3",
-      "build": "waterbody",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "shape": "pond",
-        "radius": 0.72,
-        "rainfed": 0.792,
-        "stretch": 1.5,
-        "mud": "#5c5a55",
-        "color": "#3a5560",
-        "trees": 0
-      },
-      "position": "2.3 0 -7.2",
-      "rotation": "0 20 0"
-    },
-    {
-      "id": "puddle4",
-      "build": "waterbody",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "shape": "pond",
-        "radius": 0.55,
-        "rainfed": 0.605,
-        "stretch": 1.5,
-        "mud": "#5c5a55",
-        "color": "#3a5560",
-        "trees": 0
-      },
-      "position": "-1.4 0 -7.6",
-      "rotation": "0 50 0"
-    },
-    {
-      "id": "puddle5",
-      "build": "waterbody",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "shape": "pond",
-        "radius": 0.5,
-        "rainfed": 0.55,
-        "stretch": 1.5,
-        "mud": "#5c5a55",
-        "color": "#3a5560",
-        "trees": 0
-      },
-      "position": "5.6 0 -2.6",
-      "rotation": "0 -30 0"
-    },
-    {
-      "id": "bow",
-      "build": "rainbowband",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "band": -1,
-        "radius": 44,
-        "width": 1.7,
-        "opacity": 0.92,
-        "sweep": 2.4
-      },
-      "position": "0 0 -58"
-    },
-    {
-      "id": "boy",
-      "model": "realkid",
-      "position": "-1.3 0 -2.8",
-      "rotation": "0 14 0",
-      "scale": "1 1 1",
-      "arrive": "pop"
-    },
-    {
-      "id": "cap",
-      "model": "realcap",
-      "contact": false,
-      "position": "-1.3 0.985 -2.72",
-      "rotation": "0 14 0",
-      "scale": "2.118 2.118 2.118",
-      "arrive": "pop"
-    },
-    {
-      "id": "umbrella",
-      "model": "realumbrella",
-      "position": "-1 0.42 -2.76",
-      "rotation": "0 20 16",
-      "scale": "0.711 0.711 0.711",
-      "arrive": "pop",
-      "contact": false
-    },
-    {
-      "id": "girl",
-      "model": "realraincoatgirl",
-      "position": "1.45 0 -2.9",
-      "rotation": "0 -14 0",
-      "scale": "1 1 1",
-      "arrive": "pop"
-    },
-    {
-      "id": "pigeon1",
-      "model": "realpigeon",
-      "position": "0.9 0 -5.3",
-      "rotation": "0 -70 0",
-      "scale": "1.7 1.7 1.7",
-      "clip": "SKM_Pigeon|SKM_Pigeon|Pigeon_Bite",
-      "clipSpeed": 0.8,
-      "arrive": "pop"
-    },
-    {
-      "id": "pigeon2",
-      "model": "realpigeon",
-      "position": "2 0 -6.3",
-      "rotation": "0 130 0",
-      "scale": "1.7 1.7 1.7",
-      "clip": "SKM_Pigeon|SKM_Pigeon|Pigeon_Bite",
-      "clipSpeed": 0.65,
-      "arrive": "pop"
-    },
-    {
-      "id": "boat",
-      "model": "realpaperboat",
-      "contact": false,
-      "castShadow": true,
-      "position": "-0.35 0.075 -3.8",
-      "scale": "3.864 3.864 3.864",
-      "arrive": "pop",
-      "perform": {
-        "bob": {
-          "high": 0.012,
-          "every": 1.6
-        },
-        "loop": [
-          0,
-          16
-        ],
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.35,
-              0.075,
-              -3.8
-            ],
-            "yaw": 8
-          },
-          {
-            "t": 4,
-            "at": [
-              0.39999999999999997,
-              0.075,
-              -4.02
-            ],
-            "yaw": -6
-          },
-          {
-            "t": 8,
-            "at": [
-              1.35,
-              0.075,
-              -3.85
-            ],
-            "yaw": 10
-          },
-          {
-            "t": 12,
-            "at": [
-              0.65,
-              0.075,
-              -3.6799999999999997
-            ],
-            "yaw": 175
-          },
-          {
-            "t": 16,
-            "at": [
-              -0.35,
-              0.075,
-              -3.8
-            ],
-            "yaw": 368
-          }
-        ]
-      }
-    },
-    {
-      "id": "boatWake",
-      "build": "wake",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "of": "boat",
-        "level": 0.075,
-        "every": 0.5,
-        "life": 2.6,
-        "from": 0.18,
-        "to": 0.9
-      },
-      "position": "0 0 0"
-    },
-    {
       "id": "frog",
-      "model": "realfrog",
+      "build": "mendhakawaz",
       "contact": false,
-      "position": "-3.85 0 -2",
-      "scale": "1.867 1.867 1.867",
+      "castShadow": false,
+      "position": "0.6 0.75 -2",
       "sound": "frog.mp3",
       "arrive": "pop",
       "perform": {
-        "nose": 90,
         "calls": 5.6,
         "path": [
           {
             "t": 0,
             "at": [
-              -3.85,
-              0,
+              0.6,
+              0.75,
               -2
-            ],
-            "stop": true,
-            "arc": 0.28
-          },
-          {
-            "t": 1.2,
-            "at": [
-              -3.4,
-              0,
-              -2.4000000000000004
-            ],
-            "stop": true,
-            "arc": 0.28
-          },
-          {
-            "t": 2.4,
-            "at": [
-              -2.95,
-              0,
-              -2.8
-            ],
-            "stop": true,
-            "arc": 0.45
-          },
-          {
-            "t": 3.8,
-            "at": [
-              -2.25,
-              0.034999999999999996,
-              -3.35
             ],
             "stop": true
           }
         ]
       }
-    },
-    {
-      "id": "frogSplash",
-      "build": "splash",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "during": "3.8 3.8",
-        "drops": 60,
-        "size": 0.04,
-        "high": 0.55,
-        "wide": 0.6,
-        "rings": 5,
-        "across": 1.4,
-        "seed": 4
-      },
-      "position": "-2.25 0.075 -3.35"
     }
   ],
   "steps": [
@@ -765,16 +38,7 @@
         "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଖରା ଦିନ ଓ ବର୍ଷା ଦିନ ଦେଖିବା।"
       },
       "audio": "evs-nur-sunny-rainy-s01.mp3",
-      "show": [
-        "wordTitle1",
-        "wordTitle2",
-        "wordTitle3",
-        "hindiTitle",
-        "sunDisc",
-        "pigeon1",
-        "pigeon2",
-        "boy"
-      ]
+      "show": []
     },
     {
       "duration": 7500,
@@ -785,13 +49,7 @@
         "or": "ଦେଖ, ସୂର୍ଯ୍ୟ ଝଲସୁଛି। ଆଜି ଖରା ଦିନ!"
       },
       "audio": "evs-nur-sunny-rainy-s02.mp3",
-      "show": [
-        "wordSunny",
-        "hindiSunny",
-        "sunDisc",
-        "pigeon1",
-        "pigeon2"
-      ]
+      "show": []
     },
     {
       "duration": 7500,
@@ -802,15 +60,7 @@
         "or": "ଖରାରେ ଆମେ ଟୋପି ପିନ୍ଧୁ।"
       },
       "audio": "evs-nur-sunny-rainy-s03.mp3",
-      "show": [
-        "wordCap",
-        "hindiCap",
-        "sunDisc",
-        "pigeon1",
-        "pigeon2",
-        "boy",
-        "cap"
-      ]
+      "show": []
     },
     {
       "duration": 7500,
@@ -821,13 +71,7 @@
         "or": "ଖରା ଆମର ଓଦା ଲୁଗା ଶୁଖାଏ।"
       },
       "audio": "evs-nur-sunny-rainy-s04.mp3",
-      "show": [
-        "wordClothes",
-        "hindiClothes",
-        "sunDisc",
-        "pigeon1",
-        "pigeon2"
-      ]
+      "show": []
     },
     {
       "duration": 7500,
@@ -838,12 +82,7 @@
         "or": "ଆରେ! କଳା ବାଦଲ ଆସୁଛି।"
       },
       "audio": "evs-nur-sunny-rainy-s05.mp3",
-      "show": [
-        "wordClouds",
-        "hindiClouds",
-        "greySky",
-        "rainCloud"
-      ]
+      "show": []
     },
     {
       "duration": 7500,
@@ -854,18 +93,7 @@
         "or": "ଏବେ ବର୍ଷା ହେଉଛି। ଟପ୍, ଟପ୍, ଛପ୍!"
       },
       "audio": "evs-nur-sunny-rainy-s06.mp3",
-      "show": [
-        "wordRain",
-        "hindiRain",
-        "greySky",
-        "rainCloud",
-        "rainFall",
-        "puddle1",
-        "puddle2",
-        "puddle3",
-        "puddle4",
-        "puddle5"
-      ]
+      "show": []
     },
     {
       "duration": 7500,
@@ -876,20 +104,7 @@
         "or": "ବର୍ଷାରେ ଆମେ ଛତା ଖୋଲୁ।"
       },
       "audio": "evs-nur-sunny-rainy-s07.mp3",
-      "show": [
-        "wordUmbrella",
-        "hindiUmbrella",
-        "greySky",
-        "rainCloud",
-        "rainFall",
-        "puddle1",
-        "puddle2",
-        "puddle3",
-        "puddle4",
-        "puddle5",
-        "boy",
-        "umbrella"
-      ]
+      "show": []
     },
     {
       "duration": 7500,
@@ -900,19 +115,7 @@
         "or": "ଆମେ ରେନକୋଟ ମଧ୍ୟ ପିନ୍ଧିପାରିବା।"
       },
       "audio": "evs-nur-sunny-rainy-s08.mp3",
-      "show": [
-        "wordRaincoat",
-        "hindiRaincoat",
-        "greySky",
-        "rainCloud",
-        "rainFall",
-        "puddle1",
-        "puddle2",
-        "puddle3",
-        "puddle4",
-        "puddle5",
-        "girl"
-      ]
+      "show": []
     },
     {
       "duration": 10000,
@@ -923,21 +126,7 @@
         "or": "ଚାଲ, ପାଣିରେ କାଗଜ ଡଙ୍ଗା ଭସାଇବା!"
       },
       "audio": "evs-nur-sunny-rainy-s09.mp3",
-      "show": [
-        "wordBoat1",
-        "wordBoat2",
-        "hindiBoat",
-        "greySky",
-        "rainCloud",
-        "rainFall",
-        "puddle1",
-        "puddle2",
-        "puddle3",
-        "puddle4",
-        "puddle5",
-        "boat",
-        "boatWake"
-      ]
+      "show": []
     },
     {
       "duration": 10000,
@@ -949,18 +138,7 @@
       },
       "audio": "evs-nur-sunny-rainy-s10.mp3",
       "show": [
-        "wordFrog",
-        "hindiFrog",
-        "greySky",
-        "rainCloud",
-        "rainFall",
-        "puddle1",
-        "puddle2",
-        "puddle3",
-        "puddle4",
-        "puddle5",
-        "frog",
-        "frogSplash"
+        "frog"
       ]
     },
     {
@@ -972,19 +150,7 @@
         "or": "ବର୍ଷା ଥମିଗଲା। ସୂର୍ଯ୍ୟ ବାହାରିଲା, ଆଉ ଦେଖ, ଇନ୍ଦ୍ରଧନୁ!"
       },
       "audio": "evs-nur-sunny-rainy-s11.mp3",
-      "show": [
-        "wordRainbow",
-        "hindiRainbow",
-        "sunDisc",
-        "pigeon1",
-        "pigeon2",
-        "bow",
-        "puddle1",
-        "puddle2",
-        "puddle3",
-        "puddle4",
-        "puddle5"
-      ]
+      "show": []
     },
     {
       "duration": 8000,
@@ -995,20 +161,7 @@
         "or": "ଖରା ଦିନ ଆଉ ବର୍ଷା ଦିନ। ଦୁଇଟିରେ ମଜା!"
       },
       "audio": "evs-nur-sunny-rainy-s12.mp3",
-      "show": [
-        "sunDisc",
-        "pigeon1",
-        "pigeon2",
-        "bow",
-        "puddle1",
-        "puddle2",
-        "puddle3",
-        "puddle4",
-        "puddle5",
-        "boy",
-        "cap",
-        "girl"
-      ]
+      "show": []
     }
   ]
 }

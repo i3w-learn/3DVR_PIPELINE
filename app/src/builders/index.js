@@ -263,3 +263,4 @@ import './solidplay.js';
 import './rangtub.js';
 import './khelnatak.js';
 import './rajyayatra.js';
+import './dhoopbaarish.js';
