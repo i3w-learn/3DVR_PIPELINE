@@ -108,6 +108,7 @@ import './worship.js';
 import './wake.js';
 import './nightfall.js';
 import './daynight.js';
+import './dinraat.js';
 import './toyshop.js';
 import './perch.js';
 import './birdtree.js';
