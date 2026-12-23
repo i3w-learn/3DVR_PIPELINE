@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 /**
- * Lay the counting lessons out on the counting board, in number land.
+ * Lay counting out on the counting board, in number land.
  *
- *   node tools/build/counting.js     rewrites the four lessons below
+ *   node tools/build/counting.js     rewrites these two:
  *
- *   math-nur-count-1-20      "1." … "20."
- *   math-nur-count-21-50     "21 to 25.", "21." … "50."
- *   math-nur-count-51-100    "51 to 55.", "51." … "100."
- *   math-nur-count-check     "Where is 7? Touch it."
+ *   math-nur-count-check                 "Where is 7? Touch it."
+ *   tools/build/numbernames-board.json   1 to 20 on the board, which
+ *                                        tools/build/numbernames.js spells
+ *                                        the names of math-ukg-number-names on
+ *
+ * The three lessons that count (math-nur-count-1-20, -21-50 and -51-100) were
+ * laid out here too. They are now one walk along a path of a hundred stones:
+ * see tools/build/numberpath.js.
  *
  * They were four rows of small number cards on a table. Numbers have a place
  * of their own now (app/stages/numberland.json, see tools/build/numbers.js for
@@ -49,6 +53,9 @@ import { boardPlan, rackPlan } from '../../app/src/builders/board-plan.js';
 import { SPACING, letterHeight, loadFont } from '../lib/board.js';
 import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
 import { at, n3 } from '../lib/shelf.js';
+
+/** One to twenty on the counting board, as tools/build/numbernames.js takes it. Not a lesson: only that tool reads it. */
+const NAMES_BOARD = path.join(ROOT, 'tools', 'build', 'numbernames-board.json');
 
 /** Where the land stands the board: its face, as z. Must match app/stages/numberland.json. */
 const BOARD_Z = -6;
@@ -329,19 +336,7 @@ function said(step) {
   return { opening: true };
 }
 
-/**
- * Counting from 21 runs on, one lesson into the next, and ends in the touch
- * game. 1 to 20 stands by itself and stops at 20: Manas asked for the counting
- * land to go that far and no further (17 December 2026). The two longer
- * lessons are still there to be opened on their own.
- */
-const RUNS_ON = {
-  'math-nur-count-21-50': 'math-nur-count-51-100',
-  'math-nur-count-51-100': 'math-nur-count-check',
-};
-
-async function write(id, make) {
-  const file = lessonFile(id);
+async function write(id, make, file = lessonFile(id)) {
   const old = JSON.parse(await fs.readFile(file, 'utf8'));
   const { objects, steps, ...rest } = make(old);
   if (steps.length !== old.steps.length) throw new Error(`${id} has ${old.steps.length} steps; this lays out ${steps.length}`);
@@ -355,7 +350,6 @@ async function write(id, make) {
     }
   });
   const lesson = { id: old.id, ...rest, stage: 'numberland', objects, steps };
-  if (RUNS_ON[id]) lesson.next = RUNS_ON[id];
   await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
   console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
 }
@@ -394,59 +388,7 @@ await write('math-nur-count-1-20', (old) => {
     objects: [...low.objects, ...high.objects],
     steps,
   };
-});
-
-/** 21 to 50, and 51 to 100: the lesson's opening line, then five numbers at a time on tiles and each of the five as tens and ones. */
-function decades(id, about) {
-  return write(id, (old) => {
-    const kinds = old.steps.map(said);
-    const numbers = kinds.filter((kind) => kind.number).map((kind) => kind.number);
-    const first = Math.min(...numbers);
-    const last = Math.max(...numbers);
-    const counted = tensAndOnes(numbers, { lines: 2 });
-
-    // The tiles, and the range written on the left: the first number over the last, with TO between.
-    const extra = new Map();
-    const add = (object) => { if (!extra.has(object.id)) extra.set(object.id, object); return object.id; };
-    const range = (from, upto) => [
-      add(number(`from${from}`, String(from), WHOLE, LEFT.range.x, LEFT.range.from, LEFT.range.height, LEFT.range.z)),
-      add({ ...word('to', 'TO', WHOLE, LEFT.range.to, LEFT.range.word), position: at(LEFT.range.x, LEFT.range.to, LEFT.range.z) }),
-      add(number(`upto${upto}`, String(upto), WHOLE, LEFT.range.x, LEFT.range.upto, LEFT.range.height, LEFT.range.z)),
-    ];
-    const tileFor = (n) => add(tile(`tile${n}`, n, boxOf(n), TILE_COLOURS[boxOf(n) - 1], n > 99 ? { width: 0.84, height: 0.72 } : undefined));
-
-    const steps = old.steps.map((step, i) => {
-      const kind = kinds[i];
-      if (kind.number) return laid(step, counted.shows.get(kind.number));
-      if (kind.opening) {
-        // "Now let us count from twenty-one to fifty.": the empty rack, the range, and the first and last tile in the first and last box.
-        return laid(step, { show: [add(RACK), ...range(first, last), tileFor(first), tileFor(last)] });
-      }
-      // "21 to 25.": the tens there are already, and the five numbers as tiles in their boxes.
-      const tiles = [];
-      for (let n = kind.from; n <= kind.upto; n += 1) tiles.push(tileFor(n));
-      const tens = [];
-      for (let t = 1; t <= Math.floor(kind.from / 10); t += 1) tens.push(`ten${t}`);
-      return laid(step, { show: [add(RACK), ...tens, ...range(kind.from, kind.upto), ...tiles] });
-    });
-
-    const placed = new Map([...counted.objects, ...extra.values()].map((object) => [object.id, object]));
-    return {
-      template: 'identify',
-      notes:
-        `Counting from ${first} to ${last} on the counting board in number land, as tens and ones. ${about} ` +
-        'Each ten is a tray of ten balls in its own place on a rack over the board, with the count so far written on it (10, 20, 30 …); the ones are tennis balls in the board\'s boxes, each box lit with its number. ' +
-        'The number on the left is two digits in two colours, blue for the tens and red for the ones, and its name is written the same way (the tens word in blue over the ones word in red), with its Hindi name on a card under it. ' +
-        'A step that names five numbers ("21 to 25.") stands them in the boxes as number tiles, each in the box of its ones. ' +
-        'Laid out by tools/build/counting.js, which keeps every step\'s words, clip and length: change the layout there.',
-      objects: [...placed.values()],
-      steps,
-    };
-  });
-}
-
-await decades('math-nur-count-21-50', 'Twenty-one is two trays and one ball; thirty is three trays and no ball.');
-await decades('math-nur-count-51-100', 'Fifty-one is five trays and one ball; a hundred is ten trays, the rack full, and no ball.');
+}, NAMES_BOARD);
 
 // The check: four number tiles in four boxes, and the child touches the one the voice asks for.
 await write('math-nur-count-check', (old) => {

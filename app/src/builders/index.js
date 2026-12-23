@@ -228,3 +228,4 @@ import './chandamama.js';
 import './ghadinatak.js';
 import './sandeshnatak.js';
 import './tulnakhel.js';
+import './hundredpath.js';

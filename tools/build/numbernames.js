@@ -81,7 +81,8 @@ export function sayNumber(n) {
 
 const font = await loadFont();
 const tables = await loadTables();
-const source = JSON.parse(await fs.readFile(lessonFile(SOURCE), 'utf8'));
+// The board's own picture of one to twenty, written by tools/build/counting.js (the lesson itself is now a walk along a path).
+const source = JSON.parse(await fs.readFile(path.join(ROOT, 'tools', 'build', 'numbernames-board.json'), 'utf8'));
 const byId = new Map(source.objects.map((o) => [o.id, o]));
 let old = null;
 try { old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8')); } catch { /* first build */ }
