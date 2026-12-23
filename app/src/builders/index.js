@@ -48,6 +48,7 @@ import './home.js';
 import './india.js';
 import './lab.js';
 import './letter3d.js';
+import './aksharmel.js';
 import './measure.js';
 import './meteors.js';
 import './music.js';
