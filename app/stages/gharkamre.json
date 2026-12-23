@@ -1,0 +1,310 @@
+{
+  "id": "gharkamre",
+  "_comment": "One home in five small sets, for the \"rooms of my home\" lesson: the house with its front off, like a doll's house, and its kitchen, bedroom, bathroom and sitting room. Each room is three walls of one soft colour (`room`) on a cream page (`studio`), with what is in it and who (`homelife`, app/src/builders/homelife.js). They stand hundreds of metres apart, so nothing of one is seen from another. The lesson puts the child in one of them for each step (`stand`); from one to the next the view goes dark and comes back. One sun for all five, on the child's left and a little behind them, so the back wall of every room is in the light and a shadow falls to the right and away. WRITTEN BY tools/build/myhome.js: change the place there, not here.",
+  "sky": {
+    "hdri": "cloudy.jpg",
+    "intensity": 0.6,
+    "_comment": "Kept only for its light: the cream page is all that is seen."
+  },
+  "sun": {
+    "position": "-6.5 9 7.5",
+    "color": "#fff3e0",
+    "intensity": 1.35
+  },
+  "light": {
+    "sky": "#fff6e8",
+    "ground": "#ffe6c4",
+    "intensity": 0.85,
+    "_comment": "Soft and warm: a wall in shade is still its own colour."
+  },
+  "shadows": true,
+  "shadow": {
+    "extent": 9,
+    "mapSize": 3072,
+    "centre": "0 0 -3",
+    "contact": 0.26,
+    "contactLift": 0.014,
+    "_comment": "From the child to the back wall of a room, and to the far side of the doll's house."
+  },
+  "start": {
+    "position": "0 1.15 0",
+    "facing": 0
+  },
+  "props": [
+    {
+      "build": "studio",
+      "position": "0 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffe9cf",
+        "radius": 45,
+        "floor": 18,
+        "shade": "#8a5a2a",
+        "strength": 0.36
+      },
+      "_comment": "The cream page the house stands on."
+    },
+    {
+      "build": "homelife",
+      "position": "0 0 0.075",
+      "contact": false,
+      "params": {
+        "set": "house",
+        "eye": {
+          "x": -0.2,
+          "y": 1.45,
+          "z": 5
+        },
+        "board": [
+          -2.6,
+          0.62,
+          1.5,
+          1.8,
+          0.7
+        ],
+        "posts": true
+      },
+      "_comment": "What is in the house, and who."
+    },
+    {
+      "build": "studio",
+      "position": "300 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffe9cf",
+        "radius": 45,
+        "floor": 18,
+        "shade": "#8a5a2a",
+        "strength": 0.36
+      },
+      "_comment": "The cream page the kitchen stands on."
+    },
+    {
+      "build": "room",
+      "position": "300 0 2.5",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 6,
+        "depth": 5,
+        "height": 2.9,
+        "windows": 0,
+        "wall": "#f7dc93",
+        "dado": "#efc96f",
+        "floor": "#dab07c",
+        "ceiling": "#fbf5ea"
+      },
+      "_comment": "The kitchen: three walls of one colour, open towards the child."
+    },
+    {
+      "build": "homelife",
+      "position": "300 0 0.075",
+      "contact": false,
+      "params": {
+        "set": "kitchen",
+        "eye": {
+          "x": -0.2,
+          "y": 1.2,
+          "z": 2.3
+        },
+        "board": [
+          0.05,
+          1.86,
+          0.02,
+          1.69,
+          0.7
+        ]
+      },
+      "_comment": "What is in the kitchen, and who."
+    },
+    {
+      "build": "studio",
+      "position": "600 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffe9cf",
+        "radius": 45,
+        "floor": 18,
+        "shade": "#8a5a2a",
+        "strength": 0.36
+      },
+      "_comment": "The cream page the bedroom stands on."
+    },
+    {
+      "build": "room",
+      "position": "600 0 2.5",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 6,
+        "depth": 5,
+        "height": 2.9,
+        "windows": 0,
+        "wall": "#9aa7e0",
+        "dado": "#8795d6",
+        "floor": "#c9a47a",
+        "ceiling": "#fbf5ea"
+      },
+      "_comment": "The bedroom: three walls of one colour, open towards the child."
+    },
+    {
+      "build": "homelife",
+      "position": "600 0 0.075",
+      "contact": false,
+      "params": {
+        "set": "bedroom",
+        "eye": {
+          "x": 0,
+          "y": 0.8499999999999999,
+          "z": 1.88
+        },
+        "board": [
+          0.5,
+          1.22,
+          0.02,
+          1.9,
+          0.7
+        ]
+      },
+      "_comment": "What is in the bedroom, and who."
+    },
+    {
+      "build": "studio",
+      "position": "-300 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffe9cf",
+        "radius": 45,
+        "floor": 18,
+        "shade": "#8a5a2a",
+        "strength": 0.36
+      },
+      "_comment": "The cream page the bathroom stands on."
+    },
+    {
+      "build": "room",
+      "position": "-300 0 2.5",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 6,
+        "depth": 5,
+        "height": 2.9,
+        "windows": 0,
+        "wall": "#a6ded6",
+        "dado": "#f6faf8",
+        "floor": "#e3ece9",
+        "ceiling": "#fbf5ea"
+      },
+      "_comment": "The bathroom: three walls of one colour, open towards the child."
+    },
+    {
+      "build": "homelife",
+      "position": "-300 0 0.075",
+      "contact": false,
+      "params": {
+        "set": "bathroom",
+        "eye": {
+          "x": 0,
+          "y": 0.7999999999999999,
+          "z": 2.05
+        },
+        "board": [
+          0,
+          1.2,
+          0.02,
+          2.18,
+          0.7
+        ]
+      },
+      "_comment": "What is in the bathroom, and who."
+    },
+    {
+      "build": "studio",
+      "position": "900 0 0",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "color": "#ffe9cf",
+        "radius": 45,
+        "floor": 18,
+        "shade": "#8a5a2a",
+        "strength": 0.36
+      },
+      "_comment": "The cream page the living stands on."
+    },
+    {
+      "build": "room",
+      "position": "900 0 2.5",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 6,
+        "depth": 5,
+        "height": 2.9,
+        "windows": 0,
+        "wall": "#f7c9a4",
+        "dado": "#eeb184",
+        "floor": "#dab07c",
+        "ceiling": "#fbf5ea"
+      },
+      "_comment": "The living: three walls of one colour, open towards the child."
+    },
+    {
+      "build": "homelife",
+      "position": "900 0 0.075",
+      "contact": false,
+      "params": {
+        "set": "living",
+        "eye": {
+          "x": 0,
+          "y": 0.9999999999999999,
+          "z": 2.75
+        },
+        "board": [
+          0,
+          1.9,
+          0.02,
+          2.47,
+          0.7
+        ],
+        "family": 6,
+        "mother": 0.32
+      },
+      "_comment": "What is in the living, and who."
+    },
+    {
+      "model": "realsofa",
+      "position": "900 0 1.225",
+      "contact": false,
+      "_comment": "The brown sofa."
+    },
+    {
+      "model": "realrug",
+      "position": "900 0.012 2.575",
+      "rotation": "0 90 0",
+      "scale": "1.2 1 1.5",
+      "contact": false,
+      "castShadow": false,
+      "_comment": "A rug in front of it."
+    },
+    {
+      "model": "realpottedplant",
+      "position": "897.95 0 0.575",
+      "scale": "0.9 0.9 0.9",
+      "_comment": "A plant under the window."
+    },
+    {
+      "model": "realteddy",
+      "position": "600.84 0.585 0.615",
+      "rotation": "0 -14 0",
+      "scale": "1.05 1.05 1.05",
+      "contact": false,
+      "_comment": "Her teddy, sitting on the blanket at the foot of the bed."
+    }
+  ]
+}

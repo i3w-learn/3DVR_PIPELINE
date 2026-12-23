@@ -133,6 +133,7 @@ import './treelife.js';
 import './placeslife.js';
 import './snowsettle.js';
 import './safetylife.js';
+import './homelife.js';
 import './clothesfolk.js';
 import './kapdeplay.js';
 import './savewaterlife.js';
