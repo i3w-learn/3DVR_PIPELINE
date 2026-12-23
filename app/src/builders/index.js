@@ -215,3 +215,5 @@ import './whosays.js';
 import './prateek.js';
 import './wordjoin.js';
 import './transportworlds.js';
+import './lettertrain.js';
+import './trainload.js';

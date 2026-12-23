@@ -40,6 +40,8 @@
  *          coat: see plumage.js. A very large bird, close to the child.
  *   loop   [from, to]: after second `to` it goes back to second `from`, for a
  *          step that is held longer than the part lasts.
+ *   hide   names of pieces of the model that are not part of the thing and
+ *          are not drawn: the patch of ground a spinning top was modelled on.
  *   exact  true: it never goes past a place it is given (see below).
  *
  * More, for an animal that must move smoothly from step to step. A part that
@@ -306,6 +308,7 @@ AFRAME.registerComponent('perform', {
     model.traverse((o) => { if (o.isSkinnedMesh) o.frustumCulled = false; });
 
     const { moves = {}, tint } = this.score;
+    for (const name of this.score.hide ?? []) { const part = model.getObjectByName(name); if (part) part.visible = false; }
     if (tint && !this.tinted) {
       this.tinted = new THREE.Color().setRGB(...tint, THREE.LinearSRGBColorSpace);
       model.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.color?.multiply(this.tinted); } });

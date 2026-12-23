@@ -71,7 +71,7 @@ export async function loadOutlines() {
  * side walls. A "B" flipped is still a B, which is how that got past a first
  * look. So y is negated here.
  */
-function shapesFor(glyph, unitsPerEm, shift = 0) {
+export function shapesFor(glyph, unitsPerEm, shift = 0) {
   const path = new THREE.ShapePath();
   const s = 1 / unitsPerEm;
   const x = (v) => (v + shift) * s; // `shift`: how far along the row this character stands, in font units
