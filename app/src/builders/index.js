@@ -87,6 +87,7 @@ import './schoolsets.js';
 import './sea.js';
 import './shore.js';
 import './shapes.js';
+import './shapematch.js';
 import './sky.js';
 import './snow.js';
 import './volcano.js';
