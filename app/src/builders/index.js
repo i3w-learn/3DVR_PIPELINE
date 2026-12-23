@@ -80,6 +80,7 @@ import './riverland.js';
 import './riverlife.js';
 import './riverman.js';
 import './room.js';
+import './plantshow.js';
 import './rootbed.js';
 import './schoollife.js';
 import './schoolsets.js';
