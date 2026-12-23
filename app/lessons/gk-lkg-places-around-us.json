@@ -1,15 +1,22 @@
 {
   "id": "gk-lkg-places-around-us",
   "template": "identify",
-  "stage": "stationroad",
-  "notes": "Places around us, as a walk down Station Road, the main road of a small town, one place at a time: \"Hello kids!\" at one end under PLACES, then HOSPITAL, POLICE STATION, POST OFFICE, BANK, SCHOOL, TEMPLE, PARK and RAILWAY STATION, and the places named again at the end. At each stop the child stands on the other half of the road from the place, so it is seen from the front, its name in solid letters in the air with its Hindi on a card, and something happens there as the voice says what the place is for (placeslife.js): an ambulance comes, a girl waves to the policeman, posts a letter, a woman goes into the bank, children go in at the school gate, the girl joins her hands at the temple and swings in the park, and a train comes in. Covers the sheet's LKG GK \"Places around us\". Words, layout and the place all come from tools/build/places.js; where everything stands is app/src/builders/places-plan.js.",
-  "budget": {
-    "triangles": 330000,
-    "drawCalls": 210,
-    "distinctProps": 30,
-    "why": "A town road is known by its buildings and what stands in front of them: eight places of the lesson, each with its own people and things (a doctor, a policeman, a postman, a post box, a flag, benches, a slide, a temple), six kinds of shop and house down both sides, blocks of flats behind, street lights, and at the far end a platform with its shelters, a railway line and a train of an engine and two coaches (45,000 of the total, shown only in the last two steps). From any one stop only a few places are near; the checker adds every one, and twice over for the sun shadows. The road is long (110 m) and closed on every side, so there are many cheap houses (a few hundred to two thousand triangles each) and so many draw calls."
-  },
+  "stage": "sairmanch",
+  "notes": "A walk down the road as a pop-up book on a plain page (app/src/builders/sairnatak.js): a sister and her brother walk on the spot on a low ribbon of road close to the child, and the places come to them. At each place the walk stops, one toy building front folds up behind the footpath, and what the voice says happens: the doctor and a boy made well, and the ambulance that rolls up; the officer who salutes, stops a car with his hand and brings back a ball; a letter posted in the red letter box, and the postman who rides off with it; a piggy bank tipped out over the counter and the coins shut in the big safe; children who run up to school, learn their shapes and play; a mother who rings the temple bell, and folded hands; a swing and a slide in the park; the train that rolls in at the station, and everyone climbing in to wave. Last, all eight fronts small in two rows, each lighting and hopping as its name is said (timed on each language's own clip). Nobody is carried anywhere: there are no `stand` moves. One name by each place, always in the same spot, in solid letters with its Hindi on a card. The words are what the lesson has always said, so the clips are the old ones, and no step is shorter than it was. Words and layout come from tools/build/places.js: change them there.",
   "objects": [
+    {
+      "id": "sairPlay",
+      "build": "sairnatak",
+      "contact": false,
+      "params": {
+        "acts": "hello hospital police post bank school temple park station bye",
+        "high": 0.45,
+        "named": "en:0.45 1.1 2.1 3 3.65 4.2 4.9 5.45;hi:0.35 1 2.05 2.95 3.6 4.25 5 5.5;mr:0.3 1.6 2.4 3.3 4.15 4.95 5.8 6.7;or:0.4 1.55 2.1 2.7 3.45 4 4.95 5.6",
+        "after": "en:6.9;hi:6.65;mr:8.3;or:7.55",
+        "walk": 9
+      },
+      "position": "0 0.45 -2.55"
+    },
     {
       "id": "wordTitle",
       "build": "letter3d",
@@ -17,15 +24,57 @@
       "castShadow": false,
       "params": {
         "char": "PLACES",
-        "height": 0.5,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#8a3b12",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#e5502a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.6 -3.4"
+      "position": "0 2.22 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.4,
+            "at": [
+              0,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.62,
+            "at": [
+              0,
+              2.22,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.8,
+            "at": [
+              0,
+              2.22,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiTitle",
@@ -34,11 +83,52 @@
       "castShadow": false,
       "params": {
         "char": "हमारे आसपास की जगहें",
-        "height": 0.4,
-        "card": "#fff3b0"
+        "height": 0.22,
+        "card": "#fffdf3"
       },
-      "position": "0 2.08 -3.4",
-      "arrive": "pop"
+      "position": "0 1.93 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.65,
+            "at": [
+              0,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.87,
+            "at": [
+              0,
+              1.93,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.05,
+            "at": [
+              0,
+              1.93,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordHospital",
@@ -47,15 +137,57 @@
       "castShadow": false,
       "params": {
         "char": "HOSPITAL",
-        "height": 0.39,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#c62828",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#e0392f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "2.8 2.6 -14.4"
+      "position": "-1.42 2.22 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiHospital",
@@ -64,45 +196,170 @@
       "castShadow": false,
       "params": {
         "char": "अस्पताल",
-        "height": 0.4,
-        "card": "#fff3b0"
+        "height": 0.22,
+        "card": "#fffdf3"
       },
-      "position": "2.8 2.08 -14.4",
-      "arrive": "pop"
+      "position": "-1.42 1.93 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.32,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordPolice1",
+      "id": "wordPoliceA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "POLICE",
-        "height": 0.23,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#283593",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#27408b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-3.618 2.6 -26.4"
+      "position": "-1.42 2.55 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordPolice2",
+      "id": "wordPoliceB",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "STATION",
-        "height": 0.23,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#283593",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#27408b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-2.109 2.6 -26.4"
+      "position": "-1.42 2.22 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.97,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.19,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.37,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiPolice",
@@ -111,45 +368,170 @@
       "castShadow": false,
       "params": {
         "char": "पुलिस थाना",
-        "height": 0.4,
-        "card": "#fff3b0"
+        "height": 0.22,
+        "card": "#fffdf3"
       },
-      "position": "-2.8 2.08 -26.4",
-      "arrive": "pop"
+      "position": "-1.42 1.93 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.32,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordPost1",
+      "id": "wordPostA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "POST",
-        "height": 0.31,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#d84315",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#d4491e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.914 2.6 -38.4"
+      "position": "-1.42 2.55 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordPost2",
+      "id": "wordPostB",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "OFFICE",
-        "height": 0.31,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#d84315",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#d4491e",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "3.466 2.6 -38.4"
+      "position": "-1.42 2.22 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.97,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.19,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.37,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiPost",
@@ -158,11 +540,52 @@
       "castShadow": false,
       "params": {
         "char": "डाकघर",
-        "height": 0.4,
-        "card": "#fff3b0"
+        "height": 0.22,
+        "card": "#fffdf3"
       },
-      "position": "2.8 2.08 -38.4",
-      "arrive": "pop"
+      "position": "-1.42 1.93 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.32,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordBank",
@@ -171,15 +594,57 @@
       "castShadow": false,
       "params": {
         "char": "BANK",
-        "height": 0.5,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#00695c",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#2a66b8",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-2.8 2.6 -50.4"
+      "position": "-1.42 2.22 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiBank",
@@ -188,11 +653,52 @@
       "castShadow": false,
       "params": {
         "char": "बैंक",
-        "height": 0.4,
-        "card": "#fff3b0"
+        "height": 0.22,
+        "card": "#fffdf3"
       },
-      "position": "-2.8 2.08 -50.4",
-      "arrive": "pop"
+      "position": "-1.42 1.93 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.32,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordSchool",
@@ -201,15 +707,57 @@
       "castShadow": false,
       "params": {
         "char": "SCHOOL",
-        "height": 0.48,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#6a1b9a",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#7a3fc0",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "3 2.6 -62.4"
+      "position": "-1.42 2.22 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiSchool",
@@ -218,11 +766,52 @@
       "castShadow": false,
       "params": {
         "char": "स्कूल",
-        "height": 0.4,
-        "card": "#fff3b0"
+        "height": 0.22,
+        "card": "#fffdf3"
       },
-      "position": "3 2.08 -62.4",
-      "arrive": "pop"
+      "position": "-1.42 1.93 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.32,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordTemple",
@@ -231,15 +820,57 @@
       "castShadow": false,
       "params": {
         "char": "TEMPLE",
-        "height": 0.5,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#e65100",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#e8711a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-3 2.6 -74.4"
+      "position": "-1.42 2.22 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiTemple",
@@ -248,11 +879,52 @@
       "castShadow": false,
       "params": {
         "char": "मंदिर",
-        "height": 0.4,
-        "card": "#fff3b0"
+        "height": 0.22,
+        "card": "#fffdf3"
       },
-      "position": "-3 2.08 -74.4",
-      "arrive": "pop"
+      "position": "-1.42 1.93 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.32,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordPark",
@@ -261,15 +933,57 @@
       "castShadow": false,
       "params": {
         "char": "PARK",
-        "height": 0.5,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#2e7d32",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#2f9e4f",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.4 2.6 -84.4"
+      "position": "-1.42 2.22 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiPark",
@@ -278,45 +992,170 @@
       "castShadow": false,
       "params": {
         "char": "पार्क",
-        "height": 0.4,
-        "card": "#fff3b0"
+        "height": 0.22,
+        "card": "#fffdf3"
       },
-      "position": "1.4 2.08 -84.4",
-      "arrive": "pop"
+      "position": "-1.42 1.93 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.32,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordStation1",
+      "id": "wordStationA",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "RAILWAY",
-        "height": 0.21,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#4e342e",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#b3432b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.653 2.6 -97"
+      "position": "-1.42 2.55 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.85,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.07,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.25,
+            "at": [
+              -1.42,
+              2.55,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
-      "id": "wordStation2",
+      "id": "wordStationB",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "STATION",
-        "height": 0.21,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#4e342e",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#b3432b",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "2.147 2.6 -97"
+      "position": "-1.42 2.22 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.97,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.19,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.37,
+            "at": [
+              -1.42,
+              2.22,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiStation",
@@ -325,11 +1164,52 @@
       "castShadow": false,
       "params": {
         "char": "रेलवे स्टेशन",
-        "height": 0.4,
-        "card": "#fff3b0"
+        "height": 0.22,
+        "card": "#fffdf3"
       },
-      "position": "1.4 2.08 -97",
-      "arrive": "pop"
+      "position": "-1.42 1.93 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.1,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 1.32,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 1.5,
+            "at": [
+              -1.42,
+              1.93,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "wordBye",
@@ -338,15 +1218,57 @@
       "castShadow": false,
       "params": {
         "char": "PLACES",
-        "height": 0.5,
-        "depth": 0.22,
-        "drop": 3,
-        "color": "#ad1457",
-        "float": true,
+        "height": 0.26,
+        "depth": 0.036,
+        "drop": 0,
+        "color": "#e5502a",
+        "float": false,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1 2.6 -97"
+      "position": "0 2.71 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.71,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.3,
+            "at": [
+              0,
+              2.71,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.52,
+            "at": [
+              0,
+              2.71,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.7,
+            "at": [
+              0,
+              2.71,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     },
     {
       "id": "hindiBye",
@@ -355,11 +1277,52 @@
       "castShadow": false,
       "params": {
         "char": "हमारे आसपास की जगहें",
-        "height": 0.4,
-        "card": "#fff3b0"
+        "height": 0.22,
+        "card": "#fffdf3"
       },
-      "position": "1 2.08 -97",
-      "arrive": "pop"
+      "position": "0 2.42 -3.3",
+      "perform": {
+        "exact": true,
+        "path": [
+          {
+            "t": 0,
+            "at": [
+              0,
+              2.42,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.55,
+            "at": [
+              0,
+              2.42,
+              -3.3
+            ],
+            "size": 0.001
+          },
+          {
+            "t": 0.77,
+            "at": [
+              0,
+              2.42,
+              -3.3
+            ],
+            "size": 1.1
+          },
+          {
+            "t": 0.9500000000000001,
+            "at": [
+              0,
+              2.42,
+              -3.3
+            ],
+            "size": 1,
+            "stop": true
+          }
+        ]
+      }
     }
   ],
   "steps": [
@@ -373,10 +1336,10 @@
       },
       "audio": "gk-lkg-places-around-us-s01.mp3",
       "show": [
+        "sairPlay",
         "wordTitle",
         "hindiTitle"
-      ],
-      "stand": "0 0 0"
+      ]
     },
     {
       "duration": 17299,
@@ -388,10 +1351,10 @@
       },
       "audio": "gk-lkg-places-around-us-s02.mp3",
       "show": [
+        "sairPlay",
         "wordHospital",
         "hindiHospital"
-      ],
-      "stand": "2.2 0 -11"
+      ]
     },
     {
       "duration": 16718,
@@ -403,11 +1366,11 @@
       },
       "audio": "gk-lkg-places-around-us-s03.mp3",
       "show": [
-        "wordPolice1",
-        "wordPolice2",
+        "sairPlay",
+        "wordPoliceA",
+        "wordPoliceB",
         "hindiPolice"
-      ],
-      "stand": "-2.2 0 -23"
+      ]
     },
     {
       "duration": 16718,
@@ -419,11 +1382,11 @@
       },
       "audio": "gk-lkg-places-around-us-s04.mp3",
       "show": [
-        "wordPost1",
-        "wordPost2",
+        "sairPlay",
+        "wordPostA",
+        "wordPostB",
         "hindiPost"
-      ],
-      "stand": "2.2 0 -35"
+      ]
     },
     {
       "duration": 16718,
@@ -435,10 +1398,10 @@
       },
       "audio": "gk-lkg-places-around-us-s05.mp3",
       "show": [
+        "sairPlay",
         "wordBank",
         "hindiBank"
-      ],
-      "stand": "-2.2 0 -47"
+      ]
     },
     {
       "duration": 16718,
@@ -450,10 +1413,10 @@
       },
       "audio": "gk-lkg-places-around-us-s06.mp3",
       "show": [
+        "sairPlay",
         "wordSchool",
         "hindiSchool"
-      ],
-      "stand": "2.2 0 -59"
+      ]
     },
     {
       "duration": 16718,
@@ -465,10 +1428,10 @@
       },
       "audio": "gk-lkg-places-around-us-s07.mp3",
       "show": [
+        "sairPlay",
         "wordTemple",
         "hindiTemple"
-      ],
-      "stand": "-2.2 0 -71"
+      ]
     },
     {
       "duration": 15725,
@@ -480,10 +1443,10 @@
       },
       "audio": "gk-lkg-places-around-us-s08.mp3",
       "show": [
+        "sairPlay",
         "wordPark",
         "hindiPark"
-      ],
-      "stand": "2.6 0 -81"
+      ]
     },
     {
       "duration": 19171,
@@ -495,11 +1458,11 @@
       },
       "audio": "gk-lkg-places-around-us-s09.mp3",
       "show": [
-        "wordStation1",
-        "wordStation2",
+        "sairPlay",
+        "wordStationA",
+        "wordStationB",
         "hindiStation"
-      ],
-      "stand": "1 0 -93.6"
+      ]
     },
     {
       "duration": 12500,
@@ -511,10 +1474,10 @@
       },
       "audio": "gk-lkg-places-around-us-s10.mp3",
       "show": [
+        "sairPlay",
         "wordBye",
         "hindiBye"
-      ],
-      "stand": "1 0 -93.6"
+      ]
     }
   ]
 }
