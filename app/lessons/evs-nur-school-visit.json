@@ -1,168 +1,59 @@
 {
   "id": "evs-nur-school-visit",
   "template": "identify",
-  "stage": "schoolsets",
+  "stage": "anganwadi",
   "stageOverride": {},
-  "notes": "A visit to a school, told as small sets made by hand on one plain page (sheet topic \"My school\"). The child is not moved: one low stand is in front of them and each step puts one set on it (app/src/builders/schoolsets.js). Step 1, the school from outside like a toy school, under SCHOOL: two friends wave and hold a hand out to it, and the lamps in its windows and the light on its door come on in turn. Step 2, the same school grown bigger and nearer: its door opens, and the two run in and wave from its windows. Step 3, the playground: one child on the swing, and the two friends throwing a ball to each other. Step 4, the school's door: Didi in it with her hands together, the two greeting her back; then she steps aside and they go in. Step 5, the classroom: six children sitting in a ring on the mat, one of them with her back to us. Step 6, the blackboard with its letters and numbers and the shelf of toys and books: Didi shows each, the toys hop, and one book comes out and opens. Step 7, the whole class and Didi in front of the school as for a class picture (Didi in the middle of the row, two kneeling in front), clapping and jumping, with notes of music and hearts going up, all of them kept away from the flag. The flag on the school is the flag of India, drawn exactly: saffron, white and green in three equal bands, the navy wheel of 24 spokes in the middle of the white, three wide to two high; nothing is put over it. Everybody has a smile: it is drawn on the models' faces by schoolsets, and the models themselves are as they came. Each set has its name on the same cream board, with the Hindi under it. Steps 3 to 7 have no recorded voice yet; the teacher reads them aloud from the caption until they are recorded. The words are kept from the lesson as it stands; the layout comes from tools/build/myschool.js: change it there.",
+  "notes": "A visit, not a quiz: the child is carried slowly from the gate, up the yard, to the door and into the classroom, and the school is alive round them (app/src/builders/schoollife.js). The four places the child stops are STOPS in app/src/builders/school-plan.js, and the step lengths here are LENGTHS there: change one and change the other. Steps 3 to 7 have no recorded voice yet; the teacher reads them aloud until they are recorded.",
+  "ride": {
+    "pace": 0.7,
+    "ease": 2.5,
+    "bob": 0
+  },
+  "budget": {
+    "distinctProps": 5,
+    "why": "A village school yard is a few kinds of thing, each used once or twice: a mango tree, the far trees of the village, and two village houses over the wall. All are light (the heaviest is the mango tree at 4,300 triangles). The school, the children, the teacher, the swing and the sparrows are drawn by builders and download nothing."
+  },
   "objects": [
     {
-      "id": "wordSchool",
-      "build": "letter3d",
+      "id": "school",
+      "build": "anganwadi",
+      "position": "0 0 -17",
+      "rotation": "0 0 0",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SCHOOL",
-        "height": 0.16,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#c8402e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.66 1.37 -2.905"
+      "name": {
+        "en": "School",
+        "hi": "स्कूल"
+      }
     },
     {
-      "id": "hindiSchool",
-      "build": "glyph",
+      "id": "didi",
+      "build": "schoolteacher",
+      "position": "1.6 0 -16.1",
+      "rotation": "0 0 0",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "स्कूल",
-        "height": 0.22,
-        "bare": true,
-        "ink": "#5a3418"
-      },
-      "position": "-1.66 1.099 -2.92"
+      "name": {
+        "en": "Teacher",
+        "hi": "दीदी"
+      }
     },
     {
-      "id": "wordPlayground",
-      "build": "letter3d",
+      "id": "board",
+      "build": "schoolboard",
+      "position": "0 0 -24.79",
+      "rotation": "0 0 0",
       "contact": false,
       "castShadow": false,
-      "params": {
-        "char": "PLAYGROUND",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c8a4a",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
+      "name": {
+        "en": "Blackboard",
+        "hi": "ब्लैकबोर्ड"
       },
-      "position": "0.72 2.56 -3.305"
-    },
-    {
-      "id": "hindiPlayground",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "खेल का मैदान",
-        "height": 0.27,
-        "bare": true,
-        "ink": "#5a3418"
-      },
-      "position": "0.72 2.23 -3.32"
-    },
-    {
-      "id": "wordTeacher",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TEACHER",
-        "height": 0.24,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#c2255c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.52 2.518 -3.435"
-    },
-    {
-      "id": "hindiTeacher",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दीदी",
-        "height": 0.32,
-        "bare": true,
-        "ink": "#5a3418"
-      },
-      "position": "-1.52 2.122 -3.45"
-    },
-    {
-      "id": "wordClassroom",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CLASSROOM",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#0f8a8f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.318 -3.435"
-    },
-    {
-      "id": "hindiClassroom",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कक्षा",
-        "height": 0.31,
-        "bare": true,
-        "ink": "#5a3418"
-      },
-      "position": "0 1.939 -3.45"
-    },
-    {
-      "id": "wordBlackboard",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BLACKBOARD",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#3f4fb0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.05 2.56 -3.435"
-    },
-    {
-      "id": "hindiBlackboard",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ब्लैकबोर्ड",
-        "height": 0.27,
-        "bare": true,
-        "ink": "#5a3418"
-      },
-      "position": "-1.05 2.23 -3.45"
+      "labelAt": "0 2.55 -24.7"
     }
   ],
   "steps": [
     {
       "duration": 14000,
-      "show": [
-        "wordSchool",
-        "hindiSchool"
-      ],
+      "stand": "0 0 0",
       "script": {
         "hi": "यह हमारा स्कूल है। चारों तरफ़ देखो। तुम्हें क्या-क्या दिखता है?",
         "en": "This is our school. Look all around. What can you see?",
@@ -173,10 +64,8 @@
     },
     {
       "duration": 16000,
-      "show": [
-        "wordSchool",
-        "hindiSchool"
-      ],
+      "stand": "0 0 -6.5",
+      "highlight": "school",
       "script": {
         "hi": "स्कूल की बड़ी इमारत को देखो। हम यहाँ पढ़ने और खेलने आते हैं।",
         "en": "Look at the big school building. We come here to learn and to play.",
@@ -187,10 +76,7 @@
     },
     {
       "duration": 12000,
-      "show": [
-        "wordPlayground",
-        "hindiPlayground"
-      ],
+      "stand": "0 0 -6.5",
       "script": {
         "en": "Our friends are playing in the yard. One is on the swing. Two are playing with a ball.",
         "hi": "हमारे दोस्त आँगन में खेल रहे हैं। एक झूले पर है। दो गेंद से खेल रहे हैं।",
@@ -200,10 +86,8 @@
     },
     {
       "duration": 17000,
-      "show": [
-        "wordTeacher",
-        "hindiTeacher"
-      ],
+      "stand": "0 0 -13.4",
+      "highlight": "didi",
       "script": {
         "en": "Look, Didi is at the door. She says: Namaste! Come in.",
         "hi": "देखो, दीदी दरवाज़े पर हैं। वे कहती हैं: नमस्ते! अंदर आओ।",
@@ -213,10 +97,7 @@
     },
     {
       "duration": 14000,
-      "show": [
-        "wordClassroom",
-        "hindiClassroom"
-      ],
+      "stand": "0 0 -19.3",
       "script": {
         "en": "This is our classroom. Our friends are sitting in a circle on the mat.",
         "hi": "यह हमारी कक्षा है। हमारे दोस्त दरी पर गोल घेरे में बैठे हैं।",
@@ -226,10 +107,8 @@
     },
     {
       "duration": 12000,
-      "show": [
-        "wordBlackboard",
-        "hindiBlackboard"
-      ],
+      "stand": "0 0 -19.3",
+      "highlight": "board",
       "script": {
         "en": "Look at the blackboard. It has letters and numbers. There are toys and books too.",
         "hi": "ब्लैकबोर्ड को देखो। उस पर अक्षर और अंक लिखे हैं। यहाँ खिलौने और किताबें भी हैं।",
@@ -239,10 +118,7 @@
     },
     {
       "duration": 12000,
-      "show": [
-        "wordSchool",
-        "hindiSchool"
-      ],
+      "stand": "0 0 -19.3",
       "script": {
         "en": "We sing, we learn and we play together. We love our school!",
         "hi": "हम साथ मिलकर गाते हैं, सीखते हैं और खेलते हैं। हमें अपना स्कूल बहुत प्यारा है!",

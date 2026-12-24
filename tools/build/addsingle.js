@@ -1,37 +1,44 @@
 #!/usr/bin/env node
 /**
- * Lay the "adding" lesson out on the wooden table.
+ * Lay the "adding" lesson out on the counting board, in number land.
  *
  *   node tools/build/addsingle.js     rewrites app/lessons/math-ukg-add-single.json
  *
- * The room, the table and what stands on it are described in
- * tools/lib/sums.js. The two numbers stand in one row, the first on the left
- * and the second after it, with a plus sign between them: the row on the
- * table is the sum written over it.
+ * It was two little heaps of beads on a table with a plus sign between them.
+ * Numbers have a place of their own now (app/stages/numberland.json), and a
+ * sum is laid out in it as tools/lib/sums.js describes: the sum written on
+ * the left of the board, one number under the other, and the things on the
+ * right.
  *
+ * ## Two rows, then one count
+ *
+ * The board has two rows of five boxes. The first number stands along the
+ * top row and the second along the bottom row, so they are plainly two lots.
  * Each of the three sums is three steps, and the lesson's own three lines:
  *
- *   "Count these first — 2."     two balloons in the middle of the table,
- *                                each in front of a sky-blue card with its
- *                                count; a blue 2 written over them
- *   "Now count these — 3."       the two move over to the left and three
- *                                more drop in beside them, on lilac cards
- *                                counted from one, with a plus sign between
- *                                the two lots; the 2 moves over and "+ 3"
- *                                is written beside it
- *   "2 and 3 together make 5."   every card is mint green and the row is
- *                                counted straight through; "2 + 3" moves
- *                                over, "= 5" is written in green, and the
- *                                five hop one after another
+ *   "Count these first — 2."     two things in the top row, each box lit blue
+ *                                with its count, and a blue 2 written
+ *   "Now count these — 3."       three in the bottom row, lit purple and
+ *                                counted from one, and "+ 3" written under
+ *                                the 2 in purple
+ *   "2 and 3 together make 5."   every box lit green and counted straight
+ *                                through, one to five, the top row and then
+ *                                the bottom; the line is drawn under the sum
+ *                                and "= 5" written in green
  *
- * What is on the table and what is written are in the middle of the picture
- * at every moment: nothing waits at one side for the rest to come.
+ * A different thing for each sum (balloons, oranges, apples), so the three
+ * do not look like one sum said three times.
+ *
+ * The board's own boxes are numbered one to ten along the rows; a plain cover
+ * (`boxcover`) lies over them, because the bottom row is counted from one.
  *
  * ## The words
  *
- * Unchanged, in every language, so each line keeps the voice it was recorded
- * with. They are written HERE, in English and Hindi; Marathi and Odia come
- * from raw/translations/. A clip is named after its step.
+ * "Hello kids!" is new. The nine lines after it are the lesson's own, word
+ * for word in every language, so each keeps the voice it was recorded with.
+ * They are written HERE, in English and Hindi; Marathi and Odia come from
+ * raw/translations/. A clip is named after its step, and every line has moved
+ * one step on.
  */
 
 import fs from 'node:fs/promises';
@@ -39,14 +46,14 @@ import path from 'node:path';
 
 import { loadFont, loadTables, stepsFor } from '../lib/board.js';
 import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
-import { ANSWER, FIRST, SECOND, STAGE, THINGS, sumKit, writeStage } from '../lib/sums.js';
+import { ANSWER, FIRST, SECOND, THINGS, sumKit } from '../lib/sums.js';
 
 const LESSON = 'math-ukg-add-single';
 
 /** The three sums, and what each is counted in. */
 const SUMS = [
   { a: 2, b: 3, thing: THINGS.balloon },
-  { a: 4, b: 1, thing: THINGS.teddy },
+  { a: 4, b: 1, thing: THINGS.orange },
   { a: 3, b: 4, thing: THINGS.apple },
 ];
 
@@ -68,63 +75,40 @@ const tables = await loadTables();
 const file = lessonFile(LESSON);
 const old = JSON.parse(await fs.readFile(file, 'utf8'));
 
-/** Seconds of a step at which things happen: the voice says the number at about the second its writing comes. */
-const WHEN = {
-  /** "Now count these — 3.": the first lot moves over between these, and the new ones drop in from `drop`, `next` apart. */
-  move: [0.15, 0.8], drop: 0.9, next: 0.16,
-  /** … and "+ 3" is written. */
-  second: 1.9,
-  /** "2 and 3 together make 5.": "= 5" is written, and the things begin to hop, `wave` apart. */
-  answer: 2.1, hop: 2.7, wave: 0.2,
-};
-
 const kit = sumKit({ library, font });
-const room = kit.furniture();
+const { plan } = kit;
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-const hello = kit.still(SUMS.map(({ thing }) => thing));
-step(HELLO, LENGTH.hello, { show: [...room, ...hello.ids, ...kit.title(['ADD'], 'plus', 'जोड़', FIRST, hello.top)] });
-
-const count = (n) => Array.from({ length: n }, (_, i) => i + 1);
+step(HELLO, LENGTH.hello, { show: [kit.cover, ...kit.title(['ADD'], 'plus', 'जोड़', FIRST)] });
 
 for (const { a, b, thing } of SUMS) {
-  const row = kit.row(a + b, { gapAfter: a, tall: thing.tall });
-  const written = kit.sum(a, 'plus', b, row.top + 0.12);
-  const firsts = count(a);
-  const seconds = count(b).map((i) => a + i);
+  // The first number along the top row, the second along the bottom row.
+  const top = Array.from({ length: a }, (_, i) => i + 1);
+  const bottom = Array.from({ length: b }, (_, i) => plan.cols + i + 1);
+  const first = top.map((box) => kit.thing(thing, box));
+  const second = bottom.map((box) => kit.thing(thing, box));
+  const firstLit = top.map((box, i) => kit.lit(box, i + 1, FIRST));
 
-  // "Count these first — 2.": the first number alone, in the middle of the table.
+  // "Count these first — 2."
   step(SAY.first(a), LENGTH.count, {
-    show: [
-      ...room, ...written.first,
-      ...firsts.flatMap((i) => kit.card(row, i, i, FIRST, { x: row.alone(i), tag: 'Alone' })),
-      ...firsts.flatMap((i) => kit.thing(thing, row, i, { x: row.alone(i), tag: 'Alone' })),
-    ],
+    show: [kit.cover, ...kit.written.first(a), ...first, ...firstLit],
+    highlight: first[a - 1],
   });
 
-  // "Now count these — 3.": the first lot moves over, and the second drops in beside it with a plus sign between.
+  // "Now count these — 3."
   step(SAY.second(b), LENGTH.count, {
     show: [
-      ...room, ...written.second(WHEN.second),
-      ...firsts.flatMap((i) => kit.card(row, i, i, FIRST, {
-        tag: 'Slide', path: (place, behind) => kit.paths.slide(behind(row.alone(i)), place, ...WHEN.move),
-      })),
-      ...firsts.flatMap((i) => kit.sliding(thing, row, i, row.alone(i), ...WHEN.move)),
-      ...kit.between(row, WHEN.move[1]),
-      ...seconds.flatMap((i, k) => kit.card(row, i, k + 1, SECOND, {
-        tag: 'Late', path: (place) => kit.paths.popIn(place, WHEN.drop + WHEN.next * k + 0.3),
-      })),
-      ...seconds.flatMap((i, k) => kit.dropping(thing, row, i, WHEN.drop + WHEN.next * k)),
+      kit.cover, ...kit.written.first(a), ...kit.written.second('plus', b),
+      ...first, ...firstLit, ...second, ...bottom.map((box, i) => kit.lit(box, i + 1, SECOND)),
     ],
+    highlight: second[b - 1],
   });
 
-  // "2 and 3 together make 5.": counted straight through, in green; then they hop, one after another.
+  // "2 and 3 together make 5.": counted straight through, the top row and then the bottom.
   step(SAY.together(a, b), LENGTH.together, {
     show: [
-      ...room, ...written.answer(WHEN.answer),
-      ...count(a + b).flatMap((i) => kit.card(row, i, i, ANSWER)),
-      ...count(a + b).flatMap((i, k) => kit.hopping(thing, row, i, WHEN.hop + WHEN.wave * k)),
-      ...kit.between(row),
+      kit.cover, ...kit.written.first(a), ...kit.written.second('plus', b), ...kit.written.answer(a + b),
+      ...first, ...second, ...[...top, ...bottom].map((box, i) => kit.lit(box, i + 1, ANSWER)),
     ],
   });
 }
@@ -134,24 +118,22 @@ const placed = kit.placed(LESSON, steps);
 const lesson = {
   id: LESSON,
   template: 'count',
-  stage: STAGE,
+  stage: 'numberland',
   next: 'math-ukg-sub-single',
-  budget: {
-    triangles: 190000,
-    why: 'The checker adds up every object of every step as if all were shown at once, and each a second time for its shadow. A thing here is in the lesson two or three times over: standing in the middle, moving over to make room, hopping when the sum is done. A step begins its seconds at nothing, so a thing that moves in one step and stands in the next has to be two objects, and they are never shown together. The most a step really shows is seven apples: about 44,000 triangles, shadows counted. It comes to more than the standard budget only on paper.',
-  },
   notes:
-    'Adding, with real things on a table of light wood in a room of one colour (tools/lib/sums.js). "Hello kids!" first, with ADD, a plus sign and the Hindi word over the table, and one of each thing the lesson counts standing on it. ' +
-    'Then three sums of three steps each (2 + 3 in balloons, 4 + 1 in teddy bears, 3 + 4 in apples). ' +
-    '"Count these first — 2." stands the first number in the middle of the table, each thing in front of a solid sky-blue card with its count, and writes a blue 2 over them. ' +
-    '"Now count these — 3." moves them over to the left and drops the second number in beside them on lilac cards counted from one, with a plus sign standing between the two lots; the 2 moves over and "+ 3" is written beside it. ' +
-    '"2 and 3 together make 5." turns every card mint green and counts the row straight through; "2 + 3" moves over, "= 5" is written in green, and the things hop one after another. ' +
-    'What is on the table and what is written over it are in the middle of the picture at every moment. A balloon floats on a short string. ' +
+    'Adding, on the counting board in number land. "Hello kids!" first, with ADD, a plus sign and the Hindi word on the left. ' +
+    'Then three sums of three steps each (2 + 3 in balloons, 4 + 1 in oranges, 3 + 4 in apples). ' +
+    '"Count these first — 2." stands the first number along the top row of boxes, each box lit blue with its count, and writes a blue 2 on the left. ' +
+    '"Now count these — 3." stands the second number along the bottom row, lit purple and counted from one, and writes "+ 3" under the 2 in purple. ' +
+    '"2 and 3 together make 5." lights every box green and counts straight through, the top row and then the bottom, draws the line under the sum and writes "= 5" in green. ' +
+    'The sum on the left is written as in a copybook, one number under the other, and grows a line as each line is said. ' +
+    'A plain cover lies over the board\'s own box numbers, because the bottom row is counted from one. ' +
     'It runs on into taking away (math-ukg-sub-single). ' +
     'Words and layout both come from tools/build/addsingle.js and tools/lib/sums.js: change them there.',
+  // No budget of its own: sixteen small things, counted twice over for the sun shadows, are inside the standard one.
   objects: placed,
   steps,
 };
 
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${await writeStage()}; ${path.relative(ROOT, file)}: ${placed.length} objects, ${steps.length} steps`);
+console.log(`${path.relative(ROOT, file)}: ${placed.length} objects, ${steps.length} steps`);

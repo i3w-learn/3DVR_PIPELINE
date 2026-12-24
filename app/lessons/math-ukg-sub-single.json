@@ -1,57 +1,17 @@
 {
   "id": "math-ukg-sub-single",
   "template": "count",
-  "stage": "sumstudio",
+  "stage": "numberland",
   "next": "math-ukg-add-double",
-  "notes": "Taking away, with real things on a table of light wood in a room of one colour (tools/lib/sums.js). \"Hello kids!\" first, with TAKE AWAY, a minus sign and the Hindi word over the table, and one of each thing the lesson counts standing on it. Then three sums of three steps each (5 - 2 in mangoes, 4 - 3 in footballs, 5 - 1 in pumpkins). \"Count these first — 5.\" stands them in a row on the table, each in front of a solid sky-blue card with its count, and writes a blue 5 over them. \"Take 2 away.\" has the last two step aside onto lilac cards that lean towards the basket, counted from one; \"- 2\" is written; and then they jump into the open basket at the right end of the table, one after the other. Nothing is struck out. \"5 take away 2 leaves 3.\" shows the three that are left on mint green cards, counted, and the two lying in the basket; \"= 3\" is written in green and the three hop one after another. What is written is in the middle of the picture at every moment: it moves over as the next part of the sum arrives. It follows adding (math-ukg-add-single) and runs on into adding bigger numbers (math-ukg-add-double). Words and layout both come from tools/build/subsingle.js and tools/lib/sums.js: change them there.",
-  "budget": {
-    "triangles": 240000,
-    "why": "The checker adds up every object of every step as if all were shown at once, and each a second time for its shadow. A thing here is in the lesson two or three times over: standing in the row, jumping into the basket, lying in it, hopping when the sum is done. A step begins its seconds at nothing, so a thing that moves in one step and stands in the next has to be two objects, and they are never shown together. The most a step really shows is four footballs and the basket: about 63,000 triangles, shadows counted. It comes to more than the standard budget only on paper."
-  },
+  "notes": "Taking away, on the counting board in number land. \"Hello kids!\" first, with TAKE AWAY, a minus sign and the Hindi word on the left. Then three sums of three steps each (5 - 2 in mangoes, 4 - 3 in footballs, 5 - 1 in coconuts). \"Count these first — 5.\" stands them along the top row of boxes, each box lit blue with its count, and writes a blue 5 on the left. \"Take 2 away.\" strikes the last two out with a red cross, lights their boxes purple and counts them from one, and writes \"- 2\" under the 5 in purple. \"5 take away 2 leaves 3.\" shows them gone: the three that are left are lit green and counted, the line is drawn under the sum and \"= 3\" written in green. The sum on the left is written as in a copybook, one number under the other, and grows a line as each line is said. It follows adding (math-ukg-add-single) and runs on into adding bigger numbers (math-ukg-add-double). Words and layout both come from tools/build/subsingle.js and tools/lib/sums.js: change them there.",
   "objects": [
     {
-      "id": "table",
-      "build": "sumtable",
+      "id": "cover",
+      "build": "boxcover",
       "contact": false,
-      "params": {
-        "width": 5.2,
-        "depth": 1.15,
-        "top": 0.95
-      },
-      "position": "0 0 -3"
-    },
-    {
-      "id": "basket",
-      "model": "realbasketlight",
-      "contact": false,
-      "position": "2 1.035 -2.78",
-      "rotation": "24 0 0",
-      "scale": "2.833 2.833 2.833"
-    },
-    {
-      "id": "still1",
-      "model": "realmango",
-      "contact": false,
-      "position": "-1.394 1.145 -2.78",
-      "scale": "5.5 5.5 5.5",
-      "rotation": "0 0 58",
-      "ring": 0.28
-    },
-    {
-      "id": "still2",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "-0.56 0.95 -2.78",
-      "scale": "2.7 2.7 2.7",
-      "ring": 0.34
-    },
-    {
-      "id": "still3",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "0.44 0.95 -2.78",
-      "scale": "2.4 2.4 2.4",
-      "ring": 0.29
+      "castShadow": false,
+      "params": {},
+      "position": "0 0 -6"
     },
     {
       "id": "title1",
@@ -60,7 +20,7 @@
       "castShadow": false,
       "params": {
         "char": "TAKE",
-        "height": 0.45,
+        "height": 0.46,
         "depth": 0.13,
         "drop": 3,
         "color": "#1557d6",
@@ -68,7 +28,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.053 2.19 -3.14"
+      "position": "-2.44 2.76 -5.75"
     },
     {
       "id": "title2",
@@ -77,7 +37,7 @@
       "castShadow": false,
       "params": {
         "char": "AWAY",
-        "height": 0.45,
+        "height": 0.46,
         "depth": 0.13,
         "drop": 3,
         "color": "#1557d6",
@@ -85,7 +45,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.926 2.19 -3.14"
+      "position": "-2.44 2.16 -5.75"
     },
     {
       "id": "titleSign",
@@ -94,11 +54,11 @@
       "castShadow": false,
       "params": {
         "sign": "minus",
-        "size": 0.34,
+        "size": 0.62,
         "color": "#7b2fbe",
-        "depth": 0.12
+        "depth": 0.16
       },
-      "position": "-0.6 1.87 -3.14",
+      "position": "-2.44 1.6 -5.7",
       "arrive": "pop"
     },
     {
@@ -109,4479 +69,619 @@
       "params": {
         "char": "घटाना",
         "height": 0.36,
-        "card": "#ffedb8"
+        "card": "#fff3b0"
       },
-      "position": "0.38 1.69 -3.14",
+      "position": "-2.465 0.66 -5.88",
       "arrive": "pop"
     },
     {
-      "id": "sum5minus2p0Alone",
-      "build": "letter3d",
-      "params": {
-        "char": "5",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
+      "id": "mango1",
+      "model": "realmango",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
       },
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.886 -3.14"
+      "ring": 0.35
     },
     {
-      "id": "cardFirst1of5g3n1",
-      "build": "countcard",
+      "id": "mango2",
+      "model": "realmango",
+      "position": "0.41 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.35
+    },
+    {
+      "id": "mango3",
+      "model": "realmango",
+      "position": "1.36 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.35
+    },
+    {
+      "id": "mango4",
+      "model": "realmango",
+      "position": "2.31 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.35
+    },
+    {
+      "id": "mango5",
+      "model": "realmango",
+      "position": "3.26 1.95 -5.67",
+      "scale": "5.15 5.15 5.15",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.35
+    },
+    {
+      "id": "line1Ones5",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "5",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#1557d6",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 2.56 -5.7"
+    },
+    {
+      "id": "litFirst1n1",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 1,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#1557d6"
       },
-      "position": "-2.278 0.954 -3.12",
+      "position": "-0.54 2.55 -5.988",
       "arrive": "pop"
     },
     {
-      "id": "cardFirst2of5g3n2",
-      "build": "countcard",
+      "id": "litFirst2n2",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 2,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#1557d6"
       },
-      "position": "-1.543 0.954 -3.12",
+      "position": "0.41 2.55 -5.988",
       "arrive": "pop"
     },
     {
-      "id": "cardFirst3of5g3n3",
-      "build": "countcard",
+      "id": "litFirst3n3",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 3,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#1557d6"
       },
-      "position": "-0.808 0.954 -3.12",
+      "position": "1.36 2.55 -5.988",
       "arrive": "pop"
     },
     {
-      "id": "cardFirst4of5g3n4Shut",
-      "build": "countcard",
+      "id": "litFirst4n4",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 4,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#1557d6"
       },
-      "position": "-0.072 0.954 -3.12",
+      "position": "2.31 2.55 -5.988",
       "arrive": "pop"
     },
     {
-      "id": "cardFirst5of5g3n5Shut",
-      "build": "countcard",
+      "id": "litFirst5n5",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 5,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#1557d6"
       },
-      "position": "0.663 0.954 -3.12",
+      "position": "3.26 2.55 -5.988",
       "arrive": "pop"
     },
     {
-      "id": "mango1of5g3",
-      "model": "realmango",
-      "contact": false,
-      "position": "-1.913 1.106 -2.78",
-      "scale": "4.4 4.4 4.4",
-      "rotation": "0 0 58",
-      "ring": 0.23,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "mango2of5g3",
-      "model": "realmango",
-      "contact": false,
-      "position": "-1.253 1.106 -2.78",
-      "scale": "4.4 4.4 4.4",
-      "rotation": "0 0 58",
-      "ring": 0.23,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "mango3of5g3",
-      "model": "realmango",
-      "contact": false,
-      "position": "-0.593 1.106 -2.78",
-      "scale": "4.4 4.4 4.4",
-      "rotation": "0 0 58",
-      "ring": 0.23,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "mango4of5g3Shut",
-      "model": "realmango",
-      "contact": false,
-      "position": "0.067 1.106 -2.78",
-      "scale": "4.4 4.4 4.4",
-      "rotation": "0 0 58",
-      "ring": 0.23,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "mango5of5g3Shut",
-      "model": "realmango",
-      "contact": false,
-      "position": "0.727 1.106 -2.78",
-      "scale": "4.4 4.4 4.4",
-      "rotation": "0 0 58",
-      "ring": 0.23,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "mango5of5g3Going22",
-      "model": "realmango",
-      "contact": false,
-      "position": "1.057 1.106 -2.78",
-      "scale": "4.4 4.4 4.4",
-      "rotation": "0 0 58",
-      "castShadow": false,
-      "perform": {
-        "exact": true,
-        "stretch": 0.12,
-        "path": [
-          {
-            "roll": 58,
-            "t": 0,
-            "at": [
-              0.727,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 0.2,
-            "at": [
-              0.727,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 0.75,
-            "at": [
-              1.057,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 2.04,
-            "at": [
-              1.057,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 2.2,
-            "at": [
-              1.057,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 0.84,
-            "arc": 0.17458037972760207
-          },
-          {
-            "roll": 58,
-            "t": 2.876,
-            "at": [
-              1.92,
-              1.775,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": false,
-            "size": 1,
-            "squash": 1.04
-          },
-          {
-            "roll": 58,
-            "t": 3.116,
-            "at": [
-              1.92,
-              1.318,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6912557550860353,
-            "squash": 0.9
-          },
-          {
-            "roll": 58,
-            "t": 3.256,
-            "at": [
-              1.92,
-              1.318,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6912557550860353,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 90,
-            "at": [
-              1.92,
-              1.318,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6912557550860353,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "mango4of5g3Going31",
-      "model": "realmango",
-      "contact": false,
-      "position": "0.397 1.106 -2.78",
-      "scale": "4.4 4.4 4.4",
-      "rotation": "0 0 58",
-      "castShadow": false,
-      "perform": {
-        "exact": true,
-        "stretch": 0.12,
-        "path": [
-          {
-            "roll": 58,
-            "t": 0,
-            "at": [
-              0.067,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 0.2,
-            "at": [
-              0.067,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 0.75,
-            "at": [
-              0.397,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 2.94,
-            "at": [
-              0.397,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 3.1,
-            "at": [
-              0.397,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 0.84,
-            "arc": 0.2191027460764055
-          },
-          {
-            "roll": 58,
-            "t": 3.839,
-            "at": [
-              2.263,
-              1.775,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": false,
-            "size": 1,
-            "squash": 1.04
-          },
-          {
-            "roll": 58,
-            "t": 4.079,
-            "at": [
-              2.263,
-              1.318,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6912557550860353,
-            "squash": 0.9
-          },
-          {
-            "roll": 58,
-            "t": 4.219,
-            "at": [
-              2.263,
-              1.318,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6912557550860353,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 90,
-            "at": [
-              2.263,
-              1.318,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6912557550860353,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "basketAt31x41",
-      "model": "realbasketlight",
-      "contact": false,
-      "position": "2 1.035 -2.78",
-      "rotation": "24 0 0",
-      "scale": "2.833 2.833 2.833",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 3.096,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 3.246,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 26.5,
-            "roll": 3,
-            "squash": 0.93
-          },
-          {
-            "t": 3.376,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": -1.5,
-            "squash": 1.03
-          },
-          {
-            "t": 4.059,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 4.209,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 26.5,
-            "roll": -3,
-            "squash": 0.93
-          },
-          {
-            "t": 4.339,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 1.5,
-            "squash": 1.03
-          },
-          {
-            "t": 4.529,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus2p0Of3At11",
-      "build": "letter3d",
-      "params": {
-        "char": "5",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "-0.791 1.886 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.2,
-            "at": [
-              -0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              -0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus2p1Of3At11",
+      "id": "line2minus",
       "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "sign": "minus",
-        "size": 0.392,
+        "size": 0.36,
         "color": "#7b2fbe",
         "depth": 0.1
       },
-      "contact": false,
-      "castShadow": false,
-      "position": "0 2.236 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.3,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 1.44,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
+      "position": "-2.905 2.03 -5.7",
+      "arrive": "pop"
     },
     {
-      "id": "sum5minus2p2Of3At11",
+      "id": "line2Ones2",
       "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "2",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
         "color": "#7b2fbe",
         "float": false,
-        "shadow": false,
-        "spacing": 0.03
+        "shadow": false
       },
-      "contact": false,
-      "castShadow": false,
-      "position": "0.791 1.886 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.12,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.32,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 1.46,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
+      "position": "-2.065 1.7 -5.7"
     },
     {
-      "id": "cardSecond4of5g3n1LeanOpen",
-      "build": "countcard",
+      "id": "litSecond4n1",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 1,
-        "color": "#7b2fbe",
-        "fill": "#e8d5ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 6
+        "color": "#7b2fbe"
       },
-      "position": "0.295 0.954 -3.12",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.072,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              -0.072,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0.295,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              0.295,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
+      "position": "2.31 2.55 -5.988",
+      "arrive": "pop"
     },
     {
-      "id": "cardSecond5of5g3n2LeanOpen",
-      "build": "countcard",
+      "id": "litSecond5n2",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 2,
-        "color": "#7b2fbe",
-        "fill": "#e8d5ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 6
+        "color": "#7b2fbe"
       },
-      "position": "1.031 0.954 -3.12",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.663,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              0.663,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              1.031,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              1.031,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
     },
     {
-      "id": "sum5minus2p0Of5At21",
-      "build": "letter3d",
-      "params": {
-        "char": "5",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "-1.581 1.886 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.8,
-            "at": [
-              -0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              -1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus2p1Of5At21",
+      "id": "crossmango4",
       "build": "sumsign",
-      "params": {
-        "sign": "minus",
-        "size": 0.392,
-        "color": "#7b2fbe",
-        "depth": 0.1
-      },
       "contact": false,
       "castShadow": false,
-      "position": "-0.791 2.236 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              -0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus2p2Of5At21",
-      "build": "letter3d",
       "params": {
-        "char": "2",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#7b2fbe",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
+        "sign": "cross",
+        "size": 0.496,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
       },
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.886 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              0,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              0,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
+      "position": "2.202 2.229 -5.404",
+      "arrive": "pop"
     },
     {
-      "id": "sum5minus2p3Of5At21",
+      "id": "crossmango5",
       "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "cross",
+        "size": 0.497,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
+      },
+      "position": "3.117 2.232 -5.42",
+      "arrive": "pop"
+    },
+    {
+      "id": "rule",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "line",
+        "size": 1.5,
+        "weight": 0.03,
+        "color": "#3a3f55",
+        "depth": 0.06
+      },
+      "position": "-2.465 1.53 -5.76",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3equals",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "sign": "equals",
-        "size": 0.392,
+        "size": 0.36,
         "color": "#0f8a32",
         "depth": 0.1
       },
-      "contact": false,
-      "castShadow": false,
-      "position": "0.791 2.236 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.1,
-            "at": [
-              0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.3,
-            "at": [
-              0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 2.44,
-            "at": [
-              0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
+      "position": "-2.905 1.03 -5.7",
+      "arrive": "pop"
     },
     {
-      "id": "sum5minus2p4Of5At21",
+      "id": "line3Ones3",
       "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "3",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
         "color": "#0f8a32",
         "float": false,
-        "shadow": false,
-        "spacing": 0.03
+        "shadow": false
       },
-      "contact": false,
-      "castShadow": false,
-      "position": "1.581 1.886 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.12,
-            "at": [
-              1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.32,
-            "at": [
-              1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 2.46,
-            "at": [
-              1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
+      "position": "-2.065 0.7 -5.7"
     },
     {
-      "id": "cardAnswer1of5g3n1",
-      "build": "countcard",
+      "id": "litAnswer1n1",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 1,
-        "color": "#0f8a32",
-        "fill": "#cff3d6",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#0f8a32"
       },
-      "position": "-2.278 0.954 -3.12",
+      "position": "-0.54 2.55 -5.988",
       "arrive": "pop"
     },
     {
-      "id": "cardAnswer2of5g3n2",
-      "build": "countcard",
+      "id": "litAnswer2n2",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 2,
-        "color": "#0f8a32",
-        "fill": "#cff3d6",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#0f8a32"
       },
-      "position": "-1.543 0.954 -3.12",
+      "position": "0.41 2.55 -5.988",
       "arrive": "pop"
     },
     {
-      "id": "cardAnswer3of5g3n3",
-      "build": "countcard",
+      "id": "litAnswer3n3",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 3,
-        "color": "#0f8a32",
-        "fill": "#cff3d6",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#0f8a32"
       },
-      "position": "-0.808 0.954 -3.12",
+      "position": "1.36 2.55 -5.988",
       "arrive": "pop"
     },
     {
-      "id": "mango1of5g3Hop270",
-      "model": "realmango",
-      "contact": false,
-      "position": "-1.913 1.106 -2.78",
-      "scale": "4.4 4.4 4.4",
-      "rotation": "0 0 58",
-      "perform": {
-        "exact": true,
-        "stretch": 0.14,
-        "path": [
-          {
-            "roll": 58,
-            "t": 0,
-            "at": [
-              -1.913,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 2.56,
-            "at": [
-              -1.913,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 2.7,
-            "at": [
-              -1.913,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.86,
-            "arc": 0.2
-          },
-          {
-            "roll": 58,
-            "t": 3.1,
-            "at": [
-              -1.913,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.9
-          },
-          {
-            "roll": 58,
-            "t": 3.24,
-            "at": [
-              -1.913,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 90,
-            "at": [
-              -1.913,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          }
-        ]
-      }
+      "id": "football1",
+      "model": "realsoccerball",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.34
     },
     {
-      "id": "mango2of5g3Hop296",
-      "model": "realmango",
-      "contact": false,
-      "position": "-1.253 1.106 -2.78",
-      "scale": "4.4 4.4 4.4",
-      "rotation": "0 0 58",
-      "perform": {
-        "exact": true,
-        "stretch": 0.14,
-        "path": [
-          {
-            "roll": 58,
-            "t": 0,
-            "at": [
-              -1.253,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 2.82,
-            "at": [
-              -1.253,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 2.96,
-            "at": [
-              -1.253,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.86,
-            "arc": 0.2
-          },
-          {
-            "roll": 58,
-            "t": 3.36,
-            "at": [
-              -1.253,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.9
-          },
-          {
-            "roll": 58,
-            "t": 3.5,
-            "at": [
-              -1.253,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 90,
-            "at": [
-              -1.253,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          }
-        ]
-      }
+      "id": "football2",
+      "model": "realsoccerball",
+      "position": "0.41 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.34
     },
     {
-      "id": "mango3of5g3Hop322",
-      "model": "realmango",
-      "contact": false,
-      "position": "-0.593 1.106 -2.78",
-      "scale": "4.4 4.4 4.4",
-      "rotation": "0 0 58",
-      "perform": {
-        "exact": true,
-        "stretch": 0.14,
-        "path": [
-          {
-            "roll": 58,
-            "t": 0,
-            "at": [
-              -0.593,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 3.08,
-            "at": [
-              -0.593,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 3.22,
-            "at": [
-              -0.593,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.86,
-            "arc": 0.2
-          },
-          {
-            "roll": 58,
-            "t": 3.62,
-            "at": [
-              -0.593,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.9
-          },
-          {
-            "roll": 58,
-            "t": 3.76,
-            "at": [
-              -0.593,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "roll": 58,
-            "t": 90,
-            "at": [
-              -0.593,
-              1.106,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          }
-        ]
-      }
+      "id": "football3",
+      "model": "realsoccerball",
+      "position": "1.36 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.34
     },
     {
-      "id": "mango5of5g3Gone",
-      "model": "realmango",
-      "contact": false,
-      "position": "1.92 1.318 -2.624",
-      "scale": "3.042 3.042 3.042",
-      "rotation": "0 0 58",
-      "castShadow": false
+      "id": "football4",
+      "model": "realsoccerball",
+      "position": "2.31 1.95 -5.67",
+      "scale": "2.7 2.7 2.7",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.34
     },
     {
-      "id": "mango4of5g3Gone",
-      "model": "realmango",
-      "contact": false,
-      "position": "2.263 1.318 -2.624",
-      "scale": "3.042 3.042 3.042",
-      "rotation": "0 0 58",
-      "castShadow": false
-    },
-    {
-      "id": "sum4minus3p0Alone",
+      "id": "line1Ones4",
       "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
       "params": {
         "char": "4",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
         "color": "#1557d6",
         "float": false,
-        "shadow": false,
-        "spacing": 0.03
+        "shadow": false
       },
-      "contact": false,
-      "castShadow": false,
-      "position": "0 2.022 -3.14"
+      "position": "-2.065 2.56 -5.7"
     },
     {
-      "id": "cardFirst1of4g1n1",
-      "build": "countcard",
+      "id": "line2Ones3",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "3",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 1.7 -5.7"
+    },
+    {
+      "id": "litSecond2n1",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 1,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.7,
-        "height": 0.952,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#7b2fbe"
       },
-      "position": "-2.106 0.954 -3.12",
+      "position": "0.41 2.55 -5.988",
       "arrive": "pop"
     },
     {
-      "id": "cardFirst2of4g1n2Shut",
-      "build": "countcard",
+      "id": "litSecond3n2",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 2,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.7,
-        "height": 0.952,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#7b2fbe"
       },
-      "position": "-1.259 0.954 -3.12",
+      "position": "1.36 2.55 -5.988",
       "arrive": "pop"
     },
     {
-      "id": "cardFirst3of4g1n3Shut",
-      "build": "countcard",
+      "id": "litSecond4n3",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 3,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.7,
-        "height": 0.952,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#7b2fbe"
       },
-      "position": "-0.412 0.954 -3.12",
+      "position": "2.31 2.55 -5.988",
       "arrive": "pop"
     },
     {
-      "id": "cardFirst4of4g1n4Shut",
-      "build": "countcard",
+      "id": "crossfootball2",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "cross",
+        "size": 0.488,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
+      },
+      "position": "0.385 2.213 -5.32",
+      "arrive": "pop"
+    },
+    {
+      "id": "crossfootball3",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "cross",
+        "size": 0.489,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
+      },
+      "position": "1.278 2.215 -5.329",
+      "arrive": "pop"
+    },
+    {
+      "id": "crossfootball4",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "cross",
+        "size": 0.49,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
+      },
+      "position": "2.177 2.218 -5.344",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3Ones1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 0.7 -5.7"
+    },
+    {
+      "id": "coconut1",
+      "model": "realcoconut",
+      "position": "-0.54 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.27
+    },
+    {
+      "id": "coconut2",
+      "model": "realcoconut",
+      "position": "0.41 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.27
+    },
+    {
+      "id": "coconut3",
+      "model": "realcoconut",
+      "position": "1.36 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.27
+    },
+    {
+      "id": "coconut4",
+      "model": "realcoconut",
+      "position": "2.31 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.27
+    },
+    {
+      "id": "coconut5",
+      "model": "realcoconut",
+      "position": "3.26 1.95 -5.67",
+      "scale": "4.25 4.25 4.25",
+      "arrive": {
+        "how": "fall",
+        "from": 0.45,
+        "duration": 0.7
+      },
+      "ring": 0.27
+    },
+    {
+      "id": "line2Ones1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "1",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 1.7 -5.7"
+    },
+    {
+      "id": "litSecond5n1",
+      "build": "countlit",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "n": 1,
+        "color": "#7b2fbe"
+      },
+      "position": "3.26 2.55 -5.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "crosscoconut5",
+      "build": "sumsign",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "sign": "cross",
+        "size": 0.492,
+        "weight": 0.17,
+        "color": "#e0201b",
+        "depth": 0.05
+      },
+      "position": "3.084 2.222 -5.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "line3Ones4",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "4",
+        "height": 0.66,
+        "depth": 0.14,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": false,
+        "shadow": false
+      },
+      "position": "-2.065 0.7 -5.7"
+    },
+    {
+      "id": "litAnswer4n4",
+      "build": "countlit",
       "contact": false,
       "castShadow": false,
       "params": {
         "n": 4,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.7,
-        "height": 0.952,
-        "tab": 0.324,
-        "lean": 0
+        "color": "#0f8a32"
       },
-      "position": "0.434 0.954 -3.12",
+      "position": "2.31 2.55 -5.988",
       "arrive": "pop"
-    },
-    {
-      "id": "football1of4g1",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "-1.89 0.95 -2.78",
-      "scale": "2.45 2.45 2.45",
-      "ring": 0.31,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "football2of4g1Shut",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "-1.13 0.95 -2.78",
-      "scale": "2.45 2.45 2.45",
-      "ring": 0.31,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "football3of4g1Shut",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "-0.37 0.95 -2.78",
-      "scale": "2.45 2.45 2.45",
-      "ring": 0.31,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "football4of4g1Shut",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "0.39 0.95 -2.78",
-      "scale": "2.45 2.45 2.45",
-      "ring": 0.31,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "football4of4g1Going22",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "0.77 0.95 -2.78",
-      "scale": "2.45 2.45 2.45",
-      "castShadow": false,
-      "perform": {
-        "exact": true,
-        "stretch": 0.12,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.39,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 0.2,
-            "at": [
-              0.39,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0.77,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 2.04,
-            "at": [
-              0.77,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 2.2,
-            "at": [
-              0.77,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 0.84,
-            "arc": 0.18709835715307405
-          },
-          {
-            "t": 2.894,
-            "at": [
-              1.828,
-              1.775,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": false,
-            "size": 1,
-            "squash": 1.04
-          },
-          {
-            "t": 3.134,
-            "at": [
-              1.828,
-              1.21,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6122448979591837,
-            "squash": 0.9
-          },
-          {
-            "t": 3.274,
-            "at": [
-              1.828,
-              1.21,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6122448979591837,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              1.828,
-              1.21,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6122448979591837,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "football3of4g1Going31",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "0.01 0.95 -2.78",
-      "scale": "2.45 2.45 2.45",
-      "castShadow": false,
-      "perform": {
-        "exact": true,
-        "stretch": 0.12,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.37,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 0.2,
-            "at": [
-              -0.37,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0.01,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 2.94,
-            "at": [
-              0.01,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 3.1,
-            "at": [
-              0.01,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 0.84,
-            "arc": 0.23568469878355341
-          },
-          {
-            "t": 3.862,
-            "at": [
-              2.172,
-              1.775,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": false,
-            "size": 1,
-            "squash": 1.04
-          },
-          {
-            "t": 4.102,
-            "at": [
-              2.172,
-              1.21,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6122448979591837,
-            "squash": 0.9
-          },
-          {
-            "t": 4.242,
-            "at": [
-              2.172,
-              1.21,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6122448979591837,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              2.172,
-              1.21,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6122448979591837,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "football2of4g1Going40",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "-0.75 0.95 -2.78",
-      "scale": "2.45 2.45 2.45",
-      "castShadow": false,
-      "perform": {
-        "exact": true,
-        "stretch": 0.12,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.13,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 0.2,
-            "at": [
-              -1.13,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 0.75,
-            "at": [
-              -0.75,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 3.84,
-            "at": [
-              -0.75,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 4,
-            "at": [
-              -0.75,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 0.84,
-            "arc": 0.2635545650010528
-          },
-          {
-            "t": 4.801,
-            "at": [
-              2,
-              1.775,
-              -2.654
-            ],
-            "yaw": 0,
-            "stop": false,
-            "size": 1,
-            "squash": 1.04
-          },
-          {
-            "t": 5.041,
-            "at": [
-              2,
-              1.474,
-              -2.654
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6122448979591837,
-            "squash": 0.9
-          },
-          {
-            "t": 5.181,
-            "at": [
-              2,
-              1.474,
-              -2.654
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6122448979591837,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              2,
-              1.474,
-              -2.654
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6122448979591837,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "basketAt31x41x50",
-      "model": "realbasketlight",
-      "contact": false,
-      "position": "2 1.035 -2.78",
-      "rotation": "24 0 0",
-      "scale": "2.833 2.833 2.833",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 3.114,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 3.264,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 26.5,
-            "roll": 3,
-            "squash": 0.93
-          },
-          {
-            "t": 3.394,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": -1.5,
-            "squash": 1.03
-          },
-          {
-            "t": 4.082,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 4.232,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 26.5,
-            "roll": -3,
-            "squash": 0.93
-          },
-          {
-            "t": 4.362,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 1.5,
-            "squash": 1.03
-          },
-          {
-            "t": 5.021,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 5.171,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 26.5,
-            "roll": 3,
-            "squash": 0.93
-          },
-          {
-            "t": 5.301,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": -1.5,
-            "squash": 1.03
-          },
-          {
-            "t": 5.491,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum4minus3p0Of3At11",
-      "build": "letter3d",
-      "params": {
-        "char": "4",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "-0.791 2.022 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.2,
-            "at": [
-              -0.791,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              -0.791,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum4minus3p1Of3At11",
-      "build": "sumsign",
-      "params": {
-        "sign": "minus",
-        "size": 0.392,
-        "color": "#7b2fbe",
-        "depth": 0.1
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "0 2.372 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.3,
-            "at": [
-              0,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 1.44,
-            "at": [
-              0,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              0,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum4minus3p2Of3At11",
-      "build": "letter3d",
-      "params": {
-        "char": "3",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#7b2fbe",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "0.791 2.022 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.791,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.12,
-            "at": [
-              0.791,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.32,
-            "at": [
-              0.791,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 1.46,
-            "at": [
-              0.791,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              0.791,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "cardSecond2of4g1n1LeanOpen",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 1,
-        "color": "#7b2fbe",
-        "fill": "#e8d5ff",
-        "width": 0.7,
-        "height": 0.952,
-        "tab": 0.324,
-        "lean": 6
-      },
-      "position": "-0.836 0.954 -3.12",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.259,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              -1.259,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              -0.836,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              -0.836,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "cardSecond3of4g1n2LeanOpen",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 2,
-        "color": "#7b2fbe",
-        "fill": "#e8d5ff",
-        "width": 0.7,
-        "height": 0.952,
-        "tab": 0.324,
-        "lean": 6
-      },
-      "position": "0.011 0.954 -3.12",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.412,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              -0.412,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0.011,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              0.011,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "cardSecond4of4g1n3LeanOpen",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 3,
-        "color": "#7b2fbe",
-        "fill": "#e8d5ff",
-        "width": 0.7,
-        "height": 0.952,
-        "tab": 0.324,
-        "lean": 6
-      },
-      "position": "0.858 0.954 -3.12",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.434,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              0.434,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0.858,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              0.858,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum4minus3p0Of5At21",
-      "build": "letter3d",
-      "params": {
-        "char": "4",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "-1.581 2.022 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.791,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.8,
-            "at": [
-              -0.791,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -1.581,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              -1.581,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum4minus3p1Of5At21",
-      "build": "sumsign",
-      "params": {
-        "sign": "minus",
-        "size": 0.392,
-        "color": "#7b2fbe",
-        "depth": 0.1
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "-0.791 2.372 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -0.791,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              -0.791,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum4minus3p2Of5At21",
-      "build": "letter3d",
-      "params": {
-        "char": "3",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#7b2fbe",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "0 2.022 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.791,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0.791,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              0,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              0,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum4minus3p3Of5At21",
-      "build": "sumsign",
-      "params": {
-        "sign": "equals",
-        "size": 0.392,
-        "color": "#0f8a32",
-        "depth": 0.1
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "0.791 2.372 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.791,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.1,
-            "at": [
-              0.791,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.3,
-            "at": [
-              0.791,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 2.44,
-            "at": [
-              0.791,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              0.791,
-              2.372,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum4minus3p4Of5At21",
-      "build": "letter3d",
-      "params": {
-        "char": "1",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#0f8a32",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "1.581 2.022 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.581,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.12,
-            "at": [
-              1.581,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.32,
-            "at": [
-              1.581,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 2.46,
-            "at": [
-              1.581,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              1.581,
-              2.022,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "cardAnswer1of4g1n1",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 1,
-        "color": "#0f8a32",
-        "fill": "#cff3d6",
-        "width": 0.7,
-        "height": 0.952,
-        "tab": 0.324,
-        "lean": 0
-      },
-      "position": "-2.106 0.954 -3.12",
-      "arrive": "pop"
-    },
-    {
-      "id": "football1of4g1Hop270",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "-1.89 0.95 -2.78",
-      "scale": "2.45 2.45 2.45",
-      "perform": {
-        "exact": true,
-        "stretch": 0.14,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.89,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 2.56,
-            "at": [
-              -1.89,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 2.7,
-            "at": [
-              -1.89,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.86,
-            "arc": 0.2
-          },
-          {
-            "t": 3.1,
-            "at": [
-              -1.89,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.9
-          },
-          {
-            "t": 3.24,
-            "at": [
-              -1.89,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              -1.89,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "football4of4g1Gone",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "1.828 1.21 -2.624",
-      "scale": "1.5 1.5 1.5",
-      "castShadow": false
-    },
-    {
-      "id": "football3of4g1Gone",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "2.172 1.21 -2.624",
-      "scale": "1.5 1.5 1.5",
-      "castShadow": false
-    },
-    {
-      "id": "football2of4g1Gone",
-      "model": "realsoccerball",
-      "contact": false,
-      "position": "2 1.474 -2.654",
-      "scale": "1.5 1.5 1.5",
-      "castShadow": false
-    },
-    {
-      "id": "sum5minus1p0Alone",
-      "build": "letter3d",
-      "params": {
-        "char": "5",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.886 -3.14"
-    },
-    {
-      "id": "cardFirst1of5g4n1",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 1,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
-      },
-      "position": "-2.278 0.954 -3.12",
-      "arrive": "pop"
-    },
-    {
-      "id": "cardFirst2of5g4n2",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 2,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
-      },
-      "position": "-1.543 0.954 -3.12",
-      "arrive": "pop"
-    },
-    {
-      "id": "cardFirst3of5g4n3",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 3,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
-      },
-      "position": "-0.808 0.954 -3.12",
-      "arrive": "pop"
-    },
-    {
-      "id": "cardFirst4of5g4n4",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 4,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
-      },
-      "position": "-0.072 0.954 -3.12",
-      "arrive": "pop"
-    },
-    {
-      "id": "cardFirst5of5g4n5Shut",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 5,
-        "color": "#1557d6",
-        "fill": "#cfe3ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
-      },
-      "position": "0.663 0.954 -3.12",
-      "arrive": "pop"
-    },
-    {
-      "id": "pumpkin1of5g4",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "-2.045 0.95 -2.78",
-      "scale": "1.9 1.9 1.9",
-      "ring": 0.24,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "pumpkin2of5g4",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "-1.385 0.95 -2.78",
-      "scale": "1.9 1.9 1.9",
-      "ring": 0.24,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "pumpkin3of5g4",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "-0.725 0.95 -2.78",
-      "scale": "1.9 1.9 1.9",
-      "ring": 0.24,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "pumpkin4of5g4",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "-0.065 0.95 -2.78",
-      "scale": "1.9 1.9 1.9",
-      "ring": 0.24,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "pumpkin5of5g4Shut",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "0.595 0.95 -2.78",
-      "scale": "1.9 1.9 1.9",
-      "ring": 0.24,
-      "arrive": {
-        "how": "fall",
-        "from": 0.45,
-        "duration": 0.7
-      }
-    },
-    {
-      "id": "pumpkin5of5g4Going22",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "0.925 0.95 -2.78",
-      "scale": "1.9 1.9 1.9",
-      "castShadow": false,
-      "perform": {
-        "exact": true,
-        "stretch": 0.12,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.595,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 0.2,
-            "at": [
-              0.595,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0.925,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 2.04,
-            "at": [
-              0.925,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 1
-          },
-          {
-            "t": 2.2,
-            "at": [
-              0.925,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1,
-            "squash": 0.84,
-            "arc": 0.18775489379108704
-          },
-          {
-            "t": 2.895,
-            "at": [
-              2,
-              1.775,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": false,
-            "size": 1,
-            "squash": 1.04
-          },
-          {
-            "t": 3.135,
-            "at": [
-              2,
-              1.21,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6947368421052632,
-            "squash": 0.9
-          },
-          {
-            "t": 3.275,
-            "at": [
-              2,
-              1.21,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6947368421052632,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              2,
-              1.21,
-              -2.624
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.6947368421052632,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "basketAt31",
-      "model": "realbasketlight",
-      "contact": false,
-      "position": "2 1.035 -2.78",
-      "rotation": "24 0 0",
-      "scale": "2.833 2.833 2.833",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 3.115,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 3.265,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 26.5,
-            "roll": 3,
-            "squash": 0.93
-          },
-          {
-            "t": 3.395,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": -1.5,
-            "squash": 1.03
-          },
-          {
-            "t": 3.585,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              2,
-              1.035,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "pitch": 24,
-            "roll": 0,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus1p0Of3At11",
-      "build": "letter3d",
-      "params": {
-        "char": "5",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "-0.791 1.886 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.2,
-            "at": [
-              -0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              -0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus1p1Of3At11",
-      "build": "sumsign",
-      "params": {
-        "sign": "minus",
-        "size": 0.392,
-        "color": "#7b2fbe",
-        "depth": 0.1
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "0 2.236 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.3,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 1.44,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus1p2Of3At11",
-      "build": "letter3d",
-      "params": {
-        "char": "1",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#7b2fbe",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "0.791 1.886 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.12,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.32,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 1.46,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "cardSecond5of5g4n1LeanOpen",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 1,
-        "color": "#7b2fbe",
-        "fill": "#e8d5ff",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 6
-      },
-      "position": "1.031 0.954 -3.12",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.663,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.2,
-            "at": [
-              0.663,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              1.031,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              1.031,
-              0.954,
-              -3.12
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus1p0Of5At21",
-      "build": "letter3d",
-      "params": {
-        "char": "5",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#1557d6",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "-1.581 1.886 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.8,
-            "at": [
-              -0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              -1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus1p1Of5At21",
-      "build": "sumsign",
-      "params": {
-        "sign": "minus",
-        "size": 0.392,
-        "color": "#7b2fbe",
-        "depth": 0.1
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "-0.791 2.236 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              -0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus1p2Of5At21",
-      "build": "letter3d",
-      "params": {
-        "char": "1",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#7b2fbe",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.886 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0.791,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              0,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          },
-          {
-            "t": 90,
-            "at": [
-              0,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus1p3Of5At21",
-      "build": "sumsign",
-      "params": {
-        "sign": "equals",
-        "size": 0.392,
-        "color": "#0f8a32",
-        "depth": 0.1
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "0.791 2.236 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.1,
-            "at": [
-              0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.3,
-            "at": [
-              0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 2.44,
-            "at": [
-              0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              0.791,
-              2.236,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "sum5minus1p4Of5At21",
-      "build": "letter3d",
-      "params": {
-        "char": "4",
-        "height": 0.7,
-        "depth": 0.13,
-        "drop": 0,
-        "color": "#0f8a32",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.03
-      },
-      "contact": false,
-      "castShadow": false,
-      "position": "1.581 1.886 -3.14",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.12,
-            "at": [
-              1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.32,
-            "at": [
-              1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.14
-          },
-          {
-            "t": 2.46,
-            "at": [
-              1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              1.581,
-              1.886,
-              -3.14
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "cardAnswer1of5g4n1",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 1,
-        "color": "#0f8a32",
-        "fill": "#cff3d6",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
-      },
-      "position": "-2.278 0.954 -3.12",
-      "arrive": "pop"
-    },
-    {
-      "id": "cardAnswer2of5g4n2",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 2,
-        "color": "#0f8a32",
-        "fill": "#cff3d6",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
-      },
-      "position": "-1.543 0.954 -3.12",
-      "arrive": "pop"
-    },
-    {
-      "id": "cardAnswer3of5g4n3",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 3,
-        "color": "#0f8a32",
-        "fill": "#cff3d6",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
-      },
-      "position": "-0.808 0.954 -3.12",
-      "arrive": "pop"
-    },
-    {
-      "id": "cardAnswer4of5g4n4",
-      "build": "countcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "n": 4,
-        "color": "#0f8a32",
-        "fill": "#cff3d6",
-        "width": 0.6,
-        "height": 0.816,
-        "tab": 0.324,
-        "lean": 0
-      },
-      "position": "-0.072 0.954 -3.12",
-      "arrive": "pop"
-    },
-    {
-      "id": "pumpkin1of5g4Hop270",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "-2.045 0.95 -2.78",
-      "scale": "1.9 1.9 1.9",
-      "perform": {
-        "exact": true,
-        "stretch": 0.14,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -2.045,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 2.56,
-            "at": [
-              -2.045,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 2.7,
-            "at": [
-              -2.045,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.86,
-            "arc": 0.2
-          },
-          {
-            "t": 3.1,
-            "at": [
-              -2.045,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.9
-          },
-          {
-            "t": 3.24,
-            "at": [
-              -2.045,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              -2.045,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "pumpkin2of5g4Hop296",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "-1.385 0.95 -2.78",
-      "scale": "1.9 1.9 1.9",
-      "perform": {
-        "exact": true,
-        "stretch": 0.14,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.385,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 2.82,
-            "at": [
-              -1.385,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 2.96,
-            "at": [
-              -1.385,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.86,
-            "arc": 0.2
-          },
-          {
-            "t": 3.36,
-            "at": [
-              -1.385,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.9
-          },
-          {
-            "t": 3.5,
-            "at": [
-              -1.385,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              -1.385,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "pumpkin3of5g4Hop322",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "-0.725 0.95 -2.78",
-      "scale": "1.9 1.9 1.9",
-      "perform": {
-        "exact": true,
-        "stretch": 0.14,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.725,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 3.08,
-            "at": [
-              -0.725,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 3.22,
-            "at": [
-              -0.725,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.86,
-            "arc": 0.2
-          },
-          {
-            "t": 3.62,
-            "at": [
-              -0.725,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.9
-          },
-          {
-            "t": 3.76,
-            "at": [
-              -0.725,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              -0.725,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "pumpkin4of5g4Hop348",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "-0.065 0.95 -2.78",
-      "scale": "1.9 1.9 1.9",
-      "perform": {
-        "exact": true,
-        "stretch": 0.14,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.065,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 3.34,
-            "at": [
-              -0.065,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 3.48,
-            "at": [
-              -0.065,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.86,
-            "arc": 0.2
-          },
-          {
-            "t": 3.88,
-            "at": [
-              -0.065,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 0.9
-          },
-          {
-            "t": 4.02,
-            "at": [
-              -0.065,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          },
-          {
-            "t": 90,
-            "at": [
-              -0.065,
-              0.95,
-              -2.78
-            ],
-            "yaw": 0,
-            "stop": true,
-            "squash": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "pumpkin5of5g4Gone",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "2 1.21 -2.624",
-      "scale": "1.32 1.32 1.32",
-      "castShadow": false
     }
   ],
   "steps": [
@@ -4595,11 +695,7 @@
       },
       "audio": "math-ukg-sub-single-s01.mp3",
       "show": [
-        "table",
-        "basket",
-        "still1",
-        "still2",
-        "still3",
+        "cover",
         "title1",
         "title2",
         "titleSign",
@@ -4616,20 +712,20 @@
       },
       "audio": "math-ukg-sub-single-s02.mp3",
       "show": [
-        "table",
-        "basket",
-        "sum5minus2p0Alone",
-        "cardFirst1of5g3n1",
-        "cardFirst2of5g3n2",
-        "cardFirst3of5g3n3",
-        "cardFirst4of5g3n4Shut",
-        "cardFirst5of5g3n5Shut",
-        "mango1of5g3",
-        "mango2of5g3",
-        "mango3of5g3",
-        "mango4of5g3Shut",
-        "mango5of5g3Shut"
-      ]
+        "cover",
+        "line1Ones5",
+        "mango1",
+        "mango2",
+        "mango3",
+        "mango4",
+        "mango5",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litFirst4n4",
+        "litFirst5n5"
+      ],
+      "highlight": "mango5"
     },
     {
       "duration": 7000,
@@ -4641,21 +737,22 @@
       },
       "audio": "math-ukg-sub-single-s03.mp3",
       "show": [
-        "table",
-        "basketAt31x41",
-        "sum5minus2p0Of3At11",
-        "sum5minus2p1Of3At11",
-        "sum5minus2p2Of3At11",
-        "cardFirst1of5g3n1",
-        "cardFirst2of5g3n2",
-        "cardFirst3of5g3n3",
-        "cardSecond4of5g3n1LeanOpen",
-        "cardSecond5of5g3n2LeanOpen",
-        "mango1of5g3",
-        "mango2of5g3",
-        "mango3of5g3",
-        "mango5of5g3Going22",
-        "mango4of5g3Going31"
+        "cover",
+        "line1Ones5",
+        "line2minus",
+        "line2Ones2",
+        "mango1",
+        "mango2",
+        "mango3",
+        "mango4",
+        "mango5",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litSecond4n1",
+        "litSecond5n2",
+        "crossmango4",
+        "crossmango5"
       ]
     },
     {
@@ -4668,21 +765,19 @@
       },
       "audio": "math-ukg-sub-single-s04.mp3",
       "show": [
-        "table",
-        "basket",
-        "sum5minus2p0Of5At21",
-        "sum5minus2p1Of5At21",
-        "sum5minus2p2Of5At21",
-        "sum5minus2p3Of5At21",
-        "sum5minus2p4Of5At21",
-        "cardAnswer1of5g3n1",
-        "cardAnswer2of5g3n2",
-        "cardAnswer3of5g3n3",
-        "mango1of5g3Hop270",
-        "mango2of5g3Hop296",
-        "mango3of5g3Hop322",
-        "mango5of5g3Gone",
-        "mango4of5g3Gone"
+        "cover",
+        "line1Ones5",
+        "line2minus",
+        "line2Ones2",
+        "rule",
+        "line3equals",
+        "line3Ones3",
+        "mango1",
+        "mango2",
+        "mango3",
+        "litAnswer1n1",
+        "litAnswer2n2",
+        "litAnswer3n3"
       ]
     },
     {
@@ -4695,18 +790,18 @@
       },
       "audio": "math-ukg-sub-single-s05.mp3",
       "show": [
-        "table",
-        "basket",
-        "sum4minus3p0Alone",
-        "cardFirst1of4g1n1",
-        "cardFirst2of4g1n2Shut",
-        "cardFirst3of4g1n3Shut",
-        "cardFirst4of4g1n4Shut",
-        "football1of4g1",
-        "football2of4g1Shut",
-        "football3of4g1Shut",
-        "football4of4g1Shut"
-      ]
+        "cover",
+        "line1Ones4",
+        "football1",
+        "football2",
+        "football3",
+        "football4",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litFirst4n4"
+      ],
+      "highlight": "football4"
     },
     {
       "duration": 7000,
@@ -4718,19 +813,21 @@
       },
       "audio": "math-ukg-sub-single-s06.mp3",
       "show": [
-        "table",
-        "basketAt31x41x50",
-        "sum4minus3p0Of3At11",
-        "sum4minus3p1Of3At11",
-        "sum4minus3p2Of3At11",
-        "cardFirst1of4g1n1",
-        "cardSecond2of4g1n1LeanOpen",
-        "cardSecond3of4g1n2LeanOpen",
-        "cardSecond4of4g1n3LeanOpen",
-        "football1of4g1",
-        "football4of4g1Going22",
-        "football3of4g1Going31",
-        "football2of4g1Going40"
+        "cover",
+        "line1Ones4",
+        "line2minus",
+        "line2Ones3",
+        "football1",
+        "football2",
+        "football3",
+        "football4",
+        "litFirst1n1",
+        "litSecond2n1",
+        "litSecond3n2",
+        "litSecond4n3",
+        "crossfootball2",
+        "crossfootball3",
+        "crossfootball4"
       ]
     },
     {
@@ -4743,18 +840,15 @@
       },
       "audio": "math-ukg-sub-single-s07.mp3",
       "show": [
-        "table",
-        "basket",
-        "sum4minus3p0Of5At21",
-        "sum4minus3p1Of5At21",
-        "sum4minus3p2Of5At21",
-        "sum4minus3p3Of5At21",
-        "sum4minus3p4Of5At21",
-        "cardAnswer1of4g1n1",
-        "football1of4g1Hop270",
-        "football4of4g1Gone",
-        "football3of4g1Gone",
-        "football2of4g1Gone"
+        "cover",
+        "line1Ones4",
+        "line2minus",
+        "line2Ones3",
+        "rule",
+        "line3equals",
+        "line3Ones1",
+        "football1",
+        "litAnswer1n1"
       ]
     },
     {
@@ -4767,20 +861,20 @@
       },
       "audio": "math-ukg-sub-single-s08.mp3",
       "show": [
-        "table",
-        "basket",
-        "sum5minus1p0Alone",
-        "cardFirst1of5g4n1",
-        "cardFirst2of5g4n2",
-        "cardFirst3of5g4n3",
-        "cardFirst4of5g4n4",
-        "cardFirst5of5g4n5Shut",
-        "pumpkin1of5g4",
-        "pumpkin2of5g4",
-        "pumpkin3of5g4",
-        "pumpkin4of5g4",
-        "pumpkin5of5g4Shut"
-      ]
+        "cover",
+        "line1Ones5",
+        "coconut1",
+        "coconut2",
+        "coconut3",
+        "coconut4",
+        "coconut5",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litFirst4n4",
+        "litFirst5n5"
+      ],
+      "highlight": "coconut5"
     },
     {
       "duration": 7000,
@@ -4792,21 +886,21 @@
       },
       "audio": "math-ukg-sub-single-s09.mp3",
       "show": [
-        "table",
-        "basketAt31",
-        "sum5minus1p0Of3At11",
-        "sum5minus1p1Of3At11",
-        "sum5minus1p2Of3At11",
-        "cardFirst1of5g4n1",
-        "cardFirst2of5g4n2",
-        "cardFirst3of5g4n3",
-        "cardFirst4of5g4n4",
-        "cardSecond5of5g4n1LeanOpen",
-        "pumpkin1of5g4",
-        "pumpkin2of5g4",
-        "pumpkin3of5g4",
-        "pumpkin4of5g4",
-        "pumpkin5of5g4Going22"
+        "cover",
+        "line1Ones5",
+        "line2minus",
+        "line2Ones1",
+        "coconut1",
+        "coconut2",
+        "coconut3",
+        "coconut4",
+        "coconut5",
+        "litFirst1n1",
+        "litFirst2n2",
+        "litFirst3n3",
+        "litFirst4n4",
+        "litSecond5n1",
+        "crosscoconut5"
       ]
     },
     {
@@ -4819,22 +913,21 @@
       },
       "audio": "math-ukg-sub-single-s10.mp3",
       "show": [
-        "table",
-        "basket",
-        "sum5minus1p0Of5At21",
-        "sum5minus1p1Of5At21",
-        "sum5minus1p2Of5At21",
-        "sum5minus1p3Of5At21",
-        "sum5minus1p4Of5At21",
-        "cardAnswer1of5g4n1",
-        "cardAnswer2of5g4n2",
-        "cardAnswer3of5g4n3",
-        "cardAnswer4of5g4n4",
-        "pumpkin1of5g4Hop270",
-        "pumpkin2of5g4Hop296",
-        "pumpkin3of5g4Hop322",
-        "pumpkin4of5g4Hop348",
-        "pumpkin5of5g4Gone"
+        "cover",
+        "line1Ones5",
+        "line2minus",
+        "line2Ones1",
+        "rule",
+        "line3equals",
+        "line3Ones4",
+        "coconut1",
+        "coconut2",
+        "coconut3",
+        "coconut4",
+        "litAnswer1n1",
+        "litAnswer2n2",
+        "litAnswer3n3",
+        "litAnswer4n4"
       ]
     }
   ]

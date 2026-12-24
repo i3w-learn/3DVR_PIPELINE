@@ -1,183 +1,172 @@
 #!/usr/bin/env node
 /**
- * Lay the water cycle out as a little play, and write its place.
+ * Lay the water cycle out over the pond.
  *
- *   node tools/build/watercycle.js
- *     writes app/stages/jalchakra.json and app/lessons/evs-ukg-water-cycle.json
+ *   node tools/build/watercycle.js     rewrites app/lessons/evs-ukg-water-cycle.json
  *
- * "Sun heats the sea, clouds form, rain falls" (the voice says pond). One
- * picture stays from first to last, and the water is followed with the eyes
- * all the way round it: one plain page whose colour is the weather, one round
- * pond in a low green stand, one child beside it with a paper boat on the
- * water and an umbrella in the grass, the sun and one cloud. All of it is
- * drawn by `jalchakra` (app/src/builders/jalchakra.js), which plays each
- * sentence as it is said:
+ * The lesson is one pond and the sky over it (app/stages/pondside.json), and
+ * the water going round, each thing turning into the next. "Hello kids!", over
+ * a pond that has drawn back from its bank. The SUN shines on the water, which
+ * glitters, and the first wisps lift off it. They climb: VAPOUR. Where they
+ * come together a white CLOUD grows out of them. That same cloud swells and
+ * goes grey, and out of it comes the RAIN, which breaks on the bank and rings
+ * the water, and the pond comes up to its bank again. Last, the whole round at
+ * once: sun and vapour on the left, the cloud on top, white on that side and
+ * grey on the other, rain on the right, and drops of water going round and
+ * round the ring between an arrow up and an arrow down: the WATER CYCLE.
  *
- *   ... where rain comes from   a small cloud drifts over; one drop falls into the child's hand
- *   The sun warms the water     the sun comes in big, its light reaches the pond, the water glitters
- *   ... vapour ... up, up       wisps lift off the water and climb; the pond sinks to its lowest
- *   High up it is cold ...      the page turns cold high up; the wisps curl together into a cloud
- *   ... heavy and grey ...      the same cloud swells, greys, sags, and rains; the umbrella opens
- *   ... it all begins once more the pond fills to its pebbles, the sun peeps out, new wisps rise
+ * The pond, the trees and the hut are real. The rest is drawn, because none
+ * of it is a thing one can scan: the sun and the grey sky (rainbow.js), the
+ * rain and what it does where it lands (rainfall.js), and the light on the
+ * pond, the vapour, the cloud and the ring (waterround.js), which are one
+ * builder because they are one water.
  *
- * ## The words
- *
- * One name a step, in one fixed place up on the left: solid letters of one
- * height (the objects below), and the Hindi on a white card under them
- * (written by `jalchakra`). Each comes in about when the voice says it; the
- * four languages say it at different seconds, so the second is one that suits
- * all four. WATER CYCLE is two rows, so its letters are as tall as the rest.
- *
- * The lesson's sentences are written HERE, in English and Hindi (`say`), and
- * are the ones it always had: no recording changes, and no step is shorter
- * than it was. Marathi and Odia come from raw/translations/. A clip is named
- * after its step, so adding or moving a step means recording again from there.
- *
- * The pond the lesson used to stand by (app/stages/pondside.json) is another
- * lesson's too, and is left as it was; so are the builders that drew its sun,
- * vapour and rain there (waterround.js, rainfall.js and others).
+ * The lesson's words are written HERE, in English and Hindi (`say`); Marathi
+ * and Odia come from raw/translations/. The five sentences the lesson always
+ * had are kept word for word, so their recorded clips still fit; only the
+ * hello is new. A clip is named after its step, and the hello now comes
+ * first, so every clip's number has moved up by one.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { loadFont, loadTables, stepsFor } from '../lib/board.js';
+import { INK, ids, signs, sky } from '../lib/nature.js';
+import { ROOT, lessonFile } from '../lib/paths.js';
+import { at, n3 } from '../lib/shelf.js';
 
 const LESSON = 'evs-ukg-water-cycle';
-const STAGE = 'jalchakra';
+
+const HELLO = { en: 'Hello kids! Today we will see where rain comes from.', hi: 'नमस्ते बच्चो! आज हम देखेंगे कि बारिश कहाँ से आती है।' };
+
+/** The four things, in the order the water meets them. The sentences are the ones the lesson always had. */
+const SUN = { word: 'SUN', hindi: 'सूरज', say: { en: 'The sun warms the water in the pond.', hi: 'सूरज तालाब के पानी को गरम करता है।' } };
+const VAPOUR = { word: 'VAPOUR', hindi: 'भाप', say: { en: 'The warm water turns into vapour and rises up, up into the sky.', hi: 'गरम पानी भाप बनकर ऊपर उठता है।' } };
+const CLOUD = { word: 'CLOUD', hindi: 'बादल', say: { en: 'High up it is cold, and the vapour becomes a cloud.', hi: 'ऊपर ठंडा होकर भाप बादल बन जाती है।' } };
+const RAIN = { word: 'RAIN', hindi: 'बारिश', say: { en: 'The cloud grows heavy and grey — and down comes the rain.', hi: 'बादल भारी होता है, और बारिश होती है।' } };
+const ROUND = { word: 'WATER CYCLE', hindi: 'जल चक्र', say: { en: 'The rain fills the pond again. And then it all begins once more.', hi: 'बारिश तालाब को फिर भर देती है। और यह फिर से शुरू होता है।' } };
 
 /** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
 const LENGTH = { hello: 6500, thing: 8000, round: 10000 };
 
 /**
- * The six steps. `wait` is the second its name comes in. The sentences are
- * the ones the lesson always had.
+ * The checker allows a place four different models. The side of a pond is
+ * made of many small living things.
  */
-const STEPS = [
-  { key: 'First', rows: ['RAIN'], hindi: 'बारिश', ink: 'rain', wait: 2.0, length: LENGTH.hello,
-    say: { en: 'Hello kids! Today we will see where rain comes from.', hi: 'नमस्ते बच्चो! आज हम देखेंगे कि बारिश कहाँ से आती है।' } },
-  { key: 'Sun', rows: ['SUN'], hindi: 'सूरज', ink: 'sun', wait: 0.1, length: LENGTH.thing,
-    say: { en: 'The sun warms the water in the pond.', hi: 'सूरज तालाब के पानी को गरम करता है।' } },
-  { key: 'Vapour', rows: ['VAPOUR'], hindi: 'भाप', ink: 'vapour', wait: 0.9, length: LENGTH.thing,
-    say: { en: 'The warm water turns into vapour and rises up, up into the sky.', hi: 'गरम पानी भाप बनकर ऊपर उठता है।' } },
-  { key: 'Cloud', rows: ['CLOUD'], hindi: 'बादल', ink: 'cloud', wait: 1.7, length: LENGTH.thing,
-    say: { en: 'High up it is cold, and the vapour becomes a cloud.', hi: 'ऊपर ठंडा होकर भाप बादल बन जाती है।' } },
-  { key: 'Rain', rows: ['RAIN'], hindi: 'बारिश', ink: 'rain', wait: 1.6, length: LENGTH.thing,
-    say: { en: 'The cloud grows heavy and grey — and down comes the rain.', hi: 'बादल भारी होता है, और बारिश होती है।' } },
-  { key: 'Round', rows: ['WATER', 'CYCLE'], hindi: 'जल चक्र', ink: 'round', wait: 2.7, length: LENGTH.round,
-    say: { en: 'The rain fills the pond again. And then it all begins once more.', hi: 'बारिश तालाब को फिर भर देती है। और यह फिर से शुरू होता है।' } },
-];
-
-/** Each name's colour: the letters' face and sides, and its card's edge. */
-const INK = {
-  rain: ['#0b5fc4', '#084590', '#1c6fd0'],
-  sun: ['#f29a00', '#b06a00', '#f5a300'],
-  vapour: ['#0a7f8c', '#075a64', '#1694a3'],
-  cloud: ['#5a50b8', '#3d3588', '#6f66c9'],
-  round: ['#0b5fc4', '#084590', '#1c6fd0'],
+const BUDGET = {
+  distinctProps: 10,
+  why:
+    'Ten models stand round the pond (mango tree, the far tree of the tree line, lotus, bulrush, boulder, rocks, duck, thatched hut, banana plant, daisies) where a place is allowed four: ' +
+    'a pond with one tree beside it is a puddle in a lawn. All are light; the heaviest is the boulder at 4,500 triangles. ' +
+    'Nothing the lesson itself shows is a model: the sun, the vapour, the cloud and the rain are drawn, the vapour and the cloud in three batches and each rain in two.',
 };
 
-/* ---------------------------------------------------------------- place -- */
-
-const PAGE = '#bfe3fa';
-/** The eyes of whoever is watching on a screen, above the ground they stand on. */
-const EYE = 1.25;
-/** The stand: how high its top is, and how far its middle is from the child. */
-const TOP = 0.45, AWAY = 2.75;
-/** In the teacher's flat view (1280 by 720, horizon at 360) a thing a metre tall a metre off is this many pixels. */
-const FOCAL = 437;
-const seen = (px, py, away) => [((px - 640) / FOCAL) * away, EYE + ((360 - py) / FOCAL) * away, -away];
-
-/** The name: where the middle of its foot is seen and how far off; how tall and wide it may be; a second row and the card under it (metres down). */
-const SIGN = { x: 308, y: 112, away: 6, most: 0.72, widest: 3.7, row: 0.92, card: 0.78, drop: 0.14 };
+/**
+ * Where things are. The child sits at 0 0 0, eyes 1.25 m up, looking along
+ * -z; the pond's near bank is 5 m ahead, its middle 11.5 m, and it is 22 m across.
+ *
+ * In the last step the vapour goes up over the left half of the pond and the
+ * rain comes down over the right half, so the names can hang in the middle,
+ * this side of the water, and hide neither.
+ */
+const PLAN = {
+  word: { x: 0, y: 2.3, z: -6.2, most: 0.62, widest: 3.3 },
+  hindi: { y: 1.62, height: 0.48 },
+  /** High on the left, the side the land's own sun light comes from. */
+  sun: { x: -43.1, y: 32.5, z: -51.4, radius: 4 },
+  /** The pond, as the land has it: its middle and half its size each way. */
+  pond: { x: 0, y: 0, z: -11.5, across: 11, deep: 6.5 },
+  /** The cloud the vapour makes, over the pond: the middle of its flat foot, and half its size each way. */
+  cloud: { x: 0, y: 8.3, z: -14.5, across: 6.4, high: 2.7, deep: 2.2 },
+  /** The rain out of that cloud when it has swollen: all over the pond and the bank on the child's side of it. */
+  rain: { x: 0, y: 0, z: -10, width: 23, depth: 16, height: 8.2 },
+  /** The last step's rain: a shower out of the grey half of the cloud, into the right half of the pond. */
+  shower: { x: 5.4, y: 0, z: -12.6, width: 6, depth: 6, height: 8.4 },
+  /** The ring the drops go round in the last step: how far off, how high its middle is, and how wide and tall half of it is. */
+  ring: { z: -12.5, y: 4.6, across: 7.4, high: 4.4 },
+  /** The arrows of the last step: up beside the vapour, down beside the shower. */
+  up: { x: -9.2, y: 6.2, z: -12.5 },
+  down: { x: 9.4, y: 2.6, z: -13.5 },
+};
 
 const font = await loadFont();
 const tables = await loadTables();
-const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8'));
+const file = lessonFile(LESSON);
+const old = JSON.parse(await fs.readFile(file, 'utf8'));
+const sign = signs(font, PLAN);
 
-const FOOT = seen(SIGN.x, SIGN.y, SIGN.away);
-/** One letter height for every name: what lets the widest of them fit. */
-const TALL = Math.min(...STEPS.flatMap((s) => s.rows).map((word) => letterHeight(font, word, SIGN.most, SIGN.widest)));
-
-const objects = [];
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-for (const { key, rows, ink, wait, length, say } of STEPS) {
-  const named = rows.map((char, i) => ({
-    id: `word${key}${i || ''}`, build: 'letter3d', contact: false, castShadow: false,
-    params: { char, height: TALL, depth: 0.11, drop: 0.3, wait: wait + i * 0.2, color: INK[ink][0], side: INK[ink][1], float: false, shadow: false, spacing: SPACING },
-    position: at(FOOT[0], FOOT[1] - i * SIGN.row, FOOT[2]),
-  }));
-  objects.push(...named);
-  step(say, length, { show: named.map((thing) => thing.id) });
-}
-
-// No step may be shorter than the lesson had it, or say anything else.
-steps.forEach((made, i) => {
-  const was = old.steps[i];
-  if (made.duration < was.duration || JSON.stringify(made.script) !== JSON.stringify(was.script)) throw new Error(`${LESSON}: step ${i + 1} would be shorter, or say something else, than it did`);
+// (Not `sun`: the land's own sun light is the page's `#sun`, and a lesson
+// thing of the same name would be taken for it.)
+const sun = sky('sunDisc', 'sunglow', PLAN.sun, { radius: PLAN.sun.radius });
+// The light on the pond, the vapour, the cloud and the ring: one thing, shown all the way through, that knows what each step is.
+const ACTS = 'still sun vapour cloud rain round';
+const { pond, cloud, ring } = PLAN;
+const round = sky('waterRound', 'waterround', pond, {
+  acts: ACTS, across: pond.across, deep: pond.deep,
+  cloud: at(cloud.x - pond.x, cloud.y, cloud.z - pond.z),
+  cloudSize: at(cloud.across, cloud.high, cloud.deep),
+  sun: at(PLAN.sun.x - pond.x, PLAN.sun.y, PLAN.sun.z - pond.z),
+  ring: `${at(ring.z - pond.z, ring.y, ring.across)} ${n3(ring.high)}`,
 });
+const grey = sky('greySky', 'overcast', { x: 0, y: 0, z: 0 }, { veil: 0.62, sun: 0.12, light: 2.3 });
+const rain = sky('rainFall', 'rainfall', PLAN.rain, {
+  width: PLAN.rain.width, depth: PLAN.rain.depth, height: PLAN.rain.height, drops: 380, near: 380, reach: 13.5, clear: 2.4, slant: 0.04, seed: 3,
+  // The cloud goes grey first: the rain comes out of it when the voice says "and down comes the rain".
+  after: 2.4, fills: 10, drains: 20,
+});
+const shower = sky('rainShower', 'rainfall', PLAN.shower, {
+  width: PLAN.shower.width, depth: PLAN.shower.depth, height: PLAN.shower.height, drops: 90, near: 170, reach: 17, slant: 0.02, size: 0.05, color: '#7fb8ea', opacity: 0.9, seed: 8,
+  after: 0.3, wets: false, fills: 10, drains: 20,
+});
+const up = sky('arrowUp', 'partarrow', PLAN.up, { length: 3, from: 270, color: INK.vapour, nudge: 0.18 });
+const down = sky('arrowDown', 'partarrow', PLAN.down, { length: 3, from: 90, color: INK.rain, nudge: 0.18 });
 
-/* ---------------------------------------------------------------- stage -- */
+const sunSign = sign('Sun', SUN.word, SUN.hindi, INK.sun, { side: INK.sunEdge });
+const vapourSign = sign('Vapour', VAPOUR.word, VAPOUR.hindi, INK.vapour);
+const cloudSign = sign('Cloud', CLOUD.word, CLOUD.hindi, INK.cloud);
+const rainSign = sign('Rain', RAIN.word, RAIN.hindi, INK.rain);
+const roundSign = sign('Round', ROUND.word, ROUND.hindi, INK.rain, { widest: 4.3 });
 
-const props = [
-  {
-    build: 'studio', position: at(0, 0, 0), contact: false, castShadow: false,
-    params: { color: PAGE, radius: 45, floor: 18, shade: '#4f7fa8', strength: 0.2 },
-    _comment: 'The plain page: all there is behind and under the stand. `jalchakra` paints the weather\'s colour over it.',
-  },
-  {
-    build: 'jalchakra', position: at(0, TOP, -AWAY), contact: false,
-    params: {
-      eye: { x: 0, y: EYE - TOP, z: AWAY },
-      names: STEPS.map((s) => s.hindi),
-      edges: STEPS.map((s) => INK[s.ink][2]),
-      waits: STEPS.map((s) => s.wait),
-      rows: STEPS.map((s) => s.rows.length),
-      card: { x: SIGN.x, y: Math.round(SIGN.y + (SIGN.drop * FOCAL) / SIGN.away), z: SIGN.away },
-      tall: SIGN.card, row: SIGN.row,
-    },
-    _comment: 'The stand, the pond and the paper boat, the child and the umbrella, the sun, the vapour, the cloud and the rain.',
-  },
+const objects = [
+  ...sunSign, ...vapourSign, ...cloudSign, ...rainSign, ...roundSign,
+  sun, round, grey, rain, shower, up, down,
 ];
+const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-const stage = {
-  id: STAGE,
-  _comment:
-    'The place of the water cycle lesson (जल चक्र): one plain page whose colour is the weather, and one low green stand in front of the child with one round pond in it and one built child beside it. ' +
-    '`jalchakra` (app/src/builders/jalchakra.js) draws all of it and plays the lesson a sentence a step: the sun warms the pond, vapour climbs off it, a cloud is made of the vapour, the cloud rains, the pond fills, and it begins again. ' +
-    'The child is not moved: the stand\'s top is 0.45 m up and its middle 2.75 m off. The light is on the right, where the drawn sun is. ' +
-    'WRITTEN BY tools/build/watercycle.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.28, _comment: 'Kept only for its light: the plain page is all that is seen.' },
-  sun: { position: '6 9 7.5', color: '#fffaf0', intensity: 1.12 },
-  light: { sky: '#f6fbff', ground: '#e3f4d6', intensity: 0.7, _comment: 'Soft and even: a side in shade is still its own colour.' },
-  shadows: true,
-  shadow: { extent: 8, mapSize: 3072, centre: at(0, 0, -AWAY), contact: 0.26, contactLift: 0.014, _comment: 'The stand and all that is on it.' },
-  start: { position: at(0, EYE, 0), facing: 0 },
-  props,
-};
+// "Hello kids! Today we will see where rain comes from.": the pond on a bright morning, low after dry weather.
+step(HELLO, LENGTH.hello, { show: [round.id] });
 
-/* --------------------------------------------------------------- lesson -- */
+// "The sun warms the water in the pond.": it shines on the pond, the water glitters, and the first wisps lift off it.
+step(SUN.say, LENGTH.thing, { show: [...ids(sunSign), round.id, sun.id] });
+
+// "The warm water turns into vapour and rises up, up into the sky."
+step(VAPOUR.say, LENGTH.thing, { show: [...ids(vapourSign), round.id, sun.id] });
+
+// "High up it is cold, and the vapour becomes a cloud.": it goes on rising, and where it comes together a cloud grows.
+step(CLOUD.say, LENGTH.thing, { show: [...ids(cloudSign), round.id, sun.id] });
+
+// "The cloud grows heavy and grey — and down comes the rain.": that same cloud, and then the rain out of it.
+step(RAIN.say, LENGTH.thing, { show: [...ids(rainSign), round.id, grey.id, rain.id] });
+
+// "The rain fills the pond again. And then it all begins once more.": the whole round trip at once.
+step(ROUND.say, LENGTH.round, { show: [...ids(roundSign), round.id, sun.id, shower.id, up.id, down.id] });
 
 const lesson = {
   id: old.id,
   template: 'identify',
-  stage: STAGE,
+  stage: 'pondside',
   notes:
-    'The water cycle as one picture in which the water is followed all the way round (sheet topic "Water cycle"). The child is not moved. ' +
-    'One plain page whose colour is the weather, one round pond in a low green stand, one child with a paper boat and an umbrella: all drawn and played by `jalchakra` (app/src/builders/jalchakra.js). ' +
-    'Step 1, a small cloud drifts over and one drop falls into the child\'s hand. Step 2, the sun comes in big and its light reaches the pond, which glitters and stands a little lower. ' +
-    'Step 3, wisps of vapour lift off the water and climb the whole height of the picture while the pond sinks to its lowest. Step 4, the page turns cold high up and the wisps curl together into a white cloud, bigger with each that joins. ' +
-    'Step 5, that cloud swells, turns grey, sags, puffs its cheeks and rains; the umbrella pops open. Step 6, the pond fills to its pebbles with the boat riding up on it, the rain stops, the sun peeps out, and the first new wisps rise. ' +
-    'How full the pond is shows three ways: the white pebbles stand at the full line, a stone in the water has a white band there, and the boat rides on it. ' +
-    'Each step has one name in one place, up on the left: solid letters (the objects below) and its Hindi on a white card (written by `jalchakra`). ' +
+    'The water cycle over one pond, each thing turning into the next. "Hello kids!" first, over a pond that stands low. ' +
+    'Then, each with its name in solid letters and in Hindi this side of the water: the SUN on the pond, which glitters, and the first wisps off it; VAPOUR climbing, with beads of water in it; a white CLOUD growing out of the vapour; ' +
+    'then that same cloud swollen and grey and the RAIN coming out of it, breaking on the bank and ringing the water, and the pond filling. ' +
+    'Last, the whole round at once (sun and vapour on the left, the cloud, rain on the right, drops going round between an arrow up and an arrow down): the WATER CYCLE. ' +
+    `\`waterRound\` (app/src/builders/waterround.js) draws the light, the vapour, the cloud and the ring; its \`acts\` ("${ACTS}") are the steps in order, so a step added here needs an act there. ` +
+    'The rain is app/src/builders/rainfall.js; the pond and everything round it is real. ' +
     'Words and layout both come from tools/build/watercycle.js: change them there.',
+  budget: BUDGET,
   objects,
   steps,
 };
-
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
-await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
-console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${objects.length} objects, letters ${TALL} m, steps ${steps.map((s) => s.duration).join(' ')}`);
+await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);

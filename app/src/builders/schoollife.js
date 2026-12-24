@@ -1,7 +1,6 @@
 /**
- * The life of the school: who is walking up to the door, who is on the
- * swing, who is kicking a ball, the sparrows, the teacher, and at the end
- * the song the whole class gets up for.
+ * The life of the school: who comes in at the gate, who is on the swing,
+ * who is kicking a ball, the sparrows on the wall, and the teacher.
  *
  * The building (anganwadi.js) is a place. This is the morning in it. A yard
  * with nobody in it is a photograph of a school, and the child being shown
@@ -43,7 +42,7 @@ import { clap, gaitOf, hop, kick, lookAt, namaste, reach, ride, sit, stand, ushe
 import { loadPerson, modelled, unmodel } from './people-model.js';
 import { between, rigged, strike, unrig } from './people-rig.js';
 import { realFigure } from './people-real.js';
-import { along, BALL, beat, CHILDREN, CIRCLE, DOOR_Z, greeting, GREET, ROOM, setsOff, SPARROWS, SWING, TEACHER, walked } from './school-plan.js';
+import { along, BALL, beat, CHILDREN, CIRCLE, DOOR_Z, greeting, GREET, ROOM, setsOff, SPARROWS, SWING, TEACH, TEACHER, walked } from './school-plan.js';
 import { flatMaterial, mergeParts, place, rod } from './terrain.js';
 
 const TAU = Math.PI * 2;
@@ -169,56 +168,6 @@ function wingParts() {
   return [{ geometry: new THREE.BoxGeometry(0.1, 0.006, 0.055), matrix: place(0.05, 0, 0), color: '#6b4a30' }];
 }
 
-/**
- * The song, to look at: notes that rise from the class, and marigold petals
- * that come down over it. Flat and bright, three drawing instructions in
- * all, and every one of them a sum of the lesson's seconds.
- */
-const NOTES = 5, PETALS = 60;
-const PAINTS = ['#e8473f', '#f59b23', '#2f8fd6', '#3fa35a', '#d9487a', '#7b5cc4'].map((c) => new THREE.Color(c));
-const PETAL_PAINTS = ['#f59b23', '#ffc531', '#f2762b', '#ffd95e', '#ef5a7c'].map((c) => new THREE.Color(c));
-function noteMaterial(pair) {
-  const size = 128, canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
-  const c = canvas.getContext('2d');
-  c.fillStyle = c.strokeStyle = '#ffffff';
-  c.lineWidth = 9;
-  c.lineCap = 'round';
-  const head = (x, y) => { c.beginPath(); c.ellipse(x, y, 17, 12.5, -0.4, 0, TAU); c.fill(); };
-  const stem = (x, y, top) => { c.beginPath(); c.moveTo(x + 14, y - 3); c.lineTo(x + 14, top); c.stroke(); };
-  if (pair) {
-    head(30, 98); stem(30, 98, 28); head(84, 88); stem(84, 88, 18);
-    c.lineWidth = 15; c.lineCap = 'butt';
-    c.beginPath(); c.moveTo(40, 30); c.lineTo(102, 20); c.stroke();
-  } else {
-    head(48, 98); stem(48, 98, 20);
-    c.lineWidth = 11;
-    c.beginPath(); c.moveTo(62, 22); c.quadraticCurveTo(98, 34, 88, 66); c.stroke();
-  }
-  const map = new THREE.CanvasTexture(canvas);
-  map.colorSpace = THREE.SRGBColorSpace;
-  return new THREE.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, toneMapped: false });
-}
-function songMeshes() {
-  const flock = (geometry, material, count, paints) => {
-    const mesh = new THREE.InstancedMesh(geometry, material, count);
-    for (let i = 0; i < count; i += 1) mesh.setColorAt(i, paints[i % paints.length]);
-    mesh.frustumCulled = false;
-    mesh.userData.castShadow = false;
-    mesh.userData.receiveShadow = false;
-    mesh.visible = false;
-    return mesh;
-  };
-  const card = new THREE.PlaneGeometry(0.5, 0.5);
-  return [
-    flock(card, noteMaterial(false), NOTES, PAINTS),
-    flock(card, noteMaterial(true), NOTES, PAINTS.slice(2).concat(PAINTS.slice(0, 2))),
-    flock(new THREE.CircleGeometry(0.066, 6), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false }), PETALS, PETAL_PAINTS),
-  ];
-}
-/** A number from 0 to 1 that is always the same for the same `n`. */
-const chance = (n) => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
-
 const bird = new THREE.Object3D();
 const wing = new THREE.Object3D();
 const wingAt = new THREE.Matrix4();
@@ -312,11 +261,6 @@ AFRAME.registerComponent('schoollife', {
     }
     this.wings.userData.castShadow = false;
 
-    [this.notes, this.pairs, this.petals] = songMeshes();
-    add('notes', this.notes);
-    add('pairs', this.pairs);
-    add('petals', this.petals);
-
     this.checked = 0;
     this.looks = 0;
   },
@@ -370,7 +314,6 @@ AFRAME.registerComponent('schoollife', {
       this.swing(t, child);
     }
     this.fly(t);
-    this.sing(t);
 
     // The wind, and (once a second, while the trees may still be arriving)
     // making sure the trees are in it.
@@ -389,10 +332,13 @@ AFRAME.registerComponent('schoollife', {
   moveChild(one, t, child) {
     const { made, seed } = one;
     const p = made.pose;
+    const indoors = child.z < DOOR_Z + 6.5;
 
     if (!one.path) {
-      // The early ones are on the mat from the first moment: the school is
-      // close enough to the gate to see in at its door.
+      // Nobody can see into the room from the gate: the early ones are not
+      // drawn, or even worked out, until the child is nearly at the door.
+      made.mesh.visible = indoors;
+      if (!indoors) return;
       put(made, one.place[0], one.place[1], one.facing);
       sit(made, p, t, seed);
       this.inClass(one, t, child);
@@ -443,23 +389,14 @@ AFRAME.registerComponent('schoollife', {
     const b5 = beat(4), b6 = beat(5), b7 = beat(6);
 
     if (t >= b7) {
-      // The song: everybody gets up, one after another, and dances on the
-      // spot: a bounce in time, a clap (not quite together), and now and then
-      // both arms up with the jump.
-      const up = smooth((t - b7 - 0.5 - (seed % 1.2)) / 1.2);
-      const cheer = up * smooth(0.5 + 1.4 * Math.sin(t * 0.8 + seed * 2.1));
-      if (up > 0) {
-        const part = ((t - b7) * 0.92 + seed * 0.31) % 1;
-        between(p, p, hop(made, made.spare[0], part, t, seed), up);
-      }
-      clap(made, p, t + seed * 0.013, during(t, b7 + 0.4, b7 + 600) * (1 - cheer), 2.2);
-      if (cheer > 0) for (let s = 1; s >= -1; s -= 2) reach(made, p, t + seed + s, cheer, s);
+      // The song: everybody claps, not quite together, and sways.
+      clap(made, p, t + seed * 0.013, during(t, b7 + 0.4, b7 + 600), 2.2);
       p[5] += 0.07 * Math.sin(t * 2.2 * Math.PI * 0.5 + seed);
       glance(made, child.x, child.z, 0.6 * during(t, b7 + 3 + (seed % 3), b7 + 600), 0.4);
     } else if (t >= b6) {
       // The board: they look at it, and two of them know the answer.
-      glance(made, 0, DOOR_Z - ROOM.deep + 0.2, during(t, b6 + 0.3, b7, 0.8), 0.9);
-      if (one.seat === 152 || one.seat === -124) reach(made, p, t + seed, during(t, b6 + 4.5 + (one.seat > 0 ? 0 : 0.7), b6 + 8.5), one.seat > 0 ? 1 : -1);
+      glance(made, TEACH[0] - 2.2, TEACH[1] - 0.8, during(t, b6 + 0.3, b7, 0.8), 0.9);
+      if (one.seat === 135 || one.seat === -90) reach(made, p, t + seed, during(t, b6 + 4.5 + (one.seat > 0 ? 0 : 0.7), b6 + 8.5), one.seat > 0 ? 1 : -1);
     } else if (t >= b5) {
       // Somebody new at the door: a look, and from the nearest ones a wave.
       const seen = during(t, b5 + 5.5 + (seed % 2), b6, 0.7);
@@ -507,47 +444,6 @@ AFRAME.registerComponent('schoollife', {
     this.seat.rotation.x = -SWING.swing * Math.sin(turn);
     ride(this.swinger, this.swinger.pose, Math.cos(turn), SWING.wide, t, 3.3);
     strike(this.swinger);
-  },
-
-  /** Notes going up and petals coming down, for as long as the song lasts. */
-  sing(t) {
-    const into = t - beat(6) - 0.9;
-    const on = into > 0;
-    this.notes.visible = this.pairs.visible = this.petals.visible = on;
-    if (!on) return;
-
-    for (let n = 0; n < NOTES * 2; n += 1) {
-      // Each note is 4.6 seconds from a child's head to the flags, and they follow one another.
-      const turn = into / 4.6 - n / (NOTES * 2);
-      const k = turn - Math.floor(turn), life = turn < 0 ? 0 : Math.sin(k * Math.PI) ** 0.5;
-      const round = Math.floor(Math.max(0, turn)) * 7 + n;
-      bird.position.set(
-        CIRCLE.x + (chance(round + 3) - 0.5) * 4.2 + 0.14 * Math.sin(t * 1.7 + n),
-        1.05 + 1.45 * k,
-        CIRCLE.z - 0.5 + (chance(round + 11) - 0.5) * 1.6
-      );
-      bird.rotation.set(0, 0, 0.3 * Math.sin(t * 1.5 + n * 1.3));
-      bird.scale.setScalar(Math.max(0.0001, life));
-      bird.updateMatrix();
-      (n % 2 ? this.pairs : this.notes).setMatrixAt(n >> 1, bird.matrix);
-    }
-    for (let n = 0; n < PETALS; n += 1) {
-      const turn = into / (4.4 + chance(n) * 1.8) - chance(n + 5);
-      const k = turn - Math.floor(turn);
-      const round = Math.floor(turn) * 13 + n;
-      bird.position.set(
-        CIRCLE.x + (chance(round + 1) - 0.5) * 5.2 + 0.22 * Math.sin(t * 0.9 + n),
-        2.75 - 2.62 * k,
-        CIRCLE.z - 0.2 + (chance(round + 9) - 0.5) * 3.4 + 0.15 * Math.cos(t * 0.7 + n)
-      );
-      bird.rotation.set(t * 1.9 + n, t * 1.3 + n * 2.1, 0.6 * Math.sin(t + n));
-      bird.scale.set(1, 0.72, 1);
-      // A petal that has not yet begun to fall is not there.
-      if (turn < 0) bird.scale.setScalar(0.0001);
-      bird.updateMatrix();
-      this.petals.setMatrixAt(n, bird.matrix);
-    }
-    this.notes.instanceMatrix.needsUpdate = this.pairs.instanceMatrix.needsUpdate = this.petals.instanceMatrix.needsUpdate = true;
   },
 
   /** Sparrows: a while on a perch, hopping and turning and pecking, then off to the next. */
@@ -665,7 +561,7 @@ AFRAME.registerComponent('schoolteacher', {
         if (spot[1] > DOOR_Z) waves = Math.max(waves, smooth((4.4 - Math.hypot(spot[0] - x, spot[1] - z)) / 1.2));
       }
       // Namaste, as the child reaches her: held until she shows them in.
-      const greets = during(t, b4 + 6, b5 + 0.2, 0.7);
+      const greets = during(t, b4 + 8, b5 + 0.2, 0.7);
       wave(made, p, t, waves * (1 - greets));
       namaste(made, p, greets);
       usher(made, p, during(t, b5 + 0.2, leaves + 0.4, 0.5), -1);

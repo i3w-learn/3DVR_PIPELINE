@@ -3,7 +3,7 @@
   "template": "identify",
   "stage": "sizepark",
   "next": "math-nur-in-out",
-  "notes": "Near and far on the park lawn. \"Hello kids!\" first, under the two words. Then a dog near the child (NEAR), the same dog far down the lawn (FAR), where it looks small, and the two at once; then a ball near, and the same ball far; then the title again and a question that sends the child looking round the park. NEAR is always orange and FAR always purple. The near thing and the far thing are one model at one size: only the distance changes. The near thing is always on the left and the far thing on the right, as the two words are in the title, and a thing shown alone stands where it stands when both are shown. The word FAR is written more than twice as large as the word NEAR and still looks a little smaller, as the far dog does. The dog and the ball are much bigger than life so that the far one can still be seen. Words and layout both come from tools/build/nearfar.js: change them there.",
+  "notes": "Near and far on the park lawn. \"Hello kids!\" first, under the two words. Then a dog near the child (NEAR), the same dog far down the lawn (FAR), where it looks small, and the two at once; then a ball near, and the same ball far; then the title again and a question that sends the child looking round the park. NEAR is always orange and FAR always purple. The near thing and the far thing are one model at one size: only the distance changes. The word FAR is written more than twice as large as the word NEAR and still looks a little smaller, as the far dog does. The dog and the ball are much bigger than life so that the far one can still be seen. Words and layout both come from tools/build/nearfar.js: change them there.",
   "budget": {
     "triangles": 330000,
     "drawCalls": 150,
@@ -61,8 +61,8 @@
     {
       "id": "dogNear",
       "model": "realdog",
-      "position": "-1.6 0 -3.8",
-      "rotation": "0 77 0",
+      "position": "0 0 -3.7",
+      "rotation": "0 60 0",
       "scale": "1.85 1.85 1.85",
       "arrive": "pop",
       "turn": {
@@ -86,7 +86,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.6 1.937 -4.1"
+      "position": "0 1.937 -4"
     },
     {
       "id": "hindiDogNear",
@@ -98,14 +98,14 @@
         "height": 0.42,
         "card": "#fff3b0"
       },
-      "position": "-1.6 1.397 -4.1",
+      "position": "0 1.397 -4",
       "arrive": "pop"
     },
     {
       "id": "dogFar",
       "model": "realdog",
-      "position": "1.6 0 -9.8",
-      "rotation": "0 46 0",
+      "position": "0 0 -9.8",
+      "rotation": "0 60 0",
       "scale": "1.85 1.85 1.85",
       "arrive": "pop",
       "turn": {
@@ -129,7 +129,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.6 2.817 -10.1"
+      "position": "0 2.817 -10.1"
     },
     {
       "id": "hindiDogFar",
@@ -141,14 +141,100 @@
         "height": 0.95,
         "card": "#fff3b0"
       },
-      "position": "1.6 1.647 -10.1",
+      "position": "0 1.647 -10.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "dogNearToo",
+      "model": "realdog",
+      "position": "1.9 0 -3.8",
+      "rotation": "0 60 0",
+      "scale": "1.85 1.85 1.85",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 20
+      },
+      "clip": "Animation"
+    },
+    {
+      "id": "wordDogNearToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "NEAR",
+        "height": 0.5,
+        "depth": 0.15,
+        "drop": 3,
+        "color": "#e2470b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.9 1.937 -4.1"
+    },
+    {
+      "id": "hindiDogNearToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पास",
+        "height": 0.42,
+        "card": "#fff3b0"
+      },
+      "position": "1.9 1.397 -4.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "dogFarToo",
+      "model": "realdog",
+      "position": "-1.7 0 -9.8",
+      "rotation": "0 60 0",
+      "scale": "1.85 1.85 1.85",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 20
+      },
+      "clip": "Animation"
+    },
+    {
+      "id": "wordDogFarToo",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FAR",
+        "height": 1.2,
+        "depth": 0.36,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-1.7 2.817 -10.1"
+    },
+    {
+      "id": "hindiDogFarToo",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दूर",
+        "height": 0.95,
+        "card": "#fff3b0"
+      },
+      "position": "-1.7 1.647 -10.1",
       "arrive": "pop"
     },
     {
       "id": "ballNear",
       "model": "realsoccerball",
-      "position": "-1.6 0 -3.8",
-      "rotation": "0 42 0",
+      "position": "1.9 0 -3.8",
+      "rotation": "0 20 0",
       "scale": "4.09 4.09 4.09",
       "arrive": "pop",
       "turn": 14
@@ -168,7 +254,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.6 1.69 -4.1"
+      "position": "1.9 1.69 -4.1"
     },
     {
       "id": "hindiBallNear",
@@ -180,14 +266,14 @@
         "height": 0.42,
         "card": "#fff3b0"
       },
-      "position": "-1.6 1.15 -4.1",
+      "position": "1.9 1.15 -4.1",
       "arrive": "pop"
     },
     {
       "id": "ballFar",
       "model": "realsoccerball",
-      "position": "1.6 0 -9.8",
-      "rotation": "0 11 0",
+      "position": "-1.7 0 -9.8",
+      "rotation": "0 20 0",
       "scale": "4.09 4.09 4.09",
       "arrive": "pop",
       "turn": 14
@@ -207,7 +293,7 @@
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.6 2.57 -10.1"
+      "position": "-1.7 2.57 -10.1"
     },
     {
       "id": "hindiBallFar",
@@ -219,7 +305,7 @@
         "height": 0.95,
         "card": "#fff3b0"
       },
-      "position": "1.6 1.4 -10.1",
+      "position": "-1.7 1.4 -10.1",
       "arrive": "pop"
     }
   ],
@@ -237,8 +323,8 @@
         "wordTitle1",
         "wordTitle2",
         "hindiTitle",
-        "dogNear",
-        "dogFar"
+        "dogNearToo",
+        "dogFarToo"
       ]
     },
     {
@@ -281,12 +367,12 @@
       },
       "audio": "math-nur-near-far-s04.mp3",
       "show": [
-        "dogNear",
-        "wordDogNear",
-        "hindiDogNear",
-        "dogFar",
-        "wordDogFar",
-        "hindiDogFar"
+        "dogNearToo",
+        "wordDogNearToo",
+        "hindiDogNearToo",
+        "dogFarToo",
+        "wordDogFarToo",
+        "hindiDogFarToo"
       ]
     },
     {
@@ -335,8 +421,8 @@
         "wordTitle1",
         "wordTitle2",
         "hindiTitle",
-        "dogNear",
-        "dogFar"
+        "dogNearToo",
+        "dogFarToo"
       ]
     }
   ]

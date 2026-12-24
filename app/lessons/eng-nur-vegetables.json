@@ -1,103 +1,15 @@
 {
   "id": "eng-nur-vegetables",
   "template": "identify",
-  "stage": "sabzistall",
-  "notes": "The names of ten vegetables, at a vegetable stall, as a small story. A girl has come to buy with an empty cloth bag. \"Hello kids!\" over the stall with its ten crates. Then each vegetable as it is named: it comes up out of its crate to the middle of the picture, big and turning, under its name in solid letters and in Hindi, while the stall goes pale behind it; what the voice says of it is seen (the carrot grows longer, the onion and the pumpkin roll, leaves open round the cabbage, a light of its own colour comes up behind the others); then it goes into the bag, and its crate stays empty. The lesson has no closing line, so the last step is held longer: all ten come out of the full bag into two rows. Every vegetable is far bigger than life so that it can be seen from a bench. The stall is drawn, and the vegetables are moved, by app/src/builders/sabzistall.js to the plan in app/src/builders/sabzistall-plan.js. Words and layout both come from `npm run content:vegetables` (tools/build/vegetables.js): change them there.",
+  "stage": "vegfarm",
+  "notes": "Ten vegetables on the vegetable farm, one at a time, the way a farmer shows what the farm grows. \"Hello kids!\" first, over a basket of picked vegetables. Then each vegetable alone on a hay bale, with its name in the air over it in solid letters and in Hindi, while the voice names it and says one thing a child can see in it (\"This is a tomato. The tomato is red.\"). All ten are far bigger than life so they can be seen from a bench, but the pumpkin is still the biggest. Words and layout both come from `npm run content:vegetables` (tools/build/vegetables.js): change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 6,
+    "why": "All ten vegetables and the basket are placed, but a step shows one of them; the checker counts them all at once, and twice over because the farm has sun shadows. Six models stand on the farm (hay bale, barn, tractor, scarecrow, vegetable rack, wheelbarrow) where a place is allowed four: a farm that is only a field is an empty field, and the fields themselves are drawn by a builder and download nothing. The six together are under 3.5 MB."
+  },
   "objects": [
-    {
-      "id": "seller",
-      "model": "didi2",
-      "position": "-1.74 0 -2.12",
-      "rotation": "0 28 0",
-      "scale": "1 1 1"
-    },
-    {
-      "id": "buyer",
-      "model": "realgirl",
-      "position": "2 0 -2.04",
-      "rotation": "0 -32 0",
-      "scale": "1.067 1.067 1.067"
-    },
-    {
-      "id": "carrot",
-      "model": "realcarrot2",
-      "contact": false,
-      "position": "-0.645 0.832 -2.095",
-      "rotation": "0 0 52",
-      "scale": "2.1 2.1 2.1"
-    },
-    {
-      "id": "potato",
-      "model": "realpotato",
-      "contact": false,
-      "position": "-0.405 0.802 -2.095",
-      "rotation": "0 0 0",
-      "scale": "2.9 2.9 2.9"
-    },
-    {
-      "id": "tomato",
-      "model": "realtomato2",
-      "contact": false,
-      "position": "0 0.806 -2.095",
-      "rotation": "0 0 0",
-      "scale": "2.199 2.199 2.199"
-    },
-    {
-      "id": "onion",
-      "model": "realredonion",
-      "contact": false,
-      "position": "0.81 0.795 -2.095",
-      "rotation": "0 0 0",
-      "scale": "3.875 3.875 3.875"
-    },
-    {
-      "id": "cabbage",
-      "model": "realcabbage",
-      "contact": false,
-      "position": "-0.81 1.121 -2.505",
-      "rotation": "0 0 0",
-      "scale": "1.485 1.485 1.485"
-    },
-    {
-      "id": "cauliflower",
-      "model": "realcauliflower7",
-      "contact": false,
-      "position": "0 1.115 -2.505",
-      "rotation": "0 0 0",
-      "scale": "1.545 1.545 1.545"
-    },
-    {
-      "id": "brinjal",
-      "model": "realbrinjal2",
-      "contact": false,
-      "position": "-0.523 1.154 -2.505",
-      "rotation": "0 0 -36",
-      "scale": "2 2 2"
-    },
-    {
-      "id": "pumpkin",
-      "model": "realpumpkin",
-      "contact": false,
-      "position": "0.405 1.113 -2.505",
-      "rotation": "0 0 0",
-      "scale": "1.36 1.36 1.36"
-    },
-    {
-      "id": "capsicum",
-      "model": "realcapsicumlight",
-      "contact": false,
-      "position": "0.405 0.796 -2.095",
-      "rotation": "0 0 0",
-      "scale": "3.333 3.333 3.333"
-    },
-    {
-      "id": "corn",
-      "model": "realcorncob",
-      "contact": false,
-      "position": "0.945 1.144 -2.505",
-      "rotation": "0 0 40",
-      "scale": "1.909 1.909 1.909"
-    },
     {
       "id": "wordHello",
       "build": "letter3d",
@@ -105,15 +17,15 @@
       "castShadow": false,
       "params": {
         "char": "VEGETABLES",
-        "height": 0.16,
-        "depth": 0.035,
+        "height": 0.56,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#2f8f1f",
-        "float": false,
-        "drop": 0,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.7 -1.55"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiHello",
@@ -122,10 +34,96 @@
       "castShadow": false,
       "params": {
         "char": "सब्ज़ियाँ",
-        "height": 0.2,
-        "card": "#fff8e1"
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0 1.43 -1.55"
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "basket",
+      "model": "realbasketlight",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "position": "0 0.88 -4.3",
+      "scale": "5 5 5"
+    },
+    {
+      "id": "basketCabbage",
+      "model": "realcabbage",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "contact": false,
+      "position": "0.04 1.53 -4.44",
+      "scale": "3.493 3.493 3.493"
+    },
+    {
+      "id": "basketPumpkin",
+      "model": "realpumpkin",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "contact": false,
+      "position": "-0.4 1.57 -4.2",
+      "scale": "2.64 2.64 2.64"
+    },
+    {
+      "id": "basketBrinjal",
+      "model": "realbrinjal2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "contact": false,
+      "position": "0.46 1.43 -4.42",
+      "scale": "4.5 4.5 4.5",
+      "rotation": "0 0 -22"
+    },
+    {
+      "id": "basketCarrot",
+      "model": "realcarrot2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "contact": false,
+      "position": "-0.36 1.45 -4.6",
+      "scale": "5 5 5",
+      "rotation": "0 0 24"
+    },
+    {
+      "id": "basketTomato",
+      "model": "realtomato2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "contact": false,
+      "position": "0.32 1.71 -4.04",
+      "scale": "3.262 3.262 3.262"
+    },
+    {
+      "id": "basketOnion",
+      "model": "realredonion",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "contact": false,
+      "position": "-0.08 1.67 -3.94",
+      "scale": "5.75 5.75 5.75"
     },
     {
       "id": "wordCarrot",
@@ -134,75 +132,15 @@
       "castShadow": false,
       "params": {
         "char": "CARROT",
-        "height": 0.16,
-        "depth": 0.035,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#e8590c",
-        "float": false,
-        "drop": 0,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.7 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiCarrot",
@@ -211,70 +149,23 @@
       "castShadow": false,
       "params": {
         "char": "गाजर",
-        "height": 0.2,
-        "card": "#fff8e1"
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0 1.43 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.25,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "carrot",
+      "model": "realcarrot2",
+      "position": "0 0.88 -4.3",
+      "scale": "8.75 8.75 8.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordPotato",
@@ -283,75 +174,15 @@
       "castShadow": false,
       "params": {
         "char": "POTATO",
-        "height": 0.16,
-        "depth": 0.035,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#9c6426",
-        "float": false,
-        "drop": 0,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.7 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiPotato",
@@ -360,70 +191,23 @@
       "castShadow": false,
       "params": {
         "char": "आलू",
-        "height": 0.2,
-        "card": "#fff8e1"
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0 1.43 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.25,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "potato",
+      "model": "realpotato",
+      "position": "0 0.88 -4.3",
+      "scale": "11.9 11.9 11.9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordTomato",
@@ -432,75 +216,15 @@
       "castShadow": false,
       "params": {
         "char": "TOMATO",
-        "height": 0.16,
-        "depth": 0.035,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#d42a20",
-        "float": false,
-        "drop": 0,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.7 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiTomato",
@@ -509,70 +233,23 @@
       "castShadow": false,
       "params": {
         "char": "टमाटर",
-        "height": 0.2,
-        "card": "#fff8e1"
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0 1.43 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.25,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "tomato",
+      "model": "realtomato2",
+      "position": "0 0.88 -4.3",
+      "scale": "10 10 10",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordOnion",
@@ -581,75 +258,15 @@
       "castShadow": false,
       "params": {
         "char": "ONION",
-        "height": 0.16,
-        "depth": 0.035,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#b5367a",
-        "float": false,
-        "drop": 0,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.7 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiOnion",
@@ -658,70 +275,23 @@
       "castShadow": false,
       "params": {
         "char": "प्याज़",
-        "height": 0.2,
-        "card": "#fff8e1"
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0 1.43 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.25,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "onion",
+      "model": "realredonion",
+      "position": "0 0.88 -4.3",
+      "scale": "15.6 15.6 15.6",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordCabbage",
@@ -730,75 +300,15 @@
       "castShadow": false,
       "params": {
         "char": "CABBAGE",
-        "height": 0.16,
-        "depth": 0.035,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#5a9a1c",
-        "float": false,
-        "drop": 0,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.7 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiCabbage",
@@ -807,70 +317,23 @@
       "castShadow": false,
       "params": {
         "char": "पत्तागोभी",
-        "height": 0.2,
-        "card": "#fff8e1"
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0 1.43 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.25,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "cabbage",
+      "model": "realcabbage",
+      "position": "0 0.88 -4.3",
+      "scale": "5.85 5.85 5.85",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordCauliflower",
@@ -879,75 +342,15 @@
       "castShadow": false,
       "params": {
         "char": "CAULIFLOWER",
-        "height": 0.16,
-        "depth": 0.035,
+        "height": 0.49,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#1f8a70",
-        "float": false,
-        "drop": 0,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.7 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiCauliflower",
@@ -956,69 +359,25 @@
       "castShadow": false,
       "params": {
         "char": "फूलगोभी",
-        "height": 0.2,
-        "card": "#fff8e1"
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0 1.43 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.25,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "cauliflower",
+      "model": "realcauliflower7",
+      "position": "0 0.88 -4.3",
+      "scale": "7 7 7",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": {
+        "period": 9,
+        "swing": 32
       }
     },
     {
@@ -1028,75 +387,15 @@
       "castShadow": false,
       "params": {
         "char": "BRINJAL",
-        "height": 0.16,
-        "depth": 0.035,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#6a2c91",
-        "float": false,
-        "drop": 0,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.7 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiBrinjal",
@@ -1105,70 +404,23 @@
       "castShadow": false,
       "params": {
         "char": "बैंगन",
-        "height": 0.2,
-        "card": "#fff8e1"
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0 1.43 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.25,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "brinjal",
+      "model": "realbrinjal2",
+      "position": "0 0.88 -4.3",
+      "scale": "8.2 8.2 8.2",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordPumpkin",
@@ -1177,75 +429,15 @@
       "castShadow": false,
       "params": {
         "char": "PUMPKIN",
-        "height": 0.16,
-        "depth": 0.035,
+        "height": 0.74,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#e07b00",
-        "float": false,
-        "drop": 0,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.7 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiPumpkin",
@@ -1254,70 +446,23 @@
       "castShadow": false,
       "params": {
         "char": "कद्दू",
-        "height": 0.2,
-        "card": "#fff8e1"
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0 1.43 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.25,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "pumpkin",
+      "model": "realpumpkin",
+      "position": "0 0.88 -4.3",
+      "scale": "7.15 7.15 7.15",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordCapsicum",
@@ -1326,75 +471,15 @@
       "castShadow": false,
       "params": {
         "char": "CAPSICUM",
-        "height": 0.16,
-        "depth": 0.035,
+        "height": 0.67,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#0f8a32",
-        "float": false,
-        "drop": 0,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.7 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiCapsicum",
@@ -1403,70 +488,23 @@
       "castShadow": false,
       "params": {
         "char": "शिमला मिर्च",
-        "height": 0.2,
-        "card": "#fff8e1"
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0 1.43 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.25,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "capsicum",
+      "model": "realcapsicumlight",
+      "position": "0 0.88 -4.3",
+      "scale": "12.75 12.75 12.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordCorn",
@@ -1475,75 +513,15 @@
       "castShadow": false,
       "params": {
         "char": "CORN",
-        "height": 0.16,
-        "depth": 0.035,
-        "color": "#c98600",
-        "float": false,
-        "drop": 0,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d99a00",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.7 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.7,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiCorn",
@@ -1552,75 +530,28 @@
       "castShadow": false,
       "params": {
         "char": "भुट्टा",
-        "height": 0.2,
-        "card": "#fff8e1"
+        "height": 0.55,
+        "card": "#fff3b0"
       },
-      "position": "0 1.43 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.25,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.85,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.2,
-            "at": [
-              0,
-              1.43,
-              -1.55
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "corn",
+      "model": "realcorncob",
+      "position": "0 0.88 -4.3",
+      "scale": "8.15 8.15 8.15",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     }
   ],
   "steps": [
     {
-      "duration": 7000,
+      "duration": 6500,
       "script": {
         "hi": "नमस्ते बच्चो! आज हम सब्ज़ियों के नाम सीखेंगे।",
         "en": "Hello kids! Today we will learn the names of vegetables.",
@@ -1629,24 +560,19 @@
       },
       "audio": "eng-nur-vegetables-s01.mp3",
       "show": [
-        "seller",
-        "buyer",
-        "carrot",
-        "potato",
-        "tomato",
-        "onion",
-        "cabbage",
-        "cauliflower",
-        "brinjal",
-        "pumpkin",
-        "capsicum",
-        "corn",
         "wordHello",
-        "hindiHello"
+        "hindiHello",
+        "basket",
+        "basketCabbage",
+        "basketPumpkin",
+        "basketBrinjal",
+        "basketCarrot",
+        "basketTomato",
+        "basketOnion"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह गाजर है। गाजर लंबी और नारंगी होती है।",
         "en": "This is a carrot. The carrot is long and orange.",
@@ -1655,24 +581,13 @@
       },
       "audio": "eng-nur-vegetables-s02.mp3",
       "show": [
-        "seller",
-        "buyer",
-        "carrot",
-        "potato",
-        "tomato",
-        "onion",
-        "cabbage",
-        "cauliflower",
-        "brinjal",
-        "pumpkin",
-        "capsicum",
-        "corn",
         "wordCarrot",
-        "hindiCarrot"
+        "hindiCarrot",
+        "carrot"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह आलू है। आलू भूरा होता है।",
         "en": "This is a potato. The potato is brown.",
@@ -1681,24 +596,13 @@
       },
       "audio": "eng-nur-vegetables-s03.mp3",
       "show": [
-        "seller",
-        "buyer",
-        "carrot",
-        "potato",
-        "tomato",
-        "onion",
-        "cabbage",
-        "cauliflower",
-        "brinjal",
-        "pumpkin",
-        "capsicum",
-        "corn",
         "wordPotato",
-        "hindiPotato"
+        "hindiPotato",
+        "potato"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह टमाटर है। टमाटर लाल होता है।",
         "en": "This is a tomato. The tomato is red.",
@@ -1707,24 +611,13 @@
       },
       "audio": "eng-nur-vegetables-s04.mp3",
       "show": [
-        "seller",
-        "buyer",
-        "carrot",
-        "potato",
-        "tomato",
-        "onion",
-        "cabbage",
-        "cauliflower",
-        "brinjal",
-        "pumpkin",
-        "capsicum",
-        "corn",
         "wordTomato",
-        "hindiTomato"
+        "hindiTomato",
+        "tomato"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह प्याज़ है। प्याज़ गोल होता है।",
         "en": "This is an onion. The onion is round.",
@@ -1733,24 +626,13 @@
       },
       "audio": "eng-nur-vegetables-s05.mp3",
       "show": [
-        "seller",
-        "buyer",
-        "carrot",
-        "potato",
-        "tomato",
-        "onion",
-        "cabbage",
-        "cauliflower",
-        "brinjal",
-        "pumpkin",
-        "capsicum",
-        "corn",
         "wordOnion",
-        "hindiOnion"
+        "hindiOnion",
+        "onion"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह पत्तागोभी है। पत्तागोभी में बहुत सारे पत्ते होते हैं।",
         "en": "This is a cabbage. The cabbage has many leaves.",
@@ -1759,24 +641,13 @@
       },
       "audio": "eng-nur-vegetables-s06.mp3",
       "show": [
-        "seller",
-        "buyer",
-        "carrot",
-        "potato",
-        "tomato",
-        "onion",
-        "cabbage",
-        "cauliflower",
-        "brinjal",
-        "pumpkin",
-        "capsicum",
-        "corn",
         "wordCabbage",
-        "hindiCabbage"
+        "hindiCabbage",
+        "cabbage"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह फूलगोभी है। फूलगोभी सफ़ेद होती है।",
         "en": "This is a cauliflower. The cauliflower is white.",
@@ -1785,24 +656,13 @@
       },
       "audio": "eng-nur-vegetables-s07.mp3",
       "show": [
-        "seller",
-        "buyer",
-        "carrot",
-        "potato",
-        "tomato",
-        "onion",
-        "cabbage",
-        "cauliflower",
-        "brinjal",
-        "pumpkin",
-        "capsicum",
-        "corn",
         "wordCauliflower",
-        "hindiCauliflower"
+        "hindiCauliflower",
+        "cauliflower"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह बैंगन है। बैंगन बैंगनी होता है।",
         "en": "This is a brinjal. The brinjal is purple.",
@@ -1811,24 +671,13 @@
       },
       "audio": "eng-nur-vegetables-s08.mp3",
       "show": [
-        "seller",
-        "buyer",
-        "carrot",
-        "potato",
-        "tomato",
-        "onion",
-        "cabbage",
-        "cauliflower",
-        "brinjal",
-        "pumpkin",
-        "capsicum",
-        "corn",
         "wordBrinjal",
-        "hindiBrinjal"
+        "hindiBrinjal",
+        "brinjal"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह कद्दू है। कद्दू बड़ा और गोल होता है।",
         "en": "This is a pumpkin. The pumpkin is big and round.",
@@ -1837,24 +686,13 @@
       },
       "audio": "eng-nur-vegetables-s09.mp3",
       "show": [
-        "seller",
-        "buyer",
-        "carrot",
-        "potato",
-        "tomato",
-        "onion",
-        "cabbage",
-        "cauliflower",
-        "brinjal",
-        "pumpkin",
-        "capsicum",
-        "corn",
         "wordPumpkin",
-        "hindiPumpkin"
+        "hindiPumpkin",
+        "pumpkin"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह शिमला मिर्च है। शिमला मिर्च हरी होती है।",
         "en": "This is a capsicum. The capsicum is green.",
@@ -1863,24 +701,13 @@
       },
       "audio": "eng-nur-vegetables-s10.mp3",
       "show": [
-        "seller",
-        "buyer",
-        "carrot",
-        "potato",
-        "tomato",
-        "onion",
-        "cabbage",
-        "cauliflower",
-        "brinjal",
-        "pumpkin",
-        "capsicum",
-        "corn",
         "wordCapsicum",
-        "hindiCapsicum"
+        "hindiCapsicum",
+        "capsicum"
       ]
     },
     {
-      "duration": 13500,
+      "duration": 7500,
       "script": {
         "hi": "यह भुट्टा है। भुट्टा पीला होता है।",
         "en": "This is corn. The corn is yellow.",
@@ -1889,20 +716,9 @@
       },
       "audio": "eng-nur-vegetables-s11.mp3",
       "show": [
-        "seller",
-        "buyer",
-        "carrot",
-        "potato",
-        "tomato",
-        "onion",
-        "cabbage",
-        "cauliflower",
-        "brinjal",
-        "pumpkin",
-        "capsicum",
-        "corn",
         "wordCorn",
-        "hindiCorn"
+        "hindiCorn",
+        "corn"
       ]
     }
   ]

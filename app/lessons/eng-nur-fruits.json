@@ -1,8 +1,13 @@
 {
   "id": "eng-nur-fruits",
   "template": "identify",
-  "stage": "phaltokri",
-  "notes": "The names of ten fruits and the colour of each, as a small story on a plain cream page. A girl has a flat basket of fruit. \"Hello kids!\": she waves beside it, all ten in it, under the title. Then each fruit as it is named: it jumps out of the basket to the middle of the picture and is big, under its name in solid letters and in Hindi, while the others wait in the basket, pale. When the voice says its second sentence a round card behind it fills with its colour, and the sentence is seen (the apple, the papaya and the pomegranate open to show their insides; the banana's peel folds down; a crown drops on the mango and the others bow; the orange rolls and shows its segments; a grape drops into the girl's hand; the watermelon rolls in and gives up a red slice; the pineapple's crown springs up; the strawberry stands small beside the watermelon and then grows). Then it goes back to the basket in full colour. The lesson has no closing line, so the last step is held longer: the basket comes back to the middle, all ten in colour, under the title. Every fruit is far bigger than life so that it can be seen from a bench. The table, the girl, the basket and the fruits are drawn and moved by app/src/builders/phaltokri.js to the plan in app/src/builders/phaltokri-plan.js. Words and layout both come from `npm run content:fruits` (tools/build/fruits.js): change them there.",
+  "stage": "fruitmarket",
+  "notes": "Ten fruits in the fruit market, one at a time, the way a fruit seller holds one up. \"Hello kids!\" first, over a bowl of mixed fruit. Then each fruit alone on the seller's table, with its name in the air over it in solid letters and in Hindi, while the voice names it and says one thing a child can see in it (\"This is an apple. The apple is red.\"). All ten are far bigger than life so they can be seen from a bench, but the watermelon is still the biggest and the strawberry the smallest. Words and layout both come from `npm run content:fruits` (tools/build/fruits.js): change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "why": "All ten fruits and the bowl are placed, but a step shows one of them; the checker counts them all at once, and twice over because the market has sun shadows."
+  },
   "objects": [
     {
       "id": "wordHello",
@@ -11,15 +16,15 @@
       "castShadow": false,
       "params": {
         "char": "FRUITS",
-        "height": 0.17,
-        "depth": 0.035,
-        "color": "#d62b1f",
-        "float": false,
-        "drop": 0,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.03 -1.8"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiHello",
@@ -28,10 +33,23 @@
       "castShadow": false,
       "params": {
         "char": "फल",
-        "height": 0.2,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "0 1.79 -1.8"
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "bowl",
+      "model": "realfruitbowl",
+      "position": "0 0.88 -4.3",
+      "scale": "2.9 2.9 2.9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordApple",
@@ -40,75 +58,15 @@
       "castShadow": false,
       "params": {
         "char": "APPLE",
-        "height": 0.17,
-        "depth": 0.035,
-        "color": "#d62b1f",
-        "float": false,
-        "drop": 0,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d42a20",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.03 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiApple",
@@ -117,70 +75,23 @@
       "castShadow": false,
       "params": {
         "char": "सेब",
-        "height": 0.2,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "0 1.79 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.15,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "apple",
+      "model": "realapple",
+      "position": "0 0.88 -4.3",
+      "scale": "13.75 13.75 13.75",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordBanana",
@@ -189,75 +100,15 @@
       "castShadow": false,
       "params": {
         "char": "BANANA",
-        "height": 0.17,
-        "depth": 0.035,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#d99a00",
-        "float": false,
-        "drop": 0,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.03 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiBanana",
@@ -266,70 +117,25 @@
       "castShadow": false,
       "params": {
         "char": "केला",
-        "height": 0.2,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "0 1.79 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.15,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "banana",
+      "model": "realbanana",
+      "position": "0 1.428 -4.3",
+      "scale": "8.9 8.9 8.9",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "rotation": "65 0 0",
+      "contact": false,
+      "turn": 12
     },
     {
       "id": "wordMango",
@@ -338,75 +144,15 @@
       "castShadow": false,
       "params": {
         "char": "MANGO",
-        "height": 0.17,
-        "depth": 0.035,
-        "color": "#e58300",
-        "float": false,
-        "drop": 0,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e07b00",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.03 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiMango",
@@ -415,70 +161,23 @@
       "castShadow": false,
       "params": {
         "char": "आम",
-        "height": 0.2,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "0 1.79 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.15,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "mango",
+      "model": "realmango",
+      "position": "0 0.88 -4.3",
+      "scale": "10.8 10.8 10.8",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordOrange",
@@ -487,75 +186,15 @@
       "castShadow": false,
       "params": {
         "char": "ORANGE",
-        "height": 0.17,
-        "depth": 0.035,
-        "color": "#ee6c00",
-        "float": false,
-        "drop": 0,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#e25a00",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.03 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiOrange",
@@ -564,70 +203,23 @@
       "castShadow": false,
       "params": {
         "char": "संतरा",
-        "height": 0.2,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "0 1.79 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.15,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "orange",
+      "model": "realorange",
+      "position": "0 0.88 -4.3",
+      "scale": "11.35 11.35 11.35",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordGrapes",
@@ -636,75 +228,15 @@
       "castShadow": false,
       "params": {
         "char": "GRAPES",
-        "height": 0.17,
-        "depth": 0.035,
-        "color": "#7b3fb3",
-        "float": false,
-        "drop": 0,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#7b2fbe",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.03 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiGrapes",
@@ -713,70 +245,23 @@
       "castShadow": false,
       "params": {
         "char": "अंगूर",
-        "height": 0.2,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "0 1.79 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.15,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "grapes",
+      "model": "realpurplegrapes",
+      "position": "0 0.88 -4.3",
+      "scale": "4.1 4.1 4.1",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordWatermelon",
@@ -785,75 +270,15 @@
       "castShadow": false,
       "params": {
         "char": "WATERMELON",
-        "height": 0.17,
-        "depth": 0.035,
-        "color": "#2c8a3b",
-        "float": false,
-        "drop": 0,
+        "height": 0.49,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#0f8a32",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.03 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiWatermelon",
@@ -862,70 +287,23 @@
       "castShadow": false,
       "params": {
         "char": "तरबूज़",
-        "height": 0.2,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "0 1.79 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.15,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "watermelon",
+      "model": "realwatermelon",
+      "position": "0 0.88 -4.3",
+      "scale": "5.45 5.45 5.45",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordPineapple",
@@ -934,75 +312,15 @@
       "castShadow": false,
       "params": {
         "char": "PINEAPPLE",
-        "height": 0.17,
-        "depth": 0.035,
-        "color": "#c98600",
-        "float": false,
-        "drop": 0,
+        "height": 0.64,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#a8761a",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.03 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiPineapple",
@@ -1011,70 +329,23 @@
       "castShadow": false,
       "params": {
         "char": "अनानास",
-        "height": 0.2,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "0 1.79 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.15,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "pineapple",
+      "model": "realpineapple",
+      "position": "0 0.88 -4.3",
+      "scale": "6.15 6.15 6.15",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordPapaya",
@@ -1083,75 +354,15 @@
       "castShadow": false,
       "params": {
         "char": "PAPAYA",
-        "height": 0.17,
-        "depth": 0.035,
-        "color": "#dd9500",
-        "float": false,
-        "drop": 0,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d9682b",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.03 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiPapaya",
@@ -1160,70 +371,23 @@
       "castShadow": false,
       "params": {
         "char": "पपीता",
-        "height": 0.2,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "0 1.79 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.15,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "papaya",
+      "model": "realpapaya",
+      "position": "0 0.88 -4.3",
+      "scale": "4.15 4.15 4.15",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordPomegranate",
@@ -1232,75 +396,15 @@
       "castShadow": false,
       "params": {
         "char": "POMEGRANATE",
-        "height": 0.17,
-        "depth": 0.035,
-        "color": "#cf2338",
-        "float": false,
-        "drop": 0,
+        "height": 0.46,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#b5173f",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.03 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiPomegranate",
@@ -1309,70 +413,23 @@
       "castShadow": false,
       "params": {
         "char": "अनार",
-        "height": 0.2,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "0 1.79 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.15,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.3,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
+    },
+    {
+      "id": "pomegranate",
+      "model": "realpomegranate",
+      "position": "0 0.88 -4.3",
+      "scale": "11.65 11.65 11.65",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
+      },
+      "turn": 12
     },
     {
       "id": "wordStrawberry",
@@ -1381,75 +438,15 @@
       "castShadow": false,
       "params": {
         "char": "STRAWBERRY",
-        "height": 0.17,
-        "depth": 0.035,
-        "color": "#dc2430",
-        "float": false,
-        "drop": 0,
+        "height": 0.53,
+        "depth": 0.24,
+        "drop": 3,
+        "color": "#d6156f",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 2.03 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 9.2,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 9.5,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiStrawberry",
@@ -1458,180 +455,28 @@
       "castShadow": false,
       "params": {
         "char": "स्ट्रॉबेरी",
-        "height": 0.2,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "0 1.79 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 1.15,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 9.2,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 9.5,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 2.82 -4.7",
+      "arrive": "pop"
     },
     {
-      "id": "wordAll",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FRUITS",
-        "height": 0.17,
-        "depth": 0.035,
-        "color": "#d62b1f",
-        "float": false,
-        "drop": 0,
-        "shadow": false,
-        "spacing": 0.07
+      "id": "strawberry",
+      "model": "realstrawberry",
+      "position": "0 0.88 -4.3",
+      "scale": "22.5 22.5 22.5",
+      "arrive": {
+        "how": "fall",
+        "from": 1.6,
+        "duration": 0.8
       },
-      "position": "0 2.03 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 11.65,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 12,
-            "at": [
-              0,
-              2.03,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiAll",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "फल",
-        "height": 0.2,
-        "card": "#fff3b0"
-      },
-      "position": "0 1.79 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 11.8,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 0.0001,
-            "stop": true
-          },
-          {
-            "t": 12.15,
-            "at": [
-              0,
-              1.79,
-              -1.8
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "turn": 12
     }
   ],
   "steps": [
     {
-      "duration": 7000,
+      "duration": 6500,
       "script": {
         "hi": "नमस्ते बच्चो! आज हम फलों के नाम सीखेंगे।",
         "en": "Hello kids! Today we will learn the names of fruits.",
@@ -1641,11 +486,12 @@
       "audio": "eng-nur-fruits-s01.mp3",
       "show": [
         "wordHello",
-        "hindiHello"
+        "hindiHello",
+        "bowl"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 7500,
       "script": {
         "hi": "यह सेब है। सेब लाल होता है।",
         "en": "This is an apple. The apple is red.",
@@ -1655,11 +501,12 @@
       "audio": "eng-nur-fruits-s02.mp3",
       "show": [
         "wordApple",
-        "hindiApple"
+        "hindiApple",
+        "apple"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 7500,
       "script": {
         "hi": "यह केला है। केला पीला होता है।",
         "en": "This is a banana. The banana is yellow.",
@@ -1669,11 +516,12 @@
       "audio": "eng-nur-fruits-s03.mp3",
       "show": [
         "wordBanana",
-        "hindiBanana"
+        "hindiBanana",
+        "banana"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 7500,
       "script": {
         "hi": "यह आम है। आम फलों का राजा है।",
         "en": "This is a mango. The mango is the king of fruits.",
@@ -1683,11 +531,12 @@
       "audio": "eng-nur-fruits-s04.mp3",
       "show": [
         "wordMango",
-        "hindiMango"
+        "hindiMango",
+        "mango"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 7500,
       "script": {
         "hi": "यह संतरा है। संतरा गोल होता है।",
         "en": "This is an orange. The orange is round.",
@@ -1697,11 +546,12 @@
       "audio": "eng-nur-fruits-s05.mp3",
       "show": [
         "wordOrange",
-        "hindiOrange"
+        "hindiOrange",
+        "orange"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 7500,
       "script": {
         "hi": "ये अंगूर हैं। अंगूर बैंगनी होते हैं।",
         "en": "These are grapes. The grapes are purple.",
@@ -1711,11 +561,12 @@
       "audio": "eng-nur-fruits-s06.mp3",
       "show": [
         "wordGrapes",
-        "hindiGrapes"
+        "hindiGrapes",
+        "grapes"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 7500,
       "script": {
         "hi": "यह तरबूज़ है। तरबूज़ बड़ा और हरा होता है।",
         "en": "This is a watermelon. The watermelon is big and green.",
@@ -1725,11 +576,12 @@
       "audio": "eng-nur-fruits-s07.mp3",
       "show": [
         "wordWatermelon",
-        "hindiWatermelon"
+        "hindiWatermelon",
+        "watermelon"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 7500,
       "script": {
         "hi": "यह अनानास है। अनानास के सिर पर ताज होता है।",
         "en": "This is a pineapple. The pineapple has a crown.",
@@ -1739,11 +591,12 @@
       "audio": "eng-nur-fruits-s08.mp3",
       "show": [
         "wordPineapple",
-        "hindiPineapple"
+        "hindiPineapple",
+        "pineapple"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 7500,
       "script": {
         "hi": "यह पपीता है। पपीता पीला होता है।",
         "en": "This is a papaya. The papaya is yellow.",
@@ -1753,11 +606,12 @@
       "audio": "eng-nur-fruits-s09.mp3",
       "show": [
         "wordPapaya",
-        "hindiPapaya"
+        "hindiPapaya",
+        "papaya"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 7500,
       "script": {
         "hi": "यह अनार है। अनार लाल होता है।",
         "en": "This is a pomegranate. The pomegranate is red.",
@@ -1767,11 +621,12 @@
       "audio": "eng-nur-fruits-s10.mp3",
       "show": [
         "wordPomegranate",
-        "hindiPomegranate"
+        "hindiPomegranate",
+        "pomegranate"
       ]
     },
     {
-      "duration": 16000,
+      "duration": 7500,
       "script": {
         "hi": "यह स्ट्रॉबेरी है। स्ट्रॉबेरी छोटी और लाल होती है।",
         "en": "This is a strawberry. The strawberry is small and red.",
@@ -1782,8 +637,7 @@
       "show": [
         "wordStrawberry",
         "hindiStrawberry",
-        "wordAll",
-        "hindiAll"
+        "strawberry"
       ]
     }
   ]

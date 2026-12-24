@@ -134,8 +134,6 @@ AFRAME.registerComponent('oldbough', {
     /** The limbs, each a line of "x y z thickness" in metres from the entity, points parted by commas and limbs by bars. */
     limbs: { type: 'string' },
     tint: { type: 'color', default: '#ffffff' },
-    /** A colour the bark is warmed with, as if lit from within: a living brown tree and not a dead black one. Black (the default) leaves it as it is. */
-    warm: { type: 'color', default: '#000000' },
     seed: { type: 'int', default: 5 },
   },
 
@@ -153,7 +151,7 @@ AFRAME.registerComponent('oldbough', {
     geometry.setIndex(index);
     geometry.computeVertexNormals();
     const { colour, relief } = bark();
-    this.material = new THREE.MeshStandardMaterial({ map: colour, normalMap: relief, normalScale: new THREE.Vector2(0.9, 0.9), color: this.data.tint, emissive: this.data.warm, roughness: 0.95, metalness: 0 });
+    this.material = new THREE.MeshStandardMaterial({ map: colour, normalMap: relief, normalScale: new THREE.Vector2(0.9, 0.9), color: this.data.tint, roughness: 0.95, metalness: 0 });
     this.el.setObject3D('mesh', new THREE.Mesh(geometry, this.material));
   },
 

@@ -1,54 +1,464 @@
 {
   "id": "hin-ukg-do-akshar",
-  "template": "identify",
-  "stage": "aksharmanch",
+  "template": "match",
+  "stage": "beach",
+  "link": false,
   "next": "hin-ukg-teen-akshar",
-  "notes": "Hindi words of two letters, with no matra, made in front of the child on a plain warm page with one low long stage. \"Hello kids!\" first: under the lesson's name two blank letters with faces come down on the stage, the number 2 pops up over them, and they slide together until their top lines are one line: what every word after them does. Then each word in two steps. \"Look: न, ल.\": the two letters come down one after the other as they are named and stand on the stage, big and well apart, each in its own colour, and a little later each hops in turn for the class to say it again. \"Together they make नल — tap.\": the same two slide to each other until their top lines meet, and click: a shine runs along the line and stars fly from where they met. Nothing is laid over the word: each letter keeps its own top line in its own colour, as when the word is written. The word goes up and the thing it names comes up on the stage under it, as big as the room under the word lets it be, and does what it does: a hand turns the tap and it fills a bucket, then is shut and drips; fruit drops into the bowl; the lamps of the house come on and its chimney smokes; a clear jug pours water into a glass (जल is water to drink, with no tap in the picture, so that it is not taken for नल); a straw lands in the glass of juice; the bus drives on the road along the stage. The last step is the goodbye as well: after बस has been said the six words come back small, in a row, and the bus, small too, drives along under them from नल to बस, each word jumping as it goes under, and stops under its own. A letter keeps one colour in every word it is in (ल is blue in नल, फल and जल). Nothing is drawn round anything and nothing points: what is being said is the thing that moves. The six words are नल, फल, घर, जल, रस and बस; the sheet's LKG Hindi \"दो अक्षर वाले शब्द\" asks for जल, घर, फल and नल. Runs on into the words of three letters. What each step is is `acts` (\"hello look:0 join:0 look:1 join:1 look:2 join:2 look:3 join:3 look:4 join:4 look:5 join:5\"), played by app/src/builders/aksharmel.js. Words, layout and the place all come from tools/build/doakshar.js: change them there.",
+  "notes": "Hindi words of two letters, with no matra, on the letter beach. \"Hello kids!\" first, under a big 2. Then each word in two steps: its two letters drop out of the sky one after the other and stand apart (\"Look: न, ल.\"), then the same two slide together until their top lines join into the word, and the real thing arrives on the sand under it (\"Together they make नल — tap\"): a tap, a bowl of fruit, a house, a tub of water, a glass of juice, a bus. फल and रस stand where कल (yesterday) and मन (the mind) used to: a child cannot be shown yesterday. Runs on into the words of three letters. Words and layout both come from tools/build/akshar.js: change them there.",
+  "budget": {
+    "triangles": 285000,
+    "drawCalls": 150,
+    "why": "Every letter of every word is placed twice over (standing apart, and joined in the word), but a step shows the letters of one word and one thing; the checker counts them all at once. The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset."
+  },
   "objects": [
     {
-      "id": "mel",
-      "build": "aksharmel",
-      "position": "0 0 0",
-      "contact": false,
+      "id": "titleNumber",
+      "build": "letter3d",
       "params": {
-        "acts": "hello look:0 join:0 look:1 join:1 look:2 join:2 look:3 join:3 look:4 join:4 look:5 join:5",
-        "plan": "{\"at\":[0,0.42,-2.6],\"stage\":{\"wide\":1.78,\"deep\":0.88,\"top\":\"#ffd28a\",\"side\":\"#eda85c\",\"rim\":\"#fff6e2\",\"band\":\"#e8613c\"},\"disc\":{\"radius\":2.8,\"y\":1.15,\"back\":1.1,\"color\":\"#fff6e2\"},\"look\":{\"tall\":1.2,\"foot\":0.455},\"word\":{\"tall\":0.62,\"foot\":1.84},\"deep\":0.11,\"times\":{\"first\":0.8,\"beat\":0.6,\"again\":3.1,\"pause\":1,\"slide\":[0.3,1.3],\"rise\":[1.5,2.1],\"thing\":2.1,\"say\":5},\"hello\":{\"size\":0.66,\"line\":1.18,\"gap\":0.5,\"lands\":[1.75,2.35],\"join\":[4.3,5.1],\"hops\":[5.9,6.7],\"colors\":[\"#d4321c\",\"#1c8a3a\"]},\"number\":{\"char\":\"2\",\"color\":\"#1c56c4\",\"tall\":0.44,\"foot\":1.44,\"at\":2.8,\"hops\":[5.3,5.9,6.7]},\"title\":{\"parts\":[{\"text\":\"दो\",\"color\":\"#1c56c4\"},{\"text\":\" अक्षर के शब्द\",\"color\":\"#6d2a9c\"}],\"height\":0.66,\"at\":[0,2.2,-2.6],\"font\":\"lib/fonts/NotoSansDevanagari-Regular.ttf\"},\"words\":[{\"word\":\"नल\",\"letters\":[{\"char\":\"न\",\"color\":\"#d4321c\"},{\"char\":\"ल\",\"color\":\"#1c56c4\"}],\"apart\":[-0.723,0.624],\"joined\":[-0.545,0.446],\"thing\":\"tap\",\"size\":1.13,\"front\":0.45},{\"word\":\"फल\",\"letters\":[{\"char\":\"फ\",\"color\":\"#1c8a3a\"},{\"char\":\"ल\",\"color\":\"#1c56c4\"}],\"apart\":[-0.723,0.798],\"joined\":[-0.544,0.62],\"thing\":\"fruit\",\"size\":2},{\"word\":\"घर\",\"letters\":[{\"char\":\"घ\",\"color\":\"#7a30ac\"},{\"char\":\"र\",\"color\":\"#e86a00\"}],\"apart\":[-0.508,0.653],\"joined\":[-0.33,0.475],\"thing\":\"house\",\"size\":1.25},{\"word\":\"जल\",\"letters\":[{\"char\":\"ज\",\"color\":\"#00868e\"},{\"char\":\"ल\",\"color\":\"#1c56c4\"}],\"apart\":[-0.723,0.774],\"joined\":[-0.545,0.596],\"thing\":\"water\",\"size\":1.12,\"front\":0.45},{\"word\":\"रस\",\"letters\":[{\"char\":\"र\",\"color\":\"#e86a00\"},{\"char\":\"स\",\"color\":\"#cc1f6a\"}],\"apart\":[-0.721,0.508],\"joined\":[-0.543,0.329],\"thing\":\"juice\",\"size\":1.56,\"front\":0.2},{\"word\":\"बस\",\"letters\":[{\"char\":\"ब\",\"color\":\"#93441a\"},{\"char\":\"स\",\"color\":\"#cc1f6a\"}],\"apart\":[-0.721,0.637],\"joined\":[-0.543,0.459],\"thing\":\"bus\",\"size\":1,\"say\":3.7}],\"bus\":{\"size\":1.9,\"turn\":0.1,\"road\":[3.05,1]},\"recap\":{\"from\":4.7,\"tidy\":0.6,\"beat\":0.09,\"tall\":0.22,\"foot\":1.3,\"gap\":0.17,\"drive\":[5.7,7.35],\"run\":[-1.15,1.15],\"bus\":0.85,\"say\":3.7,\"slots\":[-1.534,-0.885,-0.277,0.326,0.944,1.532]},\"room\":1.3,\"models\":{\"fruit\":[{\"id\":\"banana\",\"at\":[0.04,0.38,-0.4],\"turn\":[0,0.262,0],\"scale\":5.8,\"wait\":0.25},{\"id\":\"mango\",\"at\":[-0.4,0.3,0.06],\"turn\":[0,0.349,0],\"scale\":6.6,\"wait\":0.45},{\"id\":\"apple\",\"at\":[0.4,0.3,0.06],\"turn\":[0,-0.524,0],\"scale\":7.8,\"wait\":0.65},{\"id\":\"orange\",\"at\":[0,0.26,0.42],\"turn\":[0,0,0],\"scale\":6.6,\"wait\":0.85},{\"id\":\"pomegranate\",\"at\":[0.04,0.66,-0.04],\"turn\":[0,0,0],\"scale\":6.2,\"wait\":1.05}]}}"
+        "char": "2",
+        "height": 2.3,
+        "depth": 0.32,
+        "color": "#1557d6"
+      },
+      "position": "0 3.5 -6.8"
+    },
+    {
+      "id": "titleHindi",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "दो अक्षर के शब्द",
+        "height": 1.2,
+        "card": "#fff3b0"
+      },
+      "position": "0 1.9 -6.6",
+      "arrive": "pop"
+    },
+    {
+      "id": "w1l1",
+      "build": "letter3d",
+      "params": {
+        "char": "न",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#cf1414",
+        "wait": 0
+      },
+      "position": "-1.865 3 -6.8"
+    },
+    {
+      "id": "w1l2",
+      "build": "letter3d",
+      "params": {
+        "char": "ल",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#1557d6",
+        "wait": 0.9
+      },
+      "position": "1.666 3 -6.8"
+    },
+    {
+      "id": "w1j1",
+      "build": "letter3d",
+      "params": {
+        "char": "न",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
+      },
+      "position": "-1.092 3 -6.8"
+    },
+    {
+      "id": "w1j2",
+      "build": "letter3d",
+      "params": {
+        "char": "ल",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "0.894 3 -6.812"
+    },
+    {
+      "id": "tap",
+      "model": "realtap",
+      "position": "0.1 0 -3.2",
+      "scale": "4.6 4.6 4.6",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.85,
+      "name": {
+        "en": "Tap",
+        "hi": "नल",
+        "mr": "नळ",
+        "or": "ପାଣି କଳ"
       }
     },
     {
-      "id": "banana",
-      "model": "realbanana",
-      "position": "0 -3 -2.6",
-      "scale": "0.001 0.001 0.001",
-      "contact": false
+      "id": "w2l1",
+      "build": "letter3d",
+      "params": {
+        "char": "फ",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#0f8a32",
+        "wait": 0
+      },
+      "position": "-1.865 3 -6.8"
     },
     {
-      "id": "mango",
-      "model": "realmango",
-      "position": "0 -3 -2.6",
-      "scale": "0.001 0.001 0.001",
-      "contact": false
+      "id": "w2l2",
+      "build": "letter3d",
+      "params": {
+        "char": "ल",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#e25a00",
+        "wait": 0.9
+      },
+      "position": "2.016 3 -6.8"
     },
     {
-      "id": "apple",
-      "model": "realapple",
-      "position": "0 -3 -2.6",
-      "scale": "0.001 0.001 0.001",
-      "contact": false
+      "id": "w2j1",
+      "build": "letter3d",
+      "params": {
+        "char": "फ",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#0f8a32",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
+      },
+      "position": "-1.09 3 -6.8"
     },
     {
-      "id": "orange",
-      "model": "realorange",
-      "position": "0 -3 -2.6",
-      "scale": "0.001 0.001 0.001",
-      "contact": false
+      "id": "w2j2",
+      "build": "letter3d",
+      "params": {
+        "char": "ल",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#e25a00",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "1.242 3 -6.812"
     },
     {
-      "id": "pomegranate",
-      "model": "realpomegranate",
-      "position": "0 -3 -2.6",
-      "scale": "0.001 0.001 0.001",
-      "contact": false
+      "id": "fruit",
+      "model": "realfruitbowl",
+      "position": "0.1 0 -3.3",
+      "scale": "2.6 2.6 2.6",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.8,
+      "name": {
+        "en": "Fruit",
+        "hi": "फल",
+        "mr": "फळ",
+        "or": "ଫଳ"
+      }
+    },
+    {
+      "id": "w3l1",
+      "build": "letter3d",
+      "params": {
+        "char": "घ",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#7b2fbe",
+        "wait": 0
+      },
+      "position": "-1.433 3 -6.8"
+    },
+    {
+      "id": "w3l2",
+      "build": "letter3d",
+      "params": {
+        "char": "र",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#d6156f",
+        "wait": 0.9
+      },
+      "position": "1.724 3 -6.8"
+    },
+    {
+      "id": "w3j1",
+      "build": "letter3d",
+      "params": {
+        "char": "घ",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#7b2fbe",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
+      },
+      "position": "-0.66 3 -6.8"
+    },
+    {
+      "id": "w3j2",
+      "build": "letter3d",
+      "params": {
+        "char": "र",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#d6156f",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "0.952 3 -6.812"
+    },
+    {
+      "id": "house",
+      "model": "realthatchhouse",
+      "position": "0.3 0 -8.6",
+      "rotation": "0 -20 0",
+      "scale": "0.66 0.66 0.66",
+      "arrive": "pop",
+      "ring": 2.6,
+      "name": {
+        "en": "House",
+        "hi": "घर",
+        "mr": "घर",
+        "or": "ଘର"
+      }
+    },
+    {
+      "id": "w4l1",
+      "build": "letter3d",
+      "params": {
+        "char": "ज",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#00838a",
+        "wait": 0
+      },
+      "position": "-1.865 3 -6.8"
+    },
+    {
+      "id": "w4l2",
+      "build": "letter3d",
+      "params": {
+        "char": "ल",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#cf1414",
+        "wait": 0.9
+      },
+      "position": "1.968 3 -6.8"
+    },
+    {
+      "id": "w4j1",
+      "build": "letter3d",
+      "params": {
+        "char": "ज",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
+      },
+      "position": "-1.092 3 -6.8"
+    },
+    {
+      "id": "w4j2",
+      "build": "letter3d",
+      "params": {
+        "char": "ल",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "1.195 3 -6.812"
+    },
+    {
+      "id": "water",
+      "model": "realwashtub",
+      "position": "0.1 0 -3.3",
+      "scale": "3 3 3",
+      "arrive": "pop",
+      "ring": 0.95,
+      "name": {
+        "en": "Water",
+        "hi": "जल",
+        "mr": "पाणी",
+        "or": "ପାଣି"
+      }
+    },
+    {
+      "id": "waterTop",
+      "build": "watertop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.66,
+        "color": "#3f9fe0",
+        "opacity": 0.95
+      },
+      "position": "0.1 0.6 -3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "w5l1",
+      "build": "letter3d",
+      "params": {
+        "char": "र",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#1557d6",
+        "wait": 0
+      },
+      "position": "-1.861 3 -6.8"
+    },
+    {
+      "id": "w5l2",
+      "build": "letter3d",
+      "params": {
+        "char": "स",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#0f8a32",
+        "wait": 0.9
+      },
+      "position": "1.433 3 -6.8"
+    },
+    {
+      "id": "w5j1",
+      "build": "letter3d",
+      "params": {
+        "char": "र",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
+      },
+      "position": "-1.087 3 -6.8"
+    },
+    {
+      "id": "w5j2",
+      "build": "letter3d",
+      "params": {
+        "char": "स",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#0f8a32",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "0.659 3 -6.812"
+    },
+    {
+      "id": "juice",
+      "model": "realjuicefull",
+      "position": "0.1 0 -3.2",
+      "scale": "7 7 7",
+      "arrive": {
+        "how": "fall",
+        "from": 4.2
+      },
+      "ring": 0.45,
+      "name": {
+        "en": "Juice",
+        "hi": "रस",
+        "mr": "रस",
+        "or": "ରସ"
+      }
+    },
+    {
+      "id": "w6l1",
+      "build": "letter3d",
+      "params": {
+        "char": "ब",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#e25a00",
+        "wait": 0
+      },
+      "position": "-1.861 3 -6.8"
+    },
+    {
+      "id": "w6l2",
+      "build": "letter3d",
+      "params": {
+        "char": "स",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#7b2fbe",
+        "wait": 0.9
+      },
+      "position": "1.692 3 -6.8"
+    },
+    {
+      "id": "w6j1",
+      "build": "letter3d",
+      "params": {
+        "char": "ब",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#e25a00",
+        "drop": 0,
+        "slide": -0.77,
+        "float": false
+      },
+      "position": "-1.089 3 -6.8"
+    },
+    {
+      "id": "w6j2",
+      "build": "letter3d",
+      "params": {
+        "char": "स",
+        "height": 2.3,
+        "depth": 0.31,
+        "color": "#7b2fbe",
+        "drop": 0,
+        "slide": 0.77,
+        "float": false
+      },
+      "position": "0.92 3 -6.812"
+    },
+    {
+      "id": "bus",
+      "model": "realbus",
+      "position": "0.4 0 -8.2",
+      "rotation": "0 62 0",
+      "scale": "0.75 0.75 0.75",
+      "arrive": {
+        "how": "walk",
+        "side": 1,
+        "from": 12,
+        "duration": 4.5
+      },
+      "ring": 2.7,
+      "name": {
+        "en": "Bus",
+        "hi": "बस",
+        "mr": "बस",
+        "or": "ବସ"
+      }
     }
   ],
   "steps": [
@@ -62,7 +472,8 @@
       },
       "audio": "hin-ukg-do-akshar-s01.mp3",
       "show": [
-        "mel"
+        "titleNumber",
+        "titleHindi"
       ]
     },
     {
@@ -75,7 +486,8 @@
       },
       "audio": "hin-ukg-do-akshar-s02.mp3",
       "show": [
-        "mel"
+        "w1l1",
+        "w1l2"
       ]
     },
     {
@@ -88,8 +500,11 @@
       },
       "audio": "hin-ukg-do-akshar-s03.mp3",
       "show": [
-        "mel"
-      ]
+        "w1j1",
+        "w1j2",
+        "tap"
+      ],
+      "highlight": "tap"
     },
     {
       "duration": 6000,
@@ -101,7 +516,8 @@
       },
       "audio": "hin-ukg-do-akshar-s04.mp3",
       "show": [
-        "mel"
+        "w2l1",
+        "w2l2"
       ]
     },
     {
@@ -114,13 +530,11 @@
       },
       "audio": "hin-ukg-do-akshar-s05.mp3",
       "show": [
-        "mel",
-        "banana",
-        "mango",
-        "apple",
-        "orange",
-        "pomegranate"
-      ]
+        "w2j1",
+        "w2j2",
+        "fruit"
+      ],
+      "highlight": "fruit"
     },
     {
       "duration": 6000,
@@ -132,7 +546,8 @@
       },
       "audio": "hin-ukg-do-akshar-s06.mp3",
       "show": [
-        "mel"
+        "w3l1",
+        "w3l2"
       ]
     },
     {
@@ -145,8 +560,11 @@
       },
       "audio": "hin-ukg-do-akshar-s07.mp3",
       "show": [
-        "mel"
-      ]
+        "w3j1",
+        "w3j2",
+        "house"
+      ],
+      "highlight": "house"
     },
     {
       "duration": 6000,
@@ -158,7 +576,8 @@
       },
       "audio": "hin-ukg-do-akshar-s08.mp3",
       "show": [
-        "mel"
+        "w4l1",
+        "w4l2"
       ]
     },
     {
@@ -171,8 +590,12 @@
       },
       "audio": "hin-ukg-do-akshar-s09.mp3",
       "show": [
-        "mel"
-      ]
+        "w4j1",
+        "w4j2",
+        "water",
+        "waterTop"
+      ],
+      "highlight": "water"
     },
     {
       "duration": 6000,
@@ -184,7 +607,8 @@
       },
       "audio": "hin-ukg-do-akshar-s10.mp3",
       "show": [
-        "mel"
+        "w5l1",
+        "w5l2"
       ]
     },
     {
@@ -197,8 +621,11 @@
       },
       "audio": "hin-ukg-do-akshar-s11.mp3",
       "show": [
-        "mel"
-      ]
+        "w5j1",
+        "w5j2",
+        "juice"
+      ],
+      "highlight": "juice"
     },
     {
       "duration": 6000,
@@ -210,7 +637,8 @@
       },
       "audio": "hin-ukg-do-akshar-s12.mp3",
       "show": [
-        "mel"
+        "w6l1",
+        "w6l2"
       ]
     },
     {
@@ -223,8 +651,11 @@
       },
       "audio": "hin-ukg-do-akshar-s13.mp3",
       "show": [
-        "mel"
-      ]
+        "w6j1",
+        "w6j2",
+        "bus"
+      ],
+      "highlight": "bus"
     }
   ]
 }

@@ -1,25 +1,56 @@
 {
   "id": "evs-ukg-plant-parts",
   "template": "identify",
-  "stage": "plantstudio",
+  "stage": "gardenbed",
   "next": "evs-ukg-germination",
-  "notes": "The parts of a plant, on a plain page of one pale colour with one thing on it: a bed of earth cut open towards the child, two metres from them; the top edge of the cut is the ground line. ONE plant, made by hand as a picture book draws one (the `handplant` builder), stands in the bed from the first step to the last and never moves: a smooth green stem, six broad leaves turned to face the child, a yellow flower of five round petals with two small ones under it, one red fruit, and pale roots in the earth of the cut where they can be seen. \"Hello kids! This is a plant…\" first: it comes up out of a seed, with PLANT beside it and SOIL on the earth. Then one part at a time. Nothing is drawn round the part: it grows a little bigger and brighter and the rest of the plant goes pale, and its name comes up beside it as it is said, in solid letters with its Hindi on a card under it (roots, stem, leaves, flower, fruit). What the voice says is seen: drops of water go in at the root tips and up; up the stem and out to the leaves; a sun comes out over the leaves; one small flower turns into a little fruit; the fruit is shown cut open, with its seeds. The last step is the whole plant with the three things it needs, each where it does its work, as it is said: a can pouring at the foot of the stem, the sun with its rays on the leaves, and curls of air that move them. Every step keeps the sentence it has always had. Words, layout and the place all come from tools/build/plantparts.js: change them there.",
+  "notes": "The parts of a plant, in the flower garden. A low grass bank is cut open towards the child, so they see the earth inside it; the top edge of the cut is the ground line. ONE tomato plant stands on the bank from the first step to the last: its stem, leaves, flowers and fruit in the air, its roots in the earth of the cut where they can be seen. \"Hello kids! This is a plant…\" first, with the earth named on a pair of cards (मिट्टी / SOIL). Then one part at a time: a red ring goes round it, a red arrow points at it, and its name hangs over the plant (roots, stem, leaves, flower, fruit). The last step is the whole plant again, with what it needs to grow. The plant is a real model; its roots are drawn pale in the earth (the model's own are brown and are lost against the soil), and its flowers are set on it again several times bigger, so that both can be seen from the seat. Steps 2 to 7 keep the old sentences word for word; step 1 is the old first line with \"Hello kids!\" before it. Words and layout both come from tools/build/plantparts.js: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 190,
+    "distinctProps": 9,
+    "why": "One plant, its drawn roots and two flowers are placed, with the arrows and rings of five steps; the checker counts them all at once, and twice over because the garden has sun shadows. Nine models stand in the garden (sunflowers, daisies, yellow flowers, park bench, mango tree, far mango tree, boulder, fern, lotus, bulrush, fence) where a place is allowed four: it is the garden of the insects lesson with the bank of earth in place of the stump, and a garden with four things in it is a lawn. The bank and the roots are drawn by builders and download nothing."
+  },
   "objects": [
     {
       "id": "plant",
-      "build": "handplant",
+      "model": "realtomatoplant",
       "contact": false,
-      "castShadow": false,
+      "position": "0 1.09 -3.225",
+      "scale": "1.62 1.62 1.62",
+      "arrive": "pop"
+    },
+    {
+      "id": "flower1",
+      "model": "realtomatoflower",
+      "contact": false,
+      "position": "0.178 2.396 -3.047",
+      "rotation": "0 0 0",
+      "scale": "2.74 2.74 2.74",
+      "arrive": "pop"
+    },
+    {
+      "id": "flower2",
+      "model": "realtomatoflower",
+      "contact": false,
+      "position": "-0.113 2.493 -3.079",
+      "rotation": "0 70 0",
+      "scale": "2.74 2.74 2.74",
+      "arrive": "pop"
+    },
+    {
+      "id": "roots",
+      "build": "rootgrow",
+      "contact": false,
       "params": {
-        "size": 0.84,
-        "acts": "grow,roots,stem,leaves,flower,fruit,needs",
-        "page": "#cfe6f7",
-        "earth": "#96592e",
-        "water": 1.2,
-        "air": 3.3,
-        "sun": 3.4
+        "deep": 0.9,
+        "thick": 0.1,
+        "side": 9,
+        "spread": 0.95,
+        "seed": 12,
+        "color": "#f3ead2"
       },
-      "position": "-0.35 0.9 -1.755"
+      "position": "0 1.095 -3.16",
+      "arrive": "pop"
     },
     {
       "id": "wordPlant",
@@ -28,75 +59,15 @@
       "castShadow": false,
       "params": {
         "char": "PLANT",
-        "height": 0.16,
-        "depth": 0.042,
-        "drop": 0,
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
         "color": "#12863a",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.7 1.742 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.7,
-              1.742,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2,
-            "at": [
-              0.7,
-              1.742,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.24,
-            "at": [
-              0.7,
-              1.742,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0.7,
-              1.742,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.7,
-              1.742,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.16 -4.4"
     },
     {
       "id": "hindiPlant",
@@ -105,219 +76,37 @@
       "castShadow": false,
       "params": {
         "char": "पौधा",
-        "height": 0.2,
-        "card": "#fff8e2"
+        "height": 0.45,
+        "card": "#fff3b0"
       },
-      "position": "0.7 1.498 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.7,
-              1.498,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.12,
-            "at": [
-              0.7,
-              1.498,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.36,
-            "at": [
-              0.7,
-              1.498,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 2.52,
-            "at": [
-              0.7,
-              1.498,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.7,
-              1.498,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
     },
     {
-      "id": "wordSoil",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SOIL",
-        "height": 0.16,
-        "depth": 0.042,
-        "drop": 0,
-        "color": "#fff3d0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.6 0.597 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.6,
-              0.597,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.8,
-            "at": [
-              0.6,
-              0.597,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 4.04,
-            "at": [
-              0.6,
-              0.597,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 4.2,
-            "at": [
-              0.6,
-              0.597,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.6,
-              0.597,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiSoil",
+      "id": "soilHindi",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "मिट्टी",
-        "height": 0.2,
-        "card": "#fff8e2"
+        "height": 0.4,
+        "card": "#fff3b0"
       },
-      "position": "0.6 0.352 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.6,
-              0.352,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.92,
-            "at": [
-              0.6,
-              0.352,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 4.16,
-            "at": [
-              0.6,
-              0.352,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 4.32,
-            "at": [
-              0.6,
-              0.352,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.6,
-              0.352,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "1.5 0.56 -3.18",
+      "arrive": "pop"
+    },
+    {
+      "id": "soilEnglish",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "SOIL",
+        "height": 0.3,
+        "card": "#fff3b0"
+      },
+      "position": "1.5 0.21 -3.18",
+      "arrive": "pop"
     },
     {
       "id": "wordRoots",
@@ -326,75 +115,15 @@
       "castShadow": false,
       "params": {
         "char": "ROOTS",
-        "height": 0.16,
-        "depth": 0.042,
-        "drop": 0,
-        "color": "#fff3d0",
-        "float": false,
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8a4a12",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.6 0.597 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.6,
-              0.597,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0.6,
-              0.597,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.14,
-            "at": [
-              0.6,
-              0.597,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.3,
-            "at": [
-              0.6,
-              0.597,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.6,
-              0.597,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.16 -4.4"
     },
     {
       "id": "hindiRoots",
@@ -403,70 +132,38 @@
       "castShadow": false,
       "params": {
         "char": "जड़ें",
-        "height": 0.2,
-        "card": "#fff8e2"
+        "height": 0.45,
+        "card": "#fff3b0"
       },
-      "position": "0.6 0.352 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.6,
-              0.352,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.02,
-            "at": [
-              0.6,
-              0.352,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.26,
-            "at": [
-              0.6,
-              0.352,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.42,
-            "at": [
-              0.6,
-              0.352,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.6,
-              0.352,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "rootsRing1",
+      "build": "partring",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "wide": 1.555,
+        "tall": 0.893,
+        "thick": 0.045,
+        "color": "#e8200c"
+      },
+      "position": "0 0.713 -2.752",
+      "arrive": "pop"
+    },
+    {
+      "id": "rootsArrow1",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.429,
+        "from": 0,
+        "color": "#e8200c"
+      },
+      "position": "0.854 0.783 -2.765",
+      "arrive": "pop"
     },
     {
       "id": "wordStem",
@@ -475,75 +172,15 @@
       "castShadow": false,
       "params": {
         "char": "STEM",
-        "height": 0.16,
-        "depth": 0.042,
-        "drop": 0,
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
         "color": "#1565c0",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.6 1.323 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.6,
-              1.323,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0.6,
-              1.323,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.04,
-            "at": [
-              0.6,
-              1.323,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.2,
-            "at": [
-              0.6,
-              1.323,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.6,
-              1.323,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.16 -4.4"
     },
     {
       "id": "hindiStem",
@@ -552,70 +189,38 @@
       "castShadow": false,
       "params": {
         "char": "तना",
-        "height": 0.2,
-        "card": "#fff8e2"
+        "height": 0.45,
+        "card": "#fff3b0"
       },
-      "position": "0.6 1.078 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.6,
-              1.078,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.92,
-            "at": [
-              0.6,
-              1.078,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.16,
-            "at": [
-              0.6,
-              1.078,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.32,
-            "at": [
-              0.6,
-              1.078,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.6,
-              1.078,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "stemRing1",
+      "build": "partring",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "wide": 0.287,
+        "tall": 0.431,
+        "thick": 0.045,
+        "color": "#e8200c"
+      },
+      "position": "0 1.289 -2.745",
+      "arrive": "pop"
+    },
+    {
+      "id": "stemArrow1",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.426,
+        "from": 0,
+        "color": "#e8200c"
+      },
+      "position": "0.187 1.289 -2.746",
+      "arrive": "pop"
     },
     {
       "id": "wordLeaves",
@@ -624,75 +229,15 @@
       "castShadow": false,
       "params": {
         "char": "LEAVES",
-        "height": 0.16,
-        "depth": 0.042,
-        "drop": 0,
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
         "color": "#12863a",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.72 1.742 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.72,
-              1.742,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0.72,
-              1.742,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.14,
-            "at": [
-              0.72,
-              1.742,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.3,
-            "at": [
-              0.72,
-              1.742,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.72,
-              1.742,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.16 -4.4"
     },
     {
       "id": "hindiLeaves",
@@ -701,142 +246,65 @@
       "castShadow": false,
       "params": {
         "char": "पत्तियाँ",
-        "height": 0.2,
-        "card": "#fff8e2"
+        "height": 0.45,
+        "card": "#fff3b0"
       },
-      "position": "0.72 1.498 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.72,
-              1.498,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.02,
-            "at": [
-              0.72,
-              1.498,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.26,
-            "at": [
-              0.72,
-              1.498,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.42,
-            "at": [
-              0.72,
-              1.498,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.72,
-              1.498,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
     },
     {
-      "id": "sunLeaves",
-      "build": "plantsun",
+      "id": "leavesRing1",
+      "build": "partring",
       "contact": false,
       "castShadow": false,
       "params": {
-        "radius": 0.15,
-        "reach": "0.498 -0.398, 0.615 -0.196",
-        "from": 3.4
+        "wide": 0.532,
+        "tall": 0.475,
+        "thick": 0.045,
+        "color": "#e8200c"
       },
-      "position": "-1.15 2.02 -1.875",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.15,
-              2.02,
-              -1.875
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3,
-            "at": [
-              -1.15,
-              2.02,
-              -1.875
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.24,
-            "at": [
-              -1.15,
-              2.02,
-              -1.875
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 3.4,
-            "at": [
-              -1.15,
-              2.02,
-              -1.875
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -1.15,
-              2.02,
-              -1.875
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "-0.273 1.563 -2.749",
+      "arrive": "pop"
+    },
+    {
+      "id": "leavesRing2",
+      "build": "partring",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "wide": 0.433,
+        "tall": 0.375,
+        "thick": 0.045,
+        "color": "#e8200c"
+      },
+      "position": "0.303 1.91 -2.757",
+      "arrive": "pop"
+    },
+    {
+      "id": "leavesArrow1",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.427,
+        "from": 180,
+        "color": "#e8200c"
+      },
+      "position": "-0.584 1.563 -2.755",
+      "arrive": "pop"
+    },
+    {
+      "id": "leavesArrow2",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.428,
+        "from": 0,
+        "color": "#e8200c"
+      },
+      "position": "0.564 1.911 -2.761",
+      "arrive": "pop"
     },
     {
       "id": "wordFlower",
@@ -845,75 +313,15 @@
       "castShadow": false,
       "params": {
         "char": "FLOWER",
-        "height": 0.16,
-        "depth": 0.042,
-        "drop": 0,
-        "color": "#c97a00",
-        "float": false,
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8a400",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.6 2.052 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.6,
-              2.052,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0.6,
-              2.052,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.04,
-            "at": [
-              0.6,
-              2.052,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.2,
-            "at": [
-              0.6,
-              2.052,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.6,
-              2.052,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.16 -4.4"
     },
     {
       "id": "hindiFlower",
@@ -922,70 +330,38 @@
       "castShadow": false,
       "params": {
         "char": "फूल",
-        "height": 0.2,
-        "card": "#fff8e2"
+        "height": 0.45,
+        "card": "#fff3b0"
       },
-      "position": "0.6 1.807 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.6,
-              1.807,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.92,
-            "at": [
-              0.6,
-              1.807,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.16,
-            "at": [
-              0.6,
-              1.807,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.32,
-            "at": [
-              0.6,
-              1.807,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.6,
-              1.807,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowerRing1",
+      "build": "partring",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "wide": 0.754,
+        "tall": 0.522,
+        "thick": 0.045,
+        "color": "#e8200c"
+      },
+      "position": "0.029 2.449 -2.726",
+      "arrive": "pop"
+    },
+    {
+      "id": "flowerArrow1",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.43,
+        "from": 0,
+        "color": "#e8200c"
+      },
+      "position": "0.45 2.451 -2.73",
+      "arrive": "pop"
     },
     {
       "id": "wordFruit",
@@ -994,75 +370,15 @@
       "castShadow": false,
       "params": {
         "char": "FRUIT",
-        "height": 0.16,
-        "depth": 0.042,
-        "drop": 0,
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
         "color": "#d81f26",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.03 1.363 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.03,
-              1.363,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              1.03,
-              1.363,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.04,
-            "at": [
-              1.03,
-              1.363,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.2,
-            "at": [
-              1.03,
-              1.363,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              1.03,
-              1.363,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.16 -4.4"
     },
     {
       "id": "hindiFruit",
@@ -1071,732 +387,102 @@
       "castShadow": false,
       "params": {
         "char": "फल",
-        "height": 0.2,
-        "card": "#fff8e2"
+        "height": 0.45,
+        "card": "#fff3b0"
       },
-      "position": "1.03 1.118 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.03,
-              1.118,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.92,
-            "at": [
-              1.03,
-              1.118,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.16,
-            "at": [
-              1.03,
-              1.118,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.32,
-            "at": [
-              1.03,
-              1.118,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              1.03,
-              1.118,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
     },
     {
-      "id": "can",
-      "build": "pourcan",
+      "id": "fruitRing1",
+      "build": "partring",
       "contact": false,
       "castShadow": false,
       "params": {
-        "size": 0.22,
-        "left": 0.658,
-        "down": 0.292,
-        "from": 1.3
+        "wide": 0.444,
+        "tall": 0.387,
+        "thick": 0.045,
+        "color": "#e8200c"
       },
-      "position": "0.4 1.2 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.4,
-              1.2,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              0.4,
-              1.2,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.24,
-            "at": [
-              0.4,
-              1.2,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.4,
-            "at": [
-              0.4,
-              1.2,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.4,
-              1.2,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0.165 1.619 -2.652",
+      "arrive": "pop"
     },
     {
-      "id": "wordWater",
+      "id": "fruitArrow1",
+      "build": "partarrow",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "length": 0.425,
+        "from": 0,
+        "color": "#e8200c"
+      },
+      "position": "0.431 1.619 -2.656",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordNeedsPart1",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "WATER",
-        "height": 0.16,
-        "depth": 0.042,
-        "drop": 0,
+        "height": 0.48,
+        "depth": 0.26,
+        "drop": 3,
         "color": "#1565c0",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.02 1.323 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.02,
-              1.323,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1,
-            "at": [
-              1.02,
-              1.323,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.24,
-            "at": [
-              1.02,
-              1.323,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.4,
-            "at": [
-              1.02,
-              1.323,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              1.02,
-              1.323,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "-1.575 4.16 -4.4"
     },
     {
-      "id": "hindiWater",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पानी",
-        "height": 0.2,
-        "card": "#fff8e2"
-      },
-      "position": "1.02 1.078 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.02,
-              1.078,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.12,
-            "at": [
-              1.02,
-              1.078,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.36,
-            "at": [
-              1.02,
-              1.078,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.52,
-            "at": [
-              1.02,
-              1.078,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              1.02,
-              1.078,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sunNeeds",
-      "build": "plantsun",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "radius": 0.15,
-        "reach": "0.498 -0.398, 0.615 -0.196",
-        "from": 2.6
-      },
-      "position": "-1.15 2.02 -1.875",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.15,
-              2.02,
-              -1.875
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -1.15,
-              2.02,
-              -1.875
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.44,
-            "at": [
-              -1.15,
-              2.02,
-              -1.875
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 2.6,
-            "at": [
-              -1.15,
-              2.02,
-              -1.875
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -1.15,
-              2.02,
-              -1.875
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordSun",
+      "id": "wordNeedsPart2",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "SUN",
-        "height": 0.16,
-        "depth": 0.042,
-        "drop": 0,
-        "color": "#c97a00",
-        "float": false,
+        "height": 0.48,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-1.15 1.522 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.15,
-              1.522,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -1.15,
-              1.522,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.44,
-            "at": [
-              -1.15,
-              1.522,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 2.6,
-            "at": [
-              -1.15,
-              1.522,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -1.15,
-              1.522,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0.678 4.16 -4.4"
     },
     {
-      "id": "hindiSun",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "धूप",
-        "height": 0.2,
-        "card": "#fff8e2"
-      },
-      "position": "-1.15 1.278 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.15,
-              1.278,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.32,
-            "at": [
-              -1.15,
-              1.278,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.56,
-            "at": [
-              -1.15,
-              1.278,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 2.72,
-            "at": [
-              -1.15,
-              1.278,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -1.15,
-              1.278,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "air",
-      "build": "aircurls",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "size": 0.62
-      },
-      "position": "0.36 2.03 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.36,
-              2.03,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.3,
-            "at": [
-              0.36,
-              2.03,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.54,
-            "at": [
-              0.36,
-              2.03,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 3.7,
-            "at": [
-              0.36,
-              2.03,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.36,
-              2.03,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordAir",
+      "id": "wordNeeds",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "AIR",
-        "height": 0.16,
-        "depth": 0.042,
-        "drop": 0,
-        "color": "#00756b",
-        "float": false,
+        "height": 0.48,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.19 2.022 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.19,
-              2.022,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.3,
-            "at": [
-              1.19,
-              2.022,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.54,
-            "at": [
-              1.19,
-              2.022,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 3.7,
-            "at": [
-              1.19,
-              2.022,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              1.19,
-              2.022,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "2.253 4.16 -4.4"
     },
     {
-      "id": "hindiAir",
+      "id": "hindiNeeds",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "हवा",
-        "height": 0.2,
-        "card": "#fff8e2"
+        "char": "पानी धूप हवा",
+        "height": 0.45,
+        "card": "#fff3b0"
       },
-      "position": "1.19 1.778 -1.635",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.19,
-              1.778,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.42,
-            "at": [
-              1.19,
-              1.778,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.66,
-            "at": [
-              1.19,
-              1.778,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 3.82,
-            "at": [
-              1.19,
-              1.778,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              1.19,
-              1.778,
-              -1.635
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.6 -4.4",
+      "arrive": "pop"
     }
   ],
   "steps": [
@@ -1811,10 +497,13 @@
       "audio": "evs-ukg-plant-parts-s01.mp3",
       "show": [
         "plant",
+        "flower1",
+        "flower2",
+        "roots",
         "wordPlant",
         "hindiPlant",
-        "wordSoil",
-        "hindiSoil"
+        "soilHindi",
+        "soilEnglish"
       ]
     },
     {
@@ -1828,8 +517,13 @@
       "audio": "evs-ukg-plant-parts-s02.mp3",
       "show": [
         "plant",
+        "flower1",
+        "flower2",
+        "roots",
         "wordRoots",
-        "hindiRoots"
+        "hindiRoots",
+        "rootsRing1",
+        "rootsArrow1"
       ]
     },
     {
@@ -1843,8 +537,13 @@
       "audio": "evs-ukg-plant-parts-s03.mp3",
       "show": [
         "plant",
+        "flower1",
+        "flower2",
+        "roots",
         "wordStem",
-        "hindiStem"
+        "hindiStem",
+        "stemRing1",
+        "stemArrow1"
       ]
     },
     {
@@ -1858,9 +557,15 @@
       "audio": "evs-ukg-plant-parts-s04.mp3",
       "show": [
         "plant",
+        "flower1",
+        "flower2",
+        "roots",
         "wordLeaves",
         "hindiLeaves",
-        "sunLeaves"
+        "leavesRing1",
+        "leavesRing2",
+        "leavesArrow1",
+        "leavesArrow2"
       ]
     },
     {
@@ -1874,8 +579,13 @@
       "audio": "evs-ukg-plant-parts-s05.mp3",
       "show": [
         "plant",
+        "flower1",
+        "flower2",
+        "roots",
         "wordFlower",
-        "hindiFlower"
+        "hindiFlower",
+        "flowerRing1",
+        "flowerArrow1"
       ]
     },
     {
@@ -1889,8 +599,13 @@
       "audio": "evs-ukg-plant-parts-s06.mp3",
       "show": [
         "plant",
+        "flower1",
+        "flower2",
+        "roots",
         "wordFruit",
-        "hindiFruit"
+        "hindiFruit",
+        "fruitRing1",
+        "fruitArrow1"
       ]
     },
     {
@@ -1904,15 +619,13 @@
       "audio": "evs-ukg-plant-parts-s07.mp3",
       "show": [
         "plant",
-        "can",
-        "wordWater",
-        "hindiWater",
-        "sunNeeds",
-        "wordSun",
-        "hindiSun",
-        "air",
-        "wordAir",
-        "hindiAir"
+        "flower1",
+        "flower2",
+        "roots",
+        "wordNeedsPart1",
+        "wordNeedsPart2",
+        "wordNeeds",
+        "hindiNeeds"
       ]
     }
   ]
