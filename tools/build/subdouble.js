@@ -1,49 +1,44 @@
 #!/usr/bin/env node
 /**
- * Lay the "taking away from bigger numbers" lesson out on the wooden table.
+ * Lay the "taking away from bigger numbers" lesson out on the counting board, in number land.
  *
  *   node tools/build/subdouble.js     rewrites app/lessons/math-ukg-sub-double.json
  *
- * The room, the table and what stands on it are described in
- * tools/lib/sums.js. This lesson has numbers above ten, so the table has an
- * open shelf along its back for the trays of ten, over the ones, and an open
- * basket at its right end takes what is taken away.
+ * It was three number cards on a table: "15 - 5", and then "= 10", with
+ * nothing to count. Numbers have a place of their own now
+ * (app/stages/numberland.json), and a sum is laid out in it as
+ * tools/lib/sums.js describes: the sum written on the left of the board, one
+ * number under the other, and the things on the right.
  *
- * ## Tens and ones, and into the basket
+ * ## Tens and ones, and a cross
  *
  * A number above ten is tens and ones, as the counting lessons taught it
- * (tools/build/counting.js): a ten is a tray of ten balls, a one is a single
- * tennis ball. So 18 is a tray and eight balls. Each of the three sums is two
- * steps, and the lesson's own two lines:
+ * (tools/build/counting.js): a ten is a tray of ten balls on the rack over the
+ * board, a one is a single tennis ball in a box. So 18 is a tray and eight
+ * balls, and taking 6 away strikes six of the balls out. Each of the
+ * three sums is two steps, and the lesson's own two lines:
  *
- *   "18 - 6. Have a think."   18 as things, in blue, counted on from the
- *                             tray (10, then 11, 12 …); the six to be taken
- *                             stand apart from the two that stay, on lilac
- *                             cards that lean towards the basket, counted
- *                             from one; "18 - 6 =" written over them, and a
- *                             pale tile with a question mark where the
- *                             answer will be
- *   "18 minus 6 is 12."       the six jump into the basket, one after
- *                             another, and lie in it; what is left is green
- *                             and counted (the tray says 10, the balls 11
- *                             and 12); the tile goes and 12 is written in
- *                             its place, and what is left hops
+ *   "18 - 6. Have a think."   18 as things, in blue; the six to be taken are
+ *                             struck out with a red cross, their boxes lit
+ *                             purple and counted from one; "18" and "- 6"
+ *                             written, tens under tens and ones under ones
+ *   "18 minus 6 is 12."       the six have gone; what is left is green and
+ *                             counted (the tray says 10, the boxes one and
+ *                             two); the line is drawn and "= 12" written in
+ *                             green
  *
- * 30 - 10 takes a whole ten. It has no ones, so there is no shelf: its
- * three trays stand on the table itself and the sum is written bigger over
- * them. The third tray leans towards the basket, and it is the tray that
- * jumps into it.
- *
- * Nothing is struck out. A cross says "wrong", and hides the thing it is on.
+ * 30 - 10 takes a whole ten: the third tray is the one struck out.
  *
  * The first step is the thinking time: everything needed to work the sum out
- * is on the table, and the answer is not.
+ * is on the board, and the answer is not.
  *
  * ## The words
  *
- * Unchanged, in every language, so each line keeps the voice it was recorded
- * with. They are written HERE, in English and Hindi; Marathi and Odia come
- * from raw/translations/. A clip is named after its step.
+ * "Hello kids!" is new. The six lines after it are the lesson's own, word
+ * for word in every language, so each keeps the voice it was recorded with.
+ * They are written HERE, in English and Hindi; Marathi and Odia come from
+ * raw/translations/. A clip is named after its step, and every line has moved
+ * one step on.
  */
 
 import fs from 'node:fs/promises';
@@ -51,7 +46,7 @@ import path from 'node:path';
 
 import { loadFont, loadTables, stepsFor } from '../lib/board.js';
 import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
-import { ANSWER, FIRST, SECOND, STAGE, THINGS, sumKit, writeStage } from '../lib/sums.js';
+import { ANSWER, FIRST, SECOND, THINGS, sumKit } from '../lib/sums.js';
 
 const LESSON = 'math-ukg-sub-double';
 
@@ -69,79 +64,52 @@ const SAY = {
 /** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
 const LENGTH = { hello: 7500, think: 7000, is: 7000 };
 
-/** When the first thing jumps into the basket, in seconds of its step, and how long after it the next one goes. */
-const JUMP = { first: 0.5, next: 0.32 };
-
 const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 const font = await loadFont();
 const tables = await loadTables();
 const file = lessonFile(LESSON);
 const old = JSON.parse(await fs.readFile(file, 'utf8'));
 
-/** Seconds of a step at which the other things happen. */
-const WHEN = {
-  /** "Have a think.": the first tray begins to fill. */
-  fill: 0.3,
-  /** "18 minus 6 is 12.": 12 is written this long after the last thing has landed (and no sooner than `answer`), and what is left hops. */
-  answer: 1.9, after: 0.3, hop: 0.6, wave: 0.18,
-};
-
-const kit = sumKit({ library, font, tens: true, away: true });
+const kit = sumKit({ library, font, wide: true });
 const ONE = THINGS.ball;
+const rack = kit.rackId();
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-const hello = kit.still([ONE, ONE, ONE]);
-step(HELLO, LENGTH.hello, { show: [...kit.furniture(), ...hello.ids, ...kit.title(['TAKE', 'AWAY'], 'minus', 'घटाना', FIRST, hello.top)] });
+step(HELLO, LENGTH.hello, { show: [kit.cover, rack, ...kit.title(['TAKE', 'AWAY'], 'minus', 'घटाना', FIRST)] });
 
 const count = (n) => Array.from({ length: n }, (_, i) => i + 1);
 
 for (const [a, b] of SUMS) {
   const [aTens, aOnes, bTens, bOnes] = [Math.floor(a / 10), a % 10, Math.floor(b / 10), b % 10];
-  if (bOnes > aOnes || bTens > aTens) throw new Error(`${a} - ${b} borrows, and the table has no way to show that`);
-  if (bOnes && bTens) throw new Error(`${a} - ${b} takes tens and ones, and the basket holds one kind of thing at a time`);
+  if (bOnes > aOnes || bTens > aTens) throw new Error(`${a} - ${b} borrows, and the board has no way to show that`);
 
   // What is left, and what is taken: the last of the ones, the last of the tens.
   const [tensLeft, onesLeft] = [aTens - bTens, aOnes - bOnes];
-  const ones = aOnes ? kit.row(aOnes, onesLeft && bOnes ? { gapAfter: onesLeft } : {}) : null;
-  // The tens, on a shelf over the ones that is as long as the longer row and stops short of the basket.
-  // A sum of whole tens has no ones: its trays stand on the table itself, and it is written bigger over them.
-  const tens = kit.trays(aTens, { gapAfter: bTens ? tensLeft : 0, over: ones });
-  const { shelf } = tens;
-  const written = ones ? kit.sum(a, 'minus', b, tens.top + 0.08) : kit.sum(a, 'minus', b, tens.top + 0.3, { big: 1.25 });
+  const ones = count(aOnes).map((box) => kit.thing(ONE, box));
 
-  // "18 - 6. Have a think.": 18 in blue, counted on from the tray; the six to be taken stand apart on leaning lilac cards, counted from one.
-  let filling = WHEN.fill;
-  const fill = () => { const t = filling; filling += kit.FILL; return t; };
+  // "18 - 6. Have a think.": 18 in blue, and the six to be taken struck out in purple and counted from one.
   step(SAY.think(a, b), LENGTH.think, {
     show: [
-      ...kit.furniture({ shelf }), ...written.think,
-      ...count(tensLeft).flatMap((t) => kit.tray(tens, t, t, FIRST, { fill: fill() })),
-      ...count(bTens).flatMap((t) => kit.tray(tens, tensLeft + t, t, SECOND, { fill: fill(), lean: true })),
-      ...count(onesLeft).flatMap((i) => kit.card(ones, i, aTens * 10 + i, FIRST)),
-      ...count(bOnes).flatMap((i) => kit.card(ones, onesLeft + i, bTens * 10 + i, SECOND, { lean: true })),
-      ...count(aOnes).flatMap((i) => kit.thing(ONE, ones, i)),
+      kit.cover, rack, ...kit.written.first(a), ...kit.written.second('minus', b),
+      ...count(tensLeft).map((t) => kit.tray(t, t, FIRST)),
+      ...count(bTens).map((t) => kit.tray(tensLeft + t, t, SECOND)),
+      ...count(bTens).map((t) => kit.trayCross(tensLeft + t)),
+      ...ones,
+      ...count(onesLeft).map((i) => kit.lit(i, i, FIRST)),
+      ...count(bOnes).map((i) => kit.lit(onesLeft + i, i, SECOND)),
+      ...count(bOnes).map((i) => kit.cross(ONE, onesLeft + i)),
     ],
+    // One ten alone is small and up on the rack: ringed, so it is not missed. (Three in a row are seen, and a ring round one would hide its neighbours.)
+    ...(aTens === 1 && tensLeft === 1 ? { highlight: kit.tray(1, 1, FIRST) } : {}),
   });
 
-  // "18 minus 6 is 12.": they jump into the basket, the one nearest it first, and what is left is green and counted.
-  let jumps = 0;
-  const when = () => JUMP.first + JUMP.next * jumps++;
-  const traysAway = count(bTens).reverse().map((t) => kit.trayGoing(tens, tensLeft + t, t, SECOND, when()));
-  const onesAway = bOnes
-    ? kit.going(ONE, ones, count(bOnes).reverse().map((i) => onesLeft + i), { first: when(), next: JUMP.next })
-    : { ids: [], lands: [] };
-  const lands = [...traysAway.flatMap((gone) => gone.lands), ...onesAway.lands];
-  const answer = Math.max(WHEN.answer, Math.max(...lands) + WHEN.after);
-  let hops = 0;
-  const hopAt = () => answer + WHEN.hop + WHEN.wave * hops++;
+  // "18 minus 6 is 12.": they have gone, and what is left is green and counted.
   step(SAY.is(a, b), LENGTH.is, {
     show: [
-      ...kit.furniture({ shelf, drops: lands }), ...written.is(answer),
-      ...count(tensLeft).flatMap((t) => kit.tray(tens, t, t, ANSWER, { hopAt: hopAt() })),
-      ...traysAway.flatMap((gone) => gone.ids),
-      ...count(onesLeft).flatMap((i) => kit.card(ones, i, tensLeft * 10 + i, ANSWER)),
-      ...count(onesLeft).flatMap((i) => kit.hopping(ONE, ones, i, hopAt())),
-      ...onesAway.ids,
+      kit.cover, rack, ...kit.written.first(a), ...kit.written.second('minus', b), ...kit.written.answer(a - b),
+      ...count(tensLeft).map((t) => kit.tray(t, t, ANSWER)),
+      ...ones.slice(0, onesLeft),
+      ...count(onesLeft).map((i) => kit.lit(i, i, ANSWER)),
     ],
   });
 }
@@ -151,18 +119,19 @@ const placed = kit.placed(LESSON, steps);
 const lesson = {
   id: LESSON,
   template: 'count',
-  stage: STAGE,
+  stage: 'numberland',
   notes:
-    'Taking away from numbers above ten, with real things on a table of light wood in a room of one colour (tools/lib/sums.js). "Hello kids!" first, with TAKE AWAY, a minus sign and the Hindi word over the table, and a tray of ten and three balls standing on it. ' +
-    'Then three sums of two steps each (15 - 5, 18 - 6, 30 - 10). A number is tens and ones, as in the counting lessons: a ten is a coral tray of ten balls on the open shelf along the back of the table, a one is a tennis ball on the table under it. ' +
-    '"18 - 6. Have a think." shows 18 as things in blue, counted on from the tray (it fills ball by ball, says 10, then 11, 12); the six to be taken stand apart on lilac cards that lean towards the basket, counted from one; "18 - 6 =" is written over them, with a pale question-mark tile where the answer will be. Nothing is struck out. ' +
-    '"18 minus 6 is 12." has the six jump into the open basket at the right end of the table, one after another, and lie there; what is left is green and counted; 12 is written in green where the tile was, and what is left hops. ' +
-    '30 - 10 takes a whole ten. It has no ones, so there is no shelf: its three trays stand on the table itself and the sum is written bigger over them; the third tray leans towards the basket, and it is the tray that jumps into it. None of the sums borrows. ' +
+    'Taking away from numbers above ten, on the counting board in number land. "Hello kids!" first, with TAKE AWAY, a minus sign and the Hindi word on the left. ' +
+    'Then three sums of two steps each (15 - 5, 18 - 6, 30 - 10). A number is tens and ones, as in the counting lessons: a ten is a tray of ten balls on the rack over the board, a one is a tennis ball in a box. ' +
+    '"18 - 6. Have a think." shows 18 as things in blue (a blue tray, boxes lit blue), strikes the six to be taken out with a red cross, lights their boxes purple and counts them from one, and writes "18" and "- 6" on the left, tens under tens and ones under ones. The answer is not there yet: this is the thinking time. ' +
+    '"18 minus 6 is 12." shows them gone: what is left is green and counted (the tray says 10, the boxes one and two), the line is drawn under the sum and "= 12" written in green. ' +
+    '30 - 10 takes a whole ten, and it is the third tray that is struck out. None of the sums borrows. ' +
     'It follows adding bigger numbers (math-ukg-add-double) and is the last of the four sum lessons. ' +
     'Words and layout both come from tools/build/subdouble.js and tools/lib/sums.js: change them there.',
+  // No budget of its own: eight tennis balls, counted twice over for the sun shadows, are inside the standard one.
   objects: placed,
   steps,
 };
 
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${await writeStage()}; ${path.relative(ROOT, file)}: ${placed.length} objects, ${steps.length} steps`);
+console.log(`${path.relative(ROOT, file)}: ${placed.length} objects, ${steps.length} steps`);

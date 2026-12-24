@@ -1,184 +1,292 @@
 #!/usr/bin/env node
 /**
- * Lay the sports and games lesson out as a little play on a plain page.
+ * Lay the "sports equipment" lesson out on the playing ground.
  *
- *   node tools/build/sports.js    writes app/stages/khelmanch.json
- *                                 and app/lessons/gk-lkg-sports-equipment.json
+ *   node tools/build/sports.js     rewrites app/lessons/gk-lkg-sports-equipment.json
  *
- * Two children, a girl in red and a boy in blue, on one low strip of green
- * close to the child, on one soft blue page with nothing else on it. For each
- * of six games there are two steps. "This is a bat.": the thing alone and
- * big, turning a little, with its name; a child runs up and takes it. "Cricket
- * is played with a bat and a ball.": the two play the game, side to side
- * across the picture, each thing coming into play at its own word. The play is
- * app/src/builders/khelnatak.js.
+ * The place is app/stages/sportsground.json: a maidan of mown grass with a
+ * pitch of pale rolled earth down the middle, trees, a pavilion and benches.
+ * "Hello kids!", then for each of six games ONE thing alone on the pitch
+ * with its name over it ("This is a bat."), and after it the other thing of
+ * the game comes up beside it, under the name of the game ("Cricket is
+ * played with a bat and a ball."): CRICKET, BADMINTON, HOCKEY, TENNIS. The
+ * first thing does not move between the two steps. Football and
+ * basketball name the goal and the hoop instead, because that is what their
+ * sentences are about, and a real goal and a real hoop stand on the ground
+ * for them.
  *
- * When each word is said is different in each language's clip: `cues` below is
- * read off the loudness of the clips themselves. If a clip is recorded again,
- * measure it again.
+ * Everything is shown far larger than life and stood on end: a racket lying
+ * on the grass four metres off is a line, and a shuttlecock at its real size
+ * is a speck.
  *
- * The words are written HERE, in English and Hindi (`say`), and are what the
- * lesson has always said, in the same order, so the clips recorded for them
- * (gk-lkg-sports-equipment-s01.mp3 …) still belong to them. Marathi and Odia
- * come from raw/translations/.
+ * The words are written HERE, in English and Hindi (`say`); Marathi and Odia
+ * come from raw/translations/. Every sentence after the greeting is the one
+ * the lesson always had, in the same order, so only the greeting is recorded
+ * again.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { lessonText } from '../lib/score.js';
+import { SPORT_COLOURS, groundPlan } from '../../app/src/builders/sports-plan.js';
+import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
+import { lawnKit } from '../lib/lawn.js';
+import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 const LESSON = 'gk-lkg-sports-equipment';
-const STAGE = 'khelmanch';
+const plan = groundPlan();
 
-const font = await loadFont();
-const tables = await loadTables();
+/** Every word hung in the air. A thing and its game are written in one colour. */
+const WORDS = {
+  sports: { word: 'SPORTS', hindi: 'खेल', color: SPORT_COLOURS.title, style: 'name' },
+  bat: { word: 'BAT', hindi: 'बल्ला', color: SPORT_COLOURS.cricket, style: 'name' },
+  cricket: { word: 'CRICKET', hindi: 'क्रिकेट', color: SPORT_COLOURS.cricket, style: 'name' },
+  football: { word: 'FOOTBALL', hindi: 'फ़ुटबॉल', color: SPORT_COLOURS.football, style: 'name' },
+  goal: { word: 'GOAL', hindi: 'गोल', color: SPORT_COLOURS.football, style: 'far' },
+  racket: { word: 'RACKET', hindi: 'रैकेट', color: SPORT_COLOURS.badminton, style: 'name' },
+  badminton: { word: 'BADMINTON', hindi: 'बैडमिंटन', color: SPORT_COLOURS.badminton, style: 'name' },
+  stick: { word: 'HOCKEY STICK', hindi: 'हॉकी स्टिक', color: SPORT_COLOURS.hockey, style: 'name' },
+  hockey: { word: 'HOCKEY', hindi: 'हॉकी', color: SPORT_COLOURS.hockey, style: 'name' },
+  basketball: { word: 'BASKETBALL', hindi: 'बास्केटबॉल', color: SPORT_COLOURS.basketball, style: 'name' },
+  hoop: { word: 'HOOP', hindi: 'बास्केट', color: SPORT_COLOURS.basketball, style: 'far' },
+  tennisRacket: { word: 'RACKET', hindi: 'रैकेट', color: SPORT_COLOURS.tennis, style: 'name' },
+  tennis: { word: 'TENNIS', hindi: 'टेनिस', color: SPORT_COLOURS.tennis, style: 'name' },
+};
 
-/** The strip of green: its top 0.28 m up, its middle 2.65 m in front of the child, so the feet on it are above a teacher's bar of words. */
-const STAND = { y: 0.28, z: -2.65 };
-const PAGE = '#a9d8f5', GLOW = '#d6eefc';
-
-const INK = { title: '#6a2c91', cricket: '#d42027', football: '#1b3f9c', badminton: '#7a22cf', hockey: '#0b7d6c', basketball: '#e2560a', tennis: '#c43a10' };
+/** A ball turns right round, slowly; a thing with a flat face (a racket, a bat) rocks to each side, so its face never leaves the child. */
+const SPIN = { period: 16 };
+const ROCK = { period: 10, swing: 32 };
 
 /**
- * The steps: what is done, the word (a slash is a space), its Hindi, its colour,
- * what is said, and the seconds its words are said in each language: first the
- * one the written word comes at, then the ones the play acts at.
+ * The things, and how tall each stands on the pitch (`tall`, in metres).
+ * A bat is 1.9 m here and 0.9 m in the hand: everything is about twice
+ * life size, and the small balls and the shuttlecock about seven times,
+ * or they could not be seen from where the child stands.
+ *
+ * `lies` is for a thing that lies flat in its file (a racket, a stick): it
+ * is tipped up on end by that many degrees, and `tall` is then its length.
+ * `face` turns a thing about the upright.
  */
-const STEPS = [
+const THINGS = {
+  bat: { model: 'realcricketbat', tall: 1.9, turn: ROCK },
+  cricketBall: { model: 'realcricketball', tall: 0.5, turn: SPIN },
+  wicket: { model: 'realwicket', tall: 1.45 },
+  football: { model: 'realsoccerball', tall: 0.95, turn: SPIN },
+  goal: { model: 'realgoalpost', tall: 2.6, face: 90 },
+  racket: { model: 'realbadminton', tall: 1.9, lies: -90, turn: ROCK },
+  shuttle: { model: 'realshuttle', tall: 0.65, turn: SPIN },
+  stick: { model: 'realhockeystick', tall: 1.9, lies: -90, turn: ROCK },
+  hockeyBall: { model: 'realhockeyball', tall: 0.5, turn: SPIN },
+  basketball: { model: 'realbasketball', tall: 0.95, turn: SPIN },
+  hoop: { model: 'realhoopstand', tall: 3.0 },
+  tennisRacket: { model: 'realracket', tall: 1.9, lies: -90, turn: ROCK },
+  tennisBall: { model: 'realtennisball', tall: 0.5, turn: SPIN },
+};
+
+/** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
+const LENGTH = { hello: 11000, thing: 6000, game: 8500, national: 9000 };
+
+/** The checker counts everything placed, twice over for the sun shadows; a step shows three things at most. */
+const BUDGET = {
+  triangles: 330000,
+  drawCalls: 170,
+  distinctProps: 6,
+  why:
+    'The checker counts everything the lesson places at once, and twice over because the ground has sun shadows; a step shows two or three of the things. ' +
+    'The bats, balls and rackets are scans of real ones, 6,000 to 9,000 triangles each. ' +
+    'Six models stand round the ground (mango tree, big old tree, fence, bench, pavilion and the far trees) where a place is allowed four: a playing ground with nothing round it is a field.',
+};
+
+const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
+const font = await loadFont();
+const tables = await loadTables();
+const { label, title, ids, strip } = lawnKit({ library, font, plan, words: WORDS, things: {} });
+
+/**
+ * One thing stood on the pitch at `spot` ({ x, z }), `tall` metres high. The
+ * object carries `top` for the label that hangs over it; `strip()` takes
+ * that off again before the lesson is written.
+ */
+function stood(id, name, spot, more = {}) {
+  const what = THINGS[name];
+  const size = library[what.model];
+  if (!size) throw new Error(`${what.model} is not in the library`);
+  const grown = Math.round((what.tall / (what.lies ? size.depth : size.height)) * 100) / 100;
+  // A thing tipped up on end turns about the middle of its length, so it is lifted by half of it.
+  const foot = what.lies ? (size.depth * grown) / 2 : 0;
+  return {
+    id, model: what.model,
+    position: at(spot.x, foot, spot.z),
+    rotation: `${what.lies ?? 0} ${what.face ?? 0} 0`,
+    scale: at(grown, grown, grown),
+    arrive: 'pop',
+    turn: what.turn,
+    top: what.tall,
+    ...more,
+  };
+}
+
+/**
+ * A name of two words ("HOCKEY STICK"): the letters have no space among
+ * them, so the two words are two sets of letters side by side on one line,
+ * with the Hindi card under both.
+ */
+function twoWords(id, which, over) {
+  const word = WORDS[which];
+  const style = plan.word[word.style];
+  const parts = word.word.split(' ');
+  const wide = (text) => 1 / letterHeight(font, text, Infinity, 1);
+  const GAP = 0.45;
+  const perMetre = parts.reduce((sum, text) => sum + wide(text), 0) + GAP * (parts.length - 1);
+  const height = Math.min(style.letters, Math.floor((style.widest / perMetre) * 100) / 100);
+  const [x, , z] = over.position.split(' ').map(Number);
+  const cardFoot = over.top + style.gap;
+  let left = x - (perMetre * height) / 2;
+  const letters = parts.map((text, i) => {
+    const width = wide(text) * height;
+    const middle = left + width / 2;
+    left += width + GAP * height;
+    return {
+      id: `word${id}${i + 1}`, build: 'letter3d', contact: false, castShadow: false,
+      params: { char: text, height, depth: Math.round(height * 30) / 100, drop: 3, color: word.color, float: true, shadow: false, spacing: SPACING },
+      position: at(middle, cardFoot + style.card + style.lift, z - style.back),
+    };
+  });
+  return [
+    ...letters,
+    {
+      id: `hindi${id}`, build: 'glyph', contact: false, castShadow: false,
+      params: { char: word.hindi, height: style.card, card: '#fff3b0' },
+      position: at(x, cardFoot, z - style.back),
+      arrive: 'pop',
+    },
+  ];
+}
+
+/** A word hung over the middle of two things, at the height of the taller. */
+const over = (x, z, top) => ({ position: at(x, 0, z), top });
+
+const { alone, beside } = plan;
+
+// "Hello kids!": the title, and four of the things in a row across the pitch.
+const heading = title('Title', { words: ['sports'], hindi: 'खेल' });
+const hello = [
+  stood('helloBat', 'bat', { x: -1.55, z: -4.3 }, { turn: undefined }),
+  stood('helloFootball', 'football', { x: -0.5, z: -3.7 }, { turn: undefined }),
+  stood('helloBasketball', 'basketball', { x: 0.55, z: -3.7 }, { turn: undefined }),
+  stood('helloRacket', 'tennisRacket', { x: 1.55, z: -4.3 }, { turn: undefined }),
+];
+
+// Cricket: the bat alone; then the ball comes up beside it, and the stumps behind.
+const bat = stood('bat', 'bat', alone);
+const cricketBall = stood('cricketBall', 'cricketBall', beside);
+const wicket = stood('wicket', 'wicket', { x: -0.75, z: -5.2 });
+
+// Football: the ball alone; then the goal comes up behind it.
+const football = stood('football', 'football', alone);
+const goal = stood('goal', 'goal', { x: 0, z: -6.6 });
+
+// Badminton: the racket alone; then the shuttlecock comes up beside it.
+const racket = stood('racket', 'racket', alone);
+const shuttle = stood('shuttle', 'shuttle', beside);
+
+// Hockey: the stick alone; then the ball comes up beside it.
+const stick = stood('stick', 'stick', alone);
+const hockeyBall = stood('hockeyBall', 'hockeyBall', beside);
+
+// Basketball: the ball alone; then the hoop comes up behind it.
+const basketball = stood('basketball', 'basketball', alone);
+const hoop = stood('hoop', 'hoop', { x: 0.95, z: -5.6 });
+
+// Tennis: the racket alone; then the ball comes up beside it.
+const tennisRacket = stood('tennisRacket', 'tennisRacket', alone);
+const tennisBall = stood('tennisBall', 'tennisBall', beside);
+
+/**
+ * A ball is low, and a word hung just over it would have the far trees
+ * behind its letters: it hangs higher, where the sky is behind them.
+ */
+const raised = (ball) => ({ ...ball, top: 1.5 });
+
+/** The name of a game hangs over the middle of its two things, at the height of the taller. */
+const between = (a, b) => over(beside.x / 2, alone.z, Math.max(a.top, b.top));
+
+/**
+ * The six games in the order the lesson says them: the one thing and its
+ * word, then what comes up beside it and the word for the two together. The
+ * first thing does not move between the two steps.
+ */
+const GAMES = [
   {
-    act: 'hello', word: 'GAMES', hindi: 'खेल', ink: INK.title, length: 11000,
-    say: { en: 'Hello kids! Playing games keeps us fit. Every game has its own equipment.', hi: 'नमस्ते बच्चो! खेलना सेहत के लिए अच्छा है। हर खेल का अपना सामान होता है।' },
-    // games · fit · its own equipment
-    cues: { en: [1.7, 2.4, 4.1], hi: [1.8, 2.15, 4.6], mr: [1.85, 2.9, 5.9], or: [2.45, 3.1, 6.2] },
+    one: [bat], oneWord: label('Bat', 'bat', bat),
+    all: [bat, cricketBall, wicket], allWord: label('Cricket', 'cricket', between(bat, cricketBall)),
+    is: { en: 'This is a bat.', hi: 'यह बल्ला है।' },
+    played: { en: 'Cricket is played with a bat and a ball.', hi: 'क्रिकेट बल्ले और गेंद से खेलते हैं।' },
   },
   {
-    act: 'thing:bat:red', word: 'BAT', hindi: 'बल्ला', ink: INK.cricket, length: 6000,
-    say: { en: 'This is a bat.', hi: 'यह बल्ला है।' },
-    cues: { en: [0.8], hi: [0.5], mr: [0.5], or: [0.8] },
+    one: [football], oneWord: label('Football', 'football', raised(football)),
+    all: [goal, football], allWord: label('Goal', 'goal', goal),
+    is: { en: 'This is a football.', hi: 'यह फ़ुटबॉल है।' },
+    played: { en: 'In football we kick the ball into the goal.', hi: 'फ़ुटबॉल को पैर से मारकर गोल में डालते हैं।' },
   },
   {
-    act: 'cricket', word: 'CRICKET', hindi: 'क्रिकेट', ink: INK.cricket, length: 8500,
-    say: { en: 'Cricket is played with a bat and a ball.', hi: 'क्रिकेट बल्ले और गेंद से खेलते हैं।' },
-    // cricket · a bat · a ball
-    cues: { en: [0.45, 1.65, 2.5], hi: [0.3, 1.3, 1.75], mr: [0.3, 1.4, 1.95], or: [0.3, 1.1, 1.75] },
+    one: [racket], oneWord: label('Racket', 'racket', racket),
+    all: [racket, shuttle], allWord: label('Badminton', 'badminton', between(racket, shuttle)),
+    is: { en: 'This is a racket.', hi: 'यह रैकेट है।' },
+    played: { en: 'Badminton is played with a racket and a shuttlecock.', hi: 'बैडमिंटन रैकेट और शटलकॉक से खेलते हैं।' },
   },
   {
-    act: 'thing:football:red', word: 'FOOTBALL', hindi: 'फ़ुटबॉल', ink: INK.football, length: 6000,
-    say: { en: 'This is a football.', hi: 'यह फ़ुटबॉल है।' },
-    cues: { en: [0.8], hi: [0.5], mr: [0.5], or: [0.8] },
+    one: [stick], oneWord: twoWords('Stick', 'stick', stick),
+    all: [stick, hockeyBall], allWord: label('Hockey', 'hockey', between(stick, hockeyBall)),
+    is: { en: 'This is a hockey stick.', hi: 'यह हॉकी स्टिक है।' },
+    played: { en: 'Hockey is played with a stick and a ball. Hockey is our national game.', hi: 'हॉकी स्टिक और गेंद से खेलते हैं। हॉकी हमारा राष्ट्रीय खेल है।' },
+    length: LENGTH.national,
   },
   {
-    act: 'football', word: 'FOOTBALL', hindi: 'फ़ुटबॉल', ink: INK.football, length: 8500,
-    say: { en: 'In football we kick the ball into the goal.', hi: 'फ़ुटबॉल को पैर से मारकर गोल में डालते हैं।' },
-    // football · kick · goal
-    cues: { en: [0.45, 1.8, 2.75], hi: [0.3, 1.5, 2.45], mr: [0.3, 2.5, 3.45], or: [0.35, 2.1, 3.0] },
+    one: [basketball], oneWord: label('Basketball', 'basketball', raised(basketball)),
+    all: [hoop, basketball], allWord: label('Hoop', 'hoop', hoop),
+    is: { en: 'This is a basketball.', hi: 'यह बास्केटबॉल है।' },
+    played: { en: 'In basketball we throw the ball up into the hoop.', hi: 'बास्केटबॉल को ऊपर बास्केट में डालते हैं।' },
   },
   {
-    act: 'thing:racket:blue', word: 'RACKET', hindi: 'रैकेट', ink: INK.badminton, length: 6000,
-    say: { en: 'This is a racket.', hi: 'यह रैकेट है।' },
-    cues: { en: [0.75], hi: [0.5], mr: [0.5], or: [0.8] },
-  },
-  {
-    act: 'badminton', word: 'BADMINTON', hindi: 'बैडमिंटन', ink: INK.badminton, length: 8500,
-    say: { en: 'Badminton is played with a racket and a shuttlecock.', hi: 'बैडमिंटन रैकेट और शटलकॉक से खेलते हैं।' },
-    // badminton · a racket · a shuttlecock
-    cues: { en: [0.4, 1.7, 2.6], hi: [0.3, 1.0, 1.95], mr: [0.25, 1.5, 2.35], or: [0.35, 1.05, 2.3] },
-  },
-  {
-    act: 'thing:stick:red', word: 'HOCKEY/STICK', hindi: 'हॉकी स्टिक', ink: INK.hockey, length: 6000,
-    say: { en: 'This is a hockey stick.', hi: 'यह हॉकी स्टिक है।' },
-    cues: { en: [0.8], hi: [0.5], mr: [0.5], or: [0.8] },
-  },
-  {
-    act: 'hockey', word: 'HOCKEY', hindi: 'हॉकी', ink: INK.hockey, length: 9000,
-    say: { en: 'Hockey is played with a stick and a ball. Hockey is our national game.', hi: 'हॉकी स्टिक और गेंद से खेलते हैं। हॉकी हमारा राष्ट्रीय खेल है।' },
-    // hockey · a stick · a ball · Hockey is … · national game
-    cues: { en: [0.45, 1.45, 2.25, 3.35, 4.3], hi: [0.3, 0.5, 1.1, 3.0, 3.7], mr: [0.25, 0.5, 1.6, 3.35, 4.6], or: [0.35, 0.6, 1.4, 3.15, 3.8] },
-  },
-  {
-    act: 'thing:basketball:red', word: 'BASKETBALL', hindi: 'बास्केटबॉल', ink: INK.basketball, length: 6000,
-    say: { en: 'This is a basketball.', hi: 'यह बास्केटबॉल है।' },
-    cues: { en: [0.75], hi: [0.5], mr: [0.5], or: [0.8] },
-  },
-  {
-    act: 'basketball', word: 'BASKETBALL', hindi: 'बास्केटबॉल', ink: INK.basketball, length: 8500,
-    say: { en: 'In basketball we throw the ball up into the hoop.', hi: 'बास्केटबॉल को ऊपर बास्केट में डालते हैं।' },
-    // basketball · throw … up · the hoop
-    cues: { en: [0.45, 1.9, 2.85], hi: [0.3, 1.2, 2.1], mr: [0.25, 2.1, 3.0], or: [0.35, 2.1, 3.25] },
-  },
-  {
-    act: 'thing:tennis:blue', word: 'RACKET', hindi: 'रैकेट', ink: INK.tennis, length: 6000,
-    say: { en: 'This is a racket.', hi: 'यह रैकेट है।' },
-    cues: { en: [0.75], hi: [0.5], mr: [0.5], or: [0.8] },
-  },
-  {
-    act: 'tennis', word: 'TENNIS', hindi: 'टेनिस', ink: INK.tennis, length: 8500,
-    say: { en: 'Tennis is played with a racket and a ball.', hi: 'टेनिस रैकेट और गेंद से खेलते हैं।' },
-    // tennis · a racket · a ball
-    cues: { en: [0.45, 1.6, 2.5], hi: [0.3, 0.65, 1.3], mr: [0.2, 0.6, 1.65], or: [0.3, 0.9, 1.75] },
+    one: [tennisRacket], oneWord: label('TennisRacket', 'tennisRacket', tennisRacket),
+    all: [tennisRacket, tennisBall], allWord: label('Tennis', 'tennis', between(tennisRacket, tennisBall)),
+    is: { en: 'This is a racket.', hi: 'यह रैकेट है।' },
+    played: { en: 'Tennis is played with a racket and a ball.', hi: 'टेनिस रैकेट और गेंद से खेलते हैं।' },
   },
 ];
 
-/** How wide a word is for each metre its letters are tall. */
-const wide = (text) => Math.round(1000 / letterHeight(font, text, Infinity, 1)) / 1000;
-const widths = (word) => `${word} ${word.split('/').map(wide).join('/')}`;
-const cues = ['en', 'hi', 'mr', 'or'].map((lang) => `${lang}:${STEPS.map((s) => s.cues[lang].join(' ')).join('|')}`).join(';');
-
-/* ----------------------------------------------------------- the place -- */
-
-const stage = {
-  id: STAGE,
-  _comment:
-    'The page the games are played on (खेल मंच): one soft blue all round, overhead and underfoot, and nothing in it. The lesson stands one low strip of green in front of the child with a pale round of light behind it, ' +
-    'and two children play six games there (app/src/builders/khelnatak.js). WRITTEN BY tools/build/sports.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.38, _comment: 'Low: it is kept for a little shine on the letters, the balls and the cup; a bright sky washes the colours out.' },
-  sun: { position: '-4 8 6.5', color: '#fff4e2', intensity: 1.3, _comment: 'To the child\'s left, in front of the green and above it: faces are in the light, and each body throws a short shadow back and to the right on the grass. A ball in the air has its shadow under it.' },
-  light: { sky: '#ffffff', ground: '#e2efdc', intensity: 0.66 },
-  shadows: true,
-  shadow: { extent: 7, mapSize: 2048, centre: '0 0 -2.6', contact: 0.3, contactLift: 0.012 },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#3a6a8a', strength: 0 } },
-  ],
-};
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
-
-/* ---------------------------------------------------------- the lesson -- */
-
 const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null);
+const old = JSON.parse(await fs.readFile(file, 'utf8'));
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-const play = {
-  id: 'khelPlay', build: 'khelnatak', contact: false,
-  params: {
-    acts: STEPS.map((s) => s.act).join(' '),
-    words: STEPS.map((s) => widths(s.word)).join('|'),
-    hindi: STEPS.map((s) => s.hindi).join('|'),
-    inks: STEPS.map((s) => s.ink).join(' '),
-    cues,
-    stand: STAND.y, page: PAGE, glow: GLOW,
-  },
-  position: at(0, STAND.y, STAND.z),
-};
-for (const s of STEPS) step(s.say, s.length, { show: [play.id] });
+const placed = new Map();
+const keep = (list) => { for (const one of list) placed.set(one.id, one); return ids(list); };
 
+step(
+  { en: 'Hello kids! Playing games keeps us fit. Every game has its own equipment.', hi: 'नमस्ते बच्चो! खेलना सेहत के लिए अच्छा है। हर खेल का अपना सामान होता है।' },
+  LENGTH.hello,
+  { show: keep([...heading, ...hello]) },
+);
+for (const game of GAMES) {
+  step(game.is, LENGTH.thing, { show: keep([...game.oneWord, ...game.one]) });
+  step(game.played, game.length ?? LENGTH.game, { show: keep([...game.allWord, ...game.all]) });
+}
+
+const objects = strip([...placed.values()]);
 const lesson = {
-  id: LESSON,
+  id: old.id,
   template: 'identify',
-  stage: STAGE,
+  stage: 'sportsground',
   notes:
-    'Sports and games as a little play on a plain page (app/src/builders/khelnatak.js): a girl in red and a boy in blue on one low strip of green close to the child. They run in, wave and do two star jumps, and the six things peep up in a row. ' +
-    'Then for each game the thing alone and big with its name (a bat, a football, a light badminton racket, a hockey stick, a basketball, a sturdier tennis racket with the light one pale beside it at first), which a child runs up to and takes; ' +
-    'and then the game itself, side to side across the picture, each thing at its own word: the ball is bowled and hit away; kicked past the keeper into the net; a shuttlecock goes to and fro over the net; a ball is dribbled into a low goal, and at "our national game" the two hold their sticks high and a golden cup comes up between them; ' +
-    'the ball is bounced, thrown up and drops through the hoop; a tennis ball goes over a low net with one bounce on each side. When each word is said, in each language, is `cues`. ' +
-    'The words said are what the lesson has always said, so the clips are the old ones. Words, times and layout come from tools/build/sports.js: change them there.',
-  objects: [play],
+    'The things six games are played with, on a playing ground with a pitch of pale earth down the middle. "Hello kids!" first, with a bat, two balls and a racket on the pitch. ' +
+    'Then for each game one thing alone with its name over it in solid letters and in Hindi, and after it the things of the game together under the name of the game ' +
+    '(BAT and CRICKET, RACKET and BADMINTON, HOCKEY STICK and HOCKEY, RACKET and TENNIS); football and basketball name the GOAL and the HOOP, which stand on the ground for them. ' +
+    'Everything is far larger than life and stood on end, to be seen. Words and layout both come from tools/build/sports.js: change them there.',
+  budget: BUDGET,
+  objects,
   steps,
 };
-await fs.writeFile(file, lessonText(lesson));
-console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); ${path.relative(ROOT, stageFile(STAGE))}`);
+await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);

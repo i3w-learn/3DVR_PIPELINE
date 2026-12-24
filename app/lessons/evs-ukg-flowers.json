@@ -1,313 +1,208 @@
 {
   "id": "evs-ukg-flowers",
   "template": "identify",
-  "stage": "phoolbagh",
-  "notes": "The names of six flowers, on a plain page of one pale colour with one thing on it: a raised bed of earth that curves round the child, a metre and a half from them, with a small round pond set into it. Six plants, made by hand as a picture book draws them (the `baghflower` builder), stand in the bed from the first step to the last, left to right in the order they are named: rose, sunflower, marigold, lotus (in the pond), hibiscus, jasmine. \"Hello kids! Flowers bloom on plants…\" first: the six come up as small plants in bud, and a butterfly goes from bud to bud; each bud it comes to swells and shows its colour. Then one flower at a time: its stem rises, its leaves unfold and its bud opens petal by petal, BIG: it fills a little over half the picture, its head as high as the child's eyes. Its name comes up as it is said, in solid letters with its Hindi on a card under it, always in the same place: beside the flower's head, on the side towards the middle of the page, on one line of the page. Nothing is drawn round it: the flower being named is big and in full colour, and the other plants are small and pale. A flower that has been named stays, smaller, so the bed fills. What the voice says is seen: the rose's thorns swell one after another with a soft light on each, and thick soft ribbons of scent curl up from it; the sunflower opens facing the child, then a round friendly sun comes out high to one side and climbs and the sunflower's face turns to it; a garland of marigolds is strung flower by flower; the lotus comes up high out of the water, rings spread round it, and as it is called our national flower it stands a little higher in a warm light and the flag of India comes up beside it; the hibiscus swells twice as its deep red is named and a second one opens; the jasmine's little white stars open one after another and their scent rises. The last step is the whole bed in bloom in full colour, every head clear of the others and the tall ones behind, with the butterfly visiting each flower in turn. Every step keeps the sentence it has always had. Words, layout and the place all come from tools/build/flowers.js: change them there.",
+  "stage": "gardenstand",
+  "notes": "Flowers, in the flower garden, on a low platform of pale wood. \"Hello kids!\" first, over all six flowers in a row. Then ONE flower at a time, alone on the platform: a rose, a sunflower, a marigold, a lotus, a hibiscus and jasmine, each growing in a clay pot, far bigger than life, with its name over it in solid letters and in Hindi. The lotus floats in a wide clay bowl of water (\"The lotus grows in water\"). The last step is the row again: \"Flowers look best on the plant.\" Every flower is a real model; the marigold (realgenda) is built by tools/build/marigold.py and takes the place of a drawn stand-in. Steps 2 to 8 keep the old sentences word for word; step 1 is the old first line with \"Hello kids!\" before it. Words and layout both come from tools/build/flowers.js: change them there.",
+  "budget": {
+    "triangles": 450000,
+    "drawCalls": 190,
+    "distinctProps": 9,
+    "why": "Each of the six flowers is placed twice, once alone on the platform and once in the row of the first and last steps, with its pot; a step shows one flower or the row, never both, so what is drawn at one time is about half of what is placed. The checker counts everything placed at once, and twice over because the garden has sun shadows, and a flower is many petals (the jasmine alone is 24,000 triangles). Nine models stand in the garden (wooden platform, sunflowers, daisies, yellow flowers, park bench, mango tree, far mango tree, boulder, fern, lotus, bulrush, fence) where a place is allowed four: it is the garden of the insects lesson with a low platform in place of the stump, and a garden with four things in it is a lawn."
+  },
   "objects": [
     {
-      "id": "rose",
-      "build": "baghflower",
+      "id": "rowRosePot",
+      "model": "realgamla",
+      "position": "-1.2 0.24 -3.3",
+      "scale": "1.364 1.364 1.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowRoseSoil",
+      "build": "soiltop",
       "contact": false,
       "castShadow": false,
       "params": {
-        "kind": "rose",
-        "size": 1,
-        "step": 2,
-        "last": 8,
-        "page": "#cfe6f7",
-        "early": 1.2,
-        "wait": 0.85,
-        "rest": 0.6,
-        "finale": 0.8,
-        "comes": 1.5,
-        "wave": 3.7,
-        "fact": 2.7,
-        "scent": 5,
-        "scentSize": 0.75,
-        "scentEdge": "#f48fb1",
-        "scentCore": "#ffe3ee"
+        "radius": 0.176,
+        "seed": 10
       },
-      "position": "-0.871 0.636 -1.142",
-      "rotation": "0 33 0"
+      "position": "-1.2 0.588 -3.3",
+      "arrive": "pop"
     },
     {
-      "id": "sunflower",
-      "build": "baghflower",
+      "id": "rowRose",
+      "model": "realrose",
+      "contact": false,
+      "position": "-1.2 0.595 -3.3",
+      "scale": "2.112 2.112 2.112",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowSunflowerPot",
+      "model": "realgamla",
+      "position": "-0.6 0.24 -3.3",
+      "scale": "1.364 1.364 1.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowSunflowerSoil",
+      "build": "soiltop",
       "contact": false,
       "castShadow": false,
       "params": {
-        "kind": "sunflower",
-        "size": 0.88,
-        "step": 3,
-        "last": 8,
-        "page": "#cfe6f7",
-        "early": 1.2,
-        "wait": 0.85,
-        "rest": 0.52,
-        "finale": 1,
-        "comes": 1.75,
-        "wave": 4.52,
-        "fact": 2.6,
-        "sun": "-0.501 1.424 0.027",
-        "sunRise": "0.14 0.22",
-        "sunFrom": 2.9,
-        "sunOver": 3.4
+        "radius": 0.176,
+        "seed": 15
       },
-      "position": "-0.588 0.636 -1.416",
-      "rotation": "0 20 0"
+      "position": "-0.6 0.588 -3.3",
+      "arrive": "pop"
     },
     {
-      "id": "marigold",
-      "build": "baghflower",
+      "id": "rowSunflower",
+      "model": "realsunflower",
+      "contact": false,
+      "position": "-0.6 0.595 -3.3",
+      "scale": "0.713 0.713 0.713",
+      "arrive": "pop",
+      "rotation": "0 180 0"
+    },
+    {
+      "id": "rowMarigoldPot",
+      "model": "realgamla",
+      "position": "0 0.24 -3.3",
+      "scale": "1.364 1.364 1.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowMarigoldSoil",
+      "build": "soiltop",
       "contact": false,
       "castShadow": false,
       "params": {
-        "kind": "marigold",
-        "size": 1.2,
-        "step": 4,
-        "last": 8,
-        "page": "#cfe6f7",
-        "early": 1.2,
-        "wait": 0.85,
-        "rest": 0.58,
-        "finale": 0.7,
-        "comes": 2,
-        "wave": 5.34,
-        "fact": 2.9
+        "radius": 0.176,
+        "seed": 14
       },
-      "position": "-0.222 0.636 -1.284",
-      "rotation": "0 8.5 0"
+      "position": "0 0.588 -3.3",
+      "arrive": "pop"
     },
     {
-      "id": "lotus",
-      "build": "baghflower",
+      "id": "rowMarigold",
+      "model": "realgenda",
+      "contact": false,
+      "position": "0 0.595 -3.3",
+      "scale": "2.053 2.053 2.053",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowHibiscusPot",
+      "model": "realgamla",
+      "position": "0.6 0.24 -3.3",
+      "scale": "1.364 1.364 1.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowHibiscusSoil",
+      "build": "soiltop",
       "contact": false,
       "castShadow": false,
       "params": {
-        "kind": "lotus",
-        "size": 1,
-        "step": 5,
-        "last": 8,
-        "page": "#cfe6f7",
-        "early": 1.2,
-        "wait": 0.85,
-        "rest": 0.54,
-        "finale": 0.6,
-        "comes": 2.25,
-        "wave": 6.16,
-        "fact": 2.5,
-        "fact2": 5.3
+        "radius": 0.176,
+        "seed": 14
       },
-      "position": "0.241 0.652 -1.321",
-      "rotation": "0 -9 0"
+      "position": "0.6 0.588 -3.3",
+      "arrive": "pop"
     },
     {
-      "id": "hibiscus",
-      "build": "baghflower",
+      "id": "rowHibiscus",
+      "model": "realhibiscus",
+      "contact": false,
+      "position": "0.6 0.595 -3.3",
+      "scale": "3.3 3.3 3.3",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowJasminePot",
+      "model": "realgamla",
+      "position": "1.2 0.24 -3.3",
+      "scale": "1.364 1.364 1.364",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowJasmineSoil",
+      "build": "soiltop",
       "contact": false,
       "castShadow": false,
       "params": {
-        "kind": "hibiscus",
-        "size": 1.12,
-        "step": 6,
-        "last": 8,
-        "page": "#cfe6f7",
-        "early": 1.2,
-        "wait": 0.85,
-        "rest": 0.56,
-        "finale": 0.96,
-        "comes": 2.5,
-        "wave": 6.98,
-        "fact": 2.9
+        "radius": 0.176,
+        "seed": 13
       },
-      "position": "0.602 0.636 -1.411",
-      "rotation": "0 -20.5 0"
+      "position": "1.2 0.588 -3.3",
+      "arrive": "pop"
     },
     {
-      "id": "jasmine",
-      "build": "baghflower",
+      "id": "rowJasmine",
+      "model": "realjasmine",
+      "contact": false,
+      "position": "1.2 0.595 -3.3",
+      "scale": "3.094 3.094 3.094",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowLotusBowl",
+      "model": "realclaybowl",
+      "position": "0 0.24 -2.64",
+      "scale": "1.853 1.116 1.853",
+      "arrive": "pop"
+    },
+    {
+      "id": "rowLotusWater",
+      "build": "watertop",
       "contact": false,
       "castShadow": false,
       "params": {
-        "kind": "jasmine",
-        "size": 1,
-        "step": 7,
-        "last": 8,
-        "page": "#cfe6f7",
-        "early": 1.2,
-        "wait": 0.85,
-        "rest": 0.6,
-        "finale": 0.72,
-        "comes": 2.75,
-        "wave": 7.8,
-        "fact": 2.5,
-        "scent": 4.6,
-        "scentSize": 0.75,
-        "scentEdge": "#efc862",
-        "scentCore": "#fffbe4"
+        "radius": 0.414,
+        "color": "#3f8fb5",
+        "opacity": 0.92
       },
-      "position": "0.872 0.636 -1.093",
-      "rotation": "0 -34 0"
+      "position": "0 0.432 -2.64",
+      "arrive": "pop"
     },
     {
-      "id": "wordFlowers",
+      "id": "rowLotus",
+      "model": "reallotus",
+      "contact": false,
+      "position": "0 0.425 -2.64",
+      "scale": "1.127 1.127 1.127",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordHello",
       "build": "letter3d",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "FLOWERS",
-        "height": 0.2,
-        "depth": 0.052,
-        "drop": 0,
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
         "color": "#c2185b",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0 1.907 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.907,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              1.907,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.14,
-            "at": [
-              0,
-              1.907,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.3,
-            "at": [
-              0,
-              1.907,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0,
-              1.907,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.3 -4.9"
     },
     {
-      "id": "hindiFlowers",
+      "id": "hindiHello",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "फूल",
-        "height": 0.22,
-        "card": "#fff8e2"
+        "height": 0.46,
+        "card": "#fff3b0"
       },
-      "position": "0 1.642 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.642,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.02,
-            "at": [
-              0,
-              1.642,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.26,
-            "at": [
-              0,
-              1.642,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.42,
-            "at": [
-              0,
-              1.642,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0,
-              1.642,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "butterflyHello",
-      "build": "baghflier",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "size": 0.2,
-        "path": "2 -2.3 2.5 -1.22, 3.7 -0.832 1.224 -1.081, 4.08 -0.832 1.224 -1.081, 4.52 -0.559 1.354 -1.337, 4.9 -0.559 1.354 -1.337, 5.34 -0.209 1.356 -1.198, 5.72 -0.209 1.356 -1.198, 6.16 0.233 1.324 -1.274, 6.54 0.233 1.324 -1.274, 6.98 0.536 1.335 -1.35, 7.36 0.536 1.335 -1.35, 7.8 0.802 1.26 -0.967, 8.18 0.802 1.26 -0.967, 9.52 2.6 2.7 -1.22"
-      },
-      "position": "0 0 0"
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
     },
     {
       "id": "wordRose",
@@ -316,75 +211,15 @@
       "castShadow": false,
       "params": {
         "char": "ROSE",
-        "height": 0.115,
-        "depth": 0.03,
-        "drop": 0,
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
         "color": "#d81f26",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.321 1.534 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.321,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              -0.321,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.14,
-            "at": [
-              -0.321,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.3,
-            "at": [
-              -0.321,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -0.321,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.3 -4.9"
     },
     {
       "id": "hindiRose",
@@ -393,70 +228,38 @@
       "castShadow": false,
       "params": {
         "char": "गुलाब",
-        "height": 0.15,
-        "card": "#fff8e2"
+        "height": 0.46,
+        "card": "#fff3b0"
       },
-      "position": "-0.321 1.349 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.321,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.02,
-            "at": [
-              -0.321,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.26,
-            "at": [
-              -0.321,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.42,
-            "at": [
-              -0.321,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -0.321,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "rosePot",
+      "model": "realgamla",
+      "position": "0 0.24 -2.9",
+      "scale": "2.067 2.067 2.067",
+      "arrive": "pop"
+    },
+    {
+      "id": "roseSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.267,
+        "seed": 7
+      },
+      "position": "0 0.768 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "rose",
+      "model": "realrose",
+      "contact": false,
+      "position": "0 0.778 -2.9",
+      "scale": "3.2 3.2 3.2",
+      "arrive": "pop"
     },
     {
       "id": "wordSunflower",
@@ -465,75 +268,15 @@
       "castShadow": false,
       "params": {
         "char": "SUNFLOWER",
-        "height": 0.115,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#d98e00",
-        "float": false,
+        "height": 0.46,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e8a400",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.398 1.534 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.398,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0.398,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.14,
-            "at": [
-              0.398,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.3,
-            "at": [
-              0.398,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.398,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.3 -4.9"
     },
     {
       "id": "hindiSunflower",
@@ -542,144 +285,39 @@
       "castShadow": false,
       "params": {
         "char": "सूरजमुखी",
-        "height": 0.15,
-        "card": "#fff8e2"
+        "height": 0.46,
+        "card": "#fff3b0"
       },
-      "position": "0.398 1.349 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.398,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.02,
-            "at": [
-              0.398,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.26,
-            "at": [
-              0.398,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.42,
-            "at": [
-              0.398,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.398,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
     },
     {
-      "id": "sun",
-      "build": "baghsun",
+      "id": "sunflowerPot",
+      "model": "realgamla",
+      "position": "0 0.24 -2.9",
+      "scale": "2.067 2.067 2.067",
+      "arrive": "pop"
+    },
+    {
+      "id": "sunflowerSoil",
+      "build": "soiltop",
       "contact": false,
       "castShadow": false,
       "params": {
-        "radius": 0.16,
-        "rise": "0.14 0.22",
-        "from": 2.9,
-        "over": 3.4,
-        "reach": "0.415 -0.394"
+        "radius": 0.267,
+        "seed": 12
       },
-      "position": "-1.05 2.06 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.05,
-              2.06,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.9,
-            "at": [
-              -1.05,
-              2.06,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.14,
-            "at": [
-              -1.05,
-              2.06,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 3.3,
-            "at": [
-              -1.05,
-              2.06,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -1.05,
-              2.06,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 0.768 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "sunflower",
+      "model": "realsunflower",
+      "contact": false,
+      "position": "0 0.778 -2.9",
+      "scale": "1.08 1.08 1.08",
+      "arrive": "pop",
+      "rotation": "0 180 0"
     },
     {
       "id": "wordMarigold",
@@ -688,75 +326,15 @@
       "castShadow": false,
       "params": {
         "char": "MARIGOLD",
-        "height": 0.115,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#ef6c00",
-        "float": false,
+        "height": 0.55,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#f57c00",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.702 1.534 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.702,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0.702,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.14,
-            "at": [
-              0.702,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.3,
-            "at": [
-              0.702,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.702,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.3 -4.9"
     },
     {
       "id": "hindiMarigold",
@@ -765,145 +343,38 @@
       "castShadow": false,
       "params": {
         "char": "गेंदा",
-        "height": 0.15,
-        "card": "#fff8e2"
+        "height": 0.46,
+        "card": "#fff3b0"
       },
-      "position": "0.702 1.349 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.702,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.02,
-            "at": [
-              0.702,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.26,
-            "at": [
-              0.702,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.42,
-            "at": [
-              0.702,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.702,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
     },
     {
-      "id": "garland",
-      "build": "baghgarland",
+      "id": "marigoldPot",
+      "model": "realgamla",
+      "position": "0 0.24 -2.9",
+      "scale": "2.067 2.067 2.067",
+      "arrive": "pop"
+    },
+    {
+      "id": "marigoldSoil",
+      "build": "soiltop",
       "contact": false,
       "castShadow": false,
       "params": {
-        "wide": 0.42,
-        "drop": 0.5,
-        "count": 15,
-        "flower": 0.108,
-        "from": 3.2,
-        "each": 0.13
+        "radius": 0.267,
+        "seed": 11
       },
-      "position": "-0.9 1.95 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.9,
-              1.95,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.8,
-            "at": [
-              -0.9,
-              1.95,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.04,
-            "at": [
-              -0.9,
-              1.95,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 3.2,
-            "at": [
-              -0.9,
-              1.95,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -0.9,
-              1.95,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 0.768 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "marigold",
+      "model": "realgenda",
+      "contact": false,
+      "position": "0 0.778 -2.9",
+      "scale": "3.111 3.111 3.111",
+      "arrive": "pop"
     },
     {
       "id": "wordLotus",
@@ -912,75 +383,15 @@
       "castShadow": false,
       "params": {
         "char": "LOTUS",
-        "height": 0.115,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#d9408a",
-        "float": false,
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e0559a",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.432 1.534 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.432,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              -0.432,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.14,
-            "at": [
-              -0.432,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.3,
-            "at": [
-              -0.432,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -0.432,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.3 -4.9"
     },
     {
       "id": "hindiLotus",
@@ -989,141 +400,39 @@
       "castShadow": false,
       "params": {
         "char": "कमल",
-        "height": 0.15,
-        "card": "#fff8e2"
+        "height": 0.46,
+        "card": "#fff3b0"
       },
-      "position": "-0.432 1.349 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.432,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.02,
-            "at": [
-              -0.432,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.26,
-            "at": [
-              -0.432,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.42,
-            "at": [
-              -0.432,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -0.432,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
     },
     {
-      "id": "flag",
-      "build": "baghflag",
+      "id": "lotusBowl",
+      "model": "realclaybowl",
+      "position": "0 0.24 -2.9",
+      "scale": "2.988 1.8 2.988",
+      "arrive": "pop"
+    },
+    {
+      "id": "lotusWater",
+      "build": "watertop",
       "contact": false,
       "castShadow": false,
       "params": {
-        "height": 1.2,
-        "wide": 0.54
+        "radius": 0.667,
+        "color": "#3f8fb5",
+        "opacity": 0.92
       },
-      "position": "0.803 0.636 -1.411",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.803,
-              0.636,
-              -1.411
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 5.3,
-            "at": [
-              0.803,
-              0.636,
-              -1.411
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 5.54,
-            "at": [
-              0.803,
-              0.636,
-              -1.411
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 5.7,
-            "at": [
-              0.803,
-              0.636,
-              -1.411
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.803,
-              0.636,
-              -1.411
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 0.55 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "lotus",
+      "model": "reallotus",
+      "contact": false,
+      "position": "0 0.538 -2.9",
+      "scale": "1.818 1.818 1.818",
+      "arrive": "pop"
     },
     {
       "id": "wordHibiscus",
@@ -1132,75 +441,15 @@
       "castShadow": false,
       "params": {
         "char": "HIBISCUS",
-        "height": 0.115,
-        "depth": 0.03,
-        "drop": 0,
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
         "color": "#b71c1c",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "-0.231 1.534 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.231,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              -0.231,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.14,
-            "at": [
-              -0.231,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.3,
-            "at": [
-              -0.231,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -0.231,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.3 -4.9"
     },
     {
       "id": "hindiHibiscus",
@@ -1209,70 +458,38 @@
       "castShadow": false,
       "params": {
         "char": "गुड़हल",
-        "height": 0.15,
-        "card": "#fff8e2"
+        "height": 0.46,
+        "card": "#fff3b0"
       },
-      "position": "-0.231 1.349 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.231,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.02,
-            "at": [
-              -0.231,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.26,
-            "at": [
-              -0.231,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.42,
-            "at": [
-              -0.231,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              -0.231,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hibiscusPot",
+      "model": "realgamla",
+      "position": "0 0.24 -2.9",
+      "scale": "2.067 2.067 2.067",
+      "arrive": "pop"
+    },
+    {
+      "id": "hibiscusSoil",
+      "build": "soiltop",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "radius": 0.267,
+        "seed": 11
+      },
+      "position": "0 0.768 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "hibiscus",
+      "model": "realhibiscus",
+      "contact": false,
+      "position": "0 0.778 -2.9",
+      "scale": "5 5 5",
+      "arrive": "pop"
     },
     {
       "id": "wordJasmine",
@@ -1281,75 +498,15 @@
       "castShadow": false,
       "params": {
         "char": "JASMINE",
-        "height": 0.115,
-        "depth": 0.03,
-        "drop": 0,
+        "height": 0.58,
+        "depth": 0.26,
+        "drop": 3,
         "color": "#12863a",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "0.109 1.534 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.109,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0.109,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.14,
-            "at": [
-              0.109,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.3,
-            "at": [
-              0.109,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.109,
-              1.534,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 4.3 -4.9"
     },
     {
       "id": "hindiJasmine",
@@ -1358,81 +515,102 @@
       "castShadow": false,
       "params": {
         "char": "चमेली",
-        "height": 0.15,
-        "card": "#fff8e2"
+        "height": 0.46,
+        "card": "#fff3b0"
       },
-      "position": "0.109 1.349 -1.22",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.109,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.02,
-            "at": [
-              0.109,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 1.26,
-            "at": [
-              0.109,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1.12,
-            "stop": true
-          },
-          {
-            "t": 1.42,
-            "at": [
-              0.109,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 120,
-            "at": [
-              0.109,
-              1.349,
-              -1.22
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
     },
     {
-      "id": "butterfly",
-      "build": "baghflier",
+      "id": "jasminePot",
+      "model": "realgamla",
+      "position": "0 0.24 -2.9",
+      "scale": "2.067 2.067 2.067",
+      "arrive": "pop"
+    },
+    {
+      "id": "jasmineSoil",
+      "build": "soiltop",
       "contact": false,
       "castShadow": false,
       "params": {
-        "size": 0.2,
-        "path": "0.15 -2.3 2.5 -1.22, 1 -0.819 1.428 -1.061, 1.5 -0.819 1.428 -1.061, 2.32 -0.558 1.877 -1.334, 2.82 -0.558 1.877 -1.334, 3.64 -0.209 1.417 -1.2, 4.14 -0.209 1.417 -1.2, 4.96 0.238 1.336 -1.224, 5.46 0.238 1.336 -1.224, 6.28 0.514 1.754 -1.329, 6.78 0.514 1.754 -1.329, 7.6 0.816 1.284 -1.01, 8.1 0.816 1.284 -1.01"
+        "radius": 0.267,
+        "seed": 10
       },
-      "position": "0 0 0"
+      "position": "0 0.768 -2.9",
+      "arrive": "pop"
+    },
+    {
+      "id": "jasmine",
+      "model": "realjasmine",
+      "contact": false,
+      "position": "0 0.778 -2.9",
+      "scale": "4.688 4.688 4.688",
+      "arrive": "pop"
+    },
+    {
+      "id": "wordLastPart1",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ON",
+        "height": 0.54,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.327 4.3 -4.9"
+    },
+    {
+      "id": "wordLastPart2",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "THE",
+        "height": 0.54,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-0.672 4.3 -4.9"
+    },
+    {
+      "id": "wordLast",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "PLANT",
+        "height": 0.54,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#12863a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.655 4.3 -4.9"
+    },
+    {
+      "id": "hindiLast",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "पौधे पर",
+        "height": 0.46,
+        "card": "#fff3b0"
+      },
+      "position": "0 3.72 -4.9",
+      "arrive": "pop"
     }
   ],
   "steps": [
@@ -1446,15 +624,26 @@
       },
       "audio": "evs-ukg-flowers-s01.mp3",
       "show": [
-        "rose",
-        "sunflower",
-        "marigold",
-        "lotus",
-        "hibiscus",
-        "jasmine",
-        "wordFlowers",
-        "hindiFlowers",
-        "butterflyHello"
+        "wordHello",
+        "hindiHello",
+        "rowRosePot",
+        "rowRoseSoil",
+        "rowRose",
+        "rowSunflowerPot",
+        "rowSunflowerSoil",
+        "rowSunflower",
+        "rowMarigoldPot",
+        "rowMarigoldSoil",
+        "rowMarigold",
+        "rowHibiscusPot",
+        "rowHibiscusSoil",
+        "rowHibiscus",
+        "rowJasminePot",
+        "rowJasmineSoil",
+        "rowJasmine",
+        "rowLotusBowl",
+        "rowLotusWater",
+        "rowLotus"
       ]
     },
     {
@@ -1467,14 +656,11 @@
       },
       "audio": "evs-ukg-flowers-s02.mp3",
       "show": [
-        "rose",
-        "sunflower",
-        "marigold",
-        "lotus",
-        "hibiscus",
-        "jasmine",
         "wordRose",
-        "hindiRose"
+        "hindiRose",
+        "rosePot",
+        "roseSoil",
+        "rose"
       ]
     },
     {
@@ -1487,15 +673,11 @@
       },
       "audio": "evs-ukg-flowers-s03.mp3",
       "show": [
-        "rose",
-        "sunflower",
-        "marigold",
-        "lotus",
-        "hibiscus",
-        "jasmine",
         "wordSunflower",
         "hindiSunflower",
-        "sun"
+        "sunflowerPot",
+        "sunflowerSoil",
+        "sunflower"
       ]
     },
     {
@@ -1508,15 +690,11 @@
       },
       "audio": "evs-ukg-flowers-s04.mp3",
       "show": [
-        "rose",
-        "sunflower",
-        "marigold",
-        "lotus",
-        "hibiscus",
-        "jasmine",
         "wordMarigold",
         "hindiMarigold",
-        "garland"
+        "marigoldPot",
+        "marigoldSoil",
+        "marigold"
       ]
     },
     {
@@ -1529,15 +707,11 @@
       },
       "audio": "evs-ukg-flowers-s05.mp3",
       "show": [
-        "rose",
-        "sunflower",
-        "marigold",
-        "lotus",
-        "hibiscus",
-        "jasmine",
         "wordLotus",
         "hindiLotus",
-        "flag"
+        "lotusBowl",
+        "lotusWater",
+        "lotus"
       ]
     },
     {
@@ -1550,14 +724,11 @@
       },
       "audio": "evs-ukg-flowers-s06.mp3",
       "show": [
-        "rose",
-        "sunflower",
-        "marigold",
-        "lotus",
-        "hibiscus",
-        "jasmine",
         "wordHibiscus",
-        "hindiHibiscus"
+        "hindiHibiscus",
+        "hibiscusPot",
+        "hibiscusSoil",
+        "hibiscus"
       ]
     },
     {
@@ -1570,14 +741,11 @@
       },
       "audio": "evs-ukg-flowers-s07.mp3",
       "show": [
-        "rose",
-        "sunflower",
-        "marigold",
-        "lotus",
-        "hibiscus",
-        "jasmine",
         "wordJasmine",
-        "hindiJasmine"
+        "hindiJasmine",
+        "jasminePot",
+        "jasmineSoil",
+        "jasmine"
       ]
     },
     {
@@ -1590,13 +758,28 @@
       },
       "audio": "evs-ukg-flowers-s08.mp3",
       "show": [
-        "rose",
-        "sunflower",
-        "marigold",
-        "lotus",
-        "hibiscus",
-        "jasmine",
-        "butterfly"
+        "wordLastPart1",
+        "wordLastPart2",
+        "wordLast",
+        "hindiLast",
+        "rowRosePot",
+        "rowRoseSoil",
+        "rowRose",
+        "rowSunflowerPot",
+        "rowSunflowerSoil",
+        "rowSunflower",
+        "rowMarigoldPot",
+        "rowMarigoldSoil",
+        "rowMarigold",
+        "rowHibiscusPot",
+        "rowHibiscusSoil",
+        "rowHibiscus",
+        "rowJasminePot",
+        "rowJasmineSoil",
+        "rowJasmine",
+        "rowLotusBowl",
+        "rowLotusWater",
+        "rowLotus"
       ]
     }
   ]

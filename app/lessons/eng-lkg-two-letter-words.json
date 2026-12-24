@@ -1,681 +1,430 @@
 {
   "id": "eng-lkg-two-letter-words",
   "template": "match",
-  "stage": "blockmanch",
+  "stage": "beach",
   "link": false,
   "next": "eng-lkg-three-letter-words",
-  "notes": "English words of two letters on the plain pale blue page of the word lessons, with one low oval stand. \"Hello kids!\": a child waves, two blank blocks with faces tumble in, and the child claps. Then each word in two steps. \"Look: I and N.\": two letter blocks tumble onto the stand and stand apart; each hops and lights as it is named, and once more after the voice. The vowel is always the red block. \"Together they spell IN — in.\": the blocks slide together into the word, a light runs along it, and it rises to let its Hindi meaning in under it on a card; it hops once more for the class to read. Each word made goes up into a row of small tags along the back. The last step runs on after its voice: all six words come down together, three over three, and hop in turn. Runs on into the words of three letters, which are taught the same way. Words, timing and layout come from tools/build/twoletters.js and app/src/builders/blockwords.js: change them there.",
+  "notes": "Words of two letters on the letter beach. \"Hello kids!\" first, under the title. Then each word in two steps: its two letters drop out of the sky one after the other and stand apart (\"Look: I and N.\"), then the same two slide together into the word, with what it means in Hindi on a card under it (\"Together they spell IN\"). Each letter has the colour it has in the alphabet lessons. Runs on into the words of three letters. Words and layout both come from tools/build/words.js: change them there.",
+  "budget": {
+    "triangles": 285000,
+    "drawCalls": 150,
+    "why": "Every letter of six words is placed twice over (standing apart, and joined in the word), but a step shows the two or three letters of one word and at most one thing; the checker counts them all at once. The beach itself is heavier than the other lands on purpose: modelled palms instead of cut-outs, because the cut-outs read as stickers in the headset."
+  },
   "objects": [
     {
-      "id": "kid",
-      "build": "blockkid",
-      "contact": false,
-      "sound": "clapping.mp3",
+      "id": "title1",
+      "build": "letter3d",
       "params": {
-        "size": 1.02,
-        "girl": true,
-        "step": 1,
-        "waveAt": 0.4,
-        "watchAt": 2.3,
-        "clapAt": 4.3,
-        "side": 1,
-        "callAt": 6.6
+        "char": "TWO",
+        "height": 1.05,
+        "depth": 0.24,
+        "color": "#cf1414",
+        "spacing": 0.07
       },
-      "position": "-1.08 0.55 -2.07",
-      "rotation": "0 14 0"
+      "position": "0 4.491 -6.8"
     },
     {
-      "id": "pals",
-      "build": "blockpals",
-      "contact": false,
+      "id": "title2",
+      "build": "letter3d",
       "params": {
-        "colors": "#2f6fe0,#f0432c",
-        "size": 0.62,
-        "step": 1,
-        "lands": "2.9,3.4",
-        "cheerAt": 4.6
+        "char": "LETTERS",
+        "height": 1.05,
+        "depth": 0.24,
+        "color": "#1557d6",
+        "spacing": 0.07
       },
-      "position": "0.42 0.55 -2.2"
+      "position": "0 3 -6.8"
     },
     {
-      "id": "w1",
-      "build": "blockword",
+      "id": "titleHindi",
+      "build": "glyph",
       "contact": false,
+      "castShadow": false,
       "params": {
-        "word": "IN",
-        "colors": "#f0432c,#22a652",
-        "size": 0.9,
-        "gap": 0.4,
-        "look": 2,
-        "join": 3,
-        "beats": "1.2,1.9",
-        "echo": "3.3,4",
-        "slideAt": 0.35,
-        "slideFor": 0.85,
-        "readAt": 1.4,
-        "rereadAt": 4.3,
-        "leaveAt": 1.95,
-        "leaveFor": 0.6,
-        "left": {
-          "x": 0,
-          "y": 0.93,
-          "z": 0
-        },
-        "small": 0.8,
-        "tag": {
-          "x": -2,
-          "y": 2.07,
-          "z": -1.05
-        },
-        "tagSize": 0.24,
-        "finaleStep": 13,
-        "finaleAt": 6.4,
-        "finale": {
-          "x": -1.05,
-          "y": 1.14,
-          "z": 0.1
-        },
-        "finaleSize": 0.42,
-        "cheers": "7.9,9.6"
+        "char": "दो अक्षरों के शब्द",
+        "height": 0.78,
+        "card": "#fff3b0"
       },
-      "position": "0 0.55 -2.25"
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "w2",
-      "build": "blockword",
-      "contact": false,
+      "id": "w1l1",
+      "build": "letter3d",
       "params": {
-        "word": "ON",
-        "colors": "#f0432c,#22a652",
-        "size": 0.9,
-        "gap": 0.4,
-        "look": 4,
-        "join": 5,
-        "beats": "1.2,1.9",
-        "echo": "3.3,4",
-        "slideAt": 0.35,
-        "slideFor": 0.85,
-        "readAt": 1.4,
-        "rereadAt": 4.3,
-        "leaveAt": 1.95,
-        "leaveFor": 0.6,
-        "left": {
-          "x": 0,
-          "y": 0.93,
-          "z": 0
-        },
-        "small": 0.8,
-        "tag": {
-          "x": -1.2,
-          "y": 2.07,
-          "z": -1.05
-        },
-        "tagSize": 0.24,
-        "finaleStep": 13,
-        "finaleAt": 6.5,
-        "finale": {
-          "x": 0,
-          "y": 1.14,
-          "z": 0.1
-        },
-        "finaleSize": 0.42,
-        "cheers": "8.12,9.6"
+        "char": "I",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "wait": 0
       },
-      "position": "0 0.55 -2.25"
+      "position": "-1.841 3 -6.8"
     },
     {
-      "id": "w3",
-      "build": "blockword",
-      "contact": false,
+      "id": "w1l2",
+      "build": "letter3d",
       "params": {
-        "word": "UP",
-        "colors": "#f0432c,#22a652",
-        "size": 0.9,
-        "gap": 0.4,
-        "look": 6,
-        "join": 7,
-        "beats": "1.2,1.9",
-        "echo": "3.3,4",
-        "slideAt": 0.35,
-        "slideFor": 0.85,
-        "readAt": 1.4,
-        "rereadAt": 4.3,
-        "leaveAt": 1.95,
-        "leaveFor": 0.6,
-        "left": {
-          "x": 0,
-          "y": 0.93,
-          "z": 0
-        },
-        "small": 0.8,
-        "tag": {
-          "x": -0.4,
-          "y": 2.07,
-          "z": -1.05
-        },
-        "tagSize": 0.24,
-        "finaleStep": 13,
-        "finaleAt": 6.6,
-        "finale": {
-          "x": 1.05,
-          "y": 1.14,
-          "z": 0.1
-        },
-        "finaleSize": 0.42,
-        "cheers": "8.34,9.6"
+        "char": "N",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "wait": 0.9
       },
-      "position": "0 0.55 -2.25"
+      "position": "1.302 3 -6.8"
     },
     {
-      "id": "w4",
-      "build": "blockword",
-      "contact": false,
+      "id": "w1j1",
+      "build": "letter3d",
       "params": {
-        "word": "GO",
-        "colors": "#2f6fe0,#f0432c",
-        "size": 0.9,
-        "gap": 0.4,
-        "look": 8,
-        "join": 9,
-        "beats": "1.2,1.9",
-        "echo": "3.3,4",
-        "slideAt": 0.35,
-        "slideFor": 0.85,
-        "readAt": 1.4,
-        "rereadAt": 4.3,
-        "leaveAt": 1.95,
-        "leaveFor": 0.6,
-        "left": {
-          "x": 0,
-          "y": 0.93,
-          "z": 0
-        },
-        "small": 0.8,
-        "tag": {
-          "x": 0.4,
-          "y": 2.07,
-          "z": -1.05
-        },
-        "tagSize": 0.24,
-        "finaleStep": 13,
-        "finaleAt": 6.7,
-        "finale": {
-          "x": -1.05,
-          "y": 0.45,
-          "z": 0.1
-        },
-        "finaleSize": 0.42,
-        "cheers": "8.56,9.6"
+        "char": "I",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": -0.7
       },
-      "position": "0 0.55 -2.25"
+      "position": "-1.141 3 -6.8"
     },
     {
-      "id": "w5",
-      "build": "blockword",
-      "contact": false,
+      "id": "w1j2",
+      "build": "letter3d",
       "params": {
-        "word": "NO",
-        "colors": "#2f6fe0,#f0432c",
-        "size": 0.9,
-        "gap": 0.4,
-        "look": 10,
-        "join": 11,
-        "beats": "1.2,1.9",
-        "echo": "3.3,4",
-        "slideAt": 0.35,
-        "slideFor": 0.85,
-        "readAt": 1.4,
-        "rereadAt": 4.3,
-        "leaveAt": 1.95,
-        "leaveFor": 0.6,
-        "left": {
-          "x": 0,
-          "y": 0.93,
-          "z": 0
-        },
-        "small": 0.8,
-        "tag": {
-          "x": 1.2,
-          "y": 2.07,
-          "z": -1.05
-        },
-        "tagSize": 0.24,
-        "finaleStep": 13,
-        "finaleAt": 6.8,
-        "finale": {
-          "x": 0,
-          "y": 0.45,
-          "z": 0.1
-        },
-        "finaleSize": 0.42,
-        "cheers": "8.78,9.6"
+        "char": "N",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": 0.7
       },
-      "position": "0 0.55 -2.25"
+      "position": "0.602 3 -6.8"
     },
     {
-      "id": "w6",
-      "build": "blockword",
-      "contact": false,
-      "params": {
-        "word": "WE",
-        "colors": "#2f6fe0,#f0432c",
-        "size": 0.9,
-        "gap": 0.4,
-        "look": 12,
-        "join": 13,
-        "beats": "1.2,1.9",
-        "echo": "3.3,4",
-        "slideAt": 0.35,
-        "slideFor": 0.85,
-        "readAt": 1.4,
-        "rereadAt": 4.3,
-        "leaveAt": 1.95,
-        "leaveFor": 0.6,
-        "left": {
-          "x": 0,
-          "y": 0.93,
-          "z": 0
-        },
-        "small": 0.8,
-        "tag": {
-          "x": 2,
-          "y": 2.07,
-          "z": -1.05
-        },
-        "tagSize": 0.24,
-        "finaleStep": 13,
-        "finaleAt": 6.9,
-        "finale": {
-          "x": 1.05,
-          "y": 0.45,
-          "z": 0.1
-        },
-        "finaleSize": 0.42,
-        "cheers": "9,9.6"
-      },
-      "position": "0 0.55 -2.25"
-    },
-    {
-      "id": "hindi1",
+      "id": "w1means",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "अंदर",
-        "height": 0.3,
+        "height": 0.78,
         "card": "#fff3b0"
       },
-      "position": "0 0.81 -1.93",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.7,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1.08
-          },
-          {
-            "t": 2.88,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "hindi2",
+      "id": "w2l1",
+      "build": "letter3d",
+      "params": {
+        "char": "O",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "wait": 0
+      },
+      "position": "-1.841 3 -6.8"
+    },
+    {
+      "id": "w2l2",
+      "build": "letter3d",
+      "params": {
+        "char": "N",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "wait": 0.9
+      },
+      "position": "2.004 3 -6.8"
+    },
+    {
+      "id": "w2j1",
+      "build": "letter3d",
+      "params": {
+        "char": "O",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": -0.7
+      },
+      "position": "-1.141 3 -6.8"
+    },
+    {
+      "id": "w2j2",
+      "build": "letter3d",
+      "params": {
+        "char": "N",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": 0.7
+      },
+      "position": "1.304 3 -6.8"
+    },
+    {
+      "id": "w2means",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "ऊपर",
-        "height": 0.3,
+        "height": 0.78,
         "card": "#fff3b0"
       },
-      "position": "0 0.81 -1.93",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.7,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1.08
-          },
-          {
-            "t": 2.88,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "hindi3",
+      "id": "w3l1",
+      "build": "letter3d",
+      "params": {
+        "char": "U",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "wait": 0
+      },
+      "position": "-1.65 3 -6.8"
+    },
+    {
+      "id": "w3l2",
+      "build": "letter3d",
+      "params": {
+        "char": "P",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "wait": 0.9
+      },
+      "position": "1.813 3 -6.8"
+    },
+    {
+      "id": "w3j1",
+      "build": "letter3d",
+      "params": {
+        "char": "U",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": -0.7
+      },
+      "position": "-0.95 3 -6.8"
+    },
+    {
+      "id": "w3j2",
+      "build": "letter3d",
+      "params": {
+        "char": "P",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": 0.7
+      },
+      "position": "1.113 3 -6.8"
+    },
+    {
+      "id": "w3means",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "ऊपर की ओर",
-        "height": 0.3,
+        "height": 0.78,
         "card": "#fff3b0"
       },
-      "position": "0 0.81 -1.93",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.7,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1.08
-          },
-          {
-            "t": 2.88,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "hindi4",
+      "id": "w4l1",
+      "build": "letter3d",
+      "params": {
+        "char": "G",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "wait": 0
+      },
+      "position": "-2.004 3 -6.8"
+    },
+    {
+      "id": "w4l2",
+      "build": "letter3d",
+      "params": {
+        "char": "O",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "wait": 0.9
+      },
+      "position": "1.888 3 -6.8"
+    },
+    {
+      "id": "w4j1",
+      "build": "letter3d",
+      "params": {
+        "char": "G",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": -0.7
+      },
+      "position": "-1.304 3 -6.8"
+    },
+    {
+      "id": "w4j2",
+      "build": "letter3d",
+      "params": {
+        "char": "O",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": 0.7
+      },
+      "position": "1.188 3 -6.8"
+    },
+    {
+      "id": "w4means",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "जाओ",
-        "height": 0.3,
+        "height": 0.78,
         "card": "#fff3b0"
       },
-      "position": "0 0.81 -1.93",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.7,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1.08
-          },
-          {
-            "t": 2.88,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "hindi5",
+      "id": "w5l1",
+      "build": "letter3d",
+      "params": {
+        "char": "N",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "wait": 0
+      },
+      "position": "-2.004 3 -6.8"
+    },
+    {
+      "id": "w5l2",
+      "build": "letter3d",
+      "params": {
+        "char": "O",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "wait": 0.9
+      },
+      "position": "1.841 3 -6.8"
+    },
+    {
+      "id": "w5j1",
+      "build": "letter3d",
+      "params": {
+        "char": "N",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#00838a",
+        "drop": 0,
+        "slide": -0.7
+      },
+      "position": "-1.304 3 -6.8"
+    },
+    {
+      "id": "w5j2",
+      "build": "letter3d",
+      "params": {
+        "char": "O",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#cf1414",
+        "drop": 0,
+        "slide": 0.7
+      },
+      "position": "1.141 3 -6.8"
+    },
+    {
+      "id": "w5means",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "नहीं",
-        "height": 0.3,
+        "height": 0.78,
         "card": "#fff3b0"
       },
-      "position": "0 0.81 -1.93",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.7,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1.08
-          },
-          {
-            "t": 2.88,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     },
     {
-      "id": "hindi6",
+      "id": "w6l1",
+      "build": "letter3d",
+      "params": {
+        "char": "W",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "wait": 0
+      },
+      "position": "-1.549 3 -6.8"
+    },
+    {
+      "id": "w6l2",
+      "build": "letter3d",
+      "params": {
+        "char": "E",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#7b2fbe",
+        "wait": 0.9
+      },
+      "position": "2.434 3 -6.8"
+    },
+    {
+      "id": "w6j1",
+      "build": "letter3d",
+      "params": {
+        "char": "W",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#1557d6",
+        "drop": 0,
+        "slide": -0.7
+      },
+      "position": "-0.849 3 -6.8"
+    },
+    {
+      "id": "w6j2",
+      "build": "letter3d",
+      "params": {
+        "char": "E",
+        "height": 2.5,
+        "depth": 0.33,
+        "color": "#7b2fbe",
+        "drop": 0,
+        "slide": 0.7
+      },
+      "position": "1.734 3 -6.8"
+    },
+    {
+      "id": "w6means",
       "build": "glyph",
       "contact": false,
       "castShadow": false,
       "params": {
         "char": "हम",
-        "height": 0.3,
+        "height": 0.78,
         "card": "#fff3b0"
       },
-      "position": "0 0.81 -1.93",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.4,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.7,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1.08
-          },
-          {
-            "t": 2.88,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.1,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.4,
-            "at": [
-              0,
-              0.81,
-              -1.93
-            ],
-            "yaw": 0,
-            "size": 0.001,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 1.85 -6.6",
+      "arrive": "pop"
     }
   ],
   "steps": [
@@ -689,8 +438,9 @@
       },
       "audio": "eng-lkg-two-letter-words-s01.mp3",
       "show": [
-        "kid",
-        "pals"
+        "title1",
+        "title2",
+        "titleHindi"
       ]
     },
     {
@@ -703,7 +453,8 @@
       },
       "audio": "eng-lkg-two-letter-words-s02.mp3",
       "show": [
-        "w1"
+        "w1l1",
+        "w1l2"
       ]
     },
     {
@@ -716,9 +467,12 @@
       },
       "audio": "eng-lkg-two-letter-words-s03.mp3",
       "show": [
-        "w1",
-        "hindi1"
-      ]
+        "w1j1",
+        "w1j2",
+        "w1means"
+      ],
+      "highlight": "w1j1",
+      "partner": "w1j2"
     },
     {
       "duration": 5500,
@@ -730,8 +484,8 @@
       },
       "audio": "eng-lkg-two-letter-words-s04.mp3",
       "show": [
-        "w1",
-        "w2"
+        "w2l1",
+        "w2l2"
       ]
     },
     {
@@ -744,10 +498,12 @@
       },
       "audio": "eng-lkg-two-letter-words-s05.mp3",
       "show": [
-        "w1",
-        "w2",
-        "hindi2"
-      ]
+        "w2j1",
+        "w2j2",
+        "w2means"
+      ],
+      "highlight": "w2j1",
+      "partner": "w2j2"
     },
     {
       "duration": 5500,
@@ -759,9 +515,8 @@
       },
       "audio": "eng-lkg-two-letter-words-s06.mp3",
       "show": [
-        "w1",
-        "w2",
-        "w3"
+        "w3l1",
+        "w3l2"
       ]
     },
     {
@@ -774,11 +529,12 @@
       },
       "audio": "eng-lkg-two-letter-words-s07.mp3",
       "show": [
-        "w1",
-        "w2",
-        "w3",
-        "hindi3"
-      ]
+        "w3j1",
+        "w3j2",
+        "w3means"
+      ],
+      "highlight": "w3j1",
+      "partner": "w3j2"
     },
     {
       "duration": 5500,
@@ -790,10 +546,8 @@
       },
       "audio": "eng-lkg-two-letter-words-s08.mp3",
       "show": [
-        "w1",
-        "w2",
-        "w3",
-        "w4"
+        "w4l1",
+        "w4l2"
       ]
     },
     {
@@ -806,12 +560,12 @@
       },
       "audio": "eng-lkg-two-letter-words-s09.mp3",
       "show": [
-        "w1",
-        "w2",
-        "w3",
-        "w4",
-        "hindi4"
-      ]
+        "w4j1",
+        "w4j2",
+        "w4means"
+      ],
+      "highlight": "w4j1",
+      "partner": "w4j2"
     },
     {
       "duration": 5500,
@@ -823,11 +577,8 @@
       },
       "audio": "eng-lkg-two-letter-words-s10.mp3",
       "show": [
-        "w1",
-        "w2",
-        "w3",
-        "w4",
-        "w5"
+        "w5l1",
+        "w5l2"
       ]
     },
     {
@@ -840,13 +591,12 @@
       },
       "audio": "eng-lkg-two-letter-words-s11.mp3",
       "show": [
-        "w1",
-        "w2",
-        "w3",
-        "w4",
-        "w5",
-        "hindi5"
-      ]
+        "w5j1",
+        "w5j2",
+        "w5means"
+      ],
+      "highlight": "w5j1",
+      "partner": "w5j2"
     },
     {
       "duration": 5500,
@@ -858,16 +608,12 @@
       },
       "audio": "eng-lkg-two-letter-words-s12.mp3",
       "show": [
-        "w1",
-        "w2",
-        "w3",
-        "w4",
-        "w5",
-        "w6"
+        "w6l1",
+        "w6l2"
       ]
     },
     {
-      "duration": 11500,
+      "duration": 6500,
       "script": {
         "hi": "मिलकर बनता है WE — हम।",
         "en": "Together they spell WE — we.",
@@ -876,14 +622,12 @@
       },
       "audio": "eng-lkg-two-letter-words-s13.mp3",
       "show": [
-        "w1",
-        "w2",
-        "w3",
-        "w4",
-        "w5",
-        "w6",
-        "hindi6"
-      ]
+        "w6j1",
+        "w6j2",
+        "w6means"
+      ],
+      "highlight": "w6j1",
+      "partner": "w6j2"
     }
   ]
 }

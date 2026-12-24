@@ -19,8 +19,6 @@
  *     deep      metres of flat top, front to back (default 1.5)
  *     slope     metres the grass takes to run down to the lane at the sides and the back (default 1)
  *     seed      picks the small differences (default 5)
- *     crumbs    false leaves out the clods scattered over the lane in front of the heap: on a
- *               plain page, with no grass to lie on, they are litter (default true)
  *
  *   cropplant   one painted plant on crossed cards, its foot on its origin.
  *     crop      carrottop | radishtop | beettop | tomatoplant | cornplant | brinjalplant
@@ -145,7 +143,6 @@ AFRAME.registerComponent('soilcut', {
     deep: { type: 'number', default: 1.5 },
     slope: { type: 'number', default: 1 },
     seed: { type: 'number', default: 5 },
-    crumbs: { type: 'boolean', default: true },
   },
 
   init() {
@@ -250,7 +247,7 @@ AFRAME.registerComponent('soilcut', {
     }
 
     // Clods rolled out past the heap.
-    if (this.data.crumbs) {
+    {
       const REACH = 1;
       const crumbs = new THREE.Mesh(
         new THREE.PlaneGeometry(2 * half, REACH),

@@ -1,8 +1,14 @@
 {
   "id": "eng-nur-insects",
   "template": "identify",
-  "stage": "tinygarden",
-  "notes": "10 insects, one at a time, on a slice of a garden on a plain sky-blue page: the child is as small as an insect, a daisy stands over them like a tree, and each insect is as big as a dog and under two metres away. All ten are built by app/src/builders/bugkit.js in one soft picture-book hand, and each does what the voice says about it while its name stands upper right in letters of one height, with its Hindi under it: three ants carry loads over their heads, the bee takes yellow dust from the daisy to a golden comb that drips honey, the butterfly lands on a pink flower in front of the child and slowly opens and shuts its wings, the ladybird climbs a blade of grass with its spotted back to the child until the blade bends and it slides down and flies, the dragonfly darts to the pond and skims it, the grasshopper crouches, springs in one high arc and lands on a blade that bends under it, the housefly sits on a rubbish heap and makes for a plate of sweets as a cover comes down, the mosquito lands on a child's forearm and leaves a pink bump before a net comes down, the cockroach dashes across a kitchen floor and back, and the beetle lifts its head while its horn glows and grows (no arrow); then the other nine pop up round the pond and the daisy to end the lesson together. Words, parts and the place itself all come from `node tools/build/insects.js`: change them there.",
+  "stage": "flowergarden",
+  "notes": "10 insects in a flower garden, one at a time. \"Hello kids!\" first, over a few insects together on a tree stump. Then each insect alone on the stump, with its name in the air over it in solid letters and in Hindi, while the voice names it and says one thing about it (\"This is a bee. The bee makes honey.\"). Every insect is hundreds of times bigger than life so it can be seen from a bench. Words and layout both come from `node tools/build/insects.js`: change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 7,
+    "why": "All the insects and the hello group are placed, but a step shows one of them; the checker counts them all at once, and twice over because the garden has sun shadows. Seven models stand in the garden (tree stump, park bench, mango tree, big stone, fern, lotus, fence) where a place is allowed four: a garden is many small things, and its flowers, bulrushes and far trees are five more light models drawn many times over by a builder. All twelve together are about 4.2 MB."
+  },
   "objects": [
     {
       "id": "wordHello",
@@ -11,15 +17,15 @@
       "castShadow": false,
       "params": {
         "char": "INSECTS",
-        "height": 0.34,
-        "depth": 0.1,
-        "drop": 0.4,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#2f8f1f",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.05 2.34 -2.75"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiHello",
@@ -28,330 +34,75 @@
       "castShadow": false,
       "params": {
         "char": "कीड़े",
-        "height": 0.3,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "1.05 1.95 -2.75",
+      "position": "0 2.82 -4.7",
       "arrive": "pop"
     },
     {
-      "id": "helloAnt",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "ant",
-        "size": 1.1,
-        "seed": 22,
-        "carry": "crumb",
-        "carrySize": 0.38,
-        "stride": 0.22
+      "id": "groupLadybird",
+      "model": "realladybug",
+      "position": "-0.72 0.88 -4.25",
+      "scale": "11.25 11.25 11.25",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-1.5 0.7 -1.76",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.5,
-              0.7,
-              -1.76
-            ],
-            "yaw": 66,
-            "stop": true
-          },
-          {
-            "t": 7,
-            "at": [
-              -1.1,
-              0.7,
-              -1.6
-            ],
-            "yaw": 66,
-            "stop": true
-          }
-        ]
-      }
+      "rotation": "0 30 0"
     },
     {
-      "id": "helloLadybird",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "ladybird",
-        "size": 1,
-        "seed": 23
+      "id": "groupGrasshopper",
+      "model": "realgrasshopper",
+      "position": "0.75 0.88 -4.5",
+      "scale": "14.1 14.1 14.1",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "0.3 0.7 -1.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.3,
-              0.7,
-              -1.62
-            ],
-            "yaw": 52,
-            "stop": true
-          },
-          {
-            "t": 7,
-            "at": [
-              0.3,
-              0.7,
-              -1.62
-            ],
-            "yaw": 52,
-            "stop": true
-          }
-        ]
-      }
+      "rotation": "0 110 0"
     },
     {
-      "id": "helloButterfly",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "butterfly",
-        "size": 1.2,
-        "seed": 24,
-        "beats": "0:0.5",
-        "tilt": 24
+      "id": "groupAnt",
+      "model": "realant",
+      "position": "0.05 0.88 -3.7",
+      "scale": "8 8 8",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-1.807 2.2 -2.582",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.807,
-              2.2,
-              -2.582
-            ],
-            "yaw": 212,
-            "pitch": -76,
-            "stop": true
-          },
-          {
-            "t": 7,
-            "at": [
-              -1.807,
-              2.2,
-              -2.582
-            ],
-            "yaw": 212,
-            "pitch": -76,
-            "stop": true
-          }
-        ]
-      }
+      "rotation": "0 -30 0"
     },
     {
-      "id": "helloDragonfly",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "dragonfly",
-        "size": 1.15,
-        "seed": 25,
-        "beats": "0:18"
+      "id": "groupButterfly",
+      "model": "realbutterfly2",
+      "position": "1.05 2.23 -4.4",
+      "scale": "6.5 6.5 6.5",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "1.45 0.92 -1.75",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.45,
-              0.92,
-              -1.75
-            ],
-            "yaw": -70
-          },
-          {
-            "t": 0.42,
-            "at": [
-              1.435,
-              0.95,
-              -1.736
-            ],
-            "yaw": -70
-          },
-          {
-            "t": 0.85,
-            "at": [
-              1.4,
-              0.92,
-              -1.73
-            ],
-            "yaw": -70
-          },
-          {
-            "t": 1.27,
-            "at": [
-              1.365,
-              0.89,
-              -1.736
-            ],
-            "yaw": -70
-          },
-          {
-            "t": 1.7,
-            "at": [
-              1.35,
-              0.92,
-              -1.75
-            ],
-            "yaw": -70
-          },
-          {
-            "t": 2.13,
-            "at": [
-              1.365,
-              0.95,
-              -1.764
-            ],
-            "yaw": -70
-          },
-          {
-            "t": 2.55,
-            "at": [
-              1.4,
-              0.92,
-              -1.77
-            ],
-            "yaw": -70
-          },
-          {
-            "t": 2.98,
-            "at": [
-              1.435,
-              0.89,
-              -1.764
-            ],
-            "yaw": -70
-          },
-          {
-            "t": 3.4,
-            "at": [
-              1.45,
-              0.92,
-              -1.75
-            ],
-            "yaw": -70
-          }
-        ],
-        "loop": [
-          0,
-          3.4
-        ]
-      }
+      "rotation": "35 20 0",
+      "contact": false,
+      "clip": "metarig|2",
+      "clipSpeed": 0.8
     },
     {
-      "id": "helloBee",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "bee",
-        "size": 0.8,
-        "seed": 26,
-        "beats": "0:12"
+      "id": "groupBee",
+      "model": "realhoneybee",
+      "position": "-1.1 1.78 -4.3",
+      "scale": "15.7 15.7 15.7",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-0.05 1.4 -2.3",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.05,
-              1.4,
-              -2.3
-            ],
-            "yaw": -66
-          },
-          {
-            "t": 0.35,
-            "at": [
-              -0.071,
-              1.442,
-              -2.28
-            ],
-            "yaw": -66
-          },
-          {
-            "t": 0.7,
-            "at": [
-              -0.12,
-              1.4,
-              -2.272
-            ],
-            "yaw": -66
-          },
-          {
-            "t": 1.05,
-            "at": [
-              -0.169,
-              1.358,
-              -2.28
-            ],
-            "yaw": -66
-          },
-          {
-            "t": 1.4,
-            "at": [
-              -0.19,
-              1.4,
-              -2.3
-            ],
-            "yaw": -66
-          },
-          {
-            "t": 1.75,
-            "at": [
-              -0.169,
-              1.442,
-              -2.32
-            ],
-            "yaw": -66
-          },
-          {
-            "t": 2.1,
-            "at": [
-              -0.12,
-              1.4,
-              -2.328
-            ],
-            "yaw": -66
-          },
-          {
-            "t": 2.45,
-            "at": [
-              -0.071,
-              1.358,
-              -2.32
-            ],
-            "yaw": -66
-          },
-          {
-            "t": 2.8,
-            "at": [
-              -0.05,
-              1.4,
-              -2.3
-            ],
-            "yaw": -66
-          }
-        ],
-        "loop": [
-          0,
-          2.8
-        ]
-      }
+      "rotation": "0 20 0",
+      "contact": false
     },
     {
       "id": "wordAnt",
@@ -360,15 +111,15 @@
       "castShadow": false,
       "params": {
         "char": "ANT",
-        "height": 0.26,
-        "depth": 0.08,
-        "drop": 0.4,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#4a2f1c",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.05 2.34 -2.75"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiAnt",
@@ -377,128 +128,25 @@
       "castShadow": false,
       "params": {
         "char": "चींटी",
-        "height": 0.28,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "1.05 1.97 -2.75",
+      "position": "0 2.82 -4.7",
       "arrive": "pop"
     },
     {
       "id": "ant",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "ant",
-        "size": 1.3,
-        "seed": 1,
-        "carry": "crumb",
-        "carrySize": 0.32,
-        "stride": 0.22
+      "model": "realant",
+      "position": "0 0.88 -4.3",
+      "scale": "23.95 23.95 23.95",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-0.711 0.7 -1.803",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.711,
-              0.7,
-              -1.803
-            ],
-            "yaw": 66,
-            "stop": true
-          },
-          {
-            "t": 5.6,
-            "at": [
-              -0.3,
-              0.7,
-              -1.62
-            ],
-            "yaw": 66,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "antTwo",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "ant",
-        "size": 0.8,
-        "seed": 2,
-        "carry": "leaf",
-        "carrySize": 0.4,
-        "stride": 0.22
-      },
-      "position": "-2.078 0.7 -2.089",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -2.078,
-              0.7,
-              -2.089
-            ],
-            "yaw": 72,
-            "stop": true
-          },
-          {
-            "t": 5.6,
-            "at": [
-              -1.65,
-              0.7,
-              -1.95
-            ],
-            "yaw": 72,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "antThree",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "ant",
-        "size": 0.6,
-        "seed": 3,
-        "carry": "sugar",
-        "carrySize": 0.34,
-        "stride": 0.22
-      },
-      "position": "-2.817 0.7 -2.229",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -2.817,
-              0.7,
-              -2.229
-            ],
-            "yaw": 76,
-            "stop": true
-          },
-          {
-            "t": 5.6,
-            "at": [
-              -2.38,
-              0.7,
-              -2.12
-            ],
-            "yaw": 76,
-            "stop": true
-          }
-        ]
-      }
+      "rotation": "0 40 0",
+      "clip": "CINEMA_4D_Main",
+      "clipSpeed": 0.7
     },
     {
       "id": "wordBee",
@@ -507,15 +155,15 @@
       "castShadow": false,
       "params": {
         "char": "BEE",
-        "height": 0.26,
-        "depth": 0.08,
-        "drop": 0.4,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#d99a00",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.05 2.34 -2.75"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiBee",
@@ -524,165 +172,24 @@
       "castShadow": false,
       "params": {
         "char": "मधुमक्खी",
-        "height": 0.28,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "1.05 1.97 -2.75",
+      "position": "0 2.82 -4.7",
       "arrive": "pop"
     },
     {
-      "id": "comb",
-      "build": "honeycomb",
-      "contact": false,
-      "params": {
-        "from": 3
-      },
-      "position": "-0.25 0.7 -1.9",
-      "scale": "1 1 1"
-    },
-    {
       "id": "bee",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "bee",
-        "size": 1.2,
-        "seed": 4,
-        "beats": "0:12",
-        "dust": 1.05
+      "model": "realhoneybee",
+      "position": "0 1.18 -4.3",
+      "scale": "29.6 29.6 29.6",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-0.591 1.42 -1.996",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.591,
-              1.42,
-              -1.996
-            ],
-            "yaw": -70,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              -0.841,
-              1.62,
-              -2.126
-            ],
-            "yaw": -78,
-            "pitch": 8,
-            "stop": true
-          },
-          {
-            "t": 1.35,
-            "at": [
-              -0.841,
-              1.62,
-              -2.126
-            ],
-            "yaw": -78,
-            "pitch": 8,
-            "stop": true
-          },
-          {
-            "t": 2.1,
-            "at": [
-              -0.941,
-              1.3,
-              -1.9
-            ],
-            "yaw": 60
-          },
-          {
-            "t": 2.9,
-            "at": [
-              -1,
-              0.904,
-              -1.82
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 3.2,
-            "at": [
-              -1.012,
-              0.928,
-              -1.809
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 3.5,
-            "at": [
-              -1.04,
-              0.904,
-              -1.804
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 3.8,
-            "at": [
-              -1.068,
-              0.88,
-              -1.809
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 4.1,
-            "at": [
-              -1.08,
-              0.904,
-              -1.82
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 4.4,
-            "at": [
-              -1.068,
-              0.928,
-              -1.831
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 4.7,
-            "at": [
-              -1.04,
-              0.904,
-              -1.836
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 5,
-            "at": [
-              -1.012,
-              0.88,
-              -1.831
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 5.3,
-            "at": [
-              -1,
-              0.904,
-              -1.82
-            ],
-            "yaw": 78
-          }
-        ],
-        "loop": [
-          2.9,
-          5.3
-        ]
-      }
+      "rotation": "0 25 0",
+      "contact": false
     },
     {
       "id": "wordButterfly",
@@ -691,15 +198,15 @@
       "castShadow": false,
       "params": {
         "char": "BUTTERFLY",
-        "height": 0.26,
-        "depth": 0.08,
-        "drop": 0.4,
+        "height": 0.63,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#e8590c",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.05 2.34 -2.75"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiButterfly",
@@ -708,167 +215,26 @@
       "castShadow": false,
       "params": {
         "char": "तितली",
-        "height": 0.28,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "1.05 1.97 -2.75",
+      "position": "0 2.82 -4.7",
       "arrive": "pop"
     },
     {
-      "id": "butterflyFlower",
-      "build": "softdaisy",
-      "contact": false,
-      "params": {
-        "tall": 0.56,
-        "head": 1,
-        "reach": 0.22,
-        "nod": -38,
-        "petals": 12,
-        "petal": "#ff9ec7",
-        "under": "#ff7bb0",
-        "centre": "#ffd23f"
-      },
-      "position": "-0.55 0.7 -2"
-    },
-    {
       "id": "butterfly",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "butterfly",
-        "size": 1.4,
-        "seed": 5,
-        "beats": "0:3.4 2.9:0.42",
-        "tilt": -16
+      "model": "realbutterfly2",
+      "position": "0 1.807 -4.3",
+      "scale": "11.4 11.4 11.4",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-0.37 1.3 -1.75",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.37,
-              1.3,
-              -1.75
-            ],
-            "yaw": 194,
-            "pitch": -64
-          },
-          {
-            "t": 0.23,
-            "at": [
-              -0.393,
-              1.348,
-              -1.727
-            ],
-            "yaw": 194,
-            "pitch": -64
-          },
-          {
-            "t": 0.45,
-            "at": [
-              -0.45,
-              1.3,
-              -1.718
-            ],
-            "yaw": 194,
-            "pitch": -64
-          },
-          {
-            "t": 0.68,
-            "at": [
-              -0.507,
-              1.252,
-              -1.727
-            ],
-            "yaw": 194,
-            "pitch": -64
-          },
-          {
-            "t": 0.9,
-            "at": [
-              -0.53,
-              1.3,
-              -1.75
-            ],
-            "yaw": 194,
-            "pitch": -64
-          },
-          {
-            "t": 1.13,
-            "at": [
-              -0.507,
-              1.348,
-              -1.773
-            ],
-            "yaw": 194,
-            "pitch": -64
-          },
-          {
-            "t": 1.35,
-            "at": [
-              -0.45,
-              1.3,
-              -1.782
-            ],
-            "yaw": 194,
-            "pitch": -64
-          },
-          {
-            "t": 1.57,
-            "at": [
-              -0.393,
-              1.252,
-              -1.773
-            ],
-            "yaw": 194,
-            "pitch": -64
-          },
-          {
-            "t": 1.8,
-            "at": [
-              -0.37,
-              1.3,
-              -1.75
-            ],
-            "yaw": 194,
-            "pitch": -64
-          },
-          {
-            "t": 2.3,
-            "at": [
-              -0.5,
-              1.5,
-              -1.72
-            ],
-            "yaw": 195,
-            "pitch": -60
-          },
-          {
-            "t": 2.9,
-            "at": [
-              -0.55,
-              1.31,
-              -1.71
-            ],
-            "yaw": 196,
-            "pitch": -52,
-            "stop": true
-          },
-          {
-            "t": 7.4,
-            "at": [
-              -0.55,
-              1.31,
-              -1.71
-            ],
-            "yaw": 196,
-            "pitch": -52,
-            "stop": true
-          }
-        ]
-      }
+      "rotation": "38 30 0",
+      "contact": false,
+      "clip": "metarig|2",
+      "clipSpeed": 0.8
     },
     {
       "id": "wordLadybird",
@@ -877,15 +243,15 @@
       "castShadow": false,
       "params": {
         "char": "LADYBIRD",
-        "height": 0.26,
-        "depth": 0.08,
-        "drop": 0.4,
+        "height": 0.7,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#d42a20",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.05 2.34 -2.75"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiLadybird",
@@ -894,497 +260,23 @@
       "castShadow": false,
       "params": {
         "char": "लेडीबग",
-        "height": 0.28,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "1.05 1.97 -2.75",
+      "position": "0 2.82 -4.7",
       "arrive": "pop"
     },
     {
-      "id": "ladybirdBlade",
-      "build": "bendblade",
-      "contact": false,
-      "params": {
-        "tall": 1.4,
-        "wide": 0.26,
-        "leans": "0:3 2.3:3 4.3:10 5:50 5.7:56 6.3:-7 6.7:7 7.1:1 7.5:3",
-        "color": "#55b033"
-      },
-      "position": "-1.05 0.68 -1.87"
-    },
-    {
       "id": "ladybird",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "ladybird",
-        "size": 1.25,
-        "seed": 6,
-        "beats": "6.45:13",
-        "stride": 0.4
+      "model": "realladybug",
+      "position": "0 0.88 -4.3",
+      "scale": "22.5 22.5 22.5",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-1.9 0.7 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.9,
-              0.7,
-              -1.8
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 1.5,
-            "at": [
-              -1.3,
-              0.7,
-              -1.8
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 2.3,
-            "at": [
-              -1.031,
-              1.38,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -87.6,
-            "roll": 90
-          },
-          {
-            "t": 2.4,
-            "at": [
-              -1.031,
-              1.382,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -87.6,
-            "roll": 90
-          },
-          {
-            "t": 2.5,
-            "at": [
-              -1.03,
-              1.387,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -87.4,
-            "roll": 90
-          },
-          {
-            "t": 2.6,
-            "at": [
-              -1.028,
-              1.396,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -87.3,
-            "roll": 90
-          },
-          {
-            "t": 2.7,
-            "at": [
-              -1.025,
-              1.408,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -87,
-            "roll": 90
-          },
-          {
-            "t": 2.8,
-            "at": [
-              -1.022,
-              1.422,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -86.7,
-            "roll": 90
-          },
-          {
-            "t": 2.9,
-            "at": [
-              -1.018,
-              1.439,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -86.4,
-            "roll": 90
-          },
-          {
-            "t": 3,
-            "at": [
-              -1.014,
-              1.457,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -86,
-            "roll": 90
-          },
-          {
-            "t": 3.1,
-            "at": [
-              -1.009,
-              1.476,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -85.6,
-            "roll": 90
-          },
-          {
-            "t": 3.2,
-            "at": [
-              -1.003,
-              1.497,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -84.5,
-            "roll": 90
-          },
-          {
-            "t": 3.3,
-            "at": [
-              -0.997,
-              1.517,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -84,
-            "roll": 90
-          },
-          {
-            "t": 3.4,
-            "at": [
-              -0.99,
-              1.538,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -83.5,
-            "roll": 90
-          },
-          {
-            "t": 3.5,
-            "at": [
-              -0.983,
-              1.559,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -83.1,
-            "roll": 90
-          },
-          {
-            "t": 3.6,
-            "at": [
-              -0.976,
-              1.579,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -82.6,
-            "roll": 90
-          },
-          {
-            "t": 3.7,
-            "at": [
-              -0.969,
-              1.598,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -82.2,
-            "roll": 90
-          },
-          {
-            "t": 3.8,
-            "at": [
-              -0.963,
-              1.616,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -81.8,
-            "roll": 90
-          },
-          {
-            "t": 3.9,
-            "at": [
-              -0.956,
-              1.632,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -80.3,
-            "roll": 90
-          },
-          {
-            "t": 4,
-            "at": [
-              -0.951,
-              1.646,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -80,
-            "roll": 90
-          },
-          {
-            "t": 4.1,
-            "at": [
-              -0.946,
-              1.657,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -79.8,
-            "roll": 90
-          },
-          {
-            "t": 4.2,
-            "at": [
-              -0.943,
-              1.666,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -79.6,
-            "roll": 90
-          },
-          {
-            "t": 4.3,
-            "at": [
-              -0.942,
-              1.671,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -79.6,
-            "roll": 90
-          },
-          {
-            "t": 4.4,
-            "at": [
-              -0.917,
-              1.67,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -77.2,
-            "roll": 90
-          },
-          {
-            "t": 4.5,
-            "at": [
-              -0.857,
-              1.656,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -71.3,
-            "roll": 90
-          },
-          {
-            "t": 4.6,
-            "at": [
-              -0.778,
-              1.628,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -63.1,
-            "roll": 90
-          },
-          {
-            "t": 4.7,
-            "at": [
-              -0.698,
-              1.59,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -54.2,
-            "roll": 90
-          },
-          {
-            "t": 4.8,
-            "at": [
-              -0.63,
-              1.547,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -46.1,
-            "roll": 90
-          },
-          {
-            "t": 4.9,
-            "at": [
-              -0.583,
-              1.513,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -40.1,
-            "roll": 90
-          },
-          {
-            "t": 5,
-            "at": [
-              -0.566,
-              1.498,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -37.8,
-            "roll": 90
-          },
-          {
-            "t": 5.1,
-            "at": [
-              -0.573,
-              1.489,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -37.4,
-            "roll": 90
-          },
-          {
-            "t": 5.2,
-            "at": [
-              -0.591,
-              1.462,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -42.8,
-            "roll": 90
-          },
-          {
-            "t": 5.3,
-            "at": [
-              -0.616,
-              1.425,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -41.7,
-            "roll": 90
-          },
-          {
-            "t": 5.4,
-            "at": [
-              -0.648,
-              1.384,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -40.5,
-            "roll": 90
-          },
-          {
-            "t": 5.5,
-            "at": [
-              -0.679,
-              1.343,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -46.2,
-            "roll": 90
-          },
-          {
-            "t": 5.6,
-            "at": [
-              -0.707,
-              1.306,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -45.5,
-            "roll": 90
-          },
-          {
-            "t": 5.7,
-            "at": [
-              -0.728,
-              1.282,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -45.2,
-            "roll": 90
-          },
-          {
-            "t": 5.8,
-            "at": [
-              -0.76,
-              1.286,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -48.9,
-            "roll": 90
-          },
-          {
-            "t": 6.2,
-            "at": [
-              -0.1,
-              0.7,
-              -1.8
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 6.5,
-            "at": [
-              -0.1,
-              0.7,
-              -1.8
-            ],
-            "yaw": 90,
-            "stop": true
-          },
-          {
-            "t": 7.3,
-            "at": [
-              -0.4,
-              1,
-              -1.65
-            ],
-            "yaw": 70,
-            "stop": true
-          },
-          {
-            "t": 8,
-            "at": [
-              -0.45,
-              1.04,
-              -1.65
-            ],
-            "yaw": 60,
-            "stop": true
-          }
-        ]
-      }
+      "rotation": "0 35 0"
     },
     {
       "id": "wordDragonfly",
@@ -1393,15 +285,15 @@
       "castShadow": false,
       "params": {
         "char": "DRAGONFLY",
-        "height": 0.26,
-        "depth": 0.08,
-        "drop": 0.4,
+        "height": 0.57,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#1b6fb5",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.05 2.34 -2.75"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiDragonfly",
@@ -1410,258 +302,24 @@
       "castShadow": false,
       "params": {
         "char": "व्याध पतंगा",
-        "height": 0.28,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "1.05 1.97 -2.75",
+      "position": "0 2.82 -4.7",
       "arrive": "pop"
     },
     {
       "id": "dragonfly",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "dragonfly",
-        "size": 1.45,
-        "seed": 7,
-        "beats": "0:18"
+      "model": "realdragonfly",
+      "position": "0 1.23 -4.3",
+      "scale": "24.15 24.15 24.15",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-0.39 1 -1.95",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.39,
-              1,
-              -1.95
-            ],
-            "yaw": 68,
-            "roll": 28
-          },
-          {
-            "t": 0.24,
-            "at": [
-              -0.408,
-              1.036,
-              -1.933
-            ],
-            "yaw": 68,
-            "roll": 28
-          },
-          {
-            "t": 0.47,
-            "at": [
-              -0.45,
-              1,
-              -1.926
-            ],
-            "yaw": 68,
-            "roll": 28
-          },
-          {
-            "t": 0.71,
-            "at": [
-              -0.492,
-              0.964,
-              -1.933
-            ],
-            "yaw": 68,
-            "roll": 28
-          },
-          {
-            "t": 0.95,
-            "at": [
-              -0.51,
-              1,
-              -1.95
-            ],
-            "yaw": 68,
-            "roll": 28
-          },
-          {
-            "t": 1.19,
-            "at": [
-              -0.492,
-              1.036,
-              -1.967
-            ],
-            "yaw": 68,
-            "roll": 28
-          },
-          {
-            "t": 1.42,
-            "at": [
-              -0.45,
-              1,
-              -1.974
-            ],
-            "yaw": 68,
-            "roll": 28
-          },
-          {
-            "t": 1.66,
-            "at": [
-              -0.408,
-              0.964,
-              -1.967
-            ],
-            "yaw": 68,
-            "roll": 28
-          },
-          {
-            "t": 1.9,
-            "at": [
-              -0.39,
-              1,
-              -1.95
-            ],
-            "yaw": 68,
-            "roll": 28
-          },
-          {
-            "t": 2.7,
-            "at": [
-              0.5,
-              0.95,
-              -1.8
-            ],
-            "yaw": 80,
-            "pitch": 8,
-            "roll": 14
-          },
-          {
-            "t": 3.3,
-            "at": [
-              0.85,
-              0.72,
-              -1.85
-            ],
-            "yaw": 84,
-            "pitch": 4,
-            "roll": 0,
-            "stop": true
-          },
-          {
-            "t": 3.9,
-            "at": [
-              1.2,
-              0.72,
-              -1.85
-            ],
-            "yaw": 84,
-            "pitch": 0,
-            "roll": 0,
-            "stop": true
-          },
-          {
-            "t": 4.5,
-            "at": [
-              1.25,
-              0.9,
-              -1.82
-            ],
-            "yaw": 10,
-            "pitch": -6,
-            "roll": -8
-          },
-          {
-            "t": 5.1,
-            "at": [
-              1.1,
-              0.95,
-              -1.85
-            ],
-            "yaw": -70,
-            "roll": -15
-          },
-          {
-            "t": 5.38,
-            "at": [
-              1.085,
-              0.98,
-              -1.836
-            ],
-            "yaw": -70,
-            "roll": -15
-          },
-          {
-            "t": 5.65,
-            "at": [
-              1.05,
-              0.95,
-              -1.83
-            ],
-            "yaw": -70,
-            "roll": -15
-          },
-          {
-            "t": 5.92,
-            "at": [
-              1.015,
-              0.92,
-              -1.836
-            ],
-            "yaw": -70,
-            "roll": -15
-          },
-          {
-            "t": 6.2,
-            "at": [
-              1,
-              0.95,
-              -1.85
-            ],
-            "yaw": -70,
-            "roll": -15
-          },
-          {
-            "t": 6.47,
-            "at": [
-              1.015,
-              0.98,
-              -1.864
-            ],
-            "yaw": -70,
-            "roll": -15
-          },
-          {
-            "t": 6.75,
-            "at": [
-              1.05,
-              0.95,
-              -1.87
-            ],
-            "yaw": -70,
-            "roll": -15
-          },
-          {
-            "t": 7.03,
-            "at": [
-              1.085,
-              0.92,
-              -1.864
-            ],
-            "yaw": -70,
-            "roll": -15
-          },
-          {
-            "t": 7.3,
-            "at": [
-              1.1,
-              0.95,
-              -1.85
-            ],
-            "yaw": -70,
-            "roll": -15
-          }
-        ],
-        "loop": [
-          5.1,
-          7.3
-        ]
-      }
+      "rotation": "0 85 0",
+      "contact": false
     },
     {
       "id": "wordGrasshopper",
@@ -1670,15 +328,15 @@
       "castShadow": false,
       "params": {
         "char": "GRASSHOPPER",
-        "height": 0.26,
-        "depth": 0.08,
-        "drop": 0.4,
+        "height": 0.48,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#4c9a1c",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.05 2.34 -2.75"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiGrasshopper",
@@ -1687,615 +345,25 @@
       "castShadow": false,
       "params": {
         "char": "टिड्डा",
-        "height": 0.28,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "1.05 1.97 -2.75",
+      "position": "0 2.82 -4.7",
       "arrive": "pop"
     },
     {
-      "id": "grasshopperBlade",
-      "build": "bendblade",
-      "contact": false,
-      "params": {
-        "tall": 1.05,
-        "wide": 0.24,
-        "leans": "0:8 3.7:8 4.1:82 4.5:66 4.9:78 5.4:73 6:75",
-        "color": "#5fb83c"
-      },
-      "position": "-1.05 0.68 -1.8"
-    },
-    {
       "id": "grasshopper",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "grasshopper",
-        "size": 1.15,
-        "seed": 8,
-        "kicks": "2.6:1.2",
-        "stride": 0
+      "model": "realgrasshopper",
+      "position": "0 0.88 -4.3",
+      "scale": "26.9 26.9 26.9",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-1.7 0.7 -1.8",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.7,
-              0.7,
-              -1.8
-            ],
-            "yaw": 78,
-            "squash": 1,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -1.7,
-              0.7,
-              -1.8
-            ],
-            "yaw": 78,
-            "squash": 1,
-            "stop": true
-          },
-          {
-            "t": 2.6,
-            "at": [
-              -1.7,
-              0.7,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -12,
-            "squash": 0.76,
-            "stop": true
-          },
-          {
-            "t": 2.738,
-            "at": [
-              -1.611,
-              1.052,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -32.7
-          },
-          {
-            "t": 2.875,
-            "at": [
-              -1.522,
-              1.329,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -21
-          },
-          {
-            "t": 3.013,
-            "at": [
-              -1.433,
-              1.531,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -9.3
-          },
-          {
-            "t": 3.15,
-            "at": [
-              -1.343,
-              1.658,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -4
-          },
-          {
-            "t": 3.288,
-            "at": [
-              -1.254,
-              1.711,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -10
-          },
-          {
-            "t": 3.425,
-            "at": [
-              -1.165,
-              1.688,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -18.8
-          },
-          {
-            "t": 3.563,
-            "at": [
-              -1.076,
-              1.59,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -39.5
-          },
-          {
-            "t": 3.7,
-            "at": [
-              -0.987,
-              1.417,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -81.6
-          },
-          {
-            "t": 3.75,
-            "at": [
-              -0.962,
-              1.414,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -78.3
-          },
-          {
-            "t": 3.8,
-            "at": [
-              -0.897,
-              1.402,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -69.6
-          },
-          {
-            "t": 3.85,
-            "at": [
-              -0.808,
-              1.373,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -57.2
-          },
-          {
-            "t": 3.9,
-            "at": [
-              -0.714,
-              1.325,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -43
-          },
-          {
-            "t": 3.95,
-            "at": [
-              -0.629,
-              1.262,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -28.8
-          },
-          {
-            "t": 4,
-            "at": [
-              -0.565,
-              1.197,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -16.4
-          },
-          {
-            "t": 4.05,
-            "at": [
-              -0.526,
-              1.147,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -7.7
-          },
-          {
-            "t": 4.1,
-            "at": [
-              -0.513,
-              1.127,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -4.4
-          },
-          {
-            "t": 4.15,
-            "at": [
-              -0.516,
-              1.131,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -5.1
-          },
-          {
-            "t": 4.2,
-            "at": [
-              -0.524,
-              1.142,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -7
-          },
-          {
-            "t": 4.25,
-            "at": [
-              -0.535,
-              1.158,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -9.6
-          },
-          {
-            "t": 4.3,
-            "at": [
-              -0.548,
-              1.176,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -12.7
-          },
-          {
-            "t": 4.35,
-            "at": [
-              -0.562,
-              1.194,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -15.8
-          },
-          {
-            "t": 4.4,
-            "at": [
-              -0.575,
-              1.209,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -18.5
-          },
-          {
-            "t": 4.45,
-            "at": [
-              -0.584,
-              1.219,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -20.3
-          },
-          {
-            "t": 4.5,
-            "at": [
-              -0.588,
-              1.223,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -21.1
-          },
-          {
-            "t": 4.55,
-            "at": [
-              -0.585,
-              1.22,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -20.5
-          },
-          {
-            "t": 4.6,
-            "at": [
-              -0.578,
-              1.212,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -19.1
-          },
-          {
-            "t": 4.65,
-            "at": [
-              -0.568,
-              1.201,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -17.1
-          },
-          {
-            "t": 4.7,
-            "at": [
-              -0.558,
-              1.188,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -14.8
-          },
-          {
-            "t": 4.75,
-            "at": [
-              -0.547,
-              1.175,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -12.5
-          },
-          {
-            "t": 4.8,
-            "at": [
-              -0.538,
-              1.163,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -10.5
-          },
-          {
-            "t": 4.85,
-            "at": [
-              -0.532,
-              1.155,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -9.1
-          },
-          {
-            "t": 4.9,
-            "at": [
-              -0.53,
-              1.152,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -8.5
-          },
-          {
-            "t": 4.95,
-            "at": [
-              -0.531,
-              1.153,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -8.7
-          },
-          {
-            "t": 5,
-            "at": [
-              -0.532,
-              1.155,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -9.1
-          },
-          {
-            "t": 5.05,
-            "at": [
-              -0.535,
-              1.158,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -9.7
-          },
-          {
-            "t": 5.1,
-            "at": [
-              -0.538,
-              1.163,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -10.4
-          },
-          {
-            "t": 5.15,
-            "at": [
-              -0.541,
-              1.167,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -11.1
-          },
-          {
-            "t": 5.2,
-            "at": [
-              -0.545,
-              1.172,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -11.9
-          },
-          {
-            "t": 5.25,
-            "at": [
-              -0.548,
-              1.176,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -12.6
-          },
-          {
-            "t": 5.3,
-            "at": [
-              -0.55,
-              1.179,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -13.2
-          },
-          {
-            "t": 5.35,
-            "at": [
-              -0.552,
-              1.181,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -13.6
-          },
-          {
-            "t": 5.4,
-            "at": [
-              -0.553,
-              1.182,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -13.8
-          },
-          {
-            "t": 5.45,
-            "at": [
-              -0.553,
-              1.182,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -13.7
-          },
-          {
-            "t": 5.5,
-            "at": [
-              -0.552,
-              1.181,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -13.6
-          },
-          {
-            "t": 5.55,
-            "at": [
-              -0.551,
-              1.18,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -13.4
-          },
-          {
-            "t": 5.6,
-            "at": [
-              -0.55,
-              1.179,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -13.2
-          },
-          {
-            "t": 5.65,
-            "at": [
-              -0.549,
-              1.178,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -13
-          },
-          {
-            "t": 5.7,
-            "at": [
-              -0.548,
-              1.176,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -12.7
-          },
-          {
-            "t": 5.75,
-            "at": [
-              -0.547,
-              1.175,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -12.5
-          },
-          {
-            "t": 5.8,
-            "at": [
-              -0.546,
-              1.173,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -12.2
-          },
-          {
-            "t": 5.85,
-            "at": [
-              -0.545,
-              1.172,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -12
-          },
-          {
-            "t": 5.9,
-            "at": [
-              -0.544,
-              1.171,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -11.8
-          },
-          {
-            "t": 5.95,
-            "at": [
-              -0.544,
-              1.17,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -11.7
-          },
-          {
-            "t": 6,
-            "at": [
-              -0.543,
-              1.17,
-              -1.8
-            ],
-            "yaw": 90,
-            "pitch": -11.7
-          }
-        ]
-      }
+      "rotation": "0 70 0",
+      "clip": "Take 001",
+      "clipSpeed": 0.6
     },
     {
       "id": "wordHousefly",
@@ -2304,15 +372,15 @@
       "castShadow": false,
       "params": {
         "char": "HOUSEFLY",
-        "height": 0.26,
-        "depth": 0.08,
-        "drop": 0.4,
+        "height": 0.68,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#2c5f7c",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.05 2.34 -2.75"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiHousefly",
@@ -2321,288 +389,23 @@
       "castShadow": false,
       "params": {
         "char": "मक्खी",
-        "height": 0.28,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "1.05 1.97 -2.75",
+      "position": "0 2.82 -4.7",
       "arrive": "pop"
     },
     {
-      "id": "rubbish",
-      "build": "rubbishheap",
-      "contact": false,
-      "params": {
-        "size": 1.2
-      },
-      "position": "-0.8 0.7 -1.9"
-    },
-    {
-      "id": "sweets",
-      "build": "sweetplate",
-      "contact": false,
-      "params": {
-        "size": 1
-      },
-      "position": "0.42 0.7 -1.85"
-    },
-    {
-      "id": "foodCover",
-      "build": "meshdome",
-      "contact": false,
-      "params": {
-        "radius": 0.5,
-        "tall": 0.52,
-        "color": "#3d8fe0",
-        "hoops": 3,
-        "ribs": 6
-      },
-      "position": "0.42 2.225 -1.85",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.42,
-              2.2249999999999996,
-              -1.85
-            ],
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 3.9,
-            "at": [
-              0.42,
-              2.2249999999999996,
-              -1.85
-            ],
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 4.2,
-            "at": [
-              0.42,
-              2.025,
-              -1.85
-            ],
-            "size": 1
-          },
-          {
-            "t": 4.75,
-            "at": [
-              0.42,
-              1.025,
-              -1.85
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
       "id": "housefly",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "housefly",
-        "size": 1.15,
-        "seed": 9,
-        "beats": "0:15 2.1:0 3.7:15",
-        "stride": 0
+      "model": "realhouseflylight",
+      "position": "0 0.88 -4.3",
+      "scale": "25 25 25",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-0.3 0.84 -1.75",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.3,
-              0.84,
-              -1.75
-            ],
-            "yaw": -72,
-            "stop": true
-          },
-          {
-            "t": 0.7,
-            "at": [
-              -0.35,
-              0.8999999999999999,
-              -1.75
-            ],
-            "yaw": -72
-          },
-          {
-            "t": 1.4,
-            "at": [
-              -0.3,
-              0.84,
-              -1.75
-            ],
-            "yaw": -72
-          },
-          {
-            "t": 2.1,
-            "at": [
-              -0.7,
-              1.108,
-              -1.8499999999999999
-            ],
-            "yaw": -60,
-            "stop": true
-          },
-          {
-            "t": 3.2,
-            "at": [
-              -0.7,
-              1.108,
-              -1.8499999999999999
-            ],
-            "yaw": -60,
-            "stop": true
-          },
-          {
-            "t": 3.7,
-            "at": [
-              -0.7,
-              1.108,
-              -1.8499999999999999
-            ],
-            "yaw": 70,
-            "stop": true
-          },
-          {
-            "t": 4.3,
-            "at": [
-              -0.7,
-              1.4,
-              -1.75
-            ],
-            "yaw": 82
-          },
-          {
-            "t": 4.95,
-            "at": [
-              -0.6,
-              1.04,
-              -1.8
-            ],
-            "yaw": 84,
-            "pitch": 10,
-            "stop": true
-          },
-          {
-            "t": 5.4,
-            "at": [
-              -0.8,
-              1.1600000000000001,
-              -1.75
-            ],
-            "yaw": 80,
-            "stop": true
-          },
-          {
-            "t": 6,
-            "at": [
-              -0.6,
-              1.04,
-              -1.8
-            ],
-            "yaw": 84,
-            "pitch": 8,
-            "stop": true
-          },
-          {
-            "t": 6.6,
-            "at": [
-              -0.67,
-              1.14,
-              -1.75
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 6.85,
-            "at": [
-              -0.685,
-              1.17,
-              -1.736
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 7.1,
-            "at": [
-              -0.72,
-              1.14,
-              -1.73
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 7.35,
-            "at": [
-              -0.755,
-              1.11,
-              -1.736
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 7.6,
-            "at": [
-              -0.77,
-              1.14,
-              -1.75
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 7.85,
-            "at": [
-              -0.755,
-              1.17,
-              -1.764
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 8.1,
-            "at": [
-              -0.72,
-              1.14,
-              -1.77
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 8.35,
-            "at": [
-              -0.685,
-              1.11,
-              -1.764
-            ],
-            "yaw": 78
-          },
-          {
-            "t": 8.6,
-            "at": [
-              -0.67,
-              1.14,
-              -1.75
-            ],
-            "yaw": 78
-          }
-        ],
-        "loop": [
-          6.6,
-          8.6
-        ]
-      }
+      "rotation": "0 40 0"
     },
     {
       "id": "wordMosquito",
@@ -2611,15 +414,15 @@
       "castShadow": false,
       "params": {
         "char": "MOSQUITO",
-        "height": 0.26,
-        "depth": 0.08,
-        "drop": 0.4,
+        "height": 0.62,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#5b4a8a",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.05 2.34 -2.75"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiMosquito",
@@ -2628,270 +431,24 @@
       "castShadow": false,
       "params": {
         "char": "मच्छर",
-        "height": 0.28,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "1.05 1.97 -2.75",
+      "position": "0 2.82 -4.7",
       "arrive": "pop"
     },
     {
-      "id": "arm",
-      "build": "forearm",
-      "contact": false,
-      "params": {
-        "long": 2.35,
-        "thick": 0.18,
-        "hand": 1.2,
-        "bump": 3.3,
-        "bumpAt": 0.95
-      },
-      "position": "-0.1 0.7 -1.82",
-      "rotation": "0 194 0"
-    },
-    {
-      "id": "net",
-      "build": "meshdome",
-      "contact": false,
-      "params": {
-        "radius": 0.72,
-        "tall": 0.8,
-        "color": "#ffffff",
-        "hoops": 5,
-        "ribs": 9,
-        "wire": 0.008,
-        "veil": 0.3,
-        "knob": true
-      },
-      "position": "0 2.2 -1.87",
-      "scale": "1.3 1 0.6",
-      "castShadow": false,
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.2,
-              -1.87
-            ],
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 4.3,
-            "at": [
-              0,
-              2.2,
-              -1.87
-            ],
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 4.6,
-            "at": [
-              0,
-              2,
-              -1.87
-            ],
-            "size": 1
-          },
-          {
-            "t": 5.3,
-            "at": [
-              0,
-              0.71,
-              -1.87
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
       "id": "mosquito",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "mosquito",
-        "size": 1.05,
-        "seed": 10,
-        "beats": "0:24 2.7:0 3.85:24",
-        "stride": 0
+      "model": "realmosquito2",
+      "position": "0 1.13 -4.3",
+      "scale": "35 35 35",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-0.2 0.82 -1.72",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.2,
-              0.82,
-              -1.72
-            ],
-            "yaw": -72,
-            "stop": true
-          },
-          {
-            "t": 0.8,
-            "at": [
-              -0.15,
-              0.88,
-              -1.72
-            ],
-            "yaw": -72
-          },
-          {
-            "t": 1.6,
-            "at": [
-              -0.2,
-              0.82,
-              -1.72
-            ],
-            "yaw": -72
-          },
-          {
-            "t": 2.7,
-            "at": [
-              -0.41,
-              1.012,
-              -1.743
-            ],
-            "yaw": -76,
-            "stop": true
-          },
-          {
-            "t": 3.05,
-            "at": [
-              -0.41,
-              1.012,
-              -1.743
-            ],
-            "yaw": -76,
-            "stop": true
-          },
-          {
-            "t": 3.3,
-            "at": [
-              -0.41,
-              1.012,
-              -1.743
-            ],
-            "yaw": -76,
-            "pitch": 17,
-            "stop": true
-          },
-          {
-            "t": 3.85,
-            "at": [
-              -0.41,
-              1.012,
-              -1.743
-            ],
-            "yaw": -76,
-            "pitch": 6,
-            "stop": true
-          },
-          {
-            "t": 4.7,
-            "at": [
-              1.02,
-              0.72,
-              -1.7
-            ],
-            "yaw": -76,
-            "stop": true
-          },
-          {
-            "t": 5.4,
-            "at": [
-              1.18,
-              0.62,
-              -1.7
-            ],
-            "yaw": -76
-          },
-          {
-            "t": 5.65,
-            "at": [
-              1.162,
-              0.656,
-              -1.683
-            ],
-            "yaw": -76
-          },
-          {
-            "t": 5.9,
-            "at": [
-              1.12,
-              0.62,
-              -1.676
-            ],
-            "yaw": -76
-          },
-          {
-            "t": 6.15,
-            "at": [
-              1.078,
-              0.584,
-              -1.683
-            ],
-            "yaw": -76
-          },
-          {
-            "t": 6.4,
-            "at": [
-              1.06,
-              0.62,
-              -1.7
-            ],
-            "yaw": -76
-          },
-          {
-            "t": 6.65,
-            "at": [
-              1.078,
-              0.656,
-              -1.717
-            ],
-            "yaw": -76
-          },
-          {
-            "t": 6.9,
-            "at": [
-              1.12,
-              0.62,
-              -1.724
-            ],
-            "yaw": -76
-          },
-          {
-            "t": 7.15,
-            "at": [
-              1.162,
-              0.584,
-              -1.717
-            ],
-            "yaw": -76
-          },
-          {
-            "t": 7.4,
-            "at": [
-              1.18,
-              0.62,
-              -1.7
-            ],
-            "yaw": -76
-          }
-        ],
-        "loop": [
-          5.4,
-          7.4
-        ]
-      }
+      "rotation": "0 50 0",
+      "contact": false
     },
     {
       "id": "wordCockroach",
@@ -2900,15 +457,15 @@
       "castShadow": false,
       "params": {
         "char": "COCKROACH",
-        "height": 0.26,
-        "depth": 0.08,
-        "drop": 0.4,
+        "height": 0.55,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#9c4a1a",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.05 2.34 -2.75"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiCockroach",
@@ -2917,149 +474,26 @@
       "castShadow": false,
       "params": {
         "char": "तिलचट्टा",
-        "height": 0.28,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "1.05 1.97 -2.75",
+      "position": "0 2.82 -4.7",
       "arrive": "pop"
     },
     {
-      "id": "kitchenFloor",
-      "build": "floortile",
-      "contact": false,
-      "params": {
-        "cols": 4,
-        "rows": 2,
-        "size": 0.55
-      },
-      "position": "-0.4 0.702 -1.87"
-    },
-    {
       "id": "cockroach",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "cockroach",
-        "size": 1.5,
-        "seed": 11,
-        "stride": 0.55
+      "model": "realcockroach2",
+      "position": "0 1 -4.3",
+      "scale": "32.95 32.95 32.95",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-0.85 0.745 -1.82",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.85,
-              0.745,
-              -1.82
-            ],
-            "yaw": 72,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -0.7,
-              0.745,
-              -1.82
-            ],
-            "yaw": 72,
-            "stop": true
-          },
-          {
-            "t": 2.6,
-            "at": [
-              0,
-              0.745,
-              -1.82
-            ],
-            "yaw": 84,
-            "stop": true
-          },
-          {
-            "t": 3.2,
-            "at": [
-              0,
-              0.745,
-              -1.82
-            ],
-            "yaw": 84,
-            "stop": true
-          },
-          {
-            "t": 3.4,
-            "at": [
-              -0.05,
-              0.745,
-              -1.82
-            ],
-            "yaw": -84,
-            "stop": true
-          },
-          {
-            "t": 3.85,
-            "at": [
-              -0.85,
-              0.745,
-              -1.82
-            ],
-            "yaw": -84,
-            "stop": true
-          },
-          {
-            "t": 4.4,
-            "at": [
-              -0.85,
-              0.745,
-              -1.82
-            ],
-            "yaw": -84,
-            "stop": true
-          },
-          {
-            "t": 4.6,
-            "at": [
-              -0.8,
-              0.745,
-              -1.82
-            ],
-            "yaw": 80,
-            "stop": true
-          },
-          {
-            "t": 5.05,
-            "at": [
-              -0.3,
-              0.745,
-              -1.82
-            ],
-            "yaw": 80,
-            "stop": true
-          },
-          {
-            "t": 5.8,
-            "at": [
-              -0.3,
-              0.745,
-              -1.82
-            ],
-            "yaw": 56,
-            "stop": true
-          },
-          {
-            "t": 7.4,
-            "at": [
-              -0.3,
-              0.745,
-              -1.82
-            ],
-            "yaw": 56,
-            "stop": true
-          }
-        ]
-      }
+      "rotation": "22 50 0",
+      "contact": false,
+      "clip": "giant_cockroach_armature|idle",
+      "clipSpeed": 0.8
     },
     {
       "id": "wordBeetle",
@@ -3068,15 +502,15 @@
       "castShadow": false,
       "params": {
         "char": "BEETLE",
-        "height": 0.26,
-        "depth": 0.08,
-        "drop": 0.4,
+        "height": 0.75,
+        "depth": 0.24,
+        "drop": 3,
         "color": "#a12a2a",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1.05 2.34 -2.75"
+      "position": "0 3.62 -4.7"
     },
     {
       "id": "hindiBeetle",
@@ -3085,673 +519,25 @@
       "castShadow": false,
       "params": {
         "char": "भृंग",
-        "height": 0.28,
+        "height": 0.55,
         "card": "#fff3b0"
       },
-      "position": "1.05 1.97 -2.75",
+      "position": "0 2.82 -4.7",
       "arrive": "pop"
     },
     {
-      "id": "beetleLeaf",
-      "build": "bigleaf",
-      "contact": false,
-      "params": {
-        "long": 2.4,
-        "wide": 1.15
-      },
-      "position": "-0.65 0.704 -1.84",
-      "rotation": "0 6 0"
-    },
-    {
       "id": "beetle",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "beetle",
-        "size": 1.35,
-        "seed": 12,
-        "shine": "2:5.2",
-        "stride": 0.45
+      "model": "realrhinobeetle",
+      "position": "0 0.88 -4.3",
+      "scale": "17.65 17.65 17.65",
+      "arrive": "pop",
+      "turn": {
+        "period": 9,
+        "swing": 28
       },
-      "position": "-1.15 0.735 -1.82",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.15,
-              0.735,
-              -1.82
-            ],
-            "yaw": 72,
-            "pitch": 0,
-            "stop": true
-          },
-          {
-            "t": 1.6,
-            "at": [
-              -0.68,
-              0.735,
-              -1.82
-            ],
-            "yaw": 72,
-            "pitch": 0,
-            "stop": true
-          },
-          {
-            "t": 2.2,
-            "at": [
-              -0.68,
-              0.735,
-              -1.82
-            ],
-            "yaw": 66,
-            "pitch": -15,
-            "stop": true
-          },
-          {
-            "t": 5.2,
-            "at": [
-              -0.68,
-              0.735,
-              -1.82
-            ],
-            "yaw": 66,
-            "pitch": -15,
-            "stop": true
-          },
-          {
-            "t": 5.8,
-            "at": [
-              -0.68,
-              0.735,
-              -1.82
-            ],
-            "yaw": 62,
-            "pitch": -4,
-            "stop": true
-          },
-          {
-            "t": 7.4,
-            "at": [
-              -0.68,
-              0.735,
-              -1.82
-            ],
-            "yaw": 62,
-            "pitch": -4,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "byeButterfly",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "butterfly",
-        "size": 1.1,
-        "seed": 13,
-        "beats": "0:0.7",
-        "tilt": 24
-      },
-      "position": "-1.807 2.2 -2.582",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.807,
-              2.2,
-              -2.582
-            ],
-            "yaw": 212,
-            "pitch": -76,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 5.5,
-            "at": [
-              -1.807,
-              2.2,
-              -2.582
-            ],
-            "yaw": 212,
-            "pitch": -76,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 5.9,
-            "at": [
-              -1.807,
-              2.2,
-              -2.582
-            ],
-            "yaw": 212,
-            "pitch": -76,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 7.5,
-            "at": [
-              -1.807,
-              2.2,
-              -2.582
-            ],
-            "yaw": 212,
-            "pitch": -76,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "byeBee",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "bee",
-        "size": 0.65,
-        "seed": 14,
-        "beats": "0:12"
-      },
-      "position": "-0.8 1.78 -2.3",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.8,
-              1.78,
-              -2.3
-            ],
-            "yaw": -62,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 5.62,
-            "at": [
-              -0.8,
-              1.78,
-              -2.3
-            ],
-            "yaw": -62,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.02,
-            "at": [
-              -0.8,
-              1.78,
-              -2.3
-            ],
-            "yaw": -62,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 7.5,
-            "at": [
-              -0.8,
-              1.78,
-              -2.3
-            ],
-            "yaw": -62,
-            "size": 1,
-            "stop": true
-          }
-        ],
-        "bob": {
-          "high": 0.05,
-          "every": 1.1
-        }
-      }
-    },
-    {
-      "id": "byeDragonfly",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "dragonfly",
-        "size": 1,
-        "seed": 15,
-        "beats": "0:18"
-      },
-      "position": "1.55 1.15 -1.75",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.55,
-              1.15,
-              -1.75
-            ],
-            "yaw": -70,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 5.74,
-            "at": [
-              1.55,
-              1.15,
-              -1.75
-            ],
-            "yaw": -70,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.14,
-            "at": [
-              1.55,
-              1.15,
-              -1.75
-            ],
-            "yaw": -70,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 7.5,
-            "at": [
-              1.55,
-              1.15,
-              -1.75
-            ],
-            "yaw": -70,
-            "size": 1,
-            "stop": true
-          }
-        ],
-        "bob": {
-          "high": 0.05,
-          "every": 1.3
-        }
-      }
-    },
-    {
-      "id": "byeGrasshopper",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "grasshopper",
-        "size": 0.8,
-        "seed": 16
-      },
-      "position": "0.8 0.7 -2.5",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.8,
-              0.7,
-              -2.5
-            ],
-            "yaw": -50,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 5.86,
-            "at": [
-              0.8,
-              0.7,
-              -2.5
-            ],
-            "yaw": -50,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.26,
-            "at": [
-              0.8,
-              0.7,
-              -2.5
-            ],
-            "yaw": -50,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 7.5,
-            "at": [
-              0.8,
-              0.7,
-              -2.5
-            ],
-            "yaw": -50,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "byeHousefly",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "housefly",
-        "size": 0.55,
-        "seed": 17,
-        "beats": "0:15"
-      },
-      "position": "0.52 1.36 -2.3",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.52,
-              1.36,
-              -2.3
-            ],
-            "yaw": -60,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 5.98,
-            "at": [
-              0.52,
-              1.36,
-              -2.3
-            ],
-            "yaw": -60,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.38,
-            "at": [
-              0.52,
-              1.36,
-              -2.3
-            ],
-            "yaw": -60,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 7.5,
-            "at": [
-              0.52,
-              1.36,
-              -2.3
-            ],
-            "yaw": -60,
-            "size": 1,
-            "stop": true
-          }
-        ],
-        "bob": {
-          "high": 0.05,
-          "every": 0.9
-        }
-      }
-    },
-    {
-      "id": "byeLadybird",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "ladybird",
-        "size": 0.6,
-        "seed": 18
-      },
-      "position": "1.38 0.7 -1.45",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.38,
-              0.7,
-              -1.45
-            ],
-            "yaw": -68,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.1,
-            "at": [
-              1.38,
-              0.7,
-              -1.45
-            ],
-            "yaw": -68,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.5,
-            "at": [
-              1.38,
-              0.7,
-              -1.45
-            ],
-            "yaw": -68,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 7.5,
-            "at": [
-              1.38,
-              0.7,
-              -1.45
-            ],
-            "yaw": -68,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "byeAnt",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "ant",
-        "size": 0.7,
-        "seed": 19,
-        "carry": "crumb"
-      },
-      "position": "-1.72 0.7 -1.55",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.72,
-              0.7,
-              -1.55
-            ],
-            "yaw": 55,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.22,
-            "at": [
-              -1.72,
-              0.7,
-              -1.55
-            ],
-            "yaw": 55,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.62,
-            "at": [
-              -1.72,
-              0.7,
-              -1.55
-            ],
-            "yaw": 55,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 7.5,
-            "at": [
-              -1.72,
-              0.7,
-              -1.55
-            ],
-            "yaw": 55,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "byeCockroach",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "cockroach",
-        "size": 0.55,
-        "seed": 20
-      },
-      "position": "0.5 0.7 -1.45",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.5,
-              0.7,
-              -1.45
-            ],
-            "yaw": -15,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.34,
-            "at": [
-              0.5,
-              0.7,
-              -1.45
-            ],
-            "yaw": -15,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.74,
-            "at": [
-              0.5,
-              0.7,
-              -1.45
-            ],
-            "yaw": -15,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 7.5,
-            "at": [
-              0.5,
-              0.7,
-              -1.45
-            ],
-            "yaw": -15,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "byeMosquito",
-      "build": "toybug",
-      "contact": false,
-      "params": {
-        "kind": "mosquito",
-        "size": 0.55,
-        "seed": 21,
-        "beats": "0:24"
-      },
-      "position": "1.8 1.55 -2.15",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.8,
-              1.55,
-              -2.15
-            ],
-            "yaw": -70,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.46,
-            "at": [
-              1.8,
-              1.55,
-              -2.15
-            ],
-            "yaw": -70,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 6.86,
-            "at": [
-              1.8,
-              1.55,
-              -2.15
-            ],
-            "yaw": -70,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 7.5,
-            "at": [
-              1.8,
-              1.55,
-              -2.15
-            ],
-            "yaw": -70,
-            "size": 1,
-            "stop": true
-          }
-        ],
-        "bob": {
-          "high": 0.05,
-          "every": 0.8
-        }
-      }
+      "rotation": "0 60 0",
+      "clip": "Beetle|idle",
+      "clipSpeed": 0.8
     }
   ],
   "steps": [
@@ -3767,11 +553,11 @@
       "show": [
         "wordHello",
         "hindiHello",
-        "helloAnt",
-        "helloLadybird",
-        "helloButterfly",
-        "helloDragonfly",
-        "helloBee"
+        "groupLadybird",
+        "groupGrasshopper",
+        "groupAnt",
+        "groupButterfly",
+        "groupBee"
       ]
     },
     {
@@ -3786,9 +572,7 @@
       "show": [
         "wordAnt",
         "hindiAnt",
-        "ant",
-        "antTwo",
-        "antThree"
+        "ant"
       ]
     },
     {
@@ -3803,7 +587,6 @@
       "show": [
         "wordBee",
         "hindiBee",
-        "comb",
         "bee"
       ]
     },
@@ -3819,7 +602,6 @@
       "show": [
         "wordButterfly",
         "hindiButterfly",
-        "butterflyFlower",
         "butterfly"
       ]
     },
@@ -3835,7 +617,6 @@
       "show": [
         "wordLadybird",
         "hindiLadybird",
-        "ladybirdBlade",
         "ladybird"
       ]
     },
@@ -3866,7 +647,6 @@
       "show": [
         "wordGrasshopper",
         "hindiGrasshopper",
-        "grasshopperBlade",
         "grasshopper"
       ]
     },
@@ -3882,9 +662,6 @@
       "show": [
         "wordHousefly",
         "hindiHousefly",
-        "rubbish",
-        "sweets",
-        "foodCover",
         "housefly"
       ]
     },
@@ -3900,8 +677,6 @@
       "show": [
         "wordMosquito",
         "hindiMosquito",
-        "arm",
-        "net",
         "mosquito"
       ]
     },
@@ -3917,7 +692,6 @@
       "show": [
         "wordCockroach",
         "hindiCockroach",
-        "kitchenFloor",
         "cockroach"
       ]
     },
@@ -3933,17 +707,7 @@
       "show": [
         "wordBeetle",
         "hindiBeetle",
-        "beetleLeaf",
-        "beetle",
-        "byeButterfly",
-        "byeBee",
-        "byeDragonfly",
-        "byeGrasshopper",
-        "byeHousefly",
-        "byeLadybird",
-        "byeAnt",
-        "byeCockroach",
-        "byeMosquito"
+        "beetle"
       ]
     }
   ]

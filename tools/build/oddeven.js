@@ -1,167 +1,213 @@
 #!/usr/bin/env node
 /**
- * Lay the "odd and even" lesson out on a plain page, and write its place.
+ * Lay the "odd and even" lesson out on the counting board, in number land.
  *
- *   node tools/build/oddeven.js
- *     writes app/stages/jodipage.json and app/lessons/math-lkg-odd-even.json
+ *   node tools/build/oddeven.js     rewrites app/lessons/math-lkg-odd-even.json
  *
- * It was footballs put two by two into the boxes of the counting board in
- * number land: a hall full of other things, small balls, and a red box to say
- * "left over". Now it is acted by children, who make pairs.
+ * It was ten beads in two rows on a table, with a small card counting them.
+ * Numbers have a place of their own now (app/stages/numberland.json; see
+ * tools/build/numbers.js for one to ten and tools/build/counting.js for the
+ * rest), and this is laid out in it the same way: the big number, a word and
+ * its Hindi on the left of the board, and what is counted on the right.
  *
- * The place (app/stages/jodipage.json): one pale blue all round, overhead and
- * underfoot, and nothing in it (app/src/builders/studio.js). The lesson is one
- * thing, `jodiplay` (app/src/builders/jodiplay.js): a low stand close to the
- * child, a pale round of light, ten small toy children, the number, and its
- * word on a card.
+ * ## Two by two
  *
- *    1 hello        all ten run in and wave; ODD and EVEN show as they are
- *                   said; at "Let us see" they run off
- *    2 1, odd       one child runs in, looks for a partner, finds nobody, waves
- *    3 2, even      a second in the same colour runs in; they join hands and hop
- *    4 3, odd       a child in blue comes; the red pair stays hand in hand
- *    ...            and so on, one new child a step, each step beginning
- *                   exactly as the last one ended
- *    9 8, even      the new pair is made in front, then climbs to the step behind
- *   11 10, even     the same; five pairs hop one after another, and all cheer
+ * Odd and even is one question asked ten times: can these be put in pairs?
+ * So the footballs do not fill the boxes along the rows, as counting does.
+ * They go in two by two, down the columns: the first at the top of a column
+ * and the second under it. A full column is a pair, and is lit as one thing,
+ * blue, with one edge round both boxes (`pairlit`). When the number is odd
+ * the last football has the top of a column to itself: its box is lit red on
+ * its own, and it is the one ringed. The number and the word beside it (ODD
+ * or EVEN) are red or blue to match.
+ *
+ * The board's own boxes are numbered along the rows, so a plain cover with no
+ * numbers (`boxcover`) lies over them here: under the second football there
+ * would otherwise be a grey 6.
  *
  * ## The words
  *
- * Every line is the lesson's own, word for word in every language, so each
- * keeps the voice it was recorded with. They are written HERE, in English and
- * Hindi (`say`); Marathi and Odia come from raw/translations/. A clip is named
- * after its step (math-lkg-odd-even-s03.mp3).
- *
- * WHEN says, for each language, when things are said, read off the loudness of
- * each clip. Record a clip again and its line here must be read off again.
+ * "Hello kids!" is new. The ten lines after it are the lesson's own, word for
+ * word in every language, so each keeps the voice it was recorded with. They
+ * are written HERE, in English and Hindi (`say`); Marathi and Odia come from
+ * raw/translations/. A clip is named after its step
+ * (math-lkg-odd-even-s03.mp3), and every line has moved one step on.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
+import { boardPlan } from '../../app/src/builders/board-plan.js';
+import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
+import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 const LESSON = 'math-lkg-odd-even';
-const STAGE = 'jodipage';
 
-/** The page: a pale sky blue, which all five colours of the pairs stand clear of. */
-const PAGE = '#d3e9f8';
-/** The round of light behind the children, and the stand. */
-const PLACE = { glow: '#eef8ff', stand: '#ffedd2', rim: '#f3c79d', step: '#fbe6cb' };
+/** Where the land stands the board: its face, as z. Must match app/stages/numberland.json. */
+const BOARD_Z = -6;
 
-/** Orange for odd and teal for even, all through: the number and its word. No pair wears either. */
-const ODD = { word: 'ODD', hindi: 'विषम', color: '#ee6a0c' };
-const EVEN = { word: 'EVEN', hindi: 'सम', color: '#0a8794' };
+/** Odd is red and even is blue, all through: the number, its word, and the lit boxes. */
+const ODD = '#cf1414';
+const EVEN = '#1557d6';
+const CARD = '#fff3b0';
 
-/** The ten children, in the order they come. The two of a pair wear one colour. */
-const RED = '#e5342f', BLUE = '#2b66e0', YELLOW = '#fbc51c', GREEN = '#35a844', PURPLE = '#8b46cf';
-const LIGHT = '#e2ab7a', WARM = '#cf9160', DEEP = '#a86c42';
-const BLACK = '#2a1a14', BROWN = '#4a2c1a';
-const CHILDREN = [
-  { cloth: RED, frock: true, kind: 'bunches', skin: WARM, hair: BLACK },
-  { cloth: RED, frock: false, kind: 'short', skin: LIGHT, hair: BROWN },
-  { cloth: BLUE, frock: false, kind: 'curls', skin: DEEP, hair: BLACK },
-  { cloth: BLUE, frock: true, kind: 'plaits', skin: WARM, hair: BLACK },
-  { cloth: YELLOW, frock: true, kind: 'bob', skin: LIGHT, hair: BROWN },
-  { cloth: YELLOW, frock: false, kind: 'short', skin: DEEP, hair: BLACK },
-  { cloth: GREEN, frock: false, kind: 'short', skin: WARM, hair: BLACK },
-  { cloth: GREEN, frock: true, kind: 'bun', skin: DEEP, hair: BLACK },
-  { cloth: PURPLE, frock: true, kind: 'bunches', skin: LIGHT, hair: BROWN },
-  { cloth: PURPLE, frock: false, kind: 'curls', skin: WARM, hair: BLACK },
-];
+/** The one thing counted: a football, black and white, clear on red and on blue alike. */
+const BALL = 'realsoccerball';
+const FIT = { width: 0.62, height: 0.6, depth: 0.6 };
 
-/** How long a step stays up, in milliseconds. Never shorter than it was; longer at 8 and 10, whose new pair also climbs to the step behind. */
-const LENGTH = { hello: 8500, odd: 5500, even: 6000, 8: 7000, 10: 8500 };
+/** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
+const LENGTH = { hello: 8500, odd: 5500, even: 6000 };
 
 const HELLO = {
   en: 'Hello kids! Some numbers are odd, and some are even. Let us see.',
   hi: 'नमस्ते बच्चो! कुछ संख्याएँ विषम होती हैं, और कुछ सम। चलो देखें।',
 };
+
 /** The lesson's own lines, as it has always said them. */
 const say = (n) => (n % 2
   ? { en: `${n} — odd, one is left over.`, hi: `${n} — विषम।` }
   : { en: `${n} — even, every one has a pair.`, hi: `${n} — सम।` });
 
-/**
- * When things are said, in seconds from the start of each step's clip.
- *
- *   hello     "odd", "even", "Let us see"
- *   a number  the number, its word, and the rest of the line. The Hindi voice
- *             has no more to say after the word: the act goes on a little
- *             after it by itself.
- */
-const WHEN = {
-  hello: { en: [2.7, 3.8, 4.5], hi: [3.0, 4.85, 5.33], mr: [3.08, 4.92, 5.83], or: [3.23, 5.05, 5.7] },
-  1: { en: [0.45, 1.07, 1.65], hi: [0.3, 0.82, 1.5], mr: [0.2, 0.88, 1.68], or: [0.3, 1.0, 1.88] },
-  2: { en: [0.47, 0.97, 1.48], hi: [0.3, 0.8, 1.5], mr: [0.23, 0.7, 1.25], or: [0.33, 1.02, 1.98] },
-  3: { en: [0.5, 0.97, 1.4], hi: [0.3, 0.85, 1.5], mr: [0.2, 1.07, 1.95], or: [0.3, 0.9, 1.85] },
-  4: { en: [0.5, 0.97, 1.4], hi: [0.3, 0.8, 1.5], mr: [0.23, 0.95, 1.35], or: [0.33, 0.85, 1.55] },
-  5: { en: [0.47, 1.07, 1.5], hi: [0.3, 0.97, 1.6], mr: [0.2, 0.9, 1.77], or: [0.33, 1.0, 2.0] },
-  6: { en: [0.47, 1.05, 1.5], hi: [0.3, 0.95, 1.6], mr: [0.33, 1.1, 1.6], or: [0.33, 1.12, 1.95] },
-  7: { en: [0.42, 1.02, 1.45], hi: [0.3, 0.9, 1.6], mr: [0.35, 0.95, 1.75], or: [0.35, 1.15, 2.0] },
-  8: { en: [0.45, 0.95, 1.45], hi: [0.3, 0.88, 1.6], mr: [0.2, 0.82, 1.45], or: [0.3, 1.07, 2.02] },
-  9: { en: [0.42, 0.9, 1.43], hi: [0.3, 0.78, 1.5], mr: [0.2, 0.9, 1.7], or: [0.3, 1.07, 1.9] },
-  10: { en: [0.45, 0.93, 1.4], hi: [0.3, 1.02, 1.6], mr: [0.2, 1.12, 1.65], or: [0.33, 1.12, 1.95] },
-};
-
-/* ----------------------------------------------------------- the place -- */
-
-const stage = {
-  id: STAGE,
-  _comment:
-    'The page odd and even is played on: one pale blue all round, overhead and underfoot, and nothing in it. The lesson stands one low stand in front of the child, with a pale round of light behind it, ' +
-    'and up to ten small toy children make pairs on it. Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/oddeven.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.4, _comment: 'Low: a bright sky washes the colours of the clothes out.' },
-  sun: { position: '-4 7.5 6', color: '#fff6e8', intensity: 1.3, _comment: 'To the child\'s left, in front of the stand and above it: every face is in the light, and each child throws a short shadow back and to the right.' },
-  light: { sky: '#ffffff', ground: '#e6e2dc', intensity: 0.66 },
-  shadows: true,
-  shadow: { extent: 5, mapSize: 2048, centre: '0 0 -2.1', contact: 0.3, contactLift: 0.012 },
-  start: { position: `0 ${1.25} 0`, facing: 0 },
-  props: [
-    // The unseen floor is kept tiny: a full one would cut the round of light in a hard line.
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#3f6a8a', strength: 0, floor: 0.1 } },
-  ],
-};
-
-/* ---------------------------------------------------------- the lesson -- */
-
+const plan = boardPlan();
+const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
+const font = await loadFont();
 const tables = await loadTables();
 const file = lessonFile(LESSON);
 const old = JSON.parse(await fs.readFile(file, 'utf8'));
-const { steps, add: step } = stepsFor(LESSON, tables, old);
 
-const PLAY = 'jodiPlay';
-step(HELLO, LENGTH.hello, { show: [PLAY] });
-for (let n = 1; n <= 10; n += 1) step(say(n), LENGTH[n] ?? (n % 2 ? LENGTH.odd : LENGTH.even), { show: [PLAY] });
-
-const plan = {
-  place: PLACE,
-  odd: ODD,
-  even: EVEN,
-  children: CHILDREN,
-  // `long`: how many seconds the step lasts, so that everyone is at rest again before the next begins.
-  steps: steps.map((s, i) => ({ ...(i ? { act: 'count', n: i } : { act: 'hello' }), long: s.duration / 1000, at: WHEN[i || 'hello'] })),
+/**
+ * The clear left of the board. Each thing is a little right of the middle and
+ * a little out from the face: seen from the child's seat a thing in front of
+ * the board looks further left than it is (see numbers.js).
+ */
+const LEFT = {
+  number: { x: plan.numberX + 0.085, y: plan.sill + 1.6, z: BOARD_Z + 0.32, height: 1.05 },
+  word: { x: plan.numberX + 0.045, y: plan.sill + 0.86, z: BOARD_Z + 0.25, height: 0.46, widest: 2.2 },
+  hindi: { x: plan.numberX + 0.02, y: plan.sill + 0.34, z: BOARD_Z + 0.12, height: 0.36 },
+  /** "Hello kids!": ODD over EVEN, and the two in Hindi under them. */
+  title: { odd: plan.sill + 1.86, even: plan.sill + 1.1, height: 0.56 },
 };
 
-const objects = [
-  { id: PLAY, build: 'jodiplay', contact: false, params: { plan: JSON.stringify(plan) }, position: at(0, 0.5, -2.1) },
+const objects = [];
+const put = (object) => { objects.push(object); return object.id; };
+
+const solidWord = (id, text, colour, y, most = LEFT.word.height) => {
+  const height = letterHeight(font, text, most, LEFT.word.widest);
+  return put({
+    id, build: 'letter3d', contact: false, castShadow: false,
+    params: { char: text, height, depth: Math.round(height * 28) / 100, drop: 3, color: colour, float: false, shadow: false, spacing: SPACING },
+    position: at(LEFT.word.x, y, LEFT.word.z),
+  });
+};
+const card = (id, text) => put({
+  id, build: 'wordcard', contact: false, castShadow: false,
+  params: { char: text, height: LEFT.hindi.height, card: CARD },
+  position: at(LEFT.hindi.x, LEFT.hindi.y, LEFT.hindi.z),
+  arrive: 'pop',
+});
+
+// The boxes with no numbers in them: under everything, in every step.
+const cover = put({ id: 'cover', build: 'boxcover', contact: false, castShadow: false, params: {}, position: at(0, 0, BOARD_Z) });
+
+// "Hello kids!": the two words, and one to ten on tiles in the boxes, the odd ones red and the even ones blue.
+const hello = [
+  cover,
+  solidWord('titleOdd', 'ODD', ODD, LEFT.title.odd, LEFT.title.height),
+  solidWord('titleEven', 'EVEN', EVEN, LEFT.title.even, LEFT.title.height),
+  card('titleHindi', 'विषम और सम'),
 ];
+for (let n = 1; n <= 10; n += 1) {
+  hello.push(put({
+    id: `tile${n}`, build: 'numbertile', contact: false,
+    params: { char: String(n), width: 0.8, height: 0.72, color: n % 2 ? ODD : EVEN },
+    position: at(plan.box(n).x, plan.box(n).y, BOARD_Z + 0.3),
+    arrive: 'pop',
+  }));
+}
+
+// The word beside the number, and its Hindi: one of each for odd, one for even.
+const WORD = {
+  odd: [solidWord('wordOdd', 'ODD', ODD, LEFT.word.y), card('hindiOdd', 'विषम')],
+  even: [solidWord('wordEven', 'EVEN', EVEN, LEFT.word.y), card('hindiEven', 'सम')],
+};
+
+// Football `k` of ten: the top of a column, then the bottom of it, then the next column.
+const size = library[BALL];
+if (!size) throw new Error(`${BALL} is not in the library`);
+const scale = Math.floor(Math.min(FIT.width / size.width, FIT.height / size.height, FIT.depth / size.depth) * 20) / 20;
+const column = (k) => Math.ceil(k / 2);
+const boxOf = (k) => (k % 2 ? column(k) : column(k) + plan.cols);
+const balls = [];
+for (let k = 1; k <= 10; k += 1) {
+  const box = plan.box(boxOf(k));
+  balls.push(put({
+    id: `ball${k}`, model: BALL,
+    position: at(box.x, box.y, BOARD_Z + 0.33),
+    scale: at(scale, scale, scale),
+    arrive: { how: 'fall', from: 0.45, duration: 0.7 },
+    ring: Math.round(((size.width * scale) / 2 + 0.03) * 100) / 100,
+  }));
+}
+
+// A column lit as a pair (blue, both boxes inside one edge), and its top box lit alone (red) while its football has no partner yet.
+const pairs = [];
+const alone = [];
+for (let c = 1; c <= plan.cols; c += 1) {
+  const top = plan.box(c);
+  const bottom = plan.box(c + plan.cols);
+  pairs.push(put({
+    id: `pair${c}`, build: 'pairlit', contact: false, castShadow: false,
+    params: { top: c * 2 - 1, color: EVEN },
+    position: at(top.x, (top.mid + bottom.mid) / 2, BOARD_Z + 0.012),
+    arrive: 'pop',
+  }));
+  alone.push(put({
+    id: `left${c}`, build: 'countlit', contact: false, castShadow: false,
+    params: { n: c * 2 - 1, color: ODD },
+    position: at(top.x, top.mid, BOARD_Z + 0.012),
+    arrive: 'pop',
+  }));
+}
+
+const { steps, add: step } = stepsFor(LESSON, tables, old);
+
+step(HELLO, LENGTH.hello, { show: hello });
+
+for (let n = 1; n <= 10; n += 1) {
+  const odd = n % 2 === 1;
+  const number = put({
+    id: `num${n}`, build: 'letter3d', contact: false, castShadow: false,
+    params: { char: String(n), height: LEFT.number.height, depth: 0.26, drop: 3, color: odd ? ODD : EVEN, shadow: false },
+    position: at(LEFT.number.x, LEFT.number.y, LEFT.number.z),
+  });
+  const show = [cover, number, ...(odd ? WORD.odd : WORD.even), ...balls.slice(0, n), ...pairs.slice(0, Math.floor(n / 2))];
+  if (odd) show.push(alone[column(n) - 1]);
+  // The ring is for the one left over. An even number leaves none.
+  step(say(n), odd ? LENGTH.odd : LENGTH.even, odd ? { show, highlight: balls[n - 1] } : { show });
+}
+
+const known = new Set(objects.map((object) => object.id));
+steps.forEach((s, i) => {
+  for (const id of [...s.show, s.highlight].filter(Boolean)) {
+    if (!known.has(id)) throw new Error(`${LESSON} step ${i + 1} shows ${id}, which is not placed`);
+  }
+});
 
 const lesson = {
   id: LESSON,
-  template: 'identify',
-  stage: STAGE,
+  template: 'count',
+  stage: 'numberland',
   notes:
-    'Odd and even, acted by ten small toy children on a plain pale blue page (app/stages/jodipage.json, app/src/builders/jodiplay.js). Hello: all ten run in and wave, ODD and EVEN show as they are said, and they run off. ' +
-    'Then one to ten, one new child a step, each step beginning exactly as the last one ended. The two of a pair wear one colour. When the number is odd the new child looks for a partner, finds nobody, and waves; ' +
-    'when it is even the new child joins hands with the one who was left over, and the pairs hop one after another. The child left over is always in front at the right end; the fourth and fifth pairs are made there and then climb to a step behind. The number and the word (ODD orange, EVEN teal, with the Hindi) stand over them in one place. ' +
-    'When each word is said in each language is in WHEN in tools/build/oddeven.js. Words and layout come from that tool: change them there.',
+    'Odd and even on the counting board in number land. "Hello kids!" first, with one to ten on tiles in the boxes, the odd numbers red and the even ones blue. ' +
+    'Then one to ten, a number a step: the big number on the left with ODD or EVEN under it, and that many footballs in the boxes, put in two by two down the columns. ' +
+    'A full column is a pair and is lit blue as one thing; when the number is odd the last football is alone at the top of a column, its box lit red, and it is the one ringed. ' +
+    'A plain cover lies over the board\'s own box numbers, which run along the rows. ' +
+    'Words and layout both come from tools/build/oddeven.js: change them there.',
+  // No budget of its own: ten footballs, counted twice over for the sun shadows, are inside the standard one.
   objects,
   steps,
 };
 
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
+console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);

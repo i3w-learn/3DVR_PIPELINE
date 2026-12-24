@@ -1,20 +1,522 @@
 {
   "id": "eng-nur-wild-animals",
   "template": "identify",
-  "stage": "wildpage",
-  "notes": "Ten wild animals as a small parade on one plain leaf-green page (app/src/builders/wildplay.js): soft toy animals of one style, about half the picture high, each walking in on its own legs, named in solid letters and in Hindi beside its head, and then acting its line at the word. Lion: a small gold crown comes down on his head and he roars. Tiger: his stripes light one after another. Elephant: a small child stands by his knee and he lifts his trunk to her. Giraffe: stretches up to the top leaves of a tree. Bear: stands up and lifts a log over his head. Zebra: the black stripes light, then the white. Deer: runs across and back in leaps. Monkey: hangs from a branch by one hand and his tail and swings. Fox: his tail fluffs up, swishes and curls round his feet. Rhino: lowers his head and the horn gleams. No animal sound is played: the roar is seen, not heard. When each word is said, in each of the four languages, is in app/src/builders/wildplay-plan.js; words and page come from `npm run content:animals` (tools/build/wildanimals.js): change them there.",
+  "stage": "jungle",
+  "notes": "Ten wild animals in a jungle clearing, one at a time. \"Hello kids!\" first, with three of the animals standing together. Then each animal alone in the middle of the clearing, in the sun, with its name in the air over it in solid letters and in Hindi, while the voice names it and says one thing about it (\"This is a tiger. The tiger has stripes.\"). The small animals are bigger than life so they can be seen from a bench, but the elephant is still the biggest and the giraffe the tallest. Words and layout both come from `npm run content:animals` (tools/build/wildanimals.js): change them there.",
+  "budget": {
+    "triangles": 330000,
+    "drawCalls": 150,
+    "distinctProps": 6,
+    "why": "All ten animals and the three of the greeting are placed, but a step shows one of them; the checker counts them all at once, and twice over because the clearing has sun shadows. Six models stand in the clearing (jungle tree, banana plant, bamboo, fern, boulder, flat rocks) where a place is allowed four: a jungle that is one kind of tree on bare ground is a park. The six together are under 4 MB."
+  },
   "objects": [
     {
-      "id": "wildplay",
-      "build": "wildplay",
+      "id": "wordHelloPart1",
+      "build": "letter3d",
       "contact": false,
-      "params": {},
-      "position": "0 0 0"
+      "castShadow": false,
+      "params": {
+        "char": "WILD",
+        "height": 0.61,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1f7a2e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "-2.331 3.72 -5.1"
+    },
+    {
+      "id": "wordHello",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ANIMALS",
+        "height": 0.61,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1f7a2e",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "1.326 3.72 -5.1"
+    },
+    {
+      "id": "hindiHello",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जंगली जानवर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "herdElephant",
+      "model": "realelephant",
+      "position": "-2.7 0 -6.3",
+      "rotation": "0 50 0",
+      "scale": "0.75 0.75 0.75",
+      "arrive": "pop",
+      "clip": "Stand_01"
+    },
+    {
+      "id": "herdGiraffe",
+      "model": "realgiraffe",
+      "position": "2.8 0 -6.4",
+      "rotation": "0 -55 0",
+      "scale": "0.56 0.56 0.56",
+      "arrive": "pop",
+      "clip": "Take 01"
+    },
+    {
+      "id": "herdLion",
+      "model": "reallion",
+      "position": "0.1 0 -4",
+      "rotation": "0 40 0",
+      "scale": "0.92 0.92 0.92",
+      "arrive": "pop",
+      "clip": "Unreal Take"
+    },
+    {
+      "id": "wordLion",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "LION",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c9820a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiLion",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "शेर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "lion",
+      "model": "reallion",
+      "position": "0 0 -4.8",
+      "rotation": "0 55 0",
+      "scale": "1.17 1.17 1.17",
+      "arrive": "pop",
+      "clip": "Unreal Take",
+      "turn": {
+        "period": 11,
+        "swing": 24
+      }
+    },
+    {
+      "id": "wordTiger",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "TIGER",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#e2600d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiTiger",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बाघ",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "tiger",
+      "model": "realtiger",
+      "position": "0 0 -4.8",
+      "rotation": "0 55 0",
+      "scale": "1.04 1.04 1.04",
+      "arrive": "pop",
+      "clip": "Walk",
+      "turn": {
+        "period": 11,
+        "swing": 24
+      }
+    },
+    {
+      "id": "wordElephant",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ELEPHANT",
+        "height": 0.7,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#1565c0",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiElephant",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हाथी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "elephant",
+      "model": "realelephant",
+      "position": "0 0 -4.8",
+      "rotation": "0 55 0",
+      "scale": "0.8 0.8 0.8",
+      "arrive": "pop",
+      "clip": "Stand_01",
+      "turn": {
+        "period": 11,
+        "swing": 24
+      }
+    },
+    {
+      "id": "wordGiraffe",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "GIRAFFE",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#c08a12",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiGiraffe",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "जिराफ़",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "giraffe",
+      "model": "realgiraffe",
+      "position": "0 0 -4.8",
+      "rotation": "0 55 0",
+      "scale": "0.56 0.56 0.56",
+      "arrive": "pop",
+      "clip": "Take 01",
+      "turn": {
+        "period": 11,
+        "swing": 24
+      }
+    },
+    {
+      "id": "wordBear",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "BEAR",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#6b3f1d",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiBear",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "भालू",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "bear",
+      "model": "realbear",
+      "position": "0 0 -4.8",
+      "rotation": "0 55 0",
+      "scale": "1.35 1.35 1.35",
+      "arrive": "pop",
+      "clip": "Stand_Idle_01",
+      "turn": {
+        "period": 11,
+        "swing": 24
+      }
+    },
+    {
+      "id": "wordZebra",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ZEBRA",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#2b2b2b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiZebra",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "ज़ेबरा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "zebra",
+      "model": "realzebra",
+      "position": "0 0 -4.8",
+      "rotation": "0 55 0",
+      "scale": "1.14 1.14 1.14",
+      "arrive": "pop",
+      "clip": "Idle01",
+      "turn": {
+        "period": 11,
+        "swing": 24
+      }
+    },
+    {
+      "id": "wordDeer",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "DEER",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#a35a1c",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiDeer",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "हिरण",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "deer",
+      "model": "realdeer",
+      "position": "0 0 -4.8",
+      "rotation": "0 55 0",
+      "scale": "1.41 1.41 1.41",
+      "arrive": "pop",
+      "clip": "Stand_Eating_01",
+      "turn": {
+        "period": 11,
+        "swing": 24
+      }
+    },
+    {
+      "id": "wordMonkey",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "MONKEY",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#8a5a2b",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiMonkey",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "बंदर",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "monkey",
+      "model": "realmonkey",
+      "position": "0 0 -4.8",
+      "rotation": "0 55 0",
+      "scale": "2.85 2.85 2.85",
+      "arrive": "pop",
+      "turn": {
+        "period": 11,
+        "swing": 24
+      }
+    },
+    {
+      "id": "wordFox",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "FOX",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#d9541a",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiFox",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "लोमड़ी",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "fox",
+      "model": "realfox",
+      "position": "0 0 -4.8",
+      "rotation": "0 55 0",
+      "scale": "2.91 2.91 2.91",
+      "arrive": "pop",
+      "clip": "A3_Stand_Idle_01",
+      "turn": {
+        "period": 11,
+        "swing": 24
+      }
+    },
+    {
+      "id": "wordRhino",
+      "build": "letter3d",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "RHINO",
+        "height": 0.75,
+        "depth": 0.26,
+        "drop": 3,
+        "color": "#00838f",
+        "float": true,
+        "shadow": false,
+        "spacing": 0.07
+      },
+      "position": "0 3.72 -5.1"
+    },
+    {
+      "id": "hindiRhino",
+      "build": "glyph",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "char": "गैंडा",
+        "height": 0.55,
+        "card": "#fff3b0"
+      },
+      "position": "0 2.95 -5.1",
+      "arrive": "pop"
+    },
+    {
+      "id": "rhino",
+      "model": "realrhino",
+      "position": "0 0 -4.8",
+      "rotation": "0 55 0",
+      "scale": "0.84 0.84 0.84",
+      "arrive": "pop",
+      "clip": "Animation",
+      "turn": {
+        "period": 11,
+        "swing": 24
+      }
     }
   ],
   "steps": [
     {
-      "duration": 8500,
+      "duration": 7000,
       "script": {
         "hi": "नमस्ते बच्चो! आज हम जंगली जानवरों के नाम सीखेंगे।",
         "en": "Hello kids! Today we will learn the names of wild animals.",
@@ -23,11 +525,16 @@
       },
       "audio": "eng-nur-wild-animals-s01.mp3",
       "show": [
-        "wildplay"
+        "wordHelloPart1",
+        "wordHello",
+        "hindiHello",
+        "herdElephant",
+        "herdGiraffe",
+        "herdLion"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह शेर है। शेर जंगल का राजा है।",
         "en": "This is a lion. The lion is the king of the forest.",
@@ -36,11 +543,13 @@
       },
       "audio": "eng-nur-wild-animals-s02.mp3",
       "show": [
-        "wildplay"
+        "wordLion",
+        "hindiLion",
+        "lion"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 7500,
       "script": {
         "hi": "यह बाघ है। बाघ के शरीर पर धारियाँ हैं।",
         "en": "This is a tiger. The tiger has stripes.",
@@ -49,11 +558,13 @@
       },
       "audio": "eng-nur-wild-animals-s03.mp3",
       "show": [
-        "wildplay"
+        "wordTiger",
+        "hindiTiger",
+        "tiger"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह हाथी है। हाथी बहुत बड़ा होता है।",
         "en": "This is an elephant. The elephant is very big.",
@@ -62,11 +573,13 @@
       },
       "audio": "eng-nur-wild-animals-s04.mp3",
       "show": [
-        "wildplay"
+        "wordElephant",
+        "hindiElephant",
+        "elephant"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह जिराफ़ है। जिराफ़ बहुत लंबा होता है।",
         "en": "This is a giraffe. The giraffe is very tall.",
@@ -75,11 +588,13 @@
       },
       "audio": "eng-nur-wild-animals-s05.mp3",
       "show": [
-        "wildplay"
+        "wordGiraffe",
+        "hindiGiraffe",
+        "giraffe"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 7500,
       "script": {
         "hi": "यह भालू है। भालू बड़ा और ताकतवर होता है।",
         "en": "This is a bear. The bear is big and strong.",
@@ -88,11 +603,13 @@
       },
       "audio": "eng-nur-wild-animals-s06.mp3",
       "show": [
-        "wildplay"
+        "wordBear",
+        "hindiBear",
+        "bear"
       ]
     },
     {
-      "duration": 8800,
+      "duration": 7500,
       "script": {
         "hi": "यह ज़ेबरा है। ज़ेबरा के शरीर पर काली और सफ़ेद धारियाँ हैं।",
         "en": "This is a zebra. The zebra has black and white stripes.",
@@ -101,11 +618,13 @@
       },
       "audio": "eng-nur-wild-animals-s07.mp3",
       "show": [
-        "wildplay"
+        "wordZebra",
+        "hindiZebra",
+        "zebra"
       ]
     },
     {
-      "duration": 9400,
+      "duration": 7500,
       "script": {
         "hi": "यह हिरण है। हिरण बहुत तेज़ भागता है।",
         "en": "This is a deer. The deer runs very fast.",
@@ -114,11 +633,13 @@
       },
       "audio": "eng-nur-wild-animals-s08.mp3",
       "show": [
-        "wildplay"
+        "wordDeer",
+        "hindiDeer",
+        "deer"
       ]
     },
     {
-      "duration": 9400,
+      "duration": 7500,
       "script": {
         "hi": "यह बंदर है। बंदर पेड़ों पर रहता है।",
         "en": "This is a monkey. The monkey lives in the trees.",
@@ -127,11 +648,13 @@
       },
       "audio": "eng-nur-wild-animals-s09.mp3",
       "show": [
-        "wildplay"
+        "wordMonkey",
+        "hindiMonkey",
+        "monkey"
       ]
     },
     {
-      "duration": 9200,
+      "duration": 7500,
       "script": {
         "hi": "यह लोमड़ी है। लोमड़ी की पूँछ झबरी होती है।",
         "en": "This is a fox. The fox has a bushy tail.",
@@ -140,11 +663,13 @@
       },
       "audio": "eng-nur-wild-animals-s10.mp3",
       "show": [
-        "wildplay"
+        "wordFox",
+        "hindiFox",
+        "fox"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 7500,
       "script": {
         "hi": "यह गैंडा है। गैंडे की नाक पर सींग होता है।",
         "en": "This is a rhino. The rhino has a horn on its nose.",
@@ -153,7 +678,9 @@
       },
       "audio": "eng-nur-wild-animals-s11.mp3",
       "show": [
-        "wildplay"
+        "wordRhino",
+        "hindiRhino",
+        "rhino"
       ]
     }
   ]

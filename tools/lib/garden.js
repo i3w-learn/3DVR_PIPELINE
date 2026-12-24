@@ -1,10 +1,8 @@
 /**
- * Where things go in the garden of the plant lessons, worked out in one
- * place: the two land files (app/stages/gardenbed.json, gardenstand.json)
- * and the tools (tools/build/germination.js, flowers.js) must agree about
- * where the bank and the platform are, and two sums drift. (The parts of a
- * plant are no longer taught in the garden: tools/build/plantparts.js lays
- * them out on a plain page of its own, app/stages/plantstudio.json.)
+ * Where things go in the garden of the three plant lessons, worked out in
+ * one place: the two land files (app/stages/gardenbed.json, gardenstand.json)
+ * and the three tools (tools/build/plantparts.js, germination.js, flowers.js)
+ * must agree about where the bank and the platform are, and two sums drift.
  *
  * All in the land's own space: the child sits at 0 0 0 and looks along -z.
  */

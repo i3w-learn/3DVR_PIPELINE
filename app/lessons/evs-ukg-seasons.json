@@ -2,47 +2,12 @@
   "id": "evs-ukg-seasons",
   "template": "identify",
   "stage": "seasonmeadow",
-  "notes": "The three seasons, as one meadow seen in three weathers, and one boy who lives through them on one spot (`seasonchild`, app/src/builders/seasonplay.js; every step shows him). He stands near the child on a low grassy rise (`seasonmound`), so he is big in the picture and seen down to his shoes. \"Hello kids!\": he waves. Then three cards stand up beside him (yellow with a sun, blue with an umbrella, lilac with a woolly cap) and he points at each. SUMMER: a big sun, warm light; a sun cap, a big ice cream he licks, sweat. MONSOON: a light grey sky, a cloud, rain; he holds his palms out and jumps. UMBRELLA: it opens in his fist, over his head; a puddle fills and two paper boats sail on it. WINTER: cool light and thin mist; a red sweater, scarf and woolly cap; he shivers, then warms his hands at the fire. Last, the cards again and a wave. Each name hangs right of him in shallow letters. One grey sky (`greySky`) serves the monsoon and the winter, and one `seasonLight` colours every step: do not give each season its own, or the light stays changed afterwards. Words and layout both come from tools/build/seasons.js: change them there.",
+  "notes": "The three seasons, as one meadow seen in three weathers. \"Hello kids!\" first, then the three named over the meadow in the sun. SUMMER: the sun, strong, and dark shadows. MONSOON: the sky goes grey, the shadows go, a cloud and rain. UMBRELLA: still raining, a child under an umbrella and puddles on the lawn. WINTER: the grey sky, mist along the hills, and a fire. Last, the three named again in the sun. Each has its name in solid letters and in Hindi. One grey sky (`greySky`) serves the monsoon and the winter: do not give each its own, or the sun stays dim afterwards. The sun, cloud, rain and mist are drawn (app/src/builders/rainbow.js). Words and layout both come from tools/build/seasons.js: change them there.",
   "budget": {
-    "distinctProps": 5,
-    "why": "Five models stand in the meadow (a mango tree far off, the far tree of the tree line, a fence, a sheep, daisies behind the child) where a place is allowed four: it is one meadow seen in three weathers, and has to be a place one would know again. All are light and none is near; the heaviest is the mango tree at 4,300 triangles. The boy, his clothes, the cards and the fire are drawn, and the only models the lesson adds are two paper boats of 12 triangles each."
+    "distinctProps": 9,
+    "why": "Nine models stand in the meadow (mango tree, the far tree of the tree line, thatched hut, hay bale, banana plant, fence, sheep, daisies, marigolds) where a place is allowed four: the same meadow is seen in three weathers, and it has to be a place one would know again. All are light; the heaviest is the mango tree at 4,300 triangles. The lesson adds two: the umbrella and the child under it (18,400 triangles, the one heavy thing, shown in one step). The sun, the cloud, the rain and the mist are drawn."
   },
   "objects": [
-    {
-      "id": "rise",
-      "build": "seasonmound",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "top": 1.25,
-        "skirt": 2,
-        "height": 0.42
-      },
-      "position": "-0.75 0 -2.3"
-    },
-    {
-      "id": "seasonBoy",
-      "build": "seasonchild",
-      "contact": false,
-      "params": {
-        "acts": "hello list summer monsoon umbrella winter last",
-        "height": 1.34,
-        "face": 14,
-        "plan": "{\"cards\":[[-1.245,1.6325,-4],[0.305,1.6325,-4],[1.855,1.6325,-4]],\"fire\":[0.02,0.42,-2.08],\"puddle\":[1.9,0.05,-3.3],\"aside\":-0.43}"
-      },
-      "position": "-0.92 0.42 -2.08"
-    },
-    {
-      "id": "seasonLight",
-      "build": "seasonmood",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "acts": "plain plain summer monsoon monsoon winter plain",
-        "moods": "{\"summer\":{\"sun\":\"#ffdc94\",\"sky\":\"#fff4d2\",\"ground\":\"#b89a4a\",\"fill\":2},\"monsoon\":{\"sky\":\"#e6f6ea\",\"ground\":\"#5f8f4f\",\"fill\":4.5},\"winter\":{\"sun\":\"#dfe8ff\",\"sky\":\"#cfdfff\",\"ground\":\"#8f9aaa\",\"fill\":4,\"fog\":\"#bcc7d2\",\"near\":4,\"far\":36}}"
-      },
-      "position": "0 0 0"
-    },
     {
       "id": "wordSeasons",
       "build": "letter3d",
@@ -50,16 +15,15 @@
       "castShadow": false,
       "params": {
         "char": "SEASONS",
-        "height": 0.32,
-        "depth": 0.08,
+        "height": 0.54,
+        "depth": 0.22,
         "drop": 3,
         "color": "#2f8f3a",
-        "side": "#14532d",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1 1.74 -3.2"
+      "position": "0 2.45 -6.4"
     },
     {
       "id": "hindiSeasons",
@@ -68,10 +32,10 @@
       "castShadow": false,
       "params": {
         "char": "मौसम",
-        "height": 0.42,
+        "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "1 1.22 -3.2",
+      "position": "0 1.75 -6.4",
       "arrive": "pop"
     },
     {
@@ -81,16 +45,16 @@
       "castShadow": false,
       "params": {
         "char": "SUMMER",
-        "height": 0.34,
-        "depth": 0.08,
+        "height": 0.58,
+        "depth": 0.22,
         "drop": 3,
         "color": "#f5a300",
         "side": "#8a4b00",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1 1.74 -3.2"
+      "position": "0 2.45 -6.4"
     },
     {
       "id": "hindiSummer",
@@ -99,10 +63,10 @@
       "castShadow": false,
       "params": {
         "char": "गर्मी",
-        "height": 0.42,
+        "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "1 1.22 -3.2",
+      "position": "0 1.75 -6.4",
       "arrive": "pop"
     },
     {
@@ -112,16 +76,15 @@
       "castShadow": false,
       "params": {
         "char": "MONSOON",
-        "height": 0.27,
-        "depth": 0.08,
+        "height": 0.46,
+        "depth": 0.22,
         "drop": 3,
         "color": "#1c6fd0",
-        "side": "#0c3a78",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1 1.74 -3.2"
+      "position": "0 2.45 -6.4"
     },
     {
       "id": "hindiMonsoon",
@@ -130,10 +93,10 @@
       "castShadow": false,
       "params": {
         "char": "बरसात",
-        "height": 0.42,
+        "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "1 1.22 -3.2",
+      "position": "0 1.75 -6.4",
       "arrive": "pop"
     },
     {
@@ -143,16 +106,15 @@
       "castShadow": false,
       "params": {
         "char": "UMBRELLA",
-        "height": 0.27,
-        "depth": 0.08,
+        "height": 0.46,
+        "depth": 0.22,
         "drop": 3,
         "color": "#d6332b",
-        "side": "#7a1712",
-        "float": false,
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1 1.74 -3.2"
+      "position": "0 2.45 -6.4"
     },
     {
       "id": "hindiUmbrella",
@@ -161,10 +123,10 @@
       "castShadow": false,
       "params": {
         "char": "छाता",
-        "height": 0.42,
+        "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "1 1.22 -3.2",
+      "position": "0 1.75 -6.4",
       "arrive": "pop"
     },
     {
@@ -174,16 +136,15 @@
       "castShadow": false,
       "params": {
         "char": "WINTER",
-        "height": 0.39,
-        "depth": 0.08,
+        "height": 0.62,
+        "depth": 0.22,
         "drop": 3,
-        "color": "#6d4bc4",
-        "side": "#3b1f7a",
-        "float": false,
+        "color": "#3f6fb3",
+        "float": true,
         "shadow": false,
         "spacing": 0.07
       },
-      "position": "1 1.74 -3.2"
+      "position": "0 2.45 -6.4"
     },
     {
       "id": "hindiWinter",
@@ -192,593 +153,11 @@
       "castShadow": false,
       "params": {
         "char": "सर्दी",
-        "height": 0.42,
+        "height": 0.5,
         "card": "#fff3b0"
       },
-      "position": "1 1.22 -3.2",
+      "position": "0 1.75 -6.4",
       "arrive": "pop"
-    },
-    {
-      "id": "cardSummer",
-      "build": "seasoncard",
-      "contact": false,
-      "params": {
-        "kind": "summer",
-        "color": "#ffd666",
-        "width": 1.45,
-        "height": 2.15,
-        "legs": 0.45,
-        "signAt": 0.68
-      },
-      "position": "-1.245 0 -4",
-      "rotation": "0 0 0",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.245,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 0.5,
-            "at": [
-              -1.245,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 0.8,
-            "at": [
-              -1.245,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.08
-          },
-          {
-            "t": 1,
-            "at": [
-              -1.245,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ],
-        "exact": true
-      }
-    },
-    {
-      "id": "wordListSummer",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SUMMER",
-        "height": 0.18,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#b34700",
-        "side": "#7a2e00",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.245 0.95 -3.925",
-      "rotation": "0 0 0",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.245,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 0.5,
-            "at": [
-              -1.245,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 0.8,
-            "at": [
-              -1.245,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.08
-          },
-          {
-            "t": 1,
-            "at": [
-              -1.245,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ],
-        "exact": true
-      }
-    },
-    {
-      "id": "hindiListSummer",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गर्मी",
-        "height": 0.27,
-        "card": "#fff3b0"
-      },
-      "position": "-1.245 0.58 -3.925",
-      "rotation": "0 0 0",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -1.245,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 0.5,
-            "at": [
-              -1.245,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 0.8,
-            "at": [
-              -1.245,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.08
-          },
-          {
-            "t": 1,
-            "at": [
-              -1.245,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ],
-        "exact": true
-      }
-    },
-    {
-      "id": "cardMonsoon",
-      "build": "seasoncard",
-      "contact": false,
-      "params": {
-        "kind": "monsoon",
-        "color": "#8fcaf5",
-        "width": 1.45,
-        "height": 2.15,
-        "legs": 0.45,
-        "signAt": 0.68
-      },
-      "position": "0.305 0 -4",
-      "rotation": "0 0 0",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.305,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.5,
-            "at": [
-              0.305,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0.305,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.08
-          },
-          {
-            "t": 2,
-            "at": [
-              0.305,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ],
-        "exact": true
-      }
-    },
-    {
-      "id": "wordListMonsoon",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "MONSOON",
-        "height": 0.14,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#0d47a1",
-        "side": "#082f6b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.305 0.95 -3.925",
-      "rotation": "0 0 0",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.305,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.5,
-            "at": [
-              0.305,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0.305,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.08
-          },
-          {
-            "t": 2,
-            "at": [
-              0.305,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ],
-        "exact": true
-      }
-    },
-    {
-      "id": "hindiListMonsoon",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बरसात",
-        "height": 0.27,
-        "card": "#fff3b0"
-      },
-      "position": "0.305 0.58 -3.925",
-      "rotation": "0 0 0",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.305,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.5,
-            "at": [
-              0.305,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 1.8,
-            "at": [
-              0.305,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.08
-          },
-          {
-            "t": 2,
-            "at": [
-              0.305,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ],
-        "exact": true
-      }
-    },
-    {
-      "id": "cardWinter",
-      "build": "seasoncard",
-      "contact": false,
-      "params": {
-        "kind": "winter",
-        "color": "#cdb6f2",
-        "width": 1.45,
-        "height": 2.15,
-        "legs": 0.45,
-        "signAt": 0.68
-      },
-      "position": "1.855 0 -4",
-      "rotation": "0 0 0",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.855,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.5,
-            "at": [
-              1.855,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.8,
-            "at": [
-              1.855,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.08
-          },
-          {
-            "t": 3,
-            "at": [
-              1.855,
-              0,
-              -4
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ],
-        "exact": true
-      }
-    },
-    {
-      "id": "wordListWinter",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WINTER",
-        "height": 0.21,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#5b2aa8",
-        "side": "#3b1f7a",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.855 0.95 -3.925",
-      "rotation": "0 0 0",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.855,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.5,
-            "at": [
-              1.855,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.8,
-            "at": [
-              1.855,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.08
-          },
-          {
-            "t": 3,
-            "at": [
-              1.855,
-              0.95,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ],
-        "exact": true
-      }
-    },
-    {
-      "id": "hindiListWinter",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सर्दी",
-        "height": 0.27,
-        "card": "#fff3b0"
-      },
-      "position": "1.855 0.58 -3.925",
-      "rotation": "0 0 0",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.855,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.5,
-            "at": [
-              1.855,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 2.8,
-            "at": [
-              1.855,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1.08
-          },
-          {
-            "t": 3,
-            "at": [
-              1.855,
-              0.58,
-              -3.925
-            ],
-            "yaw": 0,
-            "stop": true,
-            "size": 1
-          }
-        ],
-        "exact": true
-      }
     },
     {
       "id": "sunDisc",
@@ -786,21 +165,16 @@
       "contact": false,
       "castShadow": false,
       "params": {
-        "radius": 7.5
+        "radius": 4.6
       },
-      "position": "-20 31 -56"
+      "position": "-43.1 32.5 -51.4"
     },
     {
       "id": "greySky",
       "build": "overcast",
       "contact": false,
       "castShadow": false,
-      "params": {
-        "sun": 0.18,
-        "light": 3.6,
-        "color": "#a9b5c1",
-        "veil": 0.8
-      },
+      "params": {},
       "position": "0 0 0"
     },
     {
@@ -828,21 +202,56 @@
         "width": 34,
         "depth": 30,
         "height": 13,
-        "drops": 420,
-        "near": 120,
+        "drops": 520,
+        "near": 340,
         "reach": 10.5,
-        "opacity": 0.5,
         "seed": 3,
         "after": 1.2,
-        "fills": 9,
+        "fills": 13,
         "drains": 6,
         "dries": 2,
         "roofs": [
-          "cone -0.865 2.028 -1.859 0.456 1.854 #hindiUmbrella",
-          "box -0.75 0.42 -2.3 2.5 2.5"
+          "cone -1.3 1.92 -3.66 0.69 1.522 #umbrella"
         ]
       },
       "position": "0 0 -6"
+    },
+    {
+      "id": "winterMist",
+      "build": "stormcloud",
+      "contact": false,
+      "castShadow": false,
+      "params": {
+        "width": 120,
+        "depth": 12,
+        "height": 5,
+        "puffs": 90,
+        "size": 11,
+        "top": "#f3f6f8",
+        "base": "#e3e8ec",
+        "opacity": 0.85,
+        "drift": 1.2,
+        "gather": 2,
+        "seed": 9
+      },
+      "position": "0 3.2 -27"
+    },
+    {
+      "id": "umbrella",
+      "model": "realumbrella",
+      "position": "-1.3 0.42 -3.66",
+      "rotation": "0 20 0",
+      "scale": "0.789 0.789 0.789",
+      "arrive": "pop",
+      "contact": false
+    },
+    {
+      "id": "umbrellaChild",
+      "model": "realkid",
+      "position": "-1.6 0 -3.7",
+      "rotation": "0 12 0",
+      "scale": "1 1 1",
+      "arrive": "pop"
     },
     {
       "id": "puddle1",
@@ -856,7 +265,7 @@
         "stretch": 1.5,
         "mud": "#5a5236"
       },
-      "position": "1.9 0 -3.3",
+      "position": "0.5 0 -4.1",
       "rotation": "0 8 0"
     },
     {
@@ -866,12 +275,12 @@
       "castShadow": false,
       "params": {
         "shape": "pond",
-        "radius": 0.5,
-        "rainfed": 0.55,
+        "radius": 0.55,
+        "rainfed": 0.605,
         "stretch": 1.5,
         "mud": "#5a5236"
       },
-      "position": "-2.9 0 -5.6",
+      "position": "-3.6 0 -5.6",
       "rotation": "0 -30 0"
     },
     {
@@ -881,138 +290,22 @@
       "castShadow": false,
       "params": {
         "shape": "pond",
-        "radius": 0.6,
-        "rainfed": 0.66,
+        "radius": 0.66,
+        "rainfed": 0.726,
         "stretch": 1.5,
         "mud": "#5a5236"
       },
-      "position": "3 0 -6.2",
+      "position": "2.9 0 -6",
       "rotation": "0 30 0"
-    },
-    {
-      "id": "boat1",
-      "model": "realpaperboat",
-      "position": "1.6 0.045 -3.22",
-      "rotation": "0 70 0",
-      "scale": "2.247 2.247 2.247",
-      "contact": false,
-      "castShadow": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              1.5999999999999999,
-              0.045,
-              -3.2199999999999998
-            ],
-            "yaw": 70,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 3.2,
-            "at": [
-              1.5999999999999999,
-              0.045,
-              -3.2199999999999998
-            ],
-            "yaw": 70,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 3.6,
-            "at": [
-              1.5999999999999999,
-              0.045,
-              -3.2199999999999998
-            ],
-            "yaw": 70,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 8.4,
-            "at": [
-              1.92,
-              0.045,
-              -3.17
-            ],
-            "yaw": 84,
-            "size": 1,
-            "stop": true
-          }
-        ],
-        "exact": true
-      }
-    },
-    {
-      "id": "boat2",
-      "model": "realpaperboat",
-      "position": "2.1 0.045 -3.46",
-      "rotation": "0 100 0",
-      "scale": "2.247 2.247 2.247",
-      "contact": false,
-      "castShadow": false,
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              2.1,
-              0.045,
-              -3.46
-            ],
-            "yaw": 100,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 3.9,
-            "at": [
-              2.1,
-              0.045,
-              -3.46
-            ],
-            "yaw": 100,
-            "stop": true,
-            "size": 0.001
-          },
-          {
-            "t": 4.3,
-            "at": [
-              2.1,
-              0.045,
-              -3.46
-            ],
-            "yaw": 100,
-            "stop": true,
-            "size": 1
-          },
-          {
-            "t": 8.4,
-            "at": [
-              2.3600000000000003,
-              0.045,
-              -3.41
-            ],
-            "yaw": 114,
-            "size": 1,
-            "stop": true
-          }
-        ],
-        "exact": true
-      }
     },
     {
       "id": "fire",
       "build": "campfire",
       "contact": false,
       "params": {
-        "radius": 0.4
+        "radius": 0.75
       },
-      "position": "0.02 0.42 -2.08"
+      "position": "1.9 0 -4.4"
     }
   ],
   "steps": [
@@ -1025,13 +318,7 @@
         "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଋତୁ ବିଷୟରେ ଶିଖିବା।"
       },
       "audio": "evs-ukg-seasons-s01.mp3",
-      "show": [
-        "rise",
-        "seasonLight",
-        "seasonBoy",
-        "wordSeasons",
-        "hindiSeasons"
-      ]
+      "show": []
     },
     {
       "duration": 8500,
@@ -1043,18 +330,8 @@
       },
       "audio": "evs-ukg-seasons-s02.mp3",
       "show": [
-        "rise",
-        "seasonLight",
-        "seasonBoy",
-        "cardSummer",
-        "wordListSummer",
-        "hindiListSummer",
-        "cardMonsoon",
-        "wordListMonsoon",
-        "hindiListMonsoon",
-        "cardWinter",
-        "wordListWinter",
-        "hindiListWinter"
+        "wordSeasons",
+        "hindiSeasons"
       ]
     },
     {
@@ -1067,9 +344,6 @@
       },
       "audio": "evs-ukg-seasons-s03.mp3",
       "show": [
-        "rise",
-        "seasonLight",
-        "seasonBoy",
         "wordSummer",
         "hindiSummer",
         "sunDisc"
@@ -1085,9 +359,6 @@
       },
       "audio": "evs-ukg-seasons-s04.mp3",
       "show": [
-        "rise",
-        "seasonLight",
-        "seasonBoy",
         "wordMonsoon",
         "hindiMonsoon",
         "greySky",
@@ -1108,19 +379,16 @@
       },
       "audio": "evs-ukg-seasons-s05.mp3",
       "show": [
-        "rise",
-        "seasonLight",
-        "seasonBoy",
         "wordUmbrella",
         "hindiUmbrella",
         "greySky",
         "rainCloud",
         "rainFall",
+        "umbrella",
+        "umbrellaChild",
         "puddle1",
         "puddle2",
-        "puddle3",
-        "boat1",
-        "boat2"
+        "puddle3"
       ]
     },
     {
@@ -1133,12 +401,10 @@
       },
       "audio": "evs-ukg-seasons-s06.mp3",
       "show": [
-        "rise",
-        "seasonLight",
-        "seasonBoy",
         "wordWinter",
         "hindiWinter",
         "greySky",
+        "winterMist",
         "fire"
       ]
     },
@@ -1152,18 +418,9 @@
       },
       "audio": "evs-ukg-seasons-s07.mp3",
       "show": [
-        "rise",
-        "seasonLight",
-        "seasonBoy",
-        "cardSummer",
-        "wordListSummer",
-        "hindiListSummer",
-        "cardMonsoon",
-        "wordListMonsoon",
-        "hindiListMonsoon",
-        "cardWinter",
-        "wordListWinter",
-        "hindiListWinter"
+        "wordSeasons",
+        "hindiSeasons",
+        "sunDisc"
       ]
     }
   ]

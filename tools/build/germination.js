@@ -1,175 +1,273 @@
 #!/usr/bin/env node
 /**
- * Lay the "how a plant grows" lesson out on its own plain page.
+ * Lay the "a seed grows into a plant" lesson out in the garden with the cut bank.
  *
  *   node tools/build/germination.js     rewrites app/lessons/evs-ukg-germination.json
- *                                       and app/stages/growstudio.json
  *
- * The place is the page of the lesson before it (the parts of a plant,
- * app/stages/plantstudio.json): one pale blue all round, and one thing on it,
- * a block of earth cut open on the side that faces the child. Here the block
- * is taller and stands on a low pale stand, so that the ground line is just
- * over the child's eyes and what happens under the soil is as big and as
- * clear as what happens over it.
+ * The place is the flower garden with a low grass bank in it, cut open on the
+ * side that faces the child (app/stages/gardenbed.json). The child looks at
+ * the earth inside the bank, and the top edge of the cut is the ground line.
+ * So what a seed does in the dark can be SEEN: ONE seed, in ONE place in the
+ * earth, and step by step it grows. A root comes out and goes down; a shoot
+ * climbs and breaks the ground bent over in a hook; two leaves open; and it
+ * is a plant, with its roots spread in the earth under it.
  *
- * It was a flower garden with trees, a bench and a rock in it, and in the
- * middle a bank with a stone-coloured bean on it as big as a thumbnail; each
- * stage stood ready when its step began, under a word up near the top of the
- * picture, with a red arrow. Nothing grew. Now ONE seed is sown by a girl, in
- * front of the class, and grows in one place from the first step to the last:
- * app/src/builders/growshow.js plays it, each thing at the word that names it,
- * in each of the four languages.
+ * "Hello kids!" first, with the seed lying on the grass. Then the five stages
+ * one at a time, each in the same place, with its name over it and an arrow
+ * at what is new. The last step sets all five side by side along the bank,
+ * seed to plant, under the word GERMINATION.
  *
- * The lesson's words are written HERE, in English and Hindi (`say`). They are
- * the words the lesson has always said, in the same order, so the clips
- * recorded for them (evs-ukg-germination-s01.mp3 …) still belong to them.
- * Marathi and Odia come from raw/translations/.
+ * The seed, the seedling and the plant are real models (a scanned bean, a
+ * two-leaf sprout, a scanned young plant). The root and the pale stalk under
+ * the ground are drawn by app/src/builders/sprouting.js: nothing to download
+ * shows them.
+ *
+ * The six old sentences are kept word for word; only the greeting is new.
+ * The words are written HERE, in English and Hindi (`say`); Marathi and Odia
+ * come from raw/translations/. A clip is named after its step.
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
+import { loadFont, loadTables, stepsFor } from '../lib/board.js';
+import { signs } from '../lib/clearing.js';
+import { bedPlan } from '../lib/garden.js';
+import { arrow } from '../lib/homeyard.js';
+import { LIBRARY_FILE, ROOT, lessonFile } from '../lib/paths.js';
 import { at, n3 } from '../lib/shelf.js';
 
 const LESSON = 'evs-ukg-germination';
-const STAGE = 'growstudio';
-
-/** The page, the earth and the turf: the same as in the lesson before. */
-const PAGE = '#cfe6f7', EARTH = '#96592e', GRASS = '#6fc54a';
-const EYE = { x: 0, y: 1.25, z: 0.2 };
+const plan = bedPlan();
+const { bank } = plan;
 
 /**
- * The block of earth: where the middle of its cut face is, how wide, how high
- * and how deep it is, and how high the stand under it is. The ground line is
- * at `stand + high`. `bare` is the soil with no turf on it, right of the middle.
+ * The seed: a real bean, far bigger than life (a bean is two centimetres
+ * long; this one is as long as a grown-up's two hands) so that it and its root
+ * can be seen from where the child sits. `deep` is how far under the ground
+ * line its middle lies; `tilt` leans it, as a seed lies that was dropped.
  */
-const BED = { x: -0.13, z: -1.8, wide: 3.1, high: 1.08, deep: 0.7, stand: 0.37, bare: [-0.74, 0.06] };
-const GROUND = BED.stand + BED.high;
-/** The seed's own place: on the ground line, just in front of the cut. */
-const SEED = [-0.45, GROUND, BED.z + 0.04];
-/** The sun, over the words. */
-const SUN = [0.68, 2.44];
+const SEED = { model: 'realbeanseed', long: 0.42, deep: 0.42, tilt: -18 };
+
+/** What grows from it and how big: the two-leaf seedling and the grown plant, in metres from the ground line to the top. */
+const SEEDLING = { model: 'realsprout', tall: 0.85 };
+const PLANT = { model: 'realyoungplant', tall: 1.6 };
+
+/** The colours of the root, and of the stalk in the dark of the earth and in the light. */
+const ROOT_COLOUR = '#f3ead2';
+const STALK = { foot: '#efe8c6', top: '#a8cc63' };
 
 /**
- * The words: all in one place, beside the plant, in letters of one height,
- * each with its Hindi on a card under it, as in the lesson before.
+ * The five stages. `root` is the root (how deep it goes from the seed, how
+ * thick, how many side roots and how far they reach); `shoot` is how far the
+ * stalk stands above the ground line (and `hook`: it ends bent over); `point`
+ * is where the arrow points, in metres right of the seed and up from the
+ * ground line, and the direction it comes from. Each `say` is the old sentence.
  */
-const NAME = { at: [0.75, 1.84], z: BED.z + 0.12, tall: 0.14, card: 0.2, gap: 0.045 };
-const CARD = '#fff8e2';
-
-const STEPS = [
+const STAGES = [
   {
-    length: 8000,
-    say: { en: 'Hello kids! Let us see how a seed grows into a plant.', hi: 'नमस्ते बच्चो! चलो देखें, बीज से पौधा कैसे बनता है।' },
-  },
-  {
-    word: 'SEED', hindi: 'बीज', color: '#8a4a12', length: 9000,
+    id: 'seed', word: 'SEED', hindi: 'बीज', color: '#8a4a12', length: 9000,
+    point: { right: 0.3, up: -SEED.deep, from: 0 },
     say: { en: 'This is a seed. We sow it in the soil and give it water.', hi: 'यह बीज है। हम इसे मिट्टी में बोते हैं और पानी देते हैं।' },
   },
   {
-    word: 'ROOT', hindi: 'जड़', color: '#c2185b', length: 9500,
+    id: 'root', word: 'ROOT', hindi: 'जड़', color: '#c2185b', length: 9500, swollen: 1.12,
+    root: { deep: 0.42, thick: 0.06 },
+    point: { right: 0.1, up: -SEED.deep - 0.34, from: 0 },
     say: { en: 'The seed drinks water and swells. A tiny root comes out and grows down.', hi: 'बीज पानी पीकर फूलता है। उसमें से एक छोटी जड़ नीचे की ओर निकलती है।' },
   },
   {
-    word: 'SHOOT', hindi: 'अंकुर', color: '#e8590c', length: 9000,
+    id: 'shoot', word: 'SHOOT', hindi: 'अंकुर', color: '#e8590c', length: 9000, swollen: 1.12,
+    root: { deep: 0.5, thick: 0.065, side: 2, spread: 0.26 },
+    shoot: { above: 0.3, thick: 0.06, taper: 0.8, hook: true },
+    point: { right: 0.24, up: 0.22, from: 0 },
     say: { en: 'Now a shoot grows upward and peeps out of the soil.', hi: 'अब एक अंकुर ऊपर की ओर बढ़ता है और मिट्टी से बाहर झाँकता है।' },
   },
   {
-    word: 'SEEDLING', hindi: 'नन्हा पौधा', color: '#1565c0', length: 9000,
+    id: 'seedling', word: 'SEEDLING', hindi: 'नन्हा पौधा', color: '#1565c0', length: 9000, swollen: 1.05,
+    root: { deep: 0.62, thick: 0.07, side: 4, spread: 0.42 },
+    shoot: { above: 0.04, thick: 0.055, taper: 0.55 },
+    grown: SEEDLING,
+    point: { right: 0.44, up: SEEDLING.tall - 0.08, from: 0 },
     say: { en: 'Two little leaves open on the shoot. This is a seedling.', hi: 'अंकुर में दो नन्ही पत्तियाँ खुलती हैं। यह नन्हा पौधा है।' },
   },
   {
-    word: 'PLANT', hindi: 'पौधा', color: '#12863a', length: 9000,
+    id: 'plant', word: 'PLANT', hindi: 'पौधा', color: '#12863a', length: 9000,
+    // The seed has given all it had and is gone: the roots hang from the foot of the stem.
+    noSeed: true,
+    root: { deep: 0.9, thick: 0.1, side: 8, spread: 0.95, fromGround: true },
+    grown: PLANT,
     say: { en: 'With sunlight and water, it grows into a big plant.', hi: 'धूप और पानी पाकर यह बड़ा पौधा बन जाता है।' },
-  },
-  {
-    word: 'GERMINATION', hindi: 'अंकुरण', color: '#7b2fb5', length: 9500,
-    say: { en: 'A seed growing into a plant is called germination. Try sowing a seed yourself!', hi: 'बीज से पौधा बनने को अंकुरण कहते हैं। तुम भी एक बीज बोकर देखो!' },
   },
 ];
 
+/** The step that says hello: the title, and the seed lying on the grass of the bank. */
+const HELLO = {
+  word: 'SEED TO PLANT', hindi: 'बीज से पौधा', color: '#c2185b', length: 8000,
+  say: { en: 'Hello kids! Let us see how a seed grows into a plant.', hi: 'नमस्ते बच्चो! चलो देखें, बीज से पौधा कैसे बनता है।' },
+};
+
+/**
+ * The last step: all five side by side along the bank, seed to plant. `right`
+ * is where each stands, in metres from the middle of the bank (the plant is
+ * wide, so it has more room); `shrink` is how much smaller the plant is here
+ * than when it stood alone, so that the row fits the bank.
+ */
+const ALL = {
+  word: 'GERMINATION', hindi: 'अंकुरण', color: '#7b2fb5', length: 9500,
+  right: [-1.85, -1.22, -0.58, 0.14, 1.36], shrink: 0.66,
+  say: { en: 'A seed growing into a plant is called germination. Try sowing a seed yourself!', hi: 'बीज से पौधा बनने को अंकुरण कहते हैं। तुम भी एक बीज बोकर देखो!' },
+};
+
+/** How long an arrow is. */
+const ARROW = 0.5;
+
+/** The checker counts everything placed, twice over for the sun shadows; the garden needs more than four models. */
+const BUDGET = {
+  triangles: 330000,
+  drawCalls: 190,
+  distinctProps: 9,
+  why:
+    'One seed is placed at each of its five stages and then all five again side by side for the last step, but a step shows one stage (the last shows five); the checker counts them all at once, and twice over because the garden has sun shadows. ' +
+    'Nine models stand in the garden (sunflowers, daisies, yellow flowers, park bench, mango tree, far mango tree, boulder, fern, lotus, bulrush, fence) where a place is allowed four: ' +
+    'it is the garden of the insects lesson with the bank of earth in place of the stump, and a garden with four things in it is a lawn. The bank, the roots and the stalks are drawn by builders and download nothing.',
+};
+
+const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
 const font = await loadFont();
 const tables = await loadTables();
-const r3 = (v) => Number(n3(v));
+const sign = signs(font, plan);
+const ids = (things) => things.map((one) => one.id);
 
-/* ------------------------------------------------------- the place -- */
-
-const stage = {
-  id: STAGE,
-  _comment:
-    'The page a seed is grown on: the pale blue page of the lesson before it (plantstudio.json) and one thing on it, a block of earth on a low pale stand, cut open on the side that faces the child (the `growbed` builder in growthings.js). ' +
-    'The top of the cut is the ground line, just over the child\'s eyes: turf at both ends, bare soil in the middle, where the seed is sown. Two metres from the child. WRITTEN BY tools/build/germination.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.75 },
-  sun: { position: '-6.5 9 7.5', color: '#fff6e6', intensity: 2.1, _comment: 'As in plantstudio.json: to the child\'s left and a little behind them.' },
-  light: { sky: '#f4faff', ground: '#bcd9ee', intensity: 0.3 },
-  shadows: true,
-  shadow: { extent: 9, mapSize: 2048, centre: at(0, 0, BED.z), contact: 0.3, contactLift: 0.012 },
-  start: { position: at(EYE.x, EYE.y, EYE.z), facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#3d5f7a', strength: 0.45 } },
-    {
-      build: 'growbed', position: at(BED.x, 0, BED.z), contact: false, castShadow: false,
-      params: { wide: BED.wide, high: BED.high, deep: BED.deep, stand: BED.stand, from: BED.bare[0], to: BED.bare[1], earth: EARTH, grass: GRASS },
-    },
-  ],
+const measured = (model) => {
+  if (!library[model]) throw new Error(`${model} is not in the library`);
+  return library[model];
 };
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
-/* ------------------------------------------------------ the lesson -- */
+/** The seed, `scale` times its usual size, with its middle `deep` under the ground line, `right` metres from the middle of the bank. */
+function seedAt(id, right, scale = 1, deep = SEED.deep) {
+  const size = measured(SEED.model);
+  const grown = (SEED.long / size.width) * scale;
+  const high = size.height * grown;
+  return {
+    seed: {
+      id, model: SEED.model, contact: false,
+      position: at(bank.x + right, bank.high - deep - high / 2, bank.z + plan.proud + 0.02),
+      rotation: `0 0 ${SEED.tilt}`,
+      scale: at(grown, grown, grown),
+      arrive: 'pop',
+    },
+    // Where the root leaves it and where the stalk does, as heights over the lane.
+    foot: bank.high - deep - high * 0.3,
+    head: bank.high - deep + high * 0.3,
+  };
+}
+
+/**
+ * One stage of the seed's growing, `right` metres from the middle of the
+ * bank, every id beginning `key`. `shrink` makes the grown plant and its
+ * roots that much smaller, for the row of five.
+ */
+function stage(key, each, right, shrink = 1) {
+  const made = [];
+  const x = bank.x + right;
+  const z = bank.z + plan.proud;
+  let foot = bank.high;
+  let head = bank.high;
+  if (!each.noSeed) {
+    const { seed, foot: f, head: h } = seedAt(`${key}Seed`, right, each.swollen ?? 1);
+    made.push(seed);
+    foot = f;
+    head = h;
+  }
+  if (each.root) {
+    const { fromGround, deep, thick, spread, ...params } = each.root;
+    const sized = { deep: Number(n3(deep * shrink)), thick: Number(n3(thick * shrink)) };
+    if (spread) sized.spread = Number(n3(spread * shrink));
+    made.push({
+      id: `${key}Root`, build: 'rootgrow', contact: false,
+      params: { ...sized, ...params, color: ROOT_COLOUR, seed: 3 + made.length + Math.round(Math.abs(right) * 10) },
+      position: at(x, fromGround ? bank.high - 0.01 : foot, z),
+      arrive: 'pop',
+    });
+  }
+  if (each.shoot) {
+    made.push({
+      id: `${key}Stalk`, build: 'shootgrow', contact: false,
+      params: { tall: Number(n3(bank.high + each.shoot.above - head)), thick: each.shoot.thick, taper: each.shoot.taper, hook: Boolean(each.shoot.hook), color: STALK.foot, top: STALK.top },
+      position: at(x + 0.02, head - 0.02, z),
+      arrive: 'pop',
+    });
+  }
+  if (each.grown) {
+    const size = measured(each.grown.model);
+    const grown = Number(n3((each.grown.tall * shrink) / size.height));
+    made.push({
+      id: `${key}Grown`, model: each.grown.model, contact: false,
+      position: at(x + (each.shoot ? 0.02 : 0), bank.high - 0.005, bank.z - plan.behind),
+      scale: at(grown, grown, grown),
+      arrive: 'pop',
+    });
+  }
+  return made;
+}
 
 const file = lessonFile(LESSON);
 const old = JSON.parse(await fs.readFile(file, 'utf8'));
+const objects = [];
 const { steps, add: step } = stepsFor(LESSON, tables, old);
-const key = (word) => word[0] + word.slice(1).toLowerCase();
 
-const show = {
-  id: 'growshow', build: 'growshow', contact: false, castShadow: false,
-  params: {
-    page: PAGE, earth: EARTH,
-    names: STEPS.map((each, i) => each.word && `${i + 1} ${key(each.word)}`).filter(Boolean).join(', '),
-    sunAt: `${n3(SUN[0] - SEED[0])} ${n3(SUN[1] - SEED[1])}`,
-  },
-  position: at(...SEED),
-};
-const objects = [show];
+// "Hello kids! Let us see how a seed grows into a plant.": the title, and the seed lying on the grass.
+{
+  const title = sign('Hello', HELLO.word, HELLO.hindi, HELLO.color);
+  const size = measured(SEED.model);
+  const grown = (SEED.long * 1.5) / size.width;
+  const seed = {
+    id: 'helloSeed', model: SEED.model,
+    position: at(bank.x, bank.high, bank.z - 0.35),
+    rotation: `0 0 ${SEED.tilt}`,
+    scale: at(grown, grown, grown),
+    arrive: 'pop',
+  };
+  objects.push(...title, seed);
+  step(HELLO.say, HELLO.length, { show: ids([...title, seed]) });
+}
 
-for (const each of STEPS) {
-  const shown = [];
-  if (each.word) {
-    const [x, mid] = NAME.at;
-    shown.push(
-      {
-        id: `word${key(each.word)}`, build: 'letter3d', contact: false, castShadow: false,
-        params: { char: each.word, height: NAME.tall, depth: 0.035, drop: 0, color: each.color, float: false, shadow: false, spacing: SPACING },
-        position: at(x, mid + NAME.gap / 2, NAME.z),
-      },
-      {
-        id: `hindi${key(each.word)}`, build: 'glyph', contact: false, castShadow: false,
-        params: { char: each.hindi, height: NAME.card, card: CARD },
-        position: at(x, mid - NAME.gap / 2 - NAME.card, NAME.z),
-      },
-    );
-  }
-  objects.push(...shown);
-  step(each.say, each.length, { show: [show, ...shown].map((one) => one.id) });
+// The five stages, one at a time and all in the same place.
+for (const each of STAGES) {
+  const name = sign(each.id[0].toUpperCase() + each.id.slice(1), each.word, each.hindi, each.color);
+  const things = stage(each.id, each, 0);
+  const pointer = each.point
+    ? [arrow(`${each.id}Arrow`, [bank.x + each.point.right, bank.high + each.point.up, bank.z + plan.proud + 0.08], each.point.from, ARROW)]
+    : [];
+  objects.push(...name, ...things, ...pointer);
+  step(each.say, each.length, { show: ids([...name, ...things, ...pointer]) });
+}
+
+// "A seed growing into a plant is called germination.": all five side by side, seed to plant.
+{
+  const name = sign('All', ALL.word, ALL.hindi, ALL.color);
+  const row = STAGES.flatMap((each, i) => stage(`all${i + 1}`, each, ALL.right[i], each.id === 'plant' ? ALL.shrink : 1));
+  objects.push(...name, ...row);
+  step(ALL.say, ALL.length, { show: ids([...name, ...row]) });
 }
 
 const lesson = {
   id: old.id,
   template: 'identify',
-  stage: STAGE,
+  stage: 'gardenbed',
   next: 'evs-ukg-flowers',
   notes:
-    'How a seed grows into a plant, seen in one place, on the plain pale page of the lesson before it. A block of earth stands two metres from the child, cut open so that they see under the soil. ' +
-    'ONE seed with a small sleeping face is shown close, sown by a girl in a pink frock, and watered from a smiling can; it drinks in two gulps, wakes and swells; a root comes out and grows down; a bent shoot climbs, breaks the ground and stands up; two leaves open; ' +
-    'then in the sun and with water it grows, without a cut, into a tall plant with pairs of leaves, wide roots and a yellow flower. The last step lights four small pictures of the story one after another, and the girl holds out a seed to the class. ' +
-    'Each act comes at its word in each of the four languages (the times are in app/src/builders/growshow.js; its things are in growthings.js). The words stand in one place, in solid letters with the Hindi on a card under them. ' +
-    'Every step keeps the sentence it has always had. Words, layout and the place all come from tools/build/germination.js: change them there.',
+    'How a seed grows into a plant, in the flower garden. A low grass bank is cut open towards the child, so they see the earth inside it; the top edge of the cut is the ground line. ' +
+    '"Hello kids!" first, with a seed lying on the grass. Then ONE seed in ONE place in the earth, and step by step it grows: the seed, then a root coming out of it and going down, ' +
+    'then a shoot climbing and breaking the ground bent over in a hook, then two leaves open on it (a seedling), then a plant with its roots spread in the earth under it. ' +
+    'Each stage has its name over it and a red arrow at what is new. The last step sets all five side by side along the bank, seed to plant, under GERMINATION. ' +
+    'The seed, the seedling and the plant are real models, far bigger than life so that a seed can be seen; the root and the pale stalk under the ground are drawn (app/src/builders/sprouting.js). ' +
+    'It was a `sequence` lesson with five drawn blocks of soil in a row on a table; it is `identify` now because each stage is several things shown together. ' +
+    'The six old sentences are kept word for word. Words and layout both come from tools/build/germination.js: change them there.',
+  budget: BUDGET,
   objects,
   steps,
 };
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
 console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
-for (const { word } of STEPS) if (word) console.log(`  ${word}: ${r3(NAME.tall / letterHeight(font, word, Infinity, 1))} m wide`);
