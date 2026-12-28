@@ -231,6 +231,7 @@ Their authors must be credited wherever this application is distributed.
 - **realdiya** — Sketchfab — "Diya in Blender" by meenuchan
 - **realdiyaone** — Sketchfab — "Diya in Blender" by meenuchan
 - **realdoctor** — Sketchfab — "Nurse Surgical Rigged" by bachelorgkv
+- **realdoctorcoat** — Sketchfab — "Indian Office Woman" by Nodeaxis Interactive
 - **realdoctormid** — Sketchfab — "Nurse Surgical Rigged" by bachelorgkv
 - **realdog** — Sketchfab — "Labrador Dog" by kenchoo
 - **realdoll** — Sketchfab — "Plush doll with reindeer hat" by alicean
@@ -257,6 +258,7 @@ Their authors must be credited wherever this application is distributed.
 - **realfieldmouse** — Sketchfab — "Fantasy sand mouse animation" by MUD
 - **realfir** — Sketchfab — "Conifer (medium-Poly)" by Sereib
 - **realfirefighter** — Sketchfab — "Firefighter" by teacherap123
+- **realfirehose** — Sketchfab — "Firefighter" by teacherap123
 - **realfiretruck** — Sketchfab — "Zil 131 AC 40" by Phobos
 - **realfirfar** — Sketchfab — "Conifer (medium-Poly)" by Sereib
 - **realflamingo** — Sketchfab — "Flamingosf" by kenchoo
@@ -433,10 +435,12 @@ Their authors must be credited wherever this application is distributed.
 - **realpolice** — Sketchfab — "Indian police" by Polymount
 - **realpolicecar** — Sketchfab — "Fairheaven LT '80 Cop Cruiser - Low poly model" by Daniel Zhabotinsky
 - **realpolicemid** — Sketchfab — "Indian police" by Polymount
+- **realpolicestop** — Sketchfab — "Indian police" by Polymount
 - **realpomegranate** — Sketchfab — "Pomegranate Fruit" by YuriyF
 - **realpopsicle** — Sketchfab — "fruit ice" by sv1nks
 - **realpostbox** — Sketchfab — "Photogrammetry Postbox with LODs and Uvs" by TaylorB04
 - **realpostman** — Sketchfab — "Indian Man In Party Wear" by Nodeaxis Interactive
+- **realpostmanbag** — Sketchfab — "Indian Man In Party Wear" by Nodeaxis Interactive
 - **realpostmanmid** — Sketchfab — "Indian Man In Party Wear" by Nodeaxis Interactive
 - **realpot** — Sketchfab — "CC0 - Pan 3" by plaggy
 - **realpotato** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital
@@ -540,6 +544,7 @@ Their authors must be credited wherever this application is distributed.
 - **realtajmahalb** — Sketchfab — "Taj Mahal, Agra" by 032zolotarev
 - **realtap** — Sketchfab — "Garden Water tap" by Shahriar Shahrabi
 - **realteacher** — Sketchfab — "Indian Office Woman" by Nodeaxis Interactive
+- **realteachersaree** — Sketchfab — "Sareewoman" by dk8026854
 - **realteacup** — Sketchfab — "Low Poly Tea Set" by Plankius
 - **realtealballoon** — Sketchfab — "Balloon" by wildheart107
 - **realteddy** — Sketchfab — "teddy bear" by andree
@@ -666,9 +671,11 @@ No attribution is required for these. They are listed for the record.
 - Kenney — Food Kit 2.0
 - Kenney — Nature Kit 2.1
 - Made for this project — tools/build/cauliflower.py
+- Made for this project — tools/build/cookertwo.js
 - Made for this project — tools/build/garland.py
 - Made for this project — tools/build/imli.py
 - Made for this project — tools/build/kiranashop.js
+- Made for this project — tools/build/kolamroller.js
 - Made for this project — tools/build/marigold.py
 - Made for this project — tools/build/rangoli.py
 - Made for this project — tools/build/rupees.js
@@ -677,6 +684,7 @@ No attribution is required for these. They are listed for the record.
 - Made for this project: six hand claps, from filtered noise with ffmpeg (aevalsrc), for the lesson Sounds around me
 - Made for this project: three knocks, a pause and three more, from low tones and noise with ffmpeg (aevalsrc), for the lesson Sounds around me
 - Made here — one flat colour, the grass green of the Kenney Nature Kit palette
+- Model made for this project — tools/build/rupees.js. The picture on it is a photograph of the real note, given by the project owner on 2026-12-22 (tools/build/rupees/); where the photograph first came from is not known.
 - Openverse — "Alien Raptor Screeching" by Scpsea
 - Openverse — "Bee Buzzing" by JonCon_Library
 - Openverse — "Car Horn Beeps.mp3" by hsaunier10 (levelled)
