@@ -590,6 +590,12 @@ goes to GitHub.
 - To judge sung words without hearing them, let the Mac's own speech recogniser write down the voice alone. It is
   unsteady with repeated words, so it helps to compare two versions; it does not prove that a word is clear.
   Say which words are doubtful and let the owner listen.
+- When the recording has the very words of the line, do not cut it into syllables: `follow` in `tools/lib/song.js`
+  keeps the line whole, only stretches the time between the vowels and sets the notes right. The recogniser then heard
+  "Hickory, dickory, dock, the mouse ran up the clock" almost word for word; the same line in pieces (`sing`)
+  was heard as nonsense. Give a word like "struck" time before the next beat.
+- OCTAVE TRAP. A high singer over a piano can be read one octave too low, and then the voice comes out dull. Look at the
+  distance between the overtones in a sound picture before you believe the note, and raise `lo`.
 - ffmpeg fed from memory sometimes hangs: give it a time limit and one more try.
 - Animals: judge the colour the words name. A "black" sheep lit by a warm sun came out brown; make it charcoal
   with a warm edge. A mouth thrown open to the sky looks frightening: head level, mouth half open. A cord or
@@ -602,6 +608,18 @@ goes to GitHub.
 - Answer cards stand flat to the viewer in one straight row, clear of the children: let the children step
   aside first. Things that hang in the sky (star picture, diamond, moon) must not touch in ANY step, and stay
   within 38 degrees to the side, or the headset cuts them off.
+
+- LOOK AT THE OLDER VERSIONS FIRST. Before you replace a lesson, read its history (`git log --follow -- app/lessons/<id>.json`)
+  and photograph the version before the present one with `shoot.mjs`. The owner once had a good, real boat ride that was
+  replaced by a cartoon on a plain page, and wanted the old one back.
+- A plain page is right for counting, letters and naming. For a rhyme or a story the owner asks to have FINISHED, build the
+  real place it happens in (a yard, a verandah in the rain, an old hall), with one light, real surfaces and few things.
+- Everything the voice NAMES must be seen, also in the sky: a lesson said "the sun is out" with the word SUN and a bright
+  day, but no sun. Read the script once more against the finished pictures, noun by noun.
+- WET GROUND. A puddle reads as water when it mirrors the sky, trees and a bright shirt, broken by rings; a stone reads
+  as wet when it is darker and shines in streaks. Faint mirror pictures of faces look like stains: tone them down.
+- A lesson with a new layout does not need its old seat: check it from 0, 0.4 and 0.9 m back through the lens and mend its
+  entry in `app/src/core/headset-seat.js`.
 
 ## 9. Doing many lessons at once
 

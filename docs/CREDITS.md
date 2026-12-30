@@ -672,6 +672,7 @@ Their authors must be credited wherever this application is distributed.
 No attribution is required for these. They are listed for the record.
 
 - Carol Stripling — "Baa! Baa! Black Sheep", from the LibriVox recording of The Baby's Songbook by Walter Crane
+- Carol Stripling — seven old nursery songs, from the LibriVox recording of The Baby's Songbook by Walter Crane
 - Kenney — Food Kit 2.0
 - Kenney — Nature Kit 2.1
 - Made for this project — tools/build/cauliflower.py
@@ -746,6 +747,7 @@ No attribution is required for these. They are listed for the record.
 - Poly Pizza — "Wolf" by Quaternius
 - Poly Pizza — "Zebra" by Quaternius
 - VS Chamber Orchestra: Community Edition — harp, violins, cellos and glockenspiel (Versilian Studios)
+- VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, glockenspiel, tambourine (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, glockenspiel, tambourine, sleigh bells (Versilian Studios)
 - ambientCG — Asphalt026C
 - ambientCG — Concrete034

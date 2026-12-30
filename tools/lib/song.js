@@ -117,6 +117,30 @@ export function sing(voice, mix, line, t0, { beat, key, bright = 1, loud = 0.105
   let k = 0; return line.words.map(([w, n]) => { const a = S[k], b = S[k + n - 1]; k += n; return [w, +Math.max(0, a.from).toFixed(2), +b.off.toFixed(2)]; });
 }
 
+/**
+ * Sing a whole line as the singer sang it: nothing is cut out, only the time between the syllables is stretched so that every
+ * vowel begins on its beat, and every note is set right. Clearer than `sing` when the recording has the very words of the line.
+ * `line`: { from, to, syl: [{ at: [c, v], beat, note }], end: the beat on which the last sound ends, hits, words }; `hits`: [a, b, loudness] of
+ * the short clicks of k, g, d, t in the recording: they are copied from it as they are, because taking a piano out wipes them away.
+ */
+export function follow(voice, mix, line, t0, { beat, key, bright = 1, loud = 0.105, even = 0.6 }) {
+  const { raw, pitch, near } = voice, Q = line.syl.map((q) => ({ c: q.at[0], v: q.at[1], on: t0 + q.beat * beat, note: key + q.note })), last = Q.length - 1, pins = [];
+  Q.forEach((q, i) => { const room = i ? (q.on - Q[i - 1].on) * 0.5 : 1; pins.push([q.on - Math.min(q.v - q.c, room), q.c], [q.on, q.v]); }); if (line.from < Q[0].c) pins.unshift([pins[0][0] - (Q[0].c - line.from), line.from]);
+  const end = t0 + line.end * beat; pins.push([end, line.to]); const from = pins[0][0], N = Math.ceil((end - from + 0.1) * SR), buf = new Float32Array(N), sum = new Float32Array(N);
+  Q.forEach((q, i) => { const all = [], stop = Q[i + 1]?.c ?? line.to; for (let t = q.v + 0.02; t < q.v + (stop - q.v) * 0.75; t += 0.005) { const m = pitch(t); if (m) all.push(m); } all.sort((a, b) => a - b); q.mid = all[all.length >> 1] || 0; q.off = i < last ? Q[i + 1].on - (Q[i + 1].v - Q[i + 1].c) : end; });
+  const place = (t) => { let j = 0; while (j < pins.length - 2 && t >= pins[j + 1][0]) j++; const [a, x] = pins[j], [b, y] = pins[j + 1]; return x + (y - x) * clamp((t - a) / Math.max(1e-4, b - a), 0, 1); }, which = (t) => { let k = 0; while (k < last && t >= Q[k + 1].on - 0.045) k++; return k; };
+  let t = from; while (t < end) {
+    const src = place(t), k = which(t), q = Q[k], b = Q[k - 1], m = near(src * SR), sound = m.p > 0, own = pitch(src), glide = b ? smooth((t - q.on + 0.045) / 0.08) : 1, held = q.off - q.on > 0.7 ? smooth((t - q.on - 0.35) / 0.45) * 0.15 * Math.sin((t - q.on) * 2 * Math.PI * 5.3) : 0;
+    const note = (b ? b.note + (q.note - b.note) * glide : q.note) + (own && q.mid ? clamp(own - q.mid, -0.8, 0.6) * 0.3 : 0) + held, per = sound ? SR / hz(note) : SR * 0.006, half = Math.round(sound ? m.p : SR * 0.006), c = Math.round((t - from) * SR), tone = sound ? bright : 1, z0 = sound ? m.s : Math.round(src * SR);
+    for (let i = -half; i <= half; i++) { const o = c + i; if (o < 0 || o >= N) continue; const w = 0.5 + 0.5 * Math.cos(Math.PI * i / half), z = z0 + i * tone, a = Math.floor(z), f = z - a; buf[o] += ((raw[a] || 0) * (1 - f) + (raw[a + 1] || 0) * f) * w; sum[o] += w; } t += per / SR;
+  }
+  const lev = Q.map((q) => { let e = 0, n = 0; for (let i = Math.round((q.on - from) * SR); i < (q.on + (q.off - q.on) * 0.7 - from) * SR && i < N; i++) { const v = buf[i] / Math.max(0.6, sum[i]); e += v * v; n++; } return Math.sqrt(e / Math.max(1, n)) || 1; }), all = Math.sqrt(lev.reduce((a, v) => a + v * v, 0) / lev.length), want = lev.map((v) => loud / all * clamp((all / v) ** even, 0.5, 2.2)); // the soft syllables come up a little
+  const base = Math.round(from * SR); for (let i = 0; i < N; i++) { const s = from + i / SR, k = which(s), g0 = want[k - 1] ?? want[k], g = g0 + (want[k] - g0) * smooth((s - Q[k].on + 0.045) / 0.05); if (base + i >= 0) mix[base + i] += buf[i] / Math.max(0.6, sum[i]) * g * smooth((s - from) / 0.012) * (1 - smooth((s - (end - 0.12)) / 0.12)); }
+  const when = (x) => { let j = 0; while (j < pins.length - 2 && x >= pins[j + 1][1]) j++; const [a, u] = pins[j], [b, v] = pins[j + 1]; return a + (b - a) * clamp((x - u) / Math.max(1e-4, v - u), 0, 1); };
+  for (const [a, b, g] of line.hits ?? []) { const n = Math.round((b - a) * SR), i0 = Math.round(a * SR), o = Math.round(when(a) * SR); let top = 1e-6; for (let j = 0; j < n; j++) top = Math.max(top, Math.abs(voice.hard[i0 + j])); for (let j = 0; j < n; j++) if (o + j >= 0) mix[o + j] += voice.hard[i0 + j] / top * loud * g * Math.min(1, j / 40, (n - j) / 260); }
+  let k = 0; return line.words.map(([w, n]) => { const a = Q[k], b = Q[k + n - 1]; k += n; return [w, +Math.max(0, a.on - (a.v - a.c)).toFixed(2), +b.off.toFixed(2)]; });
+}
+
 /** The players: files named <who>_<note><octave>.wav in a folder. Returns play(mix, who, note, at, length, loudness, attack, release). */
 export function band(folder) {
   const all = {}, N = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11 };

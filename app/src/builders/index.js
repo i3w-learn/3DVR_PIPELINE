@@ -235,6 +235,7 @@ import './titlinatak.js';
 import './taranatak.js';
 import './chhatraat.js';
 import './bhedbaada.js';
+import './sawan.js';
 import './skipplay.js';
 import './paisaplay.js';
 import './countdownplay.js';

@@ -1,59 +1,62 @@
 #!/usr/bin/env node
 /**
- * Lay out the rhyme "Rain Rain Go Away" as a little play on a plain page, and
- * write its place.
+ * Lay out the rhyme "Rain Rain Go Away" as a small film in the yard of a
+ * village house in the rains, and write its place.
  *
- *   node tools/build/rhymerainrain.js     writes app/stages/barsaat.json
+ *   node tools/build/rhymerainrain.js     writes app/stages/sawan.json
  *                                         and app/lessons/eng-nur-rhyme-rainrain.json
  *
- * The place (app/stages/barsaat.json): THE PAGE IS THE WEATHER. One plain
- * colour all round, soft rain blue-grey, which turns slowly to a warm bright
- * sky when the sun comes; one low round green stand with two puddles. It was
- * the yard of a village house (app/stages/konkanghar.json, rainhouse.js): a
- * real-looking house, palms and walls, in which Johnny was a fifth of the
- * picture and the rain had no face to be told to go away.
+ * The place and the play are app/src/builders/sawan.js and its helpers (-place,
+ * -house, -green, -sky, -rain, -shine, -props, -kids, -acts, -khel): the front of a small house with a tiled
+ * roof and a deep veranda, an open yard of red earth and grass, a tree with a
+ * swing, hills that go away behind the rain. Little Johnny and his big sister sit on the edge of the
+ * veranda. Each line is acted as it is sung:
  *
- * The play (`baarishnatak`, app/src/builders/baarishnatak.js): little Johnny
- * with his ball, kept dry by a big planted umbrella; a big cheeky rain cloud;
- * a smiling sun. Each word is acted as it is said:
+ *   1 hello     they wave; he holds a hand under the water from the roof
+ *   2 RAIN      he shoos the great cloud with one hand, she with both; it rains harder
+ *   3 DAY       they beckon, and point far over the hills
+ *   4 PLAY      the ball rolls out into the wet yard; he looks at it, and sighs
+ *   5 GO AWAY   both stand and call with both arms; the cloud thins, a first ray
+ *   6 SUN       out he runs, splash!
+ *   7           the whole rhyme with a rain dance between its two verses
+ *   8 BYE-BYE   the evening; the small far cloud
  *
- *   1 hello     he waves; a hand out to feel the rain as the rhyme is named
- *   2 RAIN      looks up at the cloud, and it rains harder; shoos it with one hand
- *   3 ANOTHER DAY  beckons kindly; points far off; the cloud thinks about it, and stays
- *   4 PLAY      pats his chest; lifts and bounces the ball; looks at the puddles and sighs
- *   5 GO AWAY   calls up with both hands; shoos with both arms; the cloud nods, waves, drifts
- *   6 SUN       the last drops; the sun; he runs out, the ball flies up, splash!
- *   7           the cloud slides back, and the whole rhyme is acted again at its own words
- *   8 BYE-BYE   the small far cloud waves a wisp and he waves back; a small rainbow
+ * THE LINES ARE SUNG (steps 2 to 5 and 7). When each word is sung stands in
+ * tools/build/rainrain-times.json, which the song's own tool writes; every act,
+ * the singing mouths and how long a step runs go by that file and by the clips
+ * themselves (`ffprobe`). No second of the song stands here. In Hindi, Marathi
+ * and Odia the meaning is spoken after the sung line.
  *
- * WHEN each word is said is in `HEARD` below, for each language, read off the
- * clips' own loudness: the voices say the line in English and then its meaning
- * in their own words, each at its own pace. A step is longer than its clip on
- * purpose (a slow rhyme, to say along with); after the voice the act is done
- * once more, gently, or its answer is seen.
+ * THE GAME ("Collect the colours of the rainbow", sawan-khel.js): after each of the steps 2 to 5 one of the two asks a
+ * small thing and three picture cards rise; the right one draws one more colour of a rainbow over the hills, and in step 6
+ * it stands whole. Then a puddle that is touched splashes, and in step 8 the cloud waves back. Its texts are GAME below. It
+ * waits about seven seconds and then answers by itself.
  *
  * The words are written HERE, in English and Hindi; Marathi and Odia come from
  * raw/translations/. A clip is named after its step, so adding or moving a step
  * means recording again from that step on.
  */
 
+import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { promisify } from 'node:util';
 
 import { loadTables, stepsFor } from '../lib/board.js';
-import { rhymeLength, rhymeSay } from '../lib/rhyme.js';
-import { ROOT, lessonFile } from '../lib/paths.js';
+import { rhymeSay } from '../lib/rhyme.js';
+import { AUDIO_DIR, ROOT, lessonFile } from '../lib/paths.js';
 
 const LESSON = 'eng-nur-rhyme-rainrain';
-const STAGE = 'barsaat';
-
+const STAGE = 'sawan';
 const LINE = {
   one: 'Rain, rain, go away,',
   two: 'Come again another day.',
   three: 'Little Johnny wants to play.',
   four: 'Rain, rain, go away!',
 };
-
+const LINES = [LINE.one, LINE.two, LINE.three, LINE.four];
+/** Which act plays each line. */
+const ACTS = ['shoo', 'day', 'play', 'away'];
 /** The whole rhyme, said through after a greeting. */
 const whole = (greeting) => `${greeting} ${LINE.one} ${LINE.two.replace(/^Come/, 'come')} ${LINE.three} ${LINE.four}`;
 
@@ -68,123 +71,144 @@ const SAYS = [
   { en: 'Well done, kids! Bye-bye, rain!', hi: 'शाबाश बच्चो! टाटा, बारिश!' },
 ];
 
-/* ------------------------------------------------------------- the acts -- */
+const file = lessonFile(LESSON);
+const LANGS = ['en', 'hi', 'mr', 'or'];
+/** How long each step ran before: it never gets shorter than this. Seconds. */
+const LEAST = [10, 7, 7, 7, 8.5, 13.4, 19.36, 8];
+const run = promisify(execFile);
+/** How long the clip of step `n` (1 is the first) is in each language, in seconds. */
+const HEARD = await Promise.all(LEAST.map((_, i) => Promise.all(LANGS.map((lang) => run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(AUDIO_DIR, lang, `${LESSON}-s0${i + 1}.mp3`)]).then(({ stdout }) => Number(stdout))))));
+const r2 = (n) => Math.round(n * 100) / 100;
 
-/**
- * When the words are said, in seconds from the start of each step, by
- * language. Where a line is said twice (the English, then its meaning) both
- * are here. `end` is when to be still again.
- */
-const HEARD = {
-  en: {
-    name: 2.4,
-    s2: [['rain', 0.4], ['away', 1.5], ['rain', 3.4], ['away', 4.2], ['idle', 5.6]],
-    s3: [['again', 0.4], ['day', 1.3], ['again', 3.7], ['idle', 5.5]],
-    s4: [['johnny', 0.4], ['play', 1.3], ['sigh', 3.0], ['down', 5.0]],
-    s5: [['call', 0.4], ['shoo', 1.4], ['watch', 3.3]],
-    s6: { gone: 0.3, sun: 1.75, runs: 3.1 },
-    s7: { rain: 2.55, away: 3.85, again: 4.9, day: 5.55, johnny: 6.55, play: 7.0, sigh: 7.85, call: 8.2, shoo: 9.15 },
-    bye: 1.95,
-  },
-  hi: {
-    name: 4.2,
-    s2: [['rain', 0.3], ['away', 1.6], ['rain', 2.8], ['away', 3.55], ['idle', 5.2]],
-    s3: [['again', 0.3], ['day', 1.2], ['again', 3.3], ['idle', 5.2]],
-    s4: [['johnny', 0.3], ['play', 1.0], ['johnny', 2.05], ['play', 2.85], ['sigh', 4.2], ['down', 5.6]],
-    s5: [['call', 0.3], ['shoo', 1.7], ['call', 2.9], ['shoo', 3.85], ['watch', 5.6]],
-    s6: { gone: 0.3, sun: 1.65, runs: 3.4 },
-    s7: { rain: 2.05, away: 3.65, again: 4.5, day: 5.8, johnny: 6.65, play: 7.4, sigh: 8.3, call: 8.7, shoo: 10.35 },
-    bye: 2.2,
-  },
-  mr: {
-    name: 5.15,
-    s2: [['rain', 0.2], ['away', 1.7], ['rain', 2.9], ['away', 4.6], ['idle', 5.9]],
-    s3: [['again', 0.3], ['day', 1.45], ['again', 3.6], ['idle', 5.5]],
-    s4: [['johnny', 0.2], ['play', 1.4], ['johnny', 3.0], ['play', 3.95], ['sigh', 4.95], ['down', 5.7]],
-    s5: [['call', 0.2], ['shoo', 2.8], ['call', 4.6], ['shoo', 5.95], ['watch', 7.3]],
-    s6: { gone: 0.2, sun: 1.6, runs: 3.1 },
-    s7: { rain: 2.1, away: 3.5, again: 4.85, day: 6.25, johnny: 7.5, play: 8.3, sigh: 9.15, call: 9.55, shoo: 11.05 },
-    bye: 2.05,
-  },
-  or: {
-    name: 4.7,
-    s2: [['rain', 0.3], ['away', 1.5], ['rain', 2.7], ['away', 3.7], ['idle', 5.2]],
-    s3: [['again', 0.3], ['day', 1.3], ['again', 3.8], ['idle', 5.6]],
-    s4: [['johnny', 0.3], ['play', 1.75], ['johnny', 3.3], ['play', 4.05], ['sigh', 5.0], ['down', 5.75]],
-    s5: [['call', 0.3], ['shoo', 1.6], ['call', 2.75], ['shoo', 3.55], ['watch', 5.3]],
-    s6: { gone: 0.3, sun: 1.4, runs: 3.4 },
-    s7: { rain: 2.2, away: 3.65, again: 4.4, day: 5.2, johnny: 6.15, play: 6.6, sigh: 7.2, call: 7.5, shoo: 9.1 },
-    bye: 3.25,
-  },
+/* ------------------------------------------------------------------ the song */
+
+/** When each word is sung: { s02: { songEnds, words: [[word, from, to], …] }, …, s07: { …, beat, firstBeat, music, lastChord } }, from the start of the step. */
+const TIMES = JSON.parse(await fs.readFile(new URL('./rainrain-times.json', import.meta.url), 'utf8'));
+const SUNG = (n) => TIMES[`s0${n}`]?.songEnds ?? 0;
+/** Until a sung clip lies in its place (the spoken one is shorter than the song), it is taken to be the song and five seconds of meaning. */
+const WAITS = LEAST.map((_, i) => SUNG(i + 1) > 0 && Math.min(...HEARD[i]) < SUNG(i + 1) - 0.25);
+const CLIPS = HEARD.map((list, i) => (WAITS[i] ? list.map((_, l) => SUNG(i + 1) + (l ? 5 : 0)) : list));
+/** What is written of each line: before its own word, that word in gold, after it; and which word that is. */
+const SAID = [['', 'RAIN', 'rain, go away,'], ['Come again another', 'DAY', ''], ['Little Johnny wants to', 'PLAY', ''], ['Rain, rain,', 'GO AWAY!', '']], KEY = [0, 3, 4, 2];
+/** How far the mouth opens on each word of a line. */
+const LOUD = [[0.9, 0.8, 0.75, 1], [0.7, 0.8, 0.8, 1], [0.65, 0.95, 0.75, 0.6, 1], [0.95, 0.85, 0.8, 1]];
+
+/** The song of one clip; `order` says which lines it sings, in turn. */
+function song(clip, order) {
+  const timed = TIMES[clip], need = order.reduce((sum, n) => sum + LINES[n].split(/\s+/).length, 0);
+  if (!timed || timed.words.length < need) throw new Error(`rainrain-times.json: ${clip} needs ${need} sung words, has ${timed?.words.length ?? 0}`);
+  const notes = [], lines = []; let next = 0;
+  for (const n of order) {
+    const words = timed.words.slice(next, next + LOUD[n].length); next += LOUD[n].length;
+    words.forEach(([, from, to], k) => notes.push([from, to, LOUD[n][k]]));
+    lines.push({ act: ACTS[n], from: words[0][1], to: words.at(-1)[2], words: words.map(([, from, to]) => [from, to]), said: SAID[n], key: words[KEY[n]][1] });
+  }
+  return { notes, lines };
+}
+const BEAT = TIMES.s07.beat;
+/** In Hindi, Marathi and Odia the meaning is spoken so long after the song has ended. */
+const MEANING_AFTER = 0.45;
+/** When the meaning is spoken in step `n`, by language: [from, to], or nothing. */
+const meaning = (n) => Object.fromEntries(LANGS.flatMap((lang, l) => (SUNG(n) && n !== 7 && CLIPS[n - 1][l] > SUNG(n) + MEANING_AFTER + 0.4 ? [[lang, [r2(SUNG(n) + MEANING_AFTER), r2(CLIPS[n - 1][l])]]] : [])));
+
+/** From when it is the child's turn in step `n`, for each language: after its clip, and after what they do when the line is over. */
+const yours = (n) => Object.fromEntries(LANGS.map((lang, l) => [lang, r2(Math.max(CLIPS[n - 1][l] + 0.35, SUNG(n) + 2.4))]));
+/** How long a step runs: the longest clip, then the cards, about seven seconds to choose, and the joy when it is right. */
+const lengthOf = (n) => {
+  const turn = Math.max(...Object.values(yours(n))), clip = Math.max(...CLIPS[n - 1]);
+  const need = n === 1 ? clip + 3.6 : n === 7 ? clip + 1.6 : n === 8 ? clip + 6 : n === 6 ? clip + 9 : turn + 1.35 + 6.8 + 4.5;
+  return Math.max(LEAST[n - 1], Math.ceil(need * 10) / 10);
 };
 
-const r2 = (n) => Math.round(n * 100) / 100;
-/** Every step's acts, in order, in one language: the names are baarishnatak.js's. */
-const played = ({ name, s2, s3, s4, s5, s6, s7, bye }) => [
-  [['idle', 0], ['hello', 0.3], ['feel', name], ['hello', name + 2.4], ['idle', name + 3.7]],
-  s2, s3, s4, s5,
-  [['dry', s6.gone], ['sun', s6.sun], ['runout', s6.runs], ['toss', s6.runs + 1.5], ['jump', s6.runs + 4.3], ['glad', s6.runs + 7.6]],
-  [['back', 0], ...Object.entries(s7), ['watch', s7.shoo + 1.9], ['sun', s7.shoo + 3], ['skip', s7.shoo + 4.6], ['bounce', s7.shoo + 6.1]],
-  [['bounce', 0], ['byecloud', bye], ['byeus', bye + 2.4], ['easy', 6.8]],
-].map((acts) => acts.map(([act, at]) => [act, r2(at)]));
+/* ----------------------------------------------------------------- the steps */
 
-/* ------------------------------------------------------------------ place */
+const line = (n, order) => ({ ...song(`s0${n}`, order), beat: BEAT });
+/** The words over them: one or two rows of gold, Hindi under them, and the moment they come. */
+const named = (rows, hindi, wordAt) => ({ rows, hindi, wordAt });
+const each = (...times) => Object.fromEntries(LANGS.map((lang, i) => [lang, times[i]]));
+const seven = TIMES.s07, beat7 = (n) => r2(seven.firstBeat + n * seven.beat);
+
+const STEPS = [
+  // The name of the rhyme is spoken from here on, read off the clips' own loudness.
+  { act: 'hello', at: { name: each(2.4, 4.2, 5.15, 4.7) }, ...named(['RAIN RAIN', 'GO AWAY'], 'बारिश, बारिश, चली जाओ', each(2.4, 4.2, 5.15, 4.7)) },
+  { act: 'shoo', ...line(2, [0]), ...named(['RAIN'], 'बारिश', TIMES.s02.words[KEY[0]][1]) },
+  { act: 'day', ...line(3, [1]), ...named(['DAY'], 'दिन', TIMES.s03.words[KEY[1]][1]) },
+  { act: 'play', ...line(4, [2]), ...named(['PLAY'], 'खेलना', TIMES.s04.words[KEY[2]][1]) },
+  { act: 'away', ...line(5, [3]), ...named(['GO AWAY'], 'चली जाओ', TIMES.s05.words[KEY[3]][1]) },
+  { act: 'sun', at: { gone: each(0.3, 0.3, 0.2, 0.3), sun: each(1.75, 1.65, 1.6, 1.4), runs: each(3.1, 3.4, 3.1, 3.4) }, ...named(['SUN'], 'धूप', each(1.75, 1.65, 1.6, 1.4)) },
+  { act: 'together', ...line(7, [0, 1, 2, 3, 0, 1, 2, 3]), first: seven.firstBeat, at: { music: seven.music.map((m) => m.map(beat7)), chord: seven.lastChord, ends: seven.songEnds } },
+  { act: 'bye', at: { bye: each(1.95, 2.2, 2.05, 3.25) }, ...named(['BYE-BYE'], 'टाटा', each(1.95, 2.2, 2.05, 3.25)) },
+];
+
+/* ------------------------------------------------------------------ the game */
+
+/**
+ * Every written sentence of the game "Collect the colours of the rainbow" (app/src/builders/sawan-khel.js): en, hi, mr, or.
+ * They are written, never spoken. `cards`: the three cards by their number in `names`; `right`: which of the three it is.
+ */
+const GAME = {
+  asks: {
+    2: { ask: ['What falls from the cloud?', 'बादल से क्या गिरता है?', 'ढगातून काय पडतं?', 'ମେଘରୁ କ\'ଣ ପଡ଼େ?'], yes: ['Yes! Rain!', 'हाँ! बारिश!', 'हो! पाऊस!', 'ହଁ! ବର୍ଷା!'], cards: [1, 0, 2], right: 1 },
+    3: { ask: ['What keeps us dry?', 'बारिश से हमें क्या बचाता है?', 'पावसापासून काय वाचवतं?', 'ବର୍ଷାରୁ ଆମକୁ କ\'ଣ ବଞ୍ଚାଏ?'], yes: ['Yes! An umbrella!', 'हाँ! छाता!', 'हो! छत्री!', 'ହଁ! ଛତା!'], cards: [3, 4, 5], right: 0 },
+    4: { ask: ['What does Johnny want?', 'जॉनी क्या चाहता है?', 'जॉनीला काय करायचं आहे?', 'ଜନି କ\'ଣ ଚାହେଁ?'], yes: ['Yes! He wants to play!', 'हाँ! वह खेलना चाहता है!', 'हो! त्याला खेळायचं आहे!', 'ହଁ! ସେ ଖେଳିବାକୁ ଚାହେଁ!'], cards: [7, 8, 6], right: 2 },
+    5: { ask: ['What comes after the rain?', 'बारिश के बाद क्या आता है?', 'पावसानंतर काय येतं?', 'ବର୍ଷା ପରେ କ\'ଣ ଆସେ?'], yes: ['Yes! The sun!', 'हाँ! सूरज!', 'हो! सूर्य!', 'ହଁ! ସୂର୍ଯ୍ୟ!'], cards: [10, 9, 11], right: 1 },
+  },
+  wrong: ['Not this one. Try again!', 'यह नहीं। फिर से देखो!', 'हे नाही. पुन्हा बघ!', 'ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!'],
+  names: [
+    ['Rain', 'बारिश', 'पाऊस', 'ବର୍ଷା'], ['Mangoes', 'आम', 'आंबे', 'ଆମ୍ବ'], ['Shoes', 'जूते', 'बूट', 'ଜୋତା'],
+    ['Umbrella', 'छाता', 'छत्री', 'ଛତା'], ['Ball', 'गेंद', 'चेंडू', 'ବଲ୍'], ['Spoon', 'चम्मच', 'चमचा', 'ଚାମଚ'],
+    ['To play', 'खेलना', 'खेळायचं', 'ଖେଳିବା'], ['To sleep', 'सोना', 'झोपायचं', 'ଶୋଇବା'], ['To bathe', 'नहाना', 'आंघोळ', 'ଗାଧୋଇବା'],
+    ['Sun', 'सूरज', 'सूर्य', 'ସୂର୍ଯ୍ୟ'], ['Moon', 'चाँद', 'चंद्र', 'ଜହ୍ନ'], ['Cake', 'केक', 'केक', 'କେକ୍'],
+  ],
+  /** Step 6: the bow stands whole; then the puddles. Step 7: the puddles in the dance. Step 8: the cloud. */
+  sun: { yes: ['Look! A rainbow!', 'देखो! इंद्रधनुष!', 'बघ! इंद्रधनुष्य!', 'ଦେଖ! ଇନ୍ଦ୍ରଧନୁ!'], ask: ['Touch the water. Splash!', 'पानी को छुओ। छपाक!', 'पाण्याला हात लाव. छपाक!', 'ପାଣିକୁ ଛୁଅଁ। ଛପାକ୍!'] },
+  dance: ['Dance with us! Touch the water.', 'हमारे साथ नाचो! पानी को छुओ।', 'आमच्यासोबत नाच! पाण्याला हात लाव.', 'ଆମ ସହ ନାଚ! ପାଣିକୁ ଛୁଅଁ।'],
+  bye: { ask: ['Touch the cloud. Bye-bye!', 'बादल को छुओ। टाटा!', 'ढगाला हात लाव. टाटा!', 'ମେଘକୁ ଛୁଅଁ। ଟାଟା!'], yes: ['The cloud says bye-bye too!', 'बादल भी कहता है, टाटा!', 'ढगही म्हणतो, टाटा!', 'ମେଘ ବି କହେ, ଟାଟା!'] },
+};
+function game(n) {
+  const said = (make) => Object.fromEntries(LANGS.map((lang, l) => [lang, make(l)])), a = GAME.asks[n]; if (n === 1) return undefined;
+  if (a) return { right: a.right, cards: a.cards, ...said((l) => ({ ask: a.ask[l], yes: a.yes[l], wrong: GAME.wrong[l], names: GAME.names.map((w) => w[l]) })) };
+  return said((l) => (n === 6 ? { ask: GAME.sun.ask[l], yes: GAME.sun.yes[l] } : n === 7 ? { ask: GAME.dance[l] } : { ask: GAME.bye.ask[l], yes: GAME.bye.yes[l] }));
+}
+
+/* ----------------------------------------------------------------- the place */
 
 const stage = {
   id: STAGE,
   _comment:
-    'The place of the rhyme "Rain Rain Go Away": one plain page whose colour is the weather, and one low round green stand close to the child, its top 0.45 m up and its middle 2.7 m off, with two shallow puddles and a big umbrella planted in it. No house and no trees. ' +
-    'The lesson\'s play (app/src/builders/baarishnatak.js) draws all of it and paints the weather\'s colour over the page. ' +
-    'WRITTEN BY tools/build/rhymerainrain.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.26, _comment: 'Kept only for its light: the plain page is all that is seen.' },
-  sun: { position: '-5 9 8', color: '#fffaf0', intensity: 1.15, _comment: 'From in front, above and a little to the left: every face is in the light.' },
-  light: { sky: '#f4f9ff', ground: '#dff0d4', intensity: 0.66 },
+    'The yard of a small village house in the rains, for the rhyme "Rain Rain Go Away". The house, the yard and its water, the trees, the hills, the sky and the rain are all the play\'s own ' +
+    '(app/src/builders/sawan.js and its helpers), and so is how the light changes with the weather. WRITTEN BY tools/build/rhymerainrain.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.3, _comment: 'Only for a little shine in eyes and on wet things: the sky that is seen is the play\'s.' },
+  sun: { position: '3.4 4.6 3.6', color: '#e6ebf4', intensity: 1.5, _comment: 'The light that comes through the cloud, from the open side of the yard and a little from the child\'s side, so that faces are clear.' },
+  light: { sky: '#b4c2d8', ground: '#7a6452', intensity: 1.0 },
+  fog: { color: '#8f9ca8', near: 9, far: 75 },
   shadows: true,
-  shadow: { extent: 8, mapSize: 2048, centre: '0 0 -2.5', contact: 0, contactLift: 0.014 },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: '#b4c4da', radius: 45, floor: 0.1, strength: 0 } },
-  ],
+  shadow: { extent: 3.9, mapSize: 2048, centre: '0.7 0.8 -2.9', contact: 0 },
+  start: { position: '0 1.26 0.22', facing: 0 },
+  props: [],
 };
-
-/* ----------------------------------------------------------------- lesson */
 
 const tables = await loadTables();
-const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-
-const play = {
-  id: 'rainPlay', build: 'baarishnatak', contact: false,
-  params: { acts: JSON.stringify(Object.fromEntries(Object.entries(HEARD).map(([lang, heard]) => [lang, played(heard)]))) },
-  position: '0 0.45 -2.7',
-};
-SAYS.forEach((say, i) => step(say, rhymeLength(say.en, i === 6 ? 2500 : i === 5 ? 1500 : 1200), { show: [play.id] }));
-
-// Every act must be done before its step is.
-for (const [lang, heard] of Object.entries(HEARD)) {
-  played(heard).forEach((acts, i) => {
-    acts.forEach(([act, at], n) => { if (n && at <= acts[n - 1][1]) throw new Error(`${lang} step ${i + 1}: ${act} begins before the act before it`); });
-    if (acts.at(-1)[1] > steps[i].duration / 1000 - 1) throw new Error(`${lang} step ${i + 1}: ${acts.at(-1)[0]} begins too late`);
-  });
-}
+const { steps, add: step } = stepsFor(LESSON, tables, null);
+const plan = { steps: STEPS.map((s, i) => ({ number: i + 1, length: lengthOf(i + 1), yours: yours(i + 1), clip: Object.fromEntries(LANGS.map((lang, l) => [lang, r2(CLIPS[i][l])])), sung: SUNG(i + 1), means: meaning(i + 1), ...s, game: game(i + 1) })) };
+const play = { id: 'rainPlay', build: 'sawan', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+SAYS.forEach((say, i) => step(say, Math.round(lengthOf(i + 1) * 1000), { show: [play.id] }));
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'The rhyme "Rain Rain Go Away", a line a step, as a little play on a plain page whose colour is the weather (app/stages/barsaat.json, app/src/builders/baarishnatak.js). Little Johnny keeps dry with his ball under a big planted umbrella; a big grey cloud with a cheeky face rains a few dozen drops. ' +
-    'He waves (hello); looks up as it rains harder and shoos it with one hand (RAIN); beckons and points far off while the cloud thinks about it (ANOTHER DAY); pats his chest, bounces the ball and sighs at the puddles (PLAY); calls up and shoos with both arms, and the cloud nods, waves and drifts off (GO AWAY). ' +
-    'The last drops fall, the sun comes out smiling, the page turns to a bright sky, and he runs out, sends the ball flying and jumps in the puddle (SUN). The cloud slides back and the whole rhyme is acted again at its own words; then bye-bye to the small far cloud, with a small rainbow. ' +
-    'Each line stands whole in solid letters, its key word in colour, with the key word in Hindi. No lightning, no thunder, and no rain sound. ' +
-    'The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia; every act goes by the times its words have in that language\'s clip. ' +
-    'Words, times and layout come from tools/build/rhymerainrain.js: change them there.',
+    'The rhyme "Rain Rain Go Away", a line a step, as one small film in the yard of a village house in the rains (app/stages/sawan.json, app/src/builders/sawan.js). Little Johnny, five, and his big sister sit on the edge of the veranda under a tiled roof from which the water runs; the great dark cloud answers what they do. ' +
+    'He shoos it with one hand and she with both, and it only rains harder (RAIN); they beckon and point far over the hills (DAY); his ball rolls out into the wet yard (PLAY); they stand and call with both arms, and it thins (GO AWAY); the sun, and a jump into the puddle (SUN); the whole rhyme with a rain dance between its two verses; and bye-bye to the small far cloud. ' +
+    'The lines are sung: when each word is sung stands in tools/build/rainrain-times.json, and every act and the singing mouths go by that file. In Hindi, Marathi and Odia the meaning is spoken after the sung line. ' +
+    'THE GAME, "Collect the colours of the rainbow": after each of the steps 2 to 5 three picture cards rise (look at one, point at it or tap it); the right one draws one more colour of a rainbow over the hills, and in step 6 it stands whole. In steps 6 and 7 a touched puddle splashes, in step 8 the touched cloud waves back. Nobody has to play: after about seven seconds it goes on by itself. ' +
+    'Words, layout and times come from tools/build/rhymerainrain.js: change them there.',
   objects: [play],
   steps,
 };
 
-const stageFile = path.join(ROOT, 'app', 'stages', `${STAGE}.json`);
-await fs.writeFile(stageFile, `${JSON.stringify(stage, null, 2)}\n`);
+await fs.writeFile(path.join(ROOT, 'app', 'stages', `${STAGE}.json`), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile)}; ${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')})`);
+const waits = WAITS.flatMap((w, i) => (w ? [i + 1] : []));
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json${waits.length ? `; the sung clips of steps ${waits.join(', ')} are not here yet: song + 5 s is taken` : ''}`);
