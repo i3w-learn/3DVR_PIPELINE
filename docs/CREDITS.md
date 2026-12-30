@@ -647,6 +647,10 @@ Their authors must be credited wherever this application is distributed.
 - **mangotree_bark_normal.jpg** — Sketchfab — "Mang Tree-01" by ASMA3D
 - **mangotree_bark.jpg** — Sketchfab — "Mang Tree-01" by ASMA3D
 - **mangotree_leaves.webp** — Sketchfab — "Mang Tree-01" by ASMA3D
+- **panghat_grass.webp** — Sketchfab — "Realistics grass 06" by POLYSCAN; Sketchfab — "fern grass 02" by POLYSCAN; Sketchfab — "Sunflower" by zvanstone; Sketchfab — "Lowpoly Rocks - Free Download" by Loïc Norgeot; Sketchfab — "Fence (Wood)" by trentspi; Poly Haven — aerial_rocks_02 (CC0)
+- **panghat_stone.webp** — Sketchfab — "Realistics grass 06" by POLYSCAN; Sketchfab — "fern grass 02" by POLYSCAN; Sketchfab — "Sunflower" by zvanstone; Sketchfab — "Lowpoly Rocks - Free Download" by Loïc Norgeot; Sketchfab — "Fence (Wood)" by trentspi; Poly Haven — aerial_rocks_02 (CC0)
+- **panghat_straw.webp** — Sketchfab — "Realistics grass 06" by POLYSCAN; Sketchfab — "fern grass 02" by POLYSCAN; Sketchfab — "Sunflower" by zvanstone; Sketchfab — "Lowpoly Rocks - Free Download" by Loïc Norgeot; Sketchfab — "Fence (Wood)" by trentspi; Poly Haven — aerial_rocks_02 (CC0)
+- **panghat_wood.jpg** — Sketchfab — "Realistics grass 06" by POLYSCAN; Sketchfab — "fern grass 02" by POLYSCAN; Sketchfab — "Sunflower" by zvanstone; Sketchfab — "Lowpoly Rocks - Free Download" by Loïc Norgeot; Sketchfab — "Fence (Wood)" by trentspi; Poly Haven — aerial_rocks_02 (CC0)
 - **earth-clouds.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_earth_clouds.jpg
 - **earth.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_earth_daymap.jpg
 - **jupiter.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_jupiter.jpg
@@ -750,6 +754,7 @@ No attribution is required for these. They are listed for the record.
 - VS Chamber Orchestra: Community Edition — harp, violins, cellos and glockenspiel (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, glockenspiel, tambourine (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, glockenspiel, tambourine, sleigh bells (Versilian Studios)
+- VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, tambourine (Versilian Studios)
 - ambientCG — Asphalt026C
 - ambientCG — Concrete034
 - ambientCG — Grass004

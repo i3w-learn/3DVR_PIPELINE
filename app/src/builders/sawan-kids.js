@@ -51,7 +51,7 @@ function lock(f, R, line, wide, thick, color, steps = 5, sides = 5) {
   return { geometry: net(steps, sides, (i, j) => { const { p, n, s, w } = frames[i], a = (j / sides) * TAU, c = Math.cos(a) * wide * w, h = Math.sin(a) * thick * Math.sqrt(w); return [(p.x + s.x * c + n.x * h) * R, (p.y + s.y * c + n.y * h) * R, (p.z + s.z * c + n.z * h) * R]; }, { ring: true, spread: [wide * R * 4, curve.getLength() * R] }), color, shade: [0.82, 1.22], kind: 'hair' };
 }
 /** Johnny's mop: thick locks that go every way over his own short hair, some over the forehead, some up at the crown. */
-function mop(who) {
+export function mop(who) {
   const { R, spec } = who, f = who.face.f, parts = [], L = (line, w, h) => parts.push(lock(f, R, line, w, h, spec.locks));
   for (let i = 0; i < 9; i += 1) { const k = i / 4 - 1, x = 0.74 * k, odd = some(i, 71) - 0.5, y = 0.42 + 0.07 * odd - 0.05 * Math.abs(k); L([[x * 0.45 + 0.1 * odd, 0.94, 0.2, 0.1], [x * 0.8 + 0.12 * odd, 0.82, 0.58, 0.19], [x * 1.0 - 0.05, y + 0.18, 0.8 - 0.25 * Math.abs(k), 0.15], [x * 1.04 + 0.16 * odd, y - 0.02, 0.84 - 0.3 * Math.abs(k), 0.055]], 0.15, 0.06); }
   // The sides and the back, over the tops of the ears.
@@ -60,7 +60,7 @@ function mop(who) {
   const m = finished(parts, { casts: false }); m.material = who.skinOf.meshes[0].material; who.skull.add(m); return m;
 }
 /** Her fringe: soft locks combed to one side over the forehead, and one before each ear. */
-function fringe(who) {
+export function fringe(who) {
   const { R, spec } = who, f = who.face.f, parts = [], L = (line, w, h) => parts.push(lock(f, R, line, w, h, spec.locks, 6, 5));
   for (let i = 0; i < 8; i += 1) { const k = i / 7, x = mix(-0.62, 0.6, k), o = some(i, 75) - 0.5, y = 0.46 - 0.1 * Math.abs(k - 0.42) - 0.05 * o; L([[mix(-0.2, 0.12, k), 0.93, 0.28, 0.035], [mix(-0.42, 0.34, k), 0.78, 0.62, 0.075], [x - 0.02, y + 0.16, 0.86 - 0.3 * Math.abs(x), 0.07], [x - 0.13, y - 0.03 + 0.04 * o, 0.86 - 0.32 * Math.abs(x - 0.1), 0.03]], 0.14, 0.035); }
   const m = finished(parts, { casts: false }); m.material = who.skinOf.meshes[0].material; who.skull.add(m); return m;
@@ -69,7 +69,7 @@ function fringe(who) {
  * Take off the sock (its corners go into the leg), and make his shorts long enough to go over the knee and bend with it:
  * then the cloth lies along the whole thigh when he sits, and its hem is on the shin, never a ring that looks at you.
  */
-function barefoot(who) {
+export function barefoot(who) {
   const L = who.spec.leg, high = L * 0.47, lr = 0.036 + L * 0.03, hem = L - who.half * 0.93, bones = who.skinOf.skeleton.bones, legOf = bones.map((b) => who.legs.findIndex((l) => b === l || b === l.userData.knee || b === l.userData.foot)); for (const [m, { geometry }] of who.skinOf.meshes.entries()) { const weight = geometry.getAttribute('skinWeight'), p = geometry.getAttribute('position'), made = geometry.getAttribute('made'), which = geometry.getAttribute('skinIndex'); for (let i = 0; i < p.count; i += 1) {
     // The leg inside the shorts is thinner than it looks: a bent knee would come through the cloth.
     if (made.getX(i) > 0.5 && who.spec.dress === 'tee' && legOf[which.getX(i)] >= 0 && p.getY(i) > L * 0.42 && p.getY(i) < L * 0.8) { const c = (legOf[which.getX(i)] ? 1 : -1) * who.hipWide; p.setXYZ(i, c + (p.getX(i) - c) * (p.getY(i) < L * 0.5 ? 0.84 : 0.42), p.getY(i), p.getZ(i) * (p.getY(i) < L * 0.5 ? 0.84 : 0.42)); continue; }
@@ -89,7 +89,7 @@ function barefoot(who) {
  * they are eight, and soft, and nearly gone where the cloth is stretched over the knees.
  * `set(k)`: 0 as she stands, 1 as she sits.
  */
-function lap(who) {
+export function lap(who) {
   const bone = who.skinOf.skeleton.bones.indexOf(who.swing), { leg: L, torso: T } = who, sets = who.skinOf.meshes.map(({ geometry: g }) => {
     const p = g.getAttribute('position'), n = g.getAttribute('normal'), which = g.getAttribute('skinIndex'), list = []; for (let i = 0; i < p.count; i += 1) if (which.getX(i) === bone) list.push(i); if (!list.length) return null;
     const rows = new Map(), row = (y) => Math.round(y * 200); for (const i of list) { const key = row(p.getY(i)), r = Math.hypot(p.getX(i), p.getZ(i) / 0.88), a = rows.get(key) ?? [0, 0]; a[0] += r; a[1] += 1; rows.set(key, a); }

@@ -5,7 +5,7 @@
  * that recording; `sing` puts its vowel on the beat, keeps the consonants at their own length, draws out only the
  * middle of the vowel, and moves the voice to the note (pitch-synchronous overlap-add: the colour of the voice
  * stays). An old recording with a piano in it can be used too: `piano: true` keeps only what belongs to the voice.
- * `band` plays single recorded notes. Used by tools/build/baabaa-song.js, rainrain-song.js and hickory-song.js; twinkle-song.js is its older sister.
+ * `band` plays single recorded notes. Used by tools/build/baabaa-song.js, rainrain-song.js, hickory-song.js and jackjill-song.js; twinkle-song.js is its older sister.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -139,6 +139,19 @@ export function follow(voice, mix, line, t0, { beat, key, bright = 1, loud = 0.1
   const when = (x) => { let j = 0; while (j < pins.length - 2 && x >= pins[j + 1][1]) j++; const [a, u] = pins[j], [b, v] = pins[j + 1]; return a + (b - a) * clamp((x - u) / Math.max(1e-4, v - u), 0, 1); };
   for (const [a, b, g] of line.hits ?? []) { const n = Math.round((b - a) * SR), i0 = Math.round(a * SR), o = Math.round(when(a) * SR); let top = 1e-6; for (let j = 0; j < n; j++) top = Math.max(top, Math.abs(voice.hard[i0 + j])); for (let j = 0; j < n; j++) if (o + j >= 0) mix[o + j] += voice.hard[i0 + j] / top * loud * g * Math.min(1, j / 40, (n - j) / 260); }
   let k = 0; return line.words.map(([w, n]) => { const a = Q[k], b = Q[k + n - 1]; k += n; return [w, +Math.max(0, a.on - (a.v - a.c)).toFixed(2), +b.off.toFixed(2)]; });
+}
+
+/**
+ * A recording kept whole, singer and piano together: only its time is changed, never its pitch. `pins`: [new second, second of the recording]
+ * in turn; whole short waves are moved so that every pin comes at its new second. For a singer whose piano is too loud to be taken out.
+ */
+export function stretch(x, mix, pins, { fadeIn = 0.02, fadeOut = 0.12 } = {}) {
+  const W = Math.round(0.046 * SR), H = W >> 1, R = Math.round(0.012 * SR), win = Float64Array.from({ length: W }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / W)), from = pins[0][0], to = pins[pins.length - 1][0]; let last = null, j = 0;
+  for (let t = Math.round(from * SR); t < to * SR + H; t += H) {
+    while (j < pins.length - 2 && t / SR >= pins[j + 1][0]) j++; const [a, p] = pins[j], [b, q] = pins[j + 1], want = Math.round((p + (q - p) * (t / SR - a) / (b - a)) * SR) - H; let at = want;
+    if (last != null) { let best = -9; const next = last + H; for (let d = -R; d <= R; d += 2) { let c = 0, u = 1e-9; for (let i = 0; i < W; i += 6) { const g = x[want + d + i] || 0; c += g * (x[next + i] || 0); u += g * g; } const v = c / Math.sqrt(u); if (v > best) { best = v; at = want + d; } } }
+    for (let i = 0; i < W; i++) { const o = t - H + i, z = o / SR; if (o >= 0 && o < mix.length) mix[o] += (x[at + i] || 0) * win[i] * clamp((z - from) / fadeIn, 0, 1) * clamp((to - z) / fadeOut, 0, 1); } last = at;
+  }
 }
 
 /** The players: files named <who>_<note><octave>.wav in a folder. Returns play(mix, who, note, at, length, loudness, attack, release). */
