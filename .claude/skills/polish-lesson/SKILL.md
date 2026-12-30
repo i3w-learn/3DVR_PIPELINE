@@ -575,6 +575,22 @@ goes to GitHub.
 - A picture taken while many browsers run at once can lack a word whose font is still on its way:
   take it again alone before you call it a fault.
 
+- A SONG. When the owner asks for a better sung line, look for a recording under CC0 or CC-BY (Freesound
+  with the licence filter, Wikimedia Commons, ccMixter, Free Music Archive); NC and ND are not usable in this
+  public app, and "free" libraries often are not. Read the sound's own page: one "child singing" was made for
+  horror trailers. A plain voice without music is enough: `tools/build/twinkle-song.js` sets every syllable on
+  the beat and exactly on its note, plays real harp and strings (CC0) under it, keeps the spoken parts as they
+  are and writes the word times. Keep the voice about 9 dB above the music. You cannot hear it: measure (notes,
+  clicks, level) and send the owner the file to listen to.
+- Work out every act of a sung lesson from the word-times file and the beat, never from typed seconds: then a
+  new recording costs one run of the build tool.
+- To go faster, split the work: the builder only builds and hands back as soon as all steps play; the one who
+  judges freezes a copy (`cp -cR` of app and tools to a scratch folder, its own port) and runs the checks and
+  the pictures there while the builder goes on mending.
+- Answer cards stand flat to the viewer in one straight row, clear of the children: let the children step
+  aside first. Things that hang in the sky (star picture, diamond, moon) must not touch in ANY step, and stay
+  within 38 degrees to the side, or the headset cuts them off.
+
 ## 9. Doing many lessons at once
 
 One agent per lesson, each in its own worktree on its own port, each given the full brief in

@@ -114,8 +114,8 @@ function distant() {
 /** The photo of the leaves: its four pictures must not run over their edges into one another. */
 const leafPhoto = () => { const map = groundMap('mangotree_leaves.webp', 1, THREE.SRGBColorSpace); map.wrapS = map.wrapT = THREE.ClampToEdgeWrapping; return map; };
 
-/** All the trees, and what moves them: `beat` the clock, `wind` how hard it blows. */
-export function grove() {
+/** All the trees, and what moves them: `beat` the clock, `wind` how hard it blows. Another place may give its own spots: `near` two big ones, `far` the distant ones, each [x, z, size, turn]. */
+export function grove({ near = [LEFT, RIGHT], far = FAR } = {}) {
   const root = new THREE.Group(), u = { beat: { value: 0 }, wind: { value: 0.25 } };
   const sway = (material, key, flutter) => {
     material.onBeforeCompile = (s) => {
@@ -140,6 +140,6 @@ export function grove() {
       m.frustumCulled = false; m.userData.castShadow = false; m.userData.receiveShadow = false; root.add(m);
     }
   };
-  plant(mango(17, LEFT[3]), [LEFT]); plant(mango(58, RIGHT[3]), [RIGHT]); plant(distant(), FAR.map(([x, z, size, turn]) => [x, z, size, Math.atan2(-x, -z) + 0.25 * Math.sin(turn * 3)]));
+  plant(mango(17, near[0][3]), [near[0]]); plant(mango(58, near[1][3]), [near[1]]); plant(distant(), far.map(([x, z, size, turn]) => [x, z, size, Math.atan2(-x, -z) + 0.25 * Math.sin(turn * 3)]));
   return { root, u };
 }

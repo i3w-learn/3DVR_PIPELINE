@@ -189,7 +189,7 @@ export function person(spec) {
   hips.position.y = L;
   group.add(hips);
   hips.add(body);
-  const trousers = dress === 'shirt' || dress === 'kurta', low = spec.bottom ?? spec.top;
+  const trousers = dress === 'shirt' || dress === 'kurta' || dress === 'night', low = spec.bottom ?? spec.top;
   const lr = 0.036 + L * 0.03 + (trousers ? 0.008 : 0), hw = Math.max(lr + 0.012, SW * 0.47), ankle = 0.05 + L * 0.015, half = (L - ankle) / 2;
   const a = A / 2, u = R * 0.9, ar = 0.03 + A * 0.024, wr = u * 0.118;
   const wear = dressOf(spec, { R, q, lr, half, ankle, footR: 0.05 + L * 0.026, ar, a, wr }), put = (on, parts) => { if (parts.length) on.add(...madeBoth(parts)); };
@@ -201,7 +201,7 @@ export function person(spec) {
     const shape = trousers ? tube(lr, lr * 0.95, long, low)
       : { geometry: turned([[0.0005, lr], [lr * 0.85, lr * 0.5], [lr * 1.02, 0], [lr * 0.98, -long * 0.2], [lr * 0.84, -long * 0.42], [lr * 0.86, -long * 0.5], [lr * 0.78, -long * 0.57], [lr * 0.88, -long * 0.7], [lr * 0.74, -long * 0.86], [lr * 0.6, -long * 0.97], [lr * 0.5, -long * 1.03]], { across: few(12, 8), rows: 12 }), color: skin, shade: [0.95, 1.03] };
     // Under a saree only the feet are ever seen, and a knee would come through it.
-    if (dress !== 'saree') pivot.add(limb(as(trousers ? 'cloth' : 'skin', shape), knee, -half, lr * 0.9));
+    if (dress !== 'saree') pivot.add(limb(dress === 'night' ? [shape].flat().map((p) => ({ ...p, kind: 'plain', print: spec.print ? { of: spec.print, w: spec.printed ?? 0.11, h: spec.printed ?? 0.11 } : null })) : as(trousers ? 'cloth' : 'skin', shape), knee, -half, lr * 0.9));
     pivot.add(knee); knee.add(foot);
     const w = wear.leg(s); put(pivot, w.over); put(knee, w.shin); put(foot, w.foot);
     pivot.userData = { knee, foot };
@@ -240,7 +240,7 @@ export function person(spec) {
     const shoulder = new THREE.Group(), elbow = new THREE.Group();
     shoulder.position.set(s * (SW - ar * 0.05), T - ar * 1.35, 0);
     elbow.position.y = -a;
-    if (dress !== 'kurta') shoulder.add(limb(as('skin', { geometry: turned([[0.0005, ar * 0.9], [ar * 0.8, ar * 0.5], [ar, -ar * 0.1], [ar * 0.98, -a * 0.35], [ar * 0.84, -a * 0.78], [ar * 0.8, -a], [ar * 0.88, -a * 1.2], [mix(ar * 0.8, wr, 0.45), -a * 1.58], [wr, -a * 1.9], [wr * 1.0, -a * 2], [wr * 0.7, -a * 2 - wr * 0.7], [0.0005, -a * 2 - wr]], { across: spec.small ? 8 : 10, rows: 13 }), color: skin, shade: [0.96, 1.02] }), elbow, -a, ar * 1.0));
+    if (dress !== 'kurta' && dress !== 'night') shoulder.add(limb(as('skin', { geometry: turned([[0.0005, ar * 0.9], [ar * 0.8, ar * 0.5], [ar, -ar * 0.1], [ar * 0.98, -a * 0.35], [ar * 0.84, -a * 0.78], [ar * 0.8, -a], [ar * 0.88, -a * 1.2], [mix(ar * 0.8, wr, 0.45), -a * 1.58], [wr, -a * 1.9], [wr * 1.0, -a * 2], [wr * 0.7, -a * 2 - wr * 0.7], [0.0005, -a * 2 - wr]], { across: spec.small ? 8 : 10, rows: 13 }), color: skin, shade: [0.96, 1.02] }), elbow, -a, ar * 1.0));
     else elbow.add(made(as('skin', { geometry: turned([[wr * 1.1, -a * 0.7], [wr, -a * 0.95], [wr * 0.7, -a - wr * 0.7], [0.0005, -a - wr]], { across: 9, rows: 4 }), color: skin }), false));
     const w = wear.arm(s);
     if (w.whole.length) for (const parts of [w.whole.filter((p) => !p.fine), w.whole.filter((p) => p.fine)]) if (parts.length) shoulder.add(limb(parts, elbow, -a, ar * 1.1));

@@ -644,6 +644,9 @@ Their authors must be credited wherever this application is distributed.
 - **wateringcan** — Poly Pizza — "Watering can" by Poly by Google
 - **yarn** — Poly Pizza — "Yarn Ball v2" by sirkitree
 - **zebu** — Sketchfab — "Zebu Bull" by Mily
+- **mangotree_bark_normal.jpg** — Sketchfab — "Mang Tree-01" by ASMA3D
+- **mangotree_bark.jpg** — Sketchfab — "Mang Tree-01" by ASMA3D
+- **mangotree_leaves.webp** — Sketchfab — "Mang Tree-01" by ASMA3D
 - **earth-clouds.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_earth_clouds.jpg
 - **earth.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_earth_daymap.jpg
 - **jupiter.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_jupiter.jpg
@@ -741,8 +744,10 @@ No attribution is required for these. They are listed for the record.
 - Poly Pizza — "Whale" by Quaternius
 - Poly Pizza — "Wolf" by Quaternius
 - Poly Pizza — "Zebra" by Quaternius
+- VS Chamber Orchestra: Community Edition — harp, violins, cellos and glockenspiel (Versilian Studios)
 - ambientCG — Asphalt026C
 - ambientCG — Concrete034
 - ambientCG — Grass004
 - ambientCG — Ground037
 - ambientCG — Plaster001
+- bectec — "singing twinkle twinkle, Mr. moon.wav" (Freesound)

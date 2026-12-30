@@ -44,6 +44,16 @@ const bent = (fn, across, up, color, kind, more = {}) => {
   return { geometry: g, color, kind, shade: [0.86, 1.05], ...more };
 };
 
+/** A bare foot: a soft heel, an arch, the ball of the foot, and five toes. */
+function bareFoot(r, ankle, color) {
+  const foot = -ankle, part = (geometry, matrix, shade = [0.92, 1.04]) => ({ geometry, matrix, color, kind: 'skin', shade });
+  return [
+    bent((x, y, z) => { const toe = clamp(z, 0, 1), back = clamp(-z, 0, 1); return [x * r * (0.74 + 0.12 * toe - 0.1 * back) + 0.04 * r * toe, foot + r * 0.05 + (y > 0 ? y * r * (0.98 - 0.62 * toe) : 0.03 * r * y) + r * 0.12, r * 0.42 + z * r * 1.18]; }, 12, 9, color, 'skin', { shade: [0.9, 1.04] }),
+    part(new THREE.SphereGeometry(r * 0.56, 10, 8), place(0, foot + r * 1.0, -r * 0.12, { sy: 1.5 })),
+    ...[[-0.5, 0.27, 1.42], [-0.17, 0.2, 1.58], [0.1, 0.18, 1.56], [0.34, 0.165, 1.48], [0.55, 0.155, 1.36]].map(([x, s, z]) => part(new THREE.SphereGeometry(r * s, 8, 6), place(x * r, foot + r * s * 0.95, r * z, { sz: 1.35, sy: 0.95 }))),
+  ];
+}
+
 /** A shoe, its sole on the ground at -`ankle`: `kind` is 'strap' (a girl's), 'laces' (a boy's, a man's), 'sandal' or 'slip' (soft leather, a little turned up). */
 function shoe(kind, r, ankle, color, trim, q) {
   const parts = [], z0 = r * 0.42, across = q < 0.7 ? 10 : 13, up = q < 0.7 ? 5 : 8, foot = -ankle, thick = kind === 'laces' ? 0.02 : 0.012;
@@ -137,6 +147,14 @@ export function dressOf(spec, m) {
       out.body.push(...pocket(over, tint(A, 0.97), -0.09, T * 0.0, 0.18, T * 0.24, 0.028, { folds: 12, edge: trim }));
       out.body.push(patch(over, trim, { a0: -1.36, a1: 1.36, y0: -T * 0.56, y1: -T * 0.6, off: 0.024, cols: 22, rows: 1, folds: 12 }));
     }
+  } else if (dress === 'night') {
+    // Night clothes: a loose cotton shirt with a round collar, piped edges and buttons, over trousers of the same stuff.
+    const above = chest([[SW * 0.99, T * 0.5], [SW * 1.03, T * 0.15, 0.006], [SW * 1.09, -0.035, 0.014], [SW * 1.1, -0.05, 0.014]]);
+    out.body.push(around(above, top, { rows: N(14), across: N(34) }, { print: worn }), { ...around(above, trim, { from: -0.03, to: -0.046, off: 0.004, rows: 1, across: N(34) }), kind: 'plain' }, ...collar(above, trim, { long: 0.13 }).map((p) => ({ ...p, kind: 'plain', shade: [0.8, 1] })));
+    out.body.push(patch(above, trim, { a0: -0.075, a1: 0.075, y0: T * 0.92, y1: -0.03, off: 0.006, cols: 2, rows: 6 }));
+    for (let i = 0; i < 4; i += 1) { const y = T * (0.8 - 0.2 * i); out.body.push(button(0.0095, 0, y, front(y, above) + 0.009, spec.button ?? '#ffffff')); }
+    out.body.push(...pocket(above, tint(top, 1.02), 0.05, T * 0.66, 0.07, T * 0.18, 0.009, { print: worn, edge: trim }));
+    out.body.push({ geometry: new THREE.SphereGeometry(SW * 1.0, 20, 8), matrix: place(0, -0.005, 0, { sy: 0.46, sz: FLAT }), color: low, kind: 'cloth', shade: [0.86, 1] });
   } else if (dress === 'kurta') {
     const above = chest([[SW * 0.97, T * 0.5], [SW * 0.99, T * 0.15], [SW * 1.05, -L * 0.15, 0.01], [SW * 1.15, -L * 0.46, 0.035], [SW * 1.17, -L * 0.5, 0.035]]), jacket = trim, open = 0.36;
     out.body.push(around(above, top, { rows: N(15), across: N(40), folds: 9 }));
@@ -163,9 +181,13 @@ export function dressOf(spec, m) {
     const over = [], shin = [];
     if (dress === 'tee') {
       const line = [[lr * 0.9, 0.03], [lr + 0.02, 0], [lr + 0.026, -half * 0.55], [lr + 0.032, -half * 0.9], [lr + 0.03, -half * 0.97], [lr + 0.008, -half * 0.93]];
-      over.push({ geometry: turned(line, { across: N(18), rows: 7 }), color: low, kind: 'cloth', shade: [0.9, 1] }, { geometry: turned(line, { from: -half * 0.84, to: -half * 0.95, off: 0.004, across: N(18), rows: 1 }), color: tint(low, 0.8), kind: 'cloth', fine: true });
+      over.push({ geometry: turned(line, { across: N(18), rows: 7 }), color: low, kind: dress === 'night' ? 'plain' : 'cloth', shade: [0.9, 1], ...(dress === 'night' && { print: worn }) }, { geometry: turned(line, { from: -half * 0.84, to: -half * 0.95, off: 0.004, across: N(18), rows: 1 }), color: tint(low, 0.8), kind: 'cloth', fine: true });
     }
-    if (kid) {
+    if (dress === 'night') {
+      // The trouser leg, with its piped hem, ends above the bare foot.
+      const line = [[lr * 0.95, -half * 0.55], [lr * 1.08, -half * 0.75, 0.02], [lr * 1.16, -half * 0.88, 0.03], [lr * 1.0, -half * 0.9]];
+      shin.push({ geometry: turned(line, { across: N(16), rows: 5, folds: 5 }), color: low, kind: 'plain', shade: [0.86, 1], print: worn }, { geometry: turned(line, { from: -half * 0.8, to: -half * 0.88, off: 0.003, across: N(16), rows: 1, folds: 5 }), color: trim, kind: 'plain', fine: true });
+    } else if (kid) {
       // A sock with a turned-down top.
       const c = spec.sock ?? '#fff6ec', y = -half + 0.004;
       shin.push({ geometry: turned([[lr * 0.72, y + 0.075], [lr * 0.8, y + 0.07], [lr * 0.79, y + 0.03], [lr * 0.78, y - 0.02]], { across: N(12), rows: 3 }), color: c, kind: 'cloth' }, { geometry: turned([[lr * 0.8, y + 0.08], [lr * 0.98, y + 0.066, 0.05], [lr * 0.96, y + 0.045, 0.05]], { across: N(16), rows: 2, folds: 8 }), color: spec.sockTop ?? c, kind: 'cloth', fine: true });
@@ -173,13 +195,15 @@ export function dressOf(spec, m) {
       // The trouser leg breaks softly on the shoe.
       shin.push({ geometry: turned([[lr * 0.98, -half * 0.6], [lr * 1.1, -half * 0.86, 0.02], [lr * 1.17, -half * 0.95, 0.03], [lr * 1.12, -half * 1.0], [lr * 0.9, -half * 0.97]], { across: 16, rows: 6, folds: 5 }), color: low, kind: 'cloth', shade: [0.9, 1] });
     }
-    return { over, shin, foot: shoe(spec.shoes ?? 'strap', footR, ankle, spec.shoe, spec.shoeTrim, q) };
+    return { over, shin, foot: spec.shoes === 'bare' ? bareFoot(footR, ankle, spec.skin) : shoe(spec.shoes ?? 'strap', footR, ankle, spec.shoe, spec.shoeTrim, q) };
   };
 
   out.arm = (s) => {
     const upper = [], whole = [], wrist = [], kind = dress === 'saree' ? 'silk' : 'cloth', color = dress === 'saree' ? spec.blouse : top;
     if (dress === 'frock') upper.push({ geometry: turned([[0.001, ar * 1.2], [ar * 1.2, ar * 0.9, 0.03], [ar * 1.75, -ar * 0.15, 0.06], [ar * 1.62, -ar * 1.15, 0.06], [ar * 1.16, -ar * 1.55, 0.02]], { across: few ? 18 : 27, rows: N(6), folds: 9 }), color, print: worn, kind, shade: [0.82, 1.05] }, { geometry: turned([[ar * 1.2, -ar * 1.42], [ar * 1.24, -ar * 1.78]], { across: N(16), rows: 1 }), color: trim, kind, fine: true });
-    else if (dress === 'kurta') {
+    else if (dress === 'night') {
+      whole.push({ geometry: turned([[0.001, ar * 1.0], [ar * 0.9, ar * 0.82], [ar * 1.36, ar * 0.0], [ar * 1.32, -a * 0.5], [ar * 1.24, -a], [ar * 1.2, -a * 1.4], [wr * 1.85, -a * 1.7], [wr * 1.8, -a * 1.82], [wr * 1.6, -a * 1.84], [wr * 1.0, -a * 1.8]], { across: 14, rows: 18 }), color, print: worn, kind, shade: [0.9, 1.02] }, { geometry: turned([[wr * 1.86, -a * 1.7], [wr * 1.84, -a * 1.825]], { across: 14, rows: 1, off: 0.003 }), color: trim, kind: 'plain', fine: true });
+    } else if (dress === 'kurta') {
       whole.push({ geometry: turned([[0.001, ar * 0.98], [ar * 0.88, ar * 0.8], [ar * 1.32, ar * 0.0], [ar * 1.26, -a * 0.5], [ar * 1.16, -a], [ar * 1.12, -a * 1.4], [wr * 1.6, -a * 1.72], [wr * 1.56, -a * 1.9], [wr * 1.45, -a * 1.93], [wr * 1.0, -a * 1.9]], { across: 14, rows: 18 }), color, kind, shade: [0.9, 1.02] }, { geometry: turned([[wr * 1.6, -a * 1.74], [wr * 1.56, -a * 1.9]], { across: 14, rows: 1, off: 0.003 }), color: tint(top, 0.95), kind, fine: true });
       // The jacket has no sleeve; its armhole lies over the shirt.
       upper.push({ geometry: new THREE.TorusGeometry(ar * 1.3, 0.007, 4, 16), matrix: place(-s * ar * 0.35, -ar * 0.1, 0, { rz: s * 0.25, ry: Math.PI / 2, sy: 1.15 }), color: tint(trim, 0.75), kind, fine: true });

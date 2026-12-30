@@ -1,4 +1,5 @@
-"""
+"""NOT USED ANY MORE: the song is now made by tools/build/twinkle-song.js. Kept for the record.
+
 Put a REAL sung "Twinkle Twinkle Little Star" into the lesson's voice clips.
 
 The singing is a real recording, not a computer voice:
