@@ -26,7 +26,7 @@ const veer = (from, to, k) => from + Math.atan2(Math.sin(to - from), Math.cos(to
 export const look = (who, eyes, mouth, brow = mouth) => { const kind = (m) => (m === 'smile' ? 'soft' : m); show(who, eyes, kind(mouth), kind(brow)); if (mouth === 'smile') { const w = who.face.want; w.up += 0.034; w.out += 0.03; w.cheek = 0.8; w.brow0 += 0.022; w.brow1 += 0.022; } };
 
 const KID = { leg: 0.372, torso: 0.414, head: 0.228, wide: 0.138, arm: 0.33 };
-const FOLK = [
+export const FOLK = [
   { pieces: 0.6, ...KID, dress: 'frock', hair: 'plaits', print: 'flowers', printed: 0.1, sash: '#d9433a', bangles: true, skin: '#c48a62', locks: '#2a1710', top: '#ffb81f', trim: '#fffaf0', ribbon: '#e0402f', shoe: '#c93328', pocket: '#ffc648', shoes: 'strap', seed: 0.4,
     face: { lash: 1, eye: 0.21, brow: 0.026, iris: 'eyeWarm', lip: '#c9605a', cheek: 0.06, wisps: 7, softLips: true } },
   { pieces: 0.6, ...KID, dress: 'tee', hair: 'swept', print: 'stripes', printed: 0.12, collar: '#fff6e6', sockTop: '#1f8f88', skin: '#a56d49', locks: '#1d100a', top: '#1c9189', bottom: '#2f4a80', trim: '#fff6e6', shoe: '#d9622b', shoeTrim: '#fffaf0', shoes: 'laces', seed: 1.9,
@@ -56,11 +56,12 @@ function darkEyes(who) { for (const { geometry } of who.skinOf.meshes) { const m
 const ofHead = (who, j) => { for (let o = j; o; o = o.parent) if (o === who.head) return true; return false; };
 
 export class Kids {
-  constructor(set, plan, T, E, folk = FOLK) {
-    this.set = set; this.moving = []; this.both = folk.map((spec) => { const who = person(spec); living(who); darkEyes(who); plainShadow(who, 0.075); if (folk === FOLK) levels(who, [() => lighter(who, 0.02, (j) => ofHead(who, j) && !who.plaits?.includes(j)), () => lighter(who, 0.032, (j) => j !== who.skull && ofHead(who, j) && !who.plaits?.includes(j))]); else lighter(who, 0.036, (j) => j !== who.skull && ofHead(who, j)); set.add(who.group); return who; });
+  /** `two`: these are the two children themselves (in the same clothes or with small changes), so they have the comb, and are drawn plainer when they are far. */
+  constructor(set, plan, T, E, folk = FOLK, two = folk === FOLK) {
+    this.set = set; this.moving = []; this.both = folk.map((spec) => { const who = person(spec); living(who); darkEyes(who); plainShadow(who, 0.075); if (two) levels(who, [() => lighter(who, 0.02, (j) => ofHead(who, j) && !who.plaits?.includes(j)), () => lighter(who, 0.032, (j) => j !== who.skull && ofHead(who, j) && !who.plaits?.includes(j))]); else lighter(who, 0.036, (j) => j !== who.skull && ofHead(who, j)); set.add(who.group); return who; });
     this.joints = this.both.map((w) => [w.group, w.hips, w.body, w.head, ...w.arms.flatMap((a) => [a.shoulder, a.elbow, a.hand, ...a.digits.flatMap((d) => [d.root, d.mid])])]);
     this.held = this.joints.map((l) => l.map(() => ({ p: new THREE.Vector3(), q: new THREE.Quaternion() }))); this.feet = folk.map(() => [0, 1].map(() => ({ x: 0, y: 0, z: 0, tip: 0 }))); this.plot(plan, T, E);
-    if (folk === FOLK) { this.comb = comb(); const h = this.both[0].arms[1].hand; h.add(this.comb); this.comb.position.set(0, -this.both[0].palm * 0.42, this.both[0].palm * 0.14); this.comb.rotation.set(0, 0, Math.PI / 2); this.comb.visible = false; }
+    if (two) { this.comb = comb(); const h = this.both[0].arms[1].hand; h.add(this.comb); this.comb.position.set(0, -this.both[0].palm * 0.42, this.both[0].palm * 0.14); this.comb.rotation.set(0, 0, Math.PI / 2); this.comb.visible = false; }
   }
   /** The ways of the two through all eight steps, on the film's own clock: `T(step, second)`, `E(step, seconds before its end)`. */
   plot(plan, T, E) {

@@ -5,7 +5,7 @@
  * that recording; `sing` puts its vowel on the beat, keeps the consonants at their own length, draws out only the
  * middle of the vowel, and moves the voice to the note (pitch-synchronous overlap-add: the colour of the voice
  * stays). An old recording with a piano in it can be used too: `piano: true` keeps only what belongs to the voice.
- * `band` plays single recorded notes. Used by tools/build/baabaa-song.js and rainrain-song.js; twinkle-song.js is its older sister.
+ * `band` plays single recorded notes. Used by tools/build/baabaa-song.js, rainrain-song.js and hickory-song.js; twinkle-song.js is its older sister.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';

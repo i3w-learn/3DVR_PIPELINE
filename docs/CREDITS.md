@@ -672,6 +672,7 @@ Their authors must be credited wherever this application is distributed.
 No attribution is required for these. They are listed for the record.
 
 - Carol Stripling — "Baa! Baa! Black Sheep", from the LibriVox recording of The Baby's Songbook by Walter Crane
+- Carol Stripling — "Dickory Dock", from the LibriVox recording of The Baby's Songbook by Walter Crane
 - Carol Stripling — seven old nursery songs, from the LibriVox recording of The Baby's Songbook by Walter Crane
 - Kenney — Food Kit 2.0
 - Kenney — Nature Kit 2.1

@@ -214,7 +214,7 @@ function lock(f, R, line, wide, thick, color, { steps = 6, sides = 5, end = 0.08
 function parted(f, R, color, q, { to, front = 0.62, nape = 3.7, lift = 0.075, cut = 0.96 }) {
   const parts = [];
   for (const s of [-1, 1]) {
-    const pole = new THREE.Vector3(s * to[0], to[1], to[2]).normalize(), rows = Math.max(5, Math.round(8 * q)), cols = Math.max(10, Math.round(22 * q));
+    const pole = new THREE.Vector3(s * to[0], to[1], to[2]).normalize(), rows = Math.max(5, Math.round(8 * q * (f.fineHair ?? 1))), cols = Math.max(10, Math.round(22 * q * (f.fineHair ?? 1)));
     const at = (i, j) => {
       const phi = mix(front, nape, (j / cols) ** 1.15), t = i / rows, mid = V.set(0, Math.sin(phi), Math.cos(phi));
       const angle = Math.acos(clamp(mid.dot(pole), -1, 1)) * cut * t, axis = S.crossVectors(mid, pole).normalize();
@@ -232,7 +232,7 @@ function parted(f, R, color, q, { to, front = 0.62, nape = 3.7, lift = 0.075, cu
 
 /** Short hair: from the crown down to a hairline that goes high over the forehead, down before the ear, round it and down to the nape. */
 function cropped(f, R, color, q, { front = 0.56, temple = 0.3, side = -0.12, nape = -0.56, lift = 0.07, crown = [0, 1, -0.25] }) {
-  const top = new THREE.Vector3(...crown).normalize(), rows = Math.max(5, Math.round(7 * q)), cols = Math.max(14, Math.round(28 * q)), X = new THREE.Vector3(1, 0, 0), Zed = new THREE.Vector3().crossVectors(X, top).normalize();
+  const top = new THREE.Vector3(...crown).normalize(), rows = Math.max(5, Math.round(7 * q * (f.fineHair ?? 1))), cols = Math.max(14, Math.round(28 * q * (f.fineHair ?? 1))), X = new THREE.Vector3(1, 0, 0), Zed = new THREE.Vector3().crossVectors(X, top).normalize();
   /** How low the hair comes at an angle round the head: 0 is the front, 1 the back. */
   const low = (a) => { const k = Math.abs(a) / Math.PI; const go = (a0, b0) => smooth((k - a0) / (b0 - a0)); return front - 0.03 * go(0, 0.24) + (temple - front + 0.03) * go(0.2, 0.33) + (side - temple) * go(0.31, 0.39) + (0.1 - side) * go(0.4, 0.48) + (nape - 0.1) * go(0.52, 0.68); };
   const at = (i, j) => {
@@ -304,6 +304,8 @@ function hairOf(style, f, R, color, ribbon, q) {
     for (const s of [-1, 1]) for (const [y, z, w] of [[0.5, 0.3, 0.13], [0.34, 0.12, 0.14], [0.16, -0.08, 0.14], [0.0, -0.3, 0.14]]) parts.push(L([[s * 0.7, y + 0.3, z + 0.08, 0.04], [s * 0.88, y + 0.1, z - 0.02, 0.1], [s * 0.94, y - 0.14, z - 0.14, 0.06]], w, 0.045, { end: 0.25 }));
     for (let i = 0; i < 4; i += 1) parts.push(L([[-0.5 + i * 0.06, 0.8, 0.44 - i * 0.16, 0.02], [-0.1 + i * 0.05, 0.96, 0.42 - i * 0.16, 0.07], [0.42, 0.84, 0.36 - i * 0.16, 0.04]], 0.075, 0.025, { end: 0.3 }));
   } else if (style === 'capped') parts.push(cropped(f, R, color, q, { front: 0.6, temple: 0.34, lift: 0.05 }));
+  // `face.part`: the skin seen in the parting, a thin line of this colour from the brow over the crown.
+  if (f.part) parts.push(L([0.66, 0.85, 1.1, 1.4, 1.75, 2.1].map((a) => [0.004 * Math.sin(a * 9), Math.sin(a), Math.cos(a), 0.034]), 0.017, 0.012, { steps: 12, color: f.part, shade: [1, 1.1], end: 0.4, root: 0.4 }));
   // `face.wisps`: a few loose hairs along the front, as thin as hairs are.
   if (f.wisps) for (const s of [-1, 1]) for (let i = 0; i < f.wisps; i += 1) {
     const odd = (m) => { const v = Math.sin(i * m + s * 3.7) * 437.58; return v - Math.floor(v); }, turn = 0.1 + 1.15 * ((i + 0.7 * odd(12.9)) / f.wisps), pole = new THREE.Vector3(s, -0.27, -0.2).normalize();

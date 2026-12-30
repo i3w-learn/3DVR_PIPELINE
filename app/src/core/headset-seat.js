@@ -24,6 +24,7 @@ export const HEADSET_BACK = {
   'eng-lkg-story-hare-tortoise': 0.9, // the tortoise at the finish line
   'eng-lkg-story-lion-mouse': 0.6, // the word at the right
   'eng-nur-classroom-things': 0.6, // BLACKBOARD, SCHOOL BAG, CLASSROOM
+  'eng-nur-rhyme-hickory': 0.4, // the boy at the left while the mouse runs up the clock
   'eng-nur-rhyme-jackjill': 0.8, // the lines of the rhyme at the left
   'eng-ukg-action-words': 0.6, // the two rows of ten words
   'eng-ukg-naming-words': 0.6, // the word card at the right, the four shelves at the left

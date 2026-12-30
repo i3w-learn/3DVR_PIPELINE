@@ -1,40 +1,17 @@
 {
   "id": "eng-nur-rhyme-hickory",
   "template": "identify",
-  "stage": "chuhaghadi",
-  "notes": "The rhyme \"Hickory Dickory Dock\", a line a step, as a little play on a plain peach page (app/stages/chuhaghadi.json, app/src/builders/ghadichuha.js): a tall smiling toy grandfather clock with ledges up its side, and a small round grey mouse. The mouse scampers in and waves; the pendulum swings once to each of \"Hickory, dickory, dock\"; the mouse runs up ledge by ledge; the hands come to one o'clock, a big 1 pops up, the bell swings once with the chime (clockchime.mp3, second 2.4) and the mouse jumps; it runs down, puffs and giggles; it pats the clock; then the whole rhyme, every act again at its own word; and it waves, runs behind the clock and peeps out while the clock shuts its eyes. Each line is written whole to the left of the clock, its key word in blue, with its Hindi under it. The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia; the seconds of the words, by language, are in tools/build/rhymehickory.js: change words and times there.",
+  "stage": "ghadighar",
+  "notes": "The rhyme \"Hickory Dickory Dock\", a line a step, as one small film in the sitting hall of an old Indian family house (app/stages/ghadighar.json, app/src/builders/ghadighar.js): a tall pendulum clock, a little mouse with a red scarf, and two children. The lines are sung; every act and the pendulum go by the second each word is sung (tools/build/hickory-times.json). In Hindi, Marathi and Odia the meaning is spoken after the sung line and the act is played again, smaller. THE GAME, \"Wake the brass stars\": after each of the steps 2 to 6 one thing is asked and three picture cards rise (look at one, point at it or tap it); the right one wakes one of five brass stars on the clock. In step 7 whoever is touched hops; in step 8 the clock answers a touch with gold dust. Nobody has to play: after about seven seconds it goes on by itself. The bell that strikes one is in the clip. Words, times and layout come from tools/build/rhymehickory.js: change them there.",
   "objects": [
     {
       "id": "hickoryPlay",
-      "build": "ghadichuha",
+      "build": "ghadighar",
       "contact": false,
       "params": {
-        "times": "{\"en\":{\"s2\":[0.45,1.15,1.8],\"s3\":[1.15],\"s4\":[1.2,1.45],\"s5\":[1.1],\"s6\":[0.45,1.2,1.85],\"s7\":{\"h1\":[2.8,3.4,4.05],\"run1\":5.15,\"clock2\":6.75,\"struck\":7.15,\"one\":7.5,\"run2\":8.75,\"h2\":[9.5,10,10.6]},\"s8\":{\"tick\":[2.35,2.65],\"bye\":3.05}},\"hi\":{\"s2\":[0.3,0.9,1.55],\"s3\":[0.85],\"s4\":[0.8,1.1],\"s5\":[0.85],\"s6\":[0.3,0.95,1.65],\"s7\":{\"h1\":[2.2,2.9,3.6],\"run1\":4.75,\"clock2\":6.65,\"struck\":8.2,\"one\":8.55,\"run2\":10.2,\"h2\":[11.4,11.75,12.05]},\"s8\":{\"tick\":[1.75,2.05],\"bye\":2.5}},\"mr\":{\"s2\":[0.2,1.25,1.95],\"s3\":[0.9],\"s4\":[1.05,1.3],\"s5\":[0.9],\"s6\":[0.2,1,1.9],\"s7\":{\"h1\":[2.4,3.15,3.9],\"run1\":5.05,\"clock2\":6.85,\"struck\":8.7,\"one\":9,\"run2\":10.1,\"h2\":[11,11.7,12.45]},\"s8\":{\"tick\":[1.9,2.2],\"bye\":2.9}},\"or\":{\"s2\":[0.35,1.05,1.8],\"s3\":[1.1],\"s4\":[1.2,1.65],\"s5\":[1.1],\"s6\":[0.3,1.05,1.8],\"s7\":{\"h1\":[2.65,3.5,4.5],\"run1\":5.95,\"clock2\":8.15,\"struck\":8.95,\"one\":9.25,\"run2\":11.35,\"h2\":[12.55,13.35,14.1]},\"s8\":{\"tick\":[1.8,2.2],\"bye\":2.8}}}",
-        "chime": 2.4
+        "plan": "{\"steps\":[{\"number\":1,\"act\":\"hello\",\"at\":{\"nose\":1.1,\"out\":2.6,\"home\":4.6},\"day\":[0,0.02],\"rows\":[\"HICKORY\",\"DICKORY\",\"DOCK\"],\"cap\":0.2,\"apart\":0.42,\"hindi\":\"घड़ी और चूहा\",\"wordAt\":{\"en\":2.35,\"hi\":4.9,\"mr\":5.34,\"or\":4.42},\"length\":9.38,\"yours\":{\"en\":4.5,\"hi\":6.09,\"mr\":6.68,\"or\":6.17}},{\"number\":2,\"act\":\"tick\",\"words\":[[\"Hickory,\",0.61,1.4],[\"dickory,\",1.4,2.18],[\"dock,\",2.18,3.38]],\"songEnds\":4.56,\"again\":[5.01,6.54],\"beat\":0.8,\"first\":0.61,\"day\":[0.02,0.05],\"rows\":[\"TICK\",\"TOCK\"],\"apart\":0.8,\"hindi\":\"टिक टिक\",\"wordAt\":0.61,\"length\":19,\"yours\":{\"en\":4.96,\"hi\":6.59,\"mr\":6.94,\"or\":6.94},\"game\":{\"right\":1,\"cards\":[1,0,2],\"en\":{\"ask\":\"What says tick tock?\",\"yes\":\"Yes! The clock!\",\"wrong\":\"Hmm, look again!\",\"names\":[\"Clock\",\"Ball\",\"Flower\",\"Mouse\",\"Cat\",\"Elephant\",\"1\",\"3\",\"6\",\"Down\",\"Up\",\"In a cup\",\"Hole\",\"Nest\",\"Pond\"]},\"hi\":{\"ask\":\"टिक टिक कौन करता है?\",\"yes\":\"हाँ! घड़ी!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"घड़ी\",\"गेंद\",\"फूल\",\"चूहा\",\"बिल्ली\",\"हाथी\",\"1\",\"3\",\"6\",\"नीचे\",\"ऊपर\",\"कप में\",\"बिल\",\"घोंसला\",\"तालाब\"]},\"mr\":{\"ask\":\"टिक टिक कोण करतं?\",\"yes\":\"हो! घड्याळ!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"घड्याळ\",\"चेंडू\",\"फूल\",\"उंदीर\",\"मांजर\",\"हत्ती\",\"1\",\"3\",\"6\",\"खाली\",\"वर\",\"कपात\",\"बीळ\",\"घरटं\",\"तळं\"]},\"or\":{\"ask\":\"ଟିକ୍ ଟିକ୍ କିଏ କରେ?\",\"yes\":\"ହଁ! ଘଣ୍ଟା!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଘଣ୍ଟା\",\"ବଲ୍\",\"ଫୁଲ\",\"ମୂଷା\",\"ବିଲେଇ\",\"ହାତୀ\",\"1\",\"3\",\"6\",\"ତଳେ\",\"ଉପରେ\",\"କପରେ\",\"ଗାତ\",\"ବସା\",\"ପୋଖରୀ\"]}}},{\"number\":3,\"act\":\"up\",\"words\":[[\"The\",0.33,0.52],[\"mouse\",0.52,1.02],[\"ran\",1.02,1.42],[\"up\",1.42,1.9],[\"the\",1.9,2.17],[\"clock.\",2.17,3.22]],\"songEnds\":4.56,\"again\":[5.01,7.96],\"beat\":0.8,\"first\":0.52,\"day\":[0.05,0.08],\"rows\":[\"UP\"],\"cap\":0.36,\"hindi\":\"ऊपर\",\"wordAt\":1.42,\"length\":20.5,\"yours\":{\"en\":4.96,\"hi\":7.32,\"mr\":8.36,\"or\":7.61},\"game\":{\"right\":0,\"cards\":[3,4,5],\"en\":{\"ask\":\"Who ran up the clock?\",\"yes\":\"The little mouse!\",\"wrong\":\"Hmm, look again!\",\"names\":[\"Clock\",\"Ball\",\"Flower\",\"Mouse\",\"Cat\",\"Elephant\",\"1\",\"3\",\"6\",\"Down\",\"Up\",\"In a cup\",\"Hole\",\"Nest\",\"Pond\"]},\"hi\":{\"ask\":\"घड़ी पर कौन चढ़ा?\",\"yes\":\"छोटा चूहा!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"घड़ी\",\"गेंद\",\"फूल\",\"चूहा\",\"बिल्ली\",\"हाथी\",\"1\",\"3\",\"6\",\"नीचे\",\"ऊपर\",\"कप में\",\"बिल\",\"घोंसला\",\"तालाब\"]},\"mr\":{\"ask\":\"घड्याळावर कोण चढलं?\",\"yes\":\"छोटा उंदीर!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"घड्याळ\",\"चेंडू\",\"फूल\",\"उंदीर\",\"मांजर\",\"हत्ती\",\"1\",\"3\",\"6\",\"खाली\",\"वर\",\"कपात\",\"बीळ\",\"घरटं\",\"तळं\"]},\"or\":{\"ask\":\"ଘଣ୍ଟା ଉପରେ କିଏ ଚଢ଼ିଲା?\",\"yes\":\"ଛୋଟ ମୂଷା!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଘଣ୍ଟା\",\"ବଲ୍\",\"ଫୁଲ\",\"ମୂଷା\",\"ବିଲେଇ\",\"ହାତୀ\",\"1\",\"3\",\"6\",\"ତଳେ\",\"ଉପରେ\",\"କପରେ\",\"ଗାତ\",\"ବସା\",\"ପୋଖରୀ\"]}}},{\"number\":4,\"act\":\"one\",\"words\":[[\"The\",0.31,0.57],[\"clock\",0.57,0.9],[\"struck\",0.9,1.38],[\"one,\",1.38,1.92]],\"songEnds\":2.96,\"again\":[3.41,5.32],\"beat\":0.8,\"first\":0.57,\"day\":[0.08,0.1],\"rows\":[\"ONE\",\"1\"],\"cap\":0.3,\"apart\":0.2,\"hindi\":\"एक\",\"wordAt\":1.38,\"length\":17.8,\"yours\":{\"en\":4.98,\"hi\":5.42,\"mr\":5.72,\"or\":5.5},\"game\":{\"right\":2,\"cards\":[7,8,6],\"en\":{\"ask\":\"What time is it?\",\"yes\":\"One o'clock!\",\"wrong\":\"Hmm, look again!\",\"names\":[\"Clock\",\"Ball\",\"Flower\",\"Mouse\",\"Cat\",\"Elephant\",\"1\",\"3\",\"6\",\"Down\",\"Up\",\"In a cup\",\"Hole\",\"Nest\",\"Pond\"]},\"hi\":{\"ask\":\"कितने बजे हैं?\",\"yes\":\"एक बजा है!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"घड़ी\",\"गेंद\",\"फूल\",\"चूहा\",\"बिल्ली\",\"हाथी\",\"1\",\"3\",\"6\",\"नीचे\",\"ऊपर\",\"कप में\",\"बिल\",\"घोंसला\",\"तालाब\"]},\"mr\":{\"ask\":\"किती वाजले?\",\"yes\":\"एक वाजला!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"घड्याळ\",\"चेंडू\",\"फूल\",\"उंदीर\",\"मांजर\",\"हत्ती\",\"1\",\"3\",\"6\",\"खाली\",\"वर\",\"कपात\",\"बीळ\",\"घरटं\",\"तळं\"]},\"or\":{\"ask\":\"କେତେଟା ବାଜିଛି?\",\"yes\":\"ଗୋଟାଏ ବାଜିଛି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଘଣ୍ଟା\",\"ବଲ୍\",\"ଫୁଲ\",\"ମୂଷା\",\"ବିଲେଇ\",\"ହାତୀ\",\"1\",\"3\",\"6\",\"ତଳେ\",\"ଉପରେ\",\"କପରେ\",\"ଗାତ\",\"ବସା\",\"ପୋଖରୀ\"]}}},{\"number\":5,\"act\":\"down\",\"words\":[[\"The\",0.32,0.51],[\"mouse\",0.51,0.93],[\"ran\",0.93,1.35],[\"down,\",1.35,2.22]],\"songEnds\":2.96,\"again\":[3.41,5.29],\"beat\":0.8,\"first\":0.51,\"day\":[0.1,0.14],\"rows\":[\"DOWN\"],\"cap\":0.3,\"hindi\":\"नीचे\",\"wordAt\":1.35,\"length\":17.8,\"yours\":{\"en\":3.82,\"hi\":5.24,\"mr\":5.69,\"or\":5.45},\"game\":{\"right\":1,\"cards\":[10,9,11],\"en\":{\"ask\":\"Where is the mouse now?\",\"yes\":\"Down on the rug!\",\"wrong\":\"Hmm, look again!\",\"names\":[\"Clock\",\"Ball\",\"Flower\",\"Mouse\",\"Cat\",\"Elephant\",\"1\",\"3\",\"6\",\"Down\",\"Up\",\"In a cup\",\"Hole\",\"Nest\",\"Pond\"]},\"hi\":{\"ask\":\"चूहा अब कहाँ है?\",\"yes\":\"नीचे, दरी पर!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"घड़ी\",\"गेंद\",\"फूल\",\"चूहा\",\"बिल्ली\",\"हाथी\",\"1\",\"3\",\"6\",\"नीचे\",\"ऊपर\",\"कप में\",\"बिल\",\"घोंसला\",\"तालाब\"]},\"mr\":{\"ask\":\"उंदीर आता कुठे आहे?\",\"yes\":\"खाली, सतरंजीवर!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"घड्याळ\",\"चेंडू\",\"फूल\",\"उंदीर\",\"मांजर\",\"हत्ती\",\"1\",\"3\",\"6\",\"खाली\",\"वर\",\"कपात\",\"बीळ\",\"घरटं\",\"तळं\"]},\"or\":{\"ask\":\"ମୂଷା ଏବେ କେଉଁଠି?\",\"yes\":\"ତଳେ, ଗାଲିଚା ଉପରେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଘଣ୍ଟା\",\"ବଲ୍\",\"ଫୁଲ\",\"ମୂଷା\",\"ବିଲେଇ\",\"ହାତୀ\",\"1\",\"3\",\"6\",\"ତଳେ\",\"ଉପରେ\",\"କପରେ\",\"ଗାତ\",\"ବସା\",\"ପୋଖରୀ\"]}}},{\"number\":6,\"act\":\"tock\",\"words\":[[\"Hickory,\",0.58,1.39],[\"dickory,\",1.39,2.14],[\"dock.\",2.14,3.86]],\"songEnds\":4.56,\"again\":[5.01,6.67],\"beat\":0.8,\"first\":0.58,\"day\":[0.14,0.2],\"rows\":[\"TICK\",\"TOCK\"],\"apart\":0.8,\"hindi\":\"टिक टिक\",\"wordAt\":0.58,\"length\":19.2,\"yours\":{\"en\":6.46,\"hi\":6.87,\"mr\":7.07,\"or\":6.94},\"game\":{\"right\":0,\"cards\":[12,13,14],\"en\":{\"ask\":\"Where does the mouse live?\",\"yes\":\"In its little hole!\",\"wrong\":\"Hmm, look again!\",\"names\":[\"Clock\",\"Ball\",\"Flower\",\"Mouse\",\"Cat\",\"Elephant\",\"1\",\"3\",\"6\",\"Down\",\"Up\",\"In a cup\",\"Hole\",\"Nest\",\"Pond\"]},\"hi\":{\"ask\":\"चूहा कहाँ रहता है?\",\"yes\":\"अपने छोटे बिल में!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"घड़ी\",\"गेंद\",\"फूल\",\"चूहा\",\"बिल्ली\",\"हाथी\",\"1\",\"3\",\"6\",\"नीचे\",\"ऊपर\",\"कप में\",\"बिल\",\"घोंसला\",\"तालाब\"]},\"mr\":{\"ask\":\"उंदीर कुठे राहतो?\",\"yes\":\"आपल्या छोट्या बिळात!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"घड्याळ\",\"चेंडू\",\"फूल\",\"उंदीर\",\"मांजर\",\"हत्ती\",\"1\",\"3\",\"6\",\"खाली\",\"वर\",\"कपात\",\"बीळ\",\"घरटं\",\"तळं\"]},\"or\":{\"ask\":\"ମୂଷା କେଉଁଠି ରହେ?\",\"yes\":\"ନିଜ ଛୋଟ ଗାତରେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଘଣ୍ଟା\",\"ବଲ୍\",\"ଫୁଲ\",\"ମୂଷା\",\"ବିଲେଇ\",\"ହାତୀ\",\"1\",\"3\",\"6\",\"ତଳେ\",\"ଉପରେ\",\"କପରେ\",\"ଗାତ\",\"ବସା\",\"ପୋଖରୀ\"]}}},{\"number\":7,\"act\":\"whole\",\"words\":[[\"Hickory,\",6.75,7.54],[\"dickory,\",7.54,8.32],[\"dock,\",8.32,9.52],[\"The\",9.67,9.86],[\"mouse\",9.86,10.36],[\"ran\",10.36,10.76],[\"up\",10.76,11.24],[\"the\",11.24,11.51],[\"clock.\",11.51,12.56],[\"The\",12.85,13.11],[\"clock\",13.11,13.44],[\"struck\",13.44,13.92],[\"one,\",13.92,14.46],[\"The\",14.46,14.65],[\"mouse\",14.65,15.07],[\"ran\",15.07,15.49],[\"down,\",15.49,16.36],[\"Hickory,\",16.32,17.13],[\"dickory,\",17.13,17.88],[\"dock.\",17.88,19.6],[\"Hickory,\",25.95,26.74],[\"dickory,\",26.74,27.52],[\"dock,\",27.52,28.72],[\"The\",28.87,29.06],[\"mouse\",29.06,29.56],[\"ran\",29.56,29.96],[\"up\",29.96,30.44],[\"the\",30.44,30.71],[\"clock.\",30.71,31.76],[\"The\",32.05,32.31],[\"clock\",32.31,32.64],[\"struck\",32.64,33.12],[\"one,\",33.12,33.66],[\"The\",33.66,33.85],[\"mouse\",33.85,34.27],[\"ran\",34.27,34.69],[\"down,\",34.69,35.56],[\"Hickory,\",35.52,36.33],[\"dickory,\",36.33,37.08],[\"dock.\",37.08,38.8]],\"beat\":0.8,\"first\":3.6,\"music\":[[0,4],[20,28],[44,48]],\"lastChord\":42,\"day\":[0.2,0.8],\"written\":[{\"rows\":[\"Hickory,\",\"dickory, dock,\"],\"key\":[\"dock\"]},{\"rows\":[\"The mouse ran\",\"up the clock.\"],\"key\":[\"up\"]},{\"rows\":[\"The clock\",\"struck one,\"],\"key\":[\"one\"]},{\"rows\":[\"The mouse\",\"ran down,\"],\"key\":[\"down\"]},{\"rows\":[\"Hickory,\",\"dickory, dock.\"],\"key\":[\"dock\"]}],\"length\":47.5,\"yours\":{\"en\":46,\"hi\":46,\"mr\":46,\"or\":46},\"game\":{\"en\":{\"ask\":\"Sing with us! Touch a friend.\"},\"hi\":{\"ask\":\"साथ गाओ! किसी दोस्त को छुओ।\"},\"mr\":{\"ask\":\"आमच्यासोबत गा! मित्राला हात लाव.\"},\"or\":{\"ask\":\"ଆମ ସହ ଗାଅ! ସାଙ୍ଗକୁ ଛୁଅଁ।\"}}},{\"number\":8,\"act\":\"bye\",\"day\":[0.8,1],\"at\":{\"down\":0.5,\"hole\":3,\"bed\":5.2,\"warm\":6.55,\"out\":8.35,\"alone\":14.2,\"night\":14.9},\"length\":19,\"yours\":{\"en\":11,\"hi\":11,\"mr\":11,\"or\":11},\"game\":{\"en\":{\"ask\":\"Touch the clock!\",\"yes\":\"Tick tock, good night!\"},\"hi\":{\"ask\":\"घड़ी को छुओ!\",\"yes\":\"टिक टिक, शुभ रात्रि!\"},\"mr\":{\"ask\":\"घड्याळाला हात लाव!\",\"yes\":\"टिक टिक, शुभ रात्री!\"},\"or\":{\"ask\":\"ଘଣ୍ଟାକୁ ଛୁଅଁ!\",\"yes\":\"ଟିକ୍ ଟିକ୍, ଶୁଭ ରାତ୍ରି!\"}}}]}"
       },
       "position": "0 0 0"
-    },
-    {
-      "id": "clockChime",
-      "build": "soundsource",
-      "contact": false,
-      "castShadow": false,
-      "position": "0.83 2.8 -2.7",
-      "perform": {
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.83,
-              2.8,
-              -2.7
-            ],
-            "stop": true
-          }
-        ],
-        "calls": 2.4
-      },
-      "sound": "clockchime.mp3"
     }
   ],
   "steps": [
@@ -52,7 +29,7 @@
       ]
     },
     {
-      "duration": 6500,
+      "duration": 19000,
       "script": {
         "hi": "Hickory, dickory, dock, — टिक टिक करती घड़ी,",
         "en": "Hickory, dickory, dock,",
@@ -65,7 +42,7 @@
       ]
     },
     {
-      "duration": 7520,
+      "duration": 20500,
       "script": {
         "hi": "The mouse ran up the clock. — चूहा घड़ी पर ऊपर चढ़ा।",
         "en": "The mouse ran up the clock.",
@@ -78,7 +55,7 @@
       ]
     },
     {
-      "duration": 7580,
+      "duration": 17800,
       "script": {
         "hi": "The clock struck one, — घड़ी ने एक बजाया,",
         "en": "The clock struck one,",
@@ -87,12 +64,11 @@
       },
       "audio": "eng-nur-rhyme-hickory-s04.mp3",
       "show": [
-        "hickoryPlay",
-        "clockChime"
+        "hickoryPlay"
       ]
     },
     {
-      "duration": 6500,
+      "duration": 17800,
       "script": {
         "hi": "The mouse ran down, — चूहा नीचे भागा,",
         "en": "The mouse ran down,",
@@ -105,7 +81,7 @@
       ]
     },
     {
-      "duration": 6500,
+      "duration": 19200,
       "script": {
         "hi": "Hickory, dickory, dock. — टिक टिक करती घड़ी।",
         "en": "Hickory, dickory, dock.",
@@ -118,7 +94,7 @@
       ]
     },
     {
-      "duration": 21220,
+      "duration": 47500,
       "script": {
         "hi": "अब सब मिलकर बोलो! Hickory, dickory, dock, the mouse ran up the clock. The clock struck one, the mouse ran down, hickory, dickory, dock.",
         "en": "Now let's say it all together! Hickory, dickory, dock, the mouse ran up the clock. The clock struck one, the mouse ran down, hickory, dickory, dock.",
@@ -131,7 +107,7 @@
       ]
     },
     {
-      "duration": 8140,
+      "duration": 19000,
       "script": {
         "hi": "शाबाश बच्चो! टिक टिक, टाटा!",
         "en": "Well done, kids! Tick tock, bye bye!",

@@ -243,3 +243,4 @@ import './surakshaplay.js';
 import './awaazkhel.js';
 import './melarace.js';
 import './khaanaplay.js';
+import './ghadighar.js';

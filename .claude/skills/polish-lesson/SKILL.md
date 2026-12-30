@@ -618,6 +618,15 @@ goes to GitHub.
   day, but no sun. Read the script once more against the finished pictures, noun by noun.
 - WET GROUND. A puddle reads as water when it mirrors the sky, trees and a bright shirt, broken by rings; a stone reads
   as wet when it is darker and shines in streaks. Faint mirror pictures of faces look like stains: tone them down.
+- A SMALL HERO (a mouse on a clock): let the view glide close when it acts and make the player up to 1.6 times bigger
+  there; in its last scene too, or the child loses the one it came to see. Glide, never cut.
+- HAND JUMPS. Pictures do not show an arm that jumps in one frame. Walk the whole play in 60ths of a second, note where
+  every hand is, and list each place where it moves more than 5 cm further than in the slices before and after. Look
+  hardest at step borders and where children take or leave each other's hands; blend over 0.2 to 0.3 s.
+- People close to the picture edge: look at their elbow, ear and hand in every moment, not only at the pose you planned.
+- When the free recording is already steady (measure where its notes begin), use singer and piano exactly as they are:
+  nothing sounds more natural (`jackjill-song.js`). When it drifts and the piano is loud, `stretch` in `tools/lib/song.js`
+  lays both on the beat together (`humpty-song.js`); taking a loud piano out ruined that voice.
 - A lesson with a new layout does not need its old seat: check it from 0, 0.4 and 0.9 m back through the lens and mend its
   entry in `app/src/core/headset-seat.js`.
 
