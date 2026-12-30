@@ -89,7 +89,7 @@ function foliage(heaps, { thick, card, seed, middle, turn = 0, fruit = [] }) {
 }
 
 /** A mango tree, about 7.6 m tall, its foot at the origin, looking along +z; `turned` is how it will be turned, so that its bright side is the sun's. */
-function mango(seed, turned) {
+function mango(seed, turned, bears = true) {
   const random = seeded(seed), s = new Wood(), V = (x, y, z) => new THREE.Vector3(x, y, z), heaps = [], fork = V(0.02, 2.5, 0);
   s.limb([V(0, -0.2, 0), V(0.12, 0.9, 0.02), V(-0.1, 1.8, 0.05), fork, V(0.14, 3.6, 0), V(-0.05, 5.4, -0.1)], 0.36, 0.09, 10, 10, 0.2);
   // Low boughs that carry the skirt of the crown, then a ring above it, then the top.
@@ -101,7 +101,7 @@ function mango(seed, turned) {
   heaps.push([V(-0.9, 6.45, 0), 0.85], [V(0.15, 6.8, 0), 0.9], [V(0.95, 6.35, 0.05), 0.85]);
   // Fruit in bunches under the skirt.
   const fruit = Array.from({ length: 7 }, (_, i) => { const [centre, r] = heaps[i % 7], a = 1.5 * (random() - 0.5); return [centre.x + Math.sin(a) * r * 0.8, centre.y - r * (0.35 + 0.35 * random()), centre.z + Math.cos(a) * r * 0.95, 0.32 + 0.08 * random(), [0, 3, 0, 1, 2, 0, 3][i]]; });
-  return { solid: s.done(), leaves: foliage(heaps, { thick: 24, card: 0.43, seed: seed + 5, middle: V(0, 4.9, -0.4), turn: turned, fruit }) };
+  return { solid: s.done(), leaves: foliage(heaps, { thick: 24, card: 0.43, seed: seed + 5, middle: V(0, 4.9, -0.4), turn: turned, fruit: bears ? fruit : [] }) };
 }
 
 /** A tree far off: a short trunk and a loose round crown. */
@@ -114,8 +114,8 @@ function distant() {
 /** The photo of the leaves: its four pictures must not run over their edges into one another. */
 const leafPhoto = () => { const map = groundMap('mangotree_leaves.webp', 1, THREE.SRGBColorSpace); map.wrapS = map.wrapT = THREE.ClampToEdgeWrapping; return map; };
 
-/** All the trees, and what moves them: `beat` the clock, `wind` how hard it blows. Another place may give its own spots: `near` two big ones, `far` the distant ones, each [x, z, size, turn]. */
-export function grove({ near = [LEFT, RIGHT], far = FAR } = {}) {
+/** All the trees, and what moves them: `beat` the clock, `wind` how hard it blows. Another place may give its own spots: `near` two big ones, `far` the distant ones, each [x, z, size, turn]; `fruit: false` leaves the mangoes away. */
+export function grove({ near = [LEFT, RIGHT], far = FAR, fruit = true } = {}) {
   const root = new THREE.Group(), u = { beat: { value: 0 }, wind: { value: 0.25 } };
   const sway = (material, key, flutter) => {
     material.onBeforeCompile = (s) => {
@@ -140,6 +140,6 @@ export function grove({ near = [LEFT, RIGHT], far = FAR } = {}) {
       m.frustumCulled = false; m.userData.castShadow = false; m.userData.receiveShadow = false; root.add(m);
     }
   };
-  plant(mango(17, near[0][3]), [near[0]]); plant(mango(58, near[1][3]), [near[1]]); plant(distant(), far.map(([x, z, size, turn]) => [x, z, size, Math.atan2(-x, -z) + 0.25 * Math.sin(turn * 3)]));
+  plant(mango(17, near[0][3], fruit), [near[0]]); plant(mango(58, near[1][3], fruit), [near[1]]); plant(distant(), far.map(([x, z, size, turn]) => [x, z, size, Math.atan2(-x, -z) + 0.25 * Math.sin(turn * 3)]));
   return { root, u };
 }

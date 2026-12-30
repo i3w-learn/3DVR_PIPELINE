@@ -21,6 +21,7 @@
  * in a real headset.
  */
 export const HEADSET_BACK = {
+  'eng-lkg-rhyme-humpty': 0.4, // the girl at the left, the second horse at the right
   'eng-lkg-story-hare-tortoise': 0.9, // the tortoise at the finish line
   'eng-lkg-story-lion-mouse': 0.6, // the word at the right
   'eng-nur-classroom-things': 0.6, // BLACKBOARD, SCHOOL BAG, CLASSROOM

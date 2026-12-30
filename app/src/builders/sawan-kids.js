@@ -17,7 +17,7 @@
  * the first second each joint is mixed out of the last step going on.
  */
 import { finished } from './finish-kit.js';
-import { armTo, blink, breathe, faceTo, fingers, glance, gripOf, look as show, palmAt, palmTo, person, rest, squash, unmake, wave } from './jadu-folk.js';
+import { armBetween, armTo, blink, breathe, faceTo, fingers, glance, gripOf, look as show, palmAt, palmTo, person, rest, squash, unmake, wave } from './jadu-folk.js';
 import { net, skinAlong } from './jadu-face.js';
 import { living } from './manghar-skin.js';
 import { EAVE, F, G, HOUSE, STEP, TAU, VALLEYS, blend, clamp01, mix, outOf, smooth, some } from './sawan-stuff.js';
@@ -115,8 +115,9 @@ export function lap(who) {
 }
 
 export class Kids {
-  constructor(set) {
-    this.set = set; this.both = FOLK.map((spec) => { const who = person(spec); barefoot(who); living(who); set.add(who.group); return who; }); this.hair = [mop(this.both[0]), fringe(this.both[1])]; this.lap = lap(this.both[1]);
+  /** Another play may give its own two, `folk`: with shoes on they keep them. */
+  constructor(set, folk = FOLK) {
+    this.set = set; this.both = folk.map((spec) => { const who = person(spec); if (spec.shoes === 'bare') barefoot(who); living(who); set.add(who.group); return who; }); this.hair = [mop(this.both[0]), fringe(this.both[1])]; this.lap = lap(this.both[1]);
     this.joints = this.both.map((w) => [w.group, w.hips, w.body, w.head, w.swing, ...w.arms.flatMap((a) => [a.shoulder, a.elbow, a.hand, ...a.digits.flatMap((d) => [d.root, d.mid])])]);
     this.held = this.joints.map((l) => l.map(() => ({ p: new THREE.Vector3(), q: new THREE.Quaternion() }))); this.feet = [0, 1].map(() => [0, 1].map(() => ({ x: 0, y: 0, z: 0, tip: 0 }))); this.palm = new THREE.Vector3(); this.wet = 0;
   }
@@ -127,7 +128,7 @@ export class Kids {
     this.world = world; const last = t < FLOW ? world.origin(i) : null, k = smooth(t / FLOW);
     let had = null; if (last) { this.raw(plan, last.i, last.t + t); had = this.props; this.joints.forEach((l, w) => { l.forEach((o, j) => { this.held[w][j].p.copy(o.position); this.held[w][j].q.copy(o.quaternion); }); this.both[w].feet.forEach((f, j) => Object.assign(this.feet[w][j], f)); }); }
     this.raw(plan, i, t);
-    if (last) this.joints.forEach((l, w) => { l.forEach((o, j) => { o.position.lerpVectors(this.held[w][j].p, o.position, k); o.quaternion.copy(this.held[w][j].q.slerp(o.quaternion, k)); }); this.both[w].feet.forEach((f, j) => { for (const n of ['x', 'y', 'z', 'tip']) f[n] = mix(this.feet[w][j][n], f[n], k); }); });
+    if (last) this.joints.forEach((l, w) => { l.forEach((o, j) => { o.position.lerpVectors(this.held[w][j].p, o.position, k); if (!this.both[w].even || !this.both[w].arms.some((a) => o === a.shoulder || o === a.elbow || o === a.hand)) o.quaternion.copy(this.held[w][j].q.slerp(o.quaternion, k)); }); if (this.both[w].even) for (const a of this.both[w].arms) armBetween(a, ...[a.shoulder, a.elbow, a.hand].map((o) => this.held[w][l.indexOf(o)].q), k); this.both[w].feet.forEach((f, j) => { for (const n of ['x', 'y', 'z', 'tip']) f[n] = mix(this.feet[w][j][n], f[n], k); }); });
     if (had) this.props = blend(had, this.props, k);
   }
 

@@ -64,7 +64,7 @@ export class Players extends Kids {
   place(w, p, t) {
     const who = this.both[w], g = who.group; if (p.track) p = { ...this.along(t, p.track), ...p }; p.x ??= g.position.x; g.position.set(p.x, p.y ?? G, p.z ?? 0); g.rotation.set(0, (p.turn ?? 0) + (p.spin ?? 0), 0);
     let much = 0; if (p.gone > 0 && !p.hop) {
-      const d = p.way - g.rotation.y; much = smooth(Math.min(p.gone, p.far - p.gone) / 0.2); stride(who, p.gone, p.far, Math.sin(d), Math.cos(d)); this.free[w] = Math.abs(Math.atan2(Math.sin(p.way), Math.cos(p.way))) > 1.1 && much > 0.4;
+      const d = p.way - g.rotation.y; much = smooth(Math.min(p.gone, p.far - p.gone) / 0.2); stride(who, p.gone, p.far, Math.sin(d), Math.cos(d), p.lead ?? null); this.free[w] = Math.abs(Math.atan2(Math.sin(p.way), Math.cos(p.way))) > 1.1 && much > 0.4;
       // A run, not a walk: leaning into it, the elbows bent, a spring in every step.
       who.body.rotation.x += 0.14 * much; who.hips.position.y += 0.022 * Math.abs(Math.sin((p.gone / 0.44) * Math.PI)) * much; for (const arm of who.arms) { arm.elbow.rotation.x -= 0.75 * much; arm.shoulder.rotation.z += arm.s * 0.12 * much; }
     }

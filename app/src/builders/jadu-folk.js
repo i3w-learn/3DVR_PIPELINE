@@ -432,6 +432,35 @@ export function trail(who, drift, T) {
   if (who.skirt) { who.skirt.rotation.z = x * 0.14; who.skirt.rotation.x = -z * 0.14; }
 }
 
+/*
+ * Only for people with `even`: half way between two places an arm goes by the way
+ * its parts point, seen from the body. Mixing the turns of the joints themselves
+ * takes the shorter way round, and where both ways are equally long it flips.
+ */
+const U0 = new THREE.Vector3(), U1 = new THREE.Vector3(), HINT = new THREE.Vector3(), AWAY = new THREE.Vector3(), MID = new THREE.Vector3(), S1 = new THREE.Vector3(), S2 = new THREE.Vector3(), Q3 = new THREE.Quaternion(), Q4 = new THREE.Quaternion(), Q5 = new THREE.Quaternion(), M2 = new THREE.Matrix4();
+const between = (a, b, k, out) => { const w = Math.acos(clamp(a.dot(b), -1, 1)), s = Math.sin(w), x = s < 1e-4 ? 1 - k : Math.sin((1 - k) * w) / s, y = s < 1e-4 ? k : Math.sin(k * w) / s; return out.set(a.x * x + b.x * y, a.y * x + b.y * y, a.z * x + b.z * y).normalize(); };
+/** From direction a to b, as far as `k`; if they are opposite, round by `hint`. */
+function wayBetween(a, b, k, hint, out) {
+  const w = Math.acos(clamp(a.dot(b), -1, 1)); MID.addVectors(a, b).addScaledVector(hint, 0.9 * smooth((w - 1.7) / 1.0)).normalize();
+  between(a, MID, k, S1); between(MID, b, k, S2); return between(S1, S2, k, out);
+}
+function reachEvenly(arm, upper, fore, k) {
+  HINT.set(arm.s * 0.8, 0, 0.6); U0.copy(DOWN).applyQuaternion(arm.shoulder.quaternion); U1.copy(DOWN).applyQuaternion(Q3.copy(arm.shoulder.quaternion).multiply(arm.elbow.quaternion)); AWAY.copy(fore); wayBetween(U0, upper, k, HINT, U0); wayBetween(U1, AWAY, k, HINT, U1);
+  arm.shoulder.quaternion.setFromUnitVectors(DOWN, U0); arm.elbow.quaternion.setFromUnitVectors(DOWN, U1.applyQuaternion(Q3.copy(arm.shoulder.quaternion).invert()));
+}
+/** The hand between two turns `a` and `b`, both seen from the body: the fingers go their way, the palm is carried along and then twisted, never through the fingers. */
+function handEvenly(arm, a, b, k, cut = TWIST) {
+  S1.set(0, -1, 0).applyQuaternion(a); S2.set(0, -1, 0).applyQuaternion(b); HINT.set(arm.s * 0.35, 0, 1).normalize(); AWAY.copy(S1); FAR.copy(S2); wayBetween(AWAY, FAR, k, HINT, U0);
+  U1.set(0, 0, 1).applyQuaternion(a).applyQuaternion(Q4.setFromUnitVectors(AWAY, U0)); MID.set(0, 0, 1).applyQuaternion(b).applyQuaternion(Q4.setFromUnitVectors(FAR, U0));
+  let twist = Math.atan2(S1.crossVectors(U1, MID).dot(U0), U1.dot(MID)); if (twist * arm.s < -cut) twist += arm.s * Math.PI * 2; else if (twist * arm.s > Math.PI * 2 - cut) twist -= arm.s * Math.PI * 2;
+  U1.applyQuaternion(Q4.setFromAxisAngle(U0, twist * k)); U1.addScaledVector(U0, -U1.dot(U0)).normalize(); U0.negate(); S1.crossVectors(U0, U1); Q4.setFromRotationMatrix(M2.makeBasis(S1, U0, U1)); arm.hand.quaternion.copy(Q5.copy(arm.shoulder.quaternion).multiply(arm.elbow.quaternion).invert().multiply(Q4));
+}
+/** An arm between a pose that was kept (its shoulder, elbow and hand) and the one it has now. */
+export function armBetween(arm, shoulder, elbow, hand, k) {
+  const a = Q0a.copy(shoulder).multiply(elbow).multiply(hand), b = Q0b.copy(arm.shoulder.quaternion).multiply(arm.elbow.quaternion).multiply(arm.hand.quaternion), upper = UP1.copy(DOWN).applyQuaternion(arm.shoulder.quaternion), fore = UP2.copy(DOWN).applyQuaternion(Q3.copy(arm.shoulder.quaternion).multiply(arm.elbow.quaternion));
+  arm.shoulder.quaternion.copy(shoulder); arm.elbow.quaternion.copy(elbow); reachEvenly(arm, upper, fore, k); handEvenly(arm, a, b, k);
+}
+const TWIST = 3.1, FAR = new THREE.Vector3(), Q0a = new THREE.Quaternion(), Q0b = new THREE.Quaternion(), UP1 = new THREE.Vector3(), UP2 = new THREE.Vector3();
 /**
  * Put a hand at a place given as the body sees it: from the middle of the
  * hips, +x the figure's +x side, +y up the body, +z in front of it. The
@@ -456,6 +485,7 @@ export function armTo(who, i, x, y, z, much = 1) {
   V.copy(D).multiplyScalar(far).addScaledVector(E, -a).normalize();
   Q.setFromUnitVectors(DOWN, E);
   const k = clamp(much, 0, 1);
+  if (who.even && k < 1) { reachEvenly(arm, E, V, k); return; }
   if (k >= 1) arm.shoulder.quaternion.copy(Q); else arm.shoulder.quaternion.slerp(Q, k);
   V.applyQuaternion(Q2.copy(Q).invert());
   Q.setFromUnitVectors(DOWN, V);
@@ -484,12 +514,13 @@ export function reachFor(who, i, x, y, z, much = 1) {
 
 const FINGERS = new THREE.Vector3(), PALM = new THREE.Vector3(), SIDE = new THREE.Vector3(), W = new THREE.Vector3(), M = new THREE.Matrix4();
 /** Turn a hand at the wrist: which way its fingers point and which way its palm looks, both as the body sees it. */
-export function turnHand(who, i, [fx, fy, fz], [nx, ny, nz], much = 1) {
+export function turnHand(who, i, [fx, fy, fz], [nx, ny, nz], much = 1, cut = TWIST) {
   if (much <= 0) return;
   const arm = who.arms[i];
   FINGERS.set(fx, fy, fz).normalize(); PALM.set(nx, ny, nz); PALM.addScaledVector(FINGERS, -PALM.dot(FINGERS)).normalize();
   D.copy(FINGERS).negate(); SIDE.crossVectors(D, PALM);
   Q.setFromRotationMatrix(M.makeBasis(SIDE, D, PALM));
+  if (who.even && much < 1) { handEvenly(arm, Q3.copy(arm.shoulder.quaternion).multiply(arm.elbow.quaternion).multiply(arm.hand.quaternion), Q, smooth(much), cut); return; }
   Q2.copy(arm.shoulder.quaternion).multiply(arm.elbow.quaternion).invert().multiply(Q);
   if (much >= 1) arm.hand.quaternion.copy(Q2); else arm.hand.quaternion.slerp(Q2, smooth(much));
 }
@@ -498,11 +529,11 @@ export function turnHand(who, i, [fx, fy, fz], [nx, ny, nz], much = 1) {
  * `n` are where the fingers point and the palm looks; `off` is how far from the
  * palm the place is (half as thick as what is held).
  */
-export function palmTo(who, i, x, y, z, f, n, { off = 0, along = 0.36, much = 1, hold = null } = {}) {
+export function palmTo(who, i, x, y, z, f, n, { off = 0, along = 0.36, much = 1, hold = null, cut } = {}) {
   if (much <= 0) return;
   const lf = Math.hypot(...f), ln = Math.hypot(...n), far = who.palm * along / lf, back = (who.palm * 0.082 + off) / ln;
   armTo(who, i, x - f[0] * far - n[0] * back, y - f[1] * far - n[1] * back, z - f[2] * far - n[2] * back, much);
-  turnHand(who, i, f, n, much);
+  turnHand(who, i, f, n, much, cut);
   if (hold) fingers(who, i, hold, much);
 }
 /** The same for a place in the room; `f` and `n` are still as the body sees them. */

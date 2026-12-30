@@ -644,6 +644,7 @@ Their authors must be credited wherever this application is distributed.
 - **wateringcan** — Poly Pizza — "Watering can" by Poly by Google
 - **yarn** — Poly Pizza — "Yarn Ball v2" by sirkitree
 - **zebu** — Sketchfab — "Zebu Bull" by Mily
+- **kila_cards.jpg** — Sketchfab — "Old Rowboat" by TooManyDemons, "parrot rebuilt" by kenchoo, "Sea Turtle" by Eloi, "Duck_Walk (Free)" by Nyilonelycompany, "Clownfish" by kenchoo, "African penguin (Spheniscus demersus) Low poly" by Major, "Egg" by Bandit, "Cricket Ball 3D Photoscan (Low Poly)" by TakeRefuge3D, "Plant Pot" by Decoratopia, "Worn-out shoes" by Antoine Dresen, "Silverware (Spoon, Fork, Knife)" by Fridge, "Horse" (28 clips); tree: Poly Haven — Island Tree 01 (photoscan)
 - **mangotree_bark_normal.jpg** — Sketchfab — "Mang Tree-01" by ASMA3D
 - **mangotree_bark.jpg** — Sketchfab — "Mang Tree-01" by ASMA3D
 - **mangotree_leaves.webp** — Sketchfab — "Mang Tree-01" by ASMA3D

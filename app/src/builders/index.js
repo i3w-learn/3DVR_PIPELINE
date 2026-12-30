@@ -245,3 +245,4 @@ import './melarace.js';
 import './khaanaplay.js';
 import './ghadighar.js';
 import './panghat.js';
+import './kila.js';
