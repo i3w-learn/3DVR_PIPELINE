@@ -629,6 +629,20 @@ goes to GitHub.
   lays both on the beat together (`humpty-song.js`); taking a loud piano out ruined that voice.
 - A lesson with a new layout does not need its old seat: check it from 0, 0.4 and 0.9 m back through the lens and mend its
   entry in `app/src/core/headset-seat.js`.
+- IN A HEADSET THE SCENE IS NOT THE FLAT PICTURE. The child sits further back and the view hardly moves, so things that
+  stand free on the flat screen can hide each other. Look at every moment with answer cards through the lens view before
+  you hand over: in Humpty Dumpty the right answer stood behind the egg. There is no caption bar in a headset, so cards may
+  lie low in front of the scene (`LOW` in `kila-khel.js`), about 1.25 m away.
+- Tell a real headset by `sceneEl.renderer.xr.isPresenting`, not by `is('vr-mode')`: that is also true for a full screen.
+- COMFORT. In a headset the view moves less than half a metre in a step, slowly, never up or down, and nothing comes nearer
+  than 1 m. Give the lesson its own calm places for the headset (`SOFT` in `kila.js`).
+- A canvas picture that changes its size after it was first drawn (a word whose Hindi font arrives late) needs
+  `map.dispose()` before `map.needsUpdate = true`, or it stays wrong on the graphics card.
+- A new texture family needs one licence note, `raw/textures/<name before the underscore>.meta.json`. Afterwards
+  `node tools/build/credits.js` must leave no "UNLICENSED" and no "Licence not recorded" in `docs/CREDITS.md`.
+- "The narrator never started" in several steps of the browser check, or pictures one step too late, may only mean that the
+  Mac was overloaded. Look at `uptime`, wait until it is quiet, and run that lesson again alone before you believe it.
+- Safari draws nothing while the lid is closed or the Mac is locked. Say that the Safari look is missing; do not guess.
 
 ## 9. Doing many lessons at once
 
