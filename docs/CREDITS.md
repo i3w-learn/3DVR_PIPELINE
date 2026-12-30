@@ -647,6 +647,12 @@ Their authors must be credited wherever this application is distributed.
 - **angna_cards.jpg** — Sketchfab — "Mang Tree-01" by ASMA3D (neem), "Isuzu Erga Mio bus" by own.guest, "calf(fbx)" by shikimika, "Clownfish" by kenchoo, "Lowpoly Rocks - Free Download" by Loïc Norgeot, "Simple bucket rig" by Ben Boyle, "Worn-out shoes" by Antoine Dresen, "Low Poly Tea Set" by Plankius (cards); genda: painted for this project — tools/build/angna-genda.js
 - **angna_genda.webp** — Sketchfab — "Mang Tree-01" by ASMA3D (neem), "Isuzu Erga Mio bus" by own.guest, "calf(fbx)" by shikimika, "Clownfish" by kenchoo, "Lowpoly Rocks - Free Download" by Loïc Norgeot, "Simple bucket rig" by Ben Boyle, "Worn-out shoes" by Antoine Dresen, "Low Poly Tea Set" by Plankius (cards); genda: painted for this project — tools/build/angna-genda.js
 - **angna_neem.webp** — Sketchfab — "Mang Tree-01" by ASMA3D (neem), "Isuzu Erga Mio bus" by own.guest, "calf(fbx)" by shikimika, "Clownfish" by kenchoo, "Lowpoly Rocks - Free Download" by Loïc Norgeot, "Simple bucket rig" by Ben Boyle, "Worn-out shoes" by Antoine Dresen, "Low Poly Tea Set" by Plankius (cards); genda: painted for this project — tools/build/angna-genda.js
+- **chauka_cards.jpg** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital; Sketchfab — "Fence (Wood)" by trentspi; ambientCG — Asphalt026C, Concrete034, Plaster001
+- **chauka_glow.webp** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital; Sketchfab — "Fence (Wood)" by trentspi; ambientCG — Asphalt026C, Concrete034, Plaster001
+- **chauka_pores.webp** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital; Sketchfab — "Fence (Wood)" by trentspi; ambientCG — Asphalt026C, Concrete034, Plaster001
+- **chauka_room.webp** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital; Sketchfab — "Fence (Wood)" by trentspi; ambientCG — Asphalt026C, Concrete034, Plaster001
+- **chauka_skin.webp** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital; Sketchfab — "Fence (Wood)" by trentspi; ambientCG — Asphalt026C, Concrete034, Plaster001
+- **chauka_stone.webp** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital; Sketchfab — "Fence (Wood)" by trentspi; ambientCG — Asphalt026C, Concrete034, Plaster001
 - **jalrani_cards.jpg** — Sketchfab — "lotus water lily" by mycmware; Sketchfab — "Reed Plants Pack" by Nicholas-3D; game cards: Sketchfab — "An Animated Cat" by Evil_Katz, "ANIMAL & FOOD | Chicken Model (CS2)" by gettan, "Vaso" by DRSJir, "Bird's Nest" by ToxaGrom, "house_02_village_mud" by Game developer
 - **jalrani_lotus.webp** — Sketchfab — "lotus water lily" by mycmware; Sketchfab — "Reed Plants Pack" by Nicholas-3D; game cards: Sketchfab — "An Animated Cat" by Evil_Katz, "ANIMAL & FOOD | Chicken Model (CS2)" by gettan, "Vaso" by DRSJir, "Bird's Nest" by ToxaGrom, "house_02_village_mud" by Game developer
 - **kila_cards.jpg** — Sketchfab — "Old Rowboat" by TooManyDemons, "parrot rebuilt" by kenchoo, "Sea Turtle" by Eloi, "Duck_Walk (Free)" by Nyilonelycompany, "Clownfish" by kenchoo, "African penguin (Spheniscus demersus) Low poly" by Major, "Egg" by Bandit, "Cricket Ball 3D Photoscan (Low Poly)" by TakeRefuge3D, "Plant Pot" by Decoratopia, "Worn-out shoes" by Antoine Dresen, "Silverware (Spoon, Fork, Knife)" by Fridge, "Horse" (28 clips); tree: Poly Haven — Island Tree 01 (photoscan)
@@ -760,6 +766,7 @@ No attribution is required for these. They are listed for the record.
 - Poly Pizza — "Whale" by Quaternius
 - Poly Pizza — "Wolf" by Quaternius
 - Poly Pizza — "Zebra" by Quaternius
+- VS Chamber Orchestra: Community Edition — harp, plucked cellos and violin, flute, glockenspiel (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, cellos and glockenspiel (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, glockenspiel, tambourine (Versilian Studios)

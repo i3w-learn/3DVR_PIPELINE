@@ -1,27 +1,22 @@
 {
   "id": "hin-nur-kavita-aloo",
   "template": "identify",
-  "stage": "aloomanch",
-  "notes": "The Hindi poem \"आलू कचालू बेटा कहाँ गए थे\" as a little play on a plain butter-yellow page: one low stand close to the child, a basket of sleepy brinjals, Beta Aloo and Mummy Aloo, all drawn big (app/src/builders/aloonatak.js). Beta waves, yawns and hops into the basket; Mummy comes looking; she finds him asleep; the brinjal beside him stretches in its sleep and bumps him out, and he cries; Mummy hugs him and he laughs; the whole play again, then a dance; bye. The line being said is written over them in Hindi with its key word in colour. Said in Hindi in every language, with the meaning in English, Marathi and Odia. Words and layout come from tools/build/kavitaaloo.js: change them there.",
+  "stage": "chauka",
+  "notes": "The Hindi rhyme \"आलू कचालू बेटा कहाँ गए थे\", a line a step, as one small film on the worktop of a real kitchen in late sun (app/stages/chauka.json, app/src/builders/chauka.js). Aloo is a real potato with a living face, a green sprout that shows his mood and a checked blue scarf; his mother is a bigger potato in a pink cotton sari; three sleepy brinjals live in a woven basket. He peeps out of the basket, climbs out, sits down with a plop and laughs (Hello); she looks for him under the cloth, behind the pot and in the jar while his sprout sticks out of the basket (कहाँ?); he sleeps between the brinjals (टोकरी); one of them kicks in its sleep and he sits outside in tears (रोना); she hugs him and he laughs (प्यार); the whole rhyme twice with a dance; good night in the basket (टाटा). Nobody is hurt. The lines are sung: when each word is sung stands in tools/build/aloo-times.json, and every act and the singing mouths go by that file. In English, Marathi and Odia the meaning is spoken after the sung line. After each line three cards ask where he is, what he is doing and how he feels (written, never spoken; the right one answers by itself), and each puts a marigold into his mother's hair; in every step whoever is touched answers. Words, layout and times come from tools/build/kavitaaloo.js: change them there.",
   "objects": [
     {
       "id": "alooPlay",
-      "build": "aloonatak",
+      "build": "chauka",
       "contact": false,
       "params": {
-        "acts": "hello search sleep kick love together bye",
-        "stand": 0.5,
-        "wide": 1.85,
-        "deep": 0.7,
-        "glow": "#fffaea",
-        "verse": "hi:2 4.5 7.1 10.7 7.75 14;en:2.3 6.2 9.9 13 11.2 16.3;mr:2.5 5.4 7.9 10.6 8.6 14;or:2.5 7.9 13.6 18.5 16.6 23.2"
+        "plan": "{\"steps\":[{\"number\":1,\"length\":10.6,\"yours\":{\"hi\":6.02,\"en\":7.82,\"mr\":7.9,\"or\":8.08},\"clip\":{\"hi\":5.67,\"en\":7.47,\"mr\":7.55,\"or\":7.73},\"sung\":0,\"act\":\"hello\",\"word\":[\"आलू कचालू\",\"Little Potato\"],\"wordAt\":{\"hi\":4.62,\"en\":4.41,\"mr\":4.61,\"or\":5.4}},{\"number\":2,\"length\":23.1,\"yours\":{\"hi\":10.7,\"en\":10.7,\"mr\":10.7,\"or\":10.7},\"clip\":{\"hi\":4.72,\"en\":7.57,\"mr\":7.87,\"or\":7.87},\"sung\":4.72,\"act\":\"where\",\"notes\":[[0.49,0.91,\"Au\"],[0.91,1.76,\"aAu\"],[1.76,2.22,\"eA\"],[2.22,2.87,\"aA\"],[2.87,3.5,\"ae\"],[3.5,3.8,\"e\"]],\"lines\":[{\"act\":\"where\",\"from\":0.49,\"to\":3.8,\"words\":[[0.49,0.91],[0.91,1.76],[1.76,2.22],[2.22,2.87],[2.87,3.5],[3.5,3.8]],\"said\":[[\"आलू कचालू बेटा\"],[\"\",\"कहाँ\",\"गए थे?\"]],\"means\":\"Little Potato, where had you gone?\",\"key\":2.22}],\"beat\":0.44,\"word\":[\"कहाँ?\",\"Where?\"],\"wordAt\":2.22,\"game\":{\"right\":1,\"cards\":[1,0,2],\"hi\":{\"ask\":\"आलू कहाँ है?\",\"yes\":\"हाँ! टोकरी में!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"टोकरी\",\"लोटा\",\"मटका\",\"सोना\",\"खाना\",\"दौड़ना\",\"उदास\",\"खुश\",\"नींद\",\"गुस्सा\"]},\"en\":{\"ask\":\"Where is Aloo?\",\"yes\":\"Yes! In the basket!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Basket\",\"Pot\",\"Jar\",\"Sleeping\",\"Eating\",\"Running\",\"Sad\",\"Happy\",\"Sleepy\",\"Angry\"]},\"mr\":{\"ask\":\"आलू कुठे आहे?\",\"yes\":\"हो! टोपलीत!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"टोपली\",\"तांब्या\",\"माठ\",\"झोपणे\",\"खाणे\",\"धावणे\",\"दुःखी\",\"आनंदी\",\"झोप\",\"राग\"]},\"or\":{\"ask\":\"ଆଳୁ କେଉଁଠି ଅଛି?\",\"yes\":\"ହଁ! ଟୋକେଇରେ!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ଟୋକେଇ\",\"ଲୋଟା\",\"ମାଠିଆ\",\"ଶୋଇବା\",\"ଖାଇବା\",\"ଦୌଡ଼ିବା\",\"ଦୁଃଖୀ\",\"ଖୁସି\",\"ନିଦ\",\"ରାଗ\"]}}},{\"number\":3,\"length\":20.7,\"yours\":{\"hi\":6.4,\"en\":8.24,\"mr\":7.65,\"or\":8.26},\"clip\":{\"hi\":4.72,\"en\":7.89,\"mr\":7.3,\"or\":7.91},\"sung\":4.72,\"act\":\"sleep\",\"notes\":[[0.4,1.07,\"Ea\"],[1.07,1.31,\"i\"],[1.31,1.97,\"oai\"],[1.97,2.13,\"e\"],[2.13,2.9,\"o\"],[2.9,3.5,\"ae\"],[3.5,3.8,\"e\"]],\"lines\":[{\"act\":\"sleep\",\"from\":0.4,\"to\":3.8,\"words\":[[0.4,1.07],[1.07,1.31],[1.31,1.97],[1.97,2.13],[2.13,2.9],[2.9,3.5],[3.5,3.8]],\"said\":[[\"बैंगन की\",\"टोकरी\"],[\"में सो रहे थे।\"]],\"means\":\"Asleep in the basket of brinjals.\",\"key\":1.31}],\"beat\":0.44,\"word\":[\"टोकरी\",\"Basket\"],\"wordAt\":1.31,\"game\":{\"right\":0,\"cards\":[3,4,5],\"hi\":{\"ask\":\"आलू क्या कर रहा है?\",\"yes\":\"हाँ! वह सो रहा है!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"टोकरी\",\"लोटा\",\"मटका\",\"सोना\",\"खाना\",\"दौड़ना\",\"उदास\",\"खुश\",\"नींद\",\"गुस्सा\"]},\"en\":{\"ask\":\"What is Aloo doing?\",\"yes\":\"Yes! He is sleeping!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Basket\",\"Pot\",\"Jar\",\"Sleeping\",\"Eating\",\"Running\",\"Sad\",\"Happy\",\"Sleepy\",\"Angry\"]},\"mr\":{\"ask\":\"आलू काय करतोय?\",\"yes\":\"हो! तो झोपला आहे!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"टोपली\",\"तांब्या\",\"माठ\",\"झोपणे\",\"खाणे\",\"धावणे\",\"दुःखी\",\"आनंदी\",\"झोप\",\"राग\"]},\"or\":{\"ask\":\"ଆଳୁ କ'ଣ କରୁଛି?\",\"yes\":\"ହଁ! ସେ ଶୋଇଛି!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ଟୋକେଇ\",\"ଲୋଟା\",\"ମାଠିଆ\",\"ଶୋଇବା\",\"ଖାଇବା\",\"ଦୌଡ଼ିବା\",\"ଦୁଃଖୀ\",\"ଖୁସି\",\"ନିଦ\",\"ରାଗ\"]}}},{\"number\":4,\"length\":22.1,\"yours\":{\"hi\":6.2,\"en\":8.41,\"mr\":9.7,\"or\":9.37},\"clip\":{\"hi\":4.72,\"en\":8.06,\"mr\":9.35,\"or\":9.02},\"sung\":4.72,\"act\":\"kick\",\"notes\":[[0.47,1.08,\"Ea\"],[1.08,1.32,\"e\"],[1.32,1.74,\"A\"],[1.74,2.18,\"Ai\"],[2.18,2.9,\"o\"],[2.9,3.5,\"ae\"],[3.5,3.8,\"e\"]],\"lines\":[{\"act\":\"kick\",\"from\":0.47,\"to\":3.8,\"words\":[[0.47,1.08],[1.08,1.32],[1.32,1.74],[1.74,2.18],[2.18,2.9],[2.9,3.5],[3.5,3.8]],\"said\":[[\"बैंगन ने लात मारी,\"],[\"\",\"रो\",\"रहे थे।\"]],\"means\":\"A brinjal kicked me, and I cried.\",\"key\":2.18}],\"beat\":0.44,\"word\":[\"रोना\",\"Crying\"],\"wordPlace\":[-1.35,1.7],\"wordAt\":2.18,\"game\":{\"right\":2,\"cards\":[7,8,6],\"hi\":{\"ask\":\"आलू को कैसा लग रहा है?\",\"yes\":\"हाँ! वह उदास है।\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"टोकरी\",\"लोटा\",\"मटका\",\"सोना\",\"खाना\",\"दौड़ना\",\"उदास\",\"खुश\",\"नींद\",\"गुस्सा\"]},\"en\":{\"ask\":\"How does Aloo feel?\",\"yes\":\"Yes! He is sad.\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Basket\",\"Pot\",\"Jar\",\"Sleeping\",\"Eating\",\"Running\",\"Sad\",\"Happy\",\"Sleepy\",\"Angry\"]},\"mr\":{\"ask\":\"आलूला कसं वाटतंय?\",\"yes\":\"हो! तो उदास आहे.\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"टोपली\",\"तांब्या\",\"माठ\",\"झोपणे\",\"खाणे\",\"धावणे\",\"दुःखी\",\"आनंदी\",\"झोप\",\"राग\"]},\"or\":{\"ask\":\"ଆଳୁକୁ କେମିତି ଲାଗୁଛି?\",\"yes\":\"ହଁ! ତା' ମନ ଦୁଃଖ।\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ଟୋକେଇ\",\"ଲୋଟା\",\"ମାଠିଆ\",\"ଶୋଇବା\",\"ଖାଇବା\",\"ଦୌଡ଼ିବା\",\"ଦୁଃଖୀ\",\"ଖୁସି\",\"ନିଦ\",\"ରାଗ\"]}}},{\"number\":5,\"length\":21.7,\"yours\":{\"hi\":7.4,\"en\":8.35,\"mr\":9.32,\"or\":8.6},\"clip\":{\"hi\":4.72,\"en\":8,\"mr\":8.97,\"or\":8.25},\"sung\":4.72,\"act\":\"hug\",\"notes\":[[0.44,0.9,\"ai\"],[0.9,1.31,\"e\"],[1.31,1.73,\"A\"],[1.73,2.17,\"iA\"],[2.17,2.68,\"a\"],[2.68,3.06,\"ae\"],[3.06,3.89,\"e\"]],\"lines\":[{\"act\":\"hug\",\"from\":0.44,\"to\":3.89,\"words\":[[0.44,0.9],[0.9,1.31],[1.31,1.73],[1.73,2.17],[2.17,2.68],[2.68,3.06],[3.06,3.89]],\"said\":[[\"मम्मी ने\",\"प्यार\",\"किया,\"],[\"हँस रहे थे।\"]],\"means\":\"Mummy hugged me, and I laughed!\",\"key\":1.31}],\"beat\":0.44,\"word\":[\"प्यार\",\"Love\"],\"wordPlace\":[-1.62,1.9],\"wordAt\":1.31,\"game\":{\"right\":1,\"cards\":[6,7,9],\"hi\":{\"ask\":\"अब आलू को कैसा लग रहा है?\",\"yes\":\"हाँ! अब वह खुश है!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"टोकरी\",\"लोटा\",\"मटका\",\"सोना\",\"खाना\",\"दौड़ना\",\"उदास\",\"खुश\",\"नींद\",\"गुस्सा\"]},\"en\":{\"ask\":\"How does Aloo feel now?\",\"yes\":\"Yes! Now he is happy!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Basket\",\"Pot\",\"Jar\",\"Sleeping\",\"Eating\",\"Running\",\"Sad\",\"Happy\",\"Sleepy\",\"Angry\"]},\"mr\":{\"ask\":\"आता आलूला कसं वाटतंय?\",\"yes\":\"हो! आता तो खूश आहे!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"टोपली\",\"तांब्या\",\"माठ\",\"झोपणे\",\"खाणे\",\"धावणे\",\"दुःखी\",\"आनंदी\",\"झोप\",\"राग\"]},\"or\":{\"ask\":\"ଏବେ ଆଳୁକୁ କେମିତି ଲାଗୁଛି?\",\"yes\":\"ହଁ! ଏବେ ସେ ଖୁସି!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ଟୋକେଇ\",\"ଲୋଟା\",\"ମାଠିଆ\",\"ଶୋଇବା\",\"ଖାଇବା\",\"ଦୌଡ଼ିବା\",\"ଦୁଃଖୀ\",\"ଖୁସି\",\"ନିଦ\",\"ରାଗ\"]}}},{\"number\":6,\"length\":45,\"yours\":{\"hi\":42.71,\"en\":42.71,\"mr\":42.71,\"or\":42.71},\"clip\":{\"hi\":42.36,\"en\":42.36,\"mr\":42.36,\"or\":42.36},\"sung\":42.36,\"act\":\"all\",\"notes\":[[4.35,4.77,\"Au\"],[4.77,5.62,\"aAu\"],[5.62,6.09,\"eA\"],[6.09,6.73,\"aA\"],[6.73,7.36,\"ae\"],[7.36,7.66,\"e\"],[7.79,8.45,\"Ea\"],[8.45,8.7,\"i\"],[8.7,9.35,\"oai\"],[9.35,9.51,\"e\"],[9.51,10.28,\"o\"],[10.28,10.88,\"ae\"],[10.88,11.18,\"e\"],[11.38,11.98,\"Ea\"],[11.98,12.23,\"e\"],[12.23,12.64,\"A\"],[12.64,13.08,\"Ai\"],[13.08,13.8,\"o\"],[13.8,14.4,\"ae\"],[14.4,14.7,\"e\"],[14.86,15.32,\"ai\"],[15.32,15.73,\"e\"],[15.73,16.15,\"A\"],[16.15,16.59,\"iA\"],[16.59,17.1,\"a\"],[17.1,17.48,\"ae\"],[17.48,18.31,\"e\"],[25.47,25.89,\"Au\"],[25.89,26.73,\"aAu\"],[26.73,27.21,\"eA\"],[27.21,27.85,\"aA\"],[27.85,28.48,\"ae\"],[28.48,28.78,\"e\"],[28.91,29.57,\"Ea\"],[29.57,29.81,\"i\"],[29.81,30.47,\"oai\"],[30.47,30.63,\"e\"],[30.63,31.4,\"o\"],[31.4,32,\"ae\"],[32,32.3,\"e\"],[32.5,33.1,\"Ea\"],[33.1,33.35,\"e\"],[33.35,33.76,\"A\"],[33.76,34.2,\"Ai\"],[34.2,34.92,\"o\"],[34.92,35.52,\"ae\"],[35.52,35.82,\"e\"],[35.98,36.44,\"ai\"],[36.44,36.85,\"e\"],[36.85,37.27,\"A\"],[37.27,37.71,\"iA\"],[37.71,38.22,\"a\"],[38.22,38.6,\"ae\"],[38.6,39.43,\"e\"]],\"lines\":[{\"act\":\"where\",\"from\":4.35,\"to\":7.66,\"words\":[[4.35,4.77],[4.77,5.62],[5.62,6.09],[6.09,6.73],[6.73,7.36],[7.36,7.66]],\"said\":[[\"आलू कचालू बेटा\"],[\"\",\"कहाँ\",\"गए थे?\"]],\"means\":\"Little Potato, where had you gone?\",\"key\":6.09},{\"act\":\"sleep\",\"from\":7.79,\"to\":11.18,\"words\":[[7.79,8.45],[8.45,8.7],[8.7,9.35],[9.35,9.51],[9.51,10.28],[10.28,10.88],[10.88,11.18]],\"said\":[[\"बैंगन की\",\"टोकरी\"],[\"में सो रहे थे।\"]],\"means\":\"Asleep in the basket of brinjals.\",\"key\":8.7},{\"act\":\"kick\",\"from\":11.38,\"to\":14.7,\"words\":[[11.38,11.98],[11.98,12.23],[12.23,12.64],[12.64,13.08],[13.08,13.8],[13.8,14.4],[14.4,14.7]],\"said\":[[\"बैंगन ने लात मारी,\"],[\"\",\"रो\",\"रहे थे।\"]],\"means\":\"A brinjal kicked me, and I cried.\",\"key\":13.08},{\"act\":\"hug\",\"from\":14.86,\"to\":18.31,\"words\":[[14.86,15.32],[15.32,15.73],[15.73,16.15],[16.15,16.59],[16.59,17.1],[17.1,17.48],[17.48,18.31]],\"said\":[[\"मम्मी ने\",\"प्यार\",\"किया,\"],[\"हँस रहे थे।\"]],\"means\":\"Mummy hugged me, and I laughed!\",\"key\":15.73},{\"act\":\"where\",\"from\":25.47,\"to\":28.78,\"words\":[[25.47,25.89],[25.89,26.73],[26.73,27.21],[27.21,27.85],[27.85,28.48],[28.48,28.78]],\"said\":[[\"आलू कचालू बेटा\"],[\"\",\"कहाँ\",\"गए थे?\"]],\"means\":\"Little Potato, where had you gone?\",\"key\":27.21},{\"act\":\"sleep\",\"from\":28.91,\"to\":32.3,\"words\":[[28.91,29.57],[29.57,29.81],[29.81,30.47],[30.47,30.63],[30.63,31.4],[31.4,32],[32,32.3]],\"said\":[[\"बैंगन की\",\"टोकरी\"],[\"में सो रहे थे।\"]],\"means\":\"Asleep in the basket of brinjals.\",\"key\":29.81},{\"act\":\"kick\",\"from\":32.5,\"to\":35.82,\"words\":[[32.5,33.1],[33.1,33.35],[33.35,33.76],[33.76,34.2],[34.2,34.92],[34.92,35.52],[35.52,35.82]],\"said\":[[\"बैंगन ने लात मारी,\"],[\"\",\"रो\",\"रहे थे।\"]],\"means\":\"A brinjal kicked me, and I cried.\",\"key\":34.2},{\"act\":\"hug\",\"from\":35.98,\"to\":39.43,\"words\":[[35.98,36.44],[36.44,36.85],[36.85,37.27],[37.27,37.71],[37.71,38.22],[38.22,38.6],[38.6,39.43]],\"said\":[[\"मम्मी ने\",\"प्यार\",\"किया,\"],[\"हँस रहे थे।\"]],\"means\":\"Mummy hugged me, and I laughed!\",\"key\":36.85}],\"beat\":0.44,\"first\":2.6,\"chord\":39.56,\"game\":{\"hi\":{\"ask\":\"हमारे साथ नाचो! किसी को छुओ।\"},\"en\":{\"ask\":\"Dance with us! Touch a friend.\"},\"mr\":{\"ask\":\"आमच्यासोबत नाच! कोणालाही हात लाव.\"},\"or\":{\"ask\":\"ଆମ ସହ ନାଚ! କାହାକୁ ଛୁଅଁ।\"}}},{\"number\":7,\"length\":13.2,\"yours\":{\"hi\":3.8,\"en\":4.16,\"mr\":4.58,\"or\":4.43},\"clip\":{\"hi\":3.45,\"en\":3.81,\"mr\":4.23,\"or\":4.08},\"sung\":0,\"act\":\"bye\",\"word\":[\"टाटा\",\"Bye-bye\"],\"wordPlace\":[-0.42,1.8],\"wordAt\":{\"hi\":1.6,\"en\":1.5,\"mr\":1.7,\"or\":1.6},\"game\":{\"hi\":{\"ask\":\"आलू को छुओ और टाटा करो!\"},\"en\":{\"ask\":\"Touch Aloo and wave bye-bye!\"},\"mr\":{\"ask\":\"आलूला हात लाव आणि टाटा कर!\"},\"or\":{\"ask\":\"ଆଳୁକୁ ଛୁଅଁ ଆଉ ଟାଟା କର!\"}}}]}"
       },
-      "position": "0 0.5 -2.25"
+      "position": "0 0 0"
     }
   ],
   "steps": [
     {
-      "duration": 10060,
+      "duration": 10600,
       "script": {
         "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: आलू कचालू।",
         "en": "Hello kids! Let's say a Hindi poem: Aloo kachaloo — Little Potato!",
@@ -34,7 +29,7 @@
       ]
     },
     {
-      "duration": 8820,
+      "duration": 23100,
       "script": {
         "hi": "आलू कचालू बेटा कहाँ गए थे?",
         "en": "Aloo kachaloo beta kahaan gaye the? — Little Potato, where had you gone?",
@@ -47,7 +42,7 @@
       ]
     },
     {
-      "duration": 10000,
+      "duration": 20700,
       "script": {
         "hi": "बैंगन की टोकरी में सो रहे थे।",
         "en": "Baingan ki tokri mein so rahe the — I was asleep in the basket of brinjals.",
@@ -60,7 +55,7 @@
       ]
     },
     {
-      "duration": 10500,
+      "duration": 22100,
       "script": {
         "hi": "बैंगन ने लात मारी, रो रहे थे।",
         "en": "Baingan ne laat maari, ro rahe the — A brinjal kicked me, and I was crying.",
@@ -73,7 +68,7 @@
       ]
     },
     {
-      "duration": 9500,
+      "duration": 21700,
       "script": {
         "hi": "मम्मी ने प्यार किया, हँस रहे थे।",
         "en": "Mummy ne pyaar kiya, hans rahe the — Mummy gave me a hug, and I was laughing!",
@@ -86,7 +81,7 @@
       ]
     },
     {
-      "duration": 25320,
+      "duration": 45000,
       "script": {
         "hi": "अब सब मिलकर बोलो! आलू कचालू बेटा कहाँ गए थे? बैंगन की टोकरी में सो रहे थे। बैंगन ने लात मारी, रो रहे थे। मम्मी ने प्यार किया, हँस रहे थे।",
         "en": "Now let's say it all together! Aloo kachaloo beta kahaan gaye the? Baingan ki tokri mein so rahe the. Baingan ne laat maari, ro rahe the. Mummy ne pyaar kiya, hans rahe the.",
@@ -99,7 +94,7 @@
       ]
     },
     {
-      "duration": 8200,
+      "duration": 13200,
       "script": {
         "hi": "शाबाश बच्चो! टाटा, आलू कचालू!",
         "en": "Well done, kids! Bye-bye, Little Potato!",
