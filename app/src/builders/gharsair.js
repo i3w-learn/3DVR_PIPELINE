@@ -48,6 +48,8 @@ const SPOT = { x: -1.06, z: -2.2, face: 0.62 };
 const TENT = { a: 0.2, b: 1.24, z: -3.0, turnA: 0.5, turnB: 0.22 };
 /** The igloo stands further back: its way in comes out a long way to the front. */
 const ICE = -3.2;
+/** The flats stand bigger than they are made, and further back, so that the families in them are seen. */
+const BIG = { flats: 1.3 }, BACK = { igloo: ICE, flats: -3.2 };
 const KID = 1.12;
 const UP = 0.6;
 
@@ -166,10 +168,8 @@ AFRAME.registerComponent('gharsair', {
     this.placeA = patch('#a6d37c', '#6fae4c', TENT.a);
     this.placeB = patch('#f0b96c', '#c98a3c', TENT.b);
 
-    // The low steps the small houses stand on, on the first and the last step.
+    // The step the small houses stand on, on the first and the last step.
     const tier = (w, tall, deep) => { const r = deep / 2, s = new THREE.Shape(); s.absarc(w / 2 - r, 0, r, -Math.PI / 2, Math.PI / 2, false); s.absarc(-w / 2 + r, 0, r, Math.PI / 2, Math.PI * 1.5, false); const g = new THREE.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false, curveSegments: 16 }); g.rotateX(-Math.PI / 2); const m = mesh([{ geometry: g, color: '#fbe0b0', shade: [0.86, 1] }], this.shared); m.userData.tall = tall; root.add(m); return m; };
-    this.back = tier(4.7, 0.5, 0.86);
-    this.back.position.set(0, FLOOR, -3.62);
     this.shelf = tier(3.15, 0.86, 0.72);
     this.shelf.position.set(HERE.x - 0.2, FLOOR, -3.5);
 
@@ -195,7 +195,7 @@ AFRAME.registerComponent('gharsair', {
     const t = stepSeconds(), clock = n * 5.3 + t;
     this.words = WORDS[language()][act];
     for (const name of ORDER) this.houses[name].group.visible = false;
-    for (const thing of [this.water, this.snow, this.flakes, this.lawn, this.placeA, this.placeB, this.back, this.shelf, this.bundle]) thing.visible = false;
+    for (const thing of [this.water, this.snow, this.flakes, this.lawn, this.placeA, this.placeB, this.shelf, this.bundle]) thing.visible = false;
     rest(this.kid); rest(this.man);
     this.man.group.visible = false;
     for (const one of [...this.kid.thumbs, ...this.kid.fingers, ...this.man.fingers]) one.visible = false;
@@ -257,12 +257,12 @@ AFRAME.registerComponent('gharsair', {
     if (before && before !== 'hello' && out < 1) {
       this.houses[before].whole(this.clock);
       const x0 = before === 'tent' ? TENT.b : HERE.x;
-      this.put(before, mix(x0, x0 - 1.1, out), mix(before === 'igloo' ? ICE : HERE.z, -3.7, out), 1 - out, FLOOR, before === 'tent' ? TENT.turnB : 0);
+      this.put(before, mix(x0, x0 - 1.1, out), mix(BACK[before] ?? HERE.z, -3.7, out), (BIG[before] ?? 1) * (1 - out), FLOOR, before === 'tent' ? TENT.turnB : 0);
     }
     this.houses[act].whole(this.clock);
     this.ground(act, k);
     const x1 = act === 'tent' ? TENT.a : HERE.x;
-    this.put(act, mix(x1 + 0.8, x1, k), mix(-3.5, act === 'igloo' ? ICE : HERE.z, k), t < 0.12 ? 0 : 0.12 + 0.88 * k);
+    this.put(act, mix(x1 + 0.8, x1, k), mix(-3.5, BACK[act] ?? HERE.z, k), t < 0.12 ? 0 : (BIG[act] ?? 1) * (0.12 + 0.88 * k));
     // He walks to it.
     this.kidAt(SPOT.x, SPOT.z, mix(1.25, SPOT.face, smooth((t - 0.6) / 0.4)));
     stride(this.kid, t * 0.62, during(t, -0.1, 0.65, 0.25));
@@ -315,8 +315,9 @@ AFRAME.registerComponent('gharsair', {
 
   hello(t, w) {
     const kid = this.kid;
+    // He says hello at the left, clear of the place where the houses come, and goes up to them at "let us go".
     this.kidAt(0, -2.1, 0, FLOOR - 0.95 * (1 - smooth(t / 0.55)));
-    const going = this.along(kid, t, [[-0.35, -1.7, -3.95], [1.35, 0, -2.1], [w.go + 0.1, 0, -2.1], [w.go + 2.0, SPOT.x, SPOT.z]], t > w.go + 1 ? SPOT.face * smooth((t - w.go - 1.6) / 0.5) : 0, 0.75);
+    const going = this.along(kid, t, [[-0.35, -1.75, -3.95], [1.35, -1.36, -2.55], [w.go + 0.1, -1.36, -2.55], [w.go + 1.3, SPOT.x, SPOT.z]], t > w.go + 0.6 ? SPOT.face * smooth((t - w.go - 1.0) / 0.5) : 0, 0.75);
     if (going < 0.5) breathe(kid, this.clock);
     look(kid, 'open', 'laugh');
     // A big wave with the hello, and "come along" as he sets off.
@@ -326,14 +327,16 @@ AFRAME.registerComponent('gharsair', {
     faceTo(kid, 0.9 * Math.sin((t - w.many) * 1.6), FLOOR + 0.9, -3.0, 0.0, 0);
     kid.head.rotation.y += 0.55 * Math.sin((t - w.many - 0.4) * 2.2) * shown;
     wave(kid, 0, t, smooth((t - w.go - 0.1) / 0.4));
-    // The eight peep up behind him, four to each side.
+    // The eight peep up beside him in two rows, the ones he will visit first above.
     const rise = smooth((t - w.many + 0.35) / 0.4);
-    this.back.visible = rise > 0.01;
-    this.back.scale.y = Math.max(0.01, 0.5 * rise);
+    this.shelf.visible = rise > 0.01;
+    this.shelf.scale.set(1.1, Math.max(0.01, 0.86 * rise), 1);
+    this.shelf.position.x = HERE.x - 0.12;
     ORDER.forEach((name, i) => {
-      const x = (i < 4 ? -2.12 + i * 0.53 : 0.53 + (i - 4) * 0.53), k = spring((t - w.many - 0.05 - i * 0.13) / 0.5);
+      const row = i < 4, x = row ? -0.44 + i * 0.8 : HERE.x - 1.1 + (i - 4) * 0.74, k = spring((t - w.many - 0.05 - i * 0.13) / 0.5);
+      const size = { boat: 0.41, igloo: 0.35, tent: 0.4, stilt: 0.39, tree: 0.33 }[name] ?? 0.47;
       this.houses[name].whole(this.clock);
-      this.put(name, x, -3.55, (name === 'boat' || name === 'igloo' || name === 'tree' ? 0.27 : 0.32) * Math.max(0, k), FLOOR + 0.5 * rise);
+      this.put(name, x, row ? -3.5 : -2.72, size * Math.max(0, k), FLOOR + (row ? 0.86 * rise : 0));
     });
   },
 
@@ -394,7 +397,7 @@ AFRAME.registerComponent('gharsair', {
   flats(t, w) {
     const h = this.houses.flats;
     // It rises floor on floor as it is named.
-    this.put('flats', HERE.x, HERE.z, t < 0.3 ? 0 : 1);
+    this.put('flats', HERE.x, BACK.flats, t < 0.3 ? 0 : BIG.flats);
     let top = 0;
     for (let i = 0; i < 4; i += 1) {
       h.floor(i, ramp(t, 0.35 + i * 0.3, 0.75 + i * 0.3));
@@ -406,7 +409,7 @@ AFRAME.registerComponent('gharsair', {
     }
     h.roof(ramp(t, 1.55, 1.9));
     breathe(this.kid, this.clock);
-    this.sees(t < w.above - 0.4 ? 0.3 + 1.4 * ramp(t, 0.4, 1.7) * (1 - ramp(t, w.families - 0.3, w.families)) : 0.3 + top * 0.45);
+    this.sees(BIG.flats * (t < w.above - 0.4 ? 0.3 + 1.4 * ramp(t, 0.4, 1.7) * (1 - ramp(t, w.families - 0.3, w.families)) : 0.3 + top * 0.45));
     // He counts them up with his hand, floor by floor.
     const p = during(t, w.above - 0.3, w.above + 1.7, 0.3);
     armTo(this.kid, 1, 0.3, 0.2 + 0.09 * top, 0.22, p);
@@ -585,7 +588,8 @@ AFRAME.registerComponent('gharsair', {
     if (t < 0.45) { h.whole(this.clock); this.put('tree', HERE.x, HERE.z, 1 - smooth(t / 0.4)); }
     const rise = smooth((t - 0.35) / 0.4);
     this.shelf.visible = rise > 0.01;
-    this.shelf.scale.y = Math.max(0.01, 0.86 * rise);
+    this.shelf.scale.set(1, Math.max(0.01, 0.86 * rise), 1);
+    this.shelf.position.x = HERE.x - 0.2;
     ORDER.forEach((name, i) => {
       const row = i < 4 ? 1 : 0, x = HERE.x - 1.1 + (i % 4) * 0.74, k = spring((t - 0.45 - i * 0.05) / 0.45);
       if (name === 'tree' && t < 0.45) return;

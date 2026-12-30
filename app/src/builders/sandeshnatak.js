@@ -66,6 +66,8 @@ const HOME = { x: 7.15, z: -7.1, turn: -0.62 };
 const FAR = { x: 5.55, z: -6.2, turn: -0.62 };
 /** The road, from beside the post box to Nani's door. */
 const ROAD = [[1.34, 0.45, -2.35], [1.8, 0.45, -2.48], [2.55, 0.5, -2.95], [3.7, 0.72, -4.15], [4.05, 1.02, -5.15], [4.85, 1.42, -6.0], [5.4, 1.5, -6.5]];
+/** Where Nani comes to meet the postman, left of the road and nearer; and how much of the road he rides to her. */
+const MEET = { x: 3.98, y: 0.86, z: -5.3, turn: -0.5 }, RIDE = 0.49;
 const PAGE = new THREE.Color('#d5e8f7');
 
 const FOLK = {
@@ -223,17 +225,25 @@ function hindiWord(text, tall, color) {
 
 /* ---------------------------------------------------------- the play -- */
 
-/** The seven things, in the order the voice names them: how big each is in the row (its scale), and what lifts its middle to the floor. */
+/**
+ * The seven things, in the order the voice names them: how big each is in its row (its scale), and
+ * what lifts its middle to the floor. They stand in two rows and are read like a page: the first
+ * three on the step at the back, the other four in front of them on the stand.
+ */
 const ROW = [
-  { key: 'letter', size: 0.52, lift: 0.165, color: INK.letter },
-  { key: 'telephone', size: 0.4, lift: 0.03, color: INK.telephone },
-  { key: 'mobile', size: 0.42, lift: 0.21, color: INK.mobile },
-  { key: 'radio', size: 0.285, lift: 0, color: INK.radio },
-  { key: 'television', size: 0.245, lift: 0, color: INK.television },
-  { key: 'newspaper', size: 0.33, lift: 0.17, color: INK.newspaper },
-  { key: 'farComputer', size: 0.32, lift: 0, color: INK.computer },
+  { key: 'letter', x: -0.86, back: true, size: 0.98, lift: 0.31, color: INK.letter },
+  { key: 'telephone', x: 0, back: true, size: 0.65, lift: 0.03, color: INK.telephone },
+  { key: 'mobile', x: 0.74, back: true, size: 0.74, lift: 0.37, color: INK.mobile },
+  { key: 'radio', x: -1.06, size: 0.4, lift: 0, color: INK.radio },
+  { key: 'television', x: -0.36, size: 0.345, lift: 0, color: INK.television },
+  { key: 'newspaper', x: 0.36, size: 0.465, lift: 0.262, color: INK.newspaper },
+  { key: 'farComputer', x: 1.06, size: 0.45, lift: 0, color: INK.computer },
 ];
-const ROW_AT = { z: -2.14, gap: 0.51 };
+const ROW_AT = { z: -2.14, backZ: -2.88, backY: FLOOR + STEP + 0.12 };
+/** Two more steps of the stand, only there with the two rows: a low one under the back row, so that the front row hides none of it, and a high one for whoever stands behind. */
+const TIER = { z: -3.34, x: 1.35, r: 0.3, y: FLOOR + STEP + 0.33, child: 0.15 };
+/** How much a thing of the rows grows as it is named: the telephone less, for the child's face is just above it. */
+const GROWS = { telephone: 0.15 };
 
 const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), D = new THREE.Vector3();
 
@@ -266,14 +276,23 @@ AFRAME.registerComponent('sandeshnatak', {
     ]));
 
     const t = this.things = {
-      sheet: writingSheet(), pencil: pencil(), letter: envelope(), box: postBox(), bike: bicycle(),
+      sheet: writingSheet(), pencil: pencil(), letter: envelope(), posted: envelope(0.86, 0.6, true), box: postBox(), bike: bicycle(),
       telephone: telephone(), receiver: receiver(), cord: curlyCord(), mobile: mobile(), radio: radio(), television: television(),
       newspaper: newspaper(), computer: computer(), drawing: drawing(), sun: sun(),
-      farReceiver: receiver(INK.telephone, 0.86), farMobile: mobile(), farComputer: computer({ desk: false }), farMail: envelope(),
+      farReceiver: receiver(INK.telephone, 0.86), farMobile: mobile(), bigMobile: mobile(), farComputer: computer({ desk: false }), farMail: envelope(),
+      tier: made([
+        { geometry: new THREE.CylinderGeometry(1, 1, ROW_AT.backY, 64), matrix: place(0, ROW_AT.backY / 2, STAND.backZ, { sx: 1.45, sz: 0.3 }), color: '#f2bf9a', shade: [0.95, 1.02] },
+        { geometry: new THREE.CylinderGeometry(1, 1, 0.04, 64), matrix: place(0, ROW_AT.backY - 0.015, STAND.backZ, { sx: 1.47, sz: 0.32 }), color: '#fff6e6' },
+        { geometry: new THREE.CylinderGeometry(1, 1, TIER.y, 64), matrix: place(0, TIER.y / 2, TIER.z, { sx: TIER.x, sz: TIER.r }), color: '#f2bf9a', shade: [0.95, 1.02] },
+        { geometry: new THREE.CylinderGeometry(1, 1, 0.04, 64), matrix: place(0, TIER.y - 0.015, TIER.z, { sx: TIER.x + 0.02, sz: TIER.r + 0.02 }), color: '#fff6e6' },
+        drum(0.3, 0.3, TIER.child, 0, TIER.y + TIER.child / 2, TIER.z + 0.02, '#fff6e6', { sz: 0.85 }, 40),
+      ]),
       plinth: made([drum(0.4, 0.42, 0.14, 0, 0.07, 0, '#5aa9e6', {}, 36)]),
       stool: made([drum(0.2, 0.2, 0.05, 0, 0.3, 0, '#e0904a'), ...[-1, 1].flatMap((x) => [-1, 1].map((z) => rod([x * 0.12, 0.28, z * 0.12], [x * 0.17, 0, z * 0.17], 0.022, '#b96f30', 8)))]),
       cushionA: made([ball(0.42, 0, 0.05, 0, '#f27a9a', { sy: 0.2, sz: 0.85 })]), cushionB: made([ball(0.34, 0, 0.05, 0, '#5aa9e6', { sy: 0.22, sz: 0.85 })]),
     };
+    // The round of light stands nearer than the far end of the road and is drawn over what is behind it: the letter is drawn after it, so it is seen whole all the way.
+    t.posted.children.forEach((part, i) => { part.material = part.material.clone(); part.material.transparent = true; part.renderOrder = i ? 1 : 2; part.userData.castShadow = false; part.castShadow = false; });
     this.notes = ['#d6336c', '#2563c9', '#1f8f4d', '#8a4fd0', '#d9620c', '#d6336c', '#2563c9', '#1f8f4d'].map((c, i) => note(c, i % 2 === 1));
     this.streak = light(softGlow(), '#ffffff', 0.8);
     root.add(...Object.values(t), ...this.notes, this.streak);
@@ -320,6 +339,7 @@ AFRAME.registerComponent('sandeshnatak', {
     this.glow.material.opacity = 0;
     this.disc.material.color.set('#fbfdff');
     this.things.newspaper.userData.open(1);
+    this.things.newspaper.userData.edge(false);
     this.things.television.userData.show(null, 0);
     this.things.computer.userData.show({});
     this.things.farComputer.userData.show({});
@@ -400,22 +420,23 @@ AFRAME.registerComponent('sandeshnatak', {
     return A;
   },
 
-  /** The seven in their row. `up(i)` is how far each has come up; `lit(i)` is how much it is the one being named. */
+  /** The seven in their two rows. `up(i)` is how far each has come up; `lit(i)` is how much it is the one being named. */
   row(up, lit) {
+    this.things.tier.visible = true;
     ROW.forEach((one, i) => {
       const k = up(i), l = lit(i);
       if (k <= 0.01) return;
-      const thing = this.things[one.key], size = one.size * k * (1 + 0.72 * l) * (1 - 0.06 * (1 - l));
-      const x = (i - 3) * ROW_AT.gap;
-      this.put(thing, x, FLOOR + one.lift * (size / one.size) + 0.07 * l, ROW_AT.z + 0.12 * l, size, -x * 0.12 * (1 - l));
+      const thing = this.things[one.key], size = one.size * k * (1 + (GROWS[one.key] ?? 0.32) * l);
+      const { x } = one, floor = one.back ? ROW_AT.backY : FLOOR, z = (one.back ? ROW_AT.backZ : ROW_AT.z) + 0.12 * l;
+      this.put(thing, x, floor + one.lift * (size / one.size) + (GROWS[one.key] ? 0.03 : 0.07) * l, z, size, -x * 0.12 * (1 - l));
       if (one.key === 'telephone') {
         A.copy(this.things.telephone.userData.rest).multiplyScalar(size);
         this.put(this.things.receiver, x, thing.position.y + A.y, thing.position.z + A.z, size);
       }
-      if (one.key === 'newspaper') thing.userData.open(0.86);
+      if (one.key === 'newspaper') { thing.userData.open(0.86); thing.userData.edge(true); }
       if (l > 0.02) {
-        this.glow.position.set(x, FLOOR + 0.3, ROW_AT.z - 0.4);
-        this.glow.scale.setScalar(1.05);
+        this.glow.position.set(x, floor + 0.35, z - 0.35);
+        this.glow.scale.setScalar(1.35);
         this.glow.material.opacity = Math.max(this.glow.material.opacity, 0.95 * l);
       }
     });
@@ -426,7 +447,7 @@ AFRAME.registerComponent('sandeshnatak', {
   /** "Hello kids! Today we will learn how we send news and talk to each other. These are the means of communication." */
   hello(t, T) {
     const back = T.means - 0.75;
-    const k = this.walk('child', t, [[0, 0, -2.05], [back, 0, -2.05], [back + 0.55, 0, STAND.backZ]], 0, { keep: 0, y: () => FLOOR + STEP * after(t, back + 0.15, 0.3) + hop(t, back, 0.16, 0.55) });
+    const k = this.walk('child', t, [[0, 0, -2.05], [back, 0, -2.05], [back + 0.55, 0, TIER.z + 0.04]], 0, { keep: 0, y: () => FLOOR + (TIER.y + TIER.child - FLOOR) * after(t, back + 0.1, 0.35) + hop(t, back, 0.16, 0.55) });
     const n = this.nani();
     wave(k, 0, t, during(t, 0.15, T.send - 0.2, 0.3));
     if (t < T.send) look(k, 'open', 'laugh');
@@ -435,10 +456,9 @@ AFRAME.registerComponent('sandeshnatak', {
     k.group.rotation.y += 0.25 * to;
     if (shows > 0) {
       k.group.updateWorldMatrix(true, true);
-      A.set(mix(0.12, mix(0.36, 0.0, low), shows), mix(0.42, mix(0.98, 0.5, low), shows), mix(-0.15, mix(0.24, 0.27, low), shows)).applyMatrix4(k.group.matrixWorld);
+      A.set(mix(0.12, mix(0.36, 0.44, low), shows), mix(0.42, mix(0.98, 0.84, low), shows), mix(-0.15, mix(0.24, 0.27, low), shows)).applyMatrix4(k.group.matrixWorld);
       this.put(this.things.drawing, A.x, A.y, A.z, mix(0.3, mix(0.92, 0.62, low), shows), k.group.rotation.y * 0.4, -0.05);
-      reachFor(k, 1, A.x + mix(0.0, 0.12, low), A.y - mix(0.22, 0.05, low), A.z + 0.02, shows);
-      reachFor(k, 0, A.x - 0.15, A.y - 0.05, A.z + 0.02, shows * low);
+      reachFor(k, 1, A.x, A.y - mix(0.22, 0.15, low), A.z + 0.02, shows);
     }
     faceTo(k, FAR.x, HILL.y + 1, FAR.z, to * 0.45, to);
     wave(n, 0, t, during(t, T.send + 0.5, T.means + 0.2, 0.3));
@@ -451,21 +471,24 @@ AFRAME.registerComponent('sandeshnatak', {
 
   /** "We write a letter and drop it in the post box. The postman takes it far away." */
   letter(t, T) {
-    const { sheet, pencil: pen, letter, box: post, bike } = this.things;
+    const { sheet, pencil: pen, posted: letter, box: post, bike } = this.things;
     const BOX = { x: 0.1, z: -2.2 }, SHEET = { x: -0.72, y: FLOOR + 0.55, z: -1.86 };
-    const fold = T.drop - 0.5, carry = T.drop - 0.02, drop = T.drop + 0.55, take = T.postman;
+    const fold = T.drop - 0.78, shut = T.drop - 0.3, carry = T.drop + 0.35, drop = T.drop + 0.8, take = T.postman;
     this.put(post, BOX.x, FLOOR, BOX.z);
     const slotY = FLOOR + post.userData.slot, front = BOX.z + post.userData.r;
+    // The letter is what this step teaches, so it is placed as the eye sees it: `u` across and `v` up from the
+    // middle of the picture, `deep` metres away, and `tall` its share of the height of the lens (90 degrees).
+    const seen = (v3, u, v, deep) => v3.set(u * deep, 1.25 + v * deep, -deep), sizeAt = (tall, deep) => (tall * 2 * deep) / 0.6;
 
-    // The child: beside the big sheet, then a run to the box; then she waves the postman off.
+    // The child: beside the big sheet, holds the letter up, runs to the box; then she waves the postman off.
     const c = this.walk('child', t, [[0, -1.36, -1.95], [carry, -1.36, -1.95], [carry + 0.45, -0.44, -1.93], [take + 9, -0.44, -1.93]], 0.25, { keep: 0.75, run: 0.5 });
 
     // Writing: the pencil goes over the sheet, and the flower and the lines are there behind it.
     const k = mix(0.3, 1, clamp01(t / (fold - 0.1)));
-    if (t < carry) {
+    if (t < shut) {
       const f = clamp01((t - fold) / 0.45);
       sheet.userData.write(k); sheet.userData.fold(f);
-      this.put(sheet, SHEET.x, SHEET.y + 0.0 * f, SHEET.z, 1, 0.08, -0.1);
+      this.put(sheet, SHEET.x, SHEET.y, SHEET.z, 1, 0.08, -0.1);
       const writes = 1 - after(t, fold - 0.12, 0.2);
       if (writes > 0.02) {
         sheet.userData.point(k, A); sheet.updateWorldMatrix(true, false); A.applyMatrix4(sheet.matrixWorld);
@@ -476,25 +499,31 @@ AFRAME.registerComponent('sandeshnatak', {
       } else reachFor(c, 1, SHEET.x - 0.3, SHEET.y, SHEET.z + 0.05);
       faceTo(c, SHEET.x, SHEET.y + 0.2, SHEET.z + 0.4, 0.5, 1);
     } else if (t < take + 0.05) {
-      // The envelope, flower on it: up to the slot, and in.
-      const m = smooth((t - carry) / 0.5), inn = smooth((t - drop) / 0.5);
-      const size = mix(0.86, 0.44, smooth(m * 1.7)) * mix(1, 0.96, inn);
-      const x = mix(SHEET.x, BOX.x, smooth(m * 1.35)), y = mix(SHEET.y, slotY, m) - 0.16 * Math.sin(m * Math.PI), z = mix(SHEET.z, front + 0.27, m) - 0.42 * inn;
-      if (inn < 0.99) this.put(letter, x, y, z, size, 0, -0.1 - 0.95 * smooth((t - drop + 0.3) / 0.3));
-      if (inn < 0.99) { reachFor(c, 1, x - size * 0.42, y - 0.02, Math.max(z, front + 0.04) + 0.03); c.group.position.y += 0.1 * m; c.body.rotation.z -= 0.12 * m; faceTo(c, x, y, z + 0.4, 0.4, 1); }
-      if (inn > 0.7) look(c, 'happy', 'laugh');
+      // The envelope, stamp and flower on it: held up big for all to see; then up to the slot, and in.
+      const up = smooth((t - shut) / 0.3), m = smooth((t - carry) / 0.45), inn = smooth((t - drop) / 0.42);
+      seen(B, -0.35, -0.02, 1.78);
+      A.set(SHEET.x, SHEET.y, SHEET.z).lerp(B, up);
+      const size = mix(mix(0.86, sizeAt(0.178, 1.78), up), 0.5, smooth(m * 1.15 - 0.15)) * mix(1, 0.88, inn);
+      const x = mix(A.x, BOX.x, smooth(m * 1.2)), y = mix(A.y, slotY, m) - 0.05 * Math.sin(m * Math.PI), z = mix(A.z, front + 0.27, m) - 0.42 * inn;
+      if (inn < 0.99) {
+        this.put(letter, x, y, z, size, 0, -0.06 - 0.99 * smooth((t - drop + 0.3) / 0.3), 0.05 * Math.sin((t - shut) * 7) * (1 - m));
+        reachFor(c, 1, x - size * 0.42, y - 0.02, Math.max(z, front + 0.04) + 0.03);
+        c.group.position.y += 0.1 * m + hop(t, shut + 0.1, 0.07, 0.4); c.body.rotation.z -= 0.12 * m; faceTo(c, x, y, z + 0.4, 0.4 * Math.max(m, 0.4), 1);
+      }
+      if (m < 0.1 || inn > 0.7) look(c, m < 0.1 ? 'open' : 'happy', 'laugh');
     }
-    if (t > drop + 0.5) { post.position.y += hop(t, drop + 0.5, 0.05, 0.25); }
+    if (t > drop + 0.4) { post.position.y += hop(t, drop + 0.4, 0.05, 0.25); }
 
-    // The postman: down the road, stops at the box, takes the letter out of its little door, turns, and rides all the way up to Nani.
+    // The postman: down the road, stops at the box, takes the letter out of its little door, turns, and rides away up the road with the letter held up beside him.
     const p = this.people.postman, L = this.long;
-    const comes = take - 0.95, leaves = take + 1.25, there = 8.0;
+    const comes = take - 0.95, leaves = take + 1.25, there = 7.5;
     const inWay = 1 - smooth((t - comes) / 0.95), outWay = clamp01((t - leaves) / (there - leaves));
-    const s = t < leaves ? inWay * 2.3 : (0.75 * outWay + 0.25 * smooth(outWay)) * L * 0.865;
+    const s = t < leaves ? inWay * 2.3 : (0.75 * outWay + 0.25 * smooth(outWay)) * L * RIDE;
+    const has = after(t, there, 0.45);
     if (t > comes) {
       const u = Math.min(1, s / L), turned = smooth((t - leaves + 0.6) / 0.6);
       this.road.getPointAt(u, A); this.road.getTangentAt(u, D);
-      const heading = Math.atan2(D.x, D.z), facing = veer(heading + Math.PI, heading, turned);
+      const heading = Math.atan2(D.x, D.z), facing = veer(heading + Math.PI, heading, turned), far = -A.z;
       const grow = 0.92 * pop(t, comes, 0.3);
       for (const thing of [bike, p.group]) { thing.visible = true; thing.position.copy(A); thing.rotation.set(0, facing, 0); thing.scale.setScalar(grow); }
       bike.userData.wheels.forEach((w) => { w.rotation.x = (t < leaves ? -s : s) / (BIKE.wheel * 0.92); });
@@ -513,32 +542,36 @@ AFRAME.registerComponent('sandeshnatak', {
       const bar = (i) => { A.set(i ? 0.25 : -0.25, BIKE.bar[0] + 0.03, BIKE.bar[1] - 0.08).applyMatrix4(p.group.matrixWorld); reachFor(p, i, A.x, A.y, A.z); };
       bar(0); bar(1);
       look(p, 'open', t > take - 0.2 && t < leaves + 0.6 ? 'laugh' : 'smile');
-      // Out of the little door, up to his hand, and into the basket.
+      // Out of the little door, up into his hand; and it stays as big to the eye all the way he goes.
       const open = during(t, take - 0.15, take + 0.75, 0.2);
       post.userData.door.rotation.y = -1.9 * open;
       if (t > take) {
-        const up = smooth((t - take) / 0.45), into = smooth((t - take - 0.6) / 0.35);
-        p.group.updateWorldMatrix(true, true);
-        B.set(0.02, 1.0, 0.56).applyMatrix4(p.group.matrixWorld); // in the basket, standing up out of it
-        C.set(BOX.x + 0.42, FLOOR + 1.0, BOX.z + 0.42);
-        A.set(BOX.x, FLOOR + 0.36, front + 0.02).lerp(C, up).lerp(B, into);
-        this.put(letter, A.x, A.y, A.z, mix(0.42, 0.62, up) * mix(1, 0.8, into) * mix(1, 0.92, outWay), mix(0, facing - Math.PI / 2, into * turned), 0);
-        if (into < 1) reachFor(p, 0, A.x + 0.2, A.y - 0.02, A.z - 0.02, during(t, take - 0.1, take + 1.0, 0.25));
+        const up = smooth((t - take) / 0.5), away = smooth(outWay * 2.2);
+        const deep = mix(1.95, far - 0.1, away), tall = mix(0.155, 0.135, outWay);
+        seen(C, mix(0.47, 0.5, away), mix(-0.03, 0.13, away) + 0.012 * Math.sin(t * 5) * away, deep);
+        A.set(BOX.x, FLOOR + 0.36, front + 0.02).lerp(C, up);
+        const size = mix(0.42, sizeAt(tall, deep), up);
+        this.put(letter, A.x, A.y, A.z, size, 0, -0.03, 0.05 * Math.sin(t * 5) * up);
+        reachFor(p, 1, A.x + size * 0.4, A.y - size * 0.1, A.z - 0.03, during(t, take - 0.1, there + 0.45, 0.25));
       }
       p.head.rotation.y += (turned < 0.5 ? 0.75 : -0.7) * (1 - outWay);
+      wave(p, 0, t, after(t, there + 0.45, 0.3));
     }
     if (t > take + 0.7) { wave(c, 0, t, after(t, take + 1.25, 0.3)); faceTo(c, 2, 1.2, -2.6, 0.45, 1); look(c, 'open', 'laugh'); }
 
-    // Nani hears the bell and comes to her door: at the end she has the letter in her hands.
-    const n = this.nani(), has = after(t, there, 0.4);
-    wave(n, 0, t, during(t, leaves + 1.2, there, 0.3));
-    look(n, t > leaves + 1.2 ? 'happy' : 'open', t > leaves + 1.2 ? 'laugh' : 'smile');
+    // Nani hears the bell and comes out to the side of the road; there the letter is put in her hands, and she holds it up beside her.
+    const go = leaves + 0.5, way = clamp01((t - go) / (there - 0.1 - go));
+    const n = this.walk('nani', t, [[0, FAR.x, FAR.z], [go, FAR.x, FAR.z], [there - 0.1, MEET.x, MEET.z]], mix(FAR.turn, MEET.turn, smooth(way)), { keep: 0.8, y: () => mix(HILL.y, MEET.y, way) });
+    pale(n, mix(1, 0.55, way), PAGE);
+    wave(n, 0, t, during(t, leaves + 0.4, there - 0.2, 0.3));
+    look(n, t > leaves + 0.4 ? 'happy' : 'open', t > leaves + 0.4 ? 'laugh' : 'smile');
     if (has > 0) {
-      n.group.updateWorldMatrix(true, true);
-      A.copy(letter.position); B.set(-0.02, 1.0, 0.36).applyMatrix4(n.group.matrixWorld);
+      const deep = -MEET.z - 0.22;
+      A.copy(letter.position); seen(B, 0.48, 0.06, deep);
       A.lerp(B, has);
-      this.put(letter, A.x, A.y + hop(t, there, 0.25, 0.4), A.z, mix(letter.scale.x, 0.72, has), FAR.turn);
-      reachFor(n, 0, A.x - 0.2, A.y, A.z, has); reachFor(n, 1, A.x + 0.2, A.y, A.z, has);
+      const size = mix(letter.scale.x, sizeAt(0.13, deep), has);
+      this.put(letter, A.x, A.y + hop(t, there, 0.2, 0.45), A.z, size, 0, -0.03, 0.04 * Math.sin(t * 4));
+      reachFor(n, 0, A.x + size * 0.41, A.y - 0.05, A.z + 0.03, has); reachFor(n, 1, A.x + size * 0.43, A.y - 0.3, A.z + 0.03, has);
     }
   },
 
@@ -585,10 +618,11 @@ AFRAME.registerComponent('sandeshnatak', {
 
   /** "A mobile phone goes everywhere with us. We can talk while we walk." */
   mobile(t, T) {
-    const { mobile: phone, farMobile } = this.things;
+    const { mobile: phone, farMobile, bigMobile } = this.things;
     const w = T.walk, g = T.every;
-    const places = [[0, 0.0, -1.82], [g, 0.0, -1.82], [Math.min(g + 1.15, w - 0.1), -1.25, -1.98], [w, -1.25, -1.98], [w + 2.7, 1.1, -1.98], [w + 2.95, 1.1, -1.98], [w + 4.0, 0.1, -1.86]];
-    const c = this.walk('child', t, places, 0, { keep: 0.5 });
+    const places = [[0, 0.0, -1.82], [g, 0.0, -1.82], [Math.min(g + 1.15, w - 0.1), -1.25, -1.98], [w, -1.25, -1.98], [w + 2.7, 1.1, -1.98], [w + 2.95, 1.1, -1.98], [w + 4.0, 0.36, -1.86]];
+    // At the end she stands turned a little to Nani, so the phone at her ear is seen from its back and not from its edge.
+    const c = this.walk('child', t, places, 0.6 * after(t, w + 3.7, 0.5), { keep: 0.5 });
     // Out of her pocket, and held up big; carried high to the end of the stand; then to her ear.
     const out = smooth((t - 0.15) / 0.5), small = after(t, g - 0.15, 0.5), ear = after(t, w - 0.35, 0.4);
     c.group.updateWorldMatrix(true, true);
@@ -610,6 +644,10 @@ AFRAME.registerComponent('sandeshnatak', {
       if (Math.floor((t - w) / 1.2) % 3 === 1) look(c, 'happy', 'laugh');
       c.head.rotation.y -= 0.3 * Math.sin(f);
     } else look(c, 'open', 'laugh');
+
+    // As she walks away from it, the same phone stands up behind her, as tall as a door, its screen to the class.
+    const tall = 1.64 * pop(t, w + 1.05, 0.5);
+    this.put(bigMobile, -1.06, FLOOR + 0.02 + tall / 2, -2.2, tall, 0.12);
 
     // Nani, far away, talks on hers.
     const n = this.nani(), up = smooth((t - w + 0.2) / 0.45);
@@ -696,7 +734,7 @@ AFRAME.registerComponent('sandeshnatak', {
     const { newspaper: paper, sun: morning, stool } = this.things;
     // The sun comes up in the corner, and the round of light turns to morning.
     const up = smooth((t - T.sun + 0.1) / 1.3);
-    this.put(morning, -3.55, mix(1.1, 2.72, up) + 0.03 * Math.sin(t * 1.5) * up, -3.9, 0.95 * smooth(up * 2.2) * (1 + 0.02 * Math.sin(t * 3)));
+    this.put(morning, -3.03, mix(1.1, 2.72, up) + 0.03 * Math.sin(t * 1.5) * up, -3.9, 0.95 * smooth(up * 2.2) * (1 + 0.02 * Math.sin(t * 3)));
     morning.userData.ring.rotation.z = t * 0.25;
     this.disc.material.color.set('#fbfdff').lerp(D_WARM, up);
 
@@ -711,10 +749,10 @@ AFRAME.registerComponent('sandeshnatak', {
     paper.userData.open(open);
     const turn = Math.sin(t * 1.3) * 0.012 * open;
     this.put(paper, G.x - paper.userData.W * 0.5 * (1 - open), G.y + 0.012 * Math.sin(t * 1.7), G.z, 1.0, 0, -0.06, turn);
-    const wide = 0.72 * open + 0.36 * (1 - open);
-    reachFor(g, 0, G.x - wide, G.y + 0.2, G.z - 0.03); 
+    // Her hands hold it by its top edge: its sides are further off than her arms are long.
+    reachFor(g, 0, G.x - mix(0.34, 0.46, open), G.y + 0.51, G.z - 0.07);
     const puts = during(t, T.glasses - 0.25, T.glasses + 0.55, 0.22);
-    reachFor(g, 1, G.x + wide, G.y + 0.2, G.z - 0.03, 1 - puts);
+    reachFor(g, 1, G.x + mix(0.34, 0.26, open), G.y + 0.51, G.z - 0.05, 1 - puts);
     if (puts > 0) armTo(g, 1, g.R * 0.86, g.torso + g.R * 1.0 + (1 - down) * g.R * 0.5, g.R * 0.92, puts);
     // Reading: her eyes go along the lines, and she nods at what she finds.
     const reads = after(t, T.paper + 0.2, 0.3);
@@ -766,6 +804,8 @@ AFRAME.registerComponent('sandeshnatak', {
       if (fly > 0) { const l = Math.max(0, k - 0.22); this.streak.visible = true; on(l, this.streak.position); this.streak.scale.set(1.3, 0.3, 1); this.streak.material.opacity = 0.85; }
     }
     const here = t >= lands;
+    // On her own screen the letter is seen again, small and on its way: it is sent.
+    if (here) pc.userData.show({ gone: true, sent: pop(t, lands, 0.4) });
     farComputer.userData.show({ gone: !here, pop: here ? pop(t, lands, 0.4) : 0 });
     if (here) {
       const k = pop(t, lands, 0.45);
@@ -782,8 +822,8 @@ AFRAME.registerComponent('sandeshnatak', {
     const f = T.face, pic = this.things.drawing;
     const hug = during(t, f + 1.45, f + 2.75, 0.35), give = after(t, f + 3.05, 0.55);
     // Nani herself, down the road and onto the stand; the child runs to her.
-    const n = this.walk('nani', t, [[0, 3.1, -3.15], [f - 1.0, 0.62, -2.05]], -0.62, { keep: 0.85, y: (x) => FLOOR + Math.max(0, (x - 1.75) * 0.13) });
-    const c = this.walk('child', t, [[0, -0.72, -1.95], [f - 0.95, -0.72, -1.95], [f - 0.05, -0.02, -1.95], [f + 1.3, -0.02, -1.95], [f + 1.6, 0.2, -1.86], [f + 2.5, 0.2, -1.86], [f + 2.85, -0.02, -1.93]], 0.5, { run: 1, keep: 0.75 });
+    const n = this.walk('nani', t, [[0, 3.1, -3.15], [f - 1.0, 0.7, -2.05]], -0.62, { keep: 0.85, y: (x) => FLOOR + Math.max(0, (x - 1.75) * 0.13) });
+    const c = this.walk('child', t, [[0, -0.72, -1.95], [f - 0.95, -0.72, -1.95], [f - 0.05, -0.02, -1.95], [f + 1.3, -0.02, -1.95], [f + 1.6, 0.06, -1.86], [f + 2.5, 0.06, -1.86], [f + 2.85, -0.02, -1.93]], 0.5, { run: 1, keep: 0.75 });
     const g = this.walk('grandma', t, [[0, -1.75, -2.35], [f + 1.2, -1.75, -2.35], [f + 2.5, -0.82, -2.2]], 0.42, { keep: 0.8 });
     g.group.visible = true;
     g.group.position.x = Math.max(-1.62, g.group.position.x);
@@ -823,7 +863,7 @@ AFRAME.registerComponent('sandeshnatak', {
 
   /** "Letter, telephone, mobile, radio, television, newspaper and computer. These are the means of communication!" */
   bye(t, T) {
-    const all = [['grandma', -0.8, 0.08], ['child', 0, 0], ['nani', 0.8, -0.08]].map(([name, x, turn]) => this.stand(name, x, STAND.backZ + 0.02, turn, FLOOR + STEP));
+    const all = [['grandma', -1.0, 0.08], ['child', 0, 0], ['nani', 1.0, -0.08]].map(([name, x, turn]) => this.stand(name, x, TIER.z + 0.04, turn, TIER.y + (name === 'child' ? TIER.child : 0)));
     let now = -1;
     T.names.forEach((from, i) => { if (t >= from - 0.12) now = i; });
     const lit = (i) => { const from = T.names[i] - 0.12, to = Math.min(T.names[i + 1] ?? T.means, from + 1.3); return after(t, from, 0.16) * (1 - after(t, to - 0.08, 0.2)); };
@@ -832,7 +872,7 @@ AFRAME.registerComponent('sandeshnatak', {
     this.things.television.userData.show('cartoon', t);
     const bye = after(t, T.means - 0.1, 0.35);
     all.forEach((who, j) => {
-      if (now >= 0 && bye < 1) { const x = (now - 3) * ROW_AT.gap; faceTo(who, x * 1.6, 0.9, -1.0, 0.45 * (1 - bye), 1 - bye); }
+      if (now >= 0 && bye < 1) { const { x } = ROW[now]; faceTo(who, x * 1.6, 0.9, -1.0, 0.45 * (1 - bye), 1 - bye); }
       wave(who, j === 2 ? 1 : j === 0 ? 0 : 1, t + j * 0.3, bye);
       if (bye > 0.5) look(who, (t + j) % 2.6 < 1.3 ? 'happy' : 'open', 'laugh');
       who.hips.position.y += 0.03 * Math.abs(Math.sin(t * 5 + j)) * bye;

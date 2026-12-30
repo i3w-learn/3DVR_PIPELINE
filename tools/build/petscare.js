@@ -20,7 +20,7 @@
  *    7 FOOD     she pours the dog's food and he eats; a pinch for the fish
  *    8 WATER    she fills the cat's dish from a jug and the cat laps
  *    9 CLEAN    the fish bowl is cloudy and green; she wipes it, pours in
- *               fresh water, and it is clear; the fish leaps
+ *               fresh water, and it is clear; the fish looks out
  *   10 WALK     outside, the dog on his lead trots round the flower bed
  *   11 GENTLE   she sits by the cat and strokes it slowly; its eyes close
  *   12 VET      the dog is poorly; the vet listens to his chest and puts a
@@ -63,10 +63,10 @@ const STAND = { x: 0, y: 0.5, z: -2.25, wide: 1.6, deep: 1.0 };
 /**
  * A name: solid letters that stand still, and the Hindi on a pale card under
  * them with a clear gap. Its foot is 1.92 m up over the middle of the stand,
- * so the top of the letters is 25 degrees above the child's eyes, over the
+ * so the top of the letters is 26 degrees above the child's eyes, over the
  * roof of the house of light, and nothing on the stand reaches it.
  */
-const NAME = { letters: 0.26, card: 0.23, gap: 0.07, foot: 1.92, z: STAND.z - 0.42, widest: 2.35, color: '#2b4fa8' };
+const NAME = { letters: 0.26, card: 0.345, gap: 0.05, foot: 1.92, z: STAND.z - 0.42, widest: 2.35, color: '#2b4fa8' };
 const CARD = '#fffdf3';
 
 /** How wide a word is for each metre its letters are tall. */

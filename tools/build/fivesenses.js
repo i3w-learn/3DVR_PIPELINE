@@ -21,8 +21,8 @@
  *   tongue  out comes the tongue, and wags; a piece of the mango comes up and
  *           lands on it, in they go, a chew, and the tongue licks the lips;
  *   skin    the cheeks are lit; the teddy hops up from the stool and is held
- *           against the cheek, the child tips its head onto it, and little
- *           hearts rise.
+ *           against the cheek, the child puts both arms round it and strokes
+ *           its tummy, tips its head onto it, and little hearts rise.
  * "Hello kids!" first, under FIVE SENSES; and the last step sets the five
  * things round the child on five round plates, each lighting with its part
  * as it is said.
@@ -71,20 +71,28 @@ const PAGE = '#ffeccd';
 const EYE = { x: 0, y: 1.25, z: 0.2 };
 
 /**
- * The child: where it stands, and how big it is drawn. Half as big again as
- * the model, and a step and a bit away, it is a head and shoulders above the
- * caption bar, its eyes a little above the watching child's own: a bigger
- * friend. It stands a little way into the floor, which the bar hides.
+ * The child: where it stands, and how big it is drawn. Twice the model, and a
+ * step and a bit away: the lesson is about parts of a FACE, and through the
+ * lens of a headset a smaller one leaves a nose a few dots high. The middle of
+ * the face is level with the watching child's own. It stands well into the
+ * floor, so it is seen from the knees up and no shoe is cut by the lens.
  */
-const KID = { model: 'realkid', at: [0, -0.103, -1.0], scale: 1.55 };
+const FACE = 1.245;
+const drawn = (scale, x = 0, face = FACE) => ({ at: [x, round(face - 0.87 * scale), -1.0], scale });
+const KID = { model: 'realkid', ...drawn(2.05) };
 /**
- * The two steps that are not like the others. On the first the lesson's name
- * hangs over the head, so the child stands a little lower; on the last the
- * five things stand round the head, so the child is drawn smaller.
+ * The steps that are not like the others. On the first the lesson's name
+ * hangs over the head, so the child stands a little lower; for the nose, the
+ * smallest part, it is nearer still; for the tongue it moves over for a long
+ * name; on the last the five things stand round
+ * the head, so the child is drawn smaller.
  */
 const POSES = {
-  hello: { at: [0, -0.111, -1.0], scale: 1.4 },
-  all: { at: [0, -0.02, -1.0], scale: 1.25 },
+  hello: drawn(1.65, 0, 1.035),
+  nose: drawn(2.3, 0.03),
+  // A little to the side: TONGUE is the longest name, and it must not touch the hair.
+  tongue: drawn(2.05, 0.07),
+  all: drawn(1.45, 0, 0.99),
 };
 
 /**
@@ -108,7 +116,7 @@ const PARTS = {
  * of the child's own light is taken away while a part is lit (`dim`); and
  * how bright the light on the part is (`bright`), which puts that back.
  */
-const GLOW = { eyes: 0.105, ears: 0.075, hear: 0.075, nose: 0.085, lick: 0.1, skin: 0.09, color: '#fff0c8', bright: 0.055, dim: 0.38 };
+const GLOW = { eyes: 0.105, ears: 0.075, hear: 0.075, nose: 0.085, lick: 0.1, skin: 0.075, color: '#fff0c8', bright: 0.055, dim: 0.38 };
 /** Where the small stars twinkle about each part. */
 const TWINKLES = {
   eyes: [[-0.095, 0.94, 0.1], [0.095, 0.935, 0.1], [-0.088, 0.88, 0.1], [0.09, 0.885, 0.1], [0, 0.955, 0.14]],
@@ -283,7 +291,17 @@ function tongueThings() {
 
 /** The teddy: it sits on the stool, then hops up and is held against the child's cheek, and nuzzles. */
 const cheek = onKid(PARTS.skin[1]);
-const TEDDY = { scale: 1.3, sits: [STOOL.x, TOP, STOOL.z + 0.02], held: [round(cheek[0] + 0.27), round(cheek[1] - 0.37), round(cheek[2] + 0.02)] };
+const TEDDY = { scale: 1.5, sits: [STOOL.x, TOP, STOOL.z + 0.02], held: [round(cheek[0] + 0.24), round(cheek[1] - 0.35), cheek[2]] };
+/**
+ * Where the two hands go on the teddy, in the child's own metres (see `arms`
+ * in senseshow.js): the near arm goes round behind it, the other crosses the
+ * chest and its hand strokes the tummy.
+ */
+const HUG = {
+  from: 2.9, to: 3.7,
+  near: { hand: [0.275, 0.755, 0.05], elbow: [0.28, 0.45, 0] },
+  far: { hand: [0.105, 0.75, 0.215], elbow: [-0.1, 0.5, 0.14] },
+};
 function skinThings() {
   const { sits, held } = TEDDY;
   const rub = (dx, roll) => ({ at: [round(held[0] + dx), held[1], held[2]], yaw: -18, roll, stop: true });
@@ -309,10 +327,12 @@ function skinThings() {
  * The last step: the five things on five round plates in an arc round the
  * child's head, in the order they are said, left to right. The plates are
  * as far from one another as from the head, and none is more than a glance
- * away: the top one is 24 degrees up.
+ * away: the top one is 20 degrees up at its middle.
  */
-const ARC = { z: -1.04, size: 0.15 };
-const SLOTS = [[-0.737, 0.932], [-0.535, 1.423], [0, 1.649], [0.535, 1.423], [0.737, 0.932]];
+const ARC = { z: -1.04, size: 0.215 };
+/** How much bigger the things are than they were on plates of 0.15. */
+const GROWN = ARC.size / 0.15;
+const SLOTS = [[-0.76, 0.93], [-0.56, 1.44], [0, 1.7], [0.56, 1.44], [0.76, 0.93]];
 /** Soft, and none like the thing on it: the orange butterfly on sky, the brown bird on lilac, the red rose on mint, the yellow mango on pink, the brown teddy on butter. */
 const PLATE_COLOURS = ['#bfe3ff', '#e2d2ff', '#c9f0d8', '#ffd0dd', '#ffe49c'];
 /** When each part is said in the last step, in seconds: found from the pauses in the four voices. */
@@ -320,6 +340,7 @@ const TURNS = [0.35, 1.15, 1.9, 2.7, 3.5];
 function allThings() {
   const front = ARC.z + 0.07;
   const [eyes, ears, nose, tongue, skin] = SLOTS;
+  const grown = (v) => { const k = round(v * GROWN); return at(k, k, k); };
   /** A little hop as its part is said. */
   const hops = (i, place, more = {}) => ({
     path: [
@@ -331,20 +352,20 @@ function allThings() {
   });
   // Each is set by eye in the middle of its plate: a model's own middle is not always where it stands.
   // None throws a shadow: there is nothing behind a plate for one to fall on.
-  const fly = [round(eyes[0] + 0.12), round(eyes[1] + 0.02), front];
-  const bird = [ears[0], round(ears[1] - 0.085), front];
-  const flower = [round(nose[0] + 0.005), round(nose[1] - 0.14), front];
-  const fruit = [round(tongue[0] - 0.012), round(tongue[1] - 0.058), front];
-  const bear = [round(skin[0] - 0.035), round(skin[1] - 0.072), front];
+  const fly = [round(eyes[0] + 0.08 * GROWN), round(eyes[1] + 0.02 * GROWN), front];
+  const bird = [ears[0], round(ears[1] - 0.085 * GROWN), front];
+  const flower = [round(nose[0] + 0.005 * GROWN), round(nose[1] - 0.165 * GROWN), front];
+  const fruit = [round(tongue[0] - 0.012 * GROWN), round(tongue[1] - 0.058 * GROWN), front];
+  const bear = [round(skin[0] - 0.035 * GROWN), round(skin[1] - 0.072 * GROWN), front];
   return [
     {
-      id: 'butterflyAll', castShadow: false, model: need('realbutterfly2'), scale: '0.92 0.92 0.92', contact: false, position: at(...fly),
+      id: 'butterflyAll', castShadow: false, model: need('realbutterfly2'), scale: grown(0.92), contact: false, position: at(...fly),
       perform: { moves: { fly: { clip: 'metarig|2', speed: 0.9 } }, play: [{ t: 0, move: 'fly' }], path: [{ t: 0, at: fly, yaw: 0, pitch: 60, stop: true }, { t: 9, at: fly, yaw: 0, pitch: 60, stop: true }], bob: { high: 0.012, every: 1.1 } },
     },
-    { id: 'sparrowAll', castShadow: false, model: need('realsparrow2'), scale: '1.05 1.05 1.05', contact: false, position: at(...bird), rotation: '0 -30 0', perform: hops(1, bird, { yaw: -30 }) },
-    { id: 'roseAll', castShadow: false, model: need('realrose'), scale: '0.52 0.52 0.52', contact: false, position: at(...flower), rotation: '0 20 0', perform: hops(2, flower, { yaw: 20 }) },
-    { id: 'mangoAll', castShadow: false, model: need('realmango'), scale: '1.7 1.7 1.7', contact: false, position: at(...fruit), rotation: '0 -30 0', perform: hops(3, fruit, { yaw: -30 }) },
-    { id: 'teddyAll', castShadow: false, model: need('realteddy'), scale: '0.68 0.68 0.68', contact: false, position: at(...bear), rotation: '0 -10 0', perform: hops(4, bear, { yaw: -10 }) },
+    { id: 'sparrowAll', castShadow: false, model: need('realsparrow2'), scale: grown(1.05), contact: false, position: at(...bird), rotation: '0 -30 0', perform: hops(1, bird, { yaw: -30 }) },
+    { id: 'roseAll', castShadow: false, model: need('realrose'), scale: grown(0.52), contact: false, position: at(...flower), rotation: '0 20 0', perform: hops(2, flower, { yaw: 20 }) },
+    { id: 'mangoAll', castShadow: false, model: need('realmango'), scale: grown(1.7), contact: false, position: at(...fruit), rotation: '0 -30 0', perform: hops(3, fruit, { yaw: -30 }) },
+    { id: 'teddyAll', castShadow: false, model: need('realteddy'), scale: grown(0.68), contact: false, position: at(...bear), rotation: '0 -10 0', perform: hops(4, bear, { yaw: -10 }) },
   ];
 }
 
@@ -376,9 +397,10 @@ const plan = {
     ears: { id: 'sparrow', add: [-0.19, 0.22, 0.08] },
     nose: [round(ROSE.x - 0.05), ROSE.bloom, round(ROSE.z + 0.06)],
   },
-  slice: { from: [MANGO.x, round(TOP + 0.2), MANGO.z], size: 0.04 },
-  yum: 0.25,
-  hearts: [round(cheek[0] + 0.14), round(cheek[1] + 0.2), round(cheek[2] + 0.04)],
+  slice: { from: [MANGO.x, round(TOP + 0.2), MANGO.z], size: 0.053 },
+  yum: 0.33,
+  hug: HUG,
+  hearts: [round(cheek[0] + 0.27), round(cheek[1] + 0.2), round(cheek[2] + 0.04)],
   plates: SLOTS.map(([x, y], i) => ({ at: [x, y, ARC.z], color: PLATE_COLOURS[i], size: ARC.size })),
   turns: TURNS,
 };
@@ -424,7 +446,7 @@ const lesson = {
     'EARS: the ears are lit; the sparrow on its perch sings once the voice has said "Listen", the child turns an ear to it, and notes go from the bird into the ear. ' +
     'NOSE: the nose is lit; the child leans to the rose in its vase and waves of scent go to the nose. ' +
     'TONGUE: the tongue comes out and wags; a piece comes up from the mango and lands on it, in they go, a chew, and the tongue licks the lips. ' +
-    'SKIN: the cheeks are lit; the teddy hops up and is held against the cheek, the child tips its head onto it, and hearts rise. ' +
+    'SKIN: the cheeks are lit; the teddy hops up and is held against the cheek, the child puts both arms round it, strokes it and tips its head onto it, and hearts rise. ' +
     'Nothing is drawn round a part (no ring, no arrow): it is lit, the rest of the child is dimmed a little, and small stars twinkle about it. ' +
     'The name of the part stands on the left, level with the face, with its Hindi under it in the same colour, straight on the page. ' +
     'The last step sets the five things on five round plates in an arc round the child, and each plate swells and its part is lit as it is said. ' +

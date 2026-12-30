@@ -1040,6 +1040,8 @@ AFRAME.registerComponent('parivarlife', {
     const knelt = after(t, B.kneels, 0.6);
     kneel(m, knelt);
     reachFor(m, 1, S.sofa[0] - SO.wide / 2 + 0.05, floor + SO.seat + 0.17, S.sofa[1] + 0.06, knelt);
+    // Her other hand rests on her lap.
+    armTo(m, 0, -m.wide * 0.5, m.torso * 0.2, m.front + 0.13, knelt);
     const bp = b.group.position;
     const fond = after(t, B.sits[0] - 0.3, 0.3) * (1 - 0.7 * after(t, B.kneels + 1.2, 0.6));
     faceTo(m, bp.x, bp.y + 0.3, bp.z, fond * 0.5, fond);
@@ -1072,8 +1074,8 @@ AFRAME.registerComponent('parivarlife', {
     armTo(d, 0, lifted.x - d.reach * 0.2, lifted.y + d.reach * 0.22, d.reach * 0.45, posed);
     const f = P.father, raised = f.arms[1].shoulder.position;
     armTo(f, 1, raised.x + f.reach * (0.04 + 0.05 * Math.sin(t * 8) * cheers), raised.y + f.reach * 0.3, f.reach * 0.42, posed);
-    // Rani behind the sofa, her hands on its back.
-    for (let i = 0; i < 2; i += 1) reachFor(P.sister, i, S.sofa[0] + (i ? 0.17 : -0.17), floor + SO.back + 0.03, S.sofa[1] - SO.deep / 2 + 0.07, posed);
+    // Rani behind the sofa, her hands on the two ends of its back, well clear of the baby's head.
+    for (let i = 0; i < 2; i += 1) reachFor(P.sister, i, S.sofa[0] + (i ? 0.27 : -0.27), floor + SO.back + 0.03, S.sofa[1] - SO.deep / 2 + 0.07, posed);
     // Meena and Raju sit down either side of the baby.
     sit(P.brother, posed);
     sit(P.meena, posed * (1 - up));

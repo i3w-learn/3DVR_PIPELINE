@@ -76,15 +76,16 @@ const joint = (at, parts, shadow = true) => {
 const TOP = 0.44;                       // the top of the stand
 const STAND = { z: -2.55, half: 3.42, front: 0.86, back: 1.7 };
 const TRACK = { half: 3.16, near: -2.2, far: -3.02 };
-const START = -1.9;
-const FINISH = 1.95;
+/** Both lines lie well inside the lens of a headset, with room for the whole tortoise before the one and past the other. */
+const START = -1.72;
+const FINISH = 1.42;
 /** The two lanes: the tortoise's on the child's side, the hare's behind it. */
 const TLANE = -2.44;
 const HLANE = -2.8;
 /** The high bank, well above the tortoise's back, where the hare sleeps; the tree beside it; the low bank of the watchers, past the finish. */
-const MOUND = { x: 0.34, z: -3.48, rx: 0.98, rz: 0.44, high: 1.03 };
+const MOUND = { x: -0.12, z: -3.48, rx: 0.98, rz: 0.44, high: 1.03 };
 const TREE = { x: 1.2, z: -3.66 };
-const BANK = { x: 2.99, z: -3.64, rx: 0.7, rz: 0.29, high: 0.56 };
+const BANK = { x: 2.99, z: -3.64, rx: 0.7, rz: 0.29, high: 0.84 };   // high enough that the friends stand clear above the tortoise at the line
 /** How big the two are when they talk, close to the child, and when they race on the track. */
 const TALK = { h: 1.07, t: 1.12, z: -1.95, hx: 0.9, tx: -1.3 };
 const RACE = { h: 1.07, t: 1.14 };
@@ -97,8 +98,8 @@ const H_START = START - 0.2;
 /** A step or two: how far the tortoise has come when the hare is far ahead. */
 const FEW = 0.4;
 /** The middle of the sleeping hare: where the tortoise draws level with him. */
-const NAP = { hip: 0.0, z: -3.42, middle: 0.2 };
-const T_OVER = 2.42;
+const NAP = { hip: -0.48, z: -3.36, middle: -0.12, s: RACE.h * 1.5 };   // (asleep he is drawn half as big again: he is what the line is about)
+const T_OVER = 1.94;
 const BLOCK = { x: 0.5, z: -2.05, high: 0.17 };
 
 
@@ -581,7 +582,7 @@ function write(lengths, W) {
 
   /* 3. The tortoise: three slow steps; "let us have a race!"; the posts pop up; they go to the line. */
   S.step(2); w = W[2];
-  S.all('h', 0, 0.8, { x: 1.0, z: -2.1, yaw: -40 });
+  S.all('h', 0, 0.8, { x: 0.5, z: -2.1, yaw: -40 });
   S.all('t', 0, 0.5, { yaw: 78, look: -52 });
   w.beats.forEach((t, i) => { S.to('t.x', t, t + 0.55, TALK.tx + 0.17 * (i + 1)); });
   S.to('t.nod', w.race - 0.6, w.race - 0.1, -16); S.to('t.paw', w.race - 0.15, w.race + 0.25, 1);
@@ -589,20 +590,22 @@ function write(lengths, W) {
   talk('t', w.race, w.raceEnd);
   S.to('start', w.track, w.track + 0.45, 1); S.to('finish', w.track + 0.25, w.track + 0.7, 1);
   S.all('h', w.track - 0.1, w.track + 0.2, { yaw: 40, open: 0.55, look: 10, brow: 1 }); S.hop('h', w.track + 0.2, 0.4, 0.12);
-  // To the line: the tortoise round to it, the hare in five hops; they are a little smaller as they are further off.
+  // To the line: the tortoise round to it; the hare waits for him on the right, then comes up behind in five hops, so neither hides the other; they are a little smaller as they are further off.
   const off3 = w.raceEnd + 0.35, there = lengths[2] - 1.0;
   S.to('t.paw', off3 - 0.2, off3 + 0.2, 0); S.all('t', off3, off3 + 0.8, { yaw: -60, look: 30, nod: 0 });
   S.all('t', off3 + 0.3, there, { x: T_START, z: TLANE, s: RACE.t }, even);
   S.all('t', there - 2.9, there - 1.2, { yaw: 90, look: -46 });
-  S.all('h', off3 + 0.3, off3 + 0.6, { yaw: -90, look: 0, open: 0.1 });
-  S.all('h', off3 + 0.5, off3 + 3.1, { x: H_START, z: HLANE, s: RACE.h }, even);
-  for (let k = 0; k < 5; k += 1) S.hop('h', off3 + 0.5 + k * 0.52, 0.5, 0.15);
-  S.all('h', off3 + 3.15, off3 + 3.65, { yaw: 62, look: -22, open: 0 });
-  // The friends come to watch, by the finish; the bird to the start post.
+  S.all('h', off3 + 0.3, off3 + 0.7, { yaw: -50, look: 0, open: 0.1 });
+  S.hop('h', off3 + 1.5, 0.4, 0.09); S.hop('h', off3 + 1.95, 0.4, 0.09);
+  S.to('h.yaw', there - 3.0, there - 2.7, -90);
+  S.all('h', there - 2.7, there - 0.1, { x: H_START, z: HLANE, s: RACE.h }, even);
+  for (let k = 0; k < 5; k += 1) S.hop('h', there - 2.7 + k * 0.52, 0.5, 0.15);
+  S.all('h', there - 0.05, there + 0.4, { yaw: 62, look: -22, open: 0 });
+  // The friends come to watch, by the finish; the bird to the start post, when the hare has gone by it.
   S.all('s', w.track + 1.2, w.track + 1.6, { s: 0.74 }); S.hop('s', w.track + 1.3, 0.4, 0.14);
   S.all('d', w.track + 1.5, w.track + 1.9, { s: 0.92 }); S.hop('d', w.track + 1.6, 0.4, 0.12);
-  S.to('b.s', w.track + 1.4, w.track + 1.6, 1.3);
-  S.all('b', w.track + 1.4, w.track + 3.6, { x: START, y: TOP + 0.84, z: -3.12, yaw: 40 }); S.to('b.fly', w.track + 3.4, w.track + 3.7, 0);
+  S.to('b.s', there - 2.2, there - 2.0, 1.3);
+  S.all('b', there - 2.2, there + 0.2, { x: START, y: TOP + 0.84, z: -3.12, yaw: 40 }); S.to('b.fly', there + 0.1, there + 0.35, 0);
 
   /* 4. Ready, steady, go: the bird beats once at each; the leaf drops; both set off; the hare is far ahead. */
   S.step(3); w = W[3];
@@ -637,6 +640,7 @@ function write(lengths, W) {
   S.to('h.x', w.lay - 0.5, w.lay + 0.2, NAP.hip, even); S.to('h.z', w.lay - 0.3, w.lay + 0.15, NAP.z, even);
   S.to('h.y', w.lay - 0.45, w.lay + 0.05, TOP + MOUND.high + 0.12, off); S.to('h.y', w.lay + 0.05, w.lay + 0.25, TOP + MOUND.high - 0.03, away);
   S.all('h', w.lay + 0.2, w.lay + 1.0, { lie: 1, look: 44, ears: -0.5, aL: 66, aR: 66, oL: -30, oR: -30, tilt: 0, yaw: -78 });
+  S.to('h.s', w.lay + 0.1, w.lay + 1.0, NAP.s);
   S.to('h.shut', w.asleep - 0.1, w.asleep + 0.3, 1);
   S.to('zzz', w.asleep + 0.3, w.asleep + 0.9, 1);
 
@@ -666,6 +670,7 @@ function write(lengths, W) {
   S.to('zzz', w.woke - 0.05, w.woke + 0.12, 1.7, off); S.to('zzz', w.woke + 0.12, w.woke + 0.17, 0);
   S.all('h', w.woke, w.woke + 0.14, { shut: 0, wide: 1.25, ears: -0.6, brow: 1 });
   S.all('h', w.woke + 0.1, w.woke + 0.5, { lie: 0, run: 0.5, look: -30, aL: 0, aR: 0, oL: 30, oR: 30, open: 0.6 });
+  S.to('h.s', w.woke + 0.05, w.woke + 0.45, RACE.h);   // (his own size again before he stands, or his ears reach the word)
   S.to('h.look', w.woke + 0.52, w.ran - 0.15, 62);
   S.to('h.yaw', w.ran - 0.4, w.ran - 0.05, 90); S.to('h.look', w.ran - 0.14, w.ran, 0);
   S.to('h.y', w.ran - 0.35, w.ran - 0.2, TOP + MOUND.high + 0.04, off); S.to('h.y', w.ran - 0.2, w.ran + 0.06, TOP, away);
@@ -674,10 +679,10 @@ function write(lengths, W) {
   S.all('h', w.ran - 0.1, w.ran + 0.1, { oL: 10, oR: 10, open: 0.3, look: -14 });
   // His feet spin before they bite; then he is off.
   for (let t = w.ran; t < w.ran + 0.5; t += 0.07) puff(t, NAP.hip - 0.2, HLANE, 0.11);
-  S.to('h.x', w.ran + 0.4, w.late - 0.25, 0.95, away);
+  S.to('h.x', w.ran + 0.4, w.late - 0.25, 0.58, away);
   trail(w.ran + 0.5, w.late + 0.2, 0.07);
   S.all('h', w.late - 0.25, w.late, { run: 0, lean: -20, aL: 70, aR: 70, oL: 26, oR: 26, wide: 1.25, open: 0.9 });
-  S.to('h.x', w.late - 0.25, w.late + 0.35, 1.13, off);
+  S.to('h.x', w.late - 0.25, w.late + 0.35, 0.76, off);
   S.all('h', w.late + 0.5, w.late + 0.9, { lean: 6, aL: 0, aR: 0, oL: 8, oR: 8, open: 0.25, ears: -0.7, brow: -0.8, wide: 1.05, yaw: 60, look: 0 });
   S.all('t', w.late, w.late + 0.6, { look: -84, open: 0.5 });
   const go8 = Math.max(w.late + 2.3, 6.4), end8 = lengths[7] - 0.9;
@@ -856,6 +861,7 @@ AFRAME.registerComponent('racestory', {
     // Very fast, he is drawn out long.
     this.hare.root.scale.z = h.s * (1 + 0.16 * h.run * clamp01(speed / 2));
     face(this.hare, { shut: h.shut, glad: h.glad, open: h.open, wide: h.wide, brow: h.brow, blink: blinkAt(T, 3.9, 1.1) });
+    for (const e of this.hare.eyes) e.asleep.scale.setScalar(1 + 0.3 * h.lie);   // two plain shut eyes, from far off
     for (const e of this.hare.ears) {
       const low = Math.max(0, -h.ears), easy = 1 - Math.max(0, h.ears);
       const flick = 0.05 * Math.sin(T * 3 + e.side);
@@ -963,7 +969,7 @@ AFRAME.registerComponent('racestory', {
       z.visible = zz > 0.01;
       if (!z.visible) return;
       const u = (T * 0.3 + i / 3) % 1;
-      z.position.set(NAP.hip + 0.04 - 0.3 * u + 0.03 * Math.sin(u * 9), TOP + MOUND.high + 0.36 + 0.48 * u, NAP.z + 0.12);
+      z.position.set(NAP.hip + 0.04 - 0.3 * u + 0.03 * Math.sin(u * 9), TOP + MOUND.high + 0.46 + 0.42 * u, NAP.z + 0.12);
       const big = zz * (0.11 + 0.11 * u) * smooth(u / 0.12);
       z.scale.set(big, big, 1);
       z.material.opacity = smooth((1 - u) / 0.25);

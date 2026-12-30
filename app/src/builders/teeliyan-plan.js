@@ -23,7 +23,7 @@ export const BACK = -2.82;
 
 /** The two mats: their left and right edges. */
 export const MATS = {
-  tens: { left: -2.0, right: -0.35, color: TENS, pale: '#ffab5e' },
+  tens: { left: -1.9, right: -0.35, color: TENS, pale: '#ffab5e' },
   ones: { left: -0.27, right: 1.42, color: ONES, pale: '#86b6f6' },
 };
 export const middle = (mat) => (mat.left + mat.right) / 2;

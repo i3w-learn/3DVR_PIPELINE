@@ -206,7 +206,7 @@ const lesson = {
     'Everything but the names is drawn by `snowsand` (app/src/builders/snowsand.js), and each animal does what its sentence says while it is said: ' +
     'step 1, the hot sun comes up over the golden dune and the four desert animals look over it; step 2, the camel walks a long slow way across, past a dry bowl, and does not stop; ' +
     'step 3, the desert fox sleeps in the shade of the rock, night comes with a moon and stars, and it wakes with its big ears up and trots out; ' +
-    'step 4, the lizard dashes over the hot sand in quick bursts, lifting its feet; step 5, the snake slides into the cool shade under the rock and peeps out; ' +
+    'step 4, the lizard dashes over the hot sand in quick bursts, lifting its feet; step 5, the snake curls up in the cool shade in front of the rock; ' +
     'step 6, the sand slides away and the snow slides in, the sun turns pale and shivers in a woolly cap, and the five snow animals look out; ' +
     'step 7, the polar bear\'s thick fur fluffs up, snow lands on it and it glows warm; step 8, the penguin flaps and cannot fly, then dives into the water and swims fast; ' +
     'step 9, the yak stands on the slope in the falling snow with its long hair swaying; step 10, the snow leopard leaps up the crag and sits high on top; ' +

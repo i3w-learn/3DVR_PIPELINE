@@ -1,45 +1,150 @@
 {
   "id": "jadumanch",
-  "_comment": "The page the magic words are shown on: one soft lilac all round, overhead and underfoot, and nothing in it. The lesson stands one low wide stand in front of the child. Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/magicwords.js: change the place there, not here.",
+  "_comment": "The small square the magic words are said in, in the gold of late afternoon: a low paved terrace two steps up from the child, earth and grass at its edges, a tiled house with its door on the left, a shop on the right, the Wishing Tree at the back with seven unlit lanterns, and a low wall in the middle with trees and houses hazy behind it, so that the sky over it is clear for the words. More houses and trees close the square at the sides and behind the child. The paving, the tree, the earth and the haze are drawn by app/src/builders/jadushabd.js, which also makes the set quieter in colour than the players. WRITTEN BY tools/build/magicwords.js: change the place there, not here.",
   "sky": {
-    "hdri": "cloudy.jpg",
-    "intensity": 0.32,
-    "_comment": "Low: it is kept for a little shine on the round heads; a bright sky washes the colours out."
+    "hdri": "beachsunset.jpg",
+    "intensity": 0.5,
+    "turn": -62,
+    "_comment": "Turned so that the glow of the low sun in the picture is where the sun of the lesson is."
+  },
+  "ground": {
+    "color": "grass_color.jpg",
+    "normal": "grass_normal.jpg",
+    "rough": "grass_rough.jpg",
+    "ao": "grass_ao.jpg",
+    "repeat": 60
   },
   "sun": {
-    "position": "-4.5 7.5 6",
-    "color": "#fff6e8",
-    "intensity": 1.15,
-    "_comment": "To the child's left, in front of the stand and above it: every face is in the light, and each body throws a short shadow back and to the right."
+    "position": "-5.6 4.9 6.4",
+    "color": "#ffcf94",
+    "intensity": 2.5,
+    "_comment": "The low gold sun of late afternoon over the child's left shoulder: every face is in the light, and each body throws a long soft shadow back and to the right."
   },
   "light": {
-    "sky": "#fffdff",
-    "ground": "#e8e0f0",
-    "intensity": 0.55
+    "sky": "#cfdcf4",
+    "ground": "#d8b48c",
+    "intensity": 0.5
+  },
+  "fog": {
+    "color": "#f0d3ad",
+    "near": 5,
+    "far": 44
   },
   "shadows": true,
   "shadow": {
-    "extent": 4,
-    "mapSize": 3072,
-    "centre": "0 0 -2.1",
-    "contact": 0.3,
-    "contactLift": 0.012
+    "extent": 3.7,
+    "mapSize": 2048,
+    "centre": "0 0.8 -2.7",
+    "contact": 0
   },
   "start": {
-    "position": "0 1.25 0",
+    "position": "0 1.26 0.22",
     "facing": 0
   },
   "props": [
     {
-      "build": "studio",
-      "position": "0 0 0",
+      "model": "realmudhouse",
+      "position": "-8.6 0 -14.2",
+      "rotation": "0 32 0",
+      "scale": "1 1 1",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "color": "#e3d8f5",
-        "shade": "#5a4a7a",
-        "strength": 0
-      }
+      "castShadow": false
+    },
+    {
+      "model": "realkiranashop",
+      "position": "11.6 0 -8.2",
+      "rotation": "0 -58 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "-3.6 0 -31",
+      "rotation": "0 20 0",
+      "scale": "1.15 1.15 1.15",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "5.5 0 -27",
+      "rotation": "0 -16 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-5.6 0.3 -10.4",
+      "rotation": "0 0 0",
+      "scale": "0.85 0.85 0.85",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realpottedplant",
+      "position": "8.6 0 -7.4",
+      "rotation": "0 120 0",
+      "scale": "0.8 0.8 0.8",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realpottedplant",
+      "position": "-5.9 0.3 -5.2",
+      "rotation": "0 210 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realneem",
+      "position": "-13.5 0 -0.8",
+      "rotation": "0 70 0",
+      "scale": "0.95 0.95 0.95",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "15.5 0 3",
+      "rotation": "0 -92 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "-14 0 6",
+      "rotation": "0 112 0",
+      "scale": "1 1 1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realmudhouse",
+      "position": "2 0 17",
+      "rotation": "0 176 0",
+      "scale": "1.1 1.1 1.1",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realneem",
+      "position": "-8 0 12",
+      "rotation": "0 20 0",
+      "scale": "0.9 0.9 0.9",
+      "contact": false,
+      "castShadow": false
+    },
+    {
+      "model": "realneem",
+      "position": "9.5 0 10",
+      "rotation": "0 200 0",
+      "scale": "0.85 0.85 0.85",
+      "contact": false,
+      "castShadow": false
     }
   ]
 }

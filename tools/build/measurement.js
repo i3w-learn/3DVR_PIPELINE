@@ -31,6 +31,8 @@ const STAGE = 'naapmanch';
 const PAGE = '#cfe9ea';
 /** Where a step's name stands: its foot, and the Hindi word under it (`card` is the height of the field it is written in; the letters are under half of it). */
 const SIGN = { x: -1.3, y: 2.5, z: -2.35, letters: 0.19, card: 0.48, gap: 0.035 };
+/** On the mat she walks right under the name: there it stands higher, and a little nearer the middle so the headset's lens keeps it whole. */
+const OVER = { act: 'steps', x: 0.35, y: 0.3 };
 /** The Hindi word's colour. It has no card behind it. */
 const INK = '#22303c';
 
@@ -87,13 +89,14 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
 const play = {
   id: 'naapPlay', build: 'naapkhel', contact: false, position: '0 0 0',
-  params: { acts, names: STEPS.map((s) => s.word).join('|'), sign: at(SIGN.x, SIGN.y, SIGN.z), letters: SIGN.letters },
+  params: { acts, names: STEPS.map((s) => s.word).join('|'), sign: at(SIGN.x, SIGN.y, SIGN.z), letters: SIGN.letters, over: `${OVER.act} ${OVER.x} ${OVER.y}` },
 };
 const objects = [play];
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
 const { steps, add: step } = stepsFor(LESSON, await loadTables(), old);
 const cards = new Map();
 for (const s of STEPS) {
+  const up = s.act === OVER.act ? OVER : { x: 0, y: 0 };
   if (!cards.has(s.hindi)) {
     const id = `hindi${s.act[0].toUpperCase()}${s.act.slice(1)}`;
     cards.set(s.hindi, id);
@@ -101,7 +104,7 @@ for (const s of STEPS) {
       id, build: 'glyph', contact: false, castShadow: false, arrive: 'pop',
       // `lead` in the word's own colour changes nothing to be seen, but has every word written by the browser, so all are one size.
       params: { char: s.hindi, height: SIGN.card, bare: true, ink: INK, lead: INK },
-      position: at(SIGN.x, Math.round((SIGN.y - SIGN.gap - SIGN.card) * 1000) / 1000, SIGN.z),
+      position: at(Math.round((SIGN.x + up.x) * 1000) / 1000, Math.round((SIGN.y + up.y - SIGN.gap - SIGN.card) * 1000) / 1000, SIGN.z),
     });
   }
   step(s.say, s.length, { show: [play.id, cards.get(s.hindi)] });

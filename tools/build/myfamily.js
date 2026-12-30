@@ -105,7 +105,7 @@ const font = await loadFont();
 const tables = await loadTables();
 
 /** How wide a word is, in metres, in letters `tall` metres high. */
-const wide = (text, tall) => tall / letterHeight(font, text, Infinity, 1);
+const wide = (text, tall) => (tall * 100) / letterHeight(font, text, Infinity, 100);
 /** How wide a Hindi word is (as app/src/builders/glyph.js makes it), in a box `tall` high. */
 const hindiWide = (text, tall) => {
   const glyphs = [...text].filter((c) => !/[ँऺ-ॏॕ-ॗॢॣ़]/.test(c)).length || 1;
@@ -120,12 +120,14 @@ const across = (word, tall) => word.split(' ').reduce((sum, text) => sum + wide(
  * sizes here are for a card 2.25 m away, where a grown-up being named
  * stands; a card nearer or further is made smaller or bigger by as much, so
  * that all eight look the same size to the child. The English letters are
- * as tall as lets the longest word (GRANDMOTHER) on; the Hindi under them
- * is much bigger; the card is as wide as the widest of all sixteen words.
+ * as tall as the Hindi under them (`letter`); only the two longest words,
+ * GRANDMOTHER and GRANDFATHER, are made smaller, as tall as fits the card.
+ * The card is no wider than keeps its far end inside what a headset shows.
  */
 const AT = 2.25;
-const CARD = { letter: 0.088, hindi: 0.33, pad: 0.042, edge: 0.05, rim: 0.02 };
-CARD.wide = r3(Math.max(...STEPS.filter((each) => each.word).flatMap((each) => [across(each.word, CARD.letter) + CARD.edge * 2, hindiWide(each.hindi, CARD.hindi) * 0.86])));
+const CARD = { letter: 0.138, hindi: 0.33, pad: 0.042, edge: 0.055, rim: 0.02, wide: 1.2 };
+/** How tall a word's letters are on the card. */
+const lettersOf = (word) => Math.min(CARD.letter, (CARD.wide - CARD.edge * 2) / across(word, 1));
 CARD.tall = r3(CARD.pad * 2 + CARD.hindi * 0.84 + CARD.letter);
 /** How far the near edge of a card is from the middle of the head it is beside: clear of the head, and of the doorway behind it. */
 CARD.gap = 0.36;
@@ -201,12 +203,13 @@ function later(object, t) {
  */
 function sign(key, word, hindi, color, [x, z], middle, k) {
   const words = word.split(' ');
-  const height = r3(CARD.letter * k), box = r3(CARD.hindi * k), pad = CARD.pad * k;
+  const height = r3(lettersOf(word) * k), box = r3(CARD.hindi * k), pad = CARD.pad * k;
   const foot = r3(middle - (CARD.tall * k) / 2);
   // The Hindi's ink is from about 0.2 of its box (a matra hung under a letter) to 0.96 of it (one over the line):
   // it sits down into the air under it, and the English stands a clear gap over the top of it.
   const hindiFoot = r3(foot + pad - box * 0.22);
-  const lettersFoot = r3(hindiFoot + box * 1.06);
+  // A long word's smaller letters stand in the middle of the room there is for the tall ones.
+  const lettersFoot = r3(hindiFoot + box * 1.06 + (CARD.letter * k - height) / 2);
   let left = x - across(word, height) / 2;
   const letters = words.map((text, i) => {
     const width = wide(text, height);

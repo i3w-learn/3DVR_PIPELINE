@@ -19,10 +19,10 @@
  * (app/src/builders/udaan.js). Each thing comes in BIG, in the middle of the
  * sky, and does what its line says as the line says it:
  *
- *   BIRD        beats its wings slowly, lands on the girl's hand, takes off
+ *   BIRD        beats its wings slowly, big and side on, then flies off
  *   BUTTERFLY   goes from flower to flower to flower
  *   KITE        the wind blows, the grass leans, the kite climbs and tugs
- *   AEROPLANE   faces at its windows; it goes far, far away behind a cloud
+ *   AEROPLANE   faces at its windows; it flies slowly far, far away, in sight
  *   HELICOPTER  hovers, its blades going round and round; the pilot waves
  *   BALLOON     its flame puffs and it goes up, up, up
  *   ROCKET      3, 2, 1 on its pad, whoosh, and the page turns to space
@@ -37,7 +37,8 @@
  *
  * One name a step, always in the same place: low in the middle, just over
  * the grass, where nothing that flies ever goes. Solid letters that stand
- * still, all the same height, and the Hindi on a pale card under them.
+ * still, all the same height, and the Hindi under them, big and in the same
+ * colour (`udaan-hindi` in udaan.js).
  *
  * The lesson's words are written HERE, in English and Hindi; Marathi and Odia
  * come from raw/translations/. They are what the lesson has always said, so
@@ -63,16 +64,15 @@ const tables = await loadTables();
 const r3 = (n) => Math.round(n * 1000) / 1000;
 
 /**
- * A name: its card's foot is 0.66 m up and it is 3.25 m off, a hand behind
+ * A name: the room for its Hindi (`card` high, `headline` the line its letters
+ * hang from, `hindi` the size of the type) begins 0.695 m up and it is 3.25 m off, a hand behind
  * the back edge of the grass, so from a child's eye at 1.25 m it sits just
  * under eye level, between the children on the left and the flowers on the
  * right. Every name's letters are `letters` tall: the tallest at which the
  * longest word of the lesson, HELICOPTER, fits in the `widest` there is room
  * for. The lesson's own name is three words, and is set in two rows.
  */
-const NAME = { x: 0.06, letters: 0.23, card: 0.2, gap: 0.07, foot: 0.66, z: -3.25, widest: 2.36 };
-/** The card is lit like everything else, and a white one comes out grey against the pale sky: this warm one reads as a card. */
-const CARD = '#ffe9a0';
+const NAME = { x: 0.06, letters: 0.23, card: 0.2, gap: 0.07, foot: 0.695, hindi: 0.27, headline: 0.825, z: -3.25, widest: 2.36 };
 /** The room between two words of a name, in letter heights: the solid letters have no space. */
 const GAP = 0.5;
 
@@ -167,10 +167,10 @@ function named(key, { rows, hindi, color, comes }) {
     });
   });
   made.push({
-    id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-    params: { char: hindi, height: NAME.card, card: CARD },
-    position: at(NAME.x, NAME.foot, NAME.z),
-    perform: popAt([NAME.x, NAME.foot, NAME.z], r3(comes + 0.25 + (rows.length - 1) * 0.18)),
+    id: `hindi${key}`, build: 'udaan-hindi', contact: false, castShadow: false,
+    params: { text: hindi, size: NAME.hindi, color },
+    position: at(NAME.x, NAME.headline, NAME.z),
+    perform: popAt([NAME.x, NAME.headline, NAME.z], r3(comes + 0.25 + (rows.length - 1) * 0.18)),
   });
   return made;
 }
@@ -222,13 +222,13 @@ const lesson = {
   notes:
     'Things that fly, as a little play in a plain light-blue sky (app/src/builders/udaan.js): three soft clouds, and close to the child a thin ribbon of grass with a sister, her little brother and three flowers on it. ' +
     'Each thing comes in big, in the middle of the sky, does what its line says as the line says it, and then stays small and high, so the sky fills up. ' +
-    'BIRD: slow big wing-beats, then it lands on the girl\'s hand and takes off. BUTTERFLY: flower, flower, flower. KITE: white streaks of wind, the grass and her hair lean, and the kite climbs high on its string, which she holds from then on. ' +
-    'AEROPLANE: a smiling face at every window; it goes far away behind a cloud. HELICOPTER: it hovers with its rotor tipped to the child, the blades going round, and the pilot waves. ' +
+    'BIRD: slow big wing-beats, side on in the middle of the sky, then it flies off to wait. BUTTERFLY: flower, flower, flower. KITE: white streaks of wind, the grass and her hair lean, and the kite climbs high on its string, which she holds from then on. ' +
+    'AEROPLANE: a smiling face at every window; it flies slowly far, far away, in sight all the way. HELICOPTER: it hovers with its rotor tipped to the child, the blades going round, and the pilot waves. ' +
     'BALLOON: two children in the basket; the flame puffs three times and it goes up in three steps. ' +
     'ROCKET: a pad comes up out of the grass, a solid 3, 2, 1 in the middle of the sky as each is said, fire and smoke, and it is gone out of the top; the page turns to deep blue with stars and the rocket is seen far off, still climbing. ' +
     'NO: an elephant flaps its ears like wings, jumps a hand high, comes down in a puff of dust, shrugs, and walks away; the children laugh kindly. ' +
     'Last: the bird, the kite, the aeroplane and the balloon come down again one by one as they are named. ' +
-    'What must fall on a word falls on it in each of the four recordings (CUES in udaan.js). One name a step in one place, low in the middle, in solid letters all the same height, with its Hindi on a card. ' +
+    'What must fall on a word falls on it in each of the four recordings (CUES in udaan.js). One name a step in one place, low in the middle, in solid letters all the same height, with its Hindi big under it in the same colour. ' +
     'Words, layout and the place all come from tools/build/thingsthatfly.js: change them there.',
   objects,
   steps,

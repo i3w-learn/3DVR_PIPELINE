@@ -82,9 +82,18 @@ const NEAR = -1.9, FAR = -4.0; // the glass, and the back of the water
 const WEED = [-1.86, SAND, -2.72];
 /** The queen's places: x, y, z, and which way she looks (0 at us, 90 to the right). */
 const PEEP = [-1.66, 0.9, -3.12, 46];
+/** Out in front of the plant, all of her in the clear: where the first step leaves her and the second finds her. */
+const CLEAR = [-0.7, 0.9, -2.5, 43];
 const HOME = [0.02, 0.87, -2.3, 43];
-const TOUCH = [0.0, 0.95, -2.4, -45];
-const LIFT = [0.12, 2.31, -2.45, -42];
+/** Up near the surface, where a finger from the jetty can touch her. */
+const TOUCH = [0.26, 1.24, -2.6, -42];
+/** Half out of the water beside the jetty, where two hands can take her; and held up over it. */
+const RISE = [0.34, 1.46, -2.42, -26];
+const LIFT = [0.37, 2.31, -2.5, -42];
+/** The child's arm from shoulder to wrist, straight. It never grows: who is to be touched comes within its reach. */
+const ARM = 0.62;
+/** From the wrist to the tip of the pointing finger. */
+const FINGER = 0.27;
 const DOCK = { x: 1.42, y: TOP + 0.12, z: -2.78 };
 const VERSE = { x: -1.72, y: 2.98, z: -3.0, row: 0.5, tall: 0.25 };
 /** How big the queen is drawn. */
@@ -371,12 +380,12 @@ function fishQueen() {
   body.add(crown);
 
   const q = { group, body, tails, dorsal, hands, under, gills, eyes, smile, laugh, gasp, cheeks, crown, gold, paints: [skin, fins, plain] };
-  const GREY = new THREE.Color('#c0aca6'), WHITE = new THREE.Color('#ffffff');
-  /** Her colour: 0 bright gold, 1 pale. */
+  const DULL = new THREE.Color('#bfa598'), WHITE = new THREE.Color('#ffffff');
+  /** Her colour: 0 bright gold, 1 faded: a dull orange, still solid and darker than the cream air behind her. */
   q.pale = (k) => {
     for (const m of q.paints) {
-      m.color.copy(WHITE).lerp(GREY, k);
-      m.emissive.set('#f2dcc8'); m.emissiveIntensity = 0.35 * k;
+      m.color.copy(WHITE).lerp(DULL, k);
+      m.emissive.set('#a58a78'); m.emissiveIntensity = 0.3 * k;
     }
   };
   /** Which face: eyes 'open', 'happy' or 'shut' (a blink), mouth 'smile', 'laugh' or 'gasp'. */
@@ -717,6 +726,7 @@ AFRAME.registerComponent('machhlirani', {
       // Hands at rest on the knees.
       left: [DOCK.x - 0.2, DOCK.y + 0.24, DOCK.z + 0.3], right: [DOCK.x + 0.1, DOCK.y + 0.24, DOCK.z + 0.36],
       leftIs: 'open', rightIs: 'open', behind: 0,
+      slide: 0, tip: 0, // how far she has shuffled to the edge; 1: it is the fingertip that goes to `left`
     };
     // The tiny fish keep to three places of their own, idling.
     const M = [[1.34, 0.52, -2.55, -50], [-0.95, 1.42, -3.5, 50], [1.4, 1.12, -2.62, -60]].map(([x, y, z, yaw], i) => ({
@@ -736,10 +746,10 @@ AFRAME.registerComponent('machhlirani', {
     /* ------ the acts of the lines, each on the seconds its words are said */
 
     /** She swims in from the plant to the front; at `rani` her crown shines and the tiny fish bow. */
-    const swimsIn = (machhli, rani) => {
+    const swimsIn = (machhli, rani, start = PEEP) => {
       const there = Math.max(rani + 0.15, machhli + 0.8);
       F.at = along([
-        [machhli - 0.05, ...PEEP, 0, 0, STOP], [mix(machhli, there, 0.3), -1.25, 0.94, -2.95, 80, -3, 6],
+        [machhli - 0.05, ...start, 0, 0, STOP], ...(start === PEEP ? [[mix(machhli, there, 0.3), -1.25, 0.94, -2.95, 80, -3, 6]] : []),
         [mix(machhli, there, 0.72), -0.4, 0.9, -2.42, 66, 2, 4], [there, ...HOME, 0, 0, STOP],
       ], t);
       F.speed = 0.35 + 1.1 * during(t, machhli, there, 0.2);
@@ -749,11 +759,14 @@ AFRAME.registerComponent('machhlirani', {
       const bow = during(t, rani + 0.1, rani + 2.6, 0.3) + during(t, rani + 3.4, rani + 5, 0.3);
       M.forEach((m, i) => {
         const place = [[1.3, 0.5, -2.42, -62], [-0.98, 1.2, -2.6, 60], [1.36, 1.06, -2.55, -66]][i];
-        m.at = mixAll(m.at, [...place, 0], ramp(t, machhli, rani + 0.1));
+        const late = i === 1 && start === CLEAR ? 0.5 : 0; // once her tail has gone by
+        m.at = mixAll(m.at, [...place, 0], ramp(t, machhli + late, rani + 0.1 + late));
         m.at[4] = 42 * bow; m.at[1] -= 0.05 * bow;
       });
       if (t > rani) { C.eyes = 'happy'; C.mouth = 'laugh'; }
     };
+    /** The green one keeps to the left, past the plant, not behind the queen's crown, when she is at CLEAR. */
+    const aside = (k) => { M[1].at[0] -= 2.1 * k; M[1].at[1] += 0.04 * k; };
     /** Round through the water, starting and ending at the front. `from` to `to` seconds, `times` rounds. */
     const loops = (from, to, times = 1, start = HOME) => {
       const long = to - from, ease = Math.min(0.3, long * 0.15);
@@ -778,21 +791,22 @@ AFRAME.registerComponent('machhlirani', {
       F.gill = mix(F.gill, 0.5 + 0.5 * Math.sin(T * 5.5), beat);
     };
     /** A finger comes down and touches her side at `touch`; at `dar` she is off behind the plant and peeps out. */
-    const touched = (haath, touch, dar, hide = 0.55) => {
-      const near = ramp(t, haath - 0.35, haath + 0.05);
+    const touched = (haath, touch, dar, hide = 0.55, until = dar + 1.2) => { // all is still again at `until`
+      const near = ramp(t, haath - 0.1, touch - 0.1);
       F.at = mixAll([...HOME, 0, 0], [...TOUCH, 0, 0], near);
-      const finger = [TOUCH[0] + 0.36, TOUCH[1] + 0.3, TOUCH[2] + 0.46];
-      const over = [0.75, TOP + 0.35, -2.4];
-      const down = ramp(t, haath - 0.1, touch), up = ramp(t, dar + 0.35, dar + 1.2);
+      const finger = [TOUCH[0] + 0.25, TOUCH[1] + 0.27, TOUCH[2] + 0.25]; // the place on her side
+      const over = [0.7, TOP + 0.3, -2.5];
+      const down = ramp(t, haath - 0.1, touch), up = ramp(t, until - Math.min(0.85, (until - dar) * 0.8), until);
       C.left = down < 1 ? mixAll(mixAll(C.left, over, clamp01(down * 2.2)), finger, clamp01(down * 2 - 1)) : mixAll(finger, C.left, up);
       C.leftIs = down > 0.05 && up < 0.75 ? 'point' : 'open';
-      C.lean = 26 * Math.min(ramp(t, haath - 0.2, touch), 1 - up); C.turn = -34;
+      const bend = Math.min(ramp(t, haath - 0.2, touch), 1 - up);
+      C.lean = 40 * bend; C.turn = -34; C.slide = bend; C.tip = Math.min(ramp(down, 0.4, 1), 1 - up);
       C.mouth = t < dar ? 'smile' : 'oh'; C.worry = 0.7 * ramp(t, dar, dar + 0.3);
-      this.splash(t, [haath + 0.55 * (touch - haath)], [0.62, TOP, -2.44]);
+      this.splash(t, [haath + 0.55 * (touch - haath)], [0.62, TOP, -2.45]);
       if (t > touch) { F.side = 0.8; F.up = 0.7; F.mouth = 'gasp'; F.gape = 0.7; F.wide = ramp(t, touch, dar) * 0.6; F.at[5] = 5 * bell(t, touch, dar); }
       if (t >= dar) {
         F.at = along([
-          [dar, ...TOUCH, 0, 0], [dar + hide * 0.45, -0.95, 1.05, -2.95, -84, 0, 14], [dar + hide, -2.1, 0.94, -3.3, -40, 0, 4], [dar + hide + 0.45, ...PEEP, 0, 0, STOP],
+          [dar, ...TOUCH, 0, 0], [dar + hide * 0.45, -0.95, 1.05, -2.95, -84, 0, 14], [dar + hide, -2.1, 0.94, -3.3, -40, 0, 4], [Math.min(dar + hide + 0.45, until), ...PEEP, 0, 0, STOP],
         ], t);
         F.speed = 0.4 + 2 * during(t, dar - 0.05, dar + hide + 0.2, 0.1);
         F.wide = 1; F.mouth = 'gasp'; F.gape = 0.75; F.worry = 1; F.side = 0.5; F.up = 0.25;
@@ -801,35 +815,40 @@ AFRAME.registerComponent('machhlirani', {
         M.forEach((m, i) => { m.at[0] += (0.25 + 0.1 * i) * during(t, dar, dar + 3, 0.4); });
       } else if (t < touch) { F.side = 0.3; F.up = 0.4 * near; }
     };
-    /** Two cupped hands under her lift her just over the surface (`from` to `out`); at `mar` she gasps, pale. */
-    const lifted = (from, out, mar) => {
-      const k = ramp(t, from, out);
+    /**
+     * She comes up to the hands at the edge of the jetty, and they lift her just over the surface
+     * (`from` to `out`); at `mar` she gasps, pale. `start`: where she is before she comes up.
+     */
+    const lifted = (from, out, mar, start = TOUCH) => {
+      const k = ramp(t, from, out), near = ramp(t, from > 0 ? Math.max(0, from - 0.55) : from - 0.5, from);
       const hold = [LIFT[0], LIFT[1] + 0.012 * Math.sin(T * 1.6), LIFT[2], LIFT[3]];
-      F.at = [...mixAll([...TOUCH], hold, k), 0, 0];
+      F.at = [...mixAll(mixAll(start, RISE, near), hold, k), 0, 0];
       const weak = ramp(t, mar - 0.1, mar + 0.6);
       F.at[4] = 13 * weak; // she looks down at the water
       F.pale = weak; F.droop = Math.max(0.35 * k, weak); F.speed = mix(0.5, 0.12, k);
       F.mouth = 'gasp'; F.gape = 0.75 + 0.35 * Math.sin(T * 4.2) * weak; F.gill = 0.5 + 0.5 * Math.sin(T * 4.2);
       F.wide = 0.35 * (1 - weak); F.worry = Math.max(0.5 * k, weak); F.up = -0.85 * weak; F.side = -0.25 * weak;
-      this.cupping(C, F.at, ramp(t, from - 0.55, from - 0.05));
-      C.lean = 24 * ramp(t, from - 0.5, from) - 14 * k; C.turn = -38;
+      this.cupping(C, F.at, near, k);
+      C.lean = 38 * near - 36 * k; C.turn = -48 - 14 * k; C.headTurn = 26 * k; C.slide = near;
       C.mouth = weak > 0.2 ? 'sorry' : 'oh'; C.worry = ramp(t, from, mar);
-      this.splash(t, [mix(from, out, 0.6), mix(from, out, 0.6) + 0.5, mix(from, out, 0.6) + 1.1], [LIFT[0] + 0.1, TOP, -2.4]);
+      this.splash(t, [mix(from, out, 0.6), mix(from, out, 0.6) + 0.5, mix(from, out, 0.6) + 1.1], [RISE[0] + 0.05, TOP, -2.3]);
     };
     /** The hands put her back at once: bright again, a deep gulp. Returns when she is swimming free. */
     const putBack = (from, long = 0.8) => {
-      const k = ramp(t, from, from + long), end = [0, 0.92, -2.4, -34];
+      // Down to the surface in the hands; there they let go, and she swims down by herself.
+      const k = ramp(t, from, from + long * 0.6), swim = ramp(t, from + long * 0.5, from + long), end = [0, 0.92, -2.4, -34];
+      const free = ramp(t, from + long * 0.6, from + long + 0.3);
       const well = ramp(t, from + long * 0.6, from + long + 0.6);
-      F.at = [...mixAll([...LIFT], end, k), 13 * (1 - k), 0];
+      F.at = [...mixAll(mixAll(LIFT, RISE, k), end, swim), 13 * (1 - k), 0];
       F.pale = 1 - well; F.droop = 1 - ramp(t, from + long * 0.5, from + long + 0.3);
       const gulp = t > from + long * 0.75 && t < from + long + 0.6;
-      F.mouth = k < 1 || gulp ? 'gasp' : 'laugh'; F.gape = gulp ? 1 + 0.5 * bell(t, from + long * 0.75, from + long + 0.6) : 0.85;
+      F.mouth = swim < 1 || gulp ? 'gasp' : 'laugh'; F.gape = gulp ? 1 + 0.5 * bell(t, from + long * 0.75, from + long + 0.6) : 0.85;
       F.gill = 0.5 + 0.5 * Math.sin(T * (gulp ? 9 : 5)); F.worry = 1 - well; F.up = -0.8 * (1 - k);
       F.breath = ramp(t, from + long * 0.8, from + long + 0.3) * (1 - ramp(t, from + long + 3, from + long + 4));
-      this.cupping(C, F.at, 1 - ramp(t, from + long, from + long + 0.6));
-      C.lean = 10 + 16 * k - 26 * ramp(t, from + long, from + long + 0.7); C.turn = -36;
+      this.cupping(C, mixAll(LIFT, RISE, k), 1 - free, 1 - k);
+      C.lean = 2 + 36 * k - 38 * free; C.turn = mix(-62 + 14 * k, -36, free); C.headTurn = 26 * (1 - k); C.slide = 1 - free;
       C.worry = 1 - well; C.mouth = well > 0.5 ? 'smile' : 'sorry';
-      this.splash(t, [from + long * 0.35, from + long * 0.35 + 0.15], [LIFT[0] + 0.1, TOP, -2.4]);
+      this.splash(t, [from + long * 0.35, from + long * 0.35 + 0.15], [RISE[0], TOP, -2.3]);
       return from + long + 0.5;
     };
     /** The tiny fish swim round her. */
@@ -853,17 +872,20 @@ AFRAME.registerComponent('machhlirani', {
         waving(during(t, 0.2, machhli + 0.2, 0.3) + during(t, machhli + 3.6, 99, 0.4));
         C.mouth = 'laugh'; C.turn = -14;
         this.write('one', t, machhli);
-        // She comes in from the side, peeps out from behind the plant, waves a fin, and waits there.
-        F.at = along([[machhli - 0.35, -6.2, 0.95, -3.5, 90, 0, 0, STOP], [machhli + 0.8, ...PEEP, 0, 0, STOP], [99, ...PEEP]], t);
+        const out = machhli + 1.5;
+        aside(ramp(t, out + 0.6, out + 2.4));
+        // She comes in from the side, peeps out from behind the plant, then swims clear of it, waves a fin, and waits there.
+        F.at = along([[machhli - 0.35, -6.2, 0.95, -3.5, 90, 0, 0, STOP], [machhli + 0.8, ...PEEP, 0, 0, STOP], [out, ...PEEP, 0, 0, STOP], [out + 0.6, -1.25, 0.94, -2.9, 66, -2, 4], [out + 1.5, ...CLEAR, 0, 0, STOP]], t);
         F.at[0] += 0.02 * Math.sin(T * 1.6); F.at[5] = 5 * Math.sin(T * 1.6) * ramp(t, machhli, machhli + 1);
-        F.speed = 0.4 + during(t, machhli - 0.3, machhli + 0.8, 0.2);
+        F.speed = 0.4 + during(t, machhli - 0.3, machhli + 0.8, 0.2) + 0.8 * during(t, out, out + 1.5, 0.2);
         F.wave = during(t, machhli + 0.8, 99, 0.4); F.mouth = t > machhli + 0.5 ? 'laugh' : 'smile';
         F.shine = 0.7 * during(t, machhli + 1, machhli + 5, 0.4);
         if (t > machhli) C.look = F.at;
         break;
       }
       case 'one':
-        swimsIn(...said);
+        aside(1);
+        swimsIn(...said, CLEAR);
         this.write('one', t, Math.max(0, said[0] - 0.15));
         break;
       case 'two': {
@@ -933,19 +955,20 @@ AFRAME.registerComponent('machhlirani', {
           C.eyes = 'happy'; C.mouth = 'laugh';
         } else if (t < four - 0.35) {
           this.write('three', t, three - 0.05, four);
-          touched(three, mix(three, dar, 0.75), dar, 0.4);
+          touched(three, mix(three, dar, 0.75), dar, Math.min(0.4, (four - 0.35 - dar) * 0.7), four - 0.35);
         } else if (t < back) {
-          this.write(t < four - 0.05 ? 'three' : 'four', t, t < four - 0.05 ? three - 0.05 : four - 0.05, t < four - 0.05 ? four : back + 0.2);
+          this.write(t < four - 0.05 ? 'three' : 'four', t, t < four - 0.05 ? three - 0.05 : four - 0.05, t < four - 0.05 ? four : back + 0.95);
           const from = four + 0.3;
           if (t < from) {
-            F.at = along([[four - 0.35, ...PEEP, 0, 0], [four - 0.05, -0.95, 0.98, -2.9, 40, 0, 0], [from, ...TOUCH, 0, 0, STOP]], t);
+            F.at = along([[four - 0.35, ...PEEP, 0, 0], [four - 0.05, -0.95, 0.98, -2.9, 40, 0, 0], [from, ...RISE, 0, 0, STOP]], t);
             F.speed = 1.2; F.wide = 0.4;
-            this.cupping(C, TOUCH, ramp(t, four - 0.35, four + 0.2)); C.lean = 24 * ramp(t, four - 0.35, from); C.turn = -36; C.mouth = 'smile';
-          } else lifted(from, Math.max(from + 0.45, mar - 0.1), mar);
+            const near = ramp(t, four - 0.35, from);
+            this.cupping(C, RISE, near, 0); C.lean = 38 * near; C.turn = mix(-30, -48, near); C.slide = near; C.mouth = 'smile';
+          } else lifted(from, Math.max(from + 0.45, mar - 0.1), mar, RISE);
         } else {
           const free = putBack(back, 0.65);
-          this.write('four', t, 0, back + 0.2);
-          if (t > back + 0.8) this.write('one', t, back + 0.9);
+          this.write('four', t, 0, back + 0.95); // it stays until the next line takes its place
+          if (t > back + 0.9) this.write('one', t, back + 0.9);
           if (t > free) {
             const s2 = free + 0.4;
             if (t < s2) F.at = mixAll([0, 0.92, -2.4, -34, 0, 0], [...HOME, 0, 0], ramp(t, free, s2)); else loops(s2, s2 + 2.8);
@@ -966,15 +989,18 @@ AFRAME.registerComponent('machhlirani', {
         const near = [0.3, 0.86, -2.05, -30], off = 5.3;
         F.at = along([
           [0, ...HOME, 0, 0, STOP], [1.1, ...near, 0, 0, STOP], [off, ...near, 0, 0, STOP],
-          [off + 0.7, 0.7, 0.92, -2.5, 80, 0, -8], [off + 1.7, 3.6, 1.0, -3.3, 100, 0, 0], [off + 2.6, 7, 1, -3.4, 95],
+          // Well in front of the jetty (its posts stand at z = -2.9); there she stops and looks back at us.
+          [off + 0.6, 0.75, 0.86, -2.18, 66, 0, -6], [off + 1.2, 1.12, 0.88, -2.2, 10, 0, 0, STOP],
         ], t);
-        F.wave = during(t, tata - 0.1, off, 0.3); F.mouth = 'laugh'; F.speed = 0.4 + 1.2 * ramp(t, off, off + 0.4);
+        F.wave = during(t, tata - 0.1, off, 0.3) + ramp(t, off + 0.8, off + 1.2); F.mouth = 'laugh'; F.speed = 0.4 + 1.0 * during(t, off, off + 1.1, 0.3);
         if (t > rani && t < rani + 1) { F.mouth = 'gasp'; F.gape = 0.6; }
         this.bubbleHeart(t - rani - 0.15, near, 1 - ramp(t, off - 0.1, off + 0.4));
         M[1].at[0] -= 0.95 * ramp(t, 0, 1.4); // out of the way of the heart
         M.forEach((m, i) => {
-          const go = ramp(t, off + 0.25 + i * 0.12, off + 2 + i * 0.12);
-          m.at[0] += 4.6 * go; m.at[3] = mix(m.at[3], 95, ramp(t, off, off + 0.35)); m.speed = 0.4 + go;
+          // The two at the jetty set off first, so that they lead her and are not behind her face.
+          const from = off + (i === 1 ? 0 : -0.55);
+          const go = ramp(t, from + 0.25 + i * 0.12, from + 2 + i * 0.12);
+          m.at[0] += 4.6 * go; m.at[3] = mix(m.at[3], 95, ramp(t, from, from + 0.35)); m.speed = 0.4 + go;
         });
         break;
       }
@@ -1013,12 +1039,15 @@ AFRAME.registerComponent('machhlirani', {
       shine(b, x - 0.3 - 0.72 * grow + hx * s, y - 0.05 + 0.18 * grow + 0.2 * up + hy * s, z + 0.05, 0.135 * (0.4 + 0.6 * grow), Math.min(1, u * 4) * fade);
     });
   },
-  /** Both hands cupped under her belly, `k` of the way there. */
-  cupping(C, at, k) {
+  /** Both hands on her, `k` of the way there: at her sides when `under` is 0, cupped under her at 1,
+   *  a little behind her middle: near enough for the arms, and her face is not over the child's. */
+  cupping(C, [x, y, z, yaw], k, under) {
     if (k <= 0) return;
-    const y = at[1] - RY * SIZE - 0.05;
-    C.left = mixAll(C.left, [at[0] - 0.02, y, at[2] + 0.16], k);
-    C.right = mixAll(C.right, [at[0] + 0.22, y + 0.01, at[2] - 0.02], k);
+    // Towards her tail, and out from her side towards us.
+    const a = yaw * DEG, back = [-Math.sin(a), -Math.cos(a)], out = [Math.cos(a), -Math.sin(a)];
+    const spot = (along, side, up) => [x + back[0] * along + out[0] * side, y + up, z + back[1] * along + out[1] * side];
+    C.right = mixAll(C.right, spot(mix(0.2, 0.3, under), mix(0.43, 0.31, under), mix(0.12, -0.29, under)), k);
+    C.left = mixAll(C.left, spot(0.3, mix(-0.3, 0.04, under), mix(0.12, -0.42, under)), k);
     if (k > 0.25) { C.leftIs = 'cup'; C.rightIs = 'cup'; }
   },
 
@@ -1085,11 +1114,12 @@ AFRAME.registerComponent('machhlirani', {
 
   poseChild(C, F, T) {
     const k = this.kid, f = k.face;
+    k.group.position.x = DOCK.x - 0.15 * C.slide;
     k.lean.rotation.set(0, 0, (C.lean + 0.8 * Math.sin(T * 1.3)) * DEG);
     k.body.rotation.y = C.turn * DEG;
     k.body.scale.y = 1 + 0.008 * Math.sin(T * 1.9);
     // The head keeps nearly upright, and tips towards the fish.
-    k.head.rotation.set((8 + C.headTip) * DEG, -8 * DEG, -C.lean * 0.45 * DEG);
+    k.head.rotation.set((8 + C.headTip) * DEG, (C.headTurn - 8) * DEG, -C.lean * 0.45 * DEG);
     const eyes = C.eyes === 'open' && C.worry < 0.2 && (T + 2.3) % 4.1 < 0.12 ? 'shut' : C.eyes;
     f.open.visible = eyes === 'open'; f.happy.visible = eyes === 'happy'; f.shut.visible = eyes === 'shut';
     for (const m of ['smile', 'laugh', 'oh', 'sorry']) f[m].visible = C.mouth === m;
@@ -1102,8 +1132,10 @@ AFRAME.registerComponent('machhlirani', {
     for (const [arm, to, is] of [[k.arms[0], C.left, C.leftIs], [k.arms[1], C.right, C.rightIs]]) {
       A.set(arm.s * 0.175, k.T - 0.055, 0.0); k.body.localToWorld(A); this.el.object3D.worldToLocal(A);
       B.set(...to);
-      const far = A.distanceTo(B), half = Math.max(0.24, far * 0.505);
-      D.copy(B).sub(A).normalize();
+      D.copy(B).sub(A);
+      // As far as the arm reaches, and no further.
+      const far = Math.min(ARM, Math.max(0.05, D.length() - (is === 'point' ? FINGER * C.tip : 0))), half = clamp(far * 0.505, 0.24, ARM * 0.505);
+      D.normalize(); B.copy(A).addScaledVector(D, far);
       P.set(arm.s * 0.5, -0.8, -0.25); P.addScaledVector(D, -P.dot(D)).normalize();
       E.copy(A).lerp(B, 0.5).addScaledVector(P, Math.sqrt(Math.max(0, half * half - (far * far) / 4)));
       const shoulder = A.clone(), elbow = E.clone(), hand = B.clone();

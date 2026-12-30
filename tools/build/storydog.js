@@ -43,7 +43,7 @@
  *   7 "He opened his mouth to bark. Woof!  his mouth opens, he barks twice, the
  *      Woof! Splash! His bone fell…"       bone drops, drops fly, rings run
  *                                          along the water, the picture breaks
- *   8 "The bone went down, down, down.     the bone sinks out of sight; the
+ *   8 "The bone went down, down, down.     the bone sinks to the bed; the
  *      There was no other dog. … only his  water settles; the dog in the water
  *      own reflection…"                    has no bone, and does all he does
  *   9 "Now he had no bone at all. … very   he lifts an empty mouth, droops, and
@@ -208,20 +208,23 @@ const tables = await loadTables();
 
 /** One ink for every word, in both languages. */
 const INK = '#263c86';
-/** Where a step's word stands: over the middle of the picture, its Hindi under it. */
-const WORD = { y: 2.86, hindi: 2.58, z: Z - 0.25, most: 0.25, widest: 2.1, deep: 0.1 };
+/**
+ * Where a step's word stands: over the middle of the picture, its Hindi under it, clear of it. The letters are thin:
+ * they are seen from below, and thick ones fill the gaps between them with their own dark undersides.
+ */
+const WORD = { y: 2.91, hindi: 2.51, z: Z - 0.25, most: 0.25, widest: 2.1, deep: 0.025, small: 0.35 };
 
 /**
  * A step's word: solid letters and, under them, its Hindi written straight on
  * the page in the same ink. `x` is the middle; `from` the second it is first
  * written (0: it is there as the step opens).
  */
-function word(key, text, hindi, { x = 0, from = 0 } = {}) {
+function word(key, text, hindi, { x = 0, from = 0, widest = WORD.widest } = {}) {
   const parts = text.split(' ');
   const wide = (one) => 1 / letterHeight(font, one, Infinity, 1);
   const GAP = 0.42;
   const perMetre = parts.reduce((sum, one) => sum + wide(one), 0) + GAP * (parts.length - 1);
-  const height = Math.min(WORD.most, Math.floor((WORD.widest / perMetre) * 100) / 100);
+  const height = Math.min(WORD.most, Math.floor((widest / perMetre) * 100) / 100);
   const comes = (spot) => {
     const still = { at: spot, yaw: 0, stop: true };
     return tidy({
@@ -246,7 +249,7 @@ function word(key, text, hindi, { x = 0, from = 0 } = {}) {
   const under = [round(x), WORD.hindi, WORD.z];
   made.push({
     id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-    params: { char: hindi, height: 0.27, bare: true, ink: INK },
+    params: { char: hindi, height: WORD.small, bare: true, ink: INK },
     position: at(...under),
     perform: comes(under),
   });
@@ -285,7 +288,8 @@ const HERE = MEADOW;
 const AT_BONE = -2.86;
 /** Where he stops on the bridge: a little past its middle, so his head is over the middle of the water. */
 const ON_BRIDGE = -0.12;
-/** Where he stops by his house. */
+/** How far he has come as the sad step ends (any further and the edge of a headset's lens cuts his face), and where he stops by his house. */
+const NEAR_HOME = 1.0;
 const AT_HOME = 1.46;
 /** How he holds his head looking down into the water. */
 const DOWN = { nod: 46, look: toChild(90, 54), gaze: 28 };
@@ -313,7 +317,7 @@ const faces = (side = 1) => ({ yaw: side * FACE.yaw, look: -side * Math.abs(FACE
     wag: [[0, 0.6], [1.4, 1]],
     brow: [[0, 0.2]],
   });
-  step(SAY.hello, LENGTH.hello, { show: [...put(...word('Title', 'GREEDY DOG', 'लालची कुत्ता', { x: MEADOW })), ...put(hello), STILL], stand: STAND_IN_MEADOW });
+  step(SAY.hello, LENGTH.hello, { show: [...put(...word('Title', 'GREEDY DOG', 'लालची कुत्ता', { x: MEADOW - 0.15 })), ...put(hello), STILL], stand: STAND_IN_MEADOW });
 }
 
 /* 2. Hungry: his ears and tail go down; then he goes sniffing one way, and the other, and finds nothing. */
@@ -463,9 +467,10 @@ const SPLASH = 3.95;
 /** Where the bone goes in: under his mouth, in front of the bridge's edge. */
 const fromMouth = mouthAt(ON_BRIDGE, 90, { nod: DOWN.nod - 12, look: DOWN.look });
 const IN = [round(fromMouth[0] + 0.06), WATER.top, round(Z + BRIDGE.width / 2 + 0.1)];
-/** How far it has sunk by the end of the bark step, and where it is out of sight. */
+/** How far it has sunk by the end of the bark step, and no further: the next step takes it down. */
 const SUNK = [round(IN[0] + 0.12), round(WATER.top - 0.36), IN[2]];
-const DEEPEST = [round(IN[0] + 0.3), 0.16, IN[2]];
+/** Where it comes to rest: on the bed, near the back, where the caption bar of the flat view does not hide it, and beside the dog in the water, not behind him. */
+const BED = [0.93, 0.115, round(Z - 0.2)];
 {
   const bark = (b) => [[b - 0.14, DOWN.nod], [b, DOWN.nod - 14], [b + 0.3, DOWN.nod - 2]];
   const yap = (b) => [[b - 0.12, 20], [b, 42], [b + 0.26, 24]];
@@ -503,9 +508,9 @@ const DEEPEST = [round(IN[0] + 0.3), 0.16, IN[2]];
   step(SAY.bark, LENGTH.bark, { show: [...put(...word('Woof', 'WOOF', 'भौं!', { from: BARKS[0] - 0.1 })), ...put(barks, falls, splashes)] });
 }
 
-/* 8. Gone: the bone sinks out of sight; the water is still; the dog in the water has no bone, and does whatever he does. */
+/* 8. Gone: the bone sinks slowly to the bed and lies there; the water is still; the dog in the water has no bone, and does whatever he does. */
 {
-  const OUT = 3.0, KNOWS = 4.6;
+  const OUT = 3.0, LANDS = 4.0, KNOWS = 4.6;
   const stares = dog('dog8', [stay(0, ON_BRIDGE, 90)], {
     nod: [[0, DOWN.nod + 4], [OUT, DOWN.nod + 6], [3.4, DOWN.nod], [7.0, DOWN.nod], [7.5, DOWN.nod - 20], [8.3, DOWN.nod - 20], [8.9, DOWN.nod], [10.2, DOWN.nod]],
     look: [[0, DOWN.look]],
@@ -520,11 +525,13 @@ const DEEPEST = [round(IN[0] + 0.3), 0.16, IN[2]];
     mirror: true,
     seen: [[0, 1]],
   }, { seed: 8 });
+  // Down, down, down: it rocks from side to side as it sinks, settles on the bed, and lies there to the end of the step.
+  const down = (k, side) => SUNK.map((v, i) => round(v + (BED[i] - v) * k + (i === 0 ? side : 0)));
   const sinks = bone('boneSinks', [
     { t: 0, at: SUNK, roll: 222, size: 1 },
-    { t: 1.3, at: [(SUNK[0] + DEEPEST[0]) / 2 - 0.04, (SUNK[1] + DEEPEST[1]) / 2 + 0.06, SUNK[2]], roll: 190, size: 1 },
-    { t: OUT - 0.5, at: [DEEPEST[0], DEEPEST[1] + 0.1, SUNK[2]], roll: 214, size: 0.9 },
-    { t: OUT, at: DEEPEST, roll: 220, size: TINY, stop: true },
+    { t: 1.3, at: down(0.34, 0.05), roll: 196, size: 1 },
+    { t: 2.6, at: down(0.68, -0.02), roll: 206, size: 1 },
+    { t: LANDS, at: BED, yaw: 14, roll: 180, size: 1, stop: true },
   ]);
   step(SAY.gone, LENGTH.gone, { show: [...put(...word('Reflection', 'REFLECTION', 'परछाईं', { from: KNOWS })), ...put(stares, sinks), STILL] });
 }
@@ -532,7 +539,7 @@ const DEEPEST = [round(IN[0] + 0.3), 0.16, IN[2]];
 /* 9. Sad: he lifts an empty mouth, looks at the child, droops, and walks slowly off the bridge to his house. */
 {
   const GOES = 5.0, THERE = 10.2;
-  const way = [stay(0, ON_BRIDGE, 90), ...walk(GOES, ON_BRIDGE, THERE, AT_HOME, 90)];
+  const way = [stay(0, ON_BRIDGE, 90), ...walk(GOES, ON_BRIDGE, THERE, NEAR_HOME, 90)];
   const leaves = dog('dog9', way, {
     walk: [[GOES - 0.1, 0], [GOES + 0.4, 0.62], [THERE - 0.5, 0.62], [THERE, 0]],
     nod: [[0, DOWN.nod], [0.5, DOWN.nod], [1.5, 14], [2.6, 16], [3.6, 34], [THERE, 36]],
@@ -553,10 +560,14 @@ const DEEPEST = [round(IN[0] + 0.3), 0.16, IN[2]];
 /* 10. The moral: he stands by his house with his head low and nothing in his mouth; the water is still and empty. */
 {
   const f = faces(1);
-  const way = [stay(0, AT_HOME, 90), stay(0.6, AT_HOME, 90), stay(1.5, AT_HOME, f.yaw)];
+  // The last few steps to his house, while the child goes along to him.
+  const way = [...walk(0, NEAR_HOME, 1.1, AT_HOME, 90), stay(1.7, AT_HOME, f.yaw)];
   const sorry = dog('dog10', way, {
+    walk: [[0, 0.62], [0.8, 0.62], [1.1, 0]],
+    mirror: true,
+    seen: [[0, 1], [1.1, 0]],
     nod: [[0, 36], [4.6, 36], [5.4, f.nod + 2], [7.4, f.nod + 2], [8.2, 30]],
-    look: [[0, toChild(90, 20)], [0.6, toChild(90, 20)], [1.5, f.look * 0.5], [4.6, f.look * 0.5], [5.4, f.look], [7.4, f.look], [8.2, f.look * 0.6]],
+    look: [[0, toChild(90, 20)], [1.1, toChild(90, 20)], [1.7, f.look * 0.5], [4.6, f.look * 0.5], [5.4, f.look], [7.4, f.look], [8.2, f.look * 0.6]],
     tilt: [[5.2, 0], [5.8, -10], [7.4, -10], [8.0, 0]],
     ears: [[0, -1]],
     tail: [[0, -34]],
@@ -566,7 +577,7 @@ const DEEPEST = [round(IN[0] + 0.3), 0.16, IN[2]];
     eyes: [[0, 0.92], [5.2, 0.92], [5.6, 1.06]],
     gaze: [[0, 20], [4.6, 20], [5.4, 0], [7.4, 0], [8.2, 18]],
   }, { seed: 10 });
-  step(SAY.moral, LENGTH.moral, { show: [...put(...word('Moral', "DON'T BE GREEDY", 'लालच मत करो', { x: BY_HOME })), ...put(sorry), STILL], stand: STAND_BY_HOME });
+  step(SAY.moral, LENGTH.moral, { show: [...put(...word('Moral', "DON'T BE GREEDY", 'लालच मत करो', { x: BY_HOME - 0.3, widest: 2.6 })), ...put(sorry), STILL], stand: STAND_BY_HOME });
 }
 
 /* ---------------------------------------------------------------- stage -- */
@@ -625,7 +636,7 @@ const lesson = {
     'The water line is at the child\'s eye: the dog is just above it and his picture just below it, the same dog upside down, blue and wavering, doing all he does (`mirror`). ' +
     '"Hello kids!" in the meadow on the near bank with the story\'s name; he is hungry and sniffs about; a bone stands in the tall grass and he takes it, shows it and jumps for joy; ' +
     'he sets off for home with the child going along (`stand`), looks across at his house from the foot of the bridge and trots onto it; he looks down, and a dog with a bone looks up; that bone swells, and he thinks of two bones; ' +
-    'he opens his mouth and barks twice, his bone drops, splash, rings run along the water line and the picture breaks up; the bone sinks out of sight, the water settles, and the dog in the water has no bone and copies all he does; ' +
+    'he opens his mouth and barks twice, his bone drops, splash, rings run along the water line and the picture breaks up; the bone sinks to the bed and lies there, the water settles, and the dog in the water has no bone and copies all he does; ' +
     'he lifts an empty mouth, droops and walks slowly to his house; the moral there, the child gone along to him, with the water still and empty beside him. ' +
     'The lines say "bone" (the sheet says roti), so it is a bone. One word a step, in solid letters with its Hindi under it in the same ink. ' +
     'Covers the sheet\'s English "Story: The Greedy Dog" and Hindi "कहानी: लालची कुत्ता". Words, place and parts all come from tools/build/storydog.js: change them there.',

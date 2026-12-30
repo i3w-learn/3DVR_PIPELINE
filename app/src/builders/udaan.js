@@ -16,10 +16,10 @@
  * Each thing comes in BIG, in the middle of the sky, and does what its line
  * says as the line says it:
  *
- *   bird        beats its wings slowly, lands on the girl's hand, takes off
+ *   bird        beats its wings slowly, big and side on, then flies off
  *   butterfly   goes from flower to flower to flower
  *   kite        the wind blows, the grass leans, the kite climbs and tugs
- *   aeroplane   faces at its windows; it goes far, far away behind a cloud
+ *   aeroplane   faces at its windows; it flies slowly far, far away, in sight
  *   helicopter  hovers, its blades going round and round; the pilot waves
  *   balloon     its flame puffs and it goes up, up, up
  *   rocket      3, 2, 1 on its pad, whoosh, and the page turns to space
@@ -1119,19 +1119,33 @@ function going(from, to, else_) {
   return Math.hypot(dx, dz) < 0.004 ? else_ : Math.atan2(-dz, dx);
 }
 const SOON = 0.06;
+/** How much bigger the bird is when it is named, and when it waits in the sky; and the butterfly on its flowers. */
+const BIRD_NAMED = 1.5, BIRD_WAITS = 1.25, FLY_ON_FLOWER = 1.45;
 
 /** Where each thing waits, small and high, once its own step is over. */
-const HOME = { bird: spot(322, 86, 7.5), kite: spot(448, 96, 7), plane: spot(690, 42, 16), heli: spot(995, 96, 11), balloon: spot(1095, 190, 12) };
+const HOME = { bird: spot(314, 196, 4.2), kite: spot(426, 172, 4.7), plane: spot(494, 60, 9), heli: spot(858, 84, 11), balloon: spot(1000, 185, 12) };
+/** Where the balloon stops at the top of its climb; it drifts off to its waiting place as the next step begins. */
+const BALLOON_TOP = spot(708, 146, 5.4);
+/** It stays about one place there, side on, so that its wings are always seen. */
 function birdHome(out, T) {
-  const a = T * 0.5;
-  return out.set(HOME.bird[0] + Math.cos(a) * 0.75, HOME.bird[1] + 0.12 * Math.sin(a * 2), HOME.bird[2] + Math.sin(a) * 0.3);
+  return out.set(HOME.bird[0] + 0.14 * Math.sin(T * 0.7), HOME.bird[1] + 0.08 * Math.sin(T * 1.6), HOME.bird[2]);
 }
-function planeHome(out, T) {
+/** Which way the bird faces as it waits: to the right, over the grass, and a little to the child. */
+const BIRD_FACES = -0.4, BIRD_LEANS = 0.7;
+/** The bird of the first step: in from the left, across the sky, and round again to the place its own step begins from. */
+const BIRD_FIRST = [[2.8, spot(-60, 190, 5.2)], [5.6, spot(800, 172, 3.7)], [6.2, spot(800, 172, 3.7)], [8.0, spot(735, 184, 3.4)]];
+/** `aside` goes from 0 to 1 as it moves over to the left, clear of the helicopter's blades. */
+function planeHome(out, T, aside = 1) {
   const a = (T * TAU) / 24;
-  return out.set(HOME.plane[0] + Math.cos(a) * 3.3, HOME.plane[1] + 0.2 * Math.sin(a * 2), HOME.plane[2] + Math.sin(a) * 0.8);
+  return out.set(HOME.plane[0] + 1.6 * (1 - aside) + Math.cos(a) * 0.25, HOME.plane[1] + 0.06 * Math.sin(a * 5), HOME.plane[2]);
 }
+/** Which way the aeroplane faces up there: to the left, its windows to the child. */
+const PLANE_FACES = Math.PI + 0.08;
 function kiteHome(out, T) {
-  return out.set(HOME.kite[0] + 0.3 * Math.sin(T * 1.3), HOME.kite[1] + 0.2 * Math.sin(T * 2.1), HOME.kite[2]);
+  return out.set(HOME.kite[0] + 0.14 * Math.sin(T * 1.3), HOME.kite[1] + 0.1 * Math.sin(T * 2.1), HOME.kite[2]);
+}
+function kiteHigh(out, T) {
+  return out.set(KITE_HIGH[0] + 0.12 * Math.sin(T * 1.3), KITE_HIGH[1] + 0.07 * Math.sin(T * 2.1), KITE_HIGH[2]);
 }
 function heliHome(out, T) {
   return out.set(HOME.heli[0] + 0.12 * Math.sin(T * 1.1), HOME.heli[1] + 0.14 * Math.sin(T * 1.7), HOME.heli[2]);
@@ -1141,10 +1155,12 @@ function balloonHome(out, T) {
 }
 
 /** The middle of the sky, where a thing is when it is named. */
-const HERO = { bird: spot(640, 214, 2.0), fly: spot(640, 244, 1.5), kite: spot(780, 152, 2.6), plane: spot(700, 252, 3.5), heli: spot(694, 242, 3.5), balloon: spot(640, 190, 3.8) };
+const HERO = { bird: spot(640, 190, 2.45), fly: spot(640, 244, 1.5), kite: spot(645, 206, 2.3), plane: spot(700, 252, 3.5), heli: spot(694, 242, 3.5), balloon: spot(708, 184, 3.9) };
+/** How high the wind takes the kite in its own step; it drifts to its waiting place as the next step begins. */
+const KITE_HIGH = spot(560, 142, 3.3);
 /** Where the rocket's pad and the elephant stand, and where the three flowers are (across, out, how tall, petals, heart). */
-const PAD = { x: 1.25, z: -2.6 }, JUMBO = { x: 1.1, z: -2.72 };
-const FLOWERS = [[1.48, -3.08, 0.64, '#ff6fa3', '#ffd23c'], [1.92, -3.05, 0.84, '#ffa726', '#8a4a1c'], [2.36, -3.08, 0.7, '#ffffff', '#ffc21f']];
+const PAD = { x: 1.25, z: -2.6 }, JUMBO = { x: 1.0, z: -2.72 };
+const FLOWERS = [[1.42, -3.08, 0.64, '#ff6fa3', '#ffd23c'], [1.81, -3.05, 0.84, '#ffa726', '#8a4a1c'], [2.2, -3.08, 0.7, '#ffffff', '#ffc21f']];
 
 AFRAME.registerComponent('udaan', {
   schema: {
@@ -1292,13 +1308,13 @@ AFRAME.registerComponent('udaan', {
       wave(didi, 1, hi); wave(bhai, 0, during(t, 0.6, 2.9, 0.35));
       bounce(didi, 0.03 * hi, 5);
       const up = ramp(t, 3.0, 3.8);
-      along(seen, t, [[3.0, spot(-90, 190, 6)], [5.3, spot(640, 150, 4.2)], [7.75, spot(1330, 40, 5.5)]]);
+      along(seen, t, BIRD_FIRST);
       watching = up;
       reach(didi, 1, seen.x, seen.y, seen.z, during(t, 3.6, 7.2, 0.5));
       if (t > 5.4) { bounce(bhai, 0.05, 6); clap(bhai, during(t, 5.4, 7.6, 0.3)); }
     } else if (act === 'bird') {
-      // She holds her hand out, and the bird comes to it.
-      lift(didi, 1, 1.72, 0.4, during(t, 3.5, 6.5, 0.5));
+      // She points to it.
+      reach(didi, 1, seen.x, seen.y, seen.z, during(t, 1.6, 5.0, 0.5));
       if (t > 5.0 && t < 6.9) { glad(didi); glad(bhai); clap(bhai, during(t, 5.0, 6.9, 0.25)); bounce(bhai, 0.04, 7); }
       else if (t > 6.9) wave(bhai, 0, during(t, 6.9, 8.4, 0.3));
     } else if (act === 'butterfly') {
@@ -1372,40 +1388,23 @@ AFRAME.registerComponent('udaan', {
     /* ---------------------------------------------------------- bird -- */
     const bird = this.bird;
     bird.group.visible = false;
-    if (act === 'hello' && t > 3.0 && t < 7.75) {
-      // A promise of the lesson: one bird crosses the sky, and goes off the way it will come back.
-      const where = (out, dt) => along(out, t + dt, [[3.0, spot(-90, 190, 6)], [5.3, spot(640, 150, 4.2)], [7.75, spot(1330, 40, 5.5)]]);
-      where(at, 0); where(next, SOON);
+    if (act === 'hello' && t > 2.8) {
+      // A promise of the lesson: one bird crosses the sky, turns round, and is still there when its own step begins.
+      along(at, t, BIRD_FIRST);
+      at.y += 0.05 * Math.sin(t * 2.3) * ramp(t, 5.0, 6.0) * (1 - ramp(t, 7.3, 8.0));
       beat(bird, T * TAU * 1.7, 0.8);
-      pose(bird.group, at, going(at, next, 0), 0.08, 0.3, SIZE.bird * 1.3);
+      pose(bird.group, at, -Math.PI * ramp(t, 5.5, 6.4), 0.12, 0.45, SIZE.bird * BIRD_NAMED);
     } else if (act === 'bird') {
-      const hand = didi.hands[1].getWorldPosition(this.hand);
-      hand.y += 0.17;
-      const where = (out, dt) => {
-        const s = t + dt;
-        if (s < 3.9) {
-          along(out, s, [[0, spot(1270, 30, 5.5)], [1.4, HERO.bird]]);
-          const there = ramp(s, 1.2, 2.0);
-          out.x += 0.1 * Math.sin(s * 1.6) * there; out.y += 0.05 * Math.sin(s * 2.3) * there;
-        } else if (s < 6.2) {
-          out.fromArray(HERO.bird).lerp(hand, smooth((s - 3.9) / 1.1));
-          out.y += 0.16 * Math.sin(Math.PI * clamp01((s - 3.9) / 1.1));
-        } else {
-          const k = ramp(s, 6.2, 8.3);
-          out.copy(hand).lerp(birdHome(Q, T + dt), k);
-          out.y += 0.5 * Math.sin(Math.PI * k);
-        }
-        return out;
-      };
-      where(at, 0); where(next, SOON);
-      let heading = going(at, next, Math.PI);
-      heading += shortTurn(heading, Math.PI + 0.62) * during(t, 1.0, 4.0, 0.5);
-      heading += shortTurn(heading, -0.95) * during(t, 4.6, 6.3, 0.3);
-      const perched = during(t, 4.95, 6.15, 0.18);
+      // It comes close, side on, and beats its wings in the middle of the sky while it is spoken of; then it flies off to wait.
+      along(at, t, [[0, BIRD_FIRST[3][1]], [0.9, HERO.bird]]);
+      const there = ramp(t, 0.7, 1.6), leaves = ramp(t, 5.2, 7.3);
+      at.x += 0.08 * Math.sin(t * 1.6) * there; at.y += 0.04 * Math.sin(t * 2.3) * there;
+      at.lerp(birdHome(Q, T), leaves);
+      at.y += 0.25 * Math.sin(Math.PI * leaves);
       // Slow, big beats while it is named; quicker ones to get away.
-      const beats = TAU * (1.45 * Math.min(t, 6.2) + 2.3 * Math.max(0, t - 6.2));
-      beat(bird, beats, 0.8, perched);
-      pose(bird.group, at, heading, 0.12 * (1 - perched), 0.45 * during(t, 1.0, 4.2, 0.5), SIZE.bird * lerp(1.5, 1, ramp(t, 3.9, 4.9)));
+      beat(bird, TAU * (1.45 * Math.min(t, 5.2) + 2.1 * Math.max(0, t - 5.2)), 0.8);
+      const heading = -Math.PI + 0.45 * during(t, 0.4, 5.6, 0.6);
+      pose(bird.group, at, lerp(heading, BIRD_FACES, ramp(t, 6.7, 7.7)), 0.12 * (1 - leaves), lerp(0.45, BIRD_LEANS, leaves), SIZE.bird * lerp(BIRD_NAMED, BIRD_WAITS, leaves));
       seen.copy(at);
     } else if (done('bird') && daylight) {
       const b = cue('bird');
@@ -1422,25 +1421,26 @@ AFRAME.registerComponent('udaan', {
       };
       where(at, 0); where(next, SOON);
       beat(bird, T * TAU * 1.9, 0.7);
-      pose(bird.group, at, going(at, next, 0), 0, last ? 0.25 : 0, SIZE.bird);
+      const round = last ? ramp(t, b - 0.15, b + 0.6) : 0;
+      pose(bird.group, at, BIRD_FACES + shortTurn(BIRD_FACES, going(at, next, 0)) * round, 0, lerp(BIRD_LEANS, 0.25, round), SIZE.bird * lerp(BIRD_WAITS, 1.15, round));
     }
 
     /* ----------------------------------------------------- butterfly -- */
     const fly = this.fly;
     fly.group.visible = false;
-    const seat = (i, out) => out.set(this.flowers[i].x, TOP + this.flowers[i].h + 0.09, this.flowers[i].z + 0.08);
+    const seat = (i, out, size = 1) => out.set(this.flowers[i].x, TOP + this.flowers[i].h + 0.09 * size, this.flowers[i].z + 0.08);
     if (act === 'butterfly') {
       // It is named in the middle, close; then flower, flower, flower.
-      const LEGS = [[1.9, 2.7, -1, 0], [3.4, 4.0, 0, 1], [4.8, 5.4, 1, 2]];
+      const LEGS = [[2.3, 3.1, -1, 0], [3.8, 4.4, 0, 1], [5.2, 5.8, 1, 2]];
       const where = (out, dt) => {
         const s = t + dt;
-        along(out, s, [[0, spot(1020, 110, 3.2)], [1.25, HERO.fly]]);
+        along(out, s, [[0, spot(1020, 110, 3.2)], [0.9, HERO.fly]]);
         out.x += 0.07 * Math.sin(s * 5.1); out.y += 0.05 * Math.sin(s * 7.3);
         for (const [from, to, a, b] of LEGS) {
           if (s < from) break;
           const k = smooth((s - from) / (to - from));
-          if (a < 0) Q.copy(out); else seat(a, Q);
-          out.copy(Q).lerp(seat(b, P), k);
+          if (a < 0) Q.copy(out); else seat(a, Q, 2);
+          out.copy(Q).lerp(seat(b, P, 2), k);
           out.y += 0.24 * Math.sin(Math.PI * k);
         }
         return out;
@@ -1449,18 +1449,24 @@ AFRAME.registerComponent('udaan', {
       // On a flower its wings open and shut slowly; in the air they flutter.
       const sat = LEGS.reduce((most, [, to], i) => Math.max(most, during(t, to - 0.08, (LEGS[i + 1]?.[0] ?? 99) + 0.1, 0.22)), 0);
       // While it is named it holds its wings open to the child, as it does on a flower.
-      const shown = Math.max(sat, during(t, 0.55, 2.0, 0.35));
+      const shown = Math.max(sat, during(t, 0.4, 2.45, 0.35));
       flutter(fly, lerp(0.5 + 0.5 * Math.sin(t * TAU * 3.3), 0.26 + 0.26 * Math.sin(T * (sat > 0.5 ? 2.6 : 9)), shown));
       const heading = going(at, next, 0);
-      pose(fly.group, at, heading + shortTurn(heading, HALF) * shown, lerp(0.15, 0.95, shown), lerp(0.85, 0, shown), SIZE.fly * lerp(1.6, 1, ramp(t, 1.9, 2.7)));
+      pose(fly.group, at, heading + shortTurn(heading, HALF) * shown, lerp(0.15, 0.95, shown), lerp(0.85, 0, shown), SIZE.fly * lerp(1.6, FLY_ON_FLOWER, ramp(t, 2.3, 3.1)));
       // A flower nods when it is landed on.
       LEGS.forEach(([, to, , b]) => { if (t > to) this.flowers[b].top.rotation.x = -0.32 + 0.3 * Math.exp(-(t - to) * 3.2) * Math.sin((t - to) * 13); });
       seen.copy(at);
     } else if (done('butterfly')) {
       // It stays on the last flower, opening and shutting its wings.
-      seat(2, at);
-      flutter(fly, 0.3 + 0.28 * Math.sin(T * 2.2));
-      pose(fly.group, at, HALF, 0.95, 0, SIZE.fly);
+      // While the elephant is on the grass it flutters above it, out of its way, and then comes back.
+      const small = act === 'kite' ? ramp(t, 0, 1.2) : 1;
+      seat(2, at, lerp(2, 1, small));
+      const aloft = act === 'no' ? ramp(t, 0, 0.8) : last ? 1 - ramp(t, 0.1, 1.2) : 0;
+      Q.fromArray(spot(868, 212, 3.0));
+      Q.x += 0.05 * Math.sin(T * 2.1); Q.y += 0.04 * Math.sin(T * 3.3);
+      at.lerp(Q, aloft);
+      flutter(fly, 0.3 + 0.28 * Math.sin(T * lerp(2.2, 7, act === 'no' ? 1 : 0)));
+      pose(fly.group, at, HALF, 0.95, 0, SIZE.fly * lerp(FLY_ON_FLOWER, 1, small));
     }
 
     /* ---------------------------------------------------------- kite -- */
@@ -1474,14 +1480,14 @@ AFRAME.registerComponent('udaan', {
       // Up out of her hands into the middle of the sky; then the wind takes it high.
       const climb = ramp(t, blows + 0.6, blows + 3.4);
       at.copy(this.hand); at.x += 0.25; at.y += 0.4; at.z += 0.1;
-      at.lerp(Q.fromArray(HERO.kite), ramp(t, 0.05, 1.0));
-      at.lerp(kiteHome(Q, T), climb);
-      at.y += 0.25 * Math.sin(Math.PI * climb);
+      at.lerp(Q.fromArray(HERO.kite), ramp(t, 0.05, 0.75));
+      at.lerp(kiteHigh(Q, T), climb);
       at.x += 0.06 * Math.sin(T * 2.2) * (1 - climb);
       pose(kite.group, at, 0, 0, 0, SIZE.kite);
       // The wind comes from the right: the kite's head tips into it, and its tail trails away from it.
       kite.group.rotation.set(-0.22, 0, 0.08 * Math.sin(T * 2.3) - wind * (0.2 + 0.12 * Math.sin(T * 3.1)));
-      wag(kite, T, 0, 1);
+      // Its tail is short while it hangs over its name, and streams out as it climbs.
+      wag(kite, T, 0, lerp(0.3, 1, climb));
       this.string.visible = true;
       stretch(this.string, this.hand, at);
       // Three white streaks of wind, one after another, as long as it blows.
@@ -1496,6 +1502,7 @@ AFRAME.registerComponent('udaan', {
       const k = cue('kite');
       didi.hands[1].getWorldPosition(this.hand);
       kiteHome(at, T);
+      if (act === 'plane') at.lerp(kiteHigh(Q, T), 1 - ramp(t, 0, 1.3));
       if (last) {
         // It dips down to dance where it can be seen.
         Q.fromArray(spot(485, 150, 4.2));
@@ -1516,33 +1523,35 @@ AFRAME.registerComponent('udaan', {
       const far = cue('far');
       const where = (out, dt) => {
         const s = t + dt;
-        along(out, s, [[0, spot(1580, 190, 4.6)], [1.7, HERO.plane], [far, spot(652, 254, 3.5)], [far + 3.7, spot(292, 152, 26)]]);
+        along(out, s, [[0, spot(1580, 190, 4.6)], [1.7, HERO.plane], [far, spot(652, 254, 3.5)]]);
         out.y += 0.05 * Math.sin((T + dt) * 2) * (1 - ramp(s, far, far + 1));
-        out.lerp(planeHome(Q, T + dt), ramp(s, far + 3.5, far + 6.2));
+        // Far, far away: one slow straight flight, in full view all the way. It is measured
+        // by how big it looks (1 / distance), so it does not shrink all at once.
+        const k = ramp(s, far, 9.6), near = 3.5 / -HOME.plane[2];
+        out.lerp(planeHome(Q, T + dt, 0), (k * near) / (1 - k * (1 - near)));
         return out;
       };
       where(at, 0); where(next, SOON);
       let heading = going(at, next, Math.PI);
-      heading += shortTurn(heading, Math.PI + 0.14) * during(t, 1.2, far + 0.3, 0.5);
-      const climbs = clamp(Math.atan2(next.y - at.y, Math.hypot(next.x - at.x, next.z - at.z)), -0.4, 0.5);
-      pose(plane.group, at, heading, climbs * 0.8, 0.2, SIZE.plane);
+      // Once it is here it keeps its windows to the child, its nose a little away as it leaves.
+      heading += shortTurn(heading, PLANE_FACES - 0.12 * during(t, far, 9.6, 1.2)) * ramp(t, 1.2, 1.7);
+      const climbs = 0.12 * during(t, far, 9.4, 1.0);
+      pose(plane.group, at, heading, climbs, 0.2, SIZE.plane);
       seen.copy(at);
     } else if (done('plane') && daylight) {
       const p = cue('plane');
       const where = (out, dt) => {
-        planeHome(out, T + dt);
+        planeHome(out, T + dt, act === 'heli' ? ramp(t + dt, 0, 1.5) : 1);
         if (last) {
           // It comes down to the top of the gathering, and flies on the spot there.
-          Q.fromArray(spot(680, 100, 7.5));
+          Q.fromArray(spot(655, 100, 7.5));
           Q.x += 0.25 * Math.sin((T + dt) * 0.8); Q.y += 0.08 * Math.sin((T + dt) * 1.7);
           out.lerp(Q, ramp(t + dt, p - 0.2, p + 1.5));
         }
         return out;
       };
-      where(at, 0); where(next, SOON);
-      let heading = going(at, next, Math.PI);
-      if (last) heading += shortTurn(heading, Math.PI + 0.08) * ramp(t, p - 0.1, p + 0.9);
-      pose(plane.group, at, heading, 0, 0.2, SIZE.plane);
+      where(at, 0);
+      pose(plane.group, at, PLANE_FACES, 0, 0.2, SIZE.plane);
     }
 
     /* ---------------------------------------------------- helicopter -- */
@@ -1571,10 +1580,9 @@ AFRAME.registerComponent('udaan', {
     let roar = 0;
     if (act === 'balloon') {
       const ups = [cue('up1'), cue('up2'), cue('up3')];
-      // In from the right to be named; then up, up, up, each a step higher and further.
+      // In from the right to be named; then up, up, up, each a step higher and further, and there it stays.
       along(at, t, [[0, spot(1290, 290, 5.2)], [1.8, HERO.balloon]]);
-      [spot(664, 168, 4.9), spot(686, 140, 6.1), spot(706, 112, 7.4)].forEach((step, i) => at.lerp(Q.fromArray(step), ramp(t, ups[i], ups[i] + 0.5)));
-      at.lerp(balloonHome(Q, T), ramp(t, ups[2] + 1.0, ups[2] + 3.3));
+      [spot(708, 170, 4.4), spot(708, 157, 4.9), BALLOON_TOP].forEach((step, i) => at.lerp(Q.fromArray(step), ramp(t, ups[i], ups[i] + 0.5)));
       at.x += 0.05 * Math.sin(T * 0.9);
       for (const u of ups) roar = Math.max(roar, during(t, u - 0.06, u + 0.42, 0.1));
       pose(balloon.group, at, 0, 0, 0, SIZE.balloon);
@@ -1583,6 +1591,7 @@ AFRAME.registerComponent('udaan', {
     } else if (done('balloon') && daylight) {
       const b = cue('balloon');
       balloonHome(at, T);
+      if (act === 'rocket') at.lerp(Q.fromArray(BALLOON_TOP).setX(BALLOON_TOP[0] + 0.05 * Math.sin(T * 0.9)), 1 - ramp(t, 0, 1.6));
       if (last) at.lerp(Q.fromArray(spot(912, 208, 5.8)), ramp(t, b - 0.2, b + 1.4));
       pose(balloon.group, at, 0, 0, 0, SIZE.balloon);
       balloon.group.rotation.z = 0.03 * Math.sin(T * 1.1);
@@ -1613,7 +1622,7 @@ AFRAME.registerComponent('udaan', {
         seen.copy(at); seen.y += 0.9;
       } else if (dark > 0.5) {
         // Far off in space: small, and still climbing.
-        const from = spot(742, 306, 5.6), to = spot(856, 76, 5.6), k = clamp01((t - (space + 0.7)) / (12.4 - space - 0.7));
+        const from = spot(742, 306, 5.6), to = spot(816, 160, 5.6), k = clamp01((t - (space + 0.7)) / (12.4 - space - 0.7));
         at.set(lerp(from[0], to[0], k), lerp(from[1], to[1], k), from[2]);
         pose(rocket.group, at, 0, 0, 0, SIZE.rocket);
         rocket.group.rotation.z = -Math.atan2(to[0] - from[0], to[1] - from[1]);
@@ -1662,7 +1671,7 @@ AFRAME.registerComponent('udaan', {
       const no = cue('no'), walks = cue('walks');
       const off = no - 0.46, turns = walks + 0.1, sets = walks + 0.6;
       // In from the right; a try at flying; a walk away.
-      const gone = Math.max(0, t - sets) * 0.24;
+      const gone = Math.max(0, t - sets) * 0.12;
       const x = lerp(2.3, JUMBO.x, smooth(t / 0.9)) + gone;
       let heading = Math.PI + shortTurn(Math.PI, -HALF - 0.35) * ramp(t, 0.55, 1.0);
       heading += shortTurn(heading, -0.42) * ramp(t, turns, sets + 0.1);
@@ -1672,7 +1681,7 @@ AFRAME.registerComponent('udaan', {
       const landed = t - no;
       const squash = landed > 0 ? 0.22 * Math.exp(-landed * 6.5) * Math.cos(landed * 15) : -0.0;
       const shrug = during(t, no + 0.55, walks - 0.1, 0.3);
-      const stride = Math.min(t, 0.9) * 10 + Math.max(0, t - sets) * 5.4;
+      const stride = Math.min(t, 0.9) * 10 + Math.max(0, t - sets) * 3.2;
       const steps = t < 0.9 ? 1 - ramp(t, 0.7, 0.9) : ramp(t, sets - 0.1, sets + 0.3);
       jumbo.group.visible = true;
       jumbo.group.position.set(x, TOP, JUMBO.z);
@@ -1701,6 +1710,65 @@ AFRAME.registerComponent('udaan', {
   },
 
   remove() {
+    this.el.removeObject3D('mesh');
+  },
+});
+
+/**
+ * A name's Hindi, under its solid English letters and in their colour: big,
+ * straight on the sky, with no card. The browser's own text shaper writes the
+ * word, so every matra and conjunct is where it belongs, and a thin line round
+ * it gives the letters the weight of a bold face. All names are written at one
+ * size; the entity's place is the middle of the word's headline.
+ */
+let hindiFace = null;
+AFRAME.registerComponent('udaan-hindi', {
+  schema: {
+    text: { type: 'string', default: '' },
+    /** The size of the type in metres (a letter's body is about 0.63 of it). */
+    size: { type: 'number', default: 0.27 },
+    color: { type: 'color', default: '#22303c' },
+  },
+
+  init() {
+    const { text, size, color } = this.data;
+    const family = 'UdaanDevanagari', PX = 160, PAD = 0.2 * PX;
+    hindiFace ??= new FontFace(family, 'url(lib/fonts/NotoSansDevanagari-Regular.ttf)').load()
+      .then((face) => { document.fonts.add(face); })
+      .catch((error) => { console.error('[udaan-hindi] could not load its letters', error); });
+    hindiFace.then(() => {
+      if (this.gone) return;
+      const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+      const font = `${PX}px "${family}", sans-serif`;
+      ctx.font = font;
+      canvas.width = Math.ceil(ctx.measureText(text).width + PAD * 2);
+      canvas.height = Math.ceil(PX * 1.7);
+      ctx.font = font;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = ctx.strokeStyle = color;
+      ctx.lineWidth = PX * 0.028; ctx.lineJoin = 'round';
+      const base = PX * 1.15;
+      ctx.strokeText(text, canvas.width / 2, base);
+      ctx.fillText(text, canvas.width / 2, base);
+      const map = new THREE.CanvasTexture(canvas);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.anisotropy = 8;
+      const m = size / PX, geometry = new THREE.PlaneGeometry(canvas.width * m, canvas.height * m);
+      // The headline is about 0.63 of the size above the foot of the letters.
+      geometry.translate(0, (base - PX * 0.63 - canvas.height / 2) * m, 0);
+      const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+      mesh.renderOrder = 2;
+      mesh.userData.castShadow = false;
+      mesh.userData.receiveShadow = false;
+      this.el.setObject3D('mesh', mesh);
+    });
+  },
+
+  remove() {
+    this.gone = true;
+    const mesh = this.el.getObject3D('mesh');
+    if (!mesh) return;
+    mesh.geometry.dispose(); mesh.material.map.dispose(); mesh.material.dispose();
     this.el.removeObject3D('mesh');
   },
 });

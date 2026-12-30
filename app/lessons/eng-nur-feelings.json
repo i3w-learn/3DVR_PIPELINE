@@ -2,226 +2,21 @@
   "id": "eng-nur-feelings",
   "template": "identify",
   "stage": "manrang",
-  "notes": "Feelings, as a little play with one girl on one plain page (app/stages/manrang.json, app/src/builders/manbhav.js), one feeling a step: something happens to her as the voice says it, and then her big round face, drawn to act, feels it. The page takes a soft tint for each. \"Hello kids!\": she walks in and waves, and six small faces of hers peep up. Happy: a gift floats into her hands, she hugs it and jumps. Sad: the scoop falls off her ice cream cone, her mouth turns down, one tear. Angry: a ball knocks down her tower, brows down, red cheeks, arms crossed, a stamp. Scared: one small cloud and one soft zigzag, she hugs her teddy, and the cloud goes away. Surprised: a bunny springs out of a box, eyes and mouth round, then she laughs. Sleepy: night clothes, a moon and three stars, a yawn, a rubbed eye, z z z. Last, \"How do you feel today?\": an open hand to the child, and six face cards that light as they are named while her own face shows each. Each act and each name comes at the second its word is said, in each of the four languages (`cues`). Words, layout and times come from tools/build/feelings.js: change them there.",
+  "notes": "Feelings, as one day of one girl at her home (app/stages/manrang.json, app/src/builders/manghar.js): an open veranda, a paved yard, the house across it, hills and sky. As the voice says it something happens to her, and her face and her whole body feel it while the set comes gently nearer. \"Hello kids!\": she walks in, waves, and shows three faces. Happy: her grandfather gives her a gift and she jumps with it. Sad: the scoop slides off her cone and falls, two tears; her mother hugs her. Angry: a ball knocks down her tower, arms crossed, a stamp; then a deep breath, the friend says sorry, and the tower goes up again. Scared: thunder and lightning far away and soft, and rain; she holds her teddy, and her mother's hand; she stays dry under the roof. Surprised: a rabbit on a spring jumps out of a box; then she runs out into the washed yard, where puddles mirror the sky, the house and her. Sleepy: dusk and a lamp, a yawn, a rubbed eye; she is tucked into bed under the first stars. THE GAME: after each of the scenes 2 to 7 a bubble asks \"How does she feel?\" and three cards rise, each with her own face and the word (look at one, point at it or tap it). A card that does not fit sinks and the set comes nearer: \"Look at her face again.\" The right one brings sparkles and a balloon of that colour, which joins the bunch on the veranda's post, and a line that says what helps. If nobody chooses, the right card lights by itself. These texts are written, not spoken. Last, \"How do YOU feel today?\": the six balloons float round her, each lights as it is named, and the child may choose any: every feeling is right. Each act and each word comes at the second it is said, in each of the four languages (CUES). Words, texts, times and the place come from tools/build/feelings.js: change them there.",
   "objects": [
     {
       "id": "feelingsPlay",
-      "build": "manbhav",
+      "build": "manghar",
       "contact": false,
       "params": {
-        "cues": "{\"en\":[[2.95],[0.95,2.5],[1.45,2.9],[0.3,0.95,2.8],[0.3,0.95,2.35],[0.8,2.75],[0.7,2.45],[1.8,2.25,2.75,3.1,3.85,4.6]],\"hi\":[[2.6],[0.65,1.7],[1.5,2.55],[0.3,1.45,2.9],[0.3,1.4,2.85],[1.2,2.4],[0.5,2.4],[2.75,3.75,4.4,5.15,5.65,6.4]],\"mr\":[[2.6],[0.75,2.35],[1.3,2.55],[0.3,1.6,3],[0.3,2,2.85],[1.35,3.75],[0.6,2.55],[2.35,3.35,4.75,5.85,6.95,7.5]],\"or\":[[2.75],[0.85,2.85],[1.4,2.9],[0.3,1.4,3],[0.3,1.9,3.5],[1.55,3.55],[0.6,2.7],[2.7,3.25,4.05,4.4,5.2,6.2]]}",
-        "lengths": "[7,8.5,8.5,8.5,8.5,8.5,8.5,10]",
-        "words": "[[\"wordHello\",\"hindiHello\"],[\"wordHappy\",\"hindiHappy\"],[\"wordSad\",\"hindiSad\"],[\"wordAngry\",\"hindiAngry\"],[\"wordScared\",\"hindiScared\"],[\"wordSurprised\",\"hindiSurprised\"],[\"wordSleepy\",\"hindiSleepy\"],[\"wordHello\",\"hindiHello\"]]"
+        "plan": "{\"steps\":[{\"act\":\"hello\",\"word\":\"FEELINGS\",\"hindi\":\"भावनाएँ\",\"color\":\"#e8622c\",\"length\":12000,\"at\":{\"en\":{\"word\":2.95,\"yours\":4.58},\"hi\":{\"word\":2.6,\"yours\":4.87},\"mr\":{\"word\":2.6,\"yours\":4.48},\"or\":{\"word\":2.75,\"yours\":5.29}},\"game\":{\"en\":{\"ask\":\"Look at her face. How does she feel?\"},\"hi\":{\"ask\":\"उसका चेहरा देखो। वह कैसा महसूस कर रही है?\"},\"mr\":{\"ask\":\"तिचा चेहरा बघ. तिला कसं वाटतंय?\"},\"or\":{\"ask\":\"ତା'ର ମୁହଁ ଦେଖ। ତାକୁ କେମିତି ଲାଗୁଛି?\"}}},{\"act\":\"happy\",\"word\":\"HAPPY\",\"hindi\":\"खुश\",\"color\":\"#d95f00\",\"length\":19500,\"at\":{\"en\":{\"gift\":0.95,\"feel\":2.5,\"word\":2.5,\"yours\":4.6},\"hi\":{\"gift\":0.65,\"feel\":1.7,\"word\":1.7,\"yours\":3.8},\"mr\":{\"gift\":0.75,\"feel\":2.35,\"word\":2.35,\"yours\":4.45},\"or\":{\"gift\":0.85,\"feel\":2.85,\"word\":2.85,\"yours\":4.95}},\"game\":{\"right\":1,\"cards\":[1,0,2],\"en\":{\"ask\":\"How does she feel?\",\"wrong\":\"Look at her face again.\",\"yes\":\"She feels happy!\",\"help\":\"We share our joy!\",\"names\":[\"Happy\",\"Sad\",\"Angry\",\"Scared\",\"Surprised\",\"Sleepy\"]},\"hi\":{\"ask\":\"वह कैसा महसूस कर रही है?\",\"wrong\":\"उसका चेहरा फिर से देखो।\",\"yes\":\"वह खुश है!\",\"help\":\"हम खुशी बाँटते हैं!\",\"names\":[\"खुश\",\"उदास\",\"गुस्सा\",\"डर\",\"हैरान\",\"नींद\"]},\"mr\":{\"ask\":\"तिला कसं वाटतंय?\",\"wrong\":\"तिचा चेहरा पुन्हा बघ.\",\"yes\":\"ती आनंदी आहे!\",\"help\":\"आपण आनंद वाटतो!\",\"names\":[\"आनंदी\",\"दुःखी\",\"राग\",\"घाबरली\",\"चकित\",\"झोप\"]},\"or\":{\"ask\":\"ତାକୁ କେମିତି ଲାଗୁଛି?\",\"wrong\":\"ତା'ର ମୁହଁ ପୁଣି ଦେଖ।\",\"yes\":\"ସେ ଖୁସି!\",\"help\":\"ଆମେ ଖୁସି ବାଣ୍ଟୁ!\",\"names\":[\"ଖୁସି\",\"ଦୁଃଖୀ\",\"ରାଗ\",\"ଡର\",\"ଆଶ୍ଚର୍ଯ୍ୟ\",\"ନିଦ\"]}}},{\"act\":\"sad\",\"word\":\"SAD\",\"hindi\":\"उदास\",\"color\":\"#1f5fb8\",\"length\":19500,\"at\":{\"en\":{\"fell\":1.45,\"feel\":2.9,\"word\":2.9,\"yours\":5},\"hi\":{\"fell\":1.5,\"feel\":2.55,\"word\":2.55,\"yours\":4.65},\"mr\":{\"fell\":1.3,\"feel\":2.55,\"word\":2.55,\"yours\":4.65},\"or\":{\"fell\":1.4,\"feel\":2.9,\"word\":2.9,\"yours\":5}},\"game\":{\"right\":2,\"cards\":[0,4,1],\"en\":{\"ask\":\"How does she feel?\",\"wrong\":\"Look at her face again.\",\"yes\":\"She feels sad.\",\"help\":\"A hug helps when we are sad.\",\"names\":[\"Happy\",\"Sad\",\"Angry\",\"Scared\",\"Surprised\",\"Sleepy\"]},\"hi\":{\"ask\":\"वह कैसा महसूस कर रही है?\",\"wrong\":\"उसका चेहरा फिर से देखो।\",\"yes\":\"वह उदास है।\",\"help\":\"उदास हों, तो गले लगने से अच्छा लगता है।\",\"names\":[\"खुश\",\"उदास\",\"गुस्सा\",\"डर\",\"हैरान\",\"नींद\"]},\"mr\":{\"ask\":\"तिला कसं वाटतंय?\",\"wrong\":\"तिचा चेहरा पुन्हा बघ.\",\"yes\":\"ती दुःखी आहे.\",\"help\":\"मिठी मारली की बरं वाटतं.\",\"names\":[\"आनंदी\",\"दुःखी\",\"राग\",\"घाबरली\",\"चकित\",\"झोप\"]},\"or\":{\"ask\":\"ତାକୁ କେମିତି ଲାଗୁଛି?\",\"wrong\":\"ତା'ର ମୁହଁ ପୁଣି ଦେଖ।\",\"yes\":\"ସେ ଦୁଃଖୀ।\",\"help\":\"ଦୁଃଖ ହେଲେ କୁଣ୍ଢାଇଲେ ଭଲ ଲାଗେ।\",\"names\":[\"ଖୁସି\",\"ଦୁଃଖୀ\",\"ରାଗ\",\"ଡର\",\"ଆଶ୍ଚର୍ଯ୍ୟ\",\"ନିଦ\"]}}},{\"act\":\"angry\",\"word\":\"ANGRY\",\"hindi\":\"गुस्सा\",\"color\":\"#c92a1c\",\"length\":19500,\"at\":{\"en\":{\"ball\":0.3,\"knocked\":0.95,\"feel\":2.8,\"word\":2.8,\"yours\":4.9},\"hi\":{\"ball\":0.3,\"knocked\":1.45,\"feel\":2.9,\"word\":2.9,\"yours\":5},\"mr\":{\"ball\":0.3,\"knocked\":1.6,\"feel\":3,\"word\":3,\"yours\":5.1},\"or\":{\"ball\":0.3,\"knocked\":1.4,\"feel\":3,\"word\":3,\"yours\":5.1}},\"game\":{\"right\":0,\"cards\":[2,0,5],\"en\":{\"ask\":\"How does she feel?\",\"wrong\":\"Look at her face again.\",\"yes\":\"She feels angry!\",\"help\":\"Take a deep breath. In... and out.\",\"names\":[\"Happy\",\"Sad\",\"Angry\",\"Scared\",\"Surprised\",\"Sleepy\"]},\"hi\":{\"ask\":\"वह कैसा महसूस कर रही है?\",\"wrong\":\"उसका चेहरा फिर से देखो।\",\"yes\":\"उसे गुस्सा आया!\",\"help\":\"गहरी साँस लो। अंदर... और बाहर।\",\"names\":[\"खुश\",\"उदास\",\"गुस्सा\",\"डर\",\"हैरान\",\"नींद\"]},\"mr\":{\"ask\":\"तिला कसं वाटतंय?\",\"wrong\":\"तिचा चेहरा पुन्हा बघ.\",\"yes\":\"तिला राग आला!\",\"help\":\"खोल श्वास घे. आत... आणि बाहेर.\",\"names\":[\"आनंदी\",\"दुःखी\",\"राग\",\"घाबरली\",\"चकित\",\"झोप\"]},\"or\":{\"ask\":\"ତାକୁ କେମିତି ଲାଗୁଛି?\",\"wrong\":\"ତା'ର ମୁହଁ ପୁଣି ଦେଖ।\",\"yes\":\"ତା'ର ରାଗ ହେଲା!\",\"help\":\"ଲମ୍ବା ନିଶ୍ୱାସ ନିଅ। ଭିତରକୁ... ଆଉ ବାହାରକୁ।\",\"names\":[\"ଖୁସି\",\"ଦୁଃଖୀ\",\"ରାଗ\",\"ଡର\",\"ଆଶ୍ଚର୍ଯ୍ୟ\",\"ନିଦ\"]}}},{\"act\":\"scared\",\"word\":\"SCARED\",\"hindi\":\"डर\",\"color\":\"#6b35b5\",\"length\":20000,\"at\":{\"en\":{\"thunder\":0.3,\"lightning\":0.95,\"feel\":2.35,\"word\":2.35,\"yours\":4.45},\"hi\":{\"thunder\":0.3,\"lightning\":1.4,\"feel\":2.85,\"word\":2.85,\"yours\":4.95},\"mr\":{\"thunder\":0.3,\"lightning\":2,\"feel\":2.85,\"word\":2.85,\"yours\":4.95},\"or\":{\"thunder\":0.3,\"lightning\":1.9,\"feel\":3.5,\"word\":3.5,\"yours\":5.6}},\"game\":{\"right\":1,\"cards\":[4,3,0],\"en\":{\"ask\":\"How does she feel?\",\"wrong\":\"Look at her face again.\",\"yes\":\"She feels scared.\",\"help\":\"Hold a hand. You are safe.\",\"names\":[\"Happy\",\"Sad\",\"Angry\",\"Scared\",\"Surprised\",\"Sleepy\"]},\"hi\":{\"ask\":\"वह कैसा महसूस कर रही है?\",\"wrong\":\"उसका चेहरा फिर से देखो।\",\"yes\":\"वह डर गई।\",\"help\":\"हाथ पकड़ो। तुम सुरक्षित हो।\",\"names\":[\"खुश\",\"उदास\",\"गुस्सा\",\"डर\",\"हैरान\",\"नींद\"]},\"mr\":{\"ask\":\"तिला कसं वाटतंय?\",\"wrong\":\"तिचा चेहरा पुन्हा बघ.\",\"yes\":\"ती घाबरली.\",\"help\":\"हात धर. तू सुरक्षित आहेस.\",\"names\":[\"आनंदी\",\"दुःखी\",\"राग\",\"घाबरली\",\"चकित\",\"झोप\"]},\"or\":{\"ask\":\"ତାକୁ କେମିତି ଲାଗୁଛି?\",\"wrong\":\"ତା'ର ମୁହଁ ପୁଣି ଦେଖ।\",\"yes\":\"ସେ ଡରିଗଲା।\",\"help\":\"ହାତ ଧର। ତୁମେ ସୁରକ୍ଷିତ।\",\"names\":[\"ଖୁସି\",\"ଦୁଃଖୀ\",\"ରାଗ\",\"ଡର\",\"ଆଶ୍ଚର୍ଯ୍ୟ\",\"ନିଦ\"]}}},{\"act\":\"surprised\",\"word\":\"SURPRISED\",\"hindi\":\"हैरान\",\"color\":\"#077a5b\",\"length\":19500,\"at\":{\"en\":{\"jumped\":0.8,\"feel\":2.75,\"word\":2.75,\"yours\":4.85},\"hi\":{\"jumped\":1.2,\"feel\":2.4,\"word\":2.4,\"yours\":4.5},\"mr\":{\"jumped\":1.35,\"feel\":3.75,\"word\":3.75,\"yours\":5.85},\"or\":{\"jumped\":1.55,\"feel\":3.55,\"word\":3.55,\"yours\":5.73}},\"game\":{\"right\":2,\"cards\":[5,1,4],\"en\":{\"ask\":\"How does she feel?\",\"wrong\":\"Look at her face again.\",\"yes\":\"She feels surprised!\",\"help\":\"Surprises can be fun!\",\"names\":[\"Happy\",\"Sad\",\"Angry\",\"Scared\",\"Surprised\",\"Sleepy\"]},\"hi\":{\"ask\":\"वह कैसा महसूस कर रही है?\",\"wrong\":\"उसका चेहरा फिर से देखो।\",\"yes\":\"वह हैरान है!\",\"help\":\"अचानक कुछ हो, तो मज़ा भी आता है!\",\"names\":[\"खुश\",\"उदास\",\"गुस्सा\",\"डर\",\"हैरान\",\"नींद\"]},\"mr\":{\"ask\":\"तिला कसं वाटतंय?\",\"wrong\":\"तिचा चेहरा पुन्हा बघ.\",\"yes\":\"ती चकित झाली!\",\"help\":\"अचानक काही झालं की मजा पण येते!\",\"names\":[\"आनंदी\",\"दुःखी\",\"राग\",\"घाबरली\",\"चकित\",\"झोप\"]},\"or\":{\"ask\":\"ତାକୁ କେମିତି ଲାଗୁଛି?\",\"wrong\":\"ତା'ର ମୁହଁ ପୁଣି ଦେଖ।\",\"yes\":\"ସେ ଆଶ୍ଚର୍ଯ୍ୟ ହୋଇଗଲା!\",\"help\":\"ହଠାତ୍ କିଛି ହେଲେ ମଜା ବି ଲାଗେ!\",\"names\":[\"ଖୁସି\",\"ଦୁଃଖୀ\",\"ରାଗ\",\"ଡର\",\"ଆଶ୍ଚର୍ଯ୍ୟ\",\"ନିଦ\"]}}},{\"act\":\"sleepy\",\"word\":\"SLEEPY\",\"hindi\":\"नींद\",\"color\":\"#33479f\",\"length\":20500,\"at\":{\"en\":{\"bed\":0.7,\"feel\":2.45,\"word\":2.45,\"yours\":4.55},\"hi\":{\"bed\":0.5,\"feel\":2.4,\"word\":2.4,\"yours\":4.5},\"mr\":{\"bed\":0.6,\"feel\":2.55,\"word\":2.55,\"yours\":4.65},\"or\":{\"bed\":0.6,\"feel\":2.7,\"word\":2.7,\"yours\":4.8}},\"game\":{\"right\":0,\"cards\":[5,2,0],\"en\":{\"ask\":\"How does she feel?\",\"wrong\":\"Look at her face again.\",\"yes\":\"She feels sleepy.\",\"help\":\"Time to rest. Good night!\",\"names\":[\"Happy\",\"Sad\",\"Angry\",\"Scared\",\"Surprised\",\"Sleepy\"]},\"hi\":{\"ask\":\"वह कैसा महसूस कर रही है?\",\"wrong\":\"उसका चेहरा फिर से देखो।\",\"yes\":\"उसे नींद आ रही है।\",\"help\":\"अब आराम करो। शुभ रात्रि!\",\"names\":[\"खुश\",\"उदास\",\"गुस्सा\",\"डर\",\"हैरान\",\"नींद\"]},\"mr\":{\"ask\":\"तिला कसं वाटतंय?\",\"wrong\":\"तिचा चेहरा पुन्हा बघ.\",\"yes\":\"तिला झोप येत आहे.\",\"help\":\"आता आराम कर. शुभ रात्री!\",\"names\":[\"आनंदी\",\"दुःखी\",\"राग\",\"घाबरली\",\"चकित\",\"झोप\"]},\"or\":{\"ask\":\"ତାକୁ କେମିତି ଲାଗୁଛି?\",\"wrong\":\"ତା'ର ମୁହଁ ପୁଣି ଦେଖ।\",\"yes\":\"ତାକୁ ନିଦ ଲାଗୁଛି।\",\"help\":\"ଏବେ ଆରାମ କର। ଶୁଭ ରାତ୍ରି!\",\"names\":[\"ଖୁସି\",\"ଦୁଃଖୀ\",\"ରାଗ\",\"ଡର\",\"ଆଶ୍ଚର୍ଯ୍ୟ\",\"ନିଦ\"]}}},{\"act\":\"ask\",\"length\":26000,\"at\":{\"en\":{\"names\":[1.8,2.25,2.75,3.1,3.85,4.6],\"word\":0,\"yours\":6.25},\"hi\":{\"names\":[2.75,3.75,4.4,5.15,5.65,6.4],\"word\":0,\"yours\":7.66},\"mr\":{\"names\":[2.35,3.35,4.75,5.85,6.95,7.5],\"word\":0,\"yours\":8.87},\"or\":{\"names\":[2.7,3.25,4.05,4.4,5.2,6.2],\"word\":0,\"yours\":7.53}},\"game\":{\"en\":{\"ask\":\"How do YOU feel today?\",\"end\":\"All feelings are okay!\",\"mine\":[\"You feel happy today! Me too!\",\"It is okay to feel sad. I am here with you.\",\"It is okay to feel angry. Let us breathe slowly.\",\"It is okay to feel scared. Hold my hand.\",\"You feel surprised! Wow!\",\"You feel sleepy. Let us rest a little.\"]},\"hi\":{\"ask\":\"आज तुम कैसा महसूस कर रहे हो?\",\"end\":\"हर भावना ठीक है!\",\"mine\":[\"आज तुम खुश हो! मैं भी!\",\"उदास होना ठीक है। मैं तुम्हारे साथ हूँ।\",\"गुस्सा आना ठीक है। चलो, धीरे-धीरे साँस लें।\",\"डर लगना ठीक है। मेरा हाथ पकड़ो।\",\"तुम हैरान हो! वाह!\",\"तुम्हें नींद आ रही है। चलो, थोड़ा आराम करें।\"]},\"mr\":{\"ask\":\"आज तुला कसं वाटतंय?\",\"end\":\"सगळ्या भावना ठीक आहेत!\",\"mine\":[\"आज तू आनंदी आहेस! मी पण!\",\"दुःखी वाटलं तरी चालतं. मी तुझ्यासोबत आहे.\",\"राग आला तरी चालतं. चल, हळूहळू श्वास घेऊया.\",\"भीती वाटली तरी चालतं. माझा हात धर.\",\"तू चकित आहेस! वा!\",\"तुला झोप येतेय. चल, थोडा आराम करूया.\"]},\"or\":{\"ask\":\"ଆଜି ତୁମକୁ କେମିତି ଲାଗୁଛି?\",\"end\":\"ସବୁ ଭାବନା ଠିକ୍ ଅଛି!\",\"mine\":[\"ଆଜି ତୁମେ ଖୁସି! ମୁଁ ବି!\",\"ଦୁଃଖ ଲାଗିଲେ କିଛି ନୁହେଁ। ମୁଁ ତୁମ ସାଙ୍ଗରେ ଅଛି।\",\"ରାଗ ଲାଗିଲେ କିଛି ନୁହେଁ। ଆସ, ଧୀରେ ଧୀରେ ନିଶ୍ୱାସ ନେବା।\",\"ଡର ଲାଗିଲେ କିଛି ନୁହେଁ। ମୋ ହାତ ଧର।\",\"ତୁମେ ଆଶ୍ଚର୍ଯ୍ୟ! ବାଃ!\",\"ତୁମକୁ ନିଦ ଲାଗୁଛି। ଆସ, ଟିକେ ଆରାମ କରିବା।\"]}}}]}"
       },
       "position": "0 0 0"
-    },
-    {
-      "id": "wordHello",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FEELINGS",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e8622c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.92 2.19 -2.6"
-    },
-    {
-      "id": "hindiHello",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " भावनाएँ ",
-        "height": 0.3,
-        "card": "#fffaf0"
-      },
-      "position": "-1.92 1.82 -2.6"
-    },
-    {
-      "id": "wordHappy",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HAPPY",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#c4560a",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.92 2.19 -2.6"
-    },
-    {
-      "id": "hindiHappy",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " खुश ",
-        "height": 0.3,
-        "card": "#fffaf0"
-      },
-      "position": "-1.92 1.82 -2.6"
-    },
-    {
-      "id": "wordSad",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SAD",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#1f5fb8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.92 2.19 -2.6"
-    },
-    {
-      "id": "hindiSad",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " उदास ",
-        "height": 0.3,
-        "card": "#fffaf0"
-      },
-      "position": "-1.92 1.82 -2.6"
-    },
-    {
-      "id": "wordAngry",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ANGRY",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#c92a1c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.92 2.19 -2.6"
-    },
-    {
-      "id": "hindiAngry",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " गुस्सा ",
-        "height": 0.3,
-        "card": "#fffaf0"
-      },
-      "position": "-1.92 1.82 -2.6"
-    },
-    {
-      "id": "wordScared",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SCARED",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#552f9e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.92 2.19 -2.6"
-    },
-    {
-      "id": "hindiScared",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " डर ",
-        "height": 0.3,
-        "card": "#fffaf0"
-      },
-      "position": "-1.92 1.82 -2.6"
-    },
-    {
-      "id": "wordSurprised",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SURPRISED",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#077a5b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.92 2.19 -2.6"
-    },
-    {
-      "id": "hindiSurprised",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " हैरान ",
-        "height": 0.3,
-        "card": "#fffaf0"
-      },
-      "position": "-1.92 1.82 -2.6"
-    },
-    {
-      "id": "wordSleepy",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SLEEPY",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#c3d2ff",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.92 2.19 -2.6"
-    },
-    {
-      "id": "hindiSleepy",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " नींद ",
-        "height": 0.3,
-        "card": "#fffaf0"
-      },
-      "position": "-1.92 1.82 -2.6"
     }
   ],
   "steps": [
     {
-      "duration": 7000,
+      "duration": 12000,
       "script": {
         "hi": "नमस्ते बच्चो! आज हम भावनाओं के बारे में सीखेंगे।",
         "en": "Hello kids! Today we will learn about feelings.",
@@ -230,13 +25,11 @@
       },
       "audio": "eng-nur-feelings-s01.mp3",
       "show": [
-        "feelingsPlay",
-        "wordHello",
-        "hindiHello"
+        "feelingsPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 19500,
       "script": {
         "hi": "उसे एक तोहफ़ा मिला। वह खुश है!",
         "en": "She got a gift. She feels happy!",
@@ -245,13 +38,11 @@
       },
       "audio": "eng-nur-feelings-s02.mp3",
       "show": [
-        "feelingsPlay",
-        "wordHappy",
-        "hindiHappy"
+        "feelingsPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 19500,
       "script": {
         "hi": "उसकी आइसक्रीम गिर गई। वह उदास है।",
         "en": "Her ice cream fell down. She feels sad.",
@@ -260,13 +51,11 @@
       },
       "audio": "eng-nur-feelings-s03.mp3",
       "show": [
-        "feelingsPlay",
-        "wordSad",
-        "hindiSad"
+        "feelingsPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 19500,
       "script": {
         "hi": "गेंद ने उसका टावर गिरा दिया। उसे गुस्सा आया!",
         "en": "The ball knocked down her tower. She feels angry!",
@@ -275,13 +64,11 @@
       },
       "audio": "eng-nur-feelings-s04.mp3",
       "show": [
-        "feelingsPlay",
-        "wordAngry",
-        "hindiAngry"
+        "feelingsPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 20000,
       "script": {
         "hi": "बादल गरजे, बिजली चमकी! वह डर गई।",
         "en": "Thunder and lightning! She feels scared.",
@@ -290,13 +77,11 @@
       },
       "audio": "eng-nur-feelings-s05.mp3",
       "show": [
-        "feelingsPlay",
-        "wordScared",
-        "hindiScared"
+        "feelingsPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 19500,
       "script": {
         "hi": "डिब्बे से एक खिलौना उछला! वह हैरान है!",
         "en": "A toy jumped out of the box! She feels surprised!",
@@ -305,13 +90,11 @@
       },
       "audio": "eng-nur-feelings-s06.mp3",
       "show": [
-        "feelingsPlay",
-        "wordSurprised",
-        "hindiSurprised"
+        "feelingsPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 20500,
       "script": {
         "hi": "सोने का समय हो गया। उसे नींद आ रही है।",
         "en": "It is bedtime. She feels sleepy.",
@@ -320,13 +103,11 @@
       },
       "audio": "eng-nur-feelings-s07.mp3",
       "show": [
-        "feelingsPlay",
-        "wordSleepy",
-        "hindiSleepy"
+        "feelingsPlay"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 26000,
       "script": {
         "hi": "आज तुम कैसा महसूस कर रहे हो? खुश, उदास, गुस्सा, डर, हैरान या नींद?",
         "en": "How do you feel today? Happy, sad, angry, scared, surprised or sleepy?",
@@ -335,9 +116,7 @@
       },
       "audio": "eng-nur-feelings-s08.mp3",
       "show": [
-        "feelingsPlay",
-        "wordHello",
-        "hindiHello"
+        "feelingsPlay"
       ]
     }
   ]

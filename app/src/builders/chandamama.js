@@ -79,7 +79,11 @@ const UP = SKY(858, 176, 1);
 /** The new cups' row, in front of Munna and his friends. */
 const ROW = [-0.42, -0.1, 0.22], FRONT = -1.86;
 /** Where the little cup breaks. */
-const FELL = [-0.2, H, -1.86];
+const FELL = [-0.1, H, -1.95];
+/** How big Munna's little cup is drawn, so that it is seen from the child's seat; and its pieces. */
+const CUP = 1.85, BROKEN = 2.3;
+/** Where the friends stand by the new cups: clear of the Moon's face and hands. */
+const GIRL = -0.29, BOY = 0.37;
 const TEXT = { x: at(478, 0, 2.9)[0], y: at(0, 118, 2.9)[1], z: -2.9 };
 const STARS = [[62, 72, 1], [196, 176, 0.7], [276, 58, 0.8], [112, 322, 0.8], [286, 300, 0.55], [676, 62, 0.75], [660, 236, 0.5], [1084, 78, 0.8], [1214, 190, 1], [1120, 330, 0.7], [40, 500, 0.7], [1232, 452, 0.8], [226, 452, 0.6]];
 
@@ -127,7 +131,7 @@ const claps = (k, close, much = 1, y = 0.2) => { const a = 0.035 + 0.15 * (1 - c
 const steady = (t) => 0.5 + 0.5 * Math.cos(t * TAU * 1.9);
 /** Head and eyes up to the Moon. */
 const upward = (k, much = 1) => { k.yaw = mix(k.yaw, 0.42, much); k.hy += 0.28 * much; k.hx -= 0.32 * much; k.gx = 0.6 * much; k.gy = 0.7 * much; };
-const moonWaves = (m, i, t, much = 1) => { const key = i ? 'r' : 'l', s = i ? 1 : -1; m[key] = mix3(m[key], [s * (1.12 + 0.09 * Math.sin(t * 6)), 0.3, 0.3], much); m[i ? 'rt' : 'lt'] = -s * (0.5 + 0.25 * Math.sin(t * 6)) * much; };
+const moonWaves = (m, i, t, much = 1, x = 1.12, y = 0.3) => { const key = i ? 'r' : 'l', s = i ? 1 : -1; m[key] = mix3(m[key], [s * (x + 0.09 * Math.sin(t * 6)), y, 0.3], much); m[i ? 'rt' : 'lt'] = -s * (0.5 + 0.25 * Math.sin(t * 6)) * much; };
 const moonClaps = (m, close, much = 1) => { const a = 0.16 + 0.3 * (1 - close); m.l = mix3(m.l, [-a, -0.94, 0.68], much); m.r = mix3(m.r, [a, -0.94, 0.68], much); m.lt = -0.9 * much; m.rt = 0.9 * much; };
 
 /** A friend hops up on to the stand from the right and walks to `x`; or walks off again. */
@@ -159,7 +163,7 @@ const inPan = (i, up = 0) => { const a = -0.5 + (i * TAU) / 3, x = Math.cos(a) *
 const PILE = [[0.2, 0, 0.05], [-0.2, 0, 0.05], [0, 0, 0.23], [0, 0, -0.17], [0.09, 0.062, 0.05], [-0.1, 0.062, 0.03], [0, 0.125, 0.05]];
 const onPlate = (p, [x, y, z]) => { const h = y + 0.035, zz = z; return [p.x + x * p.s, p.y + (h * Math.cos(p.rx) - zz * Math.sin(p.rx)) * p.s, p.z + (h * Math.sin(p.rx) + zz * Math.cos(p.rx)) * p.s]; };
 /** A cup held in both hands, before the chest; or at the lips. */
-const HOLD = [0, 0.13, 0.33], SIP = [0, 0.385, 0.36];
+const HOLD = [0, 0.13, 0.33], HOLD_BIG = [0, -0.05, 0.36], SIP = [0, 0.385, 0.36];
 function holds(k, o, much = 1, sip = 0) {
   const c = mix3(HOLD, SIP, sip);
   hand(k, 0, [c[0] - 0.125, c[1] + 0.08, c[2] - 0.03], much); hand(k, 1, [c[0] + 0.125, c[1] + 0.08, c[2] - 0.03], much);
@@ -177,9 +181,9 @@ const ACTS = {
     upward(a, see); waves(a, 1, u, during(u, c + 1.5, 9.2)); if (inside(u, c - 0.2, c + 1.2)) a.eyes = 'wide';
     // Before his name there is only a glow behind the stand; at his name he rises.
     const rise = ramp(u, c - 0.35, c + 0.9);
-    Object.assign(m, SKY(mix(850, 858, rise), mix(560, 186, rise), mix(0.5, 1.1, rise)));
+    Object.assign(m, SKY(mix(792, 800, rise), mix(560, 186, rise), mix(0.5, 1.1, rise)));
     m.mouth = u > c + 0.7 ? 'laugh' : 'smile'; m.roll = 0.05 * Math.sin(u * 1.6) * see;
-    moonWaves(m, 1, u, during(u, c + 0.8, 9.6)); S.shine = bell(u, c + 0.5, c + 2.2);
+    moonWaves(m, 1, u, during(u, c + 0.8, 9.6), 1.02, 0.02); S.shine = bell(u, c + 0.5, c + 2.2);
     if (inside(u, c + 2.6, c + 3.6)) m.eyes = 'happy';
     return S;
   },
@@ -187,16 +191,16 @@ const ACTS = {
   /** k: the line, its meaning. */
   door(u, { k: [a0, b], fast, friends }) {
     const S = base(), { munna: a, moon: m } = S;
-    Object.assign(m, SKY(862, 180, 1.1));
+    Object.assign(m, SKY(804, 182, 1.1)); m.l = [-0.96, -0.66, 0.3];
     upward(a); a.mouth = 'laugh';
     const point = fast ? ramp(u, a0 - 0.3, a0 + 0.1) : during(u, a0 - 0.3, b + 0.5);
     hand(a, 1, [0.4, 0.5, 0.16], point);
     if (!fast) waves(a, 1, u, during(u, b + 0.7, 6.6));
     a.y = 0.05 * Math.abs(Math.sin(u * 5)) * during(u, b + 0.7, 5.8);
     S.way = clamp01((u - a0) / (fast ? 1.1 : 1.9)) + 0.001; S.shine = bell(u, a0 + 0.4, a0 + 1.8) + bell(u, b + 0.9, b + 2.4);
-    moonWaves(m, 1, u, during(u, a0 + (fast ? 0.4 : 1.3), 99)); m.mouth = u > a0 + 0.9 ? 'laugh' : 'smile';
+    moonWaves(m, 1, u, during(u, a0 + (fast ? 0.4 : 1.3), 99), 1.02, 0.02); m.mouth = u > a0 + 0.9 ? 'laugh' : 'smile';
     if (friends) {
-      for (const [k, x, o] of [[S.girl, -0.15, 0.3], [S.boy, 0.6, -0.1]]) { k.x = x; k.s = 1; k.yaw = 0; k.mouth = 'laugh'; goes(k, u, o, 1.05); }
+      for (const [k, x, o] of [[S.girl, GIRL, 0.3], [S.boy, BOY, -0.1]]) { k.x = x; k.s = 1; k.yaw = 0; k.mouth = 'laugh'; goes(k, u, o, 1.05); }
     }
     return S;
   },
@@ -264,18 +268,18 @@ const ACTS = {
     put(plate, at(908, 432, 2.3), 0.94); S.left = fast ? 6 : 5;
     m.r = toMoon(m, [plate.x + 0.45, plate.y + 0.04, plate.z + 0.02]); m.rt = -1.4;
     a.yaw = 0.48; a.hy = 0.12; a.mouth = 'laugh';
-    const give = p + 0.3, start = fast ? 0 : p - 0.95, v = ramp(u, start, give), own = toRoom(a, HOLD);
+    const give = p + 0.3, start = fast ? 0 : p - 0.95, v = ramp(u, start, give), own = toRoom(a, HOLD_BIG);
     // Munna's two hands go out for it, and then draw it in.
     const from = at(716, 372, 2.25), way = mix3(from, own, v); way[1] -= 0.05 * Math.sin(Math.PI * v);
-    put(cup, way, Math.min(1, 0.4 + ramp(u, 0, 0.25)));
-    const c = [cup.x, cup.y + 0.09, cup.z];
+    put(cup, way, CUP * Math.min(1, 0.4 + ramp(u, 0, 0.25)));
+    const c = [cup.x, cup.y + 0.09 * CUP, cup.z];
     const back = ramp(u, give + 0.15, give + (fast ? 0.6 : 1));
-    m.l = mix3(toMoon(m, [c[0] + 0.19, c[1] - 0.02, c[2]]), [-1.1, -0.45, 0.35], back); m.lt = 0.4 * (1 - back);
+    m.l = mix3(toMoon(m, [c[0] + 0.3, c[1] - 0.02, c[2]]), [-1.1, -0.45, 0.35], back); m.lt = 0.4 * (1 - back);
     const reach = ramp(u, p - 0.7, p + 0.1), h = toBody(a, c);
-    for (const i of [0, 1]) hand(a, i, [mix((i ? 1 : -1) * 0.13, h[0] + (i ? 0.125 : -0.125), v > 0.6 ? ramp(v, 0.6, 1) : 0), mix(0.24, h[1] - 0.01, ramp(v, 0.6, 1)), mix(0.32, h[2] - 0.03, ramp(v, 0.6, 1))], reach);
+    for (const i of [0, 1]) hand(a, i, [mix((i ? 1 : -1) * 0.13, h[0] + (i ? 0.21 : -0.21), v > 0.6 ? ramp(v, 0.6, 1) : 0), mix(0.24, h[1] - 0.01, ramp(v, 0.6, 1)), mix(0.32, h[2] - 0.03, ramp(v, 0.6, 1))], reach);
     // One pua sits in it; at the end he eats it up.
-    const munch = 4.9, up = fast ? 0 : ramp(u, munch - 0.5, munch), size = 0.8 * (fast ? 1 : eaten(u, munch + 0.05));
-    put(S.bite, mix3([cup.x, cup.y + 0.165, cup.z + 0.02], toRoom(a, [0.02, 0.425, 0.34]), up), size); S.bite.rx = mix(0.85, 1.4, up); S.sugared = 1;
+    const munch = 4.9, up = fast ? 0 : ramp(u, munch - 0.5, munch), size = 1.15 * (fast ? 1 : eaten(u, munch + 0.05));
+    put(S.bite, mix3([cup.x, cup.y + 0.135 * CUP, cup.z + 0.02], toRoom(a, [0.02, 0.425, 0.34]), up), size); S.bite.rx = mix(0.85, 1.4, up); S.sugared = 1;
     if (!fast && u > munch - 0.5) hand(a, 1, [0.12, 0.4, 0.33], during(u, munch - 0.5, munch + 1.0));
     if (u > give) { a.eyes = 'happy'; a.gy = -0.5; if (!fast && inside(u, give + 1.4, munch - 0.4)) { a.eyes = 'open'; a.hx = 0.1; a.gy = -0.8; } }
     if (!fast && u > munch + 0.1) { a.eyes = 'happy'; a.mouth = u < munch + 1.2 ? 'smile' : 'laugh'; a.puff = 0.9 * during(u, munch + 0.1, munch + 1.3, 0.15); }
@@ -289,11 +293,12 @@ const ACTS = {
     const S = base(), { munna: a, moon: m, cup } = S;
     Object.assign(m, SKY(822, 190, 1.05));
     a.yaw = mix(0.48, 0.3, ramp(u, b, b + 0.4)); a.mouth = 'laugh'; a.eyes = 'happy';
-    const slip = b - 0.42, own = toRoom(a, HOLD), v = clamp01((u - slip) / 0.42);
+    const slip = b - 0.42, own = toRoom(a, HOLD_BIG), v = clamp01((u - slip) / 0.42);
     const with2 = 1 - ramp(u, slip - 0.02, slip + 0.12);
-    holds(a, cup, with2);
+    for (const i of [0, 1]) hand(a, i, [(i ? 1 : -1) * 0.21, HOLD_BIG[1] + 0.09 * CUP, HOLD_BIG[2] - 0.03], with2);
+    put(cup, own, CUP);
     if (u < slip) a.y = 0.05 * Math.abs(Math.sin(u * 8));
-    else { put(cup, [mix(own[0], FELL[0], v), mix(own[1] + 0.05 * Math.sin(Math.PI * v), FELL[1], v * v), mix(own[2], FELL[2], v)], mix(1, 1.3, v)); cup.rz = -0.9 * Math.sin(Math.PI * v); cup.rx = 0; }
+    else { put(cup, [mix(own[0], FELL[0], v), mix(own[1] + 0.05 * Math.sin(Math.PI * v), FELL[1], v * v), mix(own[2], FELL[2], v)], mix(CUP, BROKEN, v)); cup.rz = -0.9 * Math.sin(Math.PI * v); cup.rx = 0; }
     S.crack = u < b ? 0 : clamp01((u - b) / 0.38);
     if (u > slip) { a.eyes = 'wide'; a.mouth = 'oh'; a.gx = 0.7; a.gy = -0.9; a.hx = 0.24; a.hy = 0.16; }
     const cheeks = ramp(u, b + 0.02, b + 0.3);
@@ -307,7 +312,7 @@ const ACTS = {
   /** k: "rooth". */
   rooth(u, { k: [r], fast }) {
     const S = base(), { munna: a, moon: m, cup, girl: g } = S;
-    S.crack = 1; put(cup, FELL, 1.3);
+    S.crack = 1; put(cup, FELL, BROKEN);
     const cross = ramp(u, r - 0.25, r + 0.3);
     a.yaw = 0.3; a.hx = 0.2 * (1 - cross); a.eyes = 'wide'; a.mouth = 'oh'; a.gx = 0.7; a.gy = -0.9;
     for (const i of [0, 1]) hand(a, i, [(i ? 1 : -1) * 0.265, 0.47, 0.17]);
@@ -345,7 +350,7 @@ const ACTS = {
         put(S.dust, mix3(dLow, dUp, carry), g.s);
         const grip = 0.47; hand(g, 0, toBody(g, [S.broom.x - Math.sin(S.broom.rz) * grip, S.broom.y + Math.cos(S.broom.rz) * grip, S.broom.z])); hand(g, 1, toBody(g, [S.dust.x + 0.2, S.dust.y + 0.05, S.dust.z]), carry);
         S.gather = ramp(u, there, swept - 0.2);
-        cup.x = mix(FELL[0], 0.28, stroke); cup.y = H + 0.012 * stroke; cup.z = mix(FELL[2], -1.86, stroke);
+        cup.x = mix(FELL[0], 0.28, stroke); cup.y = H + 0.012 * stroke; cup.z = mix(FELL[2], -1.86, stroke); cup.s = mix(BROKEN, 1.3, S.gather);
         if (u > swept) { cup.x = S.dust.x - 0.02; cup.y = S.dust.y + 0.012; cup.z = S.dust.z; cup.s = 1.3 * g.s; }
       }
     }
@@ -362,9 +367,9 @@ const ACTS = {
     if (!fast && u > T[2] + 1.6) a.mouth = 'wobble';
     // The girl brings two, one in each hand; the boy brings the third.
     const gIn = fast ? -0.25 : 0.05, bIn = fast ? -0.1 : T[1] + 0.6;
-    comes(g, u, gIn, -0.06, fast ? 0.65 : 1.5); comes(b, u, bIn, 0.52, fast ? 0.75 : 1.4);
+    comes(g, u, gIn, GIRL - 0.08, fast ? 0.65 : 1.5); comes(b, u, bIn, BOY - 0.16, fast ? 0.75 : 1.4);
     if (!fast) { const w = during(u, T[0] + 0.5, T[1] - 0.5, 0.4); g.yaw -= 0.35 * w; }
-    g.x = mix(g.x, 0.1, ramp(u, T[0] + 0.3, T[1] - 0.2)); g.x = mix(g.x, 0.02, ramp(u, T[1] + 0.3, T[1] + 1)); b.x = mix(b.x, 0.68, ramp(u, T[2] + 0.4, T[2] + 1.1));
+    g.x = mix(g.x, GIRL + 0.08, ramp(u, T[0] + 0.3, T[1] - 0.2)); g.x = mix(g.x, GIRL, ramp(u, T[1] + 0.3, T[1] + 1)); b.x = mix(b.x, BOY, ramp(u, T[2] + 0.4, T[2] + 1.1));
     const dip = (t) => bell(u, t - 0.35, t + 0.4);
     g.lean = 0.3 * (dip(T[0]) + dip(T[1])); b.lean = 0.3 * dip(T[2]);
     for (const k of [g, b]) { k.mouth = 'laugh'; k.gy = -0.3; }
@@ -377,7 +382,7 @@ const ACTS = {
     });
     // Look, Munna! They show him the cups with open hands.
     if (!fast) { const show = during(u, T[2] + 0.9, 13.2, 0.4); hand(g, 0, [-0.3, 0.14, 0.24], show); hand(b, 0, [-0.32, 0.14, 0.22], show); g.yaw = mix(g.yaw, -0.5, show); b.yaw = mix(b.yaw, -0.45, show); if (u > T[2]) g.y = b.y = 0.03 * Math.abs(Math.sin(u * 5)) * show; }
-    m.gx = -0.5; m.gy = -1; m.mouth = 'laugh'; m.brow = 0; if (!fast && T.some((t) => inside(u, t, t + 1))) m.eyes = 'happy';
+    m.l = [-1.12, -0.3, 0.3]; m.gx = -0.5; m.gy = -1; m.mouth = 'laugh'; m.brow = 0; if (!fast && T.some((t) => inside(u, t, t + 1))) m.eyes = 'happy';
     moonClaps(m, steady(u), fast ? 0 : during(u, T[2] + 0.4, T[2] + 2.6, 0.3));
     S.dim = 1 - ramp(u, 0, 1.2); S.placed = T;
     return S;
@@ -389,7 +394,7 @@ const ACTS = {
     news.forEach((o) => { o.s = 1; });
     let close = 0; for (const c of k) close = Math.max(close, Math.exp(-(((u - c) / 0.085) ** 2)));
     const on = fast ? 1 : during(u, -1, end - 0.6, 0.3);
-    put(g, [0.02, 0, g.z]); put(b, [0.68, 0, b.z]); g.s = b.s = 1; g.yaw = -0.12; b.yaw = -0.2;
+    put(g, [GIRL, 0, g.z]); put(b, [BOY, 0, b.z]); g.s = b.s = 1; g.yaw = -0.12; b.yaw = -0.2;
     for (const o of [g, b]) { claps(o, close, on, 0.2); o.mouth = 'laugh'; o.eyes = close > 0.35 ? 'happy' : 'open'; o.y = 0.035 * (1 - close) * on; o.hr = 0.05 * Math.sin(u * 3); }
     moonClaps(m, close, on); m.mouth = 'laugh'; m.eyes = close > 0.4 ? 'happy' : 'open'; m.gx = -0.4; m.gy = -0.8;
     // Munna still has his back half to them, but his foot begins to tap, and then his head to nod.
@@ -405,7 +410,7 @@ const ACTS = {
     news.forEach((o) => { o.s = 1; });
     const f = fast ? len / 14 : 1, T = (s) => (fast ? s * f : s);
     a.x = -0.98; const near = -0.40;
-    put(g, [mix(0.02, near, fast ? ramp(u, -0.1, 0.4) : ramp(u, 0.1, 1.0)), 0, -2.33]); put(b, [mix(0.68, 0.27, fast ? ramp(u, 0, 0.5) : ramp(u, 4.4, 5.2)), 0, -2.33]); g.s = b.s = 1;
+    put(g, [mix(GIRL, near, fast ? ramp(u, -0.1, 0.4) : ramp(u, 0.1, 1.0)), 0, -2.33]); put(b, [mix(BOY, 0.27, fast ? ramp(u, 0, 0.5) : ramp(u, 4.4, 5.2)), 0, -2.33]); g.s = b.s = 1;
     g.walk = fast ? 0 : during(u, 0.1, 1.0, 0.12); b.walk = fast ? 0 : during(u, 4.4, 5.2, 0.12);
     g.yaw = -0.95; b.yaw = -0.5; g.mouth = b.mouth = 'laugh';
     const tickle = fast ? during(u, 0.2, T(9), 0.15) : during(u, Math.max(1.0, w), 4.3, 0.25);
@@ -473,7 +478,7 @@ const ACTS = {
     if (u < done) { claps(a, steady(u), 0.9 * during(u, 0.3, done, 0.3)); claps(b, steady(u + 0.1), 0.9 * during(u, 0.3, done, 0.3)); }
     // Uncle Moon has a golden cup of his own.
     Object.assign(m, SKY(850, 172, 1)); m.gx = -0.4; m.gy = -0.9; m.mouth = 'laugh';
-    const fetch = ramp(u, done - 0.2, done + 0.5), mouth = lips(m), rest = [m.x + 0.62, m.y - 0.62, m.z + 0.62];
+    const fetch = ramp(u, done - 0.2, done + 0.5), mouth = lips(m), rest = [m.x + 0.36, m.y - 0.74, m.z + 0.62];
     m.l = mix3(toMoon(m, [bowl.x - 0.2, bowl.y + 0.05, bowl.z]), m.l, ramp(u, 0.05, 0.6)); m.r = mix3(toMoon(m, [bowl.x + 0.3, bowl.y + 0.05, bowl.z]), m.r, ramp(u, 0.05, 0.6));
     const o = mix3(rest, [mouth[0] + 0.02, mouth[1] - 0.17, mouth[2] + 0.14], sip); put(own, o, 1.35 * fetch); own.rx = -0.55 * sip;
     m.r = mix3(m.r, toMoon(m, [o[0] + 0.2, o[1] + 0.1, o[2]]), fetch); m.rt = mix(m.rt, 0.3, fetch); if (sip > 0.45) { m.mouth = 'munch'; m.eyes = 'happy'; } else if (after) m.eyes = u % 2.9 < 1.6 ? 'happy' : 'open';
@@ -483,7 +488,7 @@ const ACTS = {
   /** "Say it all together": everybody claps and looks at the class. */
   ready(u) {
     const S = base(), { munna: a, girl: g, boy: b, moon: m } = S;
-    g.x = -0.15; b.x = 0.6; g.s = b.s = 1;
+    g.x = GIRL; b.x = BOY; g.s = b.s = 1;
     for (const k of [a, g, b]) { claps(k, steady(u)); k.mouth = 'laugh'; k.y = 0.04 * Math.abs(Math.sin(u * 6)); }
     moonClaps(m, steady(u)); m.mouth = 'laugh'; m.gx = 0; m.gy = 0;
     return S;
@@ -503,11 +508,11 @@ const ACTS = {
   /** k: "good night". */
   ratri(u, { k: [n] }) {
     const S = base(), { munna: a, girl: g, boy: b, moon: m } = S;
-    a.x = -1.02; g.x = -0.36; b.x = 0.31; g.s = b.s = 1;
+    a.x = -1.04; g.x = -0.43; b.x = 0.17; g.s = b.s = 1;
     const up = ramp(u, n - 0.35, n + 0.15), yawn = during(u, 3.5, 4.9, 0.35), capOn = ramp(u, 4.7, 5.25);
     [a, g, b].forEach((k, i) => { claps(k, steady(u), 1 - up); k.mouth = 'laugh'; upward(k, up); if (i) k.hy *= 0.7; waves(k, i === 0 ? 0 : i === 1 ? 1 : 1, u + i * 0.4, up); k.y = 0.03 * Math.abs(Math.sin(u * 5 + i)) * during(u, 0.1, 6.6); if (yawn > 0.5 || (u > 5.6 && (u + i) % 2 < 1)) k.eyes = 'happy'; });
-    Object.assign(m, SKY(884, mix(180, 208, up), 1.0)); m.gx = -0.5; m.gy = -0.8; m.cap = capOn;
-    moonClaps(m, steady(u), 1 - up);
+    Object.assign(m, SKY(mix(850, 844, up), mix(180, 226, up), mix(1, 0.9, up))); m.gx = -0.5; m.gy = -0.8; m.cap = capOn;
+    m.l = [-1.14, 0.02, 0.3]; moonClaps(m, steady(u), 1 - up);
     m.l = mix3(m.l, [-0.34, -0.62, 0.72], yawn); m.lt = mix(m.lt, -0.8, yawn); moonWaves(m, 1, u, during(u, n, 3.6, 0.3) + during(u, 5.1, 99, 0.3));
     m.pitch = -0.1 * yawn; m.mouth = yawn > 0.35 ? 'yawn' : 'smile'; m.eyes = yawn > 0.35 ? 'shut' : u > 5 ? (u % 2.2 < 1.5 ? 'happy' : 'open') : 'open'; m.roll = 0.05 * Math.sin(u * 1.7);
     S.shine = during(u, 5.1, 99, 0.6); S.way = 0;
@@ -788,10 +793,10 @@ AFRAME.registerComponent('chandamama', {
     const fire = this.things.stove.userData.fire; fire.scale.set(1, 1 + 0.12 * Math.sin(T * 17), 1);
 
     // The four pieces: together they are the cup; broken, each lies on its back a little way off.
-    const { pieces } = this.things.cup.userData, c = S.crack, far = mix(0.2, 0.07, S.gather);
+    const { pieces } = this.things.cup.userData, c = S.crack, far = 0.045;
     pieces.forEach((piece, i) => {
       const way = piece.userData.way + [0.25, -0.1, 0.1, -0.3][i], r = far * [1, 1.1, 0.95, 1.15][i] * Math.sqrt(c);
-      piece.position.set(Math.sin(way) * r * 1.25, 0.12 * Math.sin(Math.PI * c) + [0.05, 0.05, 0.052, 0.05][i] * c, Math.cos(way) * r * 0.62);
+      piece.position.set(Math.sin(way) * r * 1.25, 0.07 * Math.sin(Math.PI * c) + [0.05, 0.05, 0.052, 0.05][i] * c, Math.cos(way) * r * 0.62);
       piece.rotation.set(0, 0, 0);
       piece.rotateOnAxis(AXIS.set(Math.cos(piece.userData.way), 0, -Math.sin(piece.userData.way)), 0.76 * c);
     });
@@ -807,7 +812,7 @@ AFRAME.registerComponent('chandamama', {
     // Stars on the way up to the Moon, one after another.
     if (S.way > 0) {
       const from = [-0.42, 1.62, -2.3], to = [S.moon.x - R * S.moon.s * 1.12, S.moon.y - 0.12, S.moon.z + 0.2];
-      for (let n = 0; n < 5; n += 1) { const k = (n + 0.5) / 5, lit = clamp01((S.way - k * 0.92) * 9), q = mix3(from, to, k); this.spark(q[0], q[1] + 0.12 * Math.sin(Math.PI * k), q[2], (0.1 + 0.03 * Math.sin(T * 6 + n * 1.3)) * (1 + 0.5 * bell(S.way, k * 0.92, k * 0.92 + 0.25)), lit); }
+      for (let n = 0; n < 5; n += 1) { const k = (n + 0.5) / 5, lit = clamp01((S.way - k * 0.92) * 9), q = mix3(from, to, k); this.spark(q[0], q[1] + 0.2 * Math.sin(Math.PI * k), q[2], (0.1 + 0.03 * Math.sin(T * 6 + n * 1.3)) * (1 + 0.5 * bell(S.way, k * 0.92, k * 0.92 + 0.25)), lit); }
     }
     // Sugar, falling and sparkling.
     if (S.salt?.[0] > 0.1 && S.pan.s > 0.5) for (let n = 0; n < 22; n += 1) { const k = (T * 1.5 + n * 0.618) % 1, a = n * 2.4; this.grain(S.salt[1] + (0.05 + 0.24 * k) * Math.cos(a) + 0.14 * k, S.salt[2] - 0.3 * k * k - 0.02, S.salt[3] + 0.1 * Math.sin(a) * k, 0.022 + 0.012 * Math.sin(T * 20 + n), S.salt[0] * (1 - k ** 4)); }

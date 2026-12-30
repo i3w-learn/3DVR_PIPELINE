@@ -96,9 +96,13 @@ const TABLE = { long: 1.6, top: TOP + 0.4, front: -1.56, deep: 0.3, face: 0.31 }
 const SPAN = TABLE.long / 5, BIGSPAN = TABLE.long / 3;
 /** The strip of spans along the foot of the board. */
 const STRIP = { high: 0.13, y: TABLE.top - TABLE.face + 0.075 };
-/** The mat: six of her feet long. */
-const FOOT = 0.25;
-const MAT = { x0: -0.95, long: FOOT * 6, z: -1.8, deep: 0.52, slope: 0.16 };
+/** The table of the hand spans: a little higher, with a deeper front board, so that five whole hand prints stand above their numbers. */
+const HIGH = { top: TOP + 0.46, face: 0.435, strip: TOP + 0.1 };
+/** How long her foot is, and the mat: six of her steps long. */
+const FOOT = 0.25, STEP = 0.315;
+const MAT = { x0: -1.2, long: STEP * 6, z: -1.68, deep: 0.58, slope: 1 };
+/** Her toes point a little outwards as she walks, and her two feet go a little to each side of the middle line. */
+const SPLAY = 0.42, ASTRIDE = 0.045;
 /** How high the middle line of the mat is. */
 const MATUP = TOP + (MAT.deep / 2) * Math.sin(MAT.slope) + 0.012;
 /** The plank and the ruler are as long as each other. */
@@ -106,12 +110,12 @@ const PLANK = { long: 1.5, high: 0.17, ruler: 0.17 };
 /** The balance. */
 const SCALE = { x: 0.2, z: -1.92, pivot: 1.06, arm: 0.62, hang: 0.68, pan: 0.36, most: 0.32 };
 /** Where the girl stands beside the balance: on the melon's side, then on the apples' side. */
-const BESIDE = { melon: -1.17, apples: 1.6 };
+const BESIDE = { melon: -1.17, apples: 1.56, back: -2.05 };
 /** How far apart the four apples stand in their pan: one row across the view, a gap between each two. */
 const ROW = 0.178;
 /** The jug: how high the water stands when it is full, and its radius. */
 const JUG = { x: 0.45, z: -1.7, high: 0.66, full: 0.56, r: 0.155 };
-const CUP = { high: 0.19, r: 0.09 };
+const CUP = { high: 0.247, r: 0.117 };
 
 /* --------------------------------------------------------------- sums -- */
 
@@ -264,6 +268,8 @@ function put(thing, x, y, z, k = 1) {
 
 const CREAM = '#fff0d6', TEAL = '#2f9c95', TEAL_DEEP = '#21776f', BOARD = '#fffaf0', WOOD = '#d9994f', WOOD_DEEP = '#b87834', GOLD = '#f3b53a', BRASS = '#eeb033';
 const PINKS = ['#f4699c', '#f994ba'], BLUES = ['#3d8fe0', '#6fb0ee'];
+/** Under the white numbers of the five spans: both strong enough for white to stand on. */
+const DEEP_PINKS = ['#dd2f74', '#ec5a94'];
 
 function stand() {
   const { front, back, wide } = STAND, deep = front - back, z = (front + back) / 2;
@@ -274,8 +280,8 @@ function stand() {
   ], { take: true });
 }
 
-function table() {
-  const g = new THREE.Group(), { long, top, front, deep, face } = TABLE, z = front - deep / 2, w = long;
+function table({ top, face } = TABLE) {
+  const g = new THREE.Group(), { long, front, deep } = TABLE, z = front - deep / 2, w = long;
   g.add(made([
     slab(w, 0.035, deep, 0, top - 0.0175, z, TEAL),
     slab(w, face - 0.035, 0.03, 0, top - 0.035 - (face - 0.035) / 2, front - 0.016, BOARD),
@@ -290,21 +296,18 @@ function strip(n, colours, y) {
   return Array.from({ length: n }, (_, i) => {
     const g = new THREE.Group();
     const bar = flat(rounded(wide - 0.012, STRIP.high, 0.03), colours[i % 2]);
-    const lit = flat(rounded(wide - 0.012, STRIP.high, 0.03), '#ffffff', 0.5);
-    lit.position.z = 0.002;
     const digit = words(String(i + 1), 0.095, '#ffffff', { depth: 0.05 });
     digit.position.set(0, -0.047, 0.004);
     digit.visible = true;
-    g.add(bar, lit, digit);
-    g.userData = { lit, x: -TABLE.long / 2 + wide * (i + 0.5), y };
+    g.add(bar, digit);
+    g.userData = { x: -TABLE.long / 2 + wide * (i + 0.5), y };
     g.visible = false;
     return g;
   });
 }
-function showMark(mark, k, light) {
-  put(mark, mark.userData.x, mark.userData.y, TABLE.front + 0.004, k);
-  mark.userData.lit.material.opacity = 0.55 * clamp01(light);
-  mark.userData.lit.visible = light > 0.01;
+/** Show a mark this big, `up` higher than its place. Its colour never pales: the white number needs it. */
+function showMark(mark, k, up = 0, y = mark.userData.y) {
+  put(mark, mark.userData.x, y + up, TABLE.front + 0.004, k);
 }
 
 function mat() {
@@ -312,26 +315,35 @@ function mat() {
   parts.push(slab(long, 0.018, deep, 0, -0.009, 0, '#35a59c'));
   for (const s of [-1, 1]) parts.push(slab(long, 0.004, 0.04, 0, 0.001, s * (deep / 2 - 0.045), '#ffd76a'));
   for (let i = 0; i < ends; i += 1) for (const s of [-1, 1]) parts.push(cyl(0.007, 0.007, 0.05, s * (long / 2 + 0.022), -0.008, -deep / 2 + (deep * (i + 0.5)) / ends, '#ffd76a', { rz: HALF }, undefined, 5));
-  // It lies on a gentle slope of the stand, its far edge higher, so the prints on it can be seen.
-  parts.push(slab(long + 0.12, 0.16, deep + 0.04, 0, -0.1, -0.01, '#f7ddb0'));
+  // It lies on a sloping board, its far edge much higher, so that the child looks AT the prints and not along them.
+  parts.push(slab(long + 0.12, 0.03, deep + 0.04, 0, -0.034, 0, '#f7ddb0'));
   const tilted = made(parts, { take: true, cast: false });
   tilted.rotation.x = slope;
   tilted.position.set(x0 + long / 2, MATUP, z);
-  g.add(tilted);
+  // The wedge that holds the board up.
+  const run = deep * Math.cos(slope), side = new THREE.Shape([[0, 0], [run, 0], [run, run * Math.tan(slope)]].map(([a, b]) => new THREE.Vector2(a, b)));
+  const wedge = new THREE.ExtrudeGeometry(side, { depth: long, bevelEnabled: false });
+  const block = made([part(wedge, x0, TOP - 0.035, z + run / 2, '#f0cf9a', { ry: HALF })], { take: true });
+  g.add(tilted, block);
   return g;
 }
-/** The print of a shoe seen from above, `FOOT` long, toe to the right. */
-function footprint() {
-  // One shoe: a round heel, a narrower waist, a broad sole.
-  const L = FOOT / 2 - 0.008, shoe = new THREE.Shape();
-  shoe.moveTo(-L, 0);
-  shoe.bezierCurveTo(-L, 0.05, -L * 0.7, 0.056, -L * 0.45, 0.05);
-  shoe.bezierCurveTo(-L * 0.15, 0.042, 0, 0.082, L * 0.45, 0.08);
-  shoe.bezierCurveTo(L * 0.85, 0.076, L, 0.035, L, 0.004);
-  shoe.bezierCurveTo(L, -0.045, L * 0.75, -0.072, L * 0.4, -0.066);
-  shoe.bezierCurveTo(0, -0.058, -L * 0.15, -0.036, -L * 0.45, -0.046);
-  shoe.bezierCurveTo(-L * 0.7, -0.054, -L, -0.048, -L, 0);
-  return new THREE.ShapeGeometry(shoe, 12);
+/** The print of a bare foot seen from above, `long` from heel to toe, toes to the right, the big toe on the near side. */
+function footprint(long = FOOT - 0.012) {
+  const sole = new THREE.Shape(), at = (x, y) => [x * long, y * long], to = (...p) => sole.bezierCurveTo(...at(p[0], p[1]), ...at(p[2], p[3]), ...at(p[4], p[5]));
+  // A round heel, a waist hollowed on the inner side, a broad ball; then five toes, each apart.
+  sole.moveTo(...at(-0.5, 0.01));
+  to(-0.5, 0.13, -0.42, 0.19, -0.31, 0.185);
+  to(-0.14, 0.18, -0.02, 0.27, 0.1, 0.28);
+  to(0.22, 0.285, 0.26, 0.14, 0.275, 0.03);
+  to(0.29, -0.09, 0.3, -0.29, 0.15, -0.295);
+  to(0.02, -0.3, -0.08, -0.09, -0.24, -0.15);
+  to(-0.4, -0.21, -0.5, -0.12, -0.5, 0.01);
+  const toes = [[0.395, -0.2, 0.1], [0.415, -0.045, 0.062], [0.385, 0.075, 0.056], [0.335, 0.18, 0.051], [0.265, 0.27, 0.046]].map(([x, y, r]) => {
+    const toe = new THREE.Shape();
+    toe.absellipse(x * long, y * long, r * 1.05 * long, r * 0.92 * long, 0, TAU);
+    return toe;
+  });
+  return new THREE.ShapeGeometry([sole, ...toes], 10);
 }
 
 /** The plank: a thick board of brown wood standing on its long edge. */
@@ -340,17 +352,17 @@ function plank() {
   for (const [y, k] of [[0.3, 1], [0.55, 0.7], [0.78, 0.9]]) parts.push(slab(PLANK.long * k * 0.94, 0.006, 0.002, PLANK.long * (1 - k) * 0.3, PLANK.high * y, 0.0258, '#8a5128'));
   return made(parts);
 }
-/** The ruler: yellow wood, bold black marks, ten big and ten small, and the tens written. The `small` one, drawn far smaller, has only its two ends written, and larger. */
+/** The ruler: yellow wood, bold black marks, ten big and ten small, with 0, 50 and 100 written large. The `small` one, drawn far smaller, has only its two ends written. */
 function ruler(small = false) {
   const picture = painted(2048, 232, (c) => {
     c.fillStyle = '#ffd873'; c.fillRect(0, 0, 2048, 232);
     c.fillStyle = '#eebc4c'; c.fillRect(0, 214, 2048, 18);
     c.fillStyle = '#2d2016';
-    c.textAlign = 'center'; c.font = `bold ${small ? 128 : 74}px Helvetica, Arial, sans-serif`;
+    c.textAlign = 'center'; c.font = `bold ${small ? 216 : 150}px Helvetica, Arial, sans-serif`;
     for (let i = 0; i <= 20; i += 1) {
       const x = 7 + (i / 20) * 2034, big = i % 2 === 0;
-      c.fillRect(x - (big ? 7 : 4), 0, big ? 14 : 8, big ? 88 : 52);
-      if (small ? i % 20 === 0 : big) c.fillText(String(i * 5), i === 0 ? (small ? 64 : 34) : i === 20 ? (small ? 1908 : 1968) : x, small ? 204 : 176);
+      c.fillRect(x - (big ? 7 : 4), 0, big ? 14 : 8, small ? (big ? 48 : 0) : big ? 84 : 52);
+      if (i % (small ? 20 : 10) === 0) c.fillText(String(i * 5), i === 0 ? (small ? 84 : 64) : i === 20 ? (small ? 1838 : 1898) : x, small ? 212 : 204);
     }
   });
   const side = new THREE.MeshStandardMaterial({ color: '#e0a93c', roughness: 0.8 });
@@ -433,46 +445,41 @@ function apple() {
   ]);
 }
 /**
- * A white feather along x, `L` long, its quill at -x: a curved shaft, a soft
- * vane with its edge split in a few places, and a thin blue-grey rim so that
- * it shows on a pale page. Its place is a third of the way up the shaft.
+ * A blue feather along x, `L` long, its bare brown quill at -x: a curved shaft,
+ * a soft smooth vane, lighter above the shaft and deeper below it, and
+ * fine barbs that lean toward the tip.
+ * Its place is a third of the way up the shaft.
  */
 const FEATHER = 0.74;
 function feather(L = FEATHER) {
-  const g = new THREE.Group(), N = 60, from = 0.2;
-  const spine = (u) => [(u - 0.34) * L, L * 0.17 * (u - 0.34) ** 2];
-  const wide = (u, side) => { const v = clamp01((u - from) / (1 - from)); return L * (side > 0 ? 0.125 : 0.092) * Math.pow(Math.sin(Math.PI * Math.pow(v, 0.62)), 0.72); };
-  // Where the edge is split, and how deep.
-  const splits = { 1: [[0.44, 0.6], [0.7, 0.42]], [-1]: [[0.36, 0.45], [0.58, 0.62], [0.8, 0.35]] };
-  const edge = (u, side, more) => {
-    let w = wide(u, side);
-    for (const [at, deep] of splits[side]) { const near = 1 - Math.abs(u - at) / 0.022; if (near > 0) w *= 1 - deep * near; }
-    // The barbs lean toward the tip.
-    const [x, y] = spine(u);
-    return [x + w * 0.32, y + side * (w + more)];
+  const g = new THREE.Group(), N = 48, from = 0.24;
+  const spine = (u) => [(u - 0.34) * L, L * 0.34 * (u - 0.34) ** 2];
+  const wide = (u, side) => { const v = clamp01((u - from) / (1 - from)); return L * (side > 0 ? 0.15 : 0.125) * Math.pow(Math.sin(Math.PI * Math.pow(v, 0.72)), 0.62); };
+  // One small split on each side, no more: a feather, not a torn thing.
+  const splits = { 1: [0.66, 0.3], [-1]: [0.52, 0.3] };
+  const edge = (u, side) => {
+    const [at, deep] = splits[side], near = Math.max(0, 1 - Math.abs(u - at) / 0.02), w = wide(u, side) * (1 - deep * near), [x, y] = spine(u);
+    return [x + w * 0.3, y + side * w];
   };
-  const vane = (more) => {
-    const shape = new THREE.Shape(), us = Array.from({ length: N + 1 }, (_, i) => from + ((1 - from) * i) / N);
-    shape.moveTo(spine(from)[0] - more, spine(from)[1]);
-    for (const u of us) shape.lineTo(...edge(u, 1, more));
-    shape.lineTo(spine(1)[0] + more * 1.5, spine(1)[1]);
-    for (const u of us.reverse()) shape.lineTo(...edge(u, -1, more));
-    return new THREE.ShapeGeometry(shape);
+  const us = Array.from({ length: N + 1 }, (_, i) => from + ((1 - from) * i) / N);
+  const half = (side, color, z) => {
+    const shape = new THREE.Shape();
+    shape.moveTo(...spine(from));
+    for (const u of us) shape.lineTo(...edge(u, side));
+    for (const u of [...us].reverse()) shape.lineTo(...spine(u));
+    const m = flat(new THREE.ShapeGeometry(shape), color);
+    m.position.z = z;
+    return m;
   };
-  // The lower side of the vane is a little in shade.
-  const rim = flat(vane(0.008), '#7f9ab8'), white = flat(vane(0), '#ffffff'), shade = new THREE.Shape(), us = Array.from({ length: N + 1 }, (_, i) => from + ((1 - from) * i) / N);
-  shade.moveTo(...spine(from));
-  for (const u of us) shade.lineTo(...edge(u, -1, 0));
-  for (const u of us.reverse()) shade.lineTo(...spine(u));
-  const dim = flat(new THREE.ShapeGeometry(shade), '#dbe7f4');
-  white.position.z = 0.003; dim.position.z = 0.0045;
+  g.add(half(1, '#3f8ff0', 0), half(-1, '#2468cc', 0));
   const lines = [];
-  for (let i = 0; i < 6; i += 1) lines.push(stick([...spine(i / 6), 0.006], [...spine((i + 1) / 6), 0.006], 0.0055 - i * 0.0006, '#c9a56a', 5));
-  for (let i = 0; i < 9; i += 1) for (const side of [-1, 1]) {
-    const u = 0.27 + i * 0.075, [x, y] = spine(u), w = wide(u, side) * 0.8;
-    lines.push(stick([x, y, 0.004], [x + w * 0.55, y + side * w, 0.004], 0.0014, '#c3d0de', 3));
+  for (let i = 0; i < 11; i += 1) for (const side of [-1, 1]) {
+    const u = from + 0.05 + i * 0.06, [x, y] = spine(u), w = wide(u, side) * 0.82;
+    lines.push(stick([x, y, 0.003], [x + w * 0.6, y + side * w, 0.003], 0.0016, side > 0 ? '#8cc0ff' : '#5b98ec', 3));
   }
-  g.add(rim, white, dim, made(lines, { cast: false }));
+  // The quill, bare and thick at its foot, runs on up the middle.
+  for (let i = 0; i < 10; i += 1) lines.push(stick([...spine(i * 0.095), 0.008], [...spine((i + 1) * 0.095), 0.008], 0.011 - i * 0.0008, i < 3 ? '#a4631c' : '#ffe3a6', 6));
+  g.add(made(lines, { cast: false }));
   return g;
 }
 /** How the feather rests in its pan: the quill down in the bowl, the tip standing up out of it. */
@@ -578,6 +585,24 @@ function spread(wide, bangles = false, { color = SKIN, wrist = true } = {}) {
   return made(parts);
 }
 
+/**
+ * A whole open hand, fingers down, `wide` from the tip of the thumb to the tip
+ * of the little finger and nearly as tall: wrist, broad palm, five fingers.
+ * Its place is the top of the wrist.
+ */
+function openHand(wide, color = SKIN) {
+  const h = wide / 2, bone = (x0, y0, x1, y1, r) => stick([x0 * h, y0 * h, 0], [x1 * h, y1 * h, 0], r * h, color, 12);
+  const g = made([
+    cyl(0.23 * h, 0.27 * h, 0.42 * h, 0, -0.21 * h, 0, color, {}, undefined, 16),
+    // The palm: four broad bones side by side, and the soft foot of the thumb.
+    bone(-0.12, -0.5, -0.27, -0.98, 0.18), bone(-0.04, -0.5, -0.08, -1.04, 0.18), bone(0.05, -0.5, 0.12, -1.02, 0.18), bone(0.14, -0.52, 0.29, -0.93, 0.17), bone(-0.14, -0.5, -0.38, -0.72, 0.17),
+    // Thumb, first, middle, ring, little.
+    bone(-0.38, -0.7, -0.86, -0.92, 0.135), bone(-0.31, -1.05, -0.55, -1.62, 0.115), bone(-0.09, -1.1, -0.13, -1.76, 0.12), bone(0.14, -1.08, 0.32, -1.66, 0.115), bone(0.34, -0.96, 0.895, -1.26, 0.105),
+  ]);
+  g.geometry.scale(1, 1, 0.55);
+  return g;
+}
+
 /** One span as a block, `wide` long: the pink of the table's marks, with the print of a spread hand on it that reaches from end to end. It stands on its place. */
 function spanBlock(wide, high = 0.23) {
   const g = new THREE.Group(), print = spread(wide - 0.02, false, { color: '#fff6ea', wrist: false });
@@ -644,8 +669,18 @@ function person({ kid = true, dress, sleeve, sash }) {
       ball(1, 0, 0.018, 0, '#ffffff', { sx: 0.064, sy: 0.022, sz: half }),
       cyl(0.047, 0.05, 0.05, 0, 0.09, -half * 0.45, '#ffffff', {}, undefined, 12),
     ]);
-    group.add(leg, shoe);
-    return { leg, shoe, s, back: half * 0.45 };
+    // For the step on the mat her shoes are off: the prints have toes.
+    const bare = made([
+      ball(1, 0, 0.034, -half * 0.42, skin, { sx: 0.046, sy: 0.04, sz: half * 0.5 }), ball(1, 0, 0.026, half * 0.2, skin, { sx: 0.06, sy: 0.028, sz: half * 0.55 }), cyl(0.04, 0.042, 0.06, 0, 0.075, -half * 0.45, skin, {}, undefined, 12),
+      ...[[-0.04, 0.8, 0.022], [-0.012, 0.86, 0.016], [0.013, 0.81, 0.015], [0.035, 0.73, 0.014], [0.054, 0.62, 0.013]].map(([x, z, r]) => ball(r, s * x, 0.018, half * z, skin)),
+    ]);
+    bare.visible = false;
+    const both = new THREE.Group();
+    both.rotation.order = 'ZYX'; // turned out first, then leaned to the slope
+    bare.scale.setScalar((STEP - 0.022) / FOOT);
+    both.add(shoe, bare);
+    group.add(leg, both);
+    return { leg, shoe: both, off: (yes) => { shoe.visible = !yes; bare.visible = yes; }, s, back: half * 0.45 };
   }) : [];
   return { group, torso, head, face: face(head, R, hu, { bindi: !kid }), arms, legs, S: [-1, 1].map((s) => new THREE.Vector3(s * m.sx, Y(m.shoulder), 0)), m, kid };
 }
@@ -687,9 +722,10 @@ function reach(who, i, x, y, z, k = 1) {
   const s = i ? 1 : -1;
   arm(who, i, lerp(s * who.rest[0], _w.x, k), lerp(who.rest[1], _w.y + who.m.hip, k), lerp(who.rest[2], _w.z, k));
 }
-/** Put a shoe down: how far ahead of her it is, how high, and its leg from hip to ankle. `ahead` is along the way she faces. */
-function foot(who, i, ahead = 0, high = 0, apart = 0.075) {
+/** Put a shoe down: how far ahead of her it is, how high, and its leg from hip to ankle. `ahead` is along the way she faces; `roll` leans the shoe to a slope, `out` turns its toe outwards. */
+function foot(who, i, ahead = 0, high = 0, apart = 0.075, roll = 0, out = 0) {
   const l = who.legs[i];
+  l.shoe.rotation.set(0, l.s * out, roll);
   l.shoe.position.set(l.s * apart, high, ahead + 0.03);
   _e.set(l.s * Math.max(0.05, apart), who.torso.position.y - 0.02, 0);
   _h.set(l.s * apart, high + 0.07, ahead + 0.03 - l.back);
@@ -703,6 +739,8 @@ function foot(who, i, ahead = 0, high = 0, apart = 0.075) {
 
 /** Where the three questions stand, and how big, on the first step and the last. */
 const TRIO = [{ x: -0.57 }, { x: 0.45 }, { x: 1.23 }];
+// The three questions stand over their things; the two on the right are nudged apart so they never read as one line.
+const ASK = [-0.57, 0.38, 1.29];
 /** How big the plank with its ruler is there, and where the girl stands. */
 const SMALL = 0.66, ASIDE = -1.38;
 
@@ -714,6 +752,8 @@ AFRAME.registerComponent('naapkhel', {
     names: { type: 'string', default: '' },
     sign: { type: 'vec3', default: { x: -1.05, y: 2.31, z: -2.35 } },
     letters: { type: 'number', default: 0.19 },
+    /** One act whose name stands elsewhere: the act, then how far to the right and how far up. */
+    over: { type: 'string', default: '' },
   },
 
   init() {
@@ -729,13 +769,19 @@ AFRAME.registerComponent('naapkhel', {
     this.beamGlow = glow('#ffc83d');
     add(this.shine, this.beamGlow);
 
-    this.table = table();
-    this.pink = strip(5, PINKS, STRIP.y);
+    this.table = table(); this.highTable = table(HIGH);
+    this.pink = strip(5, DEEP_PINKS, STRIP.y);
     this.blue = strip(3, BLUES, STRIP.y + STRIP.high + 0.012);
+    // The print her hand leaves on the board above each mark, as wide as the mark: five hands, five spans.
+    this.hands = this.pink.map((m, i) => {
+      const h = openHand(SPAN - 0.012);
+      h.material = new THREE.MeshBasicMaterial({ color: i % 2 ? '#f0689d' : '#e23a7c', toneMapped: false, fog: false });
+      h.userData.castShadow = false;
+      return h;
+    });
     this.mat = mat();
     this.prints = Array.from({ length: 6 }, (_, i) => {
-      const p = flat(footprint(), i % 2 ? '#ffb1cb' : '#ff7eab');
-      return p;
+      return flat(footprint(STEP - 0.022), i % 2 ? '#ff8fb8' : '#e63e7e');
     });
     this.stepNumbers = Array.from({ length: 6 }, (_, i) => words(String(i + 1), 0.115, NUMBER, { depth: 0.08 }));
     this.plank = plank(); this.ruler = ruler(); this.smallRuler = ruler(true);
@@ -757,17 +803,18 @@ AFRAME.registerComponent('naapkhel', {
     this.mum = person({ kid: false, dress: '#e8487e', sleeve: '#b82c62', sash: '#f4688f' });
     this.kid.rest = [0.27, 0.56, 0.08]; this.mum.rest = [0.06, 0.86, 0.24];
     this.kid.palm = spread(SPAN - 0.012); this.mum.palm = spread(BIGSPAN - 0.012, true);
+    this.kid.open = openHand(SPAN - 0.012);
 
     this.names = this.data.names.split('|').map((n) => words(n, this.data.letters));
     this.said = {
       five: words('5 SPANS', 0.21), six: words('6 STEPS', 0.19), metre: words('1 METRE', 0.135), cups: words('4 CUPS', 0.19),
       heavy: words('HEAVY', 0.135), light: words('LIGHT', 0.135), melon: words('MELON', 0.115), apples: words('4 APPLES', 0.115),
-      long: stacked('HOW', 'LONG', 0.12), weight: stacked('HOW', 'HEAVY', 0.12), much: stacked('HOW', 'MUCH', 0.12),
+      long: stacked('HOW', 'LONG', 0.145), weight: stacked('HOW', 'HEAVY', 0.145), much: stacked('HOW', 'MUCH', 0.145),
     };
     this.counts = [1, 2, 3, 4].map((n) => words(String(n), 0.26, NUMBER));
 
-    this.things = [this.table, ...this.pink, ...this.blue, this.mat, ...this.prints, ...this.stepNumbers, this.plank, this.ruler, this.smallRuler, this.scale.group, this.melon, ...this.apples, this.feather,
-      this.jug.group, ...this.cups.map((c) => c.group), ...this.streams, ...this.markNumbers, this.icon.span, this.icon.foot, this.mum.group, this.kid.palm, this.mum.palm, ...this.names, ...Object.values(this.said), ...this.counts];
+    this.things = [this.table, this.highTable, ...this.pink, ...this.blue, ...this.hands, this.mat, ...this.prints, ...this.stepNumbers, this.plank, this.ruler, this.smallRuler, this.scale.group, this.melon, ...this.apples, this.feather,
+      this.jug.group, ...this.cups.map((c) => c.group), ...this.streams, ...this.markNumbers, this.icon.span, this.icon.foot, this.mum.group, this.kid.palm, this.kid.open, this.mum.palm, ...this.names, ...Object.values(this.said), ...this.counts];
     add(...this.things, this.kid.group);
   },
 
@@ -796,9 +843,11 @@ AFRAME.registerComponent('naapkhel', {
       for (const i of [0, 1]) { arm(who, i, (i ? 1 : -1) * who.rest[0], who.rest[1], who.rest[2]); who.arms[i].fist.visible = true; }
     }
     foot(kid, 0); foot(kid, 1);
+    for (const l of kid.legs) l.off(act === 'steps');
 
     const { sign } = this.data;
-    put(this.names[index], sign.x, sign.y, sign.z, pop(t, act === 'hello' ? 1.6 : 0.15));
+    const [who, right, up] = this.data.over.split(' '), moved = who === act;
+    put(this.names[index], sign.x + (moved ? +right : 0), sign.y + (moved ? +up : 0), sign.z, pop(t, act === 'hello' ? 1.6 : 0.15));
 
     this[`act_${act}`](t, cue, {
       stand: (who, x, z, y = TOP) => who.group.position.set(x, y, z),
@@ -838,11 +887,11 @@ AFRAME.registerComponent('naapkhel', {
     put(this.smallRuler, TRIO[0].x, TOP + up(0), z, k[0] * s);
     put(sc0(this), TRIO[1].x, TOP + up(1), z, k[1] * 0.5);
     this.scale.tip(k[1] * (0.85 + 0.12 * Math.sin(t * 2.2)));
-    this.onPan(this.melon, 0, 0, 0, 1, k[1]);
+    this.onPan(this.melon, 0, 0, 0, 1.35, k[1]);
     this.onPan(this.feather, 1, REST.x, REST.y, 1, k[1]);
     this.feather.rotation.set(-0.15, 0, REST.turn);
     put(this.jug.group, TRIO[2].x, TOP + up(2), z, k[2] * 0.8);
-    put(this.cups[0].group, TRIO[2].x + 0.3, TOP + up(2), z + 0.06, k[2] * 0.8);
+    put(this.cups[0].group, TRIO[2].x + 0.3, TOP + up(2), z + 0.06, k[2] * 0.68);
     this.jug.fill(0.75);
     const best = lit.indexOf(Math.max(...lit));
     this.light(TRIO[best].x * 1.5, 1.15, 1.7, lit[best]);
@@ -863,12 +912,12 @@ AFRAME.registerComponent('naapkhel', {
     this.trio(t, a, lit);
     const now = a.findLastIndex((s) => t > s);
     if (now >= 0) { watch(kid, TRIO[now].x, 1.0); reach(kid, 1, ASIDE + 0.42, 1.22, -1.75, ramp(t, a[0], a[0] + 0.4)); }
-    [this.said.long, this.said.weight, this.said.much].forEach((w, i) => put(w, TRIO[i].x, 1.43, -1.8, pop(t, a[i] + 0.2)));
+    [this.said.long, this.said.weight, this.said.much].forEach((w, i) => put(w, ASK[i], 1.43, -1.8, pop(t, a[i] + 0.2)));
   },
 
   act_span(t, cue, { stand: at, watch, cheer }) {
-    const { kid } = this, c = cue.count, y = TABLE.top + 0.005, z = TABLE.front + 0.022;
-    this.table.visible = true;
+    const { kid } = this, c = cue.count, y = HIGH.top - 0.002, z = TABLE.front + 0.03;
+    this.highTable.visible = true;
     // Where the hand is: held up and shown, then on span 1, 2, 3, 4, 5.
     const spot = (i) => -TABLE.long / 2 + SPAN * (i + 0.5);
     let x = spot(0), lift = 0;
@@ -881,14 +930,15 @@ AFRAME.registerComponent('naapkhel', {
     if (off < 1) {
       // Fingers up while she shows it, fingers down on the table.
       const w = 0.24 * Math.sin(t * 5) * during(t, 0.9, c[0] - 0.6, 0.3) * 0.5;
-      this.kid.palm.rotation.z = Math.PI * (1 - down) + w;
+      kid.open.rotation.z = Math.PI * (1 - down) + w;
       const palm = shown * (1 - off);
-      put(this.kid.palm, hx - 0.06 * (1 - down), hy - 0.16 * (1 - down), hz, palm > 0.05 ? palm : 0);
-      reach(kid, 0, hx - 0.06 * (1 - down), hy - 0.16 * (1 - down) + 0.01 * down, hz - 0.02, shown * (1 - off));
+      put(kid.open, hx - 0.1 * (1 - down), hy - 0.2 * (1 - down), hz, palm > 0.05 ? palm : 0);
+      reach(kid, 0, hx - 0.1 * (1 - down), hy - 0.2 * (1 - down) + 0.01 * down, hz - 0.02, shown * (1 - off));
       kid.arms[0].fist.visible = palm < 0.3;
     }
     if (t < c[0] - 0.3) watch(kid, lerp(kid.group.position.x, hx, shown), 1.5); else watch(kid, x, 1.0);
-    this.pink.forEach((m, i) => showMark(m, pop(t, c[i], 0.25), during(t, c[i], c[i] + 0.35, 0.12) + during(t, cue.told, cue.told + 0.9, 0.2)));
+    this.pink.forEach((m, i) => showMark(m, pop(t, c[i], 0.25), hop(t, cue.told + i * 0.08, 0.016, 0.4), HIGH.strip));
+    this.hands.forEach((h, i) => { h.visible = t > c[i]; h.position.set(spot(i), HIGH.top - 0.002, TABLE.front + 0.001); h.scale.set(1, 1, 0.03); });
     cheer(kid, cue.told + 0.2);
     put(this.said.five, -0.2, 1.3, -1.95, pop(t, cue.told));
   },
@@ -896,9 +946,9 @@ AFRAME.registerComponent('naapkhel', {
   act_steps(t, cue, { stand: at, watch, cheer }) {
     const { kid } = this, c = cue.count, z = MAT.z;
     this.mat.visible = true;
-    const toe = (i) => MAT.x0 + FOOT * (i + 0.5);            // the middle of foot number i on the mat (its number stands in front of it, nearer the class, so a little closer to the middle)
-    // Before the mat she stands on the same slope's edge. Shoe 1 takes steps 0, 2, 4 and shoe 0 takes 1, 3, 5; each starts one foot behind the mat.
-    const shoe = [toe(-1), toe(-2)], up = [0, 0];
+    const toe = (i) => MAT.x0 + STEP * (i + 0.5);            // the middle of foot number i on the mat (its number stands in front of it, nearer the class, so a little closer to the middle)
+    // Before the mat she stands on the same slope's edge. Shoe 1 takes steps 0, 2, 4 and shoe 0 takes 1, 3, 5; both start just behind the mat.
+    const shoe = [toe(-1) + 0.07, toe(-1)], up = [0, 0];
     c.forEach((s, i) => {
       const who = i % 2 ? 0 : 1, from = c[i - 1] ?? s - 0.5, go = Math.min(0.42, (s - from) * 0.9), u = clamp01((t - (s - go)) / go);
       if (u <= 0) return;
@@ -912,9 +962,12 @@ AFRAME.registerComponent('naapkhel', {
     at(kid, lerp(mid, end, away), z, lerp(stood, TOP, away) + 0.16 * Math.sin(Math.PI * away));
     kid.group.rotation.y = turn;
     const side = 1 - away;
-    kid.torso.position.y -= 0.035 * side; // knees a little bent: she is watching her feet
-    foot(kid, 0, ((shoe[0] - mid) / KID) * side - 0.03 * side, (up[0] + (TOP + rise(shoe[0]) - stood) * side) / KID, lerp(0.075, 0.035, side));
-    foot(kid, 1, ((shoe[1] - mid) / KID) * side - 0.03 * side, (up[1] + (TOP + rise(shoe[1]) - stood) * side) / KID, lerp(0.075, 0.035, side));
+    kid.torso.position.y -= 0.06 * side; // knees a little bent: she is watching her feet
+    // Her shoes lean with the slope they stand on, and one is a little higher up it than the other.
+    const on = (i) => ramp(shoe[i], MAT.x0 - 0.12, MAT.x0 + 0.1) * side, tilt = (i) => MAT.slope * on(i), lift = (i) => ((i ? 1 : -1) * ASTRIDE * Math.sin(MAT.slope) * on(i)) / KID;
+    const apart = lerp(0.075, (ASTRIDE * Math.cos(MAT.slope)) / KID, side);
+    foot(kid, 0, ((shoe[0] - mid) / KID) * side - 0.03 * side, (up[0] + (TOP + rise(shoe[0]) - stood) * side) / KID + lift(0), apart, tilt(0), SPLAY * on(0));
+    foot(kid, 1, ((shoe[1] - mid) / KID) * side - 0.03 * side, (up[1] + (TOP + rise(shoe[1]) - stood) * side) / KID + lift(1), apart, tilt(1), SPLAY * on(1));
     // Arms out a little for balance, looking down at her feet, but with her face half to the class.
     if (away < 1) {
       kid.head.rotation.set(0.12 * side, -0.62 * side, 0);
@@ -923,8 +976,11 @@ AFRAME.registerComponent('naapkhel', {
     c.forEach((s, i) => {
       const k = pop(t, s, 0.25), told = hop(t, cue.told + i * 0.07, 0.035, 0.4);
       const p = this.prints[i];
-      put(p, toe(i), MATUP + 0.006, z + 0.002, k);
-      put(this.stepNumbers[i], toe(i) * 0.86, TOP - 0.135 + told, STAND.front + 0.004, k);
+      // The far foot (1, 3, 5) and the near one (2, 4, 6): toes a little out, big toe on the inner side.
+      const far = i % 2 ? -1 : 1, off = far * ASTRIDE;
+      put(p, toe(i), MATUP + 0.006 + off * Math.sin(MAT.slope), z + 0.002 - off * Math.cos(MAT.slope), k);
+      p.rotation.z = far * SPLAY; p.scale.y *= far * 1.28;
+      put(this.stepNumbers[i], toe(i) * 0.885, TOP - 0.135 + told, STAND.front + 0.004, k);
     });
     cheer(kid, cue.told + 0.1);
     put(this.said.six, MAT.x0 + MAT.long / 2 + 0.15, 1.5, -1.95, pop(t, cue.told));
@@ -1011,7 +1067,7 @@ AFRAME.registerComponent('naapkhel', {
     const blow = ramp(t, 0.2, 1.5), q = this.scale.pans[1].position;
     if (blow < 1) { put(this.feather, SCALE.x + q.x + REST.x + blow * 1.1, TOP + q.y + REST.y + blow * 0.75, SCALE.z + 0.06, 1 - ramp(t, 1.0, 1.5)); this.feather.rotation.set(-0.15, 0, REST.turn + 1.2 * blow); }
     const cross = ramp(t, 0.1, 1.3);
-    at(kid, lerp(BESIDE.melon, BESIDE.apples, cross), -1.92 - 0.42 * Math.sin(Math.PI * cross));
+    at(kid, lerp(BESIDE.melon, BESIDE.apples, cross), lerp(-1.92, BESIDE.back, cross) - 0.36 * Math.sin(Math.PI * cross));
     walk(kid, t, during(t, 0.1, 1.3, 0.15), 1);
     let hand = null;
     this.apples.forEach((a, i) => {
@@ -1031,7 +1087,7 @@ AFRAME.registerComponent('naapkhel', {
     const level = ramp(t, cue.level - 0.1, cue.level + 0.3);
     this.scale.wood.emissiveIntensity = level * (0.42 + 0.16 * Math.sin(t * 4));
     this.beamGlow.visible = level > 0; this.beamGlow.position.set(SCALE.x, TOP + SCALE.pivot, SCALE.z - 0.12); this.beamGlow.scale.set(1.75, 0.5, 1); this.beamGlow.material.opacity = 0.75 * level;
-    put(this.said.melon, SCALE.x - SCALE.arm + 0.08, 1.9, SCALE.z, pop(t, cue.equal));
+    put(this.said.melon, SCALE.x - SCALE.arm - 0.64, 1.14, SCALE.z, pop(t, cue.equal));
     put(this.said.apples, SCALE.x + SCALE.arm - 0.04, 1.9, SCALE.z, pop(t, cue.equal + 0.1));
     cheer(kid, cue.level, 0.34);
   },
@@ -1049,13 +1105,13 @@ AFRAME.registerComponent('naapkhel', {
     const hands = [null, null];
     this.cups.forEach((one, i) => {
       // Cups 1 and 3 are poured by the near hand (0), 2 and 4 by the far one (1), a little higher and behind.
-      const h = i % 2, P = pour[h], x0 = JUG.x - 1.12 - [2, 3, 0, 1][i] * 0.215, z0 = JUG.z + 0.02;
+      const h = i % 2, P = pour[h], x0 = JUG.x - 1.02 - [2, 3, 0, 1][i] * 0.255, z0 = JUG.z + 0.02;
       // A hand sets its first cup down before it takes the next one.
       const rest = Math.min(0.26, (c[h + 2] - c[h]) * 0.2), start = i < 2 ? cue.fill + 0.1 + h * 0.2 : c[i - 2] + P + rest, there = i < 2 ? cue.fill + 0.9 + h * 0.2 : c[i] - 0.06;
       const a = ramp(t, start, Math.max(start + 0.15, there)), tipIn = ramp(t, c[i] - 0.2, c[i] + 0.02), b = ramp(t, c[i] + P, c[i] + P + (i < 2 ? rest + 0.06 : 0.45));
       const out = tipIn * (1 - ramp(t, c[i] + P, c[i] + P + 0.2)), up = a * (1 - b);
       // Upright it waits just this side of the jug's mouth; tipped, its lip is over the mouth.
-      const lx = JUG.x - 0.3 + 0.03 * out, ly = mouth + 0.03 + h * 0.25 + (0.14 - h * 0.14) * out, lz = JUG.z + (h ? -0.09 : 0.09);
+      const lx = JUG.x - 0.34 + 0.03 * out, ly = mouth + 0.075 + h * 0.25 + (0.14 - h * 0.14) * out, lz = JUG.z + (h ? -0.09 : 0.09);
       const g = one.group;
       put(g, lerp(x0, lx, up), lerp(TOP, ly, up), lerp(z0, lz, up), 1);
       g.position.z += 0.2 * Math.sin(Math.PI * up); // round in front of her, and below her face
@@ -1065,7 +1121,7 @@ AFRAME.registerComponent('naapkhel', {
       const flow = during(t, c[i] - 0.02, c[i] + P, 0.06);
       level += ramp(t, c[i], c[i] + P);
       if (flow > 0.02) {
-        const st = this.streams[h], top = ly - 0.1, x = JUG.x - 0.08;
+        const st = this.streams[h], top = ly - 0.145, x = JUG.x - 0.08;
         st.visible = true; st.position.set(x, top, JUG.z + (h ? -0.06 : 0.06));
         st.scale.set(flow, Math.max(0.02, top - (TOP + 0.03 + (level / 4) * JUG.full)), flow);
       }
@@ -1097,7 +1153,7 @@ AFRAME.registerComponent('naapkhel', {
     put(this.icon.span, x - 0.09, y + up, -1.72, pop(t, long[0]));
     put(this.icon.foot, x + 0.33, y + up + 0.006, -1.72, pop(t, long[1]) * 0.95);
     this.smallRuler.position.y += rule; this.plank.position.y += rule;
-    [this.said.long, this.said.weight, this.said.much].forEach((w, i) => put(w, TRIO[i].x, 1.43, -1.8, pop(t, [long[2] + 0.4, heavy + 0.5, much + 0.5][i])));
+    [this.said.long, this.said.weight, this.said.much].forEach((w, i) => put(w, ASK[i], 1.43, -1.8, pop(t, [long[2] + 0.4, heavy + 0.5, much + 0.5][i])));
     const now = t < heavy ? 0 : t < much ? 1 : 2;
     if (t < done) { watch(kid, TRIO[now].x, 1.0); reach(kid, 1, ASIDE + 0.42, 1.22, -1.75, ramp(t, 0.1, 0.4)); }
     cheer(kid, done);

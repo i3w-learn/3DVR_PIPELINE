@@ -98,6 +98,16 @@ little, or feet vanish. Look at your own pictures to see which steps those are.
 - A base at height b metres is seen only if `437 × (1.25 − b) / d ≤ 220`. So put the scene on a low
   stand 0.4–0.5 m high, 2.2–2.8 m away, or feet and floor vanish under the caption bar.
 - For a headset keep everything looked at within about 35° either side and about 25° above eye level.
+- The lens of the headset is NARROWER than the flat picture: an oval about 96° wide and 90° tall,
+  against 111° by 79° on the flat screen. A word or a player that ends at the left or right edge of
+  the flat picture is cut in half in the headset ("MORNIN", "ERPILLAR"); in the first end-to-end
+  test 29 of 77 lessons had this, and every serious fault found was of this kind. Two cures: keep
+  every word and player inside 35° of the middle, or give the lesson a seat further back in
+  `app/src/core/headset-seat.js` (metres; 0.4 to 1.2 so far, 1.2 at most). The seat is used only
+  in a headset: the flat picture stays exactly as it is. Only lessons of the Excel page may be
+  listed there (a test checks it). A seat makes everything smaller (1.2 m back: about two thirds
+  of the size), so when one word alone is at the edge, move that word in its own builder instead
+  (Rain Rain and Sunny/Rainy were done so) and keep the seat small.
 - Measure, do not guess: after a build, read the pixel height of the taught thing off the picture
   with `node "$KIT/scripts/measure.mjs" <picture> [box] [--colour #rrggbb]` (it also prints the angles).
   A shaded or many-coloured thing splits into patches by colour: give a box round it and a wider
@@ -204,6 +214,88 @@ goes to GitHub.
 
 ## 8. Traps already met
 
+- Throwing a set away at the end of a lesson: a mesh can carry a LIST of materials (the faces of a
+  box). `mesh.material.dispose()` and `mesh.material.map?.dispose()` then throw in the builder's
+  `remove`, at the very END of the lesson, and the set stays on the stage over whatever comes next.
+  Always write `for (const m of [mesh.material].flat()) { m?.map?.dispose?.(); m?.dispose?.(); }`.
+- Such an error shows only when a lesson is played to its END. Once per lesson, let it play to the
+  last second with the browser console open (or run the browser check) and read the errors.
+- Through the lens: if the folder `.work/vrview/` exists on the machine (it is not in the
+  repository), `node .work/vrview/server.mjs` opens the lessons at http://localhost:4991/ as a
+  Quest 3S sees them: oval lens, one or two eyes, the head turned with the mouse. Look at every
+  step there with "One eye" and "Lens on" before calling a lesson VR friendly. It shows the
+  picture, not the headset's speed.
+- A FIX ROUND (a lesson is built, and a review found faults in it) is smaller work than a polish.
+  Give the agent a brief with the faults NUMBERED, each with its step and what "fixed" looks like,
+  split into "must fix" and "only if cheap"; the agent first confirms each fault on its own
+  pictures, changes only that lesson's own files, and delivers one before/after picture, lens and
+  flat, of every numbered fault. The voice and the step lengths stay as they are. Look at that
+  picture yourself before taking the files.
+- Making one label bigger can push it into its neighbour ("HOW HEAVY" and "HOW MUCH" read as one
+  line; the numbers 1 to 10 read as "12345678910"). After any size change look at the whole row,
+  and spread the things the labels belong to as well.
+- A thing that leaves the water, the page or the light must keep a colour that differs from the
+  page behind it: a pale fish on a cream page was not seen at all.
+- A player seen from the side shows one eye as a dark lump at the edge of the face: keep a face
+  within about 30° of the child whenever it is looked at.
+- A seat, a rail or a post that a player uses must be SEEN past the player: taller back, wider
+  seat. A player on a hidden chair looks as if they float.
+- A row of five runners is wider than the lens: for a race keep the gaps small and the track a
+  little further off, so that all the runners stay in view to the end.
+- Asking for a picture "at 12 s" of a step 10.5 s long gives the NEXT step on a busy machine:
+  ask for a moment well inside the step.
+- Many lessons made before this note draw 150,000 to 290,000 triangles (toy people and animals
+  made of many pieces). They play in Chrome; a real headset may stutter. When a lesson is opened
+  for any reason, read its count and lighten it if you can (see WEIGHT above).
+- After a fix round, review ONCE more with a fresh critic (it sees the lens pictures, not the old
+  fault list), fix what it grades as a real fault, replay those lessons to the end, and stop.
+  A third review finds only matters of taste.
+- "Comes big into the middle at its name" holds for EVERY named thing of a lesson, not only the
+  heavy ones: a bird, a butterfly and a kite left small in the corner beside a big aeroplane read
+  as decoration.
+- An arm that reaches for a far thing stretches like rubber. Give the arm a hard longest length
+  (about 0.6 m for a child) and bring the thing to the hand: the child leans, the fish comes up.
+  Read the arm length through a whole step, not on one still.
+- A thing made bigger must still fit its owner: shoes wider than the legs they sit on, or a hand
+  print rounder than the hand that made it, look wrong at once. Enlarge the pair (a little more
+  leg, a real hand shape), or enlarge by bringing it nearer.
+- Friends who watch from a bank or a stand must be clearly ABOVE or beside the player in front of
+  them; a watcher whose feet meet a player's back seems to ride on it.
+- A photo-scanned figure cannot shut its eyes, and its picture cannot be repainted (the face lies
+  in scattered pieces). For sleep, fix two small see-through planes with a soft skin patch and a
+  lash line to its head bone and fade them in (see the bedroom in `homelife.js`).
+- A count shown by prints (hands, feet) needs prints of the real shape, about a tenth of the
+  picture height each; round blobs with a number read as flowers or spiders.
+- SAFARI SPECKS. The owner looks at lessons in Safari. There, a 2D canvas that holds a soft
+  GRADIENT (`createRadialGradient` or `createLinearGradient` with changing alpha) arrives in WebGL
+  with random colours in its half-clear pixels: a ring of coloured specks ("cracks") round every
+  soft round of light, glow or painted shadow. Chrome shows nothing, so the picture tools of this
+  kit cannot see it. Text drawn on a canvas is clean. Cure: build every soft picture as NUMBERS (a
+  `DataTexture` filled in a loop), never from a canvas gradient. `app/src/builders/finish-kit.js`
+  has them ready: `softRound`, `softDot`, `softRays`, `softShadow`, `sprites`.
+- HANDS AND PEOPLE. A hand made of a ball with pegs was rejected ("students learn from the real
+  world"). A hand is a flat palm, four jointed fingers of different lengths, a thumb at the SIDE,
+  a narrow wrist and a sleeve cuff, about half the head tall; it has poses that blend (relaxed,
+  open wave, joined palms, one finger, open palm, a grip) and a held thing sits IN the grip. Look
+  at every pose in a 4x crop, front and side. See `jadu-folk.js`.
+- WATER THAT LOOKS LIKE PAINT. A reflection worked out from a few plain colours came out as hard
+  blobs, like camouflage. What works: draw the surroundings (sky, house, walls, trees; no people)
+  into a small cube picture, one face per frame and only when the hour or weather changes, and read
+  it in the ground's shader. Let the wet ground show through at the near edge and the mirror grow
+  stronger far away, break it with small waves, keep the shore soft (`manghar-probe.js`,
+  `manghar-place.js`).
+- WHITE DOTTED LINES on rafters and posts are sun glare at grazing edges. The owner reads thin
+  white lines as "cracks": take the shine off wood and tiles, then look at the roof at 2x.
+- THE EVENT OF THE LINE FALLS BEHIND THE CAPTION BAR. The ice cream fell where nobody saw it. What
+  the line is about must stay above y = 575 in the flat view for the whole step, on the floor too.
+- A WORD ON THE OPEN SKY cannot be read in every light. Give it a board that belongs to the place,
+  with a clear margin round the longest word.
+- "IT LOOKS AS IF YOU JUST ADDED A LAYER". Better materials on the same empty page were rejected
+  for a lesson the owner asked to "finish". What was accepted for a look: a real PLACE all round
+  (photo sky from `app/assets/hdri/`, textured ground to the far view, a few muted real models in
+  an arc, haze, light that belongs to the place), with nothing behind the words and no set piece
+  cutting a face. This is asked lesson by lesson: do it only for the lesson the owner names; the
+  plain page of section 1 stays the rule everywhere else.
 - A fork or helper deleted a stage file it did not create: restore it with `git checkout -- <file>`
   and re-run the lesson check.
 - `shoot.mjs` times are seconds and must be shorter than the step. The first picture of step 1 can

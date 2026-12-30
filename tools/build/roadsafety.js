@@ -21,7 +21,7 @@
  * right, left and right again. They join hands, the little green walking
  * figure lights, and they walk over the white bars while the car waits.
  * They walk along the footpath, the road behind them. The mother, on a red
- * scooter, lifts her helmet on, takes both grips and rolls away. And last,
+ * scooter, lifts her helmet on, takes both grips, rolls on and stops. And last,
  * all of it once more in three: stop at the kerb, look, and cross hand in
  * hand; and they wave.
  *
@@ -224,7 +224,7 @@ const OVER_CAR = { x: 0.16, foot: 2.3, cardTall: CARD };
 /** Over the crossing, higher than the mother's head as she walks under. */
 const OVER_CROSSING = { x: 0.05, foot: 2.62, cardTall: CARD };
 /** The light's own name: to the right of the light on its stand, clear of its head. */
-const TITLE_LEFT = -0.7;
+const TITLE_LEFT = -0.2;
 const titleX = (lines, left) => round(left + Math.max(...lines.map((text) => widthOf(text, TALL))) / 2);
 
 const MADE = [
@@ -242,13 +242,13 @@ const MADE = [
   // 6 On two lines over the road and the car, to the right of the two who walk up.
   word('ZebraCrossing', 'ZEBRA CROSSING', 'ज़ेबरा क्रॉसिंग', SLATE, TALL, { x: titleX(['ZEBRA', 'CROSSING'], -0.72), foot: 2.0, cardTall: CARD, lines: ['ZEBRA', 'CROSSING'], wait: 0.8 }),
   // 7 Close up: over the girl's head, beside her mother's.
-  word('Look', 'LOOK', 'देखो', '#7b2fbe', TALL, { x: -0.8, foot: 2.3, cardTall: CARD, wait: 1.0 }),
+  word('Look', 'LOOK', 'देखो', '#7b2fbe', TALL, { x: -0.8, foot: 2.52, cardTall: CARD, wait: 1.0 }),
   // 8
   word('HoldHands', 'HOLD HANDS', 'हाथ पकड़ो', '#c2185b', TALL, { ...OVER_CROSSING, wait: 0.9 }),
   // 9 Over the footpath: the two walk along under it.
   word('Footpath', 'FOOTPATH', 'फ़ुटपाथ', '#a8480c', TALL, { x: 0, foot: 2.6, cardTall: CARD, wait: 0.9 }),
-  // 10 Behind the rider, to the left, level with her head: she rides away from it.
-  word('Helmet', 'HELMET', 'हेलमेट', '#c77700', TALL, { x: -1.2, foot: 2.0, cardTall: CARD, wait: 2.3 }),
+  // 10 Behind the rider, to the left, level with her head: she rides on from it.
+  word('Helmet', 'HELMET', 'हेलमेट', '#c77700', TALL, { x: -1.27, foot: 2.0, cardTall: CARD, wait: 2.3 }),
   // 11
   word('BeSafe', 'BE SAFE', 'सुरक्षित रहो', BLUE, TALL, { ...OVER_CROSSING, wait: 2.3 }),
 ];
@@ -289,7 +289,7 @@ const lesson = {
     'The zebra crossing seen from the side: the two walk up to the kerb and the car stops at its line. There is no traffic light at the crossing: a red lamp shining at the class as the two walk would say stop. ' +
     'Close up at the kerb, face to face with the child, they look right, left and right again: heads only, as a mirror does it (their first look is to the CHILD\'s right, and the road is lit on that side). ' +
     'They join hands, a little green walking figure lights, and they walk over the bars while the car waits; they wave from the far side. ' +
-    'They walk along the footpath with the road behind them. The mother, on a clean red scooter, lifts her helmet on with both hands, the strap clicks, she takes both grips and only then rolls away. ' +
+    'They walk along the footpath with the road behind them. The mother, on a clean red scooter, lifts her helmet on with both hands, the strap clicks, she takes both grips and only then rolls on, and stops. ' +
     'Last, all of it in three: stop at the kerb, look, cross hand in hand; and wave. ' +
     'What moves is app/src/builders/road-plan.js, played by roadlife.js; the words and the page come from tools/build/roadsafety.js: change them there.',
   objects,

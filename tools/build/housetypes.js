@@ -21,7 +21,7 @@
  *   STILT HOUSE  its poles grow tall; the water rises and stays below it
  *   TREE HOUSE   comes down among the branches; the boy climbs up to it
  *
- * On the first step the eight peep up small behind him, on the last they stand
+ * On the first step the eight peep up small beside him, on the last they stand
  * in two rows and he asks the child about their own house.
  *
  * Everything seen is `gharsair` (app/src/builders/gharsair.js), with its houses
@@ -69,7 +69,7 @@ const STEPS = [
     say: { en: 'These are flats. Many families live here, one above the other.', hi: 'ये फ़्लैट हैं। इनमें बहुत से परिवार एक के ऊपर एक रहते हैं।' },
   },
   {
-    act: 'boat', key: 'Boat', word: 'HOUSEBOAT', hindi: 'हाउसबोट',
+    act: 'boat', key: 'Boat', word: 'HOUSEBOAT', hindi: 'हाउसबोट', x: -1.17, // the longest name: further in, or its H is on the rim of a headset's lens
     say: { en: 'This is a houseboat. It floats on the water, and people live in it.', hi: 'यह हाउसबोट है। यह पानी पर तैरती है, और लोग इसमें रहते हैं।' },
   },
   {
@@ -124,7 +124,7 @@ const font = await loadFont();
 const tables = await loadTables();
 
 /** Where a name hangs: over the boy, at the left, always. A name of two words has them one under the other. */
-const NAME = { x: -1.5, z: -3.0, tall: 0.31, line: 0.375, foot: 2.32, card: 0.33, cardFoot: 1.92 };
+const NAME = { x: -1.5, z: -3.0, tall: 0.31, line: 0.45, foot: 2.32, card: 0.33, cardFoot: 1.92 };
 
 /** How wide a Hindi card is for each metre of its height: as wide as its words and a margin. */
 const cardWide = (text) => {
@@ -133,8 +133,8 @@ const cardWide = (text) => {
   return 0.36 * n + 0.7;
 };
 
-function name(key, word, hindi) {
-  const sign = signs(font, { word: { x: NAME.x, y: NAME.foot, z: NAME.z, most: NAME.tall, widest: 9 }, hindi: { y: NAME.cardFoot, height: NAME.card } });
+function name(key, word, hindi, x = NAME.x) {
+  const sign = signs(font, { word: { x, y: NAME.foot, z: NAME.z, most: NAME.tall, widest: 9 }, hindi: { y: NAME.cardFoot, height: NAME.card } });
   const words = word.split(' ');
   const lines = words.map((one, i) => sign(`${key}${i + 1}`, one, hindi, INK, { y: (words.length - 1 - i) * NAME.line }));
   const card = lines.at(-1).at(-1);
@@ -156,7 +156,7 @@ const objects = [];
 const { steps, add: step } = stepsFor(LESSON, tables, old);
 
 for (const one of STEPS) {
-  const names = name(one.key, one.word, one.hindi);
+  const names = name(one.key, one.word, one.hindi, one.x);
   for (const thing of names) if (!objects.some((o) => o.id === thing.id)) objects.push(thing);
   step(one.say, one.length ?? LENGTH, { show: names.map((thing) => thing.id) });
 }
@@ -166,7 +166,7 @@ const lesson = {
   template: 'identify',
   stage: STAGE,
   notes:
-    'A walk past eight houses on one plain page. A boy with a small backpack waves hello and eight small houses peep up behind him; then he goes from one to the next. ' +
+    'A walk past eight houses on one plain page. A boy with a small backpack waves hello and eight small houses peep up beside him; then he goes from one to the next. ' +
     'Each stands big in front of the child as it is named and is then made again from what the voice names, at the word: the HUT (two hands pat its mud wall, bundles of straw land as its roof), ' +
     'the PUCCA HOUSE (bricks stack, cement runs between them, the boy pushes it and it does not stir), the FLATS (four floors, a family waving from each, lit from the bottom up), ' +
     'the HOUSEBOAT (it glides in and bobs, its window opens, a pot steams), the IGLOO (blocks of ice stack in falling snow, a child in a fur hood looks out), ' +

@@ -28,8 +28,8 @@
  * cannot move its face, so this file gives it what it lacks: eyelids, for a
  * blink now and then; an open mouth and a tongue, which comes out when it is
  * named and takes a piece of the mango; and a little life: it turns to look
- * at the butterfly, turns its ear to the bird, leans to the rose, and tips
- * its head onto the teddy. The parts
+ * at the butterfly, turns its ear to the bird, turns to the rose, and hugs
+ * the teddy (`arms` bends its arms at the shoulder and the elbow). The parts
  * (`plan.parts`) are given in the model's own metres, and ride on it wherever
  * it turns. `plan.poses` says where the child stands and how big it is drawn
  * on a step that is not like the others (the first and the last).
@@ -196,7 +196,7 @@ function tongueShape(wide) {
 const STREAMS = {
   eyes: { shape: 'star', colors: ['#ffb300', '#ff9320', '#ffcf33'], size: 0.04, count: 7, travel: 2.4, from: 3.0, lift: 0.14, spin: 2.2 },
   ears: { shape: 'note', colors: ['#6a2fb0', '#1565c0', '#d81b60'], size: 0.085, count: 6, travel: 2.6, from: 4.3, lift: 0.16, spin: 0 },
-  nose: { shape: 'wave', colors: ['#ff6f9f', '#ff94b8', '#f0518a'], size: 0.1, count: 6, travel: 3.0, from: 2.8, lift: 0.08, spin: 0 },
+  nose: { shape: 'wave', colors: ['#ff6f9f', '#ff94b8', '#f0518a'], size: 0.1, count: 6, travel: 3.0, from: 2.8, lift: 0.02, spin: 0 },
 };
 /** The parts in the order the last step says them, and the first step lights them. */
 const ORDER = ['eyes', 'ears', 'nose', 'lick', 'skin'];
@@ -356,6 +356,85 @@ AFRAME.registerComponent('senseshow', {
       return plate;
     });
     this.white = new THREE.Color('#ffffff');
+  },
+
+  /**
+   * The child's arms. The model has no bones, so its arms hang for ever; for
+   * "we feel with our skin" its own skin is bent at the shoulder and the elbow,
+   * on a copy of its shape that belongs to this lesson alone and is put away
+   * with it. `much` is how far the hands have gone, from hanging (0) to the
+   * places in `plan.hug` (1), and `rub` how far the far hand has stroked
+   * along, in the model's own metres.
+   */
+  arms(much, rub = 0) {
+    const hug = this.plan.hug;
+    if (!hug || (!this.bent && much <= 0)) return;
+    if (!this.bent) {
+      const child = document.getElementById(this.data.child)?.object3D;
+      let mesh = null;
+      child?.traverse((one) => { if (one.isMesh && !mesh) mesh = one; });
+      if (!mesh) return;
+      child.updateMatrixWorld(true);
+      const into = child.matrixWorld.clone().invert().multiply(mesh.matrixWorld);
+      const own = mesh.geometry, shape = own.clone();
+      const place = shape.attributes.position, normal = shape.attributes.normal;
+      const spin = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(into));
+      const sides = [['near', 1], ['far', -1]].map(([name, s]) => {
+        const shoulder = new THREE.Vector3(s * 0.095, 0.665, -0.007), elbow = new THREE.Vector3(s * 0.187, 0.53, -0.005), palm = new THREE.Vector3(s * 0.272, 0.4, 0.015);
+        const upper = elbow.clone().sub(shoulder), lower = palm.clone().sub(elbow);
+        const side = { name, s, shoulder, elbow, upper: upper.length(), lower: lower.length(), upperWay: upper.normalize(), lowerWay: lower.normalize(), points: [] };
+        const across = new THREE.Vector3(s * -side.upperWay.y, s * side.upperWay.x, 0);
+        const v = new THREE.Vector3();
+        for (let i = 0; i < place.count; i += 1) {
+          v.fromBufferAttribute(place, i).applyMatrix4(into);
+          if (v.x * s < 0.06 || v.y > 0.74) continue;
+          const from = v.clone().sub(shoulder);
+          const along = from.dot(side.upperWay);
+          // The side of the shirt lies close under the arm: it stays behind.
+          const arm = smooth((from.dot(across) + 0.054) / 0.018) * smooth((along + 0.03) / 0.07);
+          if (arm <= 0) continue;
+          side.points.push({ i, at: v.clone(), way: new THREE.Vector3().fromBufferAttribute(normal, i).applyQuaternion(spin), arm, fore: arm * smooth((along - side.upper + 0.03) / 0.06) });
+        }
+        return side;
+      });
+      this.bent = { mesh, own, shape, back: into.clone().invert(), unspin: spin.clone().invert(), sides, was: '' };
+      mesh.geometry = shape;
+    }
+    const { shape, back, unspin, sides } = this.bent;
+    const key = `${much.toFixed(3)} ${rub.toFixed(4)}`;
+    if (key === this.bent.was) return;
+    this.bent.was = key;
+    const still = new THREE.Quaternion(), hand = new THREE.Vector3(), way = new THREE.Vector3(), out = new THREE.Vector3(), knee = new THREE.Vector3(), v = new THREE.Vector3(), w = new THREE.Vector3();
+    for (const side of sides) {
+      const { shoulder, elbow, upper, lower } = side;
+      hand.fromArray(hug[side.name].hand);
+      if (side.name === 'far') hand.y += rub;
+      // Two bones to a place: the elbow goes to the side it is asked to.
+      way.copy(hand).sub(shoulder);
+      const far = Math.min(way.length(), (upper + lower) * 0.995);
+      way.normalize();
+      const down = (upper * upper - lower * lower + far * far) / (2 * far);
+      out.fromArray(hug[side.name].elbow).sub(shoulder);
+      out.addScaledVector(way, -out.dot(way)).normalize();
+      knee.copy(way).multiplyScalar(down).addScaledVector(out, Math.sqrt(Math.max(0, upper * upper - down * down)));
+      const first = new THREE.Quaternion().setFromUnitVectors(side.upperWay, w.copy(knee).normalize());
+      const second = new THREE.Quaternion().setFromUnitVectors(side.lowerWay, w.copy(way).multiplyScalar(far).sub(knee).normalize());
+      const one = still.clone().slerp(first, much), two = still.clone().slerp(second, much);
+      const bend = elbow.clone().sub(shoulder).applyQuaternion(one).add(shoulder);
+      for (const point of side.points) {
+        v.copy(point.at).sub(shoulder).applyQuaternion(one).add(shoulder);
+        w.copy(point.at).sub(elbow).applyQuaternion(two).add(bend);
+        const share = point.arm > 0 ? point.fore / point.arm : 0;
+        v.lerp(w, share);
+        w.copy(point.at).lerp(v, point.arm).applyMatrix4(back);
+        shape.attributes.position.setXYZ(point.i, w.x, w.y, w.z);
+        v.copy(point.way).applyQuaternion(one).lerp(w.copy(point.way).applyQuaternion(two), share);
+        w.copy(point.way).lerp(v, point.arm).normalize().applyQuaternion(unspin);
+        shape.attributes.normal.setXYZ(point.i, w.x, w.y, w.z);
+      }
+    }
+    shape.attributes.position.needsUpdate = true;
+    shape.attributes.normal.needsUpdate = true;
   },
 
   /** Where a thing is now: a place in the plan, or a lesson object by its id, with a little added. */
@@ -526,12 +605,13 @@ AFRAME.registerComponent('senseshow', {
       pitch = -2 * look;
     } else if (act === 'ears') {
       const listen = smooth((t - 2.8) / 0.9);
-      yaw = -20 * listen;
+      yaw = -32 * listen;
       roll = (-4 + 1.5 * Math.sin(t * 3)) * listen;
     } else if (act === 'nose') {
       const lean = smooth((t - 2.6) / 0.9);
       const sniff = 0.5 + 0.5 * Math.sin((t - 2.6) * 2.6);
-      yaw = 14 * lean; dx = 0.1 * lean; roll = -8 * lean;
+      // Turned well to the side: a nose seen from the front is skin on skin; seen from the side it stands out.
+      yaw = 38 * lean; roll = -8 * lean;
       pitch = (2 + 3 * sniff) * lean;
     } else if (act === 'tongue') {
       roll = 2.5 * Math.sin(t * 2.2) * smooth((t - 4.2) / 0.6);
@@ -554,6 +634,13 @@ AFRAME.registerComponent('senseshow', {
       child.position.copy(a);
       child.quaternion.copy(turn);
       child.scale.setScalar(home.scale);
+    }
+
+    // The hug: up come the arms as the teddy arrives, and one hand strokes it.
+    const hug = this.plan.hug;
+    if (hug) {
+      const holds = act === 'skin' ? smooth((t - hug.from) / (hug.to - hug.from)) : 0;
+      this.arms(holds, 0.016 * Math.sin((t - hug.to) * 3.2) * holds);
     }
 
     // A blink, now and then: quick, and the same on every headset.
@@ -637,6 +724,7 @@ AFRAME.registerComponent('senseshow', {
   },
 
   remove() {
+    if (this.bent) { this.bent.mesh.geometry = this.bent.own; this.bent.shape.dispose(); }
     for (const skin of this.skins) skin.material.color.copy(skin.color);
     this.root.traverse((one) => { one.geometry?.dispose(); if (one.material && one.material.map !== glowPicture) one.material.dispose(); });
     for (const list of Object.values(this.shapes ?? {})) for (const geometry of list) geometry.dispose();

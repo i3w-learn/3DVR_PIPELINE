@@ -9,7 +9,8 @@
  * bundle.
  *
  * One pale page, one low wide stand close to the child, and on it two soft
- * cloths that never move: TENS (orange, left) and ONES (blue, right). A stick
+ * cloths that keep their places: TENS (orange, left) and ONES (blue, right; it
+ * unrolls right across while ten ones are counted, then rolls back). A stick
  * is a one. Ten sticks in a red rubber band are a ten. A number is so many
  * bundles and so many sticks, and its two digits wear the colours of the two
  * cloths. A girl in green ties the band, claps, and opens her empty hands
@@ -122,8 +123,8 @@ const lesson = {
   template: 'identify',
   stage: STAGE,
   notes:
-    'UKG Maths "Tens and ones" (place value) as a little play on a plain page (app/src/builders/teeliyan.js). One low wide stand close to the child with two cloths that never move: TENS दहाई, orange, on the left, and ONES इकाई, blue, on the right. ' +
-    'A loose ice-cream stick is a one; ten of them in a fat red rubber band are a ten. Step 2 counts ten sticks in, one on each spoken number; in step 3 they slide together, a girl puts the band round them and the bundle hops over to the TENS cloth under a 10; ' +
+    'UKG Maths "Tens and ones" (place value) as a little play on a plain page (app/src/builders/teeliyan.js). One low wide stand close to the child with two cloths that keep their places: TENS दहाई, orange, on the left, and ONES इकाई, blue, on the right. ' +
+    'A loose ice-cream stick is a one; ten of them in a fat red rubber band are a ten. In step 2 the ONES cloth unrolls right across the stand and ten sticks are counted in on it, one on each spoken number; in step 3 they slide together, the cloth rolls back, a girl puts the band round them and the bundle hops over to the TENS cloth under a 10; ' +
     'then 13, 20, 25, 31 and 47 are built from bundles and sticks as the voice names the tens and the ones, the digit lighting with its cloth (for 20 the ONES cloth stays empty and she opens her empty hands); last, the five numbers stand in a row. ' +
     'When each word is said, in each of the four languages, is in app/src/builders/teeliyan-plan.js; words and page come from tools/build/tensones.js: change them there.',
   objects,

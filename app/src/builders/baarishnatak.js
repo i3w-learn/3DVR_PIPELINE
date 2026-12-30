@@ -89,8 +89,13 @@ const BOW = { x: 862, y: 540, out: 208, band: 13, away: 6, parts: 90 };
 /** The rain: how many drops, how fast, the patch they fall on, and how far the wind takes them to the left. */
 const RAIN = { drops: 84, speed: 2.2, back: -0.7, front: 1.0, wind: 0.13 };
 
-/** The words: where their middle is seen, how far off, how tall a capital is, a row's height; and the Hindi card under them. */
-const WORDS = { x: 246, top: 34, away: 3, tall: 0.245, row: 0.345, card: 0.31, cardTop: 131 };
+/**
+ * The words: where their middle is seen, how far off, how tall a capital is, a row's height; and the Hindi card under them.
+ * The middle stood at 246: on the flat screen that is fine, but in the lens of a headset (narrower
+ * than the screen) the first letter of "Little Johnny" and of "Come again" was cut off. 300 keeps
+ * every line whole there, and still clear of the cloud.
+ */
+const WORDS = { x: 300, top: 34, away: 3, tall: 0.245, row: 0.345, card: 0.31, cardTop: 131 };
 
 
 

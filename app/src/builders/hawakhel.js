@@ -286,7 +286,7 @@ function makePinwheel() {
 
 /* ------------------------------------------------------------- clothes -- */
 
-const LINE = { high: 1.98, step: 0.63, w: 0.62, h: 1.34 };
+const LINE = { high: 1.98, step: 0.63, w: 0.57, h: 1.34 };
 function clothPicture(kind) {
   const canvas = document.createElement('canvas');
   canvas.width = 256; canvas.height = 488;
@@ -294,7 +294,8 @@ function clothPicture(kind) {
   const shape = (color, points) => { c.fillStyle = color; c.beginPath(); points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); };
   if (kind === 'shirt') {
     shape('#f0301f', [[62, 6], [100, 6], [128, 34], [156, 6], [194, 6], [252, 96], [206, 140], [192, 118], [192, 400], [64, 400], [64, 118], [50, 140], [4, 96]]);
-    c.fillStyle = '#ffffff';
+    // Yellow, not white: white bands were lost against the pale round of light and the shirt fell to pieces.
+    c.fillStyle = '#ffc21f';
     for (const y of [180, 250, 320]) c.fillRect(64, y, 128, 30);
     c.fillStyle = '#c9362c'; c.fillRect(64, 388, 128, 12);
   } else if (kind === 'frock') {
@@ -334,7 +335,8 @@ function makeClothes() {
     const map = clothPicture(kind);
     const material = new THREE.MeshStandardMaterial({ map, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9, metalness: 0, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0 });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(LINE.w, LINE.h, over, down), material);
-    mesh.position.set((i - 1) * LINE.step - 0.03, LINE.high - 0.005, 0.02);
+    // Nearer the left pole than the right: they stream to the right and must not cross that pole.
+    mesh.position.set([-0.73, -0.22, 0.34][i], LINE.high - 0.005, 0.02);
     mesh.frustumCulled = false;
     mesh.userData.castShadow = true;
     group.add(mesh);
@@ -353,7 +355,7 @@ function makeClothes() {
       const p = mesh.geometry.getAttribute('position');
       for (let r = 0; r <= down; r += 1) for (let c = 0; c <= over; c += 1) {
         const u = (c / over - 0.5) * LINE.w, v = r / down;
-        p.setXYZ(r * (over + 1) + c, u + line[r].x, line[r].y, (0.012 + 0.075 * k) * v * Math.sin(T * (1 + 8 * k) - v * 5 + u * 9 + i * 1.3));
+        p.setXYZ(r * (over + 1) + c, u + line[r].x * 0.87, line[r].y, (0.012 + 0.075 * k) * v * Math.sin(T * (1 + 8 * k) - v * 5 + u * 9 + i * 1.3));
       }
       p.needsUpdate = true;
       mesh.geometry.computeVertexNormals();
@@ -366,7 +368,7 @@ function makeClothes() {
       const across = [[-0.13, -0.02, 0.12, -0.08, 0.06], [-0.26, 0, 0.26, -0.13, 0.13], [-0.18, 0.18, -0.13, 0.13, 0.22]][i % 3][Math.floor(i / 3)];
       const y0 = cloth.mesh.position.y + hem.y * [0.84, 0.91, 0.95][i % 3];
       const fall = 1.15 * u * u, size = dry * 1.25 < rnd(i, 5) + 0.12 && y0 - fall > 0.02 && dry < 0.9 ? Math.min(1, u * 7) : 0.0001;
-      M.compose(V.set(cloth.mesh.position.x + hem.x + across + k * 0.12 * u, y0 - fall, 0.04), Q.identity(), S.set(size, size * 1.5, size));
+      M.compose(V.set(cloth.mesh.position.x + hem.x * 0.87 + across + k * 0.12 * u, y0 - fall, 0.04), Q.identity(), S.set(size, size * 1.5, size));
       drops.setMatrixAt(i, M);
     }
     drops.instanceMatrix.needsUpdate = true;
@@ -579,7 +581,9 @@ function makeFeather() {
 /* ---------------------------------------------------------------- words -- */
 
 /** The one place of every name: its middle, the foot of its letters, the foot of its card. */
-const NAME = { at: spot(392, 0, 2.9), letters: spot(0, 214, 2.9).y, card: spot(0, 262, 2.9).y };
+const NAME = { at: spot(392, 0, 2.9), letters: spot(0, 214, 2.9).y, card: spot(0, 277, 2.9).y };
+/** A card just wide enough for its Hindi: marks that sit on a letter take no room of their own. */
+const cardWide = (hindi, high) => high * (0.42 * [...hindi.trim()].filter((c) => !/[\u0901\u093a-\u094f\u0955-\u0957\u0962\u0963]/.test(c)).length + 0.5);
 
 /* ---------------------------------------------------------------- play -- */
 
@@ -601,7 +605,7 @@ AFRAME.registerComponent('hawakhel', {
     colours: { type: 'string', default: '' },
     /** How tall the letters and the Hindi card are, in metres. */
     letters: { type: 'number', default: 0.26 },
-    card: { type: 'number', default: 0.25 },
+    card: { type: 'number', default: 0.375 },
   },
 
   init() {
@@ -636,7 +640,7 @@ AFRAME.registerComponent('hawakhel', {
       const holder = document.createElement('a-entity');
       const solidWord = document.createElement('a-entity'), card = document.createElement('a-entity');
       solidWord.setAttribute('letter3d', { char: word, height: this.data.letters, depth: 0.035, drop: 0, color: colours[i], float: false, shadow: false, spacing: 0.06 });
-      card.setAttribute('glyph', { char: hindi[i], height: this.data.card, card: '#fff3c4' });
+      card.setAttribute('glyph', { char: hindi[i], height: this.data.card, width: cardWide(hindi[i], this.data.card), card: '#fff3c4' });
       holder.append(solidWord, card);
       this.el.appendChild(holder);
       return { holder, solidWord, card };
@@ -732,7 +736,7 @@ AFRAME.registerComponent('hawakhel', {
     this.show(this.sock.group, k, size);
     this.sock.blow(blow, this.T);
   },
-  setClothes(k, blow, dry, where = [0.86, -2.4], size = 1) {
+  setClothes(k, blow, dry, where = [0.775, -2.4], size = 0.92) {
     this.clothes.group.position.set(where[0], TOP, where[1]);
     this.show(this.clothes.group, k, size);
     this.clothes.blow(blow, dry, this.T);
@@ -854,7 +858,7 @@ AFRAME.registerComponent('hawakhel', {
     const { girl, at } = this;
     const flaps = at('flaps'), dry = at('dry');
     const b = ramp(t, flaps, flaps + 0.5), d = ramp(t, dry, dry + 1.5);
-    this.setClothes(pop(t, 0.05), b * (0.86 + 0.1 * Math.sin(T * 2.3)), d);
+    this.setClothes(pop(t, 0.05), b * (0.84 + 0.07 * Math.sin(T * 2.3)), d);
     this.watch(V3.set(0.6, 1.7, -2.2), 0.55, 1);
     look(girl, 'open', t > flaps ? 'laugh' : 'smile');
     spread(girl, 1, 0.3, during(t, 0.5, dry + 0.9, 0.4), 0.1);
@@ -1049,7 +1053,7 @@ AFRAME.registerComponent('hawakhel', {
         // Off with the breath, quick at first; then it rocks down through the air like a feather.
         const u = 1 - Math.exp(-gone * 0.75);
         B.copy(this.away?.[i] ?? A);
-        A.set(B.x + 1.25 * u, B.y + 0.42 * Math.sin(Math.min(1.35, gone * 0.62) * 1.9) - 0.12 * Math.max(0, gone - 2), B.z - 0.15 * u);
+        A.set(B.x + (i ? 0.75 : 0.95) * u, B.y + 0.42 * Math.sin(Math.min(1.35, gone * 0.62) * 1.9) - 0.12 * Math.max(0, gone - 2), B.z - 0.15 * u);
         A.y = Math.max(TOP + 0.12, A.y + 0.05 * Math.sin(gone * 3.1));
         turn = -0.35 - 1.15 * smooth(gone) + 0.42 * Math.sin(gone * 3.1);
       } else { (this.away ??= [new THREE.Vector3(), new THREE.Vector3()])[i].copy(A); }
@@ -1067,16 +1071,16 @@ AFRAME.registerComponent('hawakhel', {
     const b = ramp(t, all - 0.1, all + 0.5);
     const come = (i) => pop(t, all - 0.15 + i * 0.14);
     this.setClothes(come(0), b * 0.9, 1, [-1.6, -2.86], 0.5);
-    this.setSock(come(3), b, [1.1, -3.0], 0.74);
+    this.setSock(come(3), b, [1.04, -3.0], 0.74);
     // Its own small pond.
-    this.setWater(come(4), b, [1.0, -2.24], 0.6, 0.2);
-    const x = 0.94 + 0.12 * Math.sin((t - all) * 0.9);
+    this.setWater(come(4), b, [1.28, -2.24], 0.5, 0.2);
+    const x = 1.3 + 0.05 * Math.sin((t - all) * 0.9);
     boat.group.position.set(x, TOP + 0.03 + 0.008 * Math.sin(T * 2.4), -2.28);
     boat.group.rotation.set(0, 0, -0.03 + 0.03 * Math.sin(T * 1.7));
-    this.show(boat.group, come(4), 0.42); boat.blow(b, T);
+    this.show(boat.group, come(4), 0.35); boat.blow(b, T);
     // The balloon, tied to the grass, leans with the wind.
-    const tied = this.mouth.set(1.72, TOP + 0.02, -2.6), knot = V3;
-    const lean = -0.42 * b + 0.06 * Math.sin(T * 2.2);
+    const tied = this.mouth.set(2.0, TOP + 0.02, -2.6), knot = V3;
+    const lean = -0.25 * b + 0.05 * Math.sin(T * 2.2);
     knot.copy(tied).add(V.set(Math.sin(-lean) * 0.8, Math.cos(lean) * 0.8, 0));
     balloon.group.position.copy(knot); balloon.group.rotation.set(0, 0, lean);
     this.show(balloon.group, come(2)); this.setBalloon(0.42);

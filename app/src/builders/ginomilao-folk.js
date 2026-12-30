@@ -5,10 +5,12 @@
  * and swing them, and bare feet that a shoe goes on. Registers nothing.
  */
 import { place } from './terrain.js';
-import { INK, ball, gaze, look, makeFace, mix, shoeParts, solid } from './ginomilao-things.js';
+import { INK, ball, gaze, look, makeFace, mix, highShoeParts, shoeParts, solid } from './ginomilao-things.js';
 
 const DOWN = new THREE.Vector3(0, -1, 0), V = new THREE.Vector3();
-const R = 0.2, LIFT = 0.09;
+const R = 0.2;
+/** How high the trunk sits over its own zero. */
+export const LIFT = 0.09;
 export const LEG = 0.27, HIP = { x: 0.076, y: 0.27 };
 /** How far over its feet the seat of a child is, for a child one unit tall. */
 export const BOTTOM = 0.15 + LIFT;
@@ -70,7 +72,9 @@ export function makeChild({ frock, skin, hair, kind, cloth, bare = false, shoe =
   const legs = [-1, 1].map((s) => {
     const hip = new THREE.Group();
     hip.position.set(s * HIP.x, HIP.y, 0);
-    const parts = [{ geometry: new THREE.CylinderGeometry(0.039, 0.036, LEG - 0.05, 10), matrix: place(0, -(LEG - 0.05) / 2, 0), color: frock || bare ? skin : deep }];
+    // Bare legs go on a little way up under the frock, so that the frock can be lifted off them (the last step).
+    const more = bare ? 0.07 : 0;
+    const parts = [{ geometry: new THREE.CylinderGeometry(0.039, 0.036, LEG - 0.05 + more, 10), matrix: place(0, (more - LEG + 0.05) / 2, 0), color: frock || bare ? skin : deep }];
     if (bare) {
       parts.push({ geometry: ball(0.056, 14, 9), matrix: place(0, -LEG + 0.036, 0.028, { sy: 0.62, sz: 1.5 }), color: skin });
       // Five toes, the big one inside.
@@ -78,7 +82,7 @@ export function makeChild({ frock, skin, hair, kind, cloth, bare = false, shoe =
     } else parts.push(...shoeParts(shoe ?? deep).map((p) => ({ ...p, matrix: new THREE.Matrix4().makeTranslation(0, -LEG, 0).multiply(p.matrix) })));
     hip.add(solid(parts, true));
     if (bare && shoe) {
-      const on = solid(shoeParts(shoe));
+      const on = solid(highShoeParts(shoe));
       on.position.y = -LEG;
       on.visible = false;
       hip.add(on);
@@ -240,7 +244,7 @@ export function makeDog({ coat, ear, collar }) {
   });
   const face = makeFace({ r: 0.235, ex: 0.088, ey: 0.175, my: 0.056, surf: (x, y) => (y < 0.09 ? 0.262 : Math.sqrt(Math.max(0.001, r * r - x * x - (y - 0.12) ** 2)) * 0.95), cheeks: null });
   head.add(face.group);
-  return { group, trunk, front, back, tail, head, ears, face, mouth: new THREE.Vector3(0, -0.034, 0.29) };
+  return { group, trunk, front, back, tail, head, ears, face, mouth: new THREE.Vector3(0, 0.026, 0.278) };
 }
 /**
  * `sit` 0 on four legs, 1 sitting. `gait` is the beat of the trot and `much`

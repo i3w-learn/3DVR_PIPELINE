@@ -73,7 +73,7 @@ function made(parts, { material = flatMaterial(), casts = true, takes = true } =
 /** Parts that give light and so are not shaded: a lamp's shade, a bulb. */
 const shining = () => new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false });
 
-let glowMap = null, zMap = null, dayMap = null, nightMap = null, hillMap = null, tileMap = null;
+let glowMap = null, zMap = null, dayMap = null, nightMap = null, hillMap = null, tileMap = null, lidMap = null;
 
 /** A soft round light, bright in the middle and gone at the edge. */
 const glowPicture = () => (glowMap ??= painted(128, 128, (c) => {
@@ -157,6 +157,24 @@ const zPicture = () => (zMap ??= painted(64, 64, (c) => {
   c.beginPath(); c.moveTo(16, 16); c.lineTo(48, 16); c.lineTo(16, 48); c.lineTo(48, 48); c.stroke();
 }));
 
+/**
+ * A shut eye, to lay over an open one: soft skin that fades out at its rim,
+ * and a line of lashes. The girl is a model made from a real child, whose
+ * eyes are open in her picture; this is how she is seen to fall asleep.
+ */
+const lidPicture = () => (lidMap ??= painted(128, 96, (c) => {
+  const soft = c.createRadialGradient(64, 48, 0, 64, 48, 64);
+  soft.addColorStop(0, LIDS.skin); soft.addColorStop(0.62, LIDS.skin); soft.addColorStop(1, `${LIDS.skin}00`);
+  c.save(); c.translate(0, 12); c.scale(1, 0.75); c.fillStyle = soft; c.fillRect(0, 0, 128, 128); c.restore();
+  c.strokeStyle = '#3a2218'; c.lineCap = 'round'; c.lineWidth = 5;
+  c.beginPath(); c.moveTo(26, 50); c.quadraticCurveTo(64, 76, 102, 50); c.stroke();
+  c.lineWidth = 3;
+  for (const [k, long] of [[0.25, 7], [0.5, 9], [0.75, 7]]) {
+    const x = 26 + 76 * k, y = 50 + 52 * k * (1 - k);
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + (k - 0.5) * 8, y + long); c.stroke();
+  }
+}));
+
 /** A flat picture that is not shaded: a view out of a window, a painting. */
 function picture(map, w, h, x, y, z) {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, toneMapped: false, fog: false }));
@@ -209,8 +227,8 @@ const CELLS = [
 ];
 /** How much smaller than that the house is stood. */
 const HOUSE = 0.84;
-/** Where the girl stands beside her house. */
-const BESIDE = { x: 2.1, z: 1.6, facing: -0.3 };
+/** Where the girl stands beside her house, and how tall: big enough to be seen as the one who speaks, her feet above the caption. */
+const BESIDE = { x: 1.9, z: 1.78, facing: -0.3, tall: 1.52 };
 
 /** A roof with two slopes: a prism lying along the house, its ridge `rise` over the eaves. */
 const gable = (half, rise, from, to, y, color) => ({
@@ -312,7 +330,7 @@ function house(self) {
   body.add(made(parts, { takes: false }));
 
   self.people(['girl'], (models) => {
-    self.girl = person(models, { kind: 'girl', height: 1.1, tone: 0, own: GIRL_WEARS, wear: { frock: GIRL_WEARS.top } }, true);
+    self.girl = person(models, { kind: 'girl', height: BESIDE.tall, tone: 0, own: GIRL_WEARS, wear: { frock: GIRL_WEARS.top } }, true);
     return [self.girl];
   });
 
@@ -494,6 +512,8 @@ function kitchen(self) {
 
 /* ------------------------------------------------------------- bedroom -- */
 
+/** How far the bed and its table stand from where they are drawn: towards the child, with her head near the middle of the view. */
+const BEDSIDE = { x: 0.2, z: 0.25 };
 const BED = { x0: -0.45, x1: 1.08, z0: 0.07, z1: 0.97, top: 0.52 };
 /**
  * The girl in the bed: how tall she is, where the top of her head is, how
@@ -501,12 +521,25 @@ const BED = { x0: -0.45, x1: 1.08, z0: 0.07, z1: 0.97, top: 0.52 };
  * laid sloping down into the mattress, so that under the blanket there is
  * only as much of her as a blanket would show.
  */
-const SLEEPER = { tall: 1.18, crown: -0.31, head: 0.665, slope: 0.36, z: 0.56 };
+const SLEEPER = { tall: 1.38, crown: -0.31, head: 0.68, slope: 0.36, z: 0.68 };
+
+/**
+ * Her shut eyes, on her head, as shares of her height: the middle between
+ * her eyes and each eye from it, how far up from her neck and out from it,
+ * how wide and tall a lid is, how far each is turned round her face.
+ */
+const LIDS = { middle: 0.005, apart: 0.0244, up: 0.116, out: 0.097, wide: 0.04, tall: 0.03, turn: 0.32, skin: '#e8bd9b' };
+
+/** Where the turned-down top of the blanket is, along the bed: at her chest, so that her face and shoulders are clear of it. */
+const QUILT = 0.08;
 
 function bedroom(self) {
   const { x0, x1, z0, z1, top } = BED;
   const zm = (z0 + z1) / 2;
   const parts = [];
+  const bed = new THREE.Group();
+  bed.position.set(BEDSIDE.x, 0, BEDSIDE.z);
+  self.root.add(bed);
 
   // The bed: four legs, the frame, a headboard and a low footboard, and the mattress.
   for (const x of [x0 + 0.05, x1 - 0.05]) for (const z of [z0 + 0.05, z1 - 0.05]) parts.push(box(0.07, 0.24, 0.07, x, 0.12, z, WOOD_DARK));
@@ -514,12 +547,12 @@ function bedroom(self) {
   parts.push(block(x0 - 0.07, x0, 0.08, 0.88, z0 - 0.01, z1 + 0.01, WOOD), block(x0 - 0.08, x0 + 0.01, 0.88, 0.93, z0 - 0.02, z1 + 0.02, WOOD_DARK));
   parts.push(block(x1, x1 + 0.06, 0.08, 0.7, z0 - 0.01, z1 + 0.01, WOOD));
   // The pillow, towards the wall, so that her face is in front of it and not behind it.
-  parts.push(ball(1, SLEEPER.crown + 0.13, 0.535, 0.42, WHITE, { sx: 0.27, sy: 0.05, sz: 0.3 }, [0.9, 1.04]));
+  parts.push(ball(1, SLEEPER.crown + 0.13, 0.535, 0.54, WHITE, { sx: 0.27, sy: 0.05, sz: 0.3 }, [0.9, 1.04]));
   // The blanket lying on the mattress, and its hem hanging a hand's width down the side of the bed.
-  parts.push(block(-0.04, x1 - 0.04, top, top + 0.03, z0 + 0.02, z1 + 0.012, CORAL), block(-0.04, x1 - 0.04, top - 0.11, top + 0.03, z1 - 0.019, z1 + 0.014, CORAL));
-  parts.push(block(-0.04, x1 - 0.04, top - 0.11, top - 0.075, z1 - 0.018, z1 + 0.018, CREAM));
+  parts.push(block(QUILT, x1 - 0.04, top, top + 0.03, z0 + 0.02, z1 + 0.012, CORAL), block(QUILT, x1 - 0.04, top - 0.11, top + 0.03, z1 - 0.019, z1 + 0.014, CORAL));
+  parts.push(block(QUILT, x1 - 0.04, top - 0.11, top - 0.075, z1 - 0.018, z1 + 0.018, CREAM));
   // The sheet turned down over the blanket's top edge.
-  parts.push(block(-0.1, -0.03, top, top + 0.034, z0 + 0.02, z1 + 0.016, CREAM), block(-0.1, -0.03, top - 0.11, top + 0.034, z1 - 0.019, z1 + 0.018, CREAM));
+  parts.push(block(QUILT - 0.06, QUILT + 0.01, top, top + 0.034, z0 + 0.02, z1 + 0.016, CREAM), block(QUILT - 0.06, QUILT + 0.01, top - 0.11, top + 0.034, z1 - 0.019, z1 + 0.018, CREAM));
 
   // The table by the bed, and the night lamp on it.
   const tx = -0.97, tz = 0.45;
@@ -527,25 +560,26 @@ function bedroom(self) {
   for (const x of [tx - 0.19, tx + 0.19]) for (const z of [0.24, 0.64]) parts.push(box(0.045, 0.06, 0.045, x, 0.03, z, WOOD_DARK));
   parts.push(box(0.36, 0.16, 0.012, tx, 0.36, 0.686, '#e9c796'), ball(0.02, tx, 0.36, 0.7, WOOD_DARK));
   parts.push(drum(0.055, 0.075, 0.035, tx, 0.553, tz, '#e9743a', {}, 18), rod([tx, 0.57, tz], [tx, 0.74, tz], 0.012, '#e9743a', 8));
-  parts.push(...frame(-1.42, 1.72, 0.85, 0.85, WHITE, true));
-  self.root.add(made(parts));
+  bed.add(made(parts));
+  self.root.add(made(frame(-1.42, 1.72, 0.85, 0.85, WHITE, true)));
   self.root.add(picture(nightView(), 0.85, 0.85, -1.42, 1.72, 0.02));
 
   // The lamp's shade is lit from inside.
-  self.root.add(made([drum(0.085, 0.15, 0.2, tx, 0.83, tz, '#ffdf9c', {}, 24)], { material: shining(), casts: false }));
+  bed.add(made([drum(0.085, 0.15, 0.2, tx, 0.83, tz, '#ffdf9c', {}, 24)], { material: shining(), casts: false }));
   self.lamp = glow(tx, 0.86, tz + 0.1, 1.25, 0.7, '#ffc768', true);
   self.pool = glow(tx + 0.05, 0.98, 0.04, 2.5, 0.55, '#ffd49a', true);
-  self.root.add(self.lamp, self.pool);
+  bed.add(self.lamp);
+  self.root.add(self.pool);
 
   // The blanket over her, to her chest: high over her shoulder and low over her feet. It rises and falls as she breathes,
   // so it is a thing of its own, hung from the top of the mattress.
-  const SHOULDER = [0.1, 0, 0.04, 0.24, 0.27, 0.33], HIP = [0.34, 0, 0.04, 0.34, 0.2, 0.34], LEGS = [0.6, 0, 0.04, 0.38, 0.11, 0.32];
+  const SHOULDER = [0.29, 0, 0.11, 0.24, 0.21, 0.32], HIP = [0.46, 0, 0.11, 0.34, 0.17, 0.32], LEGS = [0.64, 0, 0.08, 0.38, 0.11, 0.32];
   const heap = ([x, y, z, sx, sy, sz], color, shade = [0.8, 1.04]) => ball(1, x, y, z, color, { sx, sy, sz }, shade);
   self.blanket = made([
     heap(SHOULDER, CORAL), heap(HIP, CORAL), heap(LEGS, CORAL),
   ]);
   self.blanket.position.set(0, top, zm);
-  self.root.add(self.blanket);
+  bed.add(self.blanket);
 
   // The z's of somebody asleep, going up between the window and the name.
   self.zs = [0, 1, 2].map(() => {
@@ -558,6 +592,22 @@ function bedroom(self) {
 
   self.people(['girl'], (models) => {
     self.girl = person(models, { kind: 'girl', height: SLEEPER.tall, tone: 0, own: GIRL_WEARS, wear: { frock: GIRL_WEARS.top } }, true);
+    // "She feels sleepy": a soft lid over each open eye, which comes as she falls asleep.
+    const head = self.girl.drawn ? null : self.girl.bones?.head;
+    if (head) {
+      const h = self.girl.size.h;
+      const material = new THREE.MeshBasicMaterial({ map: lidPicture(), transparent: true, depthWrite: false, toneMapped: false, fog: false, opacity: 0 });
+      self.lids = [-1, 1].map((s) => {
+        const lid = new THREE.Mesh(new THREE.PlaneGeometry(LIDS.wide * h, LIDS.tall * h), material);
+        lid.position.set((LIDS.middle + s * LIDS.apart) * h, LIDS.up * h, LIDS.out * h);
+        lid.rotation.y = s * LIDS.turn;
+        lid.renderOrder = 6;
+        lid.userData.castShadow = false;
+        lid.userData.receiveShadow = false;
+        head.add(lid);
+        return lid;
+      });
+    }
     return [self.girl];
   });
 
@@ -574,8 +624,10 @@ function bedroom(self) {
     });
     const g = self.girl;
     if (!g) return;
+    // Her eyes are open for a moment, then shut.
+    if (self.lids) self.lids[0].material.opacity = smooth((t - 1.0) / 1.2);
     // Lying on her side with her face to the child and her head on the pillow.
-    putOn(g, { x: SLEEPER.crown + along, z: SLEEPER.z, facing: 0 }, SLEEPER.head - down);
+    putOn(g, { x: BEDSIDE.x + SLEEPER.crown + along, z: BEDSIDE.z + SLEEPER.z, facing: 0 }, SLEEPER.head - down);
     g.mesh.rotation.z = Math.PI / 2 - SLEEPER.slope;
     stand(g, g.pose, t * 0.5, 1);
     g.pose[AT.x] = 0;
@@ -593,6 +645,8 @@ function bedroom(self) {
 const TUB = { x: 0, z: 0.98, long: 1.9, rim: 0.56, water: 0.46 };
 const BATHER = { x: -0.24, z: 0.98, facing: 0.22, y: 0.2 };
 const DUCK = { x: 0.4, z: 1.1 };
+/** Where her towel hangs, along the wall: close beside the board with the room's name. */
+const TOWEL = 1.42;
 const BUBBLES = 9;
 
 /** The same number for the same count every time, from 0 to 1. */
@@ -623,9 +677,9 @@ function bathroom(self) {
 
   // On the wall: the rail and her towel, a shelf with the soap and the shampoo, and the band over the tiles.
   parts.push(box(5.84, 0.05, 0.012, 0, 1.03, 0.016, '#5fb7b0'));
-  parts.push(rod([1.36, 1.38, 0.09], [2.08, 1.38, 0.09], 0.014, STEEL, 8), box(0.03, 0.05, 0.09, 1.38, 1.38, 0.045, STEEL), box(0.03, 0.05, 0.09, 2.06, 1.38, 0.045, STEEL));
-  parts.push(box(0.5, 0.66, 0.03, 1.72, 1.05, 0.108, MUSTARD), box(0.5, 0.05, 0.06, 1.72, 1.385, 0.09, MUSTARD), box(0.5, 0.3, 0.03, 1.72, 1.24, 0.072, '#e9b22e'));
-  for (const y of [0.8, 0.87]) parts.push(box(0.504, 0.035, 0.032, 1.72, y, 0.108, CREAM));
+  parts.push(rod([TOWEL - 0.3, 1.38, 0.09], [TOWEL + 0.3, 1.38, 0.09], 0.014, STEEL, 8), box(0.03, 0.05, 0.09, TOWEL - 0.28, 1.38, 0.045, STEEL), box(0.03, 0.05, 0.09, TOWEL + 0.28, 1.38, 0.045, STEEL));
+  parts.push(box(0.5, 0.66, 0.03, TOWEL, 1.05, 0.108, MUSTARD), box(0.5, 0.05, 0.06, TOWEL, 1.385, 0.09, MUSTARD), box(0.5, 0.3, 0.03, TOWEL, 1.24, 0.072, '#e9b22e'));
+  for (const y of [0.8, 0.87]) parts.push(box(0.504, 0.035, 0.032, TOWEL, y, 0.108, CREAM));
   parts.push(box(0.6, 0.03, 0.16, -1.85, 1.2, 0.09, WHITE), drum(0.04, 0.045, 0.17, -2.01, 1.3, 0.09, CORAL, {}, 14), drum(0.02, 0.02, 0.04, -2.01, 1.4, 0.09, CREAM, {}, 10));
   parts.push(drum(0.038, 0.038, 0.13, -1.87, 1.28, 0.09, '#7fb7e0', {}, 14), box(0.11, 0.035, 0.07, -1.69, 1.232, 0.09, '#f6b9c9'));
   parts.push(...frame(-1.85, 1.9, 0.8, 0.66, WHITE, true));
@@ -665,6 +719,9 @@ function bathroom(self) {
   self.people(['girl'], (models) => {
     // In the bath she wears nothing: what the model has on is drawn in the colour of her skin.
     self.girl = person(models, { kind: 'girl', height: 1.1, tone: 0, own: { top: self.data.skin, bottom: self.data.skin }, wear: { frock: self.data.skin } }, true);
+    // Her legs are under the water, where nobody sees them; folded, they are longer than the tub is wide and came out through its
+    // side. So they are drawn in to her hips.
+    for (const side of ['R', 'L']) self.girl.bones[`thigh${side}`].scale.setScalar(0.01);
     return [self.girl];
   });
 
@@ -701,6 +758,8 @@ function bathroom(self) {
 
 /** The sofa is a model, stood by the lesson: where its middle is, and how high its seat. */
 const SOFA = { z: 1.15, seat: 0.44 };
+/** Where the girl sits on it, near its front edge, and how thick her skirt lies over her knees (1 as the model has it, which is a bell). */
+const SISTER = { z: 1.42, skirt: 0.78 };
 
 function living(self) {
   const parts = [];
@@ -719,6 +778,7 @@ function living(self) {
     self.sister = person(models, { kind: 'girl', height: 1.1, tone: 0, own: GIRL_WEARS, wear: { frock: GIRL_WEARS.top } }, true);
     self.brother = person(models, { kind: 'boy', height: 0.98, tone: 0, own: {}, wear: { shirt: '#f2c14e', shorts: '#3f5f8a' } }, true);
     self.mother = person(models, { kind: 'woman', height: 1.56, own: {}, wear: { top: '#e2567c', bottom: '#6a3fa0' }, skin: '#a87048' }, true);
+    for (const side of ['R', 'L']) self.sister.bones[`thigh${side}`].scale.z = SISTER.skirt;
     return [self.sister, self.brother, self.mother];
   });
 
@@ -731,11 +791,13 @@ function living(self) {
     if (!all) return;
 
     const s = self.sister, r = self.brother, m = self.mother;
-    // On the sofa with the baby between them, their legs crossed as his are.
-    putOn(s, { x: -0.5, z: SOFA.z + 0.08, facing: 0.08 }, SOFA.seat);
+    // On the sofa with the baby between them. She sits at its edge with her legs down, so her skirt lies over her knees: with
+    // them crossed it is pulled out into a ball.
+    putOn(s, { x: -0.5, z: SISTER.z, facing: 0.08 }, SOFA.seat);
     sit(s, s.pose, t, 1.1);
-    // Their hands in their laps, as the baby's are, and not out on their knees.
-    for (const side of [1, -1]) reachTo(s, side, -0.5 + side * 0.035, SOFA.seat + 0.13, SOFA.z + 0.3);
+    for (const l of [AT.legR, AT.legL]) s.pose.set([1.4, 0.04, 0, 1.35, 0], l);
+    // Her hands in her lap, on top of the skirt.
+    for (const side of [1, -1]) reachTo(s, side, -0.5 + side * 0.06, SOFA.seat + 0.185, SISTER.z + 0.2);
     const sWaves = during(t, 0.7, 3.6);
     if (sWaves > 0) wave(s, s.pose, t, sWaves, -1);
     gazeAt(s, self.eye.x, self.eye.y, self.eye.z);
@@ -814,6 +876,7 @@ AFRAME.registerComponent('homelife', {
 
   remove() {
     this.left = true;
+    for (const lid of this.lids ?? []) { lid.removeFromParent(); lid.geometry.dispose(); lid.material.map?.dispose?.(); lid.material.dispose(); }
     for (const figure of this.figures) figure.free?.();
     const shared = flatMaterial();
     this.root.traverse((object) => {
@@ -823,7 +886,7 @@ AFRAME.registerComponent('homelife', {
       object.geometry.dispose();
       if (object.material !== shared) { object.material.map?.dispose?.(); object.material.dispose(); }
     });
-    glowMap = zMap = dayMap = nightMap = hillMap = tileMap = null;
+    glowMap = zMap = dayMap = nightMap = hillMap = tileMap = lidMap = null;
     this.el.removeObject3D('life');
   },
 });
