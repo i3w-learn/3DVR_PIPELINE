@@ -45,6 +45,14 @@ let stepNow = 1;
 let heldAt = null;
 
 /**
+ * A lesson that gets ready in the dark (get-ready.js) is drawn there before
+ * its step begins. `lesson-wait` says which step that will be, and the clock
+ * stands at that step's first moment until the step itself comes. Only
+ * lessons that ask to get ready are ever sent one.
+ */
+let waiting = false;
+
+/**
  * The stage element outlives every lesson (see index.html), so one listener,
  * set when this file is first loaded, hears every step of every lesson.
  */
@@ -53,8 +61,16 @@ stage?.addEventListener('lesson-step', (event) => {
   stepAt = Number(event.detail?.at) || 0;
   stepNow = (Number(event.detail?.index) || 0) + 1;
   stepBegan = performance.now();
+  waiting = false;
   // A step begun while paused waits at its own beginning.
   if (heldAt !== null) heldAt = 0;
+});
+stage?.addEventListener('lesson-wait', (event) => {
+  // Stopped in the dark: the step never came.
+  if (event.detail?.over) { waiting = false; return; }
+  stepAt = Number(event.detail?.at) || 0;
+  stepNow = (Number(event.detail?.index) || 0) + 1;
+  waiting = true;
 });
 stage?.addEventListener('lesson-pause', (event) => {
   const paused = Boolean(event.detail?.paused);
@@ -76,7 +92,7 @@ export function lessonSeconds() {
  * and comes back to at its end.
  */
 export function stepSeconds() {
-  return heldAt ?? (performance.now() - stepBegan) / 1000;
+  return waiting ? 0 : heldAt ?? (performance.now() - stepBegan) / 1000;
 }
 
 /**

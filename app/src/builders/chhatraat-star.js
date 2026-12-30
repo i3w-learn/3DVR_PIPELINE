@@ -164,6 +164,14 @@ const strip = (rows, cols, first = 0) => { const list = []; for (let i = 0; i < 
 const LID = { rows: 5, cols: 14 }, MOUTH = 18;
 /** How far the picture of its glow reaches, in parts of its radius. */
 const REACH = 2.1;
+/** The pictures round a star are the same for every star (the game shows four more): their dots are worked out once, and each star gets a picture of its own of them. */
+const worked = new Map(), once = (name, draw) => { if (!worked.has(name)) worked.set(name, draw()); return worked.get(name).clone(); };
+/** The glow follows its outline: strong at the rim, gone before the picture ends. */
+const glowPicture = () => {
+  const sides = LINE.map(([ax, ay], i) => { const [bx, by] = LINE[(i + 1) % LINE.length], dx = bx - ax, dy = by - ay; return [ax, ay, dx, dy, dx * dx + dy * dy]; });
+  return picture(192, (x, y) => { const X = x * REACH, Y = y * REACH; let near = 81; for (const [ax, ay, dx, dy, l] of sides) { const t = l ? clamp01(((X - ax) * dx + (Y - ay) * dy) / l) : 0, p = X - ax - dx * t, q = Y - ay - dy * t; near = Math.min(near, p * p + q * q); } const d = Math.sqrt(near), r = Math.hypot(x, y); return [1, 1, 1, clamp01(0.16 * Math.exp(-d / 0.07) + 0.6 * Math.exp(-d / 0.3)) * (1 - smooth((r - 0.5) / 0.48))]; });
+};
+const haloPicture = () => picture(256, (x, y) => { const r = Math.hypot(x, y); return [1, 1, 1, clamp01(0.75 * Math.exp(-((r / 0.34) ** 2)) + 0.4 * Math.exp(-r * 3.2)) * (1 - smooth((r - 0.45) / 0.53))]; });
 export class Star {
   constructor(root) {
     this.root = new THREE.Group(); this.lean = new THREE.Group(); this.root.add(this.lean); root.add(this.root);
@@ -185,11 +193,9 @@ export class Star {
     const ring = MOUTH * 2, S = 6, lipIndex = []; for (let i = 0; i < ring; i += 1) for (let j = 0; j < S; j += 1) { const a = i * S + j, b = ((i + 1) % ring) * S + j, c = i * S + (j + 1) % S, d = ((i + 1) % ring) * S + (j + 1) % S; lipIndex.push(a, b, c, b, d, c); }
     this.lips = quiet(new THREE.Mesh(live(ring * S, lipIndex, Array.from({ length: ring * S }, () => [0.7, 0.17, 0.045]).flat()), this.paint)); this.lean.add(this.lips); this.ring = ring;
     // Round it: halo, rays, dust.
-    // The glow follows its outline: strong at the rim, gone before the picture ends.
-    const glow = picture(192, (x, y) => { const X = x * REACH, Y = y * REACH; let d = 9; for (let i = 0; i < LINE.length; i += 1) { const [ax, ay] = LINE[i], [bx, by] = LINE[(i + 1) % LINE.length], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? clamp01(((X - ax) * dx + (Y - ay) * dy) / l) : 0; d = Math.min(d, Math.hypot(X - ax - dx * t, Y - ay - dy * t)); } const r = Math.hypot(x, y); return [1, 1, 1, clamp01(0.16 * Math.exp(-d / 0.07) + 0.6 * Math.exp(-d / 0.3)) * (1 - smooth((r - 0.5) / 0.48))]; });
-    this.near = sprites(1, glow, { order: -1, glow: 0.8 });
-    this.halo = sprites(3, picture(256, (x, y) => { const r = Math.hypot(x, y); return [1, 1, 1, clamp01(0.75 * Math.exp(-((r / 0.34) ** 2)) + 0.4 * Math.exp(-r * 3.2)) * (1 - smooth((r - 0.45) / 0.53))]; }), { order: -2, glow: 0.9 });
-    this.rays = sprites(2, softRays(10, 256), { order: -1, glow: 1 }); this.dusts = sprites(150, dustGrain(), { order: 5, glow: 0.9 });
+    this.near = sprites(1, once('glow', glowPicture), { order: -1, glow: 0.8 });
+    this.halo = sprites(3, once('halo', haloPicture), { order: -2, glow: 0.9 });
+    this.rays = sprites(2, once('rays', () => softRays(10, 256)), { order: -1, glow: 1 }); this.dusts = sprites(150, once('dust', dustGrain), { order: 5, glow: 0.9 });
     root.add(this.halo.mesh, this.near.mesh, this.rays.mesh, this.dusts.mesh);
     this.table = new Map();
   }

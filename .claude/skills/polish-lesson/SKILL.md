@@ -643,6 +643,11 @@ goes to GitHub.
 - "The narrator never started" in several steps of the browser check, or pictures one step too late, may only mean that the
   Mac was overloaded. Look at `uptime`, wait until it is quiet, and run that lesson again alone before you believe it.
 - Safari draws nothing while the lid is closed or the Mac is locked. Say that the Safari look is missing; do not guess.
+- THE FIRST PICTURE. A rich lesson used to stand still for seconds when it opened, while prints, shaders and textures were
+  made, and the greeting was missed. Give the lesson's own component `getReady(how) { return getReady(this, how); }` from
+  `app/src/builders/get-ready.js` (a third argument tells when the game's small pictures are done) and set `this.gone = true`
+  first in `remove()`: everything is then made in the dark before step 1. The component's `tick` must be a pure sum of the
+  lesson's clock. Measure it: no task over 0.3 s after step 1 begins.
 
 ## 9. Doing many lessons at once
 

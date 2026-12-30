@@ -33,6 +33,7 @@ import { Dusk, LAMPS } from './kila-dusk.js';
 import { DANCERS, KilaKhel } from './kila-khel.js';
 import { forgetStone, freshNoise } from './kila-stone.js';
 import { blend, clamp01, mix, smooth } from './sawan-stuff.js';
+import { getReady } from './get-ready.js';
 
 const after = (t, from, over = 0.3) => smooth((t - from) / over);
 const during = (t, from, to, fade = 0.3) => after(t, from, fade) * (1 - after(t, to - fade, fade));
@@ -58,7 +59,9 @@ AFRAME.registerComponent('kila', {
     const at = [0, 0, 0]; this.world = { clock: (i, t) => this.starts[i] + t, origin: (i) => this.origin(i), lang: 'en', length: (i) => this.plan.steps[i].length, breeze: () => 0.4, won: (i) => (this.last && this.last.i === i && this.now?.i !== i ? this.last.won ?? Infinity : this.game.number === i + 1 ? this.game.right : i > 0 && i < 7 ? 0 : Infinity), touch: (what, t) => this.game.since(what, t), runs: () => 0, shut: () => this.egg.shut ?? 0, egg: () => this.egg.at ?? at, roll: () => [this.egg.rollAt, this.egg.bandage.turn], tie: () => this.egg.tieAt, heads: [[1.3, 1.2, -2.4], [-1.3, 1.5, -1.9]] };
     this.el.setObject3D('play', root);
   },
-  remove() {
+  /** The heavy first pictures are made in the dark, before the step begins (get-ready.js). */
+  getReady(how) { return getReady(this, how); },
+  remove() { this.gone = true; 
     this.game.remove(); this.dusk.remove(); this.words.remove(); this.kids.remove(); this.horses.dispose(); this.men.remove(); this.egg.dispose(); this.court.remove(); this.light.remove();
     this.root.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); for (const m of [o.material].flat()) { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) m?.[k]?.dispose?.(); m?.dispose?.(); } }); forgetStone(); letPeopleGo(); letGo(); this.el.removeObject3D('play');
   },

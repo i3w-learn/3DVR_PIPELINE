@@ -29,6 +29,7 @@
  */
 
 import { stepNumber, stepSeconds } from './lesson-seconds.js';
+import { getReady } from './get-ready.js';
 import { loadOutlines } from './letter3d.js';
 import {
   armTo, blink, bow, breathe, chat, faceTo, feel, fingers, glance, gripOf, kneel, look, namaste, onChest, palmAt, palmTo, person, rest, settle, squash, stride, toMouth, trail, unmake, wave, wonder,
@@ -609,6 +610,9 @@ AFRAME.registerComponent('jadushabd', {
     this.root.add(g);
     return g;
   },
+
+  /** Prints, shaders and the game's small pictures are made in the dark, before the first word (get-ready.js). */
+  getReady(how) { return getReady(this, how); },
 
   remove() {
     this.gone = true;
