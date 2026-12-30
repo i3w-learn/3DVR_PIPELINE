@@ -101,7 +101,7 @@ export class Dancers extends Players {
     // Down they slide, on purpose, arms high; hay in both arms, and up with it: TUMBLING … AFTER.
     for (const w of [0, 1]) { this.looks[w].push(['child', during(t, u.slip - 0.3, u.out, 0.3)]); if (t > u.slip && t < u.out) { this.shake(w, t, after(t, u.land2, 0.2)); this.free[w] = 0.56; } } if (t > u.land2 && t < u.out + 0.3) { this.tosses(0, t, u.tumble2 + 0.12); this.tosses(1, t, u.after2 + 0.12); this.looks[0].push(['other', during(t, u.after2, u.after2 + 0.9, 0.2) * 0.8]); this.looks[1].push(['other', during(t, u.tumble2, u.tumble2 + 0.7, 0.2) * 0.8]); }
     // Out of the hay, to the front, a turn in the air, and there they are.
-    const ta = smooth((t - u.chord + 1.0) / 0.7); if (ta > 0 && ta < 1) for (const w of [0, 1]) { this.both[w].group.rotation.y += TAU * ta * (w ? -1 : 1); this.free[w] = 3.2; } for (const w of [0, 1]) { this.jump(w, t, u.chord - 0.28, 0.1, 0.5); this.jump(w, t, u.chord + 0.42, 0.13, 0.44); const pose = during(t, u.chord - 0.45, u.chord + 2.5, 0.25); this.hurrah(w, w, t, pose); this.hurrah(w, 1 - w, t, pose); } this.answers(t);
+    const ta = smooth((t - u.chord + 1.0) / 0.7); if (ta > 0 && ta < 1) for (const w of [0, 1]) { this.both[w].group.rotation.y += TAU * ta * (w ? -1 : 1); this.free[w] = 3.2; this.blind[w] = Math.max(this.blind[w], during(t, u.chord - 1.0, u.chord - 0.3, 0.16)); /* in the turn the head goes with the body */ } for (const w of [0, 1]) { this.jump(w, t, u.chord - 0.28, 0.1, 0.5); this.jump(w, t, u.chord + 0.42, 0.13, 0.44); const pose = during(t, u.chord - 0.45, u.chord + 2.5, 0.25); this.hurrah(w, w, t, pose); } this.hold(1, 0, during(t, u.chord - 0.24, u.chord + 2.5, 0.25)); this.answers(t); // the outer hands high, the inner ones in each other
     void squash; void BROWS;
   }
 
@@ -115,6 +115,6 @@ export class Dancers extends Players {
     // One … two … and the water flies.
     const has = P.pail.two, back = during(t, 4.75, THROW - 0.02, 0.3), fling = during(t, THROW - 0.28, THROW + 0.75, 0.26); this.heave(has, 0.1 * back + 0.27 * fling, 0.1 * back * (1 - fling) - 0.16 * fling); const bends = during(t, 3.95, 4.7, 0.28) + during(t, 6.3, 6.95, 0.28); for (const w of [0, 1]) { both[w].body.rotation.x += 0.16 * bends - 0.1 * fling; squash(both[w], 0.5 * back * (1 - fling)); this.looks[w].push([[MID.x, 0.6, MID.z], during(t, 3.95, 5.1, 0.25) * 0.6], [TREETOP, during(t, THROW - 0.2, 7.0, 0.25) * 0.75]); }
     // How it shines! They jump for joy, and wave again.
-    const joy = during(t, 6.75, 8.1, 0.25); for (const w of [0, 1]) { for (const i of [0, 1]) this.hurrah(w, i, t, joy); this.jump(w, t, 7.2 + 0.12 * w, 0.13, 0.42); } this.hold(1, 0, after(t, 8.2, 0.4)); this.nudge(0, t, after(t, 9.3, 0.5) * 0.6); this.answers(t);
+    const joy = during(t, 6.75, 8.1, 0.25); for (const w of [0, 1]) { this.hurrah(w, w, t, joy); this.jump(w, t, 7.26, 0.13, 0.42); } this.hold(1, 0, after(t, 6.8, 0.4)); this.nudge(0, t, after(t, 9.3, 0.5) * 0.6); this.answers(t);
   }
 }

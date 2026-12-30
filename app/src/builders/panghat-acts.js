@@ -49,7 +49,7 @@ export class Players extends Fallers {
       { from: T(2, 0.5), to: T(2, 3.3), path: [b, S(12)], turn: -0.4, on: along(b, S(12), CATCHES[0]), times: CATCHES[1].map((t) => T(2, t)) },
       { from: T(2, 3.3), to: T(2, 3.66), at: TOPS[1], hop: 0.14 }, { from: T(2, m.well + 0.12), to: T(2, m.well + 1.35), at: WELLS[1], n: 3 },
       { from: T(3, L3 - 3.7), to: T(3, L3 - 1.4), via: [[1.4, -5.18], [0.85, -5.02]], at: BROWS[1], n: 6 }, { from: T(4, after4), to: T(4, after4 + 1.0), at: { x: 0.74, z: -5.02, turn: -0.2 }, n: 2 }, { from: T(5, 0.12), to: T(5, G - 0.16), at: { x: LINES[1].from[0], z: LINES[1].from[1], turn: -0.6 }, n: 3 }, { from: T(5, G + 0.5), to: T(5, G + 0.52), at: UPS[1], n: 1 },
-      { from: T(6, K6 + 1.75), to: T(6, K6 + 2.15), at: { x: -2.13, z: -2.6, turn: -0.75 }, n: 2 }, { from: T(6, K6 + 3.1), to: T(6, K6 + 3.5), at: { x: -2.02, z: -2.58, turn: 0.1 }, n: 2 },
+      { from: T(6, K6 + 1.75), to: T(6, K6 + 2.15), at: { x: -2.03, z: -2.58, turn: -0.75 }, n: 2 }, { from: T(6, K6 + 3.1), to: T(6, K6 + 3.5), at: { x: -1.97, z: -2.57, turn: 0.1 }, n: 2 },
     ]; parts.push(...(this.more?.(w) ?? [])); return (all[key] = new Way(this.both[w].hipWide, w === 0 ? { x: -1.95, z: -2.46, turn: 1.1 } : { x: -2.6, z: -2.62, turn: 1.1 }, parts));
   }
 

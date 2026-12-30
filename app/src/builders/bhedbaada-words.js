@@ -41,7 +41,7 @@ export function flatWord(text, tall, hindi = true) {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, fog: false, toneMapped: false })); mesh.userData = { castShadow: false, receiveShadow: false }; mesh.renderOrder = 4;
   const draw = () => {
     const c = canvas.getContext('2d'), font = hindi ? `${SIZE}px "JaduHindi", sans-serif` : `800 ${SIZE}px "Avenir Next", "Trebuchet MS", Roboto, "Segoe UI", sans-serif`; c.font = font; canvas.width = Math.ceil(c.measureText(text).width + PAD * 2); canvas.height = Math.ceil(SIZE * 1.9);
-    c.font = font; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; for (const [ink, w] of [[CREAM, 34], [INK, hindi ? 6 : 0.01]]) { c.fillStyle = c.strokeStyle = ink; c.lineWidth = w; c.strokeText(text, PAD, SIZE * 1.25); c.fillText(text, PAD, SIZE * 1.25); } map.needsUpdate = true;
+    c.font = font; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; for (const [ink, w] of [[CREAM, 34], [INK, hindi ? 6 : 0.01]]) { c.fillStyle = c.strokeStyle = ink; c.lineWidth = w; c.strokeText(text, PAD, SIZE * 1.25); c.fillText(text, PAD, SIZE * 1.25); } map.dispose(); map.needsUpdate = true;
     const metre = tall / (SIZE * (hindi ? 0.62 : 0.72)); mesh.userData.size = [canvas.width * metre, canvas.height * metre]; mesh.scale.set(...mesh.userData.size, 1);
   };
   if (hindi) loadHindi().then(draw); else draw(); return mesh;

@@ -141,6 +141,8 @@ export class Kids {
   /** After the legs have been bent: the tails of the kurta lie on the thighs. */
   cloth() {
     const who = this.both[0], sat = this.sits?.[0] ?? 0; let fore = 0, back = 0; for (const leg of who.legs) { D.set(0, -1, 0).applyQuaternion(leg.quaternion); if (sat < 0.5) D.applyQuaternion(who.hips.quaternion); else D.applyQuaternion(QB.copy(who.body.quaternion).invert()); const a = Math.atan2(D.z, -D.y); fore = Math.max(fore, a); back = Math.max(back, -a); } const lean = sat < 0.5 ? who.body.rotation.x : 0; this.tails.front.g.rotation.x = -clamp(fore * 0.95 + 0.03, 0, sat < 0.5 ? 1.35 : 1.7) - lean * 0.7 + 0.2 * who.swing.rotation.x; this.tails.back.g.rotation.x = clamp(back * 0.85, 0, 1.0) - lean * 0.5 + 0.25 * who.swing.rotation.x; this.tails.front.g.rotation.z = this.tails.back.g.rotation.z = 0.5 * who.swing.rotation.z;
+    // When he sits, the front one would stand up like a hoop: he has it under him, it draws in beneath the shirt.
+    const under = Math.max(smooth((sat - 0.25) / 0.6), smooth((fore - 1.3) / 0.3)); this.tails.front.m.scale.set(1 - 0.22 * under, 1 - 0.62 * under, 1 - 0.45 * under);
   }
 
   things() { return {}; }
