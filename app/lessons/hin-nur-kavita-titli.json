@@ -1,24 +1,22 @@
 {
   "id": "hin-nur-kavita-titli",
   "template": "identify",
-  "stage": "titlimanch",
-  "notes": "The Hindi poem \"तितली रानी\" as a little play on a plain spring-green page: one low stand close to the child, three toy flowers with faces, a girl, and the Butterfly Queen with her crown and stained-glass wings (app/src/builders/titlinatak.js). She peeps from behind a flower; flutters in and curtsies; loops and lands on the girl's finger; opens her wings, colour after colour; everyone loves them; she goes from flower to flower; she sips nectar from all three; the whole poem again; then she and three friends fly round the girl, and away. The line being said is written over them in Hindi with its key word in colour. Said in Hindi in every language, with the meaning in English, Marathi and Odia. Words, timing and layout come from tools/build/kavitatitli.js: change them there.",
+  "stage": "phulwari",
+  "notes": "The Hindi rhyme \"तितली रानी, बड़ी सयानी\", a line a step, as one small film in a flower garden in the early morning, seen from the height of a flower (app/stages/phulwari.json, app/src/builders/phulwari.js). Titli Rani is a living butterfly, an Indian oakleaf: a dry leaf when her wings are shut, deep blue and orange when they open; a girl and a boy lean in over the flowers. A dry leaf on a twig opens in the sun, and it is she; she bows (तितली रानी); she climbs through the light, turns, and drops of dew become her crown (तितली); she slips out of the boy's hands, taps his nose, and sits on the girl's still hand: whoever is quiet may be near her (सयानी); one wing opens before the sun and its colours wake one after the other (पंख); then प्यारे, फूल, रस, the whole rhyme twice, and टाटा. The lines are sung in Hindi in every language; in English, Marathi and Odia the meaning is spoken after them. When each word is sung stands in tools/build/titli-times.json, and every act goes by that file. Words, layout and times come from tools/build/kavitatitli.js: change them there.",
   "objects": [
     {
       "id": "titliPlay",
-      "build": "titlinatak",
+      "build": "phulwari",
       "contact": false,
       "params": {
-        "lines": "{\"title\":[\"*तितली* रानी\",\"#e0245e\"],\"titli\":[\"*तितली* रानी, *तितली* रानी,\",\"#e0245e\"],\"sayani\":[\"बड़ी *सयानी*, बड़ी *सयानी*।\",\"#1f7ae0\"],\"pankh\":[\"रंग-बिरंगे *पंख* तुम्हारे,\",\"#e0245e\"],\"pyare\":[\"लगते सबको *प्यारे-प्यारे*।\",\"#e0407f\"],\"phool\":[\"*फूल-फूल* पर तुम मँडराती,\",\"#c2410c\"],\"ras\":[\"मीठा-मीठा *रस* पी जाती।\",\"#d07a00\"],\"bye\":[\"*टाटा*, तितली रानी!\",\"#e0245e\"]}",
-        "times": "{\"en\":{\"1\":[3.25],\"2\":[0.45,1.35,2.2,3.35],\"3\":[0.4,1.5,3.7],\"4\":[0.45,1.4],\"5\":[0.75,1.7],\"6\":[0.45],\"7\":[0.45,1.85,3.95],\"8\":[3.1,4.2,4.95,5.95,8.45,9.25,10.2,10.9,13.45,15.35,16.4,17.5],\"9\":[2.25]},\"hi\":{\"1\":[3.6],\"2\":[0.3,1.65,3.8,5.2],\"3\":[0.3,1.35,4],\"4\":[0.3,1.4],\"5\":[0.6,1.25],\"6\":[0.3],\"7\":[0.3,1.4,4.4],\"8\":[2.3,3.45,4.15,5.2,7.5,8.65,9.7,10.6,12.45,14.6,15.5,16],\"9\":[2.1]},\"mr\":{\"1\":[4.4],\"2\":[0.3,1.35,3.75,5.25],\"3\":[0.2,1.5,3.2],\"4\":[0.25,1.45],\"5\":[0.5,1.1],\"6\":[0.3],\"7\":[0.2,1.4,3.2],\"8\":[2.4,3.6,4.8,5.85,8.85,10.1,11.3,12.4,13.95,16.7,17.95,18.5],\"9\":[2.15]},\"or\":{\"1\":[5.85],\"2\":[0.3,1.6,4.1,5.6],\"3\":[0.3,1.4,4.15],\"4\":[0.3,1.8],\"5\":[0.75,1.5],\"6\":[0.4],\"7\":[0.3,1.4,2.75],\"8\":[2.6,4,5.35,6.65,8.05,9.15,10.55,11.5,13.55,16.5,17.65,18.2],\"9\":[1.95]}}",
-        "glow": "#f4fcf3"
+        "plan": "{\"beat\":0.4,\"bar\":4,\"verse\":{\"queen\":{\"rows\":[[[\"तितली\",true],[\"रानी,\",false]],[[\"तितली\",true],[\"रानी,\",false]]],\"small\":\"Butterfly queen\"},\"clever\":{\"rows\":[[[\"बड़ी\",false],[\"सयानी,\",true]],[[\"बड़ी\",false],[\"सयानी।\",true]]],\"small\":\"so clever\"},\"wings\":{\"rows\":[[[\"रंग-बिरंगे\",false]],[[\"पंख\",true],[\"तुम्हारे,\",false]]],\"small\":\"wings of every colour\"},\"lovely\":{\"rows\":[[[\"लगते\",false],[\"सबको\",false]],[[\"प्यारे-प्यारे।\",true]]],\"small\":\"everyone loves them\"},\"flower\":{\"rows\":[[[\"फूल-फूल\",true],[\"पर\",false]],[[\"तुम\",false],[\"मँडराती,\",false]]],\"small\":\"from flower to flower\"},\"nectar\":{\"rows\":[[[\"मीठा-मीठा\",false]],[[\"रस\",true],[\"पी\",false],[\"जाती।\",false]]],\"small\":\"sweet, sweet nectar\"}},\"steps\":[{\"number\":1,\"length\":12.4,\"yours\":{\"en\":6.15,\"hi\":4.97,\"mr\":7.46,\"or\":9.1},\"clip\":{\"en\":5.8,\"hi\":4.62,\"mr\":7.11,\"or\":8.75},\"sung\":0,\"act\":\"hello\",\"at\":{\"name\":{\"en\":3.25,\"hi\":3.6,\"mr\":4.4,\"or\":5.85}},\"word\":\"तितली रानी\",\"small\":\"Butterfly Queen\",\"wordAt\":{\"en\":3.25,\"hi\":3.6,\"mr\":4.4,\"or\":5.85}},{\"number\":2,\"length\":22,\"yours\":{\"en\":9.6,\"hi\":9.6,\"mr\":9.6,\"or\":9.6},\"clip\":{\"en\":6.85,\"hi\":4.4,\"mr\":9.13,\"or\":8.47},\"sung\":4.4,\"means\":{\"from\":{\"en\":4.6,\"hi\":4.6,\"mr\":4.6,\"or\":4.6},\"to\":{\"en\":6.85,\"hi\":4.6,\"mr\":9.13,\"or\":8.47}},\"act\":\"queen\",\"notes\":[[0.48,1.23,0.7],[1.23,2.08,0.9],[2.08,2.83,0.7],[2.83,3.64,1]],\"lines\":[{\"act\":\"queen\",\"from\":0.48,\"to\":3.64,\"words\":[[0.48,1.23],[1.23,2.08],[2.08,2.83],[2.83,3.64]]}],\"word\":\"तितली\",\"small\":\"butterfly\",\"wordAt\":0.48,\"game\":{\"cards\":[1,0,2],\"right\":1,\"hi\":{\"ask\":\"यहाँ कौन उड़ रही है?\",\"yes\":\"हाँ! तितली रानी!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"तितली\",\"मछली\",\"गाय\",\"पंख\",\"पहिए\",\"जूते\",\"फूल\",\"कुर्सी\",\"गाड़ी\",\"रस\",\"चाय\",\"दूध\"]},\"en\":{\"ask\":\"Who is flying here?\",\"yes\":\"Yes! Butterfly Queen!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"butterfly\",\"fish\",\"cow\",\"wings\",\"wheels\",\"shoes\",\"flower\",\"chair\",\"car\",\"nectar\",\"tea\",\"milk\"]},\"mr\":{\"ask\":\"इथे कोण उडत आहे?\",\"yes\":\"हो! फुलपाखरू राणी!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"फुलपाखरू\",\"मासा\",\"गाय\",\"पंख\",\"चाके\",\"बूट\",\"फूल\",\"खुर्ची\",\"गाडी\",\"रस\",\"चहा\",\"दूध\"]},\"or\":{\"ask\":\"ଏଠି କିଏ ଉଡ଼ୁଛି?\",\"yes\":\"ହଁ! ପ୍ରଜାପତି ରାଣୀ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ପ୍ରଜାପତି\",\"ମାଛ\",\"ଗାଈ\",\"ଡେଣା\",\"ଚକ\",\"ଜୋତା\",\"ଫୁଲ\",\"ଚୌକି\",\"ଗାଡ଼ି\",\"ରସ\",\"ଚା\",\"କ୍ଷୀର\"]}}},{\"number\":3,\"length\":20.2,\"yours\":{\"en\":11.2,\"hi\":11.2,\"mr\":11.2,\"or\":11.2},\"clip\":{\"en\":6.72,\"hi\":4.4,\"mr\":5.62,\"or\":6.81},\"sung\":4.4,\"means\":{\"from\":{\"en\":4.6,\"hi\":4.6,\"mr\":4.6,\"or\":4.6},\"to\":{\"en\":6.72,\"hi\":4.6,\"mr\":5.62,\"or\":6.81}},\"act\":\"clever\",\"notes\":[[0.44,0.99,0.7],[0.99,2.04,1],[2.04,2.59,0.7],[2.59,3.64,1]],\"lines\":[{\"act\":\"clever\",\"from\":0.44,\"to\":3.64,\"words\":[[0.44,0.99],[0.99,2.04],[2.04,2.59],[2.59,3.64]]}],\"word\":\"सयानी\",\"small\":\"clever\",\"wordAt\":0.99},{\"number\":4,\"length\":22.5,\"yours\":{\"en\":10.1,\"hi\":10.1,\"mr\":10.1,\"or\":10.1},\"clip\":{\"en\":6.38,\"hi\":4.4,\"mr\":7.13,\"or\":6.15},\"sung\":4.4,\"means\":{\"from\":{\"en\":4.6,\"hi\":4.6,\"mr\":4.6,\"or\":4.6},\"to\":{\"en\":6.38,\"hi\":4.6,\"mr\":7.13,\"or\":6.15}},\"act\":\"wings\",\"notes\":[[0.46,2.07,0.9],[2.07,2.46,1],[2.46,3.64,0.8]],\"lines\":[{\"act\":\"wings\",\"from\":0.46,\"to\":3.64,\"words\":[[0.46,2.07],[2.07,2.46],[2.46,3.64]]}],\"word\":\"पंख\",\"small\":\"wings\",\"wordAt\":2.07,\"game\":{\"cards\":[4,5,3],\"right\":2,\"hi\":{\"ask\":\"तितली किससे उड़ती है?\",\"yes\":\"हाँ! अपने पंखों से!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"तितली\",\"मछली\",\"गाय\",\"पंख\",\"पहिए\",\"जूते\",\"फूल\",\"कुर्सी\",\"गाड़ी\",\"रस\",\"चाय\",\"दूध\"]},\"en\":{\"ask\":\"What does she fly with?\",\"yes\":\"Yes! With her wings!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"butterfly\",\"fish\",\"cow\",\"wings\",\"wheels\",\"shoes\",\"flower\",\"chair\",\"car\",\"nectar\",\"tea\",\"milk\"]},\"mr\":{\"ask\":\"फुलपाखरू कशाने उडते?\",\"yes\":\"हो! पंखांनी!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"फुलपाखरू\",\"मासा\",\"गाय\",\"पंख\",\"चाके\",\"बूट\",\"फूल\",\"खुर्ची\",\"गाडी\",\"रस\",\"चहा\",\"दूध\"]},\"or\":{\"ask\":\"ପ୍ରଜାପତି କେଉଁଥିରେ ଉଡ଼େ?\",\"yes\":\"ହଁ! ଡେଣାରେ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ପ୍ରଜାପତି\",\"ମାଛ\",\"ଗାଈ\",\"ଡେଣା\",\"ଚକ\",\"ଜୋତା\",\"ଫୁଲ\",\"ଚୌକି\",\"ଗାଡ଼ି\",\"ରସ\",\"ଚା\",\"କ୍ଷୀର\"]}}},{\"number\":5,\"length\":11.6,\"yours\":{\"en\":11.6,\"hi\":11.6,\"mr\":11.6,\"or\":11.6},\"clip\":{\"en\":6.76,\"hi\":4.4,\"mr\":6.36,\"or\":6.78},\"sung\":4.4,\"means\":{\"from\":{\"en\":4.6,\"hi\":4.6,\"mr\":4.6,\"or\":4.6},\"to\":{\"en\":6.76,\"hi\":4.6,\"mr\":6.36,\"or\":6.78}},\"act\":\"lovely\",\"notes\":[[0.4,1.15,0.7],[1.15,2.03,0.8],[2.03,3.64,1]],\"lines\":[{\"act\":\"lovely\",\"from\":0.4,\"to\":3.64,\"words\":[[0.4,1.15],[1.15,2.03],[2.03,3.64]]}],\"word\":\"प्यारे\",\"small\":\"lovely\",\"wordAt\":2.03},{\"number\":6,\"length\":20.1,\"yours\":{\"en\":7.7,\"hi\":7.7,\"mr\":7.7,\"or\":7.7},\"clip\":{\"en\":7.05,\"hi\":4.4,\"mr\":6.85,\"or\":6.5},\"sung\":4.4,\"means\":{\"from\":{\"en\":4.6,\"hi\":4.6,\"mr\":4.6,\"or\":4.6},\"to\":{\"en\":7.05,\"hi\":4.6,\"mr\":6.85,\"or\":6.5}},\"act\":\"flower\",\"notes\":[[0.4,1.24,0.9],[1.24,1.68,0.6],[1.68,2.05,0.7],[2.05,3.5,1]],\"lines\":[{\"act\":\"flower\",\"from\":0.4,\"to\":3.5,\"words\":[[0.4,1.24],[1.24,1.68],[1.68,2.05],[2.05,3.5]]}],\"word\":\"फूल\",\"small\":\"flower\",\"wordAt\":0.4,\"game\":{\"cards\":[6,8,7],\"right\":0,\"hi\":{\"ask\":\"तितली कहाँ बैठती है?\",\"yes\":\"हाँ! फूल पर!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"तितली\",\"मछली\",\"गाय\",\"पंख\",\"पहिए\",\"जूते\",\"फूल\",\"कुर्सी\",\"गाड़ी\",\"रस\",\"चाय\",\"दूध\"]},\"en\":{\"ask\":\"Where does she sit?\",\"yes\":\"Yes! On a flower!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"butterfly\",\"fish\",\"cow\",\"wings\",\"wheels\",\"shoes\",\"flower\",\"chair\",\"car\",\"nectar\",\"tea\",\"milk\"]},\"mr\":{\"ask\":\"फुलपाखरू कुठे बसते?\",\"yes\":\"हो! फुलावर!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"फुलपाखरू\",\"मासा\",\"गाय\",\"पंख\",\"चाके\",\"बूट\",\"फूल\",\"खुर्ची\",\"गाडी\",\"रस\",\"चहा\",\"दूध\"]},\"or\":{\"ask\":\"ପ୍ରଜାପତି କେଉଁଠି ବସେ?\",\"yes\":\"ହଁ! ଫୁଲ ଉପରେ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ପ୍ରଜାପତି\",\"ମାଛ\",\"ଗାଈ\",\"ଡେଣା\",\"ଚକ\",\"ଜୋତା\",\"ଫୁଲ\",\"ଚୌକି\",\"ଗାଡ଼ି\",\"ରସ\",\"ଚା\",\"କ୍ଷୀର\"]}}},{\"number\":7,\"length\":23.8,\"yours\":{\"en\":11.4,\"hi\":11.4,\"mr\":11.4,\"or\":11.4},\"clip\":{\"en\":7.36,\"hi\":4.4,\"mr\":7.17,\"or\":6.08},\"sung\":4.4,\"means\":{\"from\":{\"en\":4.6,\"hi\":4.6,\"mr\":4.6,\"or\":4.6},\"to\":{\"en\":7.36,\"hi\":4.6,\"mr\":7.17,\"or\":6.08}},\"act\":\"nectar\",\"notes\":[[0.45,2.08,0.9],[2.08,2.46,1],[2.46,2.86,0.8],[2.86,3.64,0.8]],\"lines\":[{\"act\":\"nectar\",\"from\":0.45,\"to\":3.64,\"words\":[[0.45,2.08],[2.08,2.46],[2.46,2.86],[2.86,3.64]]}],\"word\":\"रस\",\"small\":\"nectar\",\"wordAt\":2.08,\"game\":{\"cards\":[10,9,11],\"right\":1,\"hi\":{\"ask\":\"तितली क्या पीती है?\",\"yes\":\"हाँ! फूलों का रस!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"तितली\",\"मछली\",\"गाय\",\"पंख\",\"पहिए\",\"जूते\",\"फूल\",\"कुर्सी\",\"गाड़ी\",\"रस\",\"चाय\",\"दूध\"]},\"en\":{\"ask\":\"What does she drink?\",\"yes\":\"Yes! Sweet nectar!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"butterfly\",\"fish\",\"cow\",\"wings\",\"wheels\",\"shoes\",\"flower\",\"chair\",\"car\",\"nectar\",\"tea\",\"milk\"]},\"mr\":{\"ask\":\"फुलपाखरू काय पिते?\",\"yes\":\"हो! फुलांचा रस!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"फुलपाखरू\",\"मासा\",\"गाय\",\"पंख\",\"चाके\",\"बूट\",\"फूल\",\"खुर्ची\",\"गाडी\",\"रस\",\"चहा\",\"दूध\"]},\"or\":{\"ask\":\"ପ୍ରଜାପତି କ'ଣ ପିଏ?\",\"yes\":\"ହଁ! ଫୁଲର ରସ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ପ୍ରଜାପତି\",\"ମାଛ\",\"ଗାଈ\",\"ଡେଣା\",\"ଚକ\",\"ଜୋତା\",\"ଫୁଲ\",\"ଚୌକି\",\"ଗାଡ଼ି\",\"ରସ\",\"ଚା\",\"କ୍ଷୀର\"]}}},{\"number\":8,\"length\":60,\"yours\":{\"en\":52.15,\"hi\":52.15,\"mr\":52.15,\"or\":52.15},\"clip\":{\"en\":51.8,\"hi\":51.8,\"mr\":51.8,\"or\":51.8},\"sung\":51.8,\"act\":\"all\",\"notes\":[[4.18,4.93,0.7],[4.93,5.77,0.9],[5.77,6.53,0.7],[6.53,7.34,1],[7.34,7.89,0.7],[7.89,8.94,1],[8.94,9.49,0.7],[9.49,10.54,1],[10.56,12.17,0.9],[12.17,12.56,1],[12.56,13.74,0.8],[13.7,14.45,0.7],[14.45,15.33,0.8],[15.33,16.94,1],[16.9,17.74,0.9],[17.74,18.17,0.6],[18.17,18.55,0.7],[18.55,20,1],[20.15,21.78,0.9],[21.78,22.16,1],[22.16,22.56,0.8],[22.56,23.34,0.8],[29.78,30.53,0.7],[30.53,31.38,0.9],[31.38,32.13,0.7],[32.13,32.94,1],[32.94,33.49,0.7],[33.49,34.54,1],[34.54,35.09,0.7],[35.09,36.14,1],[36.17,37.77,0.9],[37.77,38.16,1],[38.16,39.34,0.8],[39.3,40.05,0.7],[40.05,40.93,0.8],[40.93,42.54,1],[42.5,43.34,0.9],[43.34,43.78,0.6],[43.78,44.15,0.7],[44.15,45.6,1],[45.75,47.38,0.9],[47.38,47.76,1],[47.76,48.16,0.8],[48.16,48.94,0.8]],\"lines\":[{\"act\":\"queen\",\"from\":4.18,\"to\":7.34,\"words\":[[4.18,4.93],[4.93,5.77],[5.77,6.53],[6.53,7.34]]},{\"act\":\"clever\",\"from\":7.34,\"to\":10.54,\"words\":[[7.34,7.89],[7.89,8.94],[8.94,9.49],[9.49,10.54]]},{\"act\":\"wings\",\"from\":10.56,\"to\":13.74,\"words\":[[10.56,12.17],[12.17,12.56],[12.56,13.74]]},{\"act\":\"lovely\",\"from\":13.7,\"to\":16.94,\"words\":[[13.7,14.45],[14.45,15.33],[15.33,16.94]]},{\"act\":\"flower\",\"from\":16.9,\"to\":20,\"words\":[[16.9,17.74],[17.74,18.17],[18.17,18.55],[18.55,20]]},{\"act\":\"nectar\",\"from\":20.15,\"to\":23.34,\"words\":[[20.15,21.78],[21.78,22.16],[22.16,22.56],[22.56,23.34]]},{\"act\":\"queen\",\"from\":29.78,\"to\":32.94,\"words\":[[29.78,30.53],[30.53,31.38],[31.38,32.13],[32.13,32.94]]},{\"act\":\"clever\",\"from\":32.94,\"to\":36.14,\"words\":[[32.94,33.49],[33.49,34.54],[34.54,35.09],[35.09,36.14]]},{\"act\":\"wings\",\"from\":36.17,\"to\":39.34,\"words\":[[36.17,37.77],[37.77,38.16],[38.16,39.34]]},{\"act\":\"lovely\",\"from\":39.3,\"to\":42.54,\"words\":[[39.3,40.05],[40.05,40.93],[40.93,42.54]]},{\"act\":\"flower\",\"from\":42.5,\"to\":45.6,\"words\":[[42.5,43.34],[43.34,43.78],[43.78,44.15],[44.15,45.6]]},{\"act\":\"nectar\",\"from\":45.75,\"to\":48.94,\"words\":[[45.75,47.38],[47.38,47.76],[47.76,48.16],[48.16,48.94]]}],\"first\":2.6,\"at\":{\"music\":[[2.6,4.2],[23.4,29.8],[48.8,49]],\"chord\":49,\"ends\":51.8}},{\"number\":9,\"length\":35,\"yours\":{\"en\":5.13,\"hi\":4.17,\"mr\":6.08,\"or\":4.2},\"clip\":{\"en\":4.78,\"hi\":3.82,\"mr\":5.73,\"or\":3.85},\"sung\":0,\"act\":\"bye\",\"at\":{\"bye\":{\"en\":2.25,\"hi\":2.1,\"mr\":2.15,\"or\":1.95}},\"word\":\"टाटा\",\"small\":\"bye-bye\",\"wordAt\":{\"en\":2.25,\"hi\":2.1,\"mr\":2.15,\"or\":1.95}}]}"
       },
       "position": "0 0 0"
     }
   ],
   "steps": [
     {
-      "duration": 10060,
+      "duration": 12400,
       "script": {
         "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: तितली रानी।",
         "en": "Hello kids! Let's say a Hindi poem: Titli rani — the butterfly queen!",
@@ -31,7 +29,7 @@
       ]
     },
     {
-      "duration": 8500,
+      "duration": 22000,
       "script": {
         "hi": "तितली रानी, तितली रानी,",
         "en": "Titli rani, titli rani — Butterfly queen, butterfly queen,",
@@ -44,7 +42,7 @@
       ]
     },
     {
-      "duration": 7580,
+      "duration": 20200,
       "script": {
         "hi": "बड़ी सयानी, बड़ी सयानी।",
         "en": "Badi sayaani, badi sayaani — you are so clever, so clever.",
@@ -57,7 +55,7 @@
       ]
     },
     {
-      "duration": 7000,
+      "duration": 22500,
       "script": {
         "hi": "रंग-बिरंगे पंख तुम्हारे,",
         "en": "Rang birange pankh tumhaare — your wings are full of colours,",
@@ -70,7 +68,7 @@
       ]
     },
     {
-      "duration": 7000,
+      "duration": 11600,
       "script": {
         "hi": "लगते सबको प्यारे-प्यारे।",
         "en": "Lagte sabko pyaare pyaare — and everyone thinks they are lovely.",
@@ -83,7 +81,7 @@
       ]
     },
     {
-      "duration": 7580,
+      "duration": 20100,
       "script": {
         "hi": "फूल-फूल पर तुम मँडराती,",
         "en": "Phool phool par tum mandraati — you flutter from flower to flower,",
@@ -96,7 +94,7 @@
       ]
     },
     {
-      "duration": 16000,
+      "duration": 23800,
       "script": {
         "hi": "मीठा-मीठा रस पी जाती।",
         "en": "Meetha meetha ras pee jaati — and drink their sweet, sweet nectar.",
@@ -109,7 +107,7 @@
       ]
     },
     {
-      "duration": 22220,
+      "duration": 60000,
       "script": {
         "hi": "अब सब मिलकर बोलो! तितली रानी, तितली रानी, बड़ी सयानी, बड़ी सयानी। रंग-बिरंगे पंख तुम्हारे, लगते सबको प्यारे-प्यारे। फूल-फूल पर तुम मँडराती, मीठा-मीठा रस पी जाती।",
         "en": "Now let's say it all together! Titli rani, titli rani, badi sayaani, badi sayaani. Rang birange pankh tumhaare, lagte sabko pyaare pyaare. Phool phool par tum mandraati, meetha meetha ras pee jaati.",
@@ -122,7 +120,7 @@
       ]
     },
     {
-      "duration": 32000,
+      "duration": 35000,
       "script": {
         "hi": "शाबाश बच्चो! टाटा, तितली रानी!",
         "en": "Well done, kids! Bye-bye, butterfly queen!",

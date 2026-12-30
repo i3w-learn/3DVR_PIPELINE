@@ -248,3 +248,4 @@ import './panghat.js';
 import './kila.js';
 import './jalrani.js';
 import './angna.js';
+import './phulwari.js';
