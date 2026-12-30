@@ -582,6 +582,18 @@ goes to GitHub.
   the beat and exactly on its note, plays real harp and strings (CC0) under it, keeps the spoken parts as they
   are and writes the word times. Keep the voice about 9 dB above the music. You cannot hear it: measure (notes,
   clicks, level) and send the owner the file to listen to.
+- A singer WITH a piano can be used too: `tools/lib/song.js` follows the sung note and takes the piano out between
+  its overtones. Words the recording lacks can be put together from the same singer's own sounds (`baabaa-song.js`:
+  a few words; `rainrain-song.js`: a whole rhyme nobody has recorded freely). Taking the piano out also wipes the
+  short clicks of g, k, d and p: copy those from the untouched recording (`hit`). Read cutting times with the
+  tool's own clock: times read from a wav picture of an mp3 are about 0.06 s late.
+- To judge sung words without hearing them, let the Mac's own speech recogniser write down the voice alone. It is
+  unsteady with repeated words, so it helps to compare two versions; it does not prove that a word is clear.
+  Say which words are doubtful and let the owner listen.
+- ffmpeg fed from memory sometimes hangs: give it a time limit and one more try.
+- Animals: judge the colour the words name. A "black" sheep lit by a warm sun came out brown; make it charcoal
+  with a warm edge. A mouth thrown open to the sky looks frightening: head level, mouth half open. A cord or
+  garland is half sunk in the wool and bends with the neck, or it reads as a hoop.
 - Work out every act of a sung lesson from the word-times file and the beat, never from typed seconds: then a
   new recording costs one run of the build tool.
 - To go faster, split the work: the builder only builds and hands back as soon as all steps play; the one who

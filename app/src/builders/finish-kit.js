@@ -540,7 +540,8 @@ export function fuse(group, { shades = null } = {}) {
     }
   };
   sync();
-  return { meshes, skeleton, sizes: () => sets.flatMap(({ runs }) => runs.map(({ joint, count }) => [joint, count / 3])), sync, dispose() { for (const m of meshes) { m.geometry.dispose(); m.removeFromParent(); } skeleton.dispose(); } };
+  // `sets`: the lists of triangles themselves, for somebody who wants to thin them out (none does unless asked).
+  return { meshes, skeleton, sets, sizes: () => sets.flatMap(({ runs }) => runs.map(({ joint, count }) => [joint, count / 3])), sync, dispose() { for (const m of meshes) { m.geometry.dispose(); m.removeFromParent(); } skeleton.dispose(); } };
 }
 
 /* ------------------------------------------------------- small flat things -- */

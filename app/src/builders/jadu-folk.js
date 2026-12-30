@@ -333,15 +333,16 @@ export function breathe(who, T) {
 /**
  * Walking `far` metres, `gone` of them so far, towards `dx`, `dz` (as the figure
  * sees it, one metre long). Whole steps: each foot stays where it was put down
- * until it is lifted to its next place, and both end together.
+ * until it is lifted to its next place, and both end together. `lead` (0 or 1): the foot that begins, for
+ * somebody who turns while walking; without it, the foot on the side of the way.
  */
-export function stride(who, gone, far, dx, dz) {
+export function stride(who, gone, far, dx, dz, lead = null) {
   if (far < 0.02) return;
   // Small steps inside a saree or behind an apron, so no foot or knee comes through the cloth.
   const reach = who.leg * (who.spec.dress === 'saree' ? 0.12 : who.spec.apron ? 0.17 : who.leg > 0.5 ? 0.6 : 1.0) + 0.05, n = Math.max(2, Math.round(far / reach + 0.45)), S = far / n;
   const at = clamp(gone / S, 0, n - 1e-6), k = Math.floor(at), u = at - k;
   const spot = (j) => (j <= 0 ? 0 : Math.min(far, (j * far) / Math.max(1, n - 1)));
-  const first = dx >= 0 ? 1 : 0, swingFoot = (k + first) % 2, lift = Math.sin(Math.PI * smooth(clamp((u - 0.06) / 0.88, 0, 1)));
+  const first = lead ?? (dx >= 0 ? 1 : 0), swingFoot = (k + first) % 2, lift = Math.sin(Math.PI * smooth(clamp((u - 0.06) / 0.88, 0, 1)));
   const moving = mix(k === 0 ? 0 : spot(k - 1), spot(k + 1), smooth((u - 0.06) / 0.88)), standing = spot(k);
   const much = smooth(Math.min(gone, far - gone) / (S * 0.5)), size = who.leg / 0.345;
   who.feet.forEach((foot, i) => {
