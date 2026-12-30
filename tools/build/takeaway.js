@@ -140,8 +140,12 @@ FROG.tall = round3(FROG.size * 0.853);
 const SEAT = round3(LOG.y + LOG.radius - 0.025);
 /** How high it is in the water: its feet are that far under, and its head is out. */
 const AFLOAT = round3(WATER - WET.sunk);
-/** And how high when it is right under, out of sight. */
-const UNDER = round3(WATER - FROG.tall - 0.06);
+/**
+ * And when it is right under, out of sight: how high its feet are, and how small and flat it is drawn there.
+ * The pond stands on the page and has no hole under it: a whole frog as deep as it is tall came out below the
+ * front of the bank, feet first. So it is tucked up small between the water and the ground while nobody sees it.
+ */
+const UNDER = { y: -0.06, size: 0.8, squash: 0.62 };
 
 /** How high a frog's jump off the log goes, and how long it is in the air, seconds. */
 const JUMP = { high: 0.34, air: 0.62 };
@@ -244,12 +248,12 @@ const jumps = (place, id, when) => {
     { t: 0, ...up, squash: 1 },
     { t: when - 0.32, ...up, squash: 1 },
     { t: when, ...up, squash: 0.78, arc: JUMP.high },
-    { t: land, at: inWater(place, UNDER), ...down, squash: 0.92 },
-    { t: land + 0.16, at: inWater(place, UNDER), ...down, squash: 1 },
-    { t: land + 0.42, at: inWater(place, AFLOAT + 0.08), ...down, squash: 1.08 },
+    { t: land, at: inWater(place, UNDER.y), ...down, squash: UNDER.squash, size: UNDER.size },
+    { t: land + 0.16, at: inWater(place, UNDER.y), ...down, squash: UNDER.squash, size: UNDER.size },
+    { t: land + 0.42, at: inWater(place, AFLOAT + 0.08), ...down, squash: 1.08, size: 1 },
     { t: land + 0.64, at: inWater(place), ...down, squash: 1 },
     { t: HOLD, at: inWater(place), ...down, squash: 1 },
-  ], { stretch: 0.16, seed: place, puff: [land + 0.8] });
+  ], { stretch: 0.3, seed: place, puff: [land + 0.8] });
 };
 /** When a frog that jumps at `when` has its head out of the water again. */
 const landed = (when) => when + JUMP.air + 0.5;
@@ -395,7 +399,7 @@ function part(id, what, colour, k, { from, to = from, pops = 0, slides = 0.2 }) 
 }
 
 /** The lesson's name, where the sum will be written, with its Hindi under it. */
-const named = signs(font, { word: { x: LOG.x, y: 2.24, z: SUM.z, most: 0.4, widest: 3.4 }, hindi: { y: 1.8, height: 0.34 } });
+const named = signs(font, { word: { x: LOG.x, y: 2.32, z: SUM.z, most: 0.4, widest: 3.4 }, hindi: { y: 1.56, height: 0.68 } });
 /**
  * The name stands still, square to the child, in shallow letters, as the sum does that is written in its place;
  * and its Hindi is written straight on the page in the same blue: a card of any pale colour is grey on cream.

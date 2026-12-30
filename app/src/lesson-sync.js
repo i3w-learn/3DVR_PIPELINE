@@ -32,6 +32,7 @@ const SOUND_LEAD_MS = 2500;
  */
 const ARRIVAL_TIMEOUT_MS = 15000;
 import { loadLesson } from './core/lesson-loader.js';
+import { takeSeat } from './core/headset-seat.js';
 import { getTemplate } from './templates/index.js';
 
 /**
@@ -233,6 +234,7 @@ export class LessonSync {
     // lands, another lesson) is laid out round the middle.
     stage?.components?.travel?.go('0 0 0', { atOnce: true });
     this.#stoodAt = null;
+    takeSeat(null);
   }
 
   /** The fade, if this build has one. Absent is not an error — just no fade. */
@@ -252,6 +254,9 @@ export class LessonSync {
 
     this.#dressStage(loaded.stage);
     this.#template.build(stageEl, loaded);
+    // A wide lesson is watched from a little further back in a headset, so
+    // that the lens holds all of it (core/headset-seat.js).
+    takeSeat(loaded.lesson.id);
 
     // Lesson objects sit on the ground the same way the kit's props do. The
     // template places them; how they meet the ground is the stage's business.

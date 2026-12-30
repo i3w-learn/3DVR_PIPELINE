@@ -109,12 +109,17 @@ const REST = { umbrella: [-1.0, 0.13, 0.02] };
 const UMBRELLA = { long: 1.12, wide: 0.7, dome: 0.36 };
 
 /** Far things, as they are seen: across, down, and how far off. */
-const SUN = { home: [1012, 128], big: [968, 168], low: [1000, 545], peep: [1090, 118], gone: [1390, -70], away: 9, disc: 57, more: 1.42 };
-const CLOUD = { away: 6, over: [562, 72], hide: [1006, 124], small: [196, 104], size: 1.12 };
+const SUN = { home: [1012, 128], big: [968, 168], low: [1000, 545], peep: [1010, 118], gone: [1390, -70], away: 9, disc: 57, more: 1.42 };
+const CLOUD = { away: 6, over: [596, 72], hide: [1006, 124], small: [268, 104], size: 1.12 };
 /** The bow: its middle, its outside, one band, all in pixels; how far off; how far its feet go on below the middle. */
 const BOW = { x: 622, y: 424, out: 332, band: 21, away: 8, foot: 14 * DEG, parts: 150 };
 /** A name: the middle of its foot, how far off, how tall its capitals are and its Hindi card, in pixels. */
-const SIGN = { x: 218, y: 112, away: 4, tall: 45, card: 64, gap: 12, row: 60 };
+// The sign stood at 218, the little cloud of the first step at 196 and the peeping sun at 1090: all
+// three at the very edge of the flat screen. The lens of a headset is narrower than the screen, so
+// there the words read "MBRELLA" and "AINCOAT" and the cloud and the sun of step 1 were cut in half.
+// A little nearer the middle they are whole in both; the cloud over the child gave the longer words
+// (UMBRELLA, RAINCOAT) the room by moving 34 across, from 562.
+const SIGN = { x: 262, y: 112, away: 4, tall: 45, card: 64, gap: 12, row: 60 };
 
 const RAIN = { drops: 84, speed: 2.5 };
 

@@ -24,8 +24,8 @@ import { loadOutlines } from './letter3d.js';
 import { lessonSeconds, stepNumber, stepSeconds } from './lesson-seconds.js';
 import { ACTS, SAID } from './ginomilao-plan.js';
 import { hindiWord, level, roundedRect, softDot, solidText } from './ginomilao-signs.js';
-import { NEST_SEAT, SEAT, gaze, look, makeApple, makeBone, makeCard, makeChair, makeCup, makeNest, makeSamosa, makeSaucer, mix, quiet, shoeParts, solid } from './ginomilao-things.js';
-import { BOTTOM, HIP, LEG, armPose, makeBird, makeChild, makeDog, poseBird, poseDog, reach, restChild, stride } from './ginomilao-folk.js';
+import { NEST_SEAT, SEAT, gaze, look, makeApple, makeBone, makeCard, makeChair, makeCup, makeNest, makeSamosa, makeSaucer, mix, quiet, highShoeParts, solid } from './ginomilao-things.js';
+import { BOTTOM, HIP, LEG, LIFT, armPose, makeBird, makeChild, makeDog, poseBird, poseDog, reach, restChild, stride } from './ginomilao-folk.js';
 
 const clamp01 = (k) => (k < 0 ? 0 : k > 1 ? 1 : k);
 const smooth = (k) => { const c = clamp01(k); return c * c * (3 - 2 * c); };
@@ -47,6 +47,13 @@ const ripple = (t, from, to, i, n) => {
 
 /** The top of the stand, and its edges. */
 const TOP = 0.5;
+/**
+ * The shoes of the last step: how big beside the feet and how big on them (about 1
+ * fits the foot), how far apart the feet then stand, how much more
+ * of the legs is seen, and how much nearer the whole stand comes, so that shoes
+ * going onto feet are what a child sees.
+ */
+const SHOE = { beside: 1.18, on: 1.07, hip: 0.118, splay: 0.05, away: 0.52, legs: 0.066, near: 0.62 };
 const STAND = { half: 2.15, front: -1.2, back: -3.2, round: 0.7 };
 const RISER = { top: 1.2, half: 1.3, front: -2.5, back: -3.0, round: 0.2 };
 /** The long low step the four cups stand on, so that the number of the saucers has room in front of them. */
@@ -93,6 +100,7 @@ AFRAME.registerComponent('ginomilao', {
     this.root = root;
     const here = this.el.object3D.position;
     root.position.set(-here.x, -here.y, -here.z);
+    this.far = -here.z;
     this.el.setObject3D('mesh', root);
 
     const base = solid(level({ ...STAND, high: TOP, top: '#fff1d8', side: '#f3d3ac' }), false);
@@ -121,7 +129,7 @@ AFRAME.registerComponent('ginomilao', {
     this.bones = each(3, () => makeBone());
     this.apples = each(3, () => makeApple());
     this.samosas = each(5, () => makeSamosa());
-    this.shoes = each(2, () => { const group = new THREE.Group(); group.add(solid(shoeParts(HERO.shoe))); return { group }; });
+    this.shoes = each(2, () => { const group = new THREE.Group(); group.add(solid(highShoeParts(HERO.shoe))); return { group }; });
 
     this.lights = Array.from({ length: 6 }, () => {
       const l = quiet(new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot(), color: '#ffe15a', transparent: true, depthWrite: false, fog: false, toneMapped: false })));
@@ -232,6 +240,9 @@ AFRAME.registerComponent('ginomilao', {
     for (const list of [this.lights, this.pools, this.stars, Object.values(this.digits), Object.values(this.words)]) for (const o of list) o.visible = false;
     this.riser.visible = this.step.visible = this.block.visible = false;
     // The things of one step slip away just before the next brings its own. (The three pairs of cups stay: the next step needs them.)
+    this.hero.legs.forEach((leg, i) => { leg.position.x = (i ? 1 : -1) * HIP.x; });
+    this.hero.trunk.position.y = LIFT;
+    this.root.position.z = this.far;
     this.stay = act === 'cups' || act === 'bye' ? 1 : 1 - during(t, long - 0.38, long + 1, 0.3);
 
     if (act === 'apples') this.actCount(t, T, at, long, this.apples, [2, 3, 4]);
@@ -338,10 +349,12 @@ AFRAME.registerComponent('ginomilao', {
       const [x, z, S] = this.cupPlace(i, i < 3 ? k : 1), cup = this.cups[i];
       const mine = hump(t, Math.max(four + 0.12, 0.7) + i * 0.13, 0.36) * 0.1;
       if (i < 3) {
-        const hop = 0.09 * hump(t, three + 0.12 + i * 0.16, 0.36);
-        this.put(this.saucers[i], x, floor + hop, z, S);
+        const hop = 0.09 * hump(t, three + 0.12 + i * 0.16, 0.36), wide = S * lerp(1, 1.08, k), tip = 0.3 * lift;
+        // At their own word the saucers tip up, so that a child sees three whole plates.
+        this.put(this.saucers[i], x, floor + hop + 0.37 * wide * Math.sin(tip), z, wide);
+        this.saucers[i].body.rotation.x = tip;
         this.saucers[i].face.group.visible = false;
-        this.put(cup, x, floor + 0.034 * S + mine + 0.13 * lift, z, S);
+        this.put(cup, x, floor + 0.034 * S + mine + 0.25 * lift, z, S);
         // The saucers are in the light; then the three cups look at the one that has none.
         const pool = this.pools[i];
         pool.visible = lift > 0.02;
@@ -353,7 +366,7 @@ AFRAME.registerComponent('ginomilao', {
         if (glad > 0.5) { gaze(cup.face, 1, 0.5); }
         this.digit(i + 1, lerp((i - 1) * 1.02, x, k), floor + 0.98, z, 0.38, 1 - ramp(t, 0.05, 0.3));
       } else if (come > 0) {
-        const up = 0.24 * ramp(t, oh, oh + 0.35) + 0.1 * glad + 0.02 * Math.sin(T * 3) * ramp(t, oh, oh + 0.35);
+        const up = 0.16 * ramp(t, oh, oh + 0.35) + 0.04 * glad + 0.02 * Math.sin(T * 3) * ramp(t, oh, oh + 0.35);
         const hop = 0.1 * glad * Math.abs(Math.sin((t - more) * 3.4)) * during(t, more, long - 1, 0.4);
         this.put(cup, lerp(3.4, x, smooth(come)), floor + 0.4 * Math.sin(Math.PI * come) * (come < 1 ? 1 : 0) + mine + up + hop, z, S * (1 + 0.1 * glad));
         const side = t < none + 0.15 ? 0 : t < none + 0.75 ? -1 : t < none + 1.35 ? 1 : 0;
@@ -367,10 +380,10 @@ AFRAME.registerComponent('ginomilao', {
         this.light(4, x, floor + 0.34 + up + hop, z - 0.3, 1.7, glad);
       }
     }
-    // 4 over the middle of the four cups; 3 on the stand in front of the middle of the three saucers.
-    this.digit(4, 0, floor + 0.93, -2.2, 0.4, pop(t, four, 0.3) * (1 + 0.12 * hump(t, four + 0.35, 0.4)));
-    this.digit(3, -0.41 * (1.6 / 2.2), TOP + 0.155, -1.6, 0.3, pop(t, three, 0.3) * (1 + 0.12 * hump(t, three + 0.4, 0.4)));
-    this.word('more', pop(t, more - 0.1) * (1 + 0.06 * hump(t, more + 0.4, 0.5)), WORD.y + 0.24);
+    // 4 over the middle of the four cups, higher than any of them; 3 close under the middle one of the three saucers.
+    this.digit(4, 0, floor + 1.09, -2.2, 0.4, pop(t, four, 0.3) * (1 + 0.12 * hump(t, four + 0.35, 0.4)));
+    this.digit(3, -0.41 * (1.6 / 2.2), TOP + 0.2, -1.6, 0.3, pop(t, three, 0.3) * (1 + 0.12 * hump(t, three + 0.4, 0.4)));
+    this.word('more', pop(t, more - 0.1) * (1 + 0.06 * hump(t, more + 0.4, 0.5)), WORD.y + 0.45);
   },
 
   actChairs(t, T, at, long) {
@@ -392,7 +405,7 @@ AFRAME.registerComponent('ginomilao', {
       this.wave(kid, i === 0 ? 0 : 1, all, T + i * 0.2);
       if (all > 0.3) look(kid.face, 'open', 'laugh');
       if (again > 0.1) { armPose(kid, 0, 0.42 + 1.9 * again, 0.1); armPose(kid, 1, 0.42 + 1.9 * again, 0.1); look(kid.face, 'happy', 'laugh'); }
-      this.digit(i + 1, x, TOP + 1.36 + 0.05 * again, z, 0.36, pop(t, land + 0.02, 0.28) * (1 + 0.3 * again));
+      this.digit(i + 1, x, TOP + 1.5 + 0.05 * again, z, 0.36, pop(t, land + 0.02, 0.28) * (1 + 0.3 * again));
     }
   },
 
@@ -449,10 +462,12 @@ AFRAME.registerComponent('ginomilao', {
         dog.group.updateMatrixWorld(true);
         V.copy(dog.mouth); dog.head.localToWorld(V); this.root.worldToLocal(V);
         const m = smooth((t - got + 0.12) / 0.14);
+        // The bone fills the mouth: no smile line above it.
+        if (m > 0.5) dog.face.smile.visible = false;
         this.put(bone, lerp(bx, V.x, m), lerp(by, V.y, m), lerp(bz, V.z, m), S * 1.02 * Math.min(1, fall * 6), a);
         bone.body.rotation.z = 0.05 * m * wag * Math.sin(T * 7.5);
       }
-      this.digit(i + 1, x, TOP + 1.25 + hop * 0.5, z, 0.36, pop(t, got, 0.28) * (1 + 0.3 * again));
+      this.digit(i + 1, x, TOP + 1.37 + hop * 0.5, z, 0.36, pop(t, got, 0.28) * (1 + 0.3 * again));
     }
   },
 
@@ -523,12 +538,18 @@ AFRAME.registerComponent('ginomilao', {
     const see = during(t, count, clear, 0.25);
     gaze(hero.face, see, -0.2 * see); hero.head.rotation.y = 0.4 * see;
 
-    /* Then the block comes up in the middle, all of it in sight above the caption, and the two bare feet get their shoes. */
-    const go = clamp01((t - clear) / 0.75), S = lerp(1.25, 1.42, smooth(go)), zb = z;
-    const BLOCK = 0.2, high = BLOCK * ramp(t, clear, clear + 0.4);
+    /* Then the block comes up in the middle, the whole stand comes nearer, and the two bare feet get their shoes. */
+    const go = clamp01((t - clear) / 0.75), S = lerp(1.25, 1.38, smooth(go)), zb = z;
+    const BLOCK = 0.25, high = BLOCK * ramp(t, clear, clear + 0.4);
     if (go <= 0) return;
     this.block.visible = true;
-    this.block.position.set(0, TOP - 0.21 + high, zb);
+    this.block.position.set(0, TOP - 0.01 - BLOCK + high, zb);
+    // It grows wide enough for two big shoes only when the cups have gone.
+    const broad = ramp(go, 0.45, 1);
+    this.block.scale.set(lerp(1, 1.8, broad), BLOCK / 0.2, lerp(1, 1.12, broad));
+    this.root.position.z = this.far + SHOE.near * ramp(t, clear, clear + 0.95);
+    const apart = ramp(go, 0.7, 1);
+    hero.trunk.position.y = LIFT + SHOE.legs * apart;
     const x = lerp(-1.12, 0, smooth(go)), walk = go < 1 ? 4 * go * (1 - go) : 0;
     const base = TOP + high * ramp(go, 0.35, 0.65) + (go < 1 ? 0.06 * Math.sin(Math.PI * clamp01((go - 0.3) / 0.45)) : 0);
     const on = [foot + 1.0, foot + 0.35];
@@ -545,16 +566,19 @@ AFRAME.registerComponent('ginomilao', {
       const leg = hero.legs[i], s = i ? 1 : -1;
       const lift = during(t, on[i] - 0.42, on[i] + 0.12, 0.2), beat = Math.max(0, Math.sin((t - stamp) * 8.4 + (i ? 0 : Math.PI))) * stamps;
       leg.rotation.x = -0.4 * lift - 0.5 * beat;
-      leg.rotation.z = s * 0.09 * toes * Math.max(0, Math.sin(T * 6 + i * 1.5));
+      leg.position.x = s * lerp(HIP.x, SHOE.hip, apart);
+      leg.rotation.z = s * (SHOE.splay * apart + 0.09 * toes * Math.max(0, Math.sin(T * 6 + i * 1.5)));
       hero.shoes[i].visible = t >= on[i];
+      hero.shoes[i].scale.setScalar(SHOE.on);
+      hero.shoes[i].rotation.z = -leg.rotation.z;
       if (t >= on[i]) return;
       const come = clamp01((t - shoes - 0.05 - (1 - i) * 0.2) / 0.6);
       if (come <= 0) return;
       // Beside its own foot, then onto it.
-      const j = smooth((t - on[i] + 0.4) / 0.4), away = s * 0.4;
-      const a = leg.rotation.x, fx = x + s * HIP.x * S, fy = base + (HIP.y - LEG * Math.cos(a)) * S, fz = zb - LEG * Math.sin(a) * S;
+      const j = smooth((t - on[i] + 0.4) / 0.4), away = s * SHOE.away;
+      const a = leg.rotation.x, fx = x + (leg.position.x + LEG * Math.sin(leg.rotation.z)) * S, fy = base + (HIP.y - LEG * Math.cos(a)) * S, fz = zb - LEG * Math.sin(a) * S;
       const wx = lerp(s * 2.6, away, smooth(come)), wy = TOP + BLOCK + (come < 1 ? 0.22 * Math.abs(Math.sin(come * Math.PI * 2)) : 0);
-      this.put(this.shoes[i], lerp(wx, fx, j), lerp(wy, fy, j) + 0.06 * Math.sin(Math.PI * j), lerp(zb + 0.1, fz, j), S, 0);
+      this.put(this.shoes[i], lerp(wx, fx, j), lerp(wy, fy, j) + 0.06 * Math.sin(Math.PI * j), lerp(zb + 0.02, fz, j), S * lerp(SHOE.beside, SHOE.on, j), s * 0.3 * (1 - j));
       this.shoes[i].group.rotation.x = a * j;
     });
     if (stamps > 0.2) { look(hero.face, 'happy', 'laugh'); hero.body.position.y = 0.02 * Math.abs(Math.sin((t - stamp) * 8.4)); armPose(hero, 0, 0.9 * stamps + 0.42, 0.1); armPose(hero, 1, 0.9 * stamps + 0.42, 0.1); }

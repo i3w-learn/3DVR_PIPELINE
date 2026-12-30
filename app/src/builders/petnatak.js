@@ -20,7 +20,7 @@
  *            fish food for the fish
  *   water    she fills the cat's dish from a jug and the cat laps
  *   clean    the fish bowl is cloudy and green; she wipes it and pours in
- *            fresh water, it is clear again and the fish leaps
+ *            fresh water, it is clear again and the fish looks out
  *   walk     outside: she walks the dog on its lead, flower beds going by
  *   gentle   she sits by the cat and strokes it slowly; its eyes close
  *   vet      the dog is poorly; the vet listens to its chest, reads the
@@ -1056,6 +1056,12 @@ function tankSet() {
     new THREE.MeshBasicMaterial({ color: '#f3fbff', transparent: true, opacity: 0.14, depthWrite: false, fog: false, toneMapped: false }),
   );
   glass.renderOrder = 4;
+  // The neck: the glass above the water, tinted enough to be seen on the pale page, so the rim sits on it.
+  const neck = new THREE.Mesh(
+    new THREE.SphereGeometry(r, 40, 8, 0, TURN, mouth, Math.acos(level / r) - mouth),
+    new THREE.MeshBasicMaterial({ color: '#a9dcf2', transparent: true, opacity: 0.32, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }),
+  );
+  neck.renderOrder = 4;
   const rim = bright(new THREE.TorusGeometry(rTop, 0.011, 8, 40), '#bfe6f7');
   rim.rotation.x = Math.PI / 2;
   rim.position.y = yTop;
@@ -1065,8 +1071,8 @@ function tankSet() {
   streak.renderOrder = 5;
   const streak2 = bright(new THREE.SphereGeometry(r + 0.002, 6, 6, Math.PI * 0.72, 0.07, 1.05, 0.4), '#ffffff', 0.6);
   streak2.renderOrder = 5;
-  for (const m of [water, surface, glass]) { m.userData.castShadow = false; m.userData.receiveShadow = false; }
-  bowl.add(water, surface, glass, rim, footRing, streak, streak2);
+  for (const m of [water, surface, glass, neck]) { m.userData.castShadow = false; m.userData.receiveShadow = false; }
+  bowl.add(water, surface, glass, neck, rim, footRing, streak, streak2);
 
   const fish = fishRig();
   fish.root.scale.setScalar(1.22);
@@ -1600,21 +1606,19 @@ AFRAME.registerComponent('petnatak', {
           earsBack: -0.08 - 0.55 * up - 0.3 * first, jaw: nib * 0.32 * Math.abs(Math.sin(T * 15)), hold: nib, nod: 0.2 * nib, glad: eaten > 0.75,
           flop: nib * 0.25 * Math.max(0, Math.sin(T * 2.2)),
         });
-        K(-1.06, 0.42, 0.5);
-        // The carrot: held up at first, then held out to the rabbit, which eats its point shorter.
-        const offer = ramp(t, 2.3, 3.1);
+        K(-1.2, 0.42, 0.5);
+        // The carrot: held up at first, then held out high over the rabbit's nose, its point at its mouth, which eats it shorter.
+        const offer = ramp(t, 2.5, 3.1);
         spot(rabbit.rig.head, 0, 0.04, 0.3, B);
         armPose(kid, 1, 0.55, 0.75, 1 - offer);
-        const dx = B.x - (-0.92), dz = B.z - 0.5, far = Math.hypot(dx, dz) || 1;
-        const reach = 0.2 * (1 - 0.42 * eaten) + 0.03;
-        armTo(kid, 1, B.x - (dx / far) * reach, B.y + 0.05, B.z - (dz / far) * reach, offer);
+        armTo(kid, 1, B.x, B.y + 0.3 - 0.2 * eaten, B.z + 0.06, offer);
         hand(kid, 1, A);
         this.carrot.visible = true;
         this.carrot.position.copy(A);
         V.copy(B).sub(A);
         if (offer < 0.5) V.set(0.15, -1, 0.1);
         this.carrot.quaternion.setFromUnitVectors(DOWN, V.normalize());
-        this.carrot.scale.set(1.15, 1.15 * (1 - 0.42 * eaten), 1.15);
+        this.carrot.scale.set(1.7, 1.7 * (1 - 0.3 * eaten), 1.7);
         kid.head.rotation.set(0.15 * offer, 0.35, 0);
         gaze(kid, 0.6, -0.5);
         blink(kid, nib > 0.5 ? 'laugh' : 'smile');
@@ -1773,8 +1777,8 @@ AFRAME.registerComponent('petnatak', {
         const cy = (h - tank.yFoot) * S;
         const wipe = during(t, 1.3, 3.7, 0.3), pouring = during(t, 4.0, 5.5, 0.3);
         const murky = 1 - 0.62 * ramp(t, 1.7, 3.6) - 0.38 * ramp(t, 4.2, 5.4);
-        const L1 = (t - 6.0) / 0.95, L2 = (t - 7.7) / 0.95;
-        fishDo({ murky, leap: L1 > 0 && L1 < 1 ? L1 : L2 > 0 && L2 < 1 ? L2 : -1, high: 0.3 });
+        // Clean again: the fish comes to the clear glass to look out, then swims round and round. It stays in its water.
+        fishDo({ murky, front: smooth(during(t, 5.5, 7.0, 0.5)) });
         twinkle(tx, cy + 0.02, tz + 0.3, 0.52, 0.44, ramp(t, 5.3, 5.9), 8);
         K(-0.5, 0.4, 0.6);
         // The cloth goes round and round on the glass.

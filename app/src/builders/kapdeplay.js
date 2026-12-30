@@ -100,6 +100,8 @@ const K = 1.2;
 const EYE = { x: 0, y: 1.25, z: 2.3 };
 /** The clothes rail: its two posts, how far back it stands, and how high its bar is. */
 const RAIL = { x0: -2.0, x1: -0.3, z: -0.42, bar: TOP + 1.02 };
+/** The clothes are what the first step is about: there the rail stands nearer (its middle, how far out, how big). It goes back as the second step begins. */
+const RAIL_NEAR = { x: -0.55, z: 0.38, k: 1.02 };
 /** Where a piece of clothing shows itself to the class: the middle of it, the most it may be tall and wide, and how it is turned to face the child. */
 const SHOW = { x: -0.585, y: 0.98, z: 0.75, high: 1.04, wide: 1.15, turn: 0.3 };
 /** The end of the stand that people come on at and go off at; they grow as they step on and dwindle as they step off. */
@@ -112,6 +114,8 @@ const DEEP = 0.82;
 const PUDDLE_AT = { x: 0.78, z: 0.5, rx: 0.52, rz: 0.2 };
 /** The string of marigolds: its two ends, how high they are, how far it sags, how far back it is. */
 const GARLAND = { x0: 0.12, x1: 1.3, y: 2.06, sag: 0.2, z: -0.2, count: 13 };
+/** How far the open umbrella leans in over the head of the one who holds it. */
+const LEAN = 0.27;
 
 /* -------------------------------------------------------------- drawing -- */
 
@@ -639,8 +643,8 @@ function diyaGroup() {
 }
 
 /** A piece of sky for one of the three boys of the last step: a tall card with a round top. */
-function skyCard(color) {
-  const w = 0.94, h = 1.36, r = w / 2;
+function skyCard(color, w = 0.94, h = 1.36) {
+  const r = w / 2;
   const shape = new THREE.Shape();
   shape.moveTo(-w / 2, 0);
   shape.lineTo(w / 2, 0);
@@ -708,10 +712,12 @@ const SHOWS = {
 /** Where each stands at the END of each step: across, and out from the middle of the stand. */
 const AWAY = [WINGS, -0.05];
 const SPOT = {
-  boy: [[0.2, 0.25], [0.45, 0.25], [1.58, 0.08], [0.45, 0.25], [0.6, 0.14], [0.45, 0.25], [0.45, 0.25], [0.45, 0.25], [0.45, 0.25], [0.45, 0.25], [0.78, 0.42], [1.42, 0.2]],
-  girl: [[1.05, 0.2], [1.58, 0.1], [0.5, 0.25], [1.58, 0.08], [1.5, 0.14], [1.58, 0.1], AWAY, AWAY, AWAY, AWAY, AWAY, AWAY],
+  boy: [[0.76, 0], [0.38, 0.5], [1.58, 0.08], [0.45, 0.25], [0.6, 0.14], [0.45, 0.25], [0.45, 0.25], [0.45, 0.25], [0.45, 0.25], [0.45, 0.25], [0.78, 0.42], [1.24, 0.2]],
+  girl: [[1.52, 0], [1.58, 0.1], [0.5, 0.25], [1.58, 0.08], [1.5, 0.14], [1.58, 0.1], AWAY, AWAY, AWAY, AWAY, AWAY, AWAY],
   mother: [AWAY, AWAY, AWAY, AWAY, [1.05, -0.02], AWAY, AWAY, AWAY, AWAY, AWAY, AWAY, AWAY],
 };
+/** Who is drawn bigger than life in a step, so that what they have on is seen: the boy in his T-shirt. */
+const CLOSE = { boy2: 1.2 };
 /** Between which seconds of a step each walks to their place, where that is not at its start. */
 const MOVES = { boy5: [4.1, 4.9], girl5: [4.2, 5.0], mother5: [0, 1.7], mother6: [0, 1.8], girl7: [0, 1.6], boy11: [4.2, 4.9] };
 /** Which way round each goes when two change places. */
@@ -773,7 +779,7 @@ function shiver(f, k, now, shake = 1) {
 }
 const handsOnHead = (f, k) => SIDES.forEach((s, i) => { bend(f.arm[i], 0.25, s * 2.3, k); bend(f.fore[i], 0, s * 1.6, k); });
 /** One hand held out before them with a stick in it, upright. */
-const carrying = (f, i, k, now = 0) => { bend(f.arm[i], -0.62 + 0.04 * Math.sin(now * 2.1), SIDES[i] * 0.12, k); bend(f.fore[i], -0.95, 0, k); };
+const carrying = (f, i, k, now = 0) => { bend(f.arm[i], -0.62 + 0.04 * Math.sin(now * 2.1), SIDES[i] * 0.62, k); bend(f.fore[i], -0.95, 0, k); };
 /** A child's arms round somebody. */
 const hugging = (f, k) => SIDES.forEach((s, i) => { bend(f.arm[i], -1.25, -s * 0.25, k); bend(f.fore[i], -0.5, -s * 0.5, k); });
 /** Legs and arms swinging as on a walk; `phase` counts the steps. */
@@ -797,7 +803,7 @@ function between(a, b, k, lift = 0) {
 /* ------------------------------------------------------------- the play -- */
 
 const SNOW = 46, RAIN = 64, DRIPS = 6, SPLASH = 8;
-const dummy = new THREE.Object3D(), point = new THREE.Vector3(), tint = new THREE.Color(), other = new THREE.Color();
+const OUT = new THREE.Vector3(0, 0, 1), dummy = new THREE.Object3D(), point = new THREE.Vector3(), turned = new THREE.Quaternion(), upright = new THREE.Quaternion(), leaning = new THREE.Quaternion(), tint = new THREE.Color(), other = new THREE.Color();
 
 AFRAME.registerComponent('kapdeplay', {
   init() {
@@ -881,6 +887,15 @@ AFRAME.registerComponent('kapdeplay', {
       return mesh;
     });
 
+    // The two posts it hangs from, in the wood of the rail.
+    this.posts = [GARLAND.x0, GARLAND.x1].map((x) => {
+      const high = GARLAND.y + 0.05 - TOP;
+      const post = made([rod([0, 0, 0], [0, high, 0], 0.024, WOOD, 10), ball(0.044, 0, high + 0.03, 0, WOOD_DEEP, {}, 12, 8), drum(0.09, 0.1, 0.035, 0, 0.018, 0, WOOD_DEEP, {}, 16)]);
+      post.position.set(x, TOP, GARLAND.z - 0.07);
+      root.add(post);
+      return post;
+    });
+
     // The school bell, in the girl's hand: its handle is where she holds it, its mouth hangs down.
     this.bell = new THREE.Group();
     this.bell.add(made([
@@ -929,7 +944,8 @@ AFRAME.registerComponent('kapdeplay', {
 
     // The three bits of sky of the last step, each with its own weather on it.
     this.skies = SKIES.map((color, i) => {
-      const card = skyCard(color);
+      // The rainy one is wider and taller: its umbrella would hide a small one.
+      const card = i === 2 ? skyCard(color, 1.16, 1.66) : skyCard(color);
       const things = [];
       if (i === 0) {
         const sun = sunGroup(0.15);
@@ -945,6 +961,12 @@ AFRAME.registerComponent('kapdeplay', {
           thing.userData.fast = i === 1 ? 0.1 + 0.05 * whim(n) : 0.42 + 0.1 * whim(n);
           card.add(thing);
           things.push(thing);
+        }
+        if (i === 2) {
+          const cloud = cloudGroup();
+          cloud.scale.setScalar(0.52);
+          cloud.position.set(-0.02, 1.39, 0.03);
+          card.add(cloud);
         }
         if (i === 1) {
           const flake = laid(flakeParts());
@@ -1008,22 +1030,27 @@ AFRAME.registerComponent('kapdeplay', {
     switch (step) {
       case 1: {
         const k = ramp(t, 0.5, 1.1);
-        waving(boy, 0, k, now);
-        waving(girl, 0, k, now + 0.4);
+        // With the hand away from the rail: the clothes are not to be covered.
+        waving(boy, 1, k, now);
+        // His forearm stays up straight, clear of his sister's face.
+        bend(boy.fore[1], 0, 1.15 + 0.3 * Math.sin(now * 8), k);
+        waving(girl, 1, k, now + 0.4);
         boy.lift += 0.06 * bump(t, 5.4, 0.45);
         girl.lift += 0.06 * bump(t, 5.65, 0.45);
         look(boy, 'open', 'laugh');
         break;
       }
       case 2: {
-        // They turn to one another and kick the ball to and fro.
-        const k = ramp(t, 3.3, 3.9);
-        boy.turn = lerp(boy.turn, 0.6, k);
-        girl.turn = lerp(girl.turn, -0.7, k);
+        // They kick the ball to and fro. He stays facing the child, so the front of
+        // the T-shirt is always seen, and kicks sideways; only his head turns to her.
+        const k = ramp(t, 3.9, 4.4);
+        boy.turn += 0.12 * k;
+        boy.head.rotation.y += 0.3 * k;
+        girl.turn = lerp(girl.turn, -0.7, ramp(t, 3.3, 3.9));
         const T0 = 4.0, GAP = 0.65;
         if (t > T0 - 0.3) {
           const mine = ((t - T0 + GAP) % (2 * GAP)) - GAP, hers = ((t - T0 + 2 * GAP) % (2 * GAP)) - GAP;
-          boy.leg[1].rotation.x = -1.05 * Math.max(0, 1 - Math.abs(mine) / 0.2);
+          boy.leg[1].rotation.z = 0.75 * Math.max(0, 1 - Math.abs(mine) / 0.2);
           if (t > T0 + GAP - 0.3) girl.leg[0].rotation.x = -1.05 * Math.max(0, 1 - Math.abs(hers) / 0.2);
           SIDES.forEach((s, i) => { bend(boy.arm[i], 0, s * 0.6, 0.6); bend(girl.arm[i], 0, s * 0.6, 0.6 * ramp(t, T0, T0 + 0.5)); });
         }
@@ -1170,11 +1197,11 @@ AFRAME.registerComponent('kapdeplay', {
         boy.grow = lerp(1, 0.85, ramp(t, 0.1, 1.1));
         boyS.grow = 0.85 * popUp(t - 0.5);
         boyW.grow = 0.85 * popUp(t - 0.8);
-        [[boyS, -0.62], [boyW, 0.4]].forEach(([f, x]) => { f.x = x; f.z = 0.2; f.turn = Math.atan2(EYE.x - x, EYE.z - 0.2); });
+        [[boyS, -0.58], [boyW, 0.4]].forEach(([f, x]) => { f.x = x; f.z = 0.2; f.turn = Math.atan2(EYE.x - x, EYE.z - 0.2); });
         carrying(boy, 1, 1, now);
         waving(boy, 0, ramp(t, 1.8, 2.3), now);
         waving(boyS, 0, ramp(t, 1.9, 2.4), now + 0.3);
-        waving(boyW, 1, ramp(t, 2.0, 2.5), now + 0.6);
+        waving(boyW, 0, ramp(t, 2.0, 2.5), now + 0.6);
         const hop = 0.08 * (bump(t, 4.2, 0.5) + bump(t, 6.4, 0.5));
         for (const f of [boy, boyS, boyW]) { f.lift += hop; look(f, 'open', 'laugh', f === boyW); }
         break;
@@ -1206,8 +1233,14 @@ AFRAME.registerComponent('kapdeplay', {
       if (f.kind === 'mother') f.lift += 0.012 * Math.abs(Math.sin(t * 8)) * going;
       else stepping(f, t * 10, Math.min(1, going * 1.5));
     }
-    f.grow = smooth((WINGS - f.x) / 0.6);
+    f.grow = smooth((WINGS - f.x) / 0.6) * lerp(CLOSE[f.name + (step - 1)] ?? 1, CLOSE[f.name + step] ?? 1, e);
     f.away = f.grow < 0.02;
+  },
+
+  /** Where the rail itself is: its middle, how far out it stands, and how big it is. */
+  railAt(step, t) {
+    const k = step === 1 ? 1 : step === 2 ? 1 - ramp(t, 0, 0.8) : 0;
+    return { x: lerp((RAIL.x0 + RAIL.x1) / 2, RAIL_NEAR.x, k), z: lerp(RAIL.z, RAIL_NEAR.z, k), k: lerp(1, RAIL_NEAR.k, k) };
   },
 
   /** Where a piece of clothing hangs on the rail; nothing, when the rail has not got it out. */
@@ -1222,10 +1255,11 @@ AFRAME.registerComponent('kapdeplay', {
       if (step === 12) k = 1 - ramp(t, 0, 0.5);
     }
     if (k < 0.01) return null;
-    const s = one.railScale * k, rz = 0.045 * Math.sin(now * 1.3 + one.slot * 1.7);
+    const near = this.railAt(step, t), mid = (RAIL.x0 + RAIL.x1) / 2;
+    const s = one.railScale * k * near.k, rz = 0.045 * Math.sin(now * 1.3 + one.slot * 1.7);
     // On the first step they hop along the rail one after another.
     const hop = step === 1 ? 0.08 * bump(t, 1.5 + 0.45 * one.slot, 0.5) : 0;
-    return { x: one.railX + Math.sin(rz) * one.hook * s, y: RAIL.bar - one.hook * s + hop, z: RAIL.z + 0.05 + 0.014 * one.slot, s, ry: 0, rz, rail: true };
+    return { x: near.x + (one.railX - mid) * near.k + Math.sin(rz) * one.hook * s, y: TOP + (RAIL.bar - TOP) * near.k - one.hook * s + hop, z: near.z + 0.05 + 0.014 * one.slot, s, ry: 0, rz, rail: true };
   },
 
   /** Each piece of clothing: on the rail, showing itself, on its way, or worn (and then it is the wearer's own that is seen). */
@@ -1262,7 +1296,9 @@ AFRAME.registerComponent('kapdeplay', {
     }
     const railOut = step === 12 ? 1 - ramp(t, 0, 0.6) : 1;
     this.rail.visible = railOut > 0.01;
-    this.rail.scale.setScalar(Math.max(0.001, railOut));
+    const near = this.railAt(step, t);
+    this.rail.position.set(near.x, TOP, near.z);
+    this.rail.scale.setScalar(Math.max(0.001, railOut * near.k));
   },
 
   /** The small things the lines bring: the ball, the lamps and the marigolds, the bell, the glass, the umbrella. */
@@ -1274,10 +1310,10 @@ AFRAME.registerComponent('kapdeplay', {
     const kicks = step === 2 ? popUp(t - 3.35) : 0;
     size(this.ball, kicks);
     if (kicks > 0.01) {
-      const T0 = 4.0, GAP = 0.65, his = boy.x + 0.3, hers = girl.x - 0.3;
+      const T0 = 4.0, GAP = 0.65, his = boy.x + 0.34, hers = girl.x - 0.3;
       const u = (t - T0) / GAP, n = Math.floor(u), part = u - n;
       const x = u < 0 ? his : n % 2 ? lerp(hers, his, part) : lerp(his, hers, part);
-      this.ball.position.set(x, TOP + 0.13 * kicks + (u < 0 ? 0 : 0.22 * Math.sin(Math.PI * part)), 0.36);
+      this.ball.position.set(x, TOP + 0.13 * kicks + (u < 0 ? 0 : 0.22 * Math.sin(Math.PI * part)), lerp(boy.z + 0.08, girl.z + 0.26, (x - his) / (hers - his)));
       this.ball.rotation.set(0.4, 0, -x / 0.13);
     }
 
@@ -1287,6 +1323,8 @@ AFRAME.registerComponent('kapdeplay', {
     size(this.diya, 0.85 * festive * (step === 4 ? popUp(t - 3.5) : 1));
     flicker(this.diya, 0);
     this.lamps.forEach((lamp, i) => { size(lamp, 1.3 * festive * (step === 4 ? popUp(t - 4.4 - 0.3 * i) : 1)); flicker(lamp, i + 1); });
+    const posted = festive * (step === 4 ? ramp(t, 2.9, 3.4) : 1);
+    for (const post of this.posts) { post.visible = posted > 0.01; post.scale.set(1, Math.max(0.01, posted), 1); }
     this.marigolds.forEach((flower, i) => size(flower, festive * (step === 4 ? popUp(t - 3.4 - 0.07 * i, 0.3) : 1)));
 
     // The bell: it swings as she rings it.
@@ -1312,9 +1350,15 @@ AFRAME.registerComponent('kapdeplay', {
     const { brolly, held } = this;
     const given = step === 11 ? ramp(t, 2.7, 3.2) : step === 12 ? 1 : 0;
     const railK = step < 7 ? 0 : step === 7 ? ramp(t, 0.3, 0.8) : 1;
+    setUmbrella(held, given < 1 ? 0 : step === 12 ? 1 : popUp(t - 3.3, 0.4));
+    // However his arm is held, the stick stands up beside his face; as it opens it leans in over his head.
+    leaning.setFromAxisAngle(OUT, LEAN * smooth((held.open - 0.3) / 0.7));
+    held.group.parent.getWorldQuaternion(turned).invert();
+    this.root.getWorldQuaternion(upright);
+    held.group.quaternion.copy(turned.multiply(upright)).multiply(leaning);
+    held.group.updateMatrixWorld(true);
     held.group.visible = given >= 1;
     brolly.group.visible = given < 1 && railK > 0.01;
-    if (held.group.visible) setUmbrella(held, step === 12 ? 1 : popUp(t - 3.3, 0.4));
     if (brolly.group.visible) {
       // It hangs by its crook, point down, and turns the right way up on its way to him.
       const hung = { x: RAIL.x1 - 0.16, y: RAIL.bar - 0.11 * K, z: RAIL.z + 0.06 };
@@ -1381,7 +1425,8 @@ AFRAME.registerComponent('kapdeplay', {
       for (let i = 0; i < RAIN; i += 1) {
         const [x, z] = where(i + 200), fast = 2.2 + 0.7 * whim(i + 240);
         const y = HIGH - ((whim(i + 250) * FALL + fast * now) % FALL);
-        const dry = open > 0.5 && y < roof && (x - point.x) ** 2 + (z - point.z) ** 2 < reach * reach;
+        // Nor does any fall between him and the child: on a face a drop is a tear.
+        const dry = open > 0.5 && ((y < roof && (x - point.x) ** 2 + (z - point.z) ** 2 < reach * reach) || (z > this.boy.z && Math.abs(x - this.boy.x) < 0.42));
         dummy.position.set(x, y, z);
         dummy.scale.setScalar(!dry && whim(i + 290) < raining ? 0.085 + 0.03 * whim(i + 7) : 0.0001);
         dummy.updateMatrix();
@@ -1391,7 +1436,7 @@ AFRAME.registerComponent('kapdeplay', {
       for (let i = 0; i < DRIPS; i += 1) {
         const a = 0.35 + (i / (DRIPS - 1)) * (Math.PI - 0.7), life = (now * 1.2 + i * 0.37) % 1;
         dummy.position.set(point.x + Math.cos(a) * reach, point.y - 0.02 - 0.85 * life * life, point.z + Math.sin(a) * reach);
-        dummy.scale.setScalar(open > 0.9 ? 0.07 * Math.min(1, life * 6) : 0.0001);
+        dummy.scale.setScalar(open > 0.9 && Math.abs(dummy.position.x - this.boy.x) > 0.36 ? 0.07 * Math.min(1, life * 6) : 0.0001);
         dummy.updateMatrix();
         this.rain.setMatrixAt(RAIN + i, dummy.matrix);
       }
@@ -1413,7 +1458,7 @@ AFRAME.registerComponent('kapdeplay', {
       const up = step === 12 ? ramp(t, 0.5 + 0.25 * i, 1.2 + 0.25 * i) : 0;
       card.visible = up > 0.01;
       if (!card.visible) return;
-      const f = three[i], x = i === 2 ? SPOT.boy[11][0] : f.x;
+      const f = three[i], x = i === 2 ? 1.52 : f.x;
       card.position.set(x, TOP + 0.005, -0.42);
       card.scale.set(1, Math.max(0.01, up), 1);
       if (card.userData.sun) { card.userData.sun.userData.rays.rotation.z = now * 0.4; card.userData.sun.position.y = 1.13 + 0.015 * Math.sin(now * 1.5); }
@@ -1421,6 +1466,11 @@ AFRAME.registerComponent('kapdeplay', {
       for (const thing of card.userData.things) {
         const down = (thing.userData.y + thing.userData.fast * now) % 1;
         // The card's top is round: what falls keeps inside it.
+        if (i === 2) {
+          // The rain falls from the cloud, down both sides of him.
+          thing.position.set(thing.userData.x * 1.4, 1.3 - 1.24 * down, 0.02);
+          continue;
+        }
         const y = 1.3 - 1.24 * down, half = (y > 0.89 ? Math.sqrt(Math.max(0, 0.47 * 0.47 - (y - 0.89) ** 2)) : 0.47) - 0.08;
         thing.visible = half > 0.05;
         thing.position.set(Math.max(-half, Math.min(half, thing.userData.x)), y, 0.02);

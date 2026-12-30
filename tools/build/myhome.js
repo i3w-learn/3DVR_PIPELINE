@@ -169,7 +169,7 @@ props.push(
   { model: 'realsofa', position: inSet('living', 0, 0, SOFA_Z), contact: false, _comment: 'The brown sofa.' },
   { model: 'realrug', position: inSet('living', 0, 0.012, 2.5), rotation: '0 90 0', scale: '1.2 1 1.5', contact: false, castShadow: false, _comment: 'A rug in front of it.' },
   { model: 'realpottedplant', position: inSet('living', -2.05, 0, 0.5), scale: '0.9 0.9 0.9', _comment: 'A plant under the window.' },
-  { model: 'realteddy', position: inSet('bedroom', 0.84, 0.585, 0.54), rotation: '0 -14 0', scale: '1.05 1.05 1.05', contact: false, _comment: 'Her teddy, sitting on the blanket at the foot of the bed.' },
+  { model: 'realteddy', position: inSet('bedroom', 0.98, 0.585, 0.62), rotation: '0 -14 0', scale: '1.05 1.05 1.05', contact: false, _comment: 'Her teddy, sitting on the blanket at the foot of the bed.' },
 );
 
 const stage = {
@@ -220,7 +220,8 @@ const family = [
 const PLAN = [
   { place: 'house', line: ['eng-lkg-myself', 5], show: named('Home') },
   { place: 'kitchen', line: ['gk-lkg-kitchen-things', 2], show: named('Kitchen') },
-  { place: 'bedroom', line: ['eng-nur-feelings', 7], show: named('Bedroom') },
+  // Its own length: the lesson this line comes from has a game after the line now, and a longer step.
+  { place: 'bedroom', line: ['eng-nur-feelings', 7], lasts: 8500, show: named('Bedroom') },
   { place: 'bathroom', line: ['evs-nur-good-habits', 4], show: named('Bathroom') },
   { place: 'living', line: ['evs-nur-my-family', 8], show: [...named('Living'), 'baby'] },
   { place: 'living', at: FAMILY_STAND, line: ['evs-nur-my-family', 9], show: [...named('Living'), 'baby', ...family.map((o) => o.id)] },
@@ -231,7 +232,7 @@ const steps = [];
 for (const [i, part] of PLAN.entries()) {
   const { script, duration } = await lineOf(...part.line);
   steps.push({
-    duration: duration + 1000,
+    duration: (part.lasts ?? duration) + 1000,
     script,
     audio: `${LESSON}-s${String(i + 1).padStart(2, '0')}.mp3`,
     show: part.show,

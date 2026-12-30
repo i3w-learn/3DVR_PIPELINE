@@ -34,6 +34,18 @@ AFRAME.registerComponent('viewer-rig', {
      * 1.2 is a seated child, not A-Frame's 1.6 m adult default.
      */
     eyeHeight: { type: 'number', default: 1.2 },
+    /**
+     * How much further back the child sits in a headset, in metres.
+     *
+     * A lesson is laid out on the flat screen, which shows 111 degrees from
+     * side to side. The lens of a headset shows 96. So a word that stands at
+     * the edge of the screen is cut in half by the lens, and a child would
+     * have to turn the head away from the lesson to read it. A lesson that is
+     * that wide asks for a seat a little further back (core/headset-seat.js),
+     * and then all of it is inside the lens. Zero, the default, changes
+     * nothing, and a flat screen never uses it.
+     */
+    back: { type: 'number', default: 0 },
   },
 
   init() {
@@ -53,8 +65,26 @@ AFRAME.registerComponent('viewer-rig', {
     // a headset the rig is also shifted to keep the head on this spot after
     // a turn (see faceLesson).
     this.spot = { x: this.el.object3D.position.x, z: this.el.object3D.position.z };
+    // How much of `back` the rig's position holds at this moment.
+    this.seated = 0;
 
     this.applyHeight();
+  },
+
+  update() {
+    // The lesson changed and asks for another seat.
+    if (this.seated !== undefined) this.reseat();
+  },
+
+  /**
+   * Move the rig to the seat this moment asks for: `back` in a headset, none
+   * on a screen. Along the world's z, because a lesson is laid out ahead of
+   * its spot along that line whichever way the rig has been turned.
+   */
+  reseat() {
+    const want = this.immersive() ? this.data.back : 0;
+    if (want !== this.seated) this.el.object3D.position.z += want - this.seated;
+    this.seated = want;
   },
 
   remove() {
@@ -94,6 +124,7 @@ AFRAME.registerComponent('viewer-rig', {
   applyHeight() {
     const rig = this.el.object3D;
     rig.position.y = this.immersive() ? 0 : this.data.eyeHeight;
+    this.reseat();
     // Out of the headset the world is never turned: the screen's own camera
     // controls do the looking.
     if (!this.immersive() && rig.rotation.y !== 0) {
@@ -140,7 +171,7 @@ AFRAME.registerComponent('viewer-rig', {
     rig.rotation.y = turn;
     const c = Math.cos(turn), s = Math.sin(turn);
     rig.position.x = this.spot.x - (c * head.x + s * head.z);
-    rig.position.z = this.spot.z - (-s * head.x + c * head.z);
+    rig.position.z = this.spot.z + this.seated - (-s * head.x + c * head.z);
     console.log(`headset ✓ turned the world ${THREE.MathUtils.radToDeg(-worldYaw).toFixed(0)}° so the lesson is in front`);
   },
 
@@ -155,10 +186,11 @@ AFRAME.registerComponent('viewer-rig', {
    */
   moveTo(x, y, z) {
     this.spot = { x, z };
+    this.seated = this.immersive() ? this.data.back : 0;
     this.el.object3D.position.set(
       x,
       this.immersive() ? 0 : (y ?? this.data.eyeHeight),
-      z
+      z + this.seated
     );
   },
 });

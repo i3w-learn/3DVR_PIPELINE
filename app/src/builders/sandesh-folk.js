@@ -302,6 +302,7 @@ export function person(spec) {
     shoulder.position.set(s * (SW + ar * 0.35), T - ar * 1.05, 0);
     const upper = [pill(ar * 1.12, Math.max(0.01, a - ar * 1.6), 0, -a / 2, 0, sleeve)];
     if (dress === 'frock') upper.push(ball(ar * 1.75, 0, -ar * 0.5, 0, top, { sy: 0.8 }));
+    if (dress === 'saree') upper.push(ball(ar * 1.55, s * -ar * 0.35, -ar * 0.15, 0, sleeve)); // closes the shoulder when the arm hangs away from the body
     shoulder.add(made(upper, paint));
     const elbow = new THREE.Group();
     elbow.position.set(0, -a, 0);

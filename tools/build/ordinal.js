@@ -111,7 +111,7 @@ const PLACES = [['FIRST', 'पहला'], ['SECOND', 'दूसरा'], ['THIR
 
 /** Where a word stands (one far to the side is thin, or its edge is seen as a second word): high in the middle, its Hindi under it. In step 9 five smaller ones stand in a row, each over its own block. */
 const HIGH = { y: 3.1, z: -2.9, tall: 0.34, deep: 0.05, card: 0.5, under: 0.37 };
-const ROW = { y: 3.24, z: -2.9, tall: 0.205, deep: 0.014, card: 0.4, under: 0.27 };
+const ROW = { y: 3.24, z: -2.9, tall: 0.205, deep: 0.014, card: 0.57, under: 0.285 };
 const SIDES = { ...HIGH, y: 3.17, tall: 0.31, under: 0.3 };
 
 const objects = [], words = [];

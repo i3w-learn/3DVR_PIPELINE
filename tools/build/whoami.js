@@ -278,13 +278,39 @@ const font = await loadFont();
 const tables = await loadTables();
 
 /**
- * One way of writing a name, everywhere: how tall its letters and its Hindi
- * card are, the room between head, card and word, how thick the letters are
+ * One way of writing a name, everywhere: how tall its letters are and how
+ * tall the Hindi is at the least, as it is seen (0.33 m at this distance is
+ * over a twentieth of what a headset shows), the room between head, card and word, how thick the letters are
  * (thin: a thick letter seen a little from the side is a smear), and the
  * widest the word may be.
  */
-const NAME = { tall: 0.26, card: 0.22, gap: 0.06, widest: 2.05, depth: 0.035 };
+const NAME = { tall: 0.26, ink: 0.33, gap: 0.06, widest: 2.05, depth: 0.035 };
 const wideAt = (word, tall) => tall / letterHeight(font, word, Infinity, 1);
+/**
+ * How far each Hindi word reaches over (`up`) and under (`down`) the middle
+ * of its glyph, and how `wide` it is, for each metre of the glyph's height:
+ * measured from the font in the browser, as app/src/builders/glyph.js draws
+ * it. The card is cut to the word with these, so a word can be big without a
+ * card twice as tall.
+ */
+const INK = {
+  'मैं कौन हूँ?': { up: 0.471, down: 0.347, wide: 2.445 },
+  'डॉक्टर': { up: 0.454, down: 0.132, wide: 1.514 },
+  'शिक्षिका': { up: 0.471, down: 0.181, wide: 1.966 },
+  'पुलिस': { up: 0.471, down: 0.303, wide: 1.46 },
+  'किसान': { up: 0.458, down: 0.13, wide: 1.635 },
+  'दमकलकर्मी': { up: 0.471, down: 0.167, wide: 2.82 },
+  'डाकिया': { up: 0.433, down: 0.114, wide: 1.64 },
+  'धन्यवाद': { up: 0.296, down: 0.167, wide: 1.859 },
+};
+/** The least a Hindi glyph is tall, and the card's edge over and under the word, and at its ends. */
+const HINDI = { least: 0.46, edge: 0.05, ends: 0.11 };
+/** The Hindi of a name: how tall its glyph is so that the word is `ink` tall, and the size of its card. */
+function hindiCard(hindi, ink) {
+  const { up, down, wide } = INK[hindi];
+  const glyph = round(Math.max(HINDI.least, ink / (up + down)));
+  return { glyph, high: round((up + down) * glyph + 2 * HINDI.edge), wide: round(wide * glyph + 2 * HINDI.ends), rise: round(HINDI.edge + (down - 0.5) * glyph) };
+}
 /** A question mark is this wide for each metre it is tall, and stands this much taller than a capital. */
 const QUERY = { wide: 0.6, tall: 1.12 };
 
@@ -298,7 +324,7 @@ const QUERY = { wide: 0.6, tall: 1.12 };
  *
  * `from` is the second it comes (0: with the step).
  */
-function sign(key, word, hindi, color, x, foot, z, { tall = NAME.tall, card = NAME.card, widest = NAME.widest, from = 0, mark = {} } = {}) {
+function sign(key, word, hindi, color, x, foot, z, { tall = NAME.tall, ink: least = NAME.ink, widest = NAME.widest, from = 0, mark = {} } = {}) {
   const asks = word.endsWith('?');
   const words = (asks ? word.slice(0, -1) : word).split(' ');
   const GAP = 0.5;
@@ -306,8 +332,9 @@ function sign(key, word, hindi, color, x, foot, z, { tall = NAME.tall, card = NA
   const { ink = color, grow = 1, bob = 0 } = mark;
   const query = { tall: QUERY.tall * grow, wide: QUERY.wide * QUERY.tall * grow, gap: 0.16 * grow };
   const perMetre = words.reduce((sum, text) => sum + wideAt(text, 1), 0) + GAP * (words.length - 1) + (asks ? query.gap + query.wide : 0);
+  const card = hindiCard(hindi, least);
   const height = Math.min(tall, Math.floor((widest / perMetre) * 100) / 100);
-  const base = round(foot + card + NAME.gap);
+  const base = round(foot + card.high + NAME.gap);
   let left = -(perMetre * height) / 2;
   const letters = words.map((text, i) => {
     const width = wideAt(text, height);
@@ -329,14 +356,20 @@ function sign(key, word, hindi, color, x, foot, z, { tall = NAME.tall, card = NA
       ...(from ? { perform: { exact: true, path: [...comes(where, from), stays(where)] } } : {}),
     });
   }
-  const under = [x, foot, z];
+  // The card, and the word on it.
+  const back = [x, foot, z], front = [x, round(foot + card.rise), round(z + 0.012)];
+  const coming = (where) => (from ? { perform: { exact: true, path: [...comes(where, from + 0.25), stays(where)] } } : { arrive: 'pop' });
   return [
     ...letters,
     {
+      id: `card${key}`, build: 'glyph', contact: false, castShadow: false,
+      params: { char: ' ', height: card.high, width: card.wide, card: '#ffefb5' },
+      position: at(...back), ...coming(back),
+    },
+    {
       id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-      params: { char: hindi, height: card, card: '#ffefb5' },
-      position: at(...under),
-      ...(from ? { perform: { exact: true, path: [...comes(under, from + 0.25), stays(under)] } } : { arrive: 'pop' }),
+      params: { char: hindi, height: card.glyph, bare: true },
+      position: at(...front), ...coming(front),
     },
   ];
 }
@@ -386,7 +419,9 @@ const laid = (who) => PEOPLE[who].tools.map(([kind, tall, along, back], i) => to
 
 /** When the colours begin to rise up the shape, when the name comes, and when the helper hops. */
 const KNOWN = { reveal: 0.35, name: 0.95, hop: 1.15 };
-const nameOver = (who) => sign(cap(who), PEOPLE[who].word, PEOPLE[who].hindi, PEOPLE[who].ink, HERE[0], round(G + tallOf(who) + NAME.gap), HERE[2], { from: KNOWN.name });
+/** Those who wave at the end of their answer raise a hand this far over their own head: their name stands clear of it. */
+const WAVES = { doctor: 0.35, police: 0.28 };
+const nameOver = (who) => sign(cap(who), PEOPLE[who].word, PEOPLE[who].hindi, PEOPLE[who].ink, HERE[0], round(G + tallOf(who) + (WAVES[who] ?? NAME.gap)), HERE[2], { from: KNOWN.name });
 
 /* ---------------------------------------------------------- the answers -- */
 
@@ -610,7 +645,7 @@ function firefighter() {
 /** The postman. A girl comes to him, and he hands her a letter. */
 function postman() {
   const who = 'postman';
-  const PAPER = '#fffdf2', STAMP = '#e0352b';
+  const PAPER = '#fffdf2', STAMP = '#e0352b', EDGE = '#3f74c9';
   /** He turns this far to her: his face is still towards us. */
   const gives = 58;
   const hand = handOf(who, 'give', 'right', HERE, gives);
@@ -618,10 +653,14 @@ function postman() {
   const meets = [round(hand[0] + 0.66), G, round(hand[2] - 0.12)];
   const from = [round(meets[0] + 1.15), G, round(meets[2] - 0.25)];
   const out = 1.5, there = 3.1, given = 4.7;
-  /** The letter: a white envelope with a red stamp. In his hand, held out; then across to her, held in front of her. */
+  /** Her jumps for joy once she has it. */
+  const joy = { from: round(given + 0.4), times: 4, high: 0.2 };
+  /** The letter: a white envelope with a red stamp and a blue edge (white alone is lost on the pale page). In his hand, held out; then across to her, held in front of her. */
   const letter = { wide: 0.3, high: 0.2 };
   const held = [round(hand[0] + 0.04), round(hand[1] - 0.03), round(hand[2] + 0.05)];
-  const hers = [round(meets[0] - 0.2), round(G + 0.6), round(meets[2] + 0.17)];
+  // Her right hand, in her own metres (read off the figure), as a place on the page: she has the letter by its lower corner, clear of her face.
+  const c = Math.cos(radians(girl.yaw)), s = Math.sin(radians(girl.yaw)), palm = [-0.35, 0.52, 0.075];
+  const hers = [round(meets[0] + palm[0] * c + palm[2] * s - 0.1), round(G + palm[1] - 0.04), round(meets[2] - palm[0] * s + palm[2] * c)];
   const carried = (id, color, [dx, dy, dz], w, h, d) => {
     const a = [round(held[0] + dx), round(held[1] + dy), round(held[2] + dz)];
     const b = [round(hers[0] + dx), round(hers[1] + dy), round(hers[2] + dz)];
@@ -635,6 +674,8 @@ function postman() {
           { t: 2.8, at: a, yaw: 0, size: 1, stop: true },
           { t: round(given - 0.9), at: a, yaw: 0, size: 1, stop: true },
           { t: given, at: b, yaw: 0, size: 1, stop: true },
+          // It is in her hand: when she jumps, it jumps.
+          ...jumps(b, joy.from, joy.times, 0, joy.high),
           { t: 40, at: b, yaw: 0, size: 1, stop: true },
         ],
       },
@@ -644,9 +685,10 @@ function postman() {
     mover('letterChild', girl.model, girl.tall, [
       ...comes(from, out - 0.4, { yaw: girl.yaw }),
       ...hopping(from, meets, out, 3, round((there - out) / 3), girl.yaw, 0.12),
-      ...jumps(meets, given + 0.4, 4, girl.yaw, 0.2),
+      ...jumps(meets, joy.from, joy.times, girl.yaw, joy.high),
       stays(meets, { yaw: girl.yaw }),
     ]),
+    carried('letterEdge', EDGE, [0, -0.014, -0.004], letter.wide + 0.028, letter.high + 0.028, 0.012),
     carried('letter', PAPER, [0, 0, 0], letter.wide, letter.high, 0.012),
     carried('letterStamp', STAMP, [0.09, 0.115, 0.004], 0.06, 0.066, 0.012),
     helper(who, who, HERE, [[0, 10], [2.4, gives], [round(given + 2.2), 20]], [
@@ -686,7 +728,7 @@ const THANKS = {
  * and then all together.
  */
 const ROW = { away: 3.6, spread: 13.4, first: 1.2, each: 0.6, long: 1.6, all: 5.6 };
-const TITLE = { foot: round(HEADS + 0.12), z: round(EYE.z - ROW.away), tall: 0.4, card: 0.3, widest: 3.4 };
+const TITLE = { foot: round(HEADS + 0.24), z: round(EYE.z - ROW.away), tall: 0.4, ink: 0.37, widest: 3.4 };
 const places = ORDER.map((who, i) => {
   const angle = (i - (ORDER.length - 1) / 2) * ROW.spread;
   const spot = (away) => [round(EYE.x + away * Math.sin(radians(angle))), G, round(EYE.z - away * Math.cos(radians(angle)))];
@@ -704,7 +746,13 @@ const together = places.map(({ who, angle, stood }, i) => {
 /** In "hello" the row is six plain shapes. */
 const rowInk = shade('rowInk', together.map((one) => one.id));
 /** In "thank you" each has one tool at their feet. */
-const rowTools = places.map(({ who, front }) => tool(`row${cap(who)}Tool`, ...PEOPLE[who].own, front));
+/** The bags of the two at the ends are wide: each stands beside its owner's feet, on the outer side, and not before them. */
+const BESIDE = { away: ROW.away - 0.05, turn: 6.6 };
+const beside = (angle) => {
+  const turn = radians(angle + Math.sign(angle) * BESIDE.turn);
+  return [round(EYE.x + BESIDE.away * Math.sin(turn)), G, round(EYE.z - BESIDE.away * Math.cos(turn))];
+};
+const rowTools = places.map(({ who, angle, front }, i) => tool(`row${cap(who)}Tool`, ...PEOPLE[who].own, i === 0 || i === places.length - 1 ? beside(angle) : front));
 
 /**
  * "Thank you": a girl and a boy run in to the helpers from either side, each
@@ -737,7 +785,7 @@ function thanking() {
     const depth = (z) => EYE.z - z;
     const rising = [side * round(Math.tan(Math.abs(gap)) * depth(-2.9)), round(G + 1.64), -2.9];
     const along = [side * 1.7, round(HEADS + 0.02), -3.1];
-    const high = [round(side * (TITLE.widest / 2 + 0.2)), round(TITLE.foot + TITLE.card + 0.05), TITLE.z];
+    const high = [round(side * (TITLE.widest / 2 + 0.2)), round(TITLE.foot + 0.59), TITLE.z];
     const bob = (t, dy) => ({ t, at: [high[0], round(high[1] + dy), high[2]], yaw: 0, size: BALLOON.big });
     const floats = [
       { t: lets, at: held[held.length - 1].at, yaw: 0, size: 1, stop: true },
@@ -770,7 +818,7 @@ const objects = [];
 const shown = [];
 
 // "Hello kids!": WHO AM I?, and the six together as plain shapes.
-const title = sign('Hello', HELLO.word, HELLO.hindi, HELLO.ink, 0, TITLE.foot, TITLE.z, { ...TITLE, mark: { ink: MARK, grow: 1.75, bob: 0.04 } });
+const title = sign('Hello', HELLO.word, HELLO.hindi, HELLO.ink, 0, TITLE.foot, TITLE.z, { ...TITLE, ink: 0.46, mark: { ink: MARK, grow: 1.75, bob: 0.04 } });
 objects.push(...title, ...together, rowInk);
 spoken(HELLO.say, HELLO.ms, ids([...title, ...together, rowInk]));
 shown.push([...title, ...together]);

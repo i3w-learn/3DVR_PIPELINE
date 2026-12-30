@@ -11,8 +11,9 @@
  * TEN. Each step is one act:
  *
  *   hello   TENS and ONES by name; one stick with a 1; one bundle with a 10
- *   count   ten sticks hop in, each on its number, its count over it
- *   tie     the ten slide together, the girl puts the band round them, and
+ *   count   the ONES cloth unrolls right across the stand, so that ten ones have
+ *           room; ten sticks hop in, each on its number, its count over it
+ *   tie     the ten slide together, the ONES cloth rolls back behind them, the girl puts the band round them, and
  *           the bundle hops over to the TENS cloth, under a 10
  *   13 …    the number stands in its place, tens digit orange and ones digit
  *           blue; its bundles hop in and the tens digit lights; its sticks
@@ -439,13 +440,19 @@ const NUMBER_X = over((MATS.tens.right + MATS.ones.left) / 2);
 const TENS_X = middle(MATS.tens), ONES_X = middle(MATS.ones);
 /** How far below the line a stick stands when only its top peeps over the back of the stand. */
 const PEEP = -0.52;
-const GIRL_X = 1.98;
+const GIRL_X = 1.78;
+/** Where she stands to tie the band. */
+const TIE_X = 1.42;
 /** She is well to the side, so she is turned to look at the child. */
 const TURN = -0.52;
 
 /** Where `n` bundles, or `n` sticks, stand on their cloth. */
 const bundleX = (i, n) => TENS_X + (i - (n - 1) / 2) * 0.395;
-const stickX = (i, n) => ONES_X + (i - (n - 1) / 2) * (n > 8 ? 0.163 : 0.215) - (n > 8 ? 0.03 : 0);
+const stickX = (i, n) => ONES_X + (i - (n - 1) / 2) * 0.215;
+/** The ten that are counted stand wide apart, right across the stand, each with a big number over it. */
+const countX = (i) => -0.415 + (i - 4.5) * 0.308;
+/** The place of its number: the 10 is wide, and stands a little further from the 9. */
+const countNumberX = (i) => countX(i) + (i === 9 ? 0.06 : 0);
 
 AFRAME.registerComponent('teeliyan', {
   init() {
@@ -482,6 +489,25 @@ AFRAME.registerComponent('teeliyan', {
       light.position.set(x, Y + 0.004, (FRONT + BACK) / 2 + 0.06);
       root.add(cloth, light);
       this.mats[key] = { cloth, light };
+    }
+
+    // The rest of the ONES cloth: it unrolls to the left over the TENS cloth and its name, while ten ones are counted.
+    {
+      const right = MATS.ones.left + 0.09, wide = right - MATS.tens.left + 0.01;
+      const cloth = solid([
+        { geometry: slab(wide, depth - 0.08, 0.05, CLOTH, 0.008), matrix: place(-wide / 2, Y + 0.006, (FRONT + BACK) / 2 + 0.07), color: MATS.ones.pale, shade: [1, 1] },
+        { geometry: slab(wide, 0.284, 0.07, 0.04, 0.008), matrix: place(-wide / 2, Y - 0.13, FRONT + 0.046, { rx: Math.PI / 2 }), color: MATS.ones.color, shade: [1, 1] },
+      ], false);
+      cloth.userData.receiveShadow = true;
+      const light = new THREE.Mesh(new THREE.ShapeGeometry(roundRect(wide - 0.04, depth - 0.16, 0.05), 8), this.mats.ones.light.material);
+      light.userData.castShadow = light.userData.receiveShadow = false;
+      light.rotation.x = -Math.PI / 2;
+      light.position.set(-wide / 2, Y + 0.01, (FRONT + BACK) / 2 + 0.06);
+      this.runner = new THREE.Group();
+      this.runner.position.x = right;
+      this.runner.visible = false;
+      this.runner.add(cloth, light);
+      root.add(this.runner);
     }
 
     this.hindi('दहाई', TENS_X + 0.33); this.hindi('इकाई', ONES_X + 0.33);
@@ -561,7 +587,7 @@ AFRAME.registerComponent('teeliyan', {
     words.one = made('1', BIG.h, [ONES]);
     words.TENS = made('TENS', 0.42, [TENS], 0.15);
     words.ONES = made('ONES', 0.42, [ONES], 0.15);
-    this.counts = Array.from({ length: 10 }, (_, i) => made(String(i + 1), 0.145, [ONES], 0.16));
+    this.counts = Array.from({ length: 10 }, (_, i) => made(String(i + 1), 0.27, [ONES], 0.12));
     for (const n of this.counts) for (const c of n.chars) c.flat = 0.45;
     this.words = words;
     this.el.emit('object3dset', { type: 'mesh' });
@@ -582,6 +608,7 @@ AFRAME.registerComponent('teeliyan', {
     for (const b of bundles) b.band.visible = true;
     for (const w of [...Object.values(words), ...counts]) { w.group.visible = false; w.chars.forEach((c) => lightChar(c, 0)); }
     this.band.visible = false;
+    this.unroll(act === 'count' ? ramp(t, 0.1, 0.7) : act === 'tie' ? 1 - ramp(t, at.tie + 0.75, at.tie + 1.6) : 0);
     halos.forEach((h) => { h.visible = false; });
     this.sparks.visible = false;
     rest(girl);
@@ -667,7 +694,8 @@ AFRAME.registerComponent('teeliyan', {
       armPose(girl, 1, 0.22 + hi * (2.0 + 0.28 * Math.sin(T * 7)), 0.3 * hi);
       if (hi > 0.3) blink('laugh');
       [['TENS', TENS_X, at.tens], ['ONES', ONES_X, at.ones]].forEach(([w, x, when]) => {
-        stand(words[w], over(x), pop(t, when - 0.1, 0.4) * nameGoes, jump(when + 0.3, 0.06), 1.95);
+        // a little to the left of their cloths: clear of the stick in her hand
+        stand(words[w], over(x) - 0.18, pop(t, when - 0.1, 0.4) * nameGoes, jump(when + 0.3, 0.06), 1.95);
       });
       wash('tens', during(t, at.tens, at.tens + 0.7, 0.2)); wash('ones', during(t, at.ones, at.ones + 0.8, 0.2));
       showMat(-1, during(t, at.tens - 0.1, at.ones + 0.6, 0.25));
@@ -703,12 +731,11 @@ AFRAME.registerComponent('teeliyan', {
         // "Here are some sticks": their tops peep over the back of the stand, and nod, until each is called.
         if (t < when - 0.47) {
           const up = pop(t, 0.35 + i * 0.05, 0.45);
-          if (up > 0) put(sticks[i], stickX(i, 10), Y + PEEP - 0.5 * (1 - up) + jump(at[0] - 2.6 + i * 0.12, 0.09), BACK - 0.16, 1);
+          if (up > 0) put(sticks[i], countX(i), Y + PEEP - 0.5 * (1 - up) + jump(at[0] - 2.6 + i * 0.12, 0.09), BACK - 0.16, 1);
           return;
         }
-        comeUp(sticks[i], stickX(i, 10), when + 0.08, t > last + 0.9 ? jump(last + 0.9 + i * 0.08, 0.08) : 0, PEEP);
-        const x = stickX(i, 10) + (i === 9 ? 0.05 : 0);
-        put(counts[i], x, Y + STICK.tall + 0.07 + jump(when + 0.45, 0.04), LINE, pop(t, when + 0.05, 0.3) * (1 + 0.5 * during(t, when + 0.1, when + 0.42, 0.14)));
+        comeUp(sticks[i], countX(i), when + 0.08, t > last + 0.9 ? jump(last + 0.9 + i * 0.08, 0.08) : 0, PEEP);
+        put(counts[i], countNumberX(i), Y + STICK.tall + 0.07 + jump(when + 0.45, 0.04), LINE, pop(t, when + 0.05, 0.3) * (1 + 0.22 * during(t, when + 0.1, when + 0.42, 0.14)));
         if (t > when - 0.15 && t < when + 0.6) { gaze(girl, -1, 0); }
       });
       wash('ones', during(t, at[0] - 1.9, at[0] - 0.7, 0.35));
@@ -731,10 +758,10 @@ AFRAME.registerComponent('teeliyan', {
       wash('ones', Math.max(during(t, at.one, at.one + 0.8, 0.2), during(t, at.both + 0.4, at.both + 0.9, 0.2)));
       showMat(-1, during(t, at.bundle, at.stick - 0.2, 0.25)); showMat(1, during(t, at.stick - 0.1, at.both + 0.6, 0.25));
       // The five numbers of the lesson, in a row, and then each hops in turn.
-      const small = 0.58;
+      const small = 0.55;
       NUMBERS.forEach((n, i) => {
         const comes = meet + i * 0.42, turn = meet + 5 * 0.42 + 0.5 + i * 0.3;
-        stand(words[n], over(-0.27 + (i - 2) * 0.74), small * pop(t, comes, 0.38), jump(turn, 0.1), BIG.y + 0.06);
+        stand(words[n], over(-0.34 + (i - 2) * 0.7), small * pop(t, comes, 0.38), jump(turn, 0.1), BIG.y + 0.2);
       });
       const party = ramp(t, meet + 2.1, meet + 2.5);
       if (party > 0) {
@@ -748,6 +775,12 @@ AFRAME.registerComponent('teeliyan', {
     }
   },
 
+  /** The ONES cloth unrolled over the TENS cloth: 0 not at all, 1 right across the stand. */
+  unroll(k) {
+    this.runner.visible = k > 0.01;
+    this.runner.scale.x = Math.max(k, 0.01);
+  },
+
   /** Step 3: ten ones become one ten. */
   tie(t, at, { put, jump, fly, stand, wash, blink, clap, glowAt }) {
     const { girl, sticks, bundles, counts, words } = this;
@@ -755,11 +788,11 @@ AFRAME.registerComponent('teeliyan', {
     const on = at.band + 0.75, near = ramp(t, at.tie + 0.55, at.tie + 1.3), home = ramp(t, at.go + 0.1, at.go + 1.1);
     if (t < on) {
       sticks.forEach((s, i) => {
-        const k = smooth((t - at.tie - 0.05 * i) / 1.0), [x, up, z, lean] = TIED[i];
-        const from = stickX(i, 10);
+        const k = smooth((t - at.tie - 0.05 * (9 - i)) / 1.0), [x, up, z, lean] = TIED[i];
+        const from = countX(i); // the nearest to the ONES cloth goes first, so none runs into the next
         put(s, from + (ONES_X + x - from) * k, Y + up * k + jump(0.45 + i * 0.09, 0.09) + 0.06 * Math.sin(Math.PI * k), LINE + z * k, 1, 0, lean * k);
         s.mesh.material.color.lerpColors(s.loose, s.tied, k);
-        put(counts[i], from + (i === 9 ? 0.05 : 0), Y + STICK.tall + 0.07 + jump(0.45 + i * 0.09, 0.09), LINE, 1 - ramp(t, at.tie - 0.2 + 0.03 * i, at.tie + 0.1 + 0.03 * i));
+        put(counts[i], countNumberX(i), Y + STICK.tall + 0.07 + jump(0.45 + i * 0.09, 0.09), LINE, 1 - ramp(t, at.tie - 0.2 + 0.03 * i, at.tie + 0.1 + 0.03 * i));
       });
     } else {
       // Tied: the bundle gives a little, hops at "now they are a bundle", and goes over to the TENS cloth.
@@ -775,7 +808,7 @@ AFRAME.registerComponent('teeliyan', {
       bundles[0].band.scale.set(snap, 1, snap);
     }
     // She comes near to tie it, and goes back when it is done.
-    girl.group.position.x = GIRL_X - 0.56 * near * (1 - home);
+    girl.group.position.x = GIRL_X - (GIRL_X - TIE_X) * near * (1 - home);
     girl.group.rotation.y = TURN - 0.1 * near * (1 - home);
     // The band: wide in her hands, over the tops, down, and snap.
     if (t > at.tie - 0.3 && t < on) {

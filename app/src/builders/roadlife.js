@@ -5,8 +5,8 @@
  *   the street    one lane from right to left, a brick footpath on each side
  *   the crossing  a short road that runs away from the child, with a zebra
  *                 crossing over it and a car waiting behind its stop line
- *   the lookout   the kerb close up, built out into the road, the two on it
- *                 face to face with the child
+ *   the lookout   the kerb close up, the two on it face to face with the
+ *                 child, the zebra crossing in front of their feet
  *   the podium    a round stand for the traffic light by itself
  *   the kerb      the edge of a road close up, the footpath behind it
  *
@@ -15,7 +15,7 @@
  * taxi that stop at red and go at green, each with a smiling driver at its
  * pale windows, and the mother and her daughter, who look right and left
  * and cross hand in hand; and the mother again, who puts her helmet on
- * before she rides her scooter away.
+ * before she rides her scooter.
  *
  * What happens in each step is written in road-plan.js (`STEPS`), and this
  * only plays it. Every frame asks "it is second 2.3 of step 5: where is the
@@ -415,7 +415,15 @@ AFRAME.registerComponent('roadlife', {
     };
     for (const s of [-1, 1]) pull(s * 0.0189 - 0.0013, 0.8967, 0.0086, s * 0.0026, 0.0058, -0.002);
     at.needsUpdate = true;
-    for (const figure of figures) figure.mesh.geometry = skin;
+    // In the model's picture her chin and jaw are nearly black, and looked like a beard: they are drawn lighter.
+    const tint = new Float32Array(at.count * 3).fill(1);
+    for (let i = 0; i < at.count; i += 1) {
+      const x = at.getX(i) / k, y = at.getY(i) / k, z = at.getZ(i) / k;
+      const w = z < 0.0 ? 0 : Math.exp(-((x / 0.05) ** 4) - (((y - 0.878) / 0.02) ** 4));
+      tint[i * 3] += 1.1 * w; tint[i * 3 + 1] += 1.0 * w; tint[i * 3 + 2] += 0.9 * w;
+    }
+    skin.setAttribute('color', new THREE.BufferAttribute(tint, 3));
+    for (const figure of figures) { figure.mesh.geometry = skin; figure.mesh.material.vertexColors = true; }
   },
 
   /** One mesh of many coloured boxes. */
@@ -547,46 +555,39 @@ AFRAME.registerComponent('roadlife', {
     lamp.traverse((object) => {
       if (object.isMesh) { object.userData.own = true; object.userData.receiveShadow = false; }
     });
+    this.walkerLamp = lamp;
     lamp.position.set(W.x, BASE, W.z);
     lamp.rotation.y = Math.atan2(-W.x, -W.z);
     return lamp;
   },
 
   /**
-   * The kerb close up: the footpath built out toward the child, the road
-   * in front of it and back on both sides of it, white bars from the kerb
-   * toward the child, and a soft light lying on the road at each side, lit
+   * The kerb close up: the footpath right across the view, the road in
+   * front of it, the white bars of the crossing from the kerb toward the
+   * child, and a soft light lying on the road at each side, lit
    * when that is the side being looked at.
    */
   lookout() {
-    const L = LOOKOUT, long = L.wide * 2, bay = L.wide - L.half;
+    const L = LOOKOUT, long = L.wide * 2;
     const set = new THREE.Group();
     const parts = [
-      box(long, ROAD_Y, L.near - L.back, 0, ROAD_Y / 2, (L.near + L.back) / 2, COLOURS.road),
-      box(long, BASE, L.back - L.path, 0, BASE / 2, (L.back + L.path) / 2, COLOURS.slab),
-      box(L.half * 2, BASE, L.front - L.back, 0, BASE / 2, (L.front + L.back) / 2, COLOURS.slab),
+      box(long, ROAD_Y, L.near - L.front, 0, ROAD_Y / 2, (L.near + L.front) / 2, COLOURS.road),
+      box(long, BASE, L.front - L.path, 0, BASE / 2, (L.front + L.path) / 2, COLOURS.slab),
       box(long, BASE, L.path - L.verge, 0, BASE / 2, (L.path + L.verge) / 2, COLOURS.grassSide),
       box(long, 0.01, L.path - L.verge, 0, BASE + 0.005, (L.path + L.verge) / 2, COLOURS.grass),
-      box(L.half * 2, 0.014, 0.17, 0, BASE + 0.007, L.front - 0.085, COLOURS.kerb),
+      box(long, 0.014, 0.17, 0, BASE + 0.007, L.front - 0.085, COLOURS.kerb),
     ];
-    for (const s of [-1, 1]) {
-      parts.push(
-        box(0.17, 0.014, L.front - L.back - 0.17, s * (L.half - 0.085), BASE + 0.007, (L.front + L.back - 0.17) / 2, COLOURS.kerb),
-        box(bay + 0.17, 0.014, 0.17, s * (L.half + bay / 2 - 0.085), BASE + 0.007, L.back - 0.085, COLOURS.kerb),
-        // The white line along the edge of the road, in each bay.
-        box(bay - 0.3, 0.008, 0.08, s * (L.half + bay / 2 + 0.15), ROAD_Y + 0.004, L.back + 0.17, COLOURS.paint),
-      );
-    }
     // The bars of the crossing, from their kerb toward the child.
-    for (let i = 0; i < 4; i += 1) parts.push(box(0.28, 0.008, L.front - L.near - 0.3, (i - 1.5) * 0.45, ROAD_Y + 0.004, (L.front + L.near) / 2, '#fbfaf5'));
+    const { wide, deep, gap, first, count } = L.bars;
+    for (let i = 0; i < count; i += 1) parts.push(box(wide, 0.008, deep, 0, ROAD_Y + 0.004, L.front + first + deep / 2 + i * (deep + gap), '#fbfaf5'));
     set.add(this.solid(parts, false));
-    set.add(this.paved(L.half * 2 - 0.34, L.front - L.back, 0, (L.front + L.back) / 2 - 0.17));
-    set.add(this.paved(long, L.back - L.path - 0.17, 0, (L.back + L.path - 0.17) / 2));
+    set.add(this.paved(long, L.front - L.path - 0.17, 0, (L.front + L.path - 0.17) / 2));
+    set.position.y = L.rise;
 
     this.roadLight = poolPicture();
     this.sideLights = [-1, 1].map((s) => {
       const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: this.roadLight, color: '#ffec80', transparent: true, depthWrite: false, opacity: 0 }));
-      pool.scale.set(3.6, 1, 2.0);
+      pool.scale.set(2.2, 1, 1.5);
       pool.position.set(s * L.lights.x, ROAD_Y + 0.014, L.lights.z);
       pool.userData.own = true;
       pool.userData.castShadow = false;
@@ -833,12 +834,14 @@ AFRAME.registerComponent('roadlife', {
     const where = LIGHT_AT[plan.set];
     this.signal.visible = Boolean(plan.light && where);
     this.stopLine.visible = this.signal.visible;
+    // The lamp for people on foot stands here only in the steps it lights in.
+    this.walkerLamp.visible = plan.walker !== undefined;
     if (this.signal.visible) {
       const k = where.scale ?? 1;
       this.signal.position.set(where.x, where.ground, where.z);
       this.signal.scale.setScalar(k);
       // Its lamps to the child, wherever it stands.
-      this.signal.rotation.y = Math.atan2(-where.x, -where.z);
+      this.signal.rotation.y = where.turn ?? Math.atan2(-where.x, -where.z);
       this.pole.scale.y = (where.foot - where.ground) / k + 0.2;
       this.head.position.y = (where.foot - where.ground) / k;
     }
@@ -852,9 +855,18 @@ AFRAME.registerComponent('roadlife', {
     if (n !== this.step && ready) { this.step = n; this.cast(n); }
     if (!this.plan) return;
     this.shine(n, t);
+    this.near(t);
     this.street(t);
     for (const one of this.shown) this.drive(one, t);
     if (this.mother) this.folk(this.plan.folk, t);
+  },
+
+  /** The whole piece comes near for a small act, and goes back. The words stay where they are. */
+  near(t) {
+    const { close } = this.plan;
+    const k = close ? smooth((t - close.in[0]) / (close.in[1] - close.in[0])) * (1 - smooth((t - close.out[0]) / (close.out[1] - close.out[0]))) : 0;
+    const [x, y, z] = close?.by ?? [0, 0, 0];
+    this.root.position.set(x * k, y * k, z * k);
   },
 
   /** The lamps: the one that is lit, and the small jump it gives as it comes on. */
@@ -862,7 +874,7 @@ AFRAME.registerComponent('roadlife', {
     const on = lightAt(n, t);
     const since = t - litSince(n, t);
     for (const { name, material, lamp, halo } of this.lamps) {
-      const lit = name === on;
+      const lit = name === on || on === 'all';
       material.emissiveIntensity = lit ? GLOW[name] : 0;
       material.color.set(lit ? LIT[name] : DARK[name]);
       const jump = lit ? 1 + 0.2 * Math.max(0, 1 - since / 0.4) : 1;
@@ -939,14 +951,14 @@ AFRAME.registerComponent('roadlife', {
         watching = smooth((t - item.arrive + 0.2) / 0.6);
       }
     } else if (item.park !== undefined) {
-      // The scooter by the kerb, the footpath on its left as it should be, and rolling off to the right.
-      const moved = -behind({ go: item.go }, t);
+      // The scooter by the kerb, the footpath on its left as it should be; it rolls a little way to the right and stops.
+      const moved = item.roll * smooth((t - item.go) / (item.stop - item.go));
       x = item.park + moved;
       z = KERBSIDE.park;
       yaw = Math.PI / 2;
-      parked = moved === 0;
+      parked = moved === 0 || moved === item.roll;
       rolled = moved;
-      nod = -0.02 * bump((t - item.go) / 1.1);
+      nod = -0.02 * bump((t - item.go) / 1.1) + 0.02 * bump((t - item.stop + 0.5) / 0.9);
     } else if (item.pass !== undefined) {
       const lane = ACROSS.lane;
       x = lane.dir * SPEED * (t - item.pass);
@@ -997,16 +1009,17 @@ AFRAME.registerComponent('roadlife', {
       driver.head.rotation.y = Math.max(-1.3, Math.min(1.3, round)) * watching;
       driver.head.rotation.x = 0.08 * watching * Math.max(0, Math.sin(t * 2.4 + seed * 3));
     }
-    if (item.kind === 'scooter' && this.rider) this.ride(made, t);
+    if (item.kind === 'scooter' && this.rider) this.ride(made, t, item.stop);
   },
 
   /**
    * The mother on the scooter: on the seat, feet on the floorboard. Her
    * helmet rests on the handlebar in front of her; she lifts it on with
    * both hands, the strap clicks, and only then does she take the two grips
-   * and roll off.
+   * and roll on; when she has stopped (second `stopped`) she looks at the
+   * child again.
    */
-  ride(scooter, t) {
+  ride(scooter, t, stopped = 99) {
     const f = this.rider, p = f.pose;
     const { lift, on, grips } = this.plan.helmet ?? { lift: -3, on: -2, grips: -1 };
     const { hipY, hipWide, ankle, h } = f.size;
@@ -1016,7 +1029,7 @@ AFRAME.registerComponent('roadlife', {
     // How far up the helmet is (0 held, 1 on), and how much the hands are on the grips.
     const up = smooth((t - lift) / (on - lift));
     const gripped = smooth((t - grips) / 0.6);
-    const pleased = during(t, grips + 0.2, grips + 1.8, 0.4);
+    const pleased = Math.max(during(t, grips + 0.2, grips + 1.8, 0.4), smooth((t - stopped + 0.3) / 0.5));
     const sits = (arms) => {
       still(p);
       p[AT.y] = SCOOTER.seat.y + 0.08 - hipY;
@@ -1074,6 +1087,7 @@ AFRAME.registerComponent('roadlife', {
 
   /** How high the ground is under a person at `x` on the piece of street that is standing. */
   ground(x) {
+    if (this.plan.set === 'lookout') return BASE + LOOKOUT.rise;
     if (this.plan.set !== 'crossing') return BASE;
     const off = Math.abs(x - CROSS.x) - CROSS.half;
     return ROAD_Y + (BASE - ROAD_Y) * smooth((off + 0.1) / 0.2);

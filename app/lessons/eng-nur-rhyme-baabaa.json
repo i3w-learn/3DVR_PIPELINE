@@ -1,26 +1,23 @@
 {
   "id": "eng-nur-rhyme-baabaa",
   "template": "identify",
-  "stage": "bhedmaidan",
-  "notes": "The rhyme \"Baa Baa Black Sheep\", a line a step, as a little play on one low round of grass on a plain soft-blue page (app/stages/bhedmaidan.json, app/src/builders/baabaaplay.js). A big black sheep of many woolly puffs, with a kind grey face and a bell, and a child who asks it for wool: it bleats, fluffs up its wool, and is stroked; it nods twice and three bags of wool drop in, 1, 2, 3; the first hops to the master, who tips his cap; the second to the dame, who curtsies; the little boy hugs the third and carries it down his lane to his tiny house; then the whole rhyme, each line acted at its own words; and everyone waves, and the child hugs the sheep. Each line is written up whole in two rows, its key word in colour, with the key word in Hindi under it. The rhyme is said in English in every language, with its meaning after it in Hindi, Marathi and Odia; the acts go by times measured in each language's own clip. Words, times and layout come from tools/build/rhymebaabaa.js: change them there.",
+  "stage": "bhedbaada",
+  "notes": "The rhyme \"Baa Baa Black Sheep\", a line a step, as one small film in the sheep yard of a village farm (app/stages/bhedbaada.json, app/src/builders/bhedbaada.js). The lines are sung; every act goes by the second its word is sung (tools/build/baabaa-times.json). In Hindi, Marathi and Odia the meaning is spoken after the sung line and the act is played again, smaller. The sheep bleats once with its real voice, in step 2 after the line. Words, times and layout come from tools/build/rhymebaabaa.js: change them there. THE GAME, \"The garland for the black sheep\": after each of the steps 2 to 6 one thing is asked and three picture cards rise (look at one, point at it or tap it); the right one adds a marigold to the garland round its neck. In step 7 whoever is touched hops; in step 8 the black sheep nuzzles the child that touches it. Nobody has to play: after about seven seconds it goes on by itself.",
   "objects": [
     {
       "id": "blackSheepPlay",
-      "build": "baabaaplay",
+      "build": "bhedbaada",
       "contact": false,
       "sound": "sheep.mp3",
       "params": {
-        "acts": "hello ask bags master dame boy whole bye",
-        "times": "{\"en\":[{\"title\":2.6},{\"baa\":[0.45,1],\"black\":1.6,\"have\":2.5,\"wool\":3.05},{\"yes\":[0.4,1.1],\"three\":1.95},{\"one\":0.5,\"name\":1},{\"one\":0.45,\"name\":0.85},{\"one\":0.5,\"boy\":1.3,\"lane\":2.05},{\"baa\":[2.65,3],\"black\":3.4,\"have\":4.35,\"yes\":[5.45,6.45],\"three\":7.25,\"one\":[8.45,9.6,10.75],\"master\":8.75,\"dame\":10.05,\"boy\":11.2,\"lane\":12.15,\"end\":13.2},{\"bye\":2.15,\"black\":3}],\"hi\":[{\"title\":4.4},{\"baa\":[0.3,1.05],\"black\":1.6,\"have\":2.9,\"wool\":3.4,\"again\":{\"baa\":[4.65,4.95],\"black\":5.2,\"have\":6.05,\"wool\":6.9}},{\"yes\":[0.3,2.25],\"three\":3.3,\"again\":{\"yes\":[4.8,5.45],\"three\":6.4}},{\"one\":0.3,\"name\":1.15},{\"one\":0.3,\"name\":1},{\"one\":0.6,\"boy\":1.4,\"lane\":2.55,\"again\":{\"lane\":7.05}},{\"baa\":[2.65,3.2],\"black\":4.05,\"have\":5.1,\"yes\":[6.6,7.3],\"three\":8.55,\"one\":[9.95,11.7,13.4],\"master\":10.75,\"dame\":12.55,\"boy\":14.45,\"lane\":15.95,\"end\":21.1},{\"bye\":1.45,\"black\":2.45}],\"mr\":[{\"title\":4.3},{\"baa\":[0.2,0.9],\"black\":1.8,\"have\":2.9,\"wool\":3.4,\"again\":{\"baa\":[4.3,4.6],\"black\":4.8,\"have\":6.15,\"wool\":6.85}},{\"yes\":[0.2,1.3],\"three\":2.4,\"again\":{\"yes\":[3.55,4.8],\"three\":6.95}},{\"one\":0.25,\"name\":1.2},{\"one\":0.2,\"name\":1.15},{\"one\":0.6,\"boy\":1.4,\"lane\":2.15,\"again\":{\"lane\":5.55}},{\"baa\":[2.7,3.55],\"black\":4.35,\"have\":5.5,\"yes\":[7.55,8.55],\"three\":9.5,\"one\":[11.2,12.6,14.5],\"master\":11.85,\"dame\":13.7,\"boy\":15.25,\"lane\":16.1,\"end\":18.05},{\"bye\":2,\"black\":2.8}],\"or\":[{\"title\":5.85},{\"baa\":[0.3,1.1],\"black\":1.6,\"have\":2.85,\"wool\":3.4,\"again\":{\"baa\":[4.85,5.2],\"black\":5.6,\"have\":6.8,\"wool\":7.4}},{\"yes\":[0.3,1.6],\"three\":3,\"again\":{\"yes\":[4.7,5.65],\"three\":6.7}},{\"one\":0.3,\"name\":1.15},{\"one\":0.3,\"name\":0.95},{\"one\":0.4,\"boy\":1.4,\"lane\":2.05,\"again\":{\"lane\":5.5}},{\"baa\":[2.8,3.45],\"black\":3.95,\"have\":4.8,\"yes\":[7.45,8.85],\"three\":10,\"one\":[11.95,13.6,16.1],\"master\":12.55,\"dame\":14.6,\"boy\":16.9,\"lane\":18.2,\"end\":23.1},{\"bye\":2.9,\"black\":4.3}]}",
-        "callStep": 2,
-        "call": 4.2
+        "plan": "{\"steps\":[{\"number\":1,\"act\":\"hello\",\"at\":{\"door\":0.5,\"black\":3.3,\"home\":7,\"shake\":7.3},\"day\":[0,0.08],\"rows\":[\"BAA BAA\",\"BLACK SHEEP\"],\"hindi\":\"काली भेड़\",\"wordAt\":{\"en\":2.6,\"hi\":4.4,\"mr\":4.3,\"or\":5.85},\"length\":13,\"yours\":{\"en\":4.42,\"hi\":6.22,\"mr\":6.1,\"or\":7.81}},{\"number\":2,\"act\":\"ask\",\"words\":[[\"Baa,\",0.33,0.93],[\"baa,\",0.93,1.46],[\"black\",1.46,2.07],[\"sheep,\",2.07,2.72],[\"have\",2.72,3.06],[\"you\",3.06,3.38],[\"any\",3.38,3.92],[\"wool?\",3.92,4.98]],\"again\":[6.47,10.29],\"call\":5.1,\"day\":[0.08,0.4],\"rows\":[\"WOOL\"],\"hindi\":\"ऊन\",\"wordAt\":3.92,\"length\":22.8,\"yours\":{\"en\":7.58,\"hi\":9.78,\"mr\":10.17,\"or\":10.69},\"game\":{\"right\":1,\"cards\":[1,0,2],\"en\":{\"ask\":\"Who says baa?\",\"yes\":\"Yes! The sheep!\",\"wrong\":\"Hmm, look again!\",\"names\":[\"Sheep\",\"Cow\",\"Hen\",\"One\",\"Three\",\"Five\",\"Wool\",\"Mangoes\",\"Books\",\"Cap\",\"Cup\",\"Leaf\",\"Lane\",\"Moon\",\"Pot\"]},\"hi\":{\"ask\":\"बा-बा कौन बोलता है?\",\"yes\":\"हाँ! भेड़!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"भेड़\",\"गाय\",\"मुर्गी\",\"एक\",\"तीन\",\"पाँच\",\"ऊन\",\"आम\",\"किताबें\",\"टोपी\",\"कप\",\"पत्तल\",\"गली\",\"चाँद\",\"मटका\"]},\"mr\":{\"ask\":\"बा-बा कोण म्हणतं?\",\"yes\":\"हो! मेंढी!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"मेंढी\",\"गाय\",\"कोंबडी\",\"एक\",\"तीन\",\"पाच\",\"लोकर\",\"आंबे\",\"पुस्तकं\",\"टोपी\",\"कप\",\"पत्रावळ\",\"गल्ली\",\"चंद्र\",\"माठ\"]},\"or\":{\"ask\":\"ବା-ବା କିଏ କହେ?\",\"yes\":\"ହଁ! ମେଣ୍ଢା!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ମେଣ୍ଢା\",\"ଗାଈ\",\"କୁକୁଡ଼ା\",\"ଏକ\",\"ତିନି\",\"ପାଞ୍ଚ\",\"ପଶମ\",\"ଆମ୍ବ\",\"ବହି\",\"ଟୋପି\",\"କପ୍\",\"ପତ୍ର ଥାଳି\",\"ଗଳି\",\"ଜହ୍ନ\",\"ମାଠିଆ\"]}}},{\"number\":3,\"act\":\"bags\",\"words\":[[\"Yes\",0.34,0.86],[\"sir,\",0.86,1.54],[\"yes\",1.54,2.06],[\"sir,\",2.06,2.66],[\"three\",2.66,3.36],[\"bags\",3.36,3.89],[\"full!\",3.89,4.98]],\"again\":[6.47,10.95],\"day\":[0.4,0.8],\"length\":23.4,\"yours\":{\"en\":8.18,\"hi\":9.43,\"mr\":11.35,\"or\":10.11},\"game\":{\"right\":2,\"cards\":[3,5,4],\"en\":{\"ask\":\"How many bags?\",\"yes\":\"Three bags full!\",\"wrong\":\"Hmm, look again!\",\"names\":[\"Sheep\",\"Cow\",\"Hen\",\"One\",\"Three\",\"Five\",\"Wool\",\"Mangoes\",\"Books\",\"Cap\",\"Cup\",\"Leaf\",\"Lane\",\"Moon\",\"Pot\"]},\"hi\":{\"ask\":\"कितने थैले?\",\"yes\":\"तीन थैले भरे!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"भेड़\",\"गाय\",\"मुर्गी\",\"एक\",\"तीन\",\"पाँच\",\"ऊन\",\"आम\",\"किताबें\",\"टोपी\",\"कप\",\"पत्तल\",\"गली\",\"चाँद\",\"मटका\"]},\"mr\":{\"ask\":\"किती पोती?\",\"yes\":\"तीन पोती भरली!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"मेंढी\",\"गाय\",\"कोंबडी\",\"एक\",\"तीन\",\"पाच\",\"लोकर\",\"आंबे\",\"पुस्तकं\",\"टोपी\",\"कप\",\"पत्रावळ\",\"गल्ली\",\"चंद्र\",\"माठ\"]},\"or\":{\"ask\":\"କେତୋଟି ଥଳି?\",\"yes\":\"ତିନୋଟି ଥଳି ଭର୍ତ୍ତି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ମେଣ୍ଢା\",\"ଗାଈ\",\"କୁକୁଡ଼ା\",\"ଏକ\",\"ତିନି\",\"ପାଞ୍ଚ\",\"ପଶମ\",\"ଆମ୍ବ\",\"ବହି\",\"ଟୋପି\",\"କପ୍\",\"ପତ୍ର ଥାଳି\",\"ଗଳି\",\"ଜହ୍ନ\",\"ମାଠିଆ\"]}}},{\"number\":4,\"act\":\"master\",\"words\":[[\"One\",0.32,0.92],[\"for\",0.92,1.23],[\"the\",1.23,1.48],[\"master,\",1.48,2.7]],\"again\":[4.07,5.93],\"day\":[0.8,1],\"length\":19,\"yours\":{\"en\":6.9,\"hi\":6.9,\"mr\":6.9,\"or\":6.9},\"game\":{\"right\":0,\"cards\":[6,7,8],\"en\":{\"ask\":\"What is in the bag?\",\"yes\":\"Soft, warm wool!\",\"wrong\":\"Hmm, look again!\",\"names\":[\"Sheep\",\"Cow\",\"Hen\",\"One\",\"Three\",\"Five\",\"Wool\",\"Mangoes\",\"Books\",\"Cap\",\"Cup\",\"Leaf\",\"Lane\",\"Moon\",\"Pot\"]},\"hi\":{\"ask\":\"थैले में क्या है?\",\"yes\":\"नरम, गरम ऊन!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"भेड़\",\"गाय\",\"मुर्गी\",\"एक\",\"तीन\",\"पाँच\",\"ऊन\",\"आम\",\"किताबें\",\"टोपी\",\"कप\",\"पत्तल\",\"गली\",\"चाँद\",\"मटका\"]},\"mr\":{\"ask\":\"पोत्यात काय आहे?\",\"yes\":\"मऊ, उबदार लोकर!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"मेंढी\",\"गाय\",\"कोंबडी\",\"एक\",\"तीन\",\"पाच\",\"लोकर\",\"आंबे\",\"पुस्तकं\",\"टोपी\",\"कप\",\"पत्रावळ\",\"गल्ली\",\"चंद्र\",\"माठ\"]},\"or\":{\"ask\":\"ଥଳିରେ କ'ଣ ଅଛି?\",\"yes\":\"ନରମ, ଉଷୁମ ପଶମ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ମେଣ୍ଢା\",\"ଗାଈ\",\"କୁକୁଡ଼ା\",\"ଏକ\",\"ତିନି\",\"ପାଞ୍ଚ\",\"ପଶମ\",\"ଆମ୍ବ\",\"ବହି\",\"ଟୋପି\",\"କପ୍\",\"ପତ୍ର ଥାଳି\",\"ଗଳି\",\"ଜହ୍ନ\",\"ମାଠିଆ\"]}}},{\"number\":5,\"act\":\"dame\",\"words\":[[\"One\",0.34,0.89],[\"for\",0.89,1.25],[\"the\",1.25,1.5],[\"dame,\",1.5,2.52]],\"again\":[4.07,6.07],\"day\":[1,1.08],\"length\":18.6,\"yours\":{\"en\":6.4,\"hi\":6.4,\"mr\":6.4,\"or\":6.47},\"game\":{\"right\":1,\"cards\":[10,9,11],\"en\":{\"ask\":\"What can we make from wool?\",\"yes\":\"A warm cap!\",\"wrong\":\"Hmm, look again!\",\"names\":[\"Sheep\",\"Cow\",\"Hen\",\"One\",\"Three\",\"Five\",\"Wool\",\"Mangoes\",\"Books\",\"Cap\",\"Cup\",\"Leaf\",\"Lane\",\"Moon\",\"Pot\"]},\"hi\":{\"ask\":\"ऊन से क्या बनता है?\",\"yes\":\"एक गरम टोपी!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"भेड़\",\"गाय\",\"मुर्गी\",\"एक\",\"तीन\",\"पाँच\",\"ऊन\",\"आम\",\"किताबें\",\"टोपी\",\"कप\",\"पत्तल\",\"गली\",\"चाँद\",\"मटका\"]},\"mr\":{\"ask\":\"लोकरीपासून काय बनतं?\",\"yes\":\"एक उबदार टोपी!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"मेंढी\",\"गाय\",\"कोंबडी\",\"एक\",\"तीन\",\"पाच\",\"लोकर\",\"आंबे\",\"पुस्तकं\",\"टोपी\",\"कप\",\"पत्रावळ\",\"गल्ली\",\"चंद्र\",\"माठ\"]},\"or\":{\"ask\":\"ପଶମରୁ କ'ଣ ତିଆରି ହୁଏ?\",\"yes\":\"ଏକ ଉଷୁମ ଟୋପି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ମେଣ୍ଢା\",\"ଗାଈ\",\"କୁକୁଡ଼ା\",\"ଏକ\",\"ତିନି\",\"ପାଞ୍ଚ\",\"ପଶମ\",\"ଆମ୍ବ\",\"ବହି\",\"ଟୋପି\",\"କପ୍\",\"ପତ୍ର ଥାଳି\",\"ଗଳି\",\"ଜହ୍ନ\",\"ମାଠିଆ\"]}}},{\"number\":6,\"act\":\"boy\",\"words\":[[\"And\",0.39,0.62],[\"one\",0.62,1.21],[\"for\",1.21,1.53],[\"the\",1.53,1.82],[\"little\",1.82,2.45],[\"boy\",2.45,2.74],[\"who\",2.74,3.03],[\"lives\",3.03,3.65],[\"down\",3.65,3.95],[\"the\",3.95,4.17],[\"lane.\",4.17,5.34]],\"again\":[6.77,10.88],\"day\":[1.08,1.2],\"length\":23.4,\"yours\":{\"en\":10.6,\"hi\":11.28,\"mr\":10.6,\"or\":11.1},\"game\":{\"right\":2,\"cards\":[13,14,12],\"en\":{\"ask\":\"Where does he live?\",\"yes\":\"Down the lane!\",\"wrong\":\"Hmm, look again!\",\"names\":[\"Sheep\",\"Cow\",\"Hen\",\"One\",\"Three\",\"Five\",\"Wool\",\"Mangoes\",\"Books\",\"Cap\",\"Cup\",\"Leaf\",\"Lane\",\"Moon\",\"Pot\"]},\"hi\":{\"ask\":\"वह कहाँ रहता है?\",\"yes\":\"गली में!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"भेड़\",\"गाय\",\"मुर्गी\",\"एक\",\"तीन\",\"पाँच\",\"ऊन\",\"आम\",\"किताबें\",\"टोपी\",\"कप\",\"पत्तल\",\"गली\",\"चाँद\",\"मटका\"]},\"mr\":{\"ask\":\"तो कुठे राहतो?\",\"yes\":\"गल्लीत!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"मेंढी\",\"गाय\",\"कोंबडी\",\"एक\",\"तीन\",\"पाच\",\"लोकर\",\"आंबे\",\"पुस्तकं\",\"टोपी\",\"कप\",\"पत्रावळ\",\"गल्ली\",\"चंद्र\",\"माठ\"]},\"or\":{\"ask\":\"ସେ କେଉଁଠି ରହେ?\",\"yes\":\"ଗଳିରେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ମେଣ୍ଢା\",\"ଗାଈ\",\"କୁକୁଡ଼ା\",\"ଏକ\",\"ତିନି\",\"ପାଞ୍ଚ\",\"ପଶମ\",\"ଆମ୍ବ\",\"ବହି\",\"ଟୋପି\",\"କପ୍\",\"ପତ୍ର ଥାଳି\",\"ଗଳି\",\"ଜହ୍ନ\",\"ମାଠିଆ\"]}}},{\"number\":7,\"act\":\"whole\",\"words\":[[\"Baa,\",5.61,6.21],[\"baa,\",6.21,6.74],[\"black\",6.74,7.35],[\"sheep,\",7.35,8],[\"have\",8,8.34],[\"you\",8.34,8.66],[\"any\",8.66,9.2],[\"wool?\",9.2,10.26],[\"Yes\",10.42,10.94],[\"sir,\",10.94,11.62],[\"yes\",11.62,12.14],[\"sir,\",12.14,12.74],[\"three\",12.74,13.44],[\"bags\",13.44,13.97],[\"full!\",13.97,15.06],[\"One\",15.2,15.8],[\"for\",15.8,16.11],[\"the\",16.11,16.36],[\"master,\",16.36,17.58],[\"One\",17.62,18.17],[\"for\",18.17,18.53],[\"the\",18.53,18.78],[\"dame,\",18.78,19.8],[\"And\",19.77,20],[\"one\",20,20.59],[\"for\",20.59,20.91],[\"the\",20.91,21.2],[\"little\",21.2,21.83],[\"boy\",21.83,22.12],[\"who\",22.12,22.41],[\"lives\",22.41,23.03],[\"down\",23.03,23.33],[\"the\",23.33,23.55],[\"lane.\",23.55,24.72],[\"Baa,\",29.61,30.21],[\"baa,\",30.21,30.74],[\"black\",30.74,31.35],[\"sheep,\",31.35,32],[\"have\",32,32.34],[\"you\",32.34,32.66],[\"any\",32.66,33.2],[\"wool?\",33.2,34.26],[\"Yes\",34.42,34.94],[\"sir,\",34.94,35.62],[\"yes\",35.62,36.14],[\"sir,\",36.14,36.74],[\"three\",36.74,37.44],[\"bags\",37.44,37.97],[\"full!\",37.97,39.06],[\"One\",39.2,39.8],[\"for\",39.8,40.11],[\"the\",40.11,40.36],[\"master,\",40.36,41.58],[\"One\",41.62,42.17],[\"for\",42.17,42.53],[\"the\",42.53,42.78],[\"dame,\",42.78,43.8],[\"And\",43.77,44],[\"one\",44,44.59],[\"for\",44.59,44.91],[\"the\",44.91,45.2],[\"little\",45.2,45.83],[\"boy\",45.83,46.12],[\"who\",46.12,46.41],[\"lives\",46.41,47.03],[\"down\",47.03,47.33],[\"the\",47.33,47.55],[\"lane.\",47.55,48.72]],\"day\":[1.2,1.62],\"beat\":0.6,\"first\":3.3,\"music\":[[0,4],[36,44]],\"lastChord\":48.9,\"written\":[{\"rows\":[\"Baa, baa, black sheep,\",\"have you any wool?\"],\"key\":[\"wool\"]},{\"rows\":[\"Yes sir, yes sir,\",\"three bags full!\"],\"key\":[\"three\",\"bags\",\"full\"]},{\"rows\":[\"One for the master,\"],\"key\":[\"master\"]},{\"rows\":[\"One for the dame,\"],\"key\":[\"dame\"]},{\"rows\":[\"And one for the little boy\",\"who lives down the lane.\"],\"key\":[\"little\",\"boy\",\"lane\"]}],\"length\":54.5,\"yours\":{\"en\":52.9,\"hi\":52.9,\"mr\":52.9,\"or\":52.9},\"game\":{\"en\":{\"ask\":\"Sing with us! Touch the sheep.\"},\"hi\":{\"ask\":\"साथ गाओ! भेड़ों को छुओ।\"},\"mr\":{\"ask\":\"आमच्यासोबत गा! मेंढ्यांना हात लाव.\"},\"or\":{\"ask\":\"ଆମ ସହ ଗାଅ! ମେଣ୍ଢାକୁ ଛୁଅଁ।\"}}},{\"number\":8,\"act\":\"bye\",\"at\":{\"hug\":2.4,\"alone\":14.4,\"leave\":17.8,\"home\":25.2},\"day\":[1.62,2],\"length\":29.6,\"yours\":{\"en\":8.4,\"hi\":8.4,\"mr\":8.4,\"or\":8.4},\"game\":{\"en\":{\"ask\":\"Touch the black sheep!\",\"yes\":\"It loves you!\"},\"hi\":{\"ask\":\"काली भेड़ को छुओ!\",\"yes\":\"यह तुमसे प्यार करती है!\"},\"mr\":{\"ask\":\"काळ्या मेंढीला हात लाव!\",\"yes\":\"तिला तुम्ही आवडता!\"},\"or\":{\"ask\":\"କଳା ମେଣ୍ଢାକୁ ଛୁଅଁ!\",\"yes\":\"ସେ ତୁମକୁ ଭଲ ପାଏ!\"}}}]}"
       },
       "position": "0 0 0"
     }
   ],
   "steps": [
     {
-      "duration": 10000,
+      "duration": 13000,
       "script": {
         "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: Baa Baa Black Sheep.",
         "en": "Hello kids! Let's say a rhyme: Baa Baa Black Sheep.",
@@ -33,7 +30,7 @@
       ]
     },
     {
-      "duration": 10500,
+      "duration": 22800,
       "script": {
         "hi": "Baa, baa, black sheep, have you any wool? — बा बा काली भेड़, क्या तुम्हारे पास ऊन है?",
         "en": "Baa, baa, black sheep, have you any wool?",
@@ -46,7 +43,7 @@
       ]
     },
     {
-      "duration": 9500,
+      "duration": 23400,
       "script": {
         "hi": "Yes sir, yes sir, three bags full! — हाँ जी, हाँ जी, तीन थैले भरे!",
         "en": "Yes sir, yes sir, three bags full!",
@@ -59,7 +56,7 @@
       ]
     },
     {
-      "duration": 6500,
+      "duration": 19000,
       "script": {
         "hi": "One for the master, — एक मालिक के लिए,",
         "en": "One for the master,",
@@ -72,7 +69,7 @@
       ]
     },
     {
-      "duration": 6500,
+      "duration": 18600,
       "script": {
         "hi": "One for the dame, — एक मालकिन के लिए,",
         "en": "One for the dame,",
@@ -85,7 +82,7 @@
       ]
     },
     {
-      "duration": 12020,
+      "duration": 23400,
       "script": {
         "hi": "And one for the little boy who lives down the lane. — और एक उस छोटे लड़के के लिए, जो गली में रहता है।",
         "en": "And one for the little boy who lives down the lane.",
@@ -98,7 +95,7 @@
       ]
     },
     {
-      "duration": 29900,
+      "duration": 54500,
       "script": {
         "hi": "अब सब मिलकर बोलो! Baa, baa, black sheep, have you any wool? Yes sir, yes sir, three bags full! One for the master, one for the dame, and one for the little boy who lives down the lane.",
         "en": "Now let's say it all together! Baa, baa, black sheep, have you any wool? Yes sir, yes sir, three bags full! One for the master, one for the dame, and one for the little boy who lives down the lane.",
@@ -111,7 +108,7 @@
       ]
     },
     {
-      "duration": 15000,
+      "duration": 29600,
       "script": {
         "hi": "शाबाश बच्चो! टाटा, काली भेड़!",
         "en": "Well done, kids! Bye-bye, black sheep!",

@@ -59,7 +59,7 @@ const SKIN = '#8fb1e3', SKIN_DEEP = '#7397d0', SKIN_DARK = '#5877ad', EAR_IN = '
 const CLOTH = '#e2364c', CLOTH_DEEP = '#b9203c', GOLD = '#f8c63c', GOLD_DEEP = '#e2a52c';
 const CREAM = '#fff0cf', ROOF = '#e2674a', ROOF_DEEP = '#c9543c', DADO = '#f0b48a', TEAL = '#2f9a98', TEAL_DEEP = '#22807f';
 const WOOD = '#d9a866', WOOD_DARK = '#b98a55', POT = '#cf7448', LEAF = '#5fae58', MUSTARD = '#f6c443';
-const STEEL = '#e3e8ee', STEEL_DEEP = '#bcc6d0', PURI = '#f2b24a', PURI_TOP = '#f9cf78', HALWA = '#d98a2c';
+const PLATE = '#1f8fa6', PLATE_DEEP = '#166f86', BOWL = '#c92f52', BOWL_DEEP = '#a11f40', PURI = '#c98d45', PURI_TOAST = '#b06f2a', PURI_EDGE = '#a4662a', HALWA = '#e2600f';
 
 /* ------------------------------------------------------------- measures -- */
 
@@ -75,11 +75,13 @@ const HOUSE = { x: 2.02, z: 0.5, yaw: -0.2, half: 0.76, front: 0.26, back: -0.24
 const DOOR = { x: 0.14, w: 0.54, h: 0.98, sill: 0.06 };
 const PANE = { x: -0.44, y: 0.78, w: 0.32, h: 0.36 };
 /** The low table with the plate on it: where it stands, and how high its top is. */
-const TABLE = { x: 0.9, z: 1.78, top: 0.44, r: 0.31 };
+const TABLE = { x: 0.95, z: 1.78, top: 0.36, r: 0.43 };
 /** The puris on the plate, in the plate's own metres from its middle: the last is the first to be eaten. */
-const PURIS = [[-0.1, 0.03, 0.03], [0.03, 0.032, 0.1], [-0.035, 0.068, 0.06], [0.0, 0.104, 0.065]];
-/** The little chair: how wide and deep its seat is, how high, how high its back; and how far it gives way. */
-const CHAIR = { w: 0.6, d: 0.58, seat: 0.4, back: 0.62, leg: 0.05, sag: 0.2 };
+const PURIS = [[-0.24, 0.12, 0.03], [-0.07, 0.12, 0.21], [-0.04, 0.12, -0.13], [-0.14, 0.255, 0.07]];
+/** A puri: how far across from its middle, and how puffed. */
+const PUFF = { r: 0.155, up: 0.52 };
+/** The little chair: how wide and deep its seat is (a little wider than he is, so that it is seen under him), how high, how thick, how high its back; and how far it gives way. */
+const CHAIR = { w: 1.1, d: 0.76, seat: 0.46, slab: 0.09, back: 0.84, leg: 0.08, sag: 0.22 };
 
 /* -------------------------------------------------------------- drawing -- */
 
@@ -305,24 +307,37 @@ function houseGroup() {
 
 /* ---------------------------------------------------------------- plate -- */
 
-/** The low table, the steel plate on it with a little bowl of halwa, and the puris, each its own so that it can be eaten. */
+/** The food's own colours, as strong as they are given: lit, but not washed out on the pale page. */
+let tasty = null;
+function food(parts) {
+  tasty ??= new THREE.MeshLambertMaterial({ vertexColors: true, toneMapped: false, fog: false });
+  const mesh = new THREE.Mesh(mergeParts(parts), tasty);
+  mesh.userData.castShadow = true;
+  mesh.userData.receiveShadow = false;
+  return mesh;
+}
+
+/** The low table, the blue plate on it with a big bowl of halwa, and the puris, each its own so that it can be eaten. */
 function plateGroup() {
   const group = new THREE.Group();
   const top = TABLE.top, r = TABLE.r;
-  const parts = [drum(r, r, 0.04, 0, top - 0.02, 0, WOOD, {}, 28), drum(r + 0.012, r + 0.012, 0.016, 0, top - 0.046, 0, WOOD_DARK, {}, 28)];
+  const parts = [drum(r, r, 0.04, 0, top - 0.02, 0, WOOD, {}, 32), drum(r + 0.012, r + 0.012, 0.016, 0, top - 0.046, 0, WOOD_DARK, {}, 32)];
   for (let i = 0; i < 3; i += 1) {
     const a = (i / 3) * TAU + 0.5;
-    parts.push(rod([Math.cos(a) * r * 0.62, top - 0.04, Math.sin(a) * r * 0.62], [Math.cos(a) * r * 0.8, 0, Math.sin(a) * r * 0.8], 0.026, WOOD_DARK, 8));
+    parts.push(rod([Math.cos(a) * r * 0.62, top - 0.04, Math.sin(a) * r * 0.62], [Math.cos(a) * r * 0.8, 0, Math.sin(a) * r * 0.8], 0.032, WOOD_DARK, 8));
   }
-  // The plate, and the bowl of halwa on it.
-  parts.push(drum(0.27, 0.235, 0.022, 0, top + 0.011, 0, STEEL, {}, 28), drum(0.275, 0.275, 0.008, 0, top + 0.024, 0, STEEL_DEEP, {}, 28), drum(0.24, 0.24, 0.006, 0, top + 0.027, 0, STEEL, {}, 28));
-  parts.push(drum(0.095, 0.066, 0.055, 0.12, top + 0.055, -0.08, STEEL_DEEP, {}, 18), ball(0.084, 0.12, top + 0.084, -0.08, HALWA, { sy: 0.62 }, [0.86, 1.08]));
-  for (const [nx, nz] of [[0.1, -0.1], [0.14, -0.07], [0.12, -0.045]]) parts.push(ball(0.014, nx, top + 0.134, nz, '#fff1cf', { sy: 0.6 }, [1, 1], 8, 6));
   group.add(made(parts));
+  // The plate, and the bowl of halwa on it, heaped, with nuts on top.
+  const bx = 0.215, bz = 0.07;
+  const dish = [drum(0.41, 0.34, 0.035, 0, top + 0.018, 0, PLATE_DEEP, {}, 32), drum(0.385, 0.385, 0.006, 0, top + 0.037, 0, PLATE, {}, 32)];
+  dish.push(drum(0.17, 0.11, 0.13, bx, top + 0.1, bz, BOWL, {}, 24), drum(0.178, 0.178, 0.018, bx, top + 0.165, bz, BOWL_DEEP, {}, 24));
+  dish.push(ball(0.158, bx, top + 0.175, bz, HALWA, { sy: 0.72 }, [0.84, 1.08]));
+  for (const [nx, ny, nz] of [[-0.06, 0.09, 0.06], [0.05, 0.095, 0.05], [0, 0.112, -0.01], [0.0, 0.06, 0.115]]) dish.push(ball(0.021, bx + nx, top + 0.175 + ny, bz + nz, '#fff1cf', { sy: 0.7 }, [1, 1], 8, 6));
+  group.add(food(dish));
   const puris = PURIS.map(([x, y, z], i) => {
     const mesh = puriMesh();
-    mesh.position.set(x, top + y + 0.012, z);
-    mesh.rotation.set(0.12 * (i % 2 ? 1 : -1), i * 1.3, 0.1);
+    mesh.position.set(x, top + y, z);
+    mesh.rotation.set(0.42 + 0.06 * (i % 2 ? 1 : -1), 0, 0.12 * (i % 2 ? 1 : -1)); // tipped, so the child sees its round top
     group.add(mesh);
     return mesh;
   });
@@ -332,9 +347,13 @@ function plateGroup() {
 
 /** One puri: round, puffed, golden. */
 function puriMesh() {
-  return made([
-    ball(0.105, 0, 0, 0, PURI, { sy: 0.3 }, [0.82, 1.06], 18, 10),
-    ball(0.074, 0, 0.014, 0, PURI_TOP, { sy: 0.3 }, [0.96, 1.06], 14, 8),
+  return food([
+    ball(PUFF.r, 0, 0, 0, PURI, { sy: PUFF.up }, [0.8, 1.06], 20, 12),
+    // Where the hot oil has browned it.
+    ...[[0.3, 0.5, 0.2], [2.2, 0.6, 0.15], [3.9, 0.45, 0.22], [5.2, 0.72, 0.13], [1.4, 0.2, 0.13]].map(([way, out, wide]) => (
+      ball(PUFF.r * wide, Math.cos(way) * PUFF.r * out, PUFF.r * PUFF.up * Math.sqrt(1 - out * out) - 0.001, Math.sin(way) * PUFF.r * out, PURI_TOAST, { rx: Math.sin(way) * out * 0.6, rz: -Math.cos(way) * out * 0.6, sy: 0.14 }, [1, 1], 10, 6))),
+    // The crisp edge where its two halves meet.
+    { geometry: new THREE.TorusGeometry(PUFF.r * 0.985, 0.009, 6, 24), matrix: place(0, 0, 0, { rx: Math.PI / 2 }), color: PURI_EDGE },
   ]);
 }
 
@@ -342,20 +361,20 @@ function puriMesh() {
 
 /** The little chair. It faces +z. Its four legs are each their own, so that they can splay when it gives way. */
 function chairGroup() {
-  const { w, d, seat, back, leg } = CHAIR;
+  const { w, d, seat, slab, back, leg } = CHAIR;
   const group = new THREE.Group();
   const top = new THREE.Group();
   const parts = [
-    box(w, 0.05, d, 0, -0.025, 0, TEAL), box(w - 0.1, 0.035, d - 0.1, 0, 0.012, 0.01, MUSTARD),
+    box(w, slab, d, 0, -slab / 2, 0, TEAL), box(w - 0.06, 0.035, d - 0.1, 0, 0.012, 0.01, MUSTARD),
     box(leg, back, leg, -w / 2 + leg / 2, back / 2, -d / 2 + leg / 2, TEAL), box(leg, back, leg, w / 2 - leg / 2, back / 2, -d / 2 + leg / 2, TEAL),
-    box(w, 0.1, 0.035, 0, back - 0.07, -d / 2 + leg / 2, TEAL), box(w - 0.06, 0.08, 0.03, 0, back - 0.27, -d / 2 + leg / 2, TEAL_DEEP),
-    ball(0.035, -w / 2 + leg / 2, back + 0.02, -d / 2 + leg / 2, MUSTARD, {}, [0.9, 1.05], 10, 8), ball(0.035, w / 2 - leg / 2, back + 0.02, -d / 2 + leg / 2, MUSTARD, {}, [0.9, 1.05], 10, 8),
+    box(w, 0.14, 0.045, 0, back - 0.09, -d / 2 + leg / 2, TEAL), box(w - 0.06, 0.12, 0.04, 0, back - 0.36, -d / 2 + leg / 2, TEAL_DEEP),
+    ball(0.052, -w / 2 + leg / 2, back + 0.02, -d / 2 + leg / 2, MUSTARD, {}, [0.9, 1.05], 10, 8), ball(0.052, w / 2 - leg / 2, back + 0.02, -d / 2 + leg / 2, MUSTARD, {}, [0.9, 1.05], 10, 8),
   ];
   top.add(made(parts));
   top.position.y = seat;
   const legs = [[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([sx, sz]) => {
-    const one = made([box(leg, seat - 0.04, leg, 0, -(seat - 0.04) / 2, 0, TEAL_DEEP)]);
-    one.position.set(sx * (w / 2 - leg / 2), -0.045, sz * (d / 2 - leg / 2));
+    const one = made([box(leg, seat - slab, leg, 0, -(seat - slab) / 2, 0, TEAL_DEEP)]);
+    one.position.set(sx * (w / 2 - leg / 2), -slab, sz * (d / 2 - leg / 2));
     one.userData.side = [sx, sz];
     top.add(one);
     return one;
@@ -376,7 +395,7 @@ const BODY = { y: 0.93, rx: 0.5, ry: 0.47, rz: 0.66 };
 const LEGS = [[0.27, 0.36, 0.25], [-0.27, 0.36, 0.75], [0.27, -0.4, 0], [-0.27, -0.4, 0.5]];
 const EYE_Y = 1.345;
 /** How far back he leans sitting, and how far behind his own place the middle of what he sits on is. */
-const SIT = 68 * DEG, SEAT = 0.76;
+const SIT = 68 * DEG, SEAT = 0.68;
 /** The lowest of him, sitting, over the ground he stood on: his seat is put there. */
 const RUMP = HIP[1] + (BODY.y - HIP[1]) * Math.cos(SIT) - HIP[2] * Math.sin(SIT) - Math.hypot(BODY.ry * Math.cos(SIT), BODY.rz * Math.sin(SIT));
 
@@ -651,13 +670,15 @@ function bendTrunk(king, a0, bend, curl, yaw, swing, beat) {
 /** Where the King is at each turn of the play: across and out on the stand; and which way he faces (0 is at the child, 90° to the child's right). */
 const HELLO = [-0.8, 0.9], LEFT = [-2.7, 0.86], SHOW = [-1.15, 0.86], EATS = [-0.6, 0.86], SITS = [-0.85, 0.95];
 const SIDEWAYS = 90 * DEG, SHOWING = 52 * DEG, EATING = 58 * DEG, SITTING = 76 * DEG;
+/** The furthest he turns his face from the child while he looks at the girl or the plate: any further and his far eye is a lump on the edge of his forehead. */
+const FACED = 32 * DEG;
 
 /** Everything about one moment of the play. Written afresh for every frame, by the turn the step is. */
 function fresh(s) {
   s.x = HELLO[0]; s.z = HELLO[1]; s.heading = 0;
   s.gone = 0; s.stride = 0.62; s.steps = 0; s.sway = 0;
   s.sit = 0; s.sag = 0; s.rock = 0; s.jump = 0; s.kick = 0;
-  s.look = 'eye'; s.much = 0.75; s.nod = 0; s.tilt = 0;
+  s.look = 'eye'; s.much = 0.75; s.nod = 0; s.tilt = 0; s.away = 9;
   s.hold[0] = HANG[0]; s.hold[1] = HANG[1]; s.hold[2] = HANG[2];
   s.swing = 0.1; s.beat = 0; s.aside = 0; s.reach = 0; s.fed = 0; s.carry = false;
   s.ears = 0.12; s.wide = 0; s.shut = 0; s.grow = 1;
@@ -728,7 +749,7 @@ const TURNS = {
     const q = (at) => at * quick;
     s.x = SHOW[0]; s.z = SHOW[1]; s.heading = SHOWING;
     s.house = popUp(t - q(0.25)); s.door = smooth((t - q(1.2)) / (1.0 * quick));
-    s.look = t < q(2.3) ? 'house' : 'girl'; s.much = 0.9;
+    s.look = t < q(2.3) ? 'house' : 'girl'; s.much = 0.9; s.away = FACED;
     s.jump = 0.06 * jumps(t, q(1.5), 1, 0.45);
     s.ears = 0.15 + 0.7 * during(t, q(1.2), q(2.6), 0.3);
     walks(s, SHOW, EATS, t, q(2.4), q(2.6), 0.4);
@@ -744,7 +765,9 @@ const TURNS = {
     s.x = EATS[0]; s.z = EATS[1]; s.heading = EATING;
     s.house = 1; s.door = 1;
     s.plate = popUp(t - 0.15);
-    s.look = 'plate'; s.much = 0.55;
+    s.look = 'plate'; s.much = 0.55; s.away = FACED;
+    // Between bites his trunk is tucked up, clear of the table.
+    holds(s, FED, 0.35 * smooth(t / 0.4));
     for (let n = 0; n < bites; n += 1) {
       const u = t - first - n * 2.9;
       if (u < 0) break;
@@ -772,6 +795,9 @@ const TURNS = {
     s.heading = lerp(EATING, SITTING, smooth((t - q(1.1)) / q(1.5)));
     s.look = t < q(1.2) ? 'chair' : 'eye'; s.much = 0.8;
     const down = smooth((t - q(2.7)) / q(1.0));
+    // He stops just before the seat, and goes back onto it as he sits down.
+    const before = 0.26 * smooth((t - q(1.1)) / q(1.5)) * (1 - down);
+    s.x += Math.sin(SITTING) * before; s.z += Math.cos(SITTING) * before;
     s.sit = down + 0.05 * Math.sin(clamp01((t - q(3.7)) / 0.5) * Math.PI) * (down >= 1 ? 1 : 0);
     const glad = during(t, q(4.3), 99, 0.5);
     s.kick = glad; s.ears = 0.15 + 0.45 * glad;
@@ -996,7 +1022,8 @@ AFRAME.registerComponent('hathiraja', {
     const fx = Math.sin(s.heading), fz = Math.cos(s.heading);
     const hx = s.x + fx * 0.8 * K, hz = s.z + fz * 0.8 * K;
     const to = this.place(s.look, s);
-    const want = clamp(shortTurn(s.heading, Math.atan2(to[0] - hx, to[2] - hz)), -1.05, 1.05) * s.much;
+    const child = shortTurn(s.heading, Math.atan2(this.eye.x - hx, this.eye.z - hz));
+    const want = Math.min(clamp(shortTurn(s.heading, Math.atan2(to[0] - hx, to[2] - hz)), -1.05, 1.05) * s.much, child + s.away);
     // It is held level however far back his body leans, and turns about what is up for the land, not for his back.
     level.setFromEuler(euler.set(s.nod - 0.05 * s.much + 0.02 * Math.sin(now * 1.1) - 0.1 * sits, want, s.tilt + lean.rotation.z * -0.5, 'YXZ'));
     head.quaternion.setFromEuler(euler.set(body.rotation.x, 0, 0, 'XYZ')).invert().multiply(level);
@@ -1021,7 +1048,7 @@ AFRAME.registerComponent('hathiraja', {
     if (s.reach > 0.001) {
       // The puri that is next, as his head sees it.
       const next = PURIS[clamp(s.puris - (s.carry ? 0 : 1), 0, PURIS.length - 1)];
-      plateAt.set(TABLE.x + next[0], TABLE.top + next[1] + 0.05, TABLE.z + next[2]);
+      plateAt.set(TABLE.x + next[0], TABLE.top + next[1] + PUFF.r * PUFF.up + 0.03, TABLE.z + next[2]);
       this.root.localToWorld(plateAt);
       head.worldToLocal(plateAt);
       const dx = plateAt.x - (NOSE[0] - NECK[0]), dy = plateAt.y - (NOSE[1] - NECK[1]), dz = plateAt.z - (NOSE[2] - NECK[2]);
@@ -1112,7 +1139,7 @@ AFRAME.registerComponent('hathiraja', {
     this.root.traverse((object) => {
       if (object.isSkinnedMesh || !object.isMesh) return;
       object.geometry.dispose();
-      if (object.material !== shared && object.material !== plain && object.material !== wet) { object.material.map?.dispose?.(); object.material.dispose(); }
+      if (object.material !== shared && object.material !== plain && object.material !== wet && object.material !== tasty) { object.material.map?.dispose?.(); object.material.dispose(); }
     });
     plain = null;
     this.el.removeObject3D('life');

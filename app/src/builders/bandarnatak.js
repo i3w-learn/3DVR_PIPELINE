@@ -157,7 +157,7 @@ const LINES = {
 const HOME = { x: -0.86, z: -2.45 }, EAT = { x: -0.42, z: -2.5 };
 const TABLE = { x: 0.84, z: -2.56, y: 0.42 };
 const G = { x: 0.42, z: -3.02 }, S = { x: 1.38, z: -3.04, y: 0.22 }, R = { x: 1.76, z: -2.56 };
-/** Behind the stand, where nobody is seen: he comes from there and goes back there. */
+/** Behind the stand, where nobody is seen: he comes up from there in the first step. */
 const HID = { x: -1.12, z: -3.98, y: -1.95 };
 const BALL = 0.088;
 /** Where he runs: round behind his friends to the far end of the table, and back the same way (in front he would be too near, and hide the words). */
@@ -504,11 +504,11 @@ AFRAME.registerComponent('bandarnatak', {
       g.hands = [bodyPoint(this.g, g, [end[0] + 0.34, end[1] + 0.08, end[2] - 0.1]).concat([0.4, -1, 0]), 'rest'];
       g.mouth = MOUTH.grin; g.gaze = [-0.6, 0];
       const hand = [end[0] - 0.02, end[1] + 0.05, end[2] + 0.02];
-      const got = ramp(t, grab - 0.28, grab), eat = ramp(t, grab, pop);
+      const got = ramp(t, grab - 0.28, grab), eat = ramp(t, grab, mix(grab, pop, 0.5)), into = ramp(t, mix(grab, pop, 0.68), pop - 0.02);
       if (t > grab - 0.28) {
         m.mouth = MOUTH.laugh; m.nod = 0.1 * got - 0.12 * arch(t, grab, pop + 0.1);
         const at = bodyPoint(MM, m, hand);
-        const mouth = [0.09, MM.lip[1] - 0.13, MM.lip[2] + 0.1];
+        const mouth = [0.09, MM.lip[1] - 0.27, MM.lip[2] + 0.12]; // under the ball, so the ball and his open mouth are both seen
         m.hands = ['belly', [[...at, 0.6, -0.8, 0], [...mouth, 1, -0.7, 0], eat]];
         if (got < 1) m.hands[1] = ['rub', [...at, 0.6, -0.8, 0], got];
         if (eat > 0.55) m.mouth = MOUTH.hot;
@@ -517,12 +517,14 @@ AFRAME.registerComponent('bandarnatak', {
         later.push(() => {
           const sw = this.sweet;
           sw.visible = true;
-          if (t < grab) sw.position.set(end[0], end[1] + 0.035, end[2]);
-          else {
-            whereIs(root, MM.arms[1].hand, 0, -0.06, 0.05, this.at); whereIs(root, MM.skull, 0, -0.17, 0.42, this.b);
-            sw.position.copy(this.at).lerp(this.b, ramp(t, mix(grab, pop, 0.5), pop - 0.02));
+          // It grows as it comes out of the bowl: one big white ball, seen all the way into his mouth.
+          sw.position.set(end[0], end[1] + mix(0.035, 0.08, out), end[2]);
+          if (t >= grab) {
+            whereIs(root, MM.arms[1].hand, 0, 0, 0, this.at); this.at.y += 0.13; this.at.z += 0.07;
+            whereIs(root, MM.skull, 0, -0.19, 0.27, this.b);
+            sw.position.lerp(this.at, ramp(t, grab, grab + 0.12)).lerp(this.b, into);
           }
-          sw.scale.setScalar(1 - 0.35 * ramp(t, pop - 0.12, pop)); steamOn(sw.position, 1);
+          sw.scale.setScalar(mix(1, 1.5, out) * (1 - 0.4 * into)); steamOn(sw.position, 1 - eat);
         });
       }
       if (t >= pop) {
@@ -711,7 +713,7 @@ AFRAME.registerComponent('bandarnatak', {
       case 'five': {
         const [ras, kahi, , daala] = said;
         this.write('five', ras - 0.1, t);
-        eats({ start: Math.max(0, ras - 0.15), ask: kahi, serve: daala - 0.75, grab: daala - 0.35, pop: daala + 0.18, hint: 9.1 });
+        eats({ start: Math.max(0, ras - 0.15), ask: kahi, serve: daala - 0.75, grab: daala - 0.35, pop: daala + 0.55, hint: 9.1 });
         break;
       }
       case 'six': {
@@ -838,7 +840,7 @@ AFRAME.registerComponent('bandarnatak', {
             });
           }
         } else {
-          // Off with the cap, a deep bow, on again; a wave, and away he struts.
+          // Off with the cap, a deep bow, on again; a wave, and he struts back to his own place and waves there to the end.
           m.x = EAT.x; m.z = EAT.z;
           if (t < leave) {
             const u = clamp((t - bow) / (leave - bow)), down = Math.sin(Math.PI * clamp(u * 1.15)) ** 0.8, off = u > 0.12 && u < 0.88;
@@ -848,12 +850,9 @@ AFRAME.registerComponent('bandarnatak', {
             if (off) later.push(() => { const o = MM.capAir, near = Math.min(1, (u - 0.12) / 0.2, (0.88 - u) / 0.2); o.visible = true; o.scale.setScalar(1); whereIs(root, MM.skull, 0, 0.27, 0.02, this.b); whereIs(root, MM.arms[0].hand, 0, -0.1, 0.03, this.at); o.position.copy(this.b).lerp(this.at, smooth(near)); o.rotation.set(0, 0, 0.5 * near); });
             tail.up = 0.5; tail.sway = 0.2;
           } else {
-            const mid = mix(leave, gone, 0.62), edge = { x: -1.35, z: -2.95 };
-            if (t < mid) { go(m, EAT, edge, leave, mid, { steps: 5 }); m.roll = 0.08 * Math.sin(m.stride); m.nod = -0.1; m.turn = -0.75 * m.yaw; } else {
-              const u = clamp((t - mid) / (gone - mid)), up = clamp(u / 0.75);
-              m.x = mix(edge.x, HID.x - 0.2, up); m.z = mix(edge.z, HID.z, up); m.y = mix(0, HID.y, up ** 1.6) + 0.75 * Math.sin(Math.PI * Math.min(1, up * 1.0)); m.legs = [{ lift: 0.7, knee: 1, out: 0.3 }, { lift: 0.7, knee: 1, out: 0.3 }];
-              if (u >= 1) m.show = false;
-            }
+            const mid = mix(leave, gone, 0.62);
+            go(m, EAT, HOME, leave, mid, { steps: 3 });
+            if (t < mid) { m.roll = 0.08 * Math.sin(m.stride); m.nod = -0.1; m.turn = -0.75 * m.yaw; } else { m.y = 0.08 * Math.abs(Math.sin((t - mid) * 5)); m.roll = 0.06 * Math.sin((t - mid) * 5); m.eyes = (t - mid) % 1.8 > 1.1 ? 'happy' : 'open'; }
             m.hands = t < mid ? ['wave', 'hips'] : ['wave', 'wave']; m.mouth = MOUTH.laugh; tail.up = 0.55; tail.sway = 0.25; tail.speed = 7;
           }
           crowd.forEach((p, i) => { const w = t > leave - 0.2; p.hands = w ? (i === 1 ? ['wave', 'rest'] : ['rest', 'wave']) : ['clap', 'clap']; p.mouth = MOUTH.grin; p.turn = w ? -0.25 : -0.3; p.gaze = [-0.8, 0]; p.y += 0.04 * Math.abs(Math.sin(t * 5.5 + i)); if (t > gone) { p.turn = 0; p.gaze = [0, 0]; p.eyes = (t + i) % 1.6 > 0.9 ? 'happy' : 'open'; } });

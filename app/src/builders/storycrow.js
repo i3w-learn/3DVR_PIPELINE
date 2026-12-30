@@ -76,8 +76,13 @@ function clear(el) {
   made.traverse((part) => {
     if (!part.isMesh || part.userData.kept) return;
     part.geometry?.dispose();
-    part.material?.map?.dispose();
-    part.material?.dispose?.();
+    // A part can carry a LIST of materials (one for each face of a box). A list has a `map` of its
+    // own, the array method, so the plain `material.map.dispose()` threw here and the thing stayed
+    // on the stage after the lesson had ended.
+    for (const material of [part.material].flat()) {
+      material?.map?.dispose?.();
+      material?.dispose?.();
+    }
   });
   el.removeObject3D('mesh');
 }
@@ -155,12 +160,15 @@ function crowParts() {
   const jaw = mergeParts([
     { geometry: new THREE.ConeGeometry(0.062, 0.215, 12), matrix: place(0, -0.012, 0.1, { rx: HALF + 0.03, sx: 0.8, sz: 0.5 }), color: '#cf9a2a', shade: [0.9, 1.05] },
   ]);
-  // The eyes: white, with a big dark middle and a spark of light, one on each side of the head.
+  // The eyes: white, with a big dark middle and a spark of light, one on each side of the head. Each is a
+  // shallow button lying on the head, not a ball standing out of it: a ball on the far side stuck out past
+  // the face as a loose white bit. `eyeAt` is a place `far` from the middle of the head, out through the eye.
   const eyes = [];
   for (const side of [-1, 1]) {
-    eyes.push({ geometry: ball(0.058, 16, 12), matrix: place(side * 0.112, 0, hz(0.225), { sx: 0.8 }), color: '#ffffff', shade: [0.94, 1.0] });
-    eyes.push({ geometry: ball(0.034, 12, 10), matrix: place(side * 0.14, 0.002, hz(0.248), { sx: 0.6 }), color: '#15131a' });
-    eyes.push({ geometry: ball(0.012, 8, 6), matrix: place(side * 0.157, 0.016, hz(0.262)), color: '#ffffff' });
+    const eyeAt = (far, across, thick) => place(side * 0.795 * far, 0.242 * far - 0.04, hz(0.13) + 0.557 * far, { rx: -0.41, ry: side * 0.919, sx: across, sy: across, sz: thick });
+    eyes.push({ geometry: ball(1, 18, 12), matrix: eyeAt(0.158, 0.058, 0.018), color: '#ffffff', shade: [0.94, 1.0] });
+    eyes.push({ geometry: ball(1, 14, 10), matrix: eyeAt(0.17, 0.036, 0.011), color: '#15131a' });
+    eyes.push({ geometry: ball(0.011, 8, 6), matrix: place(side * 0.14, 0.02, hz(0.243)), color: '#ffffff' });
   }
 
   // Two thin legs and their toes; they stay on the ground while the body tips.

@@ -196,7 +196,7 @@ export function pencil() {
 }
 
 /** An envelope, its middle at the origin: the flap's two lines, a stamp, and the flower drawn on it. */
-export function envelope(W = 0.86, H = 0.6) {
+export function envelope(W = 0.86, H = 0.6, stamp = false) {
   const p = picture(516, 360, (c, w, h) => {
     c.fillStyle = '#ffe9bd'; c.fillRect(0, 0, w, h);
     c.strokeStyle = '#c0904e'; c.lineWidth = 8; c.lineJoin = 'round';
@@ -204,6 +204,13 @@ export function envelope(W = 0.86, H = 0.6) {
     c.lineWidth = 22; c.strokeStyle = '#d6246a'; c.strokeRect(10, 10, w - 20, h - 20);
     c.save(); c.beginPath(); c.arc(w / 2, h * 0.52, 118, 0, TAU); c.fillStyle = '#fffdf6'; c.fill(); c.lineWidth = 6; c.strokeStyle = '#f3b9cd'; c.stroke(); c.restore();
     flower(c, w / 2, h * 0.42, 56);
+    if (stamp) {
+      // The stamp, in its corner: a white edge with teeth, and a little sun on blue.
+      const x = w - 116, y = 32, a = 84, b = 96;
+      c.fillStyle = '#ffffff'; c.strokeStyle = '#b98a94'; c.lineWidth = 5; c.setLineDash([7, 5]); c.fillRect(x, y, a, b); c.strokeRect(x, y, a, b); c.setLineDash([]);
+      c.fillStyle = '#4a9be0'; c.fillRect(x + 11, y + 11, a - 22, b - 22);
+      c.beginPath(); c.arc(x + a / 2, y + b / 2, 20, 0, TAU); c.fillStyle = '#ffd23f'; c.fill();
+    }
   });
   const front = sheet(W, H, p.map);
   front.position.z = 0.0165;
@@ -564,6 +571,9 @@ export function newspaper(W = 0.76, H = 1.0) {
     halves[1].rotation.y = 0.13 * k;
     halves[0].position.z = -0.012 * (1 - k);
   };
+  // A dark edge all round, for when it stands small on something pale: `edge(true)` shows it.
+  const rims = halves.map((half, i) => { const m = made([box(W + 0.05, H + 0.1, 0.006, (i ? 1 : -1) * (W / 2 + 0.025), 0, -0.006, '#3f4a5a')], { casts: false, takes: false }); m.visible = false; half.add(m); return m; });
+  g.userData.edge = (on) => { for (const m of rims) m.visible = on; };
   g.userData.open(1);
   g.userData.W = W;
   return g;
@@ -572,12 +582,18 @@ export function newspaper(W = 0.76, H = 1.0) {
 /* ---------------------------------------------------------- the computer -- */
 
 /** The screen of a computer: an email being written, its envelope with the flower, and then only the page it left. */
-function mail(c, w, h, { write = 1, gone = false, pop = 1 }) {
+function mail(c, w, h, { write = 1, gone = false, pop = 1, sent = 0 }) {
   c.fillStyle = '#e4f6f7'; c.fillRect(0, 0, w, h);
   c.fillStyle = '#17a0a6'; c.fillRect(0, 0, w, h * 0.12);
   c.fillStyle = '#ffffff'; for (let i = 0; i < 3; i += 1) { c.beginPath(); c.arc(26 + i * 28, h * 0.06, 8, 0, TAU); c.fill(); }
-  if (gone) return;
-  c.save(); c.translate(w / 2, h * 0.52); c.scale(pop, pop);
+  if (gone && sent <= 0) return;
+  c.save();
+  if (gone) {
+    // Sent: the envelope smaller, leaning into its flight, with the lines of its speed behind it.
+    c.translate(w * 0.58, h * 0.55); c.scale(sent * 0.72, sent * 0.72); c.rotate(-0.1);
+    c.strokeStyle = '#17a0a6'; c.lineWidth = 13; c.lineCap = 'round';
+    for (const [y, long] of [[-62, 70], [0, 105], [62, 70]]) { c.beginPath(); c.moveTo(-w * 0.41, y); c.lineTo(-w * 0.41 - long, y); c.stroke(); }
+  } else { c.translate(w / 2, h * 0.52); c.scale(pop, pop); }
   const ew = w * 0.72, eh = h * 0.68;
   c.fillStyle = '#fff6e2'; c.beginPath(); c.roundRect(-ew / 2, -eh / 2, ew, eh, 16); c.fill();
   c.lineWidth = 9; c.strokeStyle = '#e8497f'; c.stroke();
@@ -616,7 +632,7 @@ export function computer({ desk = true } = {}) {
   g.userData = {
     screenAt: new THREE.Vector3(0, up + H / 2, 0.06), top: up + H, keysAt: keys?.position,
     show(state) {
-      const stamp = `${Math.round((state.write ?? 1) * 24)} ${state.gone ? 1 : 0} ${Math.round((state.pop ?? 1) * 24)}`;
+      const stamp = `${Math.round((state.write ?? 1) * 24)} ${state.gone ? 1 : 0} ${Math.round((state.pop ?? 1) * 24)} ${Math.round((state.sent ?? 0) * 24)}`;
       if (stamp === last) return;
       last = stamp;
       p.draw((c, w, h) => mail(c, w, h, state));
@@ -654,6 +670,12 @@ export function unmakeThing(thing) {
   thing.traverse((o) => {
     if (!o.isMesh && !o.isSprite) return;
     if (o.isMesh) o.geometry.dispose();
-    if (o.material !== shared) { o.material.map?.dispose?.(); o.material.dispose(); }
+    // A part can carry a LIST of materials (the faces of a box): a list has no `dispose`, so the
+    // plain call threw here and the things stayed on the stage after the lesson had ended.
+    for (const material of [o.material].flat()) {
+      if (!material || material === shared) continue;
+      material.map?.dispose?.();
+      material.dispose?.();
+    }
   });
 }

@@ -21,9 +21,9 @@
  *            traffic light here: a red lamp shining at the class while the
  *            two walk would say "stop" as they go. A small lamp with a
  *            green walking figure on it lights when they step off.
- *   lookout  the kerb close up, built out into the road, the two on it face
- *            to face with the child and the road running left and right
- *            between them: for "look right, look left".
+ *   lookout  the kerb close up, the two on it face to face with the child,
+ *            the road running left and right in front of their feet and the
+ *            zebra crossing on it: for "look right, look left".
  *   podium   a round stand with the traffic light on it and nothing else,
  *            for the step that names its three lamps.
  *   kerb     the edge of a road, close up, with the footpath behind it: the
@@ -61,7 +61,7 @@ export const ACROSS = {
   /** The middle of the lane, and the way its traffic goes along x. */
   lane: { z: -3.8, dir: -1 },
   /** The white line the traffic waits behind at red. */
-  stop: -2.4,
+  stop: -3.2,
 };
 
 /**
@@ -92,29 +92,30 @@ export const CROSS = {
 export const WALKER = { x: CROSS.x - CROSS.half - 0.25, z: -3.4, top: 1.18, tall: 0.62, wide: 0.44 };
 
 /**
- * The kerb close up, for looking right and left. The footpath is built out
- * toward the child (`half` wide, as far forward as `front`); beside the
- * built-out piece the road comes back as far as `back`, so on the teacher's
- * flat screen, where the caption covers the road in front, there is road to
- * be seen to the left and to the right of the two. `near` is the road's
- * edge on the child's side; `lights` where the road brightens on the side
- * they look at.
+ * The kerb close up, for looking right and left. The footpath goes right
+ * across the view, its kerb at `front`, and the road is between it and the
+ * child, with the bars of the crossing in front of the two: like the road
+ * itself they run left and right, as they do on the crossing they step on
+ * to next. The whole piece stands `rise` higher than the others, so that on
+ * the teacher's flat screen the first bars are seen over the caption.
+ * `near` is the road's edge on the child's side; `lights` where the road
+ * brightens on the side they look at.
  */
 export const LOOKOUT = {
-  half: 1.0,
-  front: -1.6,
-  back: -2.85,
+  rise: 0.2,
+  front: -2.0,
   path: -3.9,
   verge: -4.6,
   near: -0.6,
   wide: 42,
-  mother: [0.33, -1.94],
-  girl: [-0.3, -1.86],
-  lights: { x: 2.2, z: -2.2 },
+  mother: [0.33, -2.24],
+  girl: [-0.3, -2.17],
+  bars: { wide: 1.7, deep: 0.2, gap: 0.13, first: 0.1, count: 4 },
+  lights: { x: 1.75, z: -1.5 },
 };
 
 /** The round stand the traffic light is shown on by itself: a little to the left, its lamps' names to the right. */
-export const PODIUM = { x: -0.95, z: -2.05, r: 0.72 };
+export const PODIUM = { x: -0.62, z: -2.05, r: 0.5 };
 
 /** The edge of a road close up: the road in front, its kerb, the footpath and a green verge behind. `park` is where the scooter stands. */
 export const KERBSIDE = { front: -1.75, kerb: -2.75, path: -3.75, back: -4.35, half: 42, park: -2.17 };
@@ -142,8 +143,9 @@ export const EYES = 0.905;
  * the cars that pass in front of it.
  */
 export const LIGHT_AT = {
-  podium: { x: PODIUM.x, z: PODIUM.z, ground: BASE, foot: 0.95, scale: 1 },
-  across: { x: ACROSS.stop - 0.35, z: ACROSS.far - 0.3, ground: BASE, foot: 1.92, scale: 1.45 },
+  /** `turn`: it looks straight ahead here and not at the child, or its box is drawn as a slanted one. */
+  podium: { x: PODIUM.x, z: PODIUM.z, ground: BASE, foot: 0.95, scale: 1, turn: 0 },
+  across: { x: ACROSS.stop, z: ACROSS.far - 0.3, ground: BASE, foot: 1.92, scale: 1.45 },
 };
 
 /** How high the middle of a lamp is when the light stands in `where`. */
@@ -205,7 +207,7 @@ export function waitAt(lengths) {
   let x = ACROSS.stop + back * 0.15;
   lengths.forEach((long, i) => {
     x += back * (long / 2);
-    if (i < lengths.length - 1) x += back * (long / 2 + 0.3);
+    if (i < lengths.length - 1) x += back * (long / 2 + 0.18);
   });
   return x;
 }
@@ -227,14 +229,14 @@ const SHORT = pairAt(KERB.mother[0] - 0.9);
  *
  *   set     which piece stands on the page: 'across', 'crossing', 'lookout', 'podium' or 'kerb'
  *   light   what the light shows: a colour for the whole step ('none' is all
- *           three dark), or a list of [second, colour]; no `light`, no light
+ *           three dark, 'all' is all three lit), or a list of [second, colour]; no `light`, no light
  *   traffic the vehicles, each one of:
  *             { kind, pass: t }                  drives by, straight in front of the child at second t
  *             { kind, queue, arrive: t }         comes in and stops at the line by second t
  *             { kind, queue }                    waiting at the line
  *             { kind, queue, go: t }             waiting, and pulls away at second t
  *             { kind, wait: true, arrive: t }    (crossing) at the stop line, nose to the child; with `arrive`, it comes up the road and stops there by second t
- *             { kind: 'scooter', park: x, go: t } (kerb) stands at the kerb with its rider, and rides off to the right at second t
+ *             { kind: 'scooter', park: x, go: t, roll, stop: t2 } (kerb) stands at the kerb with its rider, sets off to the right at second t, and stops `roll` metres on at second t2
  *   ready   the second from which the waiting engines rev (yellow light)
  *   folk    the mother and the girl, each `at` [x, z, facing] or walking:
  *           `walk` a list of points, `from` the second they set off (before
@@ -250,6 +252,7 @@ const SHORT = pairAt(KERB.mother[0] - 0.9);
  *   walker  the second the little green walking figure lights (crossing)
  *   bars    the seconds at which a ripple runs over the bars of the crossing, one bar after another
  *   paving  the stretch of seconds the footpath brightens
+ *   close   the whole piece comes near for a small act: `in` and `out` are [from, to] in seconds, `by` how far it is moved [x, y, z]
  *   helmet  the seconds the rider lifts her helmet, has it on, and takes the grips
  */
 export const STEPS = [
@@ -267,10 +270,10 @@ export const STEPS = [
       wave: 0.4,
     },
   },
-  // 2 "This is a traffic light. It has three lights: red, yellow and green.": the light alone, dark; each lamp lights as it is said, then they take turns.
+  // 2 "This is a traffic light. It has three lights: red, yellow and green.": the light alone, dark; each lamp lights as it is said, then they take a quick turn each, and last all three are lit.
   {
     set: 'podium',
-    light: [[0, 'none'], [3.4, 'red'], [4.0, 'yellow'], [4.7, 'green'], [5.9, 'red'], [7.1, 'yellow'], [8.3, 'green']],
+    light: [[0, 'none'], [3.4, 'red'], [4.0, 'yellow'], [4.7, 'green'], [5.9, 'red'], [6.5, 'yellow'], [7.1, 'green'], [7.7, 'all']],
   },
   // 3 "Red light means stop. All the cars stop.": red; a car comes in and stops at the line, and a taxi behind it.
   {
@@ -291,13 +294,14 @@ export const STEPS = [
     ],
     ready: 1.7,
   },
-  // 5 "Green light means go. Now the cars can go.": green, and they pull away one after the other, in front of the light.
+  // 5 "Green light means go. Now the cars can go.": green, and they pull away one after the other, in front of the light, and one more car drives through.
   {
     set: 'across',
     light: [[0, 'yellow'], [0.45, 'green']],
     traffic: [
       { kind: 'car', queue: 0, go: 2.5 },
       { kind: 'taxi', queue: 1, go: 3.3 },
+      { kind: 'car', pass: 7.6 },
     ],
   },
   // 6 "This is a zebra crossing...": a ripple runs over the white bars, one after another; the two walk up to the kerb, and the car comes up the road and stops at its line.
@@ -350,10 +354,11 @@ export const STEPS = [
       wave: 5.5,
     },
   },
-  // 10 "On a scooter or a bike, we always wear a helmet.": close up at the kerb; she lifts the helmet on, the strap clicks, she takes both grips and only then rolls off.
+  // 10 "On a scooter or a bike, we always wear a helmet.": close up at the kerb; she lifts the helmet on, the strap clicks, she takes both grips and only then rolls a little way on, stops, and nods to the child. The piece comes near while the helmet goes on.
   {
     set: 'kerb',
-    traffic: [{ kind: 'scooter', park: 0.6, go: 5.5 }],
+    traffic: [{ kind: 'scooter', park: 0.24, go: 5.6, roll: 0.4, stop: 7.3 }],
+    close: { in: [0.7, 2.2], out: [4.5, 5.6], by: [0.14, -0.34, 1.1] },
     helmet: { lift: 2.3, on: 3.5, grips: 4.0 },
   },
   // 11 "Stop, look, and then cross. Be safe on the road, kids!": the three in a row: they stop at the kerb, look, and cross hand in hand; then wave.

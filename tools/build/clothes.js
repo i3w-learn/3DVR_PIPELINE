@@ -70,8 +70,8 @@ const AWAY = 2.3;
  * and no wider than the rail under it.
  */
 const PLAN = {
-  word: { x: -1.13, y: 2.41, z: -3.2, most: 0.34, widest: 2.35 },
-  hindi: { y: 2.02, height: 0.3 },
+  word: { x: -1.13, y: 2.48, z: -3.2, most: 0.34, widest: 2.35 },
+  hindi: { y: 1.94, height: 0.45 },
 };
 
 /* ------------------------------------------------------- the place -- */

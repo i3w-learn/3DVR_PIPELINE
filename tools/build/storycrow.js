@@ -121,10 +121,13 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
  * tallest they may be and `widest` the widest the word; the Hindi is written
  * under them in the same dark ink, with a clear gap and no card behind it
  * (`hindi` is the foot of its line and `card` the line's height): on a plain
- * page a card is one more box to look at. Every word is the same: upright,
+ * page a card is one more box to look at. कौआ is wide for its two letters and
+ * is drawn smaller to fit its line, so its line is taller (WIDE), about the
+ * same middle, and it comes out as tall as the others. Every word is the same: upright,
  * still, facing the child, touching nothing, with no glow behind it.
  */
 const LEFT = { x: -1.42, y: 2.1, z: -2.6, most: 0.3, widest: 1.55, hindi: 1.62, card: 0.38 };
+const WIDE = { ...LEFT, hindi: 1.57, card: 0.48 };
 const TOP = { ...LEFT, x: 0, widest: 2.9 };
 const MORAL = { ...LEFT, x: -0.42, widest: 2.75 };
 
@@ -144,7 +147,7 @@ const BEATS = {
     say: { en: 'It was a hot summer day. The sun was very hot, and the ground was dry.', hi: 'गर्मी का दिन था। सूरज बहुत तेज़ था, और ज़मीन सूखी थी।' },
   },
   thirsty: {
-    key: 'Crow', word: 'CROW', hindi: 'कौआ', ink: INK,
+    key: 'Crow', word: 'CROW', hindi: 'कौआ', ink: INK, where: WIDE,
     say: { en: 'A crow was very thirsty. He flew here and there, looking for water.', hi: 'एक कौआ बहुत प्यासा था। वह पानी ढूँढ़ते हुए इधर-उधर उड़ा।' },
   },
   pot: {
@@ -485,13 +488,17 @@ const pileLeft = pile('pileLeft', 2);
 objects.push(crow9, potSip, pileLeft);
 step(BEATS.drink.say, LENGTH.drink, { show: [...word(BEATS.drink), crow9.id, potSip.id, pileLeft.id, sun.id] });
 
-/* 10. Happy: he turns to the child and flutters, caws twice, and flies up and away, out over the top of the page. */
+/* 10. Happy: he turns to the child and flutters and caws twice; at "he flew" he lifts off the lip and beats his wings
+   just over it, cawing, so that he is there to be seen while HAPPY stands; then away to the right, at the sun's height. */
 const c10 = part(RIM, IN);
 c10.go(0.5, RIM, -35);
 c10.acts.joy.push([0.5, 1.85]);
 c10.acts.caw.push(2.0, 2.7);
-c10.hold(3.5).go(3.75, RIM, 80).go(4.65, [0.55, 2.3, -2.2], undefined, 0, true).go(5.6, [1.3, 3.5, -2.9], undefined, 0, true).go(7.0, [2.8, 5.8, -4.8]);
-c10.acts.flap.push([3.7, 30]);
+const over = (up) => [RIM[0], round(RIM[1] + up), RIM[2]];
+c10.hold(3.2).go(3.8, over(0.12), -35).go(4.5, over(0.05), -35).go(5.2, over(0.13), -35).go(5.9, over(0.05), -35).go(6.5, [0.42, RIM[1] + 0.1, RIM[2]], -35); // a little to the right, so that his wing clears the word as he turns
+c10.acts.caw.push(4.9, 5.7);
+c10.go(7.0, [0.6, 1.52, -2.0], 80, 0, true).go(7.8, [1.35, 1.62, -2.2], 80, 0, true).go(8.4, [2.6, 1.8, -2.55], 80, 0, true).go(8.95, [5.6, 2.4, -3.4], 80);
+c10.acts.flap.push([3.2, 30]);
 const crow10 = crow('crow10', c10);
 const potFull = pot('potFull', { level: FULL, had: 6, mark: WATER.low });
 objects.push(crow10, potFull);

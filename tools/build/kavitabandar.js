@@ -30,7 +30,7 @@
  *               "aah", down with a bump, and he laughs at himself
  *   8           the whole poem again, each act at its own words, and a dance
  *   9 टाटा      he waves; and because the step is long, one thing more: he BLOWS
- *               on the next rasgulla, takes a small bite, shares, bows, struts off
+ *               on the next rasgulla, takes a small bite, shares, bows, and waves to the end
  *
  * The line being said stands in the air, whole, in Hindi, its key word in
  * colour (the writing is in bandarnatak.js).
@@ -155,7 +155,7 @@ const lesson = {
   stage: STAGE,
   notes:
     'The Hindi poem "बंदर मामा पहन पजामा", a line a step, as a little comic play on one low stand on a plain rose page (app/src/builders/bandarnatak.js). Uncle Monkey, big and brown, hops into his striped pajama; strides to the feast; his loose kurta, cap and curly shoes come to him one by one at their words; ' +
-    'he shows off; he snatches a steaming rasgulla and pops it in whole; it is hot, and he jumps at each "उई" while his friends gasp, bring him water and fan him, and he laughs at himself; then the whole poem again and a dance; and at the end he blows on the next one, takes a small bite, shares, bows and struts off. ' +
+    'he shows off; he snatches a steaming rasgulla and pops it in whole; it is hot, and he jumps at each "उई" while his friends gasp, bring him water and fan him, and he laughs at himself; then the whole poem again and a dance; and at the end he blows on the next one, takes a small bite, shares, bows, and waves goodbye to the end. ' +
     'The line being said stands in the air in Hindi with its key word in colour. Said in Hindi in every language, with the meaning after it in English, Marathi and Odia. ' +
     'Words, layout and times come from tools/build/kavitabandar.js: change them there.',
   objects: [play],

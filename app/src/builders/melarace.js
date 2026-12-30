@@ -59,6 +59,15 @@ const FINISH = 2.32, BEHIND = -3.82;
 const BLOCK = { x: [-2.98, -1.79, -0.6, 0.59, 1.78], z: -3.0, wide: 1.02, high: 0.3, deep: 0.9 };
 /** How fast the track goes by, and how fast the later ones come in. */
 const FAST = 3, DASH = 3.4, STOPPING = 0.6;
+/**
+ * The last sprint. All five stay well inside a headset's lens until step 2 is
+ * as good as over; then, `LAST` seconds before the horse is home, the track goes
+ * by at `SPRINT` and the other four are left standing. (The sprint is 6 m of
+ * track, twice `EVERY`, so the ground comes to rest where it always did.)
+ * `RUSH`: a later one comes in faster than `DASH` and slows to it at the line,
+ * so that it is out of sight until just before its own step.
+ */
+const SPRINT = 7, LAST = 1.6, EASE = 0.4, RUSH = 1.2;
 
 /**
  * The five in the order they finish. `tall`: metres on the page. `along`: its
@@ -68,11 +77,11 @@ const FAST = 3, DASH = 3.4, STOPPING = 0.6;
  * the finish. `front`: where it stands when it is named.
  */
 const RACERS = [
-  { key: 'horse', tall: 1.55, along: 3.2, lane: -3.65, lead: 3.42, row: 1.09, over: -2.65, front: [1.5, -2.08], call: 4.0 },
-  { key: 'camel', tall: 1.6, along: 4.7, lane: -3.9, lead: 0.55, row: 2.18, over: -2.95, front: [1.8, -2.4] },
-  { key: 'donkey', tall: 1.42, along: 2.05, lane: -3.4, lead: -1.3, row: 0, over: -2.9, front: [1.2, -2.0], call: 4.0 },
-  { key: 'goat', tall: 1.3, along: 1.02, lane: -3.15, lead: -2.6, row: -1.09, over: -2.95, front: [1.15, -1.93], call: 4.0 },
-  { key: 'duck', tall: 1.08, along: 0, lane: -2.9, lead: -3.46, row: -2.18, over: -3.35, front: [1.45, -1.82] },
+  { key: 'horse', tall: 1.55, along: 3.2, lane: -4.15, lead: 2.97, row: 1.09, over: -2.65, front: [1.5, -2.08], call: 4.0 },
+  { key: 'camel', tall: 1.6, along: 4.7, lane: -4.4, lead: 0.47, row: 2.18, over: -2.95, front: [1.8, -2.4] },
+  { key: 'donkey', tall: 1.42, along: 2.05, lane: -3.9, lead: -1.2, row: 0, over: -2.9, front: [1.2, -2.0], call: 4.0 },
+  { key: 'goat', tall: 1.3, along: 1.02, lane: -3.65, lead: -2.47, row: -1.09, over: -2.95, front: [1.15, -1.93], call: 4.0 },
+  { key: 'duck', tall: 1.08, along: 0, lane: -3.4, lead: -3.29, row: -2.18, over: -3.35, front: [1.45, -1.82] },
 ];
 /**
  * The start is on the bend: the five stand side by side, all with their noses
@@ -355,13 +364,28 @@ function planned(W, lengths) {
   return P;
 }
 
-/** How many metres of track have gone by. It gets going in 0.8 s and comes to rest in the last `STOPPING` seconds before the horse is home. */
+/** How many metres of track have gone by. It gets going in 0.8 s, sprints at the end, and comes to rest in the last `STOPPING` seconds before the horse is home. */
 function gone(P, T) {
-  const from = P.go, till = P.stop;
-  const f = (T1) => { const u = T1 - from; if (u <= 0) return 0; return u < 0.8 ? (FAST * u * u) / 1.6 : FAST * (u - 0.4); };
+  const from = P.go, till = P.stop, full = till - LAST + EASE, long = 1.2;
+  const f = (T1) => {
+    const u = T1 - from, v = T1 - (full - long);
+    if (u <= 0) return 0;
+    const more = v <= 0 ? 0 : v < long ? (v * v) / (2 * long) : v - long / 2;
+    return (u < 0.8 ? (FAST * u * u) / 1.6 : FAST * (u - 0.4)) + (SPRINT - FAST) * more;
+  };
   if (T <= till - STOPPING) return f(T);
   const left = clamp01((till - T) / STOPPING);
-  return f(till - STOPPING) + (FAST * STOPPING * (1 - left * left)) / 2;
+  return f(till - STOPPING) + (SPRINT * STOPPING * (1 - left * left)) / 2;
+}
+
+/** How far the other four have been left behind: never faster than the track goes by, so nobody runs backwards. */
+function behind(P, T) {
+  const u = T - (P.stop - LAST), slow = LAST - STOPPING;
+  if (u <= 0) return 0;
+  const f = (v) => (v < EASE ? (v * v) / (2 * EASE) : v - EASE / 2);
+  if (u <= slow) return SPRINT * f(u);
+  const left = clamp01((P.stop - T) / STOPPING);
+  return SPRINT * (f(slow) + (STOPPING * (1 - left * left)) / 2);
 }
 
 const P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), P2 = new THREE.Vector3(), P3 = new THREE.Vector3(), OUT = new THREE.Vector3();
@@ -395,8 +419,7 @@ function racer(P, i, T) {
   }
 
   /* Step 2, and for the horse until he is home: the race. */
-  const others = P.stop - 5.3;  // when the rest begin to fall behind for good
-  if (i === 0 ? T < home : T < P.stop - 0.8) {
+  if (T < P.stop) {
     const w = W[1], t = T - P.start[2], u = P.stop - T;
     const apart = ramp(T, P.go + 0.1, P.go + [3.8, 5.2, 5.6, 5.9, 6][i]);
     s.z = mix(lz, r.lane, apart); s.x = mix(lx, r.lead, apart);
@@ -407,20 +430,21 @@ function racer(P, i, T) {
     s.side = mix(glance, -0.39, s.run); s.open = s.run * (0.35 + 0.2 * Math.sin(T * 5 + i));
     if (i === 0) {
       const xc = FINISH - nose, surge = xc - FAST * STOPPING / 2;
-      const near = 1 - ramp(u, STOPPING, 4.4);
+      const near = 1 - ramp(u, STOPPING, 2.05), closer = 1 - ramp(u, STOPPING, 1.8);
       s.x = u < STOPPING ? xc - FAST * u + (FAST * u * u) / (2 * STOPPING) : mix(s.x, surge, near);
-      s.z = mix(s.z, r.over, near);
-    } else s.x -= 8.2 * clamp01((T - others) / 4.2) ** 1.6;
-    s.on = s.x > -5.9;
+      s.z = mix(s.z, r.over, closer);
+    } else s.x -= behind(P, T);
+    s.on = s.x > -7.3;
     return s;
   }
 
   /* Before its own turn: out of sight; then in from the left, behind the blocks that are taken, and over the line at its word. */
-  const xc = FINISH - nose, pace = i ? DASH : FAST;
+  const xc = FINISH - nose;
   if (T < home) {
-    const past = i ? BLOCK.x[i - 1] + BLOCK.wide / 2 - 0.1 : 0, come = (T1) => { const x = xc + pace * (T1 - home); return [x, mix(BEHIND, r.over, ramp(x, past, xc))]; };
+    const past = BLOCK.x[i - 1] + BLOCK.wide / 2 - 0.1, come = (T1) => { const left = home - T1, x = xc - DASH * left - RUSH * left * left; return [x, mix(BEHIND, r.over, ramp(x, past, xc))]; };
+    const [x0, z0] = come(T - 0.01);
     [s.x, s.z] = come(T); s.on = s.x > -6.4;
-    s.yaw = EAST - 0.75 * Math.atan2(s.z - come(T - 0.01)[1], pace * 0.01); s.run = 1; s.gone = s.x; s.side = -0.35; s.open = 0.45;
+    s.yaw = EAST - 0.75 * Math.atan2(s.z - z0, s.x - x0); s.run = 1; s.gone = s.x; s.side = -0.35; s.open = 0.45;
     return s;
   }
 

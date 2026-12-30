@@ -644,6 +644,14 @@ Their authors must be credited wherever this application is distributed.
 - **wateringcan** — Poly Pizza — "Watering can" by Poly by Google
 - **yarn** — Poly Pizza — "Yarn Ball v2" by sirkitree
 - **zebu** — Sketchfab — "Zebu Bull" by Mily
+- **kila_cards.jpg** — Sketchfab — "Old Rowboat" by TooManyDemons, "parrot rebuilt" by kenchoo, "Sea Turtle" by Eloi, "Duck_Walk (Free)" by Nyilonelycompany, "Clownfish" by kenchoo, "African penguin (Spheniscus demersus) Low poly" by Major, "Egg" by Bandit, "Cricket Ball 3D Photoscan (Low Poly)" by TakeRefuge3D, "Plant Pot" by Decoratopia, "Worn-out shoes" by Antoine Dresen, "Silverware (Spoon, Fork, Knife)" by Fridge, "Horse" (28 clips); tree: Poly Haven — Island Tree 01 (photoscan)
+- **mangotree_bark_normal.jpg** — Sketchfab — "Mang Tree-01" by ASMA3D
+- **mangotree_bark.jpg** — Sketchfab — "Mang Tree-01" by ASMA3D
+- **mangotree_leaves.webp** — Sketchfab — "Mang Tree-01" by ASMA3D
+- **panghat_grass.webp** — Sketchfab — "Realistics grass 06" by POLYSCAN; Sketchfab — "fern grass 02" by POLYSCAN; Sketchfab — "Sunflower" by zvanstone; Sketchfab — "Lowpoly Rocks - Free Download" by Loïc Norgeot; Sketchfab — "Fence (Wood)" by trentspi; Poly Haven — aerial_rocks_02 (CC0)
+- **panghat_stone.webp** — Sketchfab — "Realistics grass 06" by POLYSCAN; Sketchfab — "fern grass 02" by POLYSCAN; Sketchfab — "Sunflower" by zvanstone; Sketchfab — "Lowpoly Rocks - Free Download" by Loïc Norgeot; Sketchfab — "Fence (Wood)" by trentspi; Poly Haven — aerial_rocks_02 (CC0)
+- **panghat_straw.webp** — Sketchfab — "Realistics grass 06" by POLYSCAN; Sketchfab — "fern grass 02" by POLYSCAN; Sketchfab — "Sunflower" by zvanstone; Sketchfab — "Lowpoly Rocks - Free Download" by Loïc Norgeot; Sketchfab — "Fence (Wood)" by trentspi; Poly Haven — aerial_rocks_02 (CC0)
+- **panghat_wood.jpg** — Sketchfab — "Realistics grass 06" by POLYSCAN; Sketchfab — "fern grass 02" by POLYSCAN; Sketchfab — "Sunflower" by zvanstone; Sketchfab — "Lowpoly Rocks - Free Download" by Loïc Norgeot; Sketchfab — "Fence (Wood)" by trentspi; Poly Haven — aerial_rocks_02 (CC0)
 - **earth-clouds.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_earth_clouds.jpg
 - **earth.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_earth_daymap.jpg
 - **jupiter.webp** — Solar System Scope — solarsystemscope.com/textures — 2k_jupiter.jpg
@@ -668,6 +676,9 @@ Their authors must be credited wherever this application is distributed.
 
 No attribution is required for these. They are listed for the record.
 
+- Carol Stripling — "Baa! Baa! Black Sheep", from the LibriVox recording of The Baby's Songbook by Walter Crane
+- Carol Stripling — "Dickory Dock", from the LibriVox recording of The Baby's Songbook by Walter Crane
+- Carol Stripling — seven old nursery songs, from the LibriVox recording of The Baby's Songbook by Walter Crane
 - Kenney — Food Kit 2.0
 - Kenney — Nature Kit 2.1
 - Made for this project — tools/build/cauliflower.py
@@ -741,8 +752,13 @@ No attribution is required for these. They are listed for the record.
 - Poly Pizza — "Whale" by Quaternius
 - Poly Pizza — "Wolf" by Quaternius
 - Poly Pizza — "Zebra" by Quaternius
+- VS Chamber Orchestra: Community Edition — harp, violins, cellos and glockenspiel (Versilian Studios)
+- VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, glockenspiel, tambourine (Versilian Studios)
+- VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, glockenspiel, tambourine, sleigh bells (Versilian Studios)
+- VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, tambourine (Versilian Studios)
 - ambientCG — Asphalt026C
 - ambientCG — Concrete034
 - ambientCG — Grass004
 - ambientCG — Ground037
 - ambientCG — Plaster001
+- bectec — "singing twinkle twinkle, Mr. moon.wav" (Freesound)

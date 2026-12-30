@@ -367,8 +367,8 @@ export function rest(who) {
   who.body.rotation.set(0, 0, 0);
   who.body.scale.set(1, 1, 1);
   who.head.rotation.set(0, 0, 0);
-  who.legs.forEach((leg) => leg.rotation.set(0, 0, 0));
-  if (who.skirt) who.skirt.scale.set(1, 1, 1);
+  who.legs.forEach((leg) => { leg.rotation.set(0, 0, 0); leg.scale.set(1, 1, 1); });
+  if (who.skirt) { who.skirt.scale.set(1, 1, 1); who.skirt.position.set(0, 0, 0); }
   who.arms.forEach((arm) => { arm.shoulder.rotation.set(0, 0, arm.s * 0.16); arm.elbow.rotation.set(-0.18, 0, 0); });
   gaze(who, 0, 0);
 }
@@ -413,13 +413,22 @@ export function sit(who, much = 1) {
   if (who.skirt) who.skirt.scale.set(1 + 0.25 * k, 1 - 0.9 * k, 1 + 0.25 * k);
 }
 
-/** Kneeling down, sat back on the heels. `much` is 0 standing to 1 down. */
+/**
+ * Kneeling down, sat back on the heels. `much` is 0 standing to 1 down. In a
+ * long skirt no leg is seen: the skirt stays closed from the waist to the
+ * floor all the way down, a wide bell, and the legs fold up inside it.
+ */
 export function kneel(who, much = 1) {
   const k = smooth(much);
   const low = 0.1 + who.leg * 0.08;
   who.hips.position.y = who.leg + (low - who.leg) * k;
-  who.legs.forEach((leg) => leg.rotation.set((Math.PI / 2 - 0.05) * k, 0, 0));
-  if (who.skirt) who.skirt.scale.set(1 + 0.28 * k, 1 - 0.86 * k, 1 + 0.42 * k);
+  if (!who.skirt) { who.legs.forEach((leg) => leg.rotation.set((Math.PI / 2 - 0.05) * k, 0, 0)); return; }
+  const down = who.hips.position.y / who.leg, waist = who.torso * 0.42, hem = who.leg - 0.05;
+  const tall = (waist + hem * down) / (waist + hem);
+  who.skirt.scale.set(1 + 0.26 * k, tall, 1 + 0.36 * k);
+  // Its top stays at the waist, its hem just off the floor.
+  who.skirt.position.y = waist * (1 - tall);
+  who.legs.forEach((leg) => leg.scale.set(1, down, 1));
 }
 
 /**

@@ -31,7 +31,7 @@
  *    2  the camel walks a long slow way across, past a dry bowl, and does not stop
  *    3  the fox sleeps in the shade of the rock; night comes; it wakes and trots out
  *    4  the lizard dashes over the hot sand in quick bursts, lifting its feet
- *    5  the snake slides into the cool shade under the rock, and peeps out
+ *    5  the snake curls up in the cool shade in front of the rock, and smiles
  *    6  the sand slides out, the snow slides in, the sun shivers; five faces look out
  *    7  the polar bear's thick fur fluffs up; snow lands on it; it is warm
  *    8  the penguin flaps and cannot fly; it dives in and swims fast
@@ -104,6 +104,8 @@ const PAGE = { warm: '#ffe6aa', cold: '#cde6f9', night: '#27306e' };
 const CRAG = { z: -3.05, steps: [[1.25, 0.62, 0.4], [1.8, 0.92, 0.42], [2.42, 1.2, 0.6]] };
 /** The flat rock of the desert, and the middle of the shade under it. */
 const ROCK = { x: 1.7, z: -3.78, top: 1.05, shade: [1.42, -3.69] };
+/** Where the snake curls up in its own step, in front of the rock and nearer the middle, and how much bigger it is there. */
+const NEST = { x: 0.72, z: -2.9, size: 1.6 };
 /** Where the snake lies stretched out in the last picture. */
 const WAVY = [-1.05, -3.25];
 /** The strip of water in the snow. */
@@ -137,7 +139,21 @@ function made(parts, stuff, { casts = true, takes = false, from = null } = {}) {
 }
 
 /** A matte stuff that takes the light: one for each land, so a land can be dimmed by itself. */
-const matte = () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0, side: THREE.DoubleSide });
+const matte = () => {
+  const stuff = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0, side: THREE.DoubleSide });
+  // Nothing is drawn below the foot of the ribbon (y = 0): an animal that comes up out of the ground, or sits in the
+  // water, would show its feet hanging in the air under the front edge.
+  stuff.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying float vStandsAt;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvStandsAt = (modelMatrix * vec4(transformed, 1.0)).y;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vStandsAt;')
+      .replace('#include <clipping_planes_fragment>', 'if (vStandsAt < -0.001) discard;\n#include <clipping_planes_fragment>');
+  };
+  stuff.customProgramCacheKey = () => 'snowsand-above-ground';
+  return stuff;
+};
 /** A stuff that is its own colour whatever the light: the sun, the moon. */
 const glowing = (color = '#ffffff') => new THREE.MeshBasicMaterial({ vertexColors: true, color, toneMapped: false, fog: false });
 
@@ -761,14 +777,14 @@ function makeGoat(stuff) {
 /* --------------------------------------------------------------- lizard -- */
 
 function makeLizard(stuff) {
-  const sand = '#c98a32', band = '#74431f', belly = '#f6e3b8', toe = '#a66a26', dark = '#2c2a22', pink = '#f2a58c';
+  const sand = '#8b8530', band = '#54401e', belly = '#f0e6b4', toe = '#6a6424', dark = '#2c2a22', pink = '#f2a58c';
   const a = { kind: 'lizard' };
   a.root = new THREE.Group();
   a.lift = new THREE.Group();
   a.body = new THREE.Group();
   a.body.position.y = 0.16;
   a.root.add(a.lift); a.lift.add(a.body);
-  // A long narrow body, sand-coloured, with darker bands across its back.
+  // A long narrow body, olive green so it stands out on the sand, with darker bands across its back.
   const W = 0.128, H = 0.105, L = 0.42;
   const torso = [
     ball(1, 0, 0, 0, sand, { sx: W, sy: H, sz: L }, [0.82, 1.05], 20, 14),
@@ -779,29 +795,29 @@ function makeLizard(stuff) {
     torso.push(ball(1, 0, 0.014, z, band, { sx: W * k * 1.035, sy: H * k * 1.035, sz: 0.03 }, [0.9, 1.05], 14, 8));
   }
   a.body.add(made(torso, stuff));
-  // A narrow pointed head, a small eye at each side, and a small smile along each side of its snout.
+  // A narrow head with a short blunt snout, a small eye at each side, and a small smile along each side of its snout.
   a.head = new THREE.Group();
   a.head.rotation.order = 'YXZ';
   a.head.position.set(0, 0.03, 0.46);
   const head = [
-    ball(0.1, 0, 0, 0.03, sand, { sx: 0.9, sy: 0.66, sz: 1.25 }, [0.84, 1.05], 18, 12),
-    cone(0.076, 0.2, 0, -0.004, 0.2, sand, { rx: Math.PI / 2, sz: 0.66 }, 14, [0.84, 1.05]),
-    ball(0.02, 0, -0.004, 0.292, sand, { sy: 0.7 }, [0.9, 1.05], 8, 6),
+    ball(0.1, 0, 0.004, 0.03, sand, { sx: 1.0, sy: 0.78, sz: 1.2 }, [0.84, 1.05], 18, 12),
+        ball(0.078, 0, -0.004, 0.115, sand, { sy: 0.66 }, [0.84, 1.05], 16, 10),
     ball(0.085, 0, -0.03, 0.05, belly, { sx: 0.85, sy: 0.5, sz: 1.3 }, [0.95, 1.0], 12, 8),
     ball(1, 0, 0.01, -0.02, band, { sx: 0.083, sy: 0.062, sz: 0.02 }, [0.9, 1.05], 12, 8),
   ];
   for (const s of [1, -1]) {
     head.push(
-      rod([s * 0.014, -0.008, 0.268], [s * 0.064, -0.014, 0.13], 0.0055, dark, 4),
-      rod([s * 0.064, -0.014, 0.13], [s * 0.079, 0.006, 0.092], 0.0055, dark, 4),
-      ball(0.006, s * 0.012, 0.012, 0.27, dark, {}, [1, 1], 6, 4),
-      ball(0.02, s * 0.082, -0.014, 0.04, pink, { sx: 0.3 }, [1, 1], 8, 6),
+      rod([s * 0.006, -0.012, 0.194], [s * 0.05, -0.014, 0.176], 0.0055, dark, 4),
+      rod([s * 0.05, -0.014, 0.176], [s * 0.078, -0.012, 0.13], 0.0055, dark, 4),
+      rod([s * 0.078, -0.012, 0.13], [s * 0.092, 0.01, 0.092], 0.0055, dark, 4),
+      ball(0.006, s * 0.022, 0.02, 0.184, dark, {}, [1, 1], 6, 4),
+      ball(0.02, s * 0.096, -0.014, 0.05, pink, { sx: 0.3 }, [1, 1], 8, 6),
     );
   }
   a.head.add(made(head, stuff));
   a.head.scale.setScalar(1.3);
   a.body.add(a.head);
-  addEyes(a, stuff, { r: 0.034, x: 0.072, y: 0.024, z: 0.075, turn: 1.15 });
+  addEyes(a, stuff, { r: 0.04, x: 0.078, y: 0.036, z: 0.07, turn: 1.0 });
   // A long tapering tail, longer than its body, banded, in four lengths so it can bend.
   let on = a.body;
   a.tails = [];
@@ -921,11 +937,13 @@ function makeSnake(stuff) {
   a.head = new THREE.Group();
   a.head.rotation.order = 'YXZ';
   const dark = '#2c2a22';
+  // Its smile lies on the skin, round the front of its snout and up at each end.
+  const lip = (k) => { const x = 0.092 * k, y = -0.022 + 0.03 * k * k; return [x, y, 0.08 + 0.192 * Math.sqrt(1 - (x / 0.119) ** 2 - (y / 0.08) ** 2)]; };
   a.head.add(made([
+    ...Array.from({ length: 8 }, (_, i) => rod(lip(i / 4 - 1), lip((i + 1) / 4 - 1), 0.0065, dark, 5)),
     ball(0.13, 0, 0, 0.08, '#86c440', { sx: 0.9, sy: 0.6, sz: 1.45 }, [0.84, 1.05], 22, 16),
     ball(0.115, 0, -0.028, 0.09, '#f1eeb0', { sx: 0.9, sy: 0.45, sz: 1.42 }, [0.95, 1.0], 14, 10),
     ball(1, 0, 0.012, -0.03, '#3f8a2f', { sx: 0.1, sy: 0.066, sz: 0.022 }, [0.9, 1.05], 12, 8),
-    arc(0.06, 0.008, 1.7, 0, 0.016, 0.222, dark, { rz: SMILE, rx: 0.5 }),
     ball(0.007, 0.024, 0.03, 0.256, dark, {}, [1, 1], 6, 4), ball(0.007, -0.024, 0.03, 0.256, dark, {}, [1, 1], 6, 4),
     ball(0.026, 0.108, -0.008, 0.1, '#f7a58c', { sx: 0.3 }, [1, 1], 8, 6), ball(0.026, -0.108, -0.008, 0.1, '#f7a58c', { sx: 0.3 }, [1, 1], 8, 6),
   ], stuff));
@@ -1200,6 +1218,8 @@ AFRAME.registerComponent('snowsand', {
     // The snake's ways: into the shade of the rock…
     const [sx, sz] = ROCK.shade;
     this.toShade = coilTrack([[-7, -2.45], [-3, -2.45], [-0.8, -2.45], [0.3, -2.6], [0.95, -2.85]], sx, sz, 0.36, 1.75);
+    // …the same way for its own step, to a place in front of the rock (drawn NEST.size times as big about that place)…
+    this.toNest = coilTrack([[-7, -2.62], [-3, -2.62], [-1.2, -2.62], [-0.3, -2.62], [0.3, -2.62]], NEST.x, NEST.z, 0.34, 1.75);
     // …and stretched out in waves for the last picture, so that all its length is seen.
     const wave = [];
     for (let i = 0; i <= 40; i += 1) {
@@ -1235,6 +1255,7 @@ AFRAME.registerComponent('snowsand', {
       night: 0, hot: 1, sunY: 0, shiver: 0, moon: 0,
       snowing: 0, wind: 0.2, flakesFrom: -6,
       dim: [1, 1],                         // how bright the desert and the snow are
+      shade: [ROCK.shade[0], ROCK.shade[1] + 0.05, 1], // the cool shade: where, and how big
       bowl: 0, zs: 0, zAt: [0, 0, 0], cosy: 0, cosyAt: [0, 0, 0],
       ripples: [], splash: null,
     };
@@ -1309,6 +1330,8 @@ AFRAME.registerComponent('snowsand', {
       this.flakes.material.opacity = w.snowing * 0.95;
     }
 
+    this.shade.position.set(w.shade[0], TOP + 0.012, w.shade[1]);
+    this.shade.scale.setScalar(w.shade[2]);
     this.bowl.visible = w.bowl > 0.01;
     this.bowl.scale.setScalar(Math.max(0.01, w.bowl) * 0.82);
 
@@ -1349,13 +1372,14 @@ AFRAME.registerComponent('snowsand', {
     w.sunY = lerp(-3.6, 0, ramp(t, 0.2, 1.9));
     // The camel walks up behind the dune.
     const c = pop(t - 5.6);
-    put(camel, -1.45, lerp(-1.5, 0.12, clamp01(c)), -4.4, 0.35);
-    camel.head.rotation.y = -0.3 + Math.sin(now * 1.5) * 0.08;
+    put(camel, -1.75, lerp(-2.4, 0.02, clamp01(c)), -4.4, 1.15);
+    camel.root.scale.setScalar(1.35);
+    camel.head.rotation.y = -0.6 + Math.sin(now * 1.5) * 0.08;
     camel.head.rotation.z = Math.sin(now * 2.2) * 0.06 * c;
     camel.root.visible = c > 0.01;
     // The fox pops up further along, ears first.
     const f = pop(t - 6.5);
-    put(fox, 0.35, lerp(-0.75, 0.42, clamp01(f)), -4.38, -0.1);
+    put(fox, 0.14, lerp(-0.75, 0.42, clamp01(f)), -4.3, -0.05);
     fox.ears.forEach((ear) => { ear.rotation.z = -ear.userData.side * 0.12 * Math.sin(now * 5); });
     fox.root.visible = f > 0.01;
     // The lizard comes up onto the rock.
@@ -1440,13 +1464,25 @@ AFRAME.registerComponent('snowsand', {
     lizard.head.rotation.y += childSide(heading) * 0.35 * still;
   },
 
-  /** Step 5: the snake slides over the sand into the cool shade under the rock, and peeps out. */
+  /** Step 5: the snake slides over the sand, curls up in the cool shade in front of the rock, and smiles. */
   snakeHides(w, t, now) {
-    const path = this.toShade;
+    const path = this.toNest;
     const go = ramp(t, 0.2, 6.2);
-    const s = lerp(6.6, path.long, go * (2 - go) * 0.5 + go * 0.5);
-    poseSnake(this.snake, path, s, TOP, 0.16, 0.12 + 0.2 * ramp(t, 6.0, 7.0), now);
+    const s = lerp(6.4, path.long, go * (2 - go) * 0.5 + go * 0.5);
+    const curled = ramp(t, 4.6, 6.2);
+    this.nestle(w, curled, ramp(t, 1.6, 4.2));
+    poseSnake(this.snake, path, s, TOP, 0.1, 0.12 + 0.06 * ramp(t, 6.0, 7.0), now);
+    this.snake.head.rotation.x += 0.2 * curled;
+    this.snake.head.rotation.y -= 0.2 * curled;
     eyesOf(this.snake, blinks(now, 3) || during(t, 7.4, 8.6, 0.2) > 0.5 ? 'glad' : 'open');
+  },
+
+  /** The snake in front of the rock: bigger, the cool shade of the rock reaching out to it (`reach`), and settled into the sand as it curls up (`curled`). */
+  nestle(w, curled, reach = 1) {
+    const { x, z, size } = NEST;
+    this.snake.root.scale.setScalar(size);
+    this.snake.root.position.set(x * (1 - size), TOP * (1 - size) - 0.09 * curled, z * (1 - size));
+    w.shade = [lerp(w.shade[0], x + 0.25, reach), lerp(w.shade[1], z - 0.1, reach), lerp(1, 1.25, reach)];
   },
 
   /* ---- from one land to the other ---- */
@@ -1462,7 +1498,7 @@ AFRAME.registerComponent('snowsand', {
     w.snowing = ramp(t, 1.8, 3.2);
     w.shiver = during(t, 3.2, 5.6, 0.25);
     // The snake goes with its sand.
-    if (slide < 1) { poseSnake(snake, this.toShade, this.toShade.long, TOP, 0, 0.32, now); snake.root.position.x = w.sand[0]; }
+    if (slide < 1) { this.nestle(w, 1); poseSnake(snake, this.toNest, this.toNest.long, TOP, 0, 0.18, now); snake.head.rotation.x += 0.2; snake.head.rotation.y -= 0.2; snake.root.position.x += w.sand[0]; }
     // They come up one by one.
     const b = pop(t - 5.7);
     put(bear, -1.25, lerp(-1.5, -0.05, clamp01(b)), -4.42, 0.3);

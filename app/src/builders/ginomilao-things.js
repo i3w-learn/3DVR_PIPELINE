@@ -83,10 +83,10 @@ export function makeCup(color) {
   ], makeFace({ r: 0.27, ex: 0.1, ey: 0.32, my: 0.2, surf: (x, y) => Math.sqrt(Math.max(0.0001, wide(y) ** 2 - x * x)) }));
 }
 
-/** A white saucer with its cup's colour round the rim, 0.76 wide. A face looks up out of it. */
+/** A saucer in its cup's colour, 0.76 wide. A face looks up out of it. */
 export function makeSaucer(color) {
   const s = thing([
-    { geometry: lathe([[0, 0], [0.2, 0], [0.22, 0.012], [0.3, 0.03], [0.375, 0.066], [0.382, 0.078], [0.37, 0.086], [0.29, 0.054], [0.2, 0.032], [0, 0.03]], 40), color: '#ffffff', shade: [0.93, 1.02] },
+    { geometry: lathe([[0, 0], [0.2, 0], [0.22, 0.012], [0.3, 0.03], [0.375, 0.066], [0.382, 0.078], [0.37, 0.086], [0.29, 0.054], [0.2, 0.032], [0, 0.03]], 40), color: mix(color, '#ffffff', 0.12), shade: [0.93, 1.02] },
     { geometry: new THREE.TorusGeometry(0.366, 0.021, 8, 44), matrix: place(0, 0.078, 0, { rx: Math.PI / 2 }), color, shade: plain },
     { geometry: new THREE.TorusGeometry(0.225, 0.007, 6, 40), matrix: place(0, 0.036, 0, { rx: Math.PI / 2 }), color, shade: plain },
   ]);
@@ -183,12 +183,24 @@ export function makeSamosa() {
   ], makeFace({ r: 0.235, ex: 0.077, ey: 0.25, my: 0.15, surf: () => 0.13, cheeks: '#ee6f3c' }));
 }
 
-/** A shoe for one bare foot. Its place is the ankle's, 0 is the sole. */
+/** A shoe for one bare foot. Its place is the ankle's, 0 is the sole.*/
 export const shoeParts = (color) => [
   { geometry: ball(0.082, 16, 10), matrix: place(0, 0.052, 0.045, { sy: 0.72, sz: 1.5 }), color },
   { geometry: new THREE.CylinderGeometry(0.056, 0.064, 0.06, 14), matrix: place(0, 0.085, -0.012), color },
   { geometry: ball(0.085, 16, 8), matrix: place(0, 0.013, 0.045, { sy: 0.3, sz: 1.52 }), color: '#ffffff' },
   { geometry: new THREE.BoxGeometry(0.1, 0.018, 0.03), matrix: place(0, 0.108, 0.055, { rx: 0.45 }), color: '#ffffff' },
+];
+
+/**
+ * The shoe of the last step, seen close: a high one with a white sole, a lace
+ * and a round white cuff that the leg goes down into. Same place as shoeParts.
+ */
+export const highShoeParts = (color) => [
+  { geometry: ball(1, 32, 20), matrix: place(0, 0.08, 0.056, { sx: 0.104, sy: 0.063, sz: 0.162 }), color },
+  { geometry: ball(1, 32, 12), matrix: place(0, 0.024, 0.056, { sx: 0.111, sy: 0.026, sz: 0.172 }), color: '#ffffff' },
+  { geometry: new THREE.CylinderGeometry(0.063, 0.078, 0.13, 28), matrix: place(0, 0.115, -0.012), color },
+  { geometry: new THREE.TorusGeometry(0.057, 0.0145, 10, 28), matrix: place(0, 0.182, -0.012, { rx: Math.PI / 2 }), color: '#ffffff' },
+  { geometry: new THREE.CapsuleGeometry(0.0075, 0.05, 4, 8), matrix: place(0, 0.152, 0.062, { rz: Math.PI / 2 }), color: '#ffffff' },
 ];
 
 /** A plain number card, 1 tall; `digit` is a mesh whose middle is its middle. */

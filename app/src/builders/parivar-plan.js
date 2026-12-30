@@ -165,8 +165,8 @@ export function parivarPlan() {
       grandfather: [-1.06, -3.0], grandmother: [-0.42, -3.0], mother: [0.42, -3.0], father: [1.06, -3.0],
       sister: [0, -2.42], brother: [-0.64, -2.1], meena: [0.66, -2.1],
     },
-    /** Where Meena steps to at the very end, to ask the child. */
-    ask: [0.9, -1.64],
+    /** Where Meena steps to at the very end, to ask the child: outside the frame, beside it, so she hides nobody in it. */
+    ask: [1.46, -1.9],
   };
 
   /** The seconds of a step at which things happen. */

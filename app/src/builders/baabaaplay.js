@@ -19,7 +19,8 @@
  *            to him, he lifts it and tips his cap
  *   dame     from the right; the second bag; a curtsy
  *   boy      the little boy runs in and hugs the third bag; at "down the lane"
- *            the lane and the house rise, and he carries it home and waves
+ *            the lane and the house rise; he carries it up to the house, and
+ *            waves from the lane in front of it
  *   whole    the whole rhyme again, each line at its own words; then all sway
  *            and clap
  *   bye      cheers; everyone waves, the sheep baas and jumps; a hug; a last wave
@@ -76,7 +77,7 @@ const FOLK = {
     skin: '#e0aa7d', locks: '#6b3f22', top: '#d93a80', trim: '#ffd9e6', apron: '#fff6e8', ribbon: '#ffd9e6', shoe: '#8a5230', seed: 3.4,
   },
   boy: {
-    size: 1.0, leg: 0.22, torso: 0.28, head: 0.185, wide: 0.105, arm: 0.31, dress: 'tee', hair: 'boy',
+    size: 1.2, leg: 0.22, torso: 0.28, head: 0.185, wide: 0.105, arm: 0.31, dress: 'tee', hair: 'boy',
     skin: '#dba274', locks: '#22130c', top: '#f0542d', bottom: '#2c5aa0', trim: '#ffe07a', shoe: '#3d4a66', seed: 6.7,
   },
 };
@@ -90,7 +91,12 @@ const ASIDE = { x: -1.92, z: -2.5, yaw: 0.45 };
 const MASTER = { x: -1.27, z: -2.72, yaw: 0.35 };
 const DAME = { x: 1.0, z: -2.74, yaw: -0.3 };
 const BOY = { x: 2.12, z: -2.4, yaw: -0.5 };
-const DOOR = { x: 1.8, z: -3.02, yaw: -0.5 };
+/** The top of the lane, before the door, where he turns round. */
+const TOP = { x: 1.98, z: -2.8, yaw: -0.35 };
+/** Where he then stands and waves: on the lane in front of his house, clear of the dame, his bag beside him. */
+const GATE = { x: 2.02, z: -2.5, yaw: -0.35 };
+/** How far the master steps aside while the child hugs the sheep, so that he and his bag are seen. */
+const MAKE_WAY = 0.62;
 const ROW = [[0.76, -2.38], [1.22, -2.38], [1.68, -2.38]];
 /** The written line: the foot of its first row, its letters and rows; the Hindi word under it. */
 const WORDS = { y: 3.12, z: -3.05, tall: 0.235, row: 0.36, hindi: 0.2 };
@@ -119,8 +125,9 @@ const WAY = {
   masterIn: way([-4.7, -2.95], [-2.6, -3.0], [-1.6, -2.95], [MASTER.x, MASTER.z]),
   dameIn: way([4.6, -2.9], [2.4, -2.95], [DAME.x, DAME.z]),
   boyIn: way([4.3, -2.2], [2.9, -2.35], [BOY.x, BOY.z]),
-  boyHome: way([BOY.x, BOY.z], [2.2, -2.58], [2.12, -2.76], [1.94, -2.92], [DOOR.x, DOOR.z]),
-  boyBack: way([DOOR.x, DOOR.z], [1.94, -2.92], [2.12, -2.76], [2.2, -2.58], [BOY.x, BOY.z]),
+  boyHome: way([BOY.x, BOY.z], [2.2, -2.56], [2.12, -2.7], [TOP.x, TOP.z]),
+  boyOut: way([TOP.x, TOP.z], [2.03, -2.66], [GATE.x, GATE.z]),
+  boyBack: way([GATE.x, GATE.z], [BOY.x, BOY.z]),
 };
 const SPOT = new THREE.Vector3(), AHEAD = new THREE.Vector3(), P = new THREE.Vector3(), H = new THREE.Vector3();
 
@@ -164,7 +171,8 @@ AFRAME.registerComponent('baabaaplay', {
       if (!this.root) return;
       for (const [key, [rows, color, hindi]] of Object.entries(LINES)) {
         const g = new THREE.Group();
-        g.position.set(0, WORDS.y, WORDS.z);
+        // The boy's line a little higher: the sheep hops under its Hindi word.
+        g.position.set(0, WORDS.y + (key === 'boy' ? 0.1 : 0), WORDS.z);
         g.add(writing(font, rows, { tall: WORDS.tall, row: WORDS.row, ink: NAVY, key: color }));
         const h = hindiWord(hindi, color, WORDS.hindi);
         h.position.set(0, -WORDS.row * (rows.length - 1) - 0.33, 0);
@@ -605,16 +613,18 @@ AFRAME.registerComponent('baabaaplay', {
     this.write('dame');
   },
 
-  /** The boy goes home along the lane with his bag from `from` to `to`, turns, sets it down by the door and waves. */
+  /** The boy carries his bag up the lane to his house, turns, and is back at the front of it by `to` (from `from`); he sets it down beside him and waves. */
   boyGoesHome(boy, from, to, until) {
     const t = this.t;
-    this.walk(boy, WAY.boyHome, from, to, BOY.yaw, DOOR.yaw);
+    const top = from + (to - from) * 0.62;
+    if (t < top) this.walk(boy, WAY.boyHome, from, top, BOY.yaw, TOP.yaw);
+    else this.walk(boy, WAY.boyOut, top, to, TOP.yaw, GATE.yaw);
     const down = ramp(t, to + 0.2, to + 0.6);
-    const hold = down > 0 ? { side: mix(HOLD.boy.side, 0.38, down), up: mix(HOLD.boy.up, 0, down), out: mix(HOLD.boy.out, 0.16, down) } : HOLD.boy;
+    const hold = down > 0 ? { side: mix(HOLD.boy.side, SET_DOWN.side, down), up: mix(HOLD.boy.up, SET_DOWN.up, down), out: mix(HOLD.boy.out, SET_DOWN.out, down) } : HOLD.boy;
     this.held(2, boy, hold);
     this.armsRound(boy, 2, 1 - down);
     if (down > 0) {
-      wave(boy, 0, t, ramp(t, to + 0.5, to + 0.9) * (1 - ramp(t, until - 0.4, until)));
+      wave(boy, 1, t, ramp(t, to + 0.5, to + 0.9) * (1 - ramp(t, until - 0.4, until)));
       boy.group.position.y += 0.05 * Math.abs(Math.sin(t * 6)) * during(t, to + 0.6, until);
     }
     return down;
@@ -650,7 +660,7 @@ AFRAME.registerComponent('baabaaplay', {
     // All its wool is given: the sheep is pleased.
     this.sh.turn = mix(-this.sh.yaw * 0.72, 0.25, during(t, 1, home + 0.4));
     this.sh.happy = t > home + 0.5 ? 1 : 0;
-    this.sh.hop = 0.1 * Math.abs(Math.sin((t - home) * 5)) * during(t, home + 0.7, home + 2.6);
+    this.sh.hop = 0.035 * Math.abs(Math.sin((t - home) * 5)) * during(t, home + 0.7, home + 2.6);
     this.write('boy');
   },
 
@@ -659,7 +669,7 @@ AFRAME.registerComponent('baabaaplay', {
     const end = w.end + 0.7, stop = 29.1;
     this.laneUp(-1);
     this.sh.yaw = 0.45;
-    // "Now let's say it all together": the boy runs back down the lane, and the bags fly up out of sight.
+    // "Now let's say it all together": the boy steps back to his place, and the bags fly up out of sight.
     const up = (i) => { const k = clamp01((t - 0.15 - 0.12 * i) / 0.75); return k * k * 3.2; };
     const early = t < w.baa[0] - 0.2;
     const swayed = this.swaying(end) * (1 - ramp(t, stop - 0.8, stop));
@@ -713,11 +723,13 @@ AFRAME.registerComponent('baabaaplay', {
 
     // And one for the little boy who lives down the lane.
     const go = w.lane + 0.2, home = go + 3.0;
-    if (t < 2.4) this.walk(boy, WAY.boyBack, 0.1, 2.2, DOOR.yaw, BOY.yaw, 0.5);
+    if (t < 2.4) this.walk(boy, WAY.boyBack, 0.3, 1.2, GATE.yaw, BOY.yaw);
     else if (t < go) this.stand(boy, BOY);
     if (t < 2.4) {
       this.bags[2].root.visible = up(2) < 2.6;
-      this.bags[2].root.position.set(DOOR.x + 0.41, this.ground(DOOR.x, DOOR.z) + up(2), DOOR.z + 0.02);
+      const side = SET_DOWN.side, out = SET_DOWN.out, c = Math.cos(GATE.yaw), s = Math.sin(GATE.yaw);
+      this.bags[2].root.position.set(GATE.x + side * c + out * s, this.ground(GATE.x, GATE.z) + up(2), GATE.z - side * s + out * c);
+      this.bags[2].root.rotation.y = GATE.yaw;
     }
     if (t >= w.one[2] - 0.02 && t < go) {
       const got = gives(2, boy, HOLD.boy, w.one[2], w.boy, [1.8, -2.42], 1);
@@ -760,6 +772,13 @@ AFRAME.registerComponent('baabaaplay', {
     this.write('title', end);
   },
 
+  /** The master steps to his right while the child is at the sheep (from `hugAt` to `hugTo`), and back again. */
+  masterMakesWay(master, hugAt, hugTo) {
+    const t = this.t, k = ramp(t, hugAt - 1.2, hugAt - 0.1) - ramp(t, hugTo + 0.1, hugTo + 1.2);
+    this.stand(master, { x: MASTER.x - MAKE_WAY * k, z: MASTER.z, yaw: MASTER.yaw });
+    stride(master, MAKE_WAY * k, 0.6 * Math.max(during(t, hugAt - 1.2, hugAt - 0.1), during(t, hugTo + 0.1, hugTo + 1.2)), 0);
+  },
+
   act_bye(t, w) {
     const { child, master, dame, boy } = this.folk;
     this.laneUp(-1);
@@ -773,11 +792,11 @@ AFRAME.registerComponent('baabaaplay', {
       this.walk(child, WAY.childBack, hugTo, hugTo + 1.1, 1.05, 0.2);
       child.group.rotation.y = mix(1.05, 0.2, ramp(t, hugTo, hugTo + 0.4)) - 0.5 * during(t, hugTo + 0.1, hugTo + 1.1, 0.3);
     }
-    this.stand(master, MASTER); this.stand(dame, DAME);
+    this.masterMakesWay(master, hugAt, hugTo); this.stand(dame, DAME);
     this.held(0, master, HOLD.master); this.masterHolds(master);
     this.held(1, dame, HOLD.dame);
-    this.stand(boy, DOOR);
-    this.held(2, boy, { side: 0.38, up: 0, out: 0.16 });
+    this.stand(boy, GATE);
+    this.held(2, boy, SET_DOWN);
 
     const well = during(t, 0.15, w.bye - 0.1);
     clap(child, t, well);
@@ -791,7 +810,7 @@ AFRAME.registerComponent('baabaaplay', {
       const k = during(t, a, b);
       wave(child, 0, t, k);
       wave(master, 0, t + 0.2, k);
-      wave(boy, 0, t + 0.1, k);
+      wave(boy, 1, t + 0.1, k);
       if (k > 0) { this.sway(master, Math.sin(t * 3.4) * k * 0.6); this.sway(dame, Math.sin(t * 3.4) * k * 0.6); }
       wave(dame, 1, t + 0.4, k);
     }
@@ -828,5 +847,7 @@ AFRAME.registerComponent('baabaaplay', {
 const HOLD = {
   master: { side: 0.12, up: 0.66, out: 0.36 },
   dame: { side: 0, up: 0.54, out: 0.38 },
-  boy: { side: -0.37, up: 0.05, out: 0.13 },
+  boy: { side: -0.4, up: 0.05, out: 0.14 },
 };
+/** The boy's bag on the ground beside him. */
+const SET_DOWN = { side: -0.45, up: 0, out: 0.12 };
