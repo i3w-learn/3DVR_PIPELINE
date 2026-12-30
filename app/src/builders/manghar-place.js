@@ -26,6 +26,7 @@ import { seeded } from './random.js';
 import { place, rod } from './terrain.js';
 import { fallen } from './manghar-things.js';
 import { DRAWN, Probe } from './manghar-probe.js';
+import { grove } from './manghar-trees.js';
 import { billow, cloudNoise, dome, forgetNoise, hills, worn } from './manghar-sky.js';
 
 const TAU = Math.PI * 2;
@@ -459,14 +460,14 @@ export class Home {
     this.sky = dome(); this.hills = hills(); root.add(this.sky.mesh, this.hills.mesh);
     this.probe = new Probe(new THREE.Vector3(0, 0.75, -6), [this.sky.uniforms.probe, this.hills.uniforms.probe]); this.yard = yard(this.probe.uniforms); this.wing = farWing(); this.dimmed = [this.wing.children[0], this.wing.children[2]]; this.sari = sari();
     this.lamp = lantern(); this.lamp.position.set(...LAMP); this.lamp2 = lantern(); this.lamp2.position.set(...FAR_LAMP);
-    this.tulsi = tulsi(); this.sides = sideWalls(); shadeUniforms.spots.value = cloudNoise();
-    set.add(this.sides, this.yard.mesh, this.wing, this.sari.mesh, veranda(this.yard.u), land(), rangoli(), this.tulsi, this.lamp, this.lamp2);
+    this.tulsi = tulsi(); this.sides = sideWalls(); this.grove = grove(); shadeUniforms.spots.value = cloudNoise();
+    set.add(this.grove.root, this.sides, this.yard.mesh, this.wing, this.sari.mesh, veranda(this.yard.u), land(), rangoli(), this.tulsi, this.lamp, this.lamp2);
     // The mirror: she alone, once more, hanging under the floor. Shown only while there is water.
     this.mirror = new THREE.Group(); this.mirror.scale.y = -1; this.mirror.position.y = 2 * Y; set.add(this.mirror);
     this.haze = sprites(26, softDot(), { order: -3 }); this.glow = sprites(20, softDot(), { order: 3, glow: 0.7 }); this.shafts = sprites(5, softDot(), { order: 2, glow: 0.9 });
     this.rain = sprites(470, softDot(), { order: 2 }); this.crowns = sprites(44, crown(), { order: 2 }); this.ringlets = sprites(70, ringlet(), { flat: true, order: -5 });
     set.add(this.haze.mesh, this.glow.mesh, this.shafts.mesh, this.rain.mesh, this.crowns.mesh, this.ringlets.mesh);
-    for (const o of [this.sky.mesh, this.hills.mesh, this.wing, this.sides, this.sari.mesh, this.tulsi, this.lamp2]) o.traverse((m) => m.layers.enable(DRAWN));
+    for (const o of [this.sky.mesh, this.hills.mesh, this.grove.root, this.wing, this.sides, this.sari.mesh, this.tulsi, this.lamp2]) o.traverse((m) => m.layers.enable(DRAWN));
     this.seen = [this.sky.mesh, this.hills.mesh, this.haze.mesh, this.shafts.mesh];
   }
 
@@ -496,7 +497,7 @@ export class Home {
     const y = this.yard.u; y.wet.value = w.wet; y.level.value = w.level; y.rain.value = w.rain; y.beat.value = beat % 1000;
     const day = clamp01(h.high * 8 + 0.3); y.high.value.copy(h.sky).multiplyScalar(0.12 + (0.95 - 0.3 * h.dark) * day); y.low.value.copy(h.air).multiplyScalar(0.12 + (0.95 - 0.2 * h.dark) * day); y.glint.value.copy(h.sun).multiplyScalar(0.5 * h.power * (1 - h.dark) * clamp01(h.high * 9));
     y.warm.value.copy(h.sun).multiplyScalar(0.27 * h.power); y.cool.value.copy(h.sky).multiplyScalar(0.3 * h.fill + 0.35 * h.env); y.cap.value = mix(1.4, 0.24, smooth((h.dark - 0.2) / 0.6)); y.sunny.value = clamp01(h.high * 12) * (1 - smooth((h.dark - 0.25) / 0.6));
-    this.sari.u.beat.value = beat % 1000; this.sari.u.wind.value = 0.22 + 0.75 * w.wind; this.sari.u.through.value.copy(h.sun).multiplyScalar(0.36 * h.power * (1 - 0.92 * h.dark) * clamp01(h.high * 6));
+    this.grove.u.beat.value = beat % 1000; this.grove.u.wind.value = 0.25 + 0.75 * w.wind; this.sari.u.beat.value = beat % 1000; this.sari.u.wind.value = 0.22 + 0.75 * w.wind; this.sari.u.through.value.copy(h.sun).multiplyScalar(0.36 * h.power * (1 - 0.92 * h.dark) * clamp01(h.high * 6));
     // Behind the rain the house is dark, so that the rain is seen.
     for (const m of [...this.dimmed, this.sides]) m.material.color.setScalar(mix(1, m === this.sides ? 0.62 : 0.5, smooth((h.dark - 0.5) / 0.4)));
     // Lamps.
@@ -554,6 +555,7 @@ export class Home {
   remove() {
     this.probe.remove(); dullStuff?.dispose(); dullStuff = null;
     for (const s of [this.haze, this.glow, this.shafts, this.rain, this.crowns, this.ringlets]) { s.mesh.removeFromParent(); s.dispose(); }
-    this.yard.u.lie.value.dispose(); this.hills.uniforms.map.value.dispose(); shadeUniforms.spots.value = null; forgetNoise();
+    for (const m of this.grove.root.children) { m.material.map?.dispose(); m.material.normalMap?.dispose(); m.dispose(); }
+    this.yard.u.lie.value.dispose(); this.hills.uniforms.map.value.dispose(); this.hills.uniforms.woods.value.dispose(); shadeUniforms.spots.value = null; forgetNoise();
   }
 }

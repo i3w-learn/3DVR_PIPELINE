@@ -562,6 +562,18 @@ goes to GitHub.
   agent runs `node "$KIT/scripts/steptime.mjs" <lesson id>` from its worktree root instead (the same
   sums for its own lesson, a few seconds), and whoever runs the batch runs the full check once on
   the joined copy.
+- FINISHING is judged up close, not on small sheets: cut 1:1 pieces out of a picture taken at the
+  owner's window size (1324x908, double density) and look at hands, cloth, trees, walls and hills.
+- TREES. A small tree model stretched to tree size has leaves as long as an arm, and drawn leaves look
+  like a toy. What looks real: a shape of your own (trunk that forks, boughs, 12 to 15 heaps of leaves)
+  that wears PHOTOS of leaves, fruit and bark taken out of a model the project already has
+  (`tools/build/mango-tree-pictures.js`, `app/src/builders/manghar-trees.js`). One card is a branch end
+  with some sixty sprigs, dark ones behind and bright ones in front; a leaf on the tree is as long as a hand.
+  Shade every CORNER of a card by where it lies in the crown, so that no card is seen as a card. No shine
+  on leaves (Lambert): the light from behind bleaches whole cards. Far trees fill the gaps under the crown.
+  Two such trees and eleven far ones are about 6,400 triangles.
+- A picture taken while many browsers run at once can lack a word whose font is still on its way:
+  take it again alone before you call it a fault.
 
 ## 9. Doing many lessons at once
 

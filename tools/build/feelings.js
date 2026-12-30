@@ -173,10 +173,8 @@ const stage = {
   shadows: true,
   shadow: { extent: 5.0, mapSize: 2048, centre: '0.4 0.6 -4.2', contact: 0 },
   start: { position: '0 1.26 0.22', facing: 0 },
-  // Trees outside the walls: what is inside them is the play's own.
-  props: [[-9.6, -13.5, 40, 1], [10.4, -14.5, 160, 1.1], [-15.5, -19, 250, 1.25], [17, -8, 300, 1.15]].map(([x, z, turn, size]) => ({
-    model: 'realmangotreefar', position: `${x} 0 ${z}`, rotation: `0 ${turn} 0`, scale: `${size} ${size} ${size}`, contact: false, castShadow: false,
-  })).concat({ model: 'realbananaplant', position: '7.4 0 -9.4', rotation: '0 80 0', scale: '1 1 1', contact: false, castShadow: false }),
+  // Nothing of the library stands here: the trees behind the walls are the play's own too (app/src/builders/manghar-trees.js).
+  props: [],
 };
 
 /* ------------------------------------------------------ the lesson -- */

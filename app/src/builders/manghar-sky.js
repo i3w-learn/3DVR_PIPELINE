@@ -157,6 +157,23 @@ void main() {
 /* -------------------------------------------------------------- the hills -- */
 
 /**
+ * A piece of wood seen from afar, that repeats without a seam: round crowns of
+ * trees and bushes close together. As numbers: how each spot leans two ways,
+ * how high it is, and each crown's own tone.
+ */
+function woods(size = 256, many = 150) {
+  const random = seeded(211), data = new Uint8Array(size * size * 4), high = new Float32Array(size * size), crowns = Array.from({ length: many }, () => ({ x: random(), y: random(), r: 0.035 + 0.045 * random() ** 1.6, tone: random(), a: random() * TAU }));
+  for (let i = 0; i < size * size; i += 1) data.set([128, 128, 0, 128], i * 4);
+  for (const { x, y, r, tone, a } of crowns) for (let j = -Math.ceil(r * size * 1.2); j <= r * size * 1.2; j += 1) for (let i = -Math.ceil(r * size * 1.2); i <= r * size * 1.2; i += 1) {
+    const u = i / size / r, v = j / size / r, turn = Math.atan2(v, u), edge = 1 + 0.11 * Math.sin(turn * 5 + a) + 0.07 * Math.sin(turn * 9 + a * 3), d = Math.hypot(u, v) / edge; if (d >= 1) continue;
+    const X = (Math.round(x * size) + i + size) % size, Y = (Math.round(y * size) + j + size) % size, k = Y * size + X, h = Math.sqrt(1 - d * d) * (0.55 + 0.45 * r / 0.08) + 0.1 * Math.sin(u * 9 + a) * Math.sin(v * 8 + a);
+    if (h > high[k]) { high[k] = h; data.set([255 * clamp01(0.5 + 0.5 * u + 0.16 * Math.sin(u * 13 + a)), 255 * clamp01(0.5 + 0.5 * v + 0.16 * Math.sin(v * 12 + a * 2)), 255 * clamp01(h), 255 * tone], k * 4); }
+  }
+  const map = new THREE.DataTexture(data, size, size, THREE.RGBAFormat); map.wrapS = map.wrapT = THREE.RepeatWrapping; map.magFilter = THREE.LinearFilter; map.minFilter = THREE.LinearMipmapLinearFilter; map.generateMipmaps = true; map.anisotropy = 4; map.needsUpdate = true;
+  return map;
+}
+
+/**
  * Hills all round, cut by rain: ridges with gullies between, earth laid at
  * their feet, bushes in the gullies. The shape is coarse; the field it comes
  * from is five times finer, and is kept as a picture of numbers (how it leans
@@ -183,18 +200,23 @@ export function hills() {
   for (let j = 0; j < H; j += 4) for (let n = 0; n <= N; n += 1) { const s = (n / N) * 2 - 1, v = Math.abs(s), a = Math.sign(s) * (v < 0.8 ? v * 1.375 : 1.1 + (v - 0.8) * (Math.PI - 1.1) * 5), x = (((a / TAU) % 1) + 1) % 1 * W; at.push(Math.sin(a) * R(j), soft(x, j) * TALL - 0.35, -Math.cos(a) * R(j)); uv.push((a / TAU * W + 0.5) / W, (j + 0.5) / H); }
   const cols = N + 1, rows = H / 4; for (let j = 0; j < rows - 1; j += 1) for (let i = 0; i < cols - 1; i += 1) { const a = j * cols + i, b = a + cols; index.push(a, a + 1, b, b, a + 1, b + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index);
-  const uniforms = { map: { value: map }, light: { value: new THREE.Color() }, shade: { value: new THREE.Color() }, air: { value: new THREE.Color() }, thick: { value: 0.5 }, probe: { value: 0 } };
+  const uniforms = { map: { value: map }, woods: { value: woods() }, light: { value: new THREE.Color() }, shade: { value: new THREE.Color() }, air: { value: new THREE.Color() }, thick: { value: 0.5 }, probe: { value: 0 } };
   const mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({
     uniforms, side: THREE.DoubleSide, fog: false, toneMapped: false,
     vertexShader: 'varying vec2 vUv; varying vec3 vAt;\nvoid main() { vUv = uv; vAt = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `precision highp float; varying vec2 vUv; varying vec3 vAt; uniform sampler2D map; uniform vec3 light; uniform vec3 shade; uniform vec3 air; uniform float thick;
+    fragmentShader: `precision highp float; varying vec2 vUv; varying vec3 vAt; uniform sampler2D map; uniform sampler2D woods; uniform vec3 light; uniform vec3 shade; uniform vec3 air; uniform float thick;
 ${UNDO}
 void main() {
   vec4 f = texture2D(map, vUv); vec2 r = normalize(vAt.xz), l = (f.rg - 0.5) * vec2(15.0, 8.0);
   vec3 n = normalize(vec3(l.x * r.y - l.y * r.x, 1.0, -l.x * r.x - l.y * r.y));
+  // Trees and bushes stand on it, thick at its foot and in the gullies, thin on the ridges.
+  vec4 b = texture2D(woods, vUv * vec2(34.0, 4.0)); float wide = texture2D(woods, vUv * vec2(6.0, 0.9) + 0.31).b;
+  float wood = smoothstep(0.04, 0.42, b.b) * smoothstep(0.18, 0.5, 0.75 - 0.055 * vAt.y + 0.5 * f.b + 0.3 * wide - 0.45 * b.a);
+  n = normalize(n * vec3(0.8, 1.0, 0.8) + wood * 0.95 * (vec3(-r.y, 0.0, r.x) * (b.r - 0.5) + vec3(r.x, 0.9, r.y) * (b.g - 0.5)));
   float sun = clamp(dot(n, normalize(vec3(-0.86, 0.3, 0.4))) * 1.5, 0.0, 1.0), steep = clamp((1.0 - n.y) * 1.1, 0.0, 1.0), high = clamp(vAt.y / 10.0, 0.0, 1.0);
   vec3 c = mix(vec3(0.19, 0.3, 0.06), vec3(0.42, 0.3, 0.11), smoothstep(0.35, 0.95, high)); c = mix(c, vec3(0.46, 0.22, 0.1), steep * 0.32); c = mix(c, vec3(0.06, 0.13, 0.035), smoothstep(0.15, 0.7, f.b) * 0.75);
-  c *= light * sun * 2.5 + shade * 0.62;
+  c = mix(c, mix(vec3(0.075, 0.15, 0.03), vec3(0.23, 0.27, 0.06), b.a), wood * 0.92) * mix(1.0, 0.36 + 0.78 * b.b, wood);
+  c *= light * sun * 2.2 + shade * 0.62;
   float k = clamp((0.03 + 0.8 * vUv.y * vUv.y) * (0.62 + thick) * (1.1 - 0.03 * vAt.y), 0.0, 0.86);
   gl_FragColor = vec4(undo(mix(c, mix(air, vec3(0.36, 0.43, 0.62) * dot(air, vec3(0.4)), smoothstep(0.2, 0.8, vUv.y) * 0.75), k)), 1.0);
   #include <colorspace_fragment>

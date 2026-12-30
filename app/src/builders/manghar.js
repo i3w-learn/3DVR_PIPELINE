@@ -146,7 +146,7 @@ function hindiWord(text, tall) {
 
 /* ---------------------------------------------------------- the play -- */
 
-const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), LEAF = new THREE.Color(), hourOf = (name) => HOURS[name];
+const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 /** What the day does in each step: [second it begins to turn, over how long, from, to]; `yours` and `right` are moments of the game. */
 const DAY = {
   hello: () => [0, 1, 'bright', 'bright'], happy: () => [0, 1, 'bright', 'bright'], sad: () => [0, 9, 'bright', 'gold'], angry: () => [1, 12, 'gold', 'gather'],
@@ -197,7 +197,6 @@ AFRAME.registerComponent('manghar', {
     this.gone = true;
     for (const who of Object.values(this.people)) unmake(who);
     const scene = this.el.sceneEl.object3D, w = this.was;
-    for (const { o, was, own } of this.trees ?? []) { o.material = was; delete o.userData.ours; own.dispose(); }
     this.light.remove(); this.game.remove(); this.home.remove();
     if (w) { scene.environmentIntensity = w.env; if (this.airFog && scene.fog === this.airFog) scene.fog = this.wasFog; if (w.sun) { w.sun.color.copy(w.sunColor); w.sun.intensity = w.sunPower; } if (w.fill) { w.fill.color.copy(w.fillColor); w.fill.groundColor.copy(w.fillGround); w.fill.intensity = w.fillPower; } }
     for (const many of [this.under, this.stars, this.sparks, this.aura, this.blur]) { many.mesh.removeFromParent(); many.dispose(); }
@@ -271,7 +270,6 @@ AFRAME.registerComponent('manghar', {
     const [from, over, h0, h1] = DAY[a](); let k = smooth((t - from) / over), one = h0, two = h1;
     if (a === 'scared' && t > W + 0.6) { one = 'storm'; two = 'clearing'; k = smooth((t - W - 0.6) / 3.6); }
     if (a === 'sleepy' && t > W + 0.4) { one = 'dusk'; two = 'night'; k = smooth((t - W - 0.4) / 3.4); }
-    this.leaves(clamp01((hourOf(one).high + 0.13) / 0.29) * (1 - k) + clamp01((hourOf(two).high + 0.13) / 0.29) * k, one === 'storm' ? 1 - k : two === 'storm' ? k : 0);
     const water = { wet: 0, level: 0, rain: 0, flash: 0, wind: 0.25 }, end = this.end;
     if (a === 'angry') water.wind = 0.25 + 0.35 * k;
     if (a === 'scared') {
@@ -284,22 +282,11 @@ AFRAME.registerComponent('manghar', {
     if (a === 'sleepy') { water.wet = 0.7 - 0.2 * smooth(t / 18); water.level = 0.92 - 0.05 * smooth(t / 18); water.wind = 0.15; }
     if (a === 'ask') { water.wet = 0.42 * (1 - smooth(t / 18)); water.level = 0.8 - 0.35 * smooth(t / 20); }
     const hour = between(one, two, k), dark = !!this.el.sceneEl.getAttribute('sky-environment')?.blackout, clock = stepNumber() * 41.3 + t;
-    this.home.show(hour, clock, water, dark, { sun: this.sun, fill: this.fill, rim: this.light.rim, scene, renderer: this.el.sceneEl.renderer, seconds: this.sec, lit: () => { scene.traverse((o) => { if (o.isLight) o.layers.enable(DRAWN); }); for (const { o } of this.trees ?? []) o.layers.enable(DRAWN); } });
+    this.home.show(hour, clock, water, dark, { sun: this.sun, fill: this.fill, rim: this.light.rim, scene, renderer: this.el.sceneEl.renderer, seconds: this.sec, lit: () => { scene.traverse((o) => { if (o.isLight) o.layers.enable(DRAWN); }); } });
     // Stars, when the sky is dark enough;
     const night = clamp01((0.02 - hour.high) / 0.13); this.stars.begin();
     if (night > 0.01 && !dark) for (let i = 0; i < 64; i += 1) { const u = (some(i, 1) - 0.5) * 2.6, v = 0.2 + 0.85 * some(i, 2) ** 1.3, r = 58, tw = 0.65 + 0.35 * Math.sin(clock * (0.7 + some(i, 3)) + i), s = (0.5 + 1.1 * some(i, 4) ** 3) * tw; this.stars.add(Math.sin(u) * Math.cos(v) * r, 1.2 + Math.sin(v) * r, -Math.cos(u) * Math.cos(v) * r, s, s, '#fff3d6', night * tw); }
     this.stars.end();
-  },
-
-  /** The trees outside the wall are models with a green of their own: they are given a quieter one that follows the hour. */
-  leaves(day, storm) {
-    this.trees ??= [];
-    if ((this.looked = (this.looked ?? 0) + 1) % 30 === 1 && this.looked < 1200) for (const el of document.querySelectorAll('[gltf-model]')) el.getObject3D('mesh')?.traverse((o) => {
-      if (!o.isMesh || o.userData.ours) return;
-      o.userData.ours = true; const was = o.material, own = was.clone(); own.roughness = 1; o.material = own; this.trees.push({ o, was, own, base: own.color.clone() });
-    });
-    const c = LEAF.setRGB(mix(0.2, 0.6, day), mix(0.25, 0.68, day), mix(0.36, 0.5, day)).multiplyScalar(1 - 0.3 * storm);
-    for (const { own, base } of this.trees) own.color.copy(base).multiply(c);
   },
 
   /** Everybody and everything where they are at second `t` of a step. */
