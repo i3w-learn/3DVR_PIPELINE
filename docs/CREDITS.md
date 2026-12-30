@@ -644,6 +644,9 @@ Their authors must be credited wherever this application is distributed.
 - **wateringcan** — Poly Pizza — "Watering can" by Poly by Google
 - **yarn** — Poly Pizza — "Yarn Ball v2" by sirkitree
 - **zebu** — Sketchfab — "Zebu Bull" by Mily
+- **angna_cards.jpg** — Sketchfab — "Mang Tree-01" by ASMA3D (neem), "Isuzu Erga Mio bus" by own.guest, "calf(fbx)" by shikimika, "Clownfish" by kenchoo, "Lowpoly Rocks - Free Download" by Loïc Norgeot, "Simple bucket rig" by Ben Boyle, "Worn-out shoes" by Antoine Dresen, "Low Poly Tea Set" by Plankius (cards); genda: painted for this project — tools/build/angna-genda.js
+- **angna_genda.webp** — Sketchfab — "Mang Tree-01" by ASMA3D (neem), "Isuzu Erga Mio bus" by own.guest, "calf(fbx)" by shikimika, "Clownfish" by kenchoo, "Lowpoly Rocks - Free Download" by Loïc Norgeot, "Simple bucket rig" by Ben Boyle, "Worn-out shoes" by Antoine Dresen, "Low Poly Tea Set" by Plankius (cards); genda: painted for this project — tools/build/angna-genda.js
+- **angna_neem.webp** — Sketchfab — "Mang Tree-01" by ASMA3D (neem), "Isuzu Erga Mio bus" by own.guest, "calf(fbx)" by shikimika, "Clownfish" by kenchoo, "Lowpoly Rocks - Free Download" by Loïc Norgeot, "Simple bucket rig" by Ben Boyle, "Worn-out shoes" by Antoine Dresen, "Low Poly Tea Set" by Plankius (cards); genda: painted for this project — tools/build/angna-genda.js
 - **jalrani_cards.jpg** — Sketchfab — "lotus water lily" by mycmware; Sketchfab — "Reed Plants Pack" by Nicholas-3D; game cards: Sketchfab — "An Animated Cat" by Evil_Katz, "ANIMAL & FOOD | Chicken Model (CS2)" by gettan, "Vaso" by DRSJir, "Bird's Nest" by ToxaGrom, "house_02_village_mud" by Game developer
 - **jalrani_lotus.webp** — Sketchfab — "lotus water lily" by mycmware; Sketchfab — "Reed Plants Pack" by Nicholas-3D; game cards: Sketchfab — "An Animated Cat" by Evil_Katz, "ANIMAL & FOOD | Chicken Model (CS2)" by gettan, "Vaso" by DRSJir, "Bird's Nest" by ToxaGrom, "house_02_village_mud" by Game developer
 - **kila_cards.jpg** — Sketchfab — "Old Rowboat" by TooManyDemons, "parrot rebuilt" by kenchoo, "Sea Turtle" by Eloi, "Duck_Walk (Free)" by Nyilonelycompany, "Clownfish" by kenchoo, "African penguin (Spheniscus demersus) Low poly" by Major, "Egg" by Bandit, "Cricket Ball 3D Photoscan (Low Poly)" by TakeRefuge3D, "Plant Pot" by Decoratopia, "Worn-out shoes" by Antoine Dresen, "Silverware (Spoon, Fork, Knife)" by Fridge, "Horse" (28 clips); tree: Poly Haven — Island Tree 01 (photoscan)
@@ -759,6 +762,7 @@ No attribution is required for these. They are listed for the record.
 - VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, glockenspiel, tambourine (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, glockenspiel, tambourine, sleigh bells (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute, tambourine (Versilian Studios)
+- VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos, flute, glockenspiel (Versilian Studios)
 - ambientCG — Asphalt026C
 - ambientCG — Concrete034
 - ambientCG — Grass004
