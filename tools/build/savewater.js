@@ -1,227 +1,78 @@
 #!/usr/bin/env node
 /**
- * Lay the save-water lesson out, on a plain page of one colour.
+ * Lay the "save water" lesson out: a day in a sunny yard with a brass tap, a tank whose glass shows how much water the house has, and a drop with a face.
  *
- *   node tools/build/savewater.js     writes app/stages/nalchowk.json
- *                                     and app/lessons/evs-lkg-save-water.json
+ *   node tools/build/savewater.js     writes app/stages/boond.json and app/lessons/evs-lkg-save-water.json
  *
- * What we use water for, how not to waste it, and keeping home clean, each
- * one somebody DOING it, with the water itself thick and bright in every
- * step, and each one a small scene by itself on a low round stand, close to
- * the child: a girl holds her hands under a running tap; she fills a glass
- * and drinks; her mother pours water from a lota over the rice and vegetables
- * in a glass pot on the stove, where it is seen to rise and boil; the girl,
- * on a low stool, bathes with a bucket and a mug; her mother
- * scrubs a shirt and holds it up, dripping; the girl waters a flower that
- * hangs its head, and it stands up; the tap is left running, the bucket
- * spills over, and she runs to shut it; the tap drips, fat drop by fat drop,
- * and her mother tightens it; a pipe pours water away over the floor while a
- * flower wilts, her mother shuts it, and the girl gives the flower one mug
- * from a bucket; peel goes in the green dustbin and paper in the blue; and
- * they clap and cheer between the shut tap and the two bins. A round blue
- * drop of water with a face goes through it all with the child: sad while
- * water is wasted, glad when it stops. The girl and her mother are soft toys
- * built to go with it (app/src/builders/savewater-folk.js), and their faces
- * do the same.
+ * Gudiya, her small brother Chhotu and their Nani drink, cook, bathe the puppy, wash, and water the plants; then a bucket runs over and the glass of the tank goes down:
+ * she closes the tap. A dripping tap is mended; a bucket and a mug do what the hose did with a flood; peels go into the GREEN bin and paper into the BLUE one.
  *
- * It was first all in one courtyard of a town house (which is why the place
- * is still called nalchowk): every scene was small, far off in its own
- * corner, with the five others, the doors, the windows and the town over
- * the wall all in the same view. Now only the scene the step is about is
- * there, near and raised.
+ * What is said and its recordings are the lesson's own and are not changed here; no step is shorter than it was: both are checked below. When a word is said, in
+ * each language, stands in tools/build/savewater-times.json; every act goes by that.
  *
- * Covers three topics of the pre-primary sheet: LKG EVS "Uses of water",
- * UKG EVS "Save water, save trees" (the water half), and Nursery EVS
- * "Keeping my surroundings clean".
- *
- * The stand, every scene on it, the people and what they do are
- * app/src/builders/savewaterlife.js; it shows the scene each step needs and
- * puts the others away. Where everything stands is `waterPlan` in
- * app/src/builders/savewater-plan.js. The name of each step is written at
- * the upper left, always in the same place and the same deep blue: solid
- * letters standing still, on one line or two, with the Hindi on a card under
- * them.
- *
- * The lesson's words are written HERE, in English and Hindi (`say`); Marathi
- * and Odia come from raw/translations/. A clip is named after its step
- * (evs-lkg-save-water-s04.mp3): adding or moving a step means recording again
- * from that step on.
+ * What is seen: app/src/builders/boond.js and its helpers. Shapes and pictures: tools/build/boond-make.js, boond-ghar-pictures.js.
  */
-
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { ACTS, EYE, WORD, waterPlan } from '../../app/src/builders/savewater-plan.js';
-import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { AUDIO_DIR, ROOT, lessonFile } from '../lib/paths.js';
 
-const LESSON = 'evs-lkg-save-water';
-const STAGE = 'nalchowk';
-const plan = waterPlan();
+const LESSON = 'evs-lkg-save-water', STAGE = 'boond', LANGS = ['en', 'hi', 'mr', 'or'];
+/** No step is ever shorter than this (seconds). */
+const LEAST = [9, 8.5, 8, 8.5, 9, 8, 8, 9, 9.5, 9, 8];
+const TIMES = JSON.parse(await fs.readFile(new URL('./savewater-times.json', import.meta.url), 'utf8'));
 
-/** The steps, in order, one for each act in savewater-plan.js. `word` is the step's name: short, so its letters are big, and it says what the Hindi under it says. `/` starts a second line. `wide`, where the scene leaves room, lets a longer name run further to the right. */
+/** The steps: the word that stands there (`/` begins a second line), its Hindi, what is said (English and Hindi; the other languages keep what they have). */
 const STEPS = [
-  {
-    act: 'hello', word: 'WATER', hindi: 'पानी', length: 8000,
-    say: { en: 'Hello kids! Water is very precious. Let us see how we use it.', hi: 'नमस्ते बच्चो! पानी बहुत कीमती है। चलो देखें, हम पानी का उपयोग कैसे करते हैं।' },
-  },
-  {
-    act: 'drink', word: 'DRINK', hindi: 'पीना', length: 8500,
-    say: { en: 'We drink water when we are thirsty.', hi: 'प्यास लगने पर हम पानी पीते हैं।' },
-  },
-  {
-    act: 'cook', word: 'COOK', hindi: 'खाना पकाना', length: 8000,
-    say: { en: 'We use water to cook our food.', hi: 'हम पानी से खाना पकाते हैं।' },
-  },
-  {
-    act: 'bathe', word: 'BATHE', hindi: 'नहाना', length: 8500,
-    say: { en: 'We use water to take a bath.', hi: 'हम पानी से नहाते हैं।' },
-  },
-  {
-    act: 'wash', word: 'WASH', hindi: 'कपड़े धोना', length: 9000,
-    say: { en: 'We use water to wash our clothes.', hi: 'हम पानी से कपड़े धोते हैं।' },
-  },
-  {
-    act: 'plants', word: 'PLANTS', hindi: 'पौधों को पानी', length: 8000,
-    say: { en: 'We give water to the plants.', hi: 'हम पौधों को पानी देते हैं।' },
-  },
-  {
-    act: 'close', word: 'CLOSE/THE TAP', hindi: 'नल बंद करो', length: 8000,
-    say: { en: 'The tap is running and the bucket is full. Close the tap!', hi: 'नल चल रहा है और बाल्टी भर गई है। नल बंद करो!' },
-  },
-  {
-    act: 'drip', word: 'DRIP', hindi: 'टपकता नल', length: 9000,
-    say: { en: 'Drip, drip, drip! A dripping tap wastes water. Get it fixed.', hi: 'टप, टप, टप! टपकता नल पानी बर्बाद करता है। उसे ठीक कराओ।' },
-  },
-  {
-    act: 'bucket', word: 'BUCKET/AND MUG', hindi: 'बाल्टी और मग', length: 9500,
-    say: { en: 'A pipe wastes water. Use a bucket and a mug.', hi: 'पाइप से पानी बर्बाद होता है। बाल्टी और मग से पानी डालो।' },
-  },
-  {
-    act: 'bins', word: 'DUSTBIN', hindi: 'कूड़ेदान', length: 9000,
-    say: { en: 'Keep our home clean. Peels go in the green dustbin, paper in the blue dustbin.', hi: 'घर को साफ़ रखो। छिलके हरे कूड़ेदान में, कागज़ नीले कूड़ेदान में।' },
-  },
-  {
-    act: 'save', word: 'SAVE/WATER', hindi: 'पानी बचाओ', length: 8000,
-    say: { en: 'Save water and keep our home clean. Well done, kids!', hi: 'पानी बचाओ और घर को साफ़ रखो। शाबाश बच्चो!' },
-  },
+  { word: 'WATER', hindi: 'पानी', long: 9.4, say: { en: 'Hello kids! Water is very precious. Let us see how we use it.', hi: 'नमस्ते बच्चो! पानी बहुत कीमती है। चलो देखें, हम पानी का उपयोग कैसे करते हैं।' } },
+  { word: 'DRINK', hindi: 'पीना', long: 8.5, say: { en: 'We drink water when we are thirsty.', hi: 'प्यास लगने पर हम पानी पीते हैं।' } },
+  { word: 'COOK', hindi: 'खाना पकाना', long: 8, say: { en: 'We use water to cook our food.', hi: 'हम पानी से खाना पकाते हैं।' } },
+  { word: 'BATHE', hindi: 'नहाना', long: 8.8, say: { en: 'We use water to take a bath.', hi: 'हम पानी से नहाते हैं।' } },
+  { word: 'WASH', hindi: 'कपड़े धोना', long: 9, say: { en: 'We use water to wash our clothes.', hi: 'हम पानी से कपड़े धोते हैं।' } },
+  { word: 'PLANTS', hindi: 'पौधों को पानी', long: 8, say: { en: 'We give water to the plants.', hi: 'हम पौधों को पानी देते हैं।' } },
+  { word: 'CLOSE/THE TAP', hindi: 'नल बंद करो', long: 9, say: { en: 'The tap is running and the bucket is full. Close the tap!', hi: 'नल चल रहा है और बाल्टी भर गई है। नल बंद करो!' } },
+  { word: 'DRIP', hindi: 'टपकता नल', long: 9, say: { en: 'Drip, drip, drip! A dripping tap wastes water. Get it fixed.', hi: 'टप, टप, टप! टपकता नल पानी बर्बाद करता है। उसे ठीक कराओ।' } },
+  { word: 'BUCKET/AND MUG', hindi: 'बाल्टी और मग', long: 9.5, say: { en: 'A pipe wastes water. Use a bucket and a mug.', hi: 'पाइप से पानी बर्बाद होता है। बाल्टी और मग से पानी डालो।' } },
+  { word: 'DUSTBIN', hindi: 'कूड़ेदान', long: 9, say: { en: 'Keep our home clean. Peels go in the green dustbin, paper in the blue dustbin.', hi: 'घर को साफ़ रखो। छिलके हरे कूड़ेदान में, कागज़ नीले कूड़ेदान में।' } },
+  { word: 'SAVE/WATER', hindi: 'पानी बचाओ', long: 8, say: { en: 'Save water and keep our home clean. Well done, kids!', hi: 'पानी बचाओ और घर को साफ़ रखो। शाबाश बच्चो!' } },
 ];
-if (STEPS.map((step) => step.act).join(' ') !== ACTS.join(' ')) throw new Error('The steps here and ACTS in savewater-plan.js are not in the same order.');
-
-/* ------------------------------------------------------- the place -- */
-
-/** The colour of the page: a warm pale yellow, which blue water, brass, white foam, coral and green leaves all show on. */
-const PAGE = '#ffe2a0';
-
-const props = [
-  { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#7a5410', strength: 0.3 } },
-  { build: 'savewaterlife', position: '0 0 0', params: { acts: ACTS.join(' ') }, contact: false },
-];
+/** The game, by the number of the step. `cards`: which pictures (tools/build/boond-cards.js), from the left; `right`: which of them it is; `from`: the second at which it is asked. Every sentence is written on the screen, never spoken. */
+const CARDS = ['water', 'soap', 'broom', 'paper', 'shoe', 'close', 'open', 'go', 'green', 'blue', 'floor'], PLAY = 1.35 + 5.4 + 4.5;
+const GAME = {
+  names: { en: ['Water', 'Soap', 'Broom', 'Paper', 'Shoe', 'Close', 'Open', 'Go away', 'Green', 'Blue', 'Floor'], hi: ['पानी', 'साबुन', 'झाड़ू', 'कागज़', 'जूता', 'बंद करो', 'खोलो', 'चले जाओ', 'हरा', 'नीला', 'ज़मीन'], mr: ['पाणी', 'साबण', 'झाडू', 'कागद', 'बूट', 'बंद करा', 'उघडा', 'निघून जा', 'हिरवा', 'निळा', 'जमीन'], or: ['ପାଣି', 'ସାବୁନ', 'ଝାଡ଼ୁ', 'କାଗଜ', 'ଜୋତା', 'ବନ୍ଦ କର', 'ଖୋଲ', 'ଚାଲିଯାଅ', 'ସବୁଜ', 'ନୀଳ', 'ତଳ'] },
+  wrong: { en: 'Look again!', hi: 'फिर से देखो!', mr: 'पुन्हा बघा!', or: 'ପୁଣି ଦେଖ!' },
+  2: [{ from: 7.7, cards: ['soap', 'water', 'broom'], right: 1, ask: { en: 'We are thirsty. What helps?', hi: 'प्यास लगी है। क्या चाहिए?', mr: 'तहान लागली. काय हवे?', or: 'ଶୋଷ ଲାଗୁଛି। କଣ ଦରକାର?' }, yes: { en: 'Yes! Water!', hi: 'हाँ! पानी!', mr: 'हो! पाणी!', or: 'ହଁ! ପାଣି!' } }],
+  6: [{ from: 7.3, cards: ['water', 'paper', 'shoe'], right: 0, ask: { en: 'What do plants need?', hi: 'पौधों को क्या चाहिए?', mr: 'झाडांना काय हवे?', or: 'ଗଛକୁ କଣ ଦରକାର?' }, yes: { en: 'Yes! Water!', hi: 'हाँ! पानी!', mr: 'हो! पाणी!', or: 'ହଁ! ପାଣି!' } }],
+  7: [{ from: 7.7, cards: ['open', 'go', 'close'], right: 2, ask: { en: 'The bucket is full. What now?', hi: 'बाल्टी भर गई। अब क्या करें?', mr: 'बादली भरली. आता काय?', or: 'ବାଲଟି ଭରିଗଲା। ଏବେ କଣ?' }, yes: { en: 'Yes! Close the tap!', hi: 'हाँ! नल बंद करो!', mr: 'हो! नळ बंद करा!', or: 'ହଁ! ନଳ ବନ୍ଦ କର!' } }],
+  10: [{ from: 7.9, cards: ['green', 'floor', 'blue'], right: 0, ask: { en: 'Where do peels go?', hi: 'छिलके कहाँ डालें?', mr: 'साली कुठे टाकायच्या?', or: 'ଚୋପା କେଉଁଠି ପକାଇବା?' }, yes: { en: 'Yes! The green bin!', hi: 'हाँ! हरे कूड़ेदान में!', mr: 'हो! हिरव्या कचराकुंडीत!', or: 'ହଁ! ସବୁଜ ଡଷ୍ଟବିନ୍‌ରେ!' } }, { cards: ['floor', 'blue', 'green'], right: 1, ask: { en: 'Where does paper go?', hi: 'कागज़ कहाँ डालें?', mr: 'कागद कुठे टाकायचा?', or: 'କାଗଜ କେଉଁଠି ପକାଇବା?' }, yes: { en: 'Yes! The blue bin!', hi: 'हाँ! नीले कूड़ेदान में!', mr: 'हो! निळ्या कचराकुंडीत!', or: 'ହଁ! ନୀଳ ଡଷ୍ଟବିନ୍‌ରେ!' } }],
+};
+const gamesOf = (n) => { const out = {}; let from = 0; (GAME[n] ?? []).forEach((g, k) => { from = k ? from + PLAY : g.from; out[k ? 'game2' : 'game'] = { from, until: Math.ceil((from + PLAY) * 10) / 10, cards: g.cards.map((w) => CARDS.indexOf(w)), right: g.right, ...Object.fromEntries(LANGS.map((l) => [l, { ask: g.ask[l], yes: g.yes[l], wrong: GAME.wrong[l], names: GAME.names[l] }])) }; }); return out; };
+const plan = { steps: STEPS.map(({ word, hindi, long }, i) => { const g = gamesOf(i + 1); return { word, hindi, length: Math.max(LEAST[i], long, (g.game2 ?? g.game)?.until ?? 0), at: TIMES[`s${String(i + 1).padStart(2, '0')}`], ...g }; }) };
 
 const stage = {
   id: STAGE,
-  _comment:
-    'The page the save-water lesson is taught on: one warm pale yellow all round, overhead and underfoot, and on it a low round stand of cream and coral, close to the child, with ONE small scene on it at a time: ' +
-    'a brass tap on a cream pillar over a floor of pale tiles; a kitchen counter with a stove, a glass pot, rice and vegetables; a low stool with a bucket and a mug to bathe with; a wash tub on a low table with a line of washing behind; two pots of flowers; a green and a blue dustbin. ' +
-    'It was a whole courtyard (नल चौक, which is where the name comes from) with all of these in it at once: each was small and far, and the eye had the others to go to. ' +
-    'The stand, the scenes, the people, the water, the drop of water with a face, and what happens on each step are all `savewaterlife` (app/src/builders/savewaterlife.js); `acts` is what happens, in step order, and it shows only the scene a step needs. ' +
-    'Where everything stands is `waterPlan` in app/src/builders/savewater-plan.js. ' +
-    'WRITTEN BY tools/build/savewater.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.75, _comment: 'Kept only for its light: the page (app/src/builders/studio.js) is all that is seen.' },
-  sun: {
-    position: '-5 9 8', color: '#fff6e6', intensity: 1.6,
-    _comment: 'To the child\'s left and behind them: the front of everybody is in the light, and their shadows fall back and to the right.',
-  },
-  light: { sky: '#fff8e6', ground: '#ffd98a', intensity: 0.34 },
+  _comment: 'The sunny yard of a house in an Indian town, for the lesson about water. All that is seen is the lesson\'s own (app/src/builders/boond.js and its helpers), its sun too goes with the play. WRITTEN BY tools/build/savewater.js: change the place there, not here.',
+  sky: { hdri: 'boond.jpg', intensity: 0.62, _comment: 'The same yard all round, for the soft light from it and for the shine in brass and eyes.' },
+  sun: { position: '-4 7 4', color: '#fff1d6', intensity: 2.9, _comment: 'From the left behind the child; the play turns it with the yard and lets it sink.' },
+  light: { sky: '#b8d6ff', ground: '#9e8060', intensity: 0.95 },
+  fog: { color: '#d3dfe4', near: 30, far: 120 },
   shadows: true,
-  shadow: { extent: 9, mapSize: 3072, centre: '0 0 -3', contact: 0.3, contactLift: 0.012, _comment: 'Everything stands within a few metres of the child, so the shadow picture is stretched over a small box and its edges are sharp.' },
-  start: { position: `0 ${EYE} 0`, facing: 0 },
-  props,
+  shadow: { extent: 2.9, mapSize: 2048, centre: '0 0.6 -1.8', contact: 0 },
+  start: { position: '0 1.02 0', facing: 0 },
+  props: [],
 };
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
-/* ------------------------------------------------------ the lesson -- */
-
-const font = await loadFont();
-const tables = await loadTables();
-
-/**
- * A step's name: the word in solid letters and its Hindi on a card under it.
- * Every word stands on the same line and stands still, in the one deep blue;
- * a long one has smaller letters, and still stands on that line; a name of
- * two lines starts a little higher. The card is
- * a clear gap below the feet of the letters.
- */
-function sign(key, word, hindi, wide) {
-  const s = plan.sign;
-  const widest = wide ?? s.widest;
-  // A wider name starts at the same left edge, and runs further to the right.
-  const x = s.x + (widest - s.widest) / 2;
-  // The font has no letter for a space: two words are two sets of letters side by side, half a letter apart.
-  const GAP = 0.5, rows = word.split('/').map((row) => row.split(' '));
-  const perMetre = (text) => 1 / letterHeight(font, text, Infinity, 1);
-  const wholeOf = (words) => words.reduce((sum, text) => sum + perMetre(text), 0) + GAP * (words.length - 1);
-  const height = Math.min(rows.length > 1 ? s.two : s.most, Math.floor((widest / Math.max(...rows.map(wholeOf))) * 100) / 100);
-  const lines = rows.length > 1 ? rows.map((_, i) => s.top + s.raised - height - i * (height + s.apart)) : [s.top - s.most];
-  const line = lines[lines.length - 1];
-  const texts = rows.flatMap((words, r) => {
-    let left = x - (wholeOf(words) * height) / 2;
-    return words.map((text) => {
-      const width = perMetre(text) * height, middle = left + width / 2;
-      left += width + GAP * height;
-      return { text, middle, y: lines[r] };
-    });
-  });
-  const letters = texts.map(({ text, middle, y }, i) => ({
-    id: `word${key}${i === texts.length - 1 ? '' : `Part${i + 1}`}`, build: 'letter3d', contact: false, castShadow: false,
-    // Thin letters: on a name this small and this near, letters as deep as they are tall are a row of slabs seen from below.
-    params: { char: text, height, depth: 0.045, drop: 2, color: WORD, float: false, shadow: false, spacing: SPACING, halo: 0, curves: 8, bevels: 2 },
-    position: at(middle, y, s.z),
-  }));
-  return [
-    ...letters,
-    {
-      id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-      params: { char: hindi, height: s.card, card: '#fffdf4', ink: WORD },
-      position: at(x, line - s.gap - s.card, s.z + 0.02),
-      arrive: 'pop',
-    },
-  ];
-}
-
-const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-const objects = [];
-for (const each of STEPS) {
-  const key = each.act[0].toUpperCase() + each.act.slice(1);
-  const things = sign(key, each.word, each.hindi, each.wide);
-  objects.push(...things);
-  step(each.say, each.length, { show: things.map((thing) => thing.id) });
-}
-
+const file = lessonFile(LESSON), old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null), { steps, add } = (old?.steps?.forEach((s, i) => { s.duration = LEAST[i] * 1000; /* the length is set here, not kept from the last time */ }), stepsFor)(LESSON, await loadTables(), old);
+for (const [i] of STEPS.entries()) for (const lang of LANGS) await fs.access(path.join(AUDIO_DIR, lang, `${LESSON}-s${String(i + 1).padStart(2, '0')}.mp3`));
+const play = { id: 'waterPlay', build: 'boond', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+STEPS.forEach(({ say }, i) => add(say, Math.round(plan.steps[i].length * 1000), { show: [play.id] }));
 const lesson = {
-  id: LESSON,
-  template: 'identify',
-  stage: STAGE,
-  notes:
-    'Water: what we use it for, how not to waste it, and keeping home clean (sheet topics LKG EVS "Uses of water", UKG EVS "Save water, save trees", Nursery EVS "Keeping my surroundings clean"), ' +
-    'each one somebody DOING it, with the water itself thick and bright, and each one a small scene by itself on a low round stand on a plain yellow page (app/stages/nalchowk.json), close to the child. ' +
-    '"Hello kids!": the tap runs into the bucket, a girl holds her hands under it and then closes it, and her mother waves. Then: she fills a glass at the tap, turns to the child and drinks it; ' +
-    'her mother pours water from a lota over the rice and vegetables in the glass pot on the stove, where it is seen to rise and come to the boil; the girl, on a low stool with foam in her hair, dips a mug in the bucket and pours it over her shoulder, twice; ' +
-    'her mother, standing behind the wash tub, scrubs a shirt in the suds and holds it up by both its shoulders, dripping; two flowers hang their heads, the girl waters one from her can and it stands up; ' +
-    'the tap is running, the bucket spills over and a pool spreads, and she sees it, worried, runs to shut it, and is glad; fat drops fall from the tap into the bucket, each with a splash, and her mother tightens it with a spanner; ' +
-    'a green pipe pours water out over the floor while a flower wilts, her mother comes and shuts the tap, and the girl gives the flower one mug from a bucket, and it stands up; ' +
-    'she shows a banana peel and a ball of paper and throws one into the green dustbin and one into the blue; and the two of them clap and cheer, the shut tap on one side and the two bins on the other. ' +
-    'The girl and her mother are soft toys built for this lesson (app/src/builders/savewater-folk.js): they smile, and make a worried "oh!" while water runs away. ' +
-    'A round blue drop of water with a face is the child\'s guide: it jumps into the glass, the pot and a flower pot, is beside itself while water is wasted, and leaps for joy at the end. ' +
-    'The name of each step is at the upper left, always in the same place and the same deep blue, in solid letters that stand still, with its Hindi on a card under it. ' +
-    `What happens on each step is \`acts\` in app/stages/${STAGE}.json ("${ACTS.join(' ')}"); it is app/src/builders/savewaterlife.js, which shows only the scene the step needs. ` +
-    'Words, layout and the place all come from tools/build/savewater.js: change them there.',
-  objects,
-  steps,
+  id: LESSON, template: old?.template ?? 'identify', stage: STAGE,
+  notes: 'A day in a sunny yard (app/stages/boond.json, app/src/builders/boond.js). A drop of clear water with a gentle face comes out of the brass tap and goes with Gudiya, her small brother Chhotu and their Nani: they drink, cook, bathe the puppy, wash and water the plants. Then a bucket runs over and the glass of the tank goes down; the tap is closed, a dripping one is mended, a bucket and a mug take the place of the hose; peels go into the GREEN bin, paper into the BLUE one. Words, layout and times come from tools/build/savewater.js and tools/build/savewater-times.json: change them there.',
+  objects: [play], steps,
 };
-await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
-console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${objects.length} objects, ${steps.length} steps`);
-for (const o of objects) if (o.build === 'letter3d') console.log(`  ${o.params.char}: letters ${o.params.height} m`);
+for (const [i, s] of steps.entries()) { const before = old?.steps?.[i]; if (before && (JSON.stringify(before.script) !== JSON.stringify(s.script) || before.audio !== s.audio)) throw new Error(`step ${i + 1} would change what is said`); if (s.duration < LEAST[i] * 1000 - 1) throw new Error(`step ${i + 1} would be shorter than it was`); }
+await fs.writeFile(path.join(ROOT, 'app', 'stages', `${STAGE}.json`), `${JSON.stringify(stage, null, 2)}\n`);
+await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);

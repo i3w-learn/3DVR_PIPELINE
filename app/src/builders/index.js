@@ -272,3 +272,4 @@ import './dukaan.js';
 import './barkha.js';
 import './poshak.js';
 import './nauka.js';
+import './boond.js';

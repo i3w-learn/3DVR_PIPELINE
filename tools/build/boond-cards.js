@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+/**
+ * The pictures on the cards of "Save water" (app/src/builders/boond-khel.js), drawn from lines and colours of our own: water, soap, broom, paper, shoe; a tap closed, a
+ * tap open wide, feet that go away; the green bin, the blue bin, the floor. Plain ground, one thing, large.
+ *
+ *   node tools/build/boond-cards.js     writes app/assets/textures/boond_cards.webp (four across, three down)
+ */
+import path from 'node:path';
+import sharp from 'sharp';
+import { TEXTURES_DIR } from '../lib/paths.js';
+
+const W = 384, H = 336, g = (id, a, b, x = 0) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x}" y2="${1 - x}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const defs = `<defs>${g('brass', '#f3d27a', '#a86b16')}${g('blue', '#8fd6f5', '#2d8fd0')}${g('steel', '#e9f0f3', '#97a6af', 1)}${g('gr', '#2fb45a', '#0e7a30', 1)}${g('bl', '#3b82e0', '#123f98', 1)}${g('straw', '#f0cf7a', '#b98530')}${g('soap', '#ffb3c9', '#e86a94')}${g('shoe', '#e8503c', '#9c241c')}</defs>`;
+const shade = (x, y, w) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * 0.16}" fill="#000" opacity=".16"/>`;
+const tap = (open) => `<g transform="translate(6 -12)"><rect x="40" y="112" width="26" height="76" rx="8" fill="url(#brass)"/><path d="M60 132h150q58 0 58 58v18h-46v-14q0-18-20-18H60z" fill="url(#brass)" stroke="#8a5a12" stroke-width="4"/><rect x="216" y="204" width="58" height="18" rx="6" fill="url(#brass)" stroke="#8a5a12" stroke-width="4"/><rect x="134" y="92" width="24" height="42" fill="url(#brass)" stroke="#8a5a12" stroke-width="4"/><g transform="rotate(${open ? 90 : 0} 146 84)"><rect x="${open ? 128 : 82}" y="72" width="${open ? 36 : 128}" height="24" rx="12" fill="#d8453a" stroke="#8f1f18" stroke-width="4"/></g>${open ? '<path d="M224 224q-4 60-14 116h72q-10-56-14-116z" fill="url(#blue)"/><path d="M238 230q-2 50-6 104M256 230q2 50 8 104" stroke="#e9faff" stroke-width="6" fill="none" stroke-linecap="round"/>' : ''}</g>`;
+const bin = (id, sign) => `${shade(192, 306, 104)}<path d="M100 92h184l-20 208q-1 10-12 10H132q-11 0-12-10z" fill="url(#${id})"/><rect x="86" y="66" width="212" height="34" rx="12" fill="url(#${id})" stroke="#0003" stroke-width="3"/><circle cx="192" cy="200" r="58" fill="#fffdf5"/>${sign}`;
+const ART = [
+  ['#e4f4fb', `${shade(192, 304, 78)}<path d="M112 44h160l-22 250q-1 10-12 10h-92q-11 0-12-10z" fill="#fff" opacity=".75" stroke="#9fb9c6" stroke-width="5"/><path d="M121 108h142l-16 182q-1 8-10 8h-90q-9 0-10-8z" fill="url(#blue)"/><ellipse cx="192" cy="108" rx="71" ry="12" fill="#c9eefb"/><path d="M144 132l10 136" stroke="#fff" stroke-width="9" opacity=".7" stroke-linecap="round"/>`],
+  ['#fdf3dc', `${shade(192, 268, 122)}<rect x="74" y="142" width="236" height="118" rx="52" fill="url(#soap)" stroke="#c44a78" stroke-width="5"/><rect x="118" y="172" width="148" height="56" rx="28" fill="none" stroke="#c44a78" stroke-width="5" opacity=".6"/><g fill="#fff" opacity=".95" stroke="#bcd8e6" stroke-width="4"><circle cx="110" cy="112" r="30"/><circle cx="160" cy="84" r="22"/><circle cx="262" cy="106" r="26"/><circle cx="218" cy="66" r="15"/></g>`],
+  ['#eaf5e4', `<g transform="rotate(24 192 168)"><rect x="180" y="10" width="24" height="140" rx="10" fill="#a4582d"/><path d="M164 142h56l44 168H120z" fill="url(#straw)"/><path d="M150 304l22-150M172 306l12-150M194 308v-150M216 306l-14-150M238 304l-26-150" stroke="#8f6420" stroke-width="4"/><rect x="158" y="150" width="68" height="16" rx="6" fill="#d8453a"/></g>`],
+  ['#e6edf9', `${shade(196, 302, 96)}<path d="M104 40h130l50 50v208H104z" fill="#fffefa" stroke="#9fb0c4" stroke-width="5"/><path d="M234 40v50h50z" fill="#d5deea" stroke="#9fb0c4" stroke-width="5"/><path d="M132 128h122M132 164h122M132 200h122M132 236h80" stroke="#5f7fae" stroke-width="9" stroke-linecap="round"/>`],
+  ['#fbeee2', `${shade(192, 268, 140)}<path d="M60 130q34 22 78-14 40 60 122 66 74 6 72 62H60z" fill="url(#shoe)" stroke="#7d1a14" stroke-width="5"/><path d="M54 238h282v14q0 14-16 14H70q-16 0-16-14z" fill="#fff7ea" stroke="#b9a68a" stroke-width="4"/><path d="M150 142l34-24M176 164l32-28M206 178l26-30" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`],
+  ['#e4f4fb', tap(false)], ['#fdf3dc', tap(true)],
+  ['#eaf5e4', `<path d="M30 268h324" stroke="#b9c9a4" stroke-width="10" stroke-linecap="round"/><circle cx="188" cy="70" r="34" fill="#8a5a3c"/><path d="M154 62q34-46 68 0-30-12-68 0z" fill="#2b1a12"/><path d="M160 112h56l12 84h-80z" fill="#3f8f5a"/><path d="M164 124l-40 44M214 124l36 34" stroke="#8a5a3c" stroke-width="16" stroke-linecap="round"/><path d="M168 196l-34 66M208 196l36 60" stroke="#6b4a34" stroke-width="22" stroke-linecap="round"/><path d="M276 132h62m-24-26l28 26-28 26" stroke="#d8453a" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
+  ['#fdf6e2', bin('gr', '<path d="M160 232q-18-64 66-68 4 74-66 68z" fill="#1f9a45"/><path d="M150 242l62-62" stroke="#0e7a30" stroke-width="6" stroke-linecap="round"/>')],
+  ['#fdf6e2', bin('bl', '<path d="M164 162h40l18 18v58h-58z" fill="#1f66c4"/><path d="M174 190h38M174 206h38M174 222h26" stroke="#fff" stroke-width="6"/>')],
+  ['#eaf5e4', `<path d="M20 316l70-150h204l70 150z" fill="#d8c8a6" stroke="#a08e6a" stroke-width="5"/><path d="M56 240h272M148 166l-28 150M236 166l28 150" stroke="#a08e6a" stroke-width="5"/><path d="M150 214q36-34 78 4-14-4-24 6 20 6 22 26-22-20-42-18-22 2-36 18 0-18 14-26-6-8-12-10z" fill="#f6cf2f" stroke="#a98a2a" stroke-width="4"/>`],
+];
+const cells = await Promise.all(ART.map(([ground, art], i) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defs}<rect width="${W}" height="${H}" fill="${ground}"/>${art}</svg>`)).png().toBuffer().then((input) => ({ input, left: (i % 4) * W, top: Math.floor(i / 4) * H }))));
+await sharp({ create: { width: W * 4, height: H * 3, channels: 3, background: '#fdf6e2' } }).composite(cells).webp({ quality: 90 }).toFile(path.join(TEXTURES_DIR, 'boond_cards.webp')); console.log('boond_cards.webp');
