@@ -281,3 +281,4 @@ import './chhaon.js';
 import './hod.js';
 import './baramda.js';
 import './talaiya.js';
+import './tekri.js';
