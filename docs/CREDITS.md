@@ -763,12 +763,14 @@ No attribution is required for these. They are listed for the record.
 - Openverse — "pigeon territorial coo.wav" by 5ro4
 - Openverse — "polly.mp3" by Willfree
 - Openverse — "sheep 3.mp3" by esperar
+- Own work, made from numbers by tools/build/indriya-form.js, indriya-face.js, indriya-skin.js, indriya-hair.js, indriya-body.js, indriya-plants.js, indriya-cards.js and indriya-cloth.js; the garden is a blurred photograph from Poly Haven: Ninomaru Teien and Je Gray 02
 - Poly Haven — Aerial Beach 01
 - Poly Haven — Belfast Sunset (Pure Sky)
 - Poly Haven — Island Tree 01 (photoscan)
 - Poly Haven — Jacaranda Tree (photoscan)
 - Poly Haven — Kloofendal 43d Clear (Pure Sky)
 - Poly Haven — Kloofendal 48d Partly Cloudy (Pure Sky)
+- Poly Haven — Ninomaru Teien
 - Poly Haven — Shrub 02
 - Poly Haven — Syferfontein 1d Clear (Pure Sky)
 - Poly Haven — aerial_rocks_02
