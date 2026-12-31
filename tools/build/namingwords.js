@@ -1,157 +1,75 @@
 #!/usr/bin/env node
 /**
- * Lay the naming words lesson out as a small museum of names on a plain page.
+ * "Naming words": a girl walks to school through her hill town after sunrise and gathers eight names in her picture album.
  *
- *   node tools/build/namingwords.js    writes app/stages/namepage.json
- *                                      and app/lessons/eng-ukg-naming-words.json
+ *   node tools/build/namingwords.js    rewrites app/stages/dhalaan.json and app/lessons/eng-ukg-naming-words.json
  *
- * "Naming words are names of people, animals, places and things." The child
- * is to take away each name, and that names come in four kinds. So there is
- * one plain page, one low round stand with a round of light behind it, and
- * four shelves in four colours: people pink, animals orange, places green,
- * things blue. One thing at a time comes on to the stand, big, and does what
- * it does; as the voice says its kind the round takes the kind's colour and
- * the kind's tag lights; as she says its name the label springs up beside it;
- * and then a small copy of it hops on to its kind's shelf. At the end the
- * shelves are full, and each thing lights and hops as it is named.
+ * The child is to take away each name, and that names come in four kinds. The album has four pages in four colours with four signs that are read without letters:
+ * PERSON red, ANIMAL green, PLACE blue, THING orange. At "... is a person" the red page lights; at "Teacher!" the word stands in the same red and the picture flies
+ * into that page.
  *
- * Everything seen is `namelife` (app/src/builders/namelife.js). What is
- * written here is the words, and WHEN each is said: a kind, a name and the
- * list at the end come at different seconds in the four languages.
+ *   1 the empty album: its pages light as people, animals, places, things are said     2 teacher  3 doctor (teddy)  4 cow (eats from her hand)  5 dog (gives a paw)
+ *   6 school (bell, door)  7 park (gate, swing, slide)  8 bag (opens)  9 ball (rolls, bounces)     10 the eight pictures light at their names
  *
- * (The lesson used to stand on a railway platform: that stage and its
- * children, app/stages/railplatform.json and app/src/builders/wordfolk.js,
- * are still there and are no longer used by this lesson.)
- *
- * The words are what the lesson has always said, so the clips are the old
- * ones. Marathi and Odia come from raw/translations/. A clip is named after
- * its step (eng-ukg-naming-words-s04.mp3): moving a step means recording
- * again from that step on.
+ * What is said is not changed by this tool and no step is shorter than it was: both are checked below. When a word is said stands in tools/build/namingwords-times.json.
+ * After steps 3, 5, 7 and 9 one small thing is asked (GAME), and after the last sentence three pictures wait to be put back (LOOSE); all that is written, never spoken. Place and people: app/src/builders/dhalaan.js and its helpers.
  */
-
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
+import { AUDIO_DIR, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 
-const LESSON = 'eng-ukg-naming-words';
-const STAGE = 'namepage';
-const PAGE = '#fff7e8';
-
-/* ------------------------------------------------------------ the steps -- */
-
+const LESSON = 'eng-ukg-naming-words', STAGE = 'dhalaan', LANGS = ['en', 'hi', 'mr', 'or'];
+const TIMES = JSON.parse(await fs.readFile(new URL('./namingwords-times.json', import.meta.url), 'utf8'));
+/** What each step had before this tool, in thousandths of a second: none may be shorter. The steps with a question are longer. */
+const LEAST = [9500, 8000, 8000, 9500, 8500, 9500, 9000, 8000, 8000, 12000], LENGTH = [9500, 8000, 17500, 9500, 18000, 9500, 17500, 8000, 17000, 27000];
+const HUES = [['#c62a20', '#7a1512'], ['#26783a', '#113f1c'], ['#1c5cab', '#0d3264'], ['#d8700a', '#7f3e04']], TITLE = ['#8a3ba0', '#4c1a5c'];
 const STEPS = [
-  {
-    length: 9000,
-    say: { en: 'Hello kids! Naming words are names of people, animals, places and things. Let\'s look!', hi: 'नमस्ते बच्चो! संज्ञा शब्द लोगों, जानवरों, जगहों और चीज़ों के नाम होते हैं। चलो देखें!' },
-  },
-  { length: 8000, hindi: 'शिक्षिका', say: { en: 'The teacher is a person. Teacher!', hi: 'शिक्षिका एक व्यक्ति है। शिक्षिका!' } },
-  { length: 8000, hindi: 'डॉक्टर', say: { en: 'The doctor is a person. Doctor!', hi: 'डॉक्टर एक व्यक्ति है। डॉक्टर!' } },
-  { length: 9500, hindi: 'गाय', sound: 'cowMoo', say: { en: 'The cow is an animal. Cow!', hi: 'गाय एक जानवर है। गाय!' } },
-  { length: 8500, hindi: 'कुत्ता', sound: 'dogBark', say: { en: 'The dog is an animal. Dog!', hi: 'कुत्ता एक जानवर है। कुत्ता!' } },
-  { length: 9500, hindi: 'विद्यालय', sound: 'schoolBell', say: { en: 'The school is a place. School!', hi: 'विद्यालय एक जगह है। विद्यालय!' } },
-  { length: 8500, hindi: 'पार्क', say: { en: 'The park is a place. Park!', hi: 'पार्क एक जगह है। पार्क!' } },
-  { length: 8000, hindi: 'बस्ता', say: { en: 'The bag is a thing. Bag!', hi: 'बस्ता एक चीज़ है। बस्ता!' } },
-  { length: 8000, hindi: 'गेंद', say: { en: 'The ball is a thing. Ball!', hi: 'गेंद एक चीज़ है। गेंद!' } },
-  {
-    length: 12000,
-    say: {
-      en: 'Teacher, doctor, cow, dog, school, park, bag, ball. These are naming words!',
-      hi: 'शिक्षिका, डॉक्टर, गाय, कुत्ता, विद्यालय, पार्क, बस्ता, गेंद। ये संज्ञा शब्द हैं!',
-    },
-  },
+  { word: 'NAMING WORDS', hindi: 'संज्ञा' }, { word: 'TEACHER', hindi: 'शिक्षिका' }, { word: 'DOCTOR', hindi: 'डॉक्टर' }, { word: 'COW', hindi: 'गाय' }, { word: 'DOG', hindi: 'कुत्ता' },
+  { word: 'SCHOOL', hindi: 'विद्यालय' }, { word: 'PARK', hindi: 'पार्क' }, { word: 'BAG', hindi: 'बस्ता' }, { word: 'BALL', hindi: 'गेंद' }, { word: 'NAMING WORDS', hindi: 'संज्ञा' },
 ];
-
-/* ----------------------------------------------- when each word is said -- */
-
-/*
- * Read off the pauses and the loudness of the clips. Where a clip runs its
- * words together the second is a good guess (Odia's first line most of all).
- */
-
-/** First step: when "people", "animals", "places", "things" are said; and when "naming words" is. */
-const FIRST = { en: [2.9, 3.4, 4.15, 4.5], hi: [2.3, 2.8, 3.55, 4.15], mr: [2.35, 2.9, 3.78, 4.7], or: [3.65, 4.87, 5.52, 6.3] };
-const TITLE_AT = { en: 1.6, hi: 1.45, mr: 1.7, or: 2.1 };
-/** Steps 2 to 9: when the kind is said ("... a PERSON"), and when the name is called out ("Teacher!"). */
-const KIND_AT = {
-  en: [1.35, 1.3, 1.15, 1.1, 1.35, 1.3, 1.15, 1.25],
-  hi: [1.4, 1.28, 1.4, 1.0, 1.4, 1.1, 0.9, 1.2],
-  mr: [1.2, 0.85, 1.12, 1.2, 0.9, 0.9, 0.9, 0.95],
-  or: [1.5, 1.0, 1.3, 1.15, 1.5, 1.5, 1.25, 1.2],
+/** The four pages, in the words of the voice. */
+const KINDS = { en: ['Person', 'Animal', 'Place', 'Thing'], hi: ['व्यक्ति', 'जानवर', 'जगह', 'चीज़'], mr: ['व्यक्ती', 'प्राणी', 'जागा', 'वस्तू'], or: ['ବ୍ୟକ୍ତି', 'ପ୍ରାଣୀ', 'ସ୍ଥାନ', 'ଜିନିଷ'] };
+const WRONG = { en: 'Look again!', hi: 'फिर से देखो!', mr: 'पुन्हा बघा!', or: 'ପୁଣି ଦେଖ!' };
+/** After which step: from which second, which three pages are on the cards, which one is right, and what is written. */
+const GAME = {
+  3: { from: 8.4, cards: [2, 0, 1], right: 1, ask: { en: 'Doctor: what is it?', hi: 'डॉक्टर: यह क्या है?', mr: 'डॉक्टर: हे काय आहे?', or: 'ଡାକ୍ତର: ଏହା କ\'ଣ?' }, yes: { en: 'Yes! A person!', hi: 'हाँ! व्यक्ति!', mr: 'हो! व्यक्ती!', or: 'ହଁ! ବ୍ୟକ୍ତି!' } },
+  5: { from: 9.0, cards: [1, 3, 0], right: 0, ask: { en: 'Dog: what is it?', hi: 'कुत्ता: यह क्या है?', mr: 'कुत्रा: हे काय आहे?', or: 'କୁକୁର: ଏହା କ\'ଣ?' }, yes: { en: 'Yes! An animal!', hi: 'हाँ! जानवर!', mr: 'हो! प्राणी!', or: 'ହଁ! ପ୍ରାଣୀ!' } },
+  7: { from: 8.4, cards: [0, 1, 2], right: 2, ask: { en: 'Park: what is it?', hi: 'पार्क: यह क्या है?', mr: 'बाग: हे काय आहे?', or: 'ପାର୍କ: ଏହା କ\'ଣ?' }, yes: { en: 'Yes! A place!', hi: 'हाँ! जगह!', mr: 'हो! जागा!', or: 'ହଁ! ସ୍ଥାନ!' } },
+  9: { from: 7.9, cards: [1, 3, 2], right: 1, ask: { en: 'Ball: what is it?', hi: 'गेंद: यह क्या है?', mr: 'चेंडू: हे काय आहे?', or: 'ବଲ: ଏହା କ\'ଣ?' }, yes: { en: 'Yes! A thing!', hi: 'हाँ! चीज़!', mr: 'हो! वस्तू!', or: 'ହଁ! ଜିନିଷ!' } },
 };
-const NAME_AT = {
-  en: [2.05, 1.95, 2.12, 2.0, 2.0, 2.0, 1.8, 1.95],
-  hi: [2.67, 2.33, 2.34, 2.28, 2.44, 2.18, 1.95, 2.2],
-  mr: [2.62, 1.5, 2.22, 2.62, 1.4, 2.8, 2.28, 2.34],
-  or: [2.3, 2.2, 2.03, 2.04, 2.65, 3.05, 2.0, 1.87],
-};
-/** Last step: when each of the eight is named, and when "These are naming words!" begins. */
-const LAST = {
-  en: [0.45, 1.1, 1.75, 2.33, 2.92, 3.44, 3.85, 4.25],
-  hi: [0.28, 1.2, 2.02, 2.66, 3.38, 4.37, 5.0, 5.6],
-  mr: [0.2, 1.03, 1.96, 3.02, 3.8, 4.64, 5.38, 6.19],
-  or: [0.44, 1.4, 2.33, 2.84, 3.52, 4.49, 5.22, 6.03],
-};
-const END = { en: 4.88, hi: 6.53, mr: 7.1, or: 6.93 };
+/** Free play after the last sentence: three pictures have slipped out of the album (`which` of the eight), from which second, and when each flies home by itself. */
+const LOOSE = { which: [2, 4, 7], from: 10.6, by: [18.6, 20.6, 22.4], says: {
+  en: { ask: 'Touch a picture!', page: 'Now touch its page!', wrong: WRONG.en, done: 'Well done!' }, hi: { ask: 'एक तस्वीर को छुओ!', page: 'अब उसका पन्ना छुओ!', wrong: WRONG.hi, done: 'शाबाश!' },
+  mr: { ask: 'एका चित्राला हात लाव!', page: 'आता त्याच्या पानाला हात लाव!', wrong: WRONG.mr, done: 'शाब्बास!' }, or: { ask: 'ଗୋଟିଏ ଛବି ଛୁଅଁ!', page: 'ଏବେ ତା\'ର ପୃଷ୍ଠା ଛୁଅଁ!', wrong: WRONG.or, done: 'ସାବାସ!' },
+} };
+const by = (fn) => Object.fromEntries(LANGS.map((l) => [l, fn(l)]));
+const gameOf = (g) => ({ cards: g.cards, right: g.right, ...by((l) => ({ ask: g.ask[l], yes: g.yes[l], wrong: WRONG[l], names: KINDS[l] })) });
+const when = (i) => by((l) => (i === 0 ? { name: TIMES.title[l], people: TIMES.first[l][0], animals: TIMES.first[l][1], places: TIMES.first[l][2], things: TIMES.first[l][3] } : i === 9 ? { name: TIMES.end[l], each: TIMES.last[l], end: TIMES.end[l] } : { kind: TIMES.kind[l][i - 1], name: TIMES.name[l][i - 1] }));
+const plan = { names: KINDS, steps: STEPS.map(({ word, hindi }, i) => { const [hue, deep] = i === 0 || i === 9 ? TITLE : HUES[(i - 1) >> 1], g = GAME[i + 1]; return { word, hindi, hue, deep, length: LENGTH[i] / 1000, at: when(i), ...(g ? { yours: by(() => g.from), game: gameOf(g) } : {}), ...(i === 9 ? { loose: LOOSE } : {}) }; }) };
 
-/** When the cow moos, the dog barks and the bell rings: after the voice has done, in every language. */
-const CALLS = { cow: 3.4, dog: 4.45, school: 4.1 };
-
-/* ----------------------------------------------------------- the place -- */
-
+const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8'));
 const stage = {
   id: STAGE,
-  _comment:
-    'The page the naming words are taught on: one warm cream all round, overhead and underfoot (app/src/builders/studio.js), and nothing in it. ' +
-    'The stand, the round of light, the four shelves, the eight things and their labels are the lesson\'s own (app/src/builders/namelife.js). ' +
-    'WRITTEN BY tools/build/namingwords.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.4, _comment: 'Low: it is kept for a little shine; a bright sky washes the colours out.' },
-  sun: { position: '-4.5 7.5 6', color: '#fff4e2', intensity: 1.35, _comment: 'To the child\'s left, in front of the stand and above it: every face is in the light, and each thing throws a short shadow back and to the right.' },
-  light: { sky: '#fffaf0', ground: '#f6e2c0', intensity: 0.66 },
-  shadows: true,
-  shadow: { extent: 5, mapSize: 3072, centre: '0 0.6 -2.4', contact: 0.3, contactLift: 0.012, _comment: 'Everything is within two and a half metres, so the shadow picture is stretched over a small box and its edges are sharp.' },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, radius: 45, floor: 16, shade: '#9a6a3a', strength: 0 } },
-  ],
+  _comment: 'A small square in a hill town a little after sunrise, with a low school, a clinic with a green plus and the gate of a park, for the lesson about naming words. All that is seen is the lesson\'s own (app/src/builders/dhalaan.js and its helpers), which also turns the light and puts it back when it ends. WRITTEN BY tools/build/namingwords.js: change the place there, not here.',
+  sky: { hdri: 'kutumb.jpg', intensity: 0.4, _comment: 'Only for the shine in brass and eyes: the sky that is seen is the play\'s.' },
+  sun: { position: '-7 5 6', color: '#ffc27c', intensity: 3, _comment: 'Turned by the play.' },
+  light: { sky: '#b4c8ea', ground: '#a98f68', intensity: 0.8 },
+  shadows: true, shadow: { extent: 7, mapSize: 2048, centre: '0 1 -4', contact: 0 }, start: { position: '0 1.15 0', facing: 0 }, props: [],
+};
+const play = { id: 'namesPlay', build: STAGE, contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+/** Nothing to see: only a noise, at its second, as it always was. */
+const noise = (id, sound, call) => ({ id, build: STAGE, params: { call }, sound, position: '-0.2 1.2 -2.4', contact: false, castShadow: false });
+const NOISES = { 4: noise('cowMoo', 'cow.mp3', 3.4), 5: noise('dogBark', 'dog.mp3', 4.45), 6: noise('schoolBell', 'templebell.mp3', 4.1) }, steps = [];
+for (const [i, s] of old.steps.entries()) { for (const lang of LANGS) await fs.access(path.join(AUDIO_DIR, lang, s.audio)); if (s.audio !== `${LESSON}-s${String(i + 1).padStart(2, '0')}.mp3`) throw new Error(`step ${i + 1} would change what is said`); if (LENGTH[i] < LEAST[i]) throw new Error(`step ${i + 1} would be shorter than it was`); const n = NOISES[i + 1]; steps.push({ ...s, duration: LENGTH[i], show: [play.id, ...(n ? [n.id] : [])] }); }
+const lesson = {
+  ...old, stage: STAGE,
+  notes:
+    'A girl walks to school through her hill town a little after sunrise and gathers eight names in her picture album (app/stages/dhalaan.json, app/src/builders/dhalaan.js). The album has four pages, each with its own colour and a sign that needs no letters: PERSON red, ANIMAL green, PLACE blue, THING orange. Step 1: the empty album; its pages light as people, animals, places and things are said. ' +
+    'Steps 2 to 9: the teacher greets her with a book in her hands; the doctor kneels down beside her and listens to her teddy; the cow with her bell eats from her hand; the dog runs up and gives its paw; the school\'s bell swings and its door opens; the child goes through the gate into the park, the girl pushes her friend on the swing, a boy comes down the slide; the bag opens; the ball rolls and bounces. At "...is a person" the page of that kind lights; at the name the word stands in the same colour and the picture flies into the page. Step 10: the eight pictures light one after another as they are named and the real ones answer; then three pictures slip out and can be put back on their pages (touch a picture, then its page). ' +
+    'After steps 3, 5, 7 and 9 a small question is written (never spoken) with three of the signs as cards; the right one answers by itself if nobody chooses. Words, layout and times come from tools/build/namingwords.js and tools/build/namingwords-times.json: change them there.',
+  objects: [play, ...Object.values(NOISES)], steps,
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
-
-/* ------------------------------------------------------ the lesson -- */
-
-const tables = await loadTables();
-const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-for (const each of STEPS) step(each.say, each.length, { show: ['namePage', ...(each.sound ? [each.sound] : [])] });
-
-const plan = {
-  hindi: STEPS.filter((s) => s.hindi).map((s) => s.hindi), title: 'संज्ञा',
-  lengths: steps.map((s) => s.duration / 1000),
-  first: FIRST, titleAt: TITLE_AT, kinds: KIND_AT, names: NAME_AT, last: LAST, end: END, calls: CALLS,
-};
-/** Nothing to see: only a noise, at its second, where the thing stands. */
-const noise = (id, sound, call) => ({ id, build: 'namelife', params: { call }, sound, position: '-0.2 1.2 -2.4', contact: false, castShadow: false });
-
-const lesson = {
-  id: LESSON,
-  template: 'identify',
-  stage: STAGE,
-  notes:
-    'Naming words, as a small museum on a plain page (app/stages/namepage.json, app/src/builders/namelife.js). Four kinds of names in four colours kept all through: a person pink, an animal orange, a place green, a thing blue. ' +
-    '"Hello kids!": four big shelves come one by one as people, animals, places and things are said, with the soft shapes of what will stand on them, then go to the side. ' +
-    'Then one thing at a time comes on to the stand and does what it does: the teacher writes A B C; the doctor listens to a teddy; the cow chews and moos; the dog trots in, wags and barks; the school rises and its bell rings; the park slides in, its swing swinging; the bag\'s flap lifts and a book looks out; the ball bounces in and rolls. ' +
-    'At "...is a person" the round behind takes the kind\'s colour and the kind\'s tag lights; at "Teacher!" the label springs up beside it (the word in solid letters, its Hindi under it); then a small copy hops on to its kind\'s shelf. ' +
-    'Last, the full shelves come back to the middle and each thing lights, hops and gets its name as it is named; at "These are naming words!" all eight names pop together. ' +
-    'When each word is said was measured from the clips for each language. Words, seconds and the place come from tools/build/namingwords.js: change them there.',
-  objects: [
-    { id: 'namePage', build: 'namelife', params: { plan: JSON.stringify(plan) }, position: '0 0 0', contact: false },
-    noise('cowMoo', 'cow.mp3', CALLS.cow),
-    noise('dogBark', 'dog.mp3', CALLS.dog),
-    noise('schoolBell', 'templebell.mp3', CALLS.school),
-  ],
-  steps,
-};
 await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}`);
-console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${lesson.objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')})`);
+console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); ${path.relative(ROOT, stageFile(STAGE))}`);

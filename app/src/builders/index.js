@@ -288,3 +288,4 @@ import './madar.js';
 import './subah.js';
 import './nukkad.js';
 import './dhulai.js';
+import './dhalaan.js';
