@@ -816,6 +816,7 @@ No attribution is required for these. They are listed for the record.
 - Own work, made from numbers by tools/build/poshak-sew.js, poshak-cloth.js, poshak-print.js, poshak-saree.js, poshak-form.js, poshak-face.js, poshak-skin.js, poshak-hair.js, poshak-body.js and poshak-aangan.js; the cards are photographs of it by poshak-cards.js
 - Own work, made from numbers by tools/build/rasoighar-make.js (with -form, -heads, -skin, -hair, -body, -cloth, -net, -people) and tools/build/rasoighar-pictures.js
 - Own work: photographs of this project's own three-dimensional things, taken by tools/build/road-cards.js; the bend of the road, the bucket and the cap are modelled in that script.
+- Poly Haven (polyhaven.com): red_sandstone_pavement, white_rough_plaster, sandstone_cracks, weathered_brown_planks, and the bark of the neem out of the sheet of barks of evs-nur-trees (japanese_camphor_bark, bark_willow_02, japanese_zelkova_bark, palm_tree_bark, japanese_sycamore; all CC0) — photographed surfaces; everything else made by this project
 - Poly Haven — Aerial Beach 01
 - Poly Haven — Belfast Sunset (Pure Sky)
 - Poly Haven — Island Tree 01 (photoscan)
@@ -851,6 +852,7 @@ No attribution is required for these. They are listed for the record.
 - Poly Pizza — "Zebra" by Quaternius
 - This project — painted by tools/build/boond-ghar-pictures.js; no photograph is in it
 - This project — painted by tools/build/chowk-pictures.js; no photograph is in it
+- This project — painted by tools/build/dhulai-pictures.js; no photograph is in it
 - This project — worked out from numbers by tools/build/antriksh-pictures.js; no photograph is in it
 - This project — worked out from numbers by tools/build/kutumb-ghar-pictures.js; no photograph is in it
 - This project — worked out from numbers, no photograph of anybody and no model of others in it; only the far view behind the windows (view) is a small blurred piece of the photograph "Ninomaru Teien" by Poly Haven (CC0), https://polyhaven.com/a/ninomaru_teien

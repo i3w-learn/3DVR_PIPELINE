@@ -287,3 +287,4 @@ import './chowk.js';
 import './madar.js';
 import './subah.js';
 import './nukkad.js';
+import './dhulai.js';
