@@ -20,7 +20,7 @@ import { goes, whole } from './angna-plot.js';
 import { after, during } from './angna-stuff.js';
 
 /** The row on a screen: high on the right, before the crown of the neem, where nobody ever is. In a headset: low and near, just under the hands of who sits, and tipped to the eyes. */
-const ROW = { side: 0.985, x: 0.43, y: 2.115, z: -1.42 }, NEAR = { side: 0.02, x: 0.355, y: 0.69, z: -0.86, size: 0.92, lean: -0.46 }, FLY = 0.4, FLIGHT = 1.2;
+const ROW = { side: 0.985, x: 0.43, y: 2.115, z: -1.42 }, NEAR = { side: 0.01, x: 0.35, y: 0.71, z: -0.92, size: 0.90, lean: -0.46 }, FLY = 0.4, FLIGHT = 1.2;
 const A = new THREE.Vector3(), B = new THREE.Vector3();
 
 export class AngnaKhel extends Khel {
