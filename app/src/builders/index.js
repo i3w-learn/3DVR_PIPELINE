@@ -265,3 +265,4 @@ import './fasal.js';
 import './kutumb.js';
 import './rasoighar.js';
 import './rangoli.js';
+import './hifazat.js';
